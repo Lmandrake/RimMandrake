@@ -27,6 +27,7 @@ from validation import (  # noqa: E402
     STAGE,
     SUITE_TOGGLES,
     VANDAL_DEF,
+    start_mark,
     v1_clause,
     _GAL_PAGES,
     _all_marks,
@@ -89,6 +90,9 @@ def gallery(t):
                          shows=["mark_reads_at_play_zoom", "mark_reads_as_deliberate",
                                 "mark_register_is_punk_urban", "mark_carries_no_earth_signage"]):
             build()
+            if pi == 0:
+                # The quiet range stages the first page; the shots and every rebuild after it are the read's (range_scenes.py).
+                start_mark(t, "sc_gallery")
             t.screenshot(rect=(x0, z0 - 1, 22, 6 * len(runs)), ppc=PLAY_PPC)
 
         for ri, defs in enumerate(runs):
@@ -159,7 +163,7 @@ def scene_art_skill(t):
     room's RM_Graffiti_FineArt (positive) (GraffitiSocial.cs:436). A third pair: a skilled feuding painter's mockery of a named colonist; its
     subject holds anger (RM_Graffiti_Humiliated, as in scene_mockery) and beauty (RM_Graffiti_FineArt) together. Control: the same def with
     craft at Normal (spawned with no maker: hasCraft false, Filth_Mark.cs:422) in a second identical pair gives equal Beauty and no
-    skill-signed thought. The raider-pressure settings join the start once PRESSURE_ITEM lands. Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
+    skill-signed thought. The raider-pressure settings join the start once PRESSURE_ITEM lands. Restore: none here; the range adapter (../range_scenes.py) reads each run on its own sub-bay or the green room and drops the run's newcomers."""
     x, z = t.anchor
     rooms = {"low": (x - 13, z - 3), "high": (x + 5, z - 3), "ctl_a": (x - 13, z - 14), "ctl_b": (x + 5, z - 14)}
     cells, base, marks = {}, {}, {}
@@ -279,7 +283,7 @@ def scene_wall_loss(t):
     one wall is deconstructed by a colonist (a Deconstruct designation and its ordered job), another destroyed by damage (jawa/damage Bomb),
     and each mark is gone the tick its wall goes (WallLossPatch prefixes Building.DeSpawn: WallLossPatch.cs:14). Every read pairs the wall
     and its mark between two ticks, so a read with the wall gone and the mark standing, or the mark gone under a standing wall, fails.
-    Control: the untouched neighbour's mark stays (rules out a sweep removing every mark). Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
+    Control: the untouched neighbour's mark stays (rules out a sweep removing every mark). Restore: none here; the range adapter (../range_scenes.py) reads each run on its own sub-bay or the green room and drops the run's newcomers."""
     x, z = t.anchor
     painter = "GrfWallLoss"
     cells = {"deconstruct": (x - 4, z), "destroy": (x, z), "neighbour": (x + 4, z)}   # floor cells; each one's wall is the cell north

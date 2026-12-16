@@ -181,14 +181,46 @@ def _compat_one(t, lanes, pid, short, defs, running):
             short, sum(len(m) for m in per), [len(m) for m in per], hist)
 
 
+def START_MARK(t, sid):
+    """The point after which a run acts only by orders, clock and reads: on the quiet range (range_scenes.py) the stage stops
+    here and the read replays every bay write before it. scene_modcheck swaps this name for its range mark."""
+    return None
+
+
+def start_mark(t, sid):
+    """What a scene module calls. A scene module imports its names from this file once, so it holds the first START_MARK
+    function; this reads the name at call time, so scene_modcheck's swap reaches the scene (selftest_graffiti_range.py)."""
+    return globals()["START_MARK"](t, sid)
+
+
+def _run_rect(t):
+    """The run's sub-bay on the quiet range as [x, z, w, h] (scene_modcheck.RangeBridge.rect), None off the range."""
+    rect = getattr(getattr(t, "session", None), "rect", None)
+    return list(rect) if rect else None
+
+
+def _rect_text(rect):
+    return "%d,%d,%d,%d" % tuple(rect)
+
+
+def _in_rect(rect, x, z):
+    return rect[0] <= x < rect[0] + rect[2] and rect[1] <= z < rect[1] + rect[3]
+
+
 def _prep_site(t, size):
-    """Everything true before the first assertion (plan section 3), expressed with existing tools."""
-    t.clear_area(size=size)
+    """Everything true before the first assertion (plan section 3), expressed with existing tools. On the quiet range
+    the sub-bay is fresh and holds the run's own staged cast: the square is cleared of things only (t.clear_area also
+    vanishes pawns, and in the read that would take the cast), and the range holds its own weather."""
     x, z = t.anchor
     h = size // 2
+    if _run_rect(t) is None:
+        t.clear_area(size=size)
+    elif t._guard():
+        t.bridge_call("jawa/destroy_batch", rects="%d,%d,%d,%d" % (x - h, z - h, size, size), categories="All")
     t.bridge_call("jawa/set_terrain_batch", ops="Concrete:%d,%d,%d,%d" % (x - h, z - h, size, size))
     t.bridge_call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % (x - h, z - h, size, size))
-    t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
+    if _run_rect(t) is None:
+        t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
     t.bridge_call("jawa/log_autoopen_suppress")
 
 
@@ -211,8 +243,11 @@ def _staged(t, what, ok):
 
 
 def _all_colonists(t):
-    r = t.bridge_call("jawa/list_pawns", limit=200)
-    return [p for p in ((r or {}).get("pawns") or []) if p.get("id")]
+    """Every listed pawn, by id; on the quiet range only those in the run's sub-bay (a stage and its read list the same
+    pawns in the same order, so the replayed writes made per pawn match)."""
+    rect = _run_rect(t)
+    r = t.bridge_call("jawa/list_pawns", limit=200, **({"rect": _rect_text(rect)} if rect else {}))
+    return sorted((p for p in ((r or {}).get("pawns") or []) if p.get("id")), key=lambda p: str(p["id"]))
 
 
 HOLD_REFRESH_TICKS = 5000      # under vanilla AutoUndrafter's UndraftDelay (10000): a drafted pawn waiting that long undrafts itself
@@ -264,7 +299,9 @@ def _refresh_holds(t):
         return
     held = [pid for pid, drafted in t._grf_holds.items() if drafted]
     if held:
-        pawns = {p.get("id"): p for p in ((raw("jawa/list_pawns", limit=500) or {}).get("pawns") or [])}
+        rect = _run_rect(t)
+        pawns = {p.get("id"): p for p in ((raw("jawa/list_pawns", limit=500, **({"rect": _rect_text(rect)} if rect else {}))
+                                           or {}).get("pawns") or [])}
         by_name = {p.get("name"): p for p in pawns.values()}
         who = _who(t)
         done = []
@@ -290,7 +327,8 @@ def _hold_free_painters(t, keep=()):
     in spree_corridor's control corridor, a ThrowUp_B taunt read by visit_orders' control trader, mockery's painter's own sign, settings'
     autoclean control mark painted over). -> the ids drafted."""
     keep = set(keep or ())
-    r = t.bridge_call("jawa/list_pawns", limit=500) or {}
+    rect = _run_rect(t)       # on the quiet range only the run's own sub-bay: another bay's cast is another run's
+    r = t.bridge_call("jawa/list_pawns", limit=500, **({"rect": _rect_text(rect)} if rect else {})) or {}
     ids = []
     for p in r.get("pawns") or []:
         if (p.get("isPlayer") and p.get("intelligence") == "Humanlike" and p.get("spawned") and not p.get("dead")
@@ -395,14 +433,6 @@ def _verify_run(t, x0, wall_z, cells):
         raise ExpectationFailed("gallery placement dropped def(s) %s (read back %s)" % (missing, have))
 
 
-# ------------------------------------------------------------------ settings (all six)
-
-def _flip(t, comp, field):
-    with t.component(comp, toggle=field):
-        t.set_setting(SETTINGS, {field: False})
-        t.set_setting(SETTINGS, {field: True})
-
-
 # ------------------------------------------------------- raid marks: retaken, weathered, pressure (scenes.json)
 # Staged through the mod's own A2 probe (RM_GraffitiProof.RaidStart / RaidExit, RM_GraffitiProof.cs:172,219): its site is in the
 # Home area (RM_GraffitiProof.cs:44), so its exit tags are the enemy marks RM_Graffiti_EnemyClaim counts (GraffitiSocial.cs:227).
@@ -490,7 +520,40 @@ def _static(t, typ, method, args=""):
     text = str((r or {}).get("result") or "")
     if not (r or {}).get("success") or text.startswith("REFUSED") or text.startswith("error="):
         raise ExpectationFailed("%s.%s(%r) answered %r" % (typ.rsplit(".", 1)[-1], method, args, r))
+    rect = _run_rect(t)
+    if rect and method in _MAP_WIDE:
+        text = _MAP_WIDE[method](text, rect)
     return text, (r or {}).get("ticksGame")
+
+
+_POS = re.compile(r"pos=\((-?\d+), 0, (-?\d+)\)")
+_LEAD_CELL = re.compile(r"^\((-?\d+), 0, (-?\d+)\) ")
+
+
+def _who_in(text, rect):
+    """RM_GraffitiStage.Who, only the rows of pawns standing in rect (a row without a pos is kept: it is not placed)."""
+    if not text.startswith("WHO "):
+        return text
+    keep = []
+    for row in text[len("WHO "):].split(" || "):
+        m = _POS.search(row)
+        if m is None or _in_rect(rect, int(m.group(1)), int(m.group(2))):
+            keep.append(row)
+    return "WHO " + " || ".join(keep)
+
+
+def _marks_line_in(text, rect):
+    """RM_GraffitiSocialProof.Marks, only the lines of marks standing in rect (a line without a cell is kept)."""
+    out = []
+    for ln in text.splitlines():
+        m = _LEAD_CELL.match(ln)
+        if m is None or _in_rect(rect, int(m.group(1)), int(m.group(2))):
+            out.append(ln)
+    return "\n".join(out)
+
+
+# The probes that answer for the whole map; on the quiet range their answer is cut to the run's sub-bay.
+_MAP_WIDE = {"Who": _who_in, "Marks": _marks_line_in}
 
 
 def _probe_fields(text):
@@ -534,6 +597,10 @@ def _weather_days(form, craft, outdoors, idn):
 
 
 def _whole_map(t):
+    """The map as a rect; on the quiet range the run's sub-bay (the other bays hold other runs' marks)."""
+    rect = _run_rect(t)
+    if rect:
+        return _rect_text(rect)
     mm = t.bridge_call("jawa/map_info") or {}
     return "0,0,%s,%s" % (mm.get("sizeX") or 250, mm.get("sizeZ") or 250)
 

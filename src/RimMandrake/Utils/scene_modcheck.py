@@ -64,6 +64,7 @@ class RangeBridge(object):
         self.maps_made = False
         self.reloads = 0
         self.fail = Diverged              # context() swaps in the chain's own UNMEASURED expectation
+        self.rect = None                  # the run's sub-bay (x, z, w, h) when confined; a chain reads it to keep its reads in its bay
 
 
     def _send(self, tool, args):
@@ -326,6 +327,7 @@ def stage_chain(validation, session, chain, anchor, confine_to=None):
             return dict(chain=chain, anchor=list(anchor), marked=False, record=[],
                         stage_components=[dict(name=bad.name, verdict=bad.verdict, detail=bad.detail)])
     bridge = RangeBridge(session, "stage", confine=bool(confine_to))
+    bridge.rect = list(confine_to) if confine_to else None
     marked, components = run_chain(validation, chain, bridge, anchor)
     return dict(chain=chain, anchor=list(anchor), marked=marked, record=bridge.record,
                 stage_components=[] if marked else components)
@@ -340,6 +342,7 @@ def read_chain(validation, session, staged, live=False, confine_to=None):
             return dict(marked=False, components=[dict(name=bad.name, verdict=bad.verdict, detail=bad.detail)],
                         maps_made=False, reloads=0, live_calls=0)
     bridge = RangeBridge(session, "live" if live else "replay", staged["record"], confine=bool(confine_to))
+    bridge.rect = list(confine_to) if confine_to else None
     marked, components = run_chain(validation, staged["chain"], bridge, staged["anchor"])
     return dict(marked=marked, components=components, maps_made=bridge.maps_made, reloads=bridge.reloads,
                 live_calls=len(bridge.calls), windows_closed=close_pausing_windows(session))

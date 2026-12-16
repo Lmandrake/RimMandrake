@@ -1,0 +1,222 @@
+{
+  "mod": "Graffiti",
+  "version": "0.1.0",
+  "null_ticks": 250,
+  "defs": [
+    "PawnKindDef/Colonist",
+    "TerrainDef/Concrete",
+    "ThingDef/RM_Graffiti_CrossOut",
+    "ThingDef/RM_Graffiti_Paste_Gig",
+    "ThingDef/RM_Graffiti_Piece",
+    "ThingDef/RM_Graffiti_Scratches",
+    "ThingDef/RM_Graffiti_Stencil_Crown",
+    "ThingDef/RM_Graffiti_Stencil_Gear",
+    "ThingDef/RM_Graffiti_Tag_A",
+    "ThingDef/RM_Graffiti_Tag_B",
+    "ThingDef/RM_Graffiti_Tag_C",
+    "ThingDef/RM_Graffiti_Tag_RollCall",
+    "ThingDef/RM_Graffiti_TallyMarks",
+    "ThingDef/RM_Graffiti_ThrowUp_A",
+    "ThingDef/RM_Graffiti_ThrowUp_B",
+    "ThingDef/RM_Graffiti_ThrowUp_Wide",
+    "ThingDef/RM_Graffiti_Vandal",
+    "ThingDef/RM_Graffiti_WarningGlyph",
+    "ThingDef/Steel",
+    "ThingDef/Wall"
+  ],
+  "scenes": [
+    {
+      "name": "dn_spree_corridor",
+      "runs": [
+        "sc_spree_wall",
+        "sc_spree_variety",
+        "sc_wall_closeup",
+        "sc_own_fun",
+        "sc_player_orders"
+      ],
+      "bars": [
+        "inv_joy_and_idle_tag",
+        "inv_mark_on_wall",
+        "inv_player_orders",
+        "inv_spree",
+        "mark_appears",
+        "marks_various",
+        "own_fun",
+        "player_orders",
+        "sits_on_wall"
+      ],
+      "module": "src/RimMandrake/Graffiti/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        88,
+        83
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    },
+    {
+      "name": "dn_gallery_and_devout",
+      "runs": [
+        "sc_gallery",
+        "sc_beauty_pair",
+        "sc_art_skill",
+        "sc_sigil",
+        "sc_scrub_protection",
+        "sc_wall_loss"
+      ],
+      "bars": [
+        "art_skill",
+        "ideo_sigil",
+        "inv_beauty_and_craft",
+        "inv_ideo_sigils",
+        "inv_mark_art_set",
+        "inv_scrub_protection",
+        "inv_wall_loss",
+        "no_english",
+        "not_dirt",
+        "paint_dies_with_wall",
+        "punk_register",
+        "reads_at_play_zoom",
+        "scrub_protection",
+        "ugliness_visible"
+      ],
+      "module": "src/RimMandrake/Graffiti/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        68,
+        63
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    },
+    {
+      "name": "dn_social_wall",
+      "runs": [
+        "sc_mockery",
+        "sc_tribute_memorial",
+        "sc_answer_wall",
+        "sc_temperament",
+        "sc_fight_giver",
+        "sc_reread_clock",
+        "sc_mood_returns_to_zero"
+      ],
+      "bars": [
+        "answer_wall",
+        "fights_reasons",
+        "inv_social_layer",
+        "inv_temperament",
+        "inv_viewer_mood",
+        "mockery",
+        "rereads_daily",
+        "stories_not_tax",
+        "temperament",
+        "tribute_memorial"
+      ],
+      "module": "src/RimMandrake/Graffiti/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        15,
+        15
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    },
+    {
+      "name": "dn_after_the_raid",
+      "runs": [
+        "sc_exit_tag_held_pawn",
+        "sc_hostile_thought",
+        "sc_going_over",
+        "sc_raid_retaken",
+        "sc_weathered_raid_mark",
+        "sc_pressure_points_read",
+        "sc_visitors",
+        "sc_visit_orders"
+      ],
+      "bars": [
+        "going_over",
+        "inv_raid_marks",
+        "inv_raider_future_marks",
+        "inv_visitors",
+        "inv_weathering",
+        "raid_mark_troubles",
+        "raider_pressure",
+        "visitors",
+        "walk_lived_in",
+        "weathering_bounds_marks"
+      ],
+      "module": "src/RimMandrake/Graffiti/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        15,
+        15
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    },
+    {
+      "name": "dn_reload_settings",
+      "runs": [
+        "sc_settings",
+        "H1_IDEO_RELOAD",
+        "sc_marks_survive_reload",
+        "sc_breach_pick_read"
+      ],
+      "bars": [
+        "inv_breach_bias",
+        "inv_settings",
+        "inv_standalone",
+        "stands_alone_settings",
+        "walk_lived_in"
+      ],
+      "module": "src/RimMandrake/Graffiti/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        10,
+        10
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    }
+  ]
+}

@@ -37,6 +37,7 @@ from validation import (  # noqa: E402
     STAGE,
     SUITE_TOGGLES,
     re,
+    start_mark,
     v1_clause,
     _all_marks,
     _box,
@@ -174,6 +175,8 @@ def spree_wall(t):
         _no_cleaning(t)
         _staged(t, "painter or lane wall", painters and all(painters)
                 and all(_wall_run_count(t, ln["x0"], ln["wall_z"], LANE_LEN) >= LANE_LEN for ln in lanes))
+        # The quiet range stages up to here: walls, painters and their cast; the spree is the read's (range_scenes.py).
+        start_mark(t, "sc_spree_wall")
         for pid in painters:
             if pid:
                 _settle_painter(t, pid)
@@ -238,7 +241,7 @@ def spree_variety(t):
     the same way: a recolour set, one def's first texture painted in six pigments (RM_GraffitiSocialProof.RecolourSet), which the judge must
     call recolours of one: it rules out variety from tint alone and a judge who calls any tinted set varied. The scene's second recolour set
     (six defs sharing one texture) and the pool gated to one def are not staged: no two Graffiti defs share a texture and the pool has no
-    gate, so neither exists to show (design/concepts/Graffiti/version/polish.md record line). Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
+    gate, so neither exists to show (design/concepts/Graffiti/version/polish.md record line). Restore: none here; the range adapter (../range_scenes.py) reads each run on its own sub-bay or the green room and drops the run's newcomers."""
     lanes, per, started = [], [], []
     with t.component("site_ready_spree_variety"):
         _site_start(t)
@@ -288,7 +291,7 @@ def wall_closeup(t):
     brush traces "found no wall to paint" (Filth_Mark.cs:349); the south-only cell is RM_GraffitiProof.FarSideSetup/FarSideRead (A9 of
     graffiti_v1_live_proof.py, RM_GraffitiProof.cs:433): a painter's-pick order whose north wall came down leaves no Filth_Mark and
     ProbeWallFaces reads s=0. The pool's own answer at the edge-on and south-only cells is RM_GraffitiSocialProof.PoolPick (none), with a lane cell's pick as its control. FarSideSetup clears its own site at the map's
-    centre, so it runs last. Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
+    centre, so it runs last. Restore: none here; the range adapter (../range_scenes.py) reads each run on its own sub-bay or the green room and drops the run's newcomers."""
     x, z = t.anchor
     painter = "GrfFace"
     lane = [(x - 6 + 4 * i, z) for i in range(4)]       # floor cells south of the wall row z + 1: the wall is north of each (side 0)
@@ -410,7 +413,7 @@ URGE_TRIES = 5            # casts of a hand with a paint urge (a rolled temperam
 def scene_own_fun(t):
     """sc_own_fun (own_fun, inv_joy_and_idle_tag): a colonist low on joy picks the paint joy job, its joy rises and it gets the maker's
     thought; a second colonist, joy not low, idles into JobGiver_IdleTag and tags the wall. Control: painting switched off, neither paints.
-    Restore: the runner reuses a Playing map (run each chain fresh: scenes/run_fresh_each.py); the setting is put back here. Which giver handed a job out is not readable (Who says what
+    Restore: the range adapter (../range_scenes.py) reads each run on its own sub-bay or the green room and drops the run's newcomers; the setting is put back here. Which giver handed a job out is not readable (Who says what
     the joy giver WOULD give now, not who gave the running job): the joy colonist's job is read as recreation by its low joy at the start,
     the idle colonist's as the idle tag by its joy being not low when it is seen painting."""
     x, z = t.anchor
@@ -577,7 +580,7 @@ def scene_spree_corridor(t):
     hand, and the beauty rises; a 64 px capture shows both. A third colonist, no traits that change mark thoughts, walks the corridor end to
     end and holds a negative viewed-mark thought and a positive one. Control: a second corridor, the spree not forced, the skilled job still
     run: only the skilled piece, beauty up by that piece alone, and the walker there holds only positive mark thoughts; it rules out marks
-    placed by anything but the spree job. Hold: owner_review (the capture). Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
+    placed by anything but the spree job. Hold: owner_review (the capture). Restore: none here; the range adapter (../range_scenes.py) reads each run on its own sub-bay or the green room and drops the run's newcomers."""
     x, z = t.anchor
     x0, zc, zk = x - 10, z + 6, z - 6                     # the corridor and the control corridor
     rect = ctl = ""

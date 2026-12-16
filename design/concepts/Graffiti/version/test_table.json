@@ -535,7 +535,7 @@
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py spree_wall",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_spree_corridor",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "mark_appears",
    "why_full_list": "",
@@ -590,7 +590,7 @@
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py spree_variety",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_spree_corridor",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "marks_various",
    "why_full_list": "",
@@ -640,7 +640,7 @@
     "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py wall_closeup",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_spree_corridor",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "sits_on_wall",
    "why_full_list": "",
@@ -684,7 +684,7 @@
     "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py gallery",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_gallery_and_devout",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "reads_at_play_zoom",
    "why_full_list": "",
@@ -722,7 +722,7 @@
     "src/RimMandrake/Graffiti/Source/RM_GraffitiStage.cs::RM_GraffitiStage,Pair",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py beauty_pair",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_gallery_and_devout",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "ugliness_visible",
    "why_full_list": "",
@@ -779,7 +779,7 @@
     "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py scene_art_skill",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_gallery_and_devout",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "art_skill",
    "why_full_list": "",
@@ -834,7 +834,7 @@
     "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/TemperamentDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py scene_own_fun",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_spree_corridor",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "own_fun",
    "why_full_list": "",
@@ -893,7 +893,7 @@
     "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,ReactionNow,Sting,LastSting,NoteStung,ResetForGame,Say,Log",
     "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,LookOf,Stings,StingDue,StingTicks"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_mockery",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_social_wall",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "mockery",
    "why_full_list": "",
@@ -949,7 +949,7 @@
     "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_tribute_memorial",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_social_wall",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "tribute_memorial",
    "why_full_list": "",
@@ -1011,7 +1011,7 @@
     "src/RimMandrake/Graffiti/Defs/MentalStateDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_answer_wall",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_social_wall",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "answer_wall",
    "why_full_list": "",
@@ -1057,7 +1057,7 @@
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py sc_scrub_protection",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_gallery_and_devout",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "scrub_protection",
    "why_full_list": "",
@@ -1102,7 +1102,7 @@
     "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,MemeGate",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py sc_sigil",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_gallery_and_devout",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "ideo_sigil",
    "why_full_list": "",
@@ -1152,7 +1152,7 @@
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py sc_player_orders",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_spree_corridor",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "player_orders",
    "why_full_list": "",
@@ -1197,7 +1197,7 @@
     "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py sc_hostile_thought",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_after_the_raid",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "raid_mark_troubles",
    "why_full_list": "",
@@ -1254,7 +1254,7 @@
     "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/SocialDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_raid_retaken",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_after_the_raid",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "raid_mark_troubles",
    "why_full_list": "",
@@ -1300,7 +1300,7 @@
     "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,GoingOver",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py sc_going_over",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_after_the_raid",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "going_over",
    "why_full_list": "",
@@ -1354,7 +1354,7 @@
     "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_visitors",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_after_the_raid",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "visitors",
    "why_full_list": "",
@@ -1412,7 +1412,7 @@
     "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_temperament",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_social_wall",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "temperament",
    "why_full_list": "",
@@ -1472,7 +1472,7 @@
     "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_reload_settings.py scene_settings_each_switch",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_reload_settings",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "stands_alone_settings",
    "why_full_list": "",
@@ -1523,7 +1523,7 @@
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py scene_wall_loss",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_gallery_and_devout",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "paint_dies_with_wall",
    "why_full_list": "",
@@ -1576,7 +1576,7 @@
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_weathered_raid_mark",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_after_the_raid",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "raid_mark_troubles",
    "why_full_list": "",
@@ -1628,7 +1628,7 @@
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_reload_settings.py scene_ideo_removed_save_reload",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_reload_settings",
    "why_game": "Scribe reference resolution on save and load is engine behaviour over a live world's ideoligion list; no offline model of Scribe_References exists to decide it",
    "why_game_from_leaf": null,
    "why_full_list": "",
@@ -1705,7 +1705,7 @@
     "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml",
     "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_fight_giver",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_social_wall",
    "entry_exists": true,
    "mods": [
     "mandrake.rm.graffiti"
@@ -1760,7 +1760,7 @@
     "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_reread_clock",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_social_wall",
    "entry_exists": true,
    "mods": [
     "mandrake.rm.graffiti"
@@ -1818,7 +1818,7 @@
     "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/TemperamentDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_mood_returns_to_zero",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_social_wall",
    "entry_exists": true,
    "mods": [
     "mandrake.rm.graffiti"
@@ -1867,7 +1867,7 @@
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_exit_tag_held_pawn",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_after_the_raid",
    "entry_exists": true,
    "mods": [
     "mandrake.rm.graffiti"
@@ -1918,7 +1918,7 @@
     "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::RM_GraffitiPressureProof,Other,Points,Read,Refresh,Set",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_pressure_points_read",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_after_the_raid",
    "entry_exists": true,
    "mods": [
     "mandrake.rm.graffiti"
@@ -1983,7 +1983,7 @@
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_visit_orders",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_after_the_raid",
    "entry_exists": true,
    "mods": [
     "mandrake.rm.graffiti"
@@ -2048,7 +2048,7 @@
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_reload_settings.py scene_marks_survive_reload",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_reload_settings",
    "entry_exists": true,
    "mods": [
     "mandrake.rm.graffiti"
@@ -2101,7 +2101,7 @@
     "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_reload_settings.py scene_breach_pick_read",
+   "command": "python3 src/RimMandrake/Utils/range_live.py visit Graffiti --game <free-game> --scene dn_reload_settings",
    "entry_exists": true,
    "mods": [
     "mandrake.rm.graffiti"
