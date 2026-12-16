@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797388357.9324005,
+ "last_act_at": 1797395027.3595421,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -137,10 +137,10 @@
    "store": true
   }
  },
- "rev": 1191,
+ "rev": 1192,
  "schema": 1,
- "sent_at": 1797388888.8787565,
- "sent_at_utc": "2026-12-16T02:41:28Z",
+ "sent_at": 1797395191.8328576,
+ "sent_at_utc": "2026-12-16T04:26:31Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -432,7 +432,7 @@
   "mod_pipeline.local_generation": "parked",
   "mod_pipeline.look_cal_tries": 2,
   "mod_pipeline.max_live": 6,
-  "mod_pipeline.mods_at_once": 12,
+  "mod_pipeline.mods_at_once": 7,
   "mod_pipeline.repair_launch_most": 3,
   "mod_pipeline.settle_s": 180,
   "mod_pipeline.stage_ceiling_tokens": 250000000,
