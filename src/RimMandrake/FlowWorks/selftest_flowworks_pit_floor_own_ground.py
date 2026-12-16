@@ -37,6 +37,8 @@ def checks(t: dict) -> list[tuple[str, bool]]:
     relief = method_body(walls, r"private void ReliefCell\(Map map, RM_MapComponent_Excavation eng, IntVec3 c, int d, "
                                 r"RM_PitReliefMath\.StepPlan sp, int south, int sw, int se,\s*bool dry, float sc, float y, bool onGround\)")
     water = method_body(walls, r"private void WaterSurface\([^)]*Material groundFloor\)")
+    lip_body = method_body(walls, r"private void LipBands\([^)]*bool onGround[^)]*\)")
+    lip_calls = re.findall(r"LipBands\([^;]*\)", relief)
     prints = method_body(math, r"public static bool FloorPrintsGround\(bool materialLook, bool laidFloorOnTop, bool groundPrintable\)")
     return [
         ("the rule is Verse-free and needs all three conditions", bool(prints) and "using Verse" not in math
@@ -52,7 +54,10 @@ def checks(t: dict) -> list[tuple[str, bool]]:
          "Quad(ground, c.x, c.z, 1f, 1f, y - 0.0008f, Opaque, Opaque, UvWorld);" in regen),
         ("the stepped rule's shade is the on-its-ground one", bool(relief)
          and "RM_PitReliefMath.StepFloorShade(d, onGround)" in relief and "ReliefCell(map, eng, c, d, sp, south, sw, se, note == 0 || sheet, sc, y, ground != null)" in regen),
-        ("the lip band follows the printed ground", "LipBands(c, d, sp, south, sw, se, y + 0.0005f, onGround)" in relief),
+        ("the lip band follows the printed ground",
+         bool(lip_calls)
+         and all(re.fullmatch(r"LipBands\(c, d, sp, south, sw, se, y \+ 0\.0005f, onGround(?:, [^)]+)?\)", call) for call in lip_calls)
+         and bool(lip_body) and "RM_PitReliefMath.StepLipAlpha(d, onGround)" in lip_body),
         ("the old law's shade is the on-its-ground one", "RM_PitReliefMath.FloorShade(d, ground != null)" in regen),
         ("the dry pit under a clear sheet shows the same ground", bool(water) and "groundFloor ??" in water
          and "relief, y - 0.0008f, ground);" in regen),
@@ -97,6 +102,8 @@ def main(argv=None) -> int:
              "bool laidFloor = top != null && top.layerable;\n"
              "if (!RM_PitReliefMath.FloorPrintsGround(materialLook, false, printable))"),
             ("the stepped shade back on gravel", "walls", "RM_PitReliefMath.StepFloorShade(d, onGround)", "RM_PitReliefMath.StepFloorShade(d)"),
+            ("the lip band back on gravel", "walls", "RM_PitReliefMath.StepLipAlpha(d, onGround)", "RM_PitReliefMath.StepLipAlpha(d)"),
+            ("the drowned lip call drops onGround", "walls", "LipBands(c, d, sp, south, sw, se, y + 0.0005f, onGround, 0.55f)", "LipBands(c, d, sp, south, sw, se, y + 0.0005f, false, 0.55f)"),
             ("the old-law shade back on gravel", "walls", "RM_PitReliefMath.FloorShade(d, ground != null)", "RM_PitReliefMath.FloorShade(d)"),
             ("the sheet's floor back on gravel", "walls", "groundFloor ??", "null ??"),
             ("the material-look gate dropped", "math", "materialLook && !laidFloorOnTop", "!laidFloorOnTop"),
