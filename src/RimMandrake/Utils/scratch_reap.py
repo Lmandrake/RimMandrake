@@ -2519,6 +2519,10 @@ def mention_blocks(f: str, line: str, now: float, needle: str | None = None, kin
             # directory: letting it pin made every refusal write the note that renewed the next week's refusal
             if str(ev.get("id") or "").startswith(SELF_ITEMS) or dispatcher_report_mentions(ev, needle):
                 return False
+            # an Operations run's note reports readings; it never uses a clone. Its report of a stranded clone pinned that
+            # clone 7 days while disk.pool_breach rang for it (2026-12-16T06:50Z, OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL)
+            if str(ev.get("role_unit") or "").startswith("rm-role-operations-"):
+                return False
             ts = ev["ts"]
             return now - dt.datetime.fromisoformat(str(ts).replace("Z", "+00:00")).timestamp() < limit
         except (ValueError, KeyError, TypeError, AttributeError):

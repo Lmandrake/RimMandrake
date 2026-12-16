@@ -55,6 +55,13 @@ ck(R.mention_blocks("DISPATCHER.jsonl", json.dumps(dict(report, text=unlanded) |
 ck(blocks(f"dispatcher lease granted for {needle}", needle), "another Dispatcher note still pins")
 ck(blocks(f"Keep {needle} for the next review after the scratch cleaner finishes", needle),
    "a Dispatcher reservation still pins when it mentions the scratch cleaner")
+# OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL, 2026-12-16T06:50Z: an Operations alarm run's note reported a stranded clone, and
+# the note pinned that clone from the reaper for 7 days while disk.pool_breach rang for it. A reading is not a use.
+ops = {"seat": "CONDUCTOR", "event": "note", "id": "RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM", "ts": recent,
+       "text": "Ops alarm run: 1 breach = stranded scratch/BENCH/cx-x-1", "role_unit": "rm-role-operations-1797403603"}
+ck(not R.mention_blocks("BENCH.jsonl", json.dumps(ops), now, "BENCH/cx-x-1", "clone"), "an Operations run's report does not pin")
+ck(R.mention_blocks("BENCH.jsonl", json.dumps({k: v for k, v in ops.items() if k != "role_unit"}), now, "BENCH/cx-x-1", "clone"),
+   "the same note by the Conductor still pins")
 ck(R.mention_blocks("BENCH.jsonl", line("CRACKEDLANDS_FULL_RENAME_1", recent), now), "recent note on another item pins")
 ck(not R.mention_blocks("BENCH.jsonl", line("CRACKEDLANDS_FULL_RENAME_1", old), now), "30-day-old note does not pin")
 ck(R.mention_blocks("BENCH.jsonl", "not json", now), "an undatable line holds")
