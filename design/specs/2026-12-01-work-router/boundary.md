@@ -102,15 +102,15 @@ Workshop's ready rows, which apply the same rule. Tested by
 - **hand_launch_is_offered_only_claude.** A hand launch (`detached_helper.py launch`, direct lines included) asks the router with `provider_order: claude`, because its launcher starts only Claude runs and the router cannot read what a hand brief needs (ssh to the other machine, a game, a direct-line close). The router then places the launch on a Claude host or makes it wait. The router never names a Gemini or Codex model that the launcher would refuse. A stated non-Claude `--model` is refused by the router with its reason. Danger it guards: the router named `gemini-4-neon-high` for a direct worker and the launch ended `refused: model 'gemini-4-neon-high' is not one of fable, opus, sonnet` (Archmagi, 1:33 PM PST 2026-12-13). Program starts that can send a whole job (`fast_add.py`, the maturation tick) keep the full choice of provider. Tested by `src/RimMandrake/rimflow/selftest_hand_launch_routes_claude_only.py`.
 - **a_codex_burst_goes_to_the_machine_with_more_room.** `work_router.workshop_host("codex", …)` places each Codex whole job of a lane tick through `codex_host.place`. The job goes to the machine with more room under its load line: the line (`machine_load_per_core` × cores) less the machine's load, less `codex_host.JOB_LOAD` (1.0) for each Codex job that the tick has already placed there. Archmagi keeps a tie. When Archmagi is over its line, only a remote machine with room left takes the job; otherwise the job waits, as before. A machine whose load or cores cannot be read takes no comparison: Archmagi keeps the job (the remote) or the old rule holds (Archmagi). Not changed: the load lines, the slot counts, the account plan. Every kind that the lane sends to SteveDesktop (whole `build` and check-first `build`; reviews stay on Archmagi) ran there on a real Codex job (2:09 PM PST 2026-12-13, `codex_lane.run_codex`, both wrote their file and answered OK). Danger it guards: after the Codex reset at about 11:27 AM PST 2026-12-13, 21 plan rows went to Archmagi at 11:30 AM; Archmagi then read 1.29 per CPU against its 1.25 line while SteveDesktop read 0.18. JOB_LOAD's evidence: 23 placements on SteveDesktop on 2026-12-12 read about 0.83 load per running Codex job. Tested by `t_a_burst_of_codex_sends_spreads_over_both_machines` in `src/RimMandrake/rimflow/selftest_codex_lane.py` and `t_codex_placement_takes_the_machine_with_more_room` in `src/RimMandrake/rimflow/selftest_codex_host.py`.
 
+- **room-freshness-uses-machine-time.** `machines_of` dates slot freshness by the lane's `machines_at`, falling
+  back to `at` for older readings. Fresh room published during a tick remains usable beside older ticket rows;
+  stale room still takes the existing remote refresh path. The machine page labels room by the same date.
+  Enforced by: `selftest_work_router.py::t_a_long_tick_does_not_close_a_host_to_a_hand_launch` and
+  `selftest_list_dispatch.py::t_room_is_published_before_launches`.
+
 ## Replay
 
 `work_router.py replay [FIXTURE]` reads the dated fixture in this folder by default.
 It uses the shared starter verdict for each recorded start and counts available
 points in proved reset windows with eligible waiting work. Historical gaps remain
 visible. Offline simulation uses no host, meter, provider or control writes.
-
-- **room-freshness-uses-machine-time.** `machines_of` dates slot freshness by the lane's `machines_at`, falling
-  back to `at` for older readings. Fresh room published during a tick remains usable beside older ticket rows;
-  stale room still takes the existing remote refresh path. The machine page labels room by the same date.
-  Enforced by: `selftest_work_router.py::t_a_long_tick_does_not_close_a_host_to_a_hand_launch` and
-  `selftest_list_dispatch.py::t_room_is_published_before_launches`.

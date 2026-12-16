@@ -1436,6 +1436,9 @@ def t_a_long_tick_does_not_close_a_host_to_a_hand_launch():
     check.assertIs(machines[R.ARCH]["slots_stale"], True, machines[R.ARCH])
 
 
+t_room_freshness_uses_machine_time = t_a_long_tick_does_not_close_a_host_to_a_hand_launch
+
+
 def t_lane_off_does_not_close_a_host_to_a_hand_launch():
     """2026-12-11: with the ticket lane switched off, the tick stopped reading each host's launch room
     (list_dispatch.host_facts_unread, a waste fix of that day) and published gate None with "launch room is not read".
