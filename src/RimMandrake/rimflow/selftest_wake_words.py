@@ -301,6 +301,48 @@ TESTS = [t_pass_is_the_first_line, t_his_walk_words_on_top, t_every_word_since_t
          t_since_is_the_previous_wake, t_sections_once_per_window]
 
 
+def _norm_counter():
+    """-> (calls, restore): every argument WW.norm is called with, until restore()."""
+    calls, real = [], WW.norm
+
+    def counted(x):
+        calls.append(x)
+        return real(x)
+    WW.norm = counted
+    return calls, lambda: setattr(WW, "norm", real)
+
+
+def t_mods_now_normalises_each_event_once():
+    owner = [said(T0 + i, "RIMMANDRAKE_ITEM_%d" % i, "EVWORDS%d about the walk" % i) for i in range(6)]
+    mods = {m: stage(m, "in_game") for m in ("AlphaMod", "BetaMod", "GammaMod", "DeltaMod")}
+    c = clone("normonce", owner=owner, mods=mods)
+    w = wake(c, old_tx=transcript(c, "old-normonce", [u(T0, "hi")]))
+    calls, restore = _norm_counter()
+    try:
+        s = "\n".join(w._mods_now())
+    finally:
+        restore()
+    per = [sum(1 for a in calls if "EVWORDS%d " % i in str(a)) for i in range(6)]
+    check(per == [1] * 6 and s.count("looked: none on the OWNER shard") == 4,
+          "mods-now-normalises-each-event-once: 4 mods, each event's words normalised once", (per, s))
+
+
+def t_homeless_normalises_each_event_once():
+    owner = [said(T0 + 10 + i, "ITEM_%d" % i, "LEDGERWORDS%d recorded order about the walk map" % i) for i in range(5)]
+    c = clone("homeonce", owner=owner)
+    msgs = [u(T0 + 100 + 60 * k, "Please rebuild message number %d of the stations tonight, unrecorded" % k)
+            for k in range(3)]
+    w = wake(c, old_tx=transcript(c, "old-homeonce", [u(T0, "hello")] + msgs))
+    calls, restore = _norm_counter()
+    try:
+        s = "\n".join(w._homeless())
+    finally:
+        restore()
+    per = [sum(1 for a in calls if "LEDGERWORDS%d " % i in str(a)) for i in range(5)]
+    check(per == [2] * 5 and s.count("unrecorded") == 3,
+          "homeless-normalises-each-event-once: 3 messages, each event's said and echo words normalised once", (per, s))
+
+
 def main(argv=None):
     t_pass_is_the_first_line()
     t_his_walk_words_on_top()
@@ -310,6 +352,8 @@ def main(argv=None):
     t_four_answers_apart()
     t_since_is_the_previous_wake()
     t_sections_once_per_window()
+    t_mods_now_normalises_each_event_once()
+    t_homeless_normalises_each_event_once()
     print("\n%s: %d failed" % ("FAIL" if FAILS else "ALL PASS", len(FAILS)))
     return 1 if FAILS else 0
 

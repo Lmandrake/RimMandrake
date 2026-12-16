@@ -299,10 +299,15 @@ def names_mod(text_words, terms):
     return any((" %s " % t) in flat for t in terms)
 
 
-def event_names_mod(e, terms, titles):
+def event_words(e, titles):
+    """-> the normalised words of an event's item id, text fields and item title: what a mod name is looked for in."""
     blob = " ".join(str(e.get(k) or "") for k in ("id", "text", "ownerSaid", "byCard", "why", "title"))
     blob += " " + str(titles.get(e.get("id")) or "")
-    return names_mod(norm(blob.replace("_", " ")), terms)
+    return norm(blob.replace("_", " "))
+
+
+def event_names_mod(e, terms, titles):
+    return names_mod(event_words(e, titles), terms)
 
 
 def read_mods(clone):
@@ -586,6 +591,8 @@ class Wake(object):
         if self.ledger is None:
             out.append("his words: %s" % self.ledger_err)
         allw = self.ledger.his_words() if self.ledger is not None else []
+        # each event's words normalised once, not once per mod (waste read 49: 19 mods x 7,621 events = 144,799 calls)
+        allw = [(e, event_words(e, self.ledger.titles)) for e in allw]
         shown = 0
         for m, rec, why in self.mods:
             if holds is not None and m in holds:
@@ -601,7 +608,7 @@ class Wake(object):
                 out.append(line)
                 continue
             terms = mod_terms(m)
-            mine = [e for e in allw if event_names_mod(e, terms, self.ledger.titles)]
+            mine = [e for e, w in allw if names_mod(w, terms)]
             if not mine:
                 out.append(line + "; his words on it: looked: none on the OWNER shard")
                 continue
@@ -694,9 +701,18 @@ class Wake(object):
 
     def _unrecorded(self, text, words, ts, events):
         t = ts - MATCH_BEFORE_S
-        said = [(e, norm(e["ownerSaid"])) for e in events if e.get("ownerSaid") and (e["_ts"] or 0) >= t]
-        echoes = [(e, norm(" ".join(str(e.get(k) or "") for k in ECHO_FIELDS))) for e in events
-                  if (e["_ts"] or 0) >= t]
+        normed = self.__dict__.setdefault("_normed", {})   # id(event) -> (said words, echo words): once per wake
+        said, echoes = [], []
+        for e in events:
+            if (e["_ts"] or 0) < t:
+                continue
+            got = normed.get(id(e))
+            if got is None:
+                got = normed[id(e)] = (norm(e["ownerSaid"]) if e.get("ownerSaid") else None,
+                                       norm(" ".join(str(e.get(k) or "") for k in ECHO_FIELDS)))
+            if got[0] is not None:
+                said.append((e, got[0]))
+            echoes.append((e, got[1]))
         return unrecorded(text, words, said, echoes)
 
     def stamp(self):
