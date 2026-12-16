@@ -203,6 +203,20 @@ def t_snapshot_rides_with_acts_after_an_acts_only_landing():
     doc = copy_at(origin)
     check(code == 0 and lines[-1].startswith("PUBLISHED ") and doc and doc["rev"] == 2 and published(origin) == kept,
           "the run lands the missing copy and keeps the acts bytes", (code, lines))
+    stale = json.dumps({**doc, "rev": 1}, sort_keys=True, indent=1) + "\n"
+    X._commit = lambda repo, up, files, msg: real(repo, up, {PATH: files[PATH], COPY: stale}, msg)
+    try:
+        C.switch("mod:Cauldron", True, "bump to rev 3", p=store)
+        run(store, work, reading)
+    finally:
+        X._commit = real
+    kept3 = published(origin)
+    check(copy_at(origin)["rev"] == 1, "set-up: acts at rev 3 with copy at rev 1", copy_at(origin))
+    code, lines = run(store, work, reading)
+    doc = copy_at(origin)
+    check(code == 0 and lines[-1].startswith("PUBLISHED ") and doc and doc["rev"] == 3 and published(origin) == kept3,
+          "a copy at another revision is not unchanged: it lands the copy at rev 3 and keeps the acts bytes",
+          (code, lines, doc and doc.get("rev")))
 
 
 def t_snapshot_read_race_reads_again():
@@ -356,57 +370,80 @@ def t_fetch_race_retries():
     real = X._git
     lost = []
 
-    def racing(repo, *args, **kw):
-        if args and args[0] == "fetch" and len(lost) < 2:
-            lost.append(1)
-            raise X.GitFailed("git fetch exited 1: error: fetching ref refs/remotes/origin/main failed: incorrect old "
-                              "value provided")
-        return real(repo, *args, **kw)
-    X._git = racing
+    real_sleep = X.time.sleep
+    X.time.sleep = lambda _s: None
     try:
-        code, lines = run(store, work, reading)
+        def racing(repo, *args, **kw):
+            if args and args[0] == "fetch" and len(lost) < 2:
+                lost.append(1)
+                msg = ("git fetch exited 1: error: fetching ref refs/remotes/origin/main failed: incorrect old "
+                       "value provided" if len(lost) == 1 else
+                       "git fetch exited 1: error: cannot lock ref 'refs/remotes/origin/main'")
+                raise X.GitFailed(msg)
+            return real(repo, *args, **kw)
+        X._git = racing
+        try:
+            code, lines = run(store, work, reading)
+        finally:
+            X._git = real
+        check(code == 0 and len(lost) == 2 and published(origin),
+              "a fetch that loses the ref update (incorrect old value / cannot lock ref) is tried again and lands",
+              (code, lines))
+        exhausted = []
+
+        def always_race(repo, *args, **kw):
+            if args and args[0] == "fetch":
+                exhausted.append(1)
+                raise X.GitFailed("git fetch exited 1: error: cannot lock ref 'refs/remotes/origin/main'")
+            return real(repo, *args, **kw)
+        C.switch("mod:Pyrelands", True, "act before exhausted fetch", p=store)
+        X._git = always_race
+        try:
+            code, lines = run(store, work, reading)
+        finally:
+            X._git = real
+        check(code == 4 and len(exhausted) == 3 and "fetch" in lines[-1],
+              "a fetch race on all 3 tries exits 4 naming the fetch", (code, len(exhausted), lines))
+        other = []
+
+        def broken(repo, *args, **kw):
+            if args and args[0] == "fetch":
+                other.append(1)
+                raise X.GitFailed("git fetch exited 128: fatal: 'origin' does not appear to be a git repository")
+            return real(repo, *args, **kw)
+        C.switch("mod:Cauldron", True, "another act", p=store)
+        X._git = broken
+        try:
+            code, lines = run(store, work, reading)
+        finally:
+            X._git = real
+        check(code == 4 and len(other) == 1 and "fetch" in lines[-1],
+              "any other fetch error is not tried again: exit 4 at once, naming the fetch", (code, len(other), lines))
+
+        with open(reading, "rb") as f:
+            prior = f.read()
+        mtime = os.stat(reading).st_mtime_ns
+        real_run = subprocess.run
+        timed_out = []
+
+        def stalled(cmd, **kw):
+            if cmd[:4] == ["git", "-C", work, "fetch"]:
+                timed_out.append(cmd)
+                raise subprocess.TimeoutExpired(cmd, kw["timeout"])
+            return real_run(cmd, **kw)
+
+        subprocess.run = stalled
+        try:
+            code, lines = run(store, work, reading)
+        finally:
+            subprocess.run = real_run
+        with open(reading, "rb") as f:
+            unchanged = f.read() == prior and os.stat(reading).st_mtime_ns == mtime
+        check(code == 4 and len(timed_out) == 1 and unchanged and "fetch" in lines[-1]
+              and "timed out" in lines[-1],
+              "a stalled fetch exits 4 after one attempt and leaves the reading alone", (code, lines, unchanged))
     finally:
-        X._git = real
-    check(code == 0 and len(lost) == 2 and published(origin),
-          "a fetch that loses the ref update to a peer's fetch is tried again and the run lands", (code, lines))
-    other = []
-
-    def broken(repo, *args, **kw):
-        if args and args[0] == "fetch":
-            other.append(1)
-            raise X.GitFailed("git fetch exited 128: fatal: 'origin' does not appear to be a git repository")
-        return real(repo, *args, **kw)
-    C.switch("mod:Cauldron", True, "another act", p=store)
-    X._git = broken
-    try:
-        code, lines = run(store, work, reading)
-    finally:
-        X._git = real
-    check(code == 4 and len(other) == 1 and "fetch" in lines[-1],
-          "any other fetch error is not tried again: exit 4 at once, naming the fetch", (code, len(other), lines))
-
-    with open(reading, "rb") as f:
-        prior = f.read()
-    mtime = os.stat(reading).st_mtime_ns
-    real_run = subprocess.run
-    timed_out = []
-
-    def stalled(cmd, **kw):
-        if cmd[:4] == ["git", "-C", work, "fetch"]:
-            timed_out.append(cmd)
-            raise subprocess.TimeoutExpired(cmd, kw["timeout"])
-        return real_run(cmd, **kw)
-
-    subprocess.run = stalled
-    try:
-        code, lines = run(store, work, reading)
-    finally:
-        subprocess.run = real_run
-    with open(reading, "rb") as f:
-        unchanged = f.read() == prior and os.stat(reading).st_mtime_ns == mtime
-    check(code == 4 and len(timed_out) == 1 and unchanged and "fetch" in lines[-1]
-          and "timed out" in lines[-1],
-          "a stalled fetch exits 4 after one attempt and leaves the reading alone", (code, lines, unchanged))
+        X.time.sleep = real_sleep
 
 
 def t_worlds_copy_one_git_template():
@@ -431,20 +468,22 @@ def t_worlds_copy_one_git_template():
 
 def main():
     global X
-    X = subject(sys.argv)
-    for t in (t_export_holds_every_act, t_unchanged_store_makes_no_commit, t_touches_no_working_tree,
-              t_snapshot_rides_with_acts, t_snapshot_rides_with_acts_after_an_acts_only_landing,
-              t_snapshot_read_race_reads_again,
-              t_never_loses_a_published_act, t_could_not_look_publishes_nothing, t_reading_only_on_success,
-              t_push_race_rebuilds, t_fetch_race_retries, t_worlds_copy_one_git_template):
-        print("== %s" % t.__name__)
-        try:
-            t()
-        except Exception as e:      # noqa: BLE001
-            import traceback
-            traceback.print_exc()
-            check(False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
-    shutil.rmtree(TMP, ignore_errors=True)
+    try:
+        X = subject(sys.argv)
+        for t in (t_export_holds_every_act, t_unchanged_store_makes_no_commit, t_touches_no_working_tree,
+                  t_snapshot_rides_with_acts, t_snapshot_rides_with_acts_after_an_acts_only_landing,
+                  t_snapshot_read_race_reads_again,
+                  t_never_loses_a_published_act, t_could_not_look_publishes_nothing, t_reading_only_on_success,
+                  t_push_race_rebuilds, t_fetch_race_retries, t_worlds_copy_one_git_template):
+            print("== %s" % t.__name__)
+            try:
+                t()
+            except Exception as e:      # noqa: BLE001
+                import traceback
+                traceback.print_exc()
+                check(False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
     if FAILS:
         print("FAILED %d: %s" % (len(FAILS), "; ".join(FAILS[:8])))
         return 1
