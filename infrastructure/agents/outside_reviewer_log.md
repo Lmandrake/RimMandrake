@@ -16806,3 +16806,11 @@ Outcome: CLEAN
 - what: Read `selftest_run_alive.py` whole beside `design/specs/2026-11-23-run-alive/boundary.md` and `run_alive.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 28 of 28 promises. Found a Reason 2 test gap in `t_the_beat_relays_host_ends` under `the-beat-relays-host-ends`. The test never checked that `--dry` skips `run_host.relay_ends` or that a normal relay line is kept. Added both checks in `4fd72df8cb4a`. Confirmed FAIL on both planted faults (`ignore_dry`, `drop_output`) and `PASS 189/189` under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked clean (`RESULT: 3 left of 2803 matched`).
 - landed: main 4fd72df8cb4a (test gap fix); main (1 clean record and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE stage-host and walk-stage (3 files)   Wed Dec 16 13:04:27 PST 2026
+- files: src/RimMandrake/rimflow/selftest_stage_host.py, design/specs/2026-11-29-stage-host/boundary.md, design/specs/2026-11-26-one-call-walk-stage/boundary.md
+- result: CLEAN
+- what: Read all three files whole beside `stage_host.py`, `maturation_autonomy.py`, `run_host.py`, `detached_helper.py`, `walk_stage.py`, and `selftest_walk_stage.py`. `style_door.py` reads GREEN across all three paths. `boundary_check.py` covers 17/17 stage-host and 35/35 walk-stage promises. `selftest_stage_host.py` passes (`ALL PASS`) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, and `--mutants` catches 8/8 planted faults. `selftest_walk_stage.py` passes (`0 fail`) under `RM_LIVE_SETTINGS_GUARD=1`. Verified every cited path, symbol, timeout, and the new rebuild-tail promise against current code. Found no broken promise, test gap, wrong claim, or form fault. Marked all three files clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
