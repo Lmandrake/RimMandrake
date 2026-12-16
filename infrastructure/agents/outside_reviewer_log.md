@@ -15819,3 +15819,11 @@ Outcome: CLEAN
 - what: Read all three boundary pages whole beside their code and selftests. Verified all cited paths exist and `style_door.py --files` reads GREEN. `boundary_check.py` covers 21 of 21, 34 of 34, and 15 of 15 promises. `selftest_guiding_prose.py`, `selftest_walk_stage.py`, and `selftest_dispatch_clone_sync.py` all passed with 0 failures. Added two polish notes to `design/specs/2026-11-23-guiding-prose-check/polish.md`. Marked all three pages clean at `dea61c8114` (`RESULT: 0 left of 2764 matched`).
 - landed: main (3 clean records, 1 polish file, and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE provider-scoped-stops (3 files)   Tue Dec 15 20:20:41 PST 2026
+- files: design/specs/2026-12-15-provider-scoped-stops/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-15-provider-scoped-stops.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_provider_scoped_stops.py.json
+- result: CLEAN
+- what: Read all three files whole beside `control.py`, `list_dispatch.py`, `codex_lane.py`, `whole_jobs.py`, and `selftest_provider_scoped_stops.py`. `boundary_check.py` covers 3 of 3 promises, `style_door.py --files` reads GREEN, `tests_name_their_part.py check` refuses 0 rows, and `selftest_shared_lists.py` passes. `selftest_provider_scoped_stops.py` passes under `OUTSIDE_REVIEWER`, `BENCH`, and unset seat with isolated temporary state. Marked all three files clean at `d9550e73bf` (`RESULT: 0 left of 2767 matched`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
