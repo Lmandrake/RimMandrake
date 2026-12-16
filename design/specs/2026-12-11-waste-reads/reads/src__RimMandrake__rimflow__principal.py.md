@@ -39,7 +39,7 @@ at module level, line 98) -> this module. Production importers by grep: `detache
   `AGENT_SEAT`; `conductor_window()` reads `AGENT_SEAT` before `RIMFLOW_SEAT`. Measured disagreement:
   `AGENT_SEAT=BENCH RIMFLOW_SEAT=RUNNER` -> `who()` None, `conductor_window()` True;
   `AGENT_SEAT=BENCH RIMFLOW_SEAT=OWNER` -> `who()` "owner", `conductor_window()` True;
-  `RIMFLOW_SEAT=BENCH AGENT_SEAT=FOUNDRY` -> `who()` "conductor", `conductor_window()` False.
+  `RIMFLOW_SEAT=BENCH AGENT_SEAT=FOUNDRY` -> `who()` "conductor", `conductor_window()` False (FOUNDRY is a retired seat name).
   The boundary page (`design/specs/2026-11-21-never-refuse-the-conductor/boundary.md` §the-caller-mark) states
   `RIMFLOW_SEAT` (else `AGENT_SEAT`), so `conductor_window` breaks the page. Reachable in ordinary operation:
   `tip_check.py:125,275`, `tip_eject.py:300` and `publish.py:3361` start children with `RIMFLOW_SEAT=RUNNER` over
