@@ -94,3 +94,10 @@ kills the caller as a tool limit does (SIGKILL of its process group and of every
 - **one-wide-job-per-run.** At most one wide job per logical run (`RM_PUBLISH_RUN` / `RM_ROLE_UNIT` /
   `RM_DETACHED_UNIT`, or the clone path when unset) holds a wide slot at a time, even across multiple clones of the
   same run. Another run can take other free wide slots concurrently.
+
+- **prune-looks-at-a-process-only-for-an-expired-record.** A call looks at a job record's worker liveness only when the
+  record is old enough to remove (`KEEP_S`, or `READ_KEEP_S` once read); a younger record is kept with no look. Measured
+  2026-12-16 on the Mac: 59 young records cost 59 `ps` spawns (2.6 s) per call before, 0 after.
+- **follow-looks-at-liveness-once-a-second.** A caller following a worker reads its output every `POLL_S` and its
+  liveness at most every `ALIVE_S` (1 s); a worker that dies with no result still reads `DIED_EXIT`. Measured
+  2026-12-16 on the Mac: a 2 s follow made 31 `ps` spawns before, 2 after.

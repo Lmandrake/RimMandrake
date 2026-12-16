@@ -37,6 +37,7 @@ DIED_EXIT = 6                       # the worker ended with no exit code (SIGKIL
 REPLACED_EXIT = 7                   # a later ask replaced this unstarted job under a new job identity
 NO_START_EXIT = 5                   # the worker never wrote its pid: could not look
 POLL_S = 0.05                       # ends no work: how often a caller reads the worker's output
+ALIVE_S = 1.0                       # ends no work: how often a caller looks at the worker's liveness (a ps on macOS)
 RUN_POLL_S = 0.1                    # ends no work: how often a queued wide job checks its run's active wide job
 RUN_SAY_S = 30.0                    # ends no work: how often a queued wide job prints its wait line
 # budget: danger=a worker that never starts (exec failed, fork refused) holds its caller with no end; evidence=none seen;
@@ -383,7 +384,7 @@ def _prune(jobs):
     now, kept = time.time(), []
     for j in jobs:
         age = now - j.ended_at()
-        if not j.alive() and (age > KEEP_S or (j.reported() and age > READ_KEEP_S)):
+        if (age > KEEP_S or (j.reported() and age > READ_KEEP_S)) and not j.alive():   # liveness (a ps on macOS) only when old enough
             shutil.rmtree(j.dir, ignore_errors=True)
         else:
             kept.append(j)
@@ -434,9 +435,13 @@ class Follow:
 
     def to_end(self):
         """Follow until the worker writes its result or dies. -> its exit code."""
+        looked = None
         while True:
             r = self.job.result()
-            dead = r is None and bool(self.job.pid()) and not self.job.alive()
+            dead = False
+            if r is None and (looked is None or time.monotonic() - looked >= ALIVE_S):
+                looked = time.monotonic()
+                dead = bool(self.job.pid()) and not self.job.alive()
             if dead:
                 r = self.job.result()                  # the result may land between the two reads
             self.drain()

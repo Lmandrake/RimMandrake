@@ -686,6 +686,70 @@ def t_one_wide_job_per_run(tmp):
           % (rc2, os.path.exists(entered_2), open(log2).read()[-300:]))
 
 
+def t_prune_looks_at_a_process_only_for_an_expired_record(tmp):
+    """_prune reads a worker's liveness (a ps spawn on macOS) only for a record old enough to remove; a young record is
+    kept with no look, an expired dead one is removed, an expired live one is kept."""
+    import publish_job as pj
+    from unittest.mock import patch
+    root = os.path.join(tmp, "jobs")
+    now = time.time()
+    def mk(name, age, reported):
+        d = os.path.join(root, name)
+        os.makedirs(d)
+        open(os.path.join(d, "pid"), "w").write("%d 123\n" % os.getpid())
+        open(os.path.join(d, "result.json"), "w").write('{"rc": 0}')
+        if reported:
+            open(os.path.join(d, "reported"), "w").write("x")
+        os.utime(os.path.join(d, "result.json"), (now - age, now - age))
+    for i in range(5):
+        mk("young-%d" % i, 60, True)
+    mk("old-dead", pj.KEEP_S + 60, False)
+    mk("old-live", pj.KEEP_S + 60, False)
+    looks = []
+    def fake(pid):
+        looks.append(pid)
+        return "123" if len(looks) == 2 else "999"
+    with patch.object(pj, "_start_ticks", side_effect=fake):
+        kept = pj._prune(pj._jobs(root))
+    names = sorted(os.path.basename(j.dir) for j in kept)
+    check(len(looks) == 2, "prune-looks-at-a-process-only-for-an-expired-record: %d liveness looks for 7 records, "
+          "2 expired (want 2)" % len(looks))
+    check(names == ["old-live"] + ["young-%d" % i for i in range(5)] and not os.path.isdir(os.path.join(root, "old-dead")),
+          "prune-looks-at-a-process-only-for-an-expired-record: kept %s; the expired dead record removed" % names)
+
+
+def t_follow_looks_at_liveness_once_a_second(tmp):
+    """Follow.to_end reads result.json every POLL_S but the worker's liveness (a ps spawn on macOS) at most every
+    ALIVE_S; it still returns the worker's rc, and a worker that dies with no result still reads DIED_EXIT."""
+    import publish_job as pj
+    import threading
+    from unittest.mock import patch
+    d = os.path.join(tmp, "job")
+    os.makedirs(d)
+    for n in ("out.log", "err.log"):
+        open(os.path.join(d, n), "w").close()
+    open(os.path.join(d, "pid"), "w").write("%d 123\n" % os.getpid())
+    looks = []
+    def alive_tok(pid):
+        looks.append(pid)
+        return "123"
+    def land():
+        time.sleep(2.0)
+        open(os.path.join(d, "result.json"), "w").write('{"rc": 0}')
+    th = threading.Thread(target=land)
+    th.start()
+    with patch.object(pj, "_start_ticks", side_effect=alive_tok):
+        rc = pj.Follow(pj.Job(d)).to_end()
+    th.join()
+    check(rc == 0 and len(looks) <= 4, "follow-looks-at-liveness-once-a-second: rc %s, %d liveness looks in a 2 s follow "
+          "(want at most 4)" % (rc, len(looks)))
+    os.remove(os.path.join(d, "result.json"))
+    with patch.object(pj, "_start_ticks", return_value=None):
+        rc = pj.Follow(pj.Job(d)).to_end()
+    check(rc == pj.DIED_EXIT, "follow-looks-at-liveness-once-a-second: a dead worker with no result reads DIED_EXIT (%s)"
+          % rc)
+
+
 def main():
     for t in (t_a_killed_caller_still_lands, t_a_second_call_reports_the_end, t_a_read_end_is_not_read_again,
               t_a_second_call_follows_a_running_publish, t_a_refusal_keeps_its_exit_and_its_stream,
@@ -695,7 +759,9 @@ def main():
               t_a_queued_job_lands_its_asked_commit,
               t_a_later_ask_replaces_an_unstarted_job,
               t_origin_move_after_early_checks_reruns_touched_checks,
-              t_one_wide_job_per_run):
+              t_one_wide_job_per_run,
+              t_prune_looks_at_a_process_only_for_an_expired_record,
+              t_follow_looks_at_liveness_once_a_second):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)
