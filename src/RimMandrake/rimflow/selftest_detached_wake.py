@@ -20,13 +20,28 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
-_SAVED_ENV = {k: os.environ.get(k) for k in ("RM_DISPATCHER_STATE", "RM_CONDUCTOR_LOG")}
+_SAVED_ENV = {k: os.environ.get(k) for k in ("RM_DISPATCHER_STATE", "RM_CONDUCTOR_LOG", "RIMFLOW_LEDGER")}
 TMP = tempfile.mkdtemp(prefix="selftest_detached_wake_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
+# the run ends name an item that no ledger holds: an empty ledger of the test's own answers "no such item" as the
+# checkout's ledger does, without replaying it (two whole replays of ~67 MB, about 4 s of a 6 s run, 2026-12-16)
+os.environ["RIMFLOW_LEDGER"] = os.path.join(TMP, "ledger", "events.jsonl")
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
+import model as LM  # noqa: E402
 import run_end_wake as RW  # noqa: E402
+
+LEDGER_FILES_READ = []
+_read_one = LM._read_one
+
+
+def _counted_read_one(path, *a, **kw):
+    LEDGER_FILES_READ.append(path)
+    return _read_one(path, *a, **kw)
+
+
+LM._read_one = _counted_read_one
 
 RESULTS = []
 T0 = 1_800_000_000.0
@@ -126,6 +141,13 @@ def t_a_probe_of_an_ended_run_wakes():
     check(rc == 0 and len(p) == 1, "a-probe-of-an-ended-run-wakes: it wakes the window as any run")
 
 
+def t_the_checkout_ledger_is_not_replayed():
+    live = os.path.realpath(LM.LEDGER)
+    hits = [p for p in LEDGER_FILES_READ if os.path.realpath(p).startswith(live + os.sep)]
+    check(not hits, "the-checkout-ledger-is-not-replayed: the run ends read only the test's own ledger (%d live file "
+          "read(s))" % len(hits))
+
+
 def main():
     ok_env = {"SERVICE_RESULT": "success", "EXIT_CODE": "exited", "EXIT_STATUS": "0"}
     item = lambda clone, iid: {"state": "done", "notes": []}  # noqa: E731
@@ -217,6 +239,7 @@ def main():
     t_a_launch_names_its_parent()
     t_a_probe_of_a_running_run_is_quiet()
     t_a_probe_of_an_ended_run_wakes()
+    t_the_checkout_ledger_is_not_replayed()
     passed = sum(ok for ok, _ in RESULTS)
     for ok, what in RESULTS:
         print("%s  %s" % ("ok  " if ok else "FAIL", what))
