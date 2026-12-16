@@ -1,121 +1,162 @@
 {
   "schema": 1,
   "mod": "Ignition",
-  "fingerprint": "9de895267f1222483e06cb60ad48c89c4945b7443a28c2a812f858ade8fda58e",
+  "fingerprint": "d7669238f3729fdf7572a2863d42b445932eb77ae2fa0daa2fd043f0cace090d",
   "state": "COMPLETE",
-  "at": 1797453840.1885056,
-  "written": 1797456668.9923208,
+  "at": 1797457163.8233604,
+  "written": 1797460037.3511763,
   "game": "ArchBig",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game ArchBig",
   "rehearsal_speed": "per scene: {\"dn_ash_storm\": \"Ultrafast\", \"dn_fire_weather\": \"Ultrafast\", \"dn_red_sun\": \"Ultrafast\", \"dn_turning_wind\": \"Ultrafast\"}",
   "fault_list": [],
   "stopped": null,
   "scene_fingerprints": {
-    "dn_calm_air": "e5acd2cdd16b100a92234a2ac1606560c67698255c46f97cbb8cb12bb8e25e65",
-    "dn_steady_works": "7923fb3d5f1e15db72026bc510b4870c388b979de376c7fdabca8184968cd0fa",
-    "dn_steady_front": "0aff07b255631bbc3c299813c9296308c1e4e4ce7e0d610c1037c48218ce7bd4",
-    "dn_fire_weather": "ad240277de7b18060b470a4cabbee9f64c2159f075d315577f44831f4122f0a5",
-    "dn_turn_north": "1b468dac4a9e5f15f304dce85724daadf2f5d072850b7a19c95101036d5f6ae3",
-    "dn_turning_wind": "742d83674cd18fefa50d030e8a8a5637c44fa034d8c0fe87102e1babd67db94f",
-    "dn_fire_edge": "8ed56c4bcdb38bb6319b7643c3a6d0691555e1b22b310c18866427f2770f4422",
-    "dn_embers": "295b2af5d3683349faee66726f9c9c1570c3444f4f558bf7b3c4e17bc13c2f2a",
-    "dn_red_sun": "52df46ed6d820d99f9a272f29656b0f80dc35035f5ceee147a64d617f57785e5",
-    "dn_fire_rules": "78702f2f1cab450fc78983613100c80540fc34eae4279dc05c9ee5a46824821c",
-    "dn_ash_storm": "dd0d82c35e1aef3e93819f080f4dc9b7a851eb03678c60a55e56b667ba161b6e",
-    "dn_each_effect_once": "56431bcd7f6d8baf676747595f4459ac7a9ca37d5b993f7bac31b43d61d7ff13",
-    "sc_settings": "4bfd036fdcab3c416d73b29b3ad2df7fd73a7c44681f3940d0fd9e5540be5dfa"
+    "dn_calm_air": "32d1c9df83e95151ffd71a862b90f270e9e1d815a9ada91eb21be29eaea984da",
+    "dn_steady_works": "b9fdf28cc9117cb687784a4ffadfa5ce9176755af9292d391e108ac87dab60fe",
+    "dn_steady_front": "8fcf44993435538382a02cc655f5565657f3d293baa67c30140f51a8571ff0d2",
+    "dn_fire_weather": "777a7d21e7cc59cc9e20d90703d7a012d0d2adfc7e6db4ca3abfeed439ed4166",
+    "dn_turn_north": "e0a99d37461bef09af75b043bc11a94db8087b2e83c3e1a039c212a83470a4ce",
+    "dn_turning_wind": "6acb20b34117f87dee46f6c49e7a15805dfd2a706d346850e75abd928145369d",
+    "dn_fire_edge": "9b27b9f81dfd90bc813ab01884735e1ee15086d9ee8990065194f8afcd08df91",
+    "dn_embers": "cb20ef13fe14ded0b3aa04aed5eb648e8c7d36b10d0fee99683de10a5384b8ee",
+    "dn_red_sun": "fe6a166b48e330d8d881b0a22504319ce21717dc61e188e343043c5551ae392b",
+    "dn_fire_rules": "21fb37709034d5fe77b39ff342d10b6abb59e596bd6f0cecdde4e770baf7dc0b",
+    "dn_ash_storm": "f48c65b37aa2253edcc0f072cf30e727cd227f2973291a1bafd3f7362ee669de",
+    "dn_each_effect_once": "af3755e21b80c0579faac2764f0dcb08e65db110a24fa712dd8abae247064190",
+    "sc_settings": "412a1cf7b2a6b04e02036cb86e06eda456d38f6e0a343f833c32b23f0fbd3003"
   },
   "cast_fixture": {
-    "generated": false,
+    "generated": true,
     "settled": {
       "healed": [
-        "Human115035",
-        "Human115038",
-        "Human115041",
-        "Human115044",
-        "Human115455",
-        "Human115458",
-        "Human115461",
-        "Human115464",
-        "Human115468",
-        "Human115471",
-        "Human115474",
-        "Human115477",
-        "Human115480",
-        "Human115483",
-        "Human115486",
-        "Human115489",
-        "Human115492",
-        "Human115495",
-        "Human115535",
-        "Human115538",
-        "Human116086",
-        "Human116109",
-        "Human116112",
-        "Human116115",
-        "Muffalo115541",
-        "Muffalo116024"
+        "Human118884",
+        "Human118889",
+        "Human118895",
+        "Human118901",
+        "Human118907",
+        "Human118913",
+        "Human118918",
+        "Human119202",
+        "Human119205",
+        "Human119209",
+        "Human119212",
+        "Human119215",
+        "Human119218",
+        "Human119221",
+        "Human119224",
+        "Human119227",
+        "Human119232",
+        "Human119235",
+        "Human119432",
+        "Human119435",
+        "Human119438",
+        "Human119441",
+        "Human119444",
+        "Human119447",
+        "Human119472",
+        "Human119506",
+        "Human119510",
+        "Human119513",
+        "Human119516",
+        "Human119927",
+        "Human119930",
+        "Human119933",
+        "Human119936",
+        "Human119939",
+        "Human119942",
+        "Human119945",
+        "Human119948",
+        "Human119951",
+        "Human119954",
+        "Human119957",
+        "Human119960",
+        "Human119964",
+        "Human119967",
+        "Human120007",
+        "Human120010",
+        "Human121058",
+        "Human121076",
+        "Human121475",
+        "Human121478",
+        "Human121483",
+        "Human122637",
+        "Human122640",
+        "Human123188",
+        "Human123211",
+        "Human123214",
+        "Human123218",
+        "Human123301",
+        "Human123311",
+        "Human123328",
+        "Mech_Militor119230",
+        "Muffalo120014",
+        "Muffalo120793",
+        "Muffalo120794",
+        "Muffalo120795",
+        "Muffalo120796",
+        "Muffalo120797",
+        "Muffalo123125"
       ],
       "apparel_locked": [
-        "Human113012",
-        "Human113250",
-        "Human109361",
-        "Human109379",
-        "Human109778",
-        "Human109781",
-        "Human109784",
-        "Human110938",
-        "Human110941",
-        "Human111601",
-        "Human111629",
-        "Human113004",
-        "Human112986",
-        "Human113225",
-        "Human112992",
-        "Human113213",
-        "Human112989",
-        "Human112979",
-        "Human113216",
-        "Human112995",
-        "Human113209",
-        "Human112998",
-        "Human113219",
-        "Human113222",
-        "Human112982",
-        "Human113009",
-        "Human113001",
-        "Human112662",
-        "Human112668",
-        "Human112674",
-        "Human112680",
-        "Human112685",
-        "Human112690",
-        "Human112696",
-        "Human114446",
-        "Human115035",
-        "Human115038",
-        "Human115041",
-        "Human115044",
-        "Human115455",
-        "Human115458",
-        "Human115461",
-        "Human115464",
-        "Human115468",
-        "Human115471",
-        "Human115474",
-        "Human115477",
-        "Human115480",
-        "Human115483",
-        "Human115486",
-        "Human115489",
-        "Human115492",
-        "Human115495",
-        "Human115535",
-        "Human115538",
-        "Human116086",
-        "Human116109",
-        "Human116112",
-        "Human116115"
+        "Human118884",
+        "Human118889",
+        "Human118895",
+        "Human118901",
+        "Human118907",
+        "Human118913",
+        "Human118918",
+        "Human119202",
+        "Human119205",
+        "Human119209",
+        "Human119212",
+        "Human119215",
+        "Human119218",
+        "Human119221",
+        "Human119224",
+        "Human119227",
+        "Human119232",
+        "Human119235",
+        "Human119432",
+        "Human119435",
+        "Human119438",
+        "Human119441",
+        "Human119444",
+        "Human119447",
+        "Human119472",
+        "Human119506",
+        "Human119510",
+        "Human119513",
+        "Human119516",
+        "Human119927",
+        "Human119930",
+        "Human119933",
+        "Human119936",
+        "Human119939",
+        "Human119942",
+        "Human119945",
+        "Human119948",
+        "Human119951",
+        "Human119954",
+        "Human119957",
+        "Human119960",
+        "Human119964",
+        "Human119967",
+        "Human120007",
+        "Human120010",
+        "Human121058",
+        "Human121076",
+        "Human121475",
+        "Human121478",
+        "Human121483",
+        "Human122637",
+        "Human122640",
+        "Human123188",
+        "Human123211",
+        "Human123214",
+        "Human123218",
+        "Human123301",
+        "Human123311",
+        "Human123328"
       ],
       "wildlife_removed": []
     }
@@ -126,8 +167,8 @@
   "saved": {
     "save": "RM_Range_Ignition",
     "confirmed": true,
-    "sha256": "438f1f64d6d08a97d00e7afee9108c6254ca3721b67a8a00ca4aa6bcaabb0a3c",
-    "defs": "8b8ba2121b49bedfe1a0f3f96e997f33dc33bff3a207f8185792a8e4ee11d257",
+    "sha256": "d0666ac434248048fd56ccb6e472bdc42ef30975b9a2f9ee91915ed456a58164",
+    "defs": "74b8852dc14abfa5db911048fe2a3c35efd9e62486c17fdbcd7da3a39fb204c3",
     "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_Ignition.rws"
   },
   "null": {
@@ -152,7 +193,7 @@
   },
   "scenes": {
     "dn_calm_air": {
-      "wall_seconds": 705.8555284309987,
+      "wall_seconds": 714.3614147850021,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -178,7 +219,7 @@
       }
     },
     "dn_steady_works": {
-      "wall_seconds": 564.5663192779975,
+      "wall_seconds": 584.645987912998,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -187,11 +228,11 @@
       "readings": {
         "hot_wall": {
           "value": "PASS",
-          "evidence": "{'rows': [{'id': 'staged_fire_stone', 'verdict': 'PASS', 'text': 'the near fire against the stone run burns at the hot sample -- read [[1.587418794631958, 1.6872482299804688, 1.587418794631958]]'}, {'"
+          "evidence": "{'rows': [{'id': 'staged_fire_stone', 'verdict': 'PASS', 'text': 'the near fire against the stone run burns at the hot sample -- read [[1.6034619808197021, 1.6978576183319092, 1.6034619808197021]]'}, "
         },
         "fan": {
           "value": "PASS",
-          "evidence": "{'rows': [{'id': 'staged_released', 'verdict': 'PASS', 'text': 'every gas puff ended its finite release by +60 (the source adds nothing after) -- read [22071.0, 22071.0, 22071.0, 22071.0, 22071.0, 220"
+          "evidence": "{'rows': [{'id': 'staged_released', 'verdict': 'PASS', 'text': 'every gas puff ended its finite release by +60 (the source adds nothing after) -- read [77810.0, 77810.0, 77810.0, 77810.0, 77810.0, 778"
         },
         "fire_orders": {
           "value": "PASS",
@@ -216,7 +257,7 @@
       }
     },
     "dn_steady_front": {
-      "wall_seconds": 232.82193621699844,
+      "wall_seconds": 232.50478521800687,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -225,12 +266,12 @@
       "readings": {
         "black": {
           "value": "PASS",
-          "evidence": "{'rows': [{'id': 'staged_black_spent', 'verdict': 'PASS', 'text': \"every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell) -- read [[24290.0, 24420.0, 24540.0, 24670.0, 24790.0, 24"
+          "evidence": "{'rows': [{'id': 'staged_black_spent', 'verdict': 'PASS', 'text': \"every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell) -- read [[80030.0, 80160.0, 80280.0, 80410.0, 80530.0, 80"
         }
       }
     },
     "dn_fire_weather": {
-      "wall_seconds": 47.55530069299857,
+      "wall_seconds": 44.138511384000594,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -244,7 +285,7 @@
       }
     },
     "dn_turn_north": {
-      "wall_seconds": 357.12632563600346,
+      "wall_seconds": 362.1368734820062,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -270,7 +311,7 @@
       }
     },
     "dn_turning_wind": {
-      "wall_seconds": 19.76872644499963,
+      "wall_seconds": 21.118796729002497,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -284,7 +325,7 @@
       }
     },
     "dn_fire_edge": {
-      "wall_seconds": 203.93104385300103,
+      "wall_seconds": 205.3413215870023,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -298,7 +339,7 @@
       }
     },
     "dn_embers": {
-      "wall_seconds": 281.364374140001,
+      "wall_seconds": 291.4315536590002,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -312,7 +353,7 @@
       }
     },
     "dn_red_sun": {
-      "wall_seconds": 25.986018467003305,
+      "wall_seconds": 21.25642455299385,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -326,7 +367,7 @@
       }
     },
     "dn_fire_rules": {
-      "wall_seconds": 119.92807581900706,
+      "wall_seconds": 116.8068682890007,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -348,7 +389,7 @@
       }
     },
     "dn_ash_storm": {
-      "wall_seconds": 38.646691973001,
+      "wall_seconds": 42.41910052699677,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -362,7 +403,7 @@
       }
     },
     "dn_each_effect_once": {
-      "wall_seconds": 7.628386385003978,
+      "wall_seconds": 8.886312276001263,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -376,7 +417,7 @@
       }
     },
     "sc_settings": {
-      "wall_seconds": 53.9725487159958,
+      "wall_seconds": 56.11332832900371,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],

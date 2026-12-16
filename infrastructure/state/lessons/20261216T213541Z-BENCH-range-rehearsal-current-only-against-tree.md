@@ -1,0 +1,2 @@
+A range rehearsal is current only against the tree it lands on: range_live.py check reads the fingerprint of shared files (scene.py, stage_map.py, the mod's scene imports), and any run that lands one of them during the rehearsal stales it. Run range_live.py check again AFTER ./publish rebases the record, and close only on that reading; never chain a close after a check without gating on its exit code (2026-12-16: OK on the clone, REFUSED on origin/main after two Ignition walk-fix commits; closed falsely and reopened).
+item: RIMMANDRAKE_PORT_IGNITION_SCENES_ONTO_QUIET_RANGE
