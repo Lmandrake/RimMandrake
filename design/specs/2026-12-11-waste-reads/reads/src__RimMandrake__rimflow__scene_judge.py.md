@@ -73,3 +73,11 @@ reads 23 of 23 promises covered.
 - Whether the timer chain fires: COULD NOT LOOK (no systemd here).
 - Daily growth of `verdict_history.jsonl` (appended once per rejudge, never read by this file): not measured. It is
   not read whole by this code, so it is not unbounded-growth waste here.
+
+## Fresh read
+
+Owed, UNRUN. `fresh_reader.py read --wait --fix d453f6fff147d40e60ad9c19d1ba7501477871df src/RimMandrake/rimflow/scene_judge.py
+src/RimMandrake/rimflow/selftest_scene_judge.py` read COULD NOT LOOK on every try for 10 minutes on 2026-12-16 and was stopped.
+Codex had no room above its line. Gemini on Archmagi was over the load line (2.33 per CPU), and SteveDesktop and the Work Desktop
+could not take whole jobs. Claude had the owner's start pause of 2026-12-15 6:28 PM PST, until the 12:00 PM PST reset on 2026-12-16.
+Run the same command when a reader has room.
