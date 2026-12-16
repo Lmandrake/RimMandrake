@@ -263,6 +263,21 @@ def t_a_program_close_files_no_remainder_from_a_note_older_than_the_runs_newest_
             filed = [e for e in led.events("file") if e.get("caused_by") == ITEM]
             check(rc == 0 and led.closed() and len(filed) == files,
                   "stale note: %s: %d remainder(s) filed (rc %d, %s)" % (what, len(filed), rc, out[-200:]))
+        # When git cannot be read (non-zero git log or missing cwd), _note_older_than_work returns None so the note is read.
+        import cli as _cli
+        no_origin = _repo_with([(later, "%s: the fix" % ITEM, "src/a.py")])
+        subprocess.run(["git", "-C", no_origin, "update-ref", "-d", "refs/remotes/origin/main"], check=True)
+        note_ev = {"ts": _t.strftime("%Y-%m-%dT%H:%M:%SZ", _t.gmtime(later - 60)), "role_unit": RUN}
+        for bad_cwd, label in ((no_origin, "git log exits non-zero"),
+                               (os.path.join(TMP, "missing_git_cwd"), "git cwd missing")):
+            os.environ["RIMFLOW_GIT_CWD"] = bad_cwd
+            check(_cli._note_older_than_work(ITEM, note_ev) is None,
+                  "stale note: when git cannot be read (%s), the note is read as before" % label)
+        # A commit touching both a ledger shard and a work file is still a work commit (not ledger-only).
+        mixed_log = ("\x1e%s\0%d\0%s: work with ledger\n\0src/a.py\0infrastructure/state/ledger/events/BENCH.jsonl\0"
+                     % ("a" * 40, later, ITEM))
+        check(CR.work_commits(mixed_log, ITEM, RUN) == [(later, "a" * 40)],
+              "stale note: a commit touching both code and ledger shards is a work commit")
     finally:
         if saved is None:
             os.environ.pop("RIMFLOW_GIT_CWD", None)
