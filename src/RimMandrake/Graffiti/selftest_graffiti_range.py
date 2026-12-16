@@ -137,6 +137,15 @@ def test_bars_are_the_test_tables_decides():
     read = {bar for scene in RS.SCENES for bar in RS.bars(scene)}
     unread = sorted(bar for bar, by in deciders.items() if by & runs and bar not in read)
     assert not unread, "bars decided by a run of the plan and read by no scene: %s" % unread
+    # A bar's reading joins only the runs of the scenes that read it: a decider outside them never reaches the bar.
+    unjoined = {}
+    for bar in read:
+        joined = {r for scene, rs in RS.SCENES.items() if bar in RS.bars(scene) for r in rs}
+        if (deciders[bar] & runs) - joined:
+            unjoined[bar] = (deciders[bar] & runs) - joined
+    # the two that range_scenes.py's docstring names
+    known = {"inv_mark_art_set": {"sc_spree_variety"}, "inv_viewer_mood": {"sc_hostile_thought"}}
+    assert unjoined == known, "deciding runs that reach no reading of their bar: %s, expected %s" % (unjoined, known)
 
 
 def test_every_run_names_a_chain_of_validation():
