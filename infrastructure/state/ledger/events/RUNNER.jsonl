@@ -17166,3 +17166,5 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-16T18:38:43Z","tsn":1797446323807440063}
 {"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"broken","detail":"Ops alarm RIMWORLD_VERSION_OFF: games off the expected RimWorld version: Steve1 on SteveDesktop: Steam will update it (buildid 27117547, target 27448281) -- dis","ts":"2026-12-16T18:38:50Z","tsn":1797446330802448400}
 {"seat":"RUNNER","event":"raise","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-16T18:38:57Z","tsn":1797446337860788696}
+{"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-16T18:48:22Z","tsn":1797446902767297703}
+{"seat":"RUNNER","event":"live","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-16T18:48:30Z","tsn":1797446910024668031}
