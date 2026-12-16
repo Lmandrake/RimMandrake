@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797433648.6615508,
+ "last_act_at": 1797451512.472859,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1207,
+ "rev": 1208,
  "schema": 1,
- "sent_at": 1797434473.8534276,
- "sent_at_utc": "2026-12-16T15:21:13Z",
+ "sent_at": 1797451580.5844035,
+ "sent_at_utc": "2026-12-16T20:06:20Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -992,7 +992,7 @@
   "ticket_lane.bundle_hold_h": 4.0,
   "ticket_lane.chain_take": true,
   "ticket_lane.claude_for_mod_builds_only": false,
-  "ticket_lane.claude_pause.on": true,
+  "ticket_lane.claude_pause.on": false,
   "ticket_lane.claude_pause.reason": "his order 2026-12-15 6:28 PM PST: ultra low token usage, no Claude account models; Codex and Gemini carry the work. Lift when he says or after the Claude resets (system 12:00 PM PST Wed)",
   "ticket_lane.claude_pause.since": "2026-12-15T18:32:37-08:00",
   "ticket_lane.claude_pause.until": "after the system account reset, Wed 2026-12-16 12:00 PM PST (his order of 2026-12-15 6:28 PM PST); Operations lifts it at its incident read after that reset",
