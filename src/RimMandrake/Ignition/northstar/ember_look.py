@@ -242,12 +242,15 @@ def main():
     import scene
     game = scene.LAUNCH.get("game") or K.GAME
     con = K.standard_contract("Ignition ember look (a look save, no bar)", ["hearth"], ticks=1)
-    needs = {"mods": [K.S.MOD] + list(NEEDS_MODS), "calm": "standard"}
+    needs = {"mods": [K.S.MOD] + list(NEEDS_MODS)}
     if os.environ.get("EMBER_LOOK_LOAD"):
         needs["map"] = SAVE
-        with scene.open(game, contract=con, needs=needs):
+        with scene.open(game, contract=con, needs=needs) as s:
+            # Standard calm extinguishes the saved catch before the judge can see it.
+            s.raw("jawa/quiet_site", action="calm", clear=False, minutes=240, weather="Clear")
             print("LOADED %s" % SAVE, flush=True)
         return
+    needs["calm"] = "standard"
     needs["map"] = K.stage_save(game)
     with scene.open(game, contract=con, needs=needs) as s:
         rd = K.Reader(s)
