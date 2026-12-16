@@ -390,11 +390,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.09,
+    "seconds": 0.83,
     "last": "T_DISTILLATION_LOADS: PASS (11 rows, 0 not PASS)",
-    "at": "2026-12-15T10:23:38Z",
+    "at": "2026-12-16T08:09:04Z",
     "result": "PASS",
-    "build": "a452442d1f4dc4cd1324",
+    "build": "a6bab04312b0522ff9d4",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "margins": []
    }
@@ -478,11 +478,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 51.32,
+    "seconds": 43.21,
     "last": "WreckedMachines lint planted-defect selftest: 21/21 ok",
-    "at": "2026-12-15T14:27:05Z",
+    "at": "2026-12-16T08:09:47Z",
     "result": "PASS",
-    "build": "6fef8a33869a5656e17d",
+    "build": "630986c2110703d72a95",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py",
     "margins": []
    }
@@ -513,11 +513,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.1,
+    "seconds": 0.08,
     "last": "STATIC: PASS (0 findings)",
-    "at": "2026-12-15T14:27:06Z",
+    "at": "2026-12-16T08:09:47Z",
     "result": "PASS",
-    "build": "b02dbf1aeee8aadbd727",
+    "build": "d38bfe48ab458f798c69",
     "command": "python3 src/RimMandrake/WreckedMachines/validation.py",
     "margins": []
    }
@@ -1229,11 +1229,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.4,
+    "seconds": 0.34,
     "last": "sc_text_names_no_setting: PASS 3 components, 0 not PASS",
-    "at": "2026-12-15T14:27:06Z",
+    "at": "2026-12-16T08:09:47Z",
     "result": "PASS",
-    "build": "72e6e47562db53bace4c",
+    "build": "0e3efc086c92ca733ae2",
     "command": "python3 -c \"import sys; sys.path[:0]=['src/RimMandrake/WreckedMachines','src/RimMandrake/Utils','src/RimMandrake/Utils/modcheck']; import validation as V; from suite import TestContext; t=TestContext(None); t.session=None; dict(V.suite.chains)['scene_text_names_no_setting'](t); rows=[(c.name,c.verdict,str(c.detail)[:300]) for c in t.components]; [print(*r) for r in rows]; bad=[r for r in rows if r[1]!='PASS']; print('sc_text_names_no_setting:', 'PASS' if rows and not bad else 'FAIL', len(rows), 'components,', len(bad), 'not PASS'); sys.exit(0 if rows and not bad else 1)\"",
     "margins": []
    }
@@ -1262,11 +1262,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.88,
+    "seconds": 0.92,
     "last": "wrecked_links: 28 wrecked defs judged, 5 owe pipes, 27 owe conduit, 0 problems",
-    "at": "2026-12-15T14:27:08Z",
+    "at": "2026-12-16T08:09:48Z",
     "result": "PASS",
-    "build": "8e337e49a9b381ab195f",
+    "build": "c73426757089ec64383d",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
     "margins": []
    },
