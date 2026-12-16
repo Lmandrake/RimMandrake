@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "f24aa10b31407e99145501dd8e96b1ec88b6548ace32c0dd180d447625f8e89c",
+  "body_sha256": "67fe9e942e23fd86f3cc874a261e62a900e104558ddeec788c7be99b2a681b12",
   "reducer": 1,
   "shards": {
    "BACKFILL": 57138,
@@ -32,6 +32,7 @@
    "HOLDER.run-1797273155": 1482,
    "HOLDER.run-1797408124": 1211,
    "HOLDER.run-1797451593": 1513,
+   "HOLDER.run-1797453707": 1341,
    "STEWARD": 1256
   }
  },
@@ -298,11 +299,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797451593",
-   "done": "Fixed 20/20 walk_look_arrival_1 SITE breaches at e5b3b810545a (stage_map map-0/1 sweep, walk_dense_stage site_census, dense calm release before early save, scene needs[declared], walk_stage declared forwarding, walk_stage.json save bump + fire/RM_SmokySky); fresh read sealed 0f6e57b20f95.",
-   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R9 on e5b3b810545a and re-judges Ignition walk while Ignition stays at his_walk",
-   "ruled_out": "0 visual defects in walk_look_arrival_1 (rm-walk-look-ignition-1797451251): all 20 lines were SITE breaches (17 map-0 from Dec 12 save, WeatherController leaked from calm, undeclared fire + RM_SmokySky)",
-   "ts": "2026-12-16T20:33:06Z"
+   "by": "HOLDER.run-1797453707",
+   "done": "Fixed walk_look Run 9 rebuild refusal at 05e294865f8e (stage_map.clear_conditions ticks 2 ticks + re-pauses to expire map-0/1/world conditions; walk_stage._rebuild_tail surfaces REFUSED above telemetry; walk_stage.json bumped to R10, build 20f096aa0fe5); fresh read sealed 54e51c38feb8 (repair 7af3835b1384).",
+   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R10 on build 20f096aa0fe5 and re-judges Ignition walk while Ignition stays at his_walk",
+   "ruled_out": "0 visual defects in walk_look_arrival_1 (rm-walk-look-ignition-1797453564): walk_dense_stage stopped on Odyssey WindyGameCondition on map 0 because stage_map ended it paused with 0 ticks; walk_stage raw [-3:] tail hid that REFUSED line behind [scene-telemetry] set_current_map -987654",
+   "ts": "2026-12-16T21:06:31Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -394,7 +395,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 336,
+  "events": 338,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -752,7 +753,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-16T20:42:38Z",
+   "last": "2026-12-16T21:06:31Z",
    "lease": "run-1797453707",
    "released": false,
    "token": 33
@@ -804,6 +805,7 @@
    "HOLDER.run-1797273155",
    "HOLDER.run-1797408124",
    "HOLDER.run-1797451593",
+   "HOLDER.run-1797453707",
    "STEWARD"
   ],
   "spend_tokens": 0,
