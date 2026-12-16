@@ -1515,7 +1515,10 @@ def ordered_send_fixture():
     with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack:
         root = Path(directory)
         env = {"RM_CONTROL_DB": str(root / "control.db"), "RM_CONTROL_SNAPSHOT": "",
-               "RM_OWNER_HOLD_FILE": "", "RM_ROLE_UNIT": "", "RIMFLOW_SEAT": "BENCH", "AGENT_SEAT": "BENCH"}
+               "RM_OWNER_HOLD_FILE": "", "RM_ROLE_UNIT": "", "RIMFLOW_SEAT": "BENCH", "AGENT_SEAT": "BENCH",
+               # control.own_unit reads RM_DETACHED_UNIT before RM_ROLE_UNIT: inside a detached run the run's own unit
+               # hid the packet's unit and check_stops raised Stopped (red in every detached run, 2026-12-16)
+               "RM_DETACHED_UNIT": ""}
         stack.enter_context(patch.dict(os.environ, env))
         C.init()
         for obj, name, value in ((model, "ITEMS", directory), (SC, "read_items", items),
