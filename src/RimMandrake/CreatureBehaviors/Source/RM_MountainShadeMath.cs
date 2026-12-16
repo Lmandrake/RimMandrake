@@ -255,8 +255,12 @@ namespace RimMandrake.CreatureBehaviors
                 return 0;
             }
             float inv = 1f / texelsPerCell;
+            bool even = texelsPerCell % 2 == 0;
+            int half = texelsPerCell / 2;
             for (int tz = 0; tz < texH; tz++)
             {
+                int localZ = tz % texelsPerCell;
+                bool centreRow = even && (localZ == half - 1 || localZ == half);
                 float vz = (tz + 0.5f) * inv - 0.5f;
                 int z0 = (int)Math.Floor(vz);
                 float fz = vz - z0;
@@ -268,6 +272,19 @@ namespace RimMandrake.CreatureBehaviors
                 int texRow = tz * texW;
                 for (int tx = 0; tx < texW; tx++)
                 {
+                    // With even resolution, the centre sample blends the four texels around it.
+                    if (centreRow)
+                    {
+                        int localX = tx % texelsPerCell;
+                        if (localX == half - 1 || localX == half)
+                        {
+                            int x = Math.Min(tx / texelsPerCell, width - 1);
+                            int z = Math.Min(tz / texelsPerCell, height - 1);
+                            int index = texRow + tx;
+                            alpha[index] = Math.Max(alpha[index], Clamp01(band[z * width + x]));
+                            continue;
+                        }
+                    }
                     float vx = (tx + 0.5f) * inv - 0.5f;
                     int x0 = (int)Math.Floor(vx);
                     float fx = vx - x0;

@@ -81,8 +81,12 @@ def main(argv):
         print("COULD NOT LOOK: no bridge: %s" % e)
         return 2
     import subprocess
-    p = subprocess.run([sys.executable, os.path.join(REPO, "src", "RimMandrake", "bridgetools", "prove_quicktest_world.py")],
-                       cwd=REPO, capture_output=True, text=True, timeout=900)
+    try:
+        p = subprocess.run([sys.executable, os.path.join(REPO, "src", "RimMandrake", "bridgetools", "prove_quicktest_world.py")],
+                           cwd=REPO, capture_output=True, text=True, timeout=900)
+    except subprocess.TimeoutExpired as ex:
+        print("COULD NOT LOOK: fresh quicktest map timed out after %s seconds" % ex.timeout)
+        return 2
     note("quicktest", (p.stdout or "").strip().splitlines()[-1:] + ["rc=%d" % p.returncode])
     if p.returncode != 0:
         print("COULD NOT LOOK: no fresh quicktest map")

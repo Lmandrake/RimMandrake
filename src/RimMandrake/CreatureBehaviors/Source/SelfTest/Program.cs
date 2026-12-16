@@ -1819,6 +1819,33 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 }
             });
 
+            Case("StampBandShadow_even_cell_centres", () =>
+            {
+                foreach (int tpc in new[] { 2, 4 })
+                {
+                    int size = 3 * tpc;
+                    var band = new float[9];
+                    band[4] = 1f;
+                    var alpha = new float[size * size];
+                    RM_MountainShade.StampBandShadow(alpha, size, size, tpc, band, 3, 3);
+                    int mid = size / 2;
+                    for (int z = mid - 1; z <= mid; z++)
+                    for (int x = mid - 1; x <= mid; x++)
+                    {
+                        float a = alpha[z * size + x];
+                        Assert(a == 1f, "isolated centre at " + tpc + " texels per cell drew " + a);
+                    }
+
+                    band[5] = 0.45f;
+                    Array.Clear(alpha, 0, alpha.Length);
+                    int tip = mid * size + mid + tpc;
+                    alpha[tip] = 0.8f;
+                    RM_MountainShade.StampBandShadow(alpha, size, size, tpc, band, 3, 3);
+                    Assert(alpha[tip - 1] == 0.45f, "full shade bled into tip centre");
+                    Assert(alpha[tip] == 0.8f, "tip overwrote stronger crown");
+                }
+            });
+
             Case("StampBandShadow_edge_is_crisp_not_a_two_cell_fade", () =>
             {
                 // Walk look D2 (2026-12-15): raw bilinear interpolation of the band fades linearly over a full cell

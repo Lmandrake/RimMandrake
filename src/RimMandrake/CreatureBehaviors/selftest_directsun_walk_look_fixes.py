@@ -11,10 +11,15 @@ Covers the faults named by the 3-pass Opus walk look
   6. walk_build_direct_sun.py places D4 Charlie on an interior PavedTile cell away from the Sand border, heals spawned colonists
      (jawa/pawn_health healAll, clearing cataracts), and centers the D2 in-band camp inside full-shade cells.
 """
+import contextlib
+import io
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -137,7 +142,21 @@ def test_walk_build_staging_fixes():
     )
 
 
+def test_quicktest_timeout_reports_could_not_look():
+    import walk_build_direct_sun as walk
+
+    output = io.StringIO()
+    modules = {"reviewmap": mock.Mock(), "look_changed_labels": mock.Mock()}
+    timeout = subprocess.TimeoutExpired("prove_quicktest_world.py", 900)
+    with tempfile.TemporaryDirectory() as out, mock.patch.dict(sys.modules, modules), \
+            mock.patch.object(subprocess, "run", side_effect=timeout), contextlib.redirect_stdout(output):
+        result = walk.main([out])
+    assert result == 2, result
+    assert "COULD NOT LOOK" in output.getvalue() and "900" in output.getvalue(), output.getvalue()
+
+
 TESTS = [
+    test_quicktest_timeout_reports_could_not_look,
     test_overhead_canopy_altitude_layers,
     test_parasol_draws_overhead,
     test_goggles_draw_scale_fits_head,
