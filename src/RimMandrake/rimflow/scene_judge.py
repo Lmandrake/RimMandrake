@@ -520,8 +520,9 @@ def site_gate(folder, run, result):
                    evidence=dict(result.evidence, site="UNREAD", would_have_been=result.outcome))
 
 
-def _load(path, lines=False):
-    text = path.read_text(encoding="utf-8")
+def _load(path, lines=False, data=None):
+    """data: the file's bytes when the caller has read them already (to hash them), so the file is read once."""
+    text = path.read_text(encoding="utf-8") if data is None else data.decode("utf-8")
     if lines:
         rows = [C.parse_json(line) for line in text.splitlines() if line.strip()]
         if any(not isinstance(r, dict) for r in rows):
@@ -633,12 +634,14 @@ def _judge(run_dir, rejudge, ledger_root=None, checks=None):
     keep_checks(folder, checks)                 # after every refusal that would leave it written on a refused call
     receipt_path, run_path, checks_path = folder / "receipts.jsonl", folder / "run.json", folder / "checks.json"
     try:
-        kept = hashlib.sha256()
+        kept, data = hashlib.sha256(), {}
         for f in (path, receipt_path, run_path) + ((checks_path,) if checks_path.exists() else ()):   # a run with no rows keeps its old hash
-            kept.update(hashlib.sha256(f.read_bytes()).digest())
+            data[f] = f.read_bytes()
+            kept.update(hashlib.sha256(data[f]).digest())
         evidence_hash = kept.hexdigest()
-        rows, receipts, run = _load(path, lines=True), _load(receipt_path, lines=True), _load(run_path)
-        checks = _load(checks_path) if checks_path.exists() else None
+        rows, receipts = _load(path, lines=True, data=data[path]), _load(receipt_path, lines=True, data=data[receipt_path])
+        run = _load(run_path, data=data[run_path])
+        checks = _load(checks_path, data=data[checks_path]) if checks_path in data else None
     except (OSError, ValueError) as e:
         raise NoReading("could not read the kept trace, run metadata or receipts: " + str(e)) from e
     if previous is not None and (previous["request"], previous["evidence_hash"]) != (request, evidence_hash):

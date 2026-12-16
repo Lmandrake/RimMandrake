@@ -587,6 +587,35 @@ def t_in_tick_tap_rows_are_read_in_the_span():
            "invalid phase on tick 3")
 
 
+def t_judge_reads_each_kept_file_once():
+    """Waste read 44 (2026-12-16): one judgement hashed the trace, receipts and run.json and then read each again to parse it,
+    two whole reads of each kept file. The hash and the parse now share one read; the verdict and evidence hash are the same."""
+    import collections
+    with tempfile.TemporaryDirectory() as d:
+        folder = Path(d)
+        keep(folder, fixture())
+        reads, real_bytes, real_text = collections.Counter(), Path.read_bytes, Path.read_text
+        def counted(real):
+            def read(self, *a, **k):
+                reads[self.name] += 1
+                return real(self, *a, **k)
+            return read
+        Path.read_bytes, Path.read_text = counted(real_bytes), counted(real_text)
+        try:
+            v = module().judge(folder, ledger_root=d)
+        finally:
+            Path.read_bytes, Path.read_text = real_bytes, real_text
+        expect(v, "SUCCESS", 6)
+        kept = json.loads((folder / "verdict.json").read_text())
+        import hashlib
+        h = hashlib.sha256()
+        for name in ("trace_run_fixture.jsonl", "receipts.jsonl", "run.json"):
+            h.update(hashlib.sha256((folder / name).read_bytes()).digest())
+        assert kept["evidence_hash"] == h.hexdigest(), "the evidence hash changed"
+        twice = {n: c for n, c in reads.items() if n in ("trace_run_fixture.jsonl", "receipts.jsonl", "run.json") and c != 1}
+        assert not twice, "kept files read more than once: %s" % twice
+
+
 def main():
     tests = [("classifier row 1", t_classifier_rows)] + [
         ("classifier row %s" % n, lambda n=n: classifier_case(n)) for n in range(2, 10)]
@@ -599,6 +628,7 @@ def main():
         t_check_rows_decide)]
     tests += [("exit code 0", t_exit_codes)] + [("exit code %s" % n, lambda n=n: exit_case(n)) for n in range(1, 7)]
     tests.append(("unknown key named", t_unknown_key_named))
+    tests.append(("judge reads each kept file once", t_judge_reads_each_kept_file_once))
     good = 0
     for name, test in tests:
         try:
@@ -609,7 +639,7 @@ def main():
             print("ok   " + name)
             good += 1
     print("scene judge: %d of %d checks passed" % (good, len(tests)))
-    return 0 if good == len(tests) == 37 else 1
+    return 0 if good == len(tests) == 38 else 1
 
 
 if __name__ == "__main__":
