@@ -1239,13 +1239,17 @@ def t_a_lane_line_has_its_own_handoff_record():
         RA.lane_beat(now=CHILD_AT + 125, root=froot, fx=flane.fx(log))
         host, here, _ = host_hang("handoff_relay")                            # a hang relayed from another host
         RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=Ssh(host, HAND_FIND), log=log, root=here)
+        rfhost, rfhere = lane_root("handoff_relay_frozen_host"), lane_root("handoff_relay_frozen_here")
+        rflane = Lane(freezer="frozen", freeze_owners=lambda: ({}, ["freeze records are held on Archmagi (not SteveDesktop)"]))
+        RA.lane_beat(now=HAND_FIND, root=rfhost, fx=rflane.fx(os.path.join(rfhost, "no_such_dir", "conductor.md")))
+        RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=Ssh(rfhost, HAND_FIND), log=log, root=rfhere)
     finally:
         if old_j is None:
             os.environ.pop("RM_HANDOFF_JOURNAL", None)
         else:
             os.environ["RM_HANDOFF_JOURNAL"] = old_j
     told = [ln for ln in lane_lines(log) if "NEEDS CONDUCTOR" in ln]
-    check("the three lane looks write three NEEDS CONDUCTOR lines", len(told) == 3, told)
+    check("the four lane looks write four NEEDS CONDUCTOR lines", len(told) == 4, told)
     M = HR._measure()
     keep = M.SRC["conductor_log"]
     M.SRC["conductor_log"] = log
@@ -1258,7 +1262,7 @@ def t_a_lane_line_has_its_own_handoff_record():
     hand = [ln["first"][:120] for ln in lines if ln["writer"] == "hand"]
     check("measure.py counts no lane-look line against the writer hand", not hand, hand)
     mine = [ln for ln in lines if ln["writer"] == "run_alive"]
-    check("measure.py counts each lane-look line for the writer run_alive", len(mine) == 3,
+    check("measure.py counts each lane-look line for the writer run_alive", len(mine) == 4,
           [(ln["writer"], ln["first"][:80]) for ln in lines])
     states = {"writers": {w: {"state": "shadow", "since": HR.iso(t0)} for w in ("run_alive", "hand")}, "last": {}}
     try:
@@ -1268,12 +1272,21 @@ def t_a_lane_line_has_its_own_handoff_record():
         return
     got = c.get("run_alive") or {}
     check("each lane-look line has its run_alive record (census both, every line matched)",
-          got.get("old") == 3 and got.get("matched") == 3 and got.get("verdict") in ("both", "cutover"), got)
+          got.get("old") == 4 and got.get("matched") == 4 and got.get("verdict") in ("both", "cutover"), got)
     recs = [r for r in HR.state(HR.read_events(j)).values() if r.get("writer") == "run_alive"]
     check("each record routes to the Conductor by its own row, never a gap",
           recs and all(r["to"] == "Conductor" and r.get("route_row") != "gap" for r in recs),
           [(r["kind"], r["to"], r.get("route_row")) for r in recs])
     check("the writer hand has no line and no fault from them", not (c.get("hand") or {}).get("unmatched"), c.get("hand"))
+    flog = os.path.join(root, "fallback_conductor.md")
+    keep_sw = HR.shadow_write
+    try:
+        HR.shadow_write = lambda *a, **k: (_ for _ in ()).throw(OSError("journal unavailable"))
+        how = RA._tell_lane("%s (lane job /j): NO SIGN OF WORK: test fallback" % LANE, HAND_FIND, flog, RA.NO_SIGN, LANE, "fallback")
+    finally:
+        HR.shadow_write = keep_sw
+    check("a record that cannot be written never stops the NEEDS CONDUCTOR line",
+          how.startswith("written") and any("test fallback" in ln for ln in lane_lines(flog)), (how, lane_lines(flog)))
 
 
 def main():
@@ -1290,19 +1303,21 @@ def main():
              t_a_lane_hang_on_another_host_is_relayed_once, t_a_relay_failure_reads_could_not_relay,
              t_a_frozen_lane_job_reads_frozen, t_frozen_time_is_not_silence,
              t_an_unreadable_freezer_state_is_not_running, t_a_lane_line_has_its_own_handoff_record)
-    for fn in tests:
-        try:
-            fn()
-        except Exception as e:  # noqa: BLE001
-            import traceback
-            check("%s raised %s: %s" % (fn.__name__, type(e).__name__, e), False, traceback.format_exc()[-600:])
-    with open(os.path.join(REPO, "design/specs/2026-11-23-run-alive/boundary.md"), encoding="utf-8") as fh:
-        text = fh.read().split("## PROMISES")[1].split("## LIMITS")[0]
-    named = set(re.findall(r"^- \*\*([a-z-]+)\.\*\*", text, re.M))
-    mine = {f.__name__[2:].replace("_", "-") for f in tests}
-    check("each promise of the page has its test", named == mine, named ^ mine)
     import shutil
-    shutil.rmtree(TMP, ignore_errors=True)
+    try:
+        for fn in tests:
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001
+                import traceback
+                check("%s raised %s: %s" % (fn.__name__, type(e).__name__, e), False, traceback.format_exc()[-600:])
+        with open(os.path.join(REPO, "design/specs/2026-11-23-run-alive/boundary.md"), encoding="utf-8") as fh:
+            text = fh.read().split("## PROMISES")[1].split("## LIMITS")[0]
+        named = set(re.findall(r"^- \*\*([a-z-]+)\.\*\*", text, re.M))
+        mine = {f.__name__[2:].replace("_", "-") for f in tests}
+        check("each promise of the page has its test", named == mine, named ^ mine)
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
     bad = RESULTS.count(False)
     print("%s %d/%d" % ("FAIL" if bad else "PASS", len(RESULTS) - bad, len(RESULTS)))
     return 1 if bad else 0
