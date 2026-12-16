@@ -178,7 +178,6 @@ def t_no_owner_flag():
     chk(lambda: not any(o in got(parsers={"rimflow": fake()})["text"] for o in OWNER), "no-owner-flag: a fake parser")
 
     def required():
-        r = got(parsers={"rimflow": fake(add=("note", "--said-x"))})
         p = fake()
         a = subs(p)["note"]._option_string_actions["--by-card"]
         a.required = True
@@ -191,6 +190,10 @@ def t_no_spend_in_the_text():
     chk(lambda: not SPEND.search(got()["text"]), "no-spend-in-the-text: the real tools")
     chk(lambda: not SPEND.search(got(parsers={"rimflow": fake(help_="the budget of the run, 40k tokens")})["text"]),
         "no-spend-in-the-text: a help text with a figure is left out")
+    p_flag = fake()
+    subs(p_flag)["note"].add_argument("--max-budget-usd", help="plain wording")
+    chk(lambda: "--max-budget-usd" not in got(parsers={"rimflow": p_flag})["text"],
+        "no-spend-in-the-text: a flag that names spend or budget is left out")
     chk(lambda: "a plain word" in got(parsers={"rimflow": fake(help_="a plain word")})["text"],
         "no-spend-in-the-text: a plain help text stays")
 
