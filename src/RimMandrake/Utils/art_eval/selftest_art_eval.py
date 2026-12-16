@@ -609,7 +609,14 @@ def tuning_checks():
                            provenance="art-eval regen round s2r1, artpipe jobs x")
             for at in ("2026-10-23T01:00:00-07:00", "2026-10-24T01:00:00-07:00"):
                 RS.add_reset(furnace["subject"], "fauna_source", {"by_card": "q -> a"}, path=RS.RESETS, now=at)
+            series = RS.resets(RS.RESETS)
+            pictures_before = RS.regened_pictures(RS.production_decisions(runner.STATE / "runs"), series)
             preview, = runner.run([furnace], "fauna_preview", rev=Mock(), test=True, work_root=td / "w")
+            rounds_after = json.loads((runner.STATE / "regen_rounds.json").read_text())
+            pictures_after = RS.regened_pictures(RS.production_decisions(runner.STATE / "runs"), series)
+            check("preview preserves production round counters", rounds_after == rr, (rr, rounds_after))
+            check("preview preserves production picture history", pictures_after == pictures_before,
+                  (pictures_before, pictures_after))
             runner.run([furnace], "fauna_first", rev=Mock(), work_root=td / "w")
             production = td / "state" / "runs" / "fauna_first"
             judgment = json.loads((production / "decisions.jsonl").read_text())
