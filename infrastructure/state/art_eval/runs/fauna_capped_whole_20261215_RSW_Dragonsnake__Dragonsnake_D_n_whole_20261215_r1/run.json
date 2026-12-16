@@ -1,0 +1,9 @@
+{
+ "run_id": "fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1",
+ "test": false,
+ "started": "2026-12-15T19:36:36-08:00",
+ "subjects": [
+  "RSW_Dragonsnake__Dragonsnake_D_n"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v9#b49e7a+creature@v6#ad07ca"
+}

@@ -1,0 +1,87 @@
+<!-- version: regen_prompt_edit@v2 -->
+# Task: turn review findings into the next generator prompt
+
+You write the prompt for the NEXT render of one RimWorld sprite. The input has three parts: the subject's description,
+the previous generator prompt (if any), and the review findings that made this render fail. A reroll with the same
+words is a wasted render. So every blocking finding below must become an explicit change in the prompt.
+
+Rules (from `generating-rimworld-sprites` and `rimworld-sprite-facings`):
+- Phrase every change as the state wanted, never as a prohibition. Write "the north view shows the rear: back, tail
+  and haunches, eyes hidden". Do not write "no face on north". Image models condition on the words present.
+- Say the surface, never the compass: "rear view, seen from behind", "front view, eyes toward the viewer".
+- Keep what passed. Name the invariants that must not change: palette, body plan, the features that the review
+  confirmed. Then a fix of one thing does not break another.
+- Some findings reject the ANATOMY (reads as an Earth animal, wrong body). Then the old render must not be the
+  reference image. Say `reference: none`. Build the body from the description and the departures (the visible features
+  that make the subject NOT its nearest Earth animal).
+- A catch item is a dead specimen of the living body, lying on the ground, limp, eyes dull.
+- Transparent background, painterly vanilla RimWorld style, realistic. Value and colour contrast against the ground
+  carry the silhouette.
+- The style has no outlines. Write nothing about an outline, a keyline or a drawn line in your prompt. The queue tool
+  adds the house style text, which says that. For a finding about an outline or a keyline, the change is: "soft painted
+  edges; value and colour contrast carry the silhouette". The queue tool leaves that text out when your prompt itself says "no
+  outlines". Take such words out of the previous prompt.
+
+Return exactly this JSON object (no prose, no code fence):
+
+{
+  "schema": "rm-art-eval/regen@v1",
+  "subject": "<defName>",
+  "edits": [{"finding": "<code>", "change": "<the sentence added or replaced in the prompt>"}],
+  "invariants": ["<what must stay as it is>"],
+  "reference": "keep|none",
+  "prompt": "<the full next generator prompt>"
+}
+
+
+# Subject
+
+{
+ "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+ "label": "gullipud",
+ "template": "creature",
+ "module": "swimmer",
+ "description": "Gullipuds were bulky, loose-skinned, self-inflating amphibians native to the swamps of the planet Naboo. As they were small and easy prey for other animals, like pikobis, gullipuds would extend their spine to make themselves harder to catch and swallow. Due to their physical similarities to the more common gorg these creatures may have been unintentionally transported to various worlds as livestock, only to escape into the wild and establish themselves.",
+ "departures": [],
+ "depends_on": null,
+ "size": {
+  "drawSize": [
+   1.0,
+   1.0
+  ]
+ }
+}
+
+# Previous generator prompt
+
+Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud. Gullipuds were bulky, loose-skinned, self-inflating amphibians native to the swamps of the planet Naboo. As they were small and easy prey for other animals, like pikobis, gullipuds would extend their spine to make themselves harder to catch and swallow. Due to their physical similarities to the more common gorg these creatures may have been unintentionally transported to various worlds as livestock, only to escape into the wild and establish themselves. FIX from review: art_eval regen round 1; fixes: F_SIZE_JUMP, F_INCONSISTENT, F_SIZE_JUMP, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud, a bulky, loose-skinned, self-inflating amphibian of the Naboo swamps, with a spine it can extend to be harder to swallow. This is the rear view, seen from behind: the back, the broad inflated haunches and the rump face the viewer, and the eyes are hidden. The body is as wide and as bulky as in the front view: a broad, rounded, inflated torso and haunches with loose skin, filling the canvas to the same scale as the other facings, centred, whole body visible with nothing cut off. The red dorsal stripe runs as one bare, uninterrupted band down the middle of the back. The hooked spines are scattered over the back and flanks in rows beside the stripe, in the same places as on the side view. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_SIZE_JUMP, F_SIZE_JUMP. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same body bulk, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud, a bulky, loose-skinned, self-inflating amphibian of the Naboo swamps, with a spine it can extend to be harder to swallow. This is the rear view, seen from behind: the back, the broad inflated haunches and the rump face the viewer, and the eyes are hidden. The body is drawn at full size and full breadth, as wide and as heavy as in the front view: a wide, round, inflated rump and torso with loose skin bulging out on both sides, spanning about 85% of the canvas width and about 80% of its height, at the same scale as the other facings. The widest part of the silhouette is the pair of broad inflated haunches. The animal is centred with its whole body visible inside the canvas. The red dorsal stripe runs as one bare, uninterrupted band down the middle of the back. The hooked spines are scattered over the back and flanks in rows beside the stripe, in the same places as on the side view. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred. Fully transparent background, with the animal alone on the canvas.
+
+# Findings that made this render fail
+
+[
+ {
+  "code": "F_SIZE_JUMP",
+  "where": "facings.png / south.png",
+  "seen": "Measured at 78 px tall versus 92 px on east and 98 px on north (26% height spread), south looks visibly flatter and compressed vertically compared to both east and north even though south and north share the same splayed limb posture and matching horizontal width.",
+  "fix": "Render the south facing from the same elevated orthographic camera angle as north and east with a fuller arched back dome so its visible height matches east (92 px) and north (98 px)."
+ },
+ {
+  "code": "F_INCONSISTENT",
+  "where": "south.png vs east.png and north.png",
+  "seen": "south.png features a thick horizontal dark-red stripe spanning across the shoulders (forming a red T/cross with the midline stripe) and a single hooked spine growing straight out of the top center of the red dorsal stripe curving left, whereas east.png and north.png show only a single bare longitudinal red dorsal stripe flanked by paired lateral rows of spines; additionally, north.png has a prominent pair of large spines on the rear haunches that are absent on the near rear flank of east.png.",
+  "fix": "Paint the south facing's dark red stripe as a single longitudinal midline band matching east and north, place spines strictly in paired lateral rows flanking the bare red stripe on all views, and match the rear-flank spines between east and north."
+ },
+ {
+  "code": "F_SIZE_JUMP",
+  "where": "facings.png / south.png versus north.png",
+  "seen": "South's body is visibly compressed vertically relative to north at a similar horizontal width, consistent with the measured 26% height spread.",
+  "fix": "Give south the same bulky body volume as north while preserving its front-facing anatomy."
+ },
+ {
+  "code": "F_INCONSISTENT",
+  "where": "south.png / shoulder markings compared with east.png and north.png",
+  "seen": "A broad transverse red shoulder stripe appears only in south, creating a T-shaped marking absent from the other facings.",
+  "fix": "Show one consistent longitudinal dark-red dorsal stripe across all facings, with orange shoulder skin matching east and north."
+ }
+]
+Return only the requested JSON object in the final response. Read the referenced image files with the image-reading tool. Do not edit files, run Claude, launch another model, or inspect any other verdict.

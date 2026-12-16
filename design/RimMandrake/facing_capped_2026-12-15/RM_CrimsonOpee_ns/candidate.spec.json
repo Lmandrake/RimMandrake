@@ -1,0 +1,55 @@
+{
+  "subject": "RM_CrimsonOpee_ns",
+  "label": "crimson opee",
+  "template": "creature",
+  "module": "swimmer",
+  "candidate": "whole_20261215_r1_canvas_fixed",
+  "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+  "description": "A warm-shallows morph of the opee, barnacled and rust-red, that hunts with its tongue already out. Where the brown opee waits, the crimson one provokes \u2014 it will strike at a lamp, a splash, a shadow. The reef-cut shallows belong to it.",
+  "tier": "RM_",
+  "invented": true,
+  "size": {
+    "drawSize": [
+      9,
+      9
+    ]
+  },
+  "source": "RimMandrake/TerminalBiomes/Defs/ThingDefs_Races/RM_SeaBeasts_Invented.xml",
+  "owner_kept": true,
+  "images": {
+    "east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/east.png",
+    "south": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/south.png",
+    "north": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/north.png",
+    "canon_pictures": {
+      "wookieepedia_legends_1": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_legends_1.webp",
+      "wookieepedia_legends_2": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_legends_2.webp",
+      "wookieepedia_canon_1": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_canon_1.webp",
+      "wookieepedia_canon_2": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_canon_2.webp"
+    },
+    "scale": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/scale.png"
+  },
+  "graphic_class": "Graphic_Multi",
+  "departures": [
+    "barnacled rust-red body",
+    "tongue already out as a lure",
+    "a crustacean-fish hybrid with segmented back and tail fan, the opee sea-killer form"
+  ],
+  "earth_body_named": false,
+  "body_plan": "swimmer",
+  "artpipe_job": "arteval_RM_CrimsonOpee_r3_ns",
+  "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the crimson opee. A warm-shallows morph of the opee, barnacled and rust-red, that hunts with its tongue already out. Where the brown opee waits, the crimson one provokes \u2014 it will strike at a lamp, a splash, a shadow. The reef-cut shallows belong to it. FIX from review: art_eval regen round 1; fixes: F_TOPDOWN, F_INCONSISTENT, F_TOPDOWN, F_INCONSISTENT, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted east side view): same anatomy, same proportions, same rust-red barnacled colours and markings, same size on the canvas, now seen from the view this job asks for. A creature sprite for RimWorld: the crimson opee. A warm-shallows morph of the opee, barnacled and rust-red, that hunts with its tongue already out as a lure. It is a crustacean-fish hybrid with a segmented back and a broad lobed tail fan, the opee sea-killer form, standing on legs that hang downward under the body. Its lure set is exactly the accepted east view's: the same number of stalks, the same attachment points and the same lengths, including the two long filament-bearing side lures that arch out past the flanks of the body, and the tongue lure out in front. The body is broad in every view, with the flanks as wide as in the accepted east view. Rear view (north), seen from behind at the game camera angle: the haunches and the broad lobed tail fan are close and large in the foreground, nearest the viewer, spread wide as the widest part of the sprite near the bottom; the segmented back plates are strongly foreshortened into a short stack rising away from the viewer; the head end is hidden behind the body, with only the lure tips and the two long side lures arching up and out past the flanks. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_TOPDOWN, F_TOPDOWN. Draw the SAME individual animal as the attached reference image (its accepted east side view): same anatomy, same proportions, same rust-red barnacled colours and markings, same size on the canvas, now seen from behind. A creature sprite for RimWorld: the crimson opee. A warm-shallows morph of the opee, barnacled and rust-red, that hunts with its tongue already out as a lure. It is a crustacean-fish hybrid with a segmented back and a broad lobed tail fan, the opee sea-killer form. Its lure set is exactly the accepted east view's: the same number of stalks, the same attachment points and the same lengths, including the two long filament-bearing side lures that arch out past the flanks of the body. The body is broad, with the flanks as wide as in the accepted east view. Rear view (north), seen from behind at the game camera angle, a low three-quarter-height viewpoint looking at the animal's back end: the tail base and the broad lobed tail fan are the largest, nearest forms, filling the lower half of the sprite and spread wide as its widest part. The rear armor plates are stacked directly above the tail base, and the segmented back plates are strongly foreshortened as they recede away from the viewer, each overlapping the one behind, forming a short stepped stack. The head end is hidden behind the body mass. The legs hang downward under the body, the rear pair planted close together beneath the haunches with the far pair partly hidden behind them, feet at the ground line at the bottom of the sprite. Only the lure tips and the two long side lures show, arching up and out past the flanks from behind the body. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.",
+  "kept_install": [
+    {
+      "mod": "src/RimMandrake/TerminalBiomes",
+      "rel": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_north.png",
+      "sha": "9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c"
+    },
+    {
+      "mod": "src/RimMandrake/TerminalBiomes",
+      "rel": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_south.png",
+      "sha": "9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991"
+    }
+  ],
+  "owner_notes": [],
+  "target_texpath": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee"
+}

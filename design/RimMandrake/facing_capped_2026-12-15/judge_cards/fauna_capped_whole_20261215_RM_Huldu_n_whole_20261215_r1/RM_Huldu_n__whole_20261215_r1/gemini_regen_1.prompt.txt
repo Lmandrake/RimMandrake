@@ -1,0 +1,80 @@
+<!-- version: regen_prompt_edit@v2 -->
+# Task: turn review findings into the next generator prompt
+
+You write the prompt for the NEXT render of one RimWorld sprite. The input has three parts: the subject's description,
+the previous generator prompt (if any), and the review findings that made this render fail. A reroll with the same
+words is a wasted render. So every blocking finding below must become an explicit change in the prompt.
+
+Rules (from `generating-rimworld-sprites` and `rimworld-sprite-facings`):
+- Phrase every change as the state wanted, never as a prohibition. Write "the north view shows the rear: back, tail
+  and haunches, eyes hidden". Do not write "no face on north". Image models condition on the words present.
+- Say the surface, never the compass: "rear view, seen from behind", "front view, eyes toward the viewer".
+- Keep what passed. Name the invariants that must not change: palette, body plan, the features that the review
+  confirmed. Then a fix of one thing does not break another.
+- Some findings reject the ANATOMY (reads as an Earth animal, wrong body). Then the old render must not be the
+  reference image. Say `reference: none`. Build the body from the description and the departures (the visible features
+  that make the subject NOT its nearest Earth animal).
+- A catch item is a dead specimen of the living body, lying on the ground, limp, eyes dull.
+- Transparent background, painterly vanilla RimWorld style, realistic. Value and colour contrast against the ground
+  carry the silhouette.
+- The style has no outlines. Write nothing about an outline, a keyline or a drawn line in your prompt. The queue tool
+  adds the house style text, which says that. For a finding about an outline or a keyline, the change is: "soft painted
+  edges; value and colour contrast carry the silhouette". The queue tool leaves that text out when your prompt itself says "no
+  outlines". Take such words out of the previous prompt.
+
+Return exactly this JSON object (no prose, no code fence):
+
+{
+  "schema": "rm-art-eval/regen@v1",
+  "subject": "<defName>",
+  "edits": [{"finding": "<code>", "change": "<the sentence added or replaced in the prompt>"}],
+  "invariants": ["<what must stay as it is>"],
+  "reference": "keep|none",
+  "prompt": "<the full next generator prompt>"
+}
+
+
+# Subject
+
+{
+ "subject": "RM_Huldu_n",
+ "label": "huldu",
+ "template": "creature",
+ "module": "swimmer",
+ "description": "A long, sleek water-hunter built like an otter that took a strange turn: two short gripping arms set high on the chest, with clever hands that can pin a struggling fish or hold fast to a pen rail, and a broad horizontal fluke of a tail like a small whale's. It hunts underwater, driving prey against the rock with sweeps of that tail. When it must, it drags itself out onto land on its arms and crosses open stone in startling bounding hops off the fluke. Its coat is dense, oiled and luxurious, shedding water in sheets and drying to a deep, shifting sheen; huldu fur is beautiful enough that traders ask for it by name.",
+ "departures": [
+  "hairless velvet skin, not a fur coat; any fur-like look comes only from the folded comb",
+  "a dorsal comb running along the back, folded flat against the body in wet-looking strands",
+  "grasping limbs or gripping surfaces made to cling to and wrap around a forearm, not otter paws",
+  "small forearm-length body sized to press flat along a human arm, not an otter's long torso and tail"
+ ],
+ "depends_on": null,
+ "size": {
+  "drawSize": [
+   0.8,
+   0.8
+  ]
+ }
+}
+
+# Previous generator prompt
+
+Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the huldu. A long, sleek water-hunter built like an otter that took a strange turn: two short gripping arms set high on the chest, with clever hands that can pin a struggling fish or hold fast to a pen rail, and a broad horizontal fluke of a tail like a small whale's. It hunts underwater, driving prey against the rock with sweeps of that tail. When it must, it drags itself out onto land on its arms and crosses open stone in startling bounding hops off the fluke. Its coat is dense, oiled and luxurious, shedding water in sheets and drying to a deep, shifting sheen; huldu fur is beautiful enough that traders ask for it by name. FIX from review: art_eval regen round 1; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING. A creature sprite for RimWorld: the huldu, shown in rear view, seen from behind, so the back, the folded comb, the haunches and the horizontal fluke face the viewer and the eyes and face are hidden. A small, compact, sleek water-hunter, forearm-length, sized to press flat along a human arm. Its whole body is covered in smooth hairless velvet skin in a deep slate-teal tone, matte and slightly damp. A distinct dorsal comb runs along the spine from the nape to the base of the tail, made of wet-looking strands folded flat against the body in a paler glossy shade. This comb is the only fur-like texture on the animal. Two short arms sit high on the chest, each ending in a long-fingered, flexible gripping hand with sucker-like pads whose fingers curl all the way round, made to cling to and wrap around a human forearm. Behind the short, rounded body, a broad horizontal whale-like fluke is spread flat as the tail. It hunts underwater, drives prey against rock with sweeps of the fluke, and can drag itself onto land on its arms and hop off the fluke. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 3; fixes: F_INCONSISTENT, OWNER_NOTE_IGNORED, F_SIZE_JUMP. Draw the SAME individual animal as the attached reference image (its accepted east view): same anatomy, same proportions, same warm brown fur colour and sheen, same cream flank markings, same tail fin shape, same size on the canvas, now seen in rear view, from behind. A creature sprite for RimWorld: the huldu, a small, sleek, forearm-length water-hunter built like an otter, with a dense, oiled, luxurious brown coat that dries to a deep, shifting sheen. In this rear view the back, the folded dorsal comb, the haunches and the tail fin face the viewer, and the eyes and face are hidden. The warm brown fur-textured back has exactly the tone and sheen of the east view, with cream showing only along the flanks at the edges of the body. A dorsal comb of wet-looking strands, in the same brown family as the coat, lies folded flat along the spine from the nape to the base of the tail. Two short arms sit high on the chest; their long-fingered, flexible gripping hands, made to cling to and wrap around a human forearm, show at the sides of the shoulders. The torso is full and rounded, filling the canvas at the same height and the same shoulder width as the south view. Behind the haunches, the tail fin is the same warm brown and the same shape as the tail in the east view, spread low behind the body and seen from behind. It hunts underwater, drives prey against rock with sweeps of the tail, and can drag itself onto land on its arms and hop off the tail. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.
+
+# Findings that made this render fail
+
+[
+ {
+  "code": "STYLE_EARTHLY",
+  "where": "south.png, east.png, north.png (head, coat, and body silhouette)",
+  "seen": "The creature has an unmistakably Earth river otter head, ears, muzzle, eyes, and brown-and-cream mammalian fur coat with a whale fluke attached to the back end.",
+  "fix": "Give the creature an unmistakably alien head structure, smooth hairless velvet skin, and a folded wet dorsal comb so its face and silhouette read immediately as an extraterrestrial aquatic animal."
+ },
+ {
+  "code": "DEPARTURE_MISSING",
+  "where": "south.png, east.png, north.png (skin surface, dorsal back, limbs, and torso proportions)",
+  "seen": "All three facings show dense brown-and-cream fur instead of hairless velvet skin, lack any folded wet-stranded dorsal comb along the back, have an otter's long torso and tail rather than a compact forearm-clinging body, and show ordinary furry reaching arms rather than forearm-wrapping clinging limbs.",
+  "fix": "Render the creature with smooth hairless velvet skin, a distinct folded wet-stranded dorsal comb running along the spine, clinging limbs shaped to wrap around a forearm, and a compact forearm-length body."
+ }
+]
+Return only the requested JSON object in the final response. Read the referenced image files with the image-reading tool. Do not edit files, run Claude, launch another model, or inspect any other verdict.

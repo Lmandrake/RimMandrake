@@ -1,0 +1,154 @@
+{
+  "installed_east": [
+    [
+      "INFO",
+      "canvas 1024x1024 is the def's rule canvas and exactly 2x the reference's 512x512 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)"
+    ],
+    [
+      "WARN",
+      "0.06% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional."
+    ],
+    [
+      "REJECT",
+      "subject width exceeds the reference by 2.9% of canvas - art outside the footprint overlaps neighbouring buildings in game."
+    ],
+    [
+      "REJECT",
+      "subject height is 431px against the reference's 546px (-21%). A damaged variant may lose area but must still span its footprint."
+    ],
+    [
+      "REJECT",
+      "subject aspect 2.088 against the reference's 1.593 - the art was squashed, not redrawn."
+    ],
+    [
+      "REJECT",
+      "subject origin y=369 against the reference's 238 - the subject sits in a different place on the canvas."
+    ]
+  ],
+  "r1_east": [
+    [
+      "WARN",
+      "0.06% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional."
+    ]
+  ],
+  "installed_south": [
+    [
+      "INFO",
+      "canvas 1024x1024 is the def's rule canvas and exactly 2x the reference's 512x512 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)"
+    ],
+    [
+      "WARN",
+      "0.05% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional."
+    ],
+    [
+      "REJECT",
+      "subject width is 855px against the reference's 646px (+32%). A damaged variant may lose area but must still span its footprint."
+    ],
+    [
+      "REJECT",
+      "subject width exceeds the reference by 20.4% of canvas - art outside the footprint overlaps neighbouring buildings in game."
+    ],
+    [
+      "REJECT",
+      "subject height is 460px against the reference's 546px (-16%). A damaged variant may lose area but must still span its footprint."
+    ],
+    [
+      "REJECT",
+      "subject aspect 1.859 against the reference's 1.183 - the art was squashed, not redrawn."
+    ],
+    [
+      "REJECT",
+      "subject origin x=84 against the reference's 188 - the subject sits in a different place on the canvas."
+    ],
+    [
+      "REJECT",
+      "subject origin y=340 against the reference's 238 - the subject sits in a different place on the canvas."
+    ],
+    [
+      "WARN",
+      "covers 119% of the reference's area - the subject gained material."
+    ]
+  ],
+  "r1_south": [
+    [
+      "WARN",
+      "0.05% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional."
+    ],
+    [
+      "REJECT",
+      "subject width is 855px against the reference's 769px (+11%). A damaged variant may lose area but must still span its footprint."
+    ],
+    [
+      "REJECT",
+      "subject width exceeds the reference by 8.4% of canvas - art outside the footprint overlaps neighbouring buildings in game."
+    ],
+    [
+      "REJECT",
+      "subject aspect 1.859 against the reference's 1.672 - the art was squashed, not redrawn."
+    ],
+    [
+      "REJECT",
+      "subject origin x=84 against the reference's 127 - the subject sits in a different place on the canvas."
+    ]
+  ],
+  "installed_north": [
+    [
+      "INFO",
+      "canvas 1024x1024 is the def's rule canvas and exactly 2x the reference's 512x512 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)"
+    ],
+    [
+      "WARN",
+      "0.07% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional."
+    ],
+    [
+      "REJECT",
+      "subject width is 937px against the reference's 760px (+23%). A damaged variant may lose area but must still span its footprint."
+    ],
+    [
+      "REJECT",
+      "subject width exceeds the reference by 17.3% of canvas - art outside the footprint overlaps neighbouring buildings in game."
+    ],
+    [
+      "REJECT",
+      "subject height is 460px against the reference's 742px (-38%). A damaged variant may lose area but must still span its footprint."
+    ],
+    [
+      "REJECT",
+      "subject aspect 2.037 against the reference's 1.024 - the art was squashed, not redrawn."
+    ],
+    [
+      "REJECT",
+      "subject origin x=43 against the reference's 132 - the subject sits in a different place on the canvas."
+    ],
+    [
+      "REJECT",
+      "subject origin y=340 against the reference's 42 - the subject sits in a different place on the canvas."
+    ],
+    [
+      "WARN",
+      "covers 142% of the reference's area - the subject gained material."
+    ]
+  ],
+  "r1_north": [
+    [
+      "WARN",
+      "0.07% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional."
+    ],
+    [
+      "REJECT",
+      "subject width is 937px against the reference's 672px (+39%). A damaged variant may lose area but must still span its footprint."
+    ],
+    [
+      "REJECT",
+      "subject width exceeds the reference by 25.9% of canvas - art outside the footprint overlaps neighbouring buildings in game."
+    ],
+    [
+      "REJECT",
+      "subject aspect 2.037 against the reference's 1.461 - the art was squashed, not redrawn."
+    ],
+    [
+      "REJECT",
+      "subject origin x=43 against the reference's 176 - the subject sits in a different place on the canvas."
+    ]
+  ]
+}

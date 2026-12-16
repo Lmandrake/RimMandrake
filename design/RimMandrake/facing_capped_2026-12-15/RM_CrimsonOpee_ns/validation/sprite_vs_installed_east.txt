@@ -1,0 +1,29 @@
+COMMAND: python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/installed_east.png --candidate /home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/east.png --drawsize 9
+installed_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  18.7%   solid px 49,148
+  subject   435x273 at (38,119)  aspect 1.593
+  centroid  (259,267)
+  alpha mix clear 81.06% | fringe 0.19% | mid 1.00% | solid 17.55%
+  corners   [0, 0, 0, 0]
+  sha256    634be5a35ba3e83e
+
+east.png
+  canvas    1024x1024   aspect 1.000
+  alpha     yes
+  coverage  15.5%   solid px 162,073
+  subject   900x429 at (62,371)  aspect 2.098
+  centroid  (488,603)
+  alpha mix clear 84.44% | fringe 0.10% | mid 0.52% | solid 0.04%
+  corners   [0, 0, 0, 0]
+  sha256    6217bf52c98cff94
+
+REJECT subject width exceeds the reference by 2.9% of canvas - art outside the footprint overlaps neighbouring buildings in game.
+REJECT subject height is 429px against the reference's 546px (-21%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 2.098 against the reference's 1.593 - the art was squashed, not redrawn.
+REJECT subject origin y=371 against the reference's 238 - the subject sits in a different place on the canvas.
+WARN   0.10% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+INFO   canvas 1024x1024 is the def's rule canvas and exactly 2x the reference's 512x512 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)
+
+4 blocking problem(s) - do not deploy this.

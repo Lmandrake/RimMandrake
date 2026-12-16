@@ -1,0 +1,37 @@
+{
+  "group": "1c_SWBestiary",
+  "row": {
+    "id": "arteval_RSW_Dragonsnake__Dragonsnake_D_r3_n",
+    "rimflow_item_id": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+    "target_def": "RSW_Dragonsnake",
+    "target_texpath": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D",
+    "facings": [
+      "north"
+    ],
+    "priority": 7,
+    "biome_neutral": true,
+    "module": "swimmer",
+    "owner_ruling": {
+      "by": "question card",
+      "item": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+      "card": "2026-10-26 card \u2192 Art audit across all creatures",
+      "row": "RSW_Dragonsnake"
+    },
+    "slot": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D",
+    "canvas_w": 512,
+    "canvas_h": 512,
+    "canon_reference": "/home/mandrake/rm/bench/src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_east.png",
+    "prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the dragonsnake. Dragonsnakes (also spelled 'dragon snakes') were large, semi-aquatic predatory reptiles that dwelled in the muddy waters of various planets, including Dagobah and Nal Hutta. Dragonsnakes were large serpentlike beasts with sharp fangs and bioluminescent spots along their backs. Although voracious, they were incapable of digesting metal (a lucky escape for some heroic droids!). The dragonsnake \"Bright-Eyes\" displayed a degree of extreme intelligence and cunning. FIX from review: art_eval regen round 1; fixes: F_SIZE_JUMP, OWNER_NOTE_IGNORED. Draw the SAME individual animal as the attached reference images (its accepted east side view and south front view): same anatomy, same proportions, same colours and markings, and the same large size on the canvas. A creature sprite for RimWorld: the dragonsnake, a large semi-aquatic predatory serpentine reptile of muddy swamp waters, with a thick muscular body, and a row of glowing bioluminescent spots along its back. This is the rear view, seen from behind: the broad back with its line of bioluminescent spots runs away from the viewer, the thick haunches and tail base fill the foreground, and the head and eyes sit hidden behind the body mass. The rear view fills the canvas at the same size as the front view: the same body width (about 395 px across) and the same foreshortened height (about 380 px), centred on the same footprint, the whole animal visible with nothing cut off. Realistic painterly vanilla RimWorld sprite style with a clean dark outline and soft painted edges in a deeper shade of the local colour. Exactly ONE creature, centred. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 3; fixes: F_INCONSISTENT. Draw the SAME individual animal as the attached reference images (its accepted east side view and south front view): same anatomy, same proportions, same colours, same large size on the canvas, and the same yellow-green scale mottling on the back. A creature sprite for RimWorld: the dragonsnake, a large semi-aquatic predatory serpentine reptile of muddy swamp waters, with a thick muscular body covered in scales. Its back carries irregular yellow-green mottled markings set into the scales, soft uneven patches of luminous yellow-green spread across the back, with the same scale, distribution and brightness as on the accepted east side view and south front view. This is the rear view, seen from behind: the broad scaly back with its yellow-green mottling runs away from the viewer, the thick haunches and tail base fill the foreground, and the head and eyes sit hidden behind the body mass. The rear view fills the canvas at the same size as the front view: the same body width (about 395 px across) and the same foreshortened height (about 380 px), centred on the same footprint, the whole animal visible with nothing cut off. Realistic painterly vanilla RimWorld sprite style with a clean dark outline and soft painted edges in a deeper shade of the local colour. Exactly ONE creature, centred. Fully transparent background: no ground, no water, no shadow, no text, no border."
+  },
+  "round": 3,
+  "kind": "view",
+  "decisions": [],
+  "installed": null,
+  "reason": "N is a full-length dorsal top-down crocodilian (snout at top, tail down, h0.97); S/E are side-camera views",
+  "judged": {
+    "north": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/norm/r3/RSW_Dragonsnake__Dragonsnake_D_n/north.png"
+  },
+  "spec": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/specs/r3/RSW_Dragonsnake__Dragonsnake_D_n.spec.json",
+  "done": "ESCALATE",
+  "escalated_to": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS"
+}

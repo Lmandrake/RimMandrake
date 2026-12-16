@@ -1,0 +1,138 @@
+{
+  "unannotated_facing_scale_truth": {
+    "verdict": "FLAG",
+    "flags": [
+      {
+        "facing": "north",
+        "key": "d_north",
+        "value": 1.437,
+        "band": [
+          0.62626953125,
+          1.20009765625
+        ]
+      },
+      {
+        "facing": "north",
+        "key": "feet",
+        "value": 0.0742,
+        "band": [
+          -0.03,
+          0.03
+        ]
+      }
+    ],
+    "fixes": {
+      "north": {
+        "action": "rescale",
+        "scale": 0.7352,
+        "target": 1.0564,
+        "width_after": 0.415,
+        "why": "common S+N factor (keeps N:S width)"
+      },
+      "south": {
+        "action": "rescale",
+        "scale": 0.7352,
+        "target": 0.7923,
+        "width_after": 0.464,
+        "why": "common S+N factor (keeps N:S width)"
+      }
+    },
+    "severity": 0.197,
+    "feet_off": {
+      "north": 0.0742
+    },
+    "ratios": {
+      "w_south": 0.631,
+      "e_south": 1.078,
+      "d_south": 1.078,
+      "w_north": 0.564,
+      "e_north": 1.437,
+      "d_north": 1.437,
+      "ns": 1.333,
+      "nsw": 0.893
+    }
+  },
+  "local_rigid_ground_row": {
+    "north": 349,
+    "reason": "rear hind claws end at raw row 816; tail continues toward viewer to raw row 950"
+  },
+  "rigid_body_judge": {
+    "ratios": {
+      "w_south": 0.6314,
+      "e_south": 1.0777,
+      "d_south": 1.0777,
+      "w_north": 0.5642,
+      "e_north": 1.0874,
+      "d_north": 1.0874,
+      "ns": 1.009,
+      "nsw": 0.8935
+    },
+    "flags": [],
+    "views": {
+      "south": "elevation",
+      "north": "elevation"
+    },
+    "severity": 0.0,
+    "fixes": {}
+  },
+  "rigid_feet_offsets": {},
+  "per_file_checks": {
+    "east": {
+      "transparency": [],
+      "boundaries": []
+    },
+    "south": {
+      "transparency": [],
+      "boundaries": []
+    },
+    "north": {
+      "transparency": [],
+      "boundaries": []
+    }
+  },
+  "measurements": {
+    "east": {
+      "feet": 3,
+      "W": 512,
+      "H": 512,
+      "x0": 11,
+      "y0": 245,
+      "x1": 501,
+      "y1": 347,
+      "h": 0.201171875,
+      "w": 0.958984375,
+      "area": 0.07932662963867188,
+      "bottom": 0.6796875,
+      "cx": 0.5009765625
+    },
+    "south": {
+      "feet": 3,
+      "W": 512,
+      "H": 512,
+      "x0": 101,
+      "y0": 239,
+      "x1": 410,
+      "y1": 349,
+      "h": 0.216796875,
+      "w": 0.60546875,
+      "area": 0.053714752197265625,
+      "bottom": 0.68359375,
+      "cx": 0.5
+    },
+    "north": {
+      "feet": 2,
+      "W": 512,
+      "H": 512,
+      "x0": 117,
+      "y0": 238,
+      "x1": 393,
+      "y1": 385,
+      "h": 0.2890625,
+      "w": 0.541015625,
+      "area": 0.0523529052734375,
+      "bottom": 0.75390625,
+      "cx": 0.4990234375,
+      "ground": 0.68359375
+    }
+  }
+}

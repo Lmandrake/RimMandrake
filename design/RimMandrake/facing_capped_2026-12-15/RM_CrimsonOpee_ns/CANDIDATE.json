@@ -1,0 +1,247 @@
+{
+  "subject": "RM_CrimsonOpee_ns",
+  "item": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS",
+  "state": "CANDIDATE_ONLY_PENDING_PARENT_REVIEW",
+  "complete_set_generated": true,
+  "accepted": false,
+  "installed": false,
+  "generator": "built-in image_gen.imagegen",
+  "generator_calls": 3,
+  "regeneration_retries": 0,
+  "retry_setting_read": {
+    "testing.art_eval.regen_rounds_before_escalate": 3,
+    "revision": 1191,
+    "existing_round": 3,
+    "counters_modified": false
+  },
+  "source_json": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/source.json",
+  "exact_slot": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee",
+  "target_def": "RM_CrimsonOpee",
+  "art_state": "living swimming creature; no corpse or dessicated slot in source",
+  "scope_resolution": "The Irqit corpse sentence conflicts with the named subject, source.row.target_texpath, race XML and owner notes. Followed the explicitly authoritative source texture slot for Crimson Opee.",
+  "race_xml": "src/RimMandrake/TerminalBiomes/Defs/ThingDefs_Races/RM_SeaBeasts_Invented.xml",
+  "max_drawSize_cells": 9,
+  "target_canvas": [
+    1024,
+    1024
+  ],
+  "achieved_px_per_cell": 113.77777777777777,
+  "resolution_note": "128px/cell target exceeds1024; generator-ceiling canvas per skill. Raw generations retained.",
+  "faces": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/east.png",
+      "sha256": "1c73a41293540066ba4d1521eef5502d6c42901eccf3555d840ceabcba052cd9",
+      "pixel_sha256": "6217bf52c98cff94de82bf737a88d76af9d6a175843d00c51fce3f4b2971a14a",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/raw/east.png",
+      "raw_sha256": "c9372fe403725c3775bb8bb8d6827a65badc2f726565d060836da28f79242332",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-70e0-77e3-9530-d5ae306c1092/exec-cfd1c3da-fce3-4a2e-90ac-5ab5f1b11567.png",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/raw/east.prompt.txt",
+      "derived_from": "refs/installed_east.png and refs/wookieepedia_canon_2.webp",
+      "visible_bbox_alpha_gt16": [
+        62,
+        371,
+        962,
+        800
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "transparent_corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fringe_1_31_pct": 0.1016,
+      "mid_32_223_pct": 0.5194,
+      "coverage_alpha_ge224_pct": 14.9371
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/south.png",
+      "sha256": "1f88de61458babf17c28743d660275280d414a13a32aa5bd131794b4afa389f1",
+      "pixel_sha256": "43b9a74377aabf8eaf2cd7d00a81223a51423887f91338c5aa0b5bd1d6e0f7a2",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/raw/south.png",
+      "raw_sha256": "4016f615537222e7f46988d87aa4dd39c16808a50aa38c13c2ad4a835c48c80d",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-70e0-77e3-9530-d5ae306c1092/exec-3b8bde1b-ad6d-4733-9678-61545a1828e2.png",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/raw/south.prompt.txt",
+      "derived_from": "raw/east.png",
+      "visible_bbox_alpha_gt16": [
+        127,
+        340,
+        896,
+        800
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "transparent_corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fringe_1_31_pct": 0.1148,
+      "mid_32_223_pct": 0.4474,
+      "coverage_alpha_ge224_pct": 18.0197
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/north.png",
+      "sha256": "9a27fa1a970ba423a4ffc1ac8166ff5e6d0d3e3e8fea9810466c1db01e929e5b",
+      "pixel_sha256": "1f793738d234fd787dbf41ff65cf307e3a8febac2f5854a45c3896c9f5726132",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/raw/north.png",
+      "raw_sha256": "b4c488ed3d9115809ebcd4d9e6be0fadb3990f9eb4019a22870325e2323bb2a6",
+      "raw_canvas": [
+        1622,
+        969
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-70e0-77e3-9530-d5ae306c1092/exec-bad19175-2ae1-40fc-9f7e-0199138208b5.png",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/raw/north.prompt.txt",
+      "derived_from": "raw/east.png",
+      "visible_bbox_alpha_gt16": [
+        176,
+        340,
+        848,
+        800
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "transparent_corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fringe_1_31_pct": 0.1294,
+      "mid_32_223_pct": 0.45,
+      "coverage_alpha_ge224_pct": 18.581
+    }
+  },
+  "references": [
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/installed_east.png",
+      "source_at_HEAD": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_east.png",
+      "sha256": "19a9eb4d0cbdc0029d461e857ae5c8ab8c97dabf1cc9fb30245de126d1ee0628"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/installed_south.png",
+      "source_at_HEAD": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_south.png",
+      "sha256": "9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/installed_north.png",
+      "source_at_HEAD": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_north.png",
+      "sha256": "9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_canon_1.webp",
+      "source_at_HEAD": "design/RimStarWars/canon_references/opeeseakiller/wookieepedia_canon_1.webp",
+      "sha256": "b2dc7f7ea1beae716c8c2fe6ae23d8e16d459a8e63510cbccb035fd04fa5d7f9"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_canon_2.webp",
+      "source_at_HEAD": "design/RimStarWars/canon_references/opeeseakiller/wookieepedia_canon_2.webp",
+      "sha256": "5e63caffd91d8b07e0a6c433cb72c1ec7b65ab7a720493c923a069aba87583f9"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_legends_1.webp",
+      "source_at_HEAD": "design/RimStarWars/canon_references/opeeseakiller/wookieepedia_legends_1.webp",
+      "sha256": "9873ab20653a06ae9e305dc637307b4ced622d4a72bf943d2cf697291f816781"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_legends_2.webp",
+      "source_at_HEAD": "design/RimStarWars/canon_references/opeeseakiller/wookieepedia_legends_2.webp",
+      "sha256": "6ceaa8d640c04eda1fb7b8301b52381c08da099d4a5f7ce9ebb488db1149be86"
+    }
+  ],
+  "validation": {
+    "sprite_vs_installed_east": {
+      "exit_code": 1,
+      "log": "validation/sprite_vs_installed_east.txt"
+    },
+    "sprite_vs_installed_south": {
+      "exit_code": 1,
+      "log": "validation/sprite_vs_installed_south.txt"
+    },
+    "sprite_vs_installed_north": {
+      "exit_code": 1,
+      "log": "validation/sprite_vs_installed_north.txt"
+    },
+    "facing_set_audit": {
+      "exit_code": 1,
+      "log": "validation/facing_set_audit.txt"
+    },
+    "facing_scale_lint": {
+      "result": {
+        "verdict": "ok",
+        "flags": [],
+        "fixes": {},
+        "severity": 0.0,
+        "feet_off": {},
+        "ratios": {
+          "w_south": 0.854,
+          "e_south": 1.073,
+          "d_south": 1.073,
+          "w_north": 0.746,
+          "e_north": 1.077,
+          "d_north": 1.077,
+          "ns": 1.004,
+          "nsw": 0.874
+        }
+      },
+      "log": "validation/facing_scale_lint.json"
+    },
+    "art_checks": {
+      "findings": [],
+      "log": "validation/art_checks.json"
+    }
+  },
+  "validation_summary": {
+    "alpha_boundary_duplicate_height_symmetry": "no findings",
+    "elevation_facing_scale_lint": "ok; no flags",
+    "facing_set_audit": "FLAG: major-axis spread 29.3%; other offline audit checks clear; viewpoint skipped --no-llm",
+    "sprite_vs_installed": "REJECT for all three: geometry/aspect/origin changed from installed references; logs retained. This is a whole-set redraw, not a pixel footprint-preserving reskin.",
+    "visual_inspection": "Artist inspected all raw facings and validation/preview.png at 32px/cell. East is profile, south shows eyes/mouth/tongue, north hides face and shows nearest fan and back plates. This is an artist observation, not an independent verdict.",
+    "limits": "Independent camera/canon/style acceptance UNRUN; no model judge launched. Parent must assess rear camera and physical scale versus foreshortening. No in-game test or install."
+  },
+  "outside_outputs_manifest": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/OUTSIDE_OUTPUTS.json",
+  "outside_output_paths": [
+    "/home/mandrake/.codex/generated_images/01a27cc7-70e0-77e3-9530-d5ae306c1092/exec-cfd1c3da-fce3-4a2e-90ac-5ab5f1b11567.png",
+    "/home/mandrake/.codex/generated_images/01a27cc7-70e0-77e3-9530-d5ae306c1092/exec-3b8bde1b-ad6d-4733-9678-61545a1828e2.png",
+    "/home/mandrake/.codex/generated_images/01a27cc7-70e0-77e3-9530-d5ae306c1092/exec-bad19175-2ae1-40fc-9f7e-0199138208b5.png"
+  ],
+  "tool_failures": [
+    {
+      "step": "prior art lookup",
+      "error": "Utils/artpipe_state.py does not exist",
+      "resolution": "Corrected path to Utils/artpipe/artpipe_state.py; successful names-only search found 13 entries and registry hits."
+    }
+  ],
+  "protocol": "Parent writes RESULT.md and owns judging, any retries, landing and install."
+}

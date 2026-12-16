@@ -1,0 +1,66 @@
+{
+  "method": "visible trim alpha >16; suppress alpha <=16 export dust; premultiplied BOX uniform downsample; centered x, bottom y800; no rotation or anisotropic scaling",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "drawSize": 9,
+  "achieved_px_per_cell": 113.77777777777777,
+  "faces": {
+    "east": {
+      "raw_bbox": [
+        16,
+        311,
+        1239,
+        894
+      ],
+      "scale": 0.7358953393295176,
+      "fit_size": [
+        900,
+        429
+      ],
+      "offset": [
+        62,
+        371
+      ]
+    },
+    "south": {
+      "raw_bbox": [
+        27,
+        288,
+        1225,
+        1005
+      ],
+      "scale": 0.6415620641562064,
+      "fit_size": [
+        769,
+        460
+      ],
+      "offset": [
+        127,
+        340
+      ]
+    },
+    "north": {
+      "raw_canvas": [
+        1622,
+        969
+      ],
+      "raw_bbox": [
+        212,
+        78,
+        1418,
+        903
+      ],
+      "scale": 0.5575757575757576,
+      "fit_size": [
+        672,
+        460
+      ],
+      "offset": [
+        176,
+        340
+      ]
+    }
+  }
+}

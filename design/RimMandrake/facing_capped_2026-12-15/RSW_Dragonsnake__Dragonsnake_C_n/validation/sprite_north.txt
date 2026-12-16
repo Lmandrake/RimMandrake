@@ -1,0 +1,28 @@
+Dragonsnake_C_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  17.2%   solid px 45,036
+  subject   258x442 at (142,55)  aspect 0.584
+  centroid  (266,239)
+  alpha mix clear 81.74% | fringe 1.08% | mid 0.65% | solid 0.52%
+  corners   [0, 0, 0, 0]
+  sha256    bb0d243c2e23e694
+
+north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  7.1%   solid px 18,729
+  subject   323x179 at (61,233)  aspect 1.804
+  centroid  (253,319)
+  alpha mix clear 92.86% | fringe 0.00% | mid 0.34% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    52ddcc66254d8dc3
+
+REJECT subject width is 323px against the reference's 258px (+25%). A damaged variant may lose area but must still span its footprint.
+REJECT subject width exceeds the reference by 12.7% of canvas - art outside the footprint overlaps neighbouring buildings in game.
+REJECT subject height is 179px against the reference's 442px (-60%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 1.804 against the reference's 0.584 - the art was squashed, not redrawn.
+REJECT subject origin x=61 against the reference's 142 - the subject sits in a different place on the canvas.
+REJECT subject origin y=233 against the reference's 55 - the subject sits in a different place on the canvas.
+
+6 blocking problem(s) - do not deploy this.

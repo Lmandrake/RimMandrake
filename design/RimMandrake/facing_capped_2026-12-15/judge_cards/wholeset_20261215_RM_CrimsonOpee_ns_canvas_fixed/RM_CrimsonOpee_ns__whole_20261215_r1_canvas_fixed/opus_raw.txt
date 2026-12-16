@@ -1,0 +1,90 @@
+{
+  "schema": "rm-art-eval/opus@v1",
+  "subject": "RM_CrimsonOpee_ns",
+  "observed": {
+    "facings.png": "Three views (south, east, north) of a rust-red armored aquatic creature on a checkerboard at one shared scale. All three share a mottled rust-orange segmented shell with small pale crusty clusters, orange-red ribbed pectoral fins with pale grey-blue rims, six jointed rust-red legs, and two long curved orange antennae tipped with glossy purple bulbs flanking a small central forehead nub. South faces straight forward with an open toothed mouth and pink tongue hanging out; east is a right-facing side profile with the tongue extended forward and a tall vertical scalloped tail fin; north faces straight away with a wide horizontal scalloped tail fan spread across the bottom.",
+    "south.png": "Full-resolution front view of the creature facing straight toward the camera. Wide gaping circular mouth lined with sharp pale conical teeth, fleshy pink tongue extending out and curving downward, two orange eyes above the mouth corners, two long orange stalks curving up and outward to left and right with purple bulbous tips, a small vertical nub between their bases, overlapping rounded rust-red carapace plates dotted with six small pale clusters, two broad ribbed orange-red pectoral fins with pale grey-blue scalloped outer margins extending symmetrically to the sides, three pairs of segmented rust-red legs beneath, and the top scalloped edge of a horizontal tail fan peeking up behind the carapace. Clean transparent background.",
+    "east.png": "Full-resolution right-facing side profile of the creature. Open toothed jaws on the right with a long pink tongue projecting horizontally forward, one visible orange eye, two long curved orange antennae with purple bulbous tips arcing backward over the dorsum from beside a small forehead nub, overlapping rust-red carapace plates each ending in a sharp backward-pointing dorsal spine creating a serrated crest down the back, pale clusters scattered on the plates, a ribbed orange-red pectoral fin with a pale edge behind the head, three segmented crustacean legs angling downward and back along the underside, and a large vertical ribbed caudal fin with six scalloped points along its vertical trailing edge on the left. Clean transparent background.",
+    "north.png": "Full-resolution rear view of the creature facing directly away from the camera, with no face, mouth, or eyes visible. Smooth overlapping rounded rust-red carapace plates dotted with six pale clusters slope forward toward a small central nub and two orange antennae curving outward to left and right with purple bulbous tips. Two rounded ribbed orange-red pectoral fins with pale rims project from the front sides, three pairs of segmented crustacean legs splay symmetrically outward on left and right, and a large, wide horizontal scalloped tail fan spreads flat across the lower foreground. Clean transparent background.",
+    "scale.png": "The east-facing creature placed on flat brown ground beside a vanilla RimWorld human and rat. At normal play (32 px/cell), the creature spans roughly seven to eight cells in total length including its tongue and tail, dwarfing the human and reading sharply in silhouette and color against the brown terrain. At max zoom (114 px/cell, cropped by the panel frame), the brushwork, barnacle texture, and segmented carapace plates stay crisp with clean edges and no halo.",
+    "canon_pictures.png": "Four reference images of the Star Wars opee sea killer: a Legends side profile, a movie still showing the creature extending its long tongue at a submarine, a large Canon front-three-quarter render showing the rust-red armored carapace, twin purple-tipped antennae, gaping toothed jaws, reddish pectoral fins, and crustacean legs, and a Canon side profile facing right with a long pink tongue extended forward and a tapering segmented tail."
+  },
+  "nearest_earth_animal": "anglerfish",
+  "checklist": {
+    "SOUTH_FRONT": {
+      "status": "ok",
+      "seen": "south.png shows a direct front view with both eyes, gaping toothed mouth, and extended tongue facing straight toward the camera."
+    },
+    "NORTH_REAR": {
+      "status": "ok",
+      "seen": "north.png shows only the rear of the creature—segmented carapace sloping away, tail fan in the foreground, legs, pectoral fins, and antennae—with no face, eyes, or mouth."
+    },
+    "NO_OVERHEAD": {
+      "status": "ok",
+      "seen": "east.png is a true side profile, while south.png and north.png use the angled orthographic game camera showing front and rear elevations rather than straight top-down views."
+    },
+    "SAME_SIZE": {
+      "status": "ok",
+      "seen": "Measured visible-alpha heights are 460 px (south), 429 px (east), and 460 px (north), a 7% spread well within 15%, and all three facings match in visual scale on facings.png."
+    },
+    "SAME_ANIMAL": {
+      "status": "fail",
+      "seen": "Palette, barnacles, legs, pectoral fins, and antennae match well across facings, but the tail fan flips plane by 90 degrees—drawn as a tall vertical fish caudal fin in east.png and as a wide horizontal crustacean tail fan in north.png (and horizontally behind the back in south.png). In addition, east.png has prominent sharp sawtooth dorsal spines on every carapace plate that do not appear on the smooth rounded dorsal plates of south.png and north.png."
+    },
+    "SIGNATURE": {
+      "status": "ok",
+      "seen": "The rust-red barnacled opee body and the long pink tongue already extended out of its open toothed mouth are clearly visible and legible."
+    },
+    "ALIEN": {
+      "status": "ok",
+      "seen": "Combining an armored crustacean carapace, six jointed legs, twin purple-tipped lure antennae, pectoral fins, and a gaping toothed mouth with a long protruding tongue, it reads immediately as an alien sea predator rather than an Earth anglerfish."
+    },
+    "DEPARTURES": {
+      "status": "ok",
+      "seen": "1. barnacled rust-red body: present across south, east, and north with mottled rust-red armor and pale barnacle clusters. 2. tongue already out as a lure: present as a long protruding pink tongue in south and east (occluded in rear north view). 3. a crustacean-fish hybrid with segmented back and tail fan, the opee sea-killer form: present with segmented carapace, six crustacean legs, pectoral fins, twin lure antennae, and tail fan matching the canon opee design."
+    },
+    "STYLE": {
+      "status": "ok",
+      "seen": "Painterly, realistic organic rendering with textured carapace plates, fleshy gums, and fine fin ribbing; no heavy black outlines, no cel shading, and not cute or photographic."
+    },
+    "OURS": {
+      "status": "ok",
+      "seen": "Original painterly sprite art generated for this mod, distinct from vanilla sprites and from the photographic/3D canon reference stills."
+    },
+    "ALPHA": {
+      "status": "ok",
+      "seen": "All three facings have clean real alpha cut-outs on facings.png and scale.png with no backdrop, halo, water, or baked floor shadow."
+    },
+    "SCALE": {
+      "status": "ok",
+      "seen": "In scale.png, the creature is a massive aquatic predator many times the size of a human (fitting drawSize [9, 9] and the opee sea-killer concept)."
+    },
+    "LEGIBLE": {
+      "status": "ok",
+      "seen": "At 32 px/cell in scale.png, the rust-red body, open toothed mouth, extended pink tongue, arching antennae, legs, and tail fan separate clearly from the brown ground as bold shapes."
+    }
+  },
+  "findings": [
+    {
+      "code": "F_INCONSISTENT",
+      "where": "east.png vs north.png and south.png (tail fan)",
+      "seen": "In east.png the tail terminates in a tall vertical fish-like caudal fin seen broadside with six vertical scalloped lobes, whereas in north.png the tail spreads into a wide horizontal crustacean-like fan across the bottom of the body (and peeks horizontally above the carapace in south.png), rotating the tail plane 90 degrees between facings.",
+      "quote": "Every structure (horns, fans, sails, tails) is present and turns with the body in every view — a crest or fan that is a front-facing wheel on south AND north but a lengthwise sail on east has not turned with the body: `F_INCONSISTENT`.",
+      "confidence": 0.7,
+      "model_severity": "blocking",
+      "fix": "Orient the scalloped tail fan consistently in the horizontal crustacean plane across all facings, appearing broad and flat-angled from behind in north and south and foreshortened edge-on with slight top-surface tilt in the east side profile."
+    },
+    {
+      "code": "F_INCONSISTENT",
+      "where": "east.png vs south.png and north.png (dorsal carapace ridge)",
+      "seen": "In east.png each carapace segment ends in a sharp backward-pointing dorsal spine forming a prominent sawtooth crest down the back, whereas south.png and north.png depict smooth, rounded overlapping plate arches with no midline spines.",
+      "quote": "facings disagree on anatomy/palette, or a structure does not turn with the body",
+      "confidence": 0.45,
+      "model_severity": "polish",
+      "fix": "Match the dorsal carapace contour across all three facings by showing subtle midline spine tips along the arched plates in south and north to align with the serrated dorsal profile in east."
+    }
+  ],
+  "overall": "weak",
+  "needs_call_why": "All core identity checks (face-free north rear view, front south view, opee canon match, barnacles, extended tongue, painterly style, clean alpha, scale, and 32 px legibility) are strong, but the tail fan flips 90 degrees from a vertical fish caudal fin in east.png to a wide horizontal lobster-like fan in north.png and south.png (and the serrated dorsal spines on east are missing on south and north); a second reviewer should judge whether the tail-plane flip requires redrawing east or north.",
+  "proposals": []
+}

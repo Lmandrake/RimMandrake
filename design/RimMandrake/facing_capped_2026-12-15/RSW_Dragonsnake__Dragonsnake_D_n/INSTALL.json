@@ -1,0 +1,102 @@
+{
+  "subject": "RSW_Dragonsnake__Dragonsnake_D_n",
+  "run": "fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1",
+  "decision": "ACCEPT",
+  "revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_east.png",
+      "e04d3c7b178b97dc4f5aeb952f541e942740a811b7fd12faf290b5f0fc0787b3",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_south.png",
+      "b2b37e76533194f38b1da666979b60a763f90f0cf83ea5a2760742b69f6fe961",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_north.png",
+      "583d864b78fd1163dc59e256bc63c3a8462034429f1a42df5f69163a6a29af4b",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "installs": [
+    {
+      "facing": "east",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_east.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/east.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_east.png\", \"old\": \"e04d3c7b178b97dc4f5aeb952f541e942740a811b7fd12faf290b5f0fc0787b3\", \"new\": \"f6043d75d3e214aa334eefd818156992b7a3476182de16329d60f196beb85c15\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/dragonsnake_norths_stuck_sheet_2026-11-04.html \u2014 1 row(s)\n",
+      "previous_sha256": "e04d3c7b178b97dc4f5aeb952f541e942740a811b7fd12faf290b5f0fc0787b3",
+      "installed_sha256": "f6043d75d3e214aa334eefd818156992b7a3476182de16329d60f196beb85c15"
+    },
+    {
+      "facing": "south",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_south.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/south.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_south.png\", \"old\": \"b2b37e76533194f38b1da666979b60a763f90f0cf83ea5a2760742b69f6fe961\", \"new\": \"b9e0c884461fcdf39f6d9c5cdcf23c8499535733042c73882ea16f6a5af68075\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/dragonsnake_norths_stuck_sheet_2026-11-04.html \u2014 1 row(s)\n",
+      "previous_sha256": "b2b37e76533194f38b1da666979b60a763f90f0cf83ea5a2760742b69f6fe961",
+      "installed_sha256": "b9e0c884461fcdf39f6d9c5cdcf23c8499535733042c73882ea16f6a5af68075"
+    },
+    {
+      "facing": "north",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_north.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/north.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_north.png\", \"old\": \"583d864b78fd1163dc59e256bc63c3a8462034429f1a42df5f69163a6a29af4b\", \"new\": \"1703e742666b14ac818396f1478bf56a6a0b9948113ef80fe7226344d8f200b2\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/dragonsnake_norths_stuck_sheet_2026-11-04.html \u2014 1 row(s)\n",
+      "previous_sha256": "583d864b78fd1163dc59e256bc63c3a8462034429f1a42df5f69163a6a29af4b",
+      "installed_sha256": "1703e742666b14ac818396f1478bf56a6a0b9948113ef80fe7226344d8f200b2"
+    }
+  ]
+}

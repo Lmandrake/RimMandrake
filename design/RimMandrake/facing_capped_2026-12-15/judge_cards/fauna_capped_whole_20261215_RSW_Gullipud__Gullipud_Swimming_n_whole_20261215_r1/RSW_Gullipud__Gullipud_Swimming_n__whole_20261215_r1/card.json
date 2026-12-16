@@ -1,0 +1,103 @@
+{
+ "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+ "label": "gullipud",
+ "template": "creature",
+ "module": "swimmer",
+ "candidate": "whole_20261215_r1",
+ "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+ "description": "Gullipuds were bulky, loose-skinned, self-inflating amphibians native to the swamps of the planet Naboo. As they were small and easy prey for other animals, like pikobis, gullipuds would extend their spine to make themselves harder to catch and swallow. Due to their physical similarities to the more common gorg these creatures may have been unintentionally transported to various worlds as livestock, only to escape into the wild and establish themselves.",
+ "tier": "RSW_",
+ "invented": true,
+ "size": {
+  "drawSize": [
+   1.0,
+   1.0
+  ]
+ },
+ "source": "RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Gullipud.xml",
+ "owner_kept": false,
+ "graphic_class": "Graphic_Multi",
+ "kept_install": [],
+ "departures": [],
+ "earth_body_named": false,
+ "body_plan": "swimmer",
+ "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud. Gullipuds were bulky, loose-skinned, self-inflating amphibians native to the swamps of the planet Naboo. As they were small and easy prey for other animals, like pikobis, gullipuds would extend their spine to make themselves harder to catch and swallow. Due to their physical similarities to the more common gorg these creatures may have been unintentionally transported to various worlds as livestock, only to escape into the wild and establish themselves. FIX from review: art_eval regen round 1; fixes: F_SIZE_JUMP, F_INCONSISTENT, F_SIZE_JUMP, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud, a bulky, loose-skinned, self-inflating amphibian of the Naboo swamps, with a spine it can extend to be harder to swallow. This is the rear view, seen from behind: the back, the broad inflated haunches and the rump face the viewer, and the eyes are hidden. The body is as wide and as bulky as in the front view: a broad, rounded, inflated torso and haunches with loose skin, filling the canvas to the same scale as the other facings, centred, whole body visible with nothing cut off. The red dorsal stripe runs as one bare, uninterrupted band down the middle of the back. The hooked spines are scattered over the back and flanks in rows beside the stripe, in the same places as on the side view. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_SIZE_JUMP, F_SIZE_JUMP. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same body bulk, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud, a bulky, loose-skinned, self-inflating amphibian of the Naboo swamps, with a spine it can extend to be harder to swallow. This is the rear view, seen from behind: the back, the broad inflated haunches and the rump face the viewer, and the eyes are hidden. The body is drawn at full size and full breadth, as wide and as heavy as in the front view: a wide, round, inflated rump and torso with loose skin bulging out on both sides, spanning about 85% of the canvas width and about 80% of its height, at the same scale as the other facings. The widest part of the silhouette is the pair of broad inflated haunches. The animal is centred with its whole body visible inside the canvas. The red dorsal stripe runs as one bare, uninterrupted band down the middle of the back. The hooked spines are scattered over the back and flanks in rows beside the stripe, in the same places as on the side view. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred. Fully transparent background, with the animal alone on the canvas.",
+ "owner_notes": [],
+ "source_artpipe_job": "arteval_RSW_Gullipud__Gullipud_Swimming_r3_n",
+ "artpipe_job": "direct_facing_capped_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r1",
+ "target_texpath": "swanimals/Gullipud/Gullipud_Swimming",
+ "description_source": "src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Gullipud.xml",
+ "drawsize_source": "Current PawnKindDef graphic with exact target_texpath; largest matching life stage",
+ "canon": {
+  "must_show": [
+   "BODY PLAN: a bulky, loose-skinned amphibian with stubby legs that can inflate into a round ball",
+   "Small frog-like face with big eyes and a wide mouth",
+   "Small hooked red-brown spines over the body and a dark red stripe down the back",
+   "COLOUR LAYOUT: orange to peach skin, paler belly",
+   "NEGATIVE: not a smooth green frog or a fish"
+  ],
+  "engine_limits": [],
+  "source": "design/RimStarWars/canon_references/gullipud/description.md"
+ },
+ "departures_stale": "departures_brief@v2",
+ "canvas_px": {
+  "south": [
+   256,
+   256
+  ],
+  "east": [
+   256,
+   256
+  ],
+  "north": [
+   256,
+   256
+  ]
+ },
+ "panels": {
+  "south": "south.png",
+  "east": "east.png",
+  "north": "north.png",
+  "scale": "scale.png",
+  "siblings": "siblings.png",
+  "canon_pictures": "canon_pictures.png",
+  "facings": "facings.png"
+ },
+ "image_sha256": {
+  "south.png": "b78b7a4e7678c2ba3bb2378dae3e8a2a0340e102dc487970384a3de02cbc3179",
+  "east.png": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8",
+  "north.png": "35219d2dc2b643d5dc7cf227a767cefb4693db98a0338850fa34265efc144ce6",
+  "scale.png": "e1b8ffaee51f51b525dfc63e216260da449990c1644a7b3bb1d3df24d892b71f",
+  "siblings.png": "9836e84901e06e86b3f0fa8a6baf4d390743f602f8330c061a5dc0470e224703",
+  "canon_pictures.png": "d71c5af0d57231d8dd850ca1705f2ae8c62f094e3061a9e0a86a994d1799a7f3",
+  "facings.png": "a882385736c09fa06f28046cf09c4120c20ee326472d0ccbc2d6a682e0ee2378"
+ },
+ "source_sha256": {
+  "south": "b78b7a4e7678c2ba3bb2378dae3e8a2a0340e102dc487970384a3de02cbc3179",
+  "east": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8",
+  "north": "35219d2dc2b643d5dc7cf227a767cefb4693db98a0338850fa34265efc144ce6",
+  "scale": "82bcb27094d191b1971d8be4c2ea974b5bf1c83bc39ccbcf15d6c9973437ef9d",
+  "siblings_Gullipud_Swimming_south": "a0ad04620a3612c17199610e26d3213f2833ae8add83ef30a1248134bd7613a9",
+  "siblings_Gullipud_Swimming_east": "b6b6e702d705af1e186581beba10b6107a219fc961548f33f617e948978a6e2f",
+  "siblings_Gullipud_east": "222cdf31ac0fa9e230c30c0706f104a55adf80f42c6c9b2a49b0ede9743c23c8",
+  "siblings_Gullipud_Swimming_north": "6bf2a3ef3f12bc8c856775f7a5fedc5d605bbb9afd2414c336ef440bf8ef5d01",
+  "canon_pictures_wookieepedia_canon_1": "e56fdcb223bf16dc5fb9fc9f90011c340c3c965ab501b7aa2d710c075a9ee494",
+  "canon_pictures_wookieepedia_canon_2": "10bc4d3a5b39717ea025342759a015d141d8b2d86f3a73a09b5e80c1eff38c57"
+ },
+ "gates": {
+  "alpha": {
+   "south": true,
+   "east": true,
+   "north": true
+  },
+  "visible_height_px": {
+   "south": 78,
+   "east": 92,
+   "north": 98
+  },
+  "duplicates": [],
+  "height_spread": 0.256,
+  "height_spread_flag": true
+ },
+ "card_sha": "ad4445cb16f73324"
+}

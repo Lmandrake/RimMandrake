@@ -1,0 +1,21 @@
+{
+  "generator": "built-in image_gen.imagegen",
+  "outputs": [
+    {
+      "facing": "east",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-70e0-77e3-9530-d5ae306c1092/exec-cfd1c3da-fce3-4a2e-90ac-5ab5f1b11567.png",
+      "local_raw": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/raw/east.png"
+    },
+    {
+      "facing": "south",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-70e0-77e3-9530-d5ae306c1092/exec-3b8bde1b-ad6d-4733-9678-61545a1828e2.png",
+      "local_raw": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/raw/south.png"
+    },
+    {
+      "facing": "north",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-70e0-77e3-9530-d5ae306c1092/exec-bad19175-2ae1-40fc-9f7e-0199138208b5.png",
+      "local_raw": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/raw/north.png"
+    }
+  ],
+  "note": "Original generator files remain in place; project copies under raw/."
+}

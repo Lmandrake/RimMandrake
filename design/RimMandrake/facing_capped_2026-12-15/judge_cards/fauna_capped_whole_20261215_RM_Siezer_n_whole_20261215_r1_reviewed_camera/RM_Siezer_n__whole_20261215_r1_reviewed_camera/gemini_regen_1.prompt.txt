@@ -1,0 +1,75 @@
+<!-- version: regen_prompt_edit@v2 -->
+# Task: turn review findings into the next generator prompt
+
+You write the prompt for the NEXT render of one RimWorld sprite. The input has three parts: the subject's description,
+the previous generator prompt (if any), and the review findings that made this render fail. A reroll with the same
+words is a wasted render. So every blocking finding below must become an explicit change in the prompt.
+
+Rules (from `generating-rimworld-sprites` and `rimworld-sprite-facings`):
+- Phrase every change as the state wanted, never as a prohibition. Write "the north view shows the rear: back, tail
+  and haunches, eyes hidden". Do not write "no face on north". Image models condition on the words present.
+- Say the surface, never the compass: "rear view, seen from behind", "front view, eyes toward the viewer".
+- Keep what passed. Name the invariants that must not change: palette, body plan, the features that the review
+  confirmed. Then a fix of one thing does not break another.
+- Some findings reject the ANATOMY (reads as an Earth animal, wrong body). Then the old render must not be the
+  reference image. Say `reference: none`. Build the body from the description and the departures (the visible features
+  that make the subject NOT its nearest Earth animal).
+- A catch item is a dead specimen of the living body, lying on the ground, limp, eyes dull.
+- Transparent background, painterly vanilla RimWorld style, realistic. Value and colour contrast against the ground
+  carry the silhouette.
+- The style has no outlines. Write nothing about an outline, a keyline or a drawn line in your prompt. The queue tool
+  adds the house style text, which says that. For a finding about an outline or a keyline, the change is: "soft painted
+  edges; value and colour contrast carry the silhouette". The queue tool leaves that text out when your prompt itself says "no
+  outlines". Take such words out of the previous prompt.
+
+Return exactly this JSON object (no prose, no code fence):
+
+{
+  "schema": "rm-art-eval/regen@v1",
+  "subject": "<defName>",
+  "edits": [{"finding": "<code>", "change": "<the sentence added or replaced in the prompt>"}],
+  "invariants": ["<what must stay as it is>"],
+  "reference": "keep|none",
+  "prompt": "<the full next generator prompt>"
+}
+
+
+# Subject
+
+{
+ "subject": "RM_Siezer_n",
+ "label": "siezer",
+ "template": "creature",
+ "module": "swimmer",
+ "description": "A mud-whale of the Miasma's channels: a short, tapering body driven by four broad flippers, carrying a head fully half its own size. Most of that head is jaw \u2014 ranks of overlapping teeth on a hinge so heavy that once it closes, it does not open again until the siezer decides. It hauls itself through the silt half-submerged, a long grey ridge with two small eyes, slow and unhurried in everything but the bite. It prefers the channels' own wildlife to people, but nothing it has seized has ever been pulled free.",
+ "departures": [],
+ "depends_on": null,
+ "size": {
+  "drawSize": [
+   3.75,
+   3.75
+  ]
+ }
+}
+
+# Previous generator prompt
+
+Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the siezer. A mud-whale of the Miasma's channels: a short, tapering body driven by four broad flippers, carrying a head fully half its own size. Most of that head is jaw — ranks of overlapping teeth on a hinge so heavy that once it closes, it does not open again until the siezer decides. It hauls itself through the silt half-submerged, a long grey ridge with two small eyes, slow and unhurried in everything but the bite. It prefers the channels' own wildlife to people, but nothing it has seized has ever been pulled free. FIX from review: art_eval regen round 1; fixes: F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the siezer. A mud-whale of the Miasma's channels: a short, tapering body driven by four broad flippers, carrying a head fully half its own size. Most of that head is jaw — ranks of overlapping teeth on a hinge so heavy that once it closes, it does not open again until the siezer decides. It hauls itself through the silt half-submerged, a long grey ridge with two small eyes, slow and unhurried in everything but the bite. It prefers the channels' own wildlife to people, but nothing it has seized has ever been pulled free. FIX from review: art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the siezer. A mud-whale of the Miasma's channels: a short, tapering body driven by four broad flippers, carrying a head fully half its own size. Most of that head is jaw, with ranks of overlapping teeth on a heavy hinge. It hauls itself through the silt half-submerged, a long mud-grey ridge with two small eyes. Visible features: a short tapering body driven by four broad flippers; a head fully half its body size, mostly jaw; a mud-grey ridge of a back. In this view the animal is seen from behind (rear view). The mud-grey ridge of the back runs down the centre and the four broad flippers spread to either side. At the far end, behind and above the shoulders, the massive head shows as a broad domed skull mass, clearly wider than the shoulders, as wide across as the head in the accepted front view and as large against the body as the head in the accepted side view: the head is about as massive as the whole torso, so the animal reads as big-headed even from behind. The jaw and eyes are hidden on the far side of this domed skull. The tail sits at the bottom of the canvas: a narrow, muscular peduncle that widens into a broad two-lobed fluke, one lobe to each side of the centreline, the same broadened terminal paddle seen in the side view. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.
+
+# Findings that made this render fail
+
+[
+ {
+  "code": "F_SIZE_JUMP",
+  "where": "facings.png / south.png",
+  "seen": "At shared scale in facings.png, south (237 px tall) is 14% taller than east (208 px) and 19% taller than north (199 px). All three rest on the same bottom baseline and both south and east angle their front flippers downward to that baseline, yet south's head crown rises roughly 1.5 checkerboard squares above east's and 2 squares above north's, and south's jaw-to-crown head height is visibly taller than east's.",
+  "fix": "Scale the south facing down by roughly 13% so its head crown and overall height match the east and north facings at the same shared scale."
+ },
+ {
+  "code": "F_SIZE_JUMP",
+  "where": "facings.png / south compared with east",
+  "seen": "The south head is vertically enlarged relative to the east head, contributing to the flagged 19% height spread.",
+  "fix": "Match the south head's anatomical scale and crown-to-jaw depth to the east master while preserving its frontal orientation."
+ }
+]
+Return only the requested JSON object in the final response. Read the referenced image files with the image-reading tool. Do not edit files, run Claude, launch another model, or inspect any other verdict.

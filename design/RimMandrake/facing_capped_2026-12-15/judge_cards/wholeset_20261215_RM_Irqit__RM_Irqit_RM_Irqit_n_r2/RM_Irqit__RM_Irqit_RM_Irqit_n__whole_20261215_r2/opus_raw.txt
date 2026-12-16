@@ -1,0 +1,90 @@
+{
+  "schema": "rm-art-eval/opus@v1",
+  "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+  "observed": {
+    "facings.png": "Three facings (south, east, north) on a checkerboard at one shared scale, all matching in vertical height, ground alignment, and matte dry tan-beige bony palette. Each shows a low-slung quadrupedal desiccated creature with three swept dorsal fins, sunken exposed ribs on the flanks, and four splayed flat webbed paddle limbs.",
+    "south.png": "Full-resolution front view facing the camera on transparent alpha. A dried pointed skull sits at front-center with two dark hollow eye sockets and two tiny nostrils; exposed curved ribs show along both flanks; two short splayed webbed paddle feet extend forward with two smaller rear paddle feet behind; three tall dried dorsal fins rise along the midline behind the head, stepping back and curving gently toward the viewer's left.",
+    "east.png": "Full-resolution right-facing side profile on transparent alpha. Matte dried tan skin stretched over a pointed skull with a dark hollow eye socket on the right, three swept-back dorsal fin peaks stepping down from neck to rump, an exposed curved ribcage in a recessed flank cavity, two splayed webbed paddle limbs on the near side, and a short pointed tail extending to the left.",
+    "north.png": "Full-resolution rear view on transparent alpha showing the tail end and back with no face or eyes. A short pointed tail hangs at bottom-center between two splayed webbed rear paddle limbs, with the front paddle limbs sticking out further forward to each side and exposed ribs visible on both flanks; three dried dorsal fins rise along the spine (smallest nearest the tail, tallest furthest forward) and hook strongly toward the viewer's right.",
+    "scale.png": "The east facing shown beside a vanilla human at max zoom (211 px/cell) and beside a vanilla human and rat at normal play (32 px/cell). At max zoom it spans roughly half a cell in width and reads cleanly; at 32 px/cell it is smaller than the vanilla rat and its matte mid-tan colour blends closely into the medium-brown dirt tile, reading as a faint low-contrast smudge.",
+    "siblings.png": "Reference sheet showing six installed sprites: living_south, living_east, living_north (glossy wet mottled olive-brown amphibious creature with three tall swept dorsal fins, stout webbed toes, and short tail) and corpse_south, corpse_east, corpse_north (dry matte tan desiccated version with exposed ribs, hollow eye sockets, collapsed flat paddle limbs, short pointed tail, and a lower serrated back ridge)."
+  },
+  "nearest_earth_animal": "salamander",
+  "checklist": {
+    "SOUTH_FRONT": {
+      "status": "ok",
+      "seen": "south.png clearly shows the front of the creature facing the camera, with the dried skull, two hollow eye sockets, and nostrils centered at the front."
+    },
+    "NORTH_REAR": {
+      "status": "ok",
+      "seen": "north.png clearly shows the rear with the short pointed tail centered between the hind paddle limbs and no face or eyes."
+    },
+    "NO_OVERHEAD": {
+      "status": "ok",
+      "seen": "All three facings use the standard angled game camera (true profile on east, front and rear elevations on south and north); none is a straight top-down view."
+    },
+    "SAME_SIZE": {
+      "status": "ok",
+      "seen": "Measured height is 105 px on all three facings (0% spread), and body bulk, limb scale, and fin height match across south, east, and north in facings.png."
+    },
+    "SAME_ANIMAL": {
+      "status": "ok",
+      "seen": "All three facings depict the same desiccated creature with consistent tan bony texture, exposed flank ribs, four splayed webbed paddle limbs, short tail, and three front-to-back stepped dorsal fins."
+    },
+    "SIGNATURE": {
+      "status": "ok",
+      "seen": "All defining features from the description are clearly visible and legible: dried matte tan skin and fins, exposed ribs, collapsed short paddling limbs, and hollow eye sockets."
+    },
+    "ALIEN": {
+      "status": "ok",
+      "seen": "The oversized triple swept dorsal fins, fibrous bony dried hide, broad fan-like paddle limbs, and unfamiliar skull silhouette read as an alien amphibious creature rather than a familiar Earth salamander."
+    },
+    "STYLE": {
+      "status": "ok",
+      "seen": "Painterly, realistic matte organic shading with no heavy outlines, cel shading, cartoonish eyes, or photo/3D artifacts."
+    },
+    "OURS": {
+      "status": "ok",
+      "seen": "Original RimMandrake art matching the living and installed corpse irqit references, not vanilla or other-mod donor art."
+    },
+    "ALPHA": {
+      "status": "ok",
+      "seen": "Real alpha is present on all facings with clean cut-out edges on the checkerboard and no backdrop, halo, ground patch, or painted shadow."
+    },
+    "OWNER_NOTES": {
+      "status": "ok",
+      "seen": "Clearly depicts the dry, bony desiccated corpse slot rather than the glossy wet living irqit, unifying the installed corpse material, ribs, sockets, and paddle limbs with the living irqit's triple dorsal fin anatomy."
+    },
+    "SCALE": {
+      "status": "ok",
+      "seen": "At drawSize [0.5, 0.5], the sprite fits the specified small rat-slot footprint beside the vanilla human in scale.png, with east.png well packed across its canvas."
+    },
+    "LEGIBLE": {
+      "status": "fail",
+      "seen": "In scale.png at 32 px/cell normal play, the small dry-tan silhouette sits on medium-brown dirt with very low value contrast and blends into the ground rather than separating as bold shapes."
+    }
+  },
+  "findings": [
+    {
+      "code": "LEGIB_32",
+      "where": "scale.png / normal play 32 px/cell",
+      "seen": "At 32 px/cell, the small mid-tan sprite has nearly the same value and warm hue as the dirt tile behind it, making its dorsal fins and limbs fade into a faint smudge.",
+      "quote": "At 32 px per cell does it read as a few bold shapes apart from the ground?",
+      "confidence": 0.65,
+      "model_severity": "polish",
+      "fix": "Raise internal light-to-dark value contrast with paler sun-bleached bone highlights along the dorsal fin ridges, skull crest, and ribs and deeper shadows in the recessed flank cavity so the silhouette separates cleanly from brown soil at 32 px/cell."
+    },
+    {
+      "code": "F_INCONSISTENT",
+      "where": "north.png / dorsal fins",
+      "seen": "The three dorsal fin peaks in north.png hook noticeably further sideways to the viewer's right, exposing broader curved side-facing blades than the gentler leftward lean in south.png and upright profile in east.png.",
+      "quote": "Every structure (horns, fans, sails, tails) is present and turns with the body in every view",
+      "confidence": 0.35,
+      "model_severity": "polish",
+      "fix": "Draw the three dorsal fins in north.png more upright and foreshortened edge-on along the spine with only a subtle rightward lean matching the angle seen in south.png."
+    }
+  ],
+  "overall": "good",
+  "needs_call_why": null,
+  "proposals": []
+}

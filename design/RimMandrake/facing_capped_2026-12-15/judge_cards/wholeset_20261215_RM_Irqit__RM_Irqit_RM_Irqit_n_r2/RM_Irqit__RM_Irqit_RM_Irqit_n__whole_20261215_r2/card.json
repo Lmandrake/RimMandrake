@@ -1,0 +1,95 @@
+{
+ "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+ "label": "irqit",
+ "template": "creature",
+ "module": "walker",
+ "candidate": "whole_20261215_r2",
+ "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+ "description": "The desiccated corpse of the irqit. The exact XML slot is dessicatedBodyGraphicData, Rat/RM_Irqit, drawSize 0.5. Dried tan skin and fins, exposed ribs, collapsed short paddling limbs and hollow sockets, matching the installed corpse references. The corpse is dry and bony rather than glossy and wet.",
+ "tier": "RM_",
+ "invented": true,
+ "size": {
+  "drawSize": [
+   0.5,
+   0.5
+  ]
+ },
+ "source": "RimMandrake/CrackedLands/Defs/ThingDefs_Races/RM_IrqitTarruq.xml",
+ "owner_kept": true,
+ "graphic_class": "Graphic_Multi",
+ "departures": [],
+ "earth_body_named": false,
+ "body_plan": "walker",
+ "artpipe_job": "arteval_RM_Irqit__RM_Irqit_RM_Irqit_r3_n",
+ "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the irqit. Palm-sized and soft-bodied, glossy wet skin over a quick paddling scramble \u2014 the irqit exists as eggs in the dry clay for years, waiting. When the flood recedes, every soaked cell turns into a nursery: a sudden carpet of small frantic life between the roar and the dry. Each one breeds exactly once, lays into the wet clay, and dies as the mud stiffens. It is a living calendar of the flood, gone as completely as it arrived. FIX from review: art_eval regen round 1; fixes: F_SIZE_JUMP, DEPARTURE_MISSING, F_SIZE_JUMP, DEPARTURE_MISSING. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same silhouette, same clay-wet palette and markings, now seen in rear view, from behind, with the eyes hidden and the back, haunches and hind paddles toward the viewer. A creature sprite for RimWorld: the irqit. A palm-sized, soft-bodied flood-pan creature with a broad, flat, rounded body. Its skin is smooth, supple, clay-coloured flesh, glossy and wet, with broad bright highlights along the spine, shoulders and haunches, and soft damp folds where the limbs meet the body. Short paddling limbs splay wide on both sides. The rear view is as broad as the front view: the body spans the full canvas width, about 490 px across the paddles at this scale, with the same visible height as the side view. The torso is full and rounded, with large haunches and a wide paddle spread, the same size as the individual in the side and front views. Smooth, soft skin with a wet gloss and clay-wet colouring; no visible ears, fur or scales. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_SIZE_JUMP, DEPARTURE_MISSING, F_SIZE_JUMP, DEPARTURE_MISSING. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same silhouette, same proportions, same clay-wet tan palette and markings, same size on the canvas, now seen in rear view, from behind, with the eyes hidden and the back, haunches and hind paddles toward the viewer. A creature sprite for RimWorld: the irqit. A palm-sized, soft-bodied flood-pan creature with a broad, flat, rounded body. Its skin is smooth, supple, glossy and wet clay-coloured flesh, with soft damp folds where the limbs meet the body and a moist sheen across the whole surface. Several soft specular wet highlights, bright and slightly bluish-white, run along the spine, across the shoulders and haunches, and over the top of each hind paddle. Short paddling limbs splay wide on both sides. The rear view fills the canvas as fully as the front and side views do: the splayed hind paddles span nearly the full canvas width, about 490 px across, the same spread as the front view, and the body stands as tall as in the side view. The torso is full and rounded, with thick, bulky haunches and hind paddles of the same volume as in the accepted side view, foreshortened only by the turn of the body. No visible ears, fur or scales. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.",
+ "kept_install": [
+  {
+   "mod": "src/RimMandrake/CrackedLands",
+   "rel": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_north.png",
+   "sha": "c11057daea27f96d2a2df7c7defbd8fd0e0fe062c5ae88fab08a58d54476427c"
+  }
+ ],
+ "owner_notes": [
+  "This is the dried corpse slot, not the living irqit. Compare with the installed corpse and living references provided on the card."
+ ],
+ "target_texpath": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit",
+ "departures_stale": "departures_brief@v2",
+ "canvas_px": {
+  "south": [
+   256,
+   256
+  ],
+  "east": [
+   256,
+   256
+  ],
+  "north": [
+   256,
+   256
+  ]
+ },
+ "panels": {
+  "south": "south.png",
+  "east": "east.png",
+  "north": "north.png",
+  "scale": "scale.png",
+  "siblings": "siblings.png",
+  "facings": "facings.png"
+ },
+ "image_sha256": {
+  "south.png": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae",
+  "east.png": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc",
+  "north.png": "b29e3d83d6377f8223503ce83b851c6a549663b974cbe1406b9d65ea101e8c86",
+  "scale.png": "932519c1d66c31005cc5b06cba1d5c70ab109f5f2f6743adde1d8f90cba2c75c",
+  "siblings.png": "cfa4a2b10000549301dad240d0abcd84a7d79edadfc8a75c513b310652476777",
+  "facings.png": "64c34fb24c31d25f69d22bce1a8d5d833c04edb89d3e754feec09d0034fea8f2"
+ },
+ "source_sha256": {
+  "south": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae",
+  "east": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc",
+  "north": "b29e3d83d6377f8223503ce83b851c6a549663b974cbe1406b9d65ea101e8c86",
+  "scale": "2185c8290ecf90069df188ec16c852dd783ed9cbad8f5a65be3b238e34867e47",
+  "siblings_corpse_north": "c11057daea27f96d2a2df7c7defbd8fd0e0fe062c5ae88fab08a58d54476427c",
+  "siblings_living_north": "c9a58c80483eec8c6de738e55f9a29afc20f79d51f51b571cc5edc04daa120b7",
+  "siblings_corpse_east": "e97263be3a8420326246e371ea31e232ba58baf7147b28d008c916ffbca04e7e",
+  "siblings_living_east": "653e02474f0af209e47ee1056e16a1ff6e7b962422f0f3c7003030107b3984ef",
+  "siblings_living_south": "a19a0052ef449a198678b550e9a2ec9ea0eb6f410ae58aa5088f1f0c8bf782a1",
+  "siblings_corpse_south": "46595a23de138c32abd2a8b19ef25b7a2f7a8ab976a41f126d76c3884e373cb0"
+ },
+ "gates": {
+  "alpha": {
+   "south": true,
+   "east": true,
+   "north": true
+  },
+  "visible_height_px": {
+   "south": 105,
+   "east": 105,
+   "north": 105
+  },
+  "duplicates": [],
+  "height_spread": 0.0,
+  "height_spread_flag": false
+ },
+ "card_sha": "f11c3aea1a2409a0"
+}

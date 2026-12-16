@@ -1,0 +1,220 @@
+{
+  "rule_canvas_px": 1024,
+  "drawSize": 9,
+  "canvas_px_per_cell": 113.77777777777777,
+  "faces": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/east.png",
+      "sha256": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+      "pixel_sha256": "be32a418c94be687a05e6fa680d1988d91fb7c55d6b1f24485812174a458f2ec",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        62,
+        368,
+        962,
+        800
+      ],
+      "visible_span_px": [
+        900,
+        432
+      ],
+      "visible_span_cells_at_drawSize9": [
+        7.91015625,
+        3.796875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 85.74819564819336,
+      "fringe_1_31_pct": 0.059604644775390625,
+      "mid_32_223_pct": 0.4818916320800781,
+      "opaque_224_255_pct": 13.710308074951172,
+      "opaque_255_pct": 0.041484832763671875
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/south.png",
+      "sha256": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d",
+      "pixel_sha256": "887084b4bbf43f7f3b7509eff403c6556252e8cc05c7d26c0891f50a07d14b6e",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        84,
+        340,
+        939,
+        800
+      ],
+      "visible_span_px": [
+        855,
+        460
+      ],
+      "visible_span_cells_at_drawSize9": [
+        7.5146484375,
+        4.04296875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 80.75752258300781,
+      "fringe_1_31_pct": 0.053119659423828125,
+      "mid_32_223_pct": 0.41351318359375,
+      "opaque_224_255_pct": 18.77584457397461,
+      "opaque_255_pct": 0.0091552734375
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/north.png",
+      "sha256": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6",
+      "pixel_sha256": "95e1727151b70c92a7d2957605eaf13e93ec5dd9650254054de8a85d53681d9f",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        43,
+        340,
+        980,
+        800
+      ],
+      "visible_span_px": [
+        937,
+        460
+      ],
+      "visible_span_cells_at_drawSize9": [
+        8.2353515625,
+        4.04296875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 78.85875701904297,
+      "fringe_1_31_pct": 0.06608963012695312,
+      "mid_32_223_pct": 0.5331039428710938,
+      "opaque_224_255_pct": 20.542049407958984,
+      "opaque_255_pct": 0.005626678466796875
+    }
+  },
+  "raw": {
+    "east.png": {
+      "canvas": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "7db471db7f128409fd8293e4cb1da50cb9f21bcb458ba97b84336f92d25867d6",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fringe_1_31_pct": 1.1955999175843044,
+      "mid_32_223_pct": 0.5018072948065394
+    },
+    "north.png": {
+      "canvas": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "sha256": "a2145bf9905f566bdc04bf1ed526921635f4e9496f7c131b57883653a44eaf2a",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fringe_1_31_pct": 3.5124032594065095,
+      "mid_32_223_pct": 0.8437038063268888
+    },
+    "north_attempt1.png": {
+      "canvas": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "cc7a452a8957ffd13eebcba234163e240f25abe28fddf2868a9e09388acef0fc",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "fringe_1_31_pct": 2.740796407063802,
+      "mid_32_223_pct": 0.6830215454101562
+    },
+    "south.png": {
+      "canvas": [
+        1628,
+        966
+      ],
+      "mode": "RGBA",
+      "sha256": "7f2a46d3a319d2d56e0a4a72414889797eaf78110057549a8884f44d50ce5ca7",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fringe_1_31_pct": 1.6112315025358501,
+      "mid_32_223_pct": 0.514482579699971
+    },
+    "south_attempt1.png": {
+      "canvas": [
+        1628,
+        966
+      ],
+      "mode": "RGBA",
+      "sha256": "f2c4a61301659fa8f4f099c04aa237b66927a919b776b48f9a7727557feae97c",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "fringe_1_31_pct": 2.82790554529685,
+      "mid_32_223_pct": 0.5205233466103031
+    }
+  },
+  "art_checks": [],
+  "facing_scale": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.948,
+      "e_south": 1.067,
+      "d_south": 1.067,
+      "w_north": 1.039,
+      "e_north": 1.067,
+      "d_north": 1.067,
+      "ns": 1.0,
+      "nsw": 1.096
+    }
+  },
+  "facing_set_audit_exit": 0,
+  "r1_files_checked": 38,
+  "r1_changed_files": [],
+  "distinct_pixel_hashes": 3,
+  "outside_copies_match": true,
+  "viewpoint_check": "SKIPPED --no-llm; no judgment or acceptance claimed"
+}

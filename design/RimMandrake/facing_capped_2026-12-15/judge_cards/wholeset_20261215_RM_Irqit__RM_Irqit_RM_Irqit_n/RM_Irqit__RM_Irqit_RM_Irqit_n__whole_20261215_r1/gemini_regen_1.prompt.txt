@@ -1,0 +1,75 @@
+<!-- version: regen_prompt_edit@v2 -->
+# Task: turn review findings into the next generator prompt
+
+You write the prompt for the NEXT render of one RimWorld sprite. The input has three parts: the subject's description,
+the previous generator prompt (if any), and the review findings that made this render fail. A reroll with the same
+words is a wasted render. So every blocking finding below must become an explicit change in the prompt.
+
+Rules (from `generating-rimworld-sprites` and `rimworld-sprite-facings`):
+- Phrase every change as the state wanted, never as a prohibition. Write "the north view shows the rear: back, tail
+  and haunches, eyes hidden". Do not write "no face on north". Image models condition on the words present.
+- Say the surface, never the compass: "rear view, seen from behind", "front view, eyes toward the viewer".
+- Keep what passed. Name the invariants that must not change: palette, body plan, the features that the review
+  confirmed. Then a fix of one thing does not break another.
+- Some findings reject the ANATOMY (reads as an Earth animal, wrong body). Then the old render must not be the
+  reference image. Say `reference: none`. Build the body from the description and the departures (the visible features
+  that make the subject NOT its nearest Earth animal).
+- A catch item is a dead specimen of the living body, lying on the ground, limp, eyes dull.
+- Transparent background, painterly vanilla RimWorld style, realistic. Value and colour contrast against the ground
+  carry the silhouette.
+- The style has no outlines. Write nothing about an outline, a keyline or a drawn line in your prompt. The queue tool
+  adds the house style text, which says that. For a finding about an outline or a keyline, the change is: "soft painted
+  edges; value and colour contrast carry the silhouette". The queue tool leaves that text out when your prompt itself says "no
+  outlines". Take such words out of the previous prompt.
+
+Return exactly this JSON object (no prose, no code fence):
+
+{
+  "schema": "rm-art-eval/regen@v1",
+  "subject": "<defName>",
+  "edits": [{"finding": "<code>", "change": "<the sentence added or replaced in the prompt>"}],
+  "invariants": ["<what must stay as it is>"],
+  "reference": "keep|none",
+  "prompt": "<the full next generator prompt>"
+}
+
+
+# Subject
+
+{
+ "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+ "label": "irqit",
+ "template": "creature",
+ "module": "walker",
+ "description": "The desiccated corpse of the irqit. The exact XML slot is dessicatedBodyGraphicData, Rat/RM_Irqit, drawSize 0.5. Dried tan skin and fins, exposed ribs, collapsed short paddling limbs and hollow sockets, matching the installed corpse references. The corpse is dry and bony rather than glossy and wet.",
+ "departures": [],
+ "depends_on": null,
+ "size": {
+  "drawSize": [
+   0.5,
+   0.5
+  ]
+ }
+}
+
+# Previous generator prompt
+
+Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the irqit. Palm-sized and soft-bodied, glossy wet skin over a quick paddling scramble — the irqit exists as eggs in the dry clay for years, waiting. When the flood recedes, every soaked cell turns into a nursery: a sudden carpet of small frantic life between the roar and the dry. Each one breeds exactly once, lays into the wet clay, and dies as the mud stiffens. It is a living calendar of the flood, gone as completely as it arrived. FIX from review: art_eval regen round 1; fixes: F_SIZE_JUMP, DEPARTURE_MISSING, F_SIZE_JUMP, DEPARTURE_MISSING. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same silhouette, same clay-wet palette and markings, now seen in rear view, from behind, with the eyes hidden and the back, haunches and hind paddles toward the viewer. A creature sprite for RimWorld: the irqit. A palm-sized, soft-bodied flood-pan creature with a broad, flat, rounded body. Its skin is smooth, supple, clay-coloured flesh, glossy and wet, with broad bright highlights along the spine, shoulders and haunches, and soft damp folds where the limbs meet the body. Short paddling limbs splay wide on both sides. The rear view is as broad as the front view: the body spans the full canvas width, about 490 px across the paddles at this scale, with the same visible height as the side view. The torso is full and rounded, with large haunches and a wide paddle spread, the same size as the individual in the side and front views. Smooth, soft skin with a wet gloss and clay-wet colouring; no visible ears, fur or scales. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_SIZE_JUMP, DEPARTURE_MISSING, F_SIZE_JUMP, DEPARTURE_MISSING. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same silhouette, same proportions, same clay-wet tan palette and markings, same size on the canvas, now seen in rear view, from behind, with the eyes hidden and the back, haunches and hind paddles toward the viewer. A creature sprite for RimWorld: the irqit. A palm-sized, soft-bodied flood-pan creature with a broad, flat, rounded body. Its skin is smooth, supple, glossy and wet clay-coloured flesh, with soft damp folds where the limbs meet the body and a moist sheen across the whole surface. Several soft specular wet highlights, bright and slightly bluish-white, run along the spine, across the shoulders and haunches, and over the top of each hind paddle. Short paddling limbs splay wide on both sides. The rear view fills the canvas as fully as the front and side views do: the splayed hind paddles span nearly the full canvas width, about 490 px across, the same spread as the front view, and the body stands as tall as in the side view. The torso is full and rounded, with thick, bulky haunches and hind paddles of the same volume as in the accepted side view, foreshortened only by the turn of the body. No visible ears, fur or scales. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.
+
+# Findings that made this render fail
+
+[
+ {
+  "code": "F_INCONSISTENT",
+  "where": "north.png and south.png / dorsal fins",
+  "seen": "The three dorsal fin tips curve toward the viewer's left in both south.png (creature's right) and north.png (creature's left), with the curl especially pronounced on north.png rather than staying centered along the spine.",
+  "fix": "Align the three dorsal fin tips upright along the spinal midline in both south and north views so their curvature stays anatomically consistent across front and rear facings."
+ },
+ {
+  "code": "F_INCONSISTENT",
+  "where": "south.png and north.png / dorsal fin tips",
+  "seen": "The dorsal fins retain the same screen-left curl in both opposing views, most conspicuously at the tallest fin.",
+  "fix": "Draw the north dorsal fins from the rear of the same anatomy, reversing their lateral sweep relative to the south view while preserving their positions along the spine."
+ }
+]
+Return only the requested JSON object in the final response. Read the referenced image files with the image-reading tool. Do not edit files, run Claude, launch another model, or inspect any other verdict.

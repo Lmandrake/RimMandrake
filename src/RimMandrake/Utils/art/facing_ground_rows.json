@@ -20,10 +20,10 @@
   "why": "Hind claw tips end at row 358, the east view's feet row. The tail reaches toward the camera and ends below both feet (row 382), as on RM_Karrask north."
  },
  "Things/Pawn/Animal/RM_Siezer/RM_Siezer_south.png": {
-  "sha256": "77da8e85a40374ad9b7a97cff14b3ed4f619d1987342bd54b2aa1474fb372357",
+  "sha256": "68aa5b53d122f45a9439a9678de45838e735464cdff0fbb71c6aea07cf91a27c",
   "camera": "elevation",
-  "why": "Independent Gemini picture read confirms elevated ground camera and coherent physical size on this four-flippered swimmer. Separate feet are absent, so the feet-based topdown fallback does not apply. No rigid-body ground row is inferred; the rear torso base is occluded.",
-  "evidence": "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/body_baseline_review/reply.txt"
+  "why": "Independent Gemini picture read confirms elevated ground camera and coherent physical size on this four-flippered swimmer. Separate feet are absent, so the feet-based topdown fallback does not apply. No rigid-body ground row is inferred; the rear torso base is occluded. The current front is a uniform 0.90 rescale and transparent reseat of the reviewed front; that geometric operation preserves the observed camera.",
+  "evidence": "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/whole_20261215_r2/GEOMETRY.json"
  },
  "Things/Pawn/Animal/RM_Siezer/RM_Siezer_north.png": {
   "sha256": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf",

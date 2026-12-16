@@ -1,0 +1,17 @@
+COMMAND: python3 src/RimMandrake/Utils/artpipe/artpipe_state.py find --names-only --no-resolve --no-legacy RM_CrimsonOpee
+searched 28013 entries under /mnt/d/ClaudeWork/rimmandrake/artpipe
+rm_crimsonopee: 13 raw text hit(s) (substring of names/bodies; may include false hits)
+  done/arteval_RM_CrimsonOpee_r1_ns_north.json
+  done/arteval_RM_CrimsonOpee_r1_ns_north.manifest.json
+  done/arteval_RM_CrimsonOpee_r1_ns_south.json
+  done/arteval_RM_CrimsonOpee_r1_ns_south.manifest.json
+  done/arteval_RM_CrimsonOpee_r2_ns_north.json
+  done/arteval_RM_CrimsonOpee_r2_ns_north.manifest.json
+  done/arteval_RM_CrimsonOpee_r2_ns_south.json
+  done/arteval_RM_CrimsonOpee_r2_ns_south.manifest.json
+  done/arteval_RM_CrimsonOpee_r3_ns_north.json
+  done/arteval_RM_CrimsonOpee_r3_ns_north.manifest.json
+  done/arteval_RM_CrimsonOpee_r3_ns_south.json
+  done/arteval_RM_CrimsonOpee_r3_ns_south.manifest.json
+  registry.jsonl: 24 line(s)
+also check Transient/*.decisions.json in the repo for owner rulings on that art

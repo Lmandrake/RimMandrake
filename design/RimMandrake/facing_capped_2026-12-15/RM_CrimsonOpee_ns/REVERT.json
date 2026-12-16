@@ -1,0 +1,52 @@
+{
+  "subject": "RM_CrimsonOpee_ns",
+  "whole_set_revert": [
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/TerminalBiomes",
+      "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_east.png",
+      "19a9eb4d0cbdc0029d461e857ae5c8ab8c97dabf1cc9fb30245de126d1ee0628",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/TerminalBiomes",
+      "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_south.png",
+      "9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/TerminalBiomes",
+      "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_north.png",
+      "9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/TerminalBiomes",
+      "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_west.png",
+      "0e2b9f9f5afcc09bada1838950abaf907eb45f828a17251df60ddc13059d0ec6",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "derived_images": {
+    "west": {
+      "method": "exact pixel mirror of accepted east",
+      "east_sha256": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+      "west_sha256": "4506e391236ada2f10d91fbfa98ff56922c0e7be33d0c5d2fba764a5f3672efe"
+    }
+  }
+}

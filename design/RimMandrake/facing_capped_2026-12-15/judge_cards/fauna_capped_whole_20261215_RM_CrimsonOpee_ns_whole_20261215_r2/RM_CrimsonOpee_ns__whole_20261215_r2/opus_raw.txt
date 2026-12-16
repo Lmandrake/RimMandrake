@@ -1,0 +1,68 @@
+{
+  "schema": "rm-art-eval/opus@v1",
+  "subject": "RM_CrimsonOpee_ns",
+  "observed": {
+    "facings.png": "Three views (south, east, north) of a rust-red armored aquatic predator on a checkerboard background at one shared scale. All three views match closely in height and visual mass, with clean transparent edges and consistent rust-orange carapace, pale barnacle clusters, grey-blue underside, reddish fan-shaped pectoral fins, six jointed crustacean legs, horizontal scalloped tail fan, and two long orange antennae with glossy purple bulbous tips.",
+    "south.png": "Full-resolution straight-on front view of the creature facing the camera. Wide circular mouth lined with sharp white conical teeth, a thick pink fleshy tongue extending forward and drooping down, two orange eyes with dark pupils above the upper jaw, a small central fleshy ridge between two long orange antennae that arch up and outward to purple bulbous tips, overlapping rust-red dorsal plates dotted with small cream barnacle clusters, ribbed orange-red pectoral fins fanning out beside the cheeks (with tiny scalloped fin tips barely visible behind them), and three jointed crustacean legs splaying symmetrically on each side over a grey-blue belly. Painterly realistic shading with no heavy outlines and clean alpha.",
+    "east.png": "Full-resolution side profile facing right. Long tapered body with overlapping rust-red armored carapace plates bearing backward-pointing dorsal ridge spikes and clusters of tiny pale barnacles, grey-blue segmented underside, three jointed crustacean legs angled downward and back on the near side, a ribbed reddish-orange pectoral fin behind the head, and a horizontally oriented scalloped tail fan fading to pale grey-tan tips at the rear. The wide-open toothy mouth faces right with a long pink tongue projecting horizontally forward, one orange eye above the jaw, and two long orange antennae with purple bulbous tips arching backward over the carapace. Clean alpha and painterly realistic rendering.",
+    "north.png": "Full-resolution rear view seen from a slightly elevated orthographic angle. A broad, horizontally fanned scalloped tail with rust-red base and pale grey-tan tips spans the bottom foreground. Overlapping rust-red armored plates with central dorsal spikes and scattered cream barnacle clusters slope forward and upward toward the front. Three jointed crustacean legs splay symmetrically to each side, ribbed reddish-orange pectoral fins protrude from either flank near the front, and the two orange antennae with purple tips arch outward from the far front edge beside a small central nub. No face, eyes, mouth, or tongue are visible. Clean alpha.",
+    "scale.png": "Comparison against a vanilla human and rat on brown grid cells at 114 px/cell max zoom (cropped) and 32 px/cell normal play. The east sprite spans roughly seven to eight cells in length, dwarfing the human and rat. At 114 px/cell the painterly carapace texture, barnacles, and tail rays are crisp with no upscaling blur; at 32 px/cell the rust-red armored silhouette, toothy open maw, pink tongue, legs, pectoral fin, and arching antennae separate cleanly from the brown ground.",
+    "siblings.png": "Reference sheet labeled installed_north, installed_east, and installed_south showing a previously installed rust-orange barnacled sea monster with tongue out in a heavier dark-outlined comic/illustrated style, featuring four glowing yellow-orange lures with filaments, heavy crab-like forelegs, a vertical forked fish tail, and a diagonally angled overhead north sprite.",
+    "canon_pictures.png": "Reference sheet of four Star Wars Opee sea killer images (two Legends, two Canon). Shows a giant rust-red/orange armored aquatic predator with segmented dorsal plates, grey-blue underside, wide gaping toothy anglerfish mouth with a long projectile pink tongue, orange eyes, two long thin orange antennae with dark purple bulbous tips sweeping back from stubby head stalks, broad reddish fan-shaped pectoral fins, three pairs of jointed crustacean legs, and a horizontal scalloped tail fan."
+  },
+  "nearest_earth_animal": "anglerfish",
+  "checklist": {
+    "SOUTH_FRONT": {
+      "status": "ok",
+      "seen": "south.png shows a clear straight-on front view with both eyes, gaping toothy mouth, and protruding tongue directed toward the camera."
+    },
+    "NORTH_REAR": {
+      "status": "ok",
+      "seen": "north.png shows the rear end with the broad scalloped tail fan in the foreground and overlapping dorsal armor receding forward, with no face or eyes."
+    },
+    "NO_OVERHEAD": {
+      "status": "ok",
+      "seen": "south.png is a front view, east.png is a side profile, and north.png is an elevated rear view showing the tail and domed back rather than a top-down view."
+    },
+    "SAME_SIZE": {
+      "status": "ok",
+      "seen": "Measured cross-facing height spread is 6% (460, 432, 460 px), and facings.png confirms all three views match closely in height and body bulk."
+    },
+    "SAME_ANIMAL": {
+      "status": "ok",
+      "seen": "All three facings share the same rust-red spiky carapace, barnacle clusters, grey-blue underside, six jointed legs, ribbed fan pectoral fins, horizontal scalloped tail fan, and pair of purple-tipped orange antennae, properly turned for each facing."
+    },
+    "SIGNATURE": {
+      "status": "ok",
+      "seen": "The opee body plan matches canon_pictures.png, the carapace is rust-red and visibly barnacled across all three facings, and the long pink tongue is prominently extended out of the open mouth on south.png and east.png."
+    },
+    "ALIEN": {
+      "status": "ok",
+      "seen": "Combines an armored crustacean carapace, six jointed legs, horizontal lobster-like tail fan, fish pectoral fins, twin purple-tipped lures, and a huge fanged maw with a long projectile tongue; reads unambiguously as an alien sea predator rather than an Earth anglerfish."
+    },
+    "STYLE": {
+      "status": "ok",
+      "seen": "Painterly realistic textures and anatomy with soft organic shading, no heavy drawn black keylines, and no cartoonish or cel-shaded look."
+    },
+    "OURS": {
+      "status": "ok",
+      "seen": "Newly painted cohesive three-facing sprite set faithfully adapted from the canon_pictures.png design target with added barnacles, not vanilla or donor art."
+    },
+    "ALPHA": {
+      "status": "ok",
+      "seen": "Code confirms real alpha on all three facings, and facings.png and scale.png show crisp transparent cut-outs with no halo, backdrop, water, or painted shadow."
+    },
+    "SCALE": {
+      "status": "ok",
+      "seen": "In scale.png at drawSize 9.0x9.0, the creature towers over the human and rat as a massive shallow-reef apex predator fitting the opee description and canon."
+    },
+    "LEGIBLE": {
+      "status": "ok",
+      "seen": "In scale.png at 32 px/cell, the rust-red segmented body, open mouth, pink tongue, legs, pectoral fin, and curved antennae read cleanly against the brown terrain."
+    }
+  },
+  "findings": [],
+  "overall": "good",
+  "needs_call_why": null,
+  "proposals": []
+}

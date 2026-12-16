@@ -1,0 +1,379 @@
+{
+  "subject": "RM_CrimsonOpee_ns",
+  "item": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS",
+  "candidate": "whole_20261215_r2",
+  "state": "CANDIDATE_ONLY_PENDING_PARENT_REVIEW",
+  "complete_set_generated": true,
+  "accepted": false,
+  "installed": false,
+  "generator": "built-in image_gen.imagegen",
+  "generator_calls": 5,
+  "render_counts": {
+    "east": 1,
+    "south": 2,
+    "north": 2
+  },
+  "regeneration_retries": 2,
+  "revision_rounds_after_initial_set": 1,
+  "retry_setting_read": {
+    "testing.art_eval.regen_rounds_before_escalate": 3,
+    "revision": 1191,
+    "counters_modified": false,
+    "note": "Explicit user commission for second whole set; one targeted repeat each for front hook direction and rear background/camera. No global round reset or state write."
+  },
+  "source_json": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/source.json",
+  "exact_slot": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee",
+  "target_def": "RM_CrimsonOpee",
+  "art_state": "living swimmer",
+  "race_xml": "src/RimMandrake/TerminalBiomes/Defs/ThingDefs_Races/RM_SeaBeasts_Invented.xml",
+  "xml_description": "A warm-shallows morph of the opee, barnacled and rust-red, that hunts with its tongue already out. Where the brown opee waits, the crimson one provokes \u2014 it will strike at a lamp, a splash, a shadow. The reef-cut shallows belong to it.",
+  "max_drawSize_cells": 9,
+  "target_canvas": [
+    1024,
+    1024
+  ],
+  "achieved_px_per_cell": 113.77777777777777,
+  "resolution_note": "Rule canvas is 1024 at generator ceiling; uncapped 128 px/cell target would exceed ceiling. All selected raw renders contain native detail above final subject resolution.",
+  "faces": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/east.png",
+      "sha256": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+      "pixel_sha256": "be32a418c94be687a05e6fa680d1988d91fb7c55d6b1f24485812174a458f2ec",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        62,
+        368,
+        962,
+        800
+      ],
+      "visible_span_px": [
+        900,
+        432
+      ],
+      "visible_span_cells_at_drawSize9": [
+        7.91015625,
+        3.796875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 85.74819564819336,
+      "fringe_1_31_pct": 0.059604644775390625,
+      "mid_32_223_pct": 0.4818916320800781,
+      "opaque_224_255_pct": 13.710308074951172,
+      "opaque_255_pct": 0.041484832763671875,
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/raw/east.png",
+      "raw_sha256": "7db471db7f128409fd8293e4cb1da50cb9f21bcb458ba97b84336f92d25867d6",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ce5-a9bb-7503-b2d5-dc5169a520d0/exec-64d0161e-027a-42ce-afd0-03d998155b9a.png",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/raw/east.prompt.txt",
+      "derived_from": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/raw/east.png",
+      "derivation_note": "East edited from inspected r1 east; end views derived from corrected r2 east. Final south locally re-edited with its first front view and corrected east attached."
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/south.png",
+      "sha256": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d",
+      "pixel_sha256": "887084b4bbf43f7f3b7509eff403c6556252e8cc05c7d26c0891f50a07d14b6e",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        84,
+        340,
+        939,
+        800
+      ],
+      "visible_span_px": [
+        855,
+        460
+      ],
+      "visible_span_cells_at_drawSize9": [
+        7.5146484375,
+        4.04296875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 80.75752258300781,
+      "fringe_1_31_pct": 0.053119659423828125,
+      "mid_32_223_pct": 0.41351318359375,
+      "opaque_224_255_pct": 18.77584457397461,
+      "opaque_255_pct": 0.0091552734375,
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/raw/south.png",
+      "raw_sha256": "7f2a46d3a319d2d56e0a4a72414889797eaf78110057549a8884f44d50ce5ca7",
+      "raw_canvas": [
+        1628,
+        966
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ce5-a9bb-7503-b2d5-dc5169a520d0/exec-b491533f-2d1c-4d4f-b4df-5bf52e48b60d.png",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/raw/south.prompt.txt",
+      "derived_from": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/raw/east.png",
+      "derivation_note": "East edited from inspected r1 east; end views derived from corrected r2 east. Final south locally re-edited with its first front view and corrected east attached."
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/north.png",
+      "sha256": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6",
+      "pixel_sha256": "95e1727151b70c92a7d2957605eaf13e93ec5dd9650254054de8a85d53681d9f",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        43,
+        340,
+        980,
+        800
+      ],
+      "visible_span_px": [
+        937,
+        460
+      ],
+      "visible_span_cells_at_drawSize9": [
+        8.2353515625,
+        4.04296875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_pct": 78.85875701904297,
+      "fringe_1_31_pct": 0.06608963012695312,
+      "mid_32_223_pct": 0.5331039428710938,
+      "opaque_224_255_pct": 20.542049407958984,
+      "opaque_255_pct": 0.005626678466796875,
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/raw/north.png",
+      "raw_sha256": "a2145bf9905f566bdc04bf1ed526921635f4e9496f7c131b57883653a44eaf2a",
+      "raw_canvas": [
+        1774,
+        887
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ce5-a9bb-7503-b2d5-dc5169a520d0/exec-dd67daf8-8d51-456e-8904-c1a6d6a238d7.png",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/raw/north.prompt.txt",
+      "derived_from": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/raw/east.png",
+      "derivation_note": "East edited from inspected r1 east; end views derived from corrected r2 east. Final south locally re-edited with its first front view and corrected east attached."
+    }
+  },
+  "references": [
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/installed_east.png",
+      "source_at_HEAD": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_east.png",
+      "sha256": "19a9eb4d0cbdc0029d461e857ae5c8ab8c97dabf1cc9fb30245de126d1ee0628"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/installed_south.png",
+      "source_at_HEAD": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_south.png",
+      "sha256": "9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/installed_north.png",
+      "source_at_HEAD": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_north.png",
+      "sha256": "9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_canon_1.webp",
+      "source_at_HEAD": "design/RimStarWars/canon_references/opeeseakiller/wookieepedia_canon_1.webp",
+      "sha256": "b2dc7f7ea1beae716c8c2fe6ae23d8e16d459a8e63510cbccb035fd04fa5d7f9"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_canon_2.webp",
+      "source_at_HEAD": "design/RimStarWars/canon_references/opeeseakiller/wookieepedia_canon_2.webp",
+      "sha256": "5e63caffd91d8b07e0a6c433cb72c1ec7b65ab7a720493c923a069aba87583f9"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_legends_1.webp",
+      "source_at_HEAD": "design/RimStarWars/canon_references/opeeseakiller/wookieepedia_legends_1.webp",
+      "sha256": "9873ab20653a06ae9e305dc637307b4ced622d4a72bf943d2cf697291f816781"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/wookieepedia_legends_2.webp",
+      "source_at_HEAD": "design/RimStarWars/canon_references/opeeseakiller/wookieepedia_legends_2.webp",
+      "sha256": "6ceaa8d640c04eda1fb7b8301b52381c08da099d4a5f7ce9ebb488db1149be86"
+    }
+  ],
+  "maker_only_evidence": {
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RM_CrimsonOpee_ns_canvas_fixed/RM_CrimsonOpee_ns__whole_20261215_r1_canvas_fixed/gpt/gpt_answer.md",
+    "read": true,
+    "blind_reader_instruction": "Do not attach this evidence, its verdict, maker report or prior-review prose to the next blind reader. Parent supplies neutral brief and image references."
+  },
+  "corrections_requested": [
+    "Same single horizontal crustacean tail fan: low shallow fan in east, foreshortened end views.",
+    "Same backward hooked dorsal plate tips with end-view relief and foreshortening."
+  ],
+  "conformation": {
+    "east": {
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "raw_visible_bbox_gt16": [
+        20,
+        309,
+        1238,
+        893
+      ],
+      "raw_dust_pixels_alpha_1_16": 17752,
+      "uniform_scale": 0.7389162561576355,
+      "rounded_fit_size": [
+        900,
+        432
+      ],
+      "destination_xy": [
+        62,
+        368
+      ],
+      "filter": "premultiplied BOX",
+      "rotation_degrees": 0,
+      "anisotropic_scale": false,
+      "alpha_processing": "Only alpha<=16 cleared before and after resize; visible pixels preserved."
+    },
+    "south": {
+      "raw_canvas": [
+        1628,
+        966
+      ],
+      "raw_visible_bbox_gt16": [
+        174,
+        168,
+        1455,
+        857
+      ],
+      "raw_dust_pixels_alpha_1_16": 24338,
+      "uniform_scale": 0.6676342525399129,
+      "rounded_fit_size": [
+        855,
+        460
+      ],
+      "destination_xy": [
+        84,
+        340
+      ],
+      "filter": "premultiplied BOX",
+      "rotation_degrees": 0,
+      "anisotropic_scale": false,
+      "alpha_processing": "Only alpha<=16 cleared before and after resize; visible pixels preserved."
+    },
+    "north": {
+      "raw_canvas": [
+        1774,
+        887
+      ],
+      "raw_visible_bbox_gt16": [
+        66,
+        43,
+        1708,
+        849
+      ],
+      "raw_dust_pixels_alpha_1_16": 53677,
+      "uniform_scale": 0.5707196029776674,
+      "rounded_fit_size": [
+        937,
+        460
+      ],
+      "destination_xy": [
+        43,
+        340
+      ],
+      "filter": "premultiplied BOX",
+      "rotation_degrees": 0,
+      "anisotropic_scale": false,
+      "alpha_processing": "Only alpha<=16 cleared before and after resize; visible pixels preserved."
+    }
+  },
+  "validation": {
+    "results": "validation/results.json",
+    "facing_scale_lint": {
+      "verdict": "ok",
+      "flags": [],
+      "fixes": {},
+      "severity": 0.0,
+      "feet_off": {},
+      "ratios": {
+        "w_south": 0.948,
+        "e_south": 1.067,
+        "d_south": 1.067,
+        "w_north": 1.039,
+        "e_north": 1.067,
+        "d_north": 1.067,
+        "ns": 1.0,
+        "nsw": 1.096
+      }
+    },
+    "art_checks_findings": [],
+    "facing_set_audit": {
+      "exit_code": 0,
+      "log": "validation/facing_set_audit.txt",
+      "major_axis_spread_pct": 9.3,
+      "bottom_anchor_drift_pct": 0.1,
+      "viewpoint": "SKIPPED --no-llm"
+    },
+    "reference_comparisons": "validation/reference_comparisons.json",
+    "reference_summary": "Installed-reference comparisons reject geometry for all three. Against r1, east has alpha-edge warning only; south and north reject wider geometry (+11% and +39% respectively), changed aspect and x-origin. Whole-set geometry differs; no stretching or rotation applied.",
+    "r1_preservation": {
+      "files_checked": 38,
+      "changed_files": [],
+      "hash_snapshot": "validation/r1_hashes_before.json"
+    },
+    "preview_paths": [
+      "validation/preview_512.png",
+      "validation/preview_288.png"
+    ],
+    "artist_visual_inspection": "Inspected selected raw images and final checkerboard previews at 512 canvas and 32 px/cell (288 canvas). Profile keeps flat fan, front shows face and centered raised tips, rear shows fan and pointed overhangs with face hidden. These are maker observations, not independent judgments."
+  },
+  "unresolved_findings": [
+    "Independent camera, physical body scale, hook projection and same-fan anatomy/coherence remain unjudged. Numerical alpha/scale checks cannot decide them.",
+    "South and north are wider than r1 at matched height; old-footprint comparisons reject. Parent must assess the anatomical size/foreshortening, including front head and paired fin size.",
+    "Small antialiased edge warning remains, 0.053\u20130.066% alpha 1\u201331 within silhouette; raw sub-visible export dust was cleared only at alpha<=16.",
+    "No in-game presence/turning test or install performed."
+  ],
+  "outside_outputs_manifest": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/OUTSIDE_OUTPUTS.json",
+  "outside_output_paths": [
+    "/home/mandrake/.codex/generated_images/01a27ce5-a9bb-7503-b2d5-dc5169a520d0/exec-64d0161e-027a-42ce-afd0-03d998155b9a.png",
+    "/home/mandrake/.codex/generated_images/01a27ce5-a9bb-7503-b2d5-dc5169a520d0/exec-592210ef-a505-419f-80c0-cc4c7083b31c.png",
+    "/home/mandrake/.codex/generated_images/01a27ce5-a9bb-7503-b2d5-dc5169a520d0/exec-f5de87c6-90d2-4975-8371-982d6acf19e9.png",
+    "/home/mandrake/.codex/generated_images/01a27ce5-a9bb-7503-b2d5-dc5169a520d0/exec-b491533f-2d1c-4d4f-b4df-5bf52e48b60d.png",
+    "/home/mandrake/.codex/generated_images/01a27ce5-a9bb-7503-b2d5-dc5169a520d0/exec-dd67daf8-8d51-456e-8904-c1a6d6a238d7.png"
+  ],
+  "tool_failures": [
+    {
+      "step": "save multiline prompts",
+      "error": "apply_patch invalid hunk due missing plus prefix on subsequent lines",
+      "resolution": "Correctly prefixed lines; all five prompts saved."
+    },
+    {
+      "step": "validation import",
+      "error": "validation script initially resolved repository root one level too high",
+      "resolution": "Corrected output-local script and reran successfully. No failed-run result treated as a check."
+    }
+  ],
+  "protocol": "Parent owns blind review, ticket result, any later landing/install. No RESULT.md; no workers or model judgments launched."
+}

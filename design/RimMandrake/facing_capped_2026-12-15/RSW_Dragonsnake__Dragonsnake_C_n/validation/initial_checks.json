@@ -1,0 +1,126 @@
+{
+  "sprite_east": {
+    "command": [
+      "/usr/bin/python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/refs/Dragonsnake_C_east.png",
+      "--candidate",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/east.png",
+      "--drawsize",
+      "4"
+    ],
+    "exit_code": 1,
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/validation/sprite_east.txt"
+  },
+  "sprite_south": {
+    "command": [
+      "/usr/bin/python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/refs/Dragonsnake_C_south.png",
+      "--candidate",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/south.png",
+      "--drawsize",
+      "4"
+    ],
+    "exit_code": 1,
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/validation/sprite_south.txt"
+  },
+  "sprite_north": {
+    "command": [
+      "/usr/bin/python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/refs/Dragonsnake_C_north.png",
+      "--candidate",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/north.png",
+      "--drawsize",
+      "4"
+    ],
+    "exit_code": 1,
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/validation/sprite_north.txt"
+  },
+  "facing_set_audit": {
+    "command": [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+      "--no-llm",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/north.png",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/south.png",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/east.png"
+    ],
+    "exit_code": 1,
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/validation/facing_set_audit.txt"
+  },
+  "unannotated_scale": {
+    "verdict": "FLAG",
+    "flags": [
+      {
+        "facing": "north",
+        "key": "d_north",
+        "value": 1.956,
+        "band": [
+          0.531618224666143,
+          1.3951296150824823
+        ]
+      },
+      {
+        "facing": "north",
+        "key": "feet",
+        "value": 0.1211,
+        "band": [
+          -0.03,
+          0.03
+        ]
+      }
+    ],
+    "fixes": {
+      "north": {
+        "action": "rescale",
+        "scale": 0.65,
+        "target": 1.2711,
+        "width_after": 0.437,
+        "why": "common S+N factor (keeps N:S width)"
+      },
+      "south": {
+        "action": "rescale",
+        "scale": 0.65,
+        "target": 0.8811,
+        "width_after": 0.493,
+        "why": "common S+N factor (keeps N:S width)"
+      }
+    },
+    "severity": 0.402,
+    "feet_off": {
+      "north": 0.1211
+    },
+    "ratios": {
+      "w_south": 0.758,
+      "e_south": 1.356,
+      "d_south": 1.356,
+      "w_north": 0.672,
+      "e_north": 1.956,
+      "d_north": 1.956,
+      "ns": 1.443,
+      "nsw": 0.887
+    }
+  },
+  "annotated_scale": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.758,
+      "e_south": 1.367,
+      "d_south": 1.367,
+      "w_north": 0.672,
+      "e_north": 1.289,
+      "d_north": 1.289,
+      "ns": 0.943,
+      "nsw": 0.887
+    }
+  }
+}

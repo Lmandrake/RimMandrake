@@ -1,0 +1,17 @@
+{
+  "verdict": "ok",
+  "flags": [],
+  "fixes": {},
+  "severity": 0.0,
+  "feet_off": {},
+  "ratios": {
+    "w_south": 0.948,
+    "e_south": 1.067,
+    "d_south": 1.067,
+    "w_north": 1.039,
+    "e_north": 1.067,
+    "d_north": 1.067,
+    "ns": 1.0,
+    "nsw": 1.096
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "subject": "RM_Siezer_n",
+  "run": "fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2",
+  "decision": "ACCEPT",
+  "revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Miasma",
+      "Things/Pawn/Animal/RM_Siezer/RM_Siezer_south.png",
+      "d98bdf9cac1208a5bed4a3b2d3ef0610dc8e9516a6ad4d1f08f2c7c313e44d1d",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Miasma",
+      "Things/Pawn/Animal/RM_Siezer/RM_Siezer_north.png",
+      "6db703f7818786b3ad66a971f418f52712bd0f65f365342992e12a4525805a12",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Miasma",
+      "Things/Pawn/Animal/RM_Siezer/RM_Siezer_east.png",
+      "adf385a061a2e5326c0c8a8be3c6a9e3ad64edea6dff94948617ade72533752d",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "installs": [
+    {
+      "facing": "east",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/Miasma",
+        "Things/Pawn/Animal/RM_Siezer/RM_Siezer_east.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/whole_20261215_r2/east.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Miasma/Textures/Things/Pawn/Animal/RM_Siezer/RM_Siezer_east.png\", \"old\": \"adf385a061a2e5326c0c8a8be3c6a9e3ad64edea6dff94948617ade72533752d\", \"new\": \"597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\n",
+      "previous_sha256": "adf385a061a2e5326c0c8a8be3c6a9e3ad64edea6dff94948617ade72533752d",
+      "installed_sha256": "597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f"
+    },
+    {
+      "facing": "south",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/Miasma",
+        "Things/Pawn/Animal/RM_Siezer/RM_Siezer_south.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/whole_20261215_r2/south.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Miasma/Textures/Things/Pawn/Animal/RM_Siezer/RM_Siezer_south.png\", \"old\": \"d98bdf9cac1208a5bed4a3b2d3ef0610dc8e9516a6ad4d1f08f2c7c313e44d1d\", \"new\": \"68aa5b53d122f45a9439a9678de45838e735464cdff0fbb71c6aea07cf91a27c\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\n",
+      "previous_sha256": "d98bdf9cac1208a5bed4a3b2d3ef0610dc8e9516a6ad4d1f08f2c7c313e44d1d",
+      "installed_sha256": "68aa5b53d122f45a9439a9678de45838e735464cdff0fbb71c6aea07cf91a27c"
+    },
+    {
+      "facing": "north",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/Miasma",
+        "Things/Pawn/Animal/RM_Siezer/RM_Siezer_north.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/whole_20261215_r2/north.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Miasma/Textures/Things/Pawn/Animal/RM_Siezer/RM_Siezer_north.png\", \"old\": \"6db703f7818786b3ad66a971f418f52712bd0f65f365342992e12a4525805a12\", \"new\": \"04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\n",
+      "previous_sha256": "6db703f7818786b3ad66a971f418f52712bd0f65f365342992e12a4525805a12",
+      "installed_sha256": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf"
+    }
+  ]
+}

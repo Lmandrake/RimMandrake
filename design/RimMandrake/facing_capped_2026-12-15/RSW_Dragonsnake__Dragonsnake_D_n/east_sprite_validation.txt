@@ -1,0 +1,21 @@
+Dragonsnake_D_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  8.2%   solid px 21,397
+  subject   496x109 at (8,242)  aspect 4.550
+  centroid  (289,298)
+  alpha mix clear 91.16% | fringe 0.68% | mid 0.57% | solid 0.38%
+  corners   [0, 0, 0, 0]
+  sha256    a6023d2446fe8fe3
+
+east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  8.2%   solid px 21,524
+  subject   494x106 at (9,244)  aspect 4.660
+  centroid  (289,298)
+  alpha mix clear 91.72% | fringe 0.07% | mid 0.57% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a213f7364a309e8b
+
+PASS  shippable against this reference (1 warning(s) - look at it)

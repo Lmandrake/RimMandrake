@@ -1,0 +1,104 @@
+{
+ "subject": "RM_CrimsonOpee_ns",
+ "label": "crimson opee",
+ "template": "creature",
+ "module": "swimmer",
+ "candidate": "whole_20261215_r2",
+ "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+ "description": "A warm-shallows morph of the opee, barnacled and rust-red, that hunts with its tongue already out. Where the brown opee waits, the crimson one provokes \u2014 it will strike at a lamp, a splash, a shadow. The reef-cut shallows belong to it.",
+ "tier": "RM_",
+ "invented": true,
+ "size": {
+  "drawSize": [
+   9.0,
+   9.0
+  ]
+ },
+ "source": "RimMandrake/TerminalBiomes/Defs/ThingDefs_Races/RM_SeaBeasts_Invented.xml",
+ "owner_kept": true,
+ "graphic_class": "Graphic_Multi",
+ "departures": [],
+ "earth_body_named": false,
+ "body_plan": "swimmer",
+ "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the crimson opee. A warm-shallows morph of the opee, barnacled and rust-red, that hunts with its tongue already out. Where the brown opee waits, the crimson one provokes \u2014 it will strike at a lamp, a splash, a shadow. The reef-cut shallows belong to it. FIX from review: art_eval regen round 1; fixes: F_TOPDOWN, F_INCONSISTENT, F_TOPDOWN, F_INCONSISTENT, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted east side view): same anatomy, same proportions, same rust-red barnacled colours and markings, same size on the canvas, now seen from the view this job asks for. A creature sprite for RimWorld: the crimson opee. A warm-shallows morph of the opee, barnacled and rust-red, that hunts with its tongue already out as a lure. It is a crustacean-fish hybrid with a segmented back and a broad lobed tail fan, the opee sea-killer form, standing on legs that hang downward under the body. Its lure set is exactly the accepted east view's: the same number of stalks, the same attachment points and the same lengths, including the two long filament-bearing side lures that arch out past the flanks of the body, and the tongue lure out in front. The body is broad in every view, with the flanks as wide as in the accepted east view. Rear view (north), seen from behind at the game camera angle: the haunches and the broad lobed tail fan are close and large in the foreground, nearest the viewer, spread wide as the widest part of the sprite near the bottom; the segmented back plates are strongly foreshortened into a short stack rising away from the viewer; the head end is hidden behind the body, with only the lure tips and the two long side lures arching up and out past the flanks. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_TOPDOWN, F_TOPDOWN. Draw the SAME individual animal as the attached reference image (its accepted east side view): same anatomy, same proportions, same rust-red barnacled colours and markings, same size on the canvas, now seen from behind. A creature sprite for RimWorld: the crimson opee. A warm-shallows morph of the opee, barnacled and rust-red, that hunts with its tongue already out as a lure. It is a crustacean-fish hybrid with a segmented back and a broad lobed tail fan, the opee sea-killer form. Its lure set is exactly the accepted east view's: the same number of stalks, the same attachment points and the same lengths, including the two long filament-bearing side lures that arch out past the flanks of the body. The body is broad, with the flanks as wide as in the accepted east view. Rear view (north), seen from behind at the game camera angle, a low three-quarter-height viewpoint looking at the animal's back end: the tail base and the broad lobed tail fan are the largest, nearest forms, filling the lower half of the sprite and spread wide as its widest part. The rear armor plates are stacked directly above the tail base, and the segmented back plates are strongly foreshortened as they recede away from the viewer, each overlapping the one behind, forming a short stepped stack. The head end is hidden behind the body mass. The legs hang downward under the body, the rear pair planted close together beneath the haunches with the far pair partly hidden behind them, feet at the ground line at the bottom of the sprite. Only the lure tips and the two long side lures show, arching up and out past the flanks from behind the body. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.",
+ "kept_install": [
+  {
+   "mod": "src/RimMandrake/TerminalBiomes",
+   "rel": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_north.png",
+   "sha": "9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c"
+  },
+  {
+   "mod": "src/RimMandrake/TerminalBiomes",
+   "rel": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_south.png",
+   "sha": "9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991"
+  }
+ ],
+ "owner_notes": [],
+ "source_artpipe_job": "arteval_RM_CrimsonOpee_r3_ns",
+ "artpipe_job": "direct_facing_capped_20261215_RM_CrimsonOpee_ns_whole_20261215_r2_r2_ns",
+ "target_texpath": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee",
+ "description_source": "src/RimMandrake/TerminalBiomes/Defs/ThingDefs_Races/RM_SeaBeasts_Invented.xml",
+ "drawsize_source": "Current PawnKindDef graphic with exact target_texpath; largest matching life stage",
+ "departures_stale": "departures_brief@v2",
+ "canvas_px": {
+  "south": [
+   1024,
+   1024
+  ],
+  "east": [
+   1024,
+   1024
+  ],
+  "north": [
+   1024,
+   1024
+  ]
+ },
+ "panels": {
+  "south": "south.png",
+  "east": "east.png",
+  "north": "north.png",
+  "scale": "scale.png",
+  "siblings": "siblings.png",
+  "canon_pictures": "canon_pictures.png",
+  "facings": "facings.png"
+ },
+ "image_sha256": {
+  "south.png": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d",
+  "east.png": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+  "north.png": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6",
+  "scale.png": "ff3469d9f30cb8f7fa44227eb9a5b23a0ab951dfca89e4cd7432b80ccb04d4cb",
+  "siblings.png": "f4245e7423893816000d40274e8fac9a7df1b824f7452a41b6757d548ed8a66d",
+  "canon_pictures.png": "9c4bac421f2aba06fae0e63901be2a0bc79224f08c366df4224dc4a677c18098",
+  "facings.png": "4c95f31ed71e7f8ac58a6ab3d1b2c4fd2247c46f4bd9513ec02b60822573f603"
+ },
+ "source_sha256": {
+  "south": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d",
+  "east": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+  "north": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6",
+  "scale": "d0ec941b24fc43d0700f2f2ed1929dc2ada94944b8e2daba2a55ff03291a4e6a",
+  "siblings_installed_north": "9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c",
+  "siblings_installed_east": "19a9eb4d0cbdc0029d461e857ae5c8ab8c97dabf1cc9fb30245de126d1ee0628",
+  "siblings_installed_south": "9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991",
+  "canon_pictures_wookieepedia_legends_1": "9873ab20653a06ae9e305dc637307b4ced622d4a72bf943d2cf697291f816781",
+  "canon_pictures_wookieepedia_legends_2": "6ceaa8d640c04eda1fb7b8301b52381c08da099d4a5f7ce9ebb488db1149be86",
+  "canon_pictures_wookieepedia_canon_1": "b2dc7f7ea1beae716c8c2fe6ae23d8e16d459a8e63510cbccb035fd04fa5d7f9",
+  "canon_pictures_wookieepedia_canon_2": "5e63caffd91d8b07e0a6c433cb72c1ec7b65ab7a720493c923a069aba87583f9"
+ },
+ "gates": {
+  "alpha": {
+   "south": true,
+   "east": true,
+   "north": true
+  },
+  "visible_height_px": {
+   "south": 460,
+   "east": 432,
+   "north": 460
+  },
+  "duplicates": [],
+  "height_spread": 0.065,
+  "height_spread_flag": false
+ },
+ "card_sha": "bb24321ac434e078"
+}

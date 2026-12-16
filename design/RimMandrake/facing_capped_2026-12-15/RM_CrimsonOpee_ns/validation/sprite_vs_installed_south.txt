@@ -1,0 +1,31 @@
+COMMAND: python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/installed_south.png --candidate /home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/south.png --drawsize 9
+installed_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  16.2%   solid px 42,347
+  subject   323x273 at (94,119)  aspect 1.183
+  centroid  (257,262)
+  alpha mix clear 82.96% | fringe 0.89% | mid 0.99% | solid 0.16%
+  corners   [0, 0, 0, 0]
+  sha256    f997598c46823596
+
+south.png
+  canvas    1024x1024   aspect 1.000
+  alpha     yes
+  coverage  18.5%   solid px 193,641
+  subject   769x460 at (127,340)  aspect 1.672
+  centroid  (511,576)
+  alpha mix clear 81.42% | fringe 0.11% | mid 0.45% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    43b9a74377aabf8e
+
+REJECT subject width is 769px against the reference's 646px (+19%). A damaged variant may lose area but must still span its footprint.
+REJECT subject width exceeds the reference by 12.0% of canvas - art outside the footprint overlaps neighbouring buildings in game.
+REJECT subject height is 460px against the reference's 546px (-16%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 1.672 against the reference's 1.183 - the art was squashed, not redrawn.
+REJECT subject origin x=127 against the reference's 188 - the subject sits in a different place on the canvas.
+REJECT subject origin y=340 against the reference's 238 - the subject sits in a different place on the canvas.
+WARN   0.11% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+INFO   canvas 1024x1024 is the def's rule canvas and exactly 2x the reference's 512x512 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)
+
+6 blocking problem(s) - do not deploy this.

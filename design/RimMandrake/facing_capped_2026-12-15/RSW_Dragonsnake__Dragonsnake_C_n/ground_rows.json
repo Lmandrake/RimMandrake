@@ -1,0 +1,50 @@
+{
+  "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/east.png": {
+    "sha256": "3388725cfa93031219d8c3a53d76b9a35abda28ea49194d81af10084e678bd04",
+    "ground_row": 349,
+    "reason": "Manually inspected lowest feet row; north tail projects toward camera below feet.",
+    "raw_ground_row": 837,
+    "uniform_scale": 0.3902439024390244,
+    "resize": [
+      489,
+      489
+    ],
+    "translation": [
+      12,
+      22
+    ],
+    "alpha_cleanup": "alpha 1..31 set to zero after BOX downsampling; RGB and all alpha >=32 preserved"
+  },
+  "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/south.png": {
+    "sha256": "d6518abb8c1319e9df2aa81a291e8fc996361e2df82439393047c9c40c973843",
+    "ground_row": 349,
+    "reason": "Manually inspected lowest feet row; north tail projects toward camera below feet.",
+    "raw_ground_row": 923,
+    "uniform_scale": 0.3902439024390244,
+    "resize": [
+      489,
+      489
+    ],
+    "translation": [
+      12,
+      -11
+    ],
+    "alpha_cleanup": "alpha 1..31 set to zero after BOX downsampling; RGB and all alpha >=32 preserved"
+  },
+  "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/north.png": {
+    "sha256": "4ee8a3c6455c6372253704271dd0d4e92d874c16da73c8362a2119d7d5f1570b",
+    "ground_row": 349,
+    "reason": "Manually inspected lowest feet row; north tail projects toward camera below feet.",
+    "raw_ground_row": 825,
+    "uniform_scale": 0.3902439024390244,
+    "resize": [
+      489,
+      489
+    ],
+    "translation": [
+      12,
+      27
+    ],
+    "alpha_cleanup": "alpha 1..31 set to zero after BOX downsampling; RGB and all alpha >=32 preserved"
+  }
+}

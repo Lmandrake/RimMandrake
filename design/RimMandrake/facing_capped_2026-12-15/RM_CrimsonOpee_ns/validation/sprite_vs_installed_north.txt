@@ -1,0 +1,31 @@
+COMMAND: python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/refs/installed_north.png --candidate /home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/north.png --drawsize 9
+installed_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  14.8%   solid px 38,926
+  subject   380x371 at (66,21)  aspect 1.024
+  centroid  (257,215)
+  alpha mix clear 84.08% | fringe 1.07% | mid 0.90% | solid 0.44%
+  corners   [0, 0, 0, 0]
+  sha256    3871d29408fed2e6
+
+north.png
+  canvas    1024x1024   aspect 1.000
+  alpha     yes
+  coverage  19.0%   solid px 199,555
+  subject   672x460 at (176,340)  aspect 1.461
+  centroid  (511,587)
+  alpha mix clear 80.84% | fringe 0.13% | mid 0.45% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    1f793738d234fd78
+
+REJECT subject width is 672px against the reference's 760px (-12%). A damaged variant may lose area but must still span its footprint.
+REJECT subject height is 460px against the reference's 742px (-38%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 1.461 against the reference's 1.024 - the art was squashed, not redrawn.
+REJECT subject origin x=176 against the reference's 132 - the subject sits in a different place on the canvas.
+REJECT subject origin y=340 against the reference's 42 - the subject sits in a different place on the canvas.
+WARN   0.13% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   covers 128% of the reference's area - the subject gained material.
+INFO   canvas 1024x1024 is the def's rule canvas and exactly 2x the reference's 512x512 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)
+
+5 blocking problem(s) - do not deploy this.

@@ -1,0 +1,80 @@
+{
+  "east": {
+    "raw_canvas": [
+      1254,
+      1254
+    ],
+    "raw_visible_bbox_gt16": [
+      20,
+      309,
+      1238,
+      893
+    ],
+    "raw_dust_pixels_alpha_1_16": 17752,
+    "uniform_scale": 0.7389162561576355,
+    "rounded_fit_size": [
+      900,
+      432
+    ],
+    "destination_xy": [
+      62,
+      368
+    ],
+    "filter": "premultiplied BOX",
+    "rotation_degrees": 0,
+    "anisotropic_scale": false,
+    "alpha_processing": "Only alpha<=16 cleared before and after resize; visible pixels preserved."
+  },
+  "south": {
+    "raw_canvas": [
+      1628,
+      966
+    ],
+    "raw_visible_bbox_gt16": [
+      174,
+      168,
+      1455,
+      857
+    ],
+    "raw_dust_pixels_alpha_1_16": 24338,
+    "uniform_scale": 0.6676342525399129,
+    "rounded_fit_size": [
+      855,
+      460
+    ],
+    "destination_xy": [
+      84,
+      340
+    ],
+    "filter": "premultiplied BOX",
+    "rotation_degrees": 0,
+    "anisotropic_scale": false,
+    "alpha_processing": "Only alpha<=16 cleared before and after resize; visible pixels preserved."
+  },
+  "north": {
+    "raw_canvas": [
+      1774,
+      887
+    ],
+    "raw_visible_bbox_gt16": [
+      66,
+      43,
+      1708,
+      849
+    ],
+    "raw_dust_pixels_alpha_1_16": 53677,
+    "uniform_scale": 0.5707196029776674,
+    "rounded_fit_size": [
+      937,
+      460
+    ],
+    "destination_xy": [
+      43,
+      340
+    ],
+    "filter": "premultiplied BOX",
+    "rotation_degrees": 0,
+    "anisotropic_scale": false,
+    "alpha_processing": "Only alpha<=16 cleared before and after resize; visible pixels preserved."
+  }
+}

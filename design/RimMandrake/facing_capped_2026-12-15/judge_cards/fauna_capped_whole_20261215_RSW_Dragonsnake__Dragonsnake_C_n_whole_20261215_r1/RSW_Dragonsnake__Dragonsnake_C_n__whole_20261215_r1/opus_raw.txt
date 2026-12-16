@@ -1,0 +1,76 @@
+{
+  "schema": "rm-art-eval/opus@v1",
+  "subject": "RSW_Dragonsnake__Dragonsnake_C_n",
+  "observed": {
+    "facings.png": "Three views (south, east, north) on a checkerboard at one shared scale of a long, low, dark olive-slate scaly quadruped reptile with short splayed clawed legs, glowing yellow-green spots along its back, flanks, and tail, a bright glowing yellow-green throat pouch, a pale ridged belly, short dark dorsal spines along the spine, and a long tapering tail with a small downward curl at the tip. All three feet baselines align horizontally; south faces straight forward with the tail sweeping left, east is a right-facing side profile, and north faces away with the tail curving downward toward the foreground and sweeping left. Clean transparency around all three sprites.",
+    "south.png": "Front view at a low elevated camera angle of the dark scaly quadruped facing directly toward the camera. Its foreshortened snout shows a row of sharp projecting teeth and two amber reptilian eyes above a glowing yellow-green throat sac. Two splayed four-clawed front legs are planted symmetrically, one splayed hind leg is visible behind on the viewer's left, short dark dorsal spines run back from behind the head, and the long spotted tail with a pale underside extends to the viewer's left with a slight downward hook at the tip. Clean cut-out with no outline or shadow.",
+    "east.png": "True side profile facing right of the low, elongated dark olive-slate scaly quadruped standing on four short splayed four-clawed legs. It has a very narrow crocodile-like snout held low and forward with sharp projecting teeth, a small amber eye, a luminous yellow-green throat pouch beneath the chin, a dorsal row of short dark spines peaking over the shoulders and tapering down the back, bright yellow-green spots along the dark hide, a pale ridged belly underneath, and a long tapering tail extending left with a slight downward tip curl. Painterly realistic texture with no outline or backdrop.",
+    "north.png": "Rear view at a low elevated camera angle looking from behind the reptile facing away from the camera; no face or eyes are visible. Two splayed four-clawed hind legs flank a thick tail base, with glimpses of the pale ridged underside beneath the haunches. Short dark dorsal spines run cleanly up the midline of the receding back, glowing yellow-green spots cover the dark scaly hide, and the long tapering spotted tail curves forward/downward toward the viewer before sweeping to the left with a downward tip curl. Clean cut-out with no outline or shadow.",
+    "scale.png": "The east-facing sprite placed on brown terrain beside a vanilla human at max zoom (128 px/cell) and beside a vanilla human and rat at normal play zoom (32 px/cell). The reptile spans nearly 3.7 cells in length and sits low to the ground at roughly two-thirds of a human's height. At 128 px/cell the scaly hide, fangs, spines, and glowing spots are crisp; at 32 px/cell the long dark silhouette, pale underside, glowing throat pouch, and bright yellow-green spots remain clearly distinct against the brown ground.",
+    "siblings.png": "Reference sheet showing Dragonsnake_C_south, Dragonsnake_C_east, and Dragonsnake_C_north on a checkerboard. Dragonsnake_C_east matches the candidate's east sprite, while the reference south is noticeably bulkier/larger than east and the reference north is a much taller, near-overhead top-down view showing all four legs spread out from above.",
+    "canon_pictures.png": "Concept art reference sheet (wookieepedia_concept_jfo) from Star Wars Jedi: Fallen Order showing four dark, elongated semi-aquatic reptile variants in side profile alongside a tiny stormtrooper for scale. The third variant from the top has dark olive-charcoal scaly hide, bright yellow-green bioluminescent spots along the back and tail, a glowing pale yellow-green throat pouch, a pale ridged belly, short dorsal spines, a narrow toothy snout, and a long tapering eel-like tail."
+  },
+  "nearest_earth_animal": null,
+  "checklist": {
+    "SOUTH_FRONT": {
+      "status": "ok",
+      "seen": "south.png clearly shows the front with the face, snout, projecting fangs, amber eyes, and glowing throat pouch directed toward the camera, while the long tail sweeps to the side."
+    },
+    "NORTH_REAR": {
+      "status": "ok",
+      "seen": "north.png shows only the rear—tail, haunches, hind legs, and receding back with dorsal spines—with no face and no eyes."
+    },
+    "NO_OVERHEAD": {
+      "status": "ok",
+      "seen": "east.png is a true side profile, and both south.png and north.png use a low elevated orthographic angle (~30-35 degrees) showing the planted feet and underside rather than a straight top-down view."
+    },
+    "SAME_SIZE": {
+      "status": "ok",
+      "seen": "In facings.png at shared scale, the foot baselines, limb heights, foot widths, and torso proportions match closely across south, east, and north; the flagged 95% vertical pixel height spread (east 92 px, south 122 px, north 179 px) is explained by pose and orthographic projection on a long, low reptile (east measures only flat profile height, south/north project torso length vertically to ~120 px feet-to-crest, and north's tail curves downward ~59 px below the feet)."
+    },
+    "SAME_ANIMAL": {
+      "status": "ok",
+      "seen": "All three facings depict the exact same creature with consistent dark olive-slate scaly hide, glowing yellow-green spots, pale ridged belly, four-clawed splayed limbs, downward-hooked tapering tail, and dorsal spines that turn properly with the body."
+    },
+    "SIGNATURE": {
+      "status": "ok",
+      "seen": "Sharp projecting fangs are clearly visible on east.png and south.png, and bright yellow-green bioluminescent spots along the back and tail are prominent across all three facings."
+    },
+    "ALIEN": {
+      "status": "ok",
+      "seen": "Canon RSW_ creature (earth_body_named: yes) whose glowing yellow-green bioluminescent spots, luminescent throat pouch, dorsal spines, narrow fanged snout, and eel-like tail clearly read as an alien Star Wars reptile rather than a plain Earth crocodile."
+    },
+    "CANON": {
+      "status": "ok",
+      "seen": "Matches every Canon Must show requirement and the third JFO concept variant in canon_pictures.png: long low crocodilian quadruped with short splayed clawed limbs and long tapering eel-like tail, narrow toothy snout with projecting fangs, dark olive-slate scaly hide with pale ridged belly and allowed glowing yellow-green spots/throat, short dorsal spines, realistic wet scaly rendering with no outlines, and neither pale/limbless nor tan/khaki."
+    },
+    "STYLE": {
+      "status": "ok",
+      "seen": "Painterly realistic wet scaly hide with natural lighting, no black outlines or keylines, and no cartoon or cel-shaded look."
+    },
+    "OURS": {
+      "status": "ok",
+      "seen": "Original custom art derived consistently from our east master, not vanilla or donor art."
+    },
+    "ALPHA": {
+      "status": "ok",
+      "seen": "Clean real alpha cut-out across south, east, and north with no halo, backdrop, water, ground patch, or painted shadow."
+    },
+    "OWNER_NOTES": {
+      "status": "ok",
+      "seen": "All three facings show the creature standing/walking on solid ground on its splayed clawed limbs with no water or swimming pose, honouring the walking-slot requirement."
+    },
+    "SCALE": {
+      "status": "ok",
+      "seen": "In scale.png at drawSize [4.0, 4.0], the dragonsnake is ~3.7 cells long beside the 1-cell human, fitting the description of a large, low-slung predatory reptile."
+    },
+    "LEGIBLE": {
+      "status": "ok",
+      "seen": "At 32 px/cell in scale.png, the elongated dark silhouette, long tapering tail, pale belly, luminous throat pouch, and bright yellow-green spots read clearly against the brown terrain."
+    }
+  },
+  "findings": [],
+  "overall": "good",
+  "needs_call_why": null,
+  "proposals": []
+}

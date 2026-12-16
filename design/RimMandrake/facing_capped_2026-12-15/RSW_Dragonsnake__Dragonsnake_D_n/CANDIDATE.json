@@ -1,0 +1,337 @@
+{
+  "subject": "RSW_Dragonsnake__Dragonsnake_D_n",
+  "parent_item": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS",
+  "target_def": "RSW_Dragonsnake",
+  "target_texpath": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D",
+  "slot_state": "living land body; separate _Swim and dessicated slots are not this target",
+  "drawsize": 4.0,
+  "canvas_rule": 512,
+  "achieved_canvas_px_per_cell": 128,
+  "status": "CANDIDATE_AWAITING_PARENT_INDEPENDENT_ART_EVAL",
+  "generation": {
+    "tool": "built-in image_gen.imagegen",
+    "individual_calls": 3,
+    "complete_sets": 1,
+    "prompts": "PROMPTS.json",
+    "east_reference": [
+      "refs/Dragonsnake_D_east.png",
+      "refs/wookieepedia_concept_jfo.jpg"
+    ],
+    "south_north_reference": "east_raw.png",
+    "failures": []
+  },
+  "candidates": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/east.png",
+      "sha256": "f6043d75d3e214aa334eefd818156992b7a3476182de16329d60f196beb85c15",
+      "pixel_sha256": "a213f7364a309e8be19f97ebf0ec7373830f2b2bd651565e334af88355e0215f",
+      "canvas": [
+        512,
+        512
+      ],
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/east_raw.png",
+      "raw_sha256": "253bcec5430fd8db8f07d2337ab52e850d4b3cddcde18c570e62143125622418",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ce4-0153-78e0-a59f-a8493400eabd/exec-d0da046e-b6cf-47f7-8729-c8375b56c467.png",
+      "derived_from": null,
+      "conform": {
+        "raw_size": [
+          1254,
+          1254
+        ],
+        "raw_visible_box": [
+          16,
+          556,
+          1238,
+          817
+        ],
+        "uniform_scale": 0.40425531914893614,
+        "resized_crop": [
+          494,
+          106
+        ],
+        "paste_xy": [
+          9,
+          244
+        ],
+        "raw_ground_row_inclusive": 816,
+        "final_ground_row_inclusive": 349,
+        "final_visible_box": [
+          9,
+          244,
+          503,
+          350
+        ]
+      },
+      "validation": {
+        "transparency": [],
+        "boundaries": []
+      }
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/south.png",
+      "sha256": "b9e0c884461fcdf39f6d9c5cdcf23c8499535733042c73882ea16f6a5af68075",
+      "pixel_sha256": "33fdffec5b66472b17f94145971f57b42811884ee64a2366f336b0193fef5d6a",
+      "canvas": [
+        512,
+        512
+      ],
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/south_raw.png",
+      "raw_sha256": "73eb06066678890c551326dacaf248cec2401cd05dc004b7d12e2834288b3f6b",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ce4-0153-78e0-a59f-a8493400eabd/exec-9c3d22d7-39d2-4a2d-a84b-89f500faa35f.png",
+      "derived_from": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/east_raw.png",
+      "conform": {
+        "raw_size": [
+          1254,
+          1254
+        ],
+        "raw_visible_box": [
+          61,
+          454,
+          1195,
+          863
+        ],
+        "uniform_scale": 0.27383863080684595,
+        "resized_crop": [
+          311,
+          112
+        ],
+        "paste_xy": [
+          100,
+          238
+        ],
+        "raw_ground_row_inclusive": 862,
+        "final_ground_row_inclusive": 349,
+        "final_visible_box": [
+          100,
+          238,
+          411,
+          350
+        ]
+      },
+      "validation": {
+        "transparency": [],
+        "boundaries": []
+      }
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/north.png",
+      "sha256": "1703e742666b14ac818396f1478bf56a6a0b9948113ef80fe7226344d8f200b2",
+      "pixel_sha256": "9b4a57daba370c9d5a858e562ac73f74e76b2bf5aed0f50ac90803770648066d",
+      "canvas": [
+        512,
+        512
+      ],
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/north_raw.png",
+      "raw_sha256": "59749a5237f4db349998750fed4dc8be5529cd9950b98820b8ef929b533adbe1",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ce4-0153-78e0-a59f-a8493400eabd/exec-504b5097-8991-4b1d-8567-a9e7235bdaa8.png",
+      "derived_from": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/east_raw.png",
+      "conform": {
+        "raw_size": [
+          1254,
+          1254
+        ],
+        "raw_visible_box": [
+          137,
+          399,
+          1175,
+          951
+        ],
+        "uniform_scale": 0.2679425837320574,
+        "resized_crop": [
+          278,
+          148
+        ],
+        "paste_xy": [
+          117,
+          238
+        ],
+        "raw_ground_row_inclusive": 816,
+        "final_ground_row_inclusive": 349,
+        "final_visible_box": [
+          117,
+          238,
+          395,
+          386
+        ]
+      },
+      "validation": {
+        "transparency": [],
+        "boundaries": []
+      }
+    }
+  },
+  "validation": {
+    "unannotated_facing_scale_truth": {
+      "verdict": "FLAG",
+      "flags": [
+        {
+          "facing": "north",
+          "key": "d_north",
+          "value": 1.437,
+          "band": [
+            0.62626953125,
+            1.20009765625
+          ]
+        },
+        {
+          "facing": "north",
+          "key": "feet",
+          "value": 0.0742,
+          "band": [
+            -0.03,
+            0.03
+          ]
+        }
+      ],
+      "fixes": {
+        "north": {
+          "action": "rescale",
+          "scale": 0.7352,
+          "target": 1.0564,
+          "width_after": 0.415,
+          "why": "common S+N factor (keeps N:S width)"
+        },
+        "south": {
+          "action": "rescale",
+          "scale": 0.7352,
+          "target": 0.7923,
+          "width_after": 0.464,
+          "why": "common S+N factor (keeps N:S width)"
+        }
+      },
+      "severity": 0.197,
+      "feet_off": {
+        "north": 0.0742
+      },
+      "ratios": {
+        "w_south": 0.631,
+        "e_south": 1.078,
+        "d_south": 1.078,
+        "w_north": 0.564,
+        "e_north": 1.437,
+        "d_north": 1.437,
+        "ns": 1.333,
+        "nsw": 0.893
+      }
+    },
+    "local_rigid_ground_row": {
+      "north": 349,
+      "reason": "rear hind claws end at raw row 816; tail continues toward viewer to raw row 950"
+    },
+    "rigid_body_judge": {
+      "ratios": {
+        "w_south": 0.6314,
+        "e_south": 1.0777,
+        "d_south": 1.0777,
+        "w_north": 0.5642,
+        "e_north": 1.0874,
+        "d_north": 1.0874,
+        "ns": 1.009,
+        "nsw": 0.8935
+      },
+      "flags": [],
+      "views": {
+        "south": "elevation",
+        "north": "elevation"
+      },
+      "severity": 0.0,
+      "fixes": {}
+    },
+    "rigid_feet_offsets": {},
+    "per_file_checks": {
+      "east": {
+        "transparency": [],
+        "boundaries": []
+      },
+      "south": {
+        "transparency": [],
+        "boundaries": []
+      },
+      "north": {
+        "transparency": [],
+        "boundaries": []
+      }
+    },
+    "measurements": {
+      "east": {
+        "feet": 3,
+        "W": 512,
+        "H": 512,
+        "x0": 11,
+        "y0": 245,
+        "x1": 501,
+        "y1": 347,
+        "h": 0.201171875,
+        "w": 0.958984375,
+        "area": 0.07932662963867188,
+        "bottom": 0.6796875,
+        "cx": 0.5009765625
+      },
+      "south": {
+        "feet": 3,
+        "W": 512,
+        "H": 512,
+        "x0": 101,
+        "y0": 239,
+        "x1": 410,
+        "y1": 349,
+        "h": 0.216796875,
+        "w": 0.60546875,
+        "area": 0.053714752197265625,
+        "bottom": 0.68359375,
+        "cx": 0.5
+      },
+      "north": {
+        "feet": 2,
+        "W": 512,
+        "H": 512,
+        "x0": 117,
+        "y0": 238,
+        "x1": 393,
+        "y1": 385,
+        "h": 0.2890625,
+        "w": 0.541015625,
+        "area": 0.0523529052734375,
+        "bottom": 0.75390625,
+        "cx": 0.4990234375,
+        "ground": 0.68359375
+      }
+    }
+  },
+  "validation_logs": {
+    "east_reference_sprite_validator": {
+      "file": "east_sprite_validation.txt",
+      "exit_code": 0,
+      "result": "PASS with one fringe warning; visually inspected"
+    },
+    "facing_set_audit": {
+      "file": "facing_set_audit.txt",
+      "exit_code": 1,
+      "result": "FLAG major-axis size spread 59.4%; no other offline flags; viewpoint skipped with --no-llm"
+    },
+    "raw_unannotated_scale_lint": "FLAG north silhouette height and feet row because tail extends toward camera",
+    "local_rigid_body_scale_lint": "No flags using north ground row 349, local measurement only; shared ground metadata untouched"
+  },
+  "visual_inspection": {
+    "full_resolution": true,
+    "rule_canvas": true,
+    "play_zoom_32px_per_cell": true,
+    "preview": "validation_preview.png",
+    "observations": [
+      "East profile faces right. South has both eyes toward viewer. North has no visible eyes, mouth, teeth or snout.",
+      "Same marbling, olive moss, terracotta dorsal spines and terminal tail fin across set.",
+      "No model quality verdict is claimed; parent review still owes camera, anatomy and scale judgment."
+    ]
+  },
+  "retry_setting": {
+    "key": "testing.art_eval.regen_rounds_before_escalate",
+    "value": 3,
+    "revision": 1191,
+    "applied": false,
+    "reason": "Stop after one complete candidate set per current order; inherited round 3 retained in source.json"
+  },
+  "installed": false,
+  "published": false,
+  "judge_launched": false,
+  "shared_state_modified": false
+}

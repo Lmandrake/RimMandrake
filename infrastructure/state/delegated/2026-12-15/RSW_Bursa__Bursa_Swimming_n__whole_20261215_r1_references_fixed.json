@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "gemini",
+    "reused_read": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RSW_Bursa__Bursa_Swimming_n_refs_fixed/RSW_Bursa__Bursa_Swimming_n__whole_20261215_r1_references_fixed/gemini_primary_1.stdout.json",
+    "same_normalized_prompt": true,
+    "same_source_image_sha256": true,
+    "models_reported": []
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Bursa__Bursa_Swimming_n",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []",
+  "REPLACES YOUR KEPT ART (owner card 2026-10-23 06:42) \u2014 on the next shadow sheet with a revert"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "5e2f8c1a82f688878bdd4c1b5f259da7f63725ae950bfddf29ef06e09d4b7d0d",
+  "east.png": "58925885953132a423c265050b3387a4eaed3a00d407051f3419c20b81e82d6c",
+  "north.png": "4443a7d3c46746f2e548dd9e9f789a7dca545e1138479f5691b3433a57eca276",
+  "scale.png": "786fff978eeb645cb39d46e5b5c22f0ecd26195d6880db799c14d8c51e121b5d",
+  "siblings.png": "3935d89405e96b7f7f43c97f54b7fd4756aadec8797248b74e5440e85185de69",
+  "canon_pictures.png": "5e1f382998ca3bbf2737b585d256801f8a452a01557b92ea4cbc8e11f6f95d11",
+  "facings.png": "d135ddd92ef8ba9188935c508d3e0d17ab9091e3679fb7074a0d399148f63446"
+ },
+ "source_sha256": {
+  "south": "5e2f8c1a82f688878bdd4c1b5f259da7f63725ae950bfddf29ef06e09d4b7d0d",
+  "east": "58925885953132a423c265050b3387a4eaed3a00d407051f3419c20b81e82d6c",
+  "north": "4443a7d3c46746f2e548dd9e9f789a7dca545e1138479f5691b3433a57eca276",
+  "scale": "593b9b59333200e675922e001ba293ca4b2cff7b407023d33cd61fb1d59655b3",
+  "siblings_Bursa_Swimming_south": "21037ac074be4e38aa51a0712a4e6633e3e6cd6c61b60f5fc12cdba88bd00424",
+  "siblings_Bursa_Swimming_north": "fcf6c54fec220f53fc53d1d5e888cb8e885d7acdb4b6df5485be36d5c8fcda2c",
+  "siblings_Bursa_north": "b34aae1e9493c68356926349a8b282df474a5fe0da588be997d3fb783d96ab2d",
+  "siblings_donor_current_sprite": "28ef70d91eecd6666ec7a4d60e2c95c82f966e141852a1b4f9f246e3755c99cc",
+  "siblings_Bursa_Swimming_east": "9cce356ec1faa436cf52a32c98e0833e1320fe6e89fa9203be35332ea9af92b1",
+  "siblings_Bursa_east": "8a9f12123ac8297cae2771a18cf2211ddc7b40bc51aabe812685f77e53311ec5",
+  "siblings_Bursa_south": "364f4de7fa8f7655f28d3cd94c92ce2643e8a269c0772a23058de511b599116b",
+  "canon_pictures_wookieepedia_legends_1": "717565ea4d9ff1a65f6f68993f0905264040b5b5c32ca58d0c34254b4135ae2a",
+  "canon_pictures_wookieepedia_legends_2": "96ca1e8e52ac3e242fb05c45dfdd565eeebc063e60c7db339a36f6a6852cb7a3",
+  "canon_pictures_wookieepedia_legends_3": "f645dd89fbe7775a591cc61912c3a94fb444ebffa45bd323592f3d605809de2c"
+ }
+}

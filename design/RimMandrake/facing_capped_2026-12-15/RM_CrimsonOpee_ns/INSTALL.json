@@ -1,0 +1,162 @@
+{
+  "subject": "RM_CrimsonOpee_ns",
+  "run": "fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2",
+  "decision": "ACCEPT",
+  "revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/TerminalBiomes",
+      "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_north.png",
+      "9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/TerminalBiomes",
+      "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_south.png",
+      "9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "whole_set_revert": [
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/TerminalBiomes",
+      "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_east.png",
+      "19a9eb4d0cbdc0029d461e857ae5c8ab8c97dabf1cc9fb30245de126d1ee0628",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/TerminalBiomes",
+      "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_south.png",
+      "9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/TerminalBiomes",
+      "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_north.png",
+      "9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/TerminalBiomes",
+      "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_west.png",
+      "0e2b9f9f5afcc09bada1838950abaf907eb45f828a17251df60ddc13059d0ec6",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "derived_images": {
+    "west": {
+      "method": "exact pixel mirror of accepted east",
+      "east_sha256": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+      "west_sha256": "4506e391236ada2f10d91fbfa98ff56922c0e7be33d0c5d2fba764a5f3672efe"
+    }
+  },
+  "installs": [
+    {
+      "facing": "east",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/TerminalBiomes",
+        "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_east.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/east.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_east.png\", \"old\": \"19a9eb4d0cbdc0029d461e857ae5c8ab8c97dabf1cc9fb30245de126d1ee0628\", \"new\": \"b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f\", \"old_protected\": false}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/narrow_back_views_kept_sheet_2026-12-04.html \u2014 114 row(s)\n",
+      "previous_sha256": "19a9eb4d0cbdc0029d461e857ae5c8ab8c97dabf1cc9fb30245de126d1ee0628",
+      "installed_sha256": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f"
+    },
+    {
+      "facing": "south",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/TerminalBiomes",
+        "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_south.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/south.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_south.png\", \"old\": \"9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991\", \"new\": \"f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/narrow_back_views_kept_sheet_2026-12-04.html \u2014 114 row(s)\n",
+      "previous_sha256": "9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991",
+      "installed_sha256": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d"
+    },
+    {
+      "facing": "north",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/TerminalBiomes",
+        "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_north.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/north.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_north.png\", \"old\": \"9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c\", \"new\": \"c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/narrow_back_views_kept_sheet_2026-12-04.html \u2014 114 row(s)\n",
+      "previous_sha256": "9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c",
+      "installed_sha256": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6"
+    },
+    {
+      "facing": "west",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/TerminalBiomes",
+        "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_west.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/whole_20261215_r2/west_mirrored.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_west.png\", \"old\": \"0e2b9f9f5afcc09bada1838950abaf907eb45f828a17251df60ddc13059d0ec6\", \"new\": \"4506e391236ada2f10d91fbfa98ff56922c0e7be33d0c5d2fba764a5f3672efe\", \"old_protected\": false}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/narrow_back_views_kept_sheet_2026-12-04.html \u2014 114 row(s)\n",
+      "previous_sha256": "0e2b9f9f5afcc09bada1838950abaf907eb45f828a17251df60ddc13059d0ec6",
+      "installed_sha256": "4506e391236ada2f10d91fbfa98ff56922c0e7be33d0c5d2fba764a5f3672efe"
+    }
+  ]
+}

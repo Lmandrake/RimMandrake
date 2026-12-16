@@ -1,0 +1,89 @@
+{
+  "east": {
+    "raw_size": [
+      1254,
+      1254
+    ],
+    "raw_visible_box": [
+      16,
+      556,
+      1238,
+      817
+    ],
+    "uniform_scale": 0.40425531914893614,
+    "resized_crop": [
+      494,
+      106
+    ],
+    "paste_xy": [
+      9,
+      244
+    ],
+    "raw_ground_row_inclusive": 816,
+    "final_ground_row_inclusive": 349,
+    "final_visible_box": [
+      9,
+      244,
+      503,
+      350
+    ]
+  },
+  "south": {
+    "raw_size": [
+      1254,
+      1254
+    ],
+    "raw_visible_box": [
+      61,
+      454,
+      1195,
+      863
+    ],
+    "uniform_scale": 0.27383863080684595,
+    "resized_crop": [
+      311,
+      112
+    ],
+    "paste_xy": [
+      100,
+      238
+    ],
+    "raw_ground_row_inclusive": 862,
+    "final_ground_row_inclusive": 349,
+    "final_visible_box": [
+      100,
+      238,
+      411,
+      350
+    ]
+  },
+  "north": {
+    "raw_size": [
+      1254,
+      1254
+    ],
+    "raw_visible_box": [
+      137,
+      399,
+      1175,
+      951
+    ],
+    "uniform_scale": 0.2679425837320574,
+    "resized_crop": [
+      278,
+      148
+    ],
+    "paste_xy": [
+      117,
+      238
+    ],
+    "raw_ground_row_inclusive": 816,
+    "final_ground_row_inclusive": 349,
+    "final_visible_box": [
+      117,
+      238,
+      395,
+      386
+    ]
+  }
+}

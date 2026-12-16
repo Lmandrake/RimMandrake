@@ -1,0 +1,35 @@
+{
+  "tool": "image_gen.imagegen",
+  "generator_outputs": {
+    "east": {
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ce3-fb23-7173-ba1d-3e34b311e846/exec-2bcba7e6-475a-43f6-bf9b-4d005616c670.png",
+      "raw_copy": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/raw/east.png",
+      "prompt": "Use case: identity-preserve. Asset type: one transparent RimWorld creature sprite, new EAST MASTER, one animal only. Input image 1 is the installed Dragonsnake C design reference; image 2 is the canon concept sheet, THIRD creature only. Draw a new full resolution 1024x1024 square image of the SAME variant C living terrestrial dragonsnake in right-facing SIDE PROFILE, from an elevated ground camera about 30 degrees above horizontal, orthographic game asset. Preserve the installed design: long low crocodilian QUADRUPED, four short splayed clawed limbs, narrow toothy crocodile/gharial snout held low and forward, protruding ivory fangs, amber eyes, dark olive/slate wet scales, scattered bright yellow-green bioluminescent spots on back, shoulders and tail, luminous yellow-green hanging throat sac, pale ridged ventral belly, short dark dorsal spines, and a very long thin tapering eel tail without a tail fan. The entire animal is horizontal, head at right and tail at left, comfortably inside the square; about 92 percent canvas width and 22 percent canvas height, centered around vertical 58 percent. Four feet on the same implied ground plane, low walking pose. Tail is a large share of overall length. Realistic painterly game art with natural highlights and bold readable forms, matching the installed art's palette and anatomy. No drawn outlines or keyline. Camera sees the side and just a modest strip of the back, never an overhead dorsal view. Fully transparent background, real alpha. No floor, no water, no scenery, no cast shadow, no text, no frame, no additional animals. This is a newly drawn single master, not a copy of the existing PNG.",
+      "references": [
+        "refs/Dragonsnake_C_east.png",
+        "refs/wookieepedia_concept_jfo.jpg"
+      ]
+    },
+    "south": {
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ce3-fb23-7173-ba1d-3e34b311e846/exec-c183408d-86a1-4fdb-b128-0038beff8f7f.png",
+      "raw_copy": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/raw/south.png",
+      "prompt": "Use case: identity-preserve. Asset type: one full-resolution transparent RimWorld creature sprite, SOUTH front facing. Image 1 is the NEW EAST MASTER of Dragonsnake C. Re-draw exactly the SAME individual viewed from the FRONT, eyes looking directly toward the viewer, seen by the same orthographic elevated ground camera about 30 degrees above horizontal. Keep the precise dark olive/slate scaly palette, yellow-green luminous spots and hanging throat sac, pale ridged belly, short dorsal spines, long narrow crocodile snout and ivory protruding fangs, four short splayed clawed legs, and very long slender tapering eel tail with no fan. The creature remains a long LOW quadruped, not a bulky toad. Show both eyes, nostrils and front of the closed toothy jaw. The long body recedes behind the shoulders on a slight diagonal, genuinely foreshortened, the tail gently sweeping to the left behind it. FRONT surfaces dominate; head nearest viewer at lower center-right, feet below, foreshortened back behind. Do not turn the head sideways. SAME PHYSICAL SCALE AND ZOOM as master: front head/shoulder mass should be only about 22 percent of square width, splayed forefeet about 30 percent, head-to-foot height about 17 percent. Tail gives overall silhouette about 70-80 percent width and 25-30 percent height; ample transparent margins, feet around 66 percent down the image. Do not enlarge the body to fill the frame. 1024x1024 square, ONE creature, realistic painterly natural wet hide, no outlines. Fully transparent real-alpha background. No ground, no water, no cast shadow, no scenery, no text. A NEW DRAWING of the frontal surfaces, not a rotated side PNG.",
+      "references": [
+        "raw/east.png"
+      ]
+    },
+    "north": {
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ce3-fb23-7173-ba1d-3e34b311e846/exec-acbc3ff4-2153-46d7-9468-43ae20a45f8b.png",
+      "raw_copy": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/raw/north.png",
+      "prompt": "Use case: identity-preserve. Asset type: one full-resolution transparent RimWorld creature sprite, NORTH rear facing. Image 1 is the NEW EAST MASTER of Dragonsnake C. Redraw this EXACT SAME individual as seen from directly BEHIND, looking away from viewer. Elevated GROUND camera about 25-30 degrees above horizontal, orthographic. The animal is a low crocodilian QUADRUPED: viewer sees the REAR hindquarters, thick tail base, backs of its two splayed hind legs and claws, and short foreshortened strip of receding back and short dorsal spines. The low head is entirely occluded by shoulders and back; NO head, NO snout, NO eyes, NO teeth, NO throat sac visible. Back recedes AWAY behind rump; belly underside is a small pale rim beneath hips. Its very long thin tapering eel tail leaves the rump toward the camera, is strongly foreshortened and curves widely to the LEFT beside the hips; tail has no fan. Preserve exact dark olive/slate wet scales, yellow-green luminous spot pattern distributed over back and tail, pale ridged underside, short dark dorsal spines, short splayed legs. The rear body is a broad LOW horizontal rump seen at eye level with flank sides, not a full dorsal body map. Same zoom/physical scale as east: rear hips and splayed feet span about 30 percent of square width, rump including legs about 18 percent square height, overall silhouette WITH CURLED TAIL spans about 70-80 percent width and 25-30 percent height, feet about 66 percent down image. Ample transparent margins, do not inflate animal to fill square. 1024x1024, ONE creature. Realistic painterly natural wet reptile hide, no outlines. Fully transparent real-alpha background, no floor, no water, no cast shadow, no scenery, no text. This must be a genuine rear surface drawing with foreshortening, not an overhead animal with its head pointing up the image, not a side view tilted diagonally.",
+      "references": [
+        "raw/east.png"
+      ]
+    }
+  },
+  "outside_output_paths": [
+    "/home/mandrake/.codex/generated_images/01a27ce3-fb23-7173-ba1d-3e34b311e846/exec-2bcba7e6-475a-43f6-bf9b-4d005616c670.png",
+    "/home/mandrake/.codex/generated_images/01a27ce3-fb23-7173-ba1d-3e34b311e846/exec-c183408d-86a1-4fdb-b128-0038beff8f7f.png",
+    "/home/mandrake/.codex/generated_images/01a27ce3-fb23-7173-ba1d-3e34b311e846/exec-acbc3ff4-2153-46d7-9468-43ae20a45f8b.png"
+  ]
+}

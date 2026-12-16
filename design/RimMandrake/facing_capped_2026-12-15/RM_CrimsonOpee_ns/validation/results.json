@@ -1,0 +1,42 @@
+{
+  "sprite_vs_installed_east": {
+    "exit_code": 1,
+    "log": "validation/sprite_vs_installed_east.txt"
+  },
+  "sprite_vs_installed_south": {
+    "exit_code": 1,
+    "log": "validation/sprite_vs_installed_south.txt"
+  },
+  "sprite_vs_installed_north": {
+    "exit_code": 1,
+    "log": "validation/sprite_vs_installed_north.txt"
+  },
+  "facing_set_audit": {
+    "exit_code": 1,
+    "log": "validation/facing_set_audit.txt"
+  },
+  "facing_scale_lint": {
+    "result": {
+      "verdict": "ok",
+      "flags": [],
+      "fixes": {},
+      "severity": 0.0,
+      "feet_off": {},
+      "ratios": {
+        "w_south": 0.854,
+        "e_south": 1.073,
+        "d_south": 1.073,
+        "w_north": 0.746,
+        "e_north": 1.077,
+        "d_north": 1.077,
+        "ns": 1.004,
+        "nsw": 0.874
+      }
+    },
+    "log": "validation/facing_scale_lint.json"
+  },
+  "art_checks": {
+    "findings": [],
+    "log": "validation/art_checks.json"
+  }
+}

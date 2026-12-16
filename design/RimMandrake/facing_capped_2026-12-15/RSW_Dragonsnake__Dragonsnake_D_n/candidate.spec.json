@@ -1,0 +1,66 @@
+{
+  "subject": "RSW_Dragonsnake__Dragonsnake_D_n",
+  "label": "dragonsnake",
+  "template": "creature",
+  "module": "walker",
+  "candidate": "whole_20261215_r1",
+  "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+  "description": "Dragonsnakes (also spelled 'dragon snakes') were large, semi-aquatic predatory reptiles that dwelled in the muddy waters of various planets, including Dagobah and Nal Hutta. Dragonsnakes were large serpentlike beasts with sharp fangs and bioluminescent spots along their backs. Although voracious, they were incapable of digesting metal (a lucky escape for some heroic droids!). The dragonsnake \"Bright-Eyes\" displayed a degree of extreme intelligence and cunning.",
+  "tier": "RSW_",
+  "invented": true,
+  "size": {
+    "drawSize": [
+      4.0,
+      4.0
+    ]
+  },
+  "source": "RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Dragonsnake.xml",
+  "owner_kept": true,
+  "images": {
+    "east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/east.png",
+    "south": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/south.png",
+    "north": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/north.png",
+    "canon_pictures": {
+      "wookieepedia_concept_jfo": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/refs/wookieepedia_concept_jfo.jpg"
+    },
+    "siblings": {
+      "Dragonsnake_D_east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/refs/Dragonsnake_D_east.png",
+      "Dragonsnake_D_north": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/refs/Dragonsnake_D_north.png",
+      "Dragonsnake_D_south": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/refs/Dragonsnake_D_south.png"
+    },
+    "scale": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/scale.png"
+  },
+  "graphic_class": "Graphic_Multi",
+  "kept_install": [
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_east.png",
+      "sha": "e04d3c7b178b97dc4f5aeb952f541e942740a811b7fd12faf290b5f0fc0787b3"
+    },
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_south.png",
+      "sha": "b2b37e76533194f38b1da666979b60a763f90f0cf83ea5a2760742b69f6fe961"
+    },
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_north.png",
+      "sha": "583d864b78fd1163dc59e256bc63c3a8462034429f1a42df5f69163a6a29af4b"
+    }
+  ],
+  "departures": [
+    "the canon dragonsnake (see canon entry dragonsnake)",
+    "bioluminescent spots along its back",
+    "sharp fangs on a large semi-aquatic serpentine body"
+  ],
+  "earth_body_named": true,
+  "body_plan": "swimmer",
+  "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the dragonsnake. Dragonsnakes (also spelled 'dragon snakes') were large, semi-aquatic predatory reptiles that dwelled in the muddy waters of various planets, including Dagobah and Nal Hutta. Dragonsnakes were large serpentlike beasts with sharp fangs and bioluminescent spots along their backs. Although voracious, they were incapable of digesting metal (a lucky escape for some heroic droids!). The dragonsnake \"Bright-Eyes\" displayed a degree of extreme intelligence and cunning. FIX from review: art_eval regen round 1; fixes: F_SIZE_JUMP, OWNER_NOTE_IGNORED. Draw the SAME individual animal as the attached reference images (its accepted east side view and south front view): same anatomy, same proportions, same colours and markings, and the same large size on the canvas. A creature sprite for RimWorld: the dragonsnake, a large semi-aquatic predatory serpentine reptile of muddy swamp waters, with a thick muscular body, and a row of glowing bioluminescent spots along its back. This is the rear view, seen from behind: the broad back with its line of bioluminescent spots runs away from the viewer, the thick haunches and tail base fill the foreground, and the head and eyes sit hidden behind the body mass. The rear view fills the canvas at the same size as the front view: the same body width (about 395 px across) and the same foreshortened height (about 380 px), centred on the same footprint, the whole animal visible with nothing cut off. Realistic painterly vanilla RimWorld sprite style with a clean dark outline and soft painted edges in a deeper shade of the local colour. Exactly ONE creature, centred. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 3; fixes: F_INCONSISTENT. Draw the SAME individual animal as the attached reference images (its accepted east side view and south front view): same anatomy, same proportions, same colours, same large size on the canvas, and the same yellow-green scale mottling on the back. A creature sprite for RimWorld: the dragonsnake, a large semi-aquatic predatory serpentine reptile of muddy swamp waters, with a thick muscular body covered in scales. Its back carries irregular yellow-green mottled markings set into the scales, soft uneven patches of luminous yellow-green spread across the back, with the same scale, distribution and brightness as on the accepted east side view and south front view. This is the rear view, seen from behind: the broad scaly back with its yellow-green mottling runs away from the viewer, the thick haunches and tail base fill the foreground, and the head and eyes sit hidden behind the body mass. The rear view fills the canvas at the same size as the front view: the same body width (about 395 px across) and the same foreshortened height (about 380 px), centred on the same footprint, the whole animal visible with nothing cut off. Realistic painterly vanilla RimWorld sprite style with a clean dark outline and soft painted edges in a deeper shade of the local colour. Exactly ONE creature, centred. Fully transparent background: no ground, no water, no shadow, no text, no border.",
+  "owner_notes": [
+    "This exact DragonsnakeCanon/Dragonsnake_A/B/C/D slot is a walking variant; the XML has separate swimming slots. Judge this slot as walking, not as a swimming frame."
+  ],
+  "source_artpipe_job": "arteval_RSW_Dragonsnake__Dragonsnake_D_r3_n",
+  "artpipe_job": "direct_facing_capped_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1",
+  "target_texpath": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D",
+  "description_source": "src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Dragonsnake.xml"
+}

@@ -1,0 +1,14 @@
+{
+  "subject": "RM_CrimsonOpee_ns",
+  "slot": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee",
+  "def": "RM_CrimsonOpee",
+  "race_xml": "src/RimMandrake/TerminalBiomes/Defs/ThingDefs_Races/RM_SeaBeasts_Invented.xml",
+  "drawSize": 9,
+  "canvas": 1024,
+  "regen_rounds_before_escalate": 3,
+  "setting_revision": 1191,
+  "round_state_changed": false,
+  "scope_resolution": "Source row explicitly identifies living Crimson Opee swimmer. Irqit corpse sentence in task does not match subject, source, texture slot, XML or owner notes. Followed exact source slot.",
+  "historical_note": "2026-11-28 owner chose new front, redraw back. Current request authorizes complete new candidate set only.",
+  "first_prior_lookup_error": "Wrong path Utils/artpipe_state.py absent; corrected to Utils/artpipe/artpipe_state.py and search completed."
+}

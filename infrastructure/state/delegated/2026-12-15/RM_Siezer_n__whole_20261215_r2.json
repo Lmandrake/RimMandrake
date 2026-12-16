@@ -1,0 +1,69 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "gemini",
+    "model_requested": "gemini-4-neon-high",
+    "transport": "agy --print",
+    "seconds": 130.6,
+    "exit_code": 0,
+    "models_reported": []
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Siezer_n",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []",
+  "REPLACES YOUR KEPT ART (owner card 2026-10-23 06:42) \u2014 on the next shadow sheet with a revert"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "68aa5b53d122f45a9439a9678de45838e735464cdff0fbb71c6aea07cf91a27c",
+  "east.png": "597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f",
+  "north.png": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf",
+  "scale.png": "9d7eca2d8035cb35a61e634dc31740bb2d95d1328e3aab1f9017f5b624ba5c83",
+  "siblings.png": "a4ee1fd86d6ac6582f131b38b84afe2db44327a3555fe54579fcd234ceb387e4",
+  "facings.png": "7a141f3b156b8ca9a90310410645cc6299f420fd8ce1a606599ea1e3f3bdb845"
+ },
+ "source_sha256": {
+  "south": "68aa5b53d122f45a9439a9678de45838e735464cdff0fbb71c6aea07cf91a27c",
+  "east": "597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f",
+  "north": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf",
+  "scale": "c654ae96c9663d6d8e6e34dc7af4489d626e1ef94ad43bab6e6ac0402e4f5c2b",
+  "siblings_installed_north": "6db703f7818786b3ad66a971f418f52712bd0f65f365342992e12a4525805a12",
+  "siblings_human_anchor_south": "9d7ccb6a6ccb749094d591339247faeeda82a6b9f48017137f01addc97ae9e40",
+  "siblings_installed_east": "adf385a061a2e5326c0c8a8be3c6a9e3ad64edea6dff94948617ade72533752d",
+  "siblings_installed_south": "d98bdf9cac1208a5bed4a3b2d3ef0610dc8e9516a6ad4d1f08f2c7c313e44d1d"
+ }
+}

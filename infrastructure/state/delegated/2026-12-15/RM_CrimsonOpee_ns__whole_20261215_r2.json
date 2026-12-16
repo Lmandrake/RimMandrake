@@ -1,0 +1,73 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "gemini",
+    "model_requested": "gemini-4-neon-high",
+    "transport": "agy --print",
+    "seconds": 145.7,
+    "exit_code": 0,
+    "models_reported": []
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_CrimsonOpee_ns",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []",
+  "REPLACES YOUR KEPT ART (owner card 2026-10-23 06:42) \u2014 on the next shadow sheet with a revert"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d",
+  "east.png": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+  "north.png": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6",
+  "scale.png": "ff3469d9f30cb8f7fa44227eb9a5b23a0ab951dfca89e4cd7432b80ccb04d4cb",
+  "siblings.png": "f4245e7423893816000d40274e8fac9a7df1b824f7452a41b6757d548ed8a66d",
+  "canon_pictures.png": "9c4bac421f2aba06fae0e63901be2a0bc79224f08c366df4224dc4a677c18098",
+  "facings.png": "4c95f31ed71e7f8ac58a6ab3d1b2c4fd2247c46f4bd9513ec02b60822573f603"
+ },
+ "source_sha256": {
+  "south": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d",
+  "east": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+  "north": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6",
+  "scale": "d0ec941b24fc43d0700f2f2ed1929dc2ada94944b8e2daba2a55ff03291a4e6a",
+  "siblings_installed_north": "9a5eab7070c59f4d2a26c3ea772a6582f7723cf1815983eb81cb331227db614c",
+  "siblings_installed_east": "19a9eb4d0cbdc0029d461e857ae5c8ab8c97dabf1cc9fb30245de126d1ee0628",
+  "siblings_installed_south": "9c34a6c8223c84728200d060ed97d7227df59c6791b5377bfba1488ff1a33991",
+  "canon_pictures_wookieepedia_legends_1": "9873ab20653a06ae9e305dc637307b4ced622d4a72bf943d2cf697291f816781",
+  "canon_pictures_wookieepedia_legends_2": "6ceaa8d640c04eda1fb7b8301b52381c08da099d4a5f7ce9ebb488db1149be86",
+  "canon_pictures_wookieepedia_canon_1": "b2dc7f7ea1beae716c8c2fe6ae23d8e16d459a8e63510cbccb035fd04fa5d7f9",
+  "canon_pictures_wookieepedia_canon_2": "5e63caffd91d8b07e0a6c433cb72c1ec7b65ab7a720493c923a069aba87583f9"
+ }
+}

@@ -1,0 +1,7 @@
+# art_eval run fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1
+
+| subject | cand | template/module | Opus band | GPT | decision | s | reasons |
+|---|---|---|---|---|---|---|---|
+| RSW_Dragonsnake__Dragonsnake_C_n | whole_20261215_r1 | creature/walker | GOOD | - | **ACCEPT** | 140.7 | opus band GOOD (model said good); blocking []; polish []; REPLACES YOUR KEPT ART (owner card 2026-10-23 06:42) — on the next shadow sheet with a revert |
+
+Models reported: none · prompt versions: `departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v9#b49e7a+creature@v6#ad07ca`

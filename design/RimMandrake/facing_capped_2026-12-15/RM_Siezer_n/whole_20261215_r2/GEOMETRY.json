@@ -1,0 +1,116 @@
+{
+  "reason": "Primary and targeted reader confirmed the front head was visibly larger; uniformly scale front 0.90, keep all other drawings unchanged.",
+  "before": {
+    "east": {
+      "feet": 1,
+      "W": 512,
+      "H": 512,
+      "x0": 16,
+      "y0": 226,
+      "x1": 495,
+      "y1": 432,
+      "h": 0.404296875,
+      "w": 0.9375,
+      "area": 0.22084808349609375,
+      "bottom": 0.845703125,
+      "cx": 0.5
+    },
+    "south": {
+      "feet": 2,
+      "W": 512,
+      "H": 512,
+      "x0": 48,
+      "y0": 197,
+      "x1": 463,
+      "y1": 433,
+      "h": 0.462890625,
+      "w": 0.8125,
+      "area": 0.20766067504882812,
+      "bottom": 0.84765625,
+      "cx": 0.5
+    },
+    "north": {
+      "feet": 3,
+      "W": 512,
+      "H": 512,
+      "x0": 48,
+      "y0": 235,
+      "x1": 463,
+      "y1": 433,
+      "h": 0.388671875,
+      "w": 0.8125,
+      "area": 0.18755340576171875,
+      "bottom": 0.84765625,
+      "cx": 0.5
+    }
+  },
+  "after": {
+    "east": {
+      "feet": 1,
+      "W": 512,
+      "H": 512,
+      "x0": 16,
+      "y0": 226,
+      "x1": 495,
+      "y1": 432,
+      "h": 0.404296875,
+      "w": 0.9375,
+      "area": 0.22084808349609375,
+      "bottom": 0.845703125,
+      "cx": 0.5
+    },
+    "south": {
+      "feet": 2,
+      "W": 512,
+      "H": 512,
+      "x0": 69,
+      "y0": 220,
+      "x1": 443,
+      "y1": 432,
+      "h": 0.416015625,
+      "w": 0.732421875,
+      "area": 0.16831588745117188,
+      "bottom": 0.845703125,
+      "cx": 0.5009765625
+    },
+    "north": {
+      "feet": 3,
+      "W": 512,
+      "H": 512,
+      "x0": 48,
+      "y0": 235,
+      "x1": 463,
+      "y1": 433,
+      "h": 0.388671875,
+      "w": 0.8125,
+      "area": 0.18755340576171875,
+      "bottom": 0.84765625,
+      "cx": 0.5
+    }
+  },
+  "camera_measurement_preserved_by": "uniform scaling and transparent seating only",
+  "prior_camera_annotation": {
+    "sha256": "77da8e85a40374ad9b7a97cff14b3ed4f619d1987342bd54b2aa1474fb372357",
+    "camera": "elevation",
+    "why": "Independent Gemini picture read confirms elevated ground camera and coherent physical size on this four-flippered swimmer. Separate feet are absent, so the feet-based topdown fallback does not apply. No rigid-body ground row is inferred; the rear torso base is occluded.",
+    "evidence": "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/body_baseline_review/reply.txt"
+  },
+  "original_camera_evidence": "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/body_baseline_review/reply.txt",
+  "facing_truth_after": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.781,
+      "e_south": 1.029,
+      "d_south": 1.029,
+      "w_north": 0.867,
+      "e_north": 0.961,
+      "d_north": 0.961,
+      "ns": 0.934,
+      "nsw": 1.109
+    }
+  }
+}
