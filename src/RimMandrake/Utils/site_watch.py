@@ -395,6 +395,7 @@ def gate_row(row, now=None, reader=None):
     r["site_checked"] = j["state"] != UNREAD
     if j["state"] == BREACH:
         r.update(verdict="UNMEASURED", outcome="ENVIRONMENT FAULT", site_breach=True, was_verdict=row.get("verdict"),
+                 spoiled_by="site_watch: %s (recorded in row.site)" % "; ".join(r["site"]["breaches"]),
                  **{"class": "SITE"})
     elif j["state"] == UNREAD:
         r.update(verdict="UNMEASURED", outcome="COULD NOT LOOK", was_verdict=row.get("verdict"))

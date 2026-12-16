@@ -27,6 +27,7 @@ os.environ["RM_STEP_PATH"] = "slow"                # a literal step call: the ho
 
 import rimbridge_client as RC  # noqa: E402
 import site_watch as SW        # noqa: E402
+import live_kinds as LK        # noqa: E402
 
 FAILS = []
 PORT = 59991
@@ -143,6 +144,18 @@ def t_each_planted_interferer_turns_a_pass_into_site():
               refusal is None and row["verdict"] == "UNMEASURED" and row.get("class") == "SITE" and row.get("site_breach")
               and outcome == "SITE" and "map 0" in why,
               {"row": {k: row.get(k) for k in ("verdict", "class", "site_breach")}, "outcome": outcome, "why": why})
+
+
+def t_site_breach_carries_its_cause_to_the_live_outcome():
+    fresh_journal()
+    since = SW.time.time() - 1
+    run_on(FakeGame(maps=planted("dormant cluster")))
+    row, refusal = SW.gate_row(pass_row(since), reader=reader_of(PORT))
+    word, why = LK.outcome(row)
+    check("a site breach remains ENVIRONMENT FAULT rather than holding later valid runs as UNRESOLVED",
+          refusal is None and word == LK.ENVIRONMENT and row.get("spoiled_by")
+          and "site" in row["spoiled_by"] and "map 0" in row["spoiled_by"],
+          {"word": word, "why": why, "row": row})
 
 
 def t_storyteller_on_and_a_queued_incident_are_breaches():
