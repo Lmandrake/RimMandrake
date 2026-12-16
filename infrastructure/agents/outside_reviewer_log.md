@@ -16421,3 +16421,12 @@ Outcome: CLEAN
 - what: Read all four files whole beside `follow_through.py` and `waitalive.py`. All cited paths exist, and `style_door.py` reads GREEN. `selftest_follow_through.py` (18/18) and `selftest_waitalive.py` (22/22) pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Found a Reason 3 false claim in `2026-11-23-long-waits/boundary.md`. Its closing note said `waitalive.py run` does not carry the caller's driver lock or bridge take. In detached-run `waitalive.py run` calls, `start()` copies both `RM_DRIVER_PID` (`driver_env`) and the held game take (`take_env`). Repaired the prose and added the `a-job-claims-for-the-callers-driver` promise in `69a681bf0281` (22/22 covered). Flagged `2026-11-23-long-waits/boundary.md` and marked the other three files clean (`RESULT: 7 left of 2803 matched`).
 - landed: main 69a681bf0281 (page fix); main (1 flag, 3 clean records, and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE exam-retake, wake-result, and scene-judge (4 files)   Wed Dec 16 07:40:07 PST 2026
+- files: src/RimMandrake/rimflow/exam_retake.py, src/RimMandrake/rimflow/selftest_run_end_wake_result.py, src/RimMandrake/rimflow/selftest_scene_judge.py, design/specs/2026-11-23-scene-judge/boundary.md
+- result: CLEAN
+- what: Read all four files whole beside `scene_judge.py`, `2026-11-23-wake-carries-result/boundary.md`, and `exam_retake_map_accept.py`. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 10 of 10 wake-result promises and 23 of 23 scene-judge promises. `exam_retake_map_accept.py` (46/46), `selftest_run_end_wake_result.py` (74/74), and `selftest_scene_judge.py` (38/38) pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Found no broken promise, test gap, wrong claim, or waste. Marked all four files clean (`RESULT: 5 left of 2803 matched`).
+- landed: main (4 clean records and this log entry)
+- machine: nothing
