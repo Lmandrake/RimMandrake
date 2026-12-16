@@ -16736,3 +16736,12 @@ Outcome: CLEAN
 - what: Read both selftests whole beside `boundary_first_line.md`, `first_line_before_tools.py`, `2026-12-08-steering-numbers/boundary.md`, `2026-11-21-live-sitting-context-burn/boundary.md`, `left_open_continue.py`, and `modledger.py`. `style_door.py` reads GREEN on both files, and `boundary_check.py` covers 9/9 first-line and 3/3 steering-number promises. `selftest_steering_context.py` passes (6 tests, 0.32 s, 0 live writes) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, unset seat, and `RM_MODLEDGER_WRITER` set. Found a Reason 2 test gap in `selftest_first_line_before_tools.py` under `tool-before-first-line-is-held-once` and `second-call-for-the-same-message-passes`. Dropping `and _is_text(r)` in `first_line_before_tools.py:66` or `.strip()` left all 12 checks passing because `t_second_call_for_the_same_message_passes` ignored the first call's exit code. Added `rc0 == 2` on `[typed, tool]` and whitespace-only assistant text plus `tool` in `t_tool_before_first_line_is_held_once` (`e53bc36fa852`), with `TMP` cleanup in `finally:`. Confirmed FAIL on both planted faults (`drop_is_text`, `drop_strip`) and PASS across all three seats under `RM_LIVE_SETTINGS_GUARD=1`. Marked both files clean (`RESULT: 1 left of 2803 matched`).
 - landed: main e53bc36fa852 (test gap fix); main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE codex-host-outcome-hold (1 file)   Wed Dec 16 12:30:10 PST 2026
+- files: src/RimMandrake/rimflow/selftest_codex_host_outcome_hold.py
+- result: CLEAN
+- what: Read `selftest_codex_host_outcome_hold.py` whole beside `design/specs/2026-12-04-codex-host-outcome-hold/boundary.md`, `list_effect.py`, and `codex_lane.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 3 of 3 promises. All four checks pass (0.97 s, 0 live ledger replays) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified live host hold across both `publish` flags, host re-read releasing hold after end, unmeasured attempt reading `blind`, and temp-dir cleanup. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
