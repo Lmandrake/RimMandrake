@@ -98,8 +98,9 @@ def tick(fs, st=None, pilot=True, pilot_why=None):
     """decide, then the pilot holder layer, as _tick runs them (the autonomy layer leaves a blocked row alone)."""
     st = st if st is not None else {"mods": {}}
     rows, launches = MD.decide(CFG, st, fs, NOW, (True, "ok"))
+    # the fixture's items are in no real ledger: an empty one, read from the temp world, not the clone's whole ledger
     fx = {"account": lambda: (True, "ok"), "pilot": lambda root, mod: pilot,
-          "open_items": lambda ids, **kw: []}
+          "open_items": lambda ids, **kw: [], "cannot_start": AUT.cannot_start_reader(NOW, items={}, switches={})}
     if pilot_why:
         fx["pilot_why"] = pilot_why
     rows, launches = MD.pilot_holders(TMP, CFG, st, fs, rows, launches, NOW, fx)
@@ -215,9 +216,26 @@ def t_a_road_back_item_with_no_home_is_a_bundle_member():
     check(rc == 0 and RENAME in rec["members"], "the tick's holder bundle holds the homeless road-back item", rec)
 
 
+def t_the_tick_reads_no_live_ledger():
+    import visit_first as VF
+    n = {"ledger": 0, "switches": 0}
+
+    def ledger():
+        n["ledger"] += 1
+        return {}
+
+    def switches():
+        n["switches"] += 1
+        return {}
+    with patch.object(AUT, "ledger_items", ledger), patch.object(VF, "item_switches", switches):
+        row, launches, _ = tick(facts())
+    check(n == {"ledger": 0, "switches": 0} and row.get("decision") == "launch",
+          "the tick reads no ledger and no control store outside the temp root", (n, row.get("decision")))
+
+
 def main():
     try:
-        for t in (t_a_road_back_only_refusal_launches_the_holder, t_a_hold_among_the_refusals_reads_held,
+        for t in (t_the_tick_reads_no_live_ledger, t_a_road_back_only_refusal_launches_the_holder, t_a_hold_among_the_refusals_reads_held,
                   t_an_unread_road_back_says_could_not_look, t_a_spent_holder_on_the_same_set_launches_nothing,
                   t_a_live_run_on_the_mod_is_a_wait, t_an_item_on_a_dated_wait_is_left_out,
                   t_a_non_pilot_names_the_hand_route, t_a_road_back_item_with_no_home_is_a_bundle_member):
