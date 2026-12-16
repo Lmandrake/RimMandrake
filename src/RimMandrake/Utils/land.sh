@@ -51,7 +51,7 @@ covered() {
 }
 
 TMPB="${TMPDIR:-/tmp}/land.$$"; IDX="$TMPB.idx"
-trap 'rm -f "$TMPB" "$TMPB.push" "$TMPB.door" "$TMPB.hits" "$TMPB.expect" "$IDX"' EXIT
+trap 'rm -f "$TMPB" "$TMPB.push" "$TMPB.door" "$TMPB.hits" "$TMPB.expect" "$TMPB.add" "$TMPB.rm" "$IDX"' EXIT
 
 # a helper run lands no path that ./publish checks at its door: refuse it and name ./publish
 door() {
@@ -119,12 +119,21 @@ build() {
   else
     rm -f "$IDX"
     GIT_INDEX_FILE=$IDX git read-tree "$UP"
+    # one rm and one add for all paths: each index call rewrites the whole index (~84k entries in this repo), so one
+    # call per path cost ~75 ms each on the Mac (waste read 122). NUL lists keep spaces, newlines and a leading '-'.
+    : > "$TMPB.add"; : > "$TMPB.rm"
     for p in "$@"; do
       # --literal-pathspecs: a listed path is that path, never a glob ('a[1].txt' also matched a1.txt)
       [ -e "$p" ] || [ -n "$(git --literal-pathspecs ls-tree "$UP" -- "$p")" ] || die "path '$p' not in worktree or origin"
-      if [ -e "$p" ]; then GIT_INDEX_FILE=$IDX git --literal-pathspecs add -A -- "$p"
-      else GIT_INDEX_FILE=$IDX git --literal-pathspecs rm -q -r --cached -- "$p"; fi
+      if [ -e "$p" ]; then printf '%s\0' "$p" >> "$TMPB.add"; else printf '%s\0' "$p" >> "$TMPB.rm"; fi
     done
+    # rm first: after `add -A <folder>` drops a deleted path under that folder, an rm of that path matches nothing and dies
+    if [ -s "$TMPB.rm" ]; then
+      GIT_INDEX_FILE=$IDX git --literal-pathspecs rm -q -r --cached --pathspec-from-file="$TMPB.rm" --pathspec-file-nul
+    fi
+    if [ -s "$TMPB.add" ]; then
+      GIT_INDEX_FILE=$IDX git --literal-pathspecs add -A --pathspec-from-file="$TMPB.add" --pathspec-file-nul
+    fi
     T=$(GIT_INDEX_FILE=$IDX git write-tree)
     [ "$T" != "$(git rev-parse "$UP^{tree}")" ] || die "nothing to land: paths already identical on $REM/$BR"
     N=$(printf '%s\n' "$MSG" | git commit-tree "$T" -p "$UP" -F -)

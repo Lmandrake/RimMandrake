@@ -163,6 +163,31 @@ def main() -> int:
         check(r.returncode == 0 and r.stdout.startswith("PUBLISHED") and Path(td, "fetched").is_file(),
               "a fetch that collides with a peer's fetch is tried again (rc=%d: %s)" % (r.returncode, r.stderr.strip()[-160:]))
 
+        # waste read 122: -m mode stages its listed paths in one `add` and one `rm` of the temp index, never one
+        # index rewrite per path (a full-repo index is ~84k entries; each rewrite measured ~75 ms on the Mac)
+        calls = Path(td, "index_calls")
+        Path(shim, "git").write_text(
+            f"#!/bin/sh\nfor a in \"$@\"; do case $a in add|rm) echo \"$a\" >> {quote(str(calls))}; break;; "
+            f"-*) ;; *) break;; esac; done\nexec {quote(real_git)} \"$@\"\n")
+        for n in ("w1.txt", "w2.txt", "w3.txt", "-w4 lead.txt"):
+            Path(seat, n).write_text(n + "\n")
+        r = land(seat, "-m", "w", "w1.txt", "w2.txt", "w3.txt", "-w4 lead.txt", "i.txt",
+                 env={"LAND_SYNC": "0", "PATH": f"{shim}:{os.environ['PATH']}"})
+        Path(seat, "i.txt").write_text("i\n")      # i.txt went absent only for the landing above
+        seen = calls.read_text().split() if calls.is_file() else []
+        tree = git(o, "ls-tree", "--name-only", "main").split("\n")
+        check(r.returncode == 0 and seen == ["add"] and {"w1.txt", "w2.txt", "w3.txt", "-w4 lead.txt"} <= set(tree)
+              and "i.txt" in tree, f"-m mode: four present paths stage in one index call (calls {seen}, rc {r.returncode})")
+        calls.unlink(missing_ok=True)
+        Path(seat, "w1.txt").write_text("w1 again\n")
+        Path(seat, "w2.txt").unlink(); Path(seat, "w3.txt").unlink()
+        r = land(seat, "-m", "w2", "w1.txt", "w2.txt", "w3.txt", env={"LAND_SYNC": "0", "PATH": f"{shim}:{os.environ['PATH']}"})
+        seen = calls.read_text().split() if calls.is_file() else []
+        tree = git(o, "ls-tree", "--name-only", "main").split("\n")
+        check(r.returncode == 0 and sorted(seen) == ["add", "rm"] and "w1.txt" in tree and "w2.txt" not in tree
+              and "w3.txt" not in tree and git(o, "show", "main:w1.txt") == "w1 again",
+              f"-m mode: one present and two deleted paths take one add and one rm (calls {seen}, rc {r.returncode})")
+
         r = land(seat, "-m", "a3", "a.txt", env={"LAND_SYNC": "0"})
         check(r.returncode == 2 and "nothing to land" in r.stderr, "re-landing identical content is refused")
 
