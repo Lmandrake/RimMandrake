@@ -213,6 +213,70 @@ def t_sync_clone_holds_before_it_fetches():
         fx.close()
 
 
+def t_sync_clone_checks_only_incoming_paths():
+    """The sync's preview and carry read only paths the move can rewrite. A clean filter records actual reads of
+    an unrelated dirty file; the original checks read it repeatedly despite discarding its answer afterwards."""
+    import seat_sync as S
+    import shlex
+    from pathlib import Path
+
+    fx = Fixture("CloneSyncIncomingFixture")
+    try:
+        near, far = "near[1].txt", "unrelated.txt"
+        base = "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\n"
+        _peer_writes(fx, near, base, "fixture: incoming base")
+        _peer_writes(fx, far, base, "fixture: unrelated base")
+        fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        # This filter is identity: its log measures reads without changing Git's answer.
+        log = Path(fx.tmp, "filter.log")
+        attrs = Path(fx.root, ".git", "info", "attributes")
+        attrs.write_text("unrelated.txt filter=seen\n", encoding="utf-8")
+        fx.git(fx.root, "config", "filter.seen.clean", "echo read >> " + shlex.quote(str(log)) + "; cat")
+        _peer_writes(fx, near, base.replace("five", "upstream"), "fixture: incoming edit")
+        fx.git(fx.root, "fetch", "-q", "origin", "main")
+        Path(fx.root, near).write_text(base.replace("one", "ours"), encoding="utf-8")
+        Path(fx.root, far).write_text("unrelated local edit\n", encoding="utf-8")
+        g = S.Git(fx.root)
+        log.write_text("", encoding="utf-8")
+        plan = S.plan(g)
+        # A fresh carry read must still notice a late edit to an incoming file.
+        with Path(fx.root, near).open("a", encoding="utf-8") as fh:
+            fh.write("late\n")
+        items, stuck = S.dirty_merges(g, plan["head"], plan["up"], plan["keep"])
+        reads = log.read_text(encoding="utf-8").splitlines()
+        ok(not reads, "sync_clone_checks_only_incoming_paths: unrelated file reads = %d (must be 0)" % len(reads))
+        park = Path(fx.tmp, "carry")
+        park.mkdir()
+        for item in items:
+            S._carry(g, item, park)
+        ok(not stuck and plan["merge"] == [near]
+           and Path(fx.root, near).read_text(encoding="utf-8") == base.replace("one", "ours").replace("five", "upstream") + "late\n"
+           and Path(fx.root, far).read_text(encoding="utf-8") == "unrelated local edit\n",
+           "sync_clone_checks_only_incoming_paths: literal incoming path merges with late edits and unrelated bytes stay")
+        # An index-only change must be seen even when the worktree goes back to HEAD's bytes.
+        fx.git(fx.root, "add", "--", near)
+        Path(fx.root, near).write_text(base, encoding="utf-8")
+        changing = {near, *["absent-%d" % n for n in range(1200)]}
+        expected = (set(g.lines("diff", "--name-only", "-z", "HEAD"))
+                    | set(g.lines("diff", "--cached", "--name-only", "-z", plan["head"]))) & changing
+        calls, real_run = [], g.run
+
+        def bounded(*a, **kw):
+            calls.append(a)
+            if len(a) > 600:
+                raise OSError(7, "Argument list too long")
+            return real_run(*a, **kw)
+
+        with mock.patch.object(g, "run", bounded):
+            ok(g.dirty_paths(plan["head"], []) == set() and not calls,
+               "sync_clone_checks_only_incoming_paths: an empty incoming set runs no dirty scan")
+            got = g.dirty_paths(plan["head"], changing)
+        ok(got == expected == {near} and len(calls) == 6,
+           "sync_clone_checks_only_incoming_paths: bounded literal batches retain index-only changes (%d calls)" % len(calls))
+    finally:
+        fx.close()
+
+
 def _peer_writes(fx, rel, text, msg):
     fx.git(fx.peer, "pull", "-q", "--rebase", "origin", "main")
     full = os.path.join(fx.peer, rel)
@@ -918,6 +982,7 @@ def main(argv):
         t_sync_clone_lands_unlanded_lines_and_moves()
         t_sync_clone_moves_past_a_dirty_view()
         t_sync_clone_holds_before_it_fetches()
+        t_sync_clone_checks_only_incoming_paths()
         t_sync_clone_moves_past_a_deleted_file()
         t_sync_clone_drops_a_stale_old_version()
         t_restore_stale_reads_history_once_in_its_own_cgroup()

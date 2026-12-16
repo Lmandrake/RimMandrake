@@ -6,6 +6,9 @@ Code: `src/RimMandrake/rimflow/maturation_dispatch.py`, the functions `sync_clon
 `src/RimMandrake/rimflow/selftest_dispatch_clone_sync.py` (real git against a local bare origin, with the real
 `land.sh` and `seat_sync.py`). Item: `RIMMANDRAKE_UNSTICK_TICK_CLONE_TWO_LINES_BLOCK_EVERY_PULL`.
 
+The incoming-path checks in `src/RimMandrake/Utils/seat_sync.py` are also covered here.
+Offline simulation: real temporary Git repositories and an identity clean filter that counts unrelated file reads.
+
 The tick's clone is `/home/mandrake/rm/dispatch`. Every pipeline timer runs from that clone. Before this page, two
 routes moved it: the `git pull --ff-only` in `testq-tick.service`'s ExecStartPre, and the `seat_sync.py` that
 `land.sh` runs after each landing from the clone. The ff-only pull refuses when a dirty file is also changed by an
@@ -30,6 +33,12 @@ shard, and the clone moved only when some other landing from it happened to run.
   each try says why in the reading. Nothing stops the retries.
 
 ## PROMISES (each one is owed a test of the same name)
+
+- **sync-clone-checks-only-incoming-paths.** The sync plan and dirty carry preview inspect working-tree and index
+  differences only for paths the incoming move can rewrite, in bounded literal path batches. An empty incoming
+  set runs no dirty scan. The carry reads those paths afresh so an edit appended after planning is kept. Unrelated
+  local edits remain untouched, and staged changes on incoming paths retain the same refusal/merge rules.
+  This cuts repeated whole-tree reads in `sync_clone` without adding a cache or delaying a fetch.
 
 - **land-ledger-lands-beside-a-peer-append.** A peer clone appended to a mod's DISPATCH shard on origin, and the tick's
   clone appended a line of its own without the peer's line. `land_ledger` brings the clone level (`seat_sync`), then

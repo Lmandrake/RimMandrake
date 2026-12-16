@@ -203,6 +203,20 @@ class Git:
             self._changes[key] = changes
         return changes
 
+    def dirty_paths(self, head: str, paths) -> set[str]:
+        """Fresh worktree/index differences restricted to the move's paths, in bounded literal batches.
+
+        Full-tree diffs made every preview and carry rehash unrelated dirty files in the dispatch clone.
+        Keep these reads fresh: the carry must see edits and staging made after plan().
+        """
+        paths = sorted(set(paths))
+        dirty = set()
+        for i in range(0, len(paths), 500):
+            batch = paths[i:i + 500]
+            dirty.update(self.lines("diff", "--name-only", "-z", "--no-renames", "HEAD", "--", *batch))
+            dirty.update(self.lines("diff", "--cached", "--name-only", "-z", "--no-renames", head, "--", *batch))
+        return dirty & set(paths)
+
     def shard_upstream(self, head: str, up: str, path: str) -> bool:
         """True for a ledger shard whose every line at head is upstream. Shards are union-merged, so a landed one differs
         as a blob for ever while losing nothing."""
@@ -771,8 +785,7 @@ def dirty_merges(g: Git, head: str, target: str, keep: list[str]) -> tuple[list[
     changing = set(g.changes(head, target)) - set(keep)
     if not changing:
         return [], []
-    dirty = (set(g.lines("diff", "--name-only", "-z", "--no-renames", "HEAD"))
-             | set(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", head))) & changing
+    dirty = g.dirty_paths(head, changing)
     union = union_paths(g, sorted(changing))
     derived = derived_paths(g, sorted(dirty))
     paths = sorted(dirty | union)
@@ -1187,8 +1200,7 @@ def plan(g: Git, superseded: tuple = (), *, protected=()) -> dict:
     changing = set(g.changes(head, up))
     _check_protected(g, head, up, protected, changing=changing)
     changing -= set(p["keep"]) | set(protected)
-    dirty = (set(g.lines("diff", "--name-only", "-z", "--no-renames", "HEAD"))
-             | set(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", head))) & changing
+    dirty = g.dirty_paths(head, changing)
     if dirty:
         dl = sorted(dirty)
         ub, wt = g.blobs(up, dl), g.wt_hashes(dl)
