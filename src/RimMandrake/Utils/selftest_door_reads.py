@@ -251,12 +251,12 @@ def t_a_folder_gains_an_entry_only_by_an_added_path(tmp):
     66,718 check-s in the door log of 12-03..12-16)."""
     name = "a-folder-gains-an-entry-only-by-an-added-path"
     store, test = os.path.join(tmp, "store"), "lister.py"
-    old = {"format": FMT, "test": test, "files": {}, "dirs": {"design/concepts": ["Contagion"]}, "lists": [],
-           "git_paths": [], "unknown": []}
+    old = {"format": FMT, "test": test, "files": {"legacy_only.py": "1"},
+           "dirs": {"design/concepts": ["Contagion"]}, "lists": [], "git_paths": [], "unknown": []}
     os.makedirs(store)
     with open(DR._path(store, test), "w", encoding="utf-8") as f:       # the one-record file of before 2026-11-27
         json.dump(old, f)
-    blobs = ({}, {})
+    blobs = ({"legacy_only.py": "1"}, {})
     edit, new = "design/concepts/Ignition/journal.md", "design/concepts/Fresh/journal.md"
     for changed, names, want in (({edit}, set(), "not touched"),       # an edit: the folder Ignition is not new
                                  ({edit}, {edit}, "touched"),           # added, and the only listing lacks Ignition
@@ -267,14 +267,30 @@ def t_a_folder_gains_an_entry_only_by_an_added_path(tmp):
         got = DR.observed_input(store, test, changed, changed if names is None else names)
         check((got is not None) == (want == "touched"), "%s: observed_input, %s %s -> %s" % (
             name, edit, "unknown" if names is None else ("added" if names else "edited"), got))
-    # a newer record lists design/concepts with Ignition in it: the older listing no longer says Ignition is new
+    # a newer record lists design/concepts with Ignition in it: the older listing no longer says Ignition is new, while
+    # reads recorded only in the older one-record file still count as observed inputs
     rec = os.path.join(tmp, "rec")
     with open(rec, "w", encoding="utf-8") as f:
         f.write("D design/concepts\n")
-    DR.keep(store, test, rec, ({}, {"design/concepts": ["Contagion", "Ignition"]}))
+    kept1, _ = DR.keep(store, test, rec, ({}, {"design/concepts": ["Contagion", "Ignition"]}))
+    got_old = DR.observed_input(store, test, {"legacy_only.py"}, set())
+    check(got_old == "it read legacy_only.py",
+          "%s: observed_input still reads older one-record file alongside a newer record -> %s" % (name, got_old))
     for changed, want in ((edit, None), (new, "it listed design/concepts, which gains Fresh")):
         got = DR.observed_input(store, test, {changed}, {changed})
         check(got == want, "%s: a newer record listed Ignition; observed_input, %s added -> %s (want %s)"
+              % (name, changed, got, want))
+    # a still-newer record that does not list design/concepts leaves kept1 as the newest record listing that folder
+    rec2 = os.path.join(tmp, "rec2")
+    with open(rec2, "w", encoding="utf-8") as f:
+        f.write("R other.py\n")
+    kept2, _ = DR.keep(store, test, rec2, ({"other.py": "1"}, {}))
+    st1 = os.stat(kept1)
+    os.utime(kept2, ns=(st1.st_atime_ns, st1.st_mtime_ns + 1_000_000_000))
+    for changed, want in ((edit, None), (new, "it listed design/concepts, which gains Fresh")):
+        got = DR.observed_input(store, test, {changed}, {changed})
+        check(got == want,
+              "%s: newest record does not list design/concepts; observed_input, %s added -> %s (want %s)"
               % (name, changed, got, want))
 
 
