@@ -222,10 +222,30 @@ def t_tweak_unread_csharp_files_join_the_census():
           "tweak-unread-csharp-files-join-the-census: read at current bytes exits 0", (rc2, out2, err2))
 
 
+def t_glob_matching_is_one_pass_per_file():
+    """Matching the tracked files against the pipeline globs costs one compiled-pattern test per file, not one
+    fnmatch per (file, glob): on the live repo (84,827 tracked files x 506 globs) the pair loop made 41.9M fnmatch
+    calls and took ~9 of the census's ~9.4 s (waste read 311, 2026-12-16)."""
+    files = {"pipe%d/f%d.py" % (g, i): b"x\n" for g in range(20) for i in range(5)}
+    files.update({"other/o%d.py" % i: b"o\n" for i in range(50)})
+    root = tree(files, globs=["pipe%d/*" % g for g in range(20)])
+    code = ("import fnmatch,os,sys;sys.path[:0]=[%r];n=[0];o=fnmatch.fnmatch\n"
+            "def c(*a):\n n[0]+=1;return o(*a)\n"
+            "fnmatch.fnmatch=c;import gemini_scan_census as G;r=G.census(%r);print(n[0],len(r['matched']))" % (HERE, root))
+    p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=CALL_S,
+                       env=dict(os.environ, CODE_REVIEW_STATUS_ROOT=root))
+    got = p.stdout.split()
+    tracked_n = len(files) + 20
+    check(p.returncode == 0 and len(got) == 2 and got[1] == "100" and int(got[0]) <= 2 * tracked_n,
+          "glob-matching-is-one-pass-per-file: 100 matched with at most two fnmatch calls per tracked file (one is the Tweak receipt glob)",
+          (p.returncode, p.stdout, p.stderr[-400:]))
+
+
 def main():
     for fn in (t_a_read_counts_only_at_current_bytes, t_a_flagged_file_is_not_owed, t_only_tracked_matched_files_count,
                t_zero_left_is_exit_zero, t_could_not_look_is_exit_two, t_the_list_puts_code_first,
-               t_tweak_unread_csharp_files_join_the_census):
+               t_tweak_unread_csharp_files_join_the_census,
+               t_glob_matching_is_one_pass_per_file):
         try:
             fn()
         except Exception as e:  # a crash in one test is a FAIL of that test, and the others still run

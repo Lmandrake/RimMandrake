@@ -18,6 +18,7 @@ import argparse
 import fnmatch
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -99,7 +100,9 @@ def census(root, exts=None):
     except shared_lists.Unreadable as e:
         raise CouldNotLook("the pipeline file globs: %s" % e)
     tracked_files = tracked(root)
-    pipe_matched = {f for f in tracked_files if any(fnmatch.fnmatch(f, g) for g in globs)}
+    # One compiled alternation, one test per file: the (file, glob) fnmatch loop cost ~9 s on the live repo.
+    rx = re.compile("|".join(fnmatch.translate(os.path.normcase(g)) for g in globs)) if globs else None
+    pipe_matched = {f for f in tracked_files if rx and rx.match(os.path.normcase(f))}
     tweak_matched = tweak_unread_files(root, tracked_files)
     matched = sorted(pipe_matched | tweak_matched)
     if exts is not None:
