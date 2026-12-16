@@ -31,6 +31,7 @@ What it proves, one section per child item:
            his --owner-said event folds (the two promise tests of design/specs/2026-11-19-failed-before-reads/boundary.md)
   conductor_acts  a non-owner-gated Conductor hand_move, hand_close, or ceiling_release with a substantive reason or
            recorded authority folds by itself, while a hand_run stays open and overdue at 25 h
+  reads    one tick reads the acts file once, the folds file once and the lane books once, with the same folds
 """
 import argparse
 import inspect
@@ -1174,6 +1175,68 @@ def lane_and_resume_main():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def reads_main():
+    """Waste read 36 (RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT), counted 2026-12-16: one observe on the
+    60 s Dispatch tick read hand_acts.jsonl 7 times and hand_folds.jsonl 6 times, and the Workshop lane's state.json once
+    per mod with runs. One tick now reads the acts file once, the folds file once and the
+    lane state once, and folds and readings stay the same."""
+    if MH is None:
+        ok(False, "reads: maturation_hands.py exists")
+        return
+    root = tempfile.mkdtemp(prefix="mat_hands_reads_")
+    was = os.environ.get("RM_MATURATION_DISPATCH_DIR")
+    os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(root, "state")
+    real_lines = MH._lines
+    counts = {}
+
+    def counting(name):
+        counts[name] = counts.get(name, 0) + 1
+        return real_lines(name)
+    try:
+        MD.sdir()
+        for m in ("P", "Q"):
+            os.makedirs(os.path.join(root, "design", "concepts", m, "version"))
+        with open(os.path.join(root, "design", "concepts", "P", "version", "stage_record.json"), "w") as f:
+            json.dump({"moves": [
+                {"from": "his_walk", "to": "passed", "at": MH.iso(NOW - 600), "by": "OWNER", "why": "his walk"},
+                {"from": "offline_build", "to": "blind_challenge", "at": MH.iso(NOW - 500), "by": "CONDUCTOR",
+                 "why": "Stage 3 complete: all offline exit tests pass"},
+                {"from": "in_game", "to": "his_walk", "at": MH.iso(NOW - 400), "by": "BENCH", "why": "x"}]}, f)
+        MH._append(MH.ACTS, MH._act("run-rm-old-lane", NOW - 900, "hand_run", "P", "a blind judge launched by hand")
+                   | {"recorded": NOW - 900})
+        MH._append(MH.ACTS, MH._act("manual-named", NOW - 800, "manual", "Q", "a timer paused",
+                                    "followed up by RIMMANDRAKE_KNOWN_ITEM_FOR_READS") | {"recorded": NOW - 800})
+        item = "RIMMANDRAKE_CHALLENGE_P_BLIND_BY_HAND"
+        facts = {m: {"stage": "in_game", "runs_seen": [{"unit": "rm-hand-%s" % m, "item": item, "at": NOW - 300}]}
+                 for m in ("P", "Q")}
+        lane_calls = []
+        fx = {"events": lambda: [], "known": lambda: {"RIMMANDRAKE_KNOWN_ITEM_FOR_READS"}, "record": lambda u: None,
+              "lane_units": lambda: lane_calls.append(1) or {"rm-old-lane"}, "quiet_gap": True}
+        st = {"hands": {"since": NOW - 1000, "last_tick": NOW - 60}, "mods": {"P": {}, "Q": {}}}
+        rd = {"needs_conductor": []}
+        MH._lines = counting
+        MH.observe(root, dict(CFG, advancing=["P", "Q"]), st, facts, NOW + 2 * 86400, rd, fx)
+        MH._lines = real_lines
+        folds = MH.read_folds()
+        ok(sorted(folds) == sorted(["run-rm-old-lane", "manual-named", "move-P-%d" % (NOW - 600),
+                                    "move-P-%d" % (NOW - 500)]),
+           "reads 1: one pass still folds the lane's run, the named act, his walk verdict and the reasoned move",
+           sorted(folds))
+        ok(rd["hand_acts"]["open"] == 3 and rd["hand_acts"]["overdue"] == 3 and rd["hand_acts"]["recorded"] == 7,
+           "reads 2: the reading counts every recorded act and the three open ones", rd["hand_acts"])
+        ok(counts.get(MH.ACTS) == 1 and counts.get(MH.FOLDS) == 1,
+           "reads 3: one tick reads the acts file once and the folds file once (was 7 and 6)", counts)
+        ok(len(lane_calls) == 1, "reads 4: one tick reads the Workshop lane's books once (was once per mod with "
+           "runs, and once more to fold)", len(lane_calls))
+    finally:
+        MH._lines = real_lines
+        if was is None:
+            os.environ.pop("RM_MATURATION_DISPATCH_DIR", None)
+        else:
+            os.environ["RM_MATURATION_DISPATCH_DIR"] = was
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def cli_main():
     result = subprocess.run([sys.executable, __file__, "--only", "his-walk"], capture_output=True, text=True)
     ok(result.returncode != 0 and "his-walk" in result.stderr and "all PASS" not in result.stdout,
@@ -1185,7 +1248,7 @@ SECTIONS = (("stalled", stalled_main), ("stop", stop_main), ("retry", retry_main
             ("acts", acts_main), ("chores", chores_main), ("false_hands", false_hands_main),
             ("road_back", road_back_main), ("fold_later", fold_later_main), ("reclass", reclass_main),
             ("continued", continued_main), ("lane_and_resume", lane_and_resume_main), ("his_walk", his_walk_main),
-            ("clock", clock_main), ("conductor_acts", conductor_acts_main), ("cli", cli_main))
+            ("clock", clock_main), ("conductor_acts", conductor_acts_main), ("reads", reads_main), ("cli", cli_main))
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

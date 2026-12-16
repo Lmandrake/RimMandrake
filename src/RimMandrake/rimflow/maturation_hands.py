@@ -176,6 +176,14 @@ def read_folds():
     return {r["id"]: r for r in _lines(FOLDS)}
 
 
+def _add_fold(folds, rec):
+    """Append one fold line and keep the tick's copy of read_folds() equal to the file, so one observe reads the folds
+    file once (waste read 36: it read it 6 times)."""
+    _append(FOLDS, rec)
+    if folds is not None:
+        folds[rec["id"]] = rec
+
+
 def _json(p):
     try:
         with open(p, encoding="utf-8") as f:
@@ -463,15 +471,15 @@ def _known(fx):
     return HC.known_items()
 
 
-def _fold_named(fx, h, fresh, now):
+def _fold_named(fx, h, fresh, now, acts=None, folds=None):
     """Fold every open act whose reason names a ledger item: this tick's new acts at once, the older open ones every
     LEDGER_S (one recorded on a tick whose ledger read failed, or by `record --why`), so none stays open for want of a
     second look (RIMMANDRAKE_FOLD_RECORDED_HAND_ACTS_AFTER_KNOWN_FAILS). A read that fails, or reads no item at all,
     is could-not-look: h["fold_error"], nothing folded, retried next tick; never a verdict on the acts."""
     # a read that failed last tick is retried now, over every open act, not only at the next due sweep
     sweep = now - float(h.get("fold_at") or 0) >= LEDGER_S or bool(h.get("fold_error"))
-    folds = read_folds()
-    todo = [(a, ID_RX.findall(a.get("why") or "")) for a in read_acts()
+    folds = read_folds() if folds is None else folds
+    todo = [(a, ID_RX.findall(a.get("why") or "")) for a in (read_acts() if acts is None else acts)
             if a["id"] not in folds and (a["id"] in fresh or sweep)]
     todo = [(a, named) for a, named in todo if named]
     if not todo:
@@ -493,42 +501,44 @@ def _fold_named(fx, h, fresh, now):
     for a, named in todo:
         hit = [n for n in named if n in known]
         if hit:
-            _append(FOLDS, {"id": a["id"], "at": now, "item": hit[0], "by": "maturation_hands",
-                            "why": "its reason names the item"})
+            _add_fold(folds, {"id": a["id"], "at": now, "item": hit[0], "by": "maturation_hands",
+                              "why": "its reason names the item"})
 
 
 WALK_VERDICT = "moved his_walk -> "
 
 
-def _fold_his_walk(now):
+def _fold_his_walk(now, acts=None, folds=None):
     """Fold every open hand_move off his_walk by OWNER: his walk verdict (a pass, or the road back he gave) is his act,
     one of his six acts (the pass at his walk). No run makes it, so there is no hand judgement to build into the
     pipeline; read as a hand act it sat overdue at his rung (Pyrelands 0.1.0, 43 h, 2026-11-26;
     RIMMANDRAKE_FOLD_HIS_WALK_VERDICT_NOT_A_HAND_ACT). Reads only the acts file, so it cannot be blind."""
-    folds = read_folds()
-    for a in read_acts():
+    acts = read_acts() if acts is None else acts
+    folds = read_folds() if folds is None else folds
+    for a in acts:
         w = str(a.get("what") or "")
         if a["id"] in folds or a.get("kind") != "hand_move" or not w.startswith(WALK_VERDICT):
             continue
         if " by OWNER," not in w:
             continue
-        _append(FOLDS, {"id": a["id"], "at": now, "by": "maturation_hands",
-                        "why": "his walk verdict: his act, one of his six acts (the pass at his walk), not a hand's"})
-    _fold_his_words(now)
+        _add_fold(folds, {"id": a["id"], "at": now, "by": "maturation_hands",
+                          "why": "his walk verdict: his act, one of his six acts (the pass at his walk), not a hand's"})
+    _fold_his_words(now, acts, folds)
 
 
-def _fold_his_words(now):
+def _fold_his_words(now, acts=None, folds=None):
     """Fold every open hand_move to passed, off his_walk, or off passed (a next version's opening) that carries his words: the move's confirmed.owner_said,
     the `--owner-said` event that maturation.py checks before it writes the move. The Conductor recorded his act; it
     folds as his own move does, whatever its why says (RIMMANDRAKE_FIX_HAND_ACT_CLOCK_LOCAL_TIME_READ_AS_UTC)."""
-    folds = read_folds()
-    for a in read_acts():
+    acts = read_acts() if acts is None else acts
+    folds = read_folds() if folds is None else folds
+    for a in acts:
         w = str(a.get("what") or "")
         if a["id"] in folds or a.get("kind") != "hand_move" or not a.get("owner_said"):
             continue
         if not (w.startswith(WALK_VERDICT) or " -> passed by " in w or " at passed -> " in w):
             continue
-        _append(FOLDS, {"id": a["id"], "at": now, "by": "maturation_hands",
+        _add_fold(folds, {"id": a["id"], "at": now, "by": "maturation_hands",
                         "why": "his words (%s) recorded by %s: his act, one of his six acts (the pass at his walk), "
                                "not a hand's" % (a["owner_said"], w.split(" by ", 1)[-1].split(",")[0])})
 
@@ -565,14 +575,14 @@ def _conductor_actor(a):
     return None
 
 
-def _fold_conductor_acts(now):
+def _fold_conductor_acts(now, acts=None, folds=None):
     """Fold every open non-owner-gated hand_move, hand_close, or ceiling_release by CONDUCTOR/BENCH/OWNER that carries
     a substantive reason (>= 4 words or direct line / delegated: conductor act) or recorded authority (owner_said,
     conductor_decision, perRuling/ownerSaid/byCard). Per RIMMANDRAKE_DECIDE_HAND_ACT_FOLD_RULE_FOR_CONDUCTOR_MOVES and
     RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: these are standing Conductor authority acts rather than
     pipeline-gap workarounds (hand_run, tick_gap, clear, settings_edit, manual, coverage_release stay open)."""
-    folds = read_folds()
-    for a in read_acts():
+    folds = read_folds() if folds is None else folds
+    for a in (read_acts() if acts is None else acts):
         if a["id"] in folds:
             continue
         actor = _conductor_actor(a)
@@ -584,27 +594,27 @@ def _fold_conductor_acts(now):
                     bool(str(a.get("authority") or "").strip()) if kind == "hand_close" else False)
         if not (_has_conductor_reason(a.get("why")) or has_auth):
             continue
-        _append(FOLDS, {"id": a["id"], "at": now, "by": "maturation_hands",
+        _add_fold(folds, {"id": a["id"], "at": now, "by": "maturation_hands",
                         "why": "Conductor %s by %s with recorded reason (standing authority: "
                                "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS)" % (kind, actor)})
 
 
-def _fold_tick_own(st, now, fx=None):
+def _fold_tick_own(st, now, fx=None, acts=None, folds=None):
     """Fold every open hand_run act whose unit the tick's current books hold: it was recorded as a hand run before a
     tick_units fix taught the books to see it (voided 11-18, cleared 11-20), and collect never looks at a recorded act
     again, so it stayed open and overdue for good (RIMMANDRAKE_FOLD_HAND_RUNS_THE_BOOKS_NOW_OWN: seven such acts at his
     rung, 11-21). Reads only state.json, so it cannot be blind the way a ledger read can. Also folds a continuation."""
-    folds = read_folds()
+    folds = read_folds() if folds is None else folds
     mods = st.get("mods") or {}
     units = {}
     lane, lane_read = None, False
-    for a in read_acts():
+    for a in (read_acts() if acts is None else acts):
         if a["id"] in folds or a.get("kind") != "hand_run" or not str(a["id"]).startswith("run-"):
             continue
         if not lane_read:
             lane, lane_read = lane_units(fx), True      # read once, only when an open hand run needs it
         if lane is not None and a["id"][len("run-"):] in lane:      # None = could not look: folds nothing
-            _append(FOLDS, {"id": a["id"], "at": now, "by": "maturation_hands",
+            _add_fold(folds, {"id": a["id"], "at": now, "by": "maturation_hands",
                             "why": "the Workshop lane (list_dispatch.py) launched it: a program's run, not a hand's "
                                    "(its books hold the unit)"})
             continue
@@ -612,13 +622,13 @@ def _fold_tick_own(st, now, fx=None):
         if mod not in units:
             units[mod] = tick_units(mods.get(mod) or {})[0]
         if a["id"][len("run-"):] in units[mod]:
-            _append(FOLDS, {"id": a["id"], "at": now, "by": "maturation_hands",
+            _add_fold(folds, {"id": a["id"], "at": now, "by": "maturation_hands",
                             "why": "the tick's own run by its current books (recorded as a hand run before a "
                                    "tick_units fix)"})
             continue
         parent = continued_from(a["id"][len("run-"):], fx)
         if parent:
-            _append(FOLDS, {"id": a["id"], "at": now, "by": "maturation_hands",
+            _add_fold(folds, {"id": a["id"], "at": now, "by": "maturation_hands",
                             "why": "left_open_continue.py continued %s: a program launched it (recorded as a hand run "
                                    "before 2026-11-23)" % parent})
 
@@ -626,9 +636,19 @@ def _fold_tick_own(st, now, fx=None):
 def observe(root, cfg, st, facts, now, rd, fx=None):
     """One pass: record the new acts, fold what folds by itself, write rd['hand_acts'] and a Needs Conductor line per
     overdue act. -> rd. A failure in here must never cost the tick: the caller guards it."""
-    fx = fx or {}
+    fx = dict(fx or {})
     h = st.setdefault("hands", {})
-    had = {a["id"]: a for a in read_acts()}
+    # one tick reads each store once and keeps its copy equal to the file as it appends (waste read 36: the acts file was
+    # read 7 times, the folds file 6 times, the lane's books once for each mod with runs and once more to fold)
+    read_lane, lane = fx.pop("lane_units", None), []
+
+    def lane_once():
+        if not lane:
+            lane.append(read_lane() if read_lane else lane_units())
+        return lane[0]
+    fx["lane_units"] = lane_once
+    acts = read_acts()
+    had = {a["id"]: a for a in acts}
     have = set(had)
     seen_now = collect(root, cfg, st, facts, now, fx)
     new = [a for a in seen_now if a["id"] not in have]
@@ -653,18 +673,20 @@ def observe(root, cfg, st, facts, now, rd, fx=None):
                 _append(ACTS, {"id": a["id"], "authority_fix": a["authority"], "recorded": now})
                 o["authority"] = a["authority"]
     seen = set()
+    folds = read_folds()
     for a in new:
         if a["id"] in seen:
             continue
         seen.add(a["id"])
-        _append(ACTS, dict(a, recorded=now))
+        rec = dict(a, recorded=now)
+        _append(ACTS, rec)
+        acts.append(rec)
         if a["at"] <= BASELINE_TS:
-            _append(FOLDS, {"id": a["id"], "at": now, "census": BASELINE_FOLD, "by": "maturation_hands"})
-    _fold_named(fx, h, seen, now)
-    _fold_tick_own(st, now, fx)
-    _fold_his_walk(now)
-    _fold_conductor_acts(now)
-    acts, folds = read_acts(), read_folds()
+            _add_fold(folds, {"id": a["id"], "at": now, "census": BASELINE_FOLD, "by": "maturation_hands"})
+    _fold_named(fx, h, seen, now, acts, folds)
+    _fold_tick_own(st, now, fx, acts, folds)
+    _fold_his_walk(now, acts, folds)
+    _fold_conductor_acts(now, acts, folds)
     open_ = [a for a in acts if a["id"] not in folds]
     over = [a for a in open_ if now - a["at"] >= DAY_S]
     rd["hand_acts"] = {"recorded": len(acts), "open": len(open_), "overdue": len(over),
