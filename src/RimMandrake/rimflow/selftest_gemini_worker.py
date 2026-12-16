@@ -1105,14 +1105,33 @@ def t_sanitize_ref_branch_holds_over_fuzzed_bad_ref_characters():
 
     GW = _gw()
     random.seed(20261213)  # fixed seed: deterministic, reproducible worst-case report
-    bad_chars = " ~^:?*[\\\t\x01\x1f\x7f@{}.." + "abcXYZ019/_-"
+    edge_cases = [
+        "",
+        ":::",
+        "///",
+        "...",
+        ".lock",
+        "foo.lock",
+        "a/foo.lock/b",
+        "foo.lock.lock",
+        "quiet_scan:src/Cargo.lock",
+        "a/.hidden",
+        "a.",
+        "a/./b",
+        "a/../b",
+        "a@{b",
+        "a\nb\rc",
+    ]
+    fuzz_tokens = list(" ~^:?*[\\\t\n\r\x01\x1f\x7f@{}.." + "abcXYZ019/_-") + [".lock"]
     cases = 500
+    inputs = edge_cases + [
+        "".join(random.choice(fuzz_tokens) for _ in range(random.randint(1, 60)))
+        for _ in range(cases)
+    ]
     worst_len = 0
     checked = 0
     fails = []
-    for _ in range(cases):
-        n = random.randint(1, 60)
-        raw = "".join(random.choice(bad_chars) for _ in range(n))
+    for raw in inputs:
         branch = "gemini-worker/" + GW.sanitize_ref_branch(raw)
         worst_len = max(worst_len, len(branch))
         checked += 1
@@ -1121,7 +1140,7 @@ def t_sanitize_ref_branch_holds_over_fuzzed_bad_ref_characters():
         if rc != 0:
             fails.append((raw, branch))
     print("t_sanitize_ref_branch_holds_over_fuzzed_bad_ref_characters: checked=%d worst_len=%d limit=%d "
-          "fails=%d" % (checked, worst_len, cases, len(fails)))
+          "fails=%d" % (checked, worst_len, len(inputs), len(fails)))
     assert not fails, fails[:5]
 
 
@@ -2682,7 +2701,7 @@ def t_long_slots_pass_refreshes_whole_job_room_beacon():
     initial_room_seen = threading.Event()
     clock_advanced = threading.Event()
     refreshed_room_seen = threading.Event()
-    injected_error = [False]
+    injected_failures = [0]
     room_pub_times = []
     printed = []
 
@@ -2693,9 +2712,13 @@ def t_long_slots_pass_refreshes_whole_job_room_beacon():
                 room_pub_times.append(clock[0])
                 initial_room_seen.set()
                 return res
-            if threading.current_thread().name == "gw-room-heartbeat" and not injected_error[0]:
-                injected_error[0] = True
-                raise RuntimeError("transient beacon push error")
+            if threading.current_thread().name == "gw-room-heartbeat":
+                if injected_failures[0] == 0:
+                    injected_failures[0] += 1
+                    raise RuntimeError("transient beacon push error")
+                if injected_failures[0] == 1:
+                    injected_failures[0] += 1
+                    return False, "transient room publish refusal", None
             res = publish_repo(repo_path, message, paths)
             room_pub_times.append(clock[0])
             refreshed_room_seen.set()
@@ -2744,6 +2767,7 @@ def t_long_slots_pass_refreshes_whole_job_room_beacon():
     assert res["action"] == "slots_done", (res, printed)
     assert desktop_room_mid_session == {"load": 2.0, "cores": 16, "why": None}, desktop_room_mid_session
     assert any("transient beacon push error" in ln for ln in printed), printed
+    assert any("transient room publish refusal" in ln for ln in printed), printed
     assert len(room_pub_times) >= 2 and room_pub_times[-1] == NOW + NOTICE_FRESH_S + 120, room_pub_times
     assert not any(t.name == "gw-room-heartbeat" and t.is_alive() for t in threading.enumerate()), (
         "heartbeat thread must exit cleanly before run_slots_pass returns"
@@ -2814,6 +2838,66 @@ def t_long_slots_pass_refreshes_whole_job_room_beacon():
 
     assert res2["action"] == "restarted" and reexec_calls, (res2, reexec_calls)
     assert not room_pubs_after_reload, "heartbeat must not advertise room after reload_event: %r" % (room_pubs_after_reload,)
+    assert not any(t.name == "gw-room-heartbeat" and t.is_alive() for t in threading.enumerate())
+
+    # 3. When STOP appears on sync during a long pass, heartbeat exits without publishing room
+    up3, coord3, state3 = S._make_git_fixture("room_heartbeat_stop")
+    sync3, pub3, _ = S._make_git_sync_and_publish(up3)
+    GW.write_whole_job_room(str(coord3), now=NOW, ready=True, load=1.0, cores=16)
+    j3_rel = GW.JOBS_REL + "/stop-beacon-job"
+    j3_dir = coord3 / j3_rel
+    j3_dir.mkdir(parents=True, exist_ok=True)
+    (j3_dir / "prompt.md").write_text("STOP check.\n", encoding="utf-8")
+    (j3_dir / "item.txt").write_text("RM_STOP_BEACON\n", encoding="utf-8")
+    ok_s3, out_s3, _ = pub3(coord3, "seed stop fixture", [
+        GW.ROOM_REL, j3_rel + "/prompt.md", j3_rel + "/item.txt",
+    ])
+    assert ok_s3, out_s3
+
+    clock3 = [NOW]
+    hb_synced_after_stop = threading.Event()
+    stop_injected = [False]
+    room_pubs_after_stop = []
+
+    def sync3_with_stop():
+        ok_s, out_s = sync3(coord3)
+        if ok_s and stop_injected[0]:
+            (coord3 / GW.STOP_REL).write_text("owner pause mid-pass\n", encoding="utf-8")
+            hb_synced_after_stop.set()
+        return ok_s, out_s
+
+    def pub3_spy(repo_path, message, paths):
+        if GW.ROOM_REL in paths and stop_injected[0]:
+            room_pubs_after_stop.append(paths)
+        return pub3(repo_path, message, paths)
+
+    def stop_session(_brief, _model, checkout, _session_dir, timeout=None):
+        stop_injected[0] = True
+        clock3[0] = NOW + NOTICE_FRESH_S + 120
+        assert hb_synced_after_stop.wait(timeout=5.0), "heartbeat should call syn() when room ages"  # budget: fixture
+        hb_threads = [t for t in threading.enumerate() if t.name == "gw-room-heartbeat"]
+        for t in hb_threads:
+            t.join(timeout=2.0)  # budget: fixture
+            assert not t.is_alive(), "heartbeat should exit once STOP appears"
+        Path(checkout, j3_rel, "DONE.md").write_text("# Done\n", encoding="utf-8")
+        return {"rc": 0}
+
+    with patch.object(machine_line, "read_local", return_value={"load1": 1.0, "load5": 1.0, "cores": 16}), \
+            patch.object(GW, "_run_door", side_effect=GW.DoorError("offline fixture")):
+        res3 = GW.run_slots_pass(
+            repo=str(coord3), state_dir=str(state3), machine="WorkDesktop", slots=1,
+            now_fn=lambda: clock3[0], signin_check=lambda: (True, "ok"),
+            syncer=sync3_with_stop, slot_syncer=sync3,
+            events_reader=lambda: [], slot_publisher=pub3_spy,
+            session_runner=stop_session, model_name="gemini-4-neon-high",
+            review_status_runner=lambda *a: (True, "OK"),
+            fresh_reader=lambda *a: {"verdict": "CLEAN", "reads": 1, "records": []},
+            printer=lambda *a, **k: None, report_room=True,
+            room_heartbeat_s=0.02,  # budget: fixture
+        )
+
+    assert res3["action"] == "slots_done", res3
+    assert not room_pubs_after_stop, "heartbeat must not advertise room after STOP: %r" % (room_pubs_after_stop,)
     assert not any(t.name == "gw-room-heartbeat" and t.is_alive() for t in threading.enumerate())
 
 
