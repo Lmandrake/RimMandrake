@@ -39,9 +39,14 @@ class PausedReads(unittest.TestCase):
                         result = session.shot((0, 0, 1, 1), "fixture")
                         self.assertTrue(result.fresh)
                         self.assertTrue(result.path.endswith("/fixture.png"))
-                    calls = [tool for tool, _ in world.game.log if tool == "rimbridge/get_bridge_status"]
-                    # The act and screenshot retain their separate post-write status observation.
-                    self.assertEqual(len(calls), 1 if operation == "stage" else 2)
+                    status = "rimbridge/get_bridge_status"
+                    calls = [tool for tool, _ in world.game.log]
+                    if operation == "stage":
+                        self.assertEqual(calls.count(status), 1)
+                    else:
+                        write = "jawa/map_fire" if operation == "act" else "jawa/artboard_capture"
+                        observed = [tool for tool in calls if tool in (status, write)]
+                        self.assertEqual(observed, [status, write, status])
 
     def test_next_operation_still_refuses_an_unpaused_game(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, RM_SITE_WATCH_DIR=tmp):
