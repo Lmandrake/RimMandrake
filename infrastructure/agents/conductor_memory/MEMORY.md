@@ -4,11 +4,11 @@
 - `infrastructure/agents/CHARTER.md`
 
 - [agy-runs-opus-like-a-claude-account](agy-runs-opus-like-a-claude-account.md)
+- [art-daemon-tile-is-not-a-seat](art-daemon-tile-is-not-a-seat.md)
 - [art-for-his-judgement-is-one-clean-pick-sheet](art-for-his-judgement-is-one-clean-pick-sheet.md)
 - [art-queue-block-of-october-removed](art-queue-block-of-october-removed.md)
 - [art-runs-on-its-own-schedule](art-runs-on-its-own-schedule.md)
 - [art-shown-to-him-opens-in-front](art-shown-to-him-opens-in-front.md)
-- [artist-tile-is-the-daemon-not-a-seat](artist-tile-is-the-daemon-not-a-seat.md)
 - [ashkarr-local-features-not-repaints](ashkarr-local-features-not-repaints.md)
 - [ashkarr-render-and-review-sheets](ashkarr-render-and-review-sheets.md)
 - [ashkarr-sun-angle-is-the-biome-instrument](ashkarr-sun-angle-is-the-biome-instrument.md)
