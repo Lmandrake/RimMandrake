@@ -15811,3 +15811,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `c20948057 -> 4f651f82d`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2764 matched`: `design/specs/2026-11-23-guiding-prose-check/boundary.md`, `design/specs/2026-11-26-one-call-walk-stage/boundary.md`, `design/specs/2026-11-26-tick-clone-sync/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE three boundary pages (3 files)   Tue Dec 15 20:17:17 PST 2026
+- files: design/specs/2026-11-23-guiding-prose-check/boundary.md, design/specs/2026-11-26-one-call-walk-stage/boundary.md, design/specs/2026-11-26-tick-clone-sync/boundary.md
+- result: CLEAN
+- what: Read all three boundary pages whole beside their code and selftests. Verified all cited paths exist and `style_door.py --files` reads GREEN. `boundary_check.py` covers 21 of 21, 34 of 34, and 15 of 15 promises. `selftest_guiding_prose.py`, `selftest_walk_stage.py`, and `selftest_dispatch_clone_sync.py` all passed with 0 failures. Added two polish notes to `design/specs/2026-11-23-guiding-prose-check/polish.md`. Marked all three pages clean at `dea61c8114` (`RESULT: 0 left of 2764 matched`).
+- landed: main (3 clean records, 1 polish file, and this log entry)
+- machine: nothing
