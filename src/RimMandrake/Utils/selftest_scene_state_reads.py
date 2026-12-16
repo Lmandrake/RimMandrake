@@ -14,23 +14,24 @@ import scene_fake
 
 
 class StateReads(unittest.TestCase):
-    def session(self):
+    def session(self, stamps=()):
         world = scene_fake.FakeWorld()
         session = scene.Session(world, "ArchSmall", "archmagi.b", "b")
         session.bridge = world.connect("b")
         session.pid = world.game.pid
         world.game.env[scene.GAME_STATE] = json.dumps(
-            {"pid": session.pid, "stamps": [], "session": {"id": session.id}})
+            {"pid": session.pid, "stamps": stamps, "session": {"id": session.id}})
         return world, session
 
     def test_scene_state_reads_status_once(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, RM_SITE_WATCH_DIR=tmp):
             for paused in (True, False):
-                world, session = self.session()
+                stamps = [scene.EXPLORED] if paused else []
+                world, session = self.session(stamps)
                 world.game.status.update(paused=paused, tick=17)
                 state = session.state
                 self.assertEqual((state.paused, state.tick, state.last_run, state.open_act, state.stamps,
-                                  state.trace, state.live_run), (paused, 17, None, None, [], None, None))
+                                  state.trace, state.live_run), (paused, 17, None, None, stamps, None, None))
                 self.assertEqual(state.receipt.game["tick_before"], 17)
                 self.assertEqual(state.receipt.game["tick_after"], 17)
                 calls = [tool for tool, _ in world.game.log if tool == "rimbridge/get_bridge_status"]
