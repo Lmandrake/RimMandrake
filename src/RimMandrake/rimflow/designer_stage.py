@@ -3255,12 +3255,13 @@ def stale_rows(repo, rel, st):
     A run that opened on a stale copy (2026-11-21: Pyrelands stage 5 written back to 4 by 0a3974a3de) lacks them.
     [] when origin has no copy; a fetch that fails raises (the landing would fail the same way)."""
     import subprocess
+    from time_budget import CALL_S
     r = subprocess.run(["git", "-C", repo, "fetch", "-q", "origin", "main"], capture_output=True, text=True,
-                       timeout=300)
+                       timeout=CALL_S)
     if r.returncode != 0:
         raise RuntimeError("git fetch origin main failed before landing: %s" % r.stderr.strip())
     r = subprocess.run(["git", "-C", repo, "show", "origin/main:%s/stage.json" % rel], capture_output=True, text=True,
-                       timeout=120)
+                       timeout=CALL_S)
     if r.returncode != 0:
         return []
     try:
