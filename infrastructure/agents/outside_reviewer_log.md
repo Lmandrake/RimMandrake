@@ -15786,3 +15786,11 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-01-stages-are-report-cards/boundary.md` whole beside `report_cards.py`, `judge_beside.py`, `bar_text_repair.py`, and `selftest_report_cards.py`. Verified all 22 cited paths exist. `boundary_check.py` covers 153 of 153 promises, `style_door.py` reads GREEN, and `selftest_report_cards.py` passes (0 failed). Added one polish note to `polish.md` for two migrated constant names and the footer note. Marked `boundary.md` clean at `84d2063318`.
 - landed: main (1 clean record, polish note, and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE annotated-facing-elevation boundary.md (1 file)   Tue Dec 15 19:53:24 PST 2026
+- files: design/specs/annotated-facing-elevation/boundary.md
+- result: CLEAN
+- what: Read `design/specs/annotated-facing-elevation/boundary.md` whole beside `facing_scale_lint.py`, `runner.py`, `facing_ground_rows.json`, and `selftest_annotated_facing_elevation.py`. `boundary_check.py` covers 4 of 4 promises and `style_door.py` reads GREEN. `selftest_annotated_facing_elevation.py` passes (5 of 5 checks), and `code_review_status.py check` reads CLEAN on both code files. Marked `boundary.md` clean at `a25ca9a6cd`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
