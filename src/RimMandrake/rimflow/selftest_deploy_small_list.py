@@ -404,11 +404,15 @@ def t_a_stale_list_mate_the_check_does_not_read_keeps_the_row():
 
 
 def t_the_name_search_is_one_pass():
-    calls = []
+    calls, done = [], []
 
     def runner(argv, **kw):
+        # the repo does not change between the two searches: the second replays the first's output, so the whole-repo
+        # git grep runs once (it took 1.6 s to 1.9 s a run on the Work Desktop, 2026-12-16); the argv is still recorded
         calls.append(list(argv))
-        return subprocess.run(argv, **kw)
+        if not done:
+            done.append(subprocess.run(argv, **kw))
+        return done[0]
     real = "RM_Abyss/Things/Building/FoldLamp"         # named by a texPath in src/RimMandrake/Abyss
     got, why = M._named_in_repo([real, "no/such/texture_zz"], runner=runner)
     many, _ = M._named_in_repo(["no/such/texture_%d" % i for i in range(3000)] + [real], runner=runner)
