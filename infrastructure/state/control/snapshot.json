@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797409839.2864377,
+ "last_act_at": 1797411033.8998187,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1196,
+ "rev": 1199,
  "schema": 1,
- "sent_at": 1797410162.357705,
- "sent_at_utc": "2026-12-16T08:36:02Z",
+ "sent_at": 1797411063.1548252,
+ "sent_at_utc": "2026-12-16T08:51:03Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -726,6 +726,150 @@
     "provider": "gemini"
    }
   ],
+  "router.reserve_work": {
+   "enabled": true,
+   "entries": [
+    {
+     "key": "unread-code",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [],
+     "task": "Read one unread code file against its boundary and promises. Check existing read and flag records first; a file already read or flagged is closed with proof without another read."
+    },
+    {
+     "key": "borderline-art",
+     "max_queued": 1,
+     "providers": [
+      "codex"
+     ],
+     "sources": [],
+     "task": "Redraw one explicitly selected borderline art case with its canon references through the existing art workflow."
+    },
+    {
+     "key": "paired-trial",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [],
+     "task": "Run one paired trial on the selected recent level 1 or 2 job whose provider cell is thin; use existing evaluation records."
+    },
+    {
+     "key": "stale-design",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [
+      "design/specs/2026-12-07-one-decider/*boundary.md"
+     ],
+     "task": "Read one design document against current code and later rulings. Correct a demonstrated contradiction or record exact proof that the source still holds."
+    },
+    {
+     "key": "old-tickets",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [
+      "infrastructure/state/items/*.md"
+     ],
+     "task": "Read one old ticket to its end and compare current code and later ledger rulings. Close only with the exact requested outcome proved; leave active useful work in place."
+    },
+    {
+     "key": "system-logs",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [],
+     "task": "Read one selected system log for measured performance or tuning faults; land only evidence-backed improvements."
+    },
+    {
+     "key": "acceptance-gaps",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [],
+     "task": "Read one selected waiting ticket and supply its missing deciding acceptance check, with a planted failure and a correct case."
+    },
+    {
+     "key": "judge-calibration",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [],
+     "task": "Calibrate one selected judge on another provider model with the existing calibration workflow and selected examples."
+    },
+    {
+     "key": "planted-faults",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [],
+     "task": "Plant a meaningful fault in one selected check, see the check fail, restore the correct code, and keep any useful test gap repair."
+    },
+    {
+     "key": "boundary-pages",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [],
+     "task": "Write one missing boundary page for the selected code on a mod next-step path with matching promises and tests."
+    },
+    {
+     "key": "transcript-lessons",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [],
+     "task": "Read one selected past transcript for unfiled lessons and unhomed user words; verify existing ledger and ruling homes before filing."
+    },
+    {
+     "key": "rules-code",
+     "max_queued": 1,
+     "providers": [
+      "codex",
+      "gemini",
+      "claude"
+     ],
+     "sources": [
+      "design/RimMandrake/delegation_policy.md",
+      "design/RimMandrake/standing_rulings.md"
+     ],
+     "task": "Check one rule page against the program it names. Repair a demonstrated false statement or enforcement defect with a deciding check."
+    }
+   ],
+   "max_queued": 2,
+   "stalled_s": 1200
+  },
   "router.review_freeze_wait_s": 300.0,
   "router.route_marks": true,
   "router.start_share_c": 0.88,
