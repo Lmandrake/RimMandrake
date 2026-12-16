@@ -9,6 +9,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -720,14 +721,38 @@ def t_marked_x_of_y_decides_itself():
         cnt(ex_n), cnt(ex_g), ex_g.get("why"), cnt(ex_g0), cnt(ex_gu), cnt(ex_gm), bad_mark, rd, refused)
 
 
-def run(tests, quiet=False):
+def t_plants_run_cheapest_tests_first():
+    """The planted-fault phase runs the tests in the order of their measured seconds in the green pass, cheapest first,
+    and stops a plant at its first red: the costliest test (old-rows-read-as-today, 8.3 s of a 12.8 s pass) ran first
+    under all 27 plants and was the first red for 2 (waste read 197, 2026-12-16)."""
+    seen = []
+
+    class P:
+        x = 0
+
+    def slow():
+        seen.append("slow")
+        return P.x == 0, "slow"
+
+    def cheap():
+        seen.append("cheap")
+        return P.x == 0, "cheap"
+    missed = missed_mutants([slow, cheap], seconds={slow: 5.0, cheap: 1.0}, plants=[("p", P, "x", 1)])
+    return missed == [] and seen == ["cheap"] and P.x == 0, (missed, seen, P.x)
+
+
+def run(tests, quiet=False, seconds=None):
+    """-> the names of the red tests; `seconds`, when given, gets each test's wall seconds."""
     fails = []
     for fn in tests:
         name = fn.__name__[2:].replace("_", "-")
+        t0 = time.monotonic()
         try:
             ok, got = fn()
         except Exception as e:  # noqa: BLE001  a test that raises is a failure by name, never a pass
             ok, got = False, "%s: %s" % (type(e).__name__, e)
+        if seconds is not None:
+            seconds[fn] = time.monotonic() - t0
         if not quiet:
             print("%s  %s%s" % ("PASS" if ok else "FAIL", name, "" if ok else "  got: %r" % (got,)))
         if not ok:
@@ -780,10 +805,13 @@ def _mutants():
     yield "one word classes an UNRESOLVED run", LK, "WHY_WORDS", 1
 
 
-def missed_mutants(tests):
-    """-> the planted faults that turned no test red (each is put back after its run)."""
+def missed_mutants(tests, seconds=None, plants=None):
+    """-> the planted faults that turned no test red (each is put back after its run). With `seconds` from the green pass,
+    each plant runs the cheapest tests first: a plant stops at its first red, so the order decides the cost, not the verdict."""
+    if seconds:
+        tests = sorted(tests, key=lambda fn: seconds.get(fn, 0.0))
     missed = []
-    for what, mod, attr, fake in _mutants():
+    for what, mod, attr, fake in (_mutants() if plants is None else plants):
         real = getattr(mod, attr)
         setattr(mod, attr, fake)
         try:
@@ -807,10 +835,11 @@ def main():
              t_brief_names_unclassed_runs, t_hunt_open_tells_both, t_budgeted_runs_repeat, t_shortfall_escalates,
              t_shortfall_escalates_from_the_tick, t_shortfall_holds_until_call, t_marked_x_of_y_decides_itself,
              t_call_needed_is_mod_failure, t_call_guess_judges_again, t_conductor_records_the_call,
-             t_conductor_call_requires_readable_exit]
-    fails, missed = run(tests), []
+             t_conductor_call_requires_readable_exit, t_plants_run_cheapest_tests_first]
+    seconds = {}
+    fails, missed = run(tests, seconds=seconds), []
     if not fails:
-        missed = missed_mutants(tests)
+        missed = missed_mutants(tests, seconds)
         fails = run(tests, quiet=True)     # with nothing planted the suite is green again: the reds above were the plants'
     shutil.rmtree(S.TMP, ignore_errors=True)
     if fails or missed:
