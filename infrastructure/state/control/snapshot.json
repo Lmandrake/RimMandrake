@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797433502.211151,
+ "last_act_at": 1797433648.6615508,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1206,
+ "rev": 1207,
  "schema": 1,
- "sent_at": 1797433573.8146918,
- "sent_at_utc": "2026-12-16T15:06:13Z",
+ "sent_at": 1797434473.8534276,
+ "sent_at_utc": "2026-12-16T15:21:13Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1076,6 +1076,17 @@
    "scope": "family:quiet_scan",
    "until": 1797462000.0,
    "why": "TEMPORARY STOP by the Conductor. WHAT: program starts of family:quiet_scan (Claude Opus runs that no fix waits on). WHY: account pacing: steven, the only Claude account with room, fell from 43 to 38 percent between 7:13 and 8:43 AM PST 2026-12-15 (about 3.3 points an hour) with 29 h to its reset and 11 fix workers live. EXPECTED END: the Claude resets of Wed Dec 16, 12 PM to 3 PM PST. AGES OUT: Wed Dec 16 3:00 PM PST."
+  },
+  {
+   "act": "ct_001207",
+   "at_pacific": "2026-12-16 07:07:28 AM PST",
+   "date": "2026-12-16",
+   "extra": "{\"temporary_stop\": {\"what\": \"new starts of the waste-read ticket from this machine's lanes, so two machines do not read the same files\", \"why\": \"his order 7:06 AM PST 2026-12-16\", \"expected_end\": \"he says\", \"expected_end_at\": null, \"ages_out_at\": 1797520048.6615508, \"started_at\": 1797433648.6615508, \"stated_by\": \"user\", \"owner_words\": \"Stop that agy ticket for claude. That is already being worked on another machine\", \"targets\": [\"item:RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT\"], \"missing\": []}}",
+   "layer": "control",
+   "said": "Stop that agy ticket for claude. That is already being worked on another machine",
+   "scope": "item:RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT",
+   "until": 1797520048.6615508,
+   "why": "his order 7:06 AM PST 2026-12-16"
   },
   {
    "act": "ct_001008",
