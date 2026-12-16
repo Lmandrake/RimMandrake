@@ -169,6 +169,30 @@ def t_old_panel_kept_beside_its_column(tmp, L):
     return d, rel(kept)
 
 
+def t_named_sized_facing_keeps_its_scale_panel():
+    import art_sheet as A
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        picture=root/'north.png';picture.write_bytes(b'visible facing bytes')
+        kept=root/'kept_original.png';kept.write_bytes(picture.read_bytes())
+        sha=hashlib.sha256(picture.read_bytes()).hexdigest()
+        named={'path':'north.png','label':'NEW ACCEPTED swimming north','size':{'drawSize':[1,1],'source':'exact XML slot'}}
+        unnamed={'path':'north.png','size':named['size']}
+        unsized={'path':'north.png','label':named['label']}
+        refs=[named,unnamed,unsized,'north.png','kept_original.png']
+        previous=A.L.REPO_ROOT
+        try:
+            A.L.REPO_ROOT=root
+            dropped=A._reference_dupes({'reference_textures':refs},[{'north':sha}])
+        finally:
+            A.L.REPO_ROOT=previous
+        assert named not in dropped, 'an installed north still needs its explicitly named true-scale comparison'
+        assert unnamed in dropped and unsized in dropped and 'north.png' in dropped, 'ordinary duplicate references still drop'
+        assert 'kept_original.png' not in dropped, 'an old kept comparison remains visible'
+    print('PASS named_sized_facing_keeps_its_scale_panel')
+
+
+
 def t_deleted_candidate_file_not_shown(tmp, d, kept_rel):
     import subprocess
     from unittest.mock import patch
@@ -229,6 +253,7 @@ def main() -> int:
     t_heal_live_store_dry_run_writes_nothing(tmp, L, sha_b, sha_p)
     t_doctor_heal_store(tmp, L)
     d, kept_rel = t_old_panel_kept_beside_its_column(tmp, L)
+    t_named_sized_facing_keeps_its_scale_panel()
     t_deleted_candidate_file_not_shown(tmp, d, kept_rel)
     t_ground_texture_comes_from_the_vanilla_tex_folder(tmp)
     print("\nOK" if not FAILS else f"\n{len(FAILS)} FAILED")

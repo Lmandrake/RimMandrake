@@ -39,7 +39,7 @@ req 2 refused the sheet), and a swap sheet lost its OLD panel when the kept pict
 - **named-sized-facing-keeps-its-scale-panel.** An explicitly labelled reference with its own measured size remains
   visible even when its bytes are a column of the row. A primary east panel does not replace a named swimming north
   or corpse comparison. An unnamed or unsized duplicate reference still drops. Test:
-  `selftest_named_reference_scale.py::named_sized_facing_keeps_its_scale_panel`.
+  `selftest_art_store_heal.py::t_named_sized_facing_keeps_its_scale_panel`.
 - **deleted-candidate-file-not-shown.** A candidate file that no longer exists is not sent to the sheet (it would show
   as "missing:" in place of a picture), and the drop is named on stderr.
 - **ground-texture-comes-from-the-vanilla-tex-folder.** `art_sheet._find_terrain_png` finds a vanilla ground texture in
