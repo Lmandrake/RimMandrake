@@ -191,6 +191,17 @@ and the READY decision with a fake judge process and real small capture pictures
   beneath lingering blast smoke, but pass 1 called three softened pebbles ghost marks
   (`RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_UNDER_SMOKE`).
   Enforced by: `src/RimMandrake/rimflow/selftest_walk_look.py::t_the_brief_names_pebbles_under_smoke_or_haze`.
+- **the-brief-names-large-pebbles-in-clear-air-and-water-contrast.** The delivered prompt identifies vanilla terrain
+  scatter pebbles drawn up to one cell wide, with soft, blurred, half see-through edges on bare soil in clear air or
+  under a pawn's shadow, as ordinary RimWorld art, never stray smudges. The prompt also names simultaneous contrast:
+  soil beside cool grey-teal shallow water looks warmer or lighter, so the judge never reports a colour shift between
+  overlapping tiles for that. A visible seam or a jump in brightness or colour inside one picture or across the
+  overview stays a fault. Evidence: Ignition arrival 1 run eleven (2026-12-16,
+  `RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_AND_WATER`): station 7 faulted a vanilla `DebrisStoneA` cluster
+  beside Maria at (181,13) and station 10 a `DebrisStoneB` at (17,116) on clear `Soil` (the save holds no filth, fleck,
+  ash or smoke there); station 4 faulted a framing colour shift where overlapping tiles measure a mean absolute pixel
+  difference of 0.08 to 0.62 out of 255.
+  Enforced by: `src/RimMandrake/rimflow/selftest_walk_look.py::t_the_brief_names_large_pebbles_in_clear_air_and_water_contrast`.
 - **flowworks-station-lines-identify-intentional-draws.** The delivered FlowWorks station LOOK lines locate the dug
   ridge separately from the undug pillar at station 1. Station 88 distinguishes the grey central monitor at (148,71)
   from the brass sprinkler at (150,71) on continuous pipe. Station 62 describes the near cable in front of a pawn.

@@ -1523,6 +1523,23 @@ def t_the_brief_names_pebbles_under_smoke_or_haze():
           "the pebble exception must retain the fault rule for cut-off smoke overlays")
 
 
+def t_the_brief_names_large_pebbles_in_clear_air_and_water_contrast():
+    """Ignition run eleven: big soft-edged scatter pebbles on clear soil and soil beside water are vanilla looks."""
+    part = dict(STATIONS[0], part=1, parts=1, crops=[], overview_room=None)
+    brief = " ".join(WL.prompt(part, "/judge_room").lower().split())
+    check("the_brief_names_large_soft_pebbles_in_clear_air",
+          re.search(r"scatter pebbles[^.]*up to one cell wide[^.]*soft[^.]*blurred[^.]*clear air[^.]*shadow"
+                    r"[^.]*ordinary rimworld art[^.]*never stray smudges", brief) is not None,
+          "delivered prompt must identify cell-wide soft-edged vanilla pebbles on clear soil or under a pawn's shadow")
+    check("the_brief_names_simultaneous_contrast_beside_water",
+          re.search(r"water[^.]*soil[^.]*warmer or lighter[^.]*simultaneous contrast", brief) is not None
+          and re.search(r"colour shift between overlapping tiles[^.]*unless[^.]*seam or (?:a )?jump", brief) is not None,
+          "delivered prompt must identify soil beside water looking warmer by contrast, not a framing colour shift")
+    check("the_brief_keeps_a_real_seam_a_fault",
+          re.search(r"seam or (?:a )?jump[^.]*inside one (?:picture|tile)[^.]*is a fault", brief) is not None,
+          "the contrast exception must keep a visible seam or brightness jump inside one picture a fault")
+
+
 def t_flowworks_station_lines_identify_intentional_draws():
     """The real station plan carries narrow exceptions and fixture positions to the delivered judge prompt."""
     with open(os.path.join(WL.REPO, "design/concepts/FlowWorks/version/walk_stage.json"), encoding="utf-8") as f:
@@ -1608,6 +1625,7 @@ def main():
              t_the_brief_names_run_three_base_game_looks, t_the_brief_names_run_four_base_game_looks,
              t_the_brief_names_base_game_roofed_room_darkness, t_the_brief_names_eastward_dusk_wall_shadows,
              t_the_brief_names_base_game_pebbles_and_shirt_hems, t_the_brief_names_pebbles_under_smoke_or_haze,
+             t_the_brief_names_large_pebbles_in_clear_air_and_water_contrast,
              t_flowworks_station_lines_identify_intentional_draws,
              t_the_brief_names_a_grey_shirt_hem_slit_on_every_body, t_flowworks_run_five_judge_errors_reach_their_stations)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red

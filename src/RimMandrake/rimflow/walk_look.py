@@ -281,7 +281,14 @@ base game's terrain scatter pebbles are small rounded beige stones, alone or clu
 partly under a pipe, or partly under grass, where the blades cover the stone's middle so only a faint dark rounded rim
 shows among the tuft: that is ordinary RimWorld art, never a stray blob, ring outline or broken pipe fitting. The same
 vanilla terrain scatter pebbles under smoke or haze naturally look softer and washed out because translucent smoke
-draws over the ground: that is ordinary RimWorld art, never ghost marks. The
+draws over the ground: that is ordinary RimWorld art, never ghost marks. The base game's terrain scatter pebbles
+(a cluster of three or a single stone) are drawn at random sizes up to one cell wide, and at close zoom a big one has
+soft, slightly blurred, half see-through beige edges even on bare soil in clear air or under a pawn's shadow, and
+whether a fire or a pawn stands beside it or not: that is ordinary RimWorld art, never stray smudges, blobs or ghost marks.
+Cool grey-teal shallow water beside brown soil makes the soil look warmer or lighter by simultaneous contrast, an
+illusion of the eye, so the same soil can look warmer in a picture that shows water than in the overlapping picture
+that shows none: never report a colour shift between overlapping tiles for that, unless a visible seam or a jump in
+brightness or colour shows inside one picture or across the overview, which is a fault. The
 ground's own texture repeats across the map, and where the texture repeats a faint straight line can show, the same
 grain on both sides: that is ordinary terrain. A haze, smoke, ash or soot of the station that stops in a straight line,
 so that it is there on one side and gone on the other, is a fault. A low sun's shadow edge, and a bright beam of sun
