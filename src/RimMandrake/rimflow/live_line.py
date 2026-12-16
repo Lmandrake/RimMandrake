@@ -20,13 +20,17 @@ not had its cadence to run since (LIVECHECK_FIX_JUMPS_THE_GUN; fourteen fixes en
 check() still returns a reason (the close gate refuses), but as a NotYet, which not_yet() tells apart so a caller waits.
 Once the commit is older than max_age with no newer reading, the unit missed its cadence: that is broken.
 
-A timer's last firing older than max_age while the run that firing started is still in flight, inside the service's own
+A timer's last firing older than max_age while the service run is still in flight, inside the service's own
 finite TimeoutStartUSec, holds: the timer cannot fire again until that run ends (_in_flight;
 design/specs/2026-12-06-live-line-run-in-flight/boundary.md). A `reading=` line is judged by its reading alone.
 
 A service that something else also starts restarts the timer's countdown at the end of each run, so the timer may never
 fire while the work runs often. The service's last run, begun after the firing and ended success, stands as the firing
 (_on_demand_run; the same page, version 0.2.0).
+
+A long run that finishes Result=success leaves the timer in its OnUnitInactiveSec cooldown while LastTriggerUSec and
+ExecMainStartTimestamp are already older than max_age; a clean exit within max_age of now holds (_recently_finished;
+the same page, version 0.3.0).
 """
 import json
 import os
@@ -343,15 +347,20 @@ def check(line, settings=None, now=None, not_before=0, runner=subprocess.run, st
         why = "%s is %d s old (max %d)" % (name, now - mt, p["max_age_s"])
         if p["reading"]:          # a run in flight excuses the firing's age, never a reading's
             return why
-        flight = _in_flight(unit, mt, now, runner)
+        flight = _in_flight(unit, mt, now, runner, not_before=not_before)
         if flight is True:
             return None
-        return why + flight if flight else why
+        if flight:
+            return why + flight
+        if _recently_finished(unit, mt, now, p["max_age_s"], runner, not_before=not_before):
+            return None
+        return why
     return None
 
 
 SPAN_S = {"us": 1e-6, "ms": 1e-3, "s": 1, "min": 60, "h": 3600, "d": 86400, "w": 604800, "M": 2629800, "y": 31557600}
 SPAN_RX = re.compile(r"(\d+(?:\.\d+)?)(us|ms|s|min|h|d|w|M|y)")
+FINISHED_SUBSTATES = ("dead", "exited")
 
 
 def _span_s(text):
@@ -379,7 +388,7 @@ def _on_demand_run(timer, fired, runner):
     svc = (_systemctl_show(timer, "Triggers", runner).split() or [""])[0]
     if not svc.endswith(".service"):
         return None
-    if _systemctl_show(svc, "SubState", runner) in ("start", "running"):
+    if _systemctl_show(svc, "SubState", runner) not in FINISHED_SUBSTATES:
         return None
     if _systemctl_show(svc, "Result", runner) != "success":
         return None
@@ -389,12 +398,13 @@ def _on_demand_run(timer, fired, runner):
     return int(start), "last run of %s (started after the timer's last firing)" % svc
 
 
-def _in_flight(timer, fired, now, runner):
-    """A timer cannot fire while the run that its last firing started still runs (OnUnitInactiveSec), so the firing
-    ages through a long run of a unit that works (BENCH_WIRE_BACKSTOP_STILL_ON_GOODBYE, 2026-12-06: an 812 s beat read
-    as an outage). -> True: the run that this firing started is in flight, inside its own finite TimeoutStartUSec (the
-    hang guard systemd enforces) | a ' (...)' tail that says the run is past that timeout | None: no such run, or it
-    cannot be read; the age is judged as before."""
+def _in_flight(timer, fired, now, runner, not_before=0):
+    """A timer cannot fire while its triggered service is still running (OnUnitInactiveSec), so the firing ages through
+    a long run of a unit that works (BENCH_WIRE_BACKSTOP_STILL_ON_GOODBYE, 2026-12-06: an 812 s beat read as an outage;
+    RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT, 2026-12-16: an on-demand run merged with a timer elapse
+    280 s later). -> True: the run is in flight, inside its own finite TimeoutStartUSec (the hang guard systemd
+    enforces) and started no earlier than `not_before` | a ' (...)' tail that says the run is past that timeout |
+    None: no such run, or it cannot be read; the age is judged as before."""
     if not timer.endswith(".timer"):
         return None
     svc = (_systemctl_show(timer, "Triggers", runner).split() or [""])[0]
@@ -403,14 +413,48 @@ def _in_flight(timer, fired, now, runner):
     if _systemctl_show(svc, "SubState", runner) not in ("start", "running"):
         return None
     start = _systemctl_show(svc, "ExecMainStartTimestamp", runner)
-    if not start.isdigit() or int(start) < fired - 5:     # a run that this firing did not start
+    if not start.isdigit():
+        return None
+    start_t = int(start)
+    if start_t <= 0 or start_t - now > 300:
+        return None
+    if not_before and start_t < not_before:
         return None
     limit = _span_s(_systemctl_show(svc, "TimeoutStartUSec", runner))
     if not limit:
         return None
-    if now - int(start) <= limit:
+    if now - start_t <= limit:
         return True
     return " (its run in flight is past its %d s timeout)" % limit
+
+
+def _recently_finished(timer, fired, now, max_age_s, runner, not_before=0):
+    """A long run (longer than max_age, inside its finite timeout) that ended Result=success leaves the timer in its
+    OnUnitInactiveSec cooldown while LastTriggerUSec and ExecMainStartTimestamp are already older than max_age
+    (RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT, 2026-12-16: 4809 s old 278 s after exit, 22 s before
+    the next firing). -> True when the service finished cleanly at or after `fired`, within `max_age_s` of `now`,
+    and began no earlier than `not_before`."""
+    if not timer.endswith(".timer"):
+        return False
+    svc = (_systemctl_show(timer, "Triggers", runner).split() or [""])[0]
+    if not svc.endswith(".service"):
+        return False
+    if _systemctl_show(svc, "SubState", runner) not in FINISHED_SUBSTATES:
+        return False
+    if _systemctl_show(svc, "Result", runner) != "success":
+        return False
+    start = _systemctl_show(svc, "ExecMainStartTimestamp", runner)
+    exited = _systemctl_show(svc, "ExecMainExitTimestamp", runner)
+    if not start.isdigit() or not exited.isdigit():
+        return False
+    start_t, exited_t = int(start), int(exited)
+    if start_t <= 0 or exited_t < start_t or exited_t < fired:
+        return False
+    if not_before and start_t < not_before:
+        return False
+    if exited_t - now > 300:
+        return False
+    return now - exited_t <= max_age_s
 
 
 def can_see(runner=subprocess.run):

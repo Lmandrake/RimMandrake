@@ -12,6 +12,13 @@ Second instance (RIMMANDRAKE_ROUTE_WHOLE_JOBS_TO_ROOMY_MACHINE_STEVEDESKTOP_IDLE
 rm-maturation-page.service on change about once a minute; each run restarts the timer's OnUnitInactiveSec countdown,
 so the timer never fired, and the line held only when a sweep met a run in flight.
 
+Third instance (RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT, 2026-12-16T10:18:30Z): rm-publish-watchdog
+started rm-door-reads-refresh.service on demand at 00:53:22 PST, rm-door-reads-refresh.timer elapsed at 00:58:02 PST
+(280 s after start), the run finished Result=success at 02:13:33 PST (4814 s inside TimeoutStartSec=7h), and
+OnUnitInactiveSec=5min armed the next firing for 02:18:33 PST. Strike 1 (02:03:11) failed while the run was in flight
+because start < fired - 5; strike 2 (02:18:11, 278 s after exit, 22 s before the next firing) failed with "last firing
+of rm-door-reads-refresh.timer is 4809 s old (max 3600)".
+
     python3 src/RimMandrake/rimflow/selftest_live_run_in_flight.py [--at <sha>]
 
 --at <sha> runs the same cases on live_line.py as it stood at that commit (the class guard's replay of the instance:
@@ -101,12 +108,39 @@ def t_a_run_with_no_finite_timeout_is_judged_as_before(tmp):
                                                 "%r excuses nothing (got %r)" % (t, got))
 
 
-def t_only_the_run_this_firing_started_counts(tmp):
-    for seconds_before in (6, 3600):
-        got = L.check(LINE, now=NOW, runner=sysd(running(start=FIRED - seconds_before)))
-        check(bool(got) and "812 s old (max 600)" in got,
-              "only-the-run-this-firing-started-counts: a run begun %d s before firing excuses nothing (got %r)"
-              % (seconds_before, got))
+def t_a_run_in_flight_started_before_firing_counts_within_its_timeout(tmp):
+    # 2026-12-16 strike 1: watchdog started refresh at 00:53:22, timer elapsed at 00:58:02 (280 s later), sweep 02:03:11
+    svc = running(start=REFRESH_START, timeout="7h")
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP1, runner=sysd(svc, timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(got is None, "a-run-in-flight-started-before-firing-counts-within-its-timeout: merged on-demand run in "
+                       "flight holds inside its 7h timeout (got %r)" % got)
+    # A run begun 3600 s before firing with a 1h timeout is past its timeout (4412 > 3600), so it fails with timeout.
+    got = L.check(LINE, now=NOW, runner=sysd(running(start=FIRED - 3600, timeout="1h")))
+    check(bool(got) and "812 s old (max 600)" in got and "timeout" in got,
+          "a-run-in-flight-started-before-firing-counts-within-its-timeout: run begun before firing past its timeout "
+          "is broken and names the timeout (got %r)" % got)
+    # A bogus future start timestamp excuses nothing.
+    got = L.check(LINE, now=NOW, runner=sysd(running(start=NOW + 400, timeout="1h")))
+    check(bool(got) and "812 s old (max 600)" in got,
+          "a-run-in-flight-started-before-firing-counts-within-its-timeout: future start timestamp excuses nothing "
+          "(got %r)" % got)
+
+
+def t_a_run_started_before_the_commit_excuses_nothing(tmp):
+    # Commit landed after the run started (not_before > start), timer elapsed after commit: old run cannot prove commit.
+    nb = REFRESH_START + 100
+    svc_run = running(start=REFRESH_START, timeout="7h")
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP1, not_before=nb,
+                  runner=sysd(svc_run, timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(bool(got) and "3909 s old (max 3600)" in got,
+          "a-run-started-before-the-commit-excuses-nothing: in-flight run started before commit excuses nothing "
+          "(got %r)" % got)
+    svc_done = finished(REFRESH_START, exited=REFRESH_EXIT)
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2, not_before=nb,
+                  runner=sysd(svc_done, timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(bool(got) and "4809 s old (max 3600)" in got,
+          "a-run-started-before-the-commit-excuses-nothing: finished run started before commit excuses nothing "
+          "(got %r)" % got)
 
 
 def t_a_simple_service_that_runs_counts(tmp):
@@ -164,10 +198,21 @@ PAGE_NOW = 1_796_906_906        # 2026-12-10T12:48:26Z, the ring on rm-maturatio
 PAGE_FIRED = PAGE_NOW - 22820   # the timer's last firing, 2026-12-09 22:28 PST
 PAGE_LINE = "unit=rm-maturation-page.timer max_age=6h"
 
+REFRESH_TIMER = "rm-door-reads-refresh.timer"
+REFRESH_LINE = "unit=rm-door-reads-refresh.timer max_age=1h"
+REFRESH_START = 1_797_411_202   # 2026-12-16 00:53:22 PST (on-demand start by publish_watchdog)
+REFRESH_FIRED = 1_797_411_482   # 2026-12-16 00:58:02 PST (OnUnitInactiveSec=5min elapse)
+REFRESH_SWEEP1 = 1_797_415_391  # 2026-12-16 02:03:11 PST (in-flight sweep, 3909 s after fired)
+REFRESH_EXIT = 1_797_416_013    # 2026-12-16 02:13:33 PST (finished Result=success after 4814 s)
+REFRESH_SWEEP2 = 1_797_416_291  # 2026-12-16 02:18:11 PST (cooldown sweep, 4809 s after fired, 278 s after exit)
 
-def finished(start, result="success"):
-    return {"SubState": "dead", "ActiveState": "inactive", "ExecMainStartTimestamp": "@%d" % start,
-            "Result": result, "TimeoutStartUSec": "30min"}
+
+def finished(start, result="success", exited=None, sub="dead"):
+    svc = {"SubState": sub, "ActiveState": "inactive", "ExecMainStartTimestamp": "@%d" % start,
+           "Result": result, "TimeoutStartUSec": "30min"}
+    if exited is not None:
+        svc["ExecMainExitTimestamp"] = "@%d" % exited
+    return svc
 
 
 def t_a_finished_run_started_on_demand_counts_as_a_firing(tmp):
@@ -206,6 +251,85 @@ def t_a_stale_run_on_demand_is_broken(tmp):
           "a-stale-run-on-demand-is-broken: the newest run, 22000 s old, is broken and named (got %r)" % got)
 
 
+def t_a_long_run_that_just_finished_holds_through_cooldown(tmp):
+    # 2026-12-16 strike 2: merged on-demand run exited 278 s before the sweep, timer fires in 22 s.
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2,
+                  runner=sysd(finished(REFRESH_START, exited=REFRESH_EXIT), timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(got is None, "a-long-run-that-just-finished-holds-through-cooldown: 2026-12-16 cooldown 278 s after "
+                       "Result=success holds (got %r)" % got)
+    # Normal timer-started long run (no on-demand start) also holds through cooldown, including RemainAfterExit ('exited').
+    for sub in ("dead", "exited"):
+        got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2,
+                      runner=sysd(finished(REFRESH_FIRED + 1, exited=REFRESH_EXIT, sub=sub),
+                                  timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+        check(got is None, "a-long-run-that-just-finished-holds-through-cooldown: timer-started run SubState=%r "
+                           "holds (got %r)" % (sub, got))
+    # On-demand long run where the timer never fired during it also holds through cooldown.
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2,
+                  runner=sysd(finished(REFRESH_START, exited=REFRESH_EXIT),
+                              timer=REFRESH_TIMER, fired=REFRESH_START - 3100))
+    check(got is None, "a-long-run-that-just-finished-holds-through-cooldown: pure on-demand long run holds after "
+                       "recent success exit (got %r)" % got)
+
+
+def t_a_failed_or_stale_finished_run_excuses_nothing(tmp):
+    # Failed run (exit-code or timeout) never excuses cooldown.
+    for res in ("exit-code", "timeout", ""):
+        got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2,
+                      runner=sysd(finished(REFRESH_START, result=res, exited=REFRESH_EXIT),
+                                  timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+        check(bool(got) and "4809 s old (max 3600)" in got,
+              "a-failed-or-stale-finished-run-excuses-nothing: Result=%r excuses nothing (got %r)" % (res, got))
+    # Exit older than max_age_s (3601 s after exit) is broken.
+    got = L.check(REFRESH_LINE, now=REFRESH_EXIT + 3601,
+                  runner=sysd(finished(REFRESH_START, exited=REFRESH_EXIT), timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(bool(got) and "old (max 3600)" in got,
+          "a-failed-or-stale-finished-run-excuses-nothing: exit 3601 s old is broken (got %r)" % got)
+    # Exit BEFORE the timer's firing excuses nothing (the firing itself produced no finished run).
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2,
+                  runner=sysd(finished(REFRESH_FIRED - 500, exited=REFRESH_FIRED - 10),
+                              timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(bool(got) and "4809 s old (max 3600)" in got,
+          "a-failed-or-stale-finished-run-excuses-nothing: exit before firing excuses nothing (got %r)" % got)
+    # Exit dated over 300 s in the future excuses nothing.
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2,
+                  runner=sysd(finished(REFRESH_START, exited=REFRESH_SWEEP2 + 400),
+                              timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(bool(got) and "4809 s old (max 3600)" in got,
+          "a-failed-or-stale-finished-run-excuses-nothing: future exit timestamp excuses nothing (got %r)" % got)
+    # Missing or unreadable ExecMainExitTimestamp excuses nothing.
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2,
+                  runner=sysd(finished(REFRESH_START, exited=REFRESH_EXIT), timer=REFRESH_TIMER, fired=REFRESH_FIRED,
+                              failed_prop="ExecMainExitTimestamp"))
+    check(bool(got) and "4809 s old (max 3600)" in got,
+          "a-failed-or-stale-finished-run-excuses-nothing: failed ExecMainExitTimestamp query excuses nothing "
+          "(got %r)" % got)
+    # Stale reading= line is still never excused by a recent exit.
+    reading = os.path.join(tmp, "out_done.json")
+    with open(reading, "w") as f:
+        f.write("{}")
+    os.utime(reading, (REFRESH_SWEEP2 - 4000, REFRESH_SWEEP2 - 4000))
+    got = L.check("unit=%s reading=%s max_age=1h" % (REFRESH_TIMER, reading), now=REFRESH_SWEEP2,
+                  runner=sysd(finished(REFRESH_START, exited=REFRESH_EXIT), timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(bool(got) and "reading" in got and "old" in got,
+          "a-failed-or-stale-finished-run-excuses-nothing: reading= line is never excused by recent exit (got %r)"
+          % got)
+
+
+def t_an_unreadable_substate_is_not_a_finished_run(tmp):
+    # Polish item: empty or error SubState must not let _on_demand_run or _recently_finished treat a run as finished.
+    for kw in ({"failed_prop": "SubState"}, {"err": {"SubState"}}):
+        got = L.check(PAGE_LINE, now=PAGE_NOW,
+                      runner=sysd(finished(PAGE_NOW - 60), timer="rm-maturation-page.timer", fired=PAGE_FIRED, **kw))
+        check(bool(got) and "22820 s old (max 21600)" in got,
+              "an-unreadable-substate-is-not-a-finished-run: _on_demand_run rejects %r (got %r)" % (kw, got))
+        got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2,
+                      runner=sysd(finished(REFRESH_START, exited=REFRESH_EXIT), timer=REFRESH_TIMER,
+                                  fired=REFRESH_FIRED, **kw))
+        check(bool(got) and "4809 s old (max 3600)" in got,
+              "an-unreadable-substate-is-not-a-finished-run: _recently_finished rejects %r (got %r)" % (kw, got))
+
+
 def load_at(sha, tmp):
     """live_line.py as it stood at commit `sha`, loaded as a module from `tmp`."""
     src = SP.run(["git", "show", "%s:src/RimMandrake/rimflow/live_line.py" % sha], cwd=HERE, capture_output=True,
@@ -231,7 +355,8 @@ def main():
         t_a_dead_service_is_judged_as_before(tmp)
         t_a_run_past_its_timeout_is_broken(tmp)
         t_a_run_with_no_finite_timeout_is_judged_as_before(tmp)
-        t_only_the_run_this_firing_started_counts(tmp)
+        t_a_run_in_flight_started_before_firing_counts_within_its_timeout(tmp)
+        t_a_run_started_before_the_commit_excuses_nothing(tmp)
         t_a_simple_service_that_runs_counts(tmp)
         t_an_unreadable_service_is_judged_as_before(tmp)
         t_a_failed_service_query_cannot_prove_a_run(tmp)
@@ -241,6 +366,9 @@ def main():
         t_a_finished_run_started_on_demand_counts_as_a_firing(tmp)
         t_a_failed_run_on_demand_proves_nothing(tmp)
         t_a_stale_run_on_demand_is_broken(tmp)
+        t_a_long_run_that_just_finished_holds_through_cooldown(tmp)
+        t_a_failed_or_stale_finished_run_excuses_nothing(tmp)
+        t_an_unreadable_substate_is_not_a_finished_run(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%d failure(s)" % len(FAILS))
