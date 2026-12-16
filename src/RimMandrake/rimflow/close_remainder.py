@@ -86,15 +86,6 @@ def last_note_event(evs, iid):
     return got
 
 
-def last_note(evs, iid):
-    """-> the text of the item's last note since its last start, or ""."""
-    text = ""
-    for e in evs[last_start(evs, iid):]:
-        if e.get("id") == iid and e.get("event") == "note" and not str(e.get("text") or "").startswith(RUN_ENDED):
-            text = str(e.get("text") or "")
-    return text
-
-
 # A ledger landing is the note itself, not work: a commit whose files are all under this folder never makes a note old.
 LEDGER_DIR = "infrastructure/state/ledger/"
 
