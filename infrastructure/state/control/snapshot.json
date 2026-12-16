@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797408863.2696888,
+ "last_act_at": 1797409839.2864377,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1194,
+ "rev": 1196,
  "schema": 1,
- "sent_at": 1797409262.0244348,
- "sent_at_utc": "2026-12-16T08:21:02Z",
+ "sent_at": 1797410162.357705,
+ "sent_at_utc": "2026-12-16T08:36:02Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -240,7 +240,7 @@
     "why": "no reason given"
    }
   ],
-  "account_plan.rev": 44,
+  "account_plan.rev": 46,
   "account_plan.steps": [
    {
     "ends": "2026-12-01T23:59:00-08:00",
@@ -330,6 +330,20 @@
     "name": "lukas",
     "use": "lukas",
     "why": "from switching_plan.json (standing)"
+   },
+   {
+    "ends_at_reset_of": "codex",
+    "from": "2026-12-16T00:30:39-08:00",
+    "leave": 10,
+    "name": "codex.T46",
+    "use": "codex"
+   },
+   {
+    "ends": "2026-12-16T02:21:36-08:00",
+    "from": "2026-12-16T00:21:36-08:00",
+    "leave": 16,
+    "name": "codex.T45",
+    "use": "codex"
    },
    {
     "ends": "2026-12-02T12:30:00-08:00",
