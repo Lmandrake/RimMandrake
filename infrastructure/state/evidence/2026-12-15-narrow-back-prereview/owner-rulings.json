@@ -1,0 +1,47 @@
+[
+  {
+    "seat": "OWNER",
+    "event": "note",
+    "id": "RIMMANDRAKE_SHOW_HIM_FOUR_DIAGONAL_FRONT_BACK_PICK_SHEETS",
+    "text": "His picks of 9:48 AM PST 2026-12-11 on the four sheets in D:\\ClaudeWork\\rimmandrake\\showings\\diagonal_front_back_20261203 (he typed Illus; the sheet is 01 RM_Iliss).",
+    "ownerSaid": "Art comments: For the Iliss please rotate the south and north diagonal tries to be a bit more rotated south and north, they are mostly horizontal now. CrimsonOpee approved (new view diagonal try). Blarth Swimming: Approved. Klorslug approved.",
+    "ranBy": "BENCH",
+    "ts": "2026-12-11T17:48:36Z",
+    "tsn": 1797011316417258137
+  },
+  {
+    "seat": "OWNER",
+    "event": "close",
+    "id": "RIMMANDRAKE_SERVE_MURRIN_CATCH_SWAP_SHEET_FROM_SEAT_CLONE_FOR_HIS_KEEP_OR_REVERT",
+    "sha": "c84297a94c",
+    "noCode": "told him at 10:24 AM PST 2026-12-11 with the pick page murrin_catch_pick.png; his answer keeps the picture in the game since 2026-12-02, so no install",
+    "noRemainder": "keep needs no command",
+    "ownerSaid": "NEW Murrin approved.",
+    "ranBy": "BENCH",
+    "ts": "2026-12-11T18:24:19Z",
+    "tsn": 1797013459722744095
+  },
+  {
+    "seat": "OWNER",
+    "event": "note",
+    "id": "RIMMANDRAKE_REREVIEW_KEPT_MIXED_FACINGS_FLAT_ICON_SIDES",
+    "text": "His answer of about 10:30 AM PST 2026-12-11 to mixed_facing_sets_pick_2.png (Blixus, swimming): redraw the front, side and back from canon. The young K'lor'slug set of this item was answered by his diagonal picks of the same morning (dfe9272ce87d). PekoPeko was replaced on 2026-12-06 (34fe4d81945).",
+    "ownerSaid": "Blixus, the Canon is pretty clear... all three \"now in game\" are horrible, total regeneration.",
+    "ranBy": "BENCH",
+    "ts": "2026-12-11T18:24:30Z",
+    "tsn": 1797013470690914136
+  },
+  {
+    "seat": "OWNER",
+    "event": "note",
+    "id": "RIMMANDRAKE_SHOW_HIM_FOUR_DIAGONAL_FRONT_BACK_PICK_SHEETS",
+    "text": "He looked at the four sheets a second time at about 12:05 AM PST 2026-12-12, because the Conductor showed them again in error: three sets were installed on 2026-12-11 (dfe9272ce8; the five files match the sheet tiles byte for byte) and the sheets' 'installed now' rows were old. His second answer agrees with his first. Left: the Iliss redraw, started 12:08 AM as unit rm-detached-bench-rimmandrake-redraw-the-iliss-south-and-n-1797063046 on SteveDesktop.",
+    "form_notes": [
+      "a clock time with no marker of where it came from: --text 'at about 12:05 AM PST'"
+    ],
+    "ownerSaid": "Art review: accept Diagonal Try for K'lor slug. Diagonal Try: accept swimming. Diagonal try: accept Crimson Opee.",
+    "ranBy": "BENCH",
+    "ts": "2026-12-12T08:11:33Z",
+    "tsn": 1797063093890942794
+  }
+]

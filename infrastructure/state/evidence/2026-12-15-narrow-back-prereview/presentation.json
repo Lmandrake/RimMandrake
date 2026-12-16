@@ -1,0 +1,1259 @@
+{
+  "returned": false,
+  "allow_apply": false,
+  "rows": [
+    {
+      "n": 1,
+      "row": "RM_AbyssalColo",
+      "label": "Abyssal colo",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "AbyssalColo",
+          "ratio": 1.36,
+          "kind": "widen",
+          "facing": "south",
+          "factor": 1.22
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimStarWars/SWBestiary",
+          "rel": "Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_south.png",
+          "sha": "fd403e09814a5deda4033cd83468237b154dc2c7a419a512a70cb221d707878f",
+          "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_south.png",
+          "base": "e63e48c4a5a7385f272650d6a48f67de5ef17e014f0246d3173c7994211aa58f"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_AbyssalColo, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_SeaBeasts_Invented.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_AbyssalColo_70db211f4c_bdaba8.png",
+        "img/scale_ref_RM_AbyssalColo_fd403e0981_225cdf.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Abyssal colo retains its crest, luminous markings and limbs in the enlarged front.",
+        "action": "Retain comparison; verify parent-canon lookup before asserting no library reference."
+      }
+    },
+    {
+      "n": 3,
+      "row": "RM_BedBug",
+      "label": "Bedbug",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "RM_BedBugV_E",
+          "ratio": 0.69,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.23
+        },
+        {
+          "name": "RM_BedBugV_D",
+          "ratio": 0.79,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.07
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/Cauldron",
+          "rel": "Textures/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_D_north.png",
+          "sha": "140c6251d2ad0b2ed39269b57e1fa92ffde29e99418d90f9f56fce49a9835a2e",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/Cauldron/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_D_north.png",
+          "base": "e360272566662061a4f841b50293a59a17e6067a8543e1c765089bf1758933d3"
+        },
+        {
+          "mod": "RimMandrake/Cauldron",
+          "rel": "Textures/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_E_north.png",
+          "sha": "b559a6167a26d301ea22e0aa774da1f8736c9082a5fd691d6cae857290086246",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/Cauldron/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_E_north.png",
+          "base": "451088e1c235e163447f9698049d46626d10fca136e3e94eedf2044fd6fd4521"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_BedBug, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_BedBug.xml (declared)",
+      "scale_panels": [
+        "img/scale_ref_RM_BedBug_140c6251d2_021f35.png",
+        "img/scale_ref_RM_BedBug_b559a6167a_021f35.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Both bedbug sets retain their distinct shell patterns and appendages; enlarged backs remain identifiable.",
+        "action": "Retain labelled comparisons; keep the two variant decisions separately addressable."
+      }
+    },
+    {
+      "n": 4,
+      "row": "RSW_Behemoth",
+      "label": "Behemoth",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "JawaBehemoth_f",
+          "ratio": 0.79,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.07
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimStarWars/SWBestiary",
+          "rel": "Textures/swanimals/Behemoth/JawaBehemoth_f_north.png",
+          "sha": "7286e47d80cce4fa0047f57b325f200498ab7f321642f8baf57d5edb3b903456",
+          "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Behemoth/JawaBehemoth_f_north.png",
+          "base": "11762a4417abaffe337d67d74158182d42ec3f9fe8afa1b0693e137b22370af3"
+        }
+      ],
+      "canon": true,
+      "own_look": "OK",
+      "own_note": "Existing facings are flat icons whereas canon is painted; widen alone preserves that style. No new design proposed.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_Behemoth, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_Behemoth.xml (declared)",
+      "scale_panels": [
+        "img/scale_ref_RSW_Behemoth_7286e47d80_683739.png"
+      ],
+      "gpt_review": {
+        "verdict": "FLAG",
+        "note": "Behemoth\u2019s kept flat icon differs markedly from the bulky canon animal; enlargement preserves that existing design.",
+        "action": "Label any concern as kept-art divergence; do not reject or replace it merely for its style."
+      }
+    },
+    {
+      "n": 5,
+      "row": "RM_CathedralRoach",
+      "label": "Cathedral roach",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "RM_CathedralRoach",
+          "ratio": 0.69,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.23
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/RustCathedral",
+          "rel": "Textures/Things/Pawn/Animal/RM_CathedralRoach/RM_CathedralRoach_north.png",
+          "sha": "fa97c42d97c2826c5c7208c5631df3aebfbb65904f7c89011b259a80477aa954",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/RustCathedral/Things/Pawn/Animal/RM_CathedralRoach/RM_CathedralRoach_north.png",
+          "base": "a150c2251b03be58ac3ce5728b477489c86e8054bb2a047780d476b1c6c0a8e7"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_CathedralRoach, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_CathedralRoach.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_CathedralRoach_0b5174cb95_920f93.png",
+        "img/scale_ref_RM_CathedralRoach_fa97c42d97_294e3c.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Cathedral roach\u2019s copper machinery, antennae and legs remain consistent across the comparison.",
+        "action": "Retain the proposed enlargement for scaled review."
+      }
+    },
+    {
+      "n": 7,
+      "row": "RSW_FeralNerf",
+      "label": "Feral nerf",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "FeralNerf",
+          "ratio": 0.75,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.13
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimStarWars/SWBestiary",
+          "rel": "Textures/swanimals/FeralNerf/FeralNerf_north.png",
+          "sha": "837a91003e81ad9c966c6ce6d2e3653a893809a29a45f2baf6bddb642b752fa3",
+          "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/FeralNerf/FeralNerf_north.png",
+          "base": "7fe6f50df8a7e84c9f6874bb071cc38c22e5712d0d9687a9de75e6b765bc007b"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "Scope is FeralNerf only; the duplicate cross-authorization in Excretor row 57 is withheld.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_FeralNerf, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_FeralNerf.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_FeralNerf_0a20ff9304_342538.png",
+        "img/scale_ref_RSW_FeralNerf_837a91003e_af7655.png"
+      ],
+      "gpt_review": {
+        "verdict": "FIX",
+        "note": "Feral nerf is coherent, but row 57 also purports to decide its fate.",
+        "action": "Give this texture one explicit decision scope; remove row 57\u2019s cross-authorization."
+      }
+    },
+    {
+      "n": 9,
+      "row": "RSW_Diggerpede",
+      "label": "Gristle",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "Diggerpede",
+          "ratio": 0.78,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.09
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimStarWars/SWBestiary",
+          "rel": "Textures/swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Diggerpede/Diggerpede_north.png",
+          "sha": "bdc7e36328a9c49678fbd8295f1ba6126a1e5193ca88f5db4f41c271762ae814",
+          "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Diggerpede/Diggerpede_north.png",
+          "base": "c1113fbccb4b688933bb497ca230bb25e618adee37a408d339a6bbde67bcfc40"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_Diggerpede, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_BiomesTeamPort_Races.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_Diggerpede_376552e5de_8f1f60.png",
+        "img/scale_ref_RSW_Diggerpede_bdc7e36328_e20875.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Gristle\u2019s shell bands and digging limbs agree; the modest rear enlargement introduces no visible identity change.",
+        "action": "Retain comparison; assess body width separately from the broad front shield."
+      }
+    },
+    {
+      "n": 11,
+      "row": "RM_Gulveth",
+      "label": "Gulveth",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "RM_Gulveth",
+          "ratio": 0.78,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.1
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/TheSump",
+          "rel": "Textures/Things/Pawn/Animal/RM_Gulveth/RM_Gulveth_north.png",
+          "sha": "82d4a4b5880b040d74f84f7145ce2a3a5221fafc48d5201fd946e9cc028bdc23",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/TheSump/Things/Pawn/Animal/RM_Gulveth/RM_Gulveth_north.png",
+          "base": "17f4c852d89955df0099fbbf1f8a17789e7c624c4df79d19c3db018a3573e150"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Gulveth, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_SumpFauna.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Gulveth_003618df6d_1f8ce1.png",
+        "img/scale_ref_RM_Gulveth_82d4a4b588_6df358.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Gulveth retains its dark hide, squat limbs and short tail; enlarged rear remains coherent.",
+        "action": "Retain comparison without assuming equal front/rear width is required."
+      }
+    },
+    {
+      "n": 13,
+      "row": "RM_Ikee",
+      "label": "Ikee",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "RM_Ikee",
+          "ratio": 0.74,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.15
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/Stillsand",
+          "rel": "Textures/Things/Pawn/Animal/RM_Ikee/RM_Ikee_north.png",
+          "sha": "ffde9d153275f1cbf414e92bd86605da818f7e394cacc7ce6e0aaa4a42cf859b",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/Stillsand/Things/Pawn/Animal/RM_Ikee/RM_Ikee_north.png",
+          "base": "45d1b249a41a3bf2e01ab26d22403dc77d66d8da7a5f2714a74cb97789e956cd"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Ikee, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_Ikee.xml (declared); patched by Ikee_Tuning.xml",
+      "scale_panels": [
+        "img/scale_RM_Ikee_0a52fabd2e_1fe05c.png",
+        "img/scale_ref_RM_Ikee_ffde9d1532_9445b4.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Ikee\u2019s eye-bearing body and trailing appendages form a plausible facing set; enlargement preserves its design.",
+        "action": "Retain comparison; account for the eye\u2019s front silhouette."
+      }
+    },
+    {
+      "n": 14,
+      "row": "RM_IllothLarvae",
+      "label": "Illoth larva",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "Smogapillar",
+          "ratio": 0.71,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.19
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/TheRot",
+          "rel": "Textures/RM_TheRot/Fauna/BMT_PollutedLands/Things/Animal/SmogMoth/Smogapillar_north.png",
+          "sha": "f384d9d0f5966c221f889c07ccf8b204f3f533f8310f5bbde5397543aad437a9",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/TheRot/RM_TheRot/Fauna/BMT_PollutedLands/Things/Animal/SmogMoth/Smogapillar_north.png",
+          "base": "b87d9bee33da9be799facb2af6701589d9bab82e47842ca46537dbaec0fa48b9"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_IllothLarvae, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_TheRot_Fauna_ThingDefs_Races.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_IllothLarvae_4d6ffbf555_419c03.png",
+        "img/scale_ref_RM_IllothLarvae_f384d9d0f5_55d024.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Illoth larva retains its segments, dark horns and luminous spots.",
+        "action": "Retain the enlarged rear for measured-scale review."
+      }
+    },
+    {
+      "n": 16,
+      "row": "RM_JuggernautBeetle",
+      "label": "Juggernaut beetle",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "RM_JuggernautBeetle",
+          "ratio": 0.76,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.11
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/Scarlands",
+          "rel": "Textures/Things/Pawn/Animal/RM_JuggernautBeetle/RM_JuggernautBeetle_north.png",
+          "sha": "7008fe459e6a9d31c0590702d05a88017aed275363ad1c5822e896f8956df852",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/Scarlands/Things/Pawn/Animal/RM_JuggernautBeetle/RM_JuggernautBeetle_north.png",
+          "base": "4e7560dc7b45b2e60472399f58f6b942613cb86394c9ae71680c733d04fc72d7"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_JuggernautBeetle, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_JuggernautBeetle.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_JuggernautBeetle_49671bc0ae_008f5a.png",
+        "img/scale_ref_RM_JuggernautBeetle_7008fe459e_86e381.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Juggernaut beetle retains its plates and cyan joints; broad front claws explain some width difference.",
+        "action": "Retain comparison; avoid treating claw spread as body size."
+      }
+    },
+    {
+      "n": 17,
+      "row": "RSW_Klorslug",
+      "label": "K'lor'slug",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "Klorslug",
+          "ratio": 0.78,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.09
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimStarWars/SWBestiary",
+          "rel": "Textures/swanimals/Klorslug/Klorslug_north.png",
+          "sha": "59a57fc3d4168a2e66e2d88d0db57c5ae74e170cda68c3d82ac8c203bc3ef62e",
+          "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Klorslug/Klorslug_north.png",
+          "base": "2c26c5c2ce73b131666becb1da21d4eac2cd1765ee81bb70bb96490107a42223"
+        }
+      ],
+      "canon": true,
+      "own_look": "OK",
+      "own_note": "Adult Klorslug only. The approved juvenile Klorslug_j is absent from this decision.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_Klorslug, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_Klorslug.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_Klorslug_00e9c6b992_363324.png",
+        "img/scale_ref_RSW_Klorslug_59a57fc3d4_745fb7.png"
+      ],
+      "gpt_review": {
+        "verdict": "FLAG",
+        "note": "This map offers `Klorslug`, not the approved `Klorslug_j`; tail posture also affects width.",
+        "action": "Retain this texture\u2019s unresolved comparison; exclude the settled juvenile set from its scope."
+      }
+    },
+    {
+      "n": 18,
+      "row": "RM_Krissek",
+      "label": "Krissek",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "RM_Krissek",
+          "ratio": 0.73,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.16
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/BlueDesert",
+          "rel": "Textures/Things/Pawn/Animal/RM_Krissek/RM_Krissek_north.png",
+          "sha": "0fff2ef67da9038314f2ee964e1fa5997b9e5e16220018e09883f4c67a0af080",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/BlueDesert/Things/Pawn/Animal/RM_Krissek/RM_Krissek_north.png",
+          "base": "00d4895a35db9cb6a5b0e306694a710b010761e8f25e2897194b81091427f94d"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Krissek, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_BlueDesertFauna.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Krissek_141ff8a591_40a087.png",
+        "img/scale_ref_RM_Krissek_0fff2ef67d_021f35.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Krissek\u2019s grey musculature and electric outline remain consistent in the enlarged rear.",
+        "action": "Retain comparison; check the complete outline at game scale."
+      }
+    },
+    {
+      "n": 19,
+      "row": "RM_Kroffa",
+      "label": "Kroffa",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "RM_Kroffa",
+          "ratio": 0.77,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.1
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/Wastes",
+          "rel": "Textures/Things/Pawn/Animal/RM_Kroffa/RM_Kroffa_north.png",
+          "sha": "a9849fa92d4ed116d8af3fda1cfce83af3712a407ce41fcbe10b5c37898c8fbd",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/Wastes/Things/Pawn/Animal/RM_Kroffa/RM_Kroffa_north.png",
+          "base": "6482740f9a17d1555738c449e2eeca073314009df1453aeca9264238f91c3dca"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Kroffa, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_Kroffa.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Kroffa_6e4e9f3896_1e08e9.png",
+        "img/scale_ref_RM_Kroffa_a9849fa92d_53c171.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Kroffa\u2019s curled horns, tan plates and feet agree across facings.",
+        "action": "Retain the modest enlargement; preserve the kept design."
+      }
+    },
+    {
+      "n": 22,
+      "row": "RM_Megapleura",
+      "label": "Megapleura",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "Megapleura",
+          "ratio": 0.75,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.14
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/LanternDeeps",
+          "rel": "Textures/RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Megapleura/Megapleura_north.png",
+          "sha": "611bbaaa97da050f6c7f6c4c314facfb5c53ce80452069b6ec079467cf7740e9",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/LanternDeeps/RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Megapleura/Megapleura_north.png",
+          "base": "6aa1e23f7ed91680367e628b71239d982f1999525726f0b5df9b39b00a2d39ae"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Megapleura, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_LanternDeeps_Fauna_ThingDefs_Races.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Megapleura_3ed66cdfe4_363324.png",
+        "img/scale_ref_RM_Megapleura_611bbaaa97_745fb7.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Megapleura\u2019s luminous plates and blue appendages remain coherent; front claws broaden its silhouette.",
+        "action": "Retain comparison with body and appendage widths distinguished."
+      }
+    },
+    {
+      "n": 25,
+      "row": "RM_Sallik",
+      "label": "Sallik",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "RM_Sallik",
+          "ratio": 0.77,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.11
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/TerminalBiomes",
+          "rel": "Textures/Things/Pawn/Animal/RM_Sallik/RM_Sallik_north.png",
+          "sha": "9f64c791cb7c961759b92c56b25d3f4ce60eb594c800e82cda6da0141aaec494",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Sallik/RM_Sallik_north.png",
+          "base": "6cc7302e5383d754ff827502f7a0aa39d81361beae3f19a8b6b7bee245a08fa9"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Sallik, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_GreySeaFloorLife.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Sallik_3952998a81_d62e0c.png",
+        "img/scale_ref_RM_Sallik_9f64c791cb_802305.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Sallik\u2019s crystal tiers, pale colouring and suspended limbs remain consistent.",
+        "action": "Retain the enlarged rear comparison."
+      }
+    },
+    {
+      "n": 26,
+      "row": "RM_Thuum",
+      "label": "Shimmer eel",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "RM_Thuum",
+          "ratio": 0.76,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.12
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/TerminalBiomes",
+          "rel": "Textures/Things/Pawn/Animal/RM_Thuum/RM_Thuum_north.png",
+          "sha": "f4cae21f92de74768ad77a66e006d1f60139833b06336fc97991198c2cc4f277",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Thuum/RM_Thuum_north.png",
+          "base": "1c0c93d8e57278a127b5bf783614ce8cd94e4c409d017cf33cbc5da44993f4a0"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Thuum, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_ScaldFloorFauna.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Thuum_f36a956233_5c1be4.png",
+        "img/scale_ref_RM_Thuum_f4cae21f92_c138f0.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Shimmer eel retains its iridescent body and translucent fins; the rear remains recognisable.",
+        "action": "Retain comparison; assess fin spread separately from body width."
+      }
+    },
+    {
+      "n": 30,
+      "row": "RM_Wuum",
+      "label": "Wuum",
+      "group": 1,
+      "default": "widen",
+      "textures": [
+        {
+          "name": "RM_Wuum",
+          "ratio": 0.78,
+          "kind": "widen",
+          "facing": "north",
+          "factor": 1.09
+        }
+      ],
+      "candidates": [
+        {
+          "mod": "RimMandrake/GelatinousSlime",
+          "rel": "Textures/Things/Pawn/Animal/RM_Wuum/RM_Wuum_north.png",
+          "sha": "61fb907cd60025fafa1927161ea312c4d93cb5782f567558a606e86410d0488b",
+          "file": "Transient/nsw_kept_candidates/src/RimMandrake/GelatinousSlime/Things/Pawn/Animal/RM_Wuum/RM_Wuum_north.png",
+          "base": "5fb32189e4293964bfdb328606b1955dd83d55dd6ad79086d2ce5334dce6768d"
+        }
+      ],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Wuum, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_Wuum.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Wuum_70a861ee1d_363324.png",
+        "img/scale_ref_RM_Wuum_61fb907cd6_745fb7.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Wuum retains the same translucent green, lobed body; the enlargement introduces no obvious design change.",
+        "action": "Retain comparison; allow natural soft-body variation."
+      }
+    },
+    {
+      "n": 37,
+      "row": "RSW_Blarth",
+      "label": "Blarth",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "BlarthV_C",
+          "ratio": 0.45,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+        },
+        {
+          "name": "Blarth",
+          "ratio": 0.59,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": true,
+      "own_look": "OK",
+      "own_note": "Land Blarth and BlarthV_C only. Approved Blarth_Swimming is absent. Redraws concern the narrow land rear.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_Blarth, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_Blarth.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_Blarth_37904cf020_419c03.png"
+      ],
+      "gpt_review": {
+        "verdict": "FLAG",
+        "note": "Map textures are `BlarthV_C` and `Blarth`, neither `Blarth_Swimming`; tails also affect measured width.",
+        "action": "Retain both land-set questions separately; preserve the approved swimming set outside scope."
+      }
+    },
+    {
+      "n": 39,
+      "row": "RSW_BloodletterPetrel",
+      "label": "Bloodletter petrel",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "BloodletterPetrel",
+          "ratio": 0.69,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_BloodletterPetrel, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_BiomesTeamPort_Races.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_BloodletterPetrel_4faee1441b_aab59a.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Bloodletter petrel retains its dark plumage and red appendages; the rear is recognisable.",
+        "action": "Retain diagnostic context; any requested redraw must preserve the kept anatomy."
+      }
+    },
+    {
+      "n": 43,
+      "row": "RSW_Bursa",
+      "label": "Bursa",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "Bursa",
+          "ratio": 0.79,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlarged copy would not fit its picture frame"
+        }
+      ],
+      "candidates": [],
+      "canon": true,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_Bursa, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_Bursa.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_Bursa_8a9f12123a_008f5a.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Bursa\u2019s mane, spotted coat and heavy body remain recognisable against the illustrated reference.",
+        "action": "Retain context; describe the actual rear defect rather than canvas-fit alone."
+      }
+    },
+    {
+      "n": 44,
+      "row": "RM_Chellow",
+      "label": "Chellow",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "RM_Chellow",
+          "ratio": 0.58,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Chellow, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_FeverWoodBirds.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Chellow_67d2084620_1fea7a.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Chellow\u2019s feather palette and luminous neck structures remain identifiable across facings.",
+        "action": "Retain the diagnostic pair; preserve those features in any commissioned rear."
+      }
+    },
+    {
+      "n": 45,
+      "row": "RM_Chikka",
+      "label": "Chikka",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "RM_Chikka",
+          "ratio": 0.78,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Chikka, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_Chikka.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Chikka_464ca343ce_aab59a.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Chikka retains its pale green, leaf-like armour and low body plan.",
+        "action": "Retain context; distinguish plate arrangement from simple scale."
+      }
+    },
+    {
+      "n": 46,
+      "row": "RM_Chorn",
+      "label": "Chorn",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "RM_Sollak",
+          "ratio": 0.74,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Chorn, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_LongShade_Fillers.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Chorn_d676d34ad8_5b3177.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Chorn retains the ochre mantle and long jointed limbs despite its legacy `RM_Sollak` texture name.",
+        "action": "Label the creature/texture mapping clearly; preserve its mantle in any rear revision."
+      }
+    },
+    {
+      "n": 49,
+      "row": "RSW_Corinathoth",
+      "label": "Corinathoth",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "Corinathoth",
+          "ratio": 0.71,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": true,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_Corinathoth, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_Corinathoth.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_Corinathoth_3e38592bf3_ff01e8.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Corinathoth\u2019s ochre markings, spikes and heavy limbs agree with the visible reference.",
+        "action": "Retain context; preserve those identifying features in any scoped rear redraw."
+      }
+    },
+    {
+      "n": 55,
+      "row": "RM_Dwommo",
+      "label": "Dwommo",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "RM_Dwommo",
+          "ratio": 0.69,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Dwommo, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, Dwommo.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Dwommo_808e475864_dc52bc.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Dwommo retains its translucent bell, golden organs and leaf-like tentacles.",
+        "action": "Retain diagnostic context; allow tentacle spread to vary naturally."
+      }
+    },
+    {
+      "n": 60,
+      "row": "RM_Gnashling",
+      "label": "Gnashling",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "RM_Gnashling",
+          "ratio": 0.65,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Gnashling, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_ContagionFauna.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Gnashling_6f7f10e3b8_419c03.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Gnashling retains its fleshy folds and limbs; its enormous front mouth explains part of the silhouette difference.",
+        "action": "Retain context; preserve the mouth/body relationship in any rear revision."
+      }
+    },
+    {
+      "n": 63,
+      "row": "RSW_Gutkurr",
+      "label": "Gutkurr",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "Gutkurr",
+          "ratio": 0.67,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": true,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_Gutkurr, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_Gutkurr.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_Gutkurr_13cbcd6fe5_008f5a.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Gutkurr\u2019s orange shell, spikes and hooked limbs are recognisable against both references.",
+        "action": "Retain context; preserve this established body plan in any rear commission."
+      }
+    },
+    {
+      "n": 74,
+      "row": "RM_Metallovore",
+      "label": "Metallovore",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "RM_Metallovore",
+          "ratio": 0.6,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Metallovore, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_Metallovore.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Metallovore_cd4bc23c55_47451c.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Metallovore retains its grey plates, heavy limbs and armoured tail.",
+        "action": "Retain context; preserve the broad forequarters in any rear commission."
+      }
+    },
+    {
+      "n": 75,
+      "row": "RSW_Mudhorn",
+      "label": "Mudhorn",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "Mudhorn",
+          "ratio": 0.78,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": true,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_Mudhorn, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_Mudhorn.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_Mudhorn_3526868de2_5de3eb.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Mudhorn\u2019s shaggy body and tall horn remain recognisable against the film references.",
+        "action": "Retain the diagnostic pair; preserve the kept animal\u2019s proportions and design."
+      }
+    },
+    {
+      "n": 80,
+      "row": "RM_Nevarithia",
+      "label": "Nevarithia",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "RM_Nevarithia",
+          "ratio": 0.75,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Nevarithia, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_Nevarithia.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Nevarithia_4718dab7a3_363324.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Nevarithia retains its black spines, lightning fissures and muscular limbs.",
+        "action": "Retain context; preserve these identifying structures in any rear revision."
+      }
+    },
+    {
+      "n": 82,
+      "row": "RM_Drokattak",
+      "label": "Ombrathia",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "RM_Drokattak",
+          "ratio": 0.77,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Drokattak, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_Drokattak.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Drokattak_9a8f78c5af_008f5a.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Ombrathia retains its purple spines and dark limbs; `RM_Drokattak` is a legacy texture identifier.",
+        "action": "Keep that mapping explicit; retain diagnostic context."
+      }
+    },
+    {
+      "n": 91,
+      "row": "RM_Shivven",
+      "label": "Shivven",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "RM_Shivven",
+          "ratio": 0.68,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Shivven, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_Shivven.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Shivven_f51e246ec8_06ec01.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Shivven retains its pale folded hide, nodules and heavy feet; front tusks explain some width.",
+        "action": "Retain context; preserve its established anatomy in any rear revision."
+      }
+    },
+    {
+      "n": 97,
+      "row": "RSW_Tach",
+      "label": "Tach",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "Tach",
+          "ratio": 0.79,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": true,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_Tach, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_Tach.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_Tach_f9dd5c1c77_419c03.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Tach\u2019s grey fur, pale head ruff and red face/ extremities remain recognisable against canon.",
+        "action": "Retain context; preserve the kept design in any scoped rear revision."
+      }
+    },
+    {
+      "n": 100,
+      "row": "RM_Thozzik",
+      "label": "Thozzik",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "Thozzik",
+          "ratio": 0.63,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Thozzik, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_TheRot_Fauna_ThingDefs_Races.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Thozzik_3b4b9ca061_8f1f60.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Thozzik retains its red armour, pale fungal growths and jointed limbs.",
+        "action": "Retain diagnostic context; preserve those features in any commissioned rear."
+      }
+    },
+    {
+      "n": 112,
+      "row": "RSW_Zeer",
+      "label": "Zeer",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "Zeer",
+          "ratio": 0.73,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlarged copy would not fit its picture frame"
+        }
+      ],
+      "candidates": [],
+      "canon": true,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RSW_Zeer, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RSW_Zeer.xml (declared)",
+      "scale_panels": [
+        "img/scale_RSW_Zeer_93357dde17_94b116.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Zeer retains its long striped neck, horned head and slender ungulate body against the visible references.",
+        "action": "Retain context; preserve its tall, narrow proportions in any rear commission."
+      }
+    },
+    {
+      "n": 114,
+      "row": "RM_Zhissa",
+      "label": "Zhissa",
+      "group": 3,
+      "default": "redraw",
+      "textures": [
+        {
+          "name": "RM_Zhissa",
+          "ratio": 0.73,
+          "kind": "redraw",
+          "facing": "north",
+          "why": "an enlarged copy would not fit its picture frame"
+        }
+      ],
+      "candidates": [],
+      "canon": false,
+      "own_look": "OK",
+      "own_note": "All pictured facings render and read as the same creature; the proposed size choice is visually understandable.",
+      "scale_status": "measured",
+      "scale_source": "live def dump 2026-11-27 16:32Z \u00b7 PawnKindDef RM_Zhissa, last lifeStage bodyGraphicData \u00b7 drawSize: XML agrees, RM_Zhissa.xml (declared)",
+      "scale_panels": [
+        "img/scale_RM_Zhissa_7fe45737f5_363324.png"
+      ],
+      "gpt_review": {
+        "verdict": "OK",
+        "note": "Zhissa retains its icy plates, branching head ornaments and thin jointed legs.",
+        "action": "Retain diagnostic context; preserve the kept design in any rear revision."
+      }
+    }
+  ]
+}
