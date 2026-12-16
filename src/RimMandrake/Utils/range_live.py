@@ -307,8 +307,8 @@ def standing_reason(root, mod, spec, previous, game, loaded, sizes, asked=None):
     return range_saves.rebuild_reason(dict(missing_mods=missing, placement=placement))
 
 
-def needs_rebuild(previous, current, loaded):
-    return (not previous or previous.get('fingerprint') != current
+def needs_rebuild(previous, current, loaded, *, provenance_only=False):
+    return (not previous or (not provenance_only and previous.get('fingerprint') != current)
             or not previous.get('saved', {}).get('confirmed') or previous.get('loaded_mods') != loaded)
 
 
@@ -1411,10 +1411,7 @@ def main(argv=None):
                                           (args.rebuild, args.evidence) if args.rebuild else None)
             fresh = previous is None or rebuild is not None
         else:
-            fresh = needs_rebuild(previous, current, loaded) or previous.get('game') != args.game
-            if (args.verb == 'visit' and args.scene and previous and previous.get('scene_fingerprints')
-                    and previous.get('scene_fingerprints', {}).get(args.scene) == fingerprints.get(args.scene)):
-                fresh = not previous.get('saved', {}).get('confirmed') or previous.get('loaded_mods') != loaded or previous.get('game') != args.game
+            fresh = needs_rebuild(previous, current, loaded, provenance_only=args.verb == 'visit') or previous.get('game') != args.game
             if selected is not None and previous and previous.get('selected_scene') != selected:
                 fresh = True
             if not fresh:

@@ -758,11 +758,11 @@ def record_reading(record, spec, current, *, selection=None, purpose='acceptance
         if not isinstance(record.get('staged'),dict) or set(record['staged'])!=set(declared):why.append('fixture requires every original staged scenario')
     elif record.get('state') != 'COMPLETE':
         why.append('rehearsal ' + str(record.get('state')))
-    if scoped and scene_fingerprints is not None:
+    if purpose != 'visit' and scoped and scene_fingerprints is not None:
         for name in selected:
             if record.get('scene_fingerprints', {}).get(name) != scene_fingerprints.get(name):
                 why.append(name + ': scene fingerprint is stale; rehearse again (the standing save is loaded and its changed bays staged)')
-    elif record.get('fingerprint') != current:
+    elif purpose != 'visit' and record.get('fingerprint') != current:
         why.append('range fingerprint is stale; rehearse again (the standing save is loaded and its changed bays staged)')
     if record.get('saved', {}).get('confirmed') is not True:
         why.append('no confirmed range save')
