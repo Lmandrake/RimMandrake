@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797395027.3595421,
+ "last_act_at": 1797408138.7209225,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -80,14 +80,6 @@
    "mod": "GimmeSomeSlack",
    "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
-  "Ignition": {
-   "act": "ct_001168",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "control": true,
-   "date": "2026-12-15",
-   "mod": "Ignition",
-   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
   "LeaningScrub": {
    "act": "ct_001169",
    "at_pacific": "2026-12-15 01:56:01 PM PST",
@@ -137,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1192,
+ "rev": 1193,
  "schema": 1,
- "sent_at": 1797395191.8328576,
- "sent_at_utc": "2026-12-16T04:26:31Z",
+ "sent_at": 1797408361.744855,
+ "sent_at_utc": "2026-12-16T08:06:01Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1012,17 +1004,6 @@
    "layer": "control",
    "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
    "scope": "mod:GimmeSomeSlack",
-   "until": 1797976561.2940984,
-   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
-  {
-   "act": "ct_001168",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "date": "2026-12-15",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
-   "scope": "mod:Ignition",
    "until": 1797976561.2940984,
    "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
