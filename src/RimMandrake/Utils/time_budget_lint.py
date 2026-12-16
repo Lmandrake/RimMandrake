@@ -160,9 +160,14 @@ class _Py(ast.NodeVisitor):
     def __init__(self, rel, lines):
         self.rel, self.lines, self.stack, self.out = rel, lines, [], []
 
-    def add(self, node, name, value, kind):
-        if value is None or not NAME.search(name) or NOT_TIME.search(name):
+    def add(self, node, name, expr, kind):
+        """expr: the value's node, evaluated only when the name is a time budget; kind: a text, or a function that makes it."""
+        if not NAME.search(name) or NOT_TIME.search(name):
             return
+        value = _num(expr)
+        if value is None:
+            return
+        kind = kind() if callable(kind) else kind
         self.out.append(Budget(self.rel, node.lineno, ".".join(self.stack) or "<module>", name, seconds(name, value),
                                comment_tag(self.lines, node.lineno - 1), kind))
 
@@ -179,7 +184,7 @@ class _Py(ast.NodeVisitor):
         pairs = list(zip(pos[len(pos) - len(a.defaults):], a.defaults)) if a.defaults else []
         pairs += [(p, d) for p, d in zip(a.kwonlyargs, a.kw_defaults) if d is not None]
         for p, d in pairs:
-            self.add(d, p.arg, _num(d), "default of %s()" % node.name)
+            self.add(d, p.arg, d, "default of %s()" % node.name)
         self._scope(node)
 
     visit_AsyncFunctionDef = visit_FunctionDef
@@ -187,7 +192,7 @@ class _Py(ast.NodeVisitor):
     def visit_Assign(self, node):
         for t in node.targets:
             if isinstance(t, (ast.Name, ast.Attribute)):
-                self.add(node, t.id if isinstance(t, ast.Name) else t.attr, _num(node.value), "constant")
+                self.add(node, t.id if isinstance(t, ast.Name) else t.attr, node.value, "constant")
         self.generic_visit(node)
 
     def visit_Constant(self, node):
@@ -200,15 +205,16 @@ class _Py(ast.NodeVisitor):
                                    float(m.group(2)) * unit, comment_tag(self.lines, node.lineno - 1), "systemd-run property"))
 
     def visit_Call(self, node):
-        fn = ast.unparse(node.func)
+        func = node.func
+        fn = func.attr if isinstance(func, ast.Attribute) else func.id if isinstance(func, ast.Name) else ""
         if fn.endswith("add_argument") and node.args and isinstance(node.args[0], ast.Constant):
             flag = str(node.args[0].value).strip("-").replace("-", "_")
             for k in node.keywords:
                 if k.arg == "default":
-                    self.add(node, flag, _num(k.value), "argument default")
+                    self.add(node, flag, k.value, "argument default")
         for k in node.keywords:
             if k.arg and k.arg not in ("default",):
-                self.add(k.value, k.arg, _num(k.value), "argument of %s()" % fn)
+                self.add(k.value, k.arg, k.value, lambda: "argument of %s()" % ast.unparse(func))
         self.generic_visit(node)
 
 

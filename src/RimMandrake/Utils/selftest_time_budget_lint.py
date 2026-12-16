@@ -231,6 +231,30 @@ def t_a_test_budget_is_read():
     check(len(budgets or ()) >= 1, "a-test-budget-is-read: the scan reads a selftest (%d budgets)" % len(budgets or ()))
 
 
+def t_a_name_that_is_no_budget_costs_no_evaluation():
+    """a-name-that-is-no-budget-costs-no-evaluation: a keyword or constant whose name is no time budget is not evaluated,
+    and a call with no budget keyword is not unparsed (2026-12-16 waste read 76: the live tree evaluated 118,027 values and
+    unparsed 230,950 calls to find 952 budgets)."""
+    text = ("def f():\n" + "    g(x=1, y=2 * 3, name='a')\n" * 50 + "    count = 5\n"
+            "    subprocess.run(['git'], timeout=30)  # budget: danger=a hung git; evidence=x; longest=1s (a record)\n")
+    seen = {"num": 0, "unparse": 0}
+    real_num, real_unparse = L._num, L.ast.unparse
+
+    def num(n):
+        seen["num"] += 1
+        return real_num(n)
+
+    def unparse(n):
+        seen["unparse"] += 1
+        return real_unparse(n)
+    with patch.object(L, "_num", num), patch.object(L.ast, "unparse", unparse):
+        got = L.budgets_in_py("src/x.py", text)
+    check([(b.name, b.value, b.kind) for b in got] == [("timeout", 30.0, "argument of subprocess.run()")]
+          and seen == {"num": 1, "unparse": 1},
+          "a-name-that-is-no-budget-costs-no-evaluation: one budget found, %d evaluations, %d unparses (want 1, 1): %s"
+          % (seen["num"], seen["unparse"], [(b.name, b.value, b.kind) for b in got]))
+
+
 def t_blind():
     empty = L.scan(files=["nothing.txt"])
     check(empty == ([], []), "blind: no file in scope finds nothing")
@@ -287,7 +311,7 @@ def main():
               t_a_call_that_waits_for_a_long_unit_is_held_to_that_unit_not_to_a_small_call, t_one_constant, t_stays_green,
               t_known_stands, t_lowered_is_refused, t_added_is_refused,
               t_known_is_held_to_the_factor, t_no_class_is_refused, t_a_class_with_no_record_is_green,
-              t_a_test_budget_is_read, t_blind, t_the_scope_is_the_globs, t_the_tree_is_the_lints_own_row):
+              t_a_test_budget_is_read, t_a_name_that_is_no_budget_costs_no_evaluation, t_blind, t_the_scope_is_the_globs, t_the_tree_is_the_lints_own_row):
         t()
     print("RESULT: %s" % ("FAIL %d" % len(BAD) if BAD else "PASS"))
     return 1 if BAD else 0
