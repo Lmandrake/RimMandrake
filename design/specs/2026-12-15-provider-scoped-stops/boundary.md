@@ -17,13 +17,15 @@ admission, hand-send and whole-job fact readers without starting an agent or cha
 
 - Existing switch rows and an optional provider qualifier on a control-layer switch.
 - The actual provider and model of a hand or queued whole job. A Claude model through Gemini's harness
-  still uses Claude. Existing callers without provider information retain the Claude default; Codex and
-  Gemini lane families identify their own provider.
+  still uses Claude. Model names identify Codex and Gemini even when the launch family is `codex_lane`.
+  Existing callers without provider information retain the Claude default; a model-free `codex_lane`
+  launch retains the Codex default.
 
 ## PROMISES
 
 - **a-provider-stop-holds-only-that-provider.** A Claude-qualified stop refuses Claude admission and
-  cancels admitted Claude starts, while Codex and Gemini starts remain admitted. A Claude model through
+  cancels admitted Claude starts, while Codex and Gemini starts remain admitted. A Gemini-specific stop
+  also holds a Gemini model launched in the Codex lane. A Claude model through
   the Gemini harness is held. The CLI records and displays the qualifier. Unknown qualifiers refuse
   before any switch changes.
 - **a-hand-send-reads-the-actual-provider.** A Claude-qualified list and detached stop admits a hand

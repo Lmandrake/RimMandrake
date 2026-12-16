@@ -84,6 +84,11 @@ class ProviderScopedStops(unittest.TestCase):
         with self.assertRaises(C.Refused):
             self.stop("all", extra={"provider": "typo"})
         self.assertFalse(any(r["scope"] == "all" for r in C.switches()))
+        C.switch("family:detached", False, "test ends")
+        self.stop("family:codex_lane", extra={"provider": "gemini"})
+        self.assertIn("OFF", C.blocked({"family": "codex_lane", "model": "gemini-4-neon-high"}))
+        self.assertIsNone(C.blocked({"family": "codex_lane", "model": "codex"}))
+        self.assertIsNone(C.blocked({"family": "codex_lane", "model": "claude-opus"}))
 
     def test_a_hand_send_reads_the_actual_provider(self):
         for family in ("list_dispatch", "detached"):

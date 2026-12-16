@@ -814,6 +814,10 @@ def run_provider(spec):
     model = str(spec.get("model") or "").strip().lower()
     if model.startswith("claude-") or model in ("sonnet", "opus", "fable", "haiku"):
         return "claude"
+    if model.startswith("gemini-"):
+        return "gemini"
+    if model.startswith("gpt-") or model == "codex":
+        return "codex"
     provider = spec.get("provider") or {"codex_lane": "codex", "gemini_lane": "gemini"}.get(spec.get("family"))
     return "gemini" if provider == "agy" else provider or "claude"
 
