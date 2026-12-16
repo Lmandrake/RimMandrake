@@ -112,7 +112,10 @@ def test_open_refuses_owner_hold_under_an_inherited_take():
             control.init(db)
             control.switch("game:b", True, "his walk", p=db)
             q = gl.query("b")
-            must(q["state"] == "HELD" and q["code"] == 3 and q["mine"], "wrong lock setup: %s" % q)
+            # the stable fields only: a pid, a temp path or a clock in the FAIL line makes ./publish read a red that origin/main
+            # shares as "new in this change" (Work Desktop, 2026-12-16)
+            must(q["state"] == "HELD" and q["code"] == 3 and q["mine"], "wrong lock setup: state %s, code %s, mine %s" % (
+                q.get("state"), q.get("code"), q.get("mine")))
             W.lock_take = scene_world.RealWorld().lock_take
             with patch.object(W, "connect", side_effect=AssertionError("scene connected during OWNER_HOLD")) as connect:
                 refused("OWNER_HOLD", scene.open, "ArchSmall")
@@ -1088,6 +1091,25 @@ def row_scenes_without_checks(paths):
     return bad
 
 
+def judge_naming_python(repo):
+    """-> the tracked .py files of `repo`, selftests left out, whose text names "judge": the lint's first test, done by one
+    `git grep` instead of a read of every tracked file (4,384 files, 66 MB, to parse 80; waste read 190, 2026-12-16)."""
+    import time_budget
+    listed = subprocess.run(["git", "-C", repo, "grep", "-l", "-z", "-F", "-e", "judge", "--", "*.py"], capture_output=True,
+                            text=True, timeout=time_budget.CALL_S)
+    if listed.returncode not in (0, 1):                   # 1: no file names it
+        raise subprocess.CalledProcessError(listed.returncode, listed.args, listed.stdout, listed.stderr)
+    return [os.path.join(repo, x) for x in listed.stdout.split("\0") if x and "selftest" not in os.path.basename(x)]
+
+
+def t_the_row_lint_reads_only_files_that_name_the_judge():
+    """The repo-wide row lint opens only the files whose text names "judge"; a file that cannot match is not read."""
+    d, _git = _tree({"s/judged.py": "import scene\nprint(scene.judge(folder))\n", "s/plain.py": "X = 1\n",
+                     "s/selftest_x.py": "import scene\nscene.judge(f)\n", "s/notes.txt": "judge\n"})
+    got = sorted(os.path.relpath(p, d) for p in judge_naming_python(d))
+    must(got == [os.path.join("s", "judged.py")], "the lint would read %s" % got)
+
+
 def test_row_scenes_hand_their_rows_to_the_judge():
     with tempfile.TemporaryDirectory() as d:          # the lint itself, both ways
         for n, t in (("bare.py", "import scene\ndef row(ok, i, t):\n    print(i)\nprint(scene.judge(folder))\n"),
@@ -1099,8 +1121,7 @@ def test_row_scenes_hand_their_rows_to_the_judge():
         must([os.path.basename(x) for x in got] == ["bare.py"], "the lint read %s" % got)
     # through rimflow's real path: scene_library_mutants runs this file in a copy whose src/RimMandrake/<dir> link to the clone
     repo = os.path.abspath(os.path.join(os.path.realpath(os.path.join(HERE, "..", "rimflow")), "..", "..", ".."))
-    listed = subprocess.run(["git", "-C", repo, "ls-files", "-z", "--", "*.py"], capture_output=True, text=True, check=True).stdout
-    paths = [os.path.join(repo, x) for x in listed.split("\0") if x and "selftest" not in os.path.basename(x)]
+    paths = judge_naming_python(repo)
     must(len(paths) > 100, "git listed %d python files" % len(paths))
     bad = row_scenes_without_checks(paths)
     must(not bad, "%d scene(s) print check rows but judge without checks=: %s" % (len(bad), [os.path.relpath(x, repo) for x in bad]))
@@ -1143,9 +1164,6 @@ def t_with_owner_passes_the_pipe_hold():
     r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_scene_lock_with_owner.py")], capture_output=True,
                        text=True, timeout=time_budget.CALL_S)
     must(r.returncode == 0, "selftest_scene_lock_with_owner.py: %s" % (r.stdout[-900:] + r.stderr[-300:]))
-
-
-STAGE_SAVE = "RM_Stage_quicktest"
 
 
 def _station_worlds():
@@ -1869,7 +1887,7 @@ def main():
             test_attach_pauses_a_running_game, test_attach_then_run_is_refused, test_abort_writes_closing_record,
             test_names_not_built_say_so, test_tools_and_raw_census, test_lock_child_env_names_no_dropped_variable,
             test_load_answers_the_known_load_windows_only,
-            test_accept_keeps_its_identity_when_the_judge_appends_the_scene_ledger, test_row_scenes_hand_their_rows_to_the_judge,
+            test_accept_keeps_its_identity_when_the_judge_appends_the_scene_ledger, test_row_scenes_hand_their_rows_to_the_judge, t_the_row_lint_reads_only_files_that_name_the_judge,
             t_with_owner_passes_the_pipe_hold, test_review_scene_open_lost_reply_keeps_cleanup,
             test_review_cleanup_continues_after_station_refusal, test_review_run_transport_fault_has_receipt,
             test_review_receipt_write_failure_releases_open_and_attach, test_review_end_session_recovers_unmarked_session_and_drains,
