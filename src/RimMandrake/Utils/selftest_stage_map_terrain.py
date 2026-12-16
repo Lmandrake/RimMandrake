@@ -137,16 +137,13 @@ def check_outer_unquotes_env():
 
 def check_pick_tile_near_zero():
     c = Fake(maps=[{"mapId": 0, "tile": 30}], tiles={50: {"hilliness": "Flat", "settleable": True}})
-    try:
-        got = stage_map.pick_tile(c, 30)
-    except stage_map.Stop as e:
-        got = ("Stop", e.code, e.why)
+    got = stage_map._pick_near(c, 30, {30})
     ranges = [a.get("range") for t, a in c.calls if t == "jawa/world_tile_get"]
     bad = [r for r in ranges if not re.fullmatch(r"\d+-\d+", str(r)) or int(r.split("-")[0]) > int(r.split("-")[1])]
     if bad:
-        return "pick_tile sent malformed tile ranges: %r" % (bad[:4],)
+        return "_pick_near sent malformed tile ranges: %r" % (bad[:4],)
     if got != 50:
-        return "pick_tile near tile 0 did not find settleable tile 50 above home: got %r (ranges %r)" % (got, ranges[:6])
+        return "_pick_near near tile 0 did not find settleable tile 50 above home: got %r (ranges %r)" % (got, ranges[:6])
     return None
 
 
@@ -598,7 +595,7 @@ def main():
         ("slow generation keeps its result", check_slow_generation_gets_the_sdk_operation_window),
         ("wrong size and failed finalize refuse", check_generation_rejects_wrong_size_and_failed_finalize),
         ("outer unquotes shlex-quoted game_instance env lines", check_outer_unquotes_env),
-        ("pick_tile clamps at 0 and searches above home when needed", check_pick_tile_near_zero),
+        ("_pick_near clamps at 0 and searches above home when needed", check_pick_tile_near_zero),
         ("the stage leaves a tile under a storm that never ends", check_stage_leaves_a_tile_under_a_standing_storm),
         ("the make records the proof of a storm-free tile", check_make_records_the_proof_of_a_storm_free_tile),
         ("the stage sky is settled clear before the empty", check_stage_sky_is_settled_clear_before_the_empty),

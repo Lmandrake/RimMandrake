@@ -251,14 +251,6 @@ def _pick_near(c, near, taken):
     return None
 
 
-def pick_tile(c, home):
-    """A flat, settleable tile near the green room's, with no map on it."""
-    tile = _pick_near(c, home, {m.get("tile") for m in maps(c)} | {home})
-    if tile is None:
-        raise Stop(1, "no flat settleable tile was found within 2000 tiles of tile %d" % home)
-    return tile
-
-
 # A lightning storm that never ends strikes the stage every few hundred ticks (vanilla GameCondition_Flashstorm: a strike
 # each 320-800 ticks; a mod's standing front registers it permanent at map init, so ending it does not outlive a load).
 # Each strike leaves fire and filth. Danger: the range's null run reads SITE, and a scene can lose its cast to a strike.
