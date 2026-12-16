@@ -56,7 +56,7 @@ def t_rm_preload_compiles_without_linux_macros(root: Path):
         print("skip gcc not found on PATH for macro-undef compile check")
         return
     probe = root / "probe_no_linux_macros.c"
-    out_so = root / "probe_no_linux_macros.so"
+    out_o = root / "probe_no_linux_macros.o"
     probe.write_text(
         "#define _GNU_SOURCE\n"
         "#include <fcntl.h>\n"
@@ -69,11 +69,35 @@ def t_rm_preload_compiles_without_linux_macros(root: Path):
         f'#include "{K.SHIM_SRC}"\n'
     )
     r = subprocess.run(
-        ["gcc", "-O1", "-w", "-shared", "-fPIC", "-o", str(out_so), str(probe), "-ldl"],
+        ["gcc", "-O1", "-w", "-c", "-fPIC", "-o", str(out_o), str(probe)],
         capture_output=True, text=True, timeout=60,
     )
     eq((r.returncode, r.stderr.strip()), (0, ""),
        "rm_preload.c compiles without Linux-only O_TMPFILE, CLOCK_REALTIME_COARSE, or SYS_getcwd")
+
+
+def t_macro_check_compiles_only_for_macos_linker(root: Path):
+    """Macro-undef compile check must pass -c (not -shared/-ldl) so macOS ld does not fail on _environ."""
+    sub = root / "macos_linker_check"
+    sub.mkdir()
+    seen = []
+
+    def fake_darwin_gcc(cmd, *a, **kw):
+        seen.append(list(cmd))
+        if "-c" not in cmd or "-shared" in cmd:
+            return subprocess.CompletedProcess(
+                cmd, 1, "", 'Undefined symbols for architecture arm64:\n  "_environ", referenced from:\n      _start'
+            )
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+    with mock.patch.object(shutil, "which", return_value="/usr/bin/gcc"), \
+            mock.patch.object(subprocess, "run", side_effect=fake_darwin_gcc):
+        t_rm_preload_compiles_without_linux_macros(sub)
+
+    eq(len(seen), 1, "macro-undef check invokes gcc once under darwin mock")
+    cmd = seen[0] if seen else []
+    eq("-c" in cmd and "-shared" not in cmd and "-ldl" not in cmd, True,
+       "macro-undef check compiles with -c instead of linking -shared/-ldl (macOS _environ safety)")
 
 
 def t_build_shim_stays_green_on_linux(root: Path):
@@ -101,6 +125,7 @@ def main() -> int:
         root = Path(tmp)
         t_build_shim_skips_non_linux(root)
         t_rm_preload_compiles_without_linux_macros(root)
+        t_macro_check_compiles_only_for_macos_linker(root)
         t_build_shim_stays_green_on_linux(root)
     print(f"{'FAIL' if FAILS else 'ok'}: selftest_rm_preload_macos - {len(FAILS)} failed")
     return 1 if FAILS else 0
