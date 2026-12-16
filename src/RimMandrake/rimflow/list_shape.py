@@ -30,7 +30,6 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-ITEM = "RIMMANDRAKE_BUILD_SHAPE_STAGE_CHECK_TESTS_THE_NEED_NOT_PAPER"
 ROUTES = ("judge", "owner", "conductor", "review")
 SIZES = ("small", "large")
 BRIEF = os.path.join(HERE, "roles", "list_shape.md")
