@@ -206,9 +206,15 @@ def t_pipe_why(tmp, diffs):
                       RM_PIPELINE_PAUSE_FILE=os.path.join(tmp, "pause.json"))
     import control as C
     old = old_module("src/RimMandrake/rimflow/control.py", "control_old_%s" % BASE, tmp)
-    real = (C.game_lines, C.to_run_text)
+    import conductor_assert as CA
+    real = (C.game_lines, C.to_run_text, C.asserted_text, CA.count_line)
     for mod_ in (C, old):       # the drivers and Stage-6 tails are no part of the verdict: one read each, not 2 x 800
         mod_.game_lines, mod_.to_run_text = (lambda short=False: []), (lambda mod, root=None: "")
+    # the Conductor-assertion tail came after BASE and is no part of the verdict either; it ran git per pair
+    # (22.9 s of 29.8 s in why over 546 pairs, measured 2026-12-16): the count below proves it no longer runs
+    C.asserted_text = lambda mod, root=None: ""
+    tails = []
+    CA.count_line = lambda *a, **k: tails.append(a) or real[3](*a, **k)
     n, seen = 0, set()
     for rev, sw in states:
         sig = tuple(sorted(sw))
@@ -230,7 +236,9 @@ def t_pipe_why(tmp, diffs):
             n += 1
             if o != w:
                 diffs[("why", o, w)].append("%s at rev %s" % (m, rev))
-    C.game_lines, C.to_run_text = real
+    C.game_lines, C.to_run_text, C.asserted_text, CA.count_line = real
+    check(not tails, "the Conductor-assertion tail (conductor_assert.count_line) is read 0 times over the pairs",
+          len(tails))
     check(n > 0, "pipe why compared on %d (switch table, mod) pairs: %d distinct tables over %d revisions of %d acts, "
           "%d mods" % (n, len(seen), len(states), len(acts), len(mods)))
     return states, mods
