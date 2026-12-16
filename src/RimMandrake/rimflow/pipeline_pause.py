@@ -138,10 +138,15 @@ def store_entries(now=None):
     copy's (control_snapshot.use_snapshot), never the local store's. Raises control.Unreadable."""
     import control as C
     now = time.time() if now is None else now
+    snap_env = (os.environ.get("RM_CONTROL_SNAPSHOT") or "").strip()
+    SNAP = None
     try:
         import control_snapshot as SNAP
-    except ImportError:     # a checkout without the ssh-bearing module (the Work Desktop's) reads its own store
-        SNAP = None
+    except ModuleNotFoundError as e:     # a checkout without the ssh-bearing module (the Work Desktop's) reads its own store unless RM_CONTROL_SNAPSHOT asks for a copy
+        if e.name != "control_snapshot" or snap_env:
+            raise C.Unreadable("control_snapshot import failed: %s" % e) from e
+    except ImportError as e:
+        raise C.Unreadable("control_snapshot import failed: %s" % e) from e
     if SNAP is not None and SNAP.use_snapshot():
         sw, _, why = C._switches_of_copy(now)
         if sw is None:

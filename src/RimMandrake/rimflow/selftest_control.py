@@ -3975,6 +3975,89 @@ def t_on_copy_host_and_import_probe():
                 check("cannot import name" in str(e), "ImportError keeps its cause in Unreadable", str(e))
 
 
+def t_pipeline_pause_snapshot_import_fails_closed():
+    """pipeline_pause.store_entries preserves checkouts without control_snapshot when RM_CONTROL_SNAPSHOT is unset,
+    and fails closed (control.Unreadable -> blocks() reads PIPELINE PAUSED) instead of falling back to the local store
+    when RM_CONTROL_SNAPSHOT is explicitly set or importing control_snapshot fails with a transitive ModuleNotFoundError
+    or non-missing ImportError."""
+    import builtins
+    import pipeline_pause as PP
+    fresh()
+    C.switch("mod:Graffiti", True, "local off")
+    real_import = builtins.__import__
+    pz = os.path.join(TMP, "no_pause_import_probe.json")
+
+    def run_env(**updates):
+        env = dict(os.environ)
+        env.pop("RM_HOST", None)
+        env.pop("RM_CONTROL_SNAPSHOT", None)
+        env["RM_PIPELINE_PAUSE_FILE"] = pz
+        for k, v in updates.items():
+            if v is None:
+                env.pop(k, None)
+            else:
+                env[k] = v
+        return patch.dict(os.environ, env, clear=True)
+
+    # 1. Checkout without control_snapshot (RM_CONTROL_SNAPSHOT unset) reads its own store
+    with run_env(RM_HOST="stevedesktop"), patch.dict(sys.modules, {"control_snapshot": None}):
+        al, mods = PP.store_entries()
+        check(al is None and "Graffiti" in mods,
+              "pipeline_pause: checkout without control_snapshot reads its own store when RM_CONTROL_SNAPSHOT unset",
+              (al, sorted(mods)))
+
+    # 2. Explicit RM_CONTROL_SNAPSHOT when control_snapshot is absent -> Unreadable / PIPELINE PAUSED
+    with run_env(RM_CONTROL_SNAPSHOT=os.path.join(TMP, "snap.json")), \
+            patch.dict(sys.modules, {"control_snapshot": None}):
+        try:
+            got = PP.store_entries()
+            check(False, "pipeline_pause: explicit RM_CONTROL_SNAPSHOT without control_snapshot raises Unreadable", got)
+        except C.Unreadable as e:
+            check("control_snapshot" in str(e),
+                  "pipeline_pause: explicit RM_CONTROL_SNAPSHOT without control_snapshot names control_snapshot", str(e))
+        b = PP.blocks(None) or ""
+        check("PIPELINE PAUSED" in b and "control_snapshot" in b,
+              "pipeline_pause.blocks fails closed when RM_CONTROL_SNAPSHOT is set without control_snapshot", b)
+
+    # 3. Transitive ModuleNotFoundError inside control_snapshot import -> Unreadable / PIPELINE PAUSED
+    def broken_dep_import(name, *args, **kwargs):
+        if name == "control_snapshot":
+            raise ModuleNotFoundError("No module named 'control_settings'", name="control_settings")
+        return real_import(name, *args, **kwargs)
+
+    with run_env(RM_HOST="stevedesktop"), patch.dict(sys.modules), \
+            patch.object(builtins, "__import__", side_effect=broken_dep_import):
+        sys.modules.pop("control_snapshot", None)
+        try:
+            got = PP.store_entries()
+            check(False, "pipeline_pause: transitive ModuleNotFoundError inside control_snapshot raises Unreadable", got)
+        except C.Unreadable as e:
+            check("control_settings" in str(e),
+                  "pipeline_pause: transitive ModuleNotFoundError keeps missing dependency name in Unreadable", str(e))
+        b = PP.blocks(None) or ""
+        check("PIPELINE PAUSED" in b and "control_settings" in b,
+              "pipeline_pause.blocks fails closed on transitive ModuleNotFoundError in control_snapshot", b)
+
+    # 4. Non-missing ImportError (e.g. broken symbol) inside control_snapshot -> Unreadable / PIPELINE PAUSED
+    def broken_sym_import(name, *args, **kwargs):
+        if name == "control_snapshot":
+            raise ImportError("cannot import name 'bad' from 'control_snapshot'", name="control_snapshot")
+        return real_import(name, *args, **kwargs)
+
+    with run_env(RM_HOST="stevedesktop"), patch.dict(sys.modules), \
+            patch.object(builtins, "__import__", side_effect=broken_sym_import):
+        sys.modules.pop("control_snapshot", None)
+        try:
+            got = PP.store_entries()
+            check(False, "pipeline_pause: ImportError inside control_snapshot raises Unreadable", got)
+        except C.Unreadable as e:
+            check("cannot import name" in str(e),
+                  "pipeline_pause: ImportError keeps its cause in Unreadable", str(e))
+        b = PP.blocks(None) or ""
+        check("PIPELINE PAUSED" in b and "cannot import name" in b,
+              "pipeline_pause.blocks fails closed on ImportError in control_snapshot", b)
+
+
 def t_a_provider_stop_is_no_pipeline_pause():
     """`pipe off all --provider codex` stops Codex runs only. The pause reader that the list lane and the tick read as
     one lane-wide gate (pipeline_pause.blocks) must not read it as a full pause, or Gemini and Claude tickets wait too:
@@ -4064,7 +4147,7 @@ def main():
               t_every_gate_reads_the_run_order_and_says_what_it_covers, t_a_look_gives_the_router_its_runs_order,
               t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy,
               t_gates_on_stevedesktop_read_archmagis_copy, t_archmagis_game_hold_never_binds_on_stevedesktop,
-              t_on_copy_host_and_import_probe):
+              t_on_copy_host_and_import_probe, t_pipeline_pause_snapshot_import_fails_closed):
         if only and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)
