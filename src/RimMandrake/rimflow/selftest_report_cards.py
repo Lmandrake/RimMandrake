@@ -4743,9 +4743,9 @@ def t_the_same_key_again_stops_its_line_item():
 
 
 def t_a_check_id_key_is_not_the_same_fault_again():
-    """Ignition's blind round of 2026-12-07 (look rm-card-look-ignition-1-37c47ab3730f): each judge keyed a refusal by
-    the check it challenged (target_id T_..._OFFLINE, class missing). A second, different hole in the same check made
-    the same key, and stop 2 called it a returned fault on three bars whose first fixes held."""
+    """Ignition's blind round of 2026-12-07 (look rm-card-look-ignition-1-37c47ab3730f): the refusing judge keyed the fault by
+    its check (target_id T_..._OFFLINE, class missing). A fresh judge validates that repair without a second hunt;
+    repeated keys in live looks retain their stop."""
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
     clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
 
@@ -4757,7 +4757,7 @@ def t_a_check_id_key_is_not_the_same_fault_again():
                     "test_id": "selftest_hole_%s.py" % commit[:1], "red_on_judged": True, "green_on_fix": True}
 
         def look(packet, mode, commit, round_no, retry_concrete):
-            if round_no <= 2:
+            if round_no == 1 or (kind == "live_game" and round_no == 2):
                 return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L%d" % round_no,
                         "refusals": [_loop_ref("B1", "T_B1_OFFLINE", "missing",
                                                observed="planted fault HOLE_%d left the check green" % round_no)]}
@@ -4771,13 +4771,12 @@ def t_a_check_id_key_is_not_the_same_fault_again():
     live = run_with("live_game", {"T_B1_OFFLINE", "sc_b1"})
     return ok(not blind["stopped"] and blind["passed"] == ["B1"] and not blind["needs_conductor"]
               and "B1" in live["stopped"] and len(live["needs_conductor"]) == 1,
-              "a-check-id-key-is-not-the-same-fault-again: in a blind round, two refusals keyed by the challenged "
-              "check (two different holes) stop nothing and the next look passes; the same keys in a live look still "
-              "stop (blind_stopped=%s blind_passed=%s; live_stopped=%s)"
+              "a-check-id-key-is-not-the-same-fault-again: one repaired check passes validation without a new hunt; "
+              "a repeated key still stops a live look (blind_stopped=%s blind_passed=%s; live_stopped=%s)"
               % (sorted(blind["stopped"]), blind["passed"], sorted(live["stopped"])))
 
 
-def t_one_check_holed_after_two_repairs_stops_its_bar():
+def t_a_repaired_check_is_not_hunted_again():
     """Ignition's blind round of 2026-12-11 (looks 04c1b6 to 489dca, six looks and five repairs in five hours): each
     judge planted a new hole in one check, T_HANDOFF_CENSUS_OFFLINE, and named it with a different target_id (the id,
     the id with a suffix, the check's file). No two keys matched until look 6, so nothing stopped the loop. The danger:
@@ -4809,24 +4808,22 @@ def t_one_check_holed_after_two_repairs_stops_its_bar():
                                 check_ids=check_ids)
         return out, seen
 
-    holed, holed_looks = run_with("blind_round", names)             # four holes offered: stops at the third look
-    two, _ = run_with("blind_round", names[:2])                     # two holes, then a pass: stops nothing
+    holed, holed_looks = run_with("blind_round", names)             # validation refuses: no second repair
+    two, _ = run_with("blind_round", names[:2])                     # a second hole cannot start another hunt
     other, _ = run_with("blind_round", ["scene_1", "scene_2", "scene_3"])   # three faults that name no check
     spread, _ = run_with("blind_round", ["T_B1_OFFLINE", "T_B1:x", "sc_b1"])  # three different checks, one hole each
     why = holed["stopped"].get("B1", "")
-    return ok("B1" in holed["stopped"] and holed_looks == [1, 2, 3] and len(holed["needs_conductor"]) == 1
-              and "T_B1_OFFLINE" in why and "holed" in why
-              and not two["stopped"] and two["passed"] == ["B1"]
+    return ok("B1" in holed["stopped"] and holed_looks == [1, 2] and len(holed["needs_conductor"]) == 1
+              and "T_B1_OFFLINE" in why and "validation" in why
+              and "B1" in two["stopped"]
               and not other["stopped"] and other["passed"] == ["B1"]
               and not spread["stopped"] and spread["passed"] == ["B1"]
               and JB.challenged_check("T_B1_OFFLINE_EXTRA", checks) == ""
               and JB.challenged_check("T_B1:x", checks) == "T_B1"
               and JB.challenged_check("src/Mod/selftest_b1.py", checks) == "T_B1_OFFLINE"
               and JB.challenged_check("T_B1_OFFLINE", {"T_B1_OFFLINE"}) == "T_B1_OFFLINE",
-              "one-check-holed-after-two-repairs-stops-its-bar: in a blind round the third refusal that names one "
-              "check (by its id, its id with a suffix, or its file) after two repairs stops the bar for the Conductor "
-              "at look 3; two holes then a pass, three faults that name no check, and one hole in each of three "
-              "checks stop nothing (holed_stopped=%s looks=%s; two=%s; other=%s; spread=%s)"
+              "a-repaired-check-is-not-hunted-again: validation refuses a repaired check without another repair; "
+              "faults on distinct checks still proceed (stopped=%s looks=%s; two=%s; other=%s; spread=%s)"
               % (sorted(holed["stopped"]), holed_looks, two["passed"], other["passed"], spread["passed"]))
 
 
@@ -6211,7 +6208,7 @@ def main(argv=None):
              t_a_test_classed_wrong_stops_no_line_item,
              t_the_same_key_again_stops_its_line_item,
              t_a_check_id_key_is_not_the_same_fault_again,
-             t_one_check_holed_after_two_repairs_stops_its_bar,
+             t_a_repaired_check_is_not_hunted_again,
              t_two_line_items_that_take_turns_stop_both,
              t_three_faults_on_one_bar_do_not_stop_the_loop,
              t_the_third_refusal_of_a_bar_brings_the_neutral_fixer_and_the_alarm,

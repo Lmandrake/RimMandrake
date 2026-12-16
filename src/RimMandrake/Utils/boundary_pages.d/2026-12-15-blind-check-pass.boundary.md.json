@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-15-blind-check-pass/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_blind_check_pass.py"
+}

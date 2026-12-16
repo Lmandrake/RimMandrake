@@ -219,7 +219,12 @@ def simulate(case, kind="live_game"):
             packet, _ = json.JSONDecoder().raw_decode(packet_text.split("\n", 1)[1])
             assert reask or ("--fork-session" in argv and resume == prepared[0] and sid != resume)
             assert not closed and "RM_JUDGE_FIXER" not in env
-            assert "wrong number" not in packet_text and "smallest_fix" not in packet_text
+            # Only a blind-round validator receives the original refusal case; no proposed solution is sent.
+            if kind == "blind_round" and fixed:
+                assert packet["evidence"]["blind_repairs"][0]["refusals"][0]["observed"]
+                assert "smallest_fix" not in packet_text
+            else:
+                assert "wrong number" not in packet_text and "smallest_fix" not in packet_text
             assert packet["commit"] == game_commit
             if kind == "live_game":
                 if not reask:
@@ -241,6 +246,8 @@ def simulate(case, kind="live_game"):
                 answer = {"verdict": "REFUSE", "refusals": [], "passed": [None]}
             elif case == "circle" or (case != "form" and not fixed):
                 answer = _valid_refusal(game_commit, crit_text="works cleanly")
+                if kind == "blind_round":
+                    answer["refusals"][0]["key"]["target_id"] = "B1"
                 answer["refusals"][0]["evidence"] = packet["files"]
                 assert packet["criterion_hashes"]["B1"] == answer["refusals"][0]["criterion_hash"]
                 if case == "spend":

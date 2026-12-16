@@ -822,6 +822,7 @@ def _cut_fields(packet):
         for i, row in enumerate(evidence.get("investigation") or ()):
             add(1, "evidence.investigation[%d]" % i, row, "data")
         add(1, "evidence.repair_readings", evidence, "repair_readings")
+        add(1, "evidence.blind_repairs", evidence, "blind_repairs")
     add(2, "eye_checks", packet, "eye_checks")
     add(2, "round_checks", packet, "round_checks")
     return out
@@ -2956,15 +2957,6 @@ def fault_key_tuple(refusal):
     )
 
 
-CHECK_REPAIRS_BEFORE_STOP = 2
-"""A blind round stops a bar when one of its checks is refused again after this many repairs of that check in the loop.
-Danger: a check that cannot be closed (it reads an open class by source patterns) is holed by each new judge without
-end, and each hole costs a judge and a fix while the mod stays at the stage. Evidence: Ignition 2026-12-11,
-T_HANDOFF_CENSUS_OFFLINE, six looks and five repairs in five hours before two keys happened to match. Two repairs are
-let through because a second, different hole in a sound check is ordinary (Ignition 2026-12-07, look
-rm-card-look-ignition-1-37c47ab3730f)."""
-
-
 def challenged_check(target_id, check_ids):
     """-> the id of the check of the test table that a refusal's target_id names, or "". A judge names one check in
     several ways: its id, its id with a suffix after a separator ("T_X:case", "T_X/case"), or its file (when
@@ -2980,6 +2972,14 @@ def challenged_check(target_id, check_ids):
         return best
     by_file = sorted(str(cid) for cid, path in check_ids.items() if path and str(path) == target)
     return by_file[0] if by_file else ""
+
+
+def blind_repair_record(refusals, fix):
+    """Only the original cases and regression readings go to the validator, never the fixer's proposed solution."""
+    return {"clauses": [r["clause"] for r in refusals],
+            "refusals": [{k: r[k] for k in ("clause", "key", "observed", "would_pass", "evidence") if k in r}
+                         for r in refusals],
+            **{k: fix[k] for k in ("commit", "test_id", "test_ids", "test_command", "red_rc", "green_rc") if k in fix}}
 
 
 def earlier_reading(readings, test_id):
@@ -3341,12 +3341,9 @@ def run_judge_loop(
     - stop 1: a fix turns red an earlier fix's test and the fixer classes it a real return (stops BOTH line items),
     - stop 2: the same fault key (line_item, target_id, fault_class) comes back after a fix claimed to repair it.
       In a blind_round look, a key whose target_id is a check id of the test table (`check_ids`) names the check under
-      challenge, not an input: two different holes in one check make the same key, so stop 2 does not read it, and a
-      real return of a repaired hole is read by stop 1 (the earlier fix's test is run again). Ignition 2026-12-07,
-      look rm-card-look-ignition-1-37c47ab3730f: three bars stopped as "returned" on new holes while their fixes held.
-      The check is read from the target_id by `challenged_check` (its id, its id with a suffix, or its file). When
-      one check of a bar is refused again after CHECK_REPAIRS_BEFORE_STOP repairs of it in this loop, the bar stops
-      for the Conductor: the check may be one that can never close, and the Conductor decides what decides the bar.
+      challenge, not an input. Each check gets one planted-fault pass, then validation of the original repair case.
+      A refusal of that repaired check stops its bar instead of starting another hunt. `challenged_check` reads
+      the id, the id with a suffix, or its file. Earlier regression tests still decide a real return (stop 1).
     - stop 3: refusals alternate A -> B -> A and the fixes between them changed a file in common (stops BOTH),
     - a finding with no concrete case after one re-ask (recorded as polish; no fix, no new look).
     At `judge.bar_refusals` refusals of one bar in one version (counted across PASS), the bar's
@@ -3360,7 +3357,8 @@ def run_judge_loop(
     item_files = line_item_files or {}
     bar_refusals = dict(prior_bar_refusals or {})
     repaired_keys = {}          # line_item -> set of fault_key_tuple already claimed repaired
-    check_repairs = {}          # (line_item, check id) -> repairs of that check in this loop (blind round only)
+    check_repairs = set()       # check ids already repaired in this blind round, including shared checks
+    blind_repairs = []          # original refusal cases and regression commands for the fresh validator
     open_exit_reran = set()     # {(line_item, commit)} already settled by a no-edit rerun on that commit
     earlier_fix_tests = []      # [{"line_item", "test_id", "commit"}]
     refusal_history = []        # [{"line_item", "fix_files"}]
@@ -3425,6 +3423,8 @@ def run_judge_loop(
         mode = "fork" if can_fork else "cold"
         look_id = "LOOP-%s-%d-%s" % (mod, rounds + 1, uuid.uuid4().hex[:6])
         pkt = _next_look_packet(mod, kind, commit, scope_now, role_file, bars, {"room": room, "files": []}, look_id)
+        if kind == "blind_round" and blind_repairs:
+            pkt["blind_repairs"] = list(blind_repairs)
 
         res = look_fn(packet=pkt, mode=mode, commit=commit, round_no=rounds + 1, retry_concrete=False)
         # Dead fork: process died -> void, spends NO trial/round, fork again
@@ -3597,10 +3597,9 @@ def run_judge_loop(
             is_open_exit = bool(ref.get("open_exit")) or fkey[2].startswith("open_blind_exit")
             check_named = challenged_check(fkey[1], check_ids) if kind == "blind_round" and not is_open_exit else ""
             names_a_check = bool(check_named)
-            if names_a_check and check_repairs.get((li, check_named), 0) >= CHECK_REPAIRS_BEFORE_STOP:
-                msg = ("%s: check %s of bar %s was holed again after %d repairs of it in this loop (newest hole: %s); "
-                       "decide whether this check can decide the bar, or whether it is a guard and a later stage "
-                       "decides" % (mod, check_named, li, check_repairs[(li, check_named)], fkey[1]))
+            if names_a_check and check_named in check_repairs:
+                msg = ("%s: repaired check %s of bar %s was refused during validation (%s); "
+                       "the blind round does not hunt this check again" % (mod, check_named, li, fkey[1]))
                 passed.discard(li)
                 stopped[li] = msg
                 needs_conductor.append(msg)
@@ -3687,7 +3686,7 @@ def run_judge_loop(
                 repaired_keys.setdefault(li, set()).add(fkey)
                 chk = challenged_check(fkey[1], check_ids) if kind == "blind_round" and not _ref.get("open_exit") else ""
                 if chk and not is_rerun:
-                    check_repairs[(li, chk)] = check_repairs.get((li, chk), 0) + 1
+                    check_repairs.add(chk)
                 if is_rerun:
                     open_exit_reran.add((li, new_commit))
                 if li not in batch_lis:
@@ -3716,6 +3715,11 @@ def run_judge_loop(
                         broke = True
 
             if not is_rerun and not broke:
+                if kind == "blind_round":
+                    check_refs = [r for _, fkey, r in mod_batch
+                                  if not r.get("open_exit") and challenged_check(fkey[1], check_ids)]
+                    if check_refs:
+                        blind_repairs.append(blind_repair_record(check_refs, fix))
                 tids = [t for t in (fix.get("test_ids") or ()) if isinstance(t, str) and t]
                 if isinstance(fix.get("test_id"), str) and fix["test_id"] and fix["test_id"] not in tids:
                     tids.insert(0, fix["test_id"])
@@ -3740,6 +3744,11 @@ def run_judge_loop(
             verify_check_repair(rep)
             if rep.get("commit"):
                 new_commit = rep["commit"]
+            if kind == "blind_round":
+                check_refs = [r for _, fkey, r in check_batch if challenged_check(fkey[1], check_ids)]
+                check_repairs.update(challenged_check(fault_key_tuple(r)[1], check_ids) for r in check_refs)
+                if check_refs:
+                    blind_repairs.append(blind_repair_record(check_refs, rep))
 
         # Prepare scope for look n+1 on the published commit (including any builder changes landed beside the fix)
         prev_commit = commit
@@ -3845,6 +3854,11 @@ round_checks names, for each bar, the checks judged in this look (they run offli
 (the live scenes). Judge whether the checks of this look would go red on code that breaks the part of the bar that
 they decide. A live run is not owed in a blind_round look: its absence is never a refusal. A bar with no check judged
 in this look has nothing to challenge here: put it in later_stage (LATER STAGE), with the test table as its evidence.
+A bar decided by a live scene stays LATER STAGE even when it has an offline guard. Do not hunt that guard here.
+For pure logic, run the full round with one planted-fault pass per check. The packet's evidence.blind_repairs lists
+checks already repaired in this round, their original refusal cases and regression commands. Validate those cases
+on the published fix and preserve correct results; do not hunt new holes in a repaired check. Checks not yet
+challenged still get their one pass. A failed repair validation is a refusal, never a new hunt.
 The room also holds support files (code, defs, data and assemblies under src/ that files does not list): they are there
 so that the checks run, and you judge only the listed files against the bars.
 A path ending in "/" in files is a folded folder (files_folded gives its file count): use Glob/Read inside it, and cite
@@ -3901,8 +3915,8 @@ def _commit_json(root, commit, path):
 
 def round_checks(table, scope):
     """-> {bar: {"judged_in_this_look": [check ids], "a_later_card": [check ids]}} for each bar of `scope`: the checks
-    that a blind_round look judges (the bar's offline_decides; without that list, its deciders whose test stage proves
-    offline) and the rest of its deciders, which a later card runs. Read from the test table only, never from words of
+    that a blind_round look judges (offline deciders of bars that prove offline) and the rest of its deciders,
+    which a later card runs. A live-decided bar's offline guard is not hunted. Read from the test table only, never from words of
     the builder."""
     import maturation as M
     tests = (table or {}).get("tests") or {}
@@ -3915,7 +3929,9 @@ def round_checks(table, scope):
         if isinstance(off, list):
             off = [str(t) for t in off]
         else:
-            off = [t for t in dec if str((tests.get(t) or {}).get("stage")) in M.OFFLINE_PROVES]
+            off = [t for t in dec if str((tests.get(t) or {}).get("stage", bar.get("proves_at"))) in M.OFFLINE_PROVES]
+        if str(bar.get("proves_at")) not in M.OFFLINE_PROVES:
+            off = []
         out[bar["id"]] = {"judged_in_this_look": off, "a_later_card": [t for t in dec if t not in off]}
     return out
 
@@ -4562,7 +4578,9 @@ def _json_answer(result):
 # The lane-2 words of a cycle look (the text after the packet). The calibration rows hash these two constants with
 # JUDGE_INSTRUCTIONS and judge_launch_spec, not the code around them (design/specs/2026-12-07-keep-judge-authority/boundary.md).
 LANE2_PREFIX = "\nLane 1 is sealed. Use these independent rows in lane 2: "
-LANE2_SUFFIX = ("\nRerun the scoped offline deciders and plant faults to show the checks find them. Restore "
+LANE2_SUFFIX = ("\nRerun only round_checks.judged_in_this_look. Give each check one planted-fault pass. "
+                "For evidence.blind_repairs, validate the original cases and regression commands only; do not hunt "
+                "new holes in a repaired check. A live-decided bar and its offline guard read LATER STAGE. Restore "
                 "every planted change after reading it. A PASS also returns blind_receipt with "
                 "reruns (list of test, command, rc, result (the word PASS or FAIL only)), faults (list of objects with id, class (Problem or "
                 "Polish) and what; a PASS lists only Polish; [] when none), tests_edited (list), and "
@@ -4698,6 +4716,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
                                          current_build=options.get("deployed_build"),
                                          mod_list_hash=options.get("mod_list_hash"),scene_input=scene_input)
     options["scene_input"] = scene_input
+    blind_repairs = options.pop("blind_repairs", None) or []
     request = {"mod": mod, "kind": kind, "sha": commit}
     if game:
         request["game"] = game
@@ -4732,7 +4751,8 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     os.makedirs(store, mode=0o700, exist_ok=True)
     lane_one = []
     if cycle:
-        lane_one = read_lane_one(root, mod, commit, table, scope, bars, model, runner, store, remote=remote, effort=routed.get("effort"))
+        lane_one = read_lane_one(root, mod, commit, table, scope, bars, model, runner, store, remote=remote,
+                                 effort=routed.get("effort"), blind_repairs=blind_repairs)
         omitted = set(full_scope) - set(scope)
         if not omitted or omitted <= _prior_later_stage_bars(root, mod, commit, table):
             options["pass_evidence"] = lambda result: verify_cycle_evidence(root, mod, cycle, commit, table, lane_one,
@@ -4746,6 +4766,8 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
         packet["criterion_hashes"] = {item: RCON.criterion_hash(words) for item, words in packet["bars"].items()}
         if kind == "blind_round":
             packet["round_checks"] = round_checks(table, packet["scope"])
+            if blind_repairs:
+                packet["evidence"]["blind_repairs"] = blind_repairs
         if repaired:
             packet["evidence"]["repair_readings"] = repaired
         bound_packet(packet, mod=mod, room=launch["cwd"])
@@ -4809,10 +4831,19 @@ def lane_two_text(lane_one, room, room_left):
             "detail, are in the file %s in your room. Read that file before you judge." % LANE1_ROOM_FILE + LANE2_SUFFIX)
 
 
-def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store, *, remote=None, effort=None):
+def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store, *, remote=None, effort=None,
+                  blind_repairs=()):
     import maturation as M
 
     import rerun_relation as RR
+    checks = round_checks(table, scope)
+    deferred = [{"id": "later_" + b, "bars": [b], "kind": "not_kernel", "verdict": "UNSETTLED",
+                 "cases": [], "detail": "LATER STAGE: a live scene decides this bar; its offline guard is not hunted"}
+                for b in scope if b in checks and not checks[b]["judged_in_this_look"]]
+    scope = [b for b in scope if b not in checks or checks[b]["judged_in_this_look"]]
+    if not scope:
+        return deferred
+    bars = {b: bars[b] for b in scope}
     entries = _mod_source_entries(root, commit, mod)
     kernels = {p for _, p in entries if p.endswith(("Math.cs", "Kernel.cs")) and "/SelfTest" not in p}
     for _, tests in M.scoped_offline_bars(table, {"in": scope}):
@@ -4827,6 +4858,10 @@ def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store, *
                   "id, bars, kind, verdict, cases, and detail (include the probe and its observed output). "
                   "Report uncovered game-only bars as kind not_kernel, verdict UNSETTLED.\n" +
                   json.dumps(lane_files))
+        if blind_repairs:
+            prompt += ("\nFor the repaired checks below, rerun only their original cases and regression commands. "
+                       "Do not write new probes or hunt new holes in those checks. Other logic checks keep their "
+                       "full round.\n" + json.dumps(blind_repairs))
         if len(prompt) > PACKET_MAX_CHARS:
             raise CouldNotLook("lane-1 prompt is %d characters, over the size guard of %d"
                                % (len(prompt), PACKET_MAX_CHARS))
@@ -4842,7 +4877,7 @@ def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store, *
         rows = answer.get("lane1_rows") if isinstance(answer, dict) else None
         if not isinstance(rows, list) or not rows or any(not isinstance(row, dict) for row in rows):
             raise CouldNotLook("lane 1 returned no readable rows")
-        return rows
+        return rows + deferred
 
 
 def _open_exit_breakdown(table, scope, lane_one, receipt, exit_read):
@@ -5387,7 +5422,9 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                              if prep else (True, ""))      # no prepared session: the look moved to the other machine, cold
             if not ready:
                 raise CouldNotLook("the prepared session cannot fork for validation: " + reason)
-            result = inspect(commit, prep, room, packet["scope"])
+            validation = ({"blind_repairs": packet["blind_repairs"]}
+                          if packet.get("blind_repairs") and _accepts_kwarg(inspect, "blind_repairs") else {})
+            result = inspect(commit, prep, room, packet["scope"], **validation)
             round_records.append(result)
         if not valid_seal(result):
             raise CouldNotLook(result.get("needs_conductor") or "the judge returned no sealed verdict")
@@ -5672,9 +5709,9 @@ def run_cycle(root, mod, commit, model, cycle, cap, runner, *, take=None, publis
     clone, _ = (take or DH.take_clone)(name)
     bounded = card_launch_runner(mod, "blind_round", model, cap, runner)
 
-    def inspect(pin, prep, room, scope):
+    def inspect(pin, prep, room, scope, *, blind_repairs=()):
         return look(clone, mod, "blind_round", pin, model, bounded, prep=prep, cycle=cycle, room=room,
-                    look_options={"applicable": scope, "open_exit_refuses": True})
+                    look_options={"applicable": scope, "open_exit_refuses": True, "blind_repairs": list(blind_repairs)})
 
     try:
         rec = M.blind_facts(clone, mod)

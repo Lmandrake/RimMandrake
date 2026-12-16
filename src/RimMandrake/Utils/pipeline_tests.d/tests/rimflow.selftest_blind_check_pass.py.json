@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_blind_check_pass.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/selftest_report_cards.py",
+    "design/specs/2026-12-15-blind-check-pass/boundary.md"
+  ],
+  "_why": "a repaired static check must not cause an endless blind hunt; a live-decided bar reads LATER STAGE while pure logic keeps the full round"
+}

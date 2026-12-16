@@ -499,8 +499,8 @@ def t_a_blind_round_look_judges_its_checks_before_the_live_pass():
                        "sc_throw": {"stage": "6"}, "T_C": {"stage": "4-5"}}}
     got = JB.round_checks(table, ["thrown", "old", "live_only"])
     check("round_checks names each scope bar's offline checks and its later live checks",
-          got == {"thrown": {"judged_in_this_look": ["T_KERNEL"], "a_later_card": ["sc_throw"]},
-                  "old": {"judged_in_this_look": ["T_A"], "a_later_card": ["sc_b"]},
+          got == {"thrown": {"judged_in_this_look": [], "a_later_card": ["T_KERNEL", "sc_throw"]},
+                  "old": {"judged_in_this_look": [], "a_later_card": ["T_A", "sc_b"]},
                   "live_only": {"judged_in_this_look": [], "a_later_card": ["sc_throw"]}}, got)
     st, why, res, fake, lines, _c = run_family("blind_round", lambda bad: "right")
     looks = [c for c in fake.calls if c.get("role") == "look"]
