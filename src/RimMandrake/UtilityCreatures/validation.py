@@ -987,7 +987,7 @@ def _handler_pauses(S, staged):
     hunger, a sleep or a danger, and each command must reach its target (one level down on level ground) with no give-up.
 
     Force used: the training is ordered through the game's own Train giver (jawa/order level=giver), and the rope is the
-    handler's own; the drag is timed by reading the animal's job every 5 ticks. The scene waits for the rope: a staged
+    handler's own; the range runner checks the animal's job each tick. The scene waits for the rope: a staged
     rope would step past the handler's choice, which is what collides with the command."""
     b, cx, cz, dig, handler = S.bridge, staged["cx"], staged["cz"], staged["dig"], staged["handler"]
     READY[:] = [staged["fel"], dig, staged["mv"], staged["mu"]]
@@ -1002,6 +1002,12 @@ def _handler_pauses(S, staged):
         """Advance until the digger's command ends: at most 120,000 ticks, the scene's hang guard (measured: one cell to
         depth 4 in 9,600 ticks). -> the last state, and whether a Wait was read while the command was active."""
         sd, paused, done = {}, False, 0
+        if step_ticks < 250 and hasattr(b, 'wait_pawn'):
+            sd, done = b.wait_pawn(dig, 'pause_or_end', 4000)
+            paused = sd.get('job') == 'Wait' and sd.get('activeCmd') == 'True'
+            if sd.get('activeCmd') == 'False':
+                return sd, paused
+            step_ticks = 250
         while done < 120000:
             # 20-tick reads until the pause is over (a forced Wait lasts about 45 to 270 ticks), then the scene's 250.
             step = step_ticks if (done < 4000 and step_ticks < 250) or sd.get("job") == "Wait" else 250
@@ -1027,17 +1033,28 @@ def _handler_pauses(S, staged):
     # 6,000 ticks for the handler's own rope (measured: 270 to 2,300 ticks after the digger's job; run 43 of the sitting
     # of 2026-12-10: none in 6,000 at the scene's end). Then the player's prioritized order on the game's own rope giver
     # (TakeToPen), as for the training below, and 3,000 ticks more: the roper's forced Wait is the same either way.
-    for i in range(1800):
-        sd = _state(b, dig["nid"])
-        if sd.get("job") == "Wait" and sd.get("activeCmd") == "False":
-            waited = sd
-            break
-        if i == 1200:
+    if hasattr(b, 'wait_pawn'):
+        sd, _ = b.wait_pawn(dig, 'rope', 6000)
+        if sd.get('job') != 'Wait' or sd.get('activeCmd') != 'False':
             try:
-                asked = _call(b, "jawa/order", actor=handler["sid"], level="giver", giver="TakeToPen", target=dig["sid"])
+                asked = _call(b, 'jawa/order', actor=handler['sid'], level='giver', giver='TakeToPen', target=dig['sid'])
             except CouldNotAsk as e:
-                asked = {"given": False, "reason": str(e)[:200]}
-        _advance(b, 5)
+                asked = {'given': False, 'reason': str(e)[:200]}
+            sd, _ = b.wait_pawn(dig, 'rope', 3000)
+        if sd.get('job') == 'Wait' and sd.get('activeCmd') == 'False':
+            waited = sd
+    else:
+        for i in range(1800):
+            sd = _state(b, dig["nid"])
+            if sd.get("job") == "Wait" and sd.get("activeCmd") == "False":
+                waited = sd
+                break
+            if i == 1200:
+                try:
+                    asked = _call(b, "jawa/order", actor=handler["sid"], level="giver", giver="TakeToPen", target=dig["sid"])
+                except CouldNotAsk as e:
+                    asked = {"given": False, "reason": str(e)[:200]}
+            _advance(b, 5)
     how = "the handler's own rope" if asked is None else "a prioritized rope order (given %s: %s)" % (
         asked.get("given"), asked.get("reason"))
     if waited is None:

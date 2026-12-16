@@ -92,6 +92,21 @@ class RangeScene(V.Scene):
             raise V.CouldNotAsk("drain_log did not return the error census")
         return result
 
+    def wait_pawn(self, animal, mode, limit):
+        """Wait only for the short handler window; long command work retains protective advances."""
+        from scene import cond as c
+        active = c.value('thing:' + animal['sid'],
+                         'comp<RimMandrake.UtilityCreatures.CompUtilityCreature>.HasActiveCommand')
+        waiting = c.pawn(animal['sid']).job_def == 'Wait'
+        conditions = {'rope': waiting & (active == False),
+                      'pause_or_end': waiting | (active == False)}
+        V._ready(self, *V.READY)
+        V._protect_colony(self)
+        result = self.session.run(until=conditions[mode], limit=limit, speed='Normal')
+        if result.why not in ('hit', 'limit'):
+            raise V.CouldNotAsk('range condition clock stopped: %s' % result)
+        return V._state(self, animal['nid']), result.tick - result.tick_from
+
     def reload(self):
         # This is the scene's mid-command save/load act on the same range.
         save = "RM_Range_UtilityCreatures_" + self.name + "_mid_command"

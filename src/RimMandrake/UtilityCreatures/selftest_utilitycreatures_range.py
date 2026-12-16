@@ -202,6 +202,83 @@ class UtilityRangeTests(unittest.TestCase):
         self.assertEqual(session.args['until'], 120)
         self.assertEqual((reply['state'], reply['executed']), ('done', 120))
 
+    def test_command_yard_waits_in_game(self):
+        from types import SimpleNamespace
+        from scene import cond as c
+        class Session:
+            tick=0
+            end=0
+            commands=0
+            training=None
+            rope_at=1500
+            fallback=False
+            no_rope=False
+            no_training=False
+            drop=False
+            def __init__(self):self.runs=[];self.polls=[]
+            def state(self):
+                waiting=(self.commands==0 and self.rope_at<=self.tick<self.rope_at+50) or (self.training is not None and self.training<=self.tick<self.training+45)
+                active=self.tick<self.end and not (self.drop and self.training is not None and self.tick>=self.training)
+                return dict(job='Wait' if waiting else 'Dig',activeCmd=str(active),
+                            pen='none',giveUp='OtherJob' if self.drop and self.training is not None and not active else 'None',pos='0,0')
+            def run(self,**args):
+                self.runs.append(args)
+                tree,n=c.compile_until(args['until']);assert n is None
+                def evaluate(node):
+                    if 'all' in node:return all(evaluate(x) for x in node['all'])
+                    if 'any' in node:return any(evaluate(x) for x in node['any'])
+                    probe,op,want=node['cmp'];assert op=='=='
+                    if probe['p']=='pawn.job':
+                        assert probe['pawn']=='Animal1' and probe['f']=='def'
+                        got=self.state()['job']
+                    else:
+                        assert probe==dict(p='value',of='thing:Animal1',path='comp<RimMandrake.UtilityCreatures.CompUtilityCreature>.HasActiveCommand')
+                        got=self.state()['activeCmd']=='True'
+                    return got==want
+                start=self.tick
+                while not evaluate(tree) and self.tick-start<args['limit']:self.tick+=1
+                return SimpleNamespace(why='hit' if evaluate(tree) else 'limit',tick_from=start,tick=self.tick)
+            def advance(self,b,ticks):self.polls.append(ticks);self.tick+=ticks
+            def drag(self,b,nid,*cells):
+                self.commands+=1;self.end=self.tick+1000
+                return dict(accepted='True',targetDepth=str(self.commands))
+            def call(self,b,tool,**args):
+                if tool=='jawa/order':
+                    if args['giver']=='Train' and not self.no_training:self.training=self.tick+30
+                    elif args['giver']=='TakeToPen' and not self.no_rope:self.rope_at=self.tick+100
+                    return dict(given=True)
+                return {}
+        for case,expected in (('natural',['PASS','PASS']),('fallback',['PASS','PASS']),
+                              ('no_rope',['UNMEASURED','PASS']),('no_training',['PASS','UNMEASURED']),
+                              ('drop',['PASS','FAIL'])):
+            with self.subTest(case=case):
+                session=Session();scene=scenes.RangeScene('command_yard',session)
+                if case in ('fallback','no_rope'):session.rope_at=float('inf')
+                session.no_rope=case=='no_rope';session.no_training=case=='no_training';session.drop=case=='drop'
+                animal=dict(nid=1,sid='Animal1');staged=dict(cx=20,cz=20,dig=animal,handler=dict(nid=2,sid='Handler2'),
+                                                          fel=animal,mv=animal,mu=animal)
+                def depth(b,*cell):return session.commands-(session.tick<session.end)
+                with patch.object(V,'_state',side_effect=lambda *a:session.state()),patch.object(V,'_call',side_effect=session.call), \
+                     patch.object(V,'_ready'),patch.object(V,'_protect_colony'),patch.object(V,'_depth',side_effect=depth), \
+                     patch.object(V,'_drag',side_effect=session.drag),patch.object(V,'_advance',side_effect=session.advance):
+                    V._handler_pauses(scene,staged)
+                self.assertEqual(len(session.runs),3 if case in ('fallback','no_rope') else 2)
+                self.assertNotIn(5,session.polls);self.assertNotIn(20,session.polls)
+                self.assertIn(100,session.polls);self.assertIn(250,session.polls)
+                self.assertEqual([row['verdict'] for row in scene.claims.values()],expected)
+        print('command-yard scripted schedules: 2 condition runs (3 with fallback); 0 short polls; five reading cases preserved')
+
+    def test_condition_wait_keeps_limit_and_unread_distinct(self):
+        from types import SimpleNamespace
+        for why in ('unknown','fault','limit','hit'):
+            session=SimpleNamespace(run=lambda **kw:SimpleNamespace(why=why,tick_from=0,tick=6000))
+            with patch.object(V,'_ready'),patch.object(V,'_protect_colony'),patch.object(V,'_state',return_value={'job':'Dig'}):
+                yard=scenes.RangeScene('command_yard',session)
+                if why in ('hit','limit'):
+                    self.assertEqual(yard.wait_pawn(dict(nid=1,sid='Animal1'),'rope',6000),({'job':'Dig'},6000))
+                else:
+                    with self.assertRaises(V.CouldNotAsk):yard.wait_pawn(dict(nid=1,sid='Animal1'),'rope',6000)
+
     def test_settings_restore_failure_makes_the_scene_unread(self):
         class RestoreFailure(SettingsSession):
             def _look(self, tool, **args):

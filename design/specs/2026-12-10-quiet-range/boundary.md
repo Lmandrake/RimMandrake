@@ -143,6 +143,8 @@ Tests: `src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py`.
   creates the cast inside the bay without advancing the clock.
 - **test_stage_state_survives_json_and_read_never_calls_stage**: saved state
   reconstructs each reader without placing the initial cast again.
+- **test_command_yard_waits_in_game**: the saved command yard waits for the roper and training Wait, with in-game conditions rather than 5- or 20-tick bridge polls. The short wait starts with protected colony and ready animals; long command work retains 250-tick advances and their needs protection. The natural rope window remains 6,000 ticks, the prioritized fallback 3,000, the training pause window 4,000 and command completion guard 120,000. Offline scripted state transitions retain both pause claims with two condition runs and no 5- or 20-tick polls; five real visits compare the rope-wait and training-pause readings before claiming live equivalence.
+- **test_condition_wait_keeps_limit_and_unread_distinct**: a condition run reaching its tick limit returns its final pawn state for the existing UNMEASURED or FAIL reading; an unread or failed run raises CouldNotAsk.
 - **test_settings_read_uses_saved_state_and_localizes_all_off_error**: a failing
   setting observation affects that setting's bar and preserves the other readings.
 
