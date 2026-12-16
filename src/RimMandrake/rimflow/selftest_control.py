@@ -3975,6 +3975,60 @@ def t_on_copy_host_and_import_probe():
                 check("cannot import name" in str(e), "ImportError keeps its cause in Unreadable", str(e))
 
 
+def t_a_provider_stop_is_no_pipeline_pause():
+    """`pipe off all --provider codex` stops Codex runs only. The pause reader that the list lane and the tick read as
+    one lane-wide gate (pipeline_pause.blocks) must not read it as a full pause, or Gemini and Claude tickets wait too:
+    at 6:02 AM PST 2026-12-16 his order "No more codex" (ct_001203) held the whole list lane for 10 min until the
+    Conductor lifted it by hand (ct_001204). Admission still refuses the Codex run (control.run_passes)."""
+    fresh()
+    import pipeline_pause as PP
+    pz = os.path.join(TMP, "no_pause_provider.json")
+    oldpz = os.environ.get("RM_PIPELINE_PAUSE_FILE")
+    os.environ["RM_PIPELINE_PAUSE_FILE"] = pz
+    try:
+        C.switch("all", True, "codex at its leave line", extra={"provider": "codex"})
+        b = PP.blocks(None)
+        check(b is None, "a provider stop is no lane-wide pipeline pause", b)
+        b = C.blocked(spec("pv1", family="codex_lane", provider="codex")) or ""
+        check("codex at its leave line" in b, "admission still refuses a Codex run under the provider stop", b)
+        b = C.blocked(spec("pv2", family="gemini_lane", provider="gemini"))
+        check(b is None, "admission lets a Gemini run through the Codex stop", b)
+        C.switch("all", False, "lift")
+        C.switch("all", True, "a full stop")
+        b = PP.blocks(None) or ""
+        check("a full stop" in b, "a stop with no provider mark is still a pipeline pause", b)
+        C.switch("all", False, "lift")
+        # on SteveDesktop the gates read Archmagi's copy: the copy keeps the provider mark, so the same holds there
+        copy = os.path.join(TMP, "snapshot_provider.json")
+        now = time.time()
+        with open(copy, "w") as f:
+            json.dump({"schema": 1, "rev": 1203, "sent_at": now, "sent_at_utc": "x", "source_host": "Archmagi",
+                       "settings": {}, "owner_holds": {}, "advancing": [], "all_switches": [], "last_act_at": now,
+                       "mod_switches": {},
+                       "switches": [{"scope": "all", "layer": "control", "why": "codex at its leave line", "said": None,
+                                     "date": "2026-12-16", "until": None, "act": "ct_001203", "at_pacific": "x",
+                                     "extra": json.dumps({"provider": "codex"})}]}, f)
+        old = os.environ.get("RM_CONTROL_SNAPSHOT")
+        os.environ["RM_CONTROL_SNAPSHOT"] = copy
+        try:
+            b = PP.blocks(None)
+            check(b is None, "on SteveDesktop a provider stop in Archmagi's copy is no pipeline pause", b)
+            b = C.blocked(spec("pv3", family="codex_lane", provider="codex")) or ""
+            check("codex at its leave line" in b, "on SteveDesktop the copy's provider stop refuses a Codex run", b)
+            b = C.blocked(spec("pv4", family="gemini_lane", provider="gemini"))
+            check(b is None, "on SteveDesktop a Gemini run passes the copy's Codex stop", b)
+        finally:
+            if old is None:
+                os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+            else:
+                os.environ["RM_CONTROL_SNAPSHOT"] = old
+    finally:
+        if oldpz is None:
+            os.environ.pop("RM_PIPELINE_PAUSE_FILE", None)
+        else:
+            os.environ["RM_PIPELINE_PAUSE_FILE"] = oldpz
+
+
 def main():
     # its probe units have fixed names in the one user systemd: runs on one machine (sibling clones' ./publish) take
     # turns, or one run's unit is "already loaded" for the other (RIMMANDRAKE_SERIALIZE_CONTROL_SELFTEST_SIBLINGS_SHARE_UNIT_NAMES)
@@ -3986,7 +4040,7 @@ def main():
         print("selftest_control: waiting for %s: another clone's run holds it" % lock.name, flush=True)
         fcntl.flock(lock, fcntl.LOCK_EX)
     only = [a for a in sys.argv[1:] if a.startswith("t_")]
-    for t in (t_void_books_by_run_id, t_verbs, t_scope, t_a_design_only_switch_admits_the_designer_alone, t_race, t_look, t_unreadable, t_crash, t_a_unit_a_test_launches_carries_the_test_mark, t_clones, t_void_stage, t_owner_import, t_stop,
+    for t in (t_a_provider_stop_is_no_pipeline_pause, t_void_books_by_run_id, t_verbs, t_scope, t_a_design_only_switch_admits_the_designer_alone, t_race, t_look, t_unreadable, t_crash, t_a_unit_a_test_launches_carries_the_test_mark, t_clones, t_void_stage, t_owner_import, t_stop,
               t_dead_holders_do_not_keep_a_reservation_or_an_admission,
               t_stop_review_fixes, t_an_account_end_kill_is_carried_on, t_kill_bookkeeping, t_coverage_look, t_sites,
               t_hooks_in_run_clone, t_review_claims_eight, t_review_claims_round_two, t_review_claims_round_three,

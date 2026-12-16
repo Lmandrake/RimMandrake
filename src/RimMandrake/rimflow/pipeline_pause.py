@@ -155,6 +155,8 @@ def store_entries(now=None):
     for r in rows:
         if r["until"] is not None and now >= float(r["until"]):
             continue
+        if C._extra(r).get("provider"):     # `pipe off --provider X` stops X's runs only, at admission (run_passes)
+            continue
         e = {"why": r["why"], "by": r["who"] or "?", "at": float(r["ts"] if r["ts"] is not None else now),
              "until": r["until"], "until_release": r["until"] is None, "act": r["act"], "store": True}
         if r["scope"] == "all":

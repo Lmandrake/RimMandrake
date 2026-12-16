@@ -4149,7 +4149,8 @@ def _switches_of_copy(now):
         cls = {}
         try:        # the class of the row (temporary_stop.py): a Temporary Stop or a standing hold
             raw = json.loads(s.get("extra") or "{}") if not isinstance(s.get("extra"), dict) else s["extra"]
-            cls = {k: raw[k] for k in ("temporary_stop", "standing") if isinstance(raw, dict) and raw.get(k)}
+            cls = {k: raw[k] for k in ("temporary_stop", "standing", "provider")     # provider: run_passes reads it
+                   if isinstance(raw, dict) and raw.get(k)}
         except (ValueError, TypeError):
             pass
         r["extra"] = json.dumps(cls) if cls else None
