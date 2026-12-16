@@ -58,6 +58,7 @@ The machine-read summary of the plan (`src/RimMandrake/rimflow/live_plan.py`). E
 | shimmer | dn_calm_air |
 | settings | sc_settings |
 | whole_fire | dn_turn_north |
+| ember_look | offline: T_EMBER_LOOK_OFFLINE, offline: T_EMBER_MOVES_SMOOTHLY |
 
 ## The count: 10 scenarios for 18 locked bars
 
@@ -891,15 +892,18 @@ Alone on the joint list (Ignition + Explosive Knockback + Baroque Biomes/Pyrelan
 
 
 
-## Ember look: bar `ember_look` (his look of 11:00 AM PST 2026-12-15; awaiting its lock)
+## Ember look: bar `ember_look` (his look of 11:00 AM PST 2026-12-15; locked on OWNER:1797374280916451891)
 
 His words, 11:00 AM PST 2026-12-15 (S20261215T190049Z-2816): "As far as the animated embers outside yourself. Those are
 superb! I can't read any lighting or smoke in them in the surrounding area at all. Not clear if that's the gif or not. I
 would have expected the campfire to have a ring of light around it to some degree." The bar: in the game, embers look and
 move as the mock-ups he approved (`src/RimMandrake/Ignition/ember_mockup.py`), from the sources of his rulings of 9:54 AM
-and 10:57 AM PST 2026-12-15, and the campfire's light and smoke show around them. Not yet one of the 0.2.0 locked bars:
-the lock is `python3 src/RimMandrake/rimflow/maturation.py lock-bars Ignition --add ember_look --source OWNER:<tsn>` on his
-event or the Conductor window's act; until then no scenario of the tables above decides it.
+and 10:57 AM PST 2026-12-15, and the campfire's light and smoke show around them. Locked on his event
+OWNER:1797374280916451891 (the 28th locked bar of 0.2.0); its words for the judge are the `ember_look` node of
+`design/concepts/Ignition/record.json`, and its deciders in `version/test_table.json` are T_EMBER_LOOK_OFFLINE,
+T_EMBER_MOVES_SMOOTHLY and the look sc_ember_look. The matrix names its two offline checks; its live part is that look,
+decided by a fresh judge beside the game (`judge_beside.py look Ignition live_game --scene ember_look`), which no dense
+scenario runs and which live_plan.py's matrix cannot name (a scenario runs only live_* checks of the test table).
 
 What it stages: on Ignition's `small_list.json`, a lit campfire on the Jawa sand with dry grass downwind, at day and at
 night, in calm and in a held wind (gust, then gale); a campfire in a closed roofed room under the same gale; a lit torch
@@ -934,4 +938,22 @@ missed: the kernel's chance is 1 - exp(-0.95 heat^4 flammability), low for a cam
 The captures (day and night, calm and gale): the embers rise and wink out in calm, streak downwind in the gale, rise
 straight up inside the closed room, come from the torch lamp, the brazier and the burning muffalo and not from the fueled
 stove, and the campfire's warm ring of light shows at night. The fresh judge's reading is `judge_reads_the_look`.
+
+Judged, counted: the fresh judge beside Steve3, 2026-12-15 4:08 PM PST [measured], look `LOOK-Ignition-live_game-1-3d5244`
+(sealed; `version/judge_looks/verdicts.jsonl`) at 2ebc6bc0c9b0, the build of 343984495194, on the Ignition small list
+(17 mods): **PASS** for `ember_look` (verdict POLISH: passed, four polish lines in `version/polish.md`, no refusal). The look
+was staged from the save `IGNITION_EMBER_LOOK_20261215_C` (staged by `northstar/ember_look.py` on Steve3's stage save,
+station corner (1,1)) by `northstar/ember_look_judged.py` in five phases, each earlier one sealed by `judge_beside.py
+capture`: catch (the save at night in the gale, the AFTER muffalo lit, played in 4-tick steps until an ember lit a catch
+tuft), day_calm, day_gale, night_calm, then the look at night in the gale; screen captures at 48 px per cell. Readings of
+that run: the catch phase lit tuft cell (12,31) by an ember landing at tick 43300 (emberLitTick = emberLandTick, no direct
+spread); the staging run lit (12,33) at tick 43240 the same way after 1024 ticks of a one-cell grass fire in the gale (a
+campfire's ember lands too cool to light grass: its chance is about 0.002 at hearth heat 0.2, so the catch station is a
+grass fire across a 3-cell bare break, as in sc_embers); the muffalo's attached fire launched 3 flights in the last 150
+ticks (emberLaunchedAttached 19 to 22); the touchdown count did not rise in night calm (7 to 7). So `landing_truthful`
+reads PASS on its two ember-lit cells, and `judge_reads_the_look` reads PASS. Three earlier looks decided nothing and their
+causes were repaired: d69cb4 COULD NOT LOOK (the artboard capture drew no thing and no light, the map that ember_look.py
+leaves paused listed no thing, one frame stood for every phase), f0bf32 REFUSED as a TEST FAULT (the muffalo was not lit
+after the load: the save's spent AttachFire fixture lit nothing), and a SITE stop (the Greentide stage tile's conditions
+and a frozen queued incident, now declared in the scene contract).
 

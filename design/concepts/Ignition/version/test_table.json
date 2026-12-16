@@ -1106,7 +1106,7 @@
   "sc_foam_path_through_fire": {
    "id": "sc_foam_path_through_fire",
    "kind": "live_minimal",
-   "test_kind": "A",
+   "test_kind": "B",
    "stage": "6",
    "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
    "tier_reason": "Ignition small list; verifies sprayer pathing through live fire with no Pyrelands item.",
@@ -1133,7 +1133,14 @@
     "offline_decision": "PASS",
     "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
    },
-   "scenario": "dn_fire_rules"
+   "scenario": "dn_fire_rules",
+   "x_of_y": [
+    5,
+    6
+   ],
+   "x_of_y_mark": "needed",
+   "budget": 6,
+   "tag_evidence": "spoiled by: an interruption of the carrier's ordered walk back that the scene has not read: in 1 of 6 runs (the after6 rehearse on ArchSmall, 2026-12-15) the carrier stood at (6,8) at S2, not at START (3,8); the other five read PASS (design/RimMandrake/scene_walk_Ignition_2026-12-15.md, foam_path_through_fire). Tried: the walk is a jawa/ordered_job, playerForced, which Ignition's step-away-from-fire gate exempts (FireSense.cs JobGiver_RM_IgnitionStepAwayFromFire); the calm holds mental states and incidents; since 173aac24d5 a walk that ends short reads the carrier's job at S2. Not enough: no later run repeated it, so its cause is unread. His ruling of 2:20 PM PST 2026-12-15: \"The foam 1-In-6 test may need to be moved to a stochastic one In which 1-In-6 Is deemed acceptable.\" So 5 of 6 runs must read SUCCESS; a second miss in six is MOD FAILURE, and a miss's S2 job read names the interruption."
   },
   "T_FIRE_SENSE_OFFLINE": {
    "id": "T_FIRE_SENSE_OFFLINE",

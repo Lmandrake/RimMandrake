@@ -166,6 +166,8 @@ def recover(s, after):
     if not pid:
         raise SystemExit("no sweeper was spawned: %s" % str(r)[:300])
     pid = pid.split(":", 1)[-1]
+    import scene_cast   # the fixed cast: a known-good adult, so no random backstory, trait or age disables the sweep
+    scene_cast.fix(lambda tool, **a: s._call(tool, **a), pid)
     print("SWEEPER %s at %s" % (pid, (a[0] + 2, a[1])), flush=True)
     got = s.raw("jawa/ordered_job", pawnId=pid, jobDef="RM_SweepAsh", targetAX=a[0], targetAZ=a[1], waitTicks=0)
     print("ORDER %s" % str(got)[:300], flush=True)
