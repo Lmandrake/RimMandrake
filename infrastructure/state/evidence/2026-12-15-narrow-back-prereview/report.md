@@ -14,15 +14,15 @@ The remaining 79 rows are withheld, with a row-specific reason in rows.json. A w
 
 - OWNER 2026-12-11T17:48:36Z: “CrimsonOpee approved (new view diagonal try). Blarth Swimming: Approved. Klorslug approved.” The narrow-view map actually offers adult Klorslug at #17, and land Blarth/BlarthV_C at #37; Klorslug_j and Blarth_Swimming are absent. Removing those whole species would lose unanswered questions. #17 and #37 remain explicitly limited to the adult/land textures. CrimsonOpee #50 is removed from presentation.
 - OWNER 2026-12-11T18:24:19Z closed the Murrin keep/revert line: “NEW Murrin approved.” Current origin/main MurrinCatch bytes still hash to b91048586294e0b5c775652d1c27955bf0442a67aa9250bd5309df58ae7c0944. No new answer or install is owed by this line.
-- OWNER 2026-12-11T18:24:30Z: “Blixus, the Canon is pretty clear... all three \"now in game\" are horrible, total regeneration.” The event names the swimming Blixus page. That settles the requested swimming-side question; the existing redraw line carries execution. It supplies no authority over walking Blixus. The first GPT review conflated those slots; Codex rejected that DROP rationale. Walking Blixus #38 is withheld for its unverified separate question, not marked answered by the swimming ruling.
+- OWNER 2026-12-11T18:24:30Z: “Blixus, the Canon is pretty clear... all three \"now in game\" are horrible, total regeneration.” The event names the swimming Blixus page. That settles the requested swimming-side question; the existing redraw line carries execution. The swimming-page answer supplies no authority over walking Blixus. The first GPT review conflated those slots; Codex rejected that DROP rationale. Walking Blixus #38 is withheld for its unverified separate question, not marked answered by the swimming ruling.
 - Iliss #65 is obsolete too: the owner’s further-turned diagonal request and later acceptance supersede the old front/back pair. Both current source pictures differ from the old sheet. The old question is withheld.
 - The first GPT review treated a previous Convor keep as necessarily settling a later size review. Codex did not adopt that inference. Convor #47 is withheld because no measured scale panel for the offered female slot was available.
 
 ## Readings
 
-At source snapshot 6266eb6a39a215aba4817d6af7b5b300310e5b0a, the comparison of 250 original front/back references found 244 unchanged, 4 changed (CrimsonOpee and Iliss), and 2 unresolved donor references (TruffleMole, which has no tracked current texture path). This is a repository-byte comparison, not a claim about deployed art.
+At source snapshot 6266eb6a39a215aba4817d6af7b5b300310e5b0a, the comparison of 250 original front/back references found 244 unchanged, 4 changed (CrimsonOpee and Iliss), and 2 unresolved donor references (TruffleMole, which has no tracked current texture path). The comparison reads repository bytes; deployed art was not checked.
 
-All 18 candidate target files of the surviving presentation still match their recorded base hashes. The 18 proposed pictures belong to 17 rows; the other 19 surviving rows offer R/K commissions only. Seven original rows contain additional changed facings that were never pictured: #2, #8, #10, #15, #21, #24 and #35. Those rows are withheld rather than offering unseen changes.
+All 18 candidate target files of the surviving presentation still match their recorded base hashes. The 18 proposed pictures belong to 17 rows; the other 19 surviving rows offer a redraw commission or a keep only. Seven original rows contain additional changed facings that were never pictured: #2, #8, #10, #15, #21, #24 and #35. Those rows are withheld rather than offering unseen changes.
 
 The operational check first failed on the original manifest: **115 rows, 138 faults**, including missing scale panels and the settled questions. The same check passed on the prepared manifest: **36 rows, 0 faults**. Adult Klorslug and both land Blarth textures remain; approved juvenile and swimming textures remain absent. This checks the review data and omission discipline, not artistic merit; both visual reviews supply the latter evidence.
 
@@ -49,3 +49,11 @@ All paths below are absolute on SteveDesktop unless marked Archmagi. The invento
 - `/home/mandrake/rm/runs/conductor_jobs/939a0828412847e388623cfcaf29b569/prepared/pages.json`
 
 Not seen: a new live game, deployed art on any game, the owner’s choices on the new pages, a current measurement for the missing scale slots, and the two unresolved donor texture files. No game or bridge was used. The first Windows SSH door refused authentication; the documented archmagi-wsl door supplied all 34 images and their supporting assets.
+
+## Prepared delivery
+
+Archmagi serves the new PNG pages at http://localhost:41595/ (01.png through 17.png); choices return in chat by numbered row. The image server is read-only and provides no pick controls. The HTTP check read all 17 served pages, returned 200 for each, and matched each page to the digest reviewed by GPT and Codex. The original 34 pages remain unchanged and are not the delivery.
+
+Archmagi output folder: `/mnt/d/ClaudeWork/rimmandrake/showings/owner_looks_20261215/narrow_back_prereview_939a0828`. HTTP evidence: `/home/mandrake/rm/runs/conductor_jobs/939a0828412847e388623cfcaf29b569/http_check.txt`.
+
+The open_front.py commands opened the directory and then 01.png in Chrome on Archmagi, each reporting IN FRONT and the matching Chrome window title. The owner was asked for explicit numbered choices in the active chat. Open-command evidence: `/home/mandrake/rm/runs/conductor_jobs/939a0828412847e388623cfcaf29b569/opened.txt`. An optional OS desktop capture was NOT READ: system_screenshot.py exited 2 because Windows Python was not on PATH; no desktop screenshot is claimed.
