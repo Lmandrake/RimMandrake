@@ -3859,8 +3859,23 @@ def t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight():
         % (r.stdout + r.stderr).strip().splitlines()[-3:])
 
 
-# The isolated remote-end cases run both promises in the same child process.
-t_a_remote_contradiction_is_not_cached_as_an_end = t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight
+def t_a_remote_contradiction_is_not_cached_as_an_end():
+    """A version 1 cache can hide a host success indefinitely while the local inode stays the same."""
+    import detached_helper as DH
+    ld = LD()
+    unit = "rm-detached-bench-delayed-cache"
+    with tempfile.TemporaryDirectory(prefix="ld_remote_cache_") as d, patch.dict(os.environ, RM_DISPATCHER_STATE=d):
+        DH.write_record(_lane_rec(unit, "dead", item="A", host="SteveDesktop", host_end={"status": "running"}))
+        path = os.path.join(d, ld.RECORD_CACHE)
+        inode = os.stat(DH.record_path(unit)).st_ino
+        ld._write(path, {"v": 1, "ended": {unit: [inode, "A", "UNCLASSED"]}})
+        end = {"unit": unit, "status": "finished", "result": "success", "ended": NOW - 30, "rc": 0}
+        with patch("run_host.remote_status", return_value=("finished", end)) as host:
+            runs, _ = ld._runs_kept({"A"}, NOW, 90, keep=True, path=path)
+        row = runs.get("A", {})
+        chk(lambda: host.called and unit in row.get("ended", []) and unit not in (row.get("system") or {})
+            and DH.read_record(unit)["status"] == "finished",
+            "the first tick bypasses a version 1 cached death and counts the host success (%s)" % row)
 
 
 def t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop():
@@ -4374,6 +4389,7 @@ def main():
               t_a_host_row_carries_its_load_and_machine_line,
               t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop,
               t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight,
+              t_a_remote_contradiction_is_not_cached_as_an_end,
               t_the_pacific_time_the_lane_prints_follows_the_clock_change,
               t_a_ticket_is_ready_by_one_gate,
               t_one_function_reads_archmagis_room):

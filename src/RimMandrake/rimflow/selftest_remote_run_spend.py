@@ -109,6 +109,12 @@ def t_a_remote_dead_record_with_a_live_host_end_is_read_again():
                    "a-remote-dead-record-with-a-live-host-end-is-read-again: an unread host is named")
                 ok(Path(DH.record_path(UNIT, root)).read_bytes() == before,
                    "a-remote-dead-record-with-a-live-host-end-is-read-again: unread host changes no record")
+                host.reset_mock()
+                facts = MN.live_facts([], tick=True)
+                ok(host.called and facts["records"][0]["live_state"] == DH.UNIT_COULD_NOT_LOOK,
+                   "a-remote-dead-record-with-a-live-host-end-is-read-again: Dispatch reports the unread host")
+                ok(Path(DH.record_path(UNIT, root)).read_bytes() == before,
+                   "a-remote-dead-record-with-a-live-host-end-is-read-again: Dispatch preserves the unread record")
             # The host's unit is gone but finish is still working. The next tick must still ask.
             with patch("run_host.remote_status", return_value=("dead", {"status": host_status})) as host:
                 MN.live_facts([], tick=True)

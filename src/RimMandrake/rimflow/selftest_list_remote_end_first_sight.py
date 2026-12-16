@@ -30,11 +30,12 @@ def plant(unit, host_rec):
                      "at": NOW - 3600, "next_act_owner": LD.FAMILY})
 
 
-def first_sight(unit, cache):
+def first_sight(unit, cache, attempt=None):
     run, _ = LD._runs({ITEM}, NOW, 600, cache=cache)
-    att = [{"unit": unit, "at": NOW - 3600, "kind": "work"}]
-    LD.void_by_system(att, run.get(ITEM) or {}, NOW)
-    return run.get(ITEM) or {}, att[0]
+    if attempt is None:
+        attempt = {"unit": unit, "at": NOW - 3600, "kind": "work"}
+    LD.void_by_system([attempt], run.get(ITEM) or {}, NOW)
+    return run.get(ITEM) or {}, attempt
 
 
 def t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight():
@@ -70,11 +71,13 @@ def t_a_remote_contradiction_is_not_cached_as_an_end():
         plant(unit, {"status": "running"})
         rec = dict(DH.read_record(unit), status="dead", host_end={"status": "running"})
         DH.write_record(rec)
-        first_sight(unit, cache)
+        pending, att = first_sight(unit, cache)
+        if unit not in pending.get("live", []) or unit in pending.get("ended", []) or att.get("void") is not None:
+            return False, (unit, pending, att)
         # The second sight uses the cache that held the first reading.
         run_host.remote_status = lambda *a, **k: ("finished", {"status": "finished", "result": "success",
                                                             "tokens": 123, "token_unit": "weighted_v2"})
-        run, att = first_sight(unit, cache)
+        run, att = first_sight(unit, cache, att)
         got.append((unit in run.get("ended", []), att.get("void"), DH.read_record(unit).get("tokens")))
     return all(ended and void is None and tokens == 123 for ended, void, tokens in got), got
 

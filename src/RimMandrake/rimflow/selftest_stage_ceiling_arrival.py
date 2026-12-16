@@ -98,9 +98,16 @@ def t_void_runs_spend_nothing():
 
 def t_this_steps_launches_count():
     _, f = facts()
-    got = MD.stage_spent(f, "in_game", [{"unit": "u-new", "cap_tokens": 15 * T}], {})
+    launches = [{"unit": "u-new", "cap_tokens": 15 * T}]
+    got = MD.stage_spent(f, "in_game", launches, {})
     check(near(got, 50.47), "this-steps-launches-count: a launch not yet placed counts at its cap (read %s, bar %s)"
           % (got, int(50.47 * T)))
+    baseline = MD.stage_spent(f, "in_game", [], {})
+    f["run_tokens"]["u-new"] = 123_456
+    measured = MD.stage_spent(f, "in_game", launches, {})
+    check(measured == baseline + 123_456,
+          "this-steps-launches-count: an unplaced Work run adds its measured 123456 tokens (added %s)"
+          % (measured - baseline))
 
 
 def t_counts_weighted_tokens_not_list_dollars():
