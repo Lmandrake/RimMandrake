@@ -25,6 +25,11 @@ class Cases(unittest.TestCase):
         for current in (self.stamp(actor='original-B'),I.identity('scene-A',{'bars':['bar'],'captures':{'original':[2,1,3,3]}},self.context(),criteria={'bar':'locked words'}),I.identity('scene-A',{'bars':['bar'],'captures':{'original':[1,1,3,3]}},self.context(),criteria={'bar':'changed locked words'})):
             scope=J.compute_scope(['bar'],last_passes={'bar':prior},kind='live_game',current_build='same-build',mod_list_hash='same-list',scene_input=current)
             self.assertEqual(scope['owed'],['bar'])
+        staged = dict(prior, scene_input=self.stamp(checks=['check-A']))
+        scope = J.compute_scope(['bar'], last_passes={'bar': staged}, kind='live_game',
+                                current_build='same-build', mod_list_hash='same-list',
+                                scene_input=self.stamp(checks=['check-B']))
+        self.assertEqual(scope['owed'], ['bar'])
         self.assertTrue(J.picture_look_valid(prior,'different-build','same-list',scene_input=a))
         self.assertTrue(J.picture_look_valid(prior,'same-build','different-list',scene_input=a))
     def test_build_and_list_are_provenance(self):

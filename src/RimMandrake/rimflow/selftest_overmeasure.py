@@ -137,8 +137,16 @@ def t_one_key_raises_once():
     with Repo() as r:
         st = _baselined(r)
         c = bump(r.root, 2)
-        visit(r.root, 2, [row("A", c), row("B", c)])
-        tick(r.root, st)
+        first_row = row("A", c)
+        visit(r.root, 2, [first_row])
+        initial, got_initial, _ = tick(r.root, st)
+        visit(r.root, 2, [first_row, row("B", c)])
+        changed, got_changed, _ = tick(r.root, st)
+        check("one-key-raises-once-changed-rows",
+              initial["overmeasure"]["judged"] == 1 and not got_initial
+              and changed["overmeasure"]["judged"] == 1 and len(got_changed) == 1
+              and got_changed[0][0] == "run" and ": B;" in got_changed[0][1],
+              (initial["overmeasure"], got_initial, changed["overmeasure"], got_changed))
         rd, got, _ = tick(r.root, st)
         # Changing the list of the same brief re-judges it, but a check already raised for that brief is not raised twice.
         bump(r.root, 3)
