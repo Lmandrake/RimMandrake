@@ -16152,3 +16152,12 @@ Outcome: CLEAN
 - what: Read all four unread files whole beside `modledger.py` and `selftest_modledger_static_metadata.py`. `style_door.py` reads GREEN, `selftest_shared_lists.py` passes, and `tests_name_their_part.py` refuses 0 of 598 declarations. `2026-12-16-modledger-static-metadata/boundary.md` covers 4 of 4 promises, and `2026-11-24-work-bundles/boundary.md` covers 65 of 65. Verified `selftest_work_bundle.py` now invokes `W.close_member` directly with a patched `subprocess.run` to check `--no-code` and `--evidence` arguments. Verified `selftest_modledger_static_metadata.py` and `selftest_work_bundle.py` pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked all four files clean at `be99e6cad0`.
 - landed: main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec 16 01:23:57 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `e90631cfa -> 98c1e0959`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 5 left of 2797 matched`: `design/specs/2026-11-22-selftest-deadline/boundary.md`, `design/specs/2026-11-26-one-call-walk-stage/boundary.md`, `design/specs/2026-12-16-scene-state-reading/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-16-scene-state-reading.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_scene_state_reads.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
