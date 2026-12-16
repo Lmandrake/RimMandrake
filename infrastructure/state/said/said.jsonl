@@ -387,3 +387,4 @@
 {"at": "2026-12-16T16:25:08Z", "eid": "S20261216T162508Z-58cf", "ev": "said", "host": "Archmagi", "key": "S20261216T162508Z-58cf", "session": "24195830-630e-4b61-9412-1a8ed625bdba", "source": "typed", "words": "Did the agy Opus test work?"}
 {"at": "2026-12-16T16:25:37Z", "by": "BENCH", "eid": "S20261216T162508Z-58cf-a", "ev": "answered", "key": "S20261216T162508Z-58cf", "why": ""}
 {"at": "2026-12-16T17:35:29Z", "eid": "S20261216T173529Z-168c", "ev": "said", "host": "Archmagi", "key": "S20261216T173529Z-168c", "session": "5379ba79-9c74-4214-8bd4-e8f3d89f5b0e", "source": "typed", "words": "Send it to AGY Opus now."}
+{"at": "2026-12-16T17:36:43Z", "by": "BENCH", "eid": "S20261216T173529Z-168c-b-d8b03f", "ev": "bind", "key": "S20261216T173529Z-168c", "to": ["item:RIMMANDRAKE_CHECK_A_SAMPLE_OF_THE_28_TICKET_DECISIONS_THAT"]}
