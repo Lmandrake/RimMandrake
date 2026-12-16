@@ -58,6 +58,7 @@ Selftest: selftest_walk_stage.py.
 import argparse
 import datetime
 import glob
+import gzip
 import hashlib
 import json
 import os
@@ -66,6 +67,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -362,7 +364,8 @@ def save_decision(want, saves_dir, save, rebuild=False, gone=_gone, rebuild_hash
     """-> (action, name, why). action: load (the save is on the list), load_resave (it lacks only harness mods: load
     it, save it once as <save>_SMALL), or rebuild. A <save>_SMALL already on the list is loaded first. A save that names a
     class the source no longer holds is never loaded: its load logs an exception, which is NOT READY (rebuild). When
-    `rebuild_hash` is given, a save whose `.walk_rebuild.sha256` sidecar is missing or differs is rebuilt."""
+    `rebuild_hash` is given, a save whose `.walk_rebuild.sha256` sidecar records a different digest is rebuilt.
+    An absent stamp alone says nothing about a legacy standing save's compatibility."""
     w = set(want)
     if rebuild:
         return "rebuild", None, "asked (--rebuild)"
@@ -381,7 +384,7 @@ def save_decision(want, saves_dir, save, rebuild=False, gone=_gone, rebuild_hash
                 continue
             if rebuild_hash:
                 got_stamp = read_rebuild_stamp(saves_dir, name)
-                if got_stamp != rebuild_hash:
+                if got_stamp and got_stamp != rebuild_hash:
                     why = "%s.rws predates the current rebuild inputs (stamp %s != %s)" % (
                         name, (got_stamp or "none")[:12], rebuild_hash[:12])
                     continue
@@ -494,32 +497,80 @@ def userdata(letter):
     return os.path.dirname(G.a_saves_dir()) if letter == "a" else G.data_dir(letter)
 
 
+def copy_walk_save(name, here, source_saves, labels, copy=shutil.copy2):
+    """Copy a keeper and its sidecars under its own name; never replace an existing save."""
+    dest = os.path.join(here, "Saves")
+    src = os.path.join(source_saves, name + ".rws")
+    if os.path.exists(os.path.join(dest, name + ".rws")):
+        return []
+    os.makedirs(dest, exist_ok=True)
+    copy(src, os.path.join(dest, name + ".rws"))
+    done = [src]
+    for src, dst in ((rebuild_stamp_path(source_saves, name), rebuild_stamp_path(dest, name)),
+                     (os.path.join(labels, name + ".txt"),
+                      os.path.join(here, "JawaBenchReviewSigns", name + ".txt"))):
+        if os.path.exists(src) and not os.path.exists(dst):
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            copy(src, dst)
+            done.append(src)
+    return done
+
+
 def bring_save(names, here, others, copy=shutil.copy2):
-    """Copy the first of `names` that is in no Saves folder of `here` but in one of `others` (other games' save-data
-    folders), with its sign sidecar (JawaBenchReviewSigns/<name>.txt: the station labels). -> [what was copied]. A save
-    already here is never overwritten."""
-    done = []
+    """Copy the first missing named save from another game, with labels and rebuild stamp."""
     for name in names:
         if os.path.exists(os.path.join(here, "Saves", name + ".rws")):
-            return done
-        for o in others:
-            src = os.path.join(o, "Saves", name + ".rws")
-            if os.path.exists(src):
-                os.makedirs(os.path.join(here, "Saves"), exist_ok=True)
-                copy(src, os.path.join(here, "Saves", name + ".rws"))
-                done.append(src)
-                stamp_src = rebuild_stamp_path(os.path.join(o, "Saves"), name)
-                stamp_dst = rebuild_stamp_path(os.path.join(here, "Saves"), name)
-                if os.path.exists(stamp_src) and not os.path.exists(stamp_dst):
-                    copy(stamp_src, stamp_dst)
-                    done.append(stamp_src)
-                side = os.path.join(o, "JawaBenchReviewSigns", name + ".txt")
-                if os.path.exists(side) and not os.path.exists(os.path.join(here, "JawaBenchReviewSigns", name + ".txt")):
-                    os.makedirs(os.path.join(here, "JawaBenchReviewSigns"), exist_ok=True)
-                    copy(side, os.path.join(here, "JawaBenchReviewSigns", name + ".txt"))
-                    done.append(side)
-                return done
-    return done
+            return []
+        for other in others:
+            if os.path.exists(os.path.join(other, "Saves", name + ".rws")):
+                return copy_walk_save(name, here, os.path.join(other, "Saves"),
+                                      os.path.join(other, "JawaBenchReviewSigns"), copy)
+    return []
+
+
+def recover_walk_save(want, save, mod, here, others, rebuild=False, rebuild_hash=None):
+    """Find a compatible exact or dated keeper before rebuilding, then copy it from games or stores if needed.
+    Candidate checks use save_decision; unrelated names and incompatible saves never become the standing walk."""
+    local = os.path.join(here, "Saves")
+    decision = save_decision(want, local, save, rebuild, rebuild_hash=rebuild_hash)
+    if rebuild or decision[0] != "rebuild":
+        return decision, []
+    import rmpaths
+    folders = [(os.path.join(d, "Saves"), os.path.join(d, "JawaBenchReviewSigns")) for d in [here] + others]
+    folders += [(rmpaths.rm_str("range_saves", mod), None),
+                (os.path.join(REPO, "design", "concepts", mod, "version", "range_saves"), None)]
+    family = re.compile(re.escape(save) + r"(?:_SMALL|_\d{8}_\d{6}(?:_SMALL)?)?$")
+    for folder, labels in folders:
+        paths = glob.glob(os.path.join(folder, save + "*.rws")) + glob.glob(os.path.join(folder, save + "*.rws.gz"))
+        candidates = []
+        for path in paths:
+            name = os.path.basename(path).removesuffix(".gz").removesuffix(".rws")
+            if family.fullmatch(name):
+                candidates.append((name, path))
+        # Exact names first, then dated keepers newest first; try the next candidate when one cannot load.
+        candidates.sort(key=lambda row: (row[0] in (save, save + "_SMALL"), row[0]), reverse=True)
+        for name, path in candidates:
+            dest = os.path.join(local, name + ".rws")
+            if os.path.exists(dest) and os.path.abspath(path) != os.path.abspath(dest):
+                continue                        # a foreign copy never overwrites the named game's own save
+            with tempfile.TemporaryDirectory(prefix="walk-save-") as tmp:
+                source = folder
+                if path.endswith(".gz"):
+                    source = tmp
+                    with gzip.open(path, "rb") as src, open(os.path.join(tmp, name + ".rws"), "wb") as dst:
+                        shutil.copyfileobj(src, dst)
+                    stamp = rebuild_stamp_path(folder, name)
+                    if os.path.exists(stamp):
+                        shutil.copy2(stamp, rebuild_stamp_path(tmp, name))
+                picked = save_decision(want, source, name, rebuild_hash=rebuild_hash)
+                if picked[0] == "rebuild":
+                    continue
+                copied = copy_walk_save(name, here, source, labels or os.path.join(folder, "JawaBenchReviewSigns"))
+                if copied:
+                    copied = [path if p.endswith(".rws") else os.path.join(folder, os.path.basename(p))
+                              if os.path.dirname(p) == tmp else p for p in copied]
+                return picked, copied
+    return decision, []
 
 
 def restart_why(want, running, deployed_changed):
@@ -981,7 +1032,7 @@ class Run:
     def stop_game(self, why):
         if not self.is_up():
             return
-        args = ["stop", "--instance", self.letter, "--for", "walk_stage %s: %s" % (self.mod, why)]
+        args = ["stop", "--force", "--instance", self.letter, "--for", "walk_stage %s: %s" % (self.mod, why)]
         if self.despite:
             args += ["--despite-hold", self.despite]
         rc, text = self.gi(*args)
@@ -1071,11 +1122,11 @@ class Run:
         here = userdata(self.letter)
         saves = os.path.join(here, "Saves")
         others = [userdata(n) for n in G.instances() if n != self.letter]
-        got = bring_save([cfg["save"] + "_SMALL", cfg["save"]], here, others)
-        if got:
-            self.row("bring", "copied from the other game: %s" % ", ".join(_win(x) for x in got))
         rb_hash = rebuild_digest(cfg, REPO)
-        action, name, why = save_decision(self.want, saves, cfg["save"], self.rebuild, rebuild_hash=rb_hash)
+        (action, name, why), got = recover_walk_save(self.want, cfg["save"], self.mod, here, others,
+                                                     self.rebuild, rebuild_hash=rb_hash)
+        if got:
+            self.row("bring", "copied standing walk: %s" % ", ".join(_win(x) for x in got))
         if action == "rebuild" and not cfg.get("rebuild"):
             raise Stop("save", "%s cannot be loaded (%s) and walk_stage.json has no rebuild steps" % (cfg["save"], why))
         self.row("decide", "%s %s: %s" % (action, name or "", why))

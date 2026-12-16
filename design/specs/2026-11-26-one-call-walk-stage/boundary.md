@@ -127,7 +127,8 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
 - **a-save-built-before-a-rebuild-script-edit-is-rebuilt.** When `walk_stage.json` has a `rebuild` block, `walk_stage.py`
   hashes the `rebuild` config and every script file its `run` steps invoke (`rebuild_digest`) and writes a
   `<save>.walk_rebuild.sha256` sidecar beside each rebuilt save (copied alongside `.rws` by `bring_save`). A save whose
-  sidecar is missing or differs from the current digest is rebuilt instead of loaded. Why: Pyrelands arrival 3
+  sidecar records a different digest is rebuilt instead of loaded. A missing sidecar is no evidence that a standing
+  save is stale; saves made before stamp recording remain loadable. Why: Pyrelands arrival 3
   (2026-12-14) edited `walk_build.py` in `abb151c2f7`, then `walk_stage.py` copied and loaded the older
   `PYRELANDS_0.3.0_WALK.rws` from another game because its mod list still matched, silently dropping every staging fix.
 - **a-not-ready-line-stays-one-line.** When a staging stop or game-name error carries a multi-line reason (such as a
@@ -185,3 +186,24 @@ file per station, on disk), `no_model_process`. READY is printed only after the 
 0 hostile pawns, the tick unmoved over 2 s and after the captures, one picture per station, and no exception since the
 load (jawa/first_exception) or in the cold load's Player.log. The game is held for the whole staging (game_lock.run): a
 held game is refused, exit 75, and work goes to another game.
+
+## Standing walk recovery (2026-12-15)
+
+The configured walk name is a family: keepers written by staging have the suffix `_YYYYMMDD_HHMMSS`.
+Offline simulation: yes; temporary Saves folders and a compressed store copy decide file selection, byte identity,
+sidecar copying and stage dispatch without a game.
+
+- **a-dated-walk-is-loaded-without-rebuilding.** Before rebuilding, staging tries the configured name and its SMALL
+  twin, then dated keepers newest first, in the named game and the other local games. A compatible candidate passes
+  the same mod-list, removed-class and recorded rebuild-stamp checks. A candidate from another game is copied with
+  its labels and rebuild stamp under its own name; existing local saves are never overwritten. An incompatible
+  candidate does not hide a later compatible candidate. `--rebuild` still asks for a rebuild.
+- **a-stored-walk-is-loaded-without-rebuilding.** If games hold no compatible keeper, staging tries the same family
+  in the runtime `range_saves/<Mod>` store and the repo's `version/range_saves` store. A gzip store copy is expanded
+  into the game's Saves folder with identical save bytes, under its own name, and with any label and stamp sidecars.
+  Other walk families are never selected.
+- **a-walk-restart-does-not-wait-for-a-graceful-close.** A staging restart sends `game_instance stop --force` for
+  its named instance. The existing stop's process ownership, pipe hold and bridge checks still decide permission.
+  An unsuccessful stop is a staging fault; a game that is already down receives no stop.
+
+Enforced by: `src/RimMandrake/Utils/selftest_walk_stage.py`.

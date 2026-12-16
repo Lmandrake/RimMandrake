@@ -1409,7 +1409,7 @@ def t_a_rebuild_child_shares_the_bridge_lineage():
 def t_a_save_built_before_a_rebuild_script_edit_is_rebuilt():
     """Pyrelands walk_look arrival 3 (2026-12-14): walk_build.py was fixed (abb151c2f7), then walk_stage.py copied
     and loaded the older PYRELANDS_0.3.0_WALK.rws from another game because its mod list still matched. A save whose
-    rebuild stamp is missing or differs from the current rebuild config and run scripts must trigger a rebuild."""
+    recorded rebuild stamp differs from the current rebuild config and run scripts must trigger a rebuild."""
     d = tempfile.mkdtemp()
     try:
         repo = os.path.join(d, "repo")
@@ -1427,7 +1427,7 @@ def t_a_save_built_before_a_rebuild_script_edit_is_rebuilt():
         S = os.path.join(here, "Saves")
         save(here, "WALK", LIST)
         a, n, why = W.save_decision(LIST, S, "WALK", rebuild_hash=h1)
-        check("unstamped_save_rebuilds_when_rebuild_hash_given", a == "rebuild" and "stamp" in why, "%s %s %s" % (a, n, why))
+        check("unstamped_standing_save_is_still_loadable", (a, n) == ("load", "WALK"), "%s %s %s" % (a, n, why))
 
         W.write_rebuild_stamp(S, "WALK", h1)
         a, n, why = W.save_decision(LIST, S, "WALK", rebuild_hash=h1)
@@ -1454,6 +1454,7 @@ def t_a_save_built_before_a_rebuild_script_edit_is_rebuilt():
         stage_here = os.path.join(d, "stage_here")
         stage_saves = os.path.join(stage_here, "Saves")
         save(stage_here, "WALK", LIST)
+        W.write_rebuild_stamp(stage_saves, "WALK", h1)
         R = W.Run("M", "ArchBig", os.path.join(d, "stage_out"))
         R.letter, R.want, R.spec = "a", list(LIST), {"tier": "t"}
 
@@ -1472,7 +1473,7 @@ def t_a_save_built_before_a_rebuild_script_edit_is_rebuilt():
         ):
             R.stage(cfg)
         dispatched = phase_mock.call_args.args[0] if phase_mock.call_count == 1 else {}
-        check("stage_rebuilds_unstamped_save_and_writes_rebuild_stamp",
+        check("stage_rebuilds_stale_save_and_writes_rebuild_stamp",
               dispatched.get("action") == "rebuild"
               and W.read_rebuild_stamp(stage_saves, "WALK_REBUILT_1") == h2
               and W.read_rebuild_stamp(stage_saves, "WALK") == h2,
@@ -1484,8 +1485,119 @@ def t_a_save_built_before_a_rebuild_script_edit_is_rebuilt():
         shutil.rmtree(d)
 
 
+def t_a_dated_walk_is_loaded_without_rebuilding():
+    import game_instance
+    with tempfile.TemporaryDirectory() as d:
+        here, other = os.path.join(d, "a"), os.path.join(d, "b")
+        cfg = {"save": "WALK", "stations": [], "rebuild": {"save_as": "WALK", "steps": [{"ticks": 1}]}}
+        digest = W.rebuild_digest(cfg)
+        older, newest, wrong = "WALK_20261214_010000", "WALK_20261215_010000", "WALK_20261215_020000"
+        for name, mods in ((older, LIST), (newest, LIST), (wrong, ["wrong.mod"])):
+            save(other, name, mods)
+            W.write_rebuild_stamp(os.path.join(other, "Saves"), name, digest)
+        os.makedirs(os.path.join(other, "JawaBenchReviewSigns"))
+        labels = os.path.join(other, "JawaBenchReviewSigns", newest + ".txt")
+        with open(labels, "w") as f:
+            f.write("walk station labels")
+        r = W.Run("M", "ArchBig", os.path.join(d, "out"))
+        r.letter, r.want = "a", LIST
+        def phase_result(job):
+            if job["action"] != "load":
+                save(here, newest, LIST)
+            return {"ok": True, "save": newest}
+        with (patch.object(W, "userdata", side_effect=lambda n: here if n == "a" else other),
+              patch.object(game_instance, "instances", return_value=["a", "b"]),
+              patch.object(r, "phase", side_effect=phase_result) as phase,
+              contextlib.redirect_stdout(io.StringIO())):
+            r.stage(cfg)
+        job = phase.call_args.args[0]
+        copied = os.path.join(here, "Saves", newest + ".rws")
+        check("a_dated_walk_is_loaded_without_rebuilding", (job["action"], job["save"]) == ("load", newest), str(job))
+        check("dated_walk_copy_keeps_save_identity", os.path.exists(copied) and
+              open(copied, "rb").read() == open(os.path.join(other, "Saves", newest + ".rws"), "rb").read())
+        check("dated_walk_copy_keeps_labels_and_stamp", os.path.exists(os.path.join(here, "JawaBenchReviewSigns", newest + ".txt"))
+              and W.read_rebuild_stamp(os.path.join(here, "Saves"), newest) == digest)
+        # The local dated keeper must be found on the next staging too.
+        with (patch.object(W, "userdata", return_value=here), patch.object(game_instance, "instances", return_value=["a"]),
+              patch.object(r, "phase", side_effect=phase_result) as phase,
+              contextlib.redirect_stdout(io.StringIO())):
+            r.stage(cfg)
+        check("local_dated_keeper_is_reused", phase.call_args.args[0]["action"] == "load")
+        decision, copied = W.recover_walk_save(LIST, "WALK", "M", here, [other], rebuild=True, rebuild_hash=digest)
+        check("explicit_walk_rebuild_is_preserved", decision[0] == "rebuild" and not copied)
+
+
+def t_a_stored_walk_is_loaded_without_rebuilding():
+    import gzip
+    import game_instance
+    import rmpaths
+    with tempfile.TemporaryDirectory() as d:
+        repo, here, data = (os.path.join(d, x) for x in ("repo", "here", "data"))
+        cfg = {"save": "WALK", "stations": [], "rebuild": {"save_as": "WALK", "steps": [{"ticks": 1}]}}
+        for runtime in (False, True):
+            name = "WALK_20261215_030000"
+            store = os.path.join(data, "range_saves", "M") if runtime else os.path.join(repo, "design", "concepts", "M", "version", "range_saves")
+            os.makedirs(store, exist_ok=True)
+            save(d, "fixture", LIST)
+            raw = open(os.path.join(d, "Saves", "fixture.rws"), "rb").read()
+            opener, suffix = (open, ".rws") if runtime else (gzip.open, ".rws.gz")
+            with opener(os.path.join(store, name + suffix), "wb") as f:
+                f.write(raw)
+            if not runtime:
+                W.write_rebuild_stamp(store, name, W.rebuild_digest(cfg, repo))
+                os.makedirs(os.path.join(store, "JawaBenchReviewSigns"))
+                with open(os.path.join(store, "JawaBenchReviewSigns", name + ".txt"), "w") as f:
+                    f.write("stored labels")
+            # The runtime copy is a legacy keeper without a stamp; absence alone is no rebuild reason.
+            with gzip.open(os.path.join(store, "WALK_OTHER_20261216_030000.rws.gz"), "wb") as f:
+                f.write(raw)
+            r = W.Run("M", "ArchBig", os.path.join(d, "out"))
+            r.letter, r.want = "a", LIST
+            def phase_result(job):
+                if job["action"] != "load":
+                    save(here, name, LIST)
+                return {"ok": True, "save": name}
+            with (patch.object(W, "REPO", repo), patch.object(W, "userdata", return_value=here),
+                  patch.object(game_instance, "instances", return_value=["a"]),
+                  patch.dict(os.environ, {"RM_DATA_ROOT": data}),
+                  patch.object(rmpaths, "rm_str", side_effect=lambda *parts: os.path.join(data, *parts)),
+                  patch.object(r, "phase", side_effect=phase_result) as phase,
+                  contextlib.redirect_stdout(io.StringIO())):
+                r.stage(cfg)
+            job = phase.call_args.args[0]
+            check("a_stored_walk_is_loaded_without_rebuilding_" + str(runtime),
+                  (job["action"], job["save"]) == ("load", name), str(job))
+            dest = os.path.join(here, "Saves", name + ".rws")
+            check("stored_walk_expands_identical_save_bytes_" + str(runtime),
+                  os.path.exists(dest) and open(dest, "rb").read() == raw)
+            if not runtime:
+                check("stored_walk_keeps_stamp_and_labels",
+                      W.read_rebuild_stamp(os.path.join(here, "Saves"), name) == W.rebuild_digest(cfg, repo)
+                      and os.path.exists(os.path.join(here, "JawaBenchReviewSigns", name + ".txt")))
+            shutil.rmtree(here, ignore_errors=True)
+            shutil.rmtree(store)
+
+
+def t_a_walk_restart_does_not_wait_for_a_graceful_close():
+    r = W.Run("M", "ArchBig", "unused", despite="authorized staging")
+    r.letter = "a"
+    with (patch.object(r, "is_up", return_value=True), patch.object(r, "gi", return_value=(0, "stopped")) as gi,
+          contextlib.redirect_stdout(io.StringIO())):
+        r.stop_game("a new deploy")
+    args = gi.call_args.args
+    check("a_walk_restart_does_not_wait_for_a_graceful_close", "--force" in args and
+          args[args.index("--instance") + 1] == "a" and "--despite-hold" in args, str(args))
+    with patch.object(r, "is_up", return_value=True), patch.object(r, "gi", return_value=(3, "held")):
+        error = raises_stop(r.stop_game, "a new deploy")
+    check("held_walk_stop_remains_a_fault", error is not None)
+    with patch.object(r, "is_up", return_value=False), patch.object(r, "gi") as gi:
+        r.stop_game("a new deploy")
+    check("down_walk_game_is_not_stopped", not gi.called)
+
+
 def main():
-    for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
+    for t in (t_a_dated_walk_is_loaded_without_rebuilding, t_a_stored_walk_is_loaded_without_rebuilding,
+              t_a_walk_restart_does_not_wait_for_a_graceful_close, t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
               t_a_logged_exception_is_found, t_a_save_comes_with_its_labels,
               t_the_model_watch_can_see, t_the_model_watch_can_read_processes_without_proc,
