@@ -81,6 +81,7 @@ def write_mod(mods_dir: Path, folder: str, pid: str, name: str, steam_id: str = 
 def main():
     # 1. game_is_running() distinguishes non-zero exit from "not running"
     orig_run = sms.subprocess.run
+    original_detector = sms.game_is_running
     try:
         def _fake(rc, out):
             return lambda *a, **kw: subprocess.CompletedProcess(a[0], rc, stdout=out, stderr="")
@@ -93,6 +94,17 @@ def main():
         sms.subprocess.run = _fake(0, "RimWorldWin64.exe  1234 Console\n")
         check("game_is_running returns True when RimWorldWin64.exe is listed",
               sms.game_is_running() is True)
+
+        sms.subprocess.run = _fake(0, "RimWorld.exe  5678 Console\n")
+        check("game_is_running returns True when RimWorld 1.7 is listed",
+              sms.game_is_running() is True)
+        with tempfile.TemporaryDirectory() as tmp:
+            with patched_env(Path(tmp)):
+                # Exercise the real detector through --apply, before any file reads.
+                sms.game_is_running = original_detector
+                rc, out = run_cli(["--apply", "--saves", "none"])
+                check("apply refuses a RimWorld 1.7 process before writing files",
+                      rc != 0 and "RimWorld is RUNNING" in out, "rc=%s out=%r" % (rc, out))
 
         sms.subprocess.run = _fake(0, "explorer.exe  999 Console\n")
         check("game_is_running returns False when rc=0 and RimWorldWin64.exe absent",

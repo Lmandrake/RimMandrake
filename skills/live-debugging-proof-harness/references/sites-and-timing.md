@@ -129,8 +129,10 @@ roof and things. Anything left in the rect gives `UNMEASURED/SITE` and returns F
 
 - **A clock jump undrafts and turns the season.** Right after `jawa/time_set_ticks` every drafted pawn has no job; on
   its first tick it takes `Wait_Combat` with the whole jump counted as waiting, and AutoUndrafter frees it at once.
-  Give each held pawn an ordered plain Wait at its cell right after the jump, and re-draft held pawns (undraft, then
-  draft, no tick between) at least every 5,000 ticks. Each jump to the next local noon moves the calendar a day, so a
+  Give each idle held pawn an ordered plain `Wait` at its cell right after the jump, and refresh idle holds before
+  5,000 ticks pile up (`src/RimMandrake/Graffiti/validation.py` `_keep_holds` and `_refresh_holds`). Never undraft then
+  draft to refresh a hold: undrafting runs the think tree immediately, before any tick, so a job giver can act and
+  change the state under test. Leave held pawns on other jobs alone. Each jump to the next local noon moves the calendar a day, so a
   scene that reads at noon 30 times turns the season: land a jump past noon on the same date a year on (60 days of
   60,000 ticks). Measured: Graffiti visit 1 lost hours to freed holds; DirectSun's settings scene read "heat gone" with
   the colonist meditating elsewhere, and Fall at -7.5 C with the rice gone.

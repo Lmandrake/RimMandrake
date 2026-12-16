@@ -99,7 +99,7 @@ def game_is_running():
         return None
     if r.returncode != 0:
         return None
-    return "RimWorldWin64.exe" in r.stdout
+    return any(name in r.stdout for name in ("RimWorldWin64.exe", "RimWorld.exe"))
 
 
 def _rev(v):

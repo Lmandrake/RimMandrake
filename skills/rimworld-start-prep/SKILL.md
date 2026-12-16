@@ -423,7 +423,7 @@ python3 skills/rimworld-start-prep/scripts/sync_mod_state.py --apply    # write
   included. Name the saves with `--saves "<name>"`, or pass `--saves none` for the two Config files only.
   `infrastructure/agents/CHARTER.md` (savegame writes) binds a canonical save.
 - The script backs each file up beside the original before it writes.
-- The script refuses while any `RimWorldWin64.exe` runs, ArchSmall included. If `game_instance.py status` shows that
+- The script refuses while any `RimWorldWin64.exe` (1.6) or `RimWorld.exe` (1.7) runs, ArchSmall included. If `game_instance.py status` shows that
   ArchBig is down and only ArchSmall runs, use `--force-running`.
 
 **Decide `--apply` yourself, and log it** (`design/RimMandrake/delegation_policy.md`;

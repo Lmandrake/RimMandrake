@@ -82,7 +82,7 @@ What these two messages mean in practice: §5, "The pipeline fixes its own defec
 
 1. **[HIS]** The pipeline moves **whole versioned mods**, not tickets. Tickets stay in RimFlow.
 2. **[HIS]** Ideas wait at an intake. A mod then passes eight stages. The first five are Designer, preflight, offline build, offline blind challenge and offline game-logic testing. The last three are in-game acceptance, pre-human check and human live walk.
-   - **[HIS, 2026-11-17]** The pre-human check judges nothing. One fresh reader reads once and writes his walk brief. The reader has no veto (§4 Stage 7).
+   - **[CONDUCTOR, 2026-12-13]** A program writes the brief; Stage 7 stages the walk and requires a fresh judge's READY look (§4 Stage 7).
    - **[HIS, by card 2026-11-13]** Stages 4 and 5 run as one stage, tests first (§8, decision 1).
 3. **[HIS]** A judge that finds a fault at Stages 4 and 5 fixes it at once and shows it working. One fresh reader that did not make the fix validates it (his ruling of 2026-11-20). The rounds are counted on the mod.
    - Read each version's round allowance with `./pipe settings mod_pipeline.blind_cycles_per_version`. A round challenges only checks of bars new or changed in that version. A round beyond the allowance needs the Conductor's decision (§8, decision 3).
@@ -123,7 +123,7 @@ flowchart TD
     S3["STAGE 3 · OFFLINE BUILD<br/>build it, write every bar's check<br/>(seen failing first), and every test<br/>the builder can think of"]
     S4["STAGES 4 AND 5 · ONE STAGE, TESTS FIRST<br/>first: game-logic tests written from the bars alone,<br/>rules and maths over many cases, no game;<br/>then: code review, planted faults,<br/>rerun of the builder's tests"]
     S6["STAGE 6 · IN-GAME ACCEPTANCE<br/>dense prepared maps, scripts decide,<br/>explore, many screenshots;<br/>exit: the build match (a program)"]
-    S7["STAGE 7 · WALK BRIEF<br/>one fresh reader writes his brief;<br/>judges nothing, no veto"]
+    S7["STAGE 7 · WALK BRIEF<br/>program writes the brief;<br/>fresh judge looks at the staged walk"]
     S8["STAGE 8 · HUMAN LIVE WALK<br/>Mandrake, on prepared saves"]
     PASS(["VERSION PASSED<br/>pass record written; the mod rests"])
 
@@ -174,7 +174,7 @@ Plain-text version of the same map:
 
 **[CARRIED]** the roads back from 6 and 8 (rule 2, "lowest stage, touched line items only"); the Divergent road (Design Versions ruling).
 
-**[HIS, 2026-11-17]** Stage 7 has no road back. Stage 7 judges nothing. What the Stage 7 reader notices goes into the walk brief or onto a ticket.
+**[CONDUCTOR, 2026-12-13]** Stage 7 stages the walk and requires a READY look. A NOT READY look sends its faults to the builder while the stage stays put. An optional brief reader has no veto.
 
 **[PROPOSAL]** The numbers 6 to 8 stay unchanged after the merge. (This comes from the recommendation that he answered: one ordered stage, still reported as "Stage 4" and "Stage 5", so that his numbers 6 to 8 do not move. The card did not rule on numbering.) The road from "passed" back to intake is also a proposal.
 
@@ -384,18 +384,20 @@ The fastest methods:
 
 ### Stage 7: Pre-human check, the walk brief
 
-**[HIS, 2026-11-17]** Stage 7 judges nothing. He asked "What is step 7 in the maturation pipeline other than redundancy with just-passed judges?" and approved the change. The judges have judged. The build match (Stage 6) has kept only the verdicts that count on the build he walks. What is left is one fresh read that prepares his walk.
+The program writes the walk brief from recorded evidence. The Conductor's 2026-12-13 decision adds a staged
+walk and a fresh judge's READY look before `his_walk`. This contract supersedes the mandatory fresh brief writer
+and the old claim that Stage 7 has no judging. Contract and tests:
+`design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md`.
 
 | | | mark |
 |---|---|---|
-| Purpose | Prepare his walk: one fresh read of the evidence "as not merely sufficient but consistent and not containing obvious anomalies beyond the stated goals that would waste a human's review time". What the read finds goes into his brief or onto a ticket. The read refuses nothing. | HIS (the quote); HIS, 2026-11-17 (no veto) |
-| Who | ONE fresh reader that made none of the evidence writes: no stage move of this version and no in-game row. `maturation.py` refuses a brief whose `written_by` names a unit that made either. | HIS, 2026-11-17; CARRIED (user-level rule, 2026-10-22: "Read it first and see if it's obviously broken... before wasting a human's time") |
-| Model tier | A reading role, one run. | PROPOSAL |
-| Inputs | Everything from stages 2 to 6: records, test rows, screenshots, the savegame, the build match's reading, the journal and the commits since his last look, the mod's open tickets. | PROPOSAL |
-| Outputs | The walk brief, `design/concepts/<Mod>/version/walk_brief/arrival_<N>.md` (N = arrivals at this stage), under four headings: what to open; what changed since his last look; "known, not fixed: you need not report these"; what it noticed first. Role: `src/RimMandrake/rimflow/roles/walk_brief.md`. | HIS, 2026-11-17; CARRIED (rule 4) |
-| Exit ("ready" means) | The brief is written, its four headings filled, by a fresh reader. The reader has NO veto: a finding goes into the brief or onto a ticket, never down a road. No `--steward-confirms`. | HIS, 2026-11-17 |
-| Road back | None. | HIS, 2026-11-17 |
-| Tracked on the mod | Arrivals at this stage (`pre_human_arrivals`). Each arrival is one release candidate: 0.1.0-rc.1, 0.1.0-rc.2. Version numbering is unchanged. | CARRIED ("A judge round is a release candidate") with a PROPOSAL about what counts as a round (open question); HIS, 2026-11-17: the rc count per arrival stays |
+| Purpose | Prepare the user's walk from the records and inspect the staged walk before the user opens it. | CONDUCTOR, 2026-12-13 |
+| Who | `maturation.py::render_walk_brief` writes the brief. The walk-look unit stages the walk and runs the independent judge. `roles/walk_brief.md` is an optional fresh reader that the Conductor may launch. | BUILT; CONDUCTOR, 2026-12-13 |
+| Inputs | Version records, test rows, walk configuration, savegame and the walk look's captures on the current build. | BUILT |
+| Outputs | `design/concepts/<Mod>/version/walk_brief/arrival_<N>.md`, with the four headings, and `walk_look_arrival_<N>.json`. N is `pre_human_arrivals`. Generated briefs use `written_by: program`; a hand-written supplement names an independent unit. | BUILT |
+| Exit ("ready" means) | The brief is complete and this arrival's look is READY on the current build. A missing look, NOT READY or COULD NOT LOOK does not satisfy the exit. No `--steward-confirms`. | CONDUCTOR, 2026-12-13 |
+| Faults | A NOT READY look goes to the builder for repair; the stage stays put. An optional brief reader has no separate veto. Only the user passes the walk. | CONDUCTOR, 2026-12-13 |
+| Tracked on the mod | Arrivals at this stage (`pre_human_arrivals`), the brief, the walk look and its build. Version numbering is unchanged. | BUILT |
 
 ### Stage 8: Human live walk
 
@@ -586,7 +588,7 @@ Built on these words (item `RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_
 | 2, Code check | selftests, lints, review, planted faults | Split. The builder's own checks are Stage 3. The blind review and the planted-fault challenge are Stage 4. | HIS |
 | 3, Logic off-game | kernels, random cases, conservation | Split. Writing them is Stage 3. Running and challenging them blind is the first part of Stages 4 and 5, before the code is opened. | HIS; the order HIS by card 2026-11-13 |
 | 4, In-game proof | a script's verdict through the game | Stage 6 | HIS |
-| 5, Pre-look | a fresh judge on the scene and the art | Stage 6, where the scene and the art are looked at during the test. Stage 7 is a fresh read with no veto (HIS, 2026-11-17): what it notices goes into his walk brief or onto a ticket. | HIS |
+| 5, Pre-look | a fresh judge on the scene and the art | Stage 6, where the scene and the art are looked at during the test. Stage 7 now needs a READY look at the staged walk (CONDUCTOR, 2026-12-13; current contract in §4 Stage 7). | HIS |
 | 6, Owner look | Mandrake on a labelled save | Stage 8 | HIS |
 
 **Retired by this map, if he accepts it:** the 0 to 6 numbers. The file of the earlier map keeps its rules and gets a banner that points here. **[PROPOSAL]**
@@ -643,7 +645,7 @@ The schemes come from the inventory of 2026-11-12 (`design/RimMandrake/validatio
 | Second-model review, planted faults, mutation testing, replay of recorded test outputs | 4 |
 | Logic kernels with random cases, parity between the C# and Python versions, geometry libraries, shipped-settings sweep with conservation laws | written in 3, challenged in 5 |
 | Load checks, each mod's in-game script, north-star suites and driver, shared scene runner, matrix scenes, the one refusing gate | 6 |
-| Open and checklist pre-look judges, the frame judge, prereview record | 6, where the scene and the art are looked at (PROPOSAL). Stage 7 is one fresh reader with no veto (HIS, 2026-11-17). |
+| Open and checklist pre-look judges, the frame judge, prereview record | 6, where the scene and the art are looked at (PROPOSAL). Stage 7 now needs a READY look at the staged walk (CONDUCTOR, 2026-12-13). |
 | Art evaluation and offline art checks | see the open question "Where art sits" |
 | Owner sittings, keeper saves, review sheets, the first-look savegame | 8 |
 | Test Pilot (one live debugging sitting on a stubborn fault) | beside Stage 6, when a line item keeps failing in game |
@@ -775,7 +777,7 @@ The steward is the Conductor (his card: "The Conductor, always"). No program is 
 | Stage 3, as "reconcile" | Build the missing tests, failing first. Build anything a bar needs that does not exist. | Tickets used; tokens. |
 | Stages 4 and 5 | One fresh blind agent, tests first (§8, decision 1): its own game-logic tests from the bars, then the code. The round covers the bars new or changed in the version. Fix in place; one fresh reader of each mod fix. Read the version allowance with `./pipe settings mod_pipeline.blind_cycles_per_version`; a round beyond it needs the Conductor's decision (decision 3). | Rounds; what each lane found; tests edited. |
 | Stage 6 | One dense prepared map on the minimal mod list, on one game. Scripts decide. Screenshots. | Rows; strange things; wall time. |
-| Stage 7 | One fresh reader over everything. | The walk brief. |
+| Stage 7 | Program-written brief and a fresh judge's look at the staged walk. | The walk brief and READY look on the current build. |
 | Stage 8 | His walk. | His words; the pass record, or the list that sends it back. |
 
 At every stage change the steward writes three things in the journal:

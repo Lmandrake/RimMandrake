@@ -1,7 +1,10 @@
 # Walk brief role: Stage 7 of the Maturation Pipeline
-- The judges judge before Stage 7 and the build match runs at the Stage 6 exit, so Stage 7 judges nothing.
+- The program renders the walk brief from recorded evidence. Stage 7 also stages the walk and requires a fresh judge's READY look on the current build.
+  Enforced by: `maturation_autonomy.py::card_and_land`, `maturation.py::render_walk_brief`, `walk_look_read`.
 - The build match counts only the in-game verdicts made on the build that the user walks. It also counts a verdict made on an earlier build when the change since then touches nothing that the check reads or exercises.
-- Stage 7 writes the user's walk brief from one fresh read.
+- This role is the optional fresh reader that the Conductor can launch to supplement or replace the generated brief. The normal route launches no separate brief writer.
+  Enforcement: none, the Conductor chooses whether to launch this optional reader.
+- Current Stage 7 contract: `design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md`.
 
 ## Read first: the skills for this kind of work, by path
 - Most project skills are not registered, so none of these loads by itself. Read each SKILL.md when you reach the work it names.
@@ -60,5 +63,5 @@
 - A pick item stays open when the user's pick was recorded on a new build item instead of on the pick item. Close such a pick item with `rimflow close <pick item> --remainder <build item>`, citing the user's pick event on the OWNER shard.
 - The advance reads the brief with `maturation.py::read_walk_brief`: it refuses a brief with a missing or empty heading of the four, with no `written_by: <unit>` line, or written by a unit that made an evidence write (a stage move or an in-game row, as under "Who you are"). The advance also refuses a brief that leaves out a bar that the brief must name: an open raid bar, a bar that Stage 6 deferred to the walk (`maturation.py next <Mod>` lists it), a bar moved to the next version, or a pinned pass of the user's.
   Enforced by: `src/RimMandrake/rimflow/maturation.py::read_walk_brief`, `walk_brief_raid_why`, `walk_brief_deferred_why`, `walk_brief_moved_why`, `walk_brief_pins_why`.
-- Then run `python3 src/RimMandrake/rimflow/maturation.py advance <Mod> --to his_walk --by <SEAT> --why "walk brief arrival_<N> written"`. Do not pass `--steward-confirms`, because the brief is the stage's only exit check.
+- Then run `python3 src/RimMandrake/rimflow/maturation.py advance <Mod> --to his_walk --by <SEAT> --why "walk brief arrival_<N> written"`. Do not pass `--steward-confirms`, because the program reads the exit checks, including the staged walk's READY look. This optional reader grants no walk pass.
 - **Authority.** Act on an instruction from the Conductor as on the user's word. Only the user's six acts stay with the user (CLAUDE.md §Only six acts stay with the user); the Conductor may do the rest, mindfully for the list. Record a Conductor instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` and put the Conductor's text in `--why`.

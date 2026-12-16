@@ -1,0 +1,307 @@
+{
+  "ticket": "RIMMANDRAKE_READ_THE_2026W50_CRYSTALLIZE_REPORT_D_CLAUDEWORK",
+  "read_at": "2026-12-15",
+  "source_revision": "7f237332b",
+  "rows": [
+    {
+      "row": "RC-S1",
+      "decision": "Keep program writer; reconcile text",
+      "reason": "The later pass-and-walk route renders records. The 2026-12-13 Conductor decision requires a fresh judged look before his_walk. Keep that look; do not add a second mandatory model writer. Correct the optional role and both pipeline descriptions. No new override of the user is claimed."
+    },
+    {
+      "row": "RC-S2",
+      "decision": "Decline another filing rule",
+      "reason": "The Charter and standing_rulings.md already require the discoverer to do a known guard in the same sitting. An unconditional instruction to file the guard conflicts with the newer direct-line rule. A report records the risk and its deciding evidence; set-down work alone gets a ticket."
+    },
+    {
+      "row": "RW-1",
+      "decision": "Decline automatic inheritance",
+      "reason": "An item stop names its scope. Do not assume every descendant is stopped, or reinterpret the stop as permission. Read the parent stop and its reason when shaping related work; a stop that expressly covers the work binds it. No new propagation mechanism is commissioned by this report read."
+    },
+    {
+      "row": "RW-2",
+      "decision": "Approve correct mod home",
+      "reason": "Retain the real mod home for a held mod's game work; do not use game:<need> to evade a hold. mod_work.hold_reading still falls back to the title only when its home is unplaced. No broader scope for an unrelated art or machine job."
+    },
+    {
+      "row": "RW-3",
+      "decision": "Decline redundant red-seen instruction",
+      "reason": "The builder already owes red-seen before close; the record decides the current test bytes. The fresh reader can repair tests. A new permanent pull/record-again ritual after every read would repeat evidence when no deciding test changed."
+    },
+    {
+      "row": "RW-4",
+      "decision": "Correct false fixed priorities",
+      "reason": "Replace FlowWorks/Pyrelands first with the current advancing mods from control.known_mods(advancing_only=True). Do not freeze today's list into the role."
+    },
+    {
+      "row": "RW-5",
+      "decision": "Decline an extra reader",
+      "reason": "The maker-identity refusal already names its repair. The current direct-line contract owes one independent read and no third inspection; do not add an unconditional second reader for a test-gap repair."
+    },
+    {
+      "row": "RD-S1",
+      "decision": "Stale: no provisional-name line",
+      "reason": "The current designer.md has no old Only-the-schedule rename assertion. A new dependency list would immediately become another stale copy; a future rename reads callers and current store keys."
+    },
+    {
+      "row": "RD-S2",
+      "decision": "Approve preservation of locked intent",
+      "reason": "A current version keeps its locked concept meaning. Put changed intent on next_version. Do not add a new guiding-document hash or wording gate; distinguish correcting false prose from silently changing locked bars."
+    },
+    {
+      "row": "SL-R4",
+      "decision": "Approve lesson for next curation",
+      "reason": "A ticking game can stop rendering. Restore without focus and inspect a capture; restart only under current holds and game rules. The report's two observed stalls justify the lesson; no live rendering experiment belongs to this report read."
+    },
+    {
+      "row": "SL-R5",
+      "decision": "Approve separate game lock phases",
+      "reason": "Nested game_lock run commands retarget the inner command. Each game needs its own phase and lock; a game remains up after release. The reported two-game proof is a concrete failure."
+    },
+    {
+      "row": "SL-C8",
+      "decision": "Approve guarded runtime-member lesson",
+      "reason": "A missing Unity member can fail when Mono compiles the callee, before its internal try. Preserve the NoInlining wrapper or version-specific compilation remedy. Describe this as runtime JIT failure, not a universal C# compile failure."
+    },
+    {
+      "row": "SL-L1",
+      "decision": "Approve; substantially covered now",
+      "reason": "live-acceptance-design/SKILL.md now records process-wide setting taint, settings scenes last, and fresh processes for accept/walk. Keep one home and a pointer; avoid copying the long paragraph into both skills. Probe restoration still belongs in finally."
+    },
+    {
+      "row": "SL-L2",
+      "decision": "Correct both unsafe instructions",
+      "reason": "Choose ordered plain Wait at the idle pawn's cell; do not undraft/redraft to refresh a hold. The later lesson and current Graffiti helpers show immediate think-tree action and clock-jump hazards. Both live-harness references are corrected by a fresh-context curator."
+    },
+    {
+      "row": "SL-L3",
+      "decision": "Already covered",
+      "reason": "live-acceptance-design/SKILL.md names lint_calls.py and the mod-specific bridge-args check, with the FlowWorks failure. Do not add a second checklist."
+    },
+    {
+      "row": "SL-V7",
+      "decision": "Approve with authority qualification",
+      "reason": "--despite-hold carries the existing authorization for staging the look that the hold protects; it grants none. Keep all three tool guards. A changed save dependency needs a rebuilt/re-staged save, not silent use of an incompatible save."
+    },
+    {
+      "row": "SL-S6",
+      "decision": "Fix test first",
+      "reason": "sync_mod_state.py still checks only RimWorldWin64.exe. Add a 1.7 process and an --apply refusal case first, see both fail, recognize both executable names, see all cases pass; correct the skill's factual sentence."
+    },
+    {
+      "row": "SF-S2",
+      "decision": "Approve direct verb reference",
+      "reason": "The direct verb exists and the skill's verb block omits it. A command-reference addition is suitable at the next fresh-context curation; keep code-close freshness and current help authoritative."
+    },
+    {
+      "row": "SF-S3",
+      "decision": "Approve lease identity lesson",
+      "reason": "A pid embedded in a claim token is the short-lived claimant, not proof that the worker died. Read role_unit and actual unit liveness before a takeover."
+    },
+    {
+      "row": "SF-S5",
+      "decision": "Approve concurrent-reader warning",
+      "reason": "The reader can publish repairs from the fixer's clone. Keep git mutations out of that clone during the read; land only after the sealed result. Do not revive pull --rebase as a remedy."
+    },
+    {
+      "row": "SF-S6",
+      "decision": "Approve published/running distinction",
+      "reason": "A runner may still use its verified pointer. Read tip_check.py/verified_pointer.py before claiming an operational fix is running. Decline the proposed universal NEW-file exception: a caller or import can also depend on the selected runner code."
+    },
+    {
+      "row": "SF-S7",
+      "decision": "Approve per-machine art-store lesson",
+      "reason": "Each machine's art store differs. Check the installing machine before claiming lost bytes; --heal-store recovers live bytes from files. Keep one home in the review-sheet traps."
+    },
+    {
+      "row": "SF-S8",
+      "decision": "Approve inherited-texture lesson",
+      "reason": "A patched ThingDef can inherit its parent's texPath even when new art exists. Inspect art variants and pending state before queueing or showing the wrong picture."
+    },
+    {
+      "row": "SF-S4",
+      "decision": "Approve colour-only program variant",
+      "reason": "Use the measured recolour route for a commissioned colour change while keeping form. Pattern-only or unaligned drawings are outside that tool's contract; art installation still obeys keep protection."
+    },
+    {
+      "row": "SF-S1",
+      "decision": "Approve session-specific effort return",
+      "reason": "The Conductor's default is medium. Return to the session's actual default; do not treat effort-low as return-to-default everywhere. A description change waits for skill-creator trigger evaluation; no model or effort value is set by this read."
+    },
+    {
+      "row": "SM-1",
+      "decision": "Approve rename dependency lesson",
+      "reason": "About.xml display-name renames can silently break FindMod. Search patches for the old name before changing it; packageId identity alone does not make FindMod safe."
+    },
+    {
+      "row": "SM-2",
+      "decision": "Approve dead-pawn guard lesson",
+      "reason": "After a toil can kill/down its pawn, return on ended/dead/destroyed before ReadyForNextToil. The recorded GnawTreeBase failure supplies the concrete case."
+    },
+    {
+      "row": "SM-3",
+      "decision": "Approve version-aware path lesson",
+      "reason": "Resolve installed games and data through game_paths/game_instance; tools hardcoding only 1.6 names can report false absence on 1.7. This read fixes the concrete sync_mod_state instance."
+    },
+    {
+      "row": "SM-4",
+      "decision": "Approve version-reset and log lessons",
+      "reason": "A major.minor mismatch can reset ModsConfig to Core plus DLCs; 1.7 log counts use timestamped head lines. Preserve the runtime version and do not count stack lines as separate errors."
+    },
+    {
+      "row": "SM-5",
+      "decision": "Approve sessile downed-tree lesson",
+      "reason": "The vanilla downed subtree permits crawling. A sessile creature needs a downed idle subtree; keep the creature-specific evidence with its lesson."
+    },
+    {
+      "row": "SM-6",
+      "decision": "Approve existing-work-order pointer",
+      "reason": "Inspect Odyssey Dig and AttackTarget before inventing another animal work-order implementation. This is a pointer to mechanisms, not approval of new creature scope."
+    },
+    {
+      "row": "SM-7",
+      "decision": "Approve root packageId lookup",
+      "reason": "Read About.xml's root packageId, not the first dependency id in a text search. A direct-child XML lookup decides the intended identity."
+    },
+    {
+      "row": "SM-8",
+      "decision": "Approve SDK-presence check",
+      "reason": "A systemd PATH can select a runtime-only Windows dotnet. Read the selected tool's SDK list before treating missing msbuild as a code failure; do not infer it from the executable name."
+    },
+    {
+      "row": "J4.1",
+      "decision": "Resolved by current scoped rule",
+      "reason": "standing_rulings.md distinguishes retaining a guard after one concrete harmful event from adding a guard on evidence of better outcomes on average. The two decisions need different evidence; neither is a universal one-incident ban."
+    },
+    {
+      "row": "J4.2",
+      "decision": "Keep form repair local",
+      "reason": "A form fault alone does not block a mod. Repair the form in the current run; a BLOCKS classification needs a real readiness-path defect. Do not rename a pause to evade the form rule."
+    },
+    {
+      "row": "J4.3",
+      "decision": "Use deliberate interaction signal",
+      "reason": "No keyboard/mouse activity inference. Read current owner-presence/hold settings from ./pipe settings when needed. Save staged evidence while away; a live OWNER hold remains binding."
+    },
+    {
+      "row": "J4.4",
+      "decision": "Already resolved",
+      "reason": "standing_rulings.md now explicitly permits stopping a broken game even under an OWNER hold, with a report. That narrow safety rule does not authorize taking a healthy held game."
+    },
+    {
+      "row": "J4.5",
+      "decision": "Already resolved",
+      "reason": "Known fixes are done directly and recorded in the sitting; tickets are for set-down work. Remove unused mod checks with a polish record. No unconditional file-a-ticket instruction is restored."
+    },
+    {
+      "row": "J4.6",
+      "decision": "Already resolved",
+      "reason": "designer.md now permits the user's word or the Conductor's act to end a park. The six acts still require the user."
+    },
+    {
+      "row": "J4.7",
+      "decision": "Apply current authority",
+      "reason": "An OWNER event can record a tagged Conductor act. Silence alone never advances; explicit Evidence-for-Ask or Conductor authority can. The present park text already names both."
+    },
+    {
+      "row": "J4.8",
+      "decision": "Keep supersede for duplicate work",
+      "reason": "A duplicate ledger item is not false content. Supersede it to preserve the append-only record and live twin. Delete false prose; never delete ledger history."
+    },
+    {
+      "row": "J4.9",
+      "decision": "Resolved by control store",
+      "reason": "Coverage stop controls now live in the store with danger/evidence and behavior tests. Do not copy earlier numbers back into designer_lock.md or the brief."
+    },
+    {
+      "row": "J4.10",
+      "decision": "Keep one authority home",
+      "reason": "The four mindful acts and lost/undo requirements belong to delegation_policy.md. CLAUDE.md points there; do not copy an old bridge duration."
+    },
+    {
+      "row": "J4.11",
+      "decision": "Keep safety constraint and pointer",
+      "reason": "No fullscreen or focus remains binding. Repeated mentions that protect a game instruction are harmless; decline a wording-only cleanup without a named harm."
+    },
+    {
+      "row": "J4.12",
+      "decision": "Keep useful command reference",
+      "reason": "The tool table explains ./bridge; the bridge rule explains authority. No behavior defect justifies removing the discoverable command."
+    },
+    {
+      "row": "J4.13",
+      "decision": "Keep useful game-lock reference",
+      "reason": "The tools table gives game_lock.py query/claim/release/run, while the policy defines the one driver record. The command reference is useful; no new state store or conflicting authority is introduced."
+    },
+    {
+      "row": "J4.14",
+      "decision": "Keep useful command reference",
+      "reason": "The ./game tool entry supplies the take/release consequence; the full bridge policy supplies authority. No new duplicated decider is created."
+    },
+    {
+      "row": "J4.15",
+      "decision": "Keep save protection and policy pointer",
+      "reason": "The saved-review artifact and live OWNER hold protect different things. Keep both protections; decline a cosmetic cut that could hide one."
+    },
+    {
+      "row": "J4.16",
+      "decision": "Already scoped to this repo",
+      "reason": "standing_rulings.md explicitly gives current-vs-next and Polish decisions to the Conductor in this repo. Do not misquote the wider user-level filing rule as saying the same."
+    },
+    {
+      "row": "J4.17",
+      "decision": "Keep helper recommendation",
+      "reason": "The current repo-specific rule already requires the helper's recommendation and evidence while the Conductor decides. No user-level rule is edited here."
+    },
+    {
+      "row": "J4.18",
+      "decision": "Keep repo-specific tag contract",
+      "reason": "The pass command pushes the mod/<Mod>/v<version> tag and detects transport failure. The generic user rule adds no second implementation; no prose deletion needed."
+    },
+    {
+      "row": "J4.19",
+      "decision": "Keep compact-summary contract",
+      "reason": "Keep every open NEXT pointer and item identity. Its inline shape helps recovery; remove no information for wording economy alone."
+    },
+    {
+      "row": "J4.20",
+      "decision": "Keep attribution before repair",
+      "reason": "Broken-tests policy requires evidence for instrument attribution. Record both states, then repair the instrument in the same sitting, with no item strike. No permission to relabel a product failure."
+    },
+    {
+      "row": "J4.21",
+      "decision": "Decline obsolete pointer edit",
+      "reason": "The quoted agents-may-add-bars line is absent from current CLAUDE.md. Use the named section when next editing the live pointer; no section-number wording gate."
+    },
+    {
+      "row": "J4.22",
+      "decision": "Decline obsolete pointer edit",
+      "reason": "The quoted old-behavior-until-build line is absent from current CLAUDE.md. Do not restore retired rollout prose to repair its old pointer."
+    },
+    {
+      "row": "J4.23",
+      "decision": "Already reduced to home and pointers",
+      "reason": "Current CLAUDE.md points to the full report-card and touching-code policies. Do not create a new wording pin or duplicate loop implementation."
+    },
+    {
+      "row": "J4.24",
+      "decision": "Already reduced to home and pointers",
+      "reason": "Same subject as J4.23. Retain the current full policy's stops and judge independence; no extra cleanup needed."
+    },
+    {
+      "row": "J4.25",
+      "decision": "Keep correct fix-in-place rule",
+      "reason": "The current touching-code rule keeps test-first repairs. Other sections can point to it; the duplicate phrasing does not warrant changing behavior."
+    },
+    {
+      "row": "J4.26",
+      "decision": "Keep the existing substitute",
+      "reason": "A sealed judge_beside look that covers a fix satisfies the fresh read. Keep the fast-add close criterion discoverable; do not require another read."
+    },
+    {
+      "row": "J4.27",
+      "decision": "Same decision as J4.12",
+      "reason": "Keep the discoverable ./bridge command and the full authority policy. This is not a second source of bridge state."
+    }
+  ]
+}

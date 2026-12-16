@@ -60,8 +60,8 @@ Forward moves go one stage at a time. Backward moves go only along these roads (
 | in_game | offline_build, blind_challenge |
 | his_walk | offline_build, blind_challenge, in_game |
 
-`pre_human` has no road back (the user's ruling of 2026-11-17, item `RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO`:
-Stage 7 judges nothing).
+`pre_human` has no backward stage move. Under the Conductor's 2026-12-13 decision, a NOT READY walk look
+starts repairs while the stage stays put; the current build needs a READY look before `his_walk`.
 
 A fourth blind cycle in one visit is refused without `--conductor-decision` (`CYCLE_LIMIT` = 3).
 Any move is refused while a `kind hold` line in the mod's journal has no later `kind release`, and while the stage
@@ -75,7 +75,7 @@ record's version is not the version in `version/VERSION.json`.
 | 3 | Offline build (`offline_build`) | builder agents | Dispatch, automatically | every bar in `version/test_table.json` has `every_decider_runnable_today` true, and the table is for this version |
 | 4+5 | Blind challenge, tests first (`blind_challenge`) | one blind judge per cycle | Dispatch (one cycle per visit) or by hand | `--steward-confirms` (any non-empty text) |
 | 6 | In-game acceptance (`in_game`) | one live-game driver | Dispatch, one run per owed visit (`ingame_enabled` true since 2026-11-15) | `--steward-confirms` (any non-empty text), and the build match: every check's last row made on the build the user walks (`build_match.py`) |
-| 7 | Walk brief (`pre_human`) | one fresh reader, no veto (`roles/walk_brief.md`) | Dispatch's steward line | `version/walk_brief/arrival_<N>.md` written, its four headings filled, its `written_by` a unit that made no move and no in-game row of this version |
+| 7 | Walk brief (`pre_human`) | program writes the brief; a fresh judge looks at the staged walk | Dispatch | generated brief complete and this arrival's walk look READY on the current build; `roles/walk_brief.md` is an optional supplement |
 | 8 | The user's walk (`his_walk`) | Mandrake | the user | `--owner-said` |
 
 Model tiers for every role are in `infrastructure/agents/Agent_Policy.md`; this doc does not restate them.
@@ -229,13 +229,10 @@ One stage, by the user's card of 2026-11-13 ("One stage, tests first").
 
 ### Stage 7: Walk brief (the pre-human check)
 
-The user's ruling of 2026-11-17: Stage 7 judges nothing; one fresh read writes the user's walk brief and has no veto (a finding goes
-into the brief or onto a ticket). Role: `src/RimMandrake/rimflow/roles/walk_brief.md`. Dispatch's steward line names
-the job. `advance --to his_walk` checks only the brief (`maturation.read_walk_brief`):
-`version/walk_brief/arrival_<N>.md` (N = `pre_human_arrivals`), its four headings filled (what to open; what changed
-since the user's last look; known, not fixed: you need not report these; what I noticed first), and a `written_by` unit that
-made no stage move and no in-game row of this version (`maturation.evidence_writers`). No `--steward-confirms`, no
-road back. Arrivals are still counted. No mod has reached it.
+The normal route renders the walk brief with `maturation.py walk-brief`. The Conductor's 2026-12-13 decision
+requires a staged walk and a fresh judge's READY look before `his_walk`. The optional reader in
+`roles/walk_brief.md` can supplement the generated brief and has no veto. The current contract is
+`design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md`.
 
 ### Stage 8: His walk
 

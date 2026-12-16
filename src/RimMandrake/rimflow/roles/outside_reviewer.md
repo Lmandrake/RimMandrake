@@ -198,8 +198,8 @@ Stop all work when the same fault of your machine stops three jobs in a row. Wri
 
   A row goes to the one mod whose code would do what the ruling says (the acting mod), and names the others on its
   `also:` line. The last line of each file: `rows: <n>; HOME <n>; NO LONGER HOLDS <n>; CANNOT TELL <n>`.
-- Stop: when each BARE row is in exactly one digest file. Read each row's source once. Write FlowWorks and Pyrelands
-  rows first if you must stop early. Change no CSV row, no source ruling and no home page: the digest only proposes.
+- Stop: when each BARE row is in exactly one digest file. Read each row's source once. If you must stop early, write rows of the mods that advance now first
+  (`control.known_mods(advancing_only=True)`). Change no CSV row, no source ruling and no home page: the digest only proposes.
 - Significant: each BARE row gets its line; no row is skipped as minor. A HOME names a file that exists and the section
   of it where the ruling's subject is written now. A NO LONGER HOLDS quotes the line that overtook the ruling, read by
   you in this session; without that quote the verdict is CANNOT TELL. Do not judge whether a ruling is good or wise,
