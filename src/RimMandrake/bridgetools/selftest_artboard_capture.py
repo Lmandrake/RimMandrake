@@ -82,10 +82,12 @@ def main():
         return UE.UNMEASURED_RC
     if rc == 0 and "PASS: all ArtboardCapture" in out:
         print("ok   the harness passes on JawaBenchArtboardTools.cs")
-    elif "error CS" not in out and "NETSDK" in out:
-        # the toolchain itself cannot build this project (e.g. NETSDK1045: no net10.0 SDK on this
-        # machine) - no C# error, so this is not the production source's fault: say could-not-look,
-        # never FAIL (a wrong SDK is not evidence against the harness).
+    elif "error CS" not in out and "error NETSDK" in out:
+        # the toolchain itself cannot build this project (e.g. error NETSDK1045: no net10.0 SDK on
+        # this machine) - no C# error, so this is not the production source's fault: say
+        # could-not-look, never FAIL (a wrong SDK is not evidence against the harness). Match
+        # `error NETSDK` rather than bare `NETSDK` so a build warning (`warning NETSDK1057`, etc.)
+        # followed by a real runtime test failure still reads FAIL.
         print("COULD NOT LOOK: the installed .NET SDK cannot build the harness - %s\n%s" % (UE.UNMEASURED_PHRASE, out[-1500:]))
         return UE.UNMEASURED_RC
     elif "error CS" in out or "build failed" in out.lower():
@@ -103,7 +105,7 @@ def main():
             rc2, out2 = run(src.replace(old, new), exe)
         except (OSError, subprocess.TimeoutExpired) as e:
             print("COULD NOT LOOK: the planted harness could not be built or run: %s - %s" % (e, UE.UNMEASURED_PHRASE))
-            return UE.UNMEASURED_RC
+            return 1 if fails else UE.UNMEASURED_RC
         red = rc2 != 0 and says in out2 and "error CS" not in out2
         print(("ok   " if red else "FAIL ") + "planted %r goes red (%s)%s" % (new[:40] or "<deleted>", says,
                                                                       "" if red else ": rc %d\n%s" % (rc2, out2[-800:])))
