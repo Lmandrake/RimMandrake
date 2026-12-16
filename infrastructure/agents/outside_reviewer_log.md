@@ -15950,3 +15950,20 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `38e8e5807 -> 19b46bf79`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 8 left of 2777 matched`: `src/RimMandrake/rimflow/selftest_list_dispatch.py`, `src/RimMandrake/rimflow/selftest_whole_jobs.py`, `design/specs/2026-11-19-stage-ceiling/boundary.md`, `design/specs/2026-11-23-list-dispatch/boundary.md`, `design/specs/2026-11-29-remote-run-spend/boundary.md`, `design/specs/2026-12-12-live-look-input-reuse/boundary.md`, `design/specs/2026-12-12-range-source-preparation/boundary.md`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_remote_run_spend.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE list-dispatch and whole-jobs (3 files)   Tue Dec 15 21:48:14 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py, design/specs/2026-11-23-list-dispatch/boundary.md, src/RimMandrake/rimflow/selftest_whole_jobs.py
+- result: CLEAN
+- what: Read `selftest_list_dispatch.py` and `2026-11-23-list-dispatch/boundary.md` whole beside `list_dispatch.py` and `selftest_list_remote_end_first_sight.py`. `boundary_check.py` covers 99 of 99 promises, `style_door.py` reads GREEN, and all 18 cited paths exist. `selftest_list_dispatch.py` passes (0 fail) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified `RECORD_CACHE_V = 2` and `remote_end_pending` match the delayed remote finish promise. Read `selftest_whole_jobs.py` whole beside `2026-12-01-whole-job-routing/boundary.md`. `boundary_check.py` covers 30 of 30 promises, and `style_door.py` reads GREEN. `selftest_whole_jobs.py` passes all 31 tests across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked all three files clean at `d98ab2c138`.
+- landed: main (3 clean records and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE stage-ceiling, remote-run-spend, live-look, and range-source-preparation (5 files)   Tue Dec 15 21:48:14 PST 2026
+- files: design/specs/2026-11-19-stage-ceiling/boundary.md, design/specs/2026-11-29-remote-run-spend/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_remote_run_spend.py.json, design/specs/2026-12-12-live-look-input-reuse/boundary.md, design/specs/2026-12-12-range-source-preparation/boundary.md
+- result: CLEAN
+- what: Read all five files whole beside their selftests and code. `style_door.py` reads GREEN, `selftest_shared_lists.py` passes, and `tests_name_their_part.py check` refuses 0 of 594 files. `stage-ceiling` covers 14 of 14 promises, and `selftest_stage_ceiling_arrival.py` passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. `remote-run-spend` covers 3 of 3 promises, and `selftest_remote_run_spend.py` passes across all three seats. `live-look-input-reuse` covers 8 of 8 promises with 0 guiding-prose faults; `selftest_live_look_input_reuse.py` and `t_a_verdict_names_what_it_judged` pass. `range-source-preparation` covers 4 of 4 promises with 0 guiding-prose faults; `selftest_range_source_preparation.py` passes (9 cases) across all three seats. Marked all five files clean at `d98ab2c138` (`RESULT: 0 left of 2777 matched`).
+- landed: main (5 clean records and this log entry)
+- machine: nothing
