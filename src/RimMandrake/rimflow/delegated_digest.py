@@ -362,15 +362,17 @@ def release_read(path=RELEASES):
     return r
 
 
-def deletion_read(root=ROOT, deletions=None):
+def deletion_read(root=ROOT, deletions=None, since=None):
     """The mod-ledger deletion monitor's FLAGGED rows (modledger.deletions: a deleted JUDGE or OWNER entry, a deleted
     finding that was open), one record each: mod, shard class, entry kind, was_open. Never the entry's text, subject or
     the commit's subject. `deletions` injects the monitor's answer for the selftest; a git or ledger failure reads
-    UNMEASURED git_failed, never an empty page. No flagged deletion is measured and empty."""
+    UNMEASURED git_failed, never an empty page. No flagged deletion is measured and empty. `since` (ISO) bounds the
+    monitor's git read to the commits after it (its all-time count then covers only those): the selftest's bounded
+    real read; the digest itself reads all time."""
     if deletions is None:
         try:
             import modledger
-            deletions = modledger.deletions(root)
+            deletions = modledger.deletions(root, since=since)
         except Exception:                      # noqa: BLE001 - the monitor never gates: its failure is UNMEASURED
             return _read("unmeasured", "git_failed")
     r = _read()
@@ -417,13 +419,14 @@ def store_act_read(p=None):
 
 
 def gather(events, root=ROOT, ddir=DELEGATED_DIR, leftovers=LEFTOVERS, added=None, commits=None, art_events=None,
-           releases=RELEASES, deletions=None, store_acts=None):
-    """Every source read; each injectable for the selftest. events None = the ledger did not read."""
+           releases=RELEASES, deletions=None, store_acts=None, deletions_since=None):
+    """Every source read; each injectable for the selftest. events None = the ledger did not read. deletions_since:
+    deletion_read's `since`."""
     marks, inst = art_reads(art_events)
     return {"ledger": ledger_read(events), "verdict": verdict_read(root, ddir, added),
             "commit": commit_read(root, commits), "marks": marks, "art_install": inst,
             "leftovers": leftovers_read(leftovers), "release": release_read(releases),
-            "deletion": deletion_read(root, deletions),
+            "deletion": deletion_read(root, deletions, deletions_since),
             "store_act": store_act_read() if store_acts is None else store_acts}
 
 

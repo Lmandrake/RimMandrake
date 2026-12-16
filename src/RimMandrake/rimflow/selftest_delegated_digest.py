@@ -19,7 +19,8 @@ DIGEST_BLIND_HARDEN_REASONS_SLIP_THROUGH; review gpt_review_digest_2026-10-27 fi
   refusals   --since without --dry-run, and a dry run into the production directory, are refused
   prelaunch  any failure under --pre-launch (bad argument, a raising build) exits 0 and writes the fixed FAILED page;
              the error goes to the errors log only; a later success removes the FAILED page
-  real       a dry run over the real records completes, passes the detector, and sees >0 records (instrument sanity)
+  real       a dry run over the real records (one day's window, the deletion read bounded to it) completes inside
+             its time limit, passes the detector, and sees >0 records in all time (instrument sanity)
 Writes only under a temp dir.
 """
 import datetime as dt
@@ -412,6 +413,17 @@ def test_deletion_read():
     u = D.deletion_read(root="/nonexistent/not/a/repo")
     check(u["state"] == "unmeasured" and u["fault"] == "git_failed",
           "deletion: a monitor that could not read git is UNMEASURED git_failed, never empty (%s)" % u)
+    # RIMMANDRAKE_READ_WHY_SRC_RIMMANDRAKE_RIMFLOW_SELFTEST: a floor reaches the monitor's git read, so a bounded
+    # read walks only the commits after it (the full history read is what grows with the repo)
+    from unittest.mock import patch
+    import modledger
+    got = []
+    with patch.object(modledger, "deletions", lambda root, since=None, mod=None: got.append(since) or delet):
+        b = D.deletion_read(since="2026-12-01T00:00:00Z")
+        D.gather([], "/nonexistent", "/nonexistent/d", "/nonexistent/x.jsonl", added={}, commits=[], art_events=[],
+                 store_acts=D._read(), deletions_since="2026-12-02T00:00:00Z")
+    check(got == ["2026-12-01T00:00:00Z", "2026-12-02T00:00:00Z"] and len(b["items"]) == 1,
+          "deletion: deletion_read(since=) and gather(deletions_since=) pass the floor to modledger.deletions (%s)" % got)
 
 
 def test_store_act_large_count():
@@ -420,10 +432,28 @@ def test_store_act_large_count():
     check(not found, "store acts: a five-digit all-time record count is accepted (%s)" % found)
 
 
+REAL_WINDOW_H = 24      # one daily digest's window: the production digest reads one day since the last one
+REAL_LIMIT_S = 60       # measured 2026-12-15 on the Work Desktop: 3.8 s bounded, 13.1 s unbounded; a tenth of the
+                        # 600 s runner timeout this test once hit
+
+
 def test_real():
+    """A dry run over the real records, as one production digest reads them: the whole ledger (its all-time count is
+    the instrument sanity), but a one-day window, and the deletion monitor's git read bounded to that window
+    (RIMMANDRAKE_READ_WHY_SRC_RIMMANDRAKE_RIMFLOW_SELFTEST: an unbounded window put every record of all time through
+    the blind projection, and the monitor walked the whole history with -p; both grow with the repo)."""
+    import time
+    from unittest.mock import patch
+    cut = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    since = D.iso(cut - dt.timedelta(hours=REAL_WINDOW_H))
+    real_gather = D.gather
     with tempfile.TemporaryDirectory() as tmp:
-        rc = D.main(["--dry-run", "--date", "2026-10-27", "--state", os.path.join(tmp, "s.json"), "--out-dir",
-                     os.path.join(tmp, "dry")])
+        t0 = time.monotonic()
+        with patch.object(D, "gather", lambda events: real_gather(events, deletions_since=since)):
+            rc = D.main(["--dry-run", "--date", "2026-10-27", "--since", since, "--cut", D.iso(cut), "--state",
+                         os.path.join(tmp, "s.json"), "--out-dir", os.path.join(tmp, "dry")])
+        took = time.monotonic() - t0
+        check(took < REAL_LIMIT_S, "real: the bounded real read took %.1f s, limit %d s" % (took, REAL_LIMIT_S))
         p = page_of(tmp, "2026-10-27", "dry")
         tb = table(p)
         led = tb.get("ledger events")
