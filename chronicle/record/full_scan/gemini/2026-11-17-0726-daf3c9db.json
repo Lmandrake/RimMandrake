@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0726-daf3c9db",
+ "record_path": "conversations/2026-11-17-0726-daf3c9db.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:03:41-0800",
+   "seconds": 44.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c4fc4891c1ca48240464a81042122121eda39f3a9d97d4c17a47467b3da20a99",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The idle period would last about 22.5 h unless burn drops [guess ~60%]. The existing `accounts` incident already covers this.\", \"line\": 62},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations alarm run\",\n  \"account runway low forecast\",\n  \"long-running helper incident ack\",\n  \"timed-out background grep notification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794900392]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both alarms are diagnosed. I filed no item, and the runway alarm needed no action from me.\",\n   \"line\": 52\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Runway alarm (`accounts.lukas.runway`):** The live account (lukas) has 0.15 runway with 19% of its week left and 39.7 h to its reset [measured]. Steven has 56% left and system has 1% [measured].\",\n   \"line\": 56\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"That notification only reports that my broad `grep` over `D:\\\\ClaudeWork\\\\rimmandrake` hit its time limit and was stopped. I had already traced the helper some other way, so I'm not restarting it, and the earlier findings stand.\",\n   \"line\": 79\n  }\n ],\n \"project_state\": \"The automated RimFlow agent fleet is in a RED throttle band due to low account runway on the live account (forecasted to go idle for about 22.5 hours), while a headless Operations run triaged and acknowledged a resolved long-running helper incident.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bc7488afe39a4d0bb22963c541ffdafe3416a8bd214a362424d6988093154f1c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The idle period would last about 22.5 h unless burn drops [guess ~60%]. The existing `accounts` incident already covers this.",
+    "line": 62
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations alarm run",
+   "account runway low forecast",
+   "long-running helper incident ack",
+   "timed-out background grep notification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794900392]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both alarms are diagnosed. I filed no item, and the runway alarm needed no action from me.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "**Runway alarm (`accounts.lukas.runway`):** The live account (lukas) has 0.15 runway with 19% of its week left and 39.7 h to its reset [measured]. Steven has 56% left and system has 1% [measured].",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "That notification only reports that my broad `grep` over `D:\\ClaudeWork\\rimmandrake` hit its time limit and was stopped. I had already traced the helper some other way, so I'm not restarting it, and the earlier findings stand.",
+    "line": 79
+   }
+  ],
+  "project_state": "The automated RimFlow agent fleet is in a RED throttle band due to low account runway on the live account (forecasted to go idle for about 22.5 hours), while a headless Operations run triaged and acknowledged a resolved long-running helper incident."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:03:41-0800",
+ "seconds": 44.2,
+ "state": "good"
+}

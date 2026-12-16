@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1357-f485e062",
+ "record_path": "conversations/2026-11-17-1357-f485e062.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:44:12-0800",
+   "seconds": 38.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5015db38373cc3a69b05ed8a65b81ca7171b6a42c4e476715c8217595bbce0a2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Throttle band: FLOOR (account runway 0.02 MEASURED, week left 2% MEASURED; ops_watch status at 2026-11-17T13:57:21Z).\",\n      \"line\": 15\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The Conductor already caught it: the reset landed on system, and it is switching to system. Updating the incident plan to match.\",\n      \"line\": 50\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Operations headless run\",\n    \"distressed accounts incident review\",\n    \"account usage and runway check\",\n    \"07:30 economy slot check\",\n    \"Conductor switch to system account\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794923849]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Operations run: re-reading the accounts incident against live account readings.\",\n      \"line\": 28\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Incident acked; now running the 07:30 slot's full check and economy pass.\",\n      \"line\": 39\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The Conductor already caught it: the reset landed on system, and it is switching to system. Updating the incident plan to match.\",\n      \"line\": 50\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline was operating at the FLOOR throttle band (0.02 measured account runway) during a distressed accounts incident before the usage reset landed on the system account and the Conductor began switching to it.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1480ad0cbdccceab511426077618146d62b39196934f5e1a5530779b2d776606",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Throttle band: FLOOR (account runway 0.02 MEASURED, week left 2% MEASURED; ops_watch status at 2026-11-17T13:57:21Z).",
+    "line": 15
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The Conductor already caught it: the reset landed on system, and it is switching to system. Updating the incident plan to match.",
+    "line": 50
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations headless run",
+   "distressed accounts incident review",
+   "account usage and runway check",
+   "07:30 economy slot check",
+   "Conductor switch to system account"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794923849]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Operations run: re-reading the accounts incident against live account readings.",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "Incident acked; now running the 07:30 slot's full check and economy pass.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "The Conductor already caught it: the reset landed on system, and it is switching to system. Updating the incident plan to match.",
+    "line": 50
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline was operating at the FLOOR throttle band (0.02 measured account runway) during a distressed accounts incident before the usage reset landed on the system account and the Conductor began switching to it."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:44:12-0800",
+ "seconds": 38.7,
+ "state": "good"
+}

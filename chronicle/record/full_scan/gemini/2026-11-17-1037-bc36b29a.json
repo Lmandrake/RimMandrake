@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1037-bc36b29a",
+ "record_path": "conversations/2026-11-17-1037-bc36b29a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:35:06-0800",
+   "seconds": 88.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8895b716d4067e75419ba6e808f362f2eab3a51f50d5b4a63518994461dcb725",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 60,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"TheSump mod design cleanse review\",\n  \"Blind sorting bar acceptance pictures\",\n  \"Direct Sun standing ruling compliance\",\n  \"Tar fire and margin plant loop\",\n  \"Routine cleaning and floor fouling\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Programmatic launch brief: \\\"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking whether the kept dusk carries a biome-specific sun override, which the Direct Sun ruling bans.\",\n   \"line\": 311\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"If a burning tar cell lights or heats the plants next to it (unread; I did not check whether it does), one ignition of a connected mere becomes a lasting ring of fire that re-burns every regrowing margin plant.\",\n   \"line\": 338\n  }\n ],\n \"project_state\": \"The project is tightening and stripping back its biome mod definitions to focused v0.1.0 scopes before further building, and TheSump's cleansing proposal just failed its automated whole-mod review with five refusals, a missed floor-fouling mechanic, and an unmodeled tar-fire and margin-plant interaction.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f7545e03fa7b2a259724c4316b0670a95865a9ae841957b84ef0d3515f4a6c12",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 60,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "TheSump mod design cleanse review",
+   "Blind sorting bar acceptance pictures",
+   "Direct Sun standing ruling compliance",
+   "Tar fire and margin plant loop",
+   "Routine cleaning and floor fouling"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Programmatic launch brief: \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Checking whether the kept dusk carries a biome-specific sun override, which the Direct Sun ruling bans.",
+    "line": 311
+   },
+   {
+    "who": "agent",
+    "text": "If a burning tar cell lights or heats the plants next to it (unread; I did not check whether it does), one ignition of a connected mere becomes a lasting ring of fire that re-burns every regrowing margin plant.",
+    "line": 338
+   }
+  ],
+  "project_state": "The project is tightening and stripping back its biome mod definitions to focused v0.1.0 scopes before further building, and TheSump's cleansing proposal just failed its automated whole-mod review with five refusals, a missed floor-fouling mechanic, and an unmodeled tar-fire and margin-plant interaction."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:35:06-0800",
+ "seconds": 88.6,
+ "state": "good"
+}

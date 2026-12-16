@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0851-24cb180d",
+ "record_path": "conversations/2026-11-17-0851-24cb180d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:17:30-0800",
+   "seconds": 76.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7833c47db7be9c92b8ef7cd8d1a34754f9c7ef0997c3079518196df273bb4f39",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 70,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Abyss biome cleanse design review\",\n  \"Blind sorting acceptance bar pictures\",\n  \"Dark temperature and visibility mechanics\",\n  \"Scoping extras to next version\",\n  \"Krizzak heat threshold balance loophole\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"But it seems like ambiguity is really hurting us lately.\",\n   \"line\": 20\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reviewing the Abyss cleanse proposal. I've read the bars, definition, models and next-version list, and I'm now checking the census, the tickets and the source.\",\n   \"line\": 313\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"So a heated farm held between the cutoff and the crop limit clears the Dark (B2/R1), grows crops under living light (B3) and permanently bars every krizzak (R4) with one thermostat.\",\n   \"line\": 346\n  }\n ],\n \"project_state\": \"The project is running an automated whole-mod design cleansing review across its biome mods to cut scope and ambiguity before further building, and the Abyss cleanse proposal has just been refused on five grounds plus a missed weather capability and a temperature-threshold loophole.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "16280ffb04a9a912394198074090406e1baf88581d6fc07d58b918c1bd723310",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 70,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Abyss biome cleanse design review",
+   "Blind sorting acceptance bar pictures",
+   "Dark temperature and visibility mechanics",
+   "Scoping extras to next version",
+   "Krizzak heat threshold balance loophole"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "Reviewing the Abyss cleanse proposal. I've read the bars, definition, models and next-version list, and I'm now checking the census, the tickets and the source.",
+    "line": 313
+   },
+   {
+    "who": "agent",
+    "text": "So a heated farm held between the cutoff and the crop limit clears the Dark (B2/R1), grows crops under living light (B3) and permanently bars every krizzak (R4) with one thermostat.",
+    "line": 346
+   }
+  ],
+  "project_state": "The project is running an automated whole-mod design cleansing review across its biome mods to cut scope and ambiguity before further building, and the Abyss cleanse proposal has just been refused on five grounds plus a missed weather capability and a temperature-threshold loophole."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:17:30-0800",
+ "seconds": 76.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0903-88dd7821",
+ "record_path": "conversations/2026-11-17-0903-88dd7821.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:18:09-0800",
+   "seconds": 83.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a0f514ec1e93d7ea5a27343bec676df3d96d36ec57ff6c42f32d92e39ea9c1ab",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 60,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Blue Desert cleansing proposal review\",\n  \"Blind picture sorting for bars\",\n  \"Odyssey SandGrid path-blocking engine check\",\n  \"Hydrocarbon wax and Chemfuel lore\",\n  \"Cold-hold blackout test design flaw\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Sole Lukas turn is a program-written reviewer launch brief ('You are the fresh reviewer of one mod's cleansing proposal') referring to the owner in the third person.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  {\"who\": \"agent\", \"text\": \"Two engine-level findings so far; checking one more (does a native kill always blast its predator?).\", \"line\": 313},\n  {\"who\": \"agent\", \"text\": \"No SandGrid depth makes a cell impassable or stops a job, so a correct build of the ruled mechanism is B3's own reject picture ('slows walking … but never piles into an obstruction').\", \"line\": 333}\n ],\n \"project_state\": \"The project was running automated whole-mod cleansing design reviews across its biome mods to strip out fluff and ambiguity before further builds, and the Blue Desert proposal was refused on five engine, lore, and test-design flaws.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "afc594d43562ddd1c658acdaf66f79d1cd19f4e70bd4373957d196727d928a14",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 60,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Blue Desert cleansing proposal review",
+   "Blind picture sorting for bars",
+   "Odyssey SandGrid path-blocking engine check",
+   "Hydrocarbon wax and Chemfuel lore",
+   "Cold-hold blackout test design flaw"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Sole Lukas turn is a program-written reviewer launch brief ('You are the fresh reviewer of one mod's cleansing proposal') referring to the owner in the third person.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "Two engine-level findings so far; checking one more (does a native kill always blast its predator?).",
+    "line": 313
+   },
+   {
+    "who": "agent",
+    "text": "No SandGrid depth makes a cell impassable or stops a job, so a correct build of the ruled mechanism is B3's own reject picture ('slows walking … but never piles into an obstruction').",
+    "line": 333
+   }
+  ],
+  "project_state": "The project was running automated whole-mod cleansing design reviews across its biome mods to strip out fluff and ambiguity before further builds, and the Blue Desert proposal was refused on five engine, lore, and test-design flaws."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:18:09-0800",
+ "seconds": 83.0,
+ "state": "good"
+}

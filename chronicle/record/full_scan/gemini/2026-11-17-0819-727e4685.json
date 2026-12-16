@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0819-727e4685",
+ "record_path": "conversations/2026-11-17-0819-727e4685.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:13:18-0800",
+   "seconds": 57.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "80f8075fa170ec76e718a97a70998e5344d2ec2dc0a791f3d46e9efa276a50b8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 65,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"LeaningScrub cleansing proposal review\",\n  \"blind gameplay bar picture sorting\",\n  \"venomvine routes and expedition rules\",\n  \"sweetline tree disease and parasite check\",\n  \"shirrel gliding scope reduction\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking whether animals can catch parasites in vanilla RimWorld, and whether Leaning Scrub turns on the animal disease incidents.\",\n   \"line\": 325\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"So no animal ever gets parasites, and wild natives never get disease. Finally, RM_SweetlineScratching.cs:122 lets an animal rub only when its coat is ready, so a sick animal with an unready coat cannot seek the cure.\",\n   \"line\": 337\n  }\n ],\n \"project_state\": \"The project was running an automated cleansing-proposal review pipeline across its RimWorld biome mods to cut frivolous extras and resolve ambiguities, with LeaningScrub's proposal currently rejected on seven design and code-consistency issues.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "657bedfc34ffbb086dc5615ae767c4b401343fa756c810b82a4eebd5029c5b4b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 65,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LeaningScrub cleansing proposal review",
+   "blind gameplay bar picture sorting",
+   "venomvine routes and expedition rules",
+   "sweetline tree disease and parasite check",
+   "shirrel gliding scope reduction"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Checking whether animals can catch parasites in vanilla RimWorld, and whether Leaning Scrub turns on the animal disease incidents.",
+    "line": 325
+   },
+   {
+    "who": "agent",
+    "text": "So no animal ever gets parasites, and wild natives never get disease. Finally, RM_SweetlineScratching.cs:122 lets an animal rub only when its coat is ready, so a sick animal with an unready coat cannot seek the cure.",
+    "line": 337
+   }
+  ],
+  "project_state": "The project was running an automated cleansing-proposal review pipeline across its RimWorld biome mods to cut frivolous extras and resolve ambiguities, with LeaningScrub's proposal currently rejected on seven design and code-consistency issues."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:13:18-0800",
+ "seconds": 57.6,
+ "state": "good"
+}

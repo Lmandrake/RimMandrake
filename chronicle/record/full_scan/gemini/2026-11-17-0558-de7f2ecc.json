@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0558-de7f2ecc",
+ "record_path": "conversations/2026-11-17-0558-de7f2ecc.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:59:18-0800",
+   "seconds": 77.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "28a05a5f1b09949ec3d6987f8e7d6e363bfe36e9c6252030aae40202f1872a08",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Now the edit: the verdict rows move into a function the selftest can call, and C records what it lit.\", \"line\": 138},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Stuck in a loop: `./sync` won't move until my commit lands, and `./publish` checks my HEAD, which lacks the upstream fix. The override is the honest route here, with the reason recorded.\", \"line\": 346},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Rerun **PASS, 5 of 5**, now with a real C reading: the line under black rain lit 9 cells, all 9 burning at tick 0, all out by tick 250. Publishing the tool fix.\", \"line\": 150}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands live wind-burn testing\",\n  \"Seven-day Pyrelands fire simulation\",\n  \"Tutor storyteller weather lock bug\",\n  \"Ash hiding grass rendering defect\",\n  \"Dual-instance RimWorld harness and ledger\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are Conductor briefs for a detached helper: \\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\"\",\n  \"line\": 25\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The sky is free now: AshDrift on day 1, AshFall by day 2. Checking run 2's setup lines, then saving progress on the item before continuing.\", \"line\": 234},\n  {\"who\": \"agent\", \"text\": \"Stuck in a loop: `./sync` won't move until my commit lands, and `./publish` checks my HEAD, which lacks the upstream fix. The override is the honest route here, with the reason recorded.\", \"line\": 346},\n  {\"who\": \"agent\", \"text\": \"After the ash falls, the grass stops being drawn. On day 7 the map looks like bare ash while 81% of open ground still holds grass.\", \"line\": 417}\n ],\n \"project_state\": \"The Pyrelands wind-burn rescue passed its first live-game wind and seven-day numerical checks on the dual-instance RimWorld test harness, but burns still read visually as thin downwind scratches and live testing uncovered a Tutor-storyteller weather-lock bug in test sites and an ash grass-rendering defect.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5347faa5d1532f4bea9990d9dc8568f1147df32eaa08566354c88f913229616a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Now the edit: the verdict rows move into a function the selftest can call, and C records what it lit.",
+    "line": 138
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Stuck in a loop: `./sync` won't move until my commit lands, and `./publish` checks my HEAD, which lacks the upstream fix. The override is the honest route here, with the reason recorded.",
+    "line": 346
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Rerun **PASS, 5 of 5**, now with a real C reading: the line under black rain lit 9 cells, all 9 burning at tick 0, all out by tick 250. Publishing the tool fix.",
+    "line": 150
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands live wind-burn testing",
+   "Seven-day Pyrelands fire simulation",
+   "Tutor storyteller weather lock bug",
+   "Ash hiding grass rendering defect",
+   "Dual-instance RimWorld harness and ledger"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are Conductor briefs for a detached helper: \"You are a DETACHED helper: you run in your own systemd unit, outside any window\"",
+   "line": 25
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The sky is free now: AshDrift on day 1, AshFall by day 2. Checking run 2's setup lines, then saving progress on the item before continuing.",
+    "line": 234
+   },
+   {
+    "who": "agent",
+    "text": "Stuck in a loop: `./sync` won't move until my commit lands, and `./publish` checks my HEAD, which lacks the upstream fix. The override is the honest route here, with the reason recorded.",
+    "line": 346
+   },
+   {
+    "who": "agent",
+    "text": "After the ash falls, the grass stops being drawn. On day 7 the map looks like bare ash while 81% of open ground still holds grass.",
+    "line": 417
+   }
+  ],
+  "project_state": "The Pyrelands wind-burn rescue passed its first live-game wind and seven-day numerical checks on the dual-instance RimWorld test harness, but burns still read visually as thin downwind scratches and live testing uncovered a Tutor-storyteller weather-lock bug in test sites and an ash grass-rendering defect."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:59:18-0800",
+ "seconds": 77.4,
+ "state": "good"
+}

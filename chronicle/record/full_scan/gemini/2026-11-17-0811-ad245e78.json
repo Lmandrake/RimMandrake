@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0811-ad245e78",
+ "record_path": "conversations/2026-11-17-0811-ad245e78.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:12:05-0800",
+   "seconds": 73.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d91c9595a85bae5582ba6454d0bac1881372c9e1fde0d0e28a624c0b2a2d571e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 65,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Contagion mod cleansing design review\",\n    \"Blind sorting of acceptance pictures\",\n    \"Owner authority and scope deferrals\",\n    \"Burn shade geometry and M3 sweep\",\n    \"Sunbeam arrest and crossing health loop\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Program-written review brief quoting the owner in third person: \\\"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\\\"\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"But it seems like ambiguity is really hurting us lately.\",\n      \"line\": 20\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Still reviewing the Contagion proposal against the owner's record. I'm checking whether the \\\"owner retained\\\" claims (Dive, Bodyprints, ordinary tissue) are really his calls.\",\n      \"line\": 353\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"So nothing checks whether crossing, then treatment, then the next crossing still leaves a colonist who arrives conscious, or whether it pushes the colony into the lockdown d_q02_first_demo refuses.\",\n      \"line\": 454\n    }\n  ],\n  \"project_state\": \"The RimWorld mod project was running an automated whole-mod design cleansing review of the Contagion biome to strip 0.1.0 extras and enforce tighter bar definitions, with this review returning five refusals, a missed Sunbeam description mismatch, and an unchecked three-way health interaction before the proposal can pass.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "29a85177a491d128a431e5ace47a4dfff725c660949e46cda5e847dd22b2c5d4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 65,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Contagion mod cleansing design review",
+   "Blind sorting of acceptance pictures",
+   "Owner authority and scope deferrals",
+   "Burn shade geometry and M3 sweep",
+   "Sunbeam arrest and crossing health loop"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Program-written review brief quoting the owner in third person: \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "Still reviewing the Contagion proposal against the owner's record. I'm checking whether the \"owner retained\" claims (Dive, Bodyprints, ordinary tissue) are really his calls.",
+    "line": 353
+   },
+   {
+    "who": "agent",
+    "text": "So nothing checks whether crossing, then treatment, then the next crossing still leaves a colonist who arrives conscious, or whether it pushes the colony into the lockdown d_q02_first_demo refuses.",
+    "line": 454
+   }
+  ],
+  "project_state": "The RimWorld mod project was running an automated whole-mod design cleansing review of the Contagion biome to strip 0.1.0 extras and enforce tighter bar definitions, with this review returning five refusals, a missed Sunbeam description mismatch, and an unchecked three-way health interaction before the proposal can pass."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:12:05-0800",
+ "seconds": 73.8,
+ "state": "good"
+}

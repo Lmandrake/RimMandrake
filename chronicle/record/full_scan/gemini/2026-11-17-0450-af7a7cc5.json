@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0450-af7a7cc5",
+ "record_path": "conversations/2026-11-17-0450-af7a7cc5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:57:28-0800",
+   "seconds": 102.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "11397f4d63ebe1f7c7ef0cceac65543e96ac785e98023849c3ff051423c7f908",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"For the line of fire, perhaps we reduce the chance of catching fire against the wind, keep it normal perpendicular to the wind, and INCREASE it along the wind (actually physical anyway), thus allowing the fire to continue as a ~line and not die out so readily?\",\n   \"line\": 344\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, 10:57 PM PST: the rescue detector is built, published and running `[measured: it wrote its two proposals and did not repeat them on the next tick]`. One helper remains, the token unit, and then I hand off.\",\n   \"line\": 1826\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"So WTF was the 21 unlaid poses? I'm still really upset that Fable stopped with a bunch of unaddressed work...\",\n   \"line\": 728\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **The real size of it:** 13,248 fitting positions swept, none left unlaid. The published build had left 1,969 of them unlaid or lying still. The \\\"21 of 288\\\" was a small sample of that.\",\n   \"line\": 1224\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands grassfire design and rescue\",\n  \"Gimme Some Slack rescue and visit\",\n  \"Builder, tester and judge prompt upgrades\",\n  \"Automated rescue proposal detector\",\n  \"Model-weighted token accounting\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I need to go AFK for awhile. Stay light orchestration but keep it all going, ok?\",\n  \"line\": 1324\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"And modify the bar so that it's not so finicky about \\\"the line.\\\" Sometimes poetry is simply that. I just wanted a natural grassfire feel.\",\n   \"line\": 608\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Wait.. WHY DID FABLE STOP IS THERE ARE STILL 21 awkward fitting poses with no lay?! WHY DID IT STOP?\",\n   \"line\": 512\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, 9:31 PM PST. You were right to be upset: the 21 poses were a real bug in the lay, not impossible geometry. Fable has found it and is fixing it now.\",\n   \"line\": 736\n  }\n ],\n \"project_state\": \"The RimMandrake mod pipeline is actively advancing multiple mods in parallel—with Fable rescues landing offline fixes for Gimme Some Slack and Pyrelands while live in-game verification runs—and simultaneously hardening its own prompts, rescue detection, dual-game execution, and model-weighted token accounting.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "785b322d4591ed2e26bda012f150cef5e02fb3d8fba508a470b3034503520092",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "For the line of fire, perhaps we reduce the chance of catching fire against the wind, keep it normal perpendicular to the wind, and INCREASE it along the wind (actually physical anyway), thus allowing the fire to continue as a ~line and not die out so readily?",
+    "line": 344
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, 10:57 PM PST: the rescue detector is built, published and running `[measured: it wrote its two proposals and did not repeat them on the next tick]`. One helper remains, the token unit, and then I hand off.",
+    "line": 1826
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "So WTF was the 21 unlaid poses? I'm still really upset that Fable stopped with a bunch of unaddressed work...",
+    "line": 728
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **The real size of it:** 13,248 fitting positions swept, none left unlaid. The published build had left 1,969 of them unlaid or lying still. The \"21 of 288\" was a small sample of that.",
+    "line": 1224
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 20,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands grassfire design and rescue",
+   "Gimme Some Slack rescue and visit",
+   "Builder, tester and judge prompt upgrades",
+   "Automated rescue proposal detector",
+   "Model-weighted token accounting"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I need to go AFK for awhile. Stay light orchestration but keep it all going, ok?",
+   "line": 1324
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "And modify the bar so that it's not so finicky about \"the line.\" Sometimes poetry is simply that. I just wanted a natural grassfire feel.",
+    "line": 608
+   },
+   {
+    "who": "user",
+    "text": "Wait.. WHY DID FABLE STOP IS THERE ARE STILL 21 awkward fitting poses with no lay?! WHY DID IT STOP?",
+    "line": 512
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, 9:31 PM PST. You were right to be upset: the 21 poses were a real bug in the lay, not impossible geometry. Fable has found it and is fixing it now.",
+    "line": 736
+   }
+  ],
+  "project_state": "The RimMandrake mod pipeline is actively advancing multiple mods in parallel—with Fable rescues landing offline fixes for Gimme Some Slack and Pyrelands while live in-game verification runs—and simultaneously hardening its own prompts, rescue detection, dual-game execution, and model-weighted token accounting."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:57:28-0800",
+ "seconds": 102.4,
+ "state": "good"
+}

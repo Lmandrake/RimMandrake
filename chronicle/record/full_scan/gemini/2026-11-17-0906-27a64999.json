@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0906-27a64999",
+ "record_path": "conversations/2026-11-17-0906-27a64999.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:19:42-0800",
+   "seconds": 93.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c0d55bc1b73fe124cc64734f16bf8e68f04a9e7fda40032b30d40c721ac8f66c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 80,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"CrackedLands design cleanse review\",\n  \"Blind sorting acceptance bar pictures\",\n  \"Flood-laid shade soil mechanics\",\n  \"Free-tier vs campaign flier roster\",\n  \"Flyer flight verification policy\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"But it seems like ambiguity is really hurting us lately.\",\n   \"line\": 20\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reviewing the CrackedLands proposal (read-only): proposal read, now checking its cited owner answers and source against the bars.\",\n   \"line\": 317\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The census has no row for the campaign terrain override, Op 5 in src/RimUtinni/UtinniPatches/Patches/WildAnimals_CrackedLands.xml (lines 175-191). It replaces terrainsByFertility with pure Sand so that all soil comes from the flood.\",\n   \"line\": 402\n  }\n ],\n \"project_state\": \"The project is running automated whole-mod design-cleansing reviews across its biomes to strip fluff and remove ambiguity before building, and the CrackedLands proposal has just been refused on three contradictions involving flood-laid shade soil, free-tier fliers, and flyer testing policy.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5b7eb82233702c3644ad637aaf82c0f00de26fc11fdf808f012ab1c3f6d471c2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 80,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "CrackedLands design cleanse review",
+   "Blind sorting acceptance bar pictures",
+   "Flood-laid shade soil mechanics",
+   "Free-tier vs campaign flier roster",
+   "Flyer flight verification policy"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "Reviewing the CrackedLands proposal (read-only): proposal read, now checking its cited owner answers and source against the bars.",
+    "line": 317
+   },
+   {
+    "who": "agent",
+    "text": "The census has no row for the campaign terrain override, Op 5 in src/RimUtinni/UtinniPatches/Patches/WildAnimals_CrackedLands.xml (lines 175-191). It replaces terrainsByFertility with pure Sand so that all soil comes from the flood.",
+    "line": 402
+   }
+  ],
+  "project_state": "The project is running automated whole-mod design-cleansing reviews across its biomes to strip fluff and remove ambiguity before building, and the CrackedLands proposal has just been refused on three contradictions involving flood-laid shade soil, free-tier fliers, and flyer testing policy."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:19:42-0800",
+ "seconds": 93.3,
+ "state": "good"
+}

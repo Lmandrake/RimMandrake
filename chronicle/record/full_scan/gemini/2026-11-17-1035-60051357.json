@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1035-60051357",
+ "record_path": "conversations/2026-11-17-1035-60051357.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:34:19-0800",
+   "seconds": 94.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0fbac5bb4794ac39a8ed745ffaec9555e1bfcefe28cd5ae19babababcf41d618",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 60,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"TheForge design cleanse review\",\n  \"blind sorting biome design bars\",\n  \"verifying Forge mechanics against source\",\n  \"scoping biome features to v0.1.0\",\n  \"gas-to-rain warning hazard loop\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"But it seems like ambiguity is really hurting us lately.\",\n   \"line\": 20\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've read the whole proposal and done the blind sort. Next I'm checking its key claims against the source: jossur flight, dhuvvox resealing, the owner answers and the rain rule.\",\n   \"line\": 313\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"By R1 and C2 the gas wash (2–3h) is followed directly by Rain, and in Rain B2 scalds every exposed colonist. A crew that obeys the warning by going to bare rock is moved into the next hazard.\",\n   \"line\": 360\n  }\n ],\n \"project_state\": \"The project is running an automated design-cleanse review across its partially built biome mods to cut frivolous features and ambiguity before further work, with TheForge's cleansing proposal currently refused on five defects, an omitted predator in its census, and an unaddressed gas-to-rain warning loop.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a746d5913011c57dd646cc682385e4005f0bf648ef91b8f1aa6e922093d12475",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 60,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "TheForge design cleanse review",
+   "blind sorting biome design bars",
+   "verifying Forge mechanics against source",
+   "scoping biome features to v0.1.0",
+   "gas-to-rain warning hazard loop"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "I've read the whole proposal and done the blind sort. Next I'm checking its key claims against the source: jossur flight, dhuvvox resealing, the owner answers and the rain rule.",
+    "line": 313
+   },
+   {
+    "who": "agent",
+    "text": "By R1 and C2 the gas wash (2–3h) is followed directly by Rain, and in Rain B2 scalds every exposed colonist. A crew that obeys the warning by going to bare rock is moved into the next hazard.",
+    "line": 360
+   }
+  ],
+  "project_state": "The project is running an automated design-cleanse review across its partially built biome mods to cut frivolous features and ambiguity before further work, with TheForge's cleansing proposal currently refused on five defects, an omitted predator in its census, and an unaddressed gas-to-rain warning loop."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:34:19-0800",
+ "seconds": 94.9,
+ "state": "good"
+}

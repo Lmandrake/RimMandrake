@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0613-c9cad0f2",
+ "record_path": "conversations/2026-11-17-0613-c9cad0f2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:01:32-0800",
+   "seconds": 109.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c341e55a158d6cb4f15c11ee228537a1eb5b1738ab019aed78107e51bee811f2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"- **Three kinds, never mixed:** a bar is an experience you would reject the mod without; a check is our regression reading and may hold numbers; a rule is our own build choice and is attacked first when bars collide.\",\n      \"line\": 201\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The launcher is published (`445c1012a5`), with a selftest that last read 125 passing, 0 failing. The helper that built it is still running and will report on the pilot. Each proposal gets an Opus whole-mod review and one fix round after Codex finishes.\",\n      \"line\": 243\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the fleet finished at 3:22 AM PST: all 23 biomes have a proposal, but none is cleared to apply yet, and that is a flaw in the gate I designed rather than in the proposals.\",\n      \"line\": 358\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Bars:** every biome now proposes 7 to 11 bars, with 1 to 8 needing the live game. Leaning Scrub went from 64 bars to 9 (3 live), Contagion from 25 to 11, FeverWood from 23 to 8.\",\n      \"line\": 361\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Upgrading the Designer pipeline stage\",\n    \"Redefining passing bars and rules\",\n    \"Trimming Baroque Biomes 0.1.0 scope\",\n    \"Running a 23-biome Codex fleet\",\n    \"Fixing the second-look review gate\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I need to go AFK for awhile. Keep this going.\",\n    \"line\": 174\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Help me! Get aggressive yourself now. Improve this prompt with me. Question cards. Whatever we need to do. UPGRADE DESIGNER into a semi-automated mod-cleansing behemoth fit for CODEX or Fable 5.2.\",\n      \"line\": 142\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Then implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy. No blocking questions, just put them all together. I'll attend to them afterwards. Use those GPT tokens!\",\n      \"line\": 174\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My one-line view: the Designer is a careful writer of bars, but it has no instrument. The rescue's step of sweeping the range of situations before believing anything is exactly what it lacks.\",\n      \"line\": 43\n    }\n  ],\n  \"project_state\": \"The Baroque Biomes mods were stalled by bloated, ambiguous, and conflicting Designer specs, so an upgraded Designer Cleanse workflow and bar definition were designed, built, and run across all 23 non-Pyrelands biomes on Codex—producing leaner proposals for every biome, though all 23 await a convergence round after a second-look review gate flaw refused them.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0fa3c6665a225ec1bd6826e566d7132e82ea2c65cce2cb84244d6bc3da427af2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **Three kinds, never mixed:** a bar is an experience you would reject the mod without; a check is our regression reading and may hold numbers; a rule is our own build choice and is attacked first when bars collide.",
+    "line": 201
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The launcher is published (`445c1012a5`), with a selftest that last read 125 passing, 0 failing. The helper that built it is still running and will report on the pilot. Each proposal gets an Opus whole-mod review and one fix round after Codex finishes.",
+    "line": 243
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the fleet finished at 3:22 AM PST: all 23 biomes have a proposal, but none is cleared to apply yet, and that is a flaw in the gate I designed rather than in the proposals.",
+    "line": 358
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Bars:** every biome now proposes 7 to 11 bars, with 1 to 8 needing the live game. Leaning Scrub went from 64 bars to 9 (3 live), Contagion from 25 to 11, FeverWood from 23 to 8.",
+    "line": 361
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Upgrading the Designer pipeline stage",
+   "Redefining passing bars and rules",
+   "Trimming Baroque Biomes 0.1.0 scope",
+   "Running a 23-biome Codex fleet",
+   "Fixing the second-look review gate"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I need to go AFK for awhile. Keep this going.",
+   "line": 174
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Help me! Get aggressive yourself now. Improve this prompt with me. Question cards. Whatever we need to do. UPGRADE DESIGNER into a semi-automated mod-cleansing behemoth fit for CODEX or Fable 5.2.",
+    "line": 142
+   },
+   {
+    "who": "user",
+    "text": "Then implement the thing and dispatch it on every remaining biome other than Pyrelands! Every single one... let this thing go crazy. No blocking questions, just put them all together. I'll attend to them afterwards. Use those GPT tokens!",
+    "line": 174
+   },
+   {
+    "who": "agent",
+    "text": "My one-line view: the Designer is a careful writer of bars, but it has no instrument. The rescue's step of sweeping the range of situations before believing anything is exactly what it lacks.",
+    "line": 43
+   }
+  ],
+  "project_state": "The Baroque Biomes mods were stalled by bloated, ambiguous, and conflicting Designer specs, so an upgraded Designer Cleanse workflow and bar definition were designed, built, and run across all 23 non-Pyrelands biomes on Codex—producing leaner proposals for every biome, though all 23 await a convergence round after a second-look review gate flaw refused them."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:01:32-0800",
+ "seconds": 109.5,
+ "state": "good"
+}

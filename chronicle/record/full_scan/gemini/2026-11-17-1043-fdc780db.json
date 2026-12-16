@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1043-fdc780db",
+ "record_path": "conversations/2026-11-17-1043-fdc780db.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:35:11-0800",
+   "seconds": 52.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3aa63cff78aad4b3c8c6fa8c0c7d90915f2c417cdae4f661a84ad62c1acb0414",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 65,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Wastes biome cleansing proposal review\",\n  \"Biotech pollution grid and wastepack dissolution\",\n  \"Blind sorting of acceptance bars\",\n  \"Exhumation lottery and buried caches\",\n  \"Dry lightning and root contamination loop\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single programmatic launch brief: \\\"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reading source to check the proposal's mechanics claims (ground dose, rot, flight) against the game; refusal JSON follows.\",\n   \"line\": 285\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A lightning fire with no rain to put it out burns a loaded grove: its stock is released with no inspection moment, and the radmoss on the same ground burns with it. The result is newly hot, bare, marker-less ground, the exact false-safe case B3 forbids, made by weather alone.\",\n   \"line\": 352\n  }\n ],\n \"project_state\": \"The project was running an automated design-cleansing review pass across its biome mods—here auditing the Wastes mod's proposal against lore and RimWorld/Biotech source code—and refusing the proposal on five specification and verification gaps before further build work.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "25b2d8eda8ff8d767834e8a96dae5a38803fccebd3101af5ace6b8fbbe5d20eb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 65,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wastes biome cleansing proposal review",
+   "Biotech pollution grid and wastepack dissolution",
+   "Blind sorting of acceptance bars",
+   "Exhumation lottery and buried caches",
+   "Dry lightning and root contamination loop"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single programmatic launch brief: \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Reading source to check the proposal's mechanics claims (ground dose, rot, flight) against the game; refusal JSON follows.",
+    "line": 285
+   },
+   {
+    "who": "agent",
+    "text": "A lightning fire with no rain to put it out burns a loaded grove: its stock is released with no inspection moment, and the radmoss on the same ground burns with it. The result is newly hot, bare, marker-less ground, the exact false-safe case B3 forbids, made by weather alone.",
+    "line": 352
+   }
+  ],
+  "project_state": "The project was running an automated design-cleansing review pass across its biome mods—here auditing the Wastes mod's proposal against lore and RimWorld/Biotech source code—and refusing the proposal on five specification and verification gaps before further build work."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:35:11-0800",
+ "seconds": 52.1,
+ "state": "good"
+}

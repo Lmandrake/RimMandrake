@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1058-79b8d720",
+ "record_path": "conversations/2026-11-17-1058-79b8d720.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:37:43-0800",
+   "seconds": 85.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c1e54a427f2aa453241ffc2e84c014cc9801d9950b535c2d9b1f8d9ca0ce9ab8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"The census still calls dosimeter_reading 'absent: no sensing consumer', and T40 plans bespoke sensing without weighing this built-in, projection-following radmoss response. It also gives a free inert-sensing control (pollution=Any) for the B3/T44 diagnostic.\", \"line\": 307},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"With actual fixed-world positions and no overrides required, B1 and B8 have no sanctioned starting state before the final paint. The mod could not pass the pipeline until the planet is painted, which defeats the purpose of the pass.\", \"line\": 307},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 65,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Wastes biome cleanse proposal review\",\n  \"Blind sorting acceptance bar pictures\",\n  \"Initial pollution and buried hoard scope\",\n  \"Vanilla Biotech plant pollution capability\",\n  \"Sequestration and radmoss feedback loop\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single ## Lukas turn is an automated reviewer brief referring to the owner in third person: \\\"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\", \"line\": 12},\n  {\"who\": \"agent\", \"text\": \"Still reading the proposal against its source (checking vanilla's plant pollution rules now). The verdict JSON comes next.\", \"line\": 293},\n  {\"who\": \"agent\", \"text\": \"The grove then reads as the cleaner place exactly where the deep load is greatest. A settler cutting or digging it (B6) releases the load, the projection rises, and radmoss returns only after the harm.\", \"line\": 307}\n ],\n \"project_state\": \"The project was running automated whole-mod cleansing reviews to strip ambiguity and extras from its biome definitions before further builds, with the Wastes proposal refused on four design and testability gaps.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "41d91616f5eaaeca64303854fac30aeba7940834c52c2a81ee7d10beaae030c3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The census still calls dosimeter_reading 'absent: no sensing consumer', and T40 plans bespoke sensing without weighing this built-in, projection-following radmoss response. It also gives a free inert-sensing control (pollution=Any) for the B3/T44 diagnostic.",
+    "line": 307
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "With actual fixed-world positions and no overrides required, B1 and B8 have no sanctioned starting state before the final paint. The mod could not pass the pipeline until the planet is painted, which defeats the purpose of the pass.",
+    "line": 307
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 65,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wastes biome cleanse proposal review",
+   "Blind sorting acceptance bar pictures",
+   "Initial pollution and buried hoard scope",
+   "Vanilla Biotech plant pollution capability",
+   "Sequestration and radmoss feedback loop"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single ## Lukas turn is an automated reviewer brief referring to the owner in third person: \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Still reading the proposal against its source (checking vanilla's plant pollution rules now). The verdict JSON comes next.",
+    "line": 293
+   },
+   {
+    "who": "agent",
+    "text": "The grove then reads as the cleaner place exactly where the deep load is greatest. A settler cutting or digging it (B6) releases the load, the projection rises, and radmoss returns only after the harm.",
+    "line": 307
+   }
+  ],
+  "project_state": "The project was running automated whole-mod cleansing reviews to strip ambiguity and extras from its biome definitions before further builds, with the Wastes proposal refused on four design and testability gaps."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:37:43-0800",
+ "seconds": 85.0,
+ "state": "good"
+}

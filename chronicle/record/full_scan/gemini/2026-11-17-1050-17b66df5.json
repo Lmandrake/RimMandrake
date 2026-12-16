@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1050-17b66df5",
+ "record_path": "conversations/2026-11-17-1050-17b66df5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:36:18-0800",
+   "seconds": 72.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "78c4f0b531bc6dbcc38442b542db6c2042b9851e51ce0ad1f916ab3d86ff08be",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 60,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Warscar cleansing proposal review\",\n  \"Blind sorting of passing bars\",\n  \"Owner rulings and lore compliance\",\n  \"Vanilla Scaria chatrak interaction bug\",\n  \"Toxic water and radiation gaps\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Still checking claims: confirmed the gun-tracking patch is def-wide; now checking whether giving every chatrak vanilla Scaria spoils its butchery.\",\n   \"line\": 363\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"R7 makes every wild chatrak an ordinary Scaria carrier. Vanilla then forbids taming it (TameUtility.cs:51, Designator_Tame.cs:61), and when it is killed its corpse rots unbutcherable with probability scariaRotChance (Pawn.cs:3491-3493; 0.6 at the default difficulty, Difficulties.xml:128).\",\n   \"line\": 476\n  }\n ],\n \"project_state\": \"The project is running an automated design-cleansing pass across its biome mods to strip fluff and tighten specifications before further building, and here an automated whole-mod reviewer refuses the Warscar cleansing proposal on five grounds while flagging a toxic-water omission and a vanilla Scaria conflict.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ca3ff07dd150522610cb9a80d215ece6391daef5ce4e690a6d8bc9219b818428",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 60,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Warscar cleansing proposal review",
+   "Blind sorting of passing bars",
+   "Owner rulings and lore compliance",
+   "Vanilla Scaria chatrak interaction bug",
+   "Toxic water and radiation gaps"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Still checking claims: confirmed the gun-tracking patch is def-wide; now checking whether giving every chatrak vanilla Scaria spoils its butchery.",
+    "line": 363
+   },
+   {
+    "who": "agent",
+    "text": "R7 makes every wild chatrak an ordinary Scaria carrier. Vanilla then forbids taming it (TameUtility.cs:51, Designator_Tame.cs:61), and when it is killed its corpse rots unbutcherable with probability scariaRotChance (Pawn.cs:3491-3493; 0.6 at the default difficulty, Difficulties.xml:128).",
+    "line": 476
+   }
+  ],
+  "project_state": "The project is running an automated design-cleansing pass across its biome mods to strip fluff and tighten specifications before further building, and here an automated whole-mod reviewer refuses the Warscar cleansing proposal on five grounds while flagging a toxic-water omission and a vanilla Scaria conflict."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:36:18-0800",
+ "seconds": 72.2,
+ "state": "good"
+}

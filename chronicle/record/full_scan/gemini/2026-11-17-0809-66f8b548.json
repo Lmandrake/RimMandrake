@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0809-66f8b548",
+ "record_path": "conversations/2026-11-17-0809-66f8b548.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:09:37-0800",
+   "seconds": 66.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1848bb6d18cc135b78b93c62ebcb010da2e73f7d3911bd14c3d56a23811af110",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Watched failing on the base (PNG evidence refused; module absent; brief UNTESTED). Now the contract fix.\",\n      \"line\": 134\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The art judge brief can now be calibrated, but its first calibration came back FAILED: 10 of 13 test cases came out the way the owner ruled them, so the item is still open.\",\n      \"line\": 257\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Published `12ee3bf48472`. Closing the two defect items, then launching the real 13-case calibration.\",\n      \"line\": 201\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"art judge brief calibration\",\n    \"refusal contract PNG evidence bug\",\n    \"live game lock guard test\",\n    \"13-case Opus calibration run\",\n    \"criteria mismatch left open\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Turn 1 is a detached-helper launch brief (\\\"You are a DETACHED helper\\\") and turn 2 is a background task notification.\",\n    \"line\": 15\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Confirmed: every art REDO citing a real picture is refused as malformed. Filing it as its own item.\",\n      \"line\": 92\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The art judge brief can now be calibrated, but its first calibration came back FAILED: 10 of 13 test cases came out the way the owner ruled them, so the item is still open.\",\n      \"line\": 257\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I did not edit the brief to make it pass. C2 and D4 have no line from him behind them, and his three picks contradict them, so that goes to the neutral criteria fixer rather than to me.\",\n      \"line\": 273\n    }\n  ],\n  \"project_state\": \"The RimMandrake automated pipeline can now run a 13-case Opus calibration against the art judge brief after fixing two pipeline contract and guard-test defects, but the brief failed its first calibration (10/13) on three owner-accepted pictures and awaits neutral criteria reconciliation.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d2d509f62a9f42c83ce2a584adce6e7725b903239f1b355f3e3e6ab9f8d47694",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Watched failing on the base (PNG evidence refused; module absent; brief UNTESTED). Now the contract fix.",
+    "line": 134
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The art judge brief can now be calibrated, but its first calibration came back FAILED: 10 of 13 test cases came out the way the owner ruled them, so the item is still open.",
+    "line": 257
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Published `12ee3bf48472`. Closing the two defect items, then launching the real 13-case calibration.",
+    "line": 201
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "art judge brief calibration",
+   "refusal contract PNG evidence bug",
+   "live game lock guard test",
+   "13-case Opus calibration run",
+   "criteria mismatch left open"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Turn 1 is a detached-helper launch brief (\"You are a DETACHED helper\") and turn 2 is a background task notification.",
+   "line": 15
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Confirmed: every art REDO citing a real picture is refused as malformed. Filing it as its own item.",
+    "line": 92
+   },
+   {
+    "who": "agent",
+    "text": "The art judge brief can now be calibrated, but its first calibration came back FAILED: 10 of 13 test cases came out the way the owner ruled them, so the item is still open.",
+    "line": 257
+   },
+   {
+    "who": "agent",
+    "text": "I did not edit the brief to make it pass. C2 and D4 have no line from him behind them, and his three picks contradict them, so that goes to the neutral criteria fixer rather than to me.",
+    "line": 273
+   }
+  ],
+  "project_state": "The RimMandrake automated pipeline can now run a 13-case Opus calibration against the art judge brief after fixing two pipeline contract and guard-test defects, but the brief failed its first calibration (10/13) on three owner-accepted pictures and awaits neutral criteria reconciliation."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:09:37-0800",
+ "seconds": 66.7,
+ "state": "good"
+}

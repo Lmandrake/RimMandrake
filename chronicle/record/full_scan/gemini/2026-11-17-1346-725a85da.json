@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1346-725a85da",
+ "record_path": "conversations/2026-11-17-1346-725a85da.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:43:20-0800",
+   "seconds": 69.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ad09942ae78195c5e2826340fdfafdc8b8d5048c3fdcb3656422db6b980073c8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Explosive Knockback:** I started the certificate rerun at 5:50 AM (no model tokens). It is still running; the output goes to `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\ek_certificate_20261117_0550.txt`.\", \"line\": 54},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Slack's lost work:** the last log entry says the killed run's leftover bundle holds no code. Its last reported progress (box-arm refusals down from 713 to 57 of 1,723 crowded worlds) was unpublished, so it is probably gone `[guess ~75%]`; I have not opened the bundle myself.\", \"line\": 53},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Explosive Knockback's certificate is fresh again: all 44 bars' offline tests ran green on the current build (16 tests, 73 s, no model tokens) `[measured]`.\", \"line\": 99}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor morning status check\",\n  \"Five stalled mods pipeline status\",\n  \"Designer Cleanse fleet refusal review\",\n  \"Explosive Knockback offline certificate rerun\",\n  \"Account switch and hard-stop fallout\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Please check on GSS, Explosive Knockback, FlowWorks, Graffiti, Pyrelands status.\",\n  \"line\": 22\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Please check on GSS, Explosive Knockback, FlowWorks, Graffiti, Pyrelands status.\", \"line\": 22},\n  {\"who\": \"agent\", \"text\": \"Mandrake, I'm awake as Conductor at 5:50 AM PST. Nothing is building: all five mods you asked about are stopped, and no Designer run is live. Every reading below is `[measured]` at 5:46 AM unless tagged.\", \"line\": 41},\n  {\"who\": \"agent\", \"text\": \"Explosive Knockback's certificate is fresh again: all 44 bars' offline tests ran green on the current build (16 tests, 73 s, no model tokens) `[measured]`.\", \"line\": 99}\n ],\n \"project_state\": \"Following an overnight account switch to steven and a 3:35 AM hard stop that killed a Gimme Some Slack run and interrupted a Designer Cleanse fix after all 23 biome concepts were refused, all five checked mods were paused or waiting until Explosive Knockback's offline certificate was rerun green, while Slack, Cleanse, FlowWorks, and an art-judge card still awaited owner decisions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b42b62856d46cade04c2dfebc7ab3c491cfdc9ef72409d34a39c507b1d417234",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Explosive Knockback:** I started the certificate rerun at 5:50 AM (no model tokens). It is still running; the output goes to `D:\\ClaudeWork\\rimmandrake\\conductor\\ek_certificate_20261117_0550.txt`.",
+    "line": 54
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Slack's lost work:** the last log entry says the killed run's leftover bundle holds no code. Its last reported progress (box-arm refusals down from 713 to 57 of 1,723 crowded worlds) was unpublished, so it is probably gone `[guess ~75%]`; I have not opened the bundle myself.",
+    "line": 53
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Explosive Knockback's certificate is fresh again: all 44 bars' offline tests ran green on the current build (16 tests, 73 s, no model tokens) `[measured]`.",
+    "line": 99
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor morning status check",
+   "Five stalled mods pipeline status",
+   "Designer Cleanse fleet refusal review",
+   "Explosive Knockback offline certificate rerun",
+   "Account switch and hard-stop fallout"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please check on GSS, Explosive Knockback, FlowWorks, Graffiti, Pyrelands status.",
+   "line": 22
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please check on GSS, Explosive Knockback, FlowWorks, Graffiti, Pyrelands status.",
+    "line": 22
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I'm awake as Conductor at 5:50 AM PST. Nothing is building: all five mods you asked about are stopped, and no Designer run is live. Every reading below is `[measured]` at 5:46 AM unless tagged.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "Explosive Knockback's certificate is fresh again: all 44 bars' offline tests ran green on the current build (16 tests, 73 s, no model tokens) `[measured]`.",
+    "line": 99
+   }
+  ],
+  "project_state": "Following an overnight account switch to steven and a 3:35 AM hard stop that killed a Gimme Some Slack run and interrupted a Designer Cleanse fix after all 23 biome concepts were refused, all five checked mods were paused or waiting until Explosive Knockback's offline certificate was rerun green, while Slack, Cleanse, FlowWorks, and an art-judge card still awaited owner decisions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:43:20-0800",
+ "seconds": 69.1,
+ "state": "good"
+}

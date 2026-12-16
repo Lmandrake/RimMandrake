@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0929-62f9e7e9",
+ "record_path": "conversations/2026-11-17-0929-62f9e7e9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:20:19-0800",
+   "seconds": 36.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9fa8631d98922274535ed9bc81575a9166fdeb691996c5a5614c7e35a31ce4d9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I filed no new item, since neither alarm has a fix I can make from here.\", \"line\": 44},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 85,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations alarm triage\",\n  \"account quota runway low\",\n  \"SteveDesktop paused for BIOS visit\",\n  \"RED throttle band monitoring\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794907783]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both alarms are unchanged, and I changed nothing apart from one note on `STEVE_LANE_UNSTICK_BRAKED_UNOWNED_EB2A`.\",\n   \"line\": 39\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **`RUNWAY_LOW` (Lukas account):** Runway is 0.07 with 11% of the week left and 37.7 h to reset [measured]. Steven is at 56% with runway 3.73, just above the 52% leave line, so I didn't switch to it. The system account has 1% left.\",\n   \"line\": 42\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I filed no new item, since neither alarm has a fix I can make from here.\",\n   \"line\": 44\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is in the RED throttle band with critically low account runway on Lukas's and the system accounts, while the SteveDesktop lane remains manually paused awaiting a BIOS voltage visit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ec09d4430b437abe747b65acd89e5ec26d10c0267c72e1355ddfd75ccf11ddb4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I filed no new item, since neither alarm has a fix I can make from here.",
+    "line": 44
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations alarm triage",
+   "account quota runway low",
+   "SteveDesktop paused for BIOS visit",
+   "RED throttle band monitoring"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794907783]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both alarms are unchanged, and I changed nothing apart from one note on `STEVE_LANE_UNSTICK_BRAKED_UNOWNED_EB2A`.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "- **`RUNWAY_LOW` (Lukas account):** Runway is 0.07 with 11% of the week left and 37.7 h to reset [measured]. Steven is at 56% with runway 3.73, just above the 52% leave line, so I didn't switch to it. The system account has 1% left.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "I filed no new item, since neither alarm has a fix I can make from here.",
+    "line": 44
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is in the RED throttle band with critically low account runway on Lukas's and the system accounts, while the SteveDesktop lane remains manually paused awaiting a BIOS voltage visit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:20:19-0800",
+ "seconds": 36.7,
+ "state": "good"
+}

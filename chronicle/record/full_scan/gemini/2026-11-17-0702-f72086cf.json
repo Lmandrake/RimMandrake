@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0702-f72086cf",
+ "record_path": "conversations/2026-11-17-0702-f72086cf.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:03:27-0800",
+   "seconds": 60.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a367fd38157d3f6bf84a71f3ab9bb74e253bb715adbad805d001968be932a44e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Red with the read disabled, green with it back. Adding a mutant for `live_holder` too, then restarting the full planted-fault run on the final code (the earlier one copied older code).\",\n      \"line\": 329\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Two sites tests went red on my `fire_a` change, and the mutant run ended suspiciously fast. Reading all three.\",\n      \"line\": 260\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**Live proof:** `b` up on 5175, then `a` up on 5174 in 24 s after Steam refused. Each port is owned by its own game's process and both bridges answer. The other order, `a` then `b`, also passed. Both games are now stopped and both bridges released.\",\n      \"line\": 433\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Dual RimWorld instance launching\",\n    \"Steam WaitingPrevProcess launch fallback\",\n    \"Dispatch free-game instance routing\",\n    \"BENCH live holder lock fix\",\n    \"Planted-fault and live bridge verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Detached helper launch brief; second ## Lukas turn is an automated task-notification.\",\n    \"line\": 26\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Game `a` is free (bridge FREE, stopped, 11-mod tier, 38 GB headroom); game `b` is held by the Pyrelands run, so I won't touch it. Taking `a`'s bridge and reproducing the Steam launch with `b` up.\",\n      \"line\": 82\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- I also found and fixed a hole: every helper is seat BENCH, so `rimflow bridge idle` said another run's live hold on `b` was free. A live holder now counts as held, so that game is never handed out or stopped.\",\n      \"line\": 420\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Live proof:** `b` up on 5175, then `a` up on 5174 in 24 s after Steam refused. Each port is owned by its own game's process and both bridges answer. The other order, `a` then `b`, also passed. Both games are now stopped and both bridges released.\",\n      \"line\": 433\n    }\n  ],\n  \"project_state\": \"The RimMandrake automation pipeline is running live in-game visits for mods such as Gimme Some Slack and Pyrelands across two RimWorld instances, and this detached fixer run resolved and live-verified dual-instance launching, free-game dispatch routing, and live-holder locking.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c45df5512df6742e13ac73e90c1ce6dfee30f61de5969cfacc8257c91f52c1df",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red with the read disabled, green with it back. Adding a mutant for `live_holder` too, then restarting the full planted-fault run on the final code (the earlier one copied older code).",
+    "line": 329
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two sites tests went red on my `fire_a` change, and the mutant run ended suspiciously fast. Reading all three.",
+    "line": 260
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Live proof:** `b` up on 5175, then `a` up on 5174 in 24 s after Steam refused. Each port is owned by its own game's process and both bridges answer. The other order, `a` then `b`, also passed. Both games are now stopped and both bridges released.",
+    "line": 433
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Dual RimWorld instance launching",
+   "Steam WaitingPrevProcess launch fallback",
+   "Dispatch free-game instance routing",
+   "BENCH live holder lock fix",
+   "Planted-fault and live bridge verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Detached helper launch brief; second ## Lukas turn is an automated task-notification.",
+   "line": 26
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Game `a` is free (bridge FREE, stopped, 11-mod tier, 38 GB headroom); game `b` is held by the Pyrelands run, so I won't touch it. Taking `a`'s bridge and reproducing the Steam launch with `b` up.",
+    "line": 82
+   },
+   {
+    "who": "agent",
+    "text": "- I also found and fixed a hole: every helper is seat BENCH, so `rimflow bridge idle` said another run's live hold on `b` was free. A live holder now counts as held, so that game is never handed out or stopped.",
+    "line": 420
+   },
+   {
+    "who": "agent",
+    "text": "**Live proof:** `b` up on 5175, then `a` up on 5174 in 24 s after Steam refused. Each port is owned by its own game's process and both bridges answer. The other order, `a` then `b`, also passed. Both games are now stopped and both bridges released.",
+    "line": 433
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is running live in-game visits for mods such as Gimme Some Slack and Pyrelands across two RimWorld instances, and this detached fixer run resolved and live-verified dual-instance launching, free-game dispatch routing, and live-holder locking."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:03:27-0800",
+ "seconds": 60.8,
+ "state": "good"
+}

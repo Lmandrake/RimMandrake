@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0740-dd9eff4c",
+ "record_path": "conversations/2026-11-17-0740-dd9eff4c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:06:33-0800",
+   "seconds": 80.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7caa72d6455c01cd45f97b8801d66260f5ac2ea6b1e73c8dc9e5205f179bfdb3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 60,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Cauldron mod cleansing proposal review\",\n  \"Acceptance bars and blind picture sorting\",\n  \"Flyer live-test ruling conflict\",\n  \"Environmental seal and acid-proofing rules\",\n  \"Shadow suppression and dusk sky lighting\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Program-generated launch brief: \\\"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Now reading models.md and tickets.md, then the lore and flyer rule, and I'll write the verdict.\",\n   \"line\": 351\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Together they ask for an unattended live look at a hushed flyer, and no meeting says what a hushed airborne suush does or how its stillness may be observed.\",\n   \"line\": 438\n  }\n ],\n \"project_state\": \"The project is running a design-cleansing pass across its biome mods to strip extras and tighten 0.1.0 definitions, and the Cauldron mod's cleansing proposal has just failed its automated whole-mod review with five refusals and one missed capability.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "873e890e4240a4fdfa264ab729ad34cee345f9ab7e50b18637c0bf5e77e7b5cb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 60,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Cauldron mod cleansing proposal review",
+   "Acceptance bars and blind picture sorting",
+   "Flyer live-test ruling conflict",
+   "Environmental seal and acid-proofing rules",
+   "Shadow suppression and dusk sky lighting"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Program-generated launch brief: \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Now reading models.md and tickets.md, then the lore and flyer rule, and I'll write the verdict.",
+    "line": 351
+   },
+   {
+    "who": "agent",
+    "text": "Together they ask for an unattended live look at a hushed flyer, and no meeting says what a hushed airborne suush does or how its stillness may be observed.",
+    "line": 438
+   }
+  ],
+  "project_state": "The project is running a design-cleansing pass across its biome mods to strip extras and tighten 0.1.0 definitions, and the Cauldron mod's cleansing proposal has just failed its automated whole-mod review with five refusals and one missed capability."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:06:33-0800",
+ "seconds": 80.6,
+ "state": "good"
+}

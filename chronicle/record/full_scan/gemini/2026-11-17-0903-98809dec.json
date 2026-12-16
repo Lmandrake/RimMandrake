@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0903-98809dec",
+ "record_path": "conversations/2026-11-17-0903-98809dec.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:18:42-0800",
+   "seconds": 71.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b75280c9be4095cbf8cf3c716980ea938bca2d5a1323fd78f397020dc91fff47",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"But it seems like ambiguity is really hurting us lately.\",\n      \"line\": 20\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 70,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Abyss biome cleanse proposal review\",\n    \"Blind sorting bar acceptance pictures\",\n    \"Lore and design ruling refusals\",\n    \"Sky glow vs light aversion\",\n    \"Missing vanilla wind turbine coverage\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Still reviewing: I'm checking how the ishvarith's light-aversion code reads light, to test a possible clash between Unveiling, the sky and predator retreat.\",\n      \"line\": 331\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Sky glow, light aversion and the Dark meet three ways, and no meeting lists them together. CompLightAversion flees only when map.glowGrid.PsychGlowAt reads Dark (RM_CompLightAversion.cs:57,63).\",\n      \"line\": 358\n    }\n  ],\n  \"project_state\": \"The project was running an aggressive design-cleansing review pass across its biome mods to strip optional fluff and resolve ambiguities for 0.1.0, and the Abyss biome's cleanse proposal was refused on five design, lore, and test-control defects plus uncovered wind-turbine and sky-glow interactions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bffcbb26feb27d380e36e0a9ba6fa65b56ba3b8dfc5585537330dad92cc1b79d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 70,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Abyss biome cleanse proposal review",
+   "Blind sorting bar acceptance pictures",
+   "Lore and design ruling refusals",
+   "Sky glow vs light aversion",
+   "Missing vanilla wind turbine coverage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Still reviewing: I'm checking how the ishvarith's light-aversion code reads light, to test a possible clash between Unveiling, the sky and predator retreat.",
+    "line": 331
+   },
+   {
+    "who": "agent",
+    "text": "Sky glow, light aversion and the Dark meet three ways, and no meeting lists them together. CompLightAversion flees only when map.glowGrid.PsychGlowAt reads Dark (RM_CompLightAversion.cs:57,63).",
+    "line": 358
+   }
+  ],
+  "project_state": "The project was running an aggressive design-cleansing review pass across its biome mods to strip optional fluff and resolve ambiguities for 0.1.0, and the Abyss biome's cleanse proposal was refused on five design, lore, and test-control defects plus uncovered wind-turbine and sky-glow interactions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:18:42-0800",
+ "seconds": 71.6,
+ "state": "good"
+}

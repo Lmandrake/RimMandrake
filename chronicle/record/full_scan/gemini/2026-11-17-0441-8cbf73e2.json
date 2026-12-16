@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0441-8cbf73e2",
+ "record_path": "conversations/2026-11-17-0441-8cbf73e2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:56:10-0800",
+   "seconds": 62.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "017700a4d2e9a78b1bc576023dd055fe70ca3a38b9000322ef50570f5d2ead83",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Now the fix: the pure rule in the kernel, the grid calls it, and a pawn beneath the lid is not counted.\", \"line\": 396},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Harness collision: my pit check staged inside lane 1's build folder, and the SDK globbed it. Moving it to its own folder and rerunning.\", \"line\": 417},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Fix builds (release and proof variants), kernel 198/198 and my red/green check green [measured]. Running the code-review gate and the offline suite before committing.\", \"line\": 408}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback blind challenge cycle 5\",\n  \"Offline kernel and caller testing\",\n  \"Mutation testing with planted faults\",\n  \"Pit cover knockback bug fix\",\n  \"Mod ledger findings and verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief ExplosiveKnockback` at 2026-11-16 8:40 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).\",\n  \"line\": 36\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Batch 2 recorded fully, tree clean. One survivor so far: a loosened calibration verdict in the proof scenes. Continuing with smaller batches.\",\n   \"line\": 369\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fix builds (release and proof variants), kernel 198/198 and my red/green check green [measured]. Running the code-review gate and the offline suite before committing.\",\n   \"line\": 408\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Cycle 5 is finished and recorded, and the exit is **not met**. I found two code Problems in material unchanged since cycle 4: I fixed one red-first and left one open, and a third Problem is with the Conductor.\",\n   \"line\": 506\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.1.0 is in blind challenge cycle 5 with its offline bars passing and 16 earlier fixes verified, but it cannot advance yet because the blind judge fixed one pit-cover collision bug and left two Problems open for the steward and next cycle.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ee9969bd758341cc526bff2e97c7c17277e86f94777b99140e09c101c77f6a24",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Now the fix: the pure rule in the kernel, the grid calls it, and a pawn beneath the lid is not counted.",
+    "line": 396
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Harness collision: my pit check staged inside lane 1's build folder, and the SDK globbed it. Moving it to its own folder and rerunning.",
+    "line": 417
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Fix builds (release and proof variants), kernel 198/198 and my red/green check green [measured]. Running the code-review gate and the offline suite before committing.",
+    "line": 408
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 75,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback blind challenge cycle 5",
+   "Offline kernel and caller testing",
+   "Mutation testing with planted faults",
+   "Pit cover knockback bug fix",
+   "Mod ledger findings and verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief ExplosiveKnockback` at 2026-11-16 8:40 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).",
+   "line": 36
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Batch 2 recorded fully, tree clean. One survivor so far: a loosened calibration verdict in the proof scenes. Continuing with smaller batches.",
+    "line": 369
+   },
+   {
+    "who": "agent",
+    "text": "Fix builds (release and proof variants), kernel 198/198 and my red/green check green [measured]. Running the code-review gate and the offline suite before committing.",
+    "line": 408
+   },
+   {
+    "who": "agent",
+    "text": "Cycle 5 is finished and recorded, and the exit is **not met**. I found two code Problems in material unchanged since cycle 4: I fixed one red-first and left one open, and a third Problem is with the Conductor.",
+    "line": 506
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 is in blind challenge cycle 5 with its offline bars passing and 16 earlier fixes verified, but it cannot advance yet because the blind judge fixed one pit-cover collision bug and left two Problems open for the steward and next cycle."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:56:10-0800",
+ "seconds": 62.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1234-538290d3",
+ "record_path": "conversations/2026-11-17-1234-538290d3.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:41:11-0800",
+   "seconds": 45.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "15b8db930a723a8eb717ff9a9b525b393d2a425faabe74399e2f9d767be91513",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Other incidents are still open, but this run only handled this one. One needs the Conductor soon: Operations flagged that Gimme Some Slack is still paused by the Conductor's hold, though the run that hold was waiting on was killed at 3:35 AM PST.\",\n      \"line\": 45\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor dead seat incident triage\",\n    \"RimFlow headless Dispatcher run\",\n    \"Weekly account usage floor throttle\",\n    \"BENCH death register inspection\",\n    \"Stale pipeline hold reminder\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794918853]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I took incident `seats-20261117115017` (`dead:BENCH`) and wrote your line.\",\n      \"line\": 37\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Your line:** \\\"Your Conductor window closed at 3:36 AM. Nothing is broken: it stays closed until you open it, and I am not reopening it because only 2% of this week's usage is left. Open it when you want to talk.\\\"\",\n      \"line\": 41\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Other incidents are still open, but this run only handled this one. One needs the Conductor soon: Operations flagged that Gimme Some Slack is still paused by the Conductor's hold, though the run that hold was waiting on was killed at 3:35 AM PST.\",\n      \"line\": 45\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is throttled to its floor band with only 2% of weekly usage left, the user's interactive Conductor window (seat BENCH) is closed without auto-recovery, and headless runs are triaging open incidents including a stale hold still pausing Gimme Some Slack.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b539596c378f96ff9aeae68cfcf7e40024a006cd4f22d4ae80a1ca8d926bbdfb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Other incidents are still open, but this run only handled this one. One needs the Conductor soon: Operations flagged that Gimme Some Slack is still paused by the Conductor's hold, though the run that hold was waiting on was killed at 3:35 AM PST.",
+    "line": 45
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor dead seat incident triage",
+   "RimFlow headless Dispatcher run",
+   "Weekly account usage floor throttle",
+   "BENCH death register inspection",
+   "Stale pipeline hold reminder"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794918853]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, I took incident `seats-20261117115017` (`dead:BENCH`) and wrote your line.",
+    "line": 37
+   },
+   {
+    "who": "agent",
+    "text": "- **Your line:** \"Your Conductor window closed at 3:36 AM. Nothing is broken: it stays closed until you open it, and I am not reopening it because only 2% of this week's usage is left. Open it when you want to talk.\"",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "Other incidents are still open, but this run only handled this one. One needs the Conductor soon: Operations flagged that Gimme Some Slack is still paused by the Conductor's hold, though the run that hold was waiting on was killed at 3:35 AM PST.",
+    "line": 45
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is throttled to its floor band with only 2% of weekly usage left, the user's interactive Conductor window (seat BENCH) is closed without auto-recovery, and headless runs are triaging open incidents including a stale hold still pausing Gimme Some Slack."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:41:11-0800",
+ "seconds": 45.2,
+ "state": "good"
+}

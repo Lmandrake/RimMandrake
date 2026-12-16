@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0940-4bf96206",
+ "record_path": "conversations/2026-11-17-0940-4bf96206.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:21:53-0800",
+   "seconds": 93.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7a43cbc7306c94e4a9284bc8a06676cd713a9cefa4a861188babb37d107c3a70",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 75,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"LongShade mod cleansing design review\",\n  \"Blind picture sorting for bars\",\n  \"Missing colonist shade-seeking mechanic\",\n  \"Animal rest-dash-rest signature behavior\",\n  \"Mirrak ambush and sun-load gizmo\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"But it seems like ambiguity is really hurting us lately.\", \"line\": 20},\n  {\"who\": \"agent\", \"text\": \"Two refusals are taking shape. Now verifying the proposal's citations of the owner's authority: the scanner card and the dung waiver.\", \"line\": 299},\n  {\"who\": \"agent\", \"text\": \"I found two refusals, plus one missed capability and one unexamined loop.\", \"line\": 308}\n ],\n \"project_state\": \"The project is auditing cleansed design definitions for its biome mods, and the LongShade mod's cleansing proposal has just been refused in its whole-mod review due to an undefined colonist shade-seeking mechanic, a weakened animal-dashing core bar, an uncategorized sun-load gizmo, and an unexamined Mirrak-predation ecological loop.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fb5d2bf0b052742d057e5811862cb8540f23c619ce745af807e90b3a02d470f7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 75,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LongShade mod cleansing design review",
+   "Blind picture sorting for bars",
+   "Missing colonist shade-seeking mechanic",
+   "Animal rest-dash-rest signature behavior",
+   "Mirrak ambush and sun-load gizmo"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "Two refusals are taking shape. Now verifying the proposal's citations of the owner's authority: the scanner card and the dung waiver.",
+    "line": 299
+   },
+   {
+    "who": "agent",
+    "text": "I found two refusals, plus one missed capability and one unexamined loop.",
+    "line": 308
+   }
+  ],
+  "project_state": "The project is auditing cleansed design definitions for its biome mods, and the LongShade mod's cleansing proposal has just been refused in its whole-mod review due to an undefined colonist shade-seeking mechanic, a weakened animal-dashing core bar, an uncategorized sun-load gizmo, and an unexamined Mirrak-predation ecological loop."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:21:53-0800",
+ "seconds": 93.4,
+ "state": "good"
+}

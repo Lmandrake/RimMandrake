@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0538-7fb6b3ae",
+ "record_path": "conversations/2026-11-17-0538-7fb6b3ae.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:58:12-0800",
+   "seconds": 43.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3cd101d76cf4bd4691141a67b9b5e88951b640e9ff25bb44bd6cc28ba252b661",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I didn't read the CPU fault-window report: `fault_monitor.py report` hit my 90-second timeout. The reboot check alone was enough to show the visit hasn't happened.\",\n      \"line\": 49\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 60,\n    \"hardware\": 40,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow operations incident revisit\",\n    \"SteveDesktop BIOS voltage visit\",\n    \"paused test lane monitoring\",\n    \"SSH reboot check\",\n    \"CPU fault monitor timeout\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794893898]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"No reboot on SteveDesktop since Sunday 00:57 PST [measured, ssh], so the BIOS visit hasn't happened and nothing has changed. Re-acking the incident and rewriting the owner's line.\",\n      \"line\": 35\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I re-read incident `steve-20261115005132`. It is not fixed and has not changed. SteveDesktop's test lane is still paused by hand, waiting on the BIOS voltage visit Mandrake picked by card on Sunday at 12:32 PM PST.\",\n      \"line\": 42\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I didn't read the CPU fault-window report: `fault_monitor.py report` hit my 90-second timeout. The reboot check alone was enough to show the visit hasn't happened.\",\n      \"line\": 49\n    }\n  ],\n  \"project_state\": \"Automated RimFlow operations are running under a RED throttle band while SteveDesktop's test lane remains manually paused, waiting on a BIOS voltage visit to address recurring CPU faults.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "422ce79a7f9bd9c9c574b3d76bf967951f0cb60c2205d63693c9486493bc9963",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I didn't read the CPU fault-window report: `fault_monitor.py report` hit my 90-second timeout. The reboot check alone was enough to show the visit hasn't happened.",
+    "line": 49
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 60,
+   "hardware": 40,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow operations incident revisit",
+   "SteveDesktop BIOS voltage visit",
+   "paused test lane monitoring",
+   "SSH reboot check",
+   "CPU fault monitor timeout"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794893898]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "No reboot on SteveDesktop since Sunday 00:57 PST [measured, ssh], so the BIOS visit hasn't happened and nothing has changed. Re-acking the incident and rewriting the owner's line.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "I re-read incident `steve-20261115005132`. It is not fixed and has not changed. SteveDesktop's test lane is still paused by hand, waiting on the BIOS voltage visit Mandrake picked by card on Sunday at 12:32 PM PST.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "I didn't read the CPU fault-window report: `fault_monitor.py report` hit my 90-second timeout. The reboot check alone was enough to show the visit hasn't happened.",
+    "line": 49
+   }
+  ],
+  "project_state": "Automated RimFlow operations are running under a RED throttle band while SteveDesktop's test lane remains manually paused, waiting on a BIOS voltage visit to address recurring CPU faults."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:58:12-0800",
+ "seconds": 43.7,
+ "state": "good"
+}

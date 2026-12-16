@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-0823-74fb7404",
+ "record_path": "conversations/2026-11-17-0823-74fb7404.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:14:29-0800",
+   "seconds": 70.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e0839b013fda0219470faabd970aabcd7e4b92c7828b1131fab6870d7c8812b3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I found five things to refuse, plus one missed capability and one loop.\", \"line\": 369},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 60,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FeverWood cleanse proposal review\",\n  \"Blind acceptance picture sorting\",\n  \"Porter grievance and relief contradiction\",\n  \"Unmarked figurative bar wording\",\n  \"Severed tentacle flesh census gap\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single program-written review brief: \\\"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I found five things to refuse, plus one missed capability and one loop.\",\n   \"line\": 369\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **What the source does:** the code avoids this. `RM_CompTentacleLimb.cs:293-302` sends porter damage only to `OnPorterAttacked`, with the comment \\\"it does NOT run the ordinary ladder\\\". The proposal never writes that exception down.\",\n   \"line\": 374\n  }\n ],\n \"project_state\": \"The project is running automated design-cleansing and whole-mod review passes across its biomes to strip fluff and resolve ambiguities before further building, and FeverWood's cleansing proposal just failed review with five refusals, a missed item capability, and an unnamed gameplay loop.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "209794270c4f09acc0a8fcec4217f4052b0346503ced818ba88991f7051be2e1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I found five things to refuse, plus one missed capability and one loop.",
+    "line": 369
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 60,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood cleanse proposal review",
+   "Blind acceptance picture sorting",
+   "Porter grievance and relief contradiction",
+   "Unmarked figurative bar wording",
+   "Severed tentacle flesh census gap"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single program-written review brief: \"You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the fresh reviewer of one mod's cleansing proposal, the whole-mod check. You did not write it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I found five things to refuse, plus one missed capability and one loop.",
+    "line": 369
+   },
+   {
+    "who": "agent",
+    "text": "- **What the source does:** the code avoids this. `RM_CompTentacleLimb.cs:293-302` sends porter damage only to `OnPorterAttacked`, with the comment \"it does NOT run the ordinary ladder\". The proposal never writes that exception down.",
+    "line": 374
+   }
+  ],
+  "project_state": "The project is running automated design-cleansing and whole-mod review passes across its biomes to strip fluff and resolve ambiguities before further building, and FeverWood's cleansing proposal just failed review with five refusals, a missed item capability, and an unnamed gameplay loop."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:14:29-0800",
+ "seconds": 70.9,
+ "state": "good"
+}

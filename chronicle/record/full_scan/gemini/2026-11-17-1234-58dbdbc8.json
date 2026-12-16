@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1234-58dbdbc8",
+ "record_path": "conversations/2026-11-17-1234-58dbdbc8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:41:49-0800",
+   "seconds": 37.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7dee97214adb641c768517d1118b76d385322470e359fd2e901fc1929cf0edbd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Both alarms are known. The switching plan already hard-stopped lukas at 03:35 PST because no account is above its line, so there's nothing to switch. I'm acknowledging the incident now.\", \"line\": 32},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations alarm triage\",\n  \"Low account quota runway\",\n  \"Account switching plan status\",\n  \"Acknowledging failed Operations run incident\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794918853]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both alarms are known. The switching plan already hard-stopped lukas at 03:35 PST because no account is above its line, so there's nothing to switch. I'm acknowledging the incident now.\",\n   \"line\": 32\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **incident roles-20261117113849 (an earlier Operations run failed):** I acknowledged it. This run launched fine, so I'm treating the failure as a one-off [guess ~70%]. It should close on its readings.\",\n   \"line\": 41\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"No loosening is proposed, and I filed no items or notes.\",\n   \"line\": 43\n  }\n ],\n \"project_state\": \"The project's automated RimFlow pipeline was throttled to the floor band with the lukas account hard-stopped at 2% weekly quota left and no other account above its switching line until the next day's refills, while an earlier failed Operations run was acknowledged as a likely one-off.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "90f8d6f4b005d73330db4bd862f677888469fec6d9af10444d53f32ce1c74344",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both alarms are known. The switching plan already hard-stopped lukas at 03:35 PST because no account is above its line, so there's nothing to switch. I'm acknowledging the incident now.",
+    "line": 32
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations alarm triage",
+   "Low account quota runway",
+   "Account switching plan status",
+   "Acknowledging failed Operations run incident"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794918853]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both alarms are known. The switching plan already hard-stopped lukas at 03:35 PST because no account is above its line, so there's nothing to switch. I'm acknowledging the incident now.",
+    "line": 32
+   },
+   {
+    "who": "agent",
+    "text": "- **incident roles-20261117113849 (an earlier Operations run failed):** I acknowledged it. This run launched fine, so I'm treating the failure as a one-off [guess ~70%]. It should close on its readings.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "No loosening is proposed, and I filed no items or notes.",
+    "line": 43
+   }
+  ],
+  "project_state": "The project's automated RimFlow pipeline was throttled to the floor band with the lukas account hard-stopped at 2% weekly quota left and no other account above its switching line until the next day's refills, while an earlier failed Operations run was acknowledged as a likely one-off."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:41:49-0800",
+ "seconds": 37.6,
+ "state": "good"
+}
