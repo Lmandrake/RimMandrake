@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0416-c05e96c0",
+ "record_path": "conversations/2026-11-20-0416-c05e96c0.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:02:45-0800",
+   "seconds": 57.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8440d90a5987abd592aeb9af3c0d2a864e5b376dad1f51b39f969ad3d39af93e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the reader change in `maturation.py` now: a `game_only_bars` map threaded from the passed `game_only` clause into `read_exit`.\", \"line\": 85},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish refused: the `maturation_advance` gate's calibration hash moved with my docstring edit. Checking what `calibrate` does before running it.\", \"line\": 169},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, a game-only move can now pass the blind exit, and FlowWorks' readiness file reads READY. The item is closed at `d9870b13c6` (8:40 PM).\", \"line\": 240}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"game-only blind exit pipeline rule\",\n  \"maturation reader and guard tests\",\n  \"planted-fault testing of exit guards\",\n  \"maturation gate calibration on publish\",\n  \"FlowWorks visit 2 readiness check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_UNBLOCK_GAME_ONLY_ADVANCE_AT_BLIND_EXIT.det (your cwd).\",\n  \"line\": 34\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All six tests green. Now the planted-fault harness: each guard's fault in a temp copy of rimflow, plus the base `maturation.py`, each must turn the selftest red.\",\n   \"line\": 108\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The publish refused: the `maturation_advance` gate's calibration hash moved with my docstring edit. Checking what `calibrate` does before running it.\",\n   \"line\": 169\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, a game-only move can now pass the blind exit, and FlowWorks' readiness file reads READY. The item is closed at `d9870b13c6` (8:40 PM).\",\n   \"line\": 240\n  }\n ],\n \"project_state\": \"The rimflow maturation pipeline was updated and published so game-only moves can pass the blind exit, bringing FlowWorks' visit-2 readiness to READY while leaving the Conductor's advance command, repo-to-game FlowWorks sync, and stale bridge companion to be handled before launch.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3f5ecc35dbf2a738273aeb9d67bda186f7119f5e4436fad9fba3f5fc3611a093",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the reader change in `maturation.py` now: a `game_only_bars` map threaded from the passed `game_only` clause into `read_exit`.",
+    "line": 85
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish refused: the `maturation_advance` gate's calibration hash moved with my docstring edit. Checking what `calibrate` does before running it.",
+    "line": 169
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, a game-only move can now pass the blind exit, and FlowWorks' readiness file reads READY. The item is closed at `d9870b13c6` (8:40 PM).",
+    "line": 240
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "game-only blind exit pipeline rule",
+   "maturation reader and guard tests",
+   "planted-fault testing of exit guards",
+   "maturation gate calibration on publish",
+   "FlowWorks visit 2 readiness check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_UNBLOCK_GAME_ONLY_ADVANCE_AT_BLIND_EXIT.det (your cwd).",
+   "line": 34
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All six tests green. Now the planted-fault harness: each guard's fault in a temp copy of rimflow, plus the base `maturation.py`, each must turn the selftest red.",
+    "line": 108
+   },
+   {
+    "who": "agent",
+    "text": "The publish refused: the `maturation_advance` gate's calibration hash moved with my docstring edit. Checking what `calibrate` does before running it.",
+    "line": 169
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, a game-only move can now pass the blind exit, and FlowWorks' readiness file reads READY. The item is closed at `d9870b13c6` (8:40 PM).",
+    "line": 240
+   }
+  ],
+  "project_state": "The rimflow maturation pipeline was updated and published so game-only moves can pass the blind exit, bringing FlowWorks' visit-2 readiness to READY while leaving the Conductor's advance command, repo-to-game FlowWorks sync, and stale bridge companion to be handled before launch."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:02:45-0800",
+ "seconds": 57.1,
+ "state": "good"
+}

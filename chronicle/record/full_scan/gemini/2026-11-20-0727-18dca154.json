@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0727-18dca154",
+ "record_path": "conversations/2026-11-20-0727-18dca154.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:08:08-0800",
+   "seconds": 117.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fa0730d6300eaca04246f86bf9c8753908ca191541fed4a40487e089bc32f22f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"3. **The strong check that replaces distrust.** A repaired check counts only after it is seen to fail on a planted fault and pass on the real build, in that sitting, with both readings recorded. If it cannot be shown both ways, it stays not counted, never a pass.\",\n   \"line\": 730\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, your three answers are recorded with your words, the 400k limit is live, and two Opus workers are running on everything else. The first worker's rule change is published.\",\n   \"line\": 1257\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"But seriously, I'm almost about to say just spin up the game and do it right then. These loops are TOO LONG AND SLOW. What the frick is the certificate? More ceremony? Can we prove we need it?\",\n   \"line\": 742\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, the certificate now reads OK with 0 refusals `[measured, I re-ran it myself]`, and it turned out no test needed repair or removal.\",\n   \"line\": 1100\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 18,\n  \"pipeline\": 65,\n  \"hardware\": 12,\n  \"other\": 0\n },\n \"topics\": [\n  \"Judge rules and inline test fixes\",\n  \"Eliminating wasted agent context reloads\",\n  \"SteveDesktop CPU fault investigation\",\n  \"FlowWorks and GimmeSomeSlack test repairs\",\n  \"Account quotas, Pushover, and tooling\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Ok. I'm back at keyboard.\",\n  \"line\": 629\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"YES! I'm really tired of \\\"throwing things back\\\" rather than fixing in-place. These should have been repaired in place I'm fairly certain, then re-run. We need to stop treating all agents as corrupt. They're not. Their reasoning just collapses to the fixes they make sometimes.\",\n   \"line\": 711\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, your distress is measured, not just a feeling: tonight's six fixer runs all repaired tests, and none changed mod content.\",\n   \"line\": 637\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the SteveDesktop report is written and published (`9ca69a0deb`). Our earlier verdict, \\\"it is the CPU, replace it\\\", does not hold up, and both GPT calls and the run say to test before buying.\",\n   \"line\": 438\n  }\n ],\n \"project_state\": \"The project has 26 biome designs updated and two mods (FlowWorks and GimmeSomeSlack) cycling through in-game acceptance testing while its agent pipeline is being reformed for in-place fixes and lower context-reload waste, tight weekly account quotas are managed, and SteveDesktop finishes a 72-hour stress test after a new report casts doubt on a CPU swap.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "45bc048bcc748648ba446cff19164850d594d7ebd3eda7a0dbba8e2580fbd97e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "3. **The strong check that replaces distrust.** A repaired check counts only after it is seen to fail on a planted fault and pass on the real build, in that sitting, with both readings recorded. If it cannot be shown both ways, it stays not counted, never a pass.",
+    "line": 730
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, your three answers are recorded with your words, the 400k limit is live, and two Opus workers are running on everything else. The first worker's rule change is published.",
+    "line": 1257
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "But seriously, I'm almost about to say just spin up the game and do it right then. These loops are TOO LONG AND SLOW. What the frick is the certificate? More ceremony? Can we prove we need it?",
+    "line": 742
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the certificate now reads OK with 0 refusals `[measured, I re-ran it myself]`, and it turned out no test needed repair or removal.",
+    "line": 1100
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 18,
+   "pipeline": 65,
+   "hardware": 12,
+   "other": 0
+  },
+  "topics": [
+   "Judge rules and inline test fixes",
+   "Eliminating wasted agent context reloads",
+   "SteveDesktop CPU fault investigation",
+   "FlowWorks and GimmeSomeSlack test repairs",
+   "Account quotas, Pushover, and tooling"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Ok. I'm back at keyboard.",
+   "line": 629
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "YES! I'm really tired of \"throwing things back\" rather than fixing in-place. These should have been repaired in place I'm fairly certain, then re-run. We need to stop treating all agents as corrupt. They're not. Their reasoning just collapses to the fixes they make sometimes.",
+    "line": 711
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, your distress is measured, not just a feeling: tonight's six fixer runs all repaired tests, and none changed mod content.",
+    "line": 637
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the SteveDesktop report is written and published (`9ca69a0deb`). Our earlier verdict, \"it is the CPU, replace it\", does not hold up, and both GPT calls and the run say to test before buying.",
+    "line": 438
+   }
+  ],
+  "project_state": "The project has 26 biome designs updated and two mods (FlowWorks and GimmeSomeSlack) cycling through in-game acceptance testing while its agent pipeline is being reformed for in-place fixes and lower context-reload waste, tight weekly account quotas are managed, and SteveDesktop finishes a 72-hour stress test after a new report casts doubt on a CPU swap."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:08:08-0800",
+ "seconds": 117.6,
+ "state": "good"
+}

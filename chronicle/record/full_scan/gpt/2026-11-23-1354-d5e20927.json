@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-1354-d5e20927",
+ "record_path": "conversations/2026-11-23-1354-d5e20927.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:49:55-0800",
+   "seconds": 902.5,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "e7a5f4bb6faa2c2e4f3baa27b00d12fc5b14ca39b7633e246f273e43ee6c652c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"One fresh Opus reader found 8 lines with a changed meaning. I repaired 7 lines and put the old text back on 1 (\\\"Revert if …\\\"). The same reader then read the repairs: 8 of 8 fixed, 0 new findings.\",\n      \"line\": 250\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Still refused, with a reservation id that doesn't match the 90 s path. Finding the role-run path.\",\n      \"line\": 182\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The item `RIMMANDRAKE_REWRITE_STANDING_RULINGS_SESSION_ONE_OF_FIVE` is closed. The rewrite landed at `d11bfc6623af` and the close at `5c0777a047`. The outcome check reads `HOLDS` on origin/main.\",\n      \"line\": 246\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Plain-English standing rulings rewrite\",\n    \"Readability and meaning preservation\",\n    \"Automated document checks\",\n    \"Helper-slot reservation failures\",\n    \"Publishing and closing pipeline work\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated work-stage brief for a detached helper.\",\n    \"line\": 39\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"My line wrap moved \\\"retired\\\" off the line that names Relentless; the test reads per line. Re-wrapping.\",\n      \"line\": 148\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The reader found 8 lines. I accept 7 repairs. For item 6 (\\\"Revert\\\"), I restore the old bare wording and list the conflict instead of picking.\",\n      \"line\": 215\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The item `RIMMANDRAKE_REWRITE_STANDING_RULINGS_SESSION_ONE_OF_FIVE` is closed. The rewrite landed at `d11bfc6623af` and the close at `5c0777a047`. The outcome check reads `HOLDS` on origin/main.\",\n      \"line\": 246\n    }\n  ],\n  \"project_state\": \"The first 16 sections of the standing rulings were rewritten, checked and landed, while four further rewrite sessions, unresolved wording conflicts and validation through real agent work remained.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0d54986fe24d3b3318b92f5d38c656a067ae0decbb77a9879010d7a1aab61f67",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "One fresh Opus reader found 8 lines with a changed meaning. I repaired 7 lines and put the old text back on 1 (\"Revert if …\"). The same reader then read the repairs: 8 of 8 fixed, 0 new findings.",
+    "line": 250
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Still refused, with a reservation id that doesn't match the 90 s path. Finding the role-run path.",
+    "line": 182
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The item `RIMMANDRAKE_REWRITE_STANDING_RULINGS_SESSION_ONE_OF_FIVE` is closed. The rewrite landed at `d11bfc6623af` and the close at `5c0777a047`. The outcome check reads `HOLDS` on origin/main.",
+    "line": 246
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Plain-English standing rulings rewrite",
+   "Readability and meaning preservation",
+   "Automated document checks",
+   "Helper-slot reservation failures",
+   "Publishing and closing pipeline work"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated work-stage brief for a detached helper.",
+   "line": 39
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "My line wrap moved \"retired\" off the line that names Relentless; the test reads per line. Re-wrapping.",
+    "line": 148
+   },
+   {
+    "who": "agent",
+    "text": "The reader found 8 lines. I accept 7 repairs. For item 6 (\"Revert\"), I restore the old bare wording and list the conflict instead of picking.",
+    "line": 215
+   },
+   {
+    "who": "agent",
+    "text": "The item `RIMMANDRAKE_REWRITE_STANDING_RULINGS_SESSION_ONE_OF_FIVE` is closed. The rewrite landed at `d11bfc6623af` and the close at `5c0777a047`. The outcome check reads `HOLDS` on origin/main.",
+    "line": 246
+   }
+  ],
+  "project_state": "The first 16 sections of the standing rulings were rewritten, checked and landed, while four further rewrite sessions, unresolved wording conflicts and validation through real agent work remained."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:49:55-0800",
+ "seconds": 902.5,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0401-0de7a67d",
+ "record_path": "conversations/2026-11-20-0401-0de7a67d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:00:43-0800",
+   "seconds": 49.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ea0782da2633bf364777a142f19f091a85254a7eb6c09805827f49b856e08abd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Filed. Now writing the item prose with the spec, the acceptance test and the refs.\", \"line\": 32},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The parser matches the words `LEFT OPEN:` anywhere in the text, so it took that denial as the note and gave the new run the wrong instructions [measured].\", \"line\": 46},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"**One defect filed:** `RIMMANDRAKE_FIX_LEFT_OPEN_PARSE_READS_ITS_OWN_DENIAL`, published as `7313d009845c`.\", \"line\": 45}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor 20:00 quick check\",\n  \"RED throttle band account runway\",\n  \"LEFT OPEN parser bug ticket\",\n  \"unintended selftest sweep restart\",\n  \"pipeline queue and seat status\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795147285]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the 20:00 quick check is done (8:08 PM PST). It ran in the RED band, so I launched nothing and stopped nothing.\",\n   \"line\": 43\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The parser matches the words `LEFT OPEN:` anywhere in the text, so it took that denial as the note and gave the new run the wrong instructions [measured].\",\n   \"line\": 46\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Three of the four evening repair runs have already ended [measured]. So the open decision is whether to stop the automatic restarts and the GimmeSomeSlack in-game run, or let Lukas carry them.\",\n   \"line\": 55\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is in the RED throttle band with limited account runway before an anticipated four-day build pause, while a Conductor quick check diagnosed and filed a ticket for a LEFT OPEN parser bug that restarted a selftest sweep with wrong instructions and noted pending rescue proposals and a blocked BENCH seat restart.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ff5dbfd3c2472b66ca612a8bb3ae43a56f234f31fd720e1f225a70a0e87bef41",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Filed. Now writing the item prose with the spec, the acceptance test and the refs.",
+    "line": 32
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The parser matches the words `LEFT OPEN:` anywhere in the text, so it took that denial as the note and gave the new run the wrong instructions [measured].",
+    "line": 46
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**One defect filed:** `RIMMANDRAKE_FIX_LEFT_OPEN_PARSE_READS_ITS_OWN_DENIAL`, published as `7313d009845c`.",
+    "line": 45
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor 20:00 quick check",
+   "RED throttle band account runway",
+   "LEFT OPEN parser bug ticket",
+   "unintended selftest sweep restart",
+   "pipeline queue and seat status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795147285]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the 20:00 quick check is done (8:08 PM PST). It ran in the RED band, so I launched nothing and stopped nothing.",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "The parser matches the words `LEFT OPEN:` anywhere in the text, so it took that denial as the note and gave the new run the wrong instructions [measured].",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "Three of the four evening repair runs have already ended [measured]. So the open decision is whether to stop the automatic restarts and the GimmeSomeSlack in-game run, or let Lukas carry them.",
+    "line": 55
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is in the RED throttle band with limited account runway before an anticipated four-day build pause, while a Conductor quick check diagnosed and filed a ticket for a LEFT OPEN parser bug that restarted a selftest sweep with wrong instructions and noted pending rescue proposals and a blocked BENCH seat restart."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:00:43-0800",
+ "seconds": 49.9,
+ "state": "good"
+}

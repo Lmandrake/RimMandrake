@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0327-ca24de19",
+ "record_path": "conversations/2026-11-20-0327-ca24de19.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:59:53-0800",
+   "seconds": 54.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "615768cedafb71ce37b9abd0b40471859a4d9a946f090c048f6b4edec631808d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The prison scene raises on failure rather than returning rows, so I'll add it through a thin adapter in the same shape as `_run` (AssertionError → UNMEASURED staging row). Test first.\", \"line\": 183},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Mandrake, FlowWorks 0.1.0's paperwork is done, but the planned advance to the game will be refused as it stands. I did not run it.\", \"line\": 433},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Certificate after: **OK, 55 of 55 bars certified** (to blind_challenge and to in_game); 12 deciders rerun, 110 kept green. Re-running the dry advance, then filling the list.\", \"line\": 406}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 65,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks 0.1.0 pre-game paperwork\",\n  \"offline certificate rerun\",\n  \"north-star validation and vision lines\",\n  \"prison scene test adapter\",\n  \"readiness list and exit blocker\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CLEAR_FLOWWORKS_PAPERWORK_TO_GAME_ONLY_ROAD.det (your cwd).\",\n  \"line\": 34\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"# Your job: clear FlowWorks 0.1.0's paperwork so it can go to the game. Item RIMMANDRAKE_CLEAR_FLOWWORKS_PAPERWORK_TO_GAME_ONLY_ROAD\", \"line\": 16},\n  {\"who\": \"agent\", \"text\": \"Certificate after: **OK, 55 of 55 bars certified** (to blind_challenge and to in_game); 12 deciders rerun, 110 kept green. Re-running the dry advance, then filling the list.\", \"line\": 406},\n  {\"who\": \"agent\", \"text\": \"Mandrake, FlowWorks 0.1.0's paperwork is done, but the planned advance to the game will be refused as it stands. I did not run it.\", \"line\": 433}\n ],\n \"project_state\": \"FlowWorks 0.1.0 has completed blind challenge cycle 4 with all 55 bars now certified offline, its north star re-validated, and five game-side tickets filed, but advancing to in-game testing is blocked by the maturation exit gate awaiting the Conductor's decision and the end of Gimme Some Slack's current visit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "559b3ce16a9fe2b1e0d1a9aa506cd43b04c517255c074bf33eee04b94ed80627",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The prison scene raises on failure rather than returning rows, so I'll add it through a thin adapter in the same shape as `_run` (AssertionError → UNMEASURED staging row). Test first.",
+    "line": 183
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, FlowWorks 0.1.0's paperwork is done, but the planned advance to the game will be refused as it stands. I did not run it.",
+    "line": 433
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Certificate after: **OK, 55 of 55 bars certified** (to blind_challenge and to in_game); 12 deciders rerun, 110 kept green. Re-running the dry advance, then filling the list.",
+    "line": 406
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 0.1.0 pre-game paperwork",
+   "offline certificate rerun",
+   "north-star validation and vision lines",
+   "prison scene test adapter",
+   "readiness list and exit blocker"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CLEAR_FLOWWORKS_PAPERWORK_TO_GAME_ONLY_ROAD.det (your cwd).",
+   "line": 34
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "# Your job: clear FlowWorks 0.1.0's paperwork so it can go to the game. Item RIMMANDRAKE_CLEAR_FLOWWORKS_PAPERWORK_TO_GAME_ONLY_ROAD",
+    "line": 16
+   },
+   {
+    "who": "agent",
+    "text": "Certificate after: **OK, 55 of 55 bars certified** (to blind_challenge and to in_game); 12 deciders rerun, 110 kept green. Re-running the dry advance, then filling the list.",
+    "line": 406
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, FlowWorks 0.1.0's paperwork is done, but the planned advance to the game will be refused as it stands. I did not run it.",
+    "line": 433
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 has completed blind challenge cycle 4 with all 55 bars now certified offline, its north star re-validated, and five game-side tickets filed, but advancing to in-game testing is blocked by the maturation exit gate awaiting the Conductor's decision and the end of Gimme Some Slack's current visit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:59:53-0800",
+ "seconds": 54.2,
+ "state": "good"
+}

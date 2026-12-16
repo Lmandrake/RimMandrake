@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-2004-ecb7c780",
+ "record_path": "conversations/2026-11-19-2004-ecb7c780.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:19:04-0800",
+   "seconds": 77.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "755ae168d640ec06bf2715fbee82477ef397df99aeef04785fc8fe29f9eb8254",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"I think we need to do a deep scan of this whole project to look for that pattern: programs without proper design specs specifying what they ARE responsible for, are NOT responsible for, and to what LEVEL are they responsible (what does success look like)?\", \"line\": 649},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Mandrake, eight more detached runs are launched, and the deep-design run has ended [measured 1:38 PM PST].\", \"line\": 595},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Drop the constant nagging about exposure for now unless I ask for it then. What's next for the crystallization?\", \"line\": 365},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"One piece of good news from the same reading: an Operations role run is live, the first since the 8:42 AM PST block that I cleared at 12:32 PM PST.\", \"line\": 580}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 92,\n  \"hardware\": 0,\n  \"other\": 8\n },\n \"topics\": [\n  \"Crystallize sweep and skill maintenance\",\n  \"Pipeline fixes and lint publish gate\",\n  \"Reviewer stopping rules and ticket churn\",\n  \"Public repository exposure and risk review\",\n  \"Lodestar icon design candidates\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Why do I keep seeing \\\"Stop hook feedback\\\" on your screen?\",\n  \"line\": 184\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Yes use skill creator, and yes you may use helpers! But we will test it all at the end, after we edit it several times likely. What was denied? That frustrates me. Why do I keep seeing \\\"Stop hook feedback\\\" on your screen? Ok, what's next?\",\n   \"line\": 184\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"anywhere we don't have a design doc (your one page solution for pipeline elements, the mod design docs in their various forms), some kind of Judge can always make \\\"more findings\\\" that expand the scope or get very fussy, and that simply grows and grows tickets that never close.\",\n   \"line\": 649\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, I think you are right about the mechanism, I disagree with one part of the remedy, and a read-only scan to test it is now running (launched 1:44 PM PST).\",\n   \"line\": 666\n  }\n ],\n \"project_state\": \"All game mods are held offline while the Conductor runs an intensive wave of pipeline cleanup, Crystallize skill updates, lint-gate enforcement, and an empirical study of reviewer-driven ticket churn.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "36f0a9d5414329c4fbf3bb80a1feda2a6718ae75de7e0ab1f76a6d552a8efaa2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I think we need to do a deep scan of this whole project to look for that pattern: programs without proper design specs specifying what they ARE responsible for, are NOT responsible for, and to what LEVEL are they responsible (what does success look like)?",
+    "line": 649
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Mandrake, eight more detached runs are launched, and the deep-design run has ended [measured 1:38 PM PST].",
+    "line": 595
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Drop the constant nagging about exposure for now unless I ask for it then. What's next for the crystallization?",
+    "line": 365
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "One piece of good news from the same reading: an Operations role run is live, the first since the 8:42 AM PST block that I cleared at 12:32 PM PST.",
+    "line": 580
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 92,
+   "hardware": 0,
+   "other": 8
+  },
+  "topics": [
+   "Crystallize sweep and skill maintenance",
+   "Pipeline fixes and lint publish gate",
+   "Reviewer stopping rules and ticket churn",
+   "Public repository exposure and risk review",
+   "Lodestar icon design candidates"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Why do I keep seeing \"Stop hook feedback\" on your screen?",
+   "line": 184
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Yes use skill creator, and yes you may use helpers! But we will test it all at the end, after we edit it several times likely. What was denied? That frustrates me. Why do I keep seeing \"Stop hook feedback\" on your screen? Ok, what's next?",
+    "line": 184
+   },
+   {
+    "who": "user",
+    "text": "anywhere we don't have a design doc (your one page solution for pipeline elements, the mod design docs in their various forms), some kind of Judge can always make \"more findings\" that expand the scope or get very fussy, and that simply grows and grows tickets that never close.",
+    "line": 649
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I think you are right about the mechanism, I disagree with one part of the remedy, and a read-only scan to test it is now running (launched 1:44 PM PST).",
+    "line": 666
+   }
+  ],
+  "project_state": "All game mods are held offline while the Conductor runs an intensive wave of pipeline cleanup, Crystallize skill updates, lint-gate enforcement, and an empirical study of reviewer-driven ticket churn."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:19:04-0800",
+ "seconds": 77.1,
+ "state": "good"
+}

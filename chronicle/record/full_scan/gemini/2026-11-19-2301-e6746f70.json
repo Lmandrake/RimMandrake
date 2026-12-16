@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-2301-e6746f70",
+ "record_path": "conversations/2026-11-19-2301-e6746f70.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:37:49-0800",
+   "seconds": 61.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "510d9cf3d1a6acc1e31f204b20782e2b9e29950acc4588bf2d2a8160205b6427",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Acceptance is green (25/25). Now a sweep-level test for the `sharedWith` wiring, and a replay of the real ledger to show no `deaths` count moves.\", \"line\": 144},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish refused and undid its commit. Reading why.\", \"line\": 538},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, eight of the lane's twelve items are closed. The other four need a decision or an event outside this lane, and each has a LEFT OPEN note. Everything is published, last at `c51dbbc7c8cd`, and the clone is clean.\", \"line\": 579}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"control store and pilot streak accounts\",\n  \"shared outage deadman death counting\",\n  \"maturation tick designer unblock pause\",\n  \"dispatcher starved publish beat ordering\",\n  \"bridge flyer reads and lane triage\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_CONTROL_STORE_COUNTS_AND_TICK_PAUSES.det (your cwd).\",\n  \"line\": 60\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Real-ledger replay: 603 deaths before and after, 0 items differ [measured]. Running the model's selftests that touch deaths and live.\",\n   \"line\": 161\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The publish refused and undid its commit. Reading why.\",\n   \"line\": 538\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, eight of the lane's twelve items are closed. The other four need a decision or an event outside this lane, and each has a LEFT OPEN note. Everything is published, last at `c51dbbc7c8cd`, and the clone is clean.\",\n   \"line\": 579\n  }\n ],\n \"project_state\": \"The project was running parallel detached cleanup lanes against a backlog of pipeline machinery tickets with mods switched off, and this lane closed eight of its twelve control-store, deadman, bridge, tick, and dispatcher items while leaving four for Conductor rulings or another lane.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "31b528ad463184be6aac9ac2a1e0b967535f46566eb7df086fa3b3975072721f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Acceptance is green (25/25). Now a sweep-level test for the `sharedWith` wiring, and a replay of the real ledger to show no `deaths` count moves.",
+    "line": 144
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish refused and undid its commit. Reading why.",
+    "line": 538
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, eight of the lane's twelve items are closed. The other four need a decision or an event outside this lane, and each has a LEFT OPEN note. Everything is published, last at `c51dbbc7c8cd`, and the clone is clean.",
+    "line": 579
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "control store and pilot streak accounts",
+   "shared outage deadman death counting",
+   "maturation tick designer unblock pause",
+   "dispatcher starved publish beat ordering",
+   "bridge flyer reads and lane triage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_CONTROL_STORE_COUNTS_AND_TICK_PAUSES.det (your cwd).",
+   "line": 60
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Real-ledger replay: 603 deaths before and after, 0 items differ [measured]. Running the model's selftests that touch deaths and live.",
+    "line": 161
+   },
+   {
+    "who": "agent",
+    "text": "The publish refused and undid its commit. Reading why.",
+    "line": 538
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, eight of the lane's twelve items are closed. The other four need a decision or an event outside this lane, and each has a LEFT OPEN note. Everything is published, last at `c51dbbc7c8cd`, and the clone is clean.",
+    "line": 579
+   }
+  ],
+  "project_state": "The project was running parallel detached cleanup lanes against a backlog of pipeline machinery tickets with mods switched off, and this lane closed eight of its twelve control-store, deadman, bridge, tick, and dispatcher items while leaving four for Conductor rulings or another lane."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:37:49-0800",
+ "seconds": 61.3,
+ "state": "good"
+}

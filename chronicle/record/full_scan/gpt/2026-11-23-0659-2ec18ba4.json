@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-0659-2ec18ba4",
+ "record_path": "conversations/2026-11-23-0659-2ec18ba4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:19:55-0800",
+   "seconds": 898.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "1631e3e556c2b0ddf4fc9aaa2c0b99705f8fa89869f680d105f8c392a1a38ce0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Design worked out (tone ladder lifted, deep floors floor-limited for grain, north face steepened 2–4 m). Writing the offline sweep now.\",\n      \"line\": 98\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Mandrake, the art judge's ruling is built, tested and shown in game. The item stays open for the judge's look and then yours.\",\n      \"line\": 112\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**Still close:** 3 m against 4 m, and 12 m against 16 m, are near-alike at default zoom. The taller face is only about 2 pixels taller at 3 m vs 4 m.\",\n      \"line\": 116\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Live check on ArchBig:** 5 of 5 rows pass, including a new \\\"deepest floor keeps its grain\\\" row. That row would fail on the old shading.\",\n      \"line\": 121\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 45,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pit depth tone ladder\",\n    \"North wall face geometry\",\n    \"Deep floor grain visibility\",\n    \"Offline and live visual checks\",\n    \"Art judge review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole incoming turn is a Conductor launch brief for a detached helper.\",\n    \"line\": 28\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Design worked out (tone ladder lifted, deep floors floor-limited for grain, north face steepened 2–4 m). Writing the offline sweep now.\",\n      \"line\": 98\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Still close:** 3 m against 4 m, and 12 m against 16 m, are near-alike at default zoom. The taller face is only about 2 pixels taller at 3 m vs 4 m.\",\n      \"line\": 116\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the art judge's ruling is built, tested and shown in game. The item stays open for the judge's look and then yours.\",\n      \"line\": 112\n    }\n  ],\n  \"project_state\": \"Pit rendering changes were landed and passed code and live checks, but some depths remained visually similar and the item awaited art judge and owner review.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8a8439ecfa9e7fd9176d2f13d7d2ef7da9216ca995e816ae412b97aaef1801a6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Design worked out (tone ladder lifted, deep floors floor-limited for grain, north face steepened 2–4 m). Writing the offline sweep now.",
+    "line": 98
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Mandrake, the art judge's ruling is built, tested and shown in game. The item stays open for the judge's look and then yours.",
+    "line": 112
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Still close:** 3 m against 4 m, and 12 m against 16 m, are near-alike at default zoom. The taller face is only about 2 pixels taller at 3 m vs 4 m.",
+    "line": 116
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Live check on ArchBig:** 5 of 5 rows pass, including a new \"deepest floor keeps its grain\" row. That row would fail on the old shading.",
+    "line": 121
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 40,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pit depth tone ladder",
+   "North wall face geometry",
+   "Deep floor grain visibility",
+   "Offline and live visual checks",
+   "Art judge review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole incoming turn is a Conductor launch brief for a detached helper.",
+   "line": 28
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Design worked out (tone ladder lifted, deep floors floor-limited for grain, north face steepened 2–4 m). Writing the offline sweep now.",
+    "line": 98
+   },
+   {
+    "who": "agent",
+    "text": "**Still close:** 3 m against 4 m, and 12 m against 16 m, are near-alike at default zoom. The taller face is only about 2 pixels taller at 3 m vs 4 m.",
+    "line": 116
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the art judge's ruling is built, tested and shown in game. The item stays open for the judge's look and then yours.",
+    "line": 112
+   }
+  ],
+  "project_state": "Pit rendering changes were landed and passed code and live checks, but some depths remained visually similar and the item awaited art judge and owner review."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:19:55-0800",
+ "seconds": 898.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0211-66b3b472",
+ "record_path": "conversations/2026-11-20-0211-66b3b472.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:54:20-0800",
+   "seconds": 77.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "33e7571d4c87e235d11472692f6d3f527a6bb93f6145dc7c23437de33a39ea4a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Basically we're introducing a new concept: TOUCHING code has a COST. It's DANGEROUS at a low noise-level, so you must justify doing it, and that includes old tickets that didn't justify why.\",\n   \"line\": 124\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"**Final tally for the ticket judging:** 131 of 146 tickets judged tonight. 15 fixed in code, 20 dropped as not worth the touch, about 30 closed as already done, 7 dead, 4 superseded. About 55 stay open as worthy or waiting. 15 are not yet judged: the helper-run group and the SteveDesktop group.\",\n   \"line\": 1297\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"OMG you used Edge?! never. Chrome please.\",\n   \"line\": 438\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, FlowWorks 0.1.0 is now at in-game acceptance. I made the move at 8:41 PM PST, after the readiness list read ready and the dry check passed with 8 clauses and 0 refused.\",\n   \"line\": 1036\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline ticket triage and standing rules\",\n  \"FlowWorks advance to in-game acceptance\",\n  \"Pushover emergency alert system design\",\n  \"Standing Chrome status dashboard tabs\",\n  \"Biome design rulings and mod testing\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"OMG you used Edge?! never. Chrome please.\",\n  \"line\": 438\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Basically we're introducing a new concept: TOUCHING code has a COST. It's DANGEROUS at a low noise-level, so you must justify doing it, and that includes old tickets that didn't justify why.\",\n   \"line\": 124\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"OMG you used Edge?! never. Chrome please.\",\n   \"line\": 438\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the bridge companion's live proof passed 4 of 4, so Gimme Some Slack's 194 passing checks stand. FlowWorks' in-game visit now waits only for the pipeline's next tick.\",\n   \"line\": 1313\n  }\n ],\n \"project_state\": \"The project's automated agent pipeline is shifting from endless repair to cost-justified triage—having judged 131 of 146 open tickets, built standing Chrome status dashboards and a Pushover critical-alert system, cleared the offline settings-matrix check, and advanced FlowWorks 0.1.0 to in-game acceptance while Gimme Some Slack's second in-game visit passed 194 of 197 checks and 26 biome designs are being updated with new rulings.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "021072507caeef73c9c78791947b286e41eb7546b4bb3d031eb56de259c0da4c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Basically we're introducing a new concept: TOUCHING code has a COST. It's DANGEROUS at a low noise-level, so you must justify doing it, and that includes old tickets that didn't justify why.",
+    "line": 124
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Final tally for the ticket judging:** 131 of 146 tickets judged tonight. 15 fixed in code, 20 dropped as not worth the touch, about 30 closed as already done, 7 dead, 4 superseded. About 55 stay open as worthy or waiting. 15 are not yet judged: the helper-run group and the SteveDesktop group.",
+    "line": 1297
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "OMG you used Edge?! never. Chrome please.",
+    "line": 438
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, FlowWorks 0.1.0 is now at in-game acceptance. I made the move at 8:41 PM PST, after the readiness list read ready and the dry check passed with 8 clauses and 0 refused.",
+    "line": 1036
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline ticket triage and standing rules",
+   "FlowWorks advance to in-game acceptance",
+   "Pushover emergency alert system design",
+   "Standing Chrome status dashboard tabs",
+   "Biome design rulings and mod testing"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "OMG you used Edge?! never. Chrome please.",
+   "line": 438
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Basically we're introducing a new concept: TOUCHING code has a COST. It's DANGEROUS at a low noise-level, so you must justify doing it, and that includes old tickets that didn't justify why.",
+    "line": 124
+   },
+   {
+    "who": "user",
+    "text": "OMG you used Edge?! never. Chrome please.",
+    "line": 438
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the bridge companion's live proof passed 4 of 4, so Gimme Some Slack's 194 passing checks stand. FlowWorks' in-game visit now waits only for the pipeline's next tick.",
+    "line": 1313
+   }
+  ],
+  "project_state": "The project's automated agent pipeline is shifting from endless repair to cost-justified triage—having judged 131 of 146 open tickets, built standing Chrome status dashboards and a Pushover critical-alert system, cleared the offline settings-matrix check, and advanced FlowWorks 0.1.0 to in-game acceptance while Gimme Some Slack's second in-game visit passed 194 of 197 checks and 26 biome designs are being updated with new rulings."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:54:20-0800",
+ "seconds": 77.6,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-1308-1cdbb604",
+ "record_path": "conversations/2026-11-23-1308-1cdbb604.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:34:52-0800",
+   "seconds": 897.2,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "89fb877739157bc98445fcc3fccfddc81ca28765b0049021ea0755a60e34c984",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"A held nightly red stays up a day after its fixer proves it green\",\n      \"line\": 62\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"I acknowledged incident `testing-20261123113530` and wrote your line for it.\",\n      \"line\": 56\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The automatic rerun check had only 119 s for a test that needs about 540 s, so it gave no result [measured].\",\n      \"line\": 59\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Acked. Now writing the owner's line for the incident.\",\n      \"line\": 49\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Automated incident triage\",\n    \"Nightly selftest failure\",\n    \"Stale failure alarms\",\n    \"Rerun timeout mismatch\",\n    \"Machine load sensitivity\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795439297]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading: the alarm holds until the nightly reads the test again. Checking whether the catchup timer can clear it sooner.\",\n      \"line\": 41\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"There is nothing for you to do. The alarm will stay up until tomorrow's nightly test run.\",\n      \"line\": 56\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"As it works now, a one-off failure that is already fixed still escalates to you for a day.\",\n      \"line\": 62\n    }\n  ],\n  \"project_state\": \"The automation pipeline retained a nightly failure alarm after a successful rerun; the agent acknowledged the incident and filed an improvement ticket while awaiting the next nightly run.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a9d6a2cdbfb90a0e5c91ec0fa2a032f932823e3a7acc38624d5a7ccd8162c263",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "A held nightly red stays up a day after its fixer proves it green",
+    "line": 62
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I acknowledged incident `testing-20261123113530` and wrote your line for it.",
+    "line": 56
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The automatic rerun check had only 119 s for a test that needs about 540 s, so it gave no result [measured].",
+    "line": 59
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Acked. Now writing the owner's line for the incident.",
+    "line": 49
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Automated incident triage",
+   "Nightly selftest failure",
+   "Stale failure alarms",
+   "Rerun timeout mismatch",
+   "Machine load sensitivity"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795439297]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading: the alarm holds until the nightly reads the test again. Checking whether the catchup timer can clear it sooner.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "There is nothing for you to do. The alarm will stay up until tomorrow's nightly test run.",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "As it works now, a one-off failure that is already fixed still escalates to you for a day.",
+    "line": 62
+   }
+  ],
+  "project_state": "The automation pipeline retained a nightly failure alarm after a successful rerun; the agent acknowledged the incident and filed an improvement ticket while awaiting the next nightly run."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:34:52-0800",
+ "seconds": 897.2,
+ "state": "good"
+}

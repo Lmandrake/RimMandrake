@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0603-0c395262",
+ "record_path": "conversations/2026-11-20-0603-0c395262.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:06:10-0800",
+   "seconds": 63.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e6a4f646d5abe65f118efa47a6e1ccc822cdfc2b599d04e0a61f3cb331fc110f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the test queue's ingest stopped retrying on one record from 11-15 (`J20261115T135012Z-7ecbdd`). That ingest had refused to file the repair ticket `HARNESS_REPAIR_CAUSE_13905C1C` under the old naming rule\", \"line\": 49},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The incident is already fixed. An Operations run at 06:02Z re-ingested the record and the live reading is now 0. I'm acking the incident and writing the owner's line.\", \"line\": 39}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Conductor incident triage\",\n  \"test queue ingest failure\",\n  \"repair ticket naming rule\",\n  \"ops_watch metric verification\",\n  \"incident acknowledgment and logging\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795154591]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Working the incident `testing-20261120052946` (testq ingest gave up). I'm reading which records the ingest gave up on.\", \"line\": 28},\n  {\"who\": \"agent\", \"text\": \"The incident is already fixed. An Operations run at 06:02Z re-ingested the record and the live reading is now 0. I'm acking the incident and writing the owner's line.\", \"line\": 39},\n  {\"who\": \"agent\", \"text\": \"- **Your line:** \\\"Test-queue ingest gave up on one 11-15 record because of an old naming rule. That rule was already fixed, the record was re-ingested at 10:01 PM, and its repair ticket is filed. Nothing for you to do.\\\"\", \"line\": 53}\n ],\n \"project_state\": \"The project is running an automated RimFlow operations pipeline on main under a RED throttle band (low account runway), where a distressed test-queue ingest incident caused by an older repair-ticket naming rule had already been resolved by an Operations run and awaited automatic closure on the next ops_watch check.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "273045a093247d3ca336554b7b1ae6103734cd73d6a9c763ed902e0316f1928e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the test queue's ingest stopped retrying on one record from 11-15 (`J20261115T135012Z-7ecbdd`). That ingest had refused to file the repair ticket `HARNESS_REPAIR_CAUSE_13905C1C` under the old naming rule",
+    "line": 49
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The incident is already fixed. An Operations run at 06:02Z re-ingested the record and the live reading is now 0. I'm acking the incident and writing the owner's line.",
+    "line": 39
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "test queue ingest failure",
+   "repair ticket naming rule",
+   "ops_watch metric verification",
+   "incident acknowledgment and logging"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795154591]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Working the incident `testing-20261120052946` (testq ingest gave up). I'm reading which records the ingest gave up on.",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "The incident is already fixed. An Operations run at 06:02Z re-ingested the record and the live reading is now 0. I'm acking the incident and writing the owner's line.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "- **Your line:** \"Test-queue ingest gave up on one 11-15 record because of an old naming rule. That rule was already fixed, the record was re-ingested at 10:01 PM, and its repair ticket is filed. Nothing for you to do.\"",
+    "line": 53
+   }
+  ],
+  "project_state": "The project is running an automated RimFlow operations pipeline on main under a RED throttle band (low account runway), where a distressed test-queue ingest incident caused by an older repair-ticket naming rule had already been resolved by an Operations run and awaited automatic closure on the next ops_watch check."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:06:10-0800",
+ "seconds": 63.0,
+ "state": "good"
+}

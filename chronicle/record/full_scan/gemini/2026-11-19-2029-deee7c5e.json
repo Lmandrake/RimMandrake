@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-2029-deee7c5e",
+ "record_path": "conversations/2026-11-19-2029-deee7c5e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:21:12-0800",
+   "seconds": 58.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d0f19991554be647058a4b21f298cb397ae7aae32de02ce4ac882fbca377dedc",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Boundary check: 12 of 12 promises covered. Now running the existing selftests of every module I touched, to a log file.\", \"line\": 253},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Publish refused: a conflict in `boundary_check.py`'s page list (origin added a page at the same spot). My commit is intact on HEAD; resolving it by hand in this clone (mine alone).\", \"line\": 300},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"WreckedMachines' builder launches now go out on Fable 5.2 (`claude-fable-5-2`) with their caps doubled, and the pin is set in the live control store. Nothing was launched: WreckedMachines is still `pipe off` under the owner's hold. Item closed at `a2a7a71e48`; ledger at `ac27d5da3b`.\", \"line\": 363}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Per-mod Fable model routing\",\n  \"Price-scaled build spend caps\",\n  \"Pipeline boundary spec and selftests\",\n  \"Designer launch mod admission fix\",\n  \"WreckedMachines pipeline readiness updates\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PIN_MOD_MODEL_FABLE_EVERY_STAGE_ROLES_OPUS.det (your cwd).\",\n  \"line\": 29\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The probe's store wasn't initialised, so every mod read as held: the check could pass blind. Making the test start from a fresh store and prove the readable control launches first.\",\n   \"line\": 235\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Publish refused: a conflict in `boundary_check.py`'s page list (origin added a page at the same spot). My commit is intact on HEAD; resolving it by hand in this clone (mine alone).\",\n   \"line\": 300\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"WreckedMachines' builder launches now go out on Fable 5.2 (`claude-fable-5-2`) with their caps doubled, and the pin is set in the live control store. Nothing was launched: WreckedMachines is still `pipe off` under the owner's hold. Item closed at `a2a7a71e48`; ledger at `ac27d5da3b`.\",\n   \"line\": 363\n  }\n ],\n \"project_state\": \"The RimMandrake pipeline is being prepared to build WreckedMachines (currently held pipe off under the owner's hold), having just landed and pinned per-mod Fable 5.2 routing with price-scaled caps while other readiness blockers, dispatch sync, ceiling rulings, and reviews remain before the first build.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c0082748d2de9a627dd85fe48daffa54332a48a3ee49b6dca8aaf29991437118",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Boundary check: 12 of 12 promises covered. Now running the existing selftests of every module I touched, to a log file.",
+    "line": 253
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused: a conflict in `boundary_check.py`'s page list (origin added a page at the same spot). My commit is intact on HEAD; resolving it by hand in this clone (mine alone).",
+    "line": 300
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "WreckedMachines' builder launches now go out on Fable 5.2 (`claude-fable-5-2`) with their caps doubled, and the pin is set in the live control store. Nothing was launched: WreckedMachines is still `pipe off` under the owner's hold. Item closed at `a2a7a71e48`; ledger at `ac27d5da3b`.",
+    "line": 363
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Per-mod Fable model routing",
+   "Price-scaled build spend caps",
+   "Pipeline boundary spec and selftests",
+   "Designer launch mod admission fix",
+   "WreckedMachines pipeline readiness updates"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PIN_MOD_MODEL_FABLE_EVERY_STAGE_ROLES_OPUS.det (your cwd).",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The probe's store wasn't initialised, so every mod read as held: the check could pass blind. Making the test start from a fresh store and prove the readable control launches first.",
+    "line": 235
+   },
+   {
+    "who": "agent",
+    "text": "Publish refused: a conflict in `boundary_check.py`'s page list (origin added a page at the same spot). My commit is intact on HEAD; resolving it by hand in this clone (mine alone).",
+    "line": 300
+   },
+   {
+    "who": "agent",
+    "text": "WreckedMachines' builder launches now go out on Fable 5.2 (`claude-fable-5-2`) with their caps doubled, and the pin is set in the live control store. Nothing was launched: WreckedMachines is still `pipe off` under the owner's hold. Item closed at `a2a7a71e48`; ledger at `ac27d5da3b`.",
+    "line": 363
+   }
+  ],
+  "project_state": "The RimMandrake pipeline is being prepared to build WreckedMachines (currently held pipe off under the owner's hold), having just landed and pinned per-mod Fable 5.2 routing with price-scaled caps while other readiness blockers, dispatch sync, ceiling rulings, and reviews remain before the first build."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:21:12-0800",
+ "seconds": 58.3,
+ "state": "good"
+}

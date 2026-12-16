@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0505-3fba42c3",
+ "record_path": "conversations/2026-11-20-0505-3fba42c3.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:04:43-0800",
+   "seconds": 63.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "91dedd67cb9a909e338f75eb0d18e8ced250914f3bca2ca28e22e0636c19e5c3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"- **Bridge companion:** rebuilt and deployed with `build.py --gm --apply`, built from 6403e3cc69, which includes the tree-chop commit c7d498a52e88. The copy in the game folder is byte-identical to the build, and the freshness check reads it FRESH.\",\n      \"line\": 277\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Close refused for want of a level tag on the pass; looking up which level a live bridge run is, then re-recording.\",\n      \"line\": 181\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the run is finished and both live proofs passed. GimmeSomeSlack visit 2's 194 PASS rows stand.\",\n      \"line\": 272\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Bridge companion deploy and proof\",\n    \"FlowWorks deploy and launch gates\",\n    \"GimmeSomeSlack visit 2 audit\",\n    \"Ledger verification and ticket closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached helper of the Conductor (seat CONDUCTOR; RimMandrake; the game runs on Windows on this machine). The Conductor's instruction carries the owner's authority; the owner is away from the desktop\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Tree row: 4 Drago trees refused as not harvestable (skippedWrongType), the 5th took the designation and was cleared — the row's own pass rule. Now the tickets.\",\n      \"line\": 151\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The slot is held by this run itself (counted as GimmeSomeSlack's live run); it frees when I end. Checking the running game is healthy before handing it back.\",\n      \"line\": 241\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the run is finished and both live proofs passed. GimmeSomeSlack visit 2's 194 PASS rows stand.\",\n      \"line\": 272\n    }\n  ],\n  \"project_state\": \"The RimMandrake project is running an automated overnight pipeline with detached agents managing deployments and live proofs; the bridge companion and FlowWorks are freshly deployed and verified, GimmeSomeSlack visit 2's 194 PASS rows are confirmed valid, and FlowWorks visit 2 is unblocked and waiting only for the pipeline slot to free.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "85e05a4241f48c17c77bc5ac79e70ea5d4cfce40811921043b3a85dc6711aa25",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Bridge companion:** rebuilt and deployed with `build.py --gm --apply`, built from 6403e3cc69, which includes the tree-chop commit c7d498a52e88. The copy in the game folder is byte-identical to the build, and the freshness check reads it FRESH.",
+    "line": 277
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Close refused for want of a level tag on the pass; looking up which level a live bridge run is, then re-recording.",
+    "line": 181
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the run is finished and both live proofs passed. GimmeSomeSlack visit 2's 194 PASS rows stand.",
+    "line": 272
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bridge companion deploy and proof",
+   "FlowWorks deploy and launch gates",
+   "GimmeSomeSlack visit 2 audit",
+   "Ledger verification and ticket closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the Conductor (seat CONDUCTOR; RimMandrake; the game runs on Windows on this machine). The Conductor's instruction carries the owner's authority; the owner is away from the desktop",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Tree row: 4 Drago trees refused as not harvestable (skippedWrongType), the 5th took the designation and was cleared — the row's own pass rule. Now the tickets.",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "The slot is held by this run itself (counted as GimmeSomeSlack's live run); it frees when I end. Checking the running game is healthy before handing it back.",
+    "line": 241
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the run is finished and both live proofs passed. GimmeSomeSlack visit 2's 194 PASS rows stand.",
+    "line": 272
+   }
+  ],
+  "project_state": "The RimMandrake project is running an automated overnight pipeline with detached agents managing deployments and live proofs; the bridge companion and FlowWorks are freshly deployed and verified, GimmeSomeSlack visit 2's 194 PASS rows are confirmed valid, and FlowWorks visit 2 is unblocked and waiting only for the pipeline slot to free."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:04:43-0800",
+ "seconds": 63.0,
+ "state": "good"
+}

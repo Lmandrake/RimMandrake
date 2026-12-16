@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-2220-5eb9f45b",
+ "record_path": "conversations/2026-11-19-2220-5eb9f45b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:34:26-0800",
+   "seconds": 77.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "68642053de3e79710762fae47543ad074f7bbd1108aeb42aef6200ee8bbf3562",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"If it too finds a significant change and fixes it, the file is flagged but left alone. Flagged files are examined to see if we need to change the definition of significant or there is a real instability, but this is done infrequently, say weekly or so.\", \"line\": 2268},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**All eleven launched repair lanes have now reported.** One, the red selftests lane, was killed with no result.\", \"line\": 1569},\n  \"despair_and_frustration\": {\"level\": 3, \"quote\": \"I am so frustrated right now. I just poured tokens into pipeline upgrades, and you're telling me it's likely worse. Should we just revert then? ARe you that confident?\", \"line\": 503},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Ok! So we're finally getting somewhere. Thanks for that research, I feel less out of control now.\", \"line\": 2072}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 8,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 4,\n  \"pipeline\": 85,\n  \"hardware\": 3,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline repair lanes\",\n  \"Code review churn diagnosis\",\n  \"Clean code policy redesign\",\n  \"Plain English rule doc rewrites\",\n  \"Mod readiness and biome questions\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I'm afk\",\n  \"line\": 1061\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The largest cost is that repair is being measured by tickets ended, while the real measure, a mod moving forward, stands at zero.\", \"line\": 401},\n  {\"who\": \"user\", \"text\": \"I am so frustrated right now. I just poured tokens into pipeline upgrades, and you're telling me it's likely worse. Should we just revert then? ARe you that confident?\", \"line\": 503},\n  {\"who\": \"user\", \"text\": \"Ok! So we're finally getting somewhere. Thanks for that research, I feel less out of control now.\", \"line\": 2072}\n ],\n \"project_state\": \"The mod-building pipeline had been paused for heavy repair and rule-doc rewrites amid severe review-ticket churn, and by session end two mods (FlowWorks and Gimme Some Slack) were switched back on while a redesigned, data-backed code-review policy was being rolled out.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "88ff419318ddfa52de2208961d0d527b36ae3254e072581683fc43dbe5b2b6d6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "If it too finds a significant change and fixes it, the file is flagged but left alone. Flagged files are examined to see if we need to change the definition of significant or there is a real instability, but this is done infrequently, say weekly or so.",
+    "line": 2268
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**All eleven launched repair lanes have now reported.** One, the red selftests lane, was killed with no result.",
+    "line": 1569
+   },
+   "despair_and_frustration": {
+    "level": 3,
+    "quote": "I am so frustrated right now. I just poured tokens into pipeline upgrades, and you're telling me it's likely worse. Should we just revert then? ARe you that confident?",
+    "line": 503
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Ok! So we're finally getting somewhere. Thanks for that research, I feel less out of control now.",
+    "line": 2072
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 8,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 4,
+   "pipeline": 85,
+   "hardware": 3,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline repair lanes",
+   "Code review churn diagnosis",
+   "Clean code policy redesign",
+   "Plain English rule doc rewrites",
+   "Mod readiness and biome questions"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I'm afk",
+   "line": 1061
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The largest cost is that repair is being measured by tickets ended, while the real measure, a mod moving forward, stands at zero.",
+    "line": 401
+   },
+   {
+    "who": "user",
+    "text": "I am so frustrated right now. I just poured tokens into pipeline upgrades, and you're telling me it's likely worse. Should we just revert then? ARe you that confident?",
+    "line": 503
+   },
+   {
+    "who": "user",
+    "text": "Ok! So we're finally getting somewhere. Thanks for that research, I feel less out of control now.",
+    "line": 2072
+   }
+  ],
+  "project_state": "The mod-building pipeline had been paused for heavy repair and rule-doc rewrites amid severe review-ticket churn, and by session end two mods (FlowWorks and Gimme Some Slack) were switched back on while a redesigned, data-backed code-review policy was being rolled out."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:34:26-0800",
+ "seconds": 77.0,
+ "state": "good"
+}

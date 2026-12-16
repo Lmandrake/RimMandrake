@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0750-c847f87f",
+ "record_path": "conversations/2026-11-20-0750-c847f87f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:10:04-0800",
+   "seconds": 89.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ceb22bfe16246f9fdbf0a198c7458b082efc257b0bc6c496083b944932739806",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"While GPT works: checking the jobs started cleanly, then correcting the false \\\"raise is visible\\\" claim in the facts file.\", \"line\": 293},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"GPT and I also found our claim that the raise was visible in the sensors was false: it compared against turbo-on readings.\", \"line\": 396},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Confirmed on seeds 0, 3 and 7: every wrong FP result is \\\"upper 128 bits of the YMM registers lost\\\". Rewriting the analysis digest with this.\", \"line\": 262}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 20,\n  \"hardware\": 80,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop CPU fault investigation\",\n  \"YMM upper-half register corruption\",\n  \"GPT second-opinion fault assessments\",\n  \"CPU and motherboard replacement research\",\n  \"BIOS voltage and telemetry packaging\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached helper of the RimMandrake Conductor (its instructions carry the owner's authority).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Research the real cost and options for a new or used cpu. How feasible is this?\", \"line\": 20},\n  {\"who\": \"agent\", \"text\": \"Confirmed on seeds 0, 3 and 7: every wrong FP result is \\\"upper 128 bits of the YMM registers lost\\\". Rewriting the analysis digest with this.\", \"line\": 262},\n  {\"who\": \"agent\", \"text\": \"- **Recommendation:** spend $0 first. After the soak ends (Fri 5:29 PM PST), run normal game jobs for 48–72 h. If the fault returns, test with the hypervisor off and a checker that can actually see this fault.\", \"line\": 398}\n ],\n \"project_state\": \"The project's automated Conductor pipeline is investigating an AVX/YMM register-corruption fault on its SteveDesktop machine during an active 72-hour Prime95 soak, holding off on a CPU purchase in favor of post-soak diagnostic tests after landing a full evidence package and GPT-reviewed report.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1cd3f90de0fb6428956dd2872019be7244d793db7f18eeb236aedea646c7ffa7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "While GPT works: checking the jobs started cleanly, then correcting the false \"raise is visible\" claim in the facts file.",
+    "line": 293
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "GPT and I also found our claim that the raise was visible in the sensors was false: it compared against turbo-on readings.",
+    "line": 396
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Confirmed on seeds 0, 3 and 7: every wrong FP result is \"upper 128 bits of the YMM registers lost\". Rewriting the analysis digest with this.",
+    "line": 262
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 20,
+   "hardware": 80,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop CPU fault investigation",
+   "YMM upper-half register corruption",
+   "GPT second-opinion fault assessments",
+   "CPU and motherboard replacement research",
+   "BIOS voltage and telemetry packaging"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the RimMandrake Conductor (its instructions carry the owner's authority).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Research the real cost and options for a new or used cpu. How feasible is this?",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "Confirmed on seeds 0, 3 and 7: every wrong FP result is \"upper 128 bits of the YMM registers lost\". Rewriting the analysis digest with this.",
+    "line": 262
+   },
+   {
+    "who": "agent",
+    "text": "- **Recommendation:** spend $0 first. After the soak ends (Fri 5:29 PM PST), run normal game jobs for 48–72 h. If the fault returns, test with the hypervisor off and a checker that can actually see this fault.",
+    "line": 398
+   }
+  ],
+  "project_state": "The project's automated Conductor pipeline is investigating an AVX/YMM register-corruption fault on its SteveDesktop machine during an active 72-hour Prime95 soak, holding off on a CPU purchase in favor of post-soak diagnostic tests after landing a full evidence package and GPT-reviewed report."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:10:04-0800",
+ "seconds": 89.6,
+ "state": "good"
+}
