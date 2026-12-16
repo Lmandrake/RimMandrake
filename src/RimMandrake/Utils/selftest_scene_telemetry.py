@@ -470,6 +470,10 @@ def t_a_poisoning_fault_still_stops():
     _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_a_poisoning_fault_still_stops")
 
 
+def t_a_site_stop_keeps_the_finished_steps():
+    _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_a_site_stop_keeps_the_finished_steps")
+
+
 def t_an_unread_bar_carries_its_error():
     _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_an_unread_bar_carries_its_error")
 
@@ -532,7 +536,7 @@ def main(argv=None):
              t_an_independent_row_after_a_fail_gets_its_pre_row_work,
              t_a_death_stops_independent_rows,
              t_a_step_that_raises_is_its_own,
-             t_a_poisoning_fault_still_stops,
+             t_a_poisoning_fault_still_stops, t_a_site_stop_keeps_the_finished_steps,
              t_an_unread_bar_carries_its_error,
              t_a_step_error_is_a_rehearsal_fault,
              t_each_split_reader_loses_only_the_raised_steps_bars,
