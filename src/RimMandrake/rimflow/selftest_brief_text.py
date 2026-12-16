@@ -242,7 +242,8 @@ def t_the_fixer_prompt_commit_5f4fe4ae20_keeps_the_look_hash():
 
 def t_a_brief_file_is_made_once_across_ticks():
     """Two dispatch ticks that keep values across ticks (tick_scope.kept_dir) make the counted bytes of an unchanged
-    brief file once; a changed file is made again; the bytes are those made outside any scope."""
+    brief file once; a changed file or module code digest is made again; the pickle holds one slot per entry."""
+    import pickle
     import brief_text as BT
     import tick_scope as TS
     made = []
@@ -252,7 +253,10 @@ def t_a_brief_file_is_made_once_across_ticks():
         made.append(rel)
         return real(rel, data, roots)
     src = SRC.encode("utf-8")
+    edited_src = sub(SRC, ("judge the bar", "judge it")).encode("utf-8")
     plain = BT.rule_bytes("b.py", src, ())
+    plain_edited = BT.rule_bytes("b.py", edited_src, ())
+    saved_code = list(BT._CODE)
     BT._rule_bytes = counting
     try:
         with tempfile.TemporaryDirectory() as kept:
@@ -262,11 +266,21 @@ def t_a_brief_file_is_made_once_across_ticks():
                     got.append(BT.rule_bytes("b.py", src, ()))
             check("a-brief-file-is-made-once-across-ticks", len(made) == 1 and got == [plain, plain], (made, got))
             with TS.scope(kept_dir=kept):
-                edited = BT.rule_bytes("b.py", sub(SRC, ("judge the bar", "judge it")).encode("utf-8"), ())
+                edited = BT.rule_bytes("b.py", edited_src, ())
             check("a-brief-file-is-made-once-across-ticks: a changed file is made again",
-                  len(made) == 2 and edited != plain, made)
+                  len(made) == 2 and edited == plain_edited and edited != plain, made)
+            with open(os.path.join(kept, "brief_text.pickle"), "rb") as f:
+                stored = pickle.load(f)
+            check("a-brief-file-is-made-once-across-ticks: one slot per entry in brief_text.pickle",
+                  isinstance(stored, dict) and list(stored.keys()) == [("b.py", ())], list(stored.keys()))
+            BT._CODE[:] = ["other-code-digest"]
+            with TS.scope(kept_dir=kept):
+                rebuilt = BT.rule_bytes("b.py", edited_src, ())
+            check("a-brief-file-is-made-once-across-ticks: a changed code digest is made again",
+                  len(made) == 3 and rebuilt == plain_edited, made)
     finally:
         BT._rule_bytes = real
+        BT._CODE[:] = saved_code
 
 
 def main():
