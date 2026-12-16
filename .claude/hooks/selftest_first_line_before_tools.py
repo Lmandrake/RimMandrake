@@ -172,11 +172,37 @@ def t_old_message_beyond_the_tail_passes():
           "unanswered message within the tail: rc=%s, beyond the tail: rc=%s" % (near_rc, far_rc))
 
 
+def t_peer_list_loaded_only_for_a_peer_message():
+    """Waste read 324 (2026-12-16): the peer list (a schedule load from the control store, about 40 ms measured) is
+    read only when a cross-session message has to be judged, not on every tool call."""
+    sys.path.append(first_line.RIMFLOW)
+    import seat_restart as SR
+    calls = []
+
+    def peers(*a, **k):
+        calls.append(1)
+        return ["CONDUCTOR"]
+
+    plain = transcript("lazy.jsonl", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"),
+                                      tool("2026-12-05T10:01:05Z"), result("2026-12-05T10:01:06Z")])
+    peer = {"type": "user", "uuid": "p1", "timestamp": "2026-12-05T10:02:00Z", "origin": {"kind": "peer",
+            "name": "CONDUCTOR"}, "message": {"role": "user", "content": "from CONDUCTOR: done"}}
+    peered = transcript("lazy_peer.jsonl", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"), peer])
+    env = {"AGENT_SEAT": "BENCH"}
+    with patch.dict(os.environ, RM_FIRST_LINE_MARKS=os.path.join(TMP, "lazy-marks")), \
+            patch.object(SR, "peer_names", peers):
+        a = first_line.verdict({"tool_name": "Bash", "transcript_path": plain, "session_id": "lazy"}, env)
+        n_plain = len(calls)
+        b = first_line.verdict({"tool_name": "Bash", "transcript_path": peered, "session_id": "lazy2"}, env)
+    check("peer list loaded only for a peer message", a is None and n_plain == 0 and b is None and len(calls) == 1,
+          "plain turn: verdict=%r loads=%d; seat peer message: verdict=%r loads=%d" % (a, n_plain, b, len(calls)))
+
+
 def main():
     for fn in (t_tool_before_first_line_is_held_once, t_second_call_for_the_same_message_passes,
                t_parallel_calls_hold_once, t_text_after_his_message_passes, t_queued_message_is_his_message, t_machine_input_is_not_his,
                t_card_passes, t_only_the_conductor_window, t_could_not_look_passes,
-               t_old_message_beyond_the_tail_passes):
+               t_old_message_beyond_the_tail_passes, t_peer_list_loaded_only_for_a_peer_message):
         try:
             fn()
         except Exception as e:  # noqa: BLE001 - a crash is a failure with its cause

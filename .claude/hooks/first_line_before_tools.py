@@ -107,6 +107,28 @@ MESSAGE = ("First line first (first_line_before_tools.py): his message has no an
            "tool calls before the first line (a ledger record, a commit, a publish) made 9 of 13 first lines late.")
 
 
+class _Peers:
+    """The seat peer names, loaded on first use: only a cross-session message needs them, and the load (a schedule
+    read from the control store) took about 40 ms of a 100 ms call, measured 2026-12-16 (waste read 324)."""
+    def __init__(self):
+        self._names = None
+
+    def _load(self):
+        if self._names is None:
+            try:
+                import seat_restart as SR
+                self._names = list(SR.peer_names())
+            except Exception:  # noqa: BLE001 - the peer list is a refinement; his typed message is still read
+                self._names = []
+        return self._names
+
+    def __iter__(self):
+        return iter(self._load())
+
+    def __bool__(self):
+        return bool(self._load())
+
+
 def verdict(payload, env):
     if not isinstance(payload, dict) or payload.get("tool_name") in PASS_TOOLS:
         return None
@@ -116,12 +138,7 @@ def verdict(payload, env):
     if not path:
         return None
     try:
-        import seat_restart as SR
-        peers = SR.peer_names()
-    except Exception:  # noqa: BLE001 - the peer list is a refinement; his typed message is still read
-        peers = []
-    try:
-        key = unanswered(path, peers)
+        key = unanswered(path, _Peers())
     except OSError:
         return None
     if key is None or held_before(payload.get("session_id"), key):
