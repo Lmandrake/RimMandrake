@@ -126,6 +126,12 @@ on the owner's own line, so the reader is Opus.
   `selftest_footer_prose.py` read "UNMEASURED: the STE lint clarify.py is not in
   /Users/mandrake/.claude/skills/clear-findings/tools" and its publish of a finished whole job was refused
   (`RIMMANDRAKE_QUIET_CLONE_RETURN_NOTICE_WITH_NOTHING_LEFT`, 2026-12-08 2:02 AM PST).
+- **old-texts-are-parsed-once-for-a-landing.** One check of many files parses each old text once and each new text
+  once, and its faults stay the same. Failure that happened: a 22-file landing parsed the old texts again for each new
+  file, 506 parses where 44 answer (waste read 29, 2026-12-16).
+- **a-section-is-masked-once-for-its-sentences.** The program half masks each section once, not once for each sentence
+  in the section. A brief is one section. Failure that happened: `CLAUDE.md` read as a brief masked its whole text 229
+  times for 228 sentences (waste read 29, 2026-12-16).
 - **the-recheck-sees-a-dead-check.** `guiding_prose.py recheck` writes its reading only as `ok` when a planted fault
   went through a real throwaway `publish.py` and came back, and when the launch path returned one too. A check cut out
   of either door reads `ok: false` with the cause. The launch door is played twice: as the Conductor window (the

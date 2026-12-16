@@ -613,6 +613,44 @@ def t_the_lint_is_found_in_its_home_repo():
         check(r.stdout.strip() == link, "home repo: the skill link comes first (%s)" % (r.stdout + r.stderr)[-300:])
 
 
+def t_old_texts_are_parsed_once_for_a_landing():
+    """Waste read 29: check_files parsed every old text again for each new file (22 files: 506 parses, measured)."""
+    news = {"CLAUDE.md": PIT_NEW, "PURPOSE.md": POOL_OLD + "\n- The helper should write the note.\n", "GUIDING_PRINCIPLES.md": PIT_OLD}
+    olds = {"CLAUDE.md": PIT_OLD, "PURPOSE.md": POOL_OLD, "GUIDING_PRINCIPLES.md": ""}
+    n, orig = [0], G.sentences
+
+    def count(t):
+        n[0] += 1
+        return orig(t)
+    G.sentences = count
+    try:
+        r = G.check_files(TOP, news, olds)
+    finally:
+        G.sentences = orig
+    check(n[0] == len(news) + len(olds), "waste: each old and new text is parsed once (%d parses for %d texts)"
+          % (n[0], len(news) + len(olds)))
+    check([f["kind"] for f in r["faults"] if f["file"] == "PURPOSE.md"] == ["should"],
+          "waste: the one new line of a file still gives its one fault")
+
+
+def t_a_section_is_masked_once_for_its_sentences():
+    """Waste read 29: program_faults masked the whole brief again for each sentence (CLAUDE.md: 229 masks, measured)."""
+    brief = PIT_OLD + "\n" + POOL_OLD
+    sents = G.sentences(brief)
+    n, orig = [0], G.masked
+
+    def count(t):
+        n[0] += 1
+        return orig(t)
+    G.masked = count
+    try:
+        fs = G.program_faults(G.BRIEF_PATH, brief, sents, G.Tree(TOP), G.glossary(), "launch")
+    finally:
+        G.masked = orig
+    check(len(sents) > 3 and n[0] == 1, "waste: a brief's text is masked once for %d sentences (%d masks)" % (len(sents), n[0]))
+    check("D/F" in [f["term"] for f in fs], "waste: the brief's coded name is still caught")
+
+
 def main():
     t_the_list_covers_the_census()
     t_the_three_lines_he_quoted_are_caught()
@@ -637,6 +675,8 @@ def main():
     t_the_recheck_sees_a_dead_check()
     t_the_launch_recheck_reads_no_live_router()
     t_the_lint_is_found_in_its_home_repo()
+    t_old_texts_are_parsed_once_for_a_landing()
+    t_a_section_is_masked_once_for_its_sentences()
     print("%s: %d failure(s)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 

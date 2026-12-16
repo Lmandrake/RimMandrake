@@ -207,9 +207,15 @@ def squash(s):
     return re.sub(r"[\s*_]+", "", s)
 
 
-def changed_sentences(new, olds):
-    """The sentences of `new` that no old text holds. Reads no diff: a re-wrapped or moved sentence is old text."""
-    seen = {squash(s["raw"]) for t in olds for s in sentences(t)}
+def old_keys(olds):
+    """The squashed sentences that the old texts hold: parse each old text once, for every new file of a run."""
+    return {squash(s["raw"]) for t in olds for s in sentences(t)}
+
+
+def changed_sentences(new, olds, seen=None):
+    """The sentences of `new` that no old text holds. Reads no diff: a re-wrapped or moved sentence is old text.
+    `seen`: old_keys(olds), already taken."""
+    seen = old_keys(olds) if seen is None else seen
     return [s for s in sentences(new) if squash(s["raw"]) not in seen]
 
 
@@ -354,7 +360,7 @@ def words_of(s, C):
 
 def program_faults(path, text, sents, tree, lex, door="publish"):
     RL, C = lint()
-    cs, out, retired = chunks(text), [], retired_names(lex)
+    cs, out, retired, secs = chunks(text), [], retired_names(lex), {}
     brief = door in ("launch", "brief")
 
     def add(s, kind, term, repair):
@@ -363,7 +369,10 @@ def program_faults(path, text, sents, tree, lex, door="publish"):
     for s in sents:
         t, raw = s["mask"], s["raw"]
         here = "this sentence, or the first line of its section (%s)" % (("“%s”" % s["head"]) if s["head"] else path)
-        sec = masked(section_text(cs, section_index(cs, s["l0"]), whole=brief))
+        i = -1 if brief else section_index(cs, s["l0"])     # a brief's section is its whole text: mask it once
+        if i not in secs:
+            secs[i] = masked(section_text(cs, i, whole=brief))
+        sec = secs[i]
         n = max(words_of(t, C) or [0])
         most = C.MAX_SENTENCE_WORDS if C.IMPERATIVE_HEAD.match(t) else MAX_DESCRIPTIVE_WORDS
         if n > most:
@@ -513,11 +522,12 @@ def check_text(path, text, olds, top=TOP, door="publish"):
 def check_files(top, news, olds, door="publish", reader=None, status=None, sents_by=None):
     """news, olds: {path: text}. A sentence that any old text holds is old. `reader`: prompt -> answer, None = none.
     -> {"faults", "shown", "sentences", "files", "reader": {"status", "dropped"}}."""
-    tree, lex, faults, shown, jobs, total = Tree(top), glossary(top), [], [], [], 0
+    tree, lex, faults, shown, jobs, total, seen = Tree(top), glossary(top), [], [], [], 0, None
     for p, text in sorted(news.items()):
         sents = (sents_by or {}).get(p)
         if sents is None:
-            sents = changed_sentences(text, list(olds.values()))
+            seen = old_keys(olds.values()) if seen is None else seen
+            sents = changed_sentences(text, (), seen)
         total += len(sents)
         if sents:
             faults += program_faults(p, text, sents, tree, lex, door)
