@@ -96,11 +96,15 @@ def t_sort_runs_each_members_test_and_closes_only_green():
     chk(lambda: sorted(c[0] for c in closed) == ["A_FIXED", "C_SCRIPT"],
         "sort apply: only the green members close (%s)" % [c[0] for c in closed])
     chk(lambda: all(c[1] == "abc1234" and "abc1234" in c[2] for c in closed),
-        "sort apply: the close names the commit the test ran on, in --sha and in the evidence")
-    import inspect
-    src = inspect.getsource(W.close_member)
-    chk(lambda: '"--no-code"' in src and '"--sha"' not in src,
-        "sort close: --no-code names the build (a ledger-only build is refused as --sha; measured 2026-11-24)")
+        "sort apply: the closer receives the tested commit and evidence naming it")
+    from unittest.mock import patch
+    with patch.object(W.subprocess, "run", return_value=types.SimpleNamespace(returncode=0, stdout="", stderr="")) as run:
+        W.sort_apply([by["A_FIXED"]], "abc1234", W.close_member)
+    run.assert_called_once()
+    argv = run.call_args.args[0]
+    chk(lambda: "--sha" not in argv and "abc1234" in argv[argv.index("--no-code") + 1]
+        and "abc1234" in argv[argv.index("--evidence") + 1],
+        "sort close: --no-code and --evidence name the build (a ledger-only build is refused as --sha; measured 2026-11-24)")
     refused = W.sort_apply([{"id": "G", "verdict": "holds", "test": "cmd:x", "why": ""}], "abc1234",
                            lambda *a: (2, "close: G has not earned its close: guard this fix died 1 time(s)"))
     chk(lambda: not refused[0]["closed"] and "guard this fix died" in refused[0]["act"],

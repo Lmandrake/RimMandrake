@@ -26,6 +26,7 @@ class MemberReads(unittest.TestCase):
         items.update({"LEASED": item("LEASED"), "REFUSED": item("REFUSED"),
                       "BLOCKED": item("BLOCKED", blocked=True, blocked_reason="fresh block"),
                       "STALE": item("STALE", blocked=True, blocked_reason="old block", effect=None),
+                      "STALE_CHECKED": item("STALE_CHECKED", blocked=True, blocked_reason="old block"),
                       "WAITING": item("WAITING", wait_until=2000),
                       "OWED": item("OWED", kind="owed"), "EXCLUDED": item("EXCLUDED"),
                       "DONE": item("DONE", state="done")})
@@ -34,7 +35,7 @@ class MemberReads(unittest.TestCase):
         def reading(it):
             return {"mod": "Other" if ident(it).startswith("OTHER_") else "Foo"}
         def stale(it):
-            return "idle block with no end" if ident(it) == "STALE" else None
+            return "idle block with no end" if ident(it) in ("STALE", "STALE_CHECKED") else None
         expected = ["READY_%03d" % n for n in range(80)]
         # Test the existing old-ticket behavior without replacing the actual readiness rule.
         with patch.object(W, "is_old", lambda it: ident(it) == "STALE"):
@@ -50,7 +51,7 @@ class MemberReads(unittest.TestCase):
             with self.subTest(dictionaries=dictionaries):
                 got, calls, expected = self.members(dictionaries)
                 self.assertEqual(got, expected)
-                self.assertEqual(calls, 1, "one ledger view for all 85 candidate checks")
+                self.assertEqual(calls, 1, "one ledger view for all candidate checks")
 
     def test_membership_keeps_blocks_leases_waits_and_stale_exception(self):
         for dictionaries in (False, True):
