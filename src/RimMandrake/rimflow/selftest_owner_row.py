@@ -11,6 +11,7 @@ import shutil
 import sys
 import traceback
 from contextlib import redirect_stdout
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -86,13 +87,17 @@ def t_the_old_row_stays_in_the_file():
 
 def t_an_owner_row_without_his_words_is_refused():
     tr, _ = failed_tree()
-    p = os.path.join(tr.root, tr.c("version/in_game/visit_1/rows.jsonl"))
-    before = open(p).read()
+    p = Path(tr.root, tr.c("version/in_game/visit_1/rows.jsonl"))
+    before = p.read_bytes()
     rc, out = cli(tr, "owner-row", MOD, "--test", "sc_a", "--verdict", "PASS")
+    if p.read_bytes() != before:
+        return False, ("missing words changed rows.jsonl", rc, out)
     rc2, out2 = cli(tr, "owner-row", MOD, "--test", "sc_a", "--verdict", "PASS", "--owner-said", "   ")
+    if p.read_bytes() != before:
+        return False, ("blank words changed rows.jsonl", rc2, out2)
     rc3, out3 = cli(tr, "owner-row", MOD, "--test", "sc_a", "--verdict", "PASS", "--by-card", "CARD_A")
     ok = rc == 2 and "REPAIR:" in out and "--owner-said" in out and rc2 == 2 and rc3 == 0
-    return ok and open(p).read() != before, (rc, out, rc2, out2, rc3, out3)
+    return ok and p.read_bytes() != before, (rc, out, rc2, out2, rc3, out3)
 
 
 def t_a_builders_pass_row_for_that_mod_is_still_refused():

@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -266,10 +267,12 @@ def t_a_fast_add_row_waits_only_for_the_plan():
                                   "card_reads": card_reads}
 
 
-def _live_row(root, gate, test="sc_front"):
+def _live_row(root, gate, test="sc_front", verdict="PASS"):
     row = {"test": test, "verdict": "PASS", "outcome": "SUCCESS", "game": "ArchSmall", "mod_sha": "abc",
            "command": "python3 x", "evidence": "e", "site_checked": True, "held": [], "mod_hash": "h",
            "game_build": "1.6", "active_mods": ["ludeon.rimworld"], "tier": "t", "run_started": 1.0}
+    if verdict == "FAIL":
+        row.update({"verdict": "FAIL", "outcome": "MOD FAILURE", "class": "MOD"})
     old = M.LIVE_GATE
     M.LIVE_GATE = gate
     out = io.StringIO()
@@ -299,6 +302,20 @@ def t_live_row_refuses_a_run_the_gate_refuses():
             and rc2 == 2 and not wrote2 and "in no scenario" in out2
             and rc3 == 0 and wrote3), {
         "1": (rc1, out1[-300:]), "cnl": (rc_cnl, out_cnl[-300:]), "2": (rc2, out2[-300:]), "3": (rc3, out3[-300:])}
+
+
+def t_an_incomplete_range_refuses_only_the_authorized_pass():
+    r = Repo(good())
+    incomplete = {"state": "REFUSED", "why": ["saved range incomplete"], "path": "finish the rehearsal"}
+    with patch.object(RC, "rehearsal_read", return_value=incomplete):
+        authorized = RC.live_gate(r.root, MOD, check="sc_fast", records_run=True)
+        passed = _live_row(r.root, None, test="sc_fast")
+        failed = _live_row(r.root, None, test="sc_fast", verdict="FAIL")
+    rows = M._jsonl(os.path.join(M.mod_dir(r.root, MOD), M.EARLY_FILE)) or []
+    return (authorized["state"] == RC.GATE_OPEN and passed[0] == 2 and not passed[2]
+            and "path to pass: finish the rehearsal" in passed[1] and failed[0] == 0
+            and [(row["test"], row["verdict"]) for row in rows] == [("sc_fast", "FAIL")]), (
+        authorized, passed, failed, rows)
 
 
 def _route(plan_state, live=(), s=None):
@@ -401,7 +418,8 @@ def main():
              t_each_scenario_has_its_readings_before_the_run, t_a_plan_is_minimal, t_a_plan_is_of_the_locked_version,
              t_a_plan_is_landed_only_on_origin, t_the_live_card_waits_for_the_build_and_offline_cards,
              t_the_live_card_waits_for_a_landed_plan, t_a_fast_add_row_waits_only_for_the_plan,
-             t_live_row_refuses_a_run_the_gate_refuses, t_the_move_into_in_game_waits_for_the_plan,
+             t_live_row_refuses_a_run_the_gate_refuses, t_an_incomplete_range_refuses_only_the_authorized_pass,
+             t_the_move_into_in_game_waits_for_the_plan,
              t_an_owed_plan_starts_one_run_or_waits_on_the_builder,
              t_tick_launches_the_owed_plan_once, t_live_gate_cli_exits_by_state)
     failed = 0
