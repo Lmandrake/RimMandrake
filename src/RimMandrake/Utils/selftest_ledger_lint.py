@@ -111,6 +111,52 @@ finally:
     import shutil
     shutil.rmtree(_root, ignore_errors=True)
 
+
+def _two_shard_repo():
+    """base: shards KEEP and DROP; tip: KEEP unchanged, DROP loses its first line."""
+    import subprocess
+    import tempfile
+    root = tempfile.mkdtemp(prefix="ledger_lint_changed_")
+    g = lambda *a: subprocess.run(["git", "-C", root, *a], capture_output=True, check=True)  # noqa: E731
+    g("init", "-q")
+    g("config", "user.email", "selftest@example.invalid")
+    g("config", "user.name", "selftest")
+    os.makedirs(os.path.join(root, L.SHARD_DIR))
+    keep, drop = L.SHARD_DIR + "/KEEP.jsonl", L.SHARD_DIR + "/DROP.jsonl"
+    for p, body in ((keep, A + "\n"), (drop, A + "\n" + B + "\n")):
+        with open(os.path.join(root, p), "w") as fh:
+            fh.write(body)
+    g("add", keep, drop)
+    g("commit", "-q", "-m", "base")
+    g("tag", "base")
+    with open(os.path.join(root, drop), "w") as fh:
+        fh.write(B + "\n")
+    g("add", drop)
+    g("commit", "-q", "-m", "drop a line")
+    return root, keep, drop
+
+
+# A push whose range leaves a shard's blob unchanged cannot drop that shard's lines, so the
+# pre-push lint (rev and base given) reads only the shards that `git diff base rev` names
+# (tail_profile REPORT.md: the full read cost 3.1-3.3 s per push on Archmagi).
+_root, _keep, _drop = _two_shard_repo()
+_read = []
+_orig_content, _orig_blob_at = L.content, L.blob_at
+L.content = lambda root, rev, path: (_read.append(path), _orig_content(root, rev, path))[1]
+L.blob_at = lambda root, rev, path: (_read.append(path), _orig_blob_at(root, rev, path))[1]
+try:
+    got = L.lint(_root, "HEAD", "base")[0]
+    check("rev+base: an unchanged shard is not read", _keep in _read, False)
+    check("rev+base: a changed shard with a dropped line is still NOT_APPEND",
+          sorted({(f[0], f[1]) for f in got}), [("NOT_APPEND", _drop)])
+    _read.clear()
+    L.lint(_root, None, "base")
+    check("worktree lint still reads every shard", _keep in _read, True)
+finally:
+    L.content, L.blob_at = _orig_content, _orig_blob_at
+    import shutil
+    shutil.rmtree(_root, ignore_errors=True)
+
 findings, notes = L.lint()
 for n in notes:
     print("note: " + n)

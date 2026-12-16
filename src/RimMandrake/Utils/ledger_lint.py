@@ -82,6 +82,19 @@ def shards_at(root, rev):
     return sorted(out)
 
 
+def changed_shards(root, base, rev):
+    """-> shard paths whose blob differs between `base` and `rev` (added, changed or deleted).
+    A shard with the same blob at both revs cannot have lost a line, so linting only these gives
+    the same findings as linting every shard (tail_profile REPORT.md 2026-12-16: the full read
+    took 3.1-3.3 s per push on Archmagi, though most pushes change no shard)."""
+    r = _git(root, "diff", "--no-renames", "--name-only", "-z", base, rev, "--", *SHARD_DIRS)
+    if r.returncode != 0:          # an unknown rev listed nothing and linted CLEAN
+        raise RuntimeError("git diff %s %s failed: %s"
+                           % (base, rev, r.stderr.decode(errors="replace").strip()))
+    return {p for p in r.stdout.decode().split("\0")
+            if p.endswith(".jsonl") and os.path.dirname(p) in SHARD_DIRS}
+
+
 def content(root, rev, path):
     if rev is None:
         try:
@@ -169,9 +182,12 @@ def lint(root=REPO_ROOT, rev=None, base="origin/main"):
         notes.append("no base ref %r — NOT_APPEND/FROZEN checks UNMEASURED, structure only"
                      % base)
     findings = []
-    paths = set(shards_at(root, rev))
-    if have_base:                # a shard deleted outright is the largest NOT_APPEND of all
-        paths |= set(shards_at(root, base))
+    if rev is not None and have_base:
+        paths = changed_shards(root, base, rev)
+    else:
+        paths = set(shards_at(root, rev))
+        if have_base:            # a shard deleted outright is the largest NOT_APPEND of all
+            paths |= set(shards_at(root, base))
     for p in sorted(paths):
         data = content(root, rev, p)
         base_data = blob_at(root, base, p) if have_base else None
