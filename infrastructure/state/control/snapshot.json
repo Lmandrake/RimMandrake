@@ -13,8 +13,19 @@
   "Pyrelands",
   "LeaningScrub"
  ],
- "all_switches": [],
- "last_act_at": 1797411381.0060866,
+ "all_switches": [
+  {
+   "act": "ct_001203",
+   "at_pacific": "2026-12-16 06:02:47 AM PST",
+   "date": "2026-12-16",
+   "layer": "control",
+   "said": "Ok. No more codex. But can we allow those frozen codex jobs to finish so we don't lose their work? Or if they just started terminate them.",
+   "scope": "all",
+   "until": 1797516167.1656392,
+   "why": "his order of 6:02 AM PST 2026-12-16; Codex stands at its leave line (10% left, line 10%)"
+  }
+ ],
+ "last_act_at": 1797429767.1656392,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -129,10 +140,10 @@
    "store": true
   }
  },
- "rev": 1202,
+ "rev": 1203,
  "schema": 1,
- "sent_at": 1797411963.6175244,
- "sent_at_utc": "2026-12-16T09:06:03Z",
+ "sent_at": 1797429971.978381,
+ "sent_at_utc": "2026-12-16T14:06:11Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1055,6 +1066,17 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_001203",
+   "at_pacific": "2026-12-16 06:02:47 AM PST",
+   "date": "2026-12-16",
+   "extra": "{\"provider\": \"codex\", \"temporary_stop\": {\"what\": \"new Codex starts on every target; the two Codex jobs that already run finish\", \"why\": \"his order of 6:02 AM PST 2026-12-16; Codex stands at its leave line (10% left, line 10%)\", \"expected_end\": \"he says, or the Codex reset of Mon Dec 21 12:47 PM PST\", \"expected_end_at\": null, \"ages_out_at\": 1797516167.1656392, \"started_at\": 1797429767.1656392, \"stated_by\": \"user\", \"owner_words\": \"Ok. No more codex. But can we allow those frozen codex jobs to finish so we don't lose their work? Or if they just started terminate them.\", \"targets\": [\"all\"], \"missing\": [\"ages_out\"]}}",
+   "layer": "control",
+   "said": "Ok. No more codex. But can we allow those frozen codex jobs to finish so we don't lose their work? Or if they just started terminate them.",
+   "scope": "all",
+   "until": 1797516167.1656392,
+   "why": "his order of 6:02 AM PST 2026-12-16; Codex stands at its leave line (10% left, line 10%)"
+  },
   {
    "act": "ct_001120",
    "at_pacific": "2026-12-15 08:53:05 AM PST",
