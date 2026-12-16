@@ -733,9 +733,7 @@ class _SingleMapDriver:
                b['rect'][1] + b['rect'][3] + b['firebreak'] >= height for b in bays):
             raise R.RangeFault('range bays do not fit %sx%s; make a larger test map' % (width, height))
         # This is the disposable current test map, held by scene.open. Canonical saves are refused there.
-        class Client:
-            def call(_self, tool, args, check=False): return self.call(tool, **args)
-        stage_map.empty_map(Client(), width, height, lambda line: None)
+        stage_map.empty_map(self._stage_client(), width, height, lambda line: None)
         for z in range(0, height, 100):
             for x in range(0, width, 100):
                 self.call('jawa/set_roof_batch', ops='none:%d,%d,%d,%d' %
@@ -745,6 +743,26 @@ class _SingleMapDriver:
             self._walls(bay)
         self.call('jawa/map_commit')
         self.loaded_defs = self.defs()
+
+    def _stage_client(self):
+        """The stage_map client for a map held by this driver's open scene session. The companion refuses
+        jawa/safe_advance while a session is open (JawaBenchSceneTick.MakeStep: 'a session is open: its driver runs
+        jawa/run_until'); stage_map.empty_map runs 2 ticks through it to expire an ended weather condition (05e294865f),
+        and that refusal stopped every fresh range in prepare (DirectSun, ArchSmall 2026-12-16). Here those ticks run on
+        the session clock; a run that stops short raises, as stage_map._run does."""
+        driver = self
+
+        class Client:
+            def call(_self, tool, args, check=False):
+                if tool == 'jawa/safe_advance' and (args.get('action') or 'start') == 'start':
+                    ticks = int(args['ticks'])
+                    out = driver.s.run(until=ticks, limit=ticks + 60, speed='Normal')
+                    done = out.tick - out.tick_from
+                    if out.why != 'hit' or done != ticks:
+                        raise R.RangeFault('SITE: the stage clock stopped after %d of %d tick(s): %s' % (done, ticks, out))
+                    return {'success': True, 'executed': done}
+                return driver.call(tool, **args)
+        return Client()
 
     def _walls(self, bay):
         cells = R.wall_cells(bay)
@@ -761,16 +779,13 @@ class _SingleMapDriver:
     def _clear_rect(self, x, z, w, h):
         """Vanish the pawns and clear the things of a rect of the loaded save, then lay bare stone and lift its roof."""
         import stage_map
-
-        class Client:
-            def call(_self, tool, args, check=False): return self.call(tool, **args)
         rect = '%d,%d,%d,%d' % (x, z, w, h)
         pawns = self.call('jawa/list_pawns', rect=rect, limit=100000).get('pawns')
         if not isinstance(pawns, list):
             raise R.RangeFault('the pawns of the bay could not be read: ' + rect)
         for pawn in pawns:
             self.call('jawa/pawn_force_incapacitate', pawn=pawn['id'], action='vanish')
-        stage_map._clear_band(Client(), x, z, w, h)
+        stage_map._clear_band(self._stage_client(), x, z, w, h)
         for cz in range(z, z + h, 100):
             for cx in range(x, x + w, 100):
                 self.call('jawa/set_roof_batch', ops='none:%d,%d,%d,%d' % (cx, cz, min(100, x + w - cx), min(100, z + h - cz)))

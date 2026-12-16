@@ -162,6 +162,43 @@ class SceneGateTests(unittest.TestCase):
         with self.assertRaisesRegex(R.RangeFault,'No game loaded'):
             driver.settle_cast(staged)
 
+    def test_a_fresh_base_ends_its_weather_conditions_on_the_session_clock(self):
+        """The empty base map of a range is made inside the range's own scene session, where the companion refuses
+        jawa/safe_advance ('a session is open: its driver runs jawa/run_until', JawaBenchSceneTick.MakeStep). Since
+        05e294865f stage_map.empty_map ends a standing weather condition and runs 2 ticks to expire it: through
+        safe_advance that stopped every fresh DirectSun rehearsal in prepare (ArchSmall 2026-12-16, three times). The
+        driver's stage client runs those ticks on the session clock instead."""
+        from types import SimpleNamespace
+        calls=[];runs=[];session_open=[True]
+        def call(tool,**args):
+            calls.append((tool,args))
+            if tool=='jawa/safe_advance':
+                if session_open[0]:
+                    raise R.RangeFault("jawa/safe_advance action=start: {'success': False, 'message': 'a session is open: its driver runs jawa/run_until'}")
+                return {'success':True,'executed':args['ticks']}
+            if tool=='jawa/map_info':return {'success':True,'sizeX':300,'sizeZ':300}
+            if tool=='jawa/list_pawns':return {'success':True,'pawns':[]}
+            if tool=='jawa/static_call':return {'success':True,'result':0}
+            if tool=='jawa/weather_get':
+                ended=any(t=='jawa/game_condition' for t,_ in calls)
+                return {'success':True,'conditions':[] if ended else [{'def':'Flashstorm','affectsThisMap':True}]}
+            return {'success':True,'readBack':{'ok':True,'rows':1}}
+        def run(until,limit=None,speed='Normal',record=None,rand=None):
+            runs.append(until);return SimpleNamespace(why='hit',tick=10+until,tick_from=10)
+        session=SimpleNamespace(_call=call,_aliases={},run=run)
+        driver=L.LibraryDriver(session,spec());driver.refresh_environment=lambda:None;driver.call=call
+        driver._baseline_errors=lambda:None;driver.daylight=lambda:None;driver._walls=lambda bay:None
+        driver.defs=lambda:{}
+        driver.build(R.layout(spec()['scenes']))
+        self.assertIn(('jawa/game_condition',{'action':'end','condition':'Flashstorm'}),calls)
+        self.assertEqual(runs,[2])
+        self.assertFalse([a for t,a in calls if t=='jawa/safe_advance'])
+        # a run that stops short is the stage's own stop, never a silent short clock
+        runs.clear();calls.clear()
+        session.run=lambda until,**kw:SimpleNamespace(why='stopped',tick=11,tick_from=10)
+        with self.assertRaises(Exception):
+            driver.build(R.layout(spec()['scenes']))
+
     def test_check_gate_reads_every_deciding_scene(self):
         configuration=spec();record=R.rehearse(Game(),configuration,'same')
         record['null_before_save'].update(state='SITE',interferers=["before downed: ['pawn']"],positions={'pawn':[0,0]})
