@@ -656,7 +656,7 @@ def picture_look_valid(verdict, current_build, mod_list_hash=None, *, scene_inpu
 def card_looks_complete(owed_items, sealed_verdicts, commit, touched=None, current_build=None,
                         kind="blind_round", mod_list_hash=None):
     """-> (True, []) when EVERY owed line item has a valid sealed PASS/POLISH look of `kind` on `commit` (or untouched
-    since it; for picture looks, on `current_build`; for non-live cards, a bar handed off in `later_stage` as owed
+    since it; picture passes stand until contrary evidence sets them aside; for non-live cards, a bar handed off in `later_stage` as owed
     work for that later stage never holds this card back), else (False, missing_list)."""
     missing = []
     by_item = {}
