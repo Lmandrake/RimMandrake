@@ -16988,3 +16988,12 @@ Outcome: CLEAN
 - what: Read both JSON rows whole beside `look_judge_calibration.py`, `set_down_calibration.py`, and their boundary pages. `style_door.py` reads GREEN on both files. In `repaired_check.json`, hash `02cf3cc1f8e68738` matches `brief_hash`, `stale` is False, and `timeout_s` is `10800`. Its planted cases match `look_judge_calibration.planted('repaired_check')` and `judge_cases` returns CALIBRATED. Its stale `note` line is already listed in `2026-12-02-look-judge-calibration/polish.md`. In `set_down_judge.json`, hash `964e4fb1139d9b80` matches `brief_hash`, `stale` is False, and `brief` lists the judge roots. All 26 planted cases match `set_down_cases.json` (23 refuse, 3 pass), and `n11` sits within `tolerate` 3. `selftest_look_judge_calibration.py`, `selftest_judge_authority.py`, `selftest_judge_calibration.py`, and `selftest_filing_gate.py` all pass under `RM_LIVE_SETTINGS_GUARD=1`. Found no broken promise, test gap, wrong claim, or significant waste. Marked both files clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE walk-brief-cal (1 file)   Wed Dec 16 15:43:04 PST 2026
+- files: infrastructure/state/judge_calibration/walk_brief.json
+- result: CLEAN
+- what: Read `infrastructure/state/judge_calibration/walk_brief.json` whole beside `art_walk_look_calibration.py` and its boundary page. `refusal_contract` reads CALIBRATED and not stale, with hash `02cf3cc1f8e68738` matching `brief_hash`. Both planted cases match `art_walk_look_calibration.planted('walk_brief')` and came out as planted. `judge_cases` returns CALIBRATED, and `timeout_s` is `10800`, matching LIMITS. `style_door.py` reads GREEN. `selftest_art_walk_look_calibration.py`, `selftest_judge_authority.py`, and `selftest_judge_calibration.py` all pass under `RM_LIVE_SETTINGS_GUARD=1`. Its stale `note` line is already listed in `2026-12-05-art-walk-look-calibration/polish.md`. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
