@@ -21,6 +21,7 @@ sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
 NOW = 1_800_000_000.0
 H = 3600.0
+TOP = None    # main's one temp folder; every fixture goes under it and main removes it (no folder left per run)
 
 
 def CS():
@@ -33,7 +34,7 @@ def reading(items, at=NOW - 60):
 
 
 def concepts(rests, sorted_ids=None):
-    root = tempfile.mkdtemp(prefix="cs_concepts_")
+    root = tempfile.mkdtemp(prefix="cs_concepts_", dir=TOP)
     for mod, (stage, since) in rests.items():
         d = os.path.join(root, mod, "version")
         os.makedirs(os.path.join(d, "next_version"))
@@ -169,7 +170,7 @@ def t_the_sort_is_one_line():
     # a commit left on HEAD when push failed (origin/main still lacks G3) retries ./publish instead of returning 'already'
     import shutil
     import subprocess
-    grepo = tempfile.mkdtemp(prefix="cs_git_")
+    grepo = tempfile.mkdtemp(prefix="cs_git_", dir=TOP)
     try:
         groot = os.path.join(grepo, "design", "concepts")
         os.makedirs(os.path.join(groot, "GSS", "version", "next_version"))
@@ -222,11 +223,33 @@ def t_a_load_hold_is_told_after_an_hour():
     assert young == [], "a hold younger than REST_S is no row (%s)" % young
 
 
+def t_fixtures_stay_under_one_top():
+    """Waste read 249 (2026-12-16): each run left 2 cs_concepts_ folders in $TMPDIR (measured 8 -> 10). Every fixture
+    folder is made under main's TOP, which main removes."""
+    assert TOP and os.path.isdir(TOP), "main made no temp top (%r)" % (TOP,)
+    root = concepts({})
+    assert os.path.dirname(root) == TOP, "a fixture folder outside main's top is left behind (%s)" % root
+
+
 def main():
+    global TOP
+    import shutil
     failed = 0
     tests = [t_the_four_kinds_go_to_the_conductor, t_a_resting_mod_sorts_after_an_hour, t_the_owed_view_shows_them,
              t_unread_asks_go_to_the_conductor, t_the_sort_is_one_line, t_each_limit_names_its_danger,
-             t_a_load_hold_is_told_after_an_hour]
+             t_a_load_hold_is_told_after_an_hour, t_fixtures_stay_under_one_top]
+    TOP = tempfile.mkdtemp(prefix="selftest_conductor_stops_")
+    try:
+        failed = _run(tests)
+    finally:
+        shutil.rmtree(TOP, ignore_errors=True)
+        TOP = None
+    print("FAILED %d of %d" % (failed, len(tests)) if failed else "ALL PASS (%d)" % len(tests))
+    return 1 if failed else 0
+
+
+def _run(tests):
+    failed = 0
     for t in tests:
         try:
             t()
@@ -234,8 +257,7 @@ def main():
         except Exception as e:  # noqa: BLE001 - a promise whose test cannot run is a FAIL, never a crash
             failed += 1
             print("FAIL", t.__name__, "%s: %s" % (type(e).__name__, str(e)[:400]))
-    print("FAILED %d of %d" % (failed, len(tests)) if failed else "ALL PASS (%d)" % len(tests))
-    return 1 if failed else 0
+    return failed
 
 
 if __name__ == "__main__":
