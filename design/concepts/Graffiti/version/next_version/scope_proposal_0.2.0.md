@@ -311,7 +311,7 @@ have one, so a big wall repeats less.
 | `RIMMANDRAKE_PROVE_GRAFFITI_MARKS_RELOAD_AFTER_IDEO_LOST` (proposed) | `H1_IDEO_RELOAD` PASS in visit 2 | CLOSE on that row |
 | `RIMMANDRAKE_PAINT_GRAFFITI_ROOFED_TWIN_RANDOM_ENEMY_WONT_DO` (proposed) | `scene_weathered_raid_mark` now lives in `scenes/dn_after_the_raid.py`, stages its roofed twin of the raid's faction and raises no MISSING TOOL; PASS in visit 2 | CLOSE as built |
 | `GRAFFITI_SUITE_DIAGNOSE_QUIET_KILLS` (proposed) | from the retired GREEN-FULL north-star suite; visit 2 ran every chain on its own fresh map with no such death recorded | DROP as stale; the range port's death and arrival reads would see a repeat |
-| `GRAFFITI_PUNK_ART_REVIEW_1` (proposed, needs his look) | his walk of 2026-12-06: "all remainders pass, art looks great" | CLOSE on his walk words |
+| `GRAFFITI_PUNK_ART_REVIEW_1` | Owner walk pass recorded at `aede2b25ef`, `OWNER:1796633045560229417`; gallery and social-wall grid key in the closed item | CLOSED on the recorded owner verdict; no further look owed by this item |
 | `RIMMANDRAKE_APPLY_LONG_PLAY_CUTS_GRAFFITI_AND_SLACK_LOCKED` (ready) | Graffiti's half was done at `3afa74a53a`; 0.2.0's bars are drafted fresh from the cut text | no 0.2.0 work; the GimmeSomeSlack half is that mod's |
 | The four kernel fuzz cases only blind lane 1 caught (polish list) | built: `GraffitiFuzz.cs` holds `VisitCharge` cap, `Combine` numb, `FitBudget` and `PaintsEdgeOn` checks (`RIMMANDRAKE_EXTEND_GRAFFITI_FUZZ_SIX_RULES_LANE_ONE_CAUGHT`) | DROPPED: done |
 | The crimson tag under signed marks (visit 2) | traced 2026-12-11: each painter's own signature tag, by design | DROPPED: by design |
