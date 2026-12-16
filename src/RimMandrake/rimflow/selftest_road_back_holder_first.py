@@ -40,8 +40,21 @@ def state(holder_ran=False):
 def holders(rows, st, pilot=(PILOT,)):
     facts = {m: {"stage": "in_game", "live_units": []} for m in (PILOT, OTHER)}
     fx = {"open_items": lambda ids: list(ITEMS), "account": lambda: (True, "ok"),
-          "pilot": lambda root, mod: mod in pilot}
+          "pilot": lambda root, mod: mod in pilot, "cannot_start": lambda iid: None}
     return MD.pilot_holders(TMP, CFG, st, facts, rows, [r["mod"] for r in rows], NOW, fx)
+
+
+def t_holder_tests_read_no_live_ledger():
+    # waste read 277 (2026-12-16): holders() gave pilot_holders no cannot_start seam, so AUT.cannot_start_reader replayed
+    # the whole live ledger (67 MB, 1.93 s of a 2.06 s run on the Work Desktop) to class four made-up item ids
+    calls = []
+
+    def count():
+        calls.append(1)
+        return {}
+    with _Patch((AUT, "ledger_items", count)):
+        holders([fixer_row(PILOT)], {"mods": {PILOT: state()}})
+    return not calls, len(calls)
 
 
 def fixer_row(mod):
@@ -185,7 +198,7 @@ def t_a_wait_row_is_launch_wait():
 
 def main():
     tests = [t_driver_filed_items_are_read, t_pilot_holder_goes_first, t_holder_spent_hands_to_fixers,
-             t_a_holder_that_closed_its_set_is_no_spent_try_at_new_items,
+             t_a_holder_that_closed_its_set_is_no_spent_try_at_new_items, t_holder_tests_read_no_live_ledger,
              t_non_pilot_unchanged, t_busy_item_left_to_its_run, t_all_items_busy_is_a_wait,
              t_a_clone_held_by_a_live_run_is_a_wait, t_a_wait_row_is_launch_wait]
     fails = []
