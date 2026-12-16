@@ -961,6 +961,34 @@ def t_a_kept_return_records_why():
         os.environ.pop("RM_DETACHED_POOL", None)
 
 
+def t_a_launch_failed_record_whose_unit_came_up_holds_its_clone():
+    """RIMMANDRAKE_FIND_SIX_RUNS_SHARED_ONE_PYRELANDS_CLONE: on 2026-11-21 six runs of one item shared one pool clone.
+    launch() writes `launch_failed` when systemd-run does not answer and systemd reads the unit dead at that instant;
+    the unit may still come up after. clone_holders then skipped the record, so the next tick launched into the clone a
+    live run held. A launch_failed record counts as a holder exactly when systemd reads its unit up."""
+    os.environ["RM_DETACHED_POOL"] = POOL
+    try:
+        cases = 0
+        for st, held_want in (("active", True), ("activating", True), ("deactivating", True), ("reloading", True),
+                              ("inactive", False), ("failed", False), (None, False), ("absent", False)):
+            item = "LAUNCH_FAILED_UNIT_" + st.upper() if st else "LAUNCH_FAILED_UNIT_COLLECTED"
+            unit, clone = det_clone(item, status="launch_failed")
+            states = {} if st in (None, "absent") else {unit: st}
+            if st is None:
+                states = {unit: None}       # systemd: Unit not found
+            held = DH.clone_holders(clone, units_runner(states)[1], now=T0 + 20)
+            mine = [h for h in held if h[0] == unit]
+            ok = bool(mine) == held_want and (not mine or (not mine[0][1] and " in it; " in mine[0][2]))
+            live = DH.live_holders(clone, units_runner(states)[1], now=T0 + 20)
+            ok = ok and ((unit in live) == held_want)
+            check(ok, "launch_failed+unit %s: clone held=%s (want %s), live_holders=%s: %s"
+                  % (st, bool(mine), held_want, unit in live, mine[0][2][:120] if mine else "-"))
+            cases += 1
+        print("launch_failed holder sweep: %d cases read" % cases)
+    finally:
+        os.environ.pop("RM_DETACHED_POOL", None)
+
+
 def _mr_launch(item, run, sleep=None, clone=None):
     kw = {} if sleep is None else {"sleep": sleep}
     try:
@@ -3168,6 +3196,7 @@ def main():
     t_a_return_that_keeps_again_is_refused_with_its_reason()
     t_a_live_or_dead_holder_is_never_returned_by_the_launch()
     t_a_kept_return_records_why()
+    t_a_launch_failed_record_whose_unit_came_up_holds_its_clone()
     t_a_returned_clone_takes_its_lock_file_with_it()
     t_a_return_step_says_failed_only_for_a_failure()
     t_a_launch_never_holds_an_unlinked_lock_file()

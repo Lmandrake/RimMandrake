@@ -709,6 +709,11 @@ def clone_holders(dest, runner=subprocess.run, now=None, root=None, kept_ok=Fals
             continue
         u = rec["unit"]
         st = live_status(rec, runner, now)
+        if st == "launch_failed" and not rec.get("host") and RL.unit_state(u, runner=runner) not in DEAD_STATES + ("unknown",):
+            # a launch that wrote launch_failed (systemd-run silent, the unit read dead at that instant) whose unit came
+            # up after all is a live run in the clone: 2026-11-21, six runs of one item shared one pool clone this way
+            # (RIMMANDRAKE_FIND_SIX_RUNS_SHARED_ONE_PYRELANDS_CLONE)
+            st = "running"
         if st in ("launching", "running"):
             out.append((u, False, "run %s is %s in it; it ends with a line in the Conductor log, then its return step "
                                   "gives the clone back: launch again after that" % (u, st)))
