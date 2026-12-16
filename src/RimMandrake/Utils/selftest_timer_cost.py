@@ -97,6 +97,7 @@ class TimerCostTests(unittest.TestCase):
         (self.cg / "memory.peak").write_text(str(2147483648 * 11 // 10) + "\n")
         self.assertIn("peak_memory_bytes", self.record()["over"])
         self.props["InvocationID"] = "own"
+        (self.cg / "memory.peak").write_text("2147672064\n")
         row = TC.record("rm-example.service", self.props, self.cg, self.root / "state", now_monotonic=5.0,
                         environ={"SERVICE_RESULT": "success",
                                  "RM_TIMER_COST_LINE": json.dumps({"peak_memory_bytes": 2147483648})})
