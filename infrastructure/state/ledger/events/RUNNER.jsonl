@@ -17067,3 +17067,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-16T06:48:22Z","tsn":1797403702239318833}
 {"seat":"RUNNER","event":"note","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","text":"ops_watch: cleared at 2026-12-16T06:57:19Z (maturation.ingame_visit_stuck_h now 0)","ts":"2026-12-16T06:57:25Z","tsn":1797404245637030946}
 {"seat":"RUNNER","event":"note","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","text":"ops_watch: cleared at 2026-12-16T07:20:09Z (disk.pool_breach now 0)","ts":"2026-12-16T07:20:16Z","tsn":1797405616922141172}
+{"seat":"RUNNER","event":"note","id":"OPS_TIMER_COST_OVER_LINE_FHMA","text":"ops_watch: cleared at 2026-12-16T07:30:10Z (timers.cost_over_line now 0)","ts":"2026-12-16T07:30:16Z","tsn":1797406216242363490}
