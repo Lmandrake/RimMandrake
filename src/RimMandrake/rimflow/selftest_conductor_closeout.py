@@ -317,10 +317,31 @@ def t_a_quote_that_loses_his_negation_does_not_match():
     check(run(tx, root)[0] == 1, "a quote sentence that loses his not does not record it")
 
 
+def t_a_far_quote_skips_the_full_word_comparison():
+    """A quote whose words cannot reach FUZZY_RATIO (the bound difflib's quick ratios give) never pays for the full
+    ratio(); the goodbye check ran it once per sentence and quote (355,824 times on an 18-message window, 2026-12-16)."""
+    import difflib
+    calls = [0]
+    real = difflib.SequenceMatcher.ratio
+
+    def counted(self):
+        calls[0] += 1
+        return real(self)
+    difflib.SequenceMatcher.ratio = counted
+    try:
+        far = CC.covered("keep the backup of the old pipe art".split(), "launch three judges on the scrub now please".split())
+        near = CC.covered("drop the old pipe art entirely now".split(), "drop teh old pipe art entirely now".split())
+    finally:
+        difflib.SequenceMatcher.ratio = real
+    check(not far and near, "a far quote does not cover; a typo-fixed one still does")
+    check(calls[0] == 1, "only the near quote ran the full ratio (%d runs)" % calls[0])
+
+
 def main():
     for t in (t_diff, t_whose, t_exempt, t_dismiss, t_blind, t_real_ledger, t_carry, t_wired,
               t_a_short_sentence_inside_a_quoted_whole_matches, t_a_typo_fixed_quote_matches,
-              t_a_message_absent_from_the_ledger_is_a_gap, t_a_quote_that_loses_his_negation_does_not_match):
+              t_a_message_absent_from_the_ledger_is_a_gap, t_a_quote_that_loses_his_negation_does_not_match,
+              t_a_far_quote_skips_the_full_word_comparison):
         t()
     print("\nPASS: 0 failure(s)" if not fails else "\nFAIL: %d failure(s)" % fails)
     return 1 if fails else 0

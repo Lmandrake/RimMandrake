@@ -79,8 +79,11 @@ def covered(sent, quote):
         return True
     if len(quote) >= 2 and len(quote) >= EXCERPT_SHARE * len(sent) and _pad(quote) in _pad(sent):
         return True
-    return len(quote) >= MIN_FUZZY_WORDS \
-        and difflib.SequenceMatcher(None, sent, quote, autojunk=False).ratio() >= FUZZY_RATIO
+    if len(quote) < MIN_FUZZY_WORDS:
+        return False
+    sm = difflib.SequenceMatcher(None, sent, quote, autojunk=False)
+    # the quick ratios are upper bounds of ratio(): a quote that fails them cannot pass, so the full ratio is skipped
+    return sm.real_quick_ratio() >= FUZZY_RATIO and sm.quick_ratio() >= FUZZY_RATIO and sm.ratio() >= FUZZY_RATIO
 
 
 def matches(sent, quote, parts=()):
