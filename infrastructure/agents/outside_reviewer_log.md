@@ -16403,3 +16403,12 @@ Outcome: CLEAN
 - what: Read `pipeline_pause.py` whole beside `design/specs/2026-11-18-pipeline-control-surface/boundary.md`, `selftest_pipeline_pause.py`, and `selftest_control.py`. Verified all boundary promises (`a-design-only-switch-admits-the-designer-alone`, `gates-on-stevedesktop-read-archmagis-copy`, `unreadable-store-launches-nothing`) and `t_a_provider_stop_is_no_pipeline_pause` hold. Removed dead code (`note(rec, p=None)` and unused `HERE`, zero callers repo-wide after `--stop-live` moved to `control.note` at `maturation_dispatch.py:11974`), verified `style_door.py` (GREEN), `boundary_check.py` (50 of 50), `selftest_pipeline_pause.py` (ALL PASS across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat), `selftest_role_launch_reject_routes.py` (0 failures), and `code_review_status.py check` (CLEAN with `selftest_control.py` passing), and published as `bffd419f3bcf`. `mark-clean` then exited 2 because `pipeline_pause.py` was already FLAGGED upstream at `2026-12-16T15:20:29Z`; left flagged and moved on (`RESULT: 12 left of 2803 matched`).
 - landed: main bffd419f3bcf (dead-code removal); main (this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE door-result-cache (3 files)   Wed Dec 16 07:32:39 PST 2026
+- files: src/RimMandrake/Utils/door_result_cache.py, src/RimMandrake/Utils/selftest_door_result_cache.py, design/specs/2026-12-09-complete-input-key-reuse/boundary.md
+- result: TEST GAP
+- what: Read all three files whole. Verified `boundary_check.py` (10 of 10) and `style_door.py` (GREEN). Found a Reason 2 test gap in `selftest_door_result_cache.py::t_lookup_fingerprints_each_input_once` for `lookup_fingerprints_each_input_once`: every record in the bucket mismatched on `files[last]`, so `_validate_manifest` returned before reaching `absent`, `probes`, `dirs`, or `artifacts` (`calls["list"]` was 0), letting unmemoized `absent`, `probes`, `dirs`, and `artifacts` lookups pass. Extended `t_lookup_fingerprints_each_input_once` to exercise all five input path kinds through the bucket (missing only on the artifact target), verified 4 of 4 planted unmemoized faults fail (1 failure each) and real code passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, published the test fix as `b9b0f7b9829c`, and marked all three files clean (`RESULT: 10 left of 2803 matched`).
+- landed: main b9b0f7b9829c (test gap fix); main (3 clean records and this log entry)
+- machine: nothing
