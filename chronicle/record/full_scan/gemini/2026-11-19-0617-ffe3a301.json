@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0617-ffe3a301",
+ "record_path": "conversations/2026-11-19-0617-ffe3a301.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:31:54-0800",
+   "seconds": 72.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "596606888f2ded37b372f9a0f2d4108d483b784ed53c391c69c5fbe67a29751b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **The Rot — 30 rows (248 total). `DELETE-READY: yes`** for the six listed files. Recovered *\\\"Yes cut the 6 fauna\\\"* (2026-09-20) and the bovine beetle's deletion (card, 2026-10-08). Design repaired: the hwelgrue spares a stockpile zone as well as a roof.\", \"line\": 86},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The cut had left a false row, now corrected: the korrum is not on this roster.\", \"line\": 87},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"All four files were read to their last line with nothing cut `[measured]`: the longest line is 894 characters against the reading tool's 2,000. The row check passes on all three pages (exit 0, probe seen).\", \"line\": 83}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 70,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"truncated biome file readings\",\n  \"The Forge design and roster\",\n  \"The Rot design and roster\",\n  \"Stillsand roster and choices\",\n  \"biome DELETE-READY verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 36\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The four cut readings are finished and the item is closed at `9fcac0b4d3dd` (ledger shard `5cb86762b82d`); nothing was deleted.\",\n   \"line\": 81\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All four files were read to their last line with nothing cut `[measured]`: the longest line is 894 characters against the reading tool's 2,000. The row check passes on all three pages (exit 0, probe seen).\",\n   \"line\": 83\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Stillsand — 28 rows (299 total). `DELETE-READY: yes`** for the seven listed files. Recovered *\\\"I meant pick one arid home.\\\"* (2026-09-22). The cut had left a false row, now corrected: the korrum is not on this roster.\",\n   \"line\": 87\n  }\n ],\n \"project_state\": \"The project is auditing and reconciling biome design docs and rosters (The Forge, The Rot, and Stillsand) through detached agents and a ledger workflow so old concept files can be verified DELETE-READY before any deletion.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f1204db523f739b896fdfe225f559f5b966435921d72194de856181d2af76ebb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **The Rot — 30 rows (248 total). `DELETE-READY: yes`** for the six listed files. Recovered *\"Yes cut the 6 fauna\"* (2026-09-20) and the bovine beetle's deletion (card, 2026-10-08). Design repaired: the hwelgrue spares a stockpile zone as well as a roof.",
+    "line": 86
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The cut had left a false row, now corrected: the korrum is not on this roster.",
+    "line": 87
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "All four files were read to their last line with nothing cut `[measured]`: the longest line is 894 characters against the reading tool's 2,000. The row check passes on all three pages (exit 0, probe seen).",
+    "line": 83
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 70,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "truncated biome file readings",
+   "The Forge design and roster",
+   "The Rot design and roster",
+   "Stillsand roster and choices",
+   "biome DELETE-READY verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 36
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The four cut readings are finished and the item is closed at `9fcac0b4d3dd` (ledger shard `5cb86762b82d`); nothing was deleted.",
+    "line": 81
+   },
+   {
+    "who": "agent",
+    "text": "All four files were read to their last line with nothing cut `[measured]`: the longest line is 894 characters against the reading tool's 2,000. The row check passes on all three pages (exit 0, probe seen).",
+    "line": 83
+   },
+   {
+    "who": "agent",
+    "text": "- **Stillsand — 28 rows (299 total). `DELETE-READY: yes`** for the seven listed files. Recovered *\"I meant pick one arid home.\"* (2026-09-22). The cut had left a false row, now corrected: the korrum is not on this roster.",
+    "line": 87
+   }
+  ],
+  "project_state": "The project is auditing and reconciling biome design docs and rosters (The Forge, The Rot, and Stillsand) through detached agents and a ledger workflow so old concept files can be verified DELETE-READY before any deletion."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:31:54-0800",
+ "seconds": 72.6,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0930-ef64abe9",
+ "record_path": "conversations/2026-11-19-0930-ef64abe9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:48:17-0800",
+   "seconds": 60.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dca15bc63a23317f4e44cdf9964c2ea474164be2e738e18cd7fa43539d9a7b91",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Breaks chosen for all 23. Writing the harness: it applies each break to the private copy, runs only the named test, restores, and checks the checksum.\",\n      \"line\": 129\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"`kill-verified-dead` is actually GREEN; its earlier RED came from that leftover unit. I'll add a cleanup of `rm-probe-*` units before each break and rerun all 23.\",\n      \"line\": 162\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, I broke each of the 23 promises on purpose and ran the test that carries its name: **16 went red and 7 stayed green** [measured]. So `boundary_check.py`'s \\\"23 of 23 covered\\\" is not true for 7 of them. My guess before starting was about 6 green `[guess ~55%]`.\",\n      \"line\": 258\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"pipeline control surface promise tests\",\n    \"mutation testing of boundary promises\",\n    \"acceptance test for seven slipped breaks\",\n    \"leftover systemd probe unit cleanup\",\n    \"filing ticket to harden promise tests\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 57\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Baseline: all 23 named tests pass on the unbroken copy [measured]. My prior: **about 6 of 23 GREEN** `[guess ~55%]`. Recording that before any break.\",\n      \"line\": 97\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`kill-verified-dead` is actually GREEN; its earlier RED came from that leftover unit. I'll add a cleanup of `rm-probe-*` units before each break and rerun all 23.\",\n      \"line\": 162\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I broke each of the 23 promises on purpose and ran the test that carries its name: **16 went red and 7 stayed green** [measured]. So `boundary_check.py`'s \\\"23 of 23 covered\\\" is not true for 7 of them. My guess before starting was about 6 green `[guess ~55%]`.\",\n      \"line\": 258\n    }\n  ],\n  \"project_state\": \"The project is auditing its automated RimMandrake pipeline control surface after pausing its review growth cycle, and has just measured that 7 of 23 promise-bound tests miss deliberate breaks, landing an acceptance test and follow-up ticket to harden them.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6233d7c4c693c2683ff2ff7fab5c2fa347a39a1297e4e1aaed319dad87dfb78f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Breaks chosen for all 23. Writing the harness: it applies each break to the private copy, runs only the named test, restores, and checks the checksum.",
+    "line": 129
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`kill-verified-dead` is actually GREEN; its earlier RED came from that leftover unit. I'll add a cleanup of `rm-probe-*` units before each break and rerun all 23.",
+    "line": 162
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, I broke each of the 23 promises on purpose and ran the test that carries its name: **16 went red and 7 stayed green** [measured]. So `boundary_check.py`'s \"23 of 23 covered\" is not true for 7 of them. My guess before starting was about 6 green `[guess ~55%]`.",
+    "line": 258
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "pipeline control surface promise tests",
+   "mutation testing of boundary promises",
+   "acceptance test for seven slipped breaks",
+   "leftover systemd probe unit cleanup",
+   "filing ticket to harden promise tests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Baseline: all 23 named tests pass on the unbroken copy [measured]. My prior: **about 6 of 23 GREEN** `[guess ~55%]`. Recording that before any break.",
+    "line": 97
+   },
+   {
+    "who": "agent",
+    "text": "`kill-verified-dead` is actually GREEN; its earlier RED came from that leftover unit. I'll add a cleanup of `rm-probe-*` units before each break and rerun all 23.",
+    "line": 162
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I broke each of the 23 promises on purpose and ran the test that carries its name: **16 went red and 7 stayed green** [measured]. So `boundary_check.py`'s \"23 of 23 covered\" is not true for 7 of them. My guess before starting was about 6 green `[guess ~55%]`.",
+    "line": 258
+   }
+  ],
+  "project_state": "The project is auditing its automated RimMandrake pipeline control surface after pausing its review growth cycle, and has just measured that 7 of 23 promise-bound tests miss deliberate breaks, landing an acceptance test and follow-up ticket to harden them."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:48:17-0800",
+ "seconds": 60.1,
+ "state": "good"
+}

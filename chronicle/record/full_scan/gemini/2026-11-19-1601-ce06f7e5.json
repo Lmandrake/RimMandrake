@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-1601-ce06f7e5",
+ "record_path": "conversations/2026-11-19-1601-ce06f7e5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:08:41-0800",
+   "seconds": 45.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "efa0e10cae7867ffda9b32e2b2f422985072a604878183d4fe4a92ad5f65eff3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Incidents:** six are open, each has a plan, and none needs you. The one to act on is the plan incident: the Producer's priority list still names a closed entry, and the pipeline last advanced 17.9 days ago.\",\n      \"line\": 45\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor scheduled quick check\",\n    \"RED throttle band runway status\",\n    \"Conductor daily token overspend ticket\",\n    \"Stalled pipeline priority list incident\",\n    \"Conductor queue and log report\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795104047]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the 08:00 quick check is done. It ran in the RED band, so I kept it short.\",\n      \"line\": 42\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The one to act on is the plan incident: the Producer's priority list still names a closed entry, and the pipeline last advanced 17.9 days ago. Only the Conductor can reset that list, and under this morning's five-acts ruling the Conductor can now do that itself.\",\n      \"line\": 45\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The Dispatcher reported the Conductor over its advisory daily cap: 956,863 weighted tokens used today, plus 360,000 for this run, against a cap of 1,080,000. The ticket's prose is still missing its spec, verify and criteria sections, which the filing check flagged.\",\n      \"line\": 46\n    }\n  ],\n  \"project_state\": \"The RimFlow automation pipeline is running in a RED throttle band with low account runway, has not advanced in 17.9 days due to a stale Producer priority list among six open incidents and a queue of pending commit reconciles, and just logged an advisory daily token overspend ticket for the Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "748b0de103df23d47d94e8fad35826210f7ba592bc6aae6ce507a33def094796",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Incidents:** six are open, each has a plan, and none needs you. The one to act on is the plan incident: the Producer's priority list still names a closed entry, and the pipeline last advanced 17.9 days ago.",
+    "line": 45
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor scheduled quick check",
+   "RED throttle band runway status",
+   "Conductor daily token overspend ticket",
+   "Stalled pipeline priority list incident",
+   "Conductor queue and log report"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795104047]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the 08:00 quick check is done. It ran in the RED band, so I kept it short.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "The one to act on is the plan incident: the Producer's priority list still names a closed entry, and the pipeline last advanced 17.9 days ago. Only the Conductor can reset that list, and under this morning's five-acts ruling the Conductor can now do that itself.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "The Dispatcher reported the Conductor over its advisory daily cap: 956,863 weighted tokens used today, plus 360,000 for this run, against a cap of 1,080,000. The ticket's prose is still missing its spec, verify and criteria sections, which the filing check flagged.",
+    "line": 46
+   }
+  ],
+  "project_state": "The RimFlow automation pipeline is running in a RED throttle band with low account runway, has not advanced in 17.9 days due to a stale Producer priority list among six open incidents and a queue of pending commit reconciles, and just logged an advisory daily token overspend ticket for the Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:08:41-0800",
+ "seconds": 45.9,
+ "state": "good"
+}

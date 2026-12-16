@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-1920-8468eb90",
+ "record_path": "conversations/2026-11-19-1920-8468eb90.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:14:24-0800",
+   "seconds": 37.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4553e82606938f8eb79ac3c70b9d903fae58cf4104e38ca13fac3b98eb504116",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Selftest:** `src/RimMandrake/Utils/selftest_skills_registered_or_listed.py` checks that each skill is linked or listed, never neither, never both. I ran it red on a tree with a row dropped, green on the real tree.\",\n      \"line\": 100\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, done and published: `479d09056afb`. The item is closed and its ledger shard published (`e5ca2dd53d86`).\",\n      \"line\": 91\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"unregistering dormant project skills\",\n    \"reducing session skill description tokens\",\n    \"skills registry selftest\",\n    \"updating skill paths and hooks\",\n    \"detached agent ledger execution\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_UNREGISTER_DORMANT_SKILLS_HE_INVOKES_BY_NAME.det (your cwd).\",\n    \"line\": 45\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Re-measuring the never-invoked list with the same method, pointed at the project's `.claude/skills`.\",\n      \"line\": 77\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, done and published: `479d09056afb`. The item is closed and its ledger shard published (`e5ca2dd53d86`).\",\n      \"line\": 91\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Before and after:** registered skills went from 34 to 11, and description characters from 25,489 to 8,420. No folder under `skills/` was deleted.\",\n      \"line\": 93\n    }\n  ],\n  \"project_state\": \"The project's autonomous agent pipeline is actively trimming session token overhead by unregistering 23 dormant project skills, documenting read-by-path alternatives, and adding a selftest to enforce skill registration hygiene.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a2fdb0ceee2a0281c614c8f8d27ffc80e56211610ebf241c301b2ac2d0fcede0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Selftest:** `src/RimMandrake/Utils/selftest_skills_registered_or_listed.py` checks that each skill is linked or listed, never neither, never both. I ran it red on a tree with a row dropped, green on the real tree.",
+    "line": 100
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, done and published: `479d09056afb`. The item is closed and its ledger shard published (`e5ca2dd53d86`).",
+    "line": 91
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "unregistering dormant project skills",
+   "reducing session skill description tokens",
+   "skills registry selftest",
+   "updating skill paths and hooks",
+   "detached agent ledger execution"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_UNREGISTER_DORMANT_SKILLS_HE_INVOKES_BY_NAME.det (your cwd).",
+   "line": 45
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Re-measuring the never-invoked list with the same method, pointed at the project's `.claude/skills`.",
+    "line": 77
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, done and published: `479d09056afb`. The item is closed and its ledger shard published (`e5ca2dd53d86`).",
+    "line": 91
+   },
+   {
+    "who": "agent",
+    "text": "- **Before and after:** registered skills went from 34 to 11, and description characters from 25,489 to 8,420. No folder under `skills/` was deleted.",
+    "line": 93
+   }
+  ],
+  "project_state": "The project's autonomous agent pipeline is actively trimming session token overhead by unregistering 23 dormant project skills, documenting read-by-path alternatives, and adding a selftest to enforce skill registration hygiene."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:14:24-0800",
+ "seconds": 37.7,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-1120-f95c29f3",
+ "record_path": "conversations/2026-11-19-1120-f95c29f3.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:52:31-0800",
+   "seconds": 84.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f9e3e9fc8c4fe24c1f5593899984851cc92f17414decf71289be110c39b5b600",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Could we please in a detached worker add Archmagi Load and Memory to FLEET_NOW please? It should be small and added innocuously somewhere for my reference, and show green, amber, and red appropriately. Thanks.\",\n      \"line\": 792\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- Detached (9): the three repair runs you restarted, the four GimmeSomeSlack readiness runs, the retirement census, and the art judge calibration.\",\n      \"line\": 738\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Ok: standing rule. You offered to run GSS on a broken pipeline. We're not running mods forward until the pipeline is fixed, ok? So now you don't have to ask me anymore for that.\",\n      \"line\": 745\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The art judge is calibrated, Mandrake: all 11 planted cases (4 pass, 7 refuse) came out as planted, so its size refusals bind again `[measured]`. The record is published at `32672dbb0e` and the item is closed.\",\n      \"line\": 1003\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 3,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 82,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline repairs and standing rules\",\n    \"Art judge size gate calibration\",\n    \"Scratch cleaner and retired-era cleanup\",\n    \"SteveDesktop soak and host monitoring\",\n    \"Todoist retirement and Pushover alerts\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I am at keyboard again. How can I help? Looks like there are many investigations for you to execute and you should.\",\n    \"line\": 60\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Please identify how I can help. Question card me all pending questions. Then let's make a plan and get to work. I have an hour or two to give you right now. How shall we use it?\",\n      \"line\": 411\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Understood, Mandrake, and I got that wrong: \\\"Correct, not size\\\" only said why you rejected those three animals, not that size stops mattering. A helper is now restoring the judge's power to bounce incorrectly sized creatures.\",\n      \"line\": 487\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Ok: standing rule. You offered to run GSS on a broken pipeline. We're not running mods forward until the pipeline is fixed, ok? So now you don't have to ask me anymore for that.\",\n      \"line\": 745\n    }\n  ],\n  \"project_state\": \"All mods remain paused under a new standing rule until the pipeline is fully fixed, with major pipeline repairs and art-judge calibration landed, four detached cleanup and readiness runs still in flight, SteveDesktop mid-soak, and the system token account forecast to run out five days before reset.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ab5eec239e2f011a6ed841ab5912f4d5f89382c9865869d16ffe9dc48faaa9e0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Could we please in a detached worker add Archmagi Load and Memory to FLEET_NOW please? It should be small and added innocuously somewhere for my reference, and show green, amber, and red appropriately. Thanks.",
+    "line": 792
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- Detached (9): the three repair runs you restarted, the four GimmeSomeSlack readiness runs, the retirement census, and the art judge calibration.",
+    "line": 738
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Ok: standing rule. You offered to run GSS on a broken pipeline. We're not running mods forward until the pipeline is fixed, ok? So now you don't have to ask me anymore for that.",
+    "line": 745
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The art judge is calibrated, Mandrake: all 11 planted cases (4 pass, 7 refuse) came out as planted, so its size refusals bind again `[measured]`. The record is published at `32672dbb0e` and the item is closed.",
+    "line": 1003
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 3,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 82,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline repairs and standing rules",
+   "Art judge size gate calibration",
+   "Scratch cleaner and retired-era cleanup",
+   "SteveDesktop soak and host monitoring",
+   "Todoist retirement and Pushover alerts"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at keyboard again. How can I help? Looks like there are many investigations for you to execute and you should.",
+   "line": 60
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please identify how I can help. Question card me all pending questions. Then let's make a plan and get to work. I have an hour or two to give you right now. How shall we use it?",
+    "line": 411
+   },
+   {
+    "who": "agent",
+    "text": "Understood, Mandrake, and I got that wrong: \"Correct, not size\" only said why you rejected those three animals, not that size stops mattering. A helper is now restoring the judge's power to bounce incorrectly sized creatures.",
+    "line": 487
+   },
+   {
+    "who": "user",
+    "text": "Ok: standing rule. You offered to run GSS on a broken pipeline. We're not running mods forward until the pipeline is fixed, ok? So now you don't have to ask me anymore for that.",
+    "line": 745
+   }
+  ],
+  "project_state": "All mods remain paused under a new standing rule until the pipeline is fully fixed, with major pipeline repairs and art-judge calibration landed, four detached cleanup and readiness runs still in flight, SteveDesktop mid-soak, and the system token account forecast to run out five days before reset."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:52:31-0800",
+ "seconds": 84.8,
+ "state": "good"
+}

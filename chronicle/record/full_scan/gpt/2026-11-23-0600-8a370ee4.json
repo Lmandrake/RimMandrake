@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-0600-8a370ee4",
+ "record_path": "conversations/2026-11-23-0600-8a370ee4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:34:55-0800",
+   "seconds": 902.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "391434c97387ec26b2699c2f10c109dfacc6806504951e2bd1b9b978ee0bd163",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"The live ladder check is written; I'm running it on the still-loaded old build, where it should go red for the real cause, and with a planted flat scene to prove it can fail.\",\n      \"line\": 718\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The fix is written (the floor shade now uses pure black so it draws the promised brightness) with a new selftest; I'm now watching that test fail on the old colour and pass on the new one.\",\n      \"line\": 689\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I dug a ladder of identical pits from 2 m to 16 m to measure floor brightness against depth; my first read-out parsed the wrong column, so I'm re-reading it properly now.\",\n      \"line\": 675\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The fixed build passes all four rows of the ladder check. I'm now confirming the check still goes red on a planted flat scene, and repeating it at noon.\",\n      \"line\": 754\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 30,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pit floor depth shading\",\n    \"Live brightness measurements\",\n    \"Regression test controls\",\n    \"Game reload and deployment\",\n    \"Third-party mod errors\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated ledger packet and detached Test Pilot launch brief.\",\n    \"line\": 605\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I dug a ladder of identical pits from 2 m to 16 m to measure floor brightness against depth; my first read-out parsed the wrong column, so I'm re-reading it properly now.\",\n      \"line\": 675\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fixed build's ladder reads visibly darker at each depth in the picture. I'm scoring the remaining oddities on this test map (dormant hives, two load-time errors) against the surprise book.\",\n      \"line\": 763\n    }\n  ],\n  \"project_state\": \"FlowWorks's pit floor shading fix passed selftests and live ladder checks, while third-party load errors remained under investigation and publication or item closure was not shown.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "71570567db0f78a25f753fc19183816dc11d5a91d42fa5a2c50894dd331defe1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The live ladder check is written; I'm running it on the still-loaded old build, where it should go red for the real cause, and with a planted flat scene to prove it can fail.",
+    "line": 718
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The fix is written (the floor shade now uses pure black so it draws the promised brightness) with a new selftest; I'm now watching that test fail on the old colour and pass on the new one.",
+    "line": 689
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I dug a ladder of identical pits from 2 m to 16 m to measure floor brightness against depth; my first read-out parsed the wrong column, so I'm re-reading it properly now.",
+    "line": 675
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The fixed build passes all four rows of the ladder check. I'm now confirming the check still goes red on a planted flat scene, and repeating it at noon.",
+    "line": 754
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 70,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pit floor depth shading",
+   "Live brightness measurements",
+   "Regression test controls",
+   "Game reload and deployment",
+   "Third-party mod errors"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated ledger packet and detached Test Pilot launch brief.",
+   "line": 605
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I dug a ladder of identical pits from 2 m to 16 m to measure floor brightness against depth; my first read-out parsed the wrong column, so I'm re-reading it properly now.",
+    "line": 675
+   },
+   {
+    "who": "agent",
+    "text": "The fixed build's ladder reads visibly darker at each depth in the picture. I'm scoring the remaining oddities on this test map (dormant hives, two load-time errors) against the surprise book.",
+    "line": 763
+   }
+  ],
+  "project_state": "FlowWorks's pit floor shading fix passed selftests and live ladder checks, while third-party load errors remained under investigation and publication or item closure was not shown."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:34:55-0800",
+ "seconds": 902.8,
+ "state": "good"
+}

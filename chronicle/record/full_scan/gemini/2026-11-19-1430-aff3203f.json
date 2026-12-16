@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-1430-aff3203f",
+ "record_path": "conversations/2026-11-19-1430-aff3203f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:02:31-0800",
+   "seconds": 84.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1b8a0eac9574ec84dcba2685f09dfdb4a369495fb6256c37b6532535f1e9f3d0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"- **Clear Findings learns the chained mode.** Its tool gets a new variant that runs Binding, then STE on the result. The STE step is told to vary how sentences open, without swapping the word for a named thing, to fix the flat reading.\",\n   \"line\": 668\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"**One more defect fixed on the way:** two clones running the control selftest at once collided on fixed unit names, which refused a publish. Runs now take turns. The void-gaps run had filed the same defect under another ticket, so I superseded that duplicate.\",\n   \"line\": 764\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Mandrake, the all-but-five ruling run was stopped by its spend cap (about 3.75 million weighted tokens), and I resumed it from where it stopped (8:04 AM PST).\",\n   \"line\": 1213\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, the six consumables run ended, and with it all 12 of your control asks are now met, by the runs' own reports. Nobody has re-run the original report's drills on the repaired code.\",\n   \"line\": 956\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 3,\n  \"testing_and_debugging\": 7,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline control repairs and verification\",\n  \"Conductor permissions and owner-only census\",\n  \"Question Card and Clear Findings rewrites\",\n  \"GimmeSomeSlack walk fixes and deploy\",\n  \"Operations role token-saving options\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Commission all unfinished work proposals in pipeline_control_complete file to run right now, as well as any work that's required before they can land.\",\n  \"line\": 168\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"(1) yes... but Conductor should also be able to lift a Hold. We work together, don't use me as a bottleneck alone.\",\n   \"line\": 279\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Yes... I agree. They both added value, differently. What would happen if we call Binding first, then use Simplified afterwards? Could we try that?\",\n   \"line\": 497\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the six consumables run ended, and with it all 12 of your control asks are now met, by the runs' own reports. Nobody has re-run the original report's drills on the repaired code.\",\n   \"line\": 956\n  }\n ],\n \"project_state\": \"All game mods are paused while the pipeline is repaired and streamlined—completing all 12 pipeline-control asks, retiring Todoist alerts, delegating all but five owner-only actions to the Conductor, adding on-demand Binding/STE question-card rewrites, and deploying offline walk fixes for GimmeSomeSlack ahead of its still-blocked next in-game visit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7793cdf0d30d03cb93d32755aa9b5d83a212703da67ac5fd92bf63fdefbeeb51",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **Clear Findings learns the chained mode.** Its tool gets a new variant that runs Binding, then STE on the result. The STE step is told to vary how sentences open, without swapping the word for a named thing, to fix the flat reading.",
+    "line": 668
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**One more defect fixed on the way:** two clones running the control selftest at once collided on fixed unit names, which refused a publish. Runs now take turns. The void-gaps run had filed the same defect under another ticket, so I superseded that duplicate.",
+    "line": 764
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the all-but-five ruling run was stopped by its spend cap (about 3.75 million weighted tokens), and I resumed it from where it stopped (8:04 AM PST).",
+    "line": 1213
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the six consumables run ended, and with it all 12 of your control asks are now met, by the runs' own reports. Nobody has re-run the original report's drills on the repaired code.",
+    "line": 956
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 3,
+   "testing_and_debugging": 7,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline control repairs and verification",
+   "Conductor permissions and owner-only census",
+   "Question Card and Clear Findings rewrites",
+   "GimmeSomeSlack walk fixes and deploy",
+   "Operations role token-saving options"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Commission all unfinished work proposals in pipeline_control_complete file to run right now, as well as any work that's required before they can land.",
+   "line": 168
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "(1) yes... but Conductor should also be able to lift a Hold. We work together, don't use me as a bottleneck alone.",
+    "line": 279
+   },
+   {
+    "who": "user",
+    "text": "Yes... I agree. They both added value, differently. What would happen if we call Binding first, then use Simplified afterwards? Could we try that?",
+    "line": 497
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the six consumables run ended, and with it all 12 of your control asks are now met, by the runs' own reports. Nobody has re-run the original report's drills on the repaired code.",
+    "line": 956
+   }
+  ],
+  "project_state": "All game mods are paused while the pipeline is repaired and streamlined—completing all 12 pipeline-control asks, retiring Todoist alerts, delegating all but five owner-only actions to the Conductor, adding on-demand Binding/STE question-card rewrites, and deploying offline walk fixes for GimmeSomeSlack ahead of its still-blocked next in-game visit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:02:31-0800",
+ "seconds": 84.1,
+ "state": "good"
+}

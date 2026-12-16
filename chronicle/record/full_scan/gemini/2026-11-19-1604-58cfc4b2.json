@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-1604-58cfc4b2",
+ "record_path": "conversations/2026-11-19-1604-58cfc4b2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:09:47-0800",
+   "seconds": 65.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "58236b9a2cddac80c5da412f1767c5c79e5603cb9757f2cd193573390f26a275",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Then the Utinni specialization would bring in the holy aspects of repairing the work. Could even be extended to ship components and things.\",\n      \"line\": 230\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"All four Operations picks that could be built today are in. The fifth, Sonnet for follow-ups with the hand-over to Opus, waits for the two-day measurement of the slim start package (Nov 21).\",\n      \"line\": 547\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the Wrecked Machines paperwork is done, and the answer to \\\"is the pipeline really ready\\\" is no. Nothing is running for the mod and nothing can start.\",\n      \"line\": 436\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the slim start package run has finished: Operations now starts with less than half the old load.\",\n      \"line\": 299\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 85,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Operations cost and noise reductions\",\n    \"Wrecked Machines Fable pass admission\",\n    \"Pipeline readiness and Designer sweep fix\",\n    \"Augur WSL sync on Archmagi\",\n    \"All-but-five delegation gates landing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"What's the smallest mod we could reasonably try out an all Fable pass on? Huge Things comes to mind possibly. I'd love to try it on a whole Biome mod, but that could get REALLY expensive...\",\n    \"line\": 173\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Do not yet run the Fable-only passes... we don't know if the Pipeline is really ready, and this is a very expensive test.\",\n      \"line\": 339\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Then the Utinni specialization would bring in the holy aspects of repairing the work. Could even be extended to ship components and things. Needs a LOT of work using our modern Design passes of course, we didn't have anything like that before.\",\n      \"line\": 230\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All four Operations picks that could be built today are in. The fifth, Sonnet for follow-ups with the hand-over to Opus, waits for the two-day measurement of the slim start package (Nov 21).\",\n      \"line\": 547\n    }\n  ],\n  \"project_state\": \"All game mods are paused while the team repairs and streamlines the agent pipeline—landing the all-but-five delegation gates, four Operations cost-and-noise reductions, a Designer auto-sweep fix, and an Augur update on Archmagi—with Wrecked Machines admitted for a future Fable pass but held until the pipeline reads ready.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8adecc13086f77c18724c5f8e0f78df7adb160dceb7745335b21f6ff45047b6c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Then the Utinni specialization would bring in the holy aspects of repairing the work. Could even be extended to ship components and things.",
+    "line": 230
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All four Operations picks that could be built today are in. The fifth, Sonnet for follow-ups with the hand-over to Opus, waits for the two-day measurement of the slim start package (Nov 21).",
+    "line": 547
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the Wrecked Machines paperwork is done, and the answer to \"is the pipeline really ready\" is no. Nothing is running for the mod and nothing can start.",
+    "line": 436
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the slim start package run has finished: Operations now starts with less than half the old load.",
+    "line": 299
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Operations cost and noise reductions",
+   "Wrecked Machines Fable pass admission",
+   "Pipeline readiness and Designer sweep fix",
+   "Augur WSL sync on Archmagi",
+   "All-but-five delegation gates landing"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "What's the smallest mod we could reasonably try out an all Fable pass on? Huge Things comes to mind possibly. I'd love to try it on a whole Biome mod, but that could get REALLY expensive...",
+   "line": 173
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Do not yet run the Fable-only passes... we don't know if the Pipeline is really ready, and this is a very expensive test.",
+    "line": 339
+   },
+   {
+    "who": "user",
+    "text": "Then the Utinni specialization would bring in the holy aspects of repairing the work. Could even be extended to ship components and things. Needs a LOT of work using our modern Design passes of course, we didn't have anything like that before.",
+    "line": 230
+   },
+   {
+    "who": "agent",
+    "text": "All four Operations picks that could be built today are in. The fifth, Sonnet for follow-ups with the hand-over to Opus, waits for the two-day measurement of the slim start package (Nov 21).",
+    "line": 547
+   }
+  ],
+  "project_state": "All game mods are paused while the team repairs and streamlines the agent pipeline—landing the all-but-five delegation gates, four Operations cost-and-noise reductions, a Designer auto-sweep fix, and an Augur update on Archmagi—with Wrecked Machines admitted for a future Fable pass but held until the pipeline reads ready."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:09:47-0800",
+ "seconds": 65.1,
+ "state": "good"
+}

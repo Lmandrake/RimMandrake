@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-1434-9460e527",
+ "record_path": "conversations/2026-11-19-1434-9460e527.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:01:55-0800",
+   "seconds": 47.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4d319da0a2f5bf9156b04c7b6bf67b8a233aca4a67086d4625106b82bde981dd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Readers routed; existing dispatch/hands/control selftests green. Census flags 4 items; renewing the lease, then reading them.\", \"line\": 147},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Peers landed again during the 3-minute check run (boundary_check.py and maturation_dispatch.py). Rebasing again.\", \"line\": 338},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the six consumables now each change with one `./pipe` line. This closes row 3 of the asks table, and the item is closed at `df9f1d8e54` (ledger `c6d816ef91`).\", \"line\": 379}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline control store consumable readers\",\n  \"Pipe CLI adjustments and undo\",\n  \"Boundary page and deliberate-break tests\",\n  \"Test Pilot streak ticket filing\",\n  \"Peer merge conflicts and publishing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_TYPE_SIX_MORE_CONSUMABLES_READERS_IN_LIVE_LANES.det (your cwd).\",\n  \"line\": 17\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"8 of 8 deliberate breaks caught by their named tests [measured]. Writing the boundary page; then checking whether the Test Pilot streak derivation is small.\", \"line\": 236},\n  {\"who\": \"agent\", \"text\": \"Peers landed again during the 3-minute check run (boundary_check.py and maturation_dispatch.py). Rebasing again.\", \"line\": 338},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the six consumables now each change with one `./pipe` line. This closes row 3 of the asks table, and the item is closed at `df9f1d8e54` (ledger `c6d816ef91`).\", \"line\": 379}\n ],\n \"project_state\": \"Parallel detached helpers are closing the remaining gaps in an instantly commandable agent pipeline, having now wired six live consumable counters to the control store and ./pipe CLI while filing the Test Pilot streak command as follow-up work.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2a9f354dc3e1604b4126557399cc6177572f5d0e7ae8a9f8f25f068dfe95d003",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Readers routed; existing dispatch/hands/control selftests green. Census flags 4 items; renewing the lease, then reading them.",
+    "line": 147
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Peers landed again during the 3-minute check run (boundary_check.py and maturation_dispatch.py). Rebasing again.",
+    "line": 338
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the six consumables now each change with one `./pipe` line. This closes row 3 of the asks table, and the item is closed at `df9f1d8e54` (ledger `c6d816ef91`).",
+    "line": 379
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline control store consumable readers",
+   "Pipe CLI adjustments and undo",
+   "Boundary page and deliberate-break tests",
+   "Test Pilot streak ticket filing",
+   "Peer merge conflicts and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_TYPE_SIX_MORE_CONSUMABLES_READERS_IN_LIVE_LANES.det (your cwd).",
+   "line": 17
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "8 of 8 deliberate breaks caught by their named tests [measured]. Writing the boundary page; then checking whether the Test Pilot streak derivation is small.",
+    "line": 236
+   },
+   {
+    "who": "agent",
+    "text": "Peers landed again during the 3-minute check run (boundary_check.py and maturation_dispatch.py). Rebasing again.",
+    "line": 338
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the six consumables now each change with one `./pipe` line. This closes row 3 of the asks table, and the item is closed at `df9f1d8e54` (ledger `c6d816ef91`).",
+    "line": 379
+   }
+  ],
+  "project_state": "Parallel detached helpers are closing the remaining gaps in an instantly commandable agent pipeline, having now wired six live consumable counters to the control store and ./pipe CLI while filing the Test Pilot streak command as follow-up work."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:01:55-0800",
+ "seconds": 47.9,
+ "state": "good"
+}

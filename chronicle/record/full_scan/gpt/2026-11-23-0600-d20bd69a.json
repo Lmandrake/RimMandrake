@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-0600-d20bd69a",
+ "record_path": "conversations/2026-11-23-0600-d20bd69a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:49:52-0800",
+   "seconds": 897.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "3033e021caf5d908af113370af197c2a65c4cde3152ba2f78139d7e04ea241c5",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Green: both new checks pass and the real ledger reads clean [measured]. Landing the lint fix and the visit-3 rerun record.\", \"line\": 317},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The landing was refused by ledger_lint: my unpublished `./game` stamp and the Pyrelands helper's share seat, event and second (different tsn, different content). Looking at the lint key.\", \"line\": 301},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Gimme Some Slack 0.1.1 is now passed and tagged. All 203 checks the gate wanted were re-run on the build you walked (244ae76cdf), and all 203 passed.\", \"line\": 340}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Gimme Some Slack release\",\n    \"Build-specific regression checks\",\n    \"Full mod list compatibility\",\n    \"Ledger and recorder repairs\",\n    \"Release approval and tagging\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a Conductor launch brief for a detached helper.\",\n    \"line\": 41\n  },\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"GSS walk full pass. Looks great!\", \"line\": 18},\n    {\"who\": \"agent\", \"text\": \"203 of 203 count, 0 to run [measured]. Releasing ArchBig and landing the record.\", \"line\": 293},\n    {\"who\": \"agent\", \"text\": \"0.1.1 reads passed, tag `mod/GimmeSomeSlack/v0.1.1` on 7206719f06 is on origin [measured]. Closing the item.\", \"line\": 333}\n  ],\n  \"project_state\": \"Gimme Some Slack 0.1.1 passed all 203 required checks and was tagged and pushed after bookkeeping repairs, with a thin timing margin recorded and the pipeline display awaiting refresh.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "73437cefca0e1f8482e39dd262700f3c9a34fb7861750a3a24123cc5f769dc51",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Green: both new checks pass and the real ledger reads clean [measured]. Landing the lint fix and the visit-3 rerun record.",
+    "line": 317
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The landing was refused by ledger_lint: my unpublished `./game` stamp and the Pyrelands helper's share seat, event and second (different tsn, different content). Looking at the lint key.",
+    "line": 301
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Gimme Some Slack 0.1.1 is now passed and tagged. All 203 checks the gate wanted were re-run on the build you walked (244ae76cdf), and all 203 passed.",
+    "line": 340
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack release",
+   "Build-specific regression checks",
+   "Full mod list compatibility",
+   "Ledger and recorder repairs",
+   "Release approval and tagging"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a Conductor launch brief for a detached helper.",
+   "line": 41
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "GSS walk full pass. Looks great!",
+    "line": 18
+   },
+   {
+    "who": "agent",
+    "text": "203 of 203 count, 0 to run [measured]. Releasing ArchBig and landing the record.",
+    "line": 293
+   },
+   {
+    "who": "agent",
+    "text": "0.1.1 reads passed, tag `mod/GimmeSomeSlack/v0.1.1` on 7206719f06 is on origin [measured]. Closing the item.",
+    "line": 333
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.1.1 passed all 203 required checks and was tagged and pushed after bookkeeping repairs, with a thin timing margin recorded and the pipeline display awaiting refresh."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:49:52-0800",
+ "seconds": 897.3,
+ "state": "good"
+}

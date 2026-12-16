@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-1458-3b26f60c",
+ "record_path": "conversations/2026-11-19-1458-3b26f60c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T20:06:36-0800",
+   "seconds": 85.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5ff92a380cceb35b95a2d8d871a90b5c4a330e77c4e95c3247e05aa68ce834a9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"I did not build the read cache the brief asked for. Instead, a board now sends all its settings in one `setmany:` probe, which redraws the map once.\", \"line\": 201},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Mod DLL rebuilt clean, 0 warnings [measured]. Running the selftests for every touched file.\", \"line\": 142},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The order follows the catalog key, as the old loop did; my test expectation was wrong. Fixing the test, not the code.\", \"line\": 136},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Closed all three. Now updating the report file (the verdict line and the three rows).\", \"line\": 182}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack walk pipeline fixes\",\n  \"Modded map site preparation\",\n  \"Save-reload cut floor line fixture\",\n  \"Batched setmany settings probe optimization\",\n  \"Offline TDD and ledger closure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Detached Conductor launch brief and automated <task-notification>; no turn was typed by Lukas.\",\n  \"line\": 17\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The order follows the catalog key, as the old loop did; my test expectation was wrong. Fixing the test, not the code.\", \"line\": 136},\n  {\"who\": \"agent\", \"text\": \"All three walk tickets are fixed offline, but none of the fixes has been seen in the live game yet. The report's verdict stays **NOT READY**: the new game builds still have to be deployed.\", \"line\": 197},\n  {\"who\": \"agent\", \"text\": \"I did not build the read cache the brief asked for. Instead, a board now sends all its settings in one `setmany:` probe, which redraws the map once.\", \"line\": 201}\n ],\n \"project_state\": \"Mod progression is paused until the GimmeSomeSlack proof pipeline is ready; all three walk tickets are now fixed offline and closed in the ledger, but the pipeline verdict remains NOT READY pending deployment of the updated mod and bridge companion, live playtest verification, and the still-open driver spend cap.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "789a5837b565f08ff2f2a74ef96876a861a3591972c03614abca57894632c21d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I did not build the read cache the brief asked for. Instead, a board now sends all its settings in one `setmany:` probe, which redraws the map once.",
+    "line": 201
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mod DLL rebuilt clean, 0 warnings [measured]. Running the selftests for every touched file.",
+    "line": 142
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The order follows the catalog key, as the old loop did; my test expectation was wrong. Fixing the test, not the code.",
+    "line": 136
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Closed all three. Now updating the report file (the verdict line and the three rows).",
+    "line": 182
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 25,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack walk pipeline fixes",
+   "Modded map site preparation",
+   "Save-reload cut floor line fixture",
+   "Batched setmany settings probe optimization",
+   "Offline TDD and ledger closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Detached Conductor launch brief and automated <task-notification>; no turn was typed by Lukas.",
+   "line": 17
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The order follows the catalog key, as the old loop did; my test expectation was wrong. Fixing the test, not the code.",
+    "line": 136
+   },
+   {
+    "who": "agent",
+    "text": "All three walk tickets are fixed offline, but none of the fixes has been seen in the live game yet. The report's verdict stays **NOT READY**: the new game builds still have to be deployed.",
+    "line": 197
+   },
+   {
+    "who": "agent",
+    "text": "I did not build the read cache the brief asked for. Instead, a board now sends all its settings in one `setmany:` probe, which redraws the map once.",
+    "line": 201
+   }
+  ],
+  "project_state": "Mod progression is paused until the GimmeSomeSlack proof pipeline is ready; all three walk tickets are now fixed offline and closed in the ledger, but the pipeline verdict remains NOT READY pending deployment of the updated mod and bridge companion, live playtest verification, and the still-open driver spend cap."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T20:06:36-0800",
+ "seconds": 85.4,
+ "state": "good"
+}
