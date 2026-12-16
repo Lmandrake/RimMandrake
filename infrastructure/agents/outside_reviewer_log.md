@@ -16502,3 +16502,12 @@ Outcome: CLEAN
 - what: Read `conductor_closeout.py` whole beside `design/specs/2026-11-19-closeout-matcher/boundary.md` and `selftest_conductor_closeout.py`. `style_door.py` reads GREEN, `boundary_check.py` covers 4 of 4 promises, and `selftest_conductor_closeout.py` passes (`PASS: 0 failure(s)`) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, including `t_a_far_quote_skips_the_full_word_comparison`. Verified all four matching promises hold with no test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE pipe-off-end and visit-fix-reads (2 files)   Wed Dec 16 08:35:42 PST 2026
+- files: src/RimMandrake/rimflow/selftest_pipe_off_end.py, design/specs/2026-12-10-visit-fix-reads/boundary.md
+- result: CLEAN
+- what: Read both files whole beside `design/specs/2026-11-26-pipe-off-end/boundary.md`, `pipe_off_end.py`, `visit_fix_reads.py`, and `selftest_visit_fix_reads.py`. All cited paths exist, `style_door.py` reads GREEN, and `boundary_check.py` covers 9/9 pipe-off-end and 7/7 visit-fix-reads promises. Both selftests pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat (`selftest_pipe_off_end.py` ALL PASS 13, `selftest_visit_fix_reads.py` 7/7 OK), including `t_the_tick_reads_the_ledger_only_for_a_closed_end` and `test_no_owed_job_reads_no_ledger`. Found no broken promise, test gap, wrong claim, or significant waste. Marked both files clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
