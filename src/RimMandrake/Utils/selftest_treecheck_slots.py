@@ -1193,9 +1193,16 @@ def t_a_waiter_reads_the_machine_count_at_each_report(tmp):
 
         def wait():
             gt = TS.Gate(root, say_s=0.2, poll_s=0.05, out=io.StringIO())
-            gt.take("tree checks")
-            got["t"], got["slot"] = time.time(), os.path.basename(os.readlink("/proc/self/fd/%d" % gt.fd))
-            gt.drop()
+            try:
+                gt.take("tree checks")
+                # the slot file this fd holds, by inode (no /proc on macOS: a /proc read raised here before the drop,
+                # and the slot-held flag it left in this process let later cases' holders pass their gates)
+                st = os.fstat(gt.fd)
+                got["t"] = time.time()
+                got["slot"] = next((n for n in sorted(os.listdir(root)) if n.startswith("slot.")
+                                    and os.stat(os.path.join(root, n)).st_ino == st.st_ino), "an unknown slot")
+            finally:
+                gt.drop()
         th = threading.Thread(target=wait, daemon=True)
         th.start()
         time.sleep(0.6)
@@ -1729,6 +1736,10 @@ def main():
         except Exception as e:                       # a crash of one test is a red of that promise, named
             check(False, "%s crashed: %r" % (t.__name__[2:].replace("_", "-"), e))
         os.environ["PUBLISH_RM_ROOT"] = BASE
+        # a case that ends holding a slot flag must not pass it to the next case's holders (waste read 191: one leaked
+        # flag turned three later cases red on macOS, two of them after a 50 s fixture wait each)
+        for k in (TS.HELD_ENV, CHECK_HELD):
+            os.environ.pop(k, None)
     print("%s: %d red" % ("RED" if FAILS else "GREEN", len(FAILS)))
     return 1 if FAILS else 0
 
