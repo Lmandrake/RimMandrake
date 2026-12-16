@@ -139,12 +139,14 @@ def tick_of(mod, rd, path, why, now):
 # ---- the readers, live or fixtures ------------------------------------------------------------------------------------
 
 def readers(cache=True):
-    """-> the live readers, as a src mapping. cache: each store is read once per mapping (a page over every mod)."""
+    """-> the live readers, as a src mapping. cache: each store is read once per mapping (a page over every mod). The
+    pause state is read once at the first caller's time, not once per mod's own time.time() (a page of 10 mods read it
+    10 times: waste read 100); a mapping lives one page gather (maturation_now.gather drops it)."""
     memo = {}
 
-    def once(name, fn):
+    def once(name, fn, by_args=True):
         def f(*a):
-            k = (name,) + tuple(json.dumps(x, sort_keys=True, default=str) for x in a)
+            k = (name,) + (tuple(json.dumps(x, sort_keys=True, default=str) for x in a) if by_args else ())
             if not cache:
                 return fn(*a)
             if k not in memo:
@@ -179,7 +181,7 @@ def readers(cache=True):
         rec = M.load(root, mod)
         return rec.get("stage") if isinstance(rec, dict) else UNM
 
-    return {"holds": once("holds", holds), "blocked": once("blocked", blocked), "pause": once("pause", pause),
+    return {"holds": once("holds", holds), "blocked": once("blocked", blocked), "pause": once("pause", pause, by_args=False),
             "reading": once("reading", tick_reading), "gate": gate, "stage": once("stage", stage)}
 
 

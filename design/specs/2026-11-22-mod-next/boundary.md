@@ -75,4 +75,7 @@ switch (on the mod, `all`, the detached family or the mod's stage); a pipeline p
   The tick row's `act` rides on `may_run`; a row with none carries none. Why: at 8:27 AM PST 2026-12-03 the Maturation
   page read a tick pause of Ignition as a wait for him, because the pause's words said "hold no card"
   (RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER).
+- **shared-readers-read-the-pause-once.** One `readers()` mapping reads the holds and the pause state once, whatever
+  each caller's `now`: a page over ten mods reads the pause state once, not ten times. The pause is read at the first
+  caller's time; the mapping lives one page gather. `readers(cache=False)` reads on every call.
 - **one-reader-of-the-tick.** `control` and `maturation` read the tick's reading only through `mod_next.tick_reading`.

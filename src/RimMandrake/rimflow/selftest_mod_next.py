@@ -274,6 +274,40 @@ def t_cli_next_reads_the_one_home():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def t_shared_readers_read_the_pause_once():
+    """A page shares one readers() mapping over every mod, and each next_for takes its own time.time(): the pause
+    state is read once per mapping, like the holds, never once per mod (waste read 100: 10 mods read it 10 times)."""
+    import pipeline_pause as PP
+    import mod_owner_hold as OH
+    import control as C
+    n = {"pause": 0, "holds": 0}
+    old = PP.state, OH.load, C.blocked
+    PP.state = lambda *a, **k: (n.__setitem__("pause", n["pause"] + 1), {"all": None, "mods": {}, "error": None,
+                                                                         "said": []})[1]
+    OH.load = lambda *a, **k: (n.__setitem__("holds", n["holds"] + 1), {})[1]
+    C.blocked = lambda *a, **k: None
+    try:
+        s = MN.readers()
+        s["reading"] = lambda: (rd({"M%d" % i: {"decision": "launch_builder", "klass": "launch"} for i in range(10)}),
+                                "reading.json", None)
+        s["stage"] = lambda root, mod: "offline_build"
+        res = [MN.next_for("/fx", "M%d" % i, now=NOW + i * 0.01, gate=False, src=s)["may_run"]["result"]
+               for i in range(10)]
+    finally:
+        PP.state, OH.load, C.blocked = old
+    check(n == {"pause": 1, "holds": 1} and res == ["yes"] * 10,
+          "ten mods on one readers() mapping read the pause state once and the holds once", (n, res))
+    n["pause"] = 0
+    PP.state = lambda *a, **k: (n.__setitem__("pause", n["pause"] + 1), {"all": None, "mods": {}, "error": None,
+                                                                         "said": []})[1]
+    try:
+        s = MN.readers(cache=False)
+        s["pause"](NOW), s["pause"](NOW + 1)
+    finally:
+        PP.state = old[0]
+    check(n["pause"] == 2, "readers(cache=False) still reads the pause state on every call", n)
+
+
 def main(argv):
     only = argv[argv.index("--only") + 1:] if "--only" in argv else None
     for t in (t_held_mod_is_never_automatic, t_off_switch_reads_off, t_pause_reads_paused,
@@ -281,7 +315,7 @@ def main(argv):
               t_tick_class_decides_an_automatic_claim, t_who_acts_comes_from_the_class, t_a_lift_binds_before_the_tick,
               t_not_on_the_tick_list_is_hand,
               t_gate_tag_decides_a_non_automatic_step, t_no_gate_runs_no_exit_test, t_next_line_is_by_and_act,
-              t_one_reader_of_the_tick, t_cli_next_reads_the_one_home):
+              t_one_reader_of_the_tick, t_shared_readers_read_the_pause_once, t_cli_next_reads_the_one_home):
         if only and t.__name__ not in only:
             continue
         print("--", t.__name__)
