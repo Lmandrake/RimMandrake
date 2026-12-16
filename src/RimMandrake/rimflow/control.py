@@ -453,6 +453,19 @@ def concepts_dir():
     return os.environ.get("RM_CONTROL_CONCEPTS") or os.path.join(REPO, "design", "concepts")
 
 
+def _mod_stage(mod, concepts=None):
+    """-> the mod's stage string from <concepts_dir>/<mod>/version/stage_record.json, or None when absent or unreadable.
+    Reads the stage record JSON directly so `pipe show` respects RM_CONTROL_CONCEPTS and never imports maturation.py
+    (which is absent in minimal-clone tests and adds heavy startup imports to a fast verb)."""
+    p = os.path.join(concepts or concepts_dir(), key(mod), "version", "stage_record.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            rec = json.load(f)
+    except (OSError, ValueError):
+        return None
+    return rec.get("stage") if isinstance(rec, dict) else None
+
+
 def advancing_mods(p=None):
     """-> the advancing mods from their one home in the control store: `mod_pipeline.advancing` ordered and filtered
     by any `pipe queue` acts in `queue`, read from one SQLite snapshot (or from SteveDesktop's pushed snapshot copy).
@@ -4254,7 +4267,9 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
     # the count of mods at once (a control parameter, never a stop): a mod it does not admit reads WAITING
     count, count_why = TS.read_count(p)
     stopped = {s["scope"][4:] for s in sw if s["scope"].startswith("mod:")}
-    order = TS.count_order(known_mods(advancing_only=True), stopped, count)
+    advancing = known_mods(advancing_only=True)
+    stages = {m: _mod_stage(m) for m in dict.fromkeys(advancing + mods)}
+    order = TS.count_order(advancing, stopped, count, stages=stages)
     out.append("COUNT OF MODS AT ONCE: %s (%s); worked: %s; waiting: %s" % (
         count if count is not None else UNM, "./pipe set %s N --why \"<evidence>\"" % TS.COUNT_SETTING
         if count is not None else count_why,
@@ -4263,6 +4278,7 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
     for m in mods:
         ms = [s for s in sw if s["scope"] == "mod:" + m]
         state = ("UNMEASURED (no readable copy)" if copy_why else TS.mod_label(ms, now) if ms else
+                 "PASSED (takes no count place)" if stages.get(m) == "passed" else
                  TS.count_label(order[m], count) if m in order else "ON (not in the advancing order)")
         tr = tickmods.get(m) or {}
         look = [a for (am, _w), a in accts.items() if am == m]
