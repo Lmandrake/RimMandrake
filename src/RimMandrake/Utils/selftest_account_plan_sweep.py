@@ -236,8 +236,8 @@ def t_the_sweep_leaves_no_scratch_folder():
             shutil.rmtree(x, ignore_errors=True)
         probe = ("import sys; sys.path.insert(0, sys.argv[1]); import account_plan_sweep as SW\n"
                  "SW.run_regime(SW.realize(SW.QUICK[2][1], 1, 1))\n")
-        r = subprocess.run([sys.executable, "-c", probe, str(HERE)], capture_output=True, text=True, timeout=900,
-                           env=env)   # budget: class=call (a hang guard)
+        r = subprocess.run([sys.executable, "-c", probe, str(HERE)], capture_output=True, text=True,
+                           timeout=900, env=env)   # budget: class=call (a hang guard)
         left = sorted(p.name for p in tmp.iterdir())
         check(n + ": an importer that runs a regime leaves no folder", r.returncode == 0 and not left,
               (r.returncode, left, r.stderr[-300:]))
