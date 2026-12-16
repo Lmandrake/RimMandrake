@@ -619,6 +619,49 @@ def t_an_off_that_waits_on_him_is_not_off_ready():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def t_readiness_git_times_are_read_once_per_reading():
+    """read_sources primes the commit times of every control-off mod's readiness lists with one git status and one git
+    log (pipe_off_end.prime_git_times), so a reading's readiness answers start 2 git processes, not 2 per list file."""
+    import subprocess
+    import pipe_off_end as POE
+    IA = _ia()
+    with tempfile.TemporaryDirectory(prefix="ia_git_") as root:
+        def git(*a, when=None):
+            env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+                       GIT_COMMITTER_EMAIL="t@t")
+            if when:
+                env.update(GIT_AUTHOR_DATE="%d +0000" % when, GIT_COMMITTER_DATE="%d +0000" % when)
+            subprocess.run(["git"] + list(a), cwd=root, env=env, check=True, capture_output=True)
+        git("init", "-q")
+        mods = ("Alpha", "Beta", "Gamma")
+        when = 1_700_000_000
+        for m in mods:
+            for name, text in (("readiness.md", "NOT YET\n"), ("readiness_2.md", "READY\n")):
+                d = os.path.join(root, m, "version")
+                os.makedirs(d, exist_ok=True)
+                with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+                    f.write(text)
+                git("add", "--", os.path.join(m, "version", name))
+                when += 100
+                git("commit", "-q", "-m", "x", when=when)
+        offs = [{"scope": "mod:%s" % m, "layer": "control", "act": "ct_%d" % i, "extra": None, "said": None,
+                 "why": "off"} for i, m in enumerate(mods)]
+        readers = {"switches": lambda: offs, "world": lambda: _world()}
+        POE._GIT_TIMES.clear()
+        calls = []
+        real = subprocess.run
+        real_check = POE.check
+        with patch.object(POE, "CONCEPTS", root), \
+                patch.object(POE, "check", lambda end, root=root, items=None, runner=None: real_check(end, root, items,
+                                                                                                       runner)), \
+                patch.object(POE.subprocess, "run", lambda *a, **k: calls.append(a[0][:2]) or real(*a, **k)):
+            src = IA.read_sources(readers=readers)
+            answers = [src["readiness"](m) for m in mods]
+        POE._GIT_TIMES.clear()
+    assert answers == [(True, "true: readiness_2.md reads READY")] * 3, answers
+    assert len(calls) == 2, calls
+
+
 def main():
     failed = 0
     tests = [t_replay_of_four_forty_five_finds_all_three, t_idle_room_idle_owed_and_owed_fired_are_findings,
@@ -629,7 +672,8 @@ def main():
              t_stale_lane_does_not_supply_asset_counts, t_four_answers_stay_apart,
              t_nothing_found_prints_nothing_to_the_window, t_delivery_uses_the_run_end_wake,
              t_restart_wake_shows_the_findings, t_a_live_whole_job_silences_off_ready,
-             t_a_past_version_convergence_gives_no_finding, t_an_off_that_waits_on_him_is_not_off_ready]
+             t_a_past_version_convergence_gives_no_finding, t_an_off_that_waits_on_him_is_not_off_ready,
+             t_readiness_git_times_are_read_once_per_reading]
     for t in tests:
         try:
             t()

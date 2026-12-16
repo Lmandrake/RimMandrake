@@ -126,6 +126,10 @@ A finding is one line. It names the idle thing, the work that waits, and the sma
   FlowWorks's wait on another mod, and an off with the same words but none of his stay `off_ready`. Alone, a wait on him
   reads `NOTHING FOUND`, exits 0, and a tick posts nothing.
 
+- **readiness-git-times-are-read-once-per-reading.** A reading orders the readiness lists of every control-off mod
+  with one `git status` and one `git log` (`pipe_off_end.prime_git_times`), not two per list file, and each mod's
+  readiness answer is the same as when each list is asked alone.
+
 ## LIMITS
 
 - The timer fires every 30 minutes. Danger: an asset idle beside eligible work, or work that waits on a Conductor act,

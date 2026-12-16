@@ -592,6 +592,12 @@ def read_sources(readers=None):
         except BaseException as e:  # noqa: BLE001 - SystemExit too: a reader that ends did not answer
             src[name] = Blind("%s: %s" % (type(e).__name__, _one(e, 300)))
     items = None if isinstance(src.get("world"), Blind) else getattr(src.get("world"), "items", None)
+    # one git status and one git log for every control-off mod's readiness lists, not two per list file
+    # (18 git processes, 1.7 s for 9 lists on 2026-12-16; list_dispatch.readiness_texts primes the same way)
+    offs = src.get("switches") if isinstance(src.get("switches"), list) else []
+    mods = {str(s.get("scope"))[4:] for s in offs if s.get("layer") == "control" and str(s.get("scope")).startswith("mod:")}
+    lists = [POE.readiness_files(m, POE.CONCEPTS) for m in sorted(mods)]
+    POE.prime_git_times([p for files in lists if len(files) > 1 for p in files])
     src["readiness"] = lambda mod: POE.check({"kind": "ready", "mod": mod})
     src["end_check"] = lambda end: POE.check(end, items=items)
     return src
