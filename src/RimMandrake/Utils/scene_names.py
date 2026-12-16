@@ -256,7 +256,7 @@ def _thing_of(s, of):
 
 
 def _paused(s, what):
-    st = s._status()
+    st = s._begun
     if st.get("paused") is not True:
         raise Refused("GAME_RUNNING", "the game is not paused: %s needs a paused game (s.run ends paused; read s.state)" % what)
     return st

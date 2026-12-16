@@ -1,0 +1,6 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scene_paused_reads.py",
+  "reads": ["src/RimMandrake/Utils/scene.py", "src/RimMandrake/Utils/scene_names.py", "src/RimMandrake/Utils/scene_fake.py",
+            "src/RimMandrake/Utils/scene_recorded.json", "design/specs/2026-12-16-scene-paused-reading/boundary.md"],
+  "seconds": 0.2
+}

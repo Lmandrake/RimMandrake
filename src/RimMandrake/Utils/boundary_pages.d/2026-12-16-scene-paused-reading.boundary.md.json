@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-16-scene-paused-reading/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_scene_paused_reads.py"
+}
