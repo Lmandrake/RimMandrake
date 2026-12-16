@@ -8,6 +8,11 @@
     "src/RimMandrake/Utils/testq/visit_rows.py",
     "src/RimMandrake/Utils/testq/visit_feed.py",
     "src/RimMandrake/Utils/testq/testq_blocks.py",
-    "infrastructure/stevedesktop/worker.py"
+    "infrastructure/stevedesktop/worker.py",
+    "design/concepts/FlowWorks/version/test_table.json",
+    "design/concepts/Pyrelands/version/test_table.json",
+    "design/concepts/ExplosiveKnockback/version/test_table.json",
+    "design/concepts/GimmeSomeSlack/version/test_table.json",
+    "design/concepts/GimmeSomeSlack/version/judge_look_scenes.json"
   ]
 }

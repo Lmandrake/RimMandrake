@@ -448,6 +448,15 @@ RECORD_GLOBS = (
     "infrastructure/state/code_review/*.jsonl",
     "infrastructure/state/gemini_worker/*.jsonl",
     "conversations/*",
+    # A mod's test table and its judge-look verdicts: the Conductor and the looks rewrite and append them all day, and
+    # the maturation selftests read them through a write guard (git status) and fixtures pinned to a sha (git show).
+    # Measured 2026-12-15: 115 publishes since 12-09 touched only test tables and selected 2,149 checks (19,762 pipeline
+    # check-s); 24 touched only verdicts files (514 checks). Changing every live table (cut, torn, deleted, added) and
+    # every verdicts file in a clone changed the verdict of 6 of the 65 + 43 tests they had selected: 5 declare the
+    # tables in their row's `inputs` (selftest_door_record_files LIVE_READERS), and selftest_report_cards now reads its
+    # verdicts at a pinned sha.
+    "design/concepts/*/version/test_table.json",
+    "design/concepts/*/version/judge_looks/verdicts.jsonl",
 )
 
 

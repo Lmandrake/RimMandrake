@@ -30,7 +30,8 @@ selection replay measures which checks run and takes no reading of their wall ti
   and declared input globs also select it. Blind records still supply the reads they captured. An unseen input
   needs a declaration to select its test at the door. The refresh covers blind and missing records.
 - **a_record_only_commit_selects_no_incidental_reader.** A change to a record file (`door_reads.RECORD_GLOBS`: ledger
-  shards, the control store's snapshot and acts, code review records, the Gemini worker's claims, conversation records) selects no pipeline test
+  shards, the control store's snapshot and acts, code review records, the Gemini worker's claims, conversation records, a mod's
+  `version/test_table.json` and its `version/judge_looks/verdicts.jsonl`) selects no pipeline test
   by an observed read, a Git read, or a listing of that path. A record file selects a test only when the row's `inputs`
   names it (`a_check_that_declares_a_record_keeps_it`), and any other path of the same change still selects as before
   (`a_record_beside_code_selects_by_the_code`, `a_change_with_no_record_selects_as_before`,
@@ -40,8 +41,13 @@ selection replay measures which checks run and takes no reading of their wall ti
   fixtures of its own; the 99 record-reading pipeline tests gave the same verdict on the records of the base and of
   the tip. Danger: a check that truly reads live records and goes red from a record line, without declaring them. The
   record's own lint (`ledger_lint`, a tree check whose inputs name the ledger) and `selftest_liveproofs_wrappers_ruling`
-  (inputs name the ledger) still read each line; a new such check declares its record in `inputs`. Test:
-  `src/RimMandrake/Utils/selftest_door_record_files.py`.
+  (inputs name the ledger) still read each line; a new such check declares its record in `inputs`. Mod tables and
+  verdicts (2026-12-15, `a_mod_table_or_verdict_line_selects_no_hermetic_test`): 115 table-only publishes since 12-09
+  selected 2,149 checks, mostly by the maturation selftests' `git status -- design/concepts` write guard and their
+  `git show <pinned sha>` fixtures; every live table and verdicts file changed (cut, torn, deleted, added) in a clone
+  changed the verdict of 6 of the 108 tests those publishes selected. The 5 that check live tables on purpose declare
+  them in `inputs` (`a_live_table_census_stays_selected_by_its_row`); `selftest_report_cards` reads its WreckedMachines
+  verdicts at a pinned sha. Test: `src/RimMandrake/Utils/selftest_door_record_files.py`.
 - **a_background_row_leaves_the_door.** A pipeline test row with `background` (its text names the harm that the test
   guards and why a red found at the tip is cheap) is not selected by its recorded reads or its `inputs` globs. An edit
   of the test or of its row selects it, and so does a refresh red on a path that the change touches. The refresh runs

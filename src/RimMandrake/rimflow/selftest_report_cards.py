@@ -5855,21 +5855,29 @@ WM_UNIT = "rm-card-look-wreckedmachines-1-9afc6745f194"     # WreckedMachines 0.
 WM_LAUNCH = "2026-12-11T22:00:00Z"                          # before its first sealed row (22:48:14Z)
 
 
+# The WreckedMachines verdicts file as these tests read it, from git: the live file grows with every look, and a test
+# that read it would turn on whatever a builder last wrote there (2026-12-15: a cut and torn live copy turned three of
+# these tests red, and a publish of that file alone selected this whole selftest).
+WM_VERDICTS_SHA = "d1d45c75ed87b7caeb87c1dbef50c46fcf0c3bd2"
+
+
 def _wm_rows():
-    """-> (look_ends, look_rows) of the WreckedMachines look WM_UNIT, read from its recorded verdicts file (append-only,
-    so the rows of this unit stand as they were written)."""
-    p = os.path.join(HERE, "..", "..", "..", "design", "concepts", "WreckedMachines", "version", "judge_looks",
-                     "verdicts.jsonl")
+    """-> (look_ends, look_rows) of the WreckedMachines look WM_UNIT, read from its recorded verdicts file at
+    WM_VERDICTS_SHA (the unit's rows as they were written; the live file is never read)."""
+    r = subprocess.run(["git", "-C", os.path.join(HERE, "..", "..", ".."), "show",
+                        WM_VERDICTS_SHA + ":design/concepts/WreckedMachines/version/judge_looks/verdicts.jsonl"],
+                       capture_output=True, text=True, encoding="utf-8", timeout=60)
+    if r.returncode != 0:
+        raise RuntimeError("the pinned WreckedMachines verdicts could not be read: " + r.stderr.strip())
     ends, rows = [], []
-    with open(p, encoding="utf-8") as fh:
-        for ln in fh:
-            rec = json.loads(ln)
-            if rec.get("unit") != WM_UNIT:
-                continue
-            if rec.get("kind") == "judge_loop" and rec.get("look_kind") == "blind_round":
-                ends.append(rec)
-            elif rec.get("sealed") and rec.get("kind") == "blind_round":
-                rows.append(rec)
+    for ln in r.stdout.splitlines():
+        rec = json.loads(ln)
+        if rec.get("unit") != WM_UNIT:
+            continue
+        if rec.get("kind") == "judge_loop" and rec.get("look_kind") == "blind_round":
+            ends.append(rec)
+        elif rec.get("sealed") and rec.get("kind") == "blind_round":
+            rows.append(rec)
     return ends, rows
 
 
