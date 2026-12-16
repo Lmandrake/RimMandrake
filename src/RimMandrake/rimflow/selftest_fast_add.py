@@ -589,35 +589,51 @@ def t_open_carries_routed_effort_to_whole_worker():
     from unittest.mock import patch
     import whole_jobs as WJ
     import codex_lane as CL
+    iid = "RIMMANDRAKE_BREAK_CRATE_UNDER_HEAVY_SITTER_WITH_CREAK"
+    omitted = object()
     for provider in ("Codex", "Gemini"):
         for host in (WJ.ARCH, WJ.STEVE):
-            for effort in (None, "high"):
-                root = fake_root("route_%s_%s_%s" % (provider, host, effort))
-                route = {"bound": True, "provider": provider, "model": "model-fixture", "effort": effort,
-                         "machine": WJ.ARCH}
+            for effort in (omitted, None, "high"):
+                tag = "omitted" if effort is omitted else str(effort)
+                root = fake_root("route_%s_%s_%s" % (provider, host, tag))
+                route = {"bound": True, "provider": provider, "model": "model-fixture", "machine": WJ.ARCH}
+                if effort is not omitted:
+                    route["effort"] = effort
+                expected_effort = None if effort is omitted else effort
                 reply = {"decision": "queued", "unit": "rm-whole-fixture"}
+                runner = Runner()
+                filed_at_send = []
+
+                def record_send(*args, **kwargs):
+                    filed_at_send.append(len(ticket_of(runner)))
+                    return reply
+
                 with patch.object(FA, "route_fast_add", return_value=route), \
                         patch.object(FA, "opus_cap", return_value=1), \
                         patch.object(FA, "fresh_judge", return_value="isolated judge instructions"), \
                         patch.object(WJ, "local_host", return_value=host), \
-                        patch.object(CL, "send", return_value=reply) as send, \
-                        patch.object(WJ, "request", return_value=reply) as request:
+                        patch.object(CL, "send", side_effect=record_send) as send, \
+                        patch.object(WJ, "request", side_effect=record_send) as request:
                     # No whole_send fake: exercise the real default sender and its actual signature.
-                    result, refusal, runner, _ = opened(root, model="model-fixture")
+                    result, refusal, runner, _ = opened(root, runner=runner, model="model-fixture")
                     check(refusal is None and result["unit"] == reply["unit"], "whole route returns one worker")
                     check(len(ticket_of(runner)) == 1 and not runner.of("detached_helper.py"),
                           "whole route files once and reaches no detached launcher")
                     check(send.call_count + request.call_count == 1, "whole route sends once")
+                    check(filed_at_send == [1], "whole route sends after the ticket is filed")
                     if host == WJ.ARCH:
                         sent = send.call_args.kwargs
+                        check(iid in send.call_args.args or iid in sent.values(),
+                              "local route sends the filed ticket")
                         check(sent["provider"] == provider.lower() and sent["model"] == route["model"],
                               "local route preserves provider and model")
                     else:
                         check(request.call_args.args[:2] == (WJ.ARCH, "send"), "remote asks the coordinator")
                         sent = request.call_args.args[2]
+                        check(iid in sent.values(), "remote route sends the filed ticket")
                         check(sent["provider"] == provider.lower() and sent["model"] == route["model"],
                               "remote route preserves provider and model")
-                    check(sent.get("effort") == effort and (effort is not None or "effort" not in sent),
+                    check(sent.get("effort") == expected_effort and (expected_effort is not None or "effort" not in sent),
                           "routed explicit effort preserved; unspecified effort leaves downstream default")
     # Existing callers omit the argument entirely: retain the same downstream shape for each host.
     for host in (WJ.ARCH, WJ.STEVE):
