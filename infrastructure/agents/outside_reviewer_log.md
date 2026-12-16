@@ -16412,3 +16412,12 @@ Outcome: CLEAN
 - what: Read all three files whole. Verified `boundary_check.py` (10 of 10) and `style_door.py` (GREEN). Found a Reason 2 test gap in `selftest_door_result_cache.py::t_lookup_fingerprints_each_input_once` for `lookup_fingerprints_each_input_once`: every record in the bucket mismatched on `files[last]`, so `_validate_manifest` returned before reaching `absent`, `probes`, `dirs`, or `artifacts` (`calls["list"]` was 0), letting unmemoized `absent`, `probes`, `dirs`, and `artifacts` lookups pass. Extended `t_lookup_fingerprints_each_input_once` to exercise all five input path kinds through the bucket (missing only on the artifact target), verified 4 of 4 planted unmemoized faults fail (1 failure each) and real code passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, published the test fix as `b9b0f7b9829c`, and marked all three files clean (`RESULT: 10 left of 2803 matched`).
 - landed: main b9b0f7b9829c (test gap fix); main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE follow-through and long-waits (4 files)   Wed Dec 16 07:37:45 PST 2026
+- files: src/RimMandrake/Utils/selftest_follow_through.py, design/specs/2026-11-23-follow-through-audit/boundary.md, src/RimMandrake/Utils/selftest_waitalive.py, design/specs/2026-11-23-long-waits/boundary.md
+- result: PROBLEM
+- what: Read all four files whole beside `follow_through.py` and `waitalive.py`. All cited paths exist, and `style_door.py` reads GREEN. `selftest_follow_through.py` (18/18) and `selftest_waitalive.py` (22/22) pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Found a Reason 3 false claim in `2026-11-23-long-waits/boundary.md`. Its closing note said `waitalive.py run` does not carry the caller's driver lock or bridge take. In detached-run `waitalive.py run` calls, `start()` copies both `RM_DRIVER_PID` (`driver_env`) and the held game take (`take_env`). Repaired the prose and added the `a-job-claims-for-the-callers-driver` promise in `69a681bf0281` (22/22 covered). Flagged `2026-11-23-long-waits/boundary.md` and marked the other three files clean (`RESULT: 7 left of 2803 matched`).
+- landed: main 69a681bf0281 (page fix); main (1 flag, 3 clean records, and this log entry)
+- machine: nothing
