@@ -10,7 +10,9 @@
     "src/RimMandrake/Utils/systemd/testq-.service.d/50-timer-cost.conf",
     "src/RimMandrake/Utils/systemd/account-plan.service.d/50-timer-cost.conf",
     "src/RimMandrake/Utils/systemd/timer-guard.service.d/50-timer-cost.conf",
+    "src/RimMandrake/Utils/systemd/*.timer",
     "src/RimMandrake/rimflow/fixtures/settings/Utils/ops_watch_rules.json"
   ],
+  "whole_why": "hooks-cover-timer-jobs scans every shipped systemd timer (including new timers and Unit= edits) so an uncovered timer cannot land past publish",
   "_why": "Timer runs had no per-run CPU, wall and peak memory record or own-line alarm."
 }

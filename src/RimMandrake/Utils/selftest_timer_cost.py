@@ -140,6 +140,17 @@ class TimerCostTests(unittest.TestCase):
             self.assertIn("MemoryAccounting=yes", body)
             self.assertIn("ExecStopPost=-/usr/bin/python3", body)
             self.assertIn("timer_cost.py record %n", body)
+        import publish
+        import shared_lists
+        repo = Path(TC.__file__).resolve().parents[3]
+        test_rel = "src/RimMandrake/Utils/selftest_timer_cost.py"
+        rows = [c for c in shared_lists.need_pipeline_tests(repo)["tests"] if c["test"] == test_rel]
+        self.assertEqual(len(rows), 1, rows)
+        for probe, added in (("src/RimMandrake/Utils/systemd/new-job.timer", True),
+                             ("src/RimMandrake/Utils/systemd/rm-deadman.timer", False)):
+            selected = [c["test"] for c, _ in publish.pipeline_delta(
+                str(self.root), rows, [probe], {probe} if added else set(), {}, str(repo))]
+            self.assertEqual(selected, [test_rel], (probe, rows[0]))
 
 
 def run_case(name):
