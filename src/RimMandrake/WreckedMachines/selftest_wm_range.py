@@ -100,6 +100,7 @@ def test_sub_bays_fit_the_bay_and_anchor_inside():
 class TwentyLines(FakeRange):
     """FakeRange with the game's twenty machine lines (range.json names twenty lines' research projects)."""
 
+    FORGES = {"RM_alloyforge_W", "RM_alloyforge_K", "RM_alloyforge_R"}  # each occupies 5 x 5 cells
     LINES = ("autofarmer", "autoloom", "alloyforge", "ammopress", "assembler", "biofuel", "cannery", "crematorium",
              "distillery", "drill", "fishfarm", "machiningbay", "masonrysaw", "mincer", "smelter", "oven", "emanator",
              "granulator", "neutroamine", "powercell")
@@ -125,7 +126,7 @@ class TwentyLines(FakeRange):
 
 def _cells_of(tool, args):
     """The cells a staging write names: build_batch/spawn_batch ops 'def:x,z[,...]', set_terrain_batch ops 'x,z',
-    spawn_pawn x/z and the opposite corners of each destroy_batch rectangle."""
+    spawn_pawn x/z and the opposite corners of each destroy_batch rectangle. Include the full alloy forge footprint."""
     if tool == "jawa/spawn_pawn" and "x" in args:
         return [(int(args["x"]), int(args["z"]))]
     if tool == "jawa/destroy_batch":
@@ -139,7 +140,11 @@ def _cells_of(tool, args):
         for op in str(args.get("ops") or "").split(";"):
             nums = (op.split(":", 1)[1] if ":" in op else op).split(",")
             if len(nums) >= 2:
-                out.append((int(nums[0]), int(nums[1])))
+                x, z = int(nums[0]), int(nums[1])
+                if tool == "jawa/build_batch" and op.partition(":")[0] in TwentyLines.FORGES:
+                    out.extend((x + dx, z + dz) for dx in range(-2, 3) for dz in range(-2, 3))
+                else:
+                    out.append((x, z))
         return out
     return []
 
@@ -158,6 +163,10 @@ def test_every_staged_write_lies_in_its_sub_bay():
                 continue
             sx, sz, sw, sh = row["rect"]
             ax, az = row["anchor"]
+            if run == "sc_three_looks_rows":
+                built = {op.partition(":")[0] for r in row["record"] if r["tool"] == "jawa/build_batch"
+                         for op in r["args"]["ops"].split(";")}
+                assert session.FORGES <= built, ("missing forge footprints", session.FORGES - built)
             out = sorted({(c[0] - ax, c[1] - az) for r in row["record"] for c in _cells_of(r["tool"], r["args"])
                           if not (sx <= c[0] < sx + sw and sz <= c[1] < sz + sh)})
             if any(_cells_of(r["tool"], r["args"]) for r in row["record"] if r["tool"] == "jawa/build_batch"):
