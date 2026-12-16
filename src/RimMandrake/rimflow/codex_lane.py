@@ -1951,8 +1951,10 @@ def step(cfg, st, facts, now, fx, apply, account):
                         continue
                     reconcile_routed(cst, iid, now, fx, alive)
                     if cst["items"][iid].get("state") == "queued":
+                        request = cst["items"][iid].get("request") or {}
                         hand = fx["facts"](st) if "facts" in fx else mod_facts(
-                            iid, now, ((cst["items"][iid].get("request") or {}).get("build_mod")))
+                            iid, now, request.get("build_mod"), provider=request.get("provider") or "codex",
+                            model=request.get("model"))
                         dispatch_queued(cfg, cst, iid, hand, now, dict(fx, persist_lane=persist))
                 except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
                     cst["items"][iid]["why"] = f"COULD NOT LOOK: routed job reconciliation: {exc}"
@@ -2477,7 +2479,7 @@ def offer_gemini(cfg, cst, out, facts, now, available, gemini=None):
                             + ("; %s" % _one(gemini.get("why"), 160) if gemini is not None else "")})
 
 
-def mod_facts(iid, now, build_mod):
+def mod_facts(iid, now, build_mod, *, provider="codex", model=None):
     """-> hand_facts of `iid` for a queued job's dispatch, pickup or run. Mod work that the Maturation tick sent
     (build_mod) is not a ticket launch: the ticket lane's family switch does not decide it, as at send (a50812467b93).
     Without this the send was taken and the job then sat `queued for room (OFF (family:list_dispatch ...))`
@@ -2485,18 +2487,18 @@ def mod_facts(iid, now, build_mod):
     the pauses still decide."""
     import list_dispatch as LD
 
-    facts = hand_facts(iid, now)
+    facts = hand_facts(iid, now, provider=provider, model=model)
     item = (facts.get("items") or {}).get(iid)
     if build_mod and item and ("family:%s" % LD.FAMILY) in str(item.get("off") or ""):
-        facts = hand_facts(iid, now, families=("detached",))
+        facts = hand_facts(iid, now, families=("detached",), provider=provider, model=model)
     return facts
 
 
-def hand_facts(iid, now, families=None):
+def hand_facts(iid, now, families=None, *, provider="codex", model=None):
     """The hand door needs one item, even if it has no automatic lane check. families: see list_dispatch._off."""
     import detached_helper as DH
     import list_dispatch as LD
-    import model
+    import model as ledger_model
     import mod_work as MW
     import start_check as SC
     import work_bundle as WB
@@ -2506,11 +2508,11 @@ def hand_facts(iid, now, families=None):
     if it is None or it.state in LD.CLOSED:
         return {"items": {}, "runs": {}}
     known = MW.mods() | set(LD._mods())
-    mw = MW.reading(it, known, model.ITEMS)
+    mw = MW.reading(it, known, ledger_model.ITEMS)
     mod = mw.get("mod")
     work = LD.work_of(it, mw)
-    off, unreadable = LD._off(iid, mod, work, families=families)
-    held = LD.held_work(it, known, model.ITEMS)
+    off, unreadable = LD._off(iid, mod, work, families=families, provider=provider, model=model)
+    held = LD.held_work(it, known, ledger_model.ITEMS)
     def unit_live(unit):
         rec = DH.read_record(unit)
         return rec is None or DH.live_status(rec) in ("launching", "running")
@@ -2521,7 +2523,7 @@ def hand_facts(iid, now, families=None):
     return {"items": {iid: dict(SC.facts(items, it, now), title=it.title, effect=it.effect, mod=mod,
                                 off=off or LD._paused(now), off_unreadable=unreadable, held=held,
                                 needs=it.needs, home=work["home"], group=work["group"], mod_work=mw,
-                                provider=getattr(it, "provider", None), claimed=model.lease_status(it, now) == "live")},
+                                provider=getattr(it, "provider", None), claimed=ledger_model.lease_status(it, now) == "live")},
             "runs": {iid: dict(run, live=DH.item_held(iid) or run.get("live"))},
             "load": load.value if load.ok else None, "cores": os.cpu_count()}
 
@@ -2583,12 +2585,12 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
                 LD._write(path, st)
         if rec.get("state") in ("queued", "sent", "built", "landing"):
             return refuse("the lane already holds this item (%s)" % rec["state"])
-        facts = fx["facts"](st) if "facts" in fx else hand_facts(iid, now)
+        facts = fx["facts"](st) if "facts" in fx else hand_facts(iid, now, provider=provider, model=model)
         item = (facts.get("items") or {}).get(iid)
         if (build_mod and "facts" not in fx and item
                 and ("family:%s" % LD.FAMILY) in str(item.get("off") or "")):
             # mod work that the Maturation tick sends: the ticket lane's family switch does not decide it
-            facts = hand_facts(iid, now, families=("detached",))
+            facts = hand_facts(iid, now, families=("detached",), provider=provider, model=model)
             item = (facts.get("items") or {}).get(iid)
         if not item:
             return refuse("no open ledger item")
@@ -3338,7 +3340,8 @@ def host_start(attempt, packet):
             return receipt
         now = time.time()
         build_mod = packet.get("build_mod")
-        f = mod_facts(iid, now, build_mod) if packet.get("direct") else hand_facts(iid, now)
+        identity = {"provider": packet.get("provider") or "codex", "model": packet.get("model")}
+        f = mod_facts(iid, now, build_mod, **identity) if packet.get("direct") else hand_facts(iid, now, **identity)
         it = f["items"].get(iid)
         if packet.get("direct"):
             from whole_jobs import local_host, local_room, place, refusal, unit_of

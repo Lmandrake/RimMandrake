@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-15-provider-scoped-stops/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_provider_scoped_stops.py"
+}

@@ -809,10 +809,22 @@ def despite_hold_passes(r, spec):
     return r["scope"] in scopes
 
 
+def run_provider(spec):
+    """The model provider for a launch or preflight. A Claude model through agy still uses Claude."""
+    model = str(spec.get("model") or "").strip().lower()
+    if model.startswith("claude-") or model in ("sonnet", "opus", "fable", "haiku"):
+        return "claude"
+    provider = spec.get("provider") or {"codex_lane": "codex", "gemini_lane": "gemini"}.get(spec.get("family"))
+    return "gemini" if provider == "agy" else provider or "claude"
+
+
 def run_passes(r, spec):
     """-> True when an allowance of the run lets it through switch row `r` (design-only, zero-token cert_rerun on a
     mod switched OFF, the Conductor's despite_off, an ordered fix, or a despite_hold on its own game). Pure."""
-    return (design_passes(r, spec) or cert_rerun_passes(r, spec)
+    provider = _extra(r).get("provider")
+    return ((r["layer"] == "control" and provider in ("claude", "codex", "gemini")
+             and provider != run_provider(spec))
+            or design_passes(r, spec) or cert_rerun_passes(r, spec)
             or despite_off_passes(r, spec) or ordered_fix_passes(r, spec) or despite_hold_passes(r, spec))
 
 
@@ -1007,6 +1019,8 @@ def describe(r):
     else:
         until = " until %s" % pac(r["until"]) if r["until"] else ""
     ok = "; its Designer runs (design text only)" if _extra(r).get("design_ok") else ""
+    if _extra(r).get("provider"):
+        ok += "; provider=%s" % _extra(r)["provider"]
     return "OFF (%s, act %s at %s%s%s): %s" % (sc, r["act"], r["at_pacific"], until, ok, r["why"])
 
 
@@ -1075,6 +1089,8 @@ def switch(scope, off, why, layer="control", until=None, said=None, owner_said=N
         raise Refused("no layer %r" % layer)
     if layer == "owner" and not (said or owner_said):
         raise Refused("his hold carries his words (--owner-said)")
+    if extra and "provider" in extra and extra["provider"] not in ("claude", "codex", "gemini"):
+        raise Refused("switch provider must be claude, codex or gemini")
     try:
         res = _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra,
                       expect_act)
@@ -4616,10 +4632,12 @@ def cmd_switch(o, off, p=None, now=None):
     now = time.time() if now is None else now
     scopes = [scope_of(t, unseeded=True) for t in targets]
     extra, rec, missing = None, None, []
+    if off and getattr(o, "provider", None):
+        extra = {"provider": o.provider}
     if off and getattr(o, "end", None):     # its end condition: the Maturation tick lifts the off when it reads true
         import pipe_off_end as POE
         try:
-            extra = {"end": POE.parse(o.end)}
+            extra = dict(extra or {}, end=POE.parse(o.end))
         except POE.Refused as e:
             raise Refused(str(e))
     if off and getattr(o, "design_ok", False):
@@ -5036,6 +5054,8 @@ def main(argv=None):
                                 else "end a Temporary Stop or a standing hold on the target"))
         p.add_argument("target", nargs="+" if v == "off" else None)
         if v == "off":
+            p.add_argument("--provider", choices=("claude", "codex", "gemini"),
+                           help="hold only this model provider; omitted holds every provider")
             p.add_argument("--what", help="what it bans (default: new starts on the targets)")
             p.add_argument("--until", help="the expected end: an event, or a date (YYYY-MM-DD HH:MM Pacific) that "
                                            "reads DUE when it passes")

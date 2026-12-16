@@ -3638,7 +3638,7 @@ def game_pause_reading(items, pauses=None):
                         if str((d or {}).get("off") or "").startswith(GAME_PAUSE_PREFIX))}
 
 
-def _off(iid, mod, work=None, families=None, pauses=None):
+def _off(iid, mod, work=None, families=None, pauses=None, *, provider=None, model=None):
     """-> (why it is off or None, could-not-look text or None). work: work_of's facts of the ticket, which the game work
     pause reads (every route of the lane passes them). families: the switch families asked (default: the ticket lane's
     and "detached"). A build or repair that the Maturation tick sends for a mod passes ("detached",): the mod's own
@@ -3649,7 +3649,8 @@ def _off(iid, mod, work=None, families=None, pauses=None):
     art = {"work": "art"} if is_art_work(work or {}) else {}     # art passes the one-mod rule (control.game_mods)
     try:
         for fam in (families or (FAMILY, "detached")):
-            why = C.blocked(dict({"family": fam, "item": iid, "mod": mod}, **art))
+            why = C.blocked(dict({"family": fam, "item": iid, "mod": mod,
+                                  "provider": provider, "model": model}, **art))
             if why:
                 return why, None
     except Exception as e:  # noqa: BLE001 - could not look is never "nothing is off"

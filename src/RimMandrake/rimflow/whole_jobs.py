@@ -263,7 +263,7 @@ def pickup(packet):
     now = time.time()
     model = packet.get("model") or (rec.get("request") or {}).get("model")
     build_mod = packet.get("build_mod") or (rec.get("request") or {}).get("build_mod")
-    facts = CL.mod_facts(iid, now, build_mod)
+    facts = CL.mod_facts(iid, now, build_mod, provider=provider, model=model)
     why = refusal(facts, iid, provider, now, model=model, host=packet.get("host"),
                   build_mod=build_mod)
     if not why and provider == "codex":
@@ -736,8 +736,8 @@ def run(packet):
     host = local_host()
     now = time.time()
     build_mod = packet.get("build_mod")
-    facts = CL.mod_facts(iid, now, build_mod)
     model = packet.get("model")
+    facts = CL.mod_facts(iid, now, build_mod, provider=provider, model=model)
     why = refusal(facts, iid, provider, now, model=model, host=host, build_mod=build_mod)
     if not why and host == STEVE:
         why = LD.switch_refuses(host, facts["items"][iid])

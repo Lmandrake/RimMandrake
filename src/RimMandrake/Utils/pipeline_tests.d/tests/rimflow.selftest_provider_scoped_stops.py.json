@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_provider_scoped_stops.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/selftest_provider_scoped_stops.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "design/specs/2026-12-15-provider-scoped-stops/boundary.md"
+  ]
+}
