@@ -85,6 +85,11 @@ scripts against isolated scratch directories and scratch repositories.
   "$(git rev-parse --show-toplevel)"`), and the start canary runs agy's hook from `.agents/`, so a command that works
   only from the clone root fails the canary. (The relative command failed 4,249 times in Archmagi's agy logs to
   2026-12-14 and never held an agy job; found by `RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD`.)
+- **a-unit-absent-from-the-ledger-skips-the-ledger-parse.** Before it parses the whole ledger for the run's sets, the
+  hook searches the raw bytes of each ledger file for the unit's JSON string. When no file holds it, the run filed
+  nothing, the hook gives the same answer and parses the ledger 0 times; a unit present in a file is parsed once as
+  before. A unit that JSON escapes, or a file it cannot read, goes to the parse. (Waste read 58, 2026-12-16: every
+  Stop of every job had parsed the 69.9 MB ledger, 0.45 s CPU and 243 MB peak memory on the Desktop.)
 
 ## LIMITS
 

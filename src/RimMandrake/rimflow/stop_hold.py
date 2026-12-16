@@ -119,6 +119,24 @@ def expected_hold_decision(harness):
     return "continue" if harness == "agy" else "block"
 
 
+def _unit_in_ledger(model, unit):
+    """-> False only when no ledger file holds the unit's JSON string, so the run filed nothing and the whole-ledger
+    parse (69.9 MB, 0.45 s CPU, 243 MB RSS on each Stop, waste read 58, 2026-12-16) cannot find a set. A unit that
+    JSON escapes, or a file that cannot be read, answers True: the parse then decides and reports as before."""
+    needle = json.dumps(unit)
+    if needle != '"%s"' % unit:
+        return True
+    needle = needle.encode("ascii")
+    try:
+        for path in model.ledger_files(model._events_path()):
+            with open(path, "rb") as fh:
+                if needle in fh.read():
+                    return True
+    except OSError:
+        return True
+    return False
+
+
 def evaluate_stop(stdin_text, harness="claude", env=None, stderr=None):
     """Evaluate the Stop hold for one harness. -> (exit_code=0, stdout_text)."""
     _check_harness(harness)
@@ -150,7 +168,8 @@ def evaluate_stop(stdin_text, harness="claude", env=None, stderr=None):
         try:
             if led:
                 model.EVENTS = led
-            sets = order_signals.unordered_sets(model.read(), unit)
+            if _unit_in_ledger(model, unit):
+                sets = order_signals.unordered_sets(model.read(), unit)
         finally:
             model.EVENTS = old_events
     except Exception as exc:  # noqa: BLE001 - the hook never crashes a run on its own fault

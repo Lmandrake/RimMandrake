@@ -727,6 +727,30 @@ def t_unreadable_refusals_or_unwritable_counter_never_loops():
                   (rc, parsed, err))
 
 
+def t_a_unit_absent_from_the_ledger_skips_the_ledger_parse():
+    """Waste read 58 (2026-12-16): every Stop parsed the whole ledger (69.9 MB, 0.45 s CPU, 243 MB RSS measured on
+    the Desktop) to find the run's own filings, although a run whose unit appears in no ledger file can have none. The
+    answer is the same; the parse runs 0 times for an absent unit and still once for a present one."""
+    with tempfile.TemporaryDirectory() as tmp:
+        state = os.path.join(tmp, "state")
+        ledger = os.path.join(tmp, "events.jsonl")
+        other = {"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_OTHER_CHILD", "title": "o", "kind": "task",
+                 "for": "BENCH", "caused_by": "RIMMANDRAKE_P", "role_unit": "rm-some-other-unit",
+                 "ts": "2026-12-07T10:00:00Z"}
+        Path(ledger).write_text(json.dumps(other) + "\n", encoding="utf-8")
+        real_read = model.read
+        for harness in SH.HARNESSES:
+            for unit, want_reads in (("rm-absent-unit-%s" % harness, 0), ("rm-some-other-unit", 1)):
+                env = {"RM_ROLE_UNIT": unit, "RM_DISPATCHER_STATE": state, "RIMFLOW_LEDGER": ledger,
+                       "RM_STOP_BLOCKS_DIR": os.path.join(tmp, "blocks_" + harness)}
+                calls = []
+                with patch.object(model, "read", side_effect=lambda *a, **k: calls.append(1) or real_read(*a, **k)):
+                    rc, out = SH.evaluate_stop("{}", harness=harness, env=env, stderr=io.StringIO())
+                check(f"{harness}: {unit} allows end with the same answer", (rc, out) ==
+                      (0, SH.adapt_answer(harness, False)), (rc, out))
+                check(f"{harness}: {unit} parses the ledger {want_reads} time(s)", len(calls) == want_reads, calls)
+
+
 def t_agy_hook_runs_from_its_hooks_folder():
     """agy runs a Stop hook with its cwd in the folder of .agents/hooks.json (a probe on Archmagi, 2026-12-14, printed
     `<ws>/.agents`), so the repo's relative command failed 4,249 times in Archmagi's agy logs and never held a job.
@@ -767,6 +791,7 @@ def main():
         t_repo_hooks_installed_codex_trust_flags_and_no_claude_bare,
         t_unreadable_refusals_or_unwritable_counter_never_loops,
         t_agy_hook_runs_from_its_hooks_folder,
+        t_a_unit_absent_from_the_ledger_skips_the_ledger_parse,
     )
     want = set(sys.argv[1:])
     for fn in tests:
