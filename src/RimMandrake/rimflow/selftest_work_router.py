@@ -1823,6 +1823,15 @@ def t_check_loads_probes_only_missing_remote_readings():
             probe.return_value = R.PR.could_not_look("fixture offline")
             check.assertEqual(R.main(["check-loads"]), 0)
 
+        # With no live count or gate, snapshot-only reachability would silently skip a host that answers SSH.
+        s["machines"][R.STEVE].update(live=None, gate=None, load=None, load_line=None)
+        probe.reset_mock()
+        probe.return_value = R.PR.value(True)
+        with contextlib.redirect_stderr(io.StringIO()) as errors:
+            check.assertEqual(R.main(["check-loads"]), 1)
+        probe.assert_called_once_with(R.STEVE)
+        check.assertIn(f"{R.STEVE}: reachable machine has no load, load_line reading", errors.getvalue())
+
 
 def t_waiting_disk_guard_applies_to_all_providers():
     for provider in ("codex", "gemini", "claude"):
