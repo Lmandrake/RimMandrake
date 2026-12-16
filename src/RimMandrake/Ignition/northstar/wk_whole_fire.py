@@ -51,11 +51,21 @@ def collect(s, rd):
     s.act.job("lighter", "RM_IgnitionLightFire", cell=rd.at(SRC.IGNITE))
     for name, cell in (("crewA", SRC.CREW["A"]), ("crewB", SRC.CREW["B"])):
         s.act.job(name, "Wait", cell=rd.at(cell))
+    rest_face = (SRC.LIGHTER_REST[0], SRC.LIGHTER_REST[1] - 1)
     c = V.Clock(K, s)
-    c.to(300)
+    # LightFire finishes around +116 (2-cell walk + 90-tick work); send lighter west to LIGHTER_REST right away and hold
+    # with Wait once arrived so colony AI (e.g. BuildRoof on Station 8) never pulls the lighter back across the grass bank.
+    c.to(140)
     s.act.job("lighter", "Goto", cell=rd.at(SRC.LIGHTER_REST))
+    c.to(230)
+    s.act.job("lighter", "Goto", cell=rd.at(SRC.LIGHTER_REST))
+    c.to(260)
+    s.act.job("lighter", "Wait", cell=rd.at(rest_face))
+    c.to(300)
     for name, cell in (("crewA", SRC.CREW["A"]), ("crewB", SRC.CREW["B"])):
         s.act.job(name, "Wait", cell=rd.at(cell))
+    c.to(450)
+    s.act.job("lighter", "Wait", cell=rd.at(rest_face))
     c.to(V.SAVE_AT)
     rd.map_field("diag.save.front", "frontCellCount")
 

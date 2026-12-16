@@ -225,6 +225,45 @@ def whole_fire_and_red_sun_cases():
         case("wk_whole_fire stages control far grass strip over the full bank length (z 4..23)",
              want_far <= grass_cells,
              "missing=%s" % sorted(want_far - grass_cells)[:8])
+        tag_wf = WF.SCENE + "_"
+        lighter_jobs = [(t, a[1], k.get("cell")) for t, verb, a, k in fs.timed
+                        if t < V.SAVE_AT and verb == "job" and len(a) > 1 and a[0] == tag_wf + "lighter"]
+        rest = (o[0] + SW.LIGHTER_REST[0], o[1] + SW.LIGHTER_REST[1])
+        rest_face = (rest[0], rest[1] - 1)
+        has_early_goto = any(t <= 200 and j == "Goto" and cell == rest for t, j, cell in lighter_jobs)
+        ends_waiting = bool(lighter_jobs) and lighter_jobs[-1][1] == "Wait" and lighter_jobs[-1][2] == rest_face
+        case("wk_whole_fire sends lighter to LIGHTER_REST early and holds Wait before the save",
+             has_early_goto and ends_waiting,
+             (lighter_jobs, rest, rest_face))
+    case("walk_turn_north replaces sc_ash with wk_ash_lane in its exact slot",
+         "wk_ash_lane" in W.MEMBERS and "sc_ash" not in W.MEMBERS,
+         W.MEMBERS)
+    if "wk_ash_lane" in W.MEMBERS:
+        import wk_ash_lane as WASH
+        import sc_ash as SASH
+        import dn_turn_north as DN
+        fs_a = TimedSession()
+        got_a, _ = dense.collect_all(fs_a, [WASH], real_run=fs_a.play, margin=W.MARGIN)
+        case("wk_ash_lane runs with no error", not got_a[WASH.SCENE][2], got_a[WASH.SCENE][2])
+        case("wk_ash_lane keeps sc_ash STATION size and member index",
+             WASH.STATION == SASH.STATION and W.MEMBERS.index("wk_ash_lane") == DN.MEMBERS.index("sc_ash"),
+             (WASH.STATION, SASH.STATION))
+        plume_cells = []
+        for grp, spec in fs_a.specs.values():
+            if grp == "things" and spec.get("thing") == "RM_IgnitionFixture_AshPlumeWhole":
+                at = spec.get("at")
+                plume_cells.extend(at if isinstance(at, list) else [at])
+        case("wk_ash_lane stages two adjacent AshPlumeWhole emitters on (6,12) and (6,13) for clear exposed-lane dusting",
+             sorted(plume_cells) == [(6, 12), (6, 13)],
+             plume_cells)
+        o_a = fs_a.rect[:2]
+        tag_a = WASH.SCENE + "_"
+        a_jobs = [(t, a[0][len(tag_a):], a[1], k.get("cell")) for t, verb, a, k in fs_a.timed
+                  if t < V.SAVE_AT and verb == "job" and len(a) > 1 and str(a[0]).startswith(tag_a)]
+        want_sw = (o_a[0] + SASH.SWEEPER[0], o_a[1] + SASH.SWEEPER[1] - 1)
+        case("wk_ash_lane holds its sweeper waiting and facing south before the save",
+             any(who == "sweeper" and j == "Wait" and cell == want_sw for _t, who, j, cell in a_jobs),
+             (a_jobs, want_sw))
     if "wk_red_sun" in W.MEMBERS:
         import wk_red_sun as WR
         import sc_red_sun as SR

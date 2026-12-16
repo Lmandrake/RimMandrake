@@ -46,13 +46,13 @@ namespace RimMandrake.Ignition
             return floor != null && RM_SootKernel.FloorTakesSoot(floor.IsFloor, floor.IsRoad, floor.IsWater);
         }
 
-        /// <summary>Vanilla Filth_Ash has drawSize 3 (Graphic_Cluster spreads ~1 cell onto neighbours). Skip spawning
-        /// Filth_Ash on or adjacent to built floors that already wear floor soot paint so light-grey ash blotches never
-        /// bleed across the edges of charred concrete tiles (walk_look_arrival_1, Station 6 Blast).</summary>
+        /// <summary>Vanilla Filth_Ash has drawSize 3 (Graphic_Cluster scatter up to ~0.45 plus half-size 1.5 reaches
+        /// ~1.95 cells onto neighbours). Skip spawning Filth_Ash within 2 cells of built floors that already wear floor
+        /// soot paint so pale ash clump tips never bleed across charred concrete tiles (walk_look_arrival_1, Station 6 Blast).</summary>
         private bool NearSootedFloor(IntVec3 c)
         {
-            for (int dz = -1; dz <= 1; dz++)
-                for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -2; dz <= 2; dz++)
+                for (int dx = -2; dx <= 2; dx++)
                 {
                     var n = new IntVec3(c.x + dx, 0, c.z + dz);
                     if (n.InBounds(map) && FloorTakesSootAt(n)) return true;

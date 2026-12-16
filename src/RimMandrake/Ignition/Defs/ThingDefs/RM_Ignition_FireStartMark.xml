@@ -14,6 +14,9 @@
       <texPath>Things/Misc/RM_FireStartMark</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(0.95, 0.95)</drawSize>
+      <!-- Transparent: lets the outer dark charcoal scorch halo and smoldering coals blend softly into the ground;
+           the default Cutout clipped partial alpha at 0.5 into a hard-rimmed solid red UI badge (walk_look_arrival_1, Run 7). -->
+      <shaderType>Transparent</shaderType>
     </graphicData>
     <altitudeLayer>Zone</altitudeLayer>
     <passability>Standable</passability>

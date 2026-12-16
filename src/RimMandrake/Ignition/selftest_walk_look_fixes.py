@@ -165,6 +165,9 @@ def check_walk_stage_prose():
           and "fire-start mark" in s1_low
           and "ember" in s1_low,
           s1["look"])
+    check("station1_whole_fire_names_upwind_lighter",
+          "lighter" in s1_low and "(114, 12)" in s1_low,
+          s1["look"])
 
     s8 = by_name["Foam path"]["look"].lower()
     check("station8_foam_path_notes_sprayer_equipped_drawn_when_drafted",
@@ -186,6 +189,9 @@ def check_walk_stage_prose():
           s3)
     check("station3_ash_names_active_eastward_ash_dusting_north_of_roof",
           "(71, 13)" in s3 and ("dust" in s3 or "speckl" in s3) and "north" in s3 and "roofed" in s3,
+          s3)
+    check("station3_ash_names_exact_visible_dusting_span",
+          "72..76" in s3 and "13..14" in s3 and "bare soil" in s3,
           s3)
 
     s5 = by_name["Incoming fire"]["look"].lower()
@@ -214,6 +220,9 @@ def check_walk_stage_prose():
           ("radial" in s9 or "blast center" in s9 or "blast centre" in s9)
           and ("radial" in s9_test or "scorch" in s9_test or "blast center" in s9_test or "blast centre" in s9_test),
           (s9, s9_test))
+    check("station9_fire_start_marks_notes_blast_smoke_over_middle_patch",
+          "blast smoke" in s9,
+          s9)
 
 
 def check_tar_billow_contrast():
@@ -300,6 +309,12 @@ def check_soot_wall_paint_colors():
     check("blast_skips_ash_filth_adjacent_to_sooted_built_floors",
           "NearSootedFloor(" in btxt,
           "Blast.cs must skip drawSize=3 Filth_Ash on cells adjacent to sooted built floors so clumps never bleed onto charred tiles")
+    m_nsf = re.search(r"bool NearSootedFloor\(IntVec3 c\)\s*\{(.*?)\n        \}", btxt, re.S)
+    nsf_body = m_nsf.group(1) if m_nsf else ""
+    check("blast_skips_ash_filth_within_two_cells_of_sooted_built_floors",
+          re.search(r"dz\s*=\s*-2\s*;\s*dz\s*<=\s*2", nsf_body) is not None
+          and re.search(r"dx\s*=\s*-2\s*;\s*dx\s*<=\s*2", nsf_body) is not None,
+          "Blast.cs NearSootedFloor must span [-2..2] so Graphic_Cluster Filth_Ash (drawSize 3 + scatter) never bleeds pale spots onto charred concrete")
 
 
 def check_campfire_and_ash_cover():
@@ -416,7 +431,23 @@ def check_fire_start_mark_organic():
                   outer_mean_a >= 0.45 and outer_mean_r <= 45.0 and outer_ember_share <= 0.02,
                   "outer_ring mean_a=%.3f mean_r=%.1f ember_share=%.3f (want dark scorched ground ring >=0.45 alpha, mean_r<=45, <=2%% red outside coals)"
                   % (outer_mean_a, outer_mean_r, outer_ember_share))
+            ann_px = [px[x, y] for y in range(h) for x in range(w)
+                      if 0.28 * (w / 2.0) <= ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= 0.64 * (w / 2.0)]
+            ann_dark_share = sum(1 for p in ann_px if p[0] <= 65) / float(max(1, len(ann_px)))
+            ember_alpha = [px[x, y][3] for y in range(h) for x in range(w)
+                           if px[x, y][3] / 255.0 >= 0.5
+                           and colorsys.rgb_to_hsv(px[x, y][0] / 255.0, px[x, y][1] / 255.0, px[x, y][2] / 255.0)[1] >= 0.5
+                           and colorsys.rgb_to_hsv(px[x, y][0] / 255.0, px[x, y][1] / 255.0, px[x, y][2] / 255.0)[2] >= 0.6]
+            mean_ember_a = sum(ember_alpha) / float(max(1, len(ember_alpha)))
+            check("fire_start_mark_coals_fractured_and_translucent",
+                  ann_dark_share >= 0.10 and mean_ember_a <= 195.0,
+                  "ann_dark_share=%.3f mean_ember_a=%.1f (want >=10%% dark charcoal fissures in coal ring and translucent coals <=195 alpha, not a solid red badge)"
+                  % (ann_dark_share, mean_ember_a))
     mark_root = ET.parse(MARK_XML).getroot()
+    shader = (mark_root.findtext("ThingDef/graphicData/shaderType") or "").strip()
+    check("fire_start_mark_uses_transparent_shader_for_soft_scorch_edges",
+          shader == "Transparent",
+          "RM_FireStartMark shaderType=%r (want 'Transparent'; default Cutout clips alpha at 0.5 into a hard-rimmed badge)" % (shader,))
     ds = (mark_root.findtext("ThingDef/graphicData/drawSize") or "").strip().strip("()")
     dims = [float(p.strip()) for p in ds.split(",")[:2]] if ds else [1.0, 1.0]
     check("fire_start_mark_drawsize_frames_scorch_ring_within_one_cell",
