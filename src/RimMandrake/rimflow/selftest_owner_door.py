@@ -255,12 +255,23 @@ def t_his_words_on_the_ledger_once():
           "his-words-on-the-ledger-once (a failure is kept and tried again)")
 
     # only the live door writes the real ledger: a door on another folder (a test, a try from a shell) never does
+    from unittest.mock import patch
     st = fresh_state()
     assert_temp_ledger_root()
     OD.say(WORDS, date=fake_date, spawn=False)
-    done = OD.ledger_pass()
-    check(done == [] and OD.ledger_owed() and not OD.spawn_ledger_if_owed(),
-          "his-words-on-the-ledger-once (only the live door writes the real ledger)", repr(done)[:200])
+    sub_calls = []
+
+    def sub_sentinel(*a, **k):
+        sub_calls.append(a)
+        return subprocess.CompletedProcess(a[0] if a else [], 1, stdout="", stderr="sentinel")
+
+    with patch.object(OD.subprocess, "run", side_effect=sub_sentinel), \
+         patch.object(OD.subprocess, "Popen", side_effect=sub_sentinel):
+        done = OD.ledger_pass()
+        spawned = OD.spawn_ledger_if_owed()
+    check(done == [] and not sub_calls and not OD.marks() and OD.ledger_owed() and not spawned,
+          "his-words-on-the-ledger-once (only the live door writes the real ledger)",
+          (done, len(sub_calls), OD.marks(), spawned))
 
 
 
@@ -415,13 +426,13 @@ def t_selftest_never_reaches_real_ledger():
     check(os.environ.get("RM_UNDER_SELFTEST") == "1",
           "selftest-temp-ledger-root (fresh_state sets RM_UNDER_SELFTEST=1)", os.environ.get("RM_UNDER_SELFTEST"))
 
+    sym = os.path.join(st, "sym_ledger")
+    os.symlink(real_ledger, sym)
     guard_fn = globals().get("assert_temp_ledger_root")
     if guard_fn is None:
         check(False, "selftest-temp-ledger-root (assert_temp_ledger_root exists and fails loudly on real ledger)",
               "missing assert_temp_ledger_root")
     else:
-        sym = os.path.join(st, "sym_ledger")
-        os.symlink(real_ledger, sym)
         for label, bad_env in (
             ("unset", {}),
             ("real path", {"RIMFLOW_LEDGER": os.path.join(real_ledger, "events.jsonl")}),
@@ -445,33 +456,45 @@ def t_selftest_never_reaches_real_ledger():
         calls.append(a)
         return subprocess.CompletedProcess(a[0] if a else [], 1, stdout="", stderr="sentinel")
 
-    saved_led = os.environ.pop("RIMFLOW_LEDGER", None)
+    saved_led = os.environ.get("RIMFLOW_LEDGER")
     saved_mark = os.environ.get("RM_UNDER_SELFTEST")
     os.environ["RM_UNDER_SELFTEST"] = "1"
     try:
         with patch.object(OD, "is_live", return_value=True), \
              patch.object(OD.subprocess, "run", side_effect=sentinel), \
              patch.object(OD.subprocess, "Popen", side_effect=sentinel):
-            try:
-                OD.ledger_pass()
-                lp_refused = False
-            except OSError:
-                lp_refused = True
-            try:
-                OD.spawn_ledger()
-                sp_refused = False
-            except OSError:
-                sp_refused = True
+            for label, bad_led in (
+                ("unset", None),
+                ("real path", os.path.join(real_ledger, "events.jsonl")),
+                ("symlink to real", os.path.join(sym, "events.jsonl")),
+            ):
+                calls.clear()
+                if bad_led is None:
+                    os.environ.pop("RIMFLOW_LEDGER", None)
+                else:
+                    os.environ["RIMFLOW_LEDGER"] = bad_led
+                try:
+                    OD.ledger_pass()
+                    lp_refused = False
+                except OSError:
+                    lp_refused = True
+                try:
+                    OD.spawn_ledger()
+                    sp_refused = False
+                except OSError:
+                    sp_refused = True
+                check(lp_refused and sp_refused and not calls,
+                      "selftest-temp-ledger-root (owner_door refuses real ledger write under test even if live: %s)" % label,
+                      (lp_refused, sp_refused, len(calls)))
     finally:
-        if saved_led is not None:
+        if saved_led is None:
+            os.environ.pop("RIMFLOW_LEDGER", None)
+        else:
             os.environ["RIMFLOW_LEDGER"] = saved_led
         if saved_mark is None:
             os.environ.pop("RM_UNDER_SELFTEST", None)
         else:
             os.environ["RM_UNDER_SELFTEST"] = saved_mark
-    check(lp_refused and sp_refused and not calls,
-          "selftest-temp-ledger-root (owner_door refuses real ledger write under test even if live)",
-          (lp_refused, sp_refused, len(calls)))
     # STAYS GREEN: non-test process on real ledger is not refused by _guard_ledger
     guard_ledger = getattr(OD, "_guard_ledger", None)
     if guard_ledger is None:
@@ -525,6 +548,8 @@ def mutants():
         ("role_launch.py", "lines += _door_lines(role, unit)", "pass", "the quick run carries no door line"),
         ("owner_door.py", "if run is None and not is_live(root):", "if False:", "a test door writes the real ledger"),
         ("owner_door.py", "if under_test() and _ledger_is_real():", "if False:", "a test process writes the real ledger"),
+        ("owner_door.py", "return resolved == real or resolved.startswith(real + os.sep)", "return False",
+         "explicit real RIMFLOW_LEDGER slips past test guard"),
         ("seat_restart.py", "    _wake_door(seat)\n    sch, bad = _read_schedule()",
          "    sch, bad = _read_schedule()\n    _wake_door(seat)", "the door comes after the schedule line"),
     ]
