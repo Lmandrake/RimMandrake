@@ -611,7 +611,8 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(out['state'], 'COMPLETE')
         self.assertFalse(any(call[0] in ('build', 'stage', 'save') for call in game.calls))
         self.assertEqual(set(out['scenes']), {'quiet', 'burn'})
-        self.assertEqual(R.visit(Game(), spec(), 'changed', record)['state'], 'COMPLETE')
+        with self.assertRaisesRegex(R.RangeFault, 'stale'):
+            R.visit(Game(), spec(), 'changed', record)
 
     def test_rehearsal_restores_after_unmeasured_act(self):
         class BurningGame(Game):

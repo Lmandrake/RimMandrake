@@ -100,7 +100,7 @@ class SceneGateTests(unittest.TestCase):
         hashes={'quiet':'quiet-current','burn':'burn-current'}
         summary=L.gate_summary(record)
         self.assertEqual(R.record_reading(summary,configuration,'new-global',purpose='visit',scene_name='quiet',scene_fingerprints=hashes)['state'],'FIXTURE_READY')
-        self.assertEqual(R.record_reading(summary,configuration,'new-global',purpose='visit',scene_name='burn',scene_fingerprints=hashes)['state'],'FIXTURE_READY')
+        self.assertEqual(R.record_reading(summary,configuration,'new-global',purpose='visit',scene_name='burn',scene_fingerprints=hashes)['state'],'REFUSED')
         self.assertEqual(R.record_reading(summary,configuration,'new-global')['state'],'REFUSED')
         record['null_before_save'].update(state='SITE',interferers=["before downed: ['0:pawn']"])
         self.assertEqual(R.null_affected(record['null_before_save'],configuration,{'maps':{'base':{'mapId':0}}}),{'quiet','burn'})

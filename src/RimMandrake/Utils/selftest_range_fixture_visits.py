@@ -6,7 +6,6 @@ import scene_range as R
 import range_live as L
 import report_cards as RC
 import live_plan as LP
-import scene_speed as SS
 from selftest_scene_range import Game,spec
 from selftest_range_check_acceptance import CheckAcceptance
 
@@ -41,7 +40,7 @@ class FixtureVisits(unittest.TestCase):
     def test_every_original_is_still_required(self):
         original=self.incomplete();mutations=[]
         for state in ('SITE','UNRUN','PARTIAL'):mutations.append(lambda r,state=state:r.update(state=state))
-        mutations += [lambda r:r.update(saved={}),lambda r:r.pop('staged'),lambda r:r['staged'].pop('burn'),lambda r:r['scenes'].pop('burn')]
+        mutations += [lambda r:r.update(fingerprint='other'),lambda r:r.update(saved={}),lambda r:r.pop('staged'),lambda r:r['staged'].pop('burn'),lambda r:r['scenes'].pop('burn')]
         mutations.append(lambda r: r['saved'].update(confirmed=False))
         for key in ('null','null_before_save','null_before_first_scene','null_after_final_load'):
             mutations.append(lambda r,key=key:r[key].update(state='SITE'))
@@ -77,7 +76,7 @@ class FixtureVisits(unittest.TestCase):
         self.assertEqual(out['state'],'INCOMPLETE');self.assertEqual([c[1] for c in game.calls if c[0]=='read'],['quiet'])
         self.assertEqual([c for c in game.calls if c[0] in ('load','read')],[('load',row['save']),('read','quiet'),('load',row['save'])])
         self.assertEqual(row,before)
-        self.assertEqual(R.visit(Saved(),spec(),'changed',row,'quiet')['state'],'INCOMPLETE')
+        with self.assertRaises(R.RangeFault):R.visit(Saved(),spec(),'changed',row,'quiet')
         with self.assertRaises(R.RangeFault):R.visit(Saved(),spec(),'same',row,'unknown')
     def test_failed_final_restore_remains_a_site_fault(self):
         class Dirty(Game):
@@ -110,18 +109,14 @@ class FixtureVisits(unittest.TestCase):
             def close(self):self.closed=True
             def read(self,scene,staged):
                 self.calls.append(('read',scene['name']));return {bar:dict(value='UNMEASURED',evidence='actual source channel absent') for bar in scene['bars']}
-        for changed, selected in ((None, 'quiet'), (None, None), ('fingerprint', 'quiet'), ('fingerprint', None), ('contrary', 'quiet'), ('matching', 'quiet'), ('defs', 'quiet'), ('list', 'quiet')):
+        for changed, selected in ((None, 'quiet'), (None, None), ('defs', 'quiet'), ('list', 'quiet')):
             with tempfile.TemporaryDirectory() as tmp:
                 root=Path(tmp);row=self.incomplete();row['game']='ArchBig';self.gate_fixture(root,row)
                 record=root/'rehearsal.json';record.write_text(json.dumps(row))
                 loaded=row['loaded_mods'] if changed!='list' else {'hash':'other-list'}
                 definitions=row['saved']['defs'] if changed!='defs' else {'different':'defs'}
                 game=Saved()
-                speed_path=Path(SS.path(root,'Example'))
-                speed_path.write_text(json.dumps({'scenes':{'quiet':dict(verdict='AGREE',speed='Ultrafast',key='old',claims={'quiet.a':{'slow':['PASS']},'quiet.b':{'slow':['PASS']}})}}))
-                if changed in ('contrary','matching'):
-                    game.read=lambda scene,staged: {bar:dict(value='FAIL' if changed=='contrary' else 'PASS',evidence='scripted contrary reading') for bar in scene['bars']}
-                with patch.object(L,'ROOT',root),patch.object(L,'config',return_value=spec()),patch.object(LP,'parse',return_value={'scenarios':spec()['scenes']}),patch.object(L,'input_hash',return_value='changed' if changed=='fingerprint' else 'same'),patch.object(L,'record_path',return_value=record),patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])),patch.object(L,'newest_record',return_value=row),patch.object(L,'saved_file_matches',return_value=True),patch.object(L,'runtime_mod_list',return_value=loaded),patch.object(L,'put_back_standalone_settings'),patch.object(L,'runtime_defs',return_value=definitions),patch.object(L,'range_mods',return_value=['fixture.package']),patch('scene.open') as opened,patch.object(L,'LibraryDriver',return_value=game),contextlib.redirect_stdout(io.StringIO()):
+                with patch.object(L,'ROOT',root),patch.object(L,'config',return_value=spec()),patch.object(LP,'parse',return_value={'scenarios':spec()['scenes']}),patch.object(L,'input_hash',return_value='same'),patch.object(L,'record_path',return_value=record),patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])),patch.object(L,'newest_record',return_value=row),patch.object(L,'saved_file_matches',return_value=True),patch.object(L,'runtime_mod_list',return_value=loaded),patch.object(L,'put_back_standalone_settings'),patch.object(L,'runtime_defs',return_value=definitions),patch.object(L,'range_mods',return_value=['fixture.package']),patch('scene.open') as opened,patch.object(L,'LibraryDriver',return_value=game),contextlib.redirect_stdout(io.StringIO()):
                     command = ['visit', 'Example', '--game', 'ArchBig']
                     if selected is not None:
                         command += ['--scene', selected]
@@ -132,36 +127,18 @@ class FixtureVisits(unittest.TestCase):
                             self.assertFalse(record.with_name('visit.json').exists())
                             self.assertEqual(json.loads(record.read_text()), row)
                     else:
-                        self.assertEqual(rc,0 if changed in ('contrary','matching') else 1);opened.assert_called_once()
+                        self.assertEqual(rc,1);opened.assert_called_once()
                         self.assertEqual(opened.call_args.kwargs['needs']['map'],row['save'])
                         self.assertEqual(game.loaded_defs,row['saved']['defs']);self.assertTrue(game.closed)
                         names = [selected] if selected is not None else ['quiet', 'burn']
                         expected_calls = [('load', row['save'])]
                         for name in names:
                             expected_calls.extend([('read', name), ('load', row['save'])])
-                        self.assertEqual([c for c in game.calls if c[0] in ('load', 'read')], [c for c in expected_calls if changed not in ('contrary','matching') or c[0]!='read'])
+                        self.assertEqual([c for c in game.calls if c[0] in ('load', 'read')], expected_calls)
                         written=json.loads(record.with_name('visit.json').read_text())
-                        self.assertEqual(written['state'],'COMPLETE' if changed in ('contrary','matching') else 'INCOMPLETE');self.assertEqual(set(written['scenes']), set(names))
-                        if changed=='contrary':
-                            self.assertEqual(SS.declared_speeds(root,'Example'),{})
-                            self.assertIn('quiet.a read FAIL at Ultrafast; speed 1 read PASS',json.loads(speed_path.read_text())['scenes']['quiet']['set_aside']['evidence'])
-                            self.assertTrue(written['speed_record'])
-                        else:
-                            self.assertEqual(SS.declared_speeds(root,'Example'),{'quiet':'Ultrafast'})
+                        self.assertEqual(written['state'],'INCOMPLETE');self.assertEqual(set(written['scenes']), set(names))
                         self.assertNotIn('verdict',written);self.assertEqual(json.loads(record.read_text()),row)
                         self.assertFalse(L.summary_path(root,'Example').exists())
-
-    def test_visit_fingerprints_are_provenance(self):
-        row=self.incomplete();row['scene_fingerprints']={'quiet':'old','burn':'old'}
-        before=copy.deepcopy(row)
-        for name in (None,'quiet'):
-            reading=R.record_reading(row,spec(),'new',purpose='visit',scene_name=name,
-                                     scene_fingerprints={'quiet':'new','burn':'new'})
-            self.assertEqual(reading['state'],READY,reading)
-        self.assertEqual(row,before)
-        # Identity and contrary null evidence still decide the fixture.
-        row['saved']['confirmed']=False
-        self.assertEqual(R.record_reading(row,spec(),'new',purpose='visit')['state'],'REFUSED')
 
     def test_live_authority_precedes_fixture_reuse(self):
         for authority,fixture in ((RC.GATE_REFUSED,READY),(RC.CNL,READY),(RC.GATE_OPEN,'REFUSED'),(RC.GATE_OPEN,'COULD NOT LOOK')):
@@ -178,10 +155,9 @@ def t_targeted_visit_never_restages():
     t=FixtureVisits();t.test_targeted_visit_never_restages();t.test_failed_final_restore_remains_a_site_fault()
 def t_live_authority_precedes_fixture_reuse():
     t=FixtureVisits();t.test_live_authority_precedes_fixture_reuse();t.test_authorized_visit_uses_original_save_and_rejects_changed_inputs()
-def t_visit_fingerprints_are_provenance():FixtureVisits().test_visit_fingerprints_are_provenance()
 def main():
     try:
-        for fn in (t_fixture_readiness_is_not_acceptance,t_every_original_is_still_required,t_targeted_visit_never_restages,t_live_authority_precedes_fixture_reuse,t_visit_fingerprints_are_provenance):fn()
+        for fn in (t_fixture_readiness_is_not_acceptance,t_every_original_is_still_required,t_targeted_visit_never_restages,t_live_authority_precedes_fixture_reuse):fn()
     except BaseException:print('fixture visits worst=1 broken promise; limit=0; cases=8');raise
     print('fixture visits worst=0 broken promises; limit=0; cases=8');return 0
 if __name__=='__main__':raise SystemExit(main())
