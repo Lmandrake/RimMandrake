@@ -1,6 +1,7 @@
 # Judge pedantry scan, 2026-12-14
 
-Each run appends its own section; none replaces another's.
+Decision on the twenty candidates: [2026-12-15 decision](judge_pedantry_decision_2026-12-15.md).
+The counts below include that decision: fourteen NEITHERs, five candidates retained as CHECK, and one candidate already Polish.
 
 ## Bar words that may mislead a judge
 
@@ -43,11 +44,11 @@ minds (program: `src/RimMandrake/rimflow/refusal_grounds.py`). Since this scan, 
 became `grass_carpets_and_regrows` (scene `sc_grass_regrows`, commit ca7fad3549); the rows below keep the names that the
 records used.
 
-**The answer for tonight** (four lines):
-1. Of 231 judge NOs in 7 days, 20 were pedantic by the new standard (NEITHER). Another 58 walk-look notes look pedantic to us, but the walk-look rule you ordered keeps them.
-2. Recorded cost of the 20: 907,597 look tokens in rounds that held only NEITHER NOs, plus one shared 1,817,367-token round. Fixes 9a272ac658 and eb0ae156b9, plus c5c5e43071 (shared). The regrow case also cost a redeploy and a rerun.
-3. Top three: (1) DirectSun, 13 NOs from one 15 ms timing assert on unchanged code (422,383 tokens, fix eb0ae156b9); (2) Pyrelands regrow, "grey, not green" (fix, redeploy, rerun; tokens unknown); (3) ExplosiveKnockback bar-wording and missing-file NOs (in a shared 1,817,367-token round).
-4. 49 blind NOs are not pedantry (CHECK): each found a check that stays green on a planted fault that breaks a stated bar. These stand.
+**Decision on the twenty candidates** (details and original look ids in the linked decision):
+1. Thirteen whole NOs are withdrawn: twelve DirectSun timing-only refusals and one ExplosiveKnockback missing-room-input refusal. Pyrelands was already overruled by the user.
+2. Three mixed NOs lose only their timing or obsolete-wording grounds: DirectSun's decoy and ExplosiveKnockback's two inventories retain their planted-fault CHECK grounds.
+3. GimmeSomeSlack's confounded dead-floor plant and Ignition's missing after-fire proof are CHECK findings, already repaired and passed by later looks. LeaningScrub's lint entry was already Polish, with no bar.
+4. Corrected totals: 230 NOs, including 54 CHECK and 14 NEITHER; the scan originally counted 231 NOs and called twenty NEITHER. All 133 walk-look NOs retain their standard. Whole-look costs below are not costs attributable only to pedantry.
 
 Why this page exists: on 2026-12-14 the user overruled a blind judge on Pyrelands `sc_grass_regreens`. The grass grew back, but the judge said NO because it was grey. The user said: "Who cares that it grew back ash dusted or green? I never specified that, it can't be a fail, because it wasn't specified! ... It's ridiculously specific and isn't living up to the standards of 'would a player care?'"
 
@@ -79,7 +80,7 @@ Classes (each "(unsure)" call goes to the closer class):
 | `judge_looks/verdicts.jsonl`, LeaningScrub | could not read: the file does not exist | n/a |
 | `judge_looks/verdicts.jsonl`, Pyrelands | could not read: the file does not exist | n/a |
 | Pyrelands ad-hoc judges (`in_game/visit_*/evidence/judges/*.txt`, `fcr_third/judges`) | 50 judge answers; 405 rows in `visit_1`..`visit_6/rows.jsonl` | 3 |
-| Blind challenge faults in window (`blind_challenge/*/lane2/faults.json`) | LeaningScrub cycle_1 (7 faults), ExplosiveKnockback cycle_1 (1 Polish, not a NO), FlowWorks cycle_2 (only records fixes) | 5 (LeaningScrub) |
+| Blind challenge faults in window (`blind_challenge/*/lane2/faults.json`) | LeaningScrub cycle_1 (7 faults, including lint Polish), ExplosiveKnockback cycle_1 (1 Polish, not a NO), FlowWorks cycle_2 (only records fixes) | 4 (LeaningScrub) |
 | Walk looks (`walk_brief/walk_look_arrival_N.json`) | 7 files: Pyrelands 2, 3, 4; ExplosiveKnockback 2; FlowWorks 4; GimmeSomeSlack 2; Ignition 1 | 133 defects |
 
 Not counted as NOs:
@@ -96,62 +97,66 @@ Not counted as NOs:
 
 | Mod | Non-walk NOs | BAR | PLAYER | CHECK | NEITHER | Walk-look NOs (PLAYER by rule) | ...of which pedantic by our reading | All NOs |
 |---|---|---|---|---|---|---|---|---|
-| DirectSun | 30 | 3 | 0 | 14 | 13 | 0 | 0 | 30 |
-| LeaningScrub | 5 | 2 | 0 | 2 | 1 | 0 | 0 | 5 |
+| DirectSun | 30 | 3 | 0 | 15 | 12 | 0 | 0 | 30 |
+| LeaningScrub | 4 | 2 | 0 | 2 | 0 | 0 | 0 | 4 |
 | Pyrelands | 3 | 2 | 0 | 0 | 1 | 32 | 9 | 35 |
-| ExplosiveKnockback | 9 | 0 | 0 | 6 | 3 | 6 | 2 | 15 |
+| ExplosiveKnockback | 9 | 0 | 0 | 8 | 1 | 6 | 2 | 15 |
 | FlowWorks | 13 | 11 | 2 | 0 | 0 | 65 | 33 | 78 |
-| GimmeSomeSlack | 4 | 2 | 0 | 1 | 1 | 23 | 9 | 27 |
-| Ignition | 34 | 7 | 0 | 26 | 1 | 7 | 5 | 41 |
-| **All** | **98** | **27** | **2** | **49** | **20** | **133** | **58** | **231** |
+| GimmeSomeSlack | 4 | 2 | 0 | 2 | 0 | 23 | 9 | 27 |
+| Ignition | 34 | 7 | 0 | 27 | 0 | 7 | 5 | 41 |
+| **All** | **97** | **27** | **2** | **54** | **14** | **133** | **58** | **230** |
 
 By source:
-- **Verdict-file refusals (90):** BAR 23, PLAYER 2, CHECK 47, NEITHER 18.
+- **Verdict-file refusals (90):** BAR 23, PLAYER 2, CHECK 52, NEITHER 13.
 - **Pyrelands ad-hoc judges (3):** BAR 2, NEITHER 1.
-- **LeaningScrub blind-challenge faults (5):** BAR 2, CHECK 2, NEITHER 1.
+- **LeaningScrub blind-challenge NOs (4):** BAR 2, CHECK 2. The lint Polish entry is not a NO.
 - **Walk looks (133):** all stand as PLAYER by rule. By our reading, 10 of them name a bar part, 65 show a real player fault and 58 are pedantic.
 
-Most blind-round NOs are CHECK, not pedantry. Each one planted a fault that breaks something the bar states and found a check that stayed green on it. Examples: a second smoke producer passing the census for "each effect once", and a deleted settings slider passing the settings screen check. Only 20 NOs outside the walk looks fail the new standard.
+Most blind-round NOs are CHECK, not pedantry. These include planted faults that checks miss and evidence that cannot decide a stated experience. Examples: a second smoke producer passing the census for "each effect once", and a deleted settings slider passing the settings screen check. Fourteen NOs outside the walk looks fail the new standard, including the Pyrelands NO already overruled by the user.
 
-Cost: rounds whose NOs are all CHECK cost 22,473,608 look tokens. Rounds whose NOs are all NEITHER cost 907,597. ExplosiveKnockback rec5 (1,817,367) holds both kinds.
+The candidate table records whole-look costs. DirectSun rec18 and ExplosiveKnockback rec5 mix withdrawn grounds with grounded CHECK findings; GimmeSomeSlack rec35 and Ignition rec77 are CHECK. The scan does not isolate a cost for only the withdrawn grounds.
 
-### 2. Every true NEITHER, ranked by cost
+### 2. The twenty candidates, ranked by recorded whole-look cost
 
 Cost is the look's own `spend_tokens`. A round that holds other classes too is marked "shared". The shas listed are in-window commits that name the check. "unknown" means no record gives the cost. VJ = `design/concepts/<Mod>/version/judge_looks/verdicts.jsonl`.
 
-| # | Mod | Check | Date | The judge's words (cut short) | Why NEITHER | Cost | Where |
+| # | Mod | Check | Date | The judge's words (cut short) | Decision and ground | Cost | Where |
 |---|---|---|---|---|---|---|---|
-| 1 | ExplosiveKnockback | inv_which_blasts #32, inv_weapon_ext_fields #33, gas_goes_clump_by_clump #35 (rec5) | 12-07 | "The bar reads 'Flame ... force 0' ... The shipped patch gives Flame '<force>0.5</force>'"; "The bar names 'immuneBodySizeOverride' ... RM_KineticArms_Damages.xml says 'creatureMassLimitOverride'"; "T_GAS_CLUMP_ORDER cannot run ... FileNotFoundError ... RM_VentGasKernel.cs" | Bar wording out of step with a ruled change (#32, #33); a file missing from the judge's room (#35). Unsure for #33: it also shows that the grav-ram's planted value passes the lint | 1,817,367 tokens, shared with 3 CHECK NOs | VJ ExplosiveKnockback |
-| 2 | DirectSun | 13 bars at once (#15-#27, rec18): direct sun heat, wall lee, mountain shade, sand glare, and more | 2026-12-11 | "selftest_sun_heat.py exits rc=1 ... 'a 275x275 raster at Greentide density takes at most 15 ms: the raster took 17.14 ms'" | A wall-clock timing assert failed on unchanged code | 422,383 tokens; fix eb0ae156b9 | VJ DirectSun |
-| 3 | GimmeSomeSlack | sc_shock_floor_live, SF1_unpowered_floor_harmless (#53, rec35) | 2026-12-10 | "SF1_unpowered_floor_harmless FAIL ... 'shocks': 2 ... 'shocks': 3 ... 'electrified water'" | A confounding plant in the scene made it red, not the mod (unsure) | 329,202 tokens; 6 commits (e.g. be46e21b96) | VJ GimmeSomeSlack |
-| 4 | Ignition | fire_start_mark (#87, rec77) | 2026-12-12 | "at tick 2044 that cell shows only a flame, and no mark can be told apart" | Capture timing: the bar says "After a large fire the player finds a mark", and the fire was still burning (unsure; could be BAR) | 156,012 tokens | VJ Ignition |
+| 1 | ExplosiveKnockback | inv_which_blasts #32, inv_weapon_ext_fields #33, gas_goes_clump_by_clump #35 (rec5) | 12-07 | "The bar reads 'Flame ... force 0' ... The shipped patch gives Flame '<force>0.5</force>'"; "The bar names 'immuneBodySizeOverride' ... RM_KineticArms_Damages.xml says 'creatureMassLimitOverride'"; "T_GAS_CLUMP_ORDER cannot run ... FileNotFoundError ... RM_VentGasKernel.cs" | PARTIAL for #32 and #33: stale wording withdrawn, Bomb and weapon planted-fault CHECK grounds retained. WITHDRAW #35: missing room inputs | 1,817,367 tokens, shared with 3 CHECK NOs | VJ ExplosiveKnockback |
+| 2 | DirectSun | 13 bars at once (#15-#27, rec18): direct sun heat, wall lee, mountain shade, sand glare, and more | 2026-12-11 | "selftest_sun_heat.py exits rc=1 ... 'a 275x275 raster at Greentide density takes at most 15 ms: the raster took 17.14 ms'" | WITHDRAW twelve timing-only NOs; PARTIAL for inv_decoy_tarp: timing withdrawn, PF12 CHECK retained | 422,383 tokens; fix eb0ae156b9 | VJ DirectSun |
+| 3 | GimmeSomeSlack | sc_shock_floor_live, SF1_unpowered_floor_harmless (#53, rec35) | 2026-12-10 | "SF1_unpowered_floor_harmless FAIL ... 'shocks': 2 ... 'shocks': 3 ... 'electrified water'" | RETAIN as CHECK: the red came from a different plant, so it did not prove the dead-floor detector; later isolated red and real-build green passed | 329,202 tokens; 6 commits (e.g. be46e21b96) | VJ GimmeSomeSlack |
+| 4 | Ignition | fire_start_mark (#87, rec77) | 2026-12-12 | "at tick 2044 that cell shows only a flame, and no mark can be told apart" | RETAIN as CHECK: the scene omitted the promised after-fire look and its decider could not detect an invisible mark; later repaired and passed | 156,012 tokens | VJ Ignition |
 | 5 | Pyrelands | sc_grass_regreens (regrow_v6) | 2026-12-14T11:07 | "VERDICT: NO / CONFIDENCE: high / WHY: Most of the patch remains grey and bare, especially across the broad center. Green vegetation is concentrated around the edges" | Colour that no bar names. The user overruled it. See the note below the table. | Fix 9a272ac658, a redeploy and a rerun (regrow_v6f; nobody read its verdict). The PASS at 16:46 is the user's ruling on the first run, not a rerun. Tokens unknown | `design/concepts/Pyrelands/version/in_game/visit_6/rows.jsonl`; `.../visit_6/evidence/judges/regrow_v6.txt` |
-| 6 | LeaningScrub | DEFS_LINT_MULTI_NAME_FIELDS_FALSE_ERRORS (Polish against the check) | 2026-12-12/13 | the fault id (lint false errors) | Lint tooling | Fix c5c5e43071, shared with 2 BAR faults; tokens unknown (cycle_1 spent 2,828,695 + 495,600 tokens over 7 faults) | `design/concepts/LeaningScrub/version/blind_challenge/cycle_1/lane2/faults.json` |
+| 6 | LeaningScrub | DEFS_LINT_MULTI_NAME_FIELDS_FALSE_ERRORS (Polish against the check) | 2026-12-12/13 | the fault id (lint false errors) | ALREADY POLISH: class Polish, bar null, bars empty; remove from NO counts | Fix c5c5e43071, shared with 2 BAR faults; tokens unknown (cycle_1 spent 2,828,695 + 495,600 tokens over 7 faults) | `design/concepts/LeaningScrub/version/blind_challenge/cycle_1/lane2/faults.json` |
 
 Note on row 5, regrow_v6:
 - The bar says "largely green again within about a week", and the census read 0.781 regrown.
 - The demand for "green, not grey ash over grass" came from an agent-written test_table `observes` line. That line is our own rule, not a bar.
 - The chain: walk-look fix 42e58bda32 (RM_DeepAshPlantLook, for walk defects PY4#5 and PY3#7) drew the regrown grass ash-dusted, and that led to this NO.
 
-### 3. CHECK NOs: a check that cannot see a broken bar (49; these stand)
+### 3. CHECK NOs: a check that cannot decide a stated bar (54; these stand)
 
 Each line gives the bar words that the NO quotes, from the refusal's `crit_why`.
-- **DirectSun, 14.**
+- **DirectSun, 15.**
+  - inv_decoy_tarp, #27: PF12 is an always-true false-shade guard that removes perceived shade while the old check still passes its own case. The timing ground is withdrawn; this CHECK ground stands.
   - T_PLANET_FIXED_SUN, #3-#13. The bar says "the glow replaces the borrowed tidal-lock light, the flare hides and the world view pins the sun". Planted faults in the sun math, the compile entries and the substellar point all passed.
   - Rounds rec6 (shared), 7, 8, 11, 13 and 14: 1,704,421 tokens plus the rec6 share. Commits: 76258dc84e, 8c4432ab2a, 368a22d1fc, b9e6e2598c, d60739b3b6, 1975cb1f3a.
   - inv_tree_crowns, #14. The bar "names the radius as 0.8 x drawn/2"; plant P10b set 0.5 and "ALL PASS". 1,213,609 tokens.
   - one_rule_every_map, #29: plant PF13, a condition that lengthens shadows, passed. Shared rec19.
   - inv_settings, #30. The bar "states plainly which rows ship on"; a planted `sandGlareEnabled = false` passed. 1,296,784 tokens.
-- **ExplosiveKnockback, 6.**
+- **ExplosiveKnockback, 8.**
+  - #32 and #33: the stale wording grounds are withdrawn, but Bomb force 0.5, palm impactFactor 1 and grav-ram mass limit 100 passed the checks despite breaking their experiences.
   - #31: a Bomb force planted at 0.5 passed the lint.
   - #34 and #39: the settings sweep tests its own mirror; plant P7 passed.
   - #36: a planted `FleckMaker.Static` smoke passed.
   - #37: the deleted gas-shove record passed.
   - #38: the deleted heavy-threshold slider passed.
   - Rounds rec5 (shared), rec8 1,008,153, rec11 407,412.
-- **GimmeSomeSlack, 1.**
+- **GimmeSomeSlack, 2.**
+  - #53: the dead-floor plant was not shown detected; an electrified-water co-plant supplied the red. The later isolated plant was red and the real build green.
   - #55 wall_lamp_takes_looks (unsure). The bar is "a clear ... visual claim about four looks in four facings", and the live scene staged only some looks and facings. There is no planted fault, but the gap is inside the stated bar. 124,237 tokens.
-- **Ignition, 26.**
+- **Ignition, 27.**
+  - #87 fire_start_mark: the scene never captured after the fire and the decider could not see an invisible mark. The premature visual inference is discarded; the missing after-fire proof is CHECK, later repaired and passed.
   - each_effect_once (T_HANDOFF_CENSUS), 17 NOs. Planted second producers of one effect all read "HANDOFF_CENSUS: PASS". 15 rounds (rec32-rec63), 10,278,954 tokens, plus shares of rec24 and rec25; 17 commits.
   - #57: the bar says "the fire enters from the upwind edge and waits when that edge has no safe fuel", and the check never fuels a side-edge case. The same gap later showed as BAR NOs #67 and #68 against the mod.
   - #58 and #63, blast smoke "dark at the root" and "gone in a while": the limits move with the code under test.
@@ -293,4 +298,6 @@ The look's words are quoted as recorded. "c" means the defect was carried over f
 
 ### 6. What this page does not do
 
-This page changes no recorded verdict, row, fault or ledger entry. The Conductor and the user decide whether any NO above is withdrawn or overruled.
+The source verdicts, rows and faults remain historical evidence. The [decision on the twenty candidates](judge_pedantry_decision_2026-12-15.md)
+withdraws thirteen whole NOs and the unsupported grounds of three mixed NOs; Pyrelands was already overruled by the user.
+The five retained CHECK findings and the existing later PASSes keep their effect. The lint entry was already Polish.
