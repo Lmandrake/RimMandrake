@@ -211,6 +211,25 @@ def t_a_plan_is_landed_only_on_origin():
         "r1": r1, "r2": r2, "r3": r3, "r4": r4, "r5": r5}
 
 
+def t_read_opens_the_page_once():
+    """waste read 106 (2026-12-16): read() opened the page twice, once for the text and once for landed()'s bytes;
+    one read serves both, with the same reading (a CRLF page parses as before)."""
+    import builtins
+    repo = Repo(good())
+    crlf = Repo(good().replace("\n", "\r\n"))
+    real, opened = builtins.open, []
+
+    def counting(f, *a, **k):
+        if str(f).endswith(LP.PLAN):
+            opened.append(f)
+        return real(f, *a, **k)
+    with patch("builtins.open", counting):
+        r = LP.read(repo.root, MOD)
+    n = len(opened)
+    r2 = LP.read(crlf.root, MOD)
+    return (n == 1 and r["state"] == LP.OK and r2["state"] == LP.OK), {"page_opens": n, "r": r, "crlf": r2}
+
+
 # ------------------------------------------------------------------ the gate
 OK_PLAN = {"state": "OK", "why": ["planted"], "runs": {"sc_front": "front", "sc_fast": "room"}, "page": "p", "path": ""}
 
@@ -416,7 +435,7 @@ def main():
     tests = (t_a_plan_decides_every_locked_bar, t_a_plan_names_real_scenarios_and_checks,
              t_a_bar_may_name_two_offline_checks,
              t_each_scenario_has_its_readings_before_the_run, t_a_plan_is_minimal, t_a_plan_is_of_the_locked_version,
-             t_a_plan_is_landed_only_on_origin, t_the_live_card_waits_for_the_build_and_offline_cards,
+             t_a_plan_is_landed_only_on_origin, t_read_opens_the_page_once, t_the_live_card_waits_for_the_build_and_offline_cards,
              t_the_live_card_waits_for_a_landed_plan, t_a_fast_add_row_waits_only_for_the_plan,
              t_live_row_refuses_a_run_the_gate_refuses, t_an_incomplete_range_refuses_only_the_authorized_pass,
              t_the_move_into_in_game_waits_for_the_plan,

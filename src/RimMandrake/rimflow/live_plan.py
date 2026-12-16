@@ -200,16 +200,18 @@ def _git(root, *args):
     return p, None
 
 
-def landed(root, mod):
-    """-> (True | False | None, why). True when origin/main holds the page with the clone's bytes; None: could not look."""
+def landed(root, mod, mine=None):
+    """-> (True | False | None, why). True when origin/main holds the page with the clone's bytes; None: could not look.
+    mine: the page's bytes when the caller has read them already (read() reads the page once)."""
     rel = rel_path(mod)
-    try:
-        with open(os.path.join(root, rel), "rb") as fh:
-            mine = fh.read()
-    except FileNotFoundError:
-        return False, "no %s in the clone" % rel
-    except OSError as e:
-        return None, "the page could not be read: %s" % e
+    if mine is None:
+        try:
+            with open(os.path.join(root, rel), "rb") as fh:
+                mine = fh.read()
+        except FileNotFoundError:
+            return False, "no %s in the clone" % rel
+        except OSError as e:
+            return None, "the page could not be read: %s" % e
     p, err = _git(root, "rev-parse", "--verify", "-q", "origin/main")
     if p is None or p.returncode != 0:
         return None, "origin/main could not be read (%s)" % (err or "git rev-parse exited %s" % p.returncode)
@@ -242,8 +244,10 @@ def read(root, mod):
     """-> {"state": OK | REFUSED | CNL, "why": [...], "runs": {check id: scenario}, "path": path to pass, "landed"}."""
     out = {"state": CNL, "why": [], "runs": {}, "path": path_to_pass(mod), "landed": None, "page": rel_path(mod)}
     try:
-        with open(os.path.join(root, rel_path(mod)), encoding="utf-8") as fh:
-            text = fh.read()
+        with open(os.path.join(root, rel_path(mod)), "rb") as fh:
+            mine = fh.read()
+        # the text as a text-mode open reads it (UTF-8, universal newlines); the bytes serve landed() below
+        text = mine.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     except FileNotFoundError:
         out.update(state=REFUSED, why=["there is no live plan: %s is absent" % rel_path(mod)], landed=False)
         return out
@@ -261,7 +265,7 @@ def read(root, mod):
     plan = parse(text)
     why = check(plan, lb["ids"], lb.get("version"), tt.get("tests"))
     out["runs"] = {r: s["name"] for s in plan["scenarios"] for r in s["runs"]}
-    is_landed, lwhy = landed(root, mod)
+    is_landed, lwhy = landed(root, mod, mine)
     out["landed"] = is_landed
     if why:
         out.update(state=REFUSED, why=why)
