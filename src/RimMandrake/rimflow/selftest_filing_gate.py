@@ -1328,6 +1328,26 @@ def t_old_defers_do_not_leave_filing_refusals():
           len(left) == 1 and left[0]["door"] == "file", left)
 
 
+def t_the_door_reads_the_run_facts_only_for_a_class_that_needs_them():
+    calls = []
+
+    def facts():
+        calls.append(1)
+        return LIVE, lambda m: m == "FlowWorks", None
+    st = scratch("facts_need")
+    for nn in (None, "no-tool: the bridge has no tool to read the pit cover's hit points", "maybe: something"):
+        FG.at_door("file", "RIMMANDRAKE_SOME_WORK_LEFT_HERE", "t", "bug", unit=UNIT, owner=False, program="",
+                   not_now=nn, did_it=None, not_worth_it=None, state_dir=st, facts_fn=facts, look_sha=lambda s: {},
+                   now="2026-11-24T00:00:00Z")
+    check("no facts read for a set-down whose class reads none (%d reads)" % len(calls), not calls, len(calls))
+    for nn in ("files-held: rm-detached-bench-other-run-2 edits cli.py", "other-mod: FlowWorks, the pit cover scene"):
+        before = len(calls)
+        d = FG.at_door("file", "RIMMANDRAKE_SOME_WORK_LEFT_HERE", "t", "bug", unit=UNIT, owner=False, program="",
+                       not_now=nn, did_it=None, not_worth_it=None, state_dir=st, facts_fn=facts, look_sha=lambda s: {},
+                       now="2026-11-24T00:00:00Z")
+        check("facts read once for %s, and it files" % nn.split(":")[0], len(calls) == before + 1 and d.go, (calls, d))
+
+
 def main():
     tests = (
         t_a_helper_work_ticket_with_no_evidence_is_refused,
@@ -1382,6 +1402,7 @@ def main():
         t_the_judge_call_is_one_bare_model_call,
         t_waits_and_notes_bypass_the_filing_gate,
         t_old_defers_do_not_leave_filing_refusals,
+        t_the_door_reads_the_run_facts_only_for_a_class_that_needs_them,
     )
     for fn in tests:
         print(fn.__name__)

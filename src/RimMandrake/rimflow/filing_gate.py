@@ -60,6 +60,7 @@ REQUIREMENTS = collections.OrderedDict((
     ("other-mod", "the work belongs to another mod, not to the mod of this run, and the set-down names that mod's "
                   "folder."),
 ))
+FACT_CLASSES = ("files-held", "other-mod")   # the classes whose check reads the facts of this machine (decide, facts)
 CLASSES = REQUIREMENTS   # the class names (`--help`, the count by class); the text of each is its requirement
 NO_CLASS = ('A valid set-down shows, with evidence that a reader can check, why this run cannot do the work. For example: '
             'the fix is still unknown after a real attempt that you describe. The form is '
@@ -398,7 +399,9 @@ def at_door(door, iid, title, kind, unit, owner, program, not_now, did_it, not_w
         err = record_resolution(unit, state_dir, "dropped", iid, now=now, why=why) if unit else None
         return Door(False, 0, "nothing filed: %s dropped as not worth the touch: %s" % (iid, why), {"why": why},
                     _err(err))
-    got = tuple(facts_fn()) if unit and not owner and not program else (None, lambda m: False)
+    # only files-held and other-mod read the run facts (decide); facts reads every run record and asks systemd of each
+    needs = (not_now or "").partition(":")[0].strip().lower() in FACT_CLASSES
+    got = tuple(facts_fn()) if needs and unit and not owner and not program else (None, lambda m: False)
     live, mod_exists, own = (got + (None,))[:3]
     own, own_why = (own, "") if isinstance(own, str) else own_mod_read(own)
     d = decide(kind, unit, owner, program, not_now, live, mod_exists, own_mod=own)

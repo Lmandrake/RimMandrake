@@ -28,7 +28,7 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
   and sets a unit of its own gets the whole gate; the unit it inherited from its run (the `RM_ROLE_UNIT` in the launch
   env of its nearest test program, `/proc/<pid>/environ`) is not its own.
 - **the-live-runs.** The units that `detached_helper` shows launching or running, and the Dispatcher roles' runs that its state shows running (`rm-role-<name>-<n>`), or `None` when the detached records cannot be read.
-- **the-mod-folders.** A function that says if a folder of that name is in `design/concepts/` or `src/RimMandrake/`.
+- **the-mod-folders.** A function that says if a folder of that name is in `design/concepts/`, `src/RimMandrake/`, `src/RimStarWars/` or `src/RimUtinni/`.
 - **the-mod-of-the-run.** `RM_CONTROL_MOD` in the env of the filing unit's launch record (`detached_helper.py`; every
   maturation and Dispatch launch sets it), or `None` when the record cannot be read, has no such key, or says `none`.
 - **the-filing-transcript.** The transcript of the filing run, found by `harness_transcript.find` from the filing
@@ -136,6 +136,10 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
   `--strict-mcp-config` and `--no-session-persistence`, in an empty folder, with the model of the environment.
 - **waits-and-notes-bypass-the-filing-gate.** A note, wait or block uses its own command checks and creates no filing
   refusal.
+- **the-door-reads-the-run-facts-only-for-a-class-that-needs-them.** The door reads the live runs, the mod folders and
+  the mod of the run (`facts`) only for a set-down of class `files-held` or `other-mod`, the two classes that read
+  them; a filing with no `--not-now` or of another class reads none (`facts` reads every run record and asks systemd or
+  the run's host of each live one).
 - **old-defers-do-not-leave-filing-refusals.** Historical defer records do not add or resolve a filing refusal.
 - **a-run-mod-that-cannot-be-read-is-not-a-refusal.** When the mod of the run cannot be read, `other-mod` is filed, the
   record says `could not look` (`own_mod`), and the door prints one note on stderr.
