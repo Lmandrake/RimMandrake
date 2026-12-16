@@ -33,6 +33,11 @@ class Cases(unittest.TestCase):
         scope=J.compute_scope(['bar'],last_passes={'bar':prior},kind='live_game',current_build='new',mod_list_hash='new-list',scene_input=self.stamp())
         self.assertEqual(scope['skipped'],['bar'])
         self.assertEqual(O._picture_look_owed(current)({'bar':prior}),{})
+        # Source membership alone cannot describe how this scene's reading changed.
+        with patch.object(J,'_commit_json',return_value={'bars':[{'id':'bar'}]}),patch.object(J,'_item_touched_since',return_value=True):
+            relation=O._look_relate('.', 'InputFixture', {}, 'new-commit', picture=True)
+            self.assertEqual(relation({'bar':dict(prior,commit='old-commit')}),{'bar':'untouched'})
+            self.assertEqual(relation({'bar':dict(prior,commit='old-commit',source='his_walk')}),{'bar':'touched'})
         sealed=dict(prior,sealed=True,kind='live_game',passed=[{'clause':'bar'}])
         self.assertEqual(J.card_looks_complete(['bar'],[sealed],'now',kind='live_game',current_build='new'),(True,[]))
 

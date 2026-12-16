@@ -509,11 +509,13 @@ def _look_item_tests(tt, item):
     return {}
 
 
-def _look_relate(root, mod, tt, new_commit):
+def _look_relate(root, mod, tt, new_commit, *, picture=False):
     """-> relate(passed) for a look at `new_commit`: the look scope's own relation (judge_beside._item_touched_since,
     read on the test table at the look's commit), so a bar the scope leaves out is the bar this detector calls
     untouched, and a bar whose own text or checks changed is owed, never OVER (DirectSun 0.1.0 look
-    LOOK-DirectSun-blind_round-1-387495, 2026-12-11; selftest_look_scope_matches_overmeasure.py)."""
+    LOOK-DirectSun-blind_round-1-387495, 2026-12-11; selftest_look_scope_matches_overmeasure.py).
+    Picture passes instead stand by scene identity and recorded applicability evidence; source membership alone
+    says nothing about their reading. Earlier-version walk passes keep their existing source relation."""
     import judge_beside as JB
 
     def relate(passed):
@@ -527,6 +529,9 @@ def _look_relate(root, mod, tt, new_commit):
         table_bars = {b["id"]: b for b in bars or () if isinstance(b, dict) and b.get("id")}
         states = {}
         for li, prec in passed.items():
+            if picture and (prec or {}).get("source") != "his_walk":
+                states[li] = "untouched"  # scene identity and recorded evidence decide picture applicability
+                continue
             p_sha = (prec or {}).get("commit") or (prec or {}).get("mod_sha")
             if not p_sha:
                 states[li] = "unreadable"
@@ -623,7 +628,7 @@ def disk_looks(root, mod, version):
             "scope": list(rec.get("scope") or ()),
             "prior_passes": dict(k_prior),
             "walk_passes": dict(walk_passes),
-            "relate": _look_relate(root, mod, tt, commit),
+            "relate": _look_relate(root, mod, tt, commit, picture=kind_key in PICTURE_LOOK_KINDS),
             "owed": _picture_look_owed(rec) or _repaired_look_owed(rec, cur_rows[:idx]),
         })
         _apply_verdict_to_prior(k_prior, rec)
