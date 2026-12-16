@@ -77,3 +77,12 @@ The two promises are on the page: `design/specs/2026-11-23-guiding-prose-check/b
   Each was not timed by itself.
 - The live run-record store on SteveDesktop: COULD NOT LOOK from this Mac.
 - `rm-guiding-prose.timer` being enabled, and the branches that run in real use: not measured (no systemd on macOS).
+
+## After the landing
+
+The repair landed as `589329b0559f`. `fresh_reader.py read --fix 589329b0559f` on both code files printed "No paths need
+a fresh read.": `flag_kind` reads both files as FLAGGED (`older`), and a FLAGGED file is not read again
+(`src/RimMandrake/rimflow/roles/code_review.md`). `code_review_status.py check` reads `guiding_prose.py` DIRTY only
+because `selftest_role_models_from_store.py` exits 1 (`seat_windows.conductor.model='us.anthropic.claude-opus-5-5'
+breaks seat_windows.known_claude_models`). That test fails the same way with the source of origin/main `8db6ce42e2`
+on this Mac, so the red is pre-existing and is not caused by this repair.
