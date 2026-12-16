@@ -113,7 +113,8 @@ finally:
 
 
 def _two_shard_repo():
-    """base: shards KEEP and DROP; tip: KEEP unchanged, DROP loses its first line."""
+    """base: shards KEEP, DROP and RENAME_SRC; tip: KEEP unchanged, DROP loses its first line,
+    RENAME_SRC is `git mv`'d unchanged to RENAME_DST, and a new malformed code_review/flags shard is added."""
     import subprocess
     import tempfile
     root = tempfile.mkdtemp(prefix="ledger_lint_changed_")
@@ -121,25 +122,34 @@ def _two_shard_repo():
     g("init", "-q")
     g("config", "user.email", "selftest@example.invalid")
     g("config", "user.name", "selftest")
+    g("config", "diff.renames", "true")
     os.makedirs(os.path.join(root, L.SHARD_DIR))
-    keep, drop = L.SHARD_DIR + "/KEEP.jsonl", L.SHARD_DIR + "/DROP.jsonl"
-    for p, body in ((keep, A + "\n"), (drop, A + "\n" + B + "\n")):
+    keep = L.SHARD_DIR + "/KEEP.jsonl"
+    drop = L.SHARD_DIR + "/DROP.jsonl"
+    rename_src = L.SHARD_DIR + "/RENAME_SRC.jsonl"
+    rename_dst = L.SHARD_DIR + "/RENAME_DST.jsonl"
+    new_flag = "infrastructure/state/code_review/flags/NEW.jsonl"
+    for p, body in ((keep, A + "\n"), (drop, A + "\n" + B + "\n"), (rename_src, A + "\n" + B + "\n")):
         with open(os.path.join(root, p), "w") as fh:
             fh.write(body)
-    g("add", keep, drop)
+    g("add", keep, drop, rename_src)
     g("commit", "-q", "-m", "base")
     g("tag", "base")
     with open(os.path.join(root, drop), "w") as fh:
         fh.write(B + "\n")
-    g("add", drop)
-    g("commit", "-q", "-m", "drop a line")
-    return root, keep, drop
+    g("mv", rename_src, rename_dst)
+    os.makedirs(os.path.join(root, os.path.dirname(new_flag)), exist_ok=True)
+    with open(os.path.join(root, new_flag), "w") as fh:
+        fh.write(A + "\n{torn\n")
+    g("add", drop, new_flag)
+    g("commit", "-q", "-m", "drop a line, rename a shard, add malformed flag shard")
+    return root, keep, drop, rename_src, new_flag
 
 
 # A push whose range leaves a shard's blob unchanged cannot drop that shard's lines, so the
 # pre-push lint (rev and base given) reads only the shards that `git diff base rev` names
 # (tail_profile REPORT.md: the full read cost 3.1-3.3 s per push on Archmagi).
-_root, _keep, _drop = _two_shard_repo()
+_root, _keep, _drop, _rename_src, _new_flag = _two_shard_repo()
 _read = []
 _orig_content, _orig_blob_at = L.content, L.blob_at
 L.content = lambda root, rev, path: (_read.append(path), _orig_content(root, rev, path))[1]
@@ -147,8 +157,9 @@ L.blob_at = lambda root, rev, path: (_read.append(path), _orig_blob_at(root, rev
 try:
     got = L.lint(_root, "HEAD", "base")[0]
     check("rev+base: an unchanged shard is not read", _keep in _read, False)
-    check("rev+base: a changed shard with a dropped line is still NOT_APPEND",
-          sorted({(f[0], f[1]) for f in got}), [("NOT_APPEND", _drop)])
+    check("rev+base: changed, renamed, and newly added code_review/flags shards are all linted",
+          sorted({(f[0], f[1]) for f in got}),
+          sorted([("NOT_APPEND", _drop), ("NOT_APPEND", _rename_src), ("MALFORMED", _new_flag)]))
     _read.clear()
     L.lint(_root, None, "base")
     check("worktree lint still reads every shard", _keep in _read, True)
