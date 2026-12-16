@@ -37,16 +37,19 @@ def t_one_submission_counts_the_record_store_once():
             return real_open(path, mode, *a, **kw)
 
         for attempt in range(2):
+            if attempt == 1:
+                with open(R.records_path(), "a", encoding="utf-8") as f:
+                    f.write(json.dumps(recorded[0], sort_keys=True, ensure_ascii=False) + "\n")
             verdict["sha"] = "attempt%d" % attempt
             reads.clear()
             with patch("builtins.open", opened), patch.object(R, "status", return_value="UNTESTED"):
                 result = R.submit(verdict, given, now=1797410000 + attempt)
             assert result["ok"] and not result["counted"] and not result["cached"], result
-            assert len(reads) <= 1, "whole record counts in one submit: %s" % len(reads)
+            assert len(reads) == 1, "whole record counts in one submit: %s" % len(reads)
             got = R.counters()["cache"]
             pointers = sorted(int(ent["pointer"].rsplit(":", 1)[1]) for ent in got.values()
                               if ent["sha"] == verdict["sha"])
-            start = len(recorded) + attempt * 4 + 1
+            start = len(recorded) + attempt * 5 + 1
             assert pointers == list(range(start, start + 4)), pointers
             for ent in got.values():
                 if ent["sha"] == verdict["sha"]:
