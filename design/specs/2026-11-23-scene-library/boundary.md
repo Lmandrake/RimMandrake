@@ -148,8 +148,9 @@ Later lists beside this page: `polish.md`.
 
 ## THE FIVE NAMES OF 0.3.0 (`scene_names.py`)
 
-Code: `src/RimMandrake/Utils/scene_names.py` (all of it): `scene.contract`, `s.stage`, `s.act` (the verbs `damage`, `job`,
-`place`, and `s.act.batch()`), `s.read`, `s.read_many`, `s.shot`. Item: `RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP`.
+Code: `src/RimMandrake/Utils/scene_names.py` (all of it): `scene.contract`, `s.stage`, `s.act` (`damage`, `draft`,
+`excavate`, `explode`, `fire`, `job`, `place`, `tune`, `vent_gas`, and `s.act.batch()`), `s.read`, `s.read_many`,
+`s.focus`, `s.shot`. Item: `RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP`.
 Each promise below has a check of its name in `src/RimMandrake/Utils/selftest_scene_conversion.py`, against the same fake game;
 the replies of the new hands there are made from their wire pages, not recorded. `--mutants` plants four wrong codes.
 
@@ -186,9 +187,9 @@ mod does only through its own UI path (it goes through `s.raw`, and the run is E
   through, and a Wear of a kept apparel reaches the game (`t_every_staging_verb_refuses_a_cut_def`). Not survived: a thing
   made by `s.raw` or taken by `take=`, a terrain def, or a cut list that cannot be read here (then nothing is refused).
 - **load-answers-the-known-load-windows-only.** At the end of the settle after a load, each window that
-  `quiet_site.MODAL_HANDLERS` names gets its one approved answer (VEF's `Dialog_NewFactionSpawning`, which opens a few frames
-  after the load returns: "Do nothing", the save's world unchanged), and the settle phase says what it answered. Any other window stays open, for the calm to refuse by name
-  (`test_load_answers_the_known_load_windows_only`).
+  `quiet_site.MODAL_HANDLERS` names gets its one approved answer. For VEF's `Dialog_NewFactionSpawning`, that answer is
+  "Don't ask for this faction again". It leaves the world unchanged and saves the answer. The settle phase says what it
+  answered. Any other window stays open, for the calm to refuse by name (`test_load_answers_the_known_load_windows_only`).
 - **a-thing-may-be-staged-unowned.** A thing spec takes `faction`: `player` is the default, `none` stages it with no
   faction (`JawaBenchMapInfoTools.ResolveFactionAliasOrDef`), and a value that is not a name is `BAD_ARGS`. A wall the player
   owns is a roof holder that vanilla's auto-roof marks a closed room by (live pass 3 dn_calm_air, 2026-12-03: a lane of
