@@ -281,12 +281,18 @@ def sweep(apply, now=None, root=CONCEPTS, items=None, runner=None):
 def safe_sweep(apply, now=None):
     """The tick's call: never raises. -> (rows, None) or (None, cause)."""
     try:
-        try:
-            import fleet_mods
-            _, w = fleet_mods.ledger()
-            items = w.items
-        except Exception:       # noqa: BLE001 - a closed: condition then reads could not look; nothing is lifted on it
-            items = None
+        import control as C
+        items = None
+        # only a closed: end reads the ledger; its replay took 1.25 s per 60 s tick (waste read 107, 2026-12-16).
+        # A closed: off written between this scan and sweep's reads could not look, and the next tick lifts it.
+        if any(not _his(s) and (_end_of(s) or {}).get("kind") == "closed"
+               for s in C.switches(now=time.time() if now is None else now)):
+            try:
+                import fleet_mods
+                _, w = fleet_mods.ledger()
+                items = w.items
+            except Exception:       # noqa: BLE001 - a closed: condition then reads could not look; nothing is lifted on it
+                items = None
         return sweep(apply, now, items=items), None
     except Exception as e:      # noqa: BLE001
         return None, "could not look: %s: %s" % (type(e).__name__, e)

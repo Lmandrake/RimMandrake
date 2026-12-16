@@ -266,6 +266,28 @@ def t_the_tick_and_the_page_read_it():
     assert "boom" in "\n".join(MN.offs_md({"offs": {"could_not_look": "boom"}}))
 
 
+def t_the_tick_reads_the_ledger_only_for_a_closed_end():
+    """Waste read 107: safe_sweep replayed the whole ledger (13,485 items, 1.25 s measured 2026-12-16) on each 60 s
+    tick although only a closed: end reads it. No unheld off with a closed: end: 0 ledger reads; one: 1, and it lifts."""
+    import fleet_mods
+    C, root = fresh()
+    C.switch("mod:GSS", True, "until ready", now=NOW - 60, extra={"end": E().parse("ready:GSS")})
+    C.switch("mod:HIS", True, "his", now=NOW - 60, owner_said="hold it", extra={"end": E().parse("closed:A")})
+    calls = []
+
+    def led():
+        calls.append(1)
+        return None, NS(items=items(A="done"))
+    with patch.object(fleet_mods, "ledger", led):
+        rs, cause = E().safe_sweep(False, now=NOW)
+        assert cause is None and len(rs) == 2, (rs, cause)
+        assert len(calls) == 0, "safe_sweep read the ledger %d times with no unheld closed: end" % len(calls)
+        C.switch("stage:6", True, "until A closes", now=NOW - 60, extra={"end": E().parse("closed:A")})
+        rs, cause = E().safe_sweep(True, now=NOW)
+        assert len(calls) == 1, "safe_sweep read the ledger %d times for one closed: end" % len(calls)
+    assert [r["scope"] for r in rs if r.get("lifted")] == ["stage:6"], rs
+
+
 def t_each_limit_names_its_danger():
     src = open(os.path.join(HERE, "pipe_off_end.py")).read()
     m = re.search(r"^# budget: .*\n(?:# budget: .*\n)*CMD_DEADLINE_S = ", src, re.M)
@@ -427,7 +449,7 @@ def main():
              t_undo_preserves_literal_shell_arguments,
              t_his_holds_are_never_touched, t_every_off_shows_its_reason_age_and_end, t_the_tick_and_the_page_read_it,
              t_each_limit_names_its_danger, t_the_newest_readiness_list_decides,
-             t_one_git_read_primes_every_readiness_time]
+             t_one_git_read_primes_every_readiness_time, t_the_tick_reads_the_ledger_only_for_a_closed_end]
     for t in tests:
         try:
             t()
