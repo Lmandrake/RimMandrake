@@ -9,9 +9,9 @@ Exit 0 all pass, 1 a promise broke.
 
     python3 src/RimMandrake/rimflow/selftest_run_end_wake_slim.py
 """
-import inspect
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -62,9 +62,8 @@ def one_wake(session, rd, tx_path=None):
     with open(RW.armed_path(STATE), "w") as f:
         json.dump({"pid": 99, "window_pid": 4242, "session_id": session}, f)
     RW.post("u%d" % N[0], "success (exited 0)", p, "ITEM_%d" % N[0], root=STATE, alive=lambda pid: True)
-    kw = {"tx_path": tx_path} if "tx_path" in inspect.signature(RW.wait).parameters else {}   # red on the parent by
     code, text = RW.wait(session, 4242, root=STATE, me=99, alive=lambda pid: True, max_wait=5,  # budget: fixture
-                         sleep=lambda s: None, state=lambda: RW.state_block(rd, now=1795660857), **kw)  # TypeError
+                         sleep=lambda s: None, state=lambda: RW.state_block(rd, now=1795660857), tx_path=tx_path)
     return text
 
 
@@ -148,6 +147,10 @@ def t_a_could_not_look_row_always_prints():
           second)
 
 
+def _cleanup():
+    """Remove TMP: each run wrote 44 files (168 KB) there and left them behind."""
+    shutil.rmtree(TMP, ignore_errors=True)
+    return not os.path.exists(TMP)
 
 
 def guarded(t):
@@ -163,6 +166,8 @@ def main():
     guarded(t_a_fresh_window_reads_it_whole)
     guarded(t_a_compacted_window_reads_it_whole)
     guarded(t_a_could_not_look_row_always_prints)
+    cleaned = _cleanup()
+    check(cleaned, "the selftest removes its temp dir (%s) when it ends" % TMP)
     for ok, what, got in RESULTS:
         print(("PASS " if ok else "FAIL ") + what)
         if not ok and got is not None:
