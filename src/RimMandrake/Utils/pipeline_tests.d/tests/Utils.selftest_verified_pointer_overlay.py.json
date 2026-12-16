@@ -2,6 +2,7 @@
   "test": "src/RimMandrake/Utils/selftest_verified_pointer_overlay.py",
   "seconds": 3,
   "inputs": [
+    "design/specs/2026-12-15-dispatch-sync-cost/boundary.md",
     "src/RimMandrake/Utils/verified_pointer.py",
     "src/RimMandrake/Utils/seat_sync.py",
     "src/RimMandrake/rimflow/maturation_dispatch.py"

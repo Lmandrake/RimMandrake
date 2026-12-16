@@ -392,14 +392,6 @@ A check holds a place inside a budget by its record: real catches per second of 
   (RIMMANDRAKE_REPAIR_RUNNER_HAND_PATH_FROZE_TICK).
   `ops_clocks.py check` does not count a path that holds the
   overlay's bytes as a local edit of the deploy (`verified_pointer.laid_paths`); a hand edit still counts.
-- **overlay_imports_grep_reads_only_python_callers.** The overlay compatibility search reads only pipeline Python
-  callers that enter its decision, in bounded literal path batches. Mod assets, other non-Python files and selftests
-  are not searched. Compatible and incompatible caller decisions stay the same. Test:
-  `src/RimMandrake/Utils/selftest_verified_pointer_overlay.py`.
-- **collect_import_refs_skips_unbound_expressions.** The overlay import reader walks no expression children when
-  the scope has no bound repository module alias: such an expression adds no module attribute reference. Direct
-  and nested imports still name their required exports, and expressions in scopes with aliases retain the guard
-  and shadowing rules. Test: `src/RimMandrake/Utils/selftest_verified_pointer_overlay.py`.
 - **runner_overlay_refuses_incompatible_imports.** Before `verified_pointer` lays an overlay (and before `seat_sync` or
   `publish._move_branch` advances HEAD under an overlay), `Overlay.check_or_refuse` parses the resulting pipeline Python
   files and checks that every import and module attribute access (`from m import f` and `m.f`) involving an overlaid or
