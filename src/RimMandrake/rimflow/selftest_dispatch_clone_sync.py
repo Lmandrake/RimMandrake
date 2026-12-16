@@ -222,7 +222,8 @@ def t_sync_clone_checks_only_incoming_paths():
 
     fx = Fixture("CloneSyncIncomingFixture")
     try:
-        near, far = "near[1].txt", "unrelated.txt"
+        # An ordinary Git pathspec for near also matches this unrelated sibling.
+        near, far = "near[1].txt", "near1.txt"
         base = "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\n"
         _peer_writes(fx, near, base, "fixture: incoming base")
         _peer_writes(fx, far, base, "fixture: unrelated base")
@@ -230,7 +231,7 @@ def t_sync_clone_checks_only_incoming_paths():
         # This filter is identity: its log measures reads without changing Git's answer.
         log = Path(fx.tmp, "filter.log")
         attrs = Path(fx.root, ".git", "info", "attributes")
-        attrs.write_text("unrelated.txt filter=seen\n", encoding="utf-8")
+        attrs.write_text(f"{far} filter=seen\n", encoding="utf-8")
         fx.git(fx.root, "config", "filter.seen.clean", "echo read >> " + shlex.quote(str(log)) + "; cat")
         _peer_writes(fx, near, base.replace("five", "upstream"), "fixture: incoming edit")
         fx.git(fx.root, "fetch", "-q", "origin", "main")
@@ -254,7 +255,7 @@ def t_sync_clone_checks_only_incoming_paths():
            and Path(fx.root, far).read_text(encoding="utf-8") == "unrelated local edit\n",
            "sync_clone_checks_only_incoming_paths: literal incoming path merges with late edits and unrelated bytes stay")
         # An index-only change must be seen even when the worktree goes back to HEAD's bytes.
-        fx.git(fx.root, "add", "--", near)
+        fx.git(fx.root, "--literal-pathspecs", "add", "--", near)
         Path(fx.root, near).write_text(base, encoding="utf-8")
         changing = {near, *["absent-%d" % n for n in range(1200)]}
         expected = (set(g.lines("diff", "--name-only", "-z", "HEAD"))
