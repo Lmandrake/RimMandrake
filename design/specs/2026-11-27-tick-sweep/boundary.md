@@ -102,5 +102,7 @@ grain), worst chain 0, touched 0. The zeros are not blind: each plant reads its 
   the mod moves every step and never leaves `in_game`: the day-end check reports it, and the step check does not.
 - **swallowed_exception_found.** A stand-in that breaks its contract makes the tick catch a TypeError into a row; the
   sweep reports it as an error case.
+- **root_removed_when_an_importer_exits.** A process that imports the sweep and never calls `main()` leaves no
+  `tick_sweep_*` folder in the temp dir when it exits.
 - **sweep_is_deterministic.** The same regime twice gives the same events and cases.
 - **shipped_tick_sweeps_clean.** The quick grid over the shipped code reads no STUCK case and touches nothing.

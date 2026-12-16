@@ -22,10 +22,12 @@ folder. Every report prints the worst value of each measure, its limit and the c
     tick_sweep.py one <base>.<window>.<offset> [--plant P] one regime, with each mod's rows and the world's events
 """
 import argparse
+import atexit
 import datetime
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import time
@@ -34,6 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RIMFLOW = HERE.parent / "rimflow"
 ROOT = Path(tempfile.mkdtemp(prefix="tick_sweep_"))
+atexit.register(shutil.rmtree, ROOT, ignore_errors=True)    # an importer that never calls main() too
 # the scratch world, set before the tick's code is imported (several modules read their folders at import)
 _ENV = {"RM_MATURATION_DISPATCH_DIR": "state", "RM_WORK_BUNDLE_DIR": "state/work_bundle",
         "RM_CONTROL_DB": "control.db", "RM_DISPATCHER_STATE": "dispatcher",
@@ -451,9 +454,8 @@ def done(w, mod):
 
 # ---------------------------------------------------------------- one regime
 
-def run_regime(reg, hours=24, trace=False):
+def run_regime(reg, hours=24):
     """-> {"stuck": [case], "worst": {...}, "cases": n, "touched": [...], "ticks": n, "s": seconds}."""
-    import shutil
     sd = Path(os.environ["RM_MATURATION_DISPATCH_DIR"])
     shutil.rmtree(sd, ignore_errors=True)
     for p in (os.environ["RM_CONTROL_DB"],):
@@ -769,8 +771,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main())
-    finally:
-        import shutil
-        shutil.rmtree(ROOT, ignore_errors=True)
+    sys.exit(main())

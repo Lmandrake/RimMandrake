@@ -134,6 +134,25 @@ def t_world_calls_are_refused_and_counted():
     del TS.TOUCHED[:]
 
 
+def t_root_removed_when_an_importer_exits():
+    # selftest_control_settings imports the sweep in a child and never calls main(): each run left a 512 KB
+    # tick_sweep_* folder in the temp dir (six seen on 2026-12-16). The child is let through the world guard here only.
+    allowed = {"subprocess.Popen", "_posixsubprocess.fork_exec", "os.posix_spawn", "os.fork", "os.exec"}
+    held = TS.WORLD_EVENTS & allowed
+    TS.WORLD_EVENTS.difference_update(held)
+    try:
+        child = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); import tick_sweep "
+                                "as TS; print(TS.ROOT)", str(HERE)], capture_output=True, text=True,
+                               timeout=120)  # budget: danger=a hung import holds the selftest; the import takes ~1 s
+    finally:
+        TS.WORLD_EVENTS.update(held)
+    lines = child.stdout.split()
+    root = Path(lines[-1]) if lines else None
+    check("root_removed_when_an_importer_exits: an importer that never calls main() leaves no temp folder",
+          child.returncode == 0 and root is not None and root.name.startswith("tick_sweep_") and not root.exists(),
+          "rc %s, root %s exists %s %s" % (child.returncode, root, root.exists() if root else None, child.stderr[-300:]))
+
+
 def t_sweep_is_deterministic():
     a, b = run("mixed.lane_refuses_1h.0", None), run("mixed.lane_refuses_1h.0", None)
     ea, eb = a["results"][0]["events"], b["results"][0]["events"]
@@ -255,7 +274,8 @@ def main(argv):
                   t_refused_load_counted_as_visit_failure_found,
                   t_deploy_given_to_a_steward_that_may_not_stop_the_game_found,
                   t_road_back_hold_read_blocked_with_games_free_found, t_relaunch_loop_that_never_leaves_found,
-                  t_swallowed_exception_found, t_sweep_is_deterministic, t_shipped_tick_sweeps_clean):
+                  t_swallowed_exception_found, t_root_removed_when_an_importer_exits, t_sweep_is_deterministic,
+                  t_shipped_tick_sweeps_clean):
             try:
                 t()
             except Exception as e:  # noqa: BLE001  a check that broke is a FAIL of its promise, by name
