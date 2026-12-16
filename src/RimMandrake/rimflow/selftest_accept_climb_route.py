@@ -25,6 +25,10 @@ os.environ["RM_OPS_WATCH_DIR"] = os.path.join(_TMP, "ops_watch")
 os.environ["RM_WORK_BUNDLE_DIR"] = os.path.join(_TMP, "work_bundles")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(_TMP, "conductor.md")
 os.environ["RM_HANDOFF_JOURNAL"] = os.path.join(_TMP, "handoffs.jsonl")
+# A ledger of the test's own: the climb's end record asks the ledger for the fake ticket's state, which replayed the
+# whole live ledger (21 files, about 3 of this test's 4 seconds) and could see a live item of the same name.
+os.makedirs(os.path.join(_TMP, "ledger", "events"), exist_ok=True)
+os.environ["RIMFLOW_LEDGER"] = os.path.join(_TMP, "ledger", "events.jsonl")
 
 import codex_lane as CL  # noqa: E402
 import effort as EF  # noqa: E402
@@ -509,6 +513,28 @@ def repeat_refusal():
     assert len(h4.claude_starts) == 1, "changed input should be allowed to start again: %r" % rd4["items"][iid]
 
 
+def reads_no_live_ledger():
+    """The climb scenario's end record looks up its fake ticket in a ledger of the test's own, never in the checkout's
+    ledger (a whole replay of the live ledger cost about 3 of this test's 4 seconds at each landing that runs it)."""
+    import model as M
+
+    real = os.path.realpath(M.REAL_LEDGER) + os.sep
+    seen = []
+    orig = M.ledger_files           # called on every read, before tick_scope's parse cache answers
+
+    def spy(path=None):
+        files = orig(path)
+        seen.extend(f for f in files if os.path.realpath(f).startswith(real))
+        return files
+
+    M.ledger_files = spy
+    try:
+        gemini_failed_claude_takes_named_model()
+    finally:
+        M.ledger_files = orig
+    assert not seen, "read %d file(s) of the live ledger, e.g. %s" % (len(seen), seen[:2])
+
+
 def main():
     scenarios = (
         gemini_failed_claude_takes_named_model,
@@ -516,6 +542,7 @@ def main():
         closed_route_waits_with_reason,
         no_climb_record_is_unchanged,
         repeat_refusal,
+        reads_no_live_ledger,
     )
     failed = 0
     try:
