@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-16-modledger-static-metadata/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_modledger_static_metadata.py"
+}

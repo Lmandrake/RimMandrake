@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_modledger_static_metadata.py",
+  "reads": [
+    "src/RimMandrake/rimflow/modledger.py",
+    "src/RimMandrake/rimflow/fixtures/modledger_static_metadata.json",
+    "design/specs/2026-12-16-modledger-static-metadata/boundary.md"
+  ],
+  "seconds": 0.1
+}

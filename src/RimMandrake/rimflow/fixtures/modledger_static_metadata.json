@@ -1,0 +1,341 @@
+{
+  "source": "design/concepts/GimmeSomeSlack/ledger/BACKFILL.jsonl lines 1-15 at 18ee0a9b7b",
+  "events": [
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066110873151,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "spend",
+      "subject": "spend",
+      "body": {
+        "tokens": 12561376,
+        "run": "designer and judging, to the lock"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/VERSION.json"
+      ],
+      "key": "fd4578a65f8dda57",
+      "id": "BACKFILL:6dbf3dd7847d0921",
+      "_shard": "BACKFILL",
+      "_seq": 1
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066111025445,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "stage.accepted",
+      "subject": "stage",
+      "body": {
+        "from": "offline_build",
+        "to": "blind_challenge",
+        "by": "CONDUCTOR",
+        "text": "offline_build -> blind_challenge: Stage 3 exit: every bar has a check that runs; the one walk bar proves at Stage 8",
+        "as_of": "2026-11-14T21:28:26-08:00"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/stage_record.json#moves[0]"
+      ],
+      "key": "702daf6588814f4b",
+      "id": "BACKFILL:14c2eb571c91604c",
+      "_shard": "BACKFILL",
+      "_seq": 2
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066111983506,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:invisible_conduit",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "sc_conduit_invisible"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.invisible_conduit"
+      ],
+      "key": "70219357c9bded90",
+      "id": "BACKFILL:72bee6f1dc5ef070",
+      "_shard": "BACKFILL",
+      "_seq": 3
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066112217452,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:cord_slack_lay",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "T_CORE; T_CORD_GEOMETRY_OFFLINE; sc_cords_slack"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.cord_slack_lay"
+      ],
+      "key": "1ebe120b4bba4835",
+      "id": "BACKFILL:99712b5ea04d301d",
+      "_shard": "BACKFILL",
+      "_seq": 4
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066112456614,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:junction_strips",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "T_CORE; sc_junction_strips; sc_dense_tangle"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.junction_strips"
+      ],
+      "key": "0994c61049598c9d",
+      "id": "BACKFILL:18c3aaf204ae2c36",
+      "_shard": "BACKFILL",
+      "_seq": 5
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066112693866,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:connectivity_truth",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "T_CORE; sc_true_to_grid"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.connectivity_truth"
+      ],
+      "key": "06eaa5e5f496ca24",
+      "id": "BACKFILL:43f6594e2fa99007",
+      "_shard": "BACKFILL",
+      "_seq": 6
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066112935073,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:break_ends_live_dead",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "T_CORE; sc_cut_ends"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.break_ends_live_dead"
+      ],
+      "key": "20b2a7cac7e20fc0",
+      "id": "BACKFILL:f4041622c19f4085",
+      "_shard": "BACKFILL",
+      "_seq": 7
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066113185944,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:rebuild_cost",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "sc_rewire_cost"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.rebuild_cost"
+      ],
+      "key": "1b2bd297c9ee563f",
+      "id": "BACKFILL:fad029f4a619c24f",
+      "_shard": "BACKFILL",
+      "_seq": 8
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066113446495,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:overhead_spans",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "sc_spans"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.overhead_spans"
+      ],
+      "key": "8a1b9fe47363e77a",
+      "id": "BACKFILL:24a8ccaafb9b1735",
+      "_shard": "BACKFILL",
+      "_seq": 9
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066113718927,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:downed_spans",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "sc_fallen_span"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.downed_spans"
+      ],
+      "key": "b36973dd7a436826",
+      "id": "BACKFILL:1e6e1d151301b2af",
+      "_shard": "BACKFILL",
+      "_seq": 10
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066114004754,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:fallen_wire_shock",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "sc_shock; sc_shock_reach"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.fallen_wire_shock"
+      ],
+      "key": "bfa608dda743878f",
+      "id": "BACKFILL:6b058ae670b0d1ac",
+      "_shard": "BACKFILL",
+      "_seq": 11
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066114335189,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:wire_down_alert",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "sc_restring"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.wire_down_alert"
+      ],
+      "key": "f69b1cea6dcfbcf4",
+      "id": "BACKFILL:476a6be4f68d1108",
+      "_shard": "BACKFILL",
+      "_seq": 12
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066114656182,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:restring_job",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "sc_restring"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.restring_job"
+      ],
+      "key": "d005567355d79e46",
+      "id": "BACKFILL:9898d0d919e89d93",
+      "_shard": "BACKFILL",
+      "_seq": 13
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066114979031,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:power_theft",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "T_CORE; sc_tap_theft; sc_statics_new_game"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.power_theft"
+      ],
+      "key": "e8e85f5726bd1f2e",
+      "id": "BACKFILL:39fbd708f9ee5255",
+      "_shard": "BACKFILL",
+      "_seq": 14
+    },
+    {
+      "ts": "2026-11-16T07:11:06Z",
+      "tsn": 1794813066115309771,
+      "mod": "GimmeSomeSlack",
+      "version": "0.1.0",
+      "writer": "BACKFILL",
+      "run": null,
+      "kind": "bar.locked",
+      "subject": "bar:four_styles",
+      "body": {
+        "text": "inventory bar from record.json, proves at stage 6",
+        "decides": "T_CORE; sc_four_looks"
+      },
+      "evidence": [
+        "path:design/concepts/GimmeSomeSlack/version/locked_bars.json",
+        "path:design/concepts/GimmeSomeSlack/version/test_table.json#bars.four_styles"
+      ],
+      "key": "bc3634df4ddac1c6",
+      "id": "BACKFILL:dda2a2018ca8f7f1",
+      "_shard": "BACKFILL",
+      "_seq": 15
+    }
+  ],
+  "offsets": {
+    "BACKFILL": 12345
+  },
+  "offsets_kind": "synthetic metadata; source event bodies are recorded",
+  "views_sha256": "9e9da77fedc8105f105e089de21c76c184d47c1ddd27aa7c330fc7edf11956b0"
+}

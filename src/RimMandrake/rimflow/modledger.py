@@ -90,17 +90,23 @@ class ModLedgerError(Exception):
 _CFG = {}
 
 
-def config(path=CONFIG_PATH):
+def _file_config(path=CONFIG_PATH):
+    """Versioned metadata from the existing file cache, without unrelated operational reads."""
     if path not in _CFG:
         with open(path, encoding="utf-8") as fh:
             _CFG[path] = json.load(fh)
+    return _CFG[path]
+
+
+def config(path=CONFIG_PATH):
+    cfg = _file_config(path)
     # Preserve this public field for existing callers. Refresh it on every access; the store is its only authority.
     values = CS.read_snapshot(("context.holder_max_tokens", "modledger.packet_budget_tokens",
                                "modledger.lease_idle_minutes"))
-    _CFG[path].update(holder_context_ceiling_tokens=values["context.holder_max_tokens"],
-                      packet_budget_tokens=values["modledger.packet_budget_tokens"],
-                      lease_idle_minutes=values["modledger.lease_idle_minutes"])
-    return _CFG[path]
+    cfg.update(holder_context_ceiling_tokens=values["context.holder_max_tokens"],
+               packet_budget_tokens=values["modledger.packet_budget_tokens"],
+               lease_idle_minutes=values["modledger.lease_idle_minutes"])
+    return cfg
 
 
 def default_root():
@@ -141,7 +147,7 @@ def writer_suffix(writer):
 
 
 def kind_allowed(writer, kind):
-    kinds = config()["writers"].get(writer_class(writer), [])
+    kinds = _file_config()["writers"].get(writer_class(writer), [])
     return "*" in kinds or kind in kinds
 
 
@@ -149,7 +155,7 @@ def tokens(text):
     """The estimate: characters / chars_per_token (modledger.json, measured 2026-11-21 at 1.8 on a FlowWorks brief;
     the spec's bytes / 4 counted these texts about 2x low), rounded up. A config without the ratio fails by name."""
     try:
-        r = float(config()["chars_per_token"])
+        r = float(_file_config()["chars_per_token"])
     except KeyError:
         raise ModLedgerError("modledger.json has no chars_per_token: the token estimate cannot be made") from None
     return int(-(-len(text) // r))
@@ -196,7 +202,7 @@ class Refusal(ModLedgerError):
 
 
 def std():
-    return config()["standard"]
+    return _file_config()["standard"]
 
 
 STACK_RE = re.compile(r"```|^\s*at [\w.`<>\[\]]+\(|\bat [A-Z][\w.`]*\.[\w.`<>]+\(|Traceback \(most recent call last\)|"
@@ -734,11 +740,11 @@ def append(root, mod, writer, kind, subject, body=None, version=None, evidence=(
         raise ModLedgerError("authority keys are %s" % (AUTH_KEYS,))
     if kind == "finding.open":
         fix = body.get("proposed_fix")
-        if not isinstance(fix, str) or len(fix.strip()) < config()["proposed_fix_min_chars"]:
+        if not isinstance(fix, str) or len(fix.strip()) < _file_config()["proposed_fix_min_chars"]:
             raise Refusal("proposed_fix", "%d chars" % len(fix.strip()) if isinstance(fix, str) else "missing",
                           ">= %d chars: the precise fix the finder would make (his card 2026-11-15: 'Anyone finding "
                           "anything documents precisely how they would fix it but it goes back to the holder fully "
-                          "informed.')" % config()["proposed_fix_min_chars"], "pass --fix \"<file: the change>\"")
+                          "informed.')" % _file_config()["proposed_fix_min_chars"], "pass --fix \"<file: the change>\"")
     if cls == "OWNER" and not (authority and any(authority.get(k) for k in OWNER_AUTH)):
         raise ModLedgerError("an OWNER event needs his authority: --owner-said, --by-card or --per-ruling")
     if kind == "decision" and not authority:
@@ -1306,7 +1312,7 @@ def _one(text, where=None):
             from . import fulltext
         except ImportError:
             import fulltext  # noqa: E402
-        t = fulltext.clip(t, config()["packet_line_chars"], where)
+        t = fulltext.clip(t, _file_config()["packet_line_chars"], where)
     return t
 
 
@@ -1665,7 +1671,12 @@ def packet(root, mod, budget=None, stale=None):
 # ---- views ----------------------------------------------------------------------------------------------------------
 
 def _offsets(root, mod):
-    return {s: len(_shard_bytes(root, mod, s)) for s in shard_names(root, mod)}
+    def size(shard):
+        try:
+            return os.path.getsize(os.path.join(ledger_dir(root, mod), shard + ".jsonl"))
+        except OSError:
+            return 0
+    return {s: size(s) for s in shard_names(root, mod)}
 
 
 def _header(mod, offsets, body):
@@ -2075,7 +2086,7 @@ def _lint_mod(root, mod, base):
         keys.setdefault(k, model.event_key(_clean(e)))
         if e["kind"] == "finding.open":
             fix = (e.get("body") or {}).get("proposed_fix")
-            if not isinstance(fix, str) or len(fix.strip()) < config()["proposed_fix_min_chars"]:
+            if not isinstance(fix, str) or len(fix.strip()) < _file_config()["proposed_fix_min_chars"]:
                 out.append(("NO_PROPOSED_FIX", rel, e["_seq"], "a finding carries the precise fix its finder would "
                             "make"))
         cls = writer_class(e["_shard"])
@@ -2259,7 +2270,7 @@ def main(argv=None):
     fd = sub.add_parser("find", help="search the ledger: words, a class, his words, a path")
     fd.add_argument("--mod", required=True, help="a mod, or 'all'")
     fd.add_argument("query", nargs="*")
-    fd.add_argument("--class", dest="cls", choices=list(config()["standard"]["subject_classes"]))
+    fd.add_argument("--class", dest="cls", choices=list(_file_config()["standard"]["subject_classes"]))
     fd.add_argument("--kind")
     fd.add_argument("--his", action="store_true", help="his words and cards only")
     fd.add_argument("--path", help="traps (and entries) whose where or evidence names this path")
