@@ -151,23 +151,30 @@ def main():
             f.write("[]\n")
         with open(os.path.join(d, "plan.md"), "w") as f:
             f.write("old plan\n")
-        git(clone, "add", REL + "/plan.md")
-        git(clone, "commit", "-q", "-m", "plan as this clone has it")
+        with open(os.path.join(d, "notes.md"), "w") as f:
+            f.write("old notes\n")
+        git(clone, "add", REL + "/plan.md", REL + "/notes.md")
+        git(clone, "commit", "-q", "-m", "plan and notes as this clone has them")
         git(clone, "push", "-q", "origin", "HEAD:main")
         peer = os.path.join(tmp, "peer")
         subprocess.run(["git", "clone", "-q", origin, peer], check=True, capture_output=True)
-        for k, v in (("user.name", "selftest"), ("user.email", "selftest@example.invalid")):
+        for k, v in (("user.name", "selftest"), ("user.email", "selftest@example.invalid"), ("commit.gpgsign", "false")):
             git(peer, "config", k, v)
         with open(os.path.join(peer, REL, "plan.md"), "w") as f:
             f.write("newer plan from a peer\n")
-        git(peer, "commit", "-q", "-am", "a peer's newer plan")
-        git(peer, "push", "-q", "origin", "HEAD:main")
+        check("fixture: peer commits and pushes newer plan",
+              git(peer, "commit", "-q", "-am", "a peer's newer plan") is not None
+              and git(peer, "push", "-q", "origin", "HEAD:main") is not None, "")
+        with open(os.path.join(d, "notes.md"), "w") as f:
+            f.write("modified notes\n")
         got = DS.land_state(d, "rm-role-designer-14")
         check("work products land", got.startswith("PUBLISHED"), got)
         check("exam.json and nested exam_evidence/ land",
               on_origin(clone, REL + "/exam.json") == '{"exam": 1}' and
               on_origin(clone, REL + "/exam_evidence/reader_one.verdicts.json") == "[]",
               (on_origin(clone, REL + "/exam.json"), on_origin(clone, REL + "/exam_evidence/reader_one.verdicts.json")))
+        check("a modified tracked concept file lands",
+              on_origin(clone, REL + "/notes.md") == "modified notes", on_origin(clone, REL + "/notes.md"))
         check("a concept file this clone left unchanged is not reverted over a peer's newer copy",
               on_origin(clone, REL + "/plan.md") == "newer plan from a peer", on_origin(clone, REL + "/plan.md"))
         # 4c. RIMMANDRAKE_GUARD_DESIGNER_STAGE_ADVANCE_LOST_TO_A_STALE_OPEN: a harvest on a stale stage.json (its history
@@ -178,8 +185,9 @@ def main():
         DS.hist(pst, "advance", "a peer's harvest advanced the stage")
         pst["stage"] = 9
         DS.write_json(os.path.join(peer, REL, "stage.json"), pst)
-        git(peer, "commit", "-q", "-am", "a peer's newer stage")
-        git(peer, "push", "-q", "origin", "HEAD:main")
+        check("fixture: peer commits and pushes newer stage",
+              git(peer, "commit", "-q", "-am", "a peer's newer stage") is not None
+              and git(peer, "push", "-q", "origin", "HEAD:main") is not None, "")
         newer = on_origin(clone, REL + "/stage.json")
         DS.charge(d, 5, "helper", "selftest stale")      # the stale clone changes its copy, without the peer's row
         try:
