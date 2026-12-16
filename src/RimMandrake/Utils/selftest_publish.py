@@ -831,6 +831,53 @@ def t_ambiguous_push_detected_as_landed(a, b):
     assert sha == sh(a, "rev-parse", "origin/main")
 
 
+def _git_events(fn, *a):
+    """-> (result, [the publish's fetches, pushes ("push<rc>") and land() calls, in order])."""
+    ev, rf, rr, rl = [], P._fetch, P.run, P.land
+    P._fetch = lambda top, **k: (ev.append("fetch"), rf(top, **k))[1]
+
+    def run(top, *args, **kw):
+        r = rr(top, *args, **kw)
+        if args[:1] == ("push",):
+            ev.append("push%d" % r.returncode)
+        return r
+    P.run = run
+    P.land = lambda *k, **kw: (ev.append("land"), rl(*k, **kw))[1]
+    try:
+        return fn(*a), ev
+    finally:
+        P._fetch, P.run, P.land = rf, rr, rl
+
+
+def t_a_landing_fetches_once_before_its_push_and_not_after_a_push_that_took(a, b):
+    # tail_profile REPORT.md 2026-12-16: each fetch costs 0.9-3.0 s on Archmagi. A push that exited 0 already moved
+    # origin/main here (git updates the tracking ref), and rebase() fetches under the push lock right after the door,
+    # so the fetch after the push and the fetch just before land() repeated work
+    write(a, "f.txt", LINES.replace("line 2", "LINE 2"))
+    (sha, _log), ev = _git_events(quiet, P.publish, a, ["f.txt"], "mine")
+    assert ev == ["fetch", "land", "fetch", "push0"], ev           # landing_rev, then rebase() under the lock
+    assert sh(a, "rev-parse", "refs/remotes/origin/main") == sha == sh(b, "ls-remote", "origin", "main").split()[0]
+    seed_ledger(a, b)
+    append(a, LSHARD, "mine\n")
+    (sha, _log), ev = _git_events(ledger, a, [LSHARD])
+    assert ev == ["fetch", "push0"], ev
+    assert sh(a, "rev-parse", "refs/remotes/origin/main") == sha
+
+
+def t_nothing_to_publish_on_a_stale_tracking_ref(a, b):
+    # the publish no longer fetches just before land(): a local commit that reached origin after the door's fetch is
+    # still "nothing to publish", read on rebase()'s fresh fetch, never a PUBLISHED line naming origin's tip
+    old = sh(a, "rev-parse", "HEAD")
+    write(a, "x.txt", "x\n")
+    sh(a, "add", "x.txt")
+    sh(a, "commit", "-q", "-m", "x", "--", "x.txt")
+    sh(a, "push", "-q", "origin", "HEAD:main")
+    sh(a, "update-ref", "refs/remotes/origin/main", old)            # the tracking ref as the door's fetch left it
+    peer_push(b, "g.txt", "peer\n")
+    why = refused(P.publish, a, [], None)
+    assert why and "nothing to publish" in why, why
+
+
 def t_nothing_to_publish(a, b):
     why = refused(P.publish, a, ["f.txt"], "noop")
     assert why and "nothing to publish" in why, why

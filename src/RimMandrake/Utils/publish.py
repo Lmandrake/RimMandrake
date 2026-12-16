@@ -1030,9 +1030,11 @@ def land(top, *, push_fence=None, prepare=None, priority=False, pinned=None, rec
                 # Run the same push and hooks under that publisher's final admission.
                 with push_fence(head, up) if push_fence else contextlib.nullcontext():
                     r = run(top, "push", "-q", REMOTE, "%s:%s" % (head, dest), check=False)
-                # On success the fetch levels the tracking ref; on failure it is the ambiguity check before any retry:
-                # the remote may have taken it before we gave up.
-                _fetch(top, check=False)
+                # A push that exited 0 has already moved the tracking ref (git updates it on push), so no fetch follows
+                # it (tail_profile REPORT.md 2026-12-16: 0.9-3.0 s a fetch, inside the push lock). On failure the fetch
+                # is the ambiguity check before any retry: the remote may have taken it before we gave up.
+                if r.returncode:
+                    _fetch(top, check=False)
                 if not r.returncode:
                     landed = "pushed"
                 elif ref_exists(top, track) and is_ancestor(top, head, track):
@@ -1176,7 +1178,8 @@ def land_ledger(top, named, msg, *, priority=False):
             before_push(attempt)
         with judge_file_publication(named):
             r = run(top, "push", "-q", REMOTE, "%s:%s" % (tip, dest), check=False)
-        _fetch(top, check=False)
+        if r.returncode:                                 # a push that exited 0 moved the tracking ref itself (as in land())
+            _fetch(top, check=False)
         if not r.returncode or (ref_exists(top, track) and is_ancestor(top, tip, track)):
             return "landed", tip
         err = (r.stderr or r.stdout).strip()
@@ -4149,7 +4152,9 @@ def _publish_body(top, paths, msg, cwd, *, push_fence, recovery, _recovery_verif
                 undone = _undo(top, made, named)
             raise Refuse("%s\n    (%s; fix, then publish again)" % (e, undone),
                          reds=e.reds, outputs=e.outputs) from e
-        _fetch(top, check=True)
+        # No fetch here: land()'s rebase() fetches under the push lock at once (tail_profile REPORT.md 2026-12-16: the
+        # fetch just before land() repeated it, 0.9-3.0 s). The check below reads the door's fetch; a commit that reached
+        # origin since then is read by land() as "nothing local left to push" and refused the same way after it.
         _, track, label = target_ref(top)
         if pinned_mode:
             head = asked_commit
@@ -4198,6 +4203,8 @@ def _publish_body(top, paths, msg, cwd, *, push_fence, recovery, _recovery_verif
             raise
         finally:
             _say_forms(forms, repair_results.get(sha, {}), sha)
+        if label == BRANCH and not made and not getattr(sha, "pushed", True):
+            raise Refuse("nothing to publish: HEAD is already on origin/main")
         carrier = _carrier(top, made, base, sha, named) if made and base else ""
         if carrier is None:
             # 2026-12-02: another writer switched this clone's branch while the checks waited; land() pushed nothing of
