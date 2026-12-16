@@ -89,15 +89,15 @@ def t_intact():
     src = os.path.join(TMP, "result.json")
     with open(src, "w") as f:
         f.write(body)
-    run, rid, unit = launch("intact", "cat " + src)
+    run, rid, _ = launch("intact", "cat " + src)
     check(raw(run["out"]) == body.encode(), "intact: the result file is byte-identical to what the process wrote",
           raw(run["out"])[:80])
     check(read_result(run) == RESULT, "intact: read_result returns the result")
     check(raw(run["err"]) == b"", "intact: the stderr file is empty (no hook wrote there)", raw(run["err"])[:80])
-    return rid, unit
+    return rid
 
 
-def t_receipt(rid, unit):
+def t_receipt(rid):
     st = C.run_state(rid)
     check(st["state"] == "ended" and (st["result"] or "").startswith("success/exited/0"),
           "receipt: the control store records the end with its systemd result", dict(st))
@@ -139,7 +139,7 @@ def main():
                 got = t()
                 if t is t_intact:
                     print("== t_receipt")
-                    t_receipt(*got)
+                    t_receipt(got)
             except Exception as e:      # noqa: BLE001
                 import traceback
                 traceback.print_exc()
