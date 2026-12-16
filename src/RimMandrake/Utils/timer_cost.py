@@ -33,9 +33,11 @@ def duration(text):
     """systemctl's time span, in seconds; infinity is an unstated line."""
     if text == "infinity":
         return None
-    scales = {"us": 1e-6, "ms": .001, "s": 1, "min": 60, "h": 3600, "d": 86400}
-    parts = re.findall(r"([0-9.]+)(us|ms|min|s|h|d)", text)
-    if not parts or re.sub(r"[0-9.]+(?:us|ms|min|s|h|d)|\s", "", text):
+    scales = {"us": 1e-6, "ms": .001, "s": 1, "min": 60, "h": 3600, "d": 86400,
+              "w": 604800, "month": 2629800, "y": 31557600}
+    part = re.compile(r"([0-9.]+)(" + "|".join(scales) + r")")
+    parts = part.findall(text)
+    if not parts or part.sub("", text).strip():
         raise ValueError("unreadable TimeoutStartUSec: " + text)
     return sum(float(n) * scales[u] for n, u in parts)
 

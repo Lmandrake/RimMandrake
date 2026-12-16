@@ -43,6 +43,30 @@ class TimerCostTests(unittest.TestCase):
         self.assertIsNone(self.record())
         self.assertEqual(len(TC.history(self.root / "state", limit=10)), 2)
 
+    def test_record_cli_uses_control_group(self):
+        state = self.root / "state"
+        props = dict(self.props, ControlGroup="/cgroup")
+        output = "\n".join(f"{key}={value}" for key, value in props.items())
+
+        def fixture_path(path):
+            return self.root if path == "/sys/fs/cgroup" else Path(path)
+
+        with patch.object(TC, "Path", side_effect=fixture_path), \
+                patch.object(TC.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, output)) as show, \
+                patch.object(TC.time, "monotonic", return_value=5.0), \
+                patch.dict(os.environ, RM_TIMER_COST_DIR=str(state), RM_TIMER_COST_LINE="{}"):
+            self.assertEqual(TC.main(["record", "rm-example.service"]), 0)
+        self.assertIn("ControlGroup", show.call_args.args[0][-1].split(","))
+        row, = TC.history(state)
+        self.assertEqual((row["cpu_s"], row["peak_memory_bytes"]), (2.5, 123456))
+
+    def test_long_timeouts(self):
+        for span, seconds in (("1w", 604800), ("1month", 2629800), ("1y", 31557600)):
+            with self.subTest(span=span):
+                self.props.update(InvocationID=span, TimeoutStartUSec=span)
+                self.record()
+                self.assertEqual(TC.history(self.root / "state", limit=1)[0]["line"]["wall_s"], seconds)
+
     def test_own_line_decides(self):
         self.assertEqual(self.record()["over"], {})
         for metric, below in (("wall_s", 3), ("cpu_s", 2), ("peak_memory_bytes", 123455)):
@@ -161,10 +185,12 @@ def run_case(name):
 
 def t_records_each_run():
     run_case("test_records_each_run")
+    run_case("test_record_cli_uses_control_group")
 
 
 def t_own_line_decides():
     run_case("test_own_line_decides")
+    run_case("test_long_timeouts")
 
 
 def t_breaches_reach_operations():
