@@ -113,10 +113,8 @@ def silhouette(img) -> dict | None:
             "bottom": (y1 + 1) / H, "cx": (x0 + x1 + 1) / 2 / W}
 
 
-def ground_row_of(path, *, texture_file: str | None = None) -> int | None:
-    """The row (inclusive) of the rigid body's lowest pixel, for a picture whose silhouette bottom is a feeler, lure,
-    tail or tongue (a front view whose feelers reach toward the camera), from facing_ground_rows.json. Keyed by the
-    file path's tail and bound to the file's sha256. For a staged PNG, also look up its intended texture filename."""
+def facing_annotation(path, *, texture_file: str | None = None) -> dict | None:
+    """A reviewed body row or camera, bound to the picture's path and exact bytes."""
     import hashlib
     try:
         rows = json.loads(GROUND.read_text()) if GROUND.exists() else {}
@@ -136,8 +134,15 @@ def ground_row_of(path, *, texture_file: str | None = None) -> int | None:
             except OSError:
                 return None
             if digest == row["sha256"]:
-                return int(row["ground_row"])
+                return row
     return None
+
+
+def ground_row_of(path, *, texture_file: str | None = None) -> int | None:
+    """The inclusive rigid-body contact row, when visible and reviewed; camera-only rows supply no ground."""
+    row = facing_annotation(path, texture_file=texture_file)
+    value = (row or {}).get("ground_row")
+    return int(value) if value is not None else None
 
 
 def measure_file(path, *, texture_file: str | None = None) -> dict | None:
@@ -148,9 +153,12 @@ def measure_file(path, *, texture_file: str | None = None) -> dict | None:
     except OSError:
         return None
     if m:
-        g = ground_row_of(path, texture_file=texture_file)
+        annotation = facing_annotation(path, texture_file=texture_file) or {}
+        g = annotation.get("ground_row")
         if g is not None:
-            m["ground"] = (g + 1) / m["H"]
+            m["ground"] = (int(g) + 1) / m["H"]
+        if annotation.get("camera") == "elevation":
+            m["camera"] = "elevation"
     return m
 
 
@@ -387,7 +395,8 @@ def judge(m: dict, cal: dict, view: str = "topdown", plan: str | None = None) ->
     ELEVATION art (ground camera) expects S/E and N/E height 1: the same band re-centred on its plan median. A S/N is
     elevation when the picture comes from a mandrake.* mod and either its plan is one whose legs read as separate feet
     (FEET_PLANS: and the silhouette then stands on 2+ feet, as does east), has a recorded rigid-body ground row,
-    or its plan has no reliable feet signal (fish, serpent, blob, lowslung, insect)."""
+    or its plan has no reliable feet signal (fish, serpent, blob, lowslung, insect), or the particular picture has
+    a reviewed elevation-camera annotation. An explicit topdown call keeps the depth model."""
     q = dict(cal["quantiles"])
     pb = plan_band(cal, plan) if cal.get("plans") else None
     if pb:
@@ -398,7 +407,8 @@ def judge(m: dict, cal: dict, view: str = "topdown", plan: str | None = None) ->
         facing = m.get(f) or {}
         recorded_ground = "ground" in facing
         feet_ok = (plan in FEET_PLANS or plan is None) and facing.get("feet", 0) >= 2 and m["east"].get("feet", 0) >= 2
-        if f in m and view == "elevation" and (recorded_ground or feet_ok or (plan is not None and plan not in FEET_PLANS)):
+        if f in m and view == "elevation" and (recorded_ground or facing.get("camera") == "elevation"
+                                                        or feet_ok or (plan is not None and plan not in FEET_PLANS)):
             views[f] = "elevation"
             if f"e_{f}" in r:
                 r[f"d_{f}"] = r[f"e_{f}"]

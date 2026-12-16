@@ -1,0 +1,46 @@
+{
+  "tool": "image_gen.imagegen (built-in)",
+  "outputs": [
+    {
+      "facing": "east",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-707ab6cd-a781-4bfe-bec6-417fdb07034f.png",
+      "local_raw": "east_raw.png",
+      "selected": true,
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/east_raw.png",
+      "sha256": "c5aa4322ea1aabf9f307048d04fc0f9485494283e3e0e4f5c2369402fdf807c3"
+    },
+    {
+      "facing": "south",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-d4821e30-e32a-4720-b53b-1f140d7957e8.png",
+      "local_raw": "south_raw.png",
+      "selected": true,
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/south_raw.png",
+      "sha256": "0f518168ecc499136bd7b2e66eb96bf381fd57643bf2004c5ffda966b8a682f5"
+    },
+    {
+      "facing": "north",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-d6a76570-cb2d-4db1-8934-5159d7f58665.png",
+      "local_raw": "north_attempt1_raw.png",
+      "selected": false,
+      "note": "Overhead camera defect; retained unsuccessful attempt.",
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/north_attempt1_raw.png",
+      "sha256": "8d57505a4e725358ffcabb13a50f0183f0b34874f6c9057cec4c57a2c3f34843"
+    },
+    {
+      "facing": "north",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-20452674-76e4-4320-8f0d-559b44f06071.png",
+      "local_raw": "north_raw.png",
+      "selected": true,
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/north_raw.png",
+      "sha256": "889cc03eaaffa0bea65738261addf46336da477a244de56c77e4aea57d50d180"
+    }
+  ],
+  "outside_output_paths": [
+    "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-707ab6cd-a781-4bfe-bec6-417fdb07034f.png",
+    "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-d4821e30-e32a-4720-b53b-1f140d7957e8.png",
+    "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-d6a76570-cb2d-4db1-8934-5159d7f58665.png",
+    "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-20452674-76e4-4320-8f0d-559b44f06071.png"
+  ],
+  "other_outside_outputs": [],
+  "output_root": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n"
+}

@@ -1,27 +1,25 @@
 {
- "schema": "rm-art-eval/departures@v2",
- "subject": "RM_Huldu",
- "nearest_earth_animal": "otter",
- "earth_body_named": false,
- "departures": [
-  {
-   "feature": "velvet skin, not fur",
-   "quote": "velvet-skinned swimmer"
+  "schema": "rm-art-eval/departures@v2",
+  "subject": "RM_Huldu",
+  "nearest_earth_animal": "otter",
+  "earth_body_named": true,
+  "departures": [
+    {
+      "feature": "two short gripping arms with hands set high on the chest",
+      "quote": "two short gripping arms set high on the chest, with clever hands"
+    },
+    {
+      "feature": "broad horizontal fluke tail like a small whale's",
+      "quote": "a broad horizontal fluke of a tail like a small whale's"
+    }
+  ],
+  "body_plan": "swimmer",
+  "dropped": [],
+  "by": [],
+  "prompt_version": {
+    "tag": "departures_brief@v3",
+    "sha": "50b4722465fb"
   },
-  {
-   "feature": "a dorsal comb lying flat along the back",
-   "quote": "dorsal comb folded flat like wet fur"
-  }
- ],
- "body_plan": "swimmer",
- "dropped": [],
- "by": [
-  "claude-opus-5-5"
- ],
- "prompt_version": {
-  "tag": "departures_brief@v3",
-  "sha": "4e4c26e4f103"
- },
- "at": "2026-11-05T05:58:02-08:00",
- "source": "description only (no image)"
+  "at": "2026-12-15T19:28:04-08:00",
+  "source": "description only (no image)"
 }

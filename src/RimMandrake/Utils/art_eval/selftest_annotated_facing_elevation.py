@@ -92,7 +92,45 @@ def t_unrelated_facing_ignores_claw_row(review, files, south):
     print("PASS unrelated-facing-ignores-claw-row")
 
 
+
+def t_verified_swimmer_camera_uses_elevation():
+    """No feet are visible on a swimming body; a reviewed camera is still elevation."""
+    from PIL import Image, ImageDraw
+    with tempfile.TemporaryDirectory() as td:
+        folder = Path(td)
+        files = {}
+        for face, box in (("east", (12, 150, 244, 210)),
+                          ("south", (72, 150, 184, 210)),
+                          ("north", (72, 150, 184, 210))):
+            im = Image.new("RGBA", (256, 256))
+            ImageDraw.Draw(im).ellipse(box, fill=(120, 100, 70, 255))
+            files[face] = folder / (face + ".png")
+            im.save(files[face])
+        target = "Things/TestSwimmer"
+        table = folder / "annotations.json"
+        table.write_text(json.dumps({target + "_" + f + ".png": {
+            "sha256": hashlib.sha256(files[f].read_bytes()).hexdigest(),
+            "camera": "elevation", "why": "reviewed ground-camera swimmer; rigid base is occluded"
+        } for f in ("south", "north")}))
+        with patch.object(F, "GROUND", folder / "absent.json"):
+            before = F.truth(files, "elevation", "quadruped", texpath=target)
+        assert before["verdict"] == "FLAG", before
+        with patch.object(F, "GROUND", table):
+            annotated = F.truth(files, "elevation", "quadruped", texpath=target)
+            assert annotated["verdict"] == "ok", annotated
+            assert F.ground_row_of(files["north"], texture_file=target + "_north.png") is None
+            overhead = F.truth(files, "topdown", "quadruped", texpath=target)
+            assert overhead["verdict"] == "FLAG", overhead
+            unrelated = F.truth(files, "elevation", "quadruped", texpath="Other/Swimmer")
+            assert unrelated["verdict"] == "FLAG", unrelated
+            files["north"].write_bytes(files["north"].read_bytes() + b"changed")
+            stale = F.truth(files, "elevation", "quadruped", texpath=target)
+            assert any(v["facing"] == "north" and v["key"] == "d_north" for v in stale["flags"]), stale
+        print("PASS verified-swimmer-camera-uses-elevation: stale, other target, and explicit overhead still flag")
+
+
 def main():
+    t_verified_swimmer_camera_uses_elevation()
     review = json.loads(REVIEW.read_text())
     with tempfile.TemporaryDirectory() as td:
         folder = Path(td)

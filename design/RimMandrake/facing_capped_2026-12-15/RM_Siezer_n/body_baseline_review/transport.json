@@ -1,0 +1,8 @@
+{
+  "provider": "gemini",
+  "model_requested": "gemini-4-neon-high",
+  "transport": "agy --print",
+  "seconds": 384.8,
+  "exit_code": 0,
+  "models_reported": []
+}

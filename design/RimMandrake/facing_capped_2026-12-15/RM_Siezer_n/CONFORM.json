@@ -1,0 +1,83 @@
+{
+  "east": {
+    "raw_canvas": [
+      1254,
+      1254
+    ],
+    "crop_alpha_gt_16": [
+      49,
+      393,
+      1207,
+      894
+    ],
+    "isotropic_resize": [
+      480,
+      208
+    ],
+    "resampling": "premultiplied-alpha BOX",
+    "position": [
+      16,
+      226
+    ],
+    "target_canvas": [
+      512,
+      512
+    ],
+    "alpha_cleanup": "alpha <= 16 cleared before crop and after resize; hidden RGB zeroed",
+    "removed_raw_low_alpha_pixels": 9125
+  },
+  "south": {
+    "raw_canvas": [
+      1254,
+      1254
+    ],
+    "crop_alpha_gt_16": [
+      25,
+      276,
+      1226,
+      959
+    ],
+    "isotropic_resize": [
+      416,
+      237
+    ],
+    "resampling": "premultiplied-alpha BOX",
+    "position": [
+      48,
+      197
+    ],
+    "target_canvas": [
+      512,
+      512
+    ],
+    "alpha_cleanup": "alpha <= 16 cleared before crop and after resize; hidden RGB zeroed",
+    "removed_raw_low_alpha_pixels": 16115
+  },
+  "north": {
+    "raw_canvas": [
+      1254,
+      1254
+    ],
+    "crop_alpha_gt_16": [
+      33,
+      365,
+      1219,
+      931
+    ],
+    "isotropic_resize": [
+      416,
+      199
+    ],
+    "resampling": "premultiplied-alpha BOX",
+    "position": [
+      48,
+      235
+    ],
+    "target_canvas": [
+      512,
+      512
+    ],
+    "alpha_cleanup": "alpha <= 16 cleared before crop and after resize; hidden RGB zeroed",
+    "removed_raw_low_alpha_pixels": 270904
+  }
+}

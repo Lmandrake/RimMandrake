@@ -1,0 +1,195 @@
+{
+  "subject": "RM_Siezer_n",
+  "target_def": "RM_Siezer",
+  "target_texpath": "Things/Pawn/Animal/RM_Siezer/RM_Siezer",
+  "status": "CANDIDATE_SET_READY_FOR_PARENT_REVIEW",
+  "art_eval_verdict": null,
+  "installed": false,
+  "git_head_for_reference_extraction": "175ee425ad76aa926bb7e0287ecaf0e1300afa20",
+  "source_state": "source.json",
+  "source_round": 3,
+  "round_counters_modified": false,
+  "regen_rounds_before_escalate_setting": 3,
+  "generation_attempts_this_run": {
+    "east": 1,
+    "south": 1,
+    "north": 2
+  },
+  "drawsize_by_life_stage": [
+    1.5,
+    2.25,
+    3.75
+  ],
+  "rule_canvas": {
+    "adult_drawsize": 3.75,
+    "pixels_per_cell_target": 128,
+    "canvas": [
+      512,
+      512
+    ],
+    "canvas_edge_pixels_per_cell": 136.53333333333333
+  },
+  "tool": "built-in image_gen.imagegen",
+  "derivation": "East redrawn using installed east as design reference; south and north drawn individually using new east master. Selected north additionally used installed north for compressed rear camera reference. No facing copied, rotated, or mirrored.",
+  "final_candidates": [
+    {
+      "facing": "east",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/east.png",
+      "sha256": "597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f",
+      "rgba_pixel_sha256": "01d8891750617b197059275c2a2a402eccd68c4da971468816118c6b22294313",
+      "canvas": [
+        512,
+        512
+      ],
+      "visible_bbox_alpha_gt_16": [
+        16,
+        226,
+        496,
+        434
+      ],
+      "coverage_alpha_ge_224_pct": 21.87347412109375,
+      "fringe_alpha_1_31_pct": 0.04425048828125,
+      "mid_alpha_32_223_pct": 0.4268646240234375,
+      "all_border_pixels_transparent": true,
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-707ab6cd-a781-4bfe-bec6-417fdb07034f.png"
+    },
+    {
+      "facing": "south",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/south.png",
+      "sha256": "77da8e85a40374ad9b7a97cff14b3ed4f619d1987342bd54b2aa1474fb372357",
+      "rgba_pixel_sha256": "c430e67f4383dca7e5059ac2c5e22efeb974e24d78a66c497bfca4693ee8a0a5",
+      "canvas": [
+        512,
+        512
+      ],
+      "visible_bbox_alpha_gt_16": [
+        48,
+        197,
+        464,
+        434
+      ],
+      "coverage_alpha_ge_224_pct": 20.566558837890625,
+      "fringe_alpha_1_31_pct": 0.0514984130859375,
+      "mid_alpha_32_223_pct": 0.3887176513671875,
+      "all_border_pixels_transparent": true,
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-d4821e30-e32a-4720-b53b-1f140d7957e8.png"
+    },
+    {
+      "facing": "north",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/north.png",
+      "sha256": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf",
+      "rgba_pixel_sha256": "28bd3fa49e9c8340a026d06e829133a9e180bde161699d66ebef568c688e7586",
+      "canvas": [
+        512,
+        512
+      ],
+      "visible_bbox_alpha_gt_16": [
+        48,
+        235,
+        464,
+        434
+      ],
+      "coverage_alpha_ge_224_pct": 18.554306030273438,
+      "fringe_alpha_1_31_pct": 0.0484466552734375,
+      "mid_alpha_32_223_pct": 0.4001617431640625,
+      "all_border_pixels_transparent": true,
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-20452674-76e4-4320-8f0d-559b44f06071.png"
+    }
+  ],
+  "references": [
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/refs/human_anchor_south.png",
+      "sha256": "9d7ccb6a6ccb749094d591339247faeeda82a6b9f48017137f01addc97ae9e40"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/refs/installed_east.png",
+      "sha256": "adf385a061a2e5326c0c8a8be3c6a9e3ad64edea6dff94948617ade72533752d"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/refs/installed_north.png",
+      "sha256": "6db703f7818786b3ad66a971f418f52712bd0f65f365342992e12a4525805a12"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/refs/installed_south.png",
+      "sha256": "d98bdf9cac1208a5bed4a3b2d3ef0610dc8e9516a6ad4d1f08f2c7c313e44d1d"
+    }
+  ],
+  "canon": "No species canon entry in repository library; census_no_entry includes RM_Siezer. Current XML description and installed art used.",
+  "generation_manifest": "OUTSIDE_OUTPUTS.json",
+  "prompts": "PROMPTS.json",
+  "conform_record": "CONFORM.json",
+  "validation": {
+    "details": "VALIDATION.json",
+    "initial_details": "VALIDATION_INITIAL.json",
+    "facing_set_audit_exit_code": 0,
+    "facing_set_audit_summary": "PASS offline metric gate; major spans 480/416/416 px, size spread 14.6%, bottom-anchor drift 0.2%; viewpoint LLM skipped as instructed.",
+    "facing_scale_truth": {
+      "function": "facing_scale_lint.truth",
+      "view": "elevation",
+      "plan": "swimmer",
+      "result": {
+        "verdict": "ok",
+        "flags": [],
+        "fixes": {},
+        "severity": 0.0,
+        "feet_off": {},
+        "ratios": {
+          "w_south": 0.867,
+          "e_south": 1.145,
+          "d_south": 1.145,
+          "w_north": 0.867,
+          "e_north": 0.961,
+          "d_north": 0.961,
+          "ns": 0.84,
+          "nsw": 1.0
+        }
+      }
+    },
+    "art_checks": {
+      "checks": [
+        "transparency_real",
+        "boundaries_respected",
+        "duplicate_facings",
+        "facing_symmetry",
+        "facing_height_consistency"
+      ],
+      "findings": []
+    },
+    "sprite_reference_comparison": {
+      "east": {
+        "exit_code": 1,
+        "result": "REJECT compared with installed silhouette: dimension/aspect/origin differences in whole-set redraw; full stdout and stderr retained."
+      },
+      "south": {
+        "exit_code": 1,
+        "result": "REJECT compared with installed silhouette: dimension/aspect/origin differences in whole-set redraw; full stdout and stderr retained."
+      },
+      "north": {
+        "exit_code": 1,
+        "result": "REJECT compared with installed silhouette: dimension/aspect/origin differences in whole-set redraw; full stdout and stderr retained."
+      }
+    },
+    "south_faint_alpha_warning": "0.05% low-alpha pixels remain inside silhouette as soft edge antialiasing; checked visually.",
+    "file_integrity": "512x512 RGBA; all border pixels fully transparent; all three file and decoded-pixel hashes distinct.",
+    "visual_inspection": "Maker inspected all final PNGs and PREVIEW.png at 128 and 32 px/cell beside repository human anchor. South shows front eyes and jaw; selected north shows rear with face hidden and compact body; flippers are paddles in swimming poses. This is not independent art_eval.",
+    "preview": "PREVIEW.png",
+    "independent_art_eval": "NOT RUN; parent owns judging."
+  },
+  "failed_attempts": [
+    {
+      "path": "north_attempt1_raw.png",
+      "reason": "Initial north showed elongated dorsal overhead anatomy; not selected."
+    }
+  ],
+  "limitations": [
+    "Installed-reference silhouette validator does not pass; no deploy or installation is claimed.",
+    "Independent appearance, facing and canon/style approval remains with parent."
+  ],
+  "outside_output_paths": [
+    "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-707ab6cd-a781-4bfe-bec6-417fdb07034f.png",
+    "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-d4821e30-e32a-4720-b53b-1f140d7957e8.png",
+    "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-d6a76570-cb2d-4db1-8934-5159d7f58665.png",
+    "/home/mandrake/.codex/generated_images/01a27ccd-487f-7ec2-a08b-cb0fd23964df/exec-20452674-76e4-4320-8f0d-559b44f06071.png"
+  ],
+  "other_outside_outputs": []
+}

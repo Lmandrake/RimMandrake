@@ -1,0 +1,82 @@
+{
+  "facing_set_audit": {
+    "command": [
+      "python3",
+      "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+      "--no-llm",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/east.png",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/south.png",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/north.png"
+    ],
+    "exit_code": 1,
+    "stdout": "viewpoint check SKIPPED (--no-llm) \u2014 south camera elevation not judged\nfile                                            canvas  major   cov%  fringe%       meanRGB\neast.png                                     (512, 512)    480   21.9     0.04     107,94,72\nsouth.png                                    (512, 512)    410   19.9     0.05    119,104,79\nnorth.png                                    (512, 512)    410   18.0     0.05    115,102,80\nsize spread 16.2%  |  anchor drift 0.2%\n\nFLAGS:\n  FLAG size spread 16.2% > 15.0%\n",
+    "stderr": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/artpipe/facing_set_audit.py:136: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.\n  for pr, pg, pb, pa in small.getdata():\n"
+  },
+  "sprite_east": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/refs/installed_east.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/east.png",
+      "--drawsize",
+      "3.75"
+    ],
+    "exit_code": 1,
+    "stdout": "installed_east.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  29.3%   solid px 76,693\n  subject   502x251 at (6,182)  aspect 2.000\n  centroid  (302,308)\n  alpha mix clear 70.06% | fringe 0.68% | mid 0.48% | solid 0.44%\n  corners   [0, 0, 0, 0]\n  sha256    f71a88db2d580e3d\n\neast.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  22.3%   solid px 58,459\n  subject   480x208 at (16,226)  aspect 2.308\n  centroid  (296,324)\n  alpha mix clear 77.66% | fringe 0.04% | mid 0.43% | solid 0.00%\n  corners   [0, 0, 0, 0]\n  sha256    01d8891750617b19\n\n",
+    "stderr": "REJECT subject height is 208px against the reference's 251px (-17%). A damaged variant may lose area but must still span its footprint.\nREJECT subject aspect 2.308 against the reference's 2.000 - the art was squashed, not redrawn.\nREJECT subject origin y=226 against the reference's 182 - the subject sits in a different place on the canvas.\n\n3 blocking problem(s) - do not deploy this.\n"
+  },
+  "sprite_south": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/refs/installed_south.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/south.png",
+      "--drawsize",
+      "3.75"
+    ],
+    "exit_code": 1,
+    "stdout": "installed_south.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  19.1%   solid px 49,954\n  subject   358x281 at (77,153)  aspect 1.274\n  centroid  (256,316)\n  alpha mix clear 80.14% | fringe 0.80% | mid 0.47% | solid 0.27%\n  corners   [0, 0, 0, 0]\n  sha256    32c3dc94ffdef365\n\nsouth.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  20.3%   solid px 53,223\n  subject   410x233 at (51,201)  aspect 1.760\n  centroid  (256,323)\n  alpha mix clear 79.65% | fringe 0.05% | mid 0.38% | solid 0.00%\n  corners   [0, 0, 0, 0]\n  sha256    49f689d038b847de\n\n",
+    "stderr": "REJECT subject width is 410px against the reference's 358px (+15%). A damaged variant may lose area but must still span its footprint.\nREJECT subject width exceeds the reference by 10.2% of canvas - art outside the footprint overlaps neighbouring buildings in game.\nREJECT subject height is 233px against the reference's 281px (-17%). A damaged variant may lose area but must still span its footprint.\nREJECT subject aspect 1.760 against the reference's 1.274 - the art was squashed, not redrawn.\nREJECT subject origin x=51 against the reference's 77 - the subject sits in a different place on the canvas.\nREJECT subject origin y=201 against the reference's 153 - the subject sits in a different place on the canvas.\n\n6 blocking problem(s) - do not deploy this.\n"
+  },
+  "sprite_north": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/refs/installed_north.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/north.png",
+      "--drawsize",
+      "3.75"
+    ],
+    "exit_code": 1,
+    "stdout": "installed_north.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  20.8%   solid px 54,596\n  subject   349x272 at (82,161)  aspect 1.283\n  centroid  (256,307)\n  alpha mix clear 79.10% | fringe 0.08% | mid 0.36% | solid 0.25%\n  corners   [0, 0, 0, 0]\n  sha256    a1d8f991973adf0b\n\nnorth.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  18.4%   solid px 48,220\n  subject   410x196 at (51,238)  aspect 2.092\n  centroid  (255,344)\n  alpha mix clear 81.56% | fringe 0.05% | mid 0.39% | solid 0.00%\n  corners   [0, 0, 0, 0]\n  sha256    af7e33cae524efed\n\n",
+    "stderr": "REJECT subject width is 410px against the reference's 349px (+17%). A damaged variant may lose area but must still span its footprint.\nREJECT subject width exceeds the reference by 11.9% of canvas - art outside the footprint overlaps neighbouring buildings in game.\nREJECT subject height is 196px against the reference's 272px (-28%). A damaged variant may lose area but must still span its footprint.\nREJECT subject aspect 2.092 against the reference's 1.283 - the art was squashed, not redrawn.\nREJECT subject origin x=51 against the reference's 82 - the subject sits in a different place on the canvas.\nREJECT subject origin y=238 against the reference's 161 - the subject sits in a different place on the canvas.\n\n6 blocking problem(s) - do not deploy this.\n"
+  },
+  "facing_scale_truth": {
+    "function": "facing_scale_lint.truth",
+    "view": "elevation",
+    "plan": "swimmer",
+    "result": {
+      "verdict": "ok",
+      "flags": [],
+      "fixes": {},
+      "severity": 0.0,
+      "feet_off": {},
+      "ratios": {
+        "w_south": 0.854,
+        "e_south": 1.126,
+        "d_south": 1.126,
+        "w_north": 0.854,
+        "e_north": 0.947,
+        "d_north": 0.947,
+        "ns": 0.841,
+        "nsw": 1.0
+      }
+    }
+  }
+}
