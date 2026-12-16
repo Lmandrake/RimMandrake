@@ -16439,3 +16439,12 @@ Outcome: CLEAN
 - what: Read all five files whole beside their code and selftests. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 15/15 quiet-scan, 8/8 wake-his-words, 23/23 guiding-prose, and 13/13 idle-assets promises. `selftest_quiet_scan.py` (15/15) and `selftest_wake_words.py` (0 failed) pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. `selftest_guiding_prose.py` (0 failures) and `selftest_idle_assets_check.py` (17/17) also pass. Found no broken promise, test gap, wrong claim, or significant waste. Marked all five files clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (5 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE maturation-trend and stop-hold (5 files)   Wed Dec 16 07:51:29 PST 2026
+- files: src/RimMandrake/Utils/maturation_trend.py, src/RimMandrake/Utils/selftest_maturation_trend.py, design/specs/2026-11-23-ticket-trend-graph/boundary.md, src/RimMandrake/rimflow/selftest_stop_hold.py, design/specs/2026-12-07-stop-hold-three-harnesses/boundary.md
+- result: TEST GAP
+- what: Read all four unread files whole beside `selftest_maturation_trend.py`, `stop_hold.py`, and `list_dispatch.py`. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 14/14 trend-graph and 8/8 stop-hold promises. Found two Reason 2 test gaps. `selftest_maturation_trend.py::t_lane_reads_each_shared_setting_once` never tested failed mod-folder or pause-setting reads. `selftest_stop_hold.py::t_a_unit_absent_from_the_ledger_skips_the_ledger_parse` never tested JSON-escaped unit names or unreadable ledger paths. Added both cases in `f46368e2fc60`, confirmed 4 of 4 planted faults fail, and verified both selftests pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked all five files clean (`RESULT: 3 left of 2803 matched`).
+- landed: main f46368e2fc60 (test gap fixes); main (5 clean records and this log entry)
+- machine: nothing
