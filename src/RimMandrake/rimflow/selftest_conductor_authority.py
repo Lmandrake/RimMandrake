@@ -112,6 +112,14 @@ EXEMPT = {
                                                    "(act records it); the grant gate's route is control.py's",
     "src/RimMandrake/rimflow/run_void.py": "void/unvoid record --owner-said when given; --why is what they require",
 }
+# One function, not its whole file: a file-wide EXEMPT would hide a later real gate in the same file (control.py is
+# 4,600 lines). A function here only LABELS who stated a thing from his words; it refuses and grants nothing.
+EXEMPT_FUNCS = {
+    ("src/RimMandrake/rimflow/control.py", "cmd_switch"): "stated_by is \"user\" with --owner-said and \"conductor\" "
+                                                          "without it; the stop is written either way",
+    ("src/RimMandrake/rimflow/temporary_stop.py", "repair"): "stated_by is \"user\" with owner_said and \"conductor\" "
+                                                             "without it; the repair runs either way",
+}
 # the demand and its words stand in one sentence: "his typed words only. --owner-said on an install ..." demands nothing
 DEMAND = re.compile(r"(needs?|requires?|must|only)\b(?:(?!\.\s).){0,40}(his (typed |exact |verbatim )?words|--owner-said|--said\b)", re.I)
 ROUTE = re.compile(r"per.ruling|Conductor|ROUTE|standing ruling|--why")
@@ -431,6 +439,7 @@ for rel in tracked:
     try:
         src = (ROOT / rel).read_text(encoding="utf-8")
         said, owner = function_gaps(src)
+        said = [f for f in said if (rel, f) not in EXEMPT_FUNCS]
     except (SyntaxError, UnicodeDecodeError, ValueError):
         continue
     if said and rel not in OWNER_ONLY and rel not in EXEMPT:
@@ -444,6 +453,9 @@ for rel in tracked:
                   % (rel, ",".join(map(str, owner))))
 check(len(owner_files) > 10, "the function census saw OWNER comparisons (%d files)" % len(owner_files))
 check(fn_gaps == 0, "every function gate on his words or OWNER carries the Conductor route or is OWNER_ONLY with a ruling")
+for (rel, fname), why in EXEMPT_FUNCS.items():     # a stale entry is rot: the function it excuses must still exist
+    check((ROOT / rel).exists() and ("def %s(" % fname) in (ROOT / rel).read_text(encoding="utf-8"),
+          "exempt function still exists: %s %s" % (rel, fname))
 for rel, why in OWNER_ONLY.items():
     check((ROOT / rel).exists() and len(why) > 20, "owner-only file exists with its reason: %s" % rel)
 print("%d failure(s)" % len(fails))
