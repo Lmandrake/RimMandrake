@@ -104,7 +104,7 @@ def validate_model(model, seat=None):
         raise C.Refused("unknown Claude model %r for seat window; valid names: %s" % (raw, valid_model_text()))
     _rung, entry, _emb = hit
     fam = entry["family"]
-    if low == fam:
+    if low == fam and fam not in RL.CLI_ALIASES:    # a bare sonnet/opus stays the alias the store rule accepts
         env_id = RL.model_id(fam)
         if env_id:
             return env_id

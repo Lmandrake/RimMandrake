@@ -455,8 +455,30 @@ def t_mod_model_pins_and_non_seat_windows_stay_unchanged():
               "non-store tile HESTIA keeps opus / high", h_line)
 
 
+def t_bare_cli_tier_is_kept_for_the_store_rule():
+    """Only bare `fable` resolves to an id; a bare `sonnet`/`opus` stays the alias the store rule
+    seat_windows.known_claude_models accepts, even where the environment names a provider id for that tier."""
+    import control_settings as CS
+    import role_launch as RL
+    import seat_model as SM
+
+    ids = {"sonnet": "us.anthropic.claude-sonnet-5", "opus": "us.anthropic.claude-opus-5-5", "fable": "claude-fable-5-2"}
+    with patch.object(RL, "model_id", lambda alias, env=None: ids.get(alias)):
+        for seat, name in (("conductor", "sonnet"), ("messenger", "opus"), ("messenger", "default")):
+            got = SM.validate_model(name, seat=seat)
+            want = SM.SEATS[seat]["default_model"] if name == "default" else name
+            other = "messenger" if seat == "conductor" else "conductor"
+            vals = {SM.SEATS[seat]["model_setting"]: got, SM.SEATS[other]["model_setting"]: "sonnet"}
+            check(got == want and CS._seat_window_models_ok(vals),
+                  "bare %s for %s stays %r and passes the store rule with a provider id in the env" % (name, seat, want),
+                  got)
+        check(SM.validate_model("fable") == "claude-fable-5-2", "bare fable still resolves to its full id",
+              SM.validate_model("fable"))
+
+
 def main():
     tests = (
+        t_bare_cli_tier_is_kept_for_the_store_rule,
         t_seat_model_and_effort_live_in_control_store,
         t_pipe_model_sets_seat_model_and_effort_fast_no_commit,
         t_seat_restart_launch_line_carries_store_model_and_effort,
