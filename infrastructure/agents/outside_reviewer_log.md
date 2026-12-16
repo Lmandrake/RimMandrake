@@ -16475,3 +16475,12 @@ Outcome: CLEAN
 - what: Read all five files whole beside `time_budget_lint.py`, `scene_verdicts.py`, and `filing_gate.py`. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 16/16 time-budgets, 27/27 scene-verdicts, and 52/52 filing-gate promises. `selftest_time_budget_lint.py` (PASS), `selftest_scene_verdicts.py` (27 checks, 21 planted faults caught), and `selftest_filing_gate.py` (ALL PASS) pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Found no broken promise, test gap, wrong claim, or significant waste. Marked all five files clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (5 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE early-look and run-peek (4 files)   Wed Dec 16 08:29:36 PST 2026
+- files: src/RimMandrake/rimflow/selftest_early_look.py, design/specs/2026-11-30-early-look/boundary.md, src/RimMandrake/rimflow/selftest_run_peek.py, design/specs/2026-11-25-run-peek/boundary.md
+- result: TEST GAP
+- what: Read all four files whole beside `early_look.py` and `run_peek.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 11/11 early-look and 14/14 run-peek promises. Found a Reason 2 test gap in `selftest_early_look.py::t_a_ready_row_reads_its_time_by_the_one_decider`: the promise `a-ready-row-reads-its-time-by-the-one-decider` states that an unreadable save time reads as 0, but no test passed an unreadable `at`. Added the unreadable-time check in `fed48b2cf7e6`, confirmed the planted fault fails (1 failed) and real code passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Noted the stale `conductor.md` §Start of turn pointer on `design/specs/2026-11-25-run-peek/polish.md` and confirmed `selftest_run_peek.py` passes across all three seats. Marked all four files clean (`RESULT: 5 left of 2803 matched`).
+- landed: main fed48b2cf7e6 (test gap fix); main (4 clean records, polish line, and this log entry)
+- machine: Archmagi (no tool errors)
