@@ -190,6 +190,8 @@ try:
           sorted({(f[0], f[1]) for f in L.lint(_root, "HEAD", "base")[0]}), [])
     check("the whole lint (worktree, every shard) still sees the old fault",
           sorted({(f[0], f[1]) for f in L.lint(_root, None, "base")[0]}), [("MALFORMED", _old)])
+    check("CLI: omitting --rev (nightly whole-ledger mode) exits 1 on an old fault",
+          L.main(["--root", _root, "--base", "base"]), 1)
 finally:
     import shutil
     shutil.rmtree(_root, ignore_errors=True)
