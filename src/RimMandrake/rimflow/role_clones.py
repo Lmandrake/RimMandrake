@@ -274,7 +274,8 @@ def level(clone, land_sh=None):
         import seat_sync
         g = seat_sync.Git(clone)
         refused, done = {}, []
-        for row in seat_sync.unlanded(g):
+        rows = seat_sync.unlanded(g)
+        for row in rows:
             if len(row["parents"]) != 1 or not row["touched"] or not all(SHARD_RE.match(t) for t in row["touched"]):
                 continue
             p = subprocess.run(["sh", tool, row["sha"]] + row["touched"], cwd=clone, capture_output=True, text=True,
@@ -293,14 +294,15 @@ def level(clone, land_sh=None):
         # branch unmoved ("LANDED, CLONE NOT MOVED") is not unlanded, so the clone stayed ahead and read "level"
         # (RIMMANDRAKE_TRACE_DESIGNER_TWIN_COMMIT_LAND_SAID_LEVEL, the Designer clone, 2026-11-21).
         sync_said = None
-        if out["landed"] or not seat_sync.unlanded(seat_sync.Git(clone)):
+        if out["landed"] or not rows:
             s = subprocess.run(["python3", SEAT_SYNC, "--no-fetch", "--repo", clone]
                                + sum((["--superseded", c] for c in done), []),
                                # budget: danger=a hung seat_sync holds the launch of a role; never reached in the 14 days
                                # budget: to 2026-11-24; no record of its run
                                capture_output=True, text=True, timeout=600, stdin=subprocess.DEVNULL)
             sync_said = ((s.stdout or "") + (s.stderr or "")).strip()
-        left = seat_sync.unlanded(seat_sync.Git(clone))
+        # walked again only when land.sh (it fetches, even when it refuses) or seat_sync ran since the first walk
+        left = seat_sync.unlanded(seat_sync.Git(clone)) if sync_said is not None or refused else rows
         ahead = _git(clone, "rev-list", "--reverse", "refs/remotes/origin/main..HEAD")   # _git's hang guard
         if ahead.returncode:
             return dict(out, state="UNMEASURED", why="git rev-list exit %d: %s" % (ahead.returncode, ahead.stderr.strip()))

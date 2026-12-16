@@ -545,6 +545,28 @@ def t_a_parked_repair_gives_the_slot_back():
           "a-parked-repair-gives-the-slot-back (an unrepaired refusal keeps its marks)", "done=%s" % rs2[0]["done"])
 
 
+def t_a_stranded_clone_is_walked_once_when_nothing_moved_it():
+    """Waste read 72 (2026-12-16): level() walked seat_sync.unlanded three times on a clone holding only code commits,
+    though no land.sh, fetch or seat_sync ran between the walks; each walk is a git cherry, a git log and per-commit
+    diffs. One walk answers when nothing moved the clone; the answer is unchanged."""
+    RC, RL = mods()
+    import seat_sync
+    clone, peer, origin = fixture()
+    code = commit(clone, "code.txt", "two", "code change")
+    real, n = seat_sync.unlanded, [0]
+
+    def counted(g):
+        n[0] += 1
+        return real(g)
+    seat_sync.unlanded = counted
+    try:
+        got = RC.level(clone)
+    finally:
+        seat_sync.unlanded = real
+    check(got.get("state") == "stranded" and code[:10] in (got.get("fix") or "") and n[0] == 1,
+          "a-stranded-clone-is-walked-once-when-nothing-moved-it", "state=%s walks=%d" % (got.get("state"), n[0]))
+
+
 def main():
     t_a_level_clone_launches_without_a_fetch()
     t_a_stranded_ledger_commit_is_landed_and_the_clone_levelled()
@@ -565,6 +587,7 @@ def main():
     t_a_sync_refused_run_is_charged_nothing_and_told_by_name()
     t_an_untracked_file_that_blocks_the_sync_is_parked()
     t_a_parked_repair_gives_the_slot_back()
+    t_a_stranded_clone_is_walked_once_when_nothing_moved_it()
     print("%d check(s) failed" % len(FAILS) if FAILS else "all checks passed")
     return 1 if FAILS else 0
 
