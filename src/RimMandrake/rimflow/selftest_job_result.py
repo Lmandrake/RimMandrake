@@ -292,6 +292,14 @@ def t_repeated_key_reads_as_a_list():
     ], f"repeated IF IT BREAKS mismatch: {got['IF IT BREAKS']!r}")
     check(got["NEXT"] == ["step one", "step two"], f"repeated NEXT mismatch: {got['NEXT']!r}")
 
+    with tempfile.TemporaryDirectory(prefix="unit_job_result_repeated_") as tmp:
+        path = Path(tmp) / "RESULT.md"
+        path.write_text(text, encoding="utf-8")
+        res = subprocess.run([sys.executable, TOOL, "read", str(path)], capture_output=True, text=True,
+                             stdin=subprocess.DEVNULL, timeout=30)
+        check(res.returncode == 0, f"CLI read repeated keys exited {res.returncode}: {res.stderr}")
+        check(json.loads(res.stdout) == got, f"CLI read changed repeated fields: {res.stdout!r}")
+
 
 def t_check_rejects_coined_fixed_list_values():
     import job_result as JR

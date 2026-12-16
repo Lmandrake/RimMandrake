@@ -1236,6 +1236,7 @@ def t_an_end_reads_the_result_on_the_jobs_host():
         transport.assert_called_once_with(WJ.STEVE, "read-result", {"result_path": result["result_path"],
                                                                   "job_dir": rec["job"]})
         assert ended["handoff"]["result_fields"] == reply["fields"], ended
+        assert ended["handoff"]["result_form"] == reply["form"], ended["handoff"]["result_form"]
         assert JR.parse_evidence(ended["handoff"]["evidence"]) == reply["fields"], ended
         assert wake.call_args.kwargs["report"]["text"] == raw, wake.call_args
         # Exercise the actual remote command handler, without network or live state.
