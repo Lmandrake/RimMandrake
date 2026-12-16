@@ -164,6 +164,35 @@ def late_binding_problems():
     return [f"{name} failed under_test/is_test_process routing check" for name in run.stdout.strip().split(",") if name.strip()]
 
 
+def unmatched_open_cost_problems(tmp):
+    """An open of a file whose name is no live setting and that is no link costs the guard no os.getcwd() call: the
+    filter reads the name first (waste read 179 measured 30 us of the guard's 43 us per open in getcwd on the Work
+    Desktop, and a selftest_control_settings run makes 13,466 opens)."""
+    plain = tmp / "plain.txt"
+    plain.write_text("x", encoding="utf-8")
+    probe = (
+        "import os, sys\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "import live_settings_guard\n"
+        "live_settings_guard.install(sys.argv[2], sys.argv[3])\n"
+        "calls = []\n"
+        "real = os.getcwd\n"
+        "os.getcwd = lambda: calls.append(1) or real()\n"
+        "for _ in range(100):\n"
+        "    open(sys.argv[4]).close()\n"
+        "    open('plain.txt').close()\n"
+        "os.getcwd = real\n"
+        "print(len(calls))\n")
+    hook = ROOT / "src/RimMandrake/Utils/door_reads_hook"
+    run = subprocess.run([sys.executable, "-c", probe, str(hook), str(tmp), str(tmp / "reads"), str(plain)], cwd=tmp,
+                         capture_output=True, text=True, timeout=TB.CALL_S)  # hang guard: 200 opens of one small file
+    if run.returncode:
+        return [f"unmatched-open probe could not run: {(run.stderr.strip().splitlines() or ['?'])[-1]}"]
+    if run.stdout.strip() != "0":
+        return [f"the guard called os.getcwd() {run.stdout.strip()} times for 200 opens of an unmatched file"]
+    return []
+
+
 def main():
     probes = (
         ('open(HERE / "list_dispatch.json")', [(1, "list_dispatch.json")]),
@@ -186,6 +215,7 @@ def main():
             problems.append(f"could not read settings fixture {relative}: {exc}")
     with tempfile.TemporaryDirectory(prefix="selftest_settings_reads_") as td:
         problems.extend(guard_problems(Path(td)))
+        problems.extend(unmatched_open_cost_problems(Path(td)))
     problems.extend(probe_guard_problems())
     problems.extend(late_binding_problems())
     for directory in ("src", "infrastructure", "design"):
