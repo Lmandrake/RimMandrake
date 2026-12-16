@@ -653,3 +653,10 @@ Later lists beside this page: `polish.md`.
   tick refreshes room without replacing the full lane's ticket date. The completed tick keeps the original room
   measurement date. Danger: the 2026-12-12 inline starts delayed room publication 21.5 minutes.
   Enforced by: `selftest_list_dispatch.py::t_room_is_published_before_launches`.
+
+### Delayed remote finish
+
+- **a-remote-contradiction-is-not-cached-as-an-end.** A remote record that reads dead while its host end still reads
+  launching or running is not retained in the ended-record cache. A later host success is copied and classified
+  as success on the next pass, with and without the cache. Existing cache entries are discarded on this repair.
+  Test: `src/RimMandrake/rimflow/selftest_list_remote_end_first_sight.py::t_a_remote_contradiction_is_not_cached_as_an_end`.

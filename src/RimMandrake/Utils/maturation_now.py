@@ -724,9 +724,17 @@ def live_facts(mods, tick=False, *, readonly=False):
         import detached_helper as DH  # noqa: E402
         recs, raw = [], []
         for rec in DH.all_records(shared=True):
-            raw.append(rec)
             rec = dict(rec)
-            rec["live_state"] = DH.live_status(rec) if rec.get("status") in ("running", "launching") else rec.get("status")
+            refresh = rec.get("host") and (rec.get("status") in ("running", "launching")
+                                           or DH.remote_end_pending(rec))
+            state = DH.live_status(rec)
+            if refresh:
+                # live_status may have copied the delayed host end and its spend. Use that reading this tick.
+                latest = DH.read_record(rec["unit"])
+                if DH.is_record(latest, rec["unit"]):
+                    rec = dict(latest)
+            raw.append(dict(rec))
+            rec["live_state"] = state
             recs.append(rec)
         out["records"] = recs
         if tick:        # the tick's visit-writer step reads the same records as they are on disk (no live_state)

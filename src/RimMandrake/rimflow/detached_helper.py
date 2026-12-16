@@ -513,12 +513,21 @@ def origin_gate(item, runner=subprocess.run, repo=None, seat=None, env=None):
 UNIT_COULD_NOT_LOOK = "could not look"
 
 
+def remote_end_pending(rec):
+    """The host's finish has not confirmed this machine's dead reading yet."""
+    end = rec.get("host_end")
+    return bool(rec.get("host") and rec.get("status") == "dead" and isinstance(end, dict)
+                and end.get("status") in ("launching", "running"))
+
+
 def unit_reading(rec, runner=subprocess.run, now=None):
     """What this machine can say of a record's unit: "ended" when the record is not "launching" or "running" (a status
-    copied from another host's end, `dead` included, is the host's word, never this machine's reading); "young" (a "launching" record inside LAUNCH_GRACE_S: its unit may not exist yet), "remote" (a run on another host,
+    copied from another host's end is terminal unless remote_end_pending finds a contradiction); "young" (a "launching" record inside LAUNCH_GRACE_S: its unit may not exist yet), "remote" (a run on another host,
     run_host.py: this machine does not judge it), "dead" (its unit is inactive, failed or not found: finish never ran),
     UNIT_COULD_NOT_LOOK (systemd cannot be read: no proof of death) or "live"."""
     st = rec.get("status")
+    if remote_end_pending(rec):
+        return "remote"
     if st not in ("launching", "running"):
         return "ended"
     if st == "launching" and (now or time.time()) - (rec.get("at") or 0) < LAUNCH_GRACE_S:
@@ -537,7 +546,7 @@ def live_status(rec, runner=subprocess.run, now=None, *, root=None):
     r = unit_reading(rec, runner, now)
     if r == "remote":       # a run on another host (run_host.py): its live state and its end are the host's own
         st = remote_live_status(rec, runner, root=root, now=now)
-        return rec.get("status") if st == UNIT_COULD_NOT_LOOK else st
+        return rec.get("status") if st == UNIT_COULD_NOT_LOOK and not remote_end_pending(rec) else st
     return "dead" if r == "dead" else rec.get("status")
 
 
@@ -4436,7 +4445,7 @@ def status(show_all=False, runner=subprocess.run):
         st = rec.get("status")
         if rec.get("host"):
             live = "on " + rec["host"]
-            if st in ("launching", "running"):
+            if st in ("launching", "running") or remote_end_pending(rec):
                 st = remote_live_status(rec, runner)
                 if st == UNIT_COULD_NOT_LOOK:
                     st = "COULD NOT LOOK"

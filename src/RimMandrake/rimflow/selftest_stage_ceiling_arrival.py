@@ -210,7 +210,29 @@ def t_an_unmeasured_run_is_named_in_the_stop():
           "the release command (read %r)" % stop)
 
 
-def _gather_with_verdicts(mod, verdict_rows, *, look_store_dir=None, arrived=None):
+def t_a_box_run_charged_at_its_cap_is_named_in_the_stop():
+    unit = "rm-detached-bench-delayed-host-end"
+    run = {"unit": unit, "state": "dead", "cap": 200, "at": 4e9, "usd": "UNMEASURED"}
+    f = _gather_with_verdicts("Ignition", None, runs=[run])
+    got = MD.unmeasured_units(f, "blind_challenge", [], {})
+    check(got == [unit], "a-box-run-charged-at-its-cap-is-named-in-the-stop: placed reservation is named (%s)" % got)
+    said = []
+    stopped = MD.reserve_refused({"stage_ceiling_tokens": 1}, f, {"mod": "Ignition"},
+                                 lambda *a: said.append(a), 1, "blind_challenge", [], {}, releases=([], 0))
+    text = said[0][1] if said else ""
+    check(stopped and unit in text and "UNMEASURED" in text,
+          "a-box-run-charged-at-its-cap-is-named-in-the-stop: stop names reservation (%r)" % text)
+    for measured in (dict(run, tokens=0, token_unit="weighted_v2"),
+                     dict(run, tokens=123, token_unit="weighted_v2"), dict(run, usd=0), dict(run, usd=2)):
+        f = _gather_with_verdicts("Ignition", None, runs=[measured])
+        check(MD.unmeasured_units(f, "blind_challenge", [], {}) == [],
+              "a-box-run-charged-at-its-cap-is-named-in-the-stop: measured tokens or legacy cost are not reservations")
+    f = _gather_with_verdicts("Ignition", None, runs=[run])
+    check(MD.unmeasured_units(f, "blind_challenge", [], {"voided": [{"unit": unit}]}) == [],
+          "a-box-run-charged-at-its-cap-is-named-in-the-stop: void reservation is not named")
+
+
+def _gather_with_verdicts(mod, verdict_rows, *, look_store_dir=None, arrived=None, runs=None):
     """Run maturation_dispatch.gather on an isolated temp repo holding `verdict_rows` and an optional `look_store_dir`."""
     import shutil
     from unittest.mock import patch
@@ -226,7 +248,7 @@ def _gather_with_verdicts(mod, verdict_rows, *, look_store_dir=None, arrived=Non
                 fh.write(json.dumps(row, sort_keys=True) + "\n")
     try:
         with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": store}), \
-             patch.object(MD.MN, "gather", lambda root, live=True, tick=False: {"mods": [{"name": mod, "runs": [], "boxes": {}}]}), \
+             patch.object(MD.MN, "gather", lambda root, live=True, tick=False: {"mods": [{"name": mod, "runs": runs or [], "boxes": {"4+5": {"runs": runs or []}}}]}), \
              patch.object(MD.M, "build_facts", lambda root, m: {"mod": m, "stage": "blind_challenge"}), \
              patch.object(MD.M, "load", lambda root, m: {"stage": "blind_challenge", "moves": []}), \
              patch.object(MD, "add_blind", lambda root, m, f, runs: f), \
@@ -493,7 +515,7 @@ def main(argv=None):
               t_counts_weighted_tokens_not_list_dollars, t_a_run_that_never_started_spends_nothing,
               t_a_stage_past_the_ceiling_still_stops, t_a_launch_before_arrival_counts_nothing,
               t_another_providers_run_counts_no_claude_tokens, t_an_unmeasured_run_is_named_in_the_stop,
-              t_a_card_look_counts_its_measured_spend_not_its_cap, t_an_incomplete_card_look_stays_unmeasured):
+              t_a_card_look_counts_its_measured_spend_not_its_cap, t_an_incomplete_card_look_stays_unmeasured, t_a_box_run_charged_at_its_cap_is_named_in_the_stop):
         if only is not None and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)

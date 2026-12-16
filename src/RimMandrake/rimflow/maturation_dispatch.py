@@ -1076,7 +1076,7 @@ def _num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
-def view_tokens(r):
+def view_tokens(r, *, measured_only=False):
     """-> one run's spend in weighted_v2 tokens (an int), from its run view (maturation_now.run_view): its record's
     `tokens` when they are weighted_v2; else its measured list cost_usd through the one legacy rate
     (role_launch.list_usd_to_weighted: a record from before tokens were weighed); else its launch cap (budget_usd,
@@ -1084,7 +1084,8 @@ def view_tokens(r):
     (costBasis "unknown"), half its weight (RIMMANDRAKE_KEEP_STAGE_CEILING_IN_TOKENS_NOT_LIST_DOLLARS). A run that never
     started (ran(r) False: control refused it, or systemd-run started no unit) spent a measured 0, never its cap: the
     refused Ignition visit 2 driver's 963.85 cap read the stage as spent at 250.0M of 250.0M on 2026-12-04
-    (RIMMANDRAKE_FIX_STAGE_CEILING_READS_SPENT_AT_NINE_MILLION_REAL)."""
+    (RIMMANDRAKE_FIX_STAGE_CEILING_READS_SPENT_AT_NINE_MILLION_REAL).
+    With measured_only=True an unmeasured run returns None, preserving cap provenance for ceiling messages."""
     if not ran(r):
         return 0
     tok = r.get("tokens")
@@ -1092,6 +1093,8 @@ def view_tokens(r):
         return tok
     if _num(r.get("usd")):
         return RL.list_usd_to_weighted(r["usd"])
+    if measured_only:
+        return None
     if _num(r.get("cap")):
         return RL.list_usd_to_weighted(r["cap"])
     return 0
@@ -1238,6 +1241,8 @@ def gather(root, cfg, live=True):
             f["ended_runs"] = [r for r in runs if not r.get("live") and isinstance(r.get("end"), (int, float))
                                and r.get("unit")]
             f["run_tokens"] = {r["unit"]: view_tokens(r) for r in runs if r.get("unit")}
+            f["unmeasured_runs"] = [r["unit"] for r in runs if r.get("unit")
+                                    and view_tokens(r, measured_only=True) is None]
             for u, tok in card_look_tokens(root, mod).items():
                 f["run_tokens"].setdefault(u, tok)
             # for maturation_hands (who launched what) and slow_chores (a dead run whose finish never ran)
@@ -2747,7 +2752,8 @@ def unmeasured_units(f, stage, ours, s=None):
     _book, _ats, capped = _book_spent(f, ours)
     box = (f.get("box_runs") or {}).get(M.COL[stage]) or {}
     kept = stage_spent(f, stage, ours, s, units=True)
-    return sorted(u for u in capped if u not in box and kept.get(u))
+    reserved = (set(capped) - set(box)) | (set(f.get("unmeasured_runs") or []) & set(box))
+    return sorted(u for u in reserved if kept.get(u))
 
 
 REFUND_STAGE = {"blind_challenge": "4+5", "in_game": "6"}       # maturation_convergence's stage keys

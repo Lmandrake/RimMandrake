@@ -3859,6 +3859,10 @@ def t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight():
         % (r.stdout + r.stderr).strip().splitlines()[-3:])
 
 
+# The isolated remote-end cases run both promises in the same child process.
+t_a_remote_contradiction_is_not_cached_as_an_end = t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight
+
+
 def t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop():
     """RIMMANDRAKE_CLEAR_LANE_STOP_WHEN_ALARM_RING_ENDS_WITH_NO_FIX: a done alarm item with ops_watch's clear note
     clears its own stop in state.json (no stop row, no close-fix run, no NEEDS CONDUCTOR line); without ops_watch's

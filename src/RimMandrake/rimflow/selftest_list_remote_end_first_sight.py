@@ -63,9 +63,26 @@ def t_a_remote_run_killed_on_its_host_stays_a_system_end():
 
 
 
+def t_a_remote_contradiction_is_not_cached_as_an_end():
+    got = []
+    for i, cache in enumerate((None, {})):
+        unit = "rm-detached-bench-selftest-remote-delayed-%d" % i
+        plant(unit, {"status": "running"})
+        rec = dict(DH.read_record(unit), status="dead", host_end={"status": "running"})
+        DH.write_record(rec)
+        first_sight(unit, cache)
+        # The second sight uses the cache that held the first reading.
+        run_host.remote_status = lambda *a, **k: ("finished", {"status": "finished", "result": "success",
+                                                            "tokens": 123, "token_unit": "weighted_v2"})
+        run, att = first_sight(unit, cache)
+        got.append((unit in run.get("ended", []), att.get("void"), DH.read_record(unit).get("tokens")))
+    return all(ended and void is None and tokens == 123 for ended, void, tokens in got), got
+
+
 def main():
     fails = 0
-    tests = [t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight,
+    tests = [t_a_remote_contradiction_is_not_cached_as_an_end,
+             t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight,
              t_a_remote_run_killed_on_its_host_stays_a_system_end]
     for t in tests:
         try:

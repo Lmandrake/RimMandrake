@@ -81,6 +81,11 @@ card.
   no tokens yet holds its cap past it, still stops the next run and names its release. Its test runs
   `selftest_stage_ceiling_never_started.py`.
 
+- **a-box-run-charged-at-its-cap-is-named-in-the-stop.** A run placed in the stage box that has neither weighted
+  tokens nor measured legacy cost is named in the ceiling stop as a launch-cap reservation. A measured run,
+  including measured zero, and a void reservation are not named as reservations.
+  Test: `src/RimMandrake/rimflow/selftest_stage_ceiling_arrival.py::t_a_box_run_charged_at_its_cap_is_named_in_the_stop`.
+
 ## LIMITS
 
 - **`stage_ceiling_tokens`** (`src/RimMandrake/rimflow/maturation_dispatch.json`, 250,000,000 weighted tokens for one

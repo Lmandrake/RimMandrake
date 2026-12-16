@@ -1,6 +1,7 @@
 # Remote run spend: a run on another host keeps the host's measurement, boundary page
 
-Code: `src/RimMandrake/rimflow/detached_helper.py` (`remote_live_status`, `backfill_cost`). Tests:
+Code: `src/RimMandrake/rimflow/detached_helper.py` (`remote_live_status`, `backfill_cost`, `remote_end_pending`, `unit_reading`, `live_status`, `status`) and
+`src/RimMandrake/Utils/maturation_now.py` (`live_facts`). Tests:
 `src/RimMandrake/rimflow/selftest_remote_run_spend.py` (offline). Item:
 `RIMMANDRAKE_HUNT_STUCK_WORK_AND_WRONG_WAITS_HE_ASKED_FOR_ALL`.
 
@@ -28,6 +29,13 @@ with no tokens and no measured cost at its launch cap (USD 120 for these runs). 
   later backfill leaves them. A host record with no spend adds none.
 - **the-backfill-reads-a-remote-runs-host-end.** A finished record that reads `cost_usd` UNMEASURED and holds a numeric
   `host_end.cost_usd` takes that cost, and `cost_how` names `host_end`. A local UNMEASURED record is left as it was.
+
+- **a-remote-dead-record-with-a-live-host-end-is-read-again.** A remote record with `status: dead` and
+  `host_end.status: launching` or `running` is read on each status-page and Dispatch pass until the host reports
+  an end. The pass that sees the end copies the end and weighted tokens into both the stored record and its facts.
+  An unread host is reported as could not look and changes no stored record. A settled host end and a local dead
+  record are terminal and cause no host polling. Test: `t_a_remote_dead_record_with_a_live_host_end_is_read_again`.
+  Code also covered: `src/RimMandrake/Utils/maturation_now.py` (`live_facts`).
 
 ## LIMITS
 

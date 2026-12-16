@@ -3687,7 +3687,7 @@ def _could_be_recent(path, now, lag):
 
 
 RECORD_CACHE = "run_records_cache.json"     # in sdir(): the ended run records the last kept tick read (_runs_kept)
-RECORD_CACHE_V = 1
+RECORD_CACHE_V = 2
 LIVE_ON_DISK = ("launching", "running")
 
 
@@ -3747,7 +3747,7 @@ def _runs(ids, now, lag, hosts=None, unread_old=None, cache=None):
                 continue
             rec = DH.read_record(u)
             if DH.is_record(rec, u):
-                if rec.get("status") not in LIVE_ON_DISK:
+                if rec.get("status") not in LIVE_ON_DISK and not DH.remote_end_pending(rec):
                     fc = FC.of_run(rec)
                     seen[u] = [ino, rec.get("item"), None if fc.counts else "%s (%s)" % (fc.word, fc.why)]
                 yield rec, None

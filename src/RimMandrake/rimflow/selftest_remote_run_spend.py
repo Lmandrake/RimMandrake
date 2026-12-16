@@ -11,6 +11,7 @@ import os
 import shutil
 import sys
 import tempfile
+from pathlib import Path
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -91,7 +92,48 @@ def t_the_backfill_reads_a_remote_runs_host_end():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def t_a_remote_dead_record_with_a_live_host_end_is_read_again():
+    """Delayed host finish: repeated ticks recover the measured end in the same reading; no real store or SSH."""
+    import maturation_now as MN
+    with tempfile.TemporaryDirectory(prefix="remote_dead_") as root, \
+            patch.object(DH, "state_dir", return_value=root), \
+            patch("fleet_mods.ledger", side_effect=OSError("isolated ledger")):
+        for host_status in ("launching", "running"):
+            _local(root)
+            rec = dict(DH.read_record(UNIT, root), status="dead", host_end={"status": host_status})
+            DH.write_record(rec, root)
+            before = Path(DH.record_path(UNIT, root)).read_bytes()
+            with patch("run_host.remote_status", return_value=(DH.UNIT_COULD_NOT_LOOK, None)) as host:
+                out = DH.status()
+                ok(host.called and "COULD NOT LOOK" in out,
+                   "a-remote-dead-record-with-a-live-host-end-is-read-again: an unread host is named")
+                ok(Path(DH.record_path(UNIT, root)).read_bytes() == before,
+                   "a-remote-dead-record-with-a-live-host-end-is-read-again: unread host changes no record")
+            # The host's unit is gone but finish is still working. The next tick must still ask.
+            with patch("run_host.remote_status", return_value=("dead", {"status": host_status})) as host:
+                MN.live_facts([], tick=True)
+                MN.live_facts([], tick=True)
+                ok(host.call_count == 2,
+                   "a-remote-dead-record-with-a-live-host-end-is-read-again: each tick retries the contradiction")
+            with patch("run_host.remote_status", return_value=("finished", dict(HOST_REC))) as host:
+                facts = MN.live_facts([], tick=True)
+                got = facts["records"][0]
+                ok(host.called and got.get("live_state") == "finished" and got.get("tokens") == HOST_REC["tokens"]
+                   and got.get("token_unit") == "weighted_v2" and got.get("host_end", {}).get("ended") == 1000.0
+                   and facts["records_raw"][0].get("tokens") == HOST_REC["tokens"],
+                   "a-remote-dead-record-with-a-live-host-end-is-read-again: tick copies host end and weighted tokens")
+                MN.live_facts([], tick=True)
+                ok(host.call_count == 1,
+                   "a-remote-dead-record-with-a-live-host-end-is-read-again: settled end is not polled again")
+        # A real dead host record and a local dead run are terminal, even when the host goes away.
+        for terminal in (dict(rec, host_end={"status": "dead"}), dict(rec, host=None)):
+            with patch("run_host.remote_status", side_effect=AssertionError("terminal record polled")):
+                ok(DH.live_status(terminal) == "dead",
+                   "a-remote-dead-record-with-a-live-host-end-is-read-again: genuine terminal record stays terminal")
+
+
 def main():
+    t_a_remote_dead_record_with_a_live_host_end_is_read_again()
     t_a_finished_remote_run_keeps_the_hosts_spend()
     t_the_backfill_reads_a_remote_runs_host_end()
     if FAILS:
