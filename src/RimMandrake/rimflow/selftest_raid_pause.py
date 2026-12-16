@@ -388,7 +388,8 @@ def t_census_lists_every_call():
     assert RP.census(root)[2]
 
 
-def run_all(tests):
+def run_all(tests, first_red=False):
+    """-> [(test name, why)] of the red tests; with first_red, stop at the first red one (a plant needs only one)."""
     red = []
     for t in tests:
         keep = dict(RP.__dict__)
@@ -397,6 +398,8 @@ def run_all(tests):
         except Exception as e:  # noqa: BLE001
             red.append((t.__name__, "%s: %s" % (type(e).__name__, e)))
         RP.SWITCH = keep["SWITCH"]
+        if red and first_red:
+            break
     return red
 
 
@@ -413,12 +416,27 @@ def missed_plants(tests):
     for what, name, bad in PLANTS:
         old = getattr(RP, name)
         setattr(RP, name, bad)
-        got = run_all(tests)
+        got = run_all(tests, first_red=True)
         setattr(RP, name, old)
         print("plant %-34s %s" % (what, "red: " + ", ".join(x for x, _ in got) if got else "NOT SEEN"))
         if not got:
             missed.append(what)
     return missed
+
+
+def plants_stop_at_first_red():
+    """-> the test calls made after the first red one, over all plants: 0 when the plant loop stops at the first red."""
+    after = []
+
+    def red():
+        raise AssertionError("red")
+
+    def later():
+        after.append(1)
+    with contextlib.redirect_stdout(io.StringIO()):
+        missed = missed_plants([red, later])
+    assert not missed, missed
+    return len(after)
 
 
 def main():
@@ -438,6 +456,9 @@ def main():
              t_briefs_carry_the_rule,
              t_census_lists_every_call]
     red = run_all(tests)
+    extra = plants_stop_at_first_red()
+    if extra:
+        red.append(("plants_stop_at_first_red", "%d test calls ran after a plant was already red" % extra))
     for n, why in red:
         print("FAIL %s: %s" % (n, why[:400]))
     missed = []
