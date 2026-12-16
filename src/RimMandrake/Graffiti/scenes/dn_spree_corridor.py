@@ -13,6 +13,7 @@ if _GRAFFITI not in sys.path:
     sys.path.insert(0, _GRAFFITI)
 
 from modcheck import Suite  # noqa: E402
+import scene_cast  # noqa: E402  Utils, on sys.path with modcheck: the fixed cast
 from validation import (  # noqa: E402
     _hold_free_painters,
     _id_of,
@@ -164,6 +165,12 @@ def spree_wall(t):
                               z=ln["wall_z"] + 2, faction="player", count=1)
             row = ((r or {}).get("pawns") or [{}])[0]
             painters.append(row.get("id"))
+            if row.get("id") and t._guard():
+                # the fixed cast: a random backstory, trait or age can disable Art (offline stage check rule cast_random)
+                try:
+                    scene_cast.fix(lambda tool, **a: t.bridge_call(tool, **a), row["id"])
+                except scene_cast.CastFault as exc:
+                    raise ExpectationFailed("SITE: painter %s did not take the fixed cast: %s" % (row["id"], exc))
         _no_cleaning(t)
         _staged(t, "painter or lane wall", painters and all(painters)
                 and all(_wall_run_count(t, ln["x0"], ln["wall_z"], LANE_LEN) >= LANE_LEN for ln in lanes))
