@@ -16430,3 +16430,12 @@ Outcome: CLEAN
 - what: Read all four files whole beside `scene_judge.py`, `2026-11-23-wake-carries-result/boundary.md`, and `exam_retake_map_accept.py`. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 10 of 10 wake-result promises and 23 of 23 scene-judge promises. `exam_retake_map_accept.py` (46/46), `selftest_run_end_wake_result.py` (74/74), and `selftest_scene_judge.py` (38/38) pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Found no broken promise, test gap, wrong claim, or waste. Marked all four files clean (`RESULT: 5 left of 2803 matched`).
 - landed: main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-scan, wake-words, guiding-prose, and idle-assets (5 files)   Wed Dec 16 07:43:23 PST 2026
+- files: src/RimMandrake/rimflow/selftest_quiet_scan.py, design/specs/2026-11-24-quiet-scan/boundary.md, src/RimMandrake/rimflow/selftest_wake_words.py, design/specs/2026-11-23-guiding-prose-check/boundary.md, design/specs/2026-12-05-idle-assets-wake/boundary.md
+- result: CLEAN
+- what: Read all five files whole beside their code and selftests. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 15/15 quiet-scan, 8/8 wake-his-words, 23/23 guiding-prose, and 13/13 idle-assets promises. `selftest_quiet_scan.py` (15/15) and `selftest_wake_words.py` (0 failed) pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. `selftest_guiding_prose.py` (0 failures) and `selftest_idle_assets_check.py` (17/17) also pass. Found no broken promise, test gap, wrong claim, or significant waste. Marked all five files clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (5 clean records and this log entry)
+- machine: nothing
