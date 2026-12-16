@@ -14,7 +14,6 @@ Exit: 0 every one looked at and none lacks it · 1 one lacks it · 3 one could n
 """
 import argparse
 import ast
-import glob
 import json
 import os
 import re
@@ -524,10 +523,6 @@ def _json_sites(src):
             out.append((0, text_verdict(x), "command text", text_effort(x), text_title(x)))
     walk(json.loads(src))
     return out
-
-
-def cs_sites(src):
-    return [r[:3] for r in _cs_sites(src)]
 
 
 def _cs_sites(src):
