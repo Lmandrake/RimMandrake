@@ -141,6 +141,16 @@ def t_a_run_started_before_the_commit_excuses_nothing(tmp):
     check(bool(got) and "4809 s old (max 3600)" in got,
           "a-run-started-before-the-commit-excuses-nothing: finished run started before commit excuses nothing "
           "(got %r)" % got)
+    # Commit landed before the run started (not_before <= start): both in-flight and cooldown runs still hold.
+    nb_ok = REFRESH_START - 100
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP1, not_before=nb_ok,
+                  runner=sysd(svc_run, timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(got is None,
+          "a-run-started-before-the-commit-excuses-nothing: in-flight run started after commit holds (got %r)" % got)
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2, not_before=nb_ok,
+                  runner=sysd(svc_done, timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(got is None,
+          "a-run-started-before-the-commit-excuses-nothing: finished run started after commit holds (got %r)" % got)
 
 
 def t_a_simple_service_that_runs_counts(tmp):
@@ -216,10 +226,12 @@ def finished(start, result="success", exited=None, sub="dead"):
 
 
 def t_a_finished_run_started_on_demand_counts_as_a_firing(tmp):
-    got = L.check(PAGE_LINE, now=PAGE_NOW, runner=sysd(finished(PAGE_NOW - 60), timer="rm-maturation-page.timer",
-                                                       fired=PAGE_FIRED))
-    check(got is None, "a-finished-run-started-on-demand-counts-as-a-firing: a page build begun 60 s ago, ended "
-                       "success, holds the 22820 s old timer (got %r)" % got)
+    for sub in ("dead", "exited"):
+        got = L.check(PAGE_LINE, now=PAGE_NOW,
+                      runner=sysd(finished(PAGE_NOW - 60, sub=sub), timer="rm-maturation-page.timer",
+                                  fired=PAGE_FIRED))
+        check(got is None, "a-finished-run-started-on-demand-counts-as-a-firing: a page build begun 60 s ago, ended "
+                           "success (SubState=%r), holds the 22820 s old timer (got %r)" % (sub, got))
     for sub in ("start", "running"):
         svc = dict(running(start=PAGE_NOW - 60, timeout="30s", sub=sub), Result="success")
         got = L.check(PAGE_LINE, now=PAGE_NOW, runner=sysd(svc, timer="rm-maturation-page.timer", fired=PAGE_FIRED))
@@ -304,6 +316,37 @@ def t_a_failed_or_stale_finished_run_excuses_nothing(tmp):
     check(bool(got) and "4809 s old (max 3600)" in got,
           "a-failed-or-stale-finished-run-excuses-nothing: failed ExecMainExitTimestamp query excuses nothing "
           "(got %r)" % got)
+    # Non-finished SubStates (stop-post or in-flight start/running with prior Result=success and exit) never excuse cooldown.
+    for sub in ("stop-post", "start", "running"):
+        svc = dict(finished(REFRESH_START, exited=REFRESH_EXIT, sub=sub), TimeoutStartUSec="infinity")
+        got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2, runner=sysd(svc, timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+        check(bool(got) and "4809 s old (max 3600)" in got,
+              "a-failed-or-stale-finished-run-excuses-nothing: non-finished SubState=%r excuses nothing (got %r)"
+              % (sub, got))
+    for sub in ("start", "running"):
+        svc = dict(finished(REFRESH_START, exited=REFRESH_EXIT, sub=sub), TimeoutStartUSec="30min")
+        got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2, runner=sysd(svc, timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+        check(bool(got) and "4809 s old (max 3600)" in got and "timeout" in got,
+              "a-failed-or-stale-finished-run-excuses-nothing: timed-out SubState=%r with prior exit is broken with "
+              "timeout (got %r)" % (sub, got))
+    # Zero or unreadable ExecMainStartTimestamp excuses nothing (with or without not_before), nor does start > exited.
+    got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2,
+                  runner=sysd(finished(0, exited=REFRESH_EXIT), timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+    check(bool(got) and "4809 s old (max 3600)" in got,
+          "a-failed-or-stale-finished-run-excuses-nothing: zero ExecMainStartTimestamp excuses nothing (got %r)" % got)
+    for nb in (0, REFRESH_START + 100):
+        got = L.check(REFRESH_LINE, now=REFRESH_SWEEP2, not_before=nb,
+                      runner=sysd(finished(REFRESH_START, exited=REFRESH_EXIT), timer=REFRESH_TIMER,
+                                  fired=REFRESH_FIRED, failed_prop="ExecMainStartTimestamp"))
+        check(bool(got) and "4809 s old (max 3600)" in got,
+              "a-failed-or-stale-finished-run-excuses-nothing: failed ExecMainStartTimestamp (not_before=%r) excuses "
+              "nothing (got %r)" % (nb, got))
+    rf = getattr(L, "_recently_finished", None)
+    if rf is not None:
+        got_rf = rf(REFRESH_TIMER, REFRESH_FIRED, REFRESH_SWEEP2, 3600,
+                    sysd(finished(REFRESH_EXIT + 10, exited=REFRESH_EXIT), timer=REFRESH_TIMER, fired=REFRESH_FIRED))
+        check(not got_rf,
+              "a-failed-or-stale-finished-run-excuses-nothing: start > exited excuses nothing (got %r)" % got_rf)
     # Stale reading= line is still never excused by a recent exit.
     reading = os.path.join(tmp, "out_done.json")
     with open(reading, "w") as f:
