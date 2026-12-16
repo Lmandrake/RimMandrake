@@ -10,7 +10,7 @@ Ticket: `RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT`.
 2026-12-16 01:08:15 PST: stop hook silent, origin fetched, local source matches origin/main.
 No newer clean/whole-read evidence was found; the historical flag remains at
 `infrastructure/state/code_review/flags/BENCH.jsonl:103`. Other live-job prompts did not name this file,
-and their clones were clean. No flag or clean-review record was written by this audit.
+and their clones were clean. Same-job fresh readers were reviewing earlier changed test files, not this source. No flag or clean-review record was written by this audit.
 
 ## Recurring paths and source counts
 

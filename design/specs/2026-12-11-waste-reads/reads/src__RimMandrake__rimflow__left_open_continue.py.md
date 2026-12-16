@@ -9,8 +9,8 @@ Ticket: `RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT`.
 
 2026-12-16 01:09:42 PST: the stop hook printed no order, origin was fetched, and the source matched origin/main.
 No newer whole/clean read was found; the old flag remains at
-`infrastructure/state/code_review/flags/BENCH.jsonl:13`. The only running work unit was this ticket; no other
-worker held this file. No flag or clean-review record was written by this audit.
+`infrastructure/state/code_review/flags/BENCH.jsonl:13`. The only running work unit was this ticket; no other ticket worker held this file. Same-job fresh readers
+owned earlier changed test files, not this source. No flag or clean-review record was written by this audit.
 
 ## Reachable work and source counts
 

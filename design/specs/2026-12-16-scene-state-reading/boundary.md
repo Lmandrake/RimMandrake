@@ -15,8 +15,8 @@ The live smoke scene calls `s.state` three times per visit; one reply serves eac
 
 ## PROMISES
 
-- **scene-state-reads-status-once.** One state request shares the status observation made by its own `_begin`,
-  preserving the returned state and receipt ticks while reducing status calls from two to one.
+- **scene-state-reads-status-once.** A state request shares the status read by its own `_begin`.
+  Returned fields and receipt ticks stay the same; status calls fall from two to one.
 - **scene-state-is-fresh-on-each-request.** A later request reads the game's current pause and tick values;
   no observation is kept across requests.
 

@@ -50,4 +50,4 @@ rot was established in this whole read. No clean-code verdict or unflag follows 
 - `boundary_check.py design/specs/2026-11-22-selftest-deadline/boundary.md --tests src/RimMandrake/Utils/selftest_selftest_deadline.py`:4/4covered.
 - Real corpus before/after deadline digest equal as above.
 - Tests write only disposable local fixtures; no full suite, model, game or live ledger mutation was run.
-- Parent owns publication and fresh read; awaiting publication.
+- The repair landed as `41d71a36d72d2560e4d0e3910d77d0be2998b631`; its required fresh read is complete. Source flags remain debt.
