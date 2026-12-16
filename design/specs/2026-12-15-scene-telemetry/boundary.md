@@ -166,6 +166,11 @@ Range reads in steps (`selftest_split_read.py`). A scene module that reads in `s
   the error it began after, a fresh step names none.
 - **a-poisoning-fault-still-stops.** `scene_range.Poisoned`, an error whose text starts `SITE:` and a cancel still end
   the scene: nothing on the range can be read after them.
+- **a-site-stop-keeps-the-finished-steps.** A Split made with `keep_on_site=True` (LeaningScrub's runway_ecology) ends
+  the scene at an error whose text starts `SITE:` without raising it: no later step runs, the error is the scene's read
+  error (one SITE fault), and the readings of the steps that finished before it stand. Danger it guards: one SITE
+  breach 3.5 hours into runway_ecology (Steve1, 2026-12-15) discarded every ecology and ripple reading already made,
+  and with them the cause of each UNMEASURED arm.
 - **an-unread-bar-carries-its-error.** The bar of a raised step is UNMEASURED with the error as `read_error`, never FAIL;
   a bar of a later step keeps its own value and names the error under `read_after_error`.
 - **a-step-error-is-a-rehearsal-fault.** `scene_range.rehearse` records each step's error as one read fault with its

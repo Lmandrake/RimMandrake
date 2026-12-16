@@ -818,6 +818,7 @@ def read(session,staged):
             value='UNMEASURED';evidence=dict(why=str(error),worst=None,limit=0,cases=0,original_map=staged['map'])
             try:evidence['unfinished_capture']=COMMON.edge(p,'Stop')
             except Exception as stopped:evidence['stop_fault']=str(stopped)
-        print('ecology '+family+' worst='+str(evidence['worst'])+'; limit=0; cases='+str(evidence['cases']),flush=True)
+        # the cause of an unread arm goes on its line: a later SITE stop or lost run record must not erase it (Steve1, 2026-12-15)
+        print('ecology '+family+' worst='+str(evidence['worst'])+'; limit=0; cases='+str(evidence['cases'])+('; why='+str(evidence['why'])[:400] if 'why' in evidence else ''),flush=True)
         result.update({bar:dict(value=value,evidence=evidence) for bar in bars})
     return result

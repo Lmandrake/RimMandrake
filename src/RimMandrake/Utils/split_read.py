@@ -15,6 +15,9 @@ state>" for the census, and its selftest plants a raise in one step.
 
 What still stops the whole scene: a BaseException that is not an Exception (a cancel), and a fault that poisons the
 range (scene_range.Poisoned, or any error whose text starts 'SITE:'): after those nothing on the range can be read.
+Split(keep_on_site=True) ends the scene at a 'SITE:' error without raising it: no later step runs, the error is the
+scene's read error, and the steps that finished before it keep their readings (boundary rule
+a-site-stop-keeps-the-finished-steps).
 """
 import traceback
 
@@ -26,19 +29,26 @@ def stops(exc):
 
 
 class Split(object):
-    def __init__(self):
+    def __init__(self, keep_on_site=False):
+        self.keep_on_site = keep_on_site
+        self.site_stop = None   # the 'SITE:' error that ended the scene under keep_on_site; later steps do not run
         self.errors = []        # [{"step", "why", "failure_text"}] in the order they happened
         self._after = {}        # step -> [earlier error steps whose leavings it may have started on]
 
     def run(self, step, fn, *args, fresh=False, **kwargs):
         """fn(*args, **kwargs), or None when it raised an Exception that does not stop the scene."""
+        if self.site_stop is not None:
+            return None
         if not fresh and self.errors:
             self._after[step] = [e["step"] for e in self.errors]
         try:
             return fn(*args, **kwargs)
         except Exception as exc:
-            if stops(exc):
+            site = self.keep_on_site and type(exc).__name__ != "Poisoned" and str(exc).lstrip().startswith("SITE:")
+            if stops(exc) and not site:
                 raise
+            if site:
+                self.site_stop = exc
             self.errors.append(dict(step=step, why="%s: %s" % (type(exc).__name__, exc), text=str(exc),
                                     failure_text="".join(traceback.format_exception(type(exc), exc, exc.__traceback__,
                                                                                     limit=-3))))

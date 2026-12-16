@@ -163,7 +163,10 @@ class Ecology(unittest.TestCase):
         with contextlib.ExitStack() as stack:
             stack.enter_context(patch.object(M,'Port',Port));stack.enter_context(patch.object(M.COMMON,'edge',return_value={}))
             for name in names:stack.enter_context(patch.object(M,name,side_effect=absent if name=='_ambush' else capture))
-            result=M.read(None,staged)
+            import io
+            printed=io.StringIO()
+            with contextlib.redirect_stdout(printed):result=M.read(None,staged)
+        self.assertIn('ecology shokka worst=None; limit=0; cases=0; why=native opportunity absent',printed.getvalue())
         self.assertEqual(set(result),set(M.BARS))
         self.assertEqual(result['shokka']['value'],'UNMEASURED');self.assertEqual(result['fuzzviper']['value'],'UNMEASURED')
         self.assertEqual(result['rollbug']['value'],'CAPTURED');self.assertNotIn('PASS',{r['value'] for r in result.values()})

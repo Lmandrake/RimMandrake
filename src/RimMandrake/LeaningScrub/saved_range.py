@@ -376,7 +376,7 @@ def _takes_split(read):
 
 def _read(session,staged):
     import split_read as SR
-    name=staged['scene'];split=SR.Split()
+    name=staged['scene'];split=SR.Split(keep_on_site=name=='runway_ecology')
     if name=='loaded_colony':rows=_loaded(session,staged)
     elif name=='runway_ecology':
         import stall_forms_range as STALL

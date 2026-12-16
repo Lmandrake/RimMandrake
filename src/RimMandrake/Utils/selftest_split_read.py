@@ -83,6 +83,29 @@ def t_a_poisoning_fault_still_stops():
     check("scene_range.Poisoned is a stop", SR.stops(R.Poisoned("SITE: x")))
 
 
+def t_a_site_stop_keeps_the_finished_steps():
+    split = SR.Split(keep_on_site=True)
+    ran = []
+    a = split.run("a", lambda: {"bar_a": 1})
+    b = split.run("b", lambda: (_ for _ in ()).throw(RuntimeError("SITE: a hostile lord on map 0")))
+    c = split.run("c", lambda: ran.append("c") or {"bar_c": 1})
+    check("the step before the SITE stop keeps its reading", a == {"bar_a": 1}, a)
+    check("the SITE step and every later step return nothing", b is None and c is None, (b, c))
+    check("no step runs after the SITE stop", ran == [], ran)
+    check("the SITE error is the scene's one read error", [e["step"] for e in split.errors] == ["b"]
+          and split.errors[0]["text"].startswith("SITE:"), split.errors)
+    check("a later bar is unread with the SITE error", split.unread("bar_c")["evidence"]["read_error"]["step"] == "b")
+    check("scene_range classes the kept error SITE", R.fault_class(split.errors[0]["text"]) == ("SITE", "named"))
+    for exc in (KeyboardInterrupt(), type("Poisoned", (Exception,), {})("SITE: range gone")):
+        kept = SR.Split(keep_on_site=True)
+        try:
+            kept.run("a", lambda exc=exc: (_ for _ in ()).throw(exc))
+            stopped = False
+        except BaseException as got:  # noqa: BLE001
+            stopped = got is exc
+        check("%s still raises with keep_on_site" % type(exc).__name__, stopped)
+
+
 def t_an_unread_bar_carries_its_error():
     split = SR.Split()
     split.run("a", lambda: 1)
@@ -376,7 +399,7 @@ def t_only_rejects_an_unknown_test():
 
 
 TESTS = (t_only_rejects_an_unknown_test,
-         t_a_step_that_raises_is_its_own, t_a_poisoning_fault_still_stops, t_an_unread_bar_carries_its_error,
+         t_a_step_that_raises_is_its_own, t_a_poisoning_fault_still_stops, t_a_site_stop_keeps_the_finished_steps, t_an_unread_bar_carries_its_error,
          t_a_step_error_is_a_rehearsal_fault, t_each_split_reader_loses_only_the_raised_steps_bars,
          t_the_census_reads_split_declarations, t_a_forwarding_wrapper_counts_and_a_kept_flag_does_not)
 

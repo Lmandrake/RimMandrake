@@ -58,7 +58,8 @@ def chains_of(root):
     """-> [(path, chain, rows, [independence of each row after the first])]."""
     out = []
     for path in glob.glob(os.path.join(root, "src", "**", "*.py"), recursive=True):
-        if "/selftest" in path or os.path.basename(path).startswith("selftest"):
+        # judged below the root: run_selftests' TMPDIR is named selftest_run_*, and a root inside it read 0 mods
+        if "/selftest" in "/" + os.path.relpath(path, root).replace(os.sep, "/"):
             continue
         try:
             tree = ast.parse(open(path, encoding="utf-8").read())
