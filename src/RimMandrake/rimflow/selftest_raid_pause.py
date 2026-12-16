@@ -384,6 +384,10 @@ def t_census_lists_every_call():
     open(os.path.join(root, "src", "a", "dict.py"), "w").write('p = {"incidentDef": "RaidEnemy", "points": 1}\nL.call("jawa/fire_incident", **p)\n')
     scripts = RP.census(root)[1]
     assert scripts.get(os.path.join("src", "a", "dict.py")) == [1], scripts
+    bad_py = os.path.join(root, "src", "a", "unreadable.py")
+    os.symlink(os.path.join(root, "missing_target.py"), bad_py)
+    assert bad_py in RP.census(root)[2], RP.census(root)[2]
+    os.unlink(bad_py)
     open(os.path.join(vd, "test_table.json"), "w").write("{")
     assert RP.census(root)[2]
 
