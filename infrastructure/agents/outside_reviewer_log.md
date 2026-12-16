@@ -15836,3 +15836,19 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `34398d590 -> 3c8944442`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 5 left of 2771 matched`: `design/specs/2026-12-15-dispatch-sync-cost/boundary.md`, `design/specs/2026-12-15-gss-proof-gate/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-15-dispatch-sync-cost.boundary.md.json`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-15-gss-proof-gate.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_verified_pointer_overlay.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE dispatch-sync-cost and overlay test manifest (3 files)   Tue Dec 15 20:32:55 PST 2026
+- files: design/specs/2026-12-15-dispatch-sync-cost/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-15-dispatch-sync-cost.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_verified_pointer_overlay.py.json
+- result: CLEAN
+- what: Read all three files whole beside `verified_pointer.py` and `selftest_verified_pointer_overlay.py`. `boundary_check.py` covers 2 of 2 promises and `style_door.py --files` reads GREEN. `code_review_status.py check` reads CLEAN on `verified_pointer.py`, and `guiding_prose.py` reports 0 faults. `selftest_verified_pointer_overlay.py` passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat in 3 seconds. `tests_name_their_part.py check` refuses 0 rows and `selftest_shared_lists.py` passes. Marked all three files clean at `099d954c61`.
+- landed: main (3 clean records and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE gss-proof-gate (2 files)   Tue Dec 15 20:32:55 PST 2026
+- files: design/specs/2026-12-15-gss-proof-gate/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-15-gss-proof-gate.boundary.md.json
+- result: CLEAN
+- what: Read both files whole beside `proof_all.py` and `selftest_proof_gate_cache.py`. `boundary_check.py` covers 4 of 4 promises, `style_door.py --files` reads GREEN, and `guiding_prose.py` reports 0 faults. `selftest_proof_gate_cache.py` passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat with isolated temporary repos. `selftest_proof_all.py` and `selftest_shared_lists.py` also pass. Marked both files clean at `099d954c61` (`RESULT: 0 left of 2771 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
