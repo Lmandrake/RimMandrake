@@ -19,6 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import tick_sweep as TS  # noqa: E402
+import time_budget  # noqa: E402
 
 FAILS = []
 PLANT_HOURS = 3     # every planted fault reads STUCK by +80 min (its limit, 1 h, past its start); 3 h is room to spare
@@ -143,7 +144,7 @@ def t_root_removed_when_an_importer_exits():
     try:
         child = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); import tick_sweep "
                                 "as TS; print(TS.ROOT)", str(HERE)], capture_output=True, text=True,
-                               timeout=120)  # budget: danger=a hung import holds the selftest; the import takes ~1 s
+                               timeout=time_budget.CALL_S)
     finally:
         TS.WORLD_EVENTS.update(held)
     lines = child.stdout.split()
