@@ -16655,3 +16655,12 @@ Outcome: CLEAN
 - what: Read both selftests whole beside `design/specs/2026-11-27-probe-wake-to-parent/boundary.md`, `design/specs/2026-11-23-wake-carries-result/boundary.md`, `detached_helper.py`, `design/specs/2026-11-20-maturation-pass-tag/boundary.md`, and `maturation.py`. `style_door.py` reads GREEN on both files, and `boundary_check.py` covers 3/3 probe-wake-to-parent and 5/5 maturation-pass-tag promises. Both selftests pass under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat (`selftest_detached_wake.py` `PASS 23/23` with 0 live ledger file reads and full temp/env cleanup; `selftest_maturation_pass_tag.py` `12 tests, 0 checks failed`, including template-copy fixture reuse and full temp/env cleanup). Found no broken promise, test gap, wrong claim, or significant waste. Marked both files clean (`RESULT: 4 left of 2803 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE new-machinery-review and raid-pause (2 files)   Wed Dec 16 11:13:13 PST 2026
+- files: src/RimMandrake/rimflow/selftest_new_machinery_review.py, src/RimMandrake/rimflow/selftest_raid_pause.py
+- result: CLEAN
+- what: Read both selftests whole beside `design/specs/2026-11-28-new-machinery-review/boundary.md`, `new_machinery_review.py`, `design/specs/2026-11-23-raid-tests-paused/boundary.md`, and `raid_pause.py`. `style_door.py` reads GREEN on both files, and `boundary_check.py` covers 6/6 new-machinery-review and 15/15 raid-tests-paused promises. Both selftests pass under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat (`selftest_new_machinery_review.py` `ALL PASS (8)`, including zero-git `ticket()` fixture and bundle/independence checks; `selftest_raid_pause.py` `15 of 15 tests pass` with 5/5 planted faults caught and first-red short-circuit check). Found no broken promise, test gap, wrong claim, or significant waste. Marked both files clean (`RESULT: 2 left of 2803 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
