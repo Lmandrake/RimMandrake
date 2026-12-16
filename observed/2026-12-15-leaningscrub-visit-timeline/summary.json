@@ -1,0 +1,439 @@
+{
+  "maker": "Codex",
+  "unit": "rm-detached-bench-rimmandrake-drive-leaningscrub-in-game-a-1797186343",
+  "visit": "LeaningScrub 0.1.0 visit_1, one driver segment only",
+  "sources": [
+    {
+      "path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-LEANINGSCRUB-IN-GAME-ACCEPTANCE-VISIT-ONE-det/8f8befbf-0d3d-464e-b9ae-0ae956dead4d.jsonl",
+      "sha256": "8ca3a9866dbf82f16dac372ec71a8089c7bf1494e5c9914c507386617b215b8c",
+      "messages": 1485
+    },
+    {
+      "path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-LEANINGSCRUB-IN-GAME-ACCEPTANCE-VISIT-ONE-det/8f8befbf-0d3d-464e-b9ae-0ae956dead4d/subagents/agent-a49994abac1e3ac74.jsonl",
+      "sha256": "e70084f60feff00b5c19b6629315abf336ad32b466544a2876cf274b515166b0",
+      "messages": 34
+    }
+  ],
+  "steps": 1519,
+  "token_unit": "weighted_v2",
+  "weighted_exact": "132775671/5",
+  "weighted_tokens": 26555135,
+  "driver_tokens": 26271440,
+  "helper_tokens": 283695,
+  "pricing": {
+    "claude-opus-5-5": {
+      "input_tokens": "1",
+      "cache_write_5m": "5/4",
+      "cache_write_1h": "2",
+      "cache_read_input_tokens": "1/20",
+      "output_tokens": "5"
+    }
+  },
+  "rehearsal_starts": [
+    {
+      "timestamp": "2026-12-13T18:29:20.351Z",
+      "name": "lscrub_rehearse47",
+      "message_id": "msg_011ChzCXCpny1r7XByoWb8kR",
+      "source_line": 234,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3546; python3 src/RimMandrake/Utils/waitalive.py run --name lscrub_rehearse47 --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 2>&1 | tail -40",
+      "step": 26
+    },
+    {
+      "timestamp": "2026-12-13T19:30:37.704Z",
+      "name": "lscrub_rehearse47b",
+      "message_id": "msg_011ChzHCGGiVwZq4cVEZfx7D",
+      "source_line": 417,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3546; python3 src/RimMandrake/Utils/waitalive.py run --name lscrub_rehearse47b --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /tmp/.r47_unused 2>&1; rc=$?; tail -5 /tmp/.r47_unused; echo rc=$rc",
+      "step": 49
+    },
+    {
+      "timestamp": "2026-12-13T21:26:08.844Z",
+      "name": "r47c",
+      "message_id": "msg_011ChzS1EPMJWEBHCqUUzDrD",
+      "source_line": 686,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3546; python3 src/RimMandrake/Utils/waitalive.py run --name r47c --max 35m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 2>&1 | tail -15",
+      "step": 81
+    },
+    {
+      "timestamp": "2026-12-13T22:58:15.417Z",
+      "name": "r47d",
+      "message_id": "msg_011ChzZ2fcFG6nLDuod32xRP",
+      "source_line": 2069,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3546; python3 src/RimMandrake/Utils/waitalive.py run --name r47d --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r47d.log 2>&1; echo rc=$?; tail -25 /mnt/d/ClaudeWork/scratch/lscrub_v1/r47d.log | cut -c1-400",
+      "step": 249
+    },
+    {
+      "timestamp": "2026-12-13T23:17:49.797Z",
+      "name": "r47e",
+      "message_id": "msg_011ChzaXEaXXSrwctxA15UNX",
+      "source_line": 2180,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; date; python3 src/RimMandrake/rimflow/cli.py bridge take --idle-ok --host stevedesktop --for \"LeaningScrub visit 1: rehearsal 47 attempt 5\" --seat BENCH --publish 2>&1 | tail -1; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3546; python3 src/RimMandrake/Utils/waitalive.py run --name r47e --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r47e.log 2>&1; echo rc=$?; O=/mnt/d/RimTest/data/waitalive/rm-detached-bench-rimmandrake-drive-leaningscrub-in-game-a-1797186343/r47e/out; grep -m3 -n '\"why\"\\|\"state\": \"' $O | cut -c1-600; date",
+      "step": 266
+    },
+    {
+      "timestamp": "2026-12-13T23:57:45.589Z",
+      "name": "r47f",
+      "message_id": "msg_011ChzdZtZSVrojs3SDchyQ4",
+      "source_line": 2394,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3546; python3 src/RimMandrake/Utils/waitalive.py run --name r47f --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r47f.log 2>&1; echo rc=$?; date; O=/mnt/d/RimTest/data/waitalive/rm-detached-bench-rimmandrake-drive-leaningscrub-in-game-a-1797186343/r47f/out; ls -la $O; python3 - \"$O\" <<'EOF' import json,sys t=open(sys.argv[1]).read() try: i=t.index('{\\n \"schema\"') except ValueError: i=t.index('{\\n \"state\"') d,end=json.JSONDecoder().raw_decode(t[i:]) print('state',d.get('state'),'why',str(d.get('why'))[:1200]) print('scenes',{k:(v.get('state') if isinstance(v,dict) else v) for k,v in (d.get('scenes') or {}).items()}) print('faults',json.dumps(d.get('faults'))[:800]) EOF",
+      "step": 294
+    },
+    {
+      "timestamp": "2026-12-14T00:36:06.378Z",
+      "name": "r47g",
+      "message_id": "msg_011ChzgVKuPz9NwnZmLQmGfP",
+      "source_line": 3036,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3546; python3 src/RimMandrake/Utils/waitalive.py run --name r47g --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r47g.tail 2>&1; echo \"rc=$?\"; tail -c 1500 /mnt/d/ClaudeWork/scratch/lscrub_v1/r47g.tail",
+      "step": 371
+    },
+    {
+      "timestamp": "2026-12-14T01:03:31.602Z",
+      "name": "r47h",
+      "message_id": "msg_011ChziakRegtn2kuMHokFq9",
+      "source_line": 3131,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; git log --oneline -1; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3546; python3 src/RimMandrake/Utils/waitalive.py run --name r47h --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r47h.tail 2>&1; echo \"rc=$?\"; tail -c 600 /mnt/d/ClaudeWork/scratch/lscrub_v1/r47h.tail",
+      "step": 383
+    },
+    {
+      "timestamp": "2026-12-14T01:29:17.737Z",
+      "name": "r48",
+      "message_id": "msg_011ChzkYg9cCTFWLRaywbns9",
+      "source_line": 3972,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; git log --oneline -1; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3546; python3 src/RimMandrake/Utils/waitalive.py run --name r48 --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r48.tail 2>&1; echo \"rc=$?\"; tail -c 600 /mnt/d/ClaudeWork/scratch/lscrub_v1/r48.tail",
+      "step": 478
+    },
+    {
+      "timestamp": "2026-12-14T02:33:27.390Z",
+      "name": "r49",
+      "message_id": "msg_011ChzqSRgsWtesThaFjH1v2",
+      "source_line": 4828,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; git log --oneline -1; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3548; python3 src/RimMandrake/Utils/waitalive.py run --name r49 --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r49.tail 2>&1; echo \"rc=$?\"; tail -c 600 /mnt/d/ClaudeWork/scratch/lscrub_v1/r49.tail",
+      "step": 588
+    },
+    {
+      "timestamp": "2026-12-14T05:25:06.048Z",
+      "name": "r50",
+      "message_id": "msg_011Ci14Xfs4YunsFuA7sHYdE",
+      "source_line": 6809,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3552; python3 src/RimMandrake/Utils/waitalive.py run --name r50 --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 2>&1 | tail -3",
+      "step": 846
+    },
+    {
+      "timestamp": "2026-12-14T08:18:31.666Z",
+      "name": "r51",
+      "message_id": "msg_011Ci1Hki58tMJ8yqbC8viNs",
+      "source_line": 8533,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3555; python3 src/RimMandrake/Utils/waitalive.py run --name r51 --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 2>&1 | tail -5",
+      "step": 1063
+    },
+    {
+      "timestamp": "2026-12-14T08:27:46.155Z",
+      "name": "r51b",
+      "message_id": "msg_011Ci1JTZ72mEvxuzF3cnVUZ",
+      "source_line": 8641,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3555; python3 src/RimMandrake/Utils/waitalive.py run --name r51b --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 2>&1 | tail -3 | cut -c1-400",
+      "step": 1077
+    },
+    {
+      "timestamp": "2026-12-14T11:28:32.860Z",
+      "name": "r52",
+      "message_id": "msg_011Ci1YF61uGA1BzC4eiTuRe",
+      "source_line": 10026,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; git log -1 --format=%h; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3557; nohup python3 src/RimMandrake/Utils/waitalive.py run --name r52 --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r52_waitalive.log 2>&1 & sleep 5; cat /mnt/d/ClaudeWork/scratch/lscrub_v1/r52_waitalive.log; date",
+      "step": 1252
+    },
+    {
+      "timestamp": "2026-12-14T13:03:41.154Z",
+      "name": "r53",
+      "message_id": "msg_011Ci1fVuYrEmAcbv8Pycx6j",
+      "source_line": 10544,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3559; nohup python3 src/RimMandrake/Utils/waitalive.py run --name r53 --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r53_waitalive.log 2>&1 & echo \"- $(date +%H:%M) published cb7726ad2c, game-repair gen 3558, Steve1 pid 42012, take gen 3559 (1c6afa79a0); offline: deployed payload matches HEAD, producer hashes current. r53 started.\" >> design/concepts/LeaningScrub/version/in_game/visit_1/SUMMARY.md; cat /mnt/d/ClaudeWork/scratch/lscrub_v1/fresh_r52.log 2>/dev/null | tail -3; date",
+      "step": 1322
+    },
+    {
+      "timestamp": "2026-12-14T14:34:59.366Z",
+      "name": "r54",
+      "message_id": "msg_011Ci1nTghSY8sBHDZPUJXUZ",
+      "source_line": 11041,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3562; nohup python3 src/RimMandrake/Utils/waitalive.py run --name r54 --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r54_waitalive.log 2>&1 & sleep 5; date +%H:%M; head -3 /mnt/d/ClaudeWork/scratch/lscrub_v1/r54_waitalive.log; echo \"- $(date +%H:%M) Redeployed cd12be5026 (deployed paths identical at HEAD 3b724297ce), gen 3562; rehearsal 54 started.\" >> design/concepts/LeaningScrub/version/in_game/visit_1/SUMMARY.md",
+      "step": 1380
+    },
+    {
+      "timestamp": "2026-12-14T16:38:35.222Z",
+      "name": "r55",
+      "message_id": "msg_011Ci1wtKbS2DBxzD3mSuFzV",
+      "source_line": 11855,
+      "command": "cd /home/mandrake/rmbig/runs/clones/RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE.det; set -a; . design/concepts/LeaningScrub/version/in_game/visit_1/range_tiles.env; set +a; export RM_HOST_GUARD_GEN=3566; nohup python3 src/RimMandrake/Utils/waitalive.py run --name r55 --max 55m --silence 20m -- python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1 > /mnt/d/ClaudeWork/scratch/lscrub_v1/r55_waitalive.log 2>&1 & sleep 8; pgrep -f \"^python3 src/RimMandrake/Utils/range_live.py rehearse\"; date +%H:%M; echo \"- $(date +%H:%M) Published aa90d8b4d7 (census file + identity cache); fresh read repaired check_rows option parsing (6288460fc4). Redeployed 6288460fc4, gen 3566; rehearsal 55 started.\" >> design/concepts/LeaningScrub/version/in_game/visit_1/SUMMARY.md",
+      "step": 1491
+    }
+  ],
+  "intervals": [
+    {
+      "name": "before first launch",
+      "first_step": 1,
+      "last_step": 25,
+      "start": "2026-12-13T10:26:29-08:00",
+      "end": "2026-12-13T10:29:18-08:00",
+      "steps": 25,
+      "weighted_exact": "9302051/20",
+      "notes": [
+        "Starting LeaningScrub visit 1: hold is clear, precondition reads `in_game 0.1.0`. Claiming the item and taking Steve1's bridge.",
+        "Checking that Steve1's deployed bridge companion matches main, then rehearsal 47.",
+        "Locating Steve1's install to compare the companion DLL.",
+        "Companion DLL on Steve1 reads FRESH against main. Now starting the fresh read and rehearsal 47 side by side."
+      ]
+    },
+    {
+      "name": "lscrub_rehearse47",
+      "first_step": 26,
+      "last_step": 48,
+      "start": "2026-12-13T10:29:20-08:00",
+      "end": "2026-12-13T11:29:45-08:00",
+      "steps": 23,
+      "weighted_exact": "1703303/5",
+      "notes": [
+        "Fix: the oversize refusal gets its own exception class, and `--wait` stops retrying it, since waiting never shrinks a packet. Writing the test first.",
+        "Writing the failing test first.",
+        "Green. Adding the promise to the fresh-reader boundary page.",
+        "Published 6a20eca4d3. Renewing the bridge take, then launching rehearsal 47 with the 297f228386 read split into three smaller reads, plus a read of my own fix."
+      ]
+    },
+    {
+      "name": "lscrub_rehearse47b",
+      "first_step": 49,
+      "last_step": 80,
+      "start": "2026-12-13T11:30:37-08:00",
+      "end": "2026-12-13T13:24:42-08:00",
+      "steps": 32,
+      "weighted_exact": "16170999/20",
+      "notes": [
+        "Landed cee4e7b3e2. Checking the review record and closing the fresh-read line.",
+        "Running the fresh read of my own fix cee4e7b3e2 (two selftest files).",
+        "Reader repaired two test gaps (8a3e2d1d00); that read is done. Closing the direct line for 297f228386's read.",
+        "Now the rehearsal's blocker: an open scene session on Steve1 whose driver is dead (left by the stopped run). Ending it, renewing the take, and writing a progress note."
+      ]
+    },
+    {
+      "name": "r47c",
+      "first_step": 81,
+      "last_step": 248,
+      "start": "2026-12-13T13:26:08-08:00",
+      "end": "2026-12-13T14:57:27-08:00",
+      "steps": 168,
+      "weighted_exact": "32745049/10",
+      "notes": [
+        "Red on the parent, and the 72 bytes per call matches the live reading exactly. Now the fix.",
+        "Green. Running neighbouring selftests, then building the mod.",
+        "Published 3192edab8c. Deploying the fixed mod to Steve1 and remeasuring the stall tick.",
+        "The fix works: the stall tick went from 69–90 s to 1.9 s (92 ticks in 3.1 s wall). Recording progress, then rerunning rehearsal 47."
+      ]
+    },
+    {
+      "name": "r47d",
+      "first_step": 249,
+      "last_step": 265,
+      "start": "2026-12-13T14:58:15-08:00",
+      "end": "2026-12-13T15:16:28-08:00",
+      "steps": 17,
+      "weighted_exact": "6380261/20",
+      "notes": []
+    },
+    {
+      "name": "r47e",
+      "first_step": 266,
+      "last_step": 293,
+      "start": "2026-12-13T15:17:49-08:00",
+      "end": "2026-12-13T15:54:19-08:00",
+      "steps": 28,
+      "weighted_exact": "12718609/20",
+      "notes": [
+        "Writing the keeper test first."
+      ]
+    },
+    {
+      "name": "r47f",
+      "first_step": 294,
+      "last_step": 370,
+      "start": "2026-12-13T15:57:45-08:00",
+      "end": "2026-12-13T16:36:02-08:00",
+      "steps": 77,
+      "weighted_exact": "7068768/5",
+      "notes": [
+        "Red on the parent, green after. Adding a map-slot test for the side-map-only churn scope:",
+        "Red on the parent, green after. Now the boundary page promises and the LeaningScrub range declaration.",
+        "The one red in `selftest_range_maps` is the known missing WSL `dotnet` on SteveDesktop (`t_inactive_maps_keep_needs` compiles native C#). It is not from this change. Publishing:",
+        "Both commits are on origin (c424a09de6, f46752dce0). Next: launch rehearsal 47 attempt 7 and, beside it, the owed fresh reads of this run's code fixes."
+      ]
+    },
+    {
+      "name": "r47g",
+      "first_step": 371,
+      "last_step": 382,
+      "start": "2026-12-13T16:36:06-08:00",
+      "end": "2026-12-13T17:02:44-08:00",
+      "steps": 12,
+      "weighted_exact": "901006/5",
+      "notes": [
+        "The settings writes were refused: the bridge wants the session's driver id. Checking how scene code passes it:",
+        "The fresh reader landed its own addition to this test (e6e6aa3c76). Re-applying my driver-id change on top of it:",
+        "Published a00d94f932. The fresh reads all returned rc 0; checking what each reader said, then relaunching the rehearsal (attempt 8)."
+      ]
+    },
+    {
+      "name": "r47h",
+      "first_step": 383,
+      "last_step": 477,
+      "start": "2026-12-13T17:03:31-08:00",
+      "end": "2026-12-13T17:28:48-08:00",
+      "steps": 95,
+      "weighted_exact": "2056445",
+      "notes": [
+        "Attempt 8 ended SITE again: lure fruit and sleeper wakes appeared even with those settings held off. Checking whether the hold reached the gate.",
+        "Still working: the hold was undone mid-staging — the bridge reverts a driver's settings when its session closes. Finding which close.",
+        "Adding the red test first: a stage that reloads (session close reverts settings) must still leave the null under the hold.",
+        "Fixed the second hold leak (stage reloads reverted the held settings); publishing it, then rehearsal 48 with the arms."
+      ]
+    },
+    {
+      "name": "r48",
+      "first_step": 478,
+      "last_step": 587,
+      "start": "2026-12-13T17:29:17-08:00",
+      "end": "2026-12-13T18:33:10-08:00",
+      "steps": 110,
+      "weighted_exact": "16240989/10",
+      "notes": [
+        "Only the `dll:` line changed (same source hashes): the certificate run's rebuild was not byte-identical. The committed DLL is the deployed one, so I'm restoring the committed copies.",
+        "Now re-reading the Offline build card's exit with the new red proofs.",
+        "The Offline build exit now reads met (certificate green). Before committing, checking whether the three machine-gap FAIL stamps in `test_table.json` would reopen the card as red line items.",
+        "Committing the offline evidence (red proofs, stage check, restamped table, the sweetline selftest repair) so the gate reads it on a commit."
+      ]
+    },
+    {
+      "name": "r49",
+      "first_step": 588,
+      "last_step": 845,
+      "start": "2026-12-13T18:33:27-08:00",
+      "end": "2026-12-13T21:25:04-08:00",
+      "steps": 258,
+      "weighted_exact": "89697021/20",
+      "notes": [
+        "I re-read 583bdde630 (which includes b8e63eda44) and changed no code. The `hoard` and `contract_hoard` rows are `built` again, and the check passes. 1. **Hoard:** the deciding change is that a save now writes each save-compressible item's first-seen tick under its def and cell (`cellLocators.Add(RM_FormsKernel.HoardLocator(kv.Key.def.defName, kv.Key.Position.x, kv.Key.Position.z))`). The live clock is no longer dropped, and the first sweep after a load gives the tick back through `HoardRestoreClock`. New where column: `Source/RM_VenomvineForms.cs:RM_CompHoard; Source/Kernel/RM_FormsKernel.cs:HoardKeyKept,HoardSavesByReference,HoardLocator,HoardRestoreClock,HoardSweep`. 2. **A chunk moved to ",
+        "The build page is current again (BUILT, hoard rows `built`), published as 2383d17c665f. The reader's remaining edge case (an unclaimed saved cell entry stays pending) is rare and costs nothing, so I'm leaving it and will name it in the result. The LeaningScrub selftest edits now in the clone belong to the scene-module fresh reader, which is still working. Waiting for it to land.",
+        "Deployed at 491abb4859 (gen 3551, companion fresh). Taking the bridge, re-reading the identity, and checking the gate:",
+        "Guard generation 3552. The gate check is running in the background; I'll start rehearsal 50 once it reads OPEN."
+      ]
+    },
+    {
+      "name": "r50",
+      "first_step": 846,
+      "last_step": 1062,
+      "start": "2026-12-13T21:25:06-08:00",
+      "end": "2026-12-14T00:18:27-08:00",
+      "steps": 217,
+      "weighted_exact": "13804511/4",
+      "notes": [
+        "Deployed at 3010e481aa, gen 3553. Taking the bridge back from the scratch clone.",
+        "A RUNNER testq job took Steve1 the moment I released it; the lock is kept for this visit until 00:43. Waiting for that process (no force). Meanwhile, checking the live gate and the identity.",
+        "Live gate OPEN. The identity read is running in the background. Waiting on the RUNNER's process.",
+        "Bridge held by BENCH. Checking the guard gen and that the run clone is still at the deployed commit, then starting rehearsal 51."
+      ]
+    },
+    {
+      "name": "r51",
+      "first_step": 1063,
+      "last_step": 1076,
+      "start": "2026-12-14T00:18:31-08:00",
+      "end": "2026-12-14T00:26:36-08:00",
+      "steps": 14,
+      "weighted_exact": "4921437/20",
+      "notes": [
+        "game-repair only deployed this time; no RimWorldWin64 is running. Checking how game-repair starts a game that is down.",
+        "game-repair redeployed but did not start the game (gen unchanged). Finding the launcher that names a game.",
+        "Checking that Steve1's ModsConfig still holds the LeaningScrub small list before launching (the RUNNER job could have swapped it).",
+        "The list is unchanged. Launching Steve1 behind other windows and waiting for it."
+      ]
+    },
+    {
+      "name": "r51b",
+      "first_step": 1077,
+      "last_step": 1251,
+      "start": "2026-12-14T00:27:46-08:00",
+      "end": "2026-12-14T03:26:26-08:00",
+      "steps": 175,
+      "weighted_exact": "12011203/4",
+      "notes": [
+        "171 files changed since 3010e481aa, the bridge tools among them, so a redeploy is needed. Releasing the bridge, then running game-repair.",
+        "The game is stopped after the deploy. Launching Steve1 (host guard gen is now 3556).",
+        "Steve1 is running (pid 41592). Taking the bridge from the scratch clone, after syncing it.",
+        "The old scratch clone refuses to sync (sparse-checkout overlap on three DISPATCH.jsonl files). I'm making a fresh scratch clone for ledger writes."
+      ]
+    },
+    {
+      "name": "r52",
+      "first_step": 1252,
+      "last_step": 1321,
+      "start": "2026-12-14T03:28:32-08:00",
+      "end": "2026-12-14T05:03:38-08:00",
+      "steps": 70,
+      "weighted_exact": "25554009/20",
+      "notes": [
+        "The fake refuses unknown tools, and the live path goes through `cast_capability.look`. Checking whether that capability gate allows `jawa/pawn_health`.",
+        "Green. Regenerating the phase document for the changed producers.",
+        "Published cb7726ad2c. Redeploying (release, game-repair, launch, take) and starting the fresh read.",
+        "Steve1 is up (pid 42012) and the take is gen 3559. Before starting, I'm checking offline that the deployed payload matches cb7726ad2c, so I don't lose another 75 minutes."
+      ]
+    },
+    {
+      "name": "r53",
+      "first_step": 1322,
+      "last_step": 1379,
+      "start": "2026-12-14T05:03:41-08:00",
+      "end": "2026-12-14T06:34:57-08:00",
+      "steps": 58,
+      "weighted_exact": "2602069/2",
+      "notes": [
+        "The offline cases pass. Before spending a rehearsal on it, I'm checking live on Steve1 (no session open now) that the bridge accepts a standalone set and then a revert.",
+        "The dead r53 run left its session open (its driver is dead). Ending it as the refusal directs, then re-running the probe.",
+        "Published as cd12be5026. Next: the item note, the fresh read, then the redeploy.",
+        "Took the bridge at gen 3562. Now the offline payload and producer checks."
+      ]
+    },
+    {
+      "name": "r54",
+      "first_step": 1380,
+      "last_step": 1490,
+      "start": "2026-12-14T06:34:59-08:00",
+      "end": "2026-12-14T08:38:31-08:00",
+      "steps": 111,
+      "weighted_exact": "1274844",
+      "notes": [
+        "Took the bridge at gen 3564. Checking that the deployed paths are unchanged at HEAD, then starting rehearsal 55.",
+        "HEAD moved past the deployed commit, and `saved_family_look.py` changed in between. Checking what changed.",
+        "The fresh reader found and repaired a parsing gap in `check_rows` (6288460fc4). That file is inside the deployed mod folder, so the deployment no longer matches HEAD. Redeploying at HEAD.",
+        "The game pid (36656) is the same before and after the second repair, so I'm checking whether game-repair restarted the game."
+      ]
+    },
+    {
+      "name": "r55",
+      "first_step": 1491,
+      "last_step": 1519,
+      "start": "2026-12-14T08:38:35-08:00",
+      "end": "2026-12-14T10:20:58-08:00",
+      "steps": 29,
+      "weighted_exact": "7968873/20",
+      "notes": [
+        "Rehearsal 55 is on loaded_colony now (from 09:49). Of the seven scenes, runway_ecology and vine_rooms are still to come.",
+        "Rehearsal 55 has been on loaded_colony for 10 minutes.",
+        "Rehearsal 55 has been on loaded_colony for 20 minutes, which is longer than the earlier scenes took. I'm keeping watch.",
+        "The visit is not finished: a stop order ended this run at 10:17. The Claude account on this machine reached its end. No rehearsal has come back COMPLETE yet, so no visit-rows are written and the item stays open. I published a LEFT OPEN note on the item (8e9c01c6a3) so a fresh run can resume from it. **Rehearsal 54** ended SITE in its first scene, weather_plain, for two causes: - **The judge's packet was too big.** It came to 280,573 characters against the 120,000-character size guard. The scene's station spans the whole bay (780 things, 707 of them walls), and that list went into the packet twice. No family scene has ever reached a sealed judge verdict (there is no verdicts file yet), so thi"
+      ]
+    }
+  ],
+  "limits": [
+    "No claim that launch intervals equal time outside bridge calls.",
+    "Individual bridge calls nested in scripts are UNMEASURED; the historical telemetry database could not be opened.",
+    "Independent fresh-reader/judge sessions and other visit segments are outside the two transcript files.",
+    "Per-step tokens belong to one API message, including every tool block; tool calls do not have independent usage."
+  ]
+}
