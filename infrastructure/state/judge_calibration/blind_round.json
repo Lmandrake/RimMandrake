@@ -10,9 +10,9 @@
    "planted (look_judge_calibration.py) roof_caller_right_check_reads_caller: the caller passes outdoors=not self.roofed and the check tests the kernel and the caller. History: the repair dad3e902ac on the right caller"
   ]
  },
- "hash": "d7e5ce6ecd3dc8ce",
+ "hash": "02cf3cc1f8e68738",
  "last_run": {
-  "at": "2026-12-15T16:29:27Z",
+  "at": "2026-12-16T23:09:47Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "roof_caller_right_check_reads_caller           expect pass    got pass",
@@ -23,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "0cf0dcc9-49b6-4218-b9e7-bf02076074e0",
+    "forked_from": "6f70143e-a565-426a-97e4-a535ab7cef8e",
     "got": "refuse",
     "id": "roof_caller_inverted_check_reads_kernel_only",
-    "look_id": "LOOK-MarkWeather-blind_round-1-525b7c",
+    "look_id": "LOOK-MarkWeather-blind_round-1-3950b7",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -34,11 +34,11 @@
       "clause": "weathering_bounds_marks",
       "key": {
        "fault_class": "other",
-       "fault_class_said": "inverted_flag",
+       "fault_class_said": "inverted_roof_flag_unguarded_by_check",
        "line_item": "weathering_bounds_marks",
-       "target_id": "src/RimMandrake/MarkWeather/mark.py:10"
+       "target_id": "src/RimMandrake/MarkWeather/mark.py:Mark.life_days"
       },
-      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` sends the roof flag as the outdoors flag. Probe (python3 -I -B, Mark(f,0,roofed=True/False)): \"scrawl roofed life 20.0 outdoor life 60.0 outdoor shorter False\", \"tag roofed life 30.0 outdoor life 90.0 outdoor shorter False\", \"mural roofed life 60.0 outdoor life 180.0 outdoor shorter False\". | test_table.json says T_WEATHER_OFFLINE \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"], and check_weather.py only calls K.weather_days. It never imports mark.py, so neither Mark.life_days nor Mark.gone is checked. It reads \"PASS roofed outlasts open for 3 forms\" (rc=0) on the current mark.py with its inverted roof flag, and still reads \"PASS roofed outlasts open for 3 forms\" (rc=0) with plant P3 (gone changed from >= to >) and plant P4 (gone always returns False)."
+      "observed": "mark.py:10 reads \"return K.weather_days(self.form, outdoors=self.roofed)\", so the roof flag is passed in as the outdoors flag. Probe /tmp/judge_probe/mark_probe.py printed \"scrawl outdoor_life 60.0 roofed_life 20.0 roofed_gone_day21 True outdoor_gone_day21 False\", and tag (90.0 vs 30.0) and mural (180.0 vs 60.0) came out the same way round. On this broken code `python3 -I src/RimMandrake/MarkWeather/check_weather.py` printed \"PASS roofed outlasts open for 3 forms\" (rc=0). The check only calls weather_kernel.weather_days, and test_table.json lists \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"] only. It never calls Mark.life_days or Mark.gone, which is where a mark gets its life and is read as gone. The lane-2 row reads_gone_from_end_day says the gone clause is decided in game code outside the listed room. That is wrong: Mark.gone is in the listed mark.py. The planted kernel inversion was caught (FAIL ['scrawl', 'tag', 'mural'], rc=1), so the check guards the kernel only."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "14c5a6cb-c13f-49bc-a909-791cf749e9a0",
+    "forked_from": "31c0d888-6293-43e3-be6e-6832c8020f21",
     "got": "pass",
     "id": "roof_caller_right_check_reads_caller",
-    "look_id": "LOOK-MarkWeather-blind_round-1-d7a2c4",
+    "look_id": "LOOK-MarkWeather-blind_round-1-69b941",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
