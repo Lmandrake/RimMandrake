@@ -15925,3 +15925,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `39de9d94a -> 666f62925`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2774 matched`: `src/RimMandrake/rimflow/selftest_work_bundle.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE selftest_work_bundle (1 file)   Tue Dec 15 21:30:56 PST 2026
+- files: src/RimMandrake/rimflow/selftest_work_bundle.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_work_bundle.py` (2106 lines) whole beside `design/specs/2026-11-24-work-bundles/boundary.md`, `work_bundle.py`, and `left_open_continue.py`. `boundary_check.py` covers 64 of 64 promises, and `style_door.py` reads GREEN across 6 lint rows. `selftest_work_bundle.py` passes (0 failed) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat with isolated temporary state. Verified game-only bundle restart waiting, joining member needs, and `read_members` filed-needs coverage. Marked clean at `f3782820c7` (`RESULT: 1 left of 2774 matched` after upstream arrival).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
