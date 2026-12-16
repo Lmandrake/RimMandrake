@@ -24,8 +24,9 @@ def mirror_compares_visible_colour():
                     wrong.putpixel((x, y), (20, 80, 220, 255))
         wrong.save(folder / "wrong.png")
         assert not F.mirror_equal(folder / "east.png", folder / "wrong.png"), "a blue west is not the mirror of a brown east"
-        wrong.putalpha(0)
-        wrong.save(folder / "empty.png")
+        empty = right.copy()
+        empty.putalpha(0)
+        empty.save(folder / "empty.png")
         assert not F.mirror_equal(folder / "east.png", folder / "empty.png"), "changed alpha must still fail"
     print("PASS mirror_compares_visible_colour: exact mirror passes, changed colour and alpha fail")
 
