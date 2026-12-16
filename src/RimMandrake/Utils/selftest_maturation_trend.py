@@ -376,12 +376,41 @@ def t_waiting_counts_only_what_could_start_now():
     assert set(d3["waiting_ids"]["nonmod"]) >= {paused_row, stop, free} and owed not in d3["waiting_ids"]["nonmod"]
 
 
+def t_lane_reads_each_shared_setting_once():
+    """Waste read 60 (RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT): one hours() call reads the game work pause
+    setting and the mod folder list once, not once for each ticket the lane tick lists not (741 of each on the real
+    ledger of 2026-12-16, 2.7 s of a 5.6 s call on the page's 15-minute timer). The tickets' places stay the same."""
+    import list_dispatch as LD
+    import mod_work as MW
+    ids = ["RIMMANDRAKE_BUILD_GAME_THING_UNLISTED_%s" % c for c in "ABCDE"]
+    evs = BASE + [filed(i, 9) for i in ids] + [ev("home", i, 8.5, home="game:planted", group="game", flag="planted")
+                                               for i in ids]
+    n = {"pause": 0, "mods": 0}
+    keep_p, keep_m = LD._game_pause_setting, MW.mods
+
+    def pause():
+        n["pause"] += 1
+        return {"on": True, "reason": "planted", "advancing_mods": ["FlowWorks"]}
+
+    def mods():
+        n["mods"] += 1
+        return set(MODS)
+    LD._game_pause_setting, MW.mods = pause, mods
+    try:
+        d = run(evs, lane_rows={})
+    finally:
+        LD._game_pause_setting, MW.mods = keep_p, keep_m
+    assert all(d["where"][i] == ("nonmod", "paused") for i in ids), {i: d["where"].get(i) for i in ids}
+    assert n == {"pause": 1, "mods": 1}, n
+
+
 def main():
     tests = [t_hours_of_five_days, t_stocks_and_flows_by_replay, t_left_out_tickets_are_named_and_counted,
              t_mod_by_the_page_rule_and_unclassed_counted, t_worked_is_run_or_lease, t_replay_matches_the_ledger,
              t_graph_is_one_line_with_six_series, t_four_answers_differ, t_headline_never_reads_as_ready,
              t_waiting_non_mod_count_shows_its_split, t_graph_says_what_it_leaves_out_of_the_block,
-             t_one_ticket_one_class_in_graph_and_block, t_waiting_counts_only_what_could_start_now]
+             t_one_ticket_one_class_in_graph_and_block, t_waiting_counts_only_what_could_start_now,
+             t_lane_reads_each_shared_setting_once]
     failed = 0
     for t in tests:
         try:

@@ -89,6 +89,10 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   and one time axis. No mark lies off the graph. Same inputs, same graph.
 - **four-answers-differ.** No ledger reads COULD NOT LOOK with the cause; a build that raises reads FAILED with the cause;
   neither draws a graph. A measured zero draws a graph that says 0. An unread run record reads UNMEASURED.
+- **lane-reads-each-shared-setting-once.** One `hours()` call reads the game work pause setting and the mod folder list
+  once for all the tickets that the lane tick lists not, and a failed read is met the same way by each ticket. Waste read
+  60 measured 741 reads of each on the ledger of 2026-12-16, and they took about 3 s of a 5.9 s call. Tested by
+  `t_lane_reads_each_shared_setting_once`.
 
 ## LIMITS
 

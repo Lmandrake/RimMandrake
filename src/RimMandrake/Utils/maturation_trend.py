@@ -123,12 +123,14 @@ def left_out(s, klass, mod, old, held, t, is_open, lane=None):
     return g
 
 
-def lane_group(iid, row, item):
+def lane_group(iid, row, item, shared=None):
     """-> "paused" | "handstop" | None: the lane's present reading of one open ticket (boundary waiting-counts-only-
     what-could-start-now). row: its row of the lane's tick (list_dispatch reading.json `items`), or None when the tick
     lists it not; item: the ticket now (model.Item) or None. A row decides: `off` with the game pause's words is
     paused, a hand stop (HAND_STOPS) is handstop, any other row none. With no row, list_dispatch._game_paused, the one
-    rule, reads the ticket; a ticket that rule could not read is not left out (it counts as waiting)."""
+    rule, reads the ticket; a ticket that rule could not read is not left out (it counts as waiting). shared: a dict that
+    one hours() call passes to every ticket, so the game work pause and the mod folder list are read once, not once for
+    each ticket (a failed read is shared too)."""
     import list_dispatch as LD
     if isinstance(row, dict) and row.get("decision"):
         d, why = row["decision"], str(row.get("why") or "")
@@ -138,11 +140,20 @@ def lane_group(iid, row, item):
     if item is None:
         return None
 
+    shared = {} if shared is None else shared
+
     def mw(x=item):
         import model
         import mod_work as MW
-        return MW.reading(x, MW.mods(), model.ITEMS)
-    why, _cnl = LD._game_paused(iid, LD.work_of(item, mw))
+        if "mods" not in shared:
+            try:
+                shared["mods"] = MW.mods()
+            except Exception as e:  # noqa: BLE001 - kept so that each ticket meets the same failure, as before
+                shared["mods"] = e
+        if isinstance(shared["mods"], Exception):
+            raise shared["mods"]
+        return MW.reading(x, shared["mods"], model.ITEMS)
+    why, _cnl = LD._game_paused(iid, LD.work_of(item, mw), shared.setdefault("pauses", {}))
     return "paused" if why else None
 
 
@@ -189,13 +200,13 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
     if classify_item is not None:     # one class per ticket, from its state now: the class the non-mod block gives it
         for i, x in now_items.items():
             final[i] = (classify_item(i, x), x.title)
-    lanes = {}
+    lanes, lane_shared = {}, {}
 
     def lane_of(iid):
         if lane_rows is None:
             return None
         if iid not in lanes:
-            lanes[iid] = lane_group(iid, lane_rows.get(iid), now_items.get(iid))
+            lanes[iid] = lane_group(iid, lane_rows.get(iid), now_items.get(iid), lane_shared)
         return lanes[iid]
 
     def klass(iid, it):
