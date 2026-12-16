@@ -1458,6 +1458,26 @@ def _mark_closed(snapshot, closed):
 
 
 def _route_offer(offer, snapshot, marks=None, reservations=None):
+    import reserve_work as RW
+    if not RW.route_jobs(offer, snapshot):
+        return _route_offer_core(offer, snapshot, marks, reservations)
+    why, account = RW.route_guard(offer, snapshot,
+        lambda o, ss: _route_offer_core(o, ss, marks, reservations))
+    if why:
+        return dict(item=offer["item"], provider=None, account=None, machine=None, model=None, effort=None, why=why)
+    data = snapshot.get("reserve_work") or RW.context()
+    job = data["jobs"][RW.route_jobs(offer, snapshot)[0]]
+    metadata = RW.offer(job)
+    metadata.pop("item")
+    offer = dict(offer, **metadata)
+    result = _route_offer_core(offer, snapshot, marks, reservations)
+    if result.get("provider") and result.get("account") != account:
+        return dict(result, provider=None, machine=None, account=None,
+                    why="reserve work waits for its expiring account pool: " + str(account))
+    return result
+
+
+def _route_offer_core(offer, snapshot, marks=None, reservations=None):
     """Route one offer (single ticket, merged bundle, or step-3 start) against one observed snapshot."""
     import effort as EF
     from gemini_lane import POOL, WORK_DESKTOP, is_claude_model, pool_of, usable_model
@@ -2104,7 +2124,9 @@ def route_start(request, *, snapshot=None, marks=None, reservations=None, binds=
         res = _route_offer(offer, empty_snap, marks=marks or [], reservations=reservations or [])
         return dict(res, bound=True)
 
-    snap = snapshot if snapshot is not None else collect(scope="start")
+    import reserve_work as RW
+    snap = snapshot if snapshot is not None else (collect(scope="plan", reserve=True) if RW.route_jobs(offer, {})
+                                                 else collect(scope="start"))
     p = snap.get("waiting_policy") or WS.policy()
     route = lambda o, ss: _route_offer(o, ss, marks=marks, reservations=reservations)
     if p.get("enabled"):
@@ -2408,7 +2430,7 @@ def given_world():
     return world if hasattr(world, "items") else None
 
 
-def collect(*, scope="page"):
+def collect(*, scope="page", reserve=False):
     from whole_jobs import fleet_runs
 
     now = AP.clock()
@@ -2434,7 +2456,7 @@ def collect(*, scope="page"):
     agy = read_value(errors, "Antigravity meter", agy_readings, now)
     accounts = account_rows(policy, frame, raw, codex, stale, now, errors, agy=agy, periods=page)
     burn = (read_value(errors, "Burn Mode", AP.burn_mode, policy, frame)
-            if page and policy and frame is not None and raw is not None else None)
+            if (page or reserve) and policy and frame is not None and raw is not None else None)
     planned_switch = (read_value(errors, "Planned Claude switch", planned_claude_switch, policy, frame, now)
                       if policy and frame is not None and raw is not None else None)
     dispatch = read_value(errors, "Claude lane", LD.saved_status)

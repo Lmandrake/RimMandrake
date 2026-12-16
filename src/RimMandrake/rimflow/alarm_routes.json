@@ -34,6 +34,7 @@
     "Conductor": {"by": "quick run"}
   },
   "routes": [
+    {"match": "reserve-work:*", "route": "role", "reader": "Operations", "_why": "One reserve incident per pool, reset and stalled episode; normal quiet recovery closes it."},
     {"match": "roles.*.acted_share", "route": "program", "_why": "RO1: report-only and coarse, nothing rings; the Conductor reads it in role_use"},
     {"match": "restore_incomplete", "route": "role", "reader": "Operations", "cause": "work_belt", "_why": "run_store restore_bundle could not bring a put-down clone's carried commits back into a fresh clone; the bundle stays on disk and the alarm names it (ALARM_ROUTE_FIX_RESTORE_INCOMPLETE_ORPHAN)"},
     {"match": "queues.*", "route": "role", "reader": "Operations", "cause": "queues"},

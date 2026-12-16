@@ -371,6 +371,11 @@ def offer(items, ids, modset, reading=None, now=None, any_provider=False, game_p
         it = items[i]
         if it.state in CLOSED:
             continue
+        import reserve_work as RW
+        reserve_hold = RW.offer_hold(i, now)
+        if reserve_hold:
+            out["parked"][i] = reserve_hold
+            continue
         starter = getattr(it, "provider", None) if any_provider else None
         why = LS.filer_owns(it) or parked(items, it, now, starter)    # a direct line marked mine, an owed act: no lane
         if why:

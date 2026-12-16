@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Guard expiring useful work, pool boundaries and Operations evidence, offline."""
+import copy
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import reserve_work as RW
+import work_router as WR
+from selftest_work_router import snapshot, NOW
+
+
+def config():
+    return dict(enabled=True, max_queued=2, stalled_s=1200, entries=[
+        dict(key="docs", task="Read one document for contradictions; fix a concrete error with evidence.",
+             sources=["design/*.md"], providers=["codex", "gemini", "claude"], max_queued=1)])
+
+
+def burn(now=NOW, state="on", risk=12, ends=None):
+    return dict(at=RW.AP.iso(now), accounts={"codex": dict(state=state, at_risk_pts=risk,
+                ends=RW.AP.iso(ends or NOW+7200))})
+
+
+def setup(tmp):
+    root=Path(tmp); (root/"design").mkdir(); (root/"design/a.md").write_text("One small useful source")
+    (root/"design/b.md").write_text("Another source")
+    return root
+
+
+def route(offer, snap):
+    return dict(item=offer["item"], provider="codex", account="codex", machine="Archmagi", why="room")
+
+
+def t_standing_list_generates_small_deduplicated_jobs():
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp); state={}; items={}; filed=[]
+        def file_job(job):
+            filed.append(job); items[job["item"]]=SimpleNamespace(state="proposed", history=[])
+        kwargs=dict(root=root, file_job=file_job, route=route)
+        first=RW.step(config(), burn(), snapshot(), state, items, NOW, **kwargs)
+        assert len(filed)==1 and first["admitted"]==[filed[0]["item"]], first
+        job=filed[0]; assert job["source"]=="design/a.md" and "source" in job["title"].lower()
+        RW.step(config(), burn(), snapshot(), state, items, NOW+10, **kwargs)
+        assert len(filed)==1, filed
+        items[job["item"]].state="done"
+        RW.step(config(), burn(), snapshot(), state, items, NOW+20, **kwargs)
+        assert len(filed)==2 and filed[0]["item"]!=filed[1]["item"]
+        # A recorded intent survives a failed filing and retries the same ID.
+        state2={}; ids=[]
+        def crash(job): ids.append(job["item"]); raise OSError("filing unavailable")
+        RW.step(config(), burn(), snapshot(), state2, {}, NOW, root=root, file_job=crash, route=route)
+        RW.step(config(), burn(), snapshot(), state2, {}, NOW+10, root=root, file_job=crash, route=route)
+        assert len(ids)==2 and ids[0]==ids[1], ids
+
+
+def t_burn_mode_starts_only_on_its_pool_after_ready_work():
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp); cfg=config(); filed=[]; snap=snapshot(offers=[dict(item="NORMAL")]); state={}
+        r=RW.step(cfg, burn(), snap, state, {}, NOW, root=root, file_job=filed.append, route=route)
+        assert not filed and "NORMAL" in r["accounts"]["codex"]["blocker"], r
+        snap["offers"]=[]
+        RW.step(cfg, burn(), snap, state, {}, NOW+1, root=root, file_job=filed.append, route=route)
+        assert len(filed)==1
+        job=filed[0]; offer=dict(item=job["item"], provider_order="codex")
+        snap.update(burn_mode=burn(), reserve_work=dict(config=cfg, jobs=state["jobs"]))
+        with patch.object(WR, "_route_offer_core", side_effect=lambda o,s,*a: route(o,s)):
+            assert WR._route_offer(offer,snap)["account"]=="codex"
+            snap["burn_mode"]=burn(state="off")
+            assert WR._route_offer(offer,snap)["provider"] is None
+            snap["burn_mode"]=burn(); snap["offers"]=[dict(item="NORMAL")]
+            assert WR._route_offer(offer,snap)["provider"] is None
+            snap["offers"]=[]
+            with patch.object(WR, "_route_offer_core", return_value=dict(item=job["item"],provider="gemini",account="agy",why="wrong pool")):
+                assert WR._route_offer(offer,snap)["provider"] is None
+        # A bundled reserve member has the same account guard.
+        with patch.object(WR, "_route_offer_core", side_effect=lambda o,s,*a: route(o,s)):
+            snap["burn_mode"]=burn(state="off")
+            bundle=dict(item="LEAD", members=["LEAD",job["item"]])
+            assert WR._route_offer(bundle,snap)["provider"] is None
+
+
+def t_stalled_reserve_work_rings_operations():
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp); cfg=config(); state={}; items={}; signals=[]
+        def blocked(offer,snap): return dict(item=offer["item"],provider=None,why="disk floor on Archmagi")
+        kw=dict(root=root,file_job=lambda j:None,route=blocked,signal=lambda *args:signals.append(args))
+        RW.step(cfg,burn(),snapshot(),state,items,NOW,**kw)
+        r=RW.step(cfg,burn(NOW+1300),snapshot(),state,items,NOW+1300,**kw)
+        assert signals and "disk floor" in signals[-1][1] and "codex" in signals[-1][1], r
+        key=signals[-1][0]
+        RW.step(cfg,burn(NOW+1400,risk=10),snapshot(),state,items,NOW+1400,**kw)
+        assert signals[-1][0]==key, "outside consumption is no reserve progress"
+        # The real incident route and fold deduplicate signals and send Operations.
+        import incident as I
+        table=json.loads((RW.HERE/"alarm_routes.json").read_text())
+        assert I.route_of(table,key)["reader"]=="Operations"
+        journal=root/"told.jsonl"
+        for key,why,at in signals: I.signal(dict(incident={"enabled":True}),key,why,at,path=str(journal))
+        rows=I.read_rows(str(journal))
+        status=dict(t=NOW+1400,points={},alarms={})
+        answer=I.step(table,rows,status,NOW+1400)
+        opened=[e for e in answer["rows"] if e.get("ev")=="opened"]
+        assert len(opened)==1 and opened[0]["reader"]=="Operations", answer
+        # An off window stops signals; a different reset has a new identity.
+        count=len(signals)
+        RW.step(cfg,burn(NOW+1500,state="off"),snapshot(),state,items,NOW+1500,**kw)
+        assert len(signals)==count
+        RW.step(cfg,burn(NOW+1600,ends=NOW+10000),snapshot(),state,items,NOW+1600,**kw)
+        RW.step(cfg,burn(NOW+2900,ends=NOW+10000),snapshot(),state,items,NOW+2900,**kw)
+        assert signals[-1][0]!=key
+
+
+def t_preview_and_unmeasured_inputs_do_not_mutate():
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp); cfg=config(); before={}; filed=[]
+        for b in (burn(state="off"),burn(state="unmeasured"),burn(NOW-10000),burn(ends=NOW-1)):
+            RW.step(cfg,b,snapshot(),before,{},NOW,root=root,file_job=filed.append,route=route)
+        assert not filed
+        state={}
+        result=RW.step(cfg,burn(),snapshot(),state,{},NOW,root=root,file_job=filed.append,route=route,apply=False)
+        assert not state and not filed and result["would_admit"], result
+        normal=dict(item="ORDINARY",kind="build",needs="offline",test_proven=True)
+        with patch.object(WR,"_route_offer_core",side_effect=lambda o,s,*a: route(o,s)):
+            assert WR._route_offer(normal,snapshot())["account"]=="codex"
+
+
+def t_applied_tick_and_normal_lane_use_the_generated_job():
+    # The production tick hook runs before the cached ledger scope. Effects stay
+    # fake here; the ordinary lane then sends the resulting normal whole job.
+    import contextlib
+    import list_dispatch as LD
+    import tick_scope as TS
+    with patch.object(LD,'lane_off',return_value=None), patch.object(RW,'pass_once',return_value={}) as run, \
+         patch.object(TS,'scope',return_value=contextlib.nullcontext()), patch.object(LD,'_tick',return_value='tick'):
+        assert LD.tick({},True)=='tick'
+        run.assert_called_once_with(apply=True)
+        run.reset_mock(); LD.tick({},False); assert not run.called
+    from selftest_router_binds import _Tick, _tick, _item, _row, _decision
+    iid=RW.PREFIX+'DOCS_0123456789ABCDEF'
+    lane=_Tick(plan={'rows':[_row(iid,'Codex','reserve account has room')]})
+    result=_tick({iid:_item(provider='codex',effect=None,shape_due=True,verdict='no_check',title='Read one reserve source')},lane,apply=True)
+    assert _decision(result,iid)[0]=='router_sent', result
+    assert len(lane.packets)==1 and lane.packets[0]['item']==iid and lane.packets[0]['whole'], lane.packets
+    assert not lane.claude
+
+
+def t_store_migration_and_runtime_intents_are_isolated():
+    import control as C
+    import control_settings as CS
+    import model
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp); db=str(root/'control.db'); C.init(db)
+        CS.migrate('router-reserve-work',root=RW.REPO,p=db)
+        stored=CS.setting(RW.SETTING,p=db)
+        assert stored['enabled'] and len(stored['entries'])==12
+        assert all(e['providers']==['codex'] for e in stored['entries'] if e['key']=='borderline-art')
+        plan=root/'plan'; plan.mkdir(); (plan/'burn_mode.json').write_text(json.dumps(burn()))
+        items={}; called=[]
+        def file_job(job):
+            persisted=json.loads((plan/'reserve_work.json').read_text())
+            assert job['item'] in persisted['jobs'], 'intent must precede the ledger write'
+            called.append(job); items[job['item']]=SimpleNamespace(state='proposed')
+        with patch.object(RW.AP,'plan_dir',return_value=plan), patch.object(RW.time,'time',return_value=NOW), \
+             patch.object(RW,'policy',return_value=config()), patch.object(CS,'setting',return_value=True), \
+             patch.object(model,'read',return_value=[]), patch.object(model,'replay',return_value=SimpleNamespace(items=items)), \
+             patch.object(WR,'collect',return_value=snapshot()), patch.object(WR,'_route_offer_core',side_effect=lambda o,s,*a:route(o,s)), \
+             patch.object(RW,'REPO',root), patch.object(RW,'file_normal',side_effect=file_job):
+            # root is explicit through a temporary step adapter; no repo source is consumed.
+            actual=RW.step
+            with patch.object(RW,'step',side_effect=lambda *a,**k:actual(*a,root=root,**k)):
+                dry=RW.pass_once(); assert dry['would_admit'] and not called and not (plan/'reserve_work.json').exists()
+                live=RW.pass_once(apply=True); assert live['admitted'] and len(called)==1
+                RW.pass_once(apply=True); assert len(called)==1
+        # CLI filing is published at its ordinary home act, with no custom launcher.
+        with patch.object(model,'read',return_value=[]), patch.object(model,'replay',return_value=SimpleNamespace(items={})), \
+             patch.object(RW.subprocess,'run',return_value=SimpleNamespace(returncode=0)) as cli:
+            RW.file_normal(called[0])
+            commands=[c.args[0] for c in cli.call_args_list]
+            assert commands[0][2]=='file' and commands[1][2]=='home' and commands[2][2]=='shape' and '--enter' in commands[2] and '--publish' in commands[2], commands
+
+
+def t_incident_standing_holds_on_unknown_and_clears_on_progress():
+    import incident as I
+    import dispatcher as D
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp); state={}; signals=[]
+        def blocked(o,s):return dict(item=o['item'],provider=None,why='load line')
+        kw=dict(root=root,file_job=lambda j:None,route=blocked,signal=lambda *a:signals.append(a))
+        RW.step(config(),burn(),snapshot(),state,{},NOW,**kw)
+        RW.step(config(),burn(NOW+1300),snapshot(),state,{},NOW+1300,**kw)
+        state['at']=NOW+1300
+        key=signals[0][0]
+        with patch.object(RW,'policy',return_value=config()),patch.object(RW,'state_path',return_value=root/'reserve.json'), \
+             patch.object(RW.AP,'plan_dir',return_value=root):
+            (root/'reserve.json').write_text(json.dumps(state)); (root/'burn_mode.json').write_text(json.dumps(burn(NOW+1300)))
+            assert RW.standing(NOW+1300)==[key]
+            b=burn(NOW+1300,state='unmeasured');(root/'burn_mode.json').write_text(json.dumps(b))
+            assert RW.standing(NOW+1300) is False
+            st={};D.stand(st,'reserve-work',RW.standing(NOW+1300),NOW+1300)
+            assert I.standing_of(st['standing'],key,NOW+1300,2700)=='stale'
+            (root/'burn_mode.json').write_text(json.dumps(burn(NOW+1300,state='off')))
+            assert RW.standing(NOW+1300)==[]
+        table=json.loads((RW.HERE/'alarm_routes.json').read_text())
+        signal=dict(kind=key,metric=key,why='load line',told_at=I.iso(NOW+1300))
+        status=dict(t=NOW+1300,points={},alarms={})
+        first=I.step(table,[signal],status,NOW+1300,standing={'reserve-work':dict(t=NOW+1300,keys=[key])})
+        rows=[signal]+first['rows']
+        again=I.step(table,rows,status,NOW+1310,cursor=first['cursor'],standing={'reserve-work':dict(t=NOW+1310,keys=[key])})
+        assert not [e for e in again['rows'] if e.get('ev')=='opened'], again
+        quiet=I.step(table,rows,dict(status,t=NOW+1320),NOW+1320,cursor=first['cursor'],
+                     standing={'reserve-work':dict(t=NOW+1320,keys=[])})
+        recovered=I.step(table,rows+quiet['rows'],dict(status,t=NOW+6000),NOW+6000,cursor=first['cursor'],
+                         standing={'reserve-work':dict(t=NOW+6000,keys=[])})
+        assert any(e.get('ev')=='closed' for e in recovered['rows']),recovered
+
+
+def t_expired_unclaimed_jobs_are_retired_without_touching_running_work():
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp); state={}; items={}; jobs=[]; retired=[]
+        RW.step(config(),burn(),snapshot(),state,items,NOW,root=root,file_job=jobs.append,route=route)
+        iid=jobs[0]['item']; items[iid]=SimpleNamespace(state='proposed')
+        RW.step(config(),burn(NOW+7300,state='off'),snapshot(),state,items,NOW+7300,
+                root=root,file_job=jobs.append,route=route,retire_job=lambda j:retired.append(j['item']))
+        assert retired==[iid] and not state['jobs']
+        state['jobs'][iid]=jobs[0];items[iid].state='doing';retired.clear()
+        RW.step(config(),burn(NOW+7400,state='off'),snapshot(),state,items,NOW+7400,
+                root=root,file_job=jobs.append,route=route,retire_job=lambda j:retired.append(j['item']))
+        assert not retired and iid in state['jobs']
+
+
+def main():
+    t_standing_list_generates_small_deduplicated_jobs()
+    print("PASS t_standing_list_generates_small_deduplicated_jobs")
+    t_burn_mode_starts_only_on_its_pool_after_ready_work()
+    print("PASS t_burn_mode_starts_only_on_its_pool_after_ready_work")
+    t_stalled_reserve_work_rings_operations()
+    print("PASS t_stalled_reserve_work_rings_operations")
+    t_preview_and_unmeasured_inputs_do_not_mutate()
+    print("PASS t_preview_and_unmeasured_inputs_do_not_mutate")
+    t_applied_tick_and_normal_lane_use_the_generated_job()
+    print("PASS t_applied_tick_and_normal_lane_use_the_generated_job")
+    t_store_migration_and_runtime_intents_are_isolated()
+    print("PASS t_store_migration_and_runtime_intents_are_isolated")
+    t_incident_standing_holds_on_unknown_and_clears_on_progress()
+    print("PASS t_incident_standing_holds_on_unknown_and_clears_on_progress")
+    t_expired_unclaimed_jobs_are_retired_without_touching_running_work()
+    print("PASS t_expired_unclaimed_jobs_are_retired_without_touching_running_work")
+    print("PASS reserve work promises")
+
+if __name__=="__main__": main()

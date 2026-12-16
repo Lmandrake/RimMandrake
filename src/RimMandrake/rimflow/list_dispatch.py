@@ -6133,6 +6133,12 @@ def tick(cfg, apply, fx=None, now=None, only=None):
     if apply and not fx:
         import maturation_dispatch as MD
         kept = os.path.join(MD.sdir(), "kept")
+    if apply and not fx and not only and not lane_off():
+        import reserve_work as RW
+        try:
+            RW.pass_once(apply=True)
+        except Exception as exc:  # a missing reserve input never blocks ordinary jobs
+            print("list_dispatch: COULD NOT LOOK at reserve work: %s" % exc, file=sys.stderr)
     with TS.scope(kept_dir=kept):
         return _tick(cfg, apply, fx, now, only)
 

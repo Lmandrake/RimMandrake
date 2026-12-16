@@ -1170,6 +1170,8 @@ def t_archmagi_sends_one_whole_copy(tmp):
                     "dispatcher_schedule.json", "steering_numbers.seed.json"):
             src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+        reserve_seed = ROOT / "src/RimMandrake/rimflow/reserve_work_seed.json"
+        (stage / "src/RimMandrake/rimflow/reserve_work_seed.json").write_text(reserve_seed.read_text(), encoding="utf-8")
         slot_fx = ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json"
         (stage / "src/RimMandrake/Utils/slot_rules.json").write_text(slot_fx.read_text(encoding="utf-8"), encoding="utf-8")
         seed_plan = json.loads((ROOT / "src/RimMandrake/Utils/account_plan.seed.json").read_text(encoding="utf-8"))["plan"]
@@ -1179,7 +1181,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider", "mod-blind-provider", "mod-in-game-provider",
-                     "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "machine-closed", "router-waiting-starts",
+                     "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "machine-closed", "router-waiting-starts", "router-reserve-work",
                      "mod-auto-max-live", "mods-at-once", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds", "steering-walk-look"):

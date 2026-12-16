@@ -555,6 +555,9 @@ def incident_step(sch, st, obs, now, act, gate=None):
         act(do="alarm", kind="incident:ledger", note=True, conductor_log=True, why="told.jsonl does not read: no incident moved",
             raise_first="The incident ledger is torn.")
         return
+    if any(str(r.get("metric") or r.get("cause") or "").startswith("reserve-work:") for r in rows):
+        import reserve_work as RW
+        stand(st, "reserve-work", RW.standing(now), now)
     cursor = (st.get("incident") or {}).get("cursor", 0)
     handoffs = reader["handoffs"]() if reader.get("handoffs") else None
     res = IN.step(reader["table"](), rows, reader["status"](), now, cursor=cursor if cursor <= len(rows) else 0,
