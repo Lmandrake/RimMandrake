@@ -146,6 +146,21 @@ def t_each_planted_interferer_turns_a_pass_into_site():
               {"row": {k: row.get(k) for k in ("verdict", "class", "site_breach")}, "outcome": outcome, "why": why})
 
 
+def t_interferer_on_non_current_map_turns_a_pass_into_site():
+    fresh_journal()
+    since = SW.time.time() - 1
+    second = dict(planted("raid lord")[0], id=1, index=1, current=False)
+    g = FakeGame(maps=[empty_map(0, True), second])
+    run_on(g)
+    row, refusal = SW.gate_row(pass_row(since), reader=reader_of(PORT))
+    judged = SW.judge(SW.window(PORT, since))
+    outcome, why = SW.gate("PASS", judged)
+    check("planted raid lord on non-current map 1: a would-be PASS becomes SITE and names map 1",
+          refusal is None and row["verdict"] == "UNMEASURED" and row.get("class") == "SITE" and row.get("site_breach")
+          and outcome == "SITE" and "map 1" in why,
+          {"row": {k: row.get(k) for k in ("verdict", "class", "site_breach")}, "outcome": outcome, "why": why})
+
+
 def t_site_breach_carries_its_cause_to_the_live_outcome():
     fresh_journal()
     since = SW.time.time() - 1
