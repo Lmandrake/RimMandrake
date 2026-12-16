@@ -39,3 +39,11 @@ The job RESULT.md, progress.md, audit_status.py and audit-status.json live in th
 `/home/mandrake/rm/runs/conductor_jobs/00e1470d29184c879eb2a9586e1fc419`.
 The final RESULT.md must pass `job_result.py check`; the ticket remains open until all 365 queue entries settle.
 The account gate and control hook remain binding. No new Codex run starts while the account gate answers NO.
+
+## Account-line stopping point
+
+All source reads through position28 are complete. No source at29 or later was read by this job after the leave
+line. The next source is `src/RimMandrake/Utils/guiding_prose.py` at29. The whole_jobs effort repair is published
+as `c88ae44231304ea9e583714e7bafe37d306bd077`; its independent read is blocked by all-scope stop ct_001203.
+The ordered worker has reported and is idle. No game/bridge state changed. Resume only after the account gate
+and control store permit it, with fresh evidence and ownership checks.

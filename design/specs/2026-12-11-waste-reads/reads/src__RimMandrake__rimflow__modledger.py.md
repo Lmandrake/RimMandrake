@@ -68,3 +68,9 @@ original two-file fixture and zero after the repair; the final fixture also cove
 Refusal, family `code_review`: evidence `modledger._offsets`; observed whole content reads for size metadata;
 would_pass identical byte lengths with no whole content read; smallest_fix use file size metadata.
 Live elapsed savings remain unmeasured; the offset repair landed in `ef76f7a2632cecd4a38ab3511cff1c21700e4442`.
+
+## Structured local finding
+
+```json
+{"id": "offsets-read-only-sizes", "class": "problem", "reason": "wasteful", "page_entry": "modledger render/append offset metadata on the timer and landing paths", "why": "Two fixture shard contents were read only to get byte lengths; getsize yields identical offsets for multibyte, empty and unexpected-name shards with zero whole content reads.", "fix": "ef76f7a2632cecd4a38ab3511cff1c21700e4442; selftest_modledger_static_metadata.py RED then GREEN"}
+```

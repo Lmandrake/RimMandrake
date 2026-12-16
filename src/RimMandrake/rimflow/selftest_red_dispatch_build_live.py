@@ -214,15 +214,18 @@ def t_a_dry_or_held_pass_reruns_nothing():
 
 
 def t_a_red_fix_run_is_no_mods_run():
+    by_item = {"unit": "u-item", "item": "RIMMANDRAKE_AUTOBUILD_PYRELANDS_ONE_BAR_LEFT"}
     recs = [dict(BUILD, env={"RM_CONTROL_MOD": "Pyrelands", "RM_CONTROL_STAGE": "build"}),
+            by_item,
             {"unit": "u-fix", "item": "SELFTEST_FIX_PYRELANDS_FIREFOAM_SCENE_CTWJ"},
+            {"unit": "u-cop", "item": "NIGHTLY_COP_FIX_PYRELANDS_WIND_BURN_ABCD"},
             {"unit": "u-lane", "item": "RIMMANDRAKE_FIX_PYRELANDS_PAGE_TYPO", "next_act_owner": "list_dispatch"},
             {"unit": "u-said", "item": "RIMMANDRAKE_ODD_NAME", "env": {"RM_CONTROL_MOD": "FlowWorks",
                                                                       "RM_CONTROL_STAGE": "blind"}},
             {"unit": "u-ended", "item": "RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BAR_LEFT"}]
     got = RD.mod_runs(MODS, records=recs, status=lambda r: "finished" if r["unit"] == "u-ended" else "running")
     check("a-red-fix-run-is-no-mods-run",
-          got == {"Pyrelands": [BUILD], "FlowWorks": [{"unit": "u-said", "item": "RIMMANDRAKE_ODD_NAME"}]}, got)
+          got == {"Pyrelands": [BUILD, by_item], "FlowWorks": [{"unit": "u-said", "item": "RIMMANDRAKE_ODD_NAME"}]}, got)
 
 
 def t_a_test_belongs_to_the_mod_nightly_scope_names():
@@ -503,10 +506,12 @@ def t_gather_reads_run_records_once():
 
     def read_records(root=None, unreadable=None, **kwargs):
         calls.append(1)
-        if unreadable:
-            for name in torn:
-                unreadable(name)
-        return iter(copy.deepcopy(current))
+        def gen():
+            yield from copy.deepcopy(current)
+            if unreadable:
+                for name in torn:
+                    unreadable(name)
+        return gen()
 
     with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
         Path(directory, "alarms.json").write_text(json.dumps({"NIGHTLY_RED:testing.red_recorded": alarm(iid, [PIPE])}))

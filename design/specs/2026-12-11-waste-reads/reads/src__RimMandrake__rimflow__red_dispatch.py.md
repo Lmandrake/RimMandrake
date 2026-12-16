@@ -55,7 +55,7 @@ context. Attempts and clear history serve explicit owner-authorized retry accoun
 this source does not read it whole; no growth Problem asserted without a whole reader and measured growth.
 Retired Relentless routing is not executed here: live launching delegates current permission to detached_helper.
 No other significant waste/rot finding established. Fleet timings, cold-drive cost, daily calls and CPU totals are
-COULD NOT LOOK. Awaiting parent publication and required reader. Existing flag 137 is untouched.
+COULD NOT LOOK. Published as `4b48d6d699c552c3df4c742703c1c72f2316d1c8`; the required reader returned a sealed TEST GAP decision. Existing flag 137 is untouched.
 
 ## Finding and refusal evidence
 
@@ -66,7 +66,7 @@ COULD NOT LOOK. Awaiting parent publication and required reader. Existing flag 1
   "reason": "wasteful",
   "page_entry": "rm-red-dispatch timer -> tick -> gather -> detached_runs and mod_runs",
   "why": "One gather executes two default shared=False detached-record scans; a current read-only store scan yielded 928 records in 3.709 seconds, while the recorded facts fixture requires the same digest with at most one scan.",
-  "fix": null
+  "fix": "4b48d6d699c552c3df4c742703c1c72f2316d1c8; selftest_red_dispatch_build_live.py::t_gather_reads_run_records_once RED then GREEN"
 }
 ```
 
@@ -79,3 +79,11 @@ COULD NOT LOOK. Awaiting parent publication and required reader. Existing flag 1
   "smallest_fix": "Refuse no new input; pass the one locally read list to the two existing selectors; keep standalone readers fresh."
 }
 ```
+
+Publication: `4b48d6d699c552c3df4c742703c1c72f2316d1c8`; required fresh reader invoked. Historical source flags remain debt.
+
+The Gemini reader sealed decision `99ae9c2d5c684db797dd8ac5eb3556ed` for the test file. Its repair commit
+`e5aed84bb5759f207b1cc54142a412943644aa59` conflicted with upstream `bfac6dba95`, which independently added
+live mod-ownership coverage. The parent preserved that upstream case and added the reader's lazy torn-record
+generator plus item-id/COP classification cases. The integrated full suite prints GREEN (0 fail). The original
+reader repair did not acquire a completion receipt; this is recorded rather than inventing a seal.

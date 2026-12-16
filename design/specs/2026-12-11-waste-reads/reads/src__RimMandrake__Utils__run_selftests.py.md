@@ -51,3 +51,9 @@ rot was established in this whole read. No clean-code verdict or unflag follows 
 - Real corpus before/after deadline digest equal as above.
 - Tests write only disposable local fixtures; no full suite, model, game or live ledger mutation was run.
 - The repair landed as `41d71a36d72d2560e4d0e3910d77d0be2998b631`; its required fresh read is complete. Source flags remain debt.
+
+## Structured local finding
+
+```json
+{"id": "deadline-header-reading", "class": "problem", "reason": "wasteful", "page_entry": "run_selftests._run_one_in -> per_test_timeout before every selected test launch", "why": "The parser consumed all 20000 fixture lines for a 40-line header; iterator reuse consumes at most 40 with identical deadlines, including the full 2938-source corpus deadline digest.", "fix": "41d71a36d72d2560e4d0e3910d77d0be2998b631; selftest_selftest_deadline.py::t_a_deadline_reads_only_the_header RED then GREEN"}
+```

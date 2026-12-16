@@ -63,3 +63,9 @@ found. Unknown elapsed time, peak allocation and live submission frequency are C
 - `boundary_check.py design/specs/2026-12-16-refusal-store-reading/boundary.md --tests src/RimMandrake/rimflow/selftest_refusal_store_reads.py`: 2/2 promises covered.
 - All test writes use temporary stores; no outside output artifact, production write, model or game action.
 - Repair landed as `4a6b4d8530054ca074485ba0742a807e51585fc1`; required fresh read is sealed. Historical source flags remain debt.
+
+## Structured local finding
+
+```json
+{"id": "one-refusal-count-per-submit", "class": "problem", "reason": "wasteful", "page_entry": "refusal_contract.submit called by judge and component verdict writers", "why": "A four-row submit counted the same history four times; one starting count and ordered local pointers reduce that to one while preserving recorded rows and recounting for the next transaction.", "fix": "4a6b4d8530054ca074485ba0742a807e51585fc1; selftest_refusal_store_reads.py RED then GREEN"}
+```

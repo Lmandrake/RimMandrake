@@ -58,7 +58,7 @@ effort are checked separately. The test failed on the original sender with TypeE
 passed after repair. Full selftest_fast_add.py PASS; fast-add boundary_check --tests 19/19. `PYTHONPATH=src/RimMandrake/rimflow:src/RimMandrake/Utils python3
 src/RimMandrake/rimflow/selftest_whole_jobs.py`: exit 0, all 37 cases PASS including isolated long lease renewal.
 Whole-job-routing boundary coverage: 35/35.
-Awaiting parent publication and fresh reader; fix:null below records that no published repair SHA exists yet.
+The repair is published as `c88ae44231304ea9e583714e7bafe37d306bd077`. The required fresh reader could not start: the account-line all-scope stop ct_001203 blocks it. No sealed read is claimed for this last fix.
 
 ```json
 {
@@ -67,7 +67,7 @@ Awaiting parent publication and fresh reader; fix:null below records that no pub
   "reason": "promise-not-kept",
   "page_entry": "open-asks-the-launcher-for-one-worker: The same open asks detached_helper.py launch once, for that ticket and that brief, after the ticket is filed; work-router hand_launch_is_offered_only_claude: Program starts that can send a whole job (fast_add.py, the maturation tick) keep the full choice of provider.",
   "why": "When an accepted bound fast-add route chooses Codex or Gemini, open_fast_add passes effort= to whole_jobs.send, whose actual current signature rejects that keyword with TypeError before sending the already-filed ticket.",
-  "fix": null
+  "fix": "c88ae44231304ea9e583714e7bafe37d306bd077; selftest_fast_add.py::t_open_carries_routed_effort_to_whole_worker RED then GREEN"
 }
 ```
 
@@ -77,6 +77,11 @@ Awaiting parent publication and fresh reader; fix:null below records that no pub
   "evidence": "src/RimMandrake/rimflow/fast_add.py:594-595 whole-send call; src/RimMandrake/rimflow/whole_jobs.py:72 send signature; fast-add open-asks-the-launcher-for-one-worker and work-router hand_launch_is_offered_only_claude provider widening",
   "observed": "Both codex and gemini actual send signatures reject the effort=None keyword passed by this reachable route.",
   "would_pass": "An accepted bound fast-add route sends the filed ticket once with its routed model and effort preserved, locally and remotely, without invoking a detached Claude route.",
-  "smallest_fix": "Refuse no accepted provider route; align whole_jobs.send with routed effort and carry that value to CL.send or the remote packet, with an isolated route test. This shared interface spans files and is returned rather than changed in this read."
+  "smallest_fix": "Refuse no accepted provider route; align whole_jobs.send with routed effort and carry that value to CL.send or the remote packet, with an isolated route test. This shared interface repair was authorized within this job and published with the route regression test."
 }
 ```
+
+Publication: `c88ae44231304ea9e583714e7bafe37d306bd077`; required fresh reader invoked. Historical source flags remain debt.
+
+The Gemini-only required fresh-reader attempt returned COULD NOT LOOK under all-scope stop ct_001203.
+The source fix is tested and published; that independent read remains owed until the stop is lifted.

@@ -45,3 +45,9 @@ measured waste/rot Problem was established. This whole-read report clears no fla
 - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-26-one-call-walk-stage/boundary.md --tests src/RimMandrake/Utils/selftest_walk_stage.py`: 35/35 promises covered.
 - Full `python3 src/RimMandrake/Utils/selftest_walk_stage.py`: PASS, 0 fail; the subsequently added late-exception companion also passes in the focused run.
 - Repair landed as `4f8e47d68a707a1adf17a546412e471b334423f7`; required fresh read is sealed. Historical source flags remain debt.
+
+## Structured local finding
+
+```json
+{"id": "known-load-exception-before-captures", "class": "problem", "reason": "wasteful", "page_entry": "walk_stage.py stage/joint -> _stage on every staged walk", "why": "The known failing load fixture took three station screenshots before refusing; the early known-exception check takes zero with the same refusal, and clean staging keeps all three captures.", "fix": "4f8e47d68a707a1adf17a546412e471b334423f7; selftest_walk_stage.py::t_a_load_exception_stops_before_captures RED then GREEN"}
+```
