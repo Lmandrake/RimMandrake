@@ -15976,3 +15976,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced at `7b5789913f`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2777 matched`: `src/RimMandrake/rimflow/selftest_list_dispatch.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE selftest_list_dispatch (1 file)   Tue Dec 15 22:04:10 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_list_dispatch.py` whole (4405 lines) beside `design/specs/2026-11-23-list-dispatch/boundary.md` and `list_dispatch.py`. All 111 `t_*` functions run in `main()`. `boundary_check.py` covers 99 of 99 promises. `style_door.py` reads GREEN across 6 lint rows. `selftest_list_dispatch.py` passes (0 fail) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified isolated temp control store and directories under `RM_UNDER_SELFTEST=1`. Marked clean at `a11d54c263` (`RESULT: 0 left of 2777 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
