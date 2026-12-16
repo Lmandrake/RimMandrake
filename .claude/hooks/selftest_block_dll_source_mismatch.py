@@ -43,10 +43,12 @@ FOO_V2 = "// TestMod Foo.cs v2 -- edited, NOT rebuilt\n"
 
 
 def verdict(cmd, cwd):
-    out = subprocess.run([sys.executable, HOOK], capture_output=True, text=True,
-                         input=json.dumps({"tool_input": {"command": cmd},
-                                           "cwd": cwd})).stdout
-    return DENY if '"deny"' in out else ALLOW
+    r = subprocess.run([sys.executable, HOOK], capture_output=True, text=True,
+                       input=json.dumps({"tool_input": {"command": cmd},
+                                         "cwd": cwd}))
+    if r.returncode != 0:
+        return "error(%d)" % r.returncode
+    return DENY if '"deny"' in r.stdout else ALLOW
 
 
 def stamp_for(foo_text, dll_bytes):
@@ -276,6 +278,23 @@ def main():
     check("files no stamp reads -> allow", ALLOW)
     g("reset", "-q", "--hard", "origin/main")
 
+    # 6b. Directory.Build.* under src/ is a real stamp input (can alter @(Compile) or default items),
+    #     so adding/editing one must run the full check rather than skipping.
+    write(os.path.join(work, "src", "TestMod", "Directory.Build.props"), "<Project />\n")
+    g("add", "src/TestMod/Directory.Build.props")
+    g("commit", "-q", "-m", "add Directory.Build.props")
+    computed.clear()
+    D.recompute_stamp = lambda *a: (computed.append(a[2]), real_recompute(*a))[1]
+    cat = D.BatchCat(work)
+    try:
+        rc = D.check_range(cat, "HEAD~1", "HEAD", work)
+    finally:
+        cat.close()
+        D.recompute_stamp = real_recompute
+    results.append(("Directory.Build.props change runs the full check (not skipped)", "0 True",
+                    "%d %s" % (rc, bool(computed)), "check_range HEAD~1..HEAD (Directory.Build.props)"))
+    g("reset", "-q", "--hard", "origin/main")
+
     # 7. A default-glob project (no EnableDefaultCompileItems=false) compiles every .cs in its folder, so a NEW .cs
     #    added there without a rebuild is a stamp input though no stamp lists it yet -> deny.
     glob_src = os.path.join(work, "src", "GlobMod", "Source")
@@ -296,12 +315,35 @@ def main():
     g("commit", "-q", "-m", "new .cs in a default-glob project without rebuild")
     check("a new .cs in a default-glob project, without rebuild -> deny", DENY)
     g("reset", "-q", "--hard", "origin/main")
+    write(os.path.join(glob_src, "Sub", "B.cs"), "// GlobMod Sub/B, NOT rebuilt\n")
+    g("add", "src/GlobMod/Source/Sub/B.cs")
+    g("commit", "-q", "-m", "new nested .cs in a default-glob project without rebuild")
+    check("a new nested .cs in a default-glob project, without rebuild -> deny", DENY)
+    g("reset", "-q", "--hard", "origin/main")
 
     # 7b. A NEW DLL under Assemblies/ with no stamp is no stamp's input, yet the full check reads it (STAMP_MISSING).
     write_bytes(os.path.join(work, "src", "NewMod", "Assemblies", "NewMod.dll"), b"FAKE-NEWMOD-DLL")
     g("add", "src/NewMod")
     g("commit", "-q", "-m", "a new DLL with no stamp")
     check("a new DLL with no stamp -> deny", DENY)
+    g("reset", "-q", "--hard", "origin/main")
+
+    # 7c. Deleting a .srchash alone (without changing its DLL) leaves the stamp absent at b, so
+    #     stamp_inputs(b) does not list it; range_touches_stamp_inputs must still run the full check
+    #     (via .srchash) rather than skipping (GlobMod remains at b to be checked). check_range exits 0
+    #     because STAMP_MISSING only reports a DLL that changed in the range without its stamp.
+    g("rm", "-q", "src/TestMod/Assemblies/TestMod.dll.srchash")
+    g("commit", "-q", "-m", "delete TestMod.dll.srchash alone")
+    computed.clear()
+    D.recompute_stamp = lambda *a: (computed.append(a[2]), real_recompute(*a))[1]
+    cat = D.BatchCat(work)
+    try:
+        rc = D.check_range(cat, "HEAD~1", "HEAD", work)
+    finally:
+        cat.close()
+        D.recompute_stamp = real_recompute
+    results.append(("deleting a .srchash alone still runs the full check (not skipped)", "0 True",
+                    "%d %s" % (rc, bool(computed)), "check_range HEAD~1..HEAD (rm TestMod.dll.srchash)"))
     g("reset", "-q", "--hard", "origin/main")
 
     # 8. The skip returns at once for a range outside src/; that holds only while every stamp input of the REAL
