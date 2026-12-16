@@ -749,6 +749,24 @@ def t_a_unit_absent_from_the_ledger_skips_the_ledger_parse():
                 check(f"{harness}: {unit} allows end with the same answer", (rc, out) ==
                       (0, SH.adapt_answer(harness, False)), (rc, out))
                 check(f"{harness}: {unit} parses the ledger {want_reads} time(s)", len(calls) == want_reads, calls)
+        # A unit with JSON escapes or an unreadable ledger path falls through to model.read() (1 parse).
+        escaped_env = {"RM_ROLE_UNIT": 'rm-escaped-"unit"', "RM_DISPATCHER_STATE": state, "RIMFLOW_LEDGER": ledger,
+                       "RM_STOP_BLOCKS_DIR": os.path.join(tmp, "blocks_escaped")}
+        esc_calls = []
+        with patch.object(model, "read", side_effect=lambda *a, **k: esc_calls.append(1) or real_read(*a, **k)):
+            rc_e, out_e = SH.evaluate_stop("{}", harness="claude", env=escaped_env, stderr=io.StringIO())
+        check("escaped unit falls through to ledger parse (1 time)",
+              len(esc_calls) == 1 and (rc_e, out_e) == (0, SH.adapt_answer("claude", False)), (esc_calls, rc_e, out_e))
+        bad_ledger = os.path.join(tmp, "unreadable_ledger_dir")
+        os.makedirs(bad_ledger, exist_ok=True)
+        bad_env = {"RM_ROLE_UNIT": "rm-absent-on-unreadable", "RM_DISPATCHER_STATE": state,
+                   "RIMFLOW_LEDGER": bad_ledger, "RM_STOP_BLOCKS_DIR": os.path.join(tmp, "blocks_unreadable")}
+        bad_calls, bad_err = [], io.StringIO()
+        with patch.object(model, "read", side_effect=lambda *a, **k: bad_calls.append(1) or real_read(*a, **k)):
+            rc_b, out_b = SH.evaluate_stop("{}", harness="claude", env=bad_env, stderr=bad_err)
+        check("unreadable ledger falls through to ledger parse and reports could not look",
+              len(bad_calls) == 1 and (rc_b, out_b) == (0, SH.adapt_answer("claude", False))
+              and "could not look" in bad_err.getvalue(), (bad_calls, rc_b, out_b, bad_err.getvalue()))
 
 
 def t_agy_hook_runs_from_its_hooks_folder():

@@ -402,6 +402,40 @@ def t_lane_reads_each_shared_setting_once():
         LD._game_pause_setting, MW.mods = keep_p, keep_m
     assert all(d["where"][i] == ("nonmod", "paused") for i in ids), {i: d["where"].get(i) for i in ids}
     assert n == {"pause": 1, "mods": 1}, n
+    # A failed mod-folder read is cached and met the same way by each ticket (called once, none left out).
+    nf = {"pause": 0, "mods": 0}
+
+    def pause_f():
+        nf["pause"] += 1
+        return {"on": True, "reason": "planted", "advancing_mods": ["FlowWorks"]}
+
+    def mods_boom():
+        nf["mods"] += 1
+        raise OSError("mod folder unreadable")
+    LD._game_pause_setting, MW.mods = pause_f, mods_boom
+    try:
+        df = run(evs, lane_rows={})
+    finally:
+        LD._game_pause_setting, MW.mods = keep_p, keep_m
+    assert all(df["where"][i] == ("nonmod", "waiting") for i in ids), {i: df["where"].get(i) for i in ids}
+    assert nf == {"pause": 1, "mods": 1}, nf
+    # A failed game-work pause read is also cached once across all unlisted tickets.
+    npf = {"pause": 0, "mods": 0}
+
+    def pause_boom():
+        npf["pause"] += 1
+        raise OSError("pause setting unreadable")
+
+    def mods_cnt():
+        npf["mods"] += 1
+        return set(MODS)
+    LD._game_pause_setting, MW.mods = pause_boom, mods_cnt
+    try:
+        dp = run(evs, lane_rows={})
+    finally:
+        LD._game_pause_setting, MW.mods = keep_p, keep_m
+    assert all(dp["where"][i] == ("nonmod", "waiting") for i in ids), {i: dp["where"].get(i) for i in ids}
+    assert npf == {"pause": 1, "mods": 0}, npf
 
 
 def main():
