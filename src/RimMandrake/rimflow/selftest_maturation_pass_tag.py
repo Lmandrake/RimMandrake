@@ -38,6 +38,7 @@ while read old new ref; do case "$ref" in refs/tags/*) echo "fixture origin: tag
 exit 0
 """
 FAILS = []
+GIT_STARTS = [0]      # git processes this selftest started, for t_fixture_is_copied_from_one_template
 
 
 def check(ok, what, got=None):
@@ -47,6 +48,7 @@ def check(ok, what, got=None):
 
 
 def git(cwd, *a, check_=True):
+    GIT_STARTS[0] += 1
     r = subprocess.run(["git", "-C", cwd] + list(a), capture_output=True, text=True, timeout=60)
     if check_ and r.returncode:
         raise RuntimeError("git %s: %s" % (" ".join(a), r.stderr.strip()))
@@ -60,7 +62,20 @@ def remote_tag(work):
 
 
 def fixture(tmp, name):
+    """A fixture clone and its bare origin. The first call in `tmp` builds a template; each call copies it and points
+    the copy at its own origin (one git start, not seven)."""
+    tpl, tpl_bare = os.path.join(tmp, "_template"), os.path.join(tmp, "_template.git")
+    if not os.path.isdir(tpl):
+        _build_fixture(tpl, tpl_bare)
     bare, work = os.path.join(tmp, name + ".git"), os.path.join(tmp, name)
+    shutil.copytree(tpl_bare, bare, symlinks=True)
+    shutil.copytree(tpl, work, symlinks=True)
+    git(work, "remote", "set-url", "origin", bare)
+    return work, bare
+
+
+def _build_fixture(work, bare):
+    tmp = os.path.dirname(work)
     git(tmp, "init", "-q", "--bare", "-b", "main", bare)
     git(tmp, "init", "-q", "-b", "main", work)
     git(work, "remote", "add", "origin", bare)
@@ -79,7 +94,6 @@ def fixture(tmp, name):
     git(work, "add", "publish", ".gitignore", "design")
     git(work, "commit", "-q", "-m", "fixture base")
     git(work, "push", "-q", "origin", "main")
-    return work, bare
 
 
 @contextlib.contextmanager
@@ -332,9 +346,21 @@ def t_pass_notes_an_unreadable_remote_tag_check(tmp):
           "pass_notes_an_unreadable_remote_tag_check", notes)
 
 
+def t_fixture_is_copied_from_one_template(tmp):
+    fixture(tmp, "copied_first")
+    before = GIT_STARTS[0]
+    work, bare = fixture(tmp, "copied_second")
+    starts = GIT_STARTS[0] - before
+    check(starts <= 1, "a second fixture copies the template: at most 1 git start", starts)
+    check(git(work, "remote", "get-url", "origin") == bare and git(work, "rev-parse", "origin/main")
+          == git(bare, "rev-parse", "main") and M.load(work, MOD)["stage"] == "his_walk"
+          and git(work, "status", "--porcelain") == "",
+          "the copy points at its own origin, is level with it and clean", git(work, "remote", "get-url", "origin"))
+
+
 def main():
-    tests = [t_pass_lands_and_tags, t_untagged_pass_is_loud, t_tag_taken_refuses_before_write,
-             t_retry_tags_the_recorded_commit, t_no_commit_outside_its_own_root, t_owner_pass_from_every_stage,
+    tests = [t_fixture_is_copied_from_one_template, t_pass_lands_and_tags, t_untagged_pass_is_loud,
+             t_tag_taken_refuses_before_write, t_retry_tags_the_recorded_commit, t_no_commit_outside_its_own_root, t_owner_pass_from_every_stage,
              t_owner_pass_week_replay, t_pass_note_distinguishes_the_walked_build,
              t_owner_pass_detects_an_occupied_remote_tag, t_pass_notes_an_unreadable_remote_tag_check]
     saved_env = {k: os.environ.get(k) for k in GIT_ENV}
