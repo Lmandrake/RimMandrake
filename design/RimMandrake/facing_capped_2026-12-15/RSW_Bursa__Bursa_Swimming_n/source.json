@@ -1,0 +1,37 @@
+{
+  "group": "1c_SWBestiary",
+  "row": {
+    "id": "arteval_RSW_Bursa__Bursa_Swimming_r3_n",
+    "rimflow_item_id": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+    "target_def": "RSW_Bursa",
+    "target_texpath": "swanimals/Bursa/Bursa_Swimming",
+    "facings": [
+      "north"
+    ],
+    "priority": 7,
+    "biome_neutral": true,
+    "module": "walker",
+    "owner_ruling": {
+      "by": "question card",
+      "item": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+      "card": "2026-10-26 card \u2192 Art audit across all creatures",
+      "row": "RSW_Bursa"
+    },
+    "slot": "swanimals/Bursa/Bursa_Swimming",
+    "canvas_w": 512,
+    "canvas_h": 512,
+    "canon_reference": "/home/mandrake/rm/bench/src/RimStarWars/SWBestiary/Textures/swanimals/Bursa/Bursa_Swimming_east.png",
+    "prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the bursa. Bursas were a species of ursidae creatures native to planet of Naboo. They had tusked snouts and feathery tufts of brown hair on their thick-skinned bodies. They were popular as circus animals due to their intelligence, but more often than not this resulted in them escaping and forming wild populations on various temperate worlds. FIX from review: art_eval regen round 1; fixes: F_INCONSISTENT, OWNER_NOTE_IGNORED, F_SIZE_JUMP, F_INCONSISTENT, F_SIZE_JUMP. Draw the SAME individual animal as the attached reference image (the accepted east side view of the swimming bursa): same anatomy, same proportions, same colours and markings, same body bulk, now seen from behind (rear view, the back of the head, the spine, the rump and the trailing limbs toward the viewer, the eyes and tusked snout facing away). A creature sprite for RimWorld: the bursa. Bursas were a species of ursidae creatures native to planet of Naboo. They had tusked snouts and feathery tufts of brown hair on their thick-skinned bodies. They were popular as circus animals due to their intelligence, but more often than not this resulted in them escaping and forming wild populations on various temperate worlds. Pose: the bursa swims away from the viewer, the same flat swimming pose as the east view, its heavy body held low and wide at the waterline, about 3 cells of bulk, as broad across the canvas as in the south view. The tall feathery brown crest rises along the head and spine and shows clearly over the back. The broad shoulders, wide rump and heavy haunches fill the width, and the limbs trail behind and to the sides in the same swimming posture as the east view. FIX from review: art_eval regen round 2; fixes: F_SIZE_JUMP, OWNER_NOTE_IGNORED, F_SIZE_JUMP. Draw the SAME individual animal as the attached reference image (the accepted east side view of the swimming bursa): same anatomy, same proportions, same colours and markings, same body bulk, same size on the canvas, same water treatment, now seen from behind (rear view: the back of the head, the spine, the rump and the trailing limbs toward the viewer; the eyes and tusked snout face away from the viewer). A creature sprite for RimWorld: the bursa. Bursas were a species of ursidae creatures native to planet of Naboo. They had tusked snouts and feathery tufts of brown hair on their thick-skinned bodies. They were popular as circus animals due to their intelligence, but more often than not this resulted in them escaping and forming wild populations on various temperate worlds. Pose: the bursa swims away from the viewer, floating at the water surface exactly as in the east view. Its heavy body is held low and wide, the lower body and paddling limbs submerged, and a painted waterline with a few small ripple rings wraps around the body at the same height as in the east view, while the upper back, crest, shoulders and rump ride above the surface. The body is as broad across the canvas as in the south view, about 3 cells of bulk: the broad shoulders, wide rump and heavy haunches fill nearly the full width, and the hind and fore limbs paddle out to both sides in the same swimming posture as the east view. The tall feathery brown crest rises along the head and spine and shows clearly over the back. Visible features it shows: the canon Naboo bursa (see canon entry bursa); feathery tufts of brown hair on a thick-skinned body; the tusked snout belonging to the head, turned away from the viewer. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background around the animal and its painted waterline: no ground, no cast shadow, no text, no border."
+  },
+  "round": 3,
+  "kind": "view",
+  "decisions": [],
+  "installed": null,
+  "reason": "N is a dorsal top-down layout (body vertical, four legs splayed at the corners, ripple all round, h0.86) while E is a low flat profile (h0.40)",
+  "judged": {
+    "north": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/norm/r3/RSW_Bursa__Bursa_Swimming_n/north.png"
+  },
+  "spec": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/specs/r3/RSW_Bursa__Bursa_Swimming_n.spec.json",
+  "done": "ESCALATE",
+  "escalated_to": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS"
+}

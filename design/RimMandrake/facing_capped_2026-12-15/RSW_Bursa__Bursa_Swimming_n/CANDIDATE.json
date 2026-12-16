@@ -1,0 +1,350 @@
+{
+  "subject": "RSW_Bursa__Bursa_Swimming_n",
+  "target_def": "RSW_Bursa",
+  "target_texpath": "swanimals/Bursa/Bursa_Swimming",
+  "scope": "WHOLE-set candidate, one new east master and two individual derived drawings",
+  "status": "GENERATED_PENDING_PARENT_ART_EVAL",
+  "accepted": false,
+  "installed": false,
+  "generator": "built-in image_gen.imagegen",
+  "generated_facings": 3,
+  "generation_calls": 3,
+  "round_in_source": 3,
+  "regen_rounds_before_escalate_read": 3,
+  "round_counters_modified": false,
+  "drawsize_cells": 3.0,
+  "canvas_rule": {
+    "px_per_cell_target": 128,
+    "rule_canvas": [
+      512,
+      512
+    ],
+    "resolution_source": "RSW_Bursa.xml adult swimmingGraphicData drawSize 3.0"
+  },
+  "files": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/east.png",
+      "sha256": "58925885953132a423c265050b3387a4eaed3a00d407051f3419c20b81e82d6c",
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/east.raw.png",
+      "raw_sha256": "caae4aab3f1205021c0204cf0ffaf5ee3f91c405480342ee3e494b99f78b7ac6",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/prompts/east.txt",
+      "reference_comparison_findings": [
+        {
+          "level": "WARN",
+          "message": "0.20% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject height is 217px against the reference's 204px (+6%). A damaged variant may lose area but must still span its footprint."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject height exceeds the reference by 2.5% of canvas - art outside the footprint overlaps neighbouring buildings in game."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject aspect 2.203 against the reference's 2.466 - the art was squashed, not redrawn."
+        }
+      ]
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/south.png",
+      "sha256": "5e2f8c1a82f688878bdd4c1b5f259da7f63725ae950bfddf29ef06e09d4b7d0d",
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/south.raw.png",
+      "raw_sha256": "4415afcc3c5775e7b349f09ce2de43279b8bc153cd2fc5a9414b051cf4851b21",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/prompts/south.txt",
+      "reference_comparison_findings": [
+        {
+          "level": "WARN",
+          "message": "0.08% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject width is 250px against the reference's 480px (-48%). A damaged variant may lose area but must still span its footprint."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject height is 217px against the reference's 472px (-54%). A damaged variant may lose area but must still span its footprint."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject aspect 1.152 against the reference's 1.017 - the art was squashed, not redrawn."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject origin x=131 against the reference's 10 - the subject sits in a different place on the canvas."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject origin y=139 against the reference's 22 - the subject sits in a different place on the canvas."
+        }
+      ]
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/north.png",
+      "sha256": "4443a7d3c46746f2e548dd9e9f789a7dca545e1138479f5691b3433a57eca276",
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/north.raw.png",
+      "raw_sha256": "9f80971371843d46c9a3214b9a0692f90e657cd901b8f1d04e755892c31a20d7",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/prompts/north.txt",
+      "reference_comparison_findings": [
+        {
+          "level": "WARN",
+          "message": "0.09% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject width is 204px against the reference's 373px (-45%). A damaged variant may lose area but must still span its footprint."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject height is 242px against the reference's 442px (-45%). A damaged variant may lose area but must still span its footprint."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject origin x=153 against the reference's 72 - the subject sits in a different place on the canvas."
+        },
+        {
+          "level": "REJECT",
+          "message": "subject origin y=114 against the reference's 32 - the subject sits in a different place on the canvas."
+        }
+      ]
+    }
+  },
+  "conformance": {
+    "east": {
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "raw_visible_bbox": [
+        7,
+        322,
+        1247,
+        882
+      ],
+      "uniform_scale": 0.3870967741935484,
+      "resized_size": [
+        480,
+        217
+      ],
+      "paste_xy": [
+        16,
+        139
+      ],
+      "bottom_anchor": 356,
+      "operation": "uniform premultiplied-alpha BOX resize, trim <=16 alpha dust, center and pad; no rotation or anisotropic stretch"
+    },
+    "south": {
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "raw_visible_bbox": [
+        152,
+        207,
+        1101,
+        1023
+      ],
+      "uniform_scale": 0.2659313725490196,
+      "resized_size": [
+        252,
+        217
+      ],
+      "paste_xy": [
+        130,
+        139
+      ],
+      "bottom_anchor": 356,
+      "operation": "uniform premultiplied-alpha BOX resize, trim <=16 alpha dust, center and pad; no rotation or anisotropic stretch"
+    },
+    "north": {
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "raw_visible_bbox": [
+        252,
+        163,
+        990,
+        1033
+      ],
+      "uniform_scale": 0.27816091954022987,
+      "resized_size": [
+        205,
+        242
+      ],
+      "paste_xy": [
+        153,
+        114
+      ],
+      "bottom_anchor": 356,
+      "operation": "uniform premultiplied-alpha BOX resize, trim <=16 alpha dust, center and pad; no rotation or anisotropic stretch"
+    }
+  },
+  "validation": {
+    "alpha": {
+      "east": {
+        "status": "PASS",
+        "checks": {
+          "rgba": true,
+          "rule_canvas": true,
+          "corners_clear": true,
+          "visible_inside_canvas": true,
+          "nonempty": true,
+          "no_alpha_1_to_16": true
+        },
+        "visible_bbox_alpha_gt_16": [
+          16,
+          139,
+          495,
+          356
+        ],
+        "fringe_1_31_percent": 0.1987457275390625,
+        "midalpha_32_223_percent": 1.636505126953125,
+        "solid_224_255_percent": 19.1253662109375
+      },
+      "south": {
+        "status": "PASS",
+        "checks": {
+          "rgba": true,
+          "rule_canvas": true,
+          "corners_clear": true,
+          "visible_inside_canvas": true,
+          "nonempty": true,
+          "no_alpha_1_to_16": true
+        },
+        "visible_bbox_alpha_gt_16": [
+          130,
+          139,
+          382,
+          356
+        ],
+        "fringe_1_31_percent": 0.0823974609375,
+        "midalpha_32_223_percent": 0.6771087646484375,
+        "solid_224_255_percent": 11.620330810546875
+      },
+      "north": {
+        "status": "PASS",
+        "checks": {
+          "rgba": true,
+          "rule_canvas": true,
+          "corners_clear": true,
+          "visible_inside_canvas": true,
+          "nonempty": true,
+          "no_alpha_1_to_16": true
+        },
+        "visible_bbox_alpha_gt_16": [
+          153,
+          114,
+          358,
+          356
+        ],
+        "fringe_1_31_percent": 0.0946044921875,
+        "midalpha_32_223_percent": 0.8148193359375,
+        "solid_224_255_percent": 10.648345947265625
+      },
+      "pairwise_unique_sha256": true
+    },
+    "facing_scale_lint": {
+      "quadruped_elevation_requested": {
+        "verdict": "ok",
+        "flags": [],
+        "fixes": {},
+        "severity": 0.0,
+        "feet_off": {},
+        "ratios": {
+          "w_south": 0.514,
+          "e_south": 1.005,
+          "d_south": 1.005,
+          "w_north": 0.425,
+          "e_north": 1.126,
+          "d_north": 1.126,
+          "ns": 1.12,
+          "nsw": 0.826
+        }
+      },
+      "swimming_lowslung_elevation": {
+        "verdict": "ok",
+        "flags": [],
+        "fixes": {},
+        "severity": 0.0,
+        "feet_off": {},
+        "ratios": {
+          "w_south": 0.514,
+          "e_south": 1.005,
+          "d_south": 1.005,
+          "w_north": 0.425,
+          "e_north": 1.126,
+          "d_north": 1.126,
+          "ns": 1.12,
+          "nsw": 0.826
+        }
+      }
+    },
+    "sprite_against_installed": {
+      "east": {
+        "command": [
+          "python3",
+          "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+          "--reference",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/refs/Bursa_Swimming_east.png",
+          "--candidate",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/east.png",
+          "--drawsize",
+          "3"
+        ],
+        "exit_code": 1,
+        "log": "sprite_validation_east.txt"
+      },
+      "south": {
+        "command": [
+          "python3",
+          "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+          "--reference",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/refs/Bursa_Swimming_south.png",
+          "--candidate",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/south.png",
+          "--drawsize",
+          "3"
+        ],
+        "exit_code": 1,
+        "log": "sprite_validation_south.txt"
+      },
+      "north": {
+        "command": [
+          "python3",
+          "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+          "--reference",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/refs/Bursa_Swimming_north.png",
+          "--candidate",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/north.png",
+          "--drawsize",
+          "3"
+        ],
+        "exit_code": 1,
+        "log": "sprite_validation_north.txt"
+      }
+    },
+    "facing_set_audit": {
+      "command": [
+        "python3",
+        "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+        "--no-llm",
+        "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/north.png",
+        "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/south.png",
+        "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/east.png"
+      ],
+      "exit_code": 1,
+      "llm": "explicitly skipped"
+    }
+  },
+  "limitations": [
+    "Reference comparisons return exit 1 on all three facings. East is 6% taller and 11% less elongated than installed; front and rear differ strongly from the old tall layouts. These findings remain recorded, not waived.",
+    "General facing_set_audit flags 72.7% major-axis spread; east spans the long body, front/rear show its foreshortened width. Height-aware facing_scale_lint truth returns ok in both requested quadruped and lowslung elevation runs.",
+    "North is narrower than south (N:S width 0.826) and retains visible receding spine. Parent should assess apparent bulk and camera against canon independently.",
+    "Artist visual inspection only; independent quality judging, human control comparison and in-game testing are unrun."
+  ],
+  "outside_outputs_manifest": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/OUTSIDE_OUTPUTS.json",
+  "inspection_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/inspection.png",
+  "created_utc": "2026-12-16T03:06:21.166464+00:00"
+}

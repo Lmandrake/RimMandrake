@@ -1,0 +1,36 @@
+{
+  "quadruped_elevation_requested": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.514,
+      "e_south": 1.005,
+      "d_south": 1.005,
+      "w_north": 0.425,
+      "e_north": 1.126,
+      "d_north": 1.126,
+      "ns": 1.12,
+      "nsw": 0.826
+    }
+  },
+  "swimming_lowslung_elevation": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.514,
+      "e_south": 1.005,
+      "d_south": 1.005,
+      "w_north": 0.425,
+      "e_north": 1.126,
+      "d_north": 1.126,
+      "ns": 1.12,
+      "nsw": 0.826
+    }
+  }
+}

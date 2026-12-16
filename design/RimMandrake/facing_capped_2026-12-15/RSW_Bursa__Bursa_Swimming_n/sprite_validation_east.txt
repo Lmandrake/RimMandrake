@@ -1,0 +1,26 @@
+Bursa_Swimming_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  20.1%   solid px 52,754
+  subject   503x204 at (5,152)  aspect 2.466
+  centroid  (262,269)
+  alpha mix clear 78.37% | fringe 1.50% | mid 1.84% | solid 0.34%
+  corners   [0, 0, 0, 0]
+  sha256    c5297d33abbaf276
+
+east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  20.8%   solid px 54,426
+  subject   478x217 at (17,139)  aspect 2.203
+  centroid  (260,265)
+  alpha mix clear 79.04% | fringe 0.20% | mid 1.65% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    2870f9d532a5e11b
+
+REJECT subject height is 217px against the reference's 204px (+6%). A damaged variant may lose area but must still span its footprint.
+REJECT subject height exceeds the reference by 2.5% of canvas - art outside the footprint overlaps neighbouring buildings in game.
+REJECT subject aspect 2.203 against the reference's 2.466 - the art was squashed, not redrawn.
+WARN   0.20% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+3 blocking problem(s) - do not deploy this.

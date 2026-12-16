@@ -23,8 +23,8 @@ The build and checks proceed in this order:
    reader when required. The existing runner supports injected reviewers; no Claude process starts.
 5. Preserve the actual judge replies, image hashes, generation provenance, and any unresolved findings. The control
    store supplies the current regeneration limit. No hand-written ACCEPT replaces an art-eval verdict.
-6. Publish each finished art unit. Install accepted free art only through the art ledger. Kept pictures remain
-   installed pending a choice that authorizes their replacement; the current request commissions redraw candidates.
+6. Publish each finished art unit. Install accepted free art only through the art ledger. Accepted replacements of kept art use the art-eval standing card only with its recorded revert and shadow-sheet
+   notice (`design/RimMandrake/delegation_policy.md` §2.2). The explicit young fambaa pick remains with the owner.
 7. Re-run the ticket acceptance command, keep any real owner hold visible, and write and check the required job result.
 
 Offline simulation: yes. The sprite and facing checks, art-eval cards, and true-scale panels decide texture properties

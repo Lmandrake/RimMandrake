@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+    "--no-llm",
+    "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/north.png",
+    "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/south.png",
+    "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/east.png"
+  ],
+  "exit_code": 1,
+  "llm": "explicitly skipped"
+}

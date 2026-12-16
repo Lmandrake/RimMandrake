@@ -1,0 +1,63 @@
+{
+  "east": {
+    "status": "PASS",
+    "checks": {
+      "rgba": true,
+      "rule_canvas": true,
+      "corners_clear": true,
+      "visible_inside_canvas": true,
+      "nonempty": true,
+      "no_alpha_1_to_16": true
+    },
+    "visible_bbox_alpha_gt_16": [
+      16,
+      139,
+      495,
+      356
+    ],
+    "fringe_1_31_percent": 0.1987457275390625,
+    "midalpha_32_223_percent": 1.636505126953125,
+    "solid_224_255_percent": 19.1253662109375
+  },
+  "south": {
+    "status": "PASS",
+    "checks": {
+      "rgba": true,
+      "rule_canvas": true,
+      "corners_clear": true,
+      "visible_inside_canvas": true,
+      "nonempty": true,
+      "no_alpha_1_to_16": true
+    },
+    "visible_bbox_alpha_gt_16": [
+      130,
+      139,
+      382,
+      356
+    ],
+    "fringe_1_31_percent": 0.0823974609375,
+    "midalpha_32_223_percent": 0.6771087646484375,
+    "solid_224_255_percent": 11.620330810546875
+  },
+  "north": {
+    "status": "PASS",
+    "checks": {
+      "rgba": true,
+      "rule_canvas": true,
+      "corners_clear": true,
+      "visible_inside_canvas": true,
+      "nonempty": true,
+      "no_alpha_1_to_16": true
+    },
+    "visible_bbox_alpha_gt_16": [
+      153,
+      114,
+      358,
+      356
+    ],
+    "fringe_1_31_percent": 0.0946044921875,
+    "midalpha_32_223_percent": 0.8148193359375,
+    "solid_224_255_percent": 10.648345947265625
+  },
+  "pairwise_unique_sha256": true
+}

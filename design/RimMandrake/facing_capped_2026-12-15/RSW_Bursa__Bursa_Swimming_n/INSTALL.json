@@ -1,0 +1,97 @@
+{
+  "subject": "RSW_Bursa__Bursa_Swimming_n",
+  "run": "fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed",
+  "decision": "ACCEPT",
+  "revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Bursa/Bursa_Swimming_east.png",
+      "9cce356ec1faa436cf52a32c98e0833e1320fe6e89fa9203be35332ea9af92b1",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Bursa/Bursa_Swimming_north.png",
+      "fcf6c54fec220f53fc53d1d5e888cb8e885d7acdb4b6df5485be36d5c8fcda2c",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Bursa/Bursa_Swimming_south.png",
+      "21037ac074be4e38aa51a0712a4e6633e3e6cd6c61b60f5fc12cdba88bd00424",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "installs": [
+    {
+      "facing": "east",
+      "destination": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Bursa/Bursa_Swimming_east.png",
+      "installed_sha256": "58925885953132a423c265050b3387a4eaed3a00d407051f3419c20b81e82d6c",
+      "live_event": {
+        "id": "7dab738680934417b6a4",
+        "mod": "src/RimStarWars/SWBestiary",
+        "prev": "9cce356ec1faa436cf52a32c98e0833e1320fe6e89fa9203be35332ea9af92b1",
+        "reason": "install",
+        "rel": "swanimals/Bursa/Bursa_Swimming_east.png",
+        "ruling_id": "019fba5a496208407b4a",
+        "seat": "BENCH",
+        "sha": "58925885953132a423c265050b3387a4eaed3a00d407051f3419c20b81e82d6c",
+        "ts": "2026-12-15T19:17:25-0800",
+        "type": "live",
+        "why": "delegated: art-eval whole-set ACCEPT fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed; revert commands are in the decision record."
+      },
+      "verification": "disk, current art ledger and judged source hashes agree"
+    },
+    {
+      "facing": "south",
+      "destination": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Bursa/Bursa_Swimming_south.png",
+      "installed_sha256": "5e2f8c1a82f688878bdd4c1b5f259da7f63725ae950bfddf29ef06e09d4b7d0d",
+      "live_event": {
+        "id": "22f23c74001e491fa134",
+        "mod": "src/RimStarWars/SWBestiary",
+        "prev": "21037ac074be4e38aa51a0712a4e6633e3e6cd6c61b60f5fc12cdba88bd00424",
+        "reason": "install",
+        "rel": "swanimals/Bursa/Bursa_Swimming_south.png",
+        "ruling_id": "e61c665f3225ca527e7d",
+        "seat": "BENCH",
+        "sha": "5e2f8c1a82f688878bdd4c1b5f259da7f63725ae950bfddf29ef06e09d4b7d0d",
+        "ts": "2026-12-15T19:17:29-0800",
+        "type": "live",
+        "why": "delegated: art-eval whole-set ACCEPT fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed; revert commands are in the decision record."
+      },
+      "verification": "disk, current art ledger and judged source hashes agree"
+    },
+    {
+      "facing": "north",
+      "destination": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Bursa/Bursa_Swimming_north.png",
+      "installed_sha256": "4443a7d3c46746f2e548dd9e9f789a7dca545e1138479f5691b3433a57eca276",
+      "live_event": {
+        "id": "3cc6ca14b35c4bb7a4dd",
+        "mod": "src/RimStarWars/SWBestiary",
+        "prev": "fcf6c54fec220f53fc53d1d5e888cb8e885d7acdb4b6df5485be36d5c8fcda2c",
+        "reason": "install",
+        "rel": "swanimals/Bursa/Bursa_Swimming_north.png",
+        "ruling_id": "e472c679d7c93c348dd1",
+        "seat": "BENCH",
+        "sha": "4443a7d3c46746f2e548dd9e9f789a7dca545e1138479f5691b3433a57eca276",
+        "ts": "2026-12-15T19:17:33-0800",
+        "type": "live",
+        "why": "delegated: art-eval whole-set ACCEPT fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed; revert commands are in the decision record."
+      },
+      "verification": "disk, current art ledger and judged source hashes agree"
+    }
+  ],
+  "technical_repair": "Three art install calls exited 0. Parent corrected src/src in the verification path; no installs repeated."
+}

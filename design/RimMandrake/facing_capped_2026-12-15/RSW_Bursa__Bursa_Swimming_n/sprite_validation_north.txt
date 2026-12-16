@@ -1,0 +1,27 @@
+Bursa_Swimming_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  34.5%   solid px 90,568
+  subject   373x442 at (72,32)  aspect 0.844
+  centroid  (275,278)
+  alpha mix clear 63.35% | fringe 2.10% | mid 2.35% | solid 0.23%
+  corners   [0, 0, 0, 0]
+  sha256    dffb0bc6705444e1
+
+north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  11.5%   solid px 30,050
+  subject   204x242 at (153,114)  aspect 0.843
+  centroid  (256,254)
+  alpha mix clear 88.44% | fringe 0.09% | mid 0.82% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    0dffa5b978febbfe
+
+REJECT subject width is 204px against the reference's 373px (-45%). A damaged variant may lose area but must still span its footprint.
+REJECT subject height is 242px against the reference's 442px (-45%). A damaged variant may lose area but must still span its footprint.
+REJECT subject origin x=153 against the reference's 72 - the subject sits in a different place on the canvas.
+REJECT subject origin y=114 against the reference's 32 - the subject sits in a different place on the canvas.
+WARN   0.09% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+4 blocking problem(s) - do not deploy this.

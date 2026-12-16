@@ -1,0 +1,7 @@
+{
+  "provider": "gemini",
+  "reused_read": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RSW_Bursa__Bursa_Swimming_n_refs_fixed/RSW_Bursa__Bursa_Swimming_n__whole_20261215_r1_references_fixed/gemini_primary_1.stdout.json",
+  "same_normalized_prompt": true,
+  "same_source_image_sha256": true,
+  "models_reported": []
+}

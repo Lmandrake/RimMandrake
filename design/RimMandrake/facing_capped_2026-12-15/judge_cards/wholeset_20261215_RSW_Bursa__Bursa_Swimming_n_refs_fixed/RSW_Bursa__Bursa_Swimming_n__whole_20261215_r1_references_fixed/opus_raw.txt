@@ -1,0 +1,72 @@
+{
+  "schema": "rm-art-eval/opus@v1",
+  "subject": "RSW_Bursa__Bursa_Swimming_n",
+  "observed": {
+    "facings.png": "Three sprites of the same heavy, shaggy, tawny-brown spotted quadruped swimming in water, shown side by side on a transparent checkerboard at one shared scale (south, east, north). South shows the creature head-on with small eyes inside pale rings, a ribbed snout with two short upturned pale tusks, small pointed ears, a tall feathery mane-like crest rising over the shoulders, and two clawed forepaws submerged beneath a narrow white-and-blue-grey waterline ripple. East shows a full right-facing side profile stretched horizontally at the water surface with the tall feathery crest peaking over the shoulders and tapering down the spotted back to a short bushy tail, the snout low at the waterline with a curved tusk, and clawed fore and hind paws underwater. North shows the rear facing away: broad spotted hindquarters, a short shaggy tail hanging down into the waterline between two submerged clawed hind feet, shoulder edges visible at the sides, and the tall feathery crest rising above the upper back with no face or eyes. South and east match closely in height and mass, while north's crest rises slightly higher.",
+    "south.png": "Full-resolution front view of the swimming spotted tawny-brown shaggy creature facing straight toward the camera. A tall crest of curved feathery brown tufts rises above the head and hunched spotted shoulders. Two small ears sit above small realistic brown eyes framed by pale grey-white rings; a horizontally ribbed brownish snout rests at the waterline flanked by two short curved ivory tusks. Two broad clawed front paws extend forward under a thin strip of translucent bluish-grey water and white surface ripples, cleanly cut out on transparent alpha with no backdrop.",
+    "east.png": "Full-resolution right-facing side profile of the creature swimming horizontally at the water surface. The shaggy tawny-brown coat has darker brown rounded spots along the flanks and hindquarters, a tall sweeping crest of long feathery brown tufts over the neck and shoulders dropping to a lower ridge over the rump, and a short tufted tail trailing at the waterline. The head is carried low with a small ear, pale grey-white ring around the eye, and a long ribbed brown snout with upturned pale tusks. One forepaw reaches forward and two hind paws kick back beneath a thin bluish-grey waterline with white surface ripples on clean transparent alpha.",
+    "north.png": "Full-resolution rear view of the swimming creature facing directly away from the camera at an elevated orthographic angle. Rounded, shaggy, tawny-brown hindquarters with dark brown spots fill the lower body, with a short bushy tail hanging center-rear into the waterline and two clawed hind paws visible beneath the surface ripples on either side. Upper shoulder edges appear at the left and right flanks meeting the water, a shaggy fur ridge runs up the spine, and the tall feathery brown crest rises above the forward shoulders curving slightly left. No face, snout, or eyes appear; the background is cleanly transparent.",
+    "scale.png": "The east swimming sprite placed beside a vanilla RimWorld human at max zoom (140 px/cell) and beside a human and rat at normal play zoom (32 px/cell) on a brown dirt grid. The creature spans nearly three cells in length and slightly over one cell in height, reading as much larger and heavier than the human. At 32 px/cell the arched crest silhouette, spotted tawny body, low tusked snout, and pale waterline ripples remain distinct and readable.",
+    "siblings.png": "Reference sheet showing six other bursa sprites and a tiny old cartoon donor sprite. The standing land sprites (Bursa_south, Bursa_east, Bursa_north) show the same shaggy tawny-brown spotted quadruped with tall feathery crest, pale facial rings, ringed tusked snout, heavy clawed feet, and short tail. The older swimming sprites (Bursa_Swimming_south, Bursa_Swimming_north, Bursa_Swimming_east) share the same waterline-ripple and submerged-paw convention, though the older south and north were much taller and more steeply angled than Bursa_Swimming_east, which closely matches the candidate's east master.",
+    "canon_pictures.png": "Reference sheet with three canon source images: a detailed side-view illustration (wookieepedia_legends_1) of a large, heavy, hunched tawny-brown spotted quadruped with a tall spiky/feathery dorsal crest, pale eye-ring facial markings, and a long low-slung tusked snout; a tiny dark screenshot (wookieepedia_legends_2); and an older 2000 concept sketch (wookieepedia_legends_3) of a green-skinned bipedal creature."
+  },
+  "nearest_earth_animal": null,
+  "checklist": {
+    "SOUTH_FRONT": {
+      "status": "ok",
+      "seen": "south.png shows a clear head-on front view with the eyes, pale facial rings, ringed snout, tusks, and front paws facing directly toward the camera at the game's orthographic angle."
+    },
+    "NORTH_REAR": {
+      "status": "ok",
+      "seen": "north.png shows a true rear view with spotted hindquarters, short tail, submerged hind feet, spine ridge, and crest from behind, with no face and no eyes."
+    },
+    "NO_OVERHEAD": {
+      "status": "ok",
+      "seen": "None of the three facings is a straight overhead top-down view; south and north use an elevated front/rear orthographic angle and east is a true side profile."
+    },
+    "SAME_SIZE": {
+      "status": "ok",
+      "seen": "Measured visible-alpha heights are 217 px (south), 217 px (east), and 242 px (north), a 12% spread within the 15% limit, and all three facings look well matched in mass in facings.png."
+    },
+    "SAME_ANIMAL": {
+      "status": "ok",
+      "seen": "All three facings share the exact same shaggy tawny-brown coat, dark brown spotting, tall feathery dorsal crest turning consistently with the body (curving toward the animal's left on both south and north), short tail, submerged clawed paws, and waterline treatment, matching the siblings.png bursa design."
+    },
+    "SIGNATURE": {
+      "status": "ok",
+      "seen": "Both defining features from the description—the tusked snout (visible on south and east) and the tall feathery tufts of brown hair over the heavy body (visible on all three facings)—are prominent and legible."
+    },
+    "ALIEN": {
+      "status": "ok",
+      "seen": "With its long ringed tusked snout, pale spectacle-like eye markings, tall feathery dorsal crest, and heavy spotted ursid build, the creature reads as an alien Naboo bursa rather than any familiar Earth species."
+    },
+    "CANON": {
+      "status": "ok",
+      "seen": "Every canon Must show requirement is satisfied: large heavy hunched quadruped carrying a long tusked snout low, tall crest of feathery spines/tufts over the head and back, tawny-brown shaggy spotted coat with pale grey-white facial markings, short snout tusks, and neither bipedal, green-skinned, nor a plain bear."
+    },
+    "STYLE": {
+      "status": "ok",
+      "seen": "Painterly realistic brushwork with detailed fur and natural shading, no heavy black keyline, not cute, cel-shaded, photographic, or 3D rendered, matching the owner-kept siblings in siblings.png."
+    },
+    "OURS": {
+      "status": "ok",
+      "seen": "Original painterly sprite set consistent with the commissioned bursa siblings and completely distinct from the tiny cartoon donor_current_sprite shown in siblings.png."
+    },
+    "ALPHA": {
+      "status": "ok",
+      "seen": "Real alpha is present on all three facings with no opaque backdrop, halo, ground patch, or water pool; only the tight waterline ripple and submerged-paw surface cue appropriate for a swimming variant (matching the kept swimming siblings in siblings.png) is rendered."
+    },
+    "SCALE": {
+      "status": "ok",
+      "seen": "In scale.png at drawSize [3.0, 3.0], the swimming bursa spans nearly three cells long and dwarfs the vanilla human, fitting a large, heavy ursidae creature."
+    },
+    "LEGIBLE": {
+      "status": "ok",
+      "seen": "At 32 px/cell in scale.png, the spotted body, tall arched crest, low tusked snout, and waterline read clearly as bold recognizable shapes."
+    }
+  },
+  "findings": [],
+  "overall": "good",
+  "needs_call_why": null,
+  "proposals": []
+}

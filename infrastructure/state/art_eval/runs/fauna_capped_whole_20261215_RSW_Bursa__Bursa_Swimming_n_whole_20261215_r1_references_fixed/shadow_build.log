@@ -1,0 +1,28 @@
+{
+ "biome": "SUBJECTS_capped_bursa_whole_20261215",
+ "html": "Transient/biome_ffar/capped_bursa_whole_20261215_sheet_2026-12-15.html",
+ "decisions": "Transient/biome_ffar/capped_bursa_whole_20261215_sheet_2026-12-15.decisions.json",
+ "wrote_decisions": true,
+ "gate": "PASS v1",
+ "snapshot": "infrastructure/state/art/sheets/capped_bursa_whole_20261215_sheet_2026-12-15.snapshot.json",
+ "snapshotId": "b066650e985bcd63",
+ "census_rows": 1,
+ "rows": 1,
+ "ruled_rows_gone_kept_in_snapshot": [],
+ "collapsed_ruled_elsewhere": 0,
+ "dropped_all_ruled": [],
+ "canon_rows": 1,
+ "canon_rows_with_images": 0,
+ "canon_rows_with_must_show": 1,
+ "linked_rows": 0,
+ "prefilled_sit1": 0,
+ "no_art": [],
+ "sets": 7,
+ "images": 16
+}
+
+--- stderr ---
+art_sheet: RSW_Bursa: census texPaths ['swanimals/Bursa/Bursa'] are STALE; our defs draw ['swanimals/Bursa/Bursa', 'swanimals/Bursa/Bursa_Swimming'] (src XML at build)
+/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art_sheet.py:2659: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = [q for q in Image.open(f).convert("RGBA").getdata() if q[3] > 8]
+NOTE RSW_Bursa: reference_textures ['/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/south.png', '/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/east.png', '/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/north.png'] are already columns of this row (installed / render / history): shown there once, dropped as references

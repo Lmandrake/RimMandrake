@@ -1,0 +1,43 @@
+{
+  "generator": "built-in image_gen.imagegen",
+  "outside_outputs": [
+    {
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27cca-275f-7b51-9b2f-1905a7e82889/exec-ae2cfc5d-e7f6-4138-b48c-da9d7ad7de4e.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/east.raw.png",
+      "sha256": "caae4aab3f1205021c0204cf0ffaf5ee3f91c405480342ee3e494b99f78b7ac6",
+      "tool": "image_gen.imagegen",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/prompts/east.txt",
+      "transparent_background": true,
+      "referenced_image_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/refs/Bursa_Swimming_east.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/refs/wookieepedia_legends_1.webp"
+      ]
+    },
+    {
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27cca-275f-7b51-9b2f-1905a7e82889/exec-22dda168-ccb8-4ed3-b7a7-d6f097b676c9.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/south.raw.png",
+      "sha256": "4415afcc3c5775e7b349f09ce2de43279b8bc153cd2fc5a9414b051cf4851b21",
+      "tool": "image_gen.imagegen",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/prompts/south.txt",
+      "transparent_background": true,
+      "referenced_image_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/east.raw.png"
+      ]
+    },
+    {
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27cca-275f-7b51-9b2f-1905a7e82889/exec-bdac9754-23f6-4925-b366-f970033a2261.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/north.raw.png",
+      "sha256": "9f80971371843d46c9a3214b9a0692f90e657cd901b8f1d04e755892c31a20d7",
+      "tool": "image_gen.imagegen",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/prompts/north.txt",
+      "transparent_background": true,
+      "referenced_image_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/east.raw.png"
+      ]
+    }
+  ],
+  "other_outside_output_files": []
+}
