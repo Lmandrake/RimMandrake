@@ -62,6 +62,8 @@ ops = {"seat": "CONDUCTOR", "event": "note", "id": "RIMMANDRAKE_KEEP_ROLE_NOTES_
 ck(not R.mention_blocks("BENCH.jsonl", json.dumps(ops), now, "BENCH/cx-x-1", "clone"), "an Operations run's report does not pin")
 ck(R.mention_blocks("BENCH.jsonl", json.dumps({k: v for k, v in ops.items() if k != "role_unit"}), now, "BENCH/cx-x-1", "clone"),
    "the same note by the Conductor still pins")
+ck(R.mention_blocks("BENCH.jsonl", json.dumps(dict(ops, role_unit="rm-role-other-1797403603")), now, "BENCH/cx-x-1", "clone"),
+   "a note from another role_unit still pins")
 ck(R.mention_blocks("BENCH.jsonl", line("CRACKEDLANDS_FULL_RENAME_1", recent), now), "recent note on another item pins")
 ck(not R.mention_blocks("BENCH.jsonl", line("CRACKEDLANDS_FULL_RENAME_1", old), now), "30-day-old note does not pin")
 ck(R.mention_blocks("BENCH.jsonl", "not json", now), "an undatable line holds")
