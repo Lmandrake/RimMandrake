@@ -3,8 +3,8 @@
 (RIMMANDRAKE_TIE_LIFE_SIGN_TO_PROCESS_484_HAND_NOTES; page design/specs/2026-11-23-run-alive/boundary.md).
 
     run_alive.py beat            one look at every live run (rm-run-alive.timer, every 5 min). exit 0 looked, 1 could not;
-                                 then the lane look: each `codex_lane.py work` job of this machine (WORKS, UNDECIDED or
-                                 NO SIGN OF WORK, with its evidence)
+                                 then the lane look: each `codex_lane.py work` job of this machine (WORKS, UNDECIDED,
+                                 NO SIGN OF WORK or FROZEN, with its evidence)
     run_alive.py beat --dry      decide and print; renew nothing, end nothing, write nothing
     run_alive.py show            the last reading
     run_alive.py lanes           this machine's lane looks of the last hour, one JSON line: what another host's beat
@@ -598,7 +598,8 @@ if _UTILS not in sys.path:
 import two_readings as TR  # noqa: E402
 import fulltext  # noqa: E402
 
-WORKS, UNDECIDED, NO_SIGN = "WORKS", "UNDECIDED", "NO SIGN OF WORK"
+WORKS, UNDECIDED, NO_SIGN, FROZEN = "WORKS", "UNDECIDED", "NO SIGN OF WORK", "FROZEN"
+FROZEN_STATES = ("frozen", "freezing", "frozen-by-parent", "thawing")
 LANE_UNITS = ("rm-codex-job-*", "rm-gemini-job-*")
 LANE_UNIT_RX = re.compile(r"\brm-(?:codex|gemini)-job-[A-Za-z0-9_.-]*[A-Za-z0-9]")
 AGENT_NAMES = ("agy", "codex", "gemini", "claude")
@@ -676,10 +677,41 @@ def match_win(proc, wins):
     return min(hits, key=lambda w: abs(w["created"] - proc["start"])) if hits else None
 
 
+def _frozen_why(owners, owner_errors, frozen_since, now, evidence):
+    """-> (why_text, unowned_freeze). Pure. Formats a FROZEN reading from its freeze-record owners or read errors."""
+    dur = "%s since %s" % (_ago(now - frozen_since), _pac(frozen_since))
+    if owners:
+        parts = []
+        for o in owners:
+            src = o.get("source") or "freeze record"
+            at = o.get("at")
+            parts.append("%s (since %s)" % (src, _pac(at)) if isinstance(at, (int, float)) else src)
+        detail = "frozen by %s (seen frozen %s)" % (", ".join(parts), dur)
+        unowned = False
+    elif owner_errors:
+        detail = "frozen; freeze records could not be read (%s) (seen frozen %s)" % ("; ".join(owner_errors), dur)
+        unowned = False
+    else:
+        detail = "frozen, no freeze record names it (seen frozen %s)" % dur
+        unowned = True
+    why = "%s: %s. Evidence: %s" % (FROZEN, detail, evidence) if evidence else "%s: %s" % (FROZEN, detail)
+    return why, unowned
+
+
 def lane_decide(f, prev, now):
     """One lane job's reading. f: {"unit", "started", "unit_cpu_s", "newest_at", "newest_path", "procs": {pid: {"argv",
-    "ppid", "cpu_s", "start", "win": {...}|None, "win_why"}}, "main_pid"}; prev: the last look's file or None.
-    -> {"reading", "why", "silence_s", "last_work_at", "last_work_why", "commands", "ends", "evidence"}. Pure."""
+    "ppid", "cpu_s", "start", "win": {...}|None, "win_why"}}, "main_pid", "freezer", "freezer_why", "freeze_owner",
+    "freeze_owner_errors"}; prev: the last look's file or None.
+    -> {"reading", "why", "silence_s", "last_work_at", "last_work_why", "commands", "ends", "evidence",
+        "frozen_since", "freeze_owner", "unowned_freeze"}. Pure."""
+    freezer = f.get("freezer")
+    if freezer not in ("running", "frozen"):
+        cause = f.get("freezer_why") or "freezer state was absent"
+        return {"reading": "blind", "why": "could not look: could not read the freezer state (%s)" % cause,
+                "silence_s": (prev or {}).get("silence_s"), "last_work_at": (prev or {}).get("last_work_at"),
+                "last_work_why": (prev or {}).get("last_work_why"), "commands": (prev or {}).get("commands") or {},
+                "ends": [], "evidence": "", "frozen_since": (prev or {}).get("frozen_since"),
+                "freeze_owner": (prev or {}).get("freeze_owner") or [], "unowned_freeze": False}
     procs, main = f["procs"], f.get("main_pid")
 
     def above(p):
@@ -708,6 +740,8 @@ def lane_decide(f, prev, now):
         marks.append((prev["last_work_at"], prev.get("last_work_why") or "the last look's sign"))
     else:
         marks.append((now, "no earlier look on file: its CPU then is unknown, so this look counts as a sign"))
+    if freezer == "running" and prev and isinstance(prev.get("frozen_since"), (int, float)):
+        marks.append((now, "thawed since the last look (was frozen since %s)" % _pac(prev["frozen_since"])))
     rows, ends = {}, []
     for p in cmds:
         d, k = procs[p], key(p)
@@ -718,7 +752,7 @@ def lane_decide(f, prev, now):
         elif was is not None and d["cpu_s"] - (was.get("cpu_s") or 0) > CPU_SIGN_S:
             marks.append((now, "command %d gained %.2f s CPU since the last look" % (p, d["cpu_s"] - was["cpu_s"])))
         w = d.get("win")
-        if is_interop(d["argv"]):
+        if is_interop(d["argv"]) and freezer == "running":
             if not w:
                 blind.append("the Windows side of interop command %d could not be read (%s)" % (
                     p, d.get("win_why") or "no Windows process matched it"))
@@ -729,12 +763,12 @@ def lane_decide(f, prev, now):
             elif w["cpu_s"] > CPU_SIGN_S:
                 marks.append((now, "Windows pid %d of command %d used %.2f s CPU, first read now" % (w["pid"], p,
                                                                                                    w["cpu_s"])))
+        win_pid = w["pid"] if w else (was.get("win_pid") if freezer == "frozen" and was else None)
+        win_cpu = w["cpu_s"] if w else (was.get("win_cpu_s") if freezer == "frozen" and was else None)
+        win_mb = int((w.get("ws") or 0) / (1 << 20)) if w else (was.get("win_mb") if freezer == "frozen" and was else None)
         rows[k] = {"pid": p, "argv": _short(d["argv"]), "start": d["start"], "cpu_s": d["cpu_s"],
-                   "interop": is_interop(d["argv"]), "win_pid": w["pid"] if w else None,
-                   "win_cpu_s": w["cpu_s"] if w else None, "win_mb": int((w.get("ws") or 0) / (1 << 20)) if w else None}
-    last_at, last_why = max(marks, key=lambda m: m[0])
-    last_at = min(last_at, now)
-    silence = now - last_at
+                   "interop": is_interop(d["argv"]), "win_pid": win_pid,
+                   "win_cpu_s": win_cpu, "win_mb": win_mb}
     ev = ["unit CPU %.1f s at %s, %.1f s now" % (
         (prev or {}).get("first_unit_cpu_s", f.get("unit_cpu_s") or 0.0), _pac((prev or {}).get("first_looked_at", now)),
         f.get("unit_cpu_s") or 0.0),
@@ -749,6 +783,22 @@ def lane_decide(f, prev, now):
                 else ", Windows side not read"
         ev.append(s)
     evidence = "; ".join(ev)
+    if freezer == "frozen":
+        frozen_since = (prev or {}).get("frozen_since")
+        if not isinstance(frozen_since, (int, float)):
+            frozen_since = now
+        owners = list(f.get("freeze_owner") or [])
+        owner_errors = list(f.get("freeze_owner_errors") or [])
+        why, unowned = _frozen_why(owners, owner_errors, frozen_since, now, evidence)
+        last_at = (prev or {}).get("last_work_at") if prev and isinstance(prev.get("last_work_at"), (int, float)) else (
+            f.get("started") or now)
+        last_why = (prev or {}).get("last_work_why") or "before freeze"
+        return {"reading": FROZEN, "why": why, "silence_s": 0.0, "last_work_at": last_at, "last_work_why": last_why,
+                "commands": rows, "ends": [], "evidence": evidence, "frozen_since": frozen_since,
+                "freeze_owner": owners, "unowned_freeze": unowned}
+    last_at, last_why = max(marks, key=lambda m: m[0])
+    last_at = min(last_at, now)
+    silence = now - last_at
     if not cmds:
         reading, why = WORKS, "no command runs: the agent is between commands"
         last_at, last_why, silence = now, why, 0.0
@@ -771,17 +821,127 @@ def lane_decide(f, prev, now):
             if ran == TR.FAIL and min(silence, now - r["start"]) >= NEVER_RAN_AGE_S:
                 ends.append(dict(r, key=k))
     return {"reading": reading, "why": "%s: %s. Evidence: %s" % (reading, why, evidence), "silence_s": silence,
-            "last_work_at": last_at, "last_work_why": last_why, "commands": rows, "ends": ends, "evidence": evidence}
+            "last_work_at": last_at, "last_work_why": last_why, "commands": rows, "ends": ends, "evidence": evidence,
+            "frozen_since": None, "freeze_owner": [], "unowned_freeze": False}
 
 
 # -- the lane facts, each read from this machine --
 
-def lane_units(runner=subprocess.run):
-    """-> {unit: {"main_pid", "cpu_s", "started", "job", "clone"}} of each active lane unit of this machine. CouldNotLook
-    when systemd cannot say."""
+def cgroup_frozen(cg, fs="/sys/fs/cgroup"):
+    """-> ("frozen"|"running", None), or (None, cause) when cgroup.events cannot be read."""
+    if not cg:
+        return None, "ControlGroup is absent"
+    if not os.path.isdir(fs):
+        return None, "control group root %s is absent" % fs
+    p = os.path.join(fs + cg, "cgroup.events")
+    try:
+        with open(p, encoding="ascii") as fh:
+            for ln in fh:
+                parts = ln.split()
+                if len(parts) == 2 and parts[0] == "frozen" and parts[1] in ("0", "1"):
+                    return ("frozen" if parts[1] == "1" else "running"), None
+    except OSError as e:
+        return None, "cgroup.events of %s: %s" % (cg, e)
+    return None, "cgroup.events of %s has no frozen field" % cg
+
+
+def parse_freezer(state, cg="", fs="/sys/fs/cgroup"):
+    """systemd FreezerState (with cgroup.events fallback when absent) -> ("running"|"frozen", None) or (None, cause).
+    Never guesses "running" when the state cannot be read."""
+    s = (state or "").strip()
+    if s == "running":
+        return "running", None
+    if s in FROZEN_STATES:
+        return "frozen", None
+    if not s:
+        got, why = cgroup_frozen(cg, fs=fs)
+        if got is not None:
+            return got, None
+        return None, "FreezerState is absent and %s" % why
+    return None, "unexpected FreezerState=%r" % s
+
+
+def read_freeze_owners(root=None, me=None):
+    """-> ({unit: [owner_dict, ...]}, [error_str, ...]) from codex_lane.line_frozen (list_dispatch/state.json) and
+    waiting_starts.json frozen. On a remote worker host (root is None and me in run_host.HOSTS), reports that freeze
+    records are held on Archmagi rather than misreading stale local files."""
+    if root is None:
+        import run_host
+        import socket
+        host = (me or os.environ.get("RM_HOST") or socket.gethostname()).strip().lower()
+        if host in run_host.HOSTS:
+            return {}, ["freeze records are held on Archmagi (not %s)" % run_host.NAMES.get(host, host)]
+    base = root if root is not None else DH.state_dir()
+    owners, errors = {}, []
+
+    def add(unit, rec):
+        owners.setdefault(str(unit).removesuffix(".service"), []).append(rec)
+
+    ld_path = os.path.join(base, "list_dispatch", "state.json")
+    try:
+        with open(ld_path, encoding="utf-8") as fh:
+            ld = json.load(fh)
+    except FileNotFoundError:
+        ld = None
+    except (OSError, ValueError) as e:
+        errors.append("list_dispatch/state.json: %s" % e)
+        ld = None
+    if ld is not None:
+        if not isinstance(ld, dict):
+            errors.append("list_dispatch/state.json: not an object")
+        else:
+            cl = ld.get("codex_lane")
+            if cl is not None and not isinstance(cl, dict):
+                errors.append("list_dispatch/state.json: codex_lane is not an object")
+            else:
+                lf = (cl or {}).get("line_frozen")
+                if lf is not None and not isinstance(lf, dict):
+                    errors.append("list_dispatch/state.json: codex_lane.line_frozen is not an object")
+                else:
+                    for u, rec in (lf or {}).items():
+                        if isinstance(rec, dict) and rec.get("ok") is False:
+                            continue
+                        add(u, {"source": "codex_lane.line_frozen",
+                                "at": rec.get("at") if isinstance(rec, dict) else None,
+                                "machine": rec.get("machine") if isinstance(rec, dict) else None,
+                                "ok": rec.get("ok") if isinstance(rec, dict) else None})
+
+    ws_path = os.path.join(root, "waiting_starts.json") if root is not None else (
+        os.environ.get("RM_WAITING_STARTS_STATE") or os.path.join(base, "waiting_starts.json"))
+    try:
+        with open(ws_path, encoding="utf-8") as fh:
+            ws = json.load(fh)
+    except FileNotFoundError:
+        ws = None
+    except (OSError, ValueError) as e:
+        errors.append("waiting_starts.json: %s" % e)
+        ws = None
+    if ws is not None:
+        if not isinstance(ws, dict):
+            errors.append("waiting_starts.json: not an object")
+        else:
+            fr = ws.get("frozen")
+            if fr is not None and not isinstance(fr, dict):
+                errors.append("waiting_starts.json: frozen is not an object")
+            else:
+                for u, rec in (fr or {}).items():
+                    if isinstance(rec, dict) and rec.get("ok") is False:
+                        continue
+                    add(u, {"source": "waiting_starts.frozen",
+                            "at": rec.get("at") if isinstance(rec, dict) else None,
+                            "machine": rec.get("machine") if isinstance(rec, dict) else None,
+                            "ok": rec.get("ok") if isinstance(rec, dict) else None,
+                            "why": rec.get("why") if isinstance(rec, dict) else None})
+    return owners, errors
+
+
+def lane_units(runner=subprocess.run, fs="/sys/fs/cgroup"):
+    """-> {unit: {"main_pid", "cpu_s", "started", "job", "clone", "freezer", "freezer_state", "freezer_why"}} of each
+    active lane unit of this machine. CouldNotLook when systemd cannot say."""
     try:
         r = runner(["systemctl", "--user", "show"] + list(LANE_UNITS) + [
-            "--timestamp=unix", "-p", "Id,ActiveState,MainPID,CPUUsageNSec,ExecMainStartTimestamp,ExecStart",
+            "--timestamp=unix", "-p",
+            "Id,ActiveState,FreezerState,ControlGroup,MainPID,CPUUsageNSec,ExecMainStartTimestamp,ExecStart",
             "--no-pager"], capture_output=True, text=True, timeout=CMD_S, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError) as e:
         raise CouldNotLook("systemctl show %s: %s" % (" ".join(LANE_UNITS), e))
@@ -796,9 +956,12 @@ def lane_units(runner=subprocess.run):
         m = re.search(r"--job (/\S+)", props.get("ExecStart", ""))
         st = props.get("ExecMainStartTimestamp", "")
         cpu = props.get("CPUUsageNSec", "")
+        freezer, freezer_why = parse_freezer(props.get("FreezerState"), props.get("ControlGroup", ""), fs=fs)
         out[unit] = {"main_pid": int(props.get("MainPID") or 0) or None,
                      "cpu_s": int(cpu) / 1e9 if cpu.isdigit() else None,
-                     "started": float(st[1:]) if st.startswith("@") else None, "job": m.group(1) if m else None}
+                     "started": float(st[1:]) if st.startswith("@") else None, "job": m.group(1) if m else None,
+                     "freezer": freezer, "freezer_state": (props.get("FreezerState") or "").strip() or None,
+                     "freezer_why": freezer_why}
         out[unit]["clone"] = lane_clone(unit, out[unit]["job"])
     return out
 
@@ -915,48 +1078,86 @@ def _tell(text, now, log, head="NEEDS CONDUCTOR"):
     return "written %s" % log
 
 
-def lane_look(unit, info, now, root=None, fx=None, dry=False):
+_BLIND_KEEP = ("last_work_at", "last_work_why", "commands", "first_looked_at", "first_unit_cpu_s", "told",
+               "told_frozen", "ended", "frozen_since", "freeze_owner")
+
+
+def lane_look(unit, info, now, root=None, fx=None, dry=False, freeze_owners=None):
     """One lane job's look. -> what it wrote (or, dry, would write)."""
     fx = fx or lane_fx()
     prev, why = _try(read_lane, unit, root)
-    out = {"of": unit, "looked_at": now, "unit_cpu_s": info.get("cpu_s"), "clone": info.get("clone")}
+    freezer = info.get("freezer")
+    out = {"of": unit, "looked_at": now, "unit_cpu_s": info.get("cpu_s"), "clone": info.get("clone"),
+           "freezer": freezer}
     if why:
         out["earlier_look"] = "could not look: " + why
-    try:
-        procs = {}
-        for p in fx["pids"](unit):
-            d = fx["proc"](p)
-            if d["argv"]:
-                procs[p] = d
-        newest_at, newest_path = fx["newest"](unit, info)
-        inter = [p for p, d in procs.items() if is_interop(d["argv"])]
-        if inter:
-            images = {os.path.basename(procs[p]["argv"][1].replace("\\", "/")).lower() for p in inter}
-            wins, wwhy = _try(fx["win"], images)
-            for p in inter:
-                procs[p]["win"] = match_win(procs[p], wins) if wins is not None else None
-                procs[p]["win_why"] = wwhy or ("no Windows process of its image and arguments started after it"
-                                               if procs[p]["win"] is None else None)
-    except CouldNotLook as e:
-        out.update(reading="blind", why="could not look: %s" % e)
+    if freezer not in ("running", "frozen"):
+        cause = info.get("freezer_why") or "freezer state was absent"
+        out.update(reading="blind", why="could not look: could not read the freezer state (%s)" % cause)
         if prev:
-            for k in ("last_work_at", "last_work_why", "commands", "first_looked_at", "first_unit_cpu_s", "told",
-                      "ended"):
+            for k in _BLIND_KEEP:
                 if k in prev:
                     out[k] = prev[k]
         if not dry:
             os.makedirs(os.path.dirname(lane_path(unit, root)), exist_ok=True)
             _write(lane_path(unit, root), out)
         return out
+    if freezer == "frozen":
+        procs = {}
+        pids, _ = _try(fx["pids"], unit)
+        for p in pids or []:
+            d, _ = _try(fx["proc"], p)
+            if d and d.get("argv"):
+                procs[p] = d
+        newest, _ = _try(fx["newest"], unit, info)
+        newest_at, newest_path = newest if newest else (None, None)
+        if freeze_owners is not None:
+            owners_map, owner_errors = freeze_owners
+        elif "freeze_owners" in fx:
+            owners_map, owner_errors = fx["freeze_owners"]()
+        else:
+            owners_map, owner_errors = read_freeze_owners(root)
+        unit_owners = owners_map.get(unit.removesuffix(".service")) or []
+    else:
+        try:
+            procs = {}
+            for p in fx["pids"](unit):
+                d = fx["proc"](p)
+                if d["argv"]:
+                    procs[p] = d
+            newest_at, newest_path = fx["newest"](unit, info)
+            inter = [p for p, d in procs.items() if is_interop(d["argv"])]
+            if inter:
+                images = {os.path.basename(procs[p]["argv"][1].replace("\\", "/")).lower() for p in inter}
+                wins, wwhy = _try(fx["win"], images)
+                for p in inter:
+                    procs[p]["win"] = match_win(procs[p], wins) if wins is not None else None
+                    procs[p]["win_why"] = wwhy or ("no Windows process of its image and arguments started after it"
+                                                   if procs[p]["win"] is None else None)
+        except CouldNotLook as e:
+            out.update(reading="blind", why="could not look: %s" % e)
+            if prev:
+                for k in _BLIND_KEEP:
+                    if k in prev:
+                        out[k] = prev[k]
+            if not dry:
+                os.makedirs(os.path.dirname(lane_path(unit, root)), exist_ok=True)
+                _write(lane_path(unit, root), out)
+            return out
+        unit_owners, owner_errors = [], []
     f = {"unit": unit, "started": info.get("started"), "unit_cpu_s": info.get("cpu_s"), "newest_at": newest_at,
-         "newest_path": newest_path, "procs": procs, "main_pid": info.get("main_pid")}
+         "newest_path": newest_path, "procs": procs, "main_pid": info.get("main_pid"), "freezer": freezer,
+         "freezer_why": info.get("freezer_why"), "freeze_owner": unit_owners, "freeze_owner_errors": owner_errors}
     d = lane_decide(f, prev, now)
     prev = prev or {}
+    told_frozen = prev.get("told_frozen") if (
+        d["reading"] == FROZEN and prev.get("frozen_since") == d["frozen_since"]) else None
     out.update(reading=d["reading"], why=d["why"], silence_s=d["silence_s"], last_work_at=d["last_work_at"],
-               last_work_why=d["last_work_why"], commands=d["commands"],
+               last_work_why=d["last_work_why"], commands=d["commands"], evidence=d["evidence"],
+               frozen_since=d["frozen_since"], freeze_owner=d["freeze_owner"], unowned_freeze=d["unowned_freeze"],
                first_looked_at=prev.get("first_looked_at", now),
                first_unit_cpu_s=prev.get("first_unit_cpu_s", info.get("cpu_s")),
-               told=prev.get("told"), ended=list(prev.get("ended") or []))
+               told=prev.get("told"), told_frozen=told_frozen, ended=list(prev.get("ended") or []))
     done, said = {e.get("key") for e in out["ended"]}, []
     for e in d["ends"]:
         if e["key"] in done:
@@ -972,6 +1173,9 @@ def lane_look(unit, info, now, root=None, fx=None, dry=False):
         text = "%s (lane job %s): %s%s" % (unit, info.get("job") or "?", d["why"],
                                             "".join(". " + s for s in said))
         out["told"] = {"at": now, "how": "dry: not written" if dry else _tell(text, now, fx.get("log"))}
+    elif d["reading"] == FROZEN and d["unowned_freeze"] and not told_frozen:
+        text = "%s (lane job %s): %s" % (unit, info.get("job") or "?", d["why"])
+        out["told_frozen"] = {"at": now, "how": "dry: not written" if dry else _tell(text, now, fx.get("log"))}
     elif said and not dry:          # a child ended after the run's one line: its end is said once, on its own line
         _tell("%s: %s" % (unit, ". ".join(said)), now, fx.get("log"), head="RUN ALIVE")
     if not dry:
@@ -988,10 +1192,13 @@ def lane_beat(now=None, root=None, fx=None, dry=False):
         units = fx["units"]()
     except CouldNotLook as e:
         return 1, {}, "LANE LOOK: COULD NOT LOOK: %s" % e
+    cached_owners = None
+    if any(info.get("freezer") == "frozen" for info in units.values()):
+        cached_owners = fx["freeze_owners"]() if "freeze_owners" in fx else read_freeze_owners(root)
     rows = {}
     for unit, info in sorted(units.items()):
         try:
-            rows[unit] = lane_look(unit, info, now, root, fx, dry)
+            rows[unit] = lane_look(unit, info, now, root, fx, dry, freeze_owners=cached_owners)
         except Exception as e:  # noqa: BLE001  one job's surprise never stops the look at the others
             rows[unit] = {"of": unit, "reading": "blind", "why": "could not look: %s: %s" % (type(e).__name__, e)}
     text = "lane look: %d active lane jobs" % len(rows)
@@ -1002,7 +1209,7 @@ def _lane_note(got, now):
     r = got.get("reading")
     if r == WORKS:
         return "works: last sign %s ago, %s" % (_ago(now - (got.get("last_work_at") or now)), got.get("last_work_why"))
-    if r in (NO_SIGN, UNDECIDED):
+    if r in (NO_SIGN, UNDECIDED, FROZEN):
         return "%s" % got.get("why")
     return "lane look: %s" % got.get("why")
 
@@ -1127,11 +1334,11 @@ def host_lane_looks(host, runner=subprocess.run):
     return got
 
 
-def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None, dry=False):
+def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None, dry=False, freeze_owners=None):
     """`host`'s lane looks of the last LIVE_S, read here: each kept in relayed_lanes/ for the tick, and one NEEDS
-    CONDUCTOR line in this machine's Conductor log for each job that reads NO SIGN OF WORK, marked relayed from `host`,
-    once per job. --dry reads and writes nothing. Changes nothing on the host. -> its words; a failure reads
-    "could not relay" with its cause. Never raises."""
+    CONDUCTOR line in this machine's Conductor log for each job that reads NO SIGN OF WORK or FROZEN with no owning
+    freeze record, marked relayed from `host`, once per job/freeze. --dry reads and writes nothing. Changes nothing on
+    the host. -> its words; a failure reads "could not relay" with its cause. Never raises."""
     import run_host
     now = now or time.time()
     name = run_host.NAMES.get(host.strip().lower(), host)
@@ -1148,12 +1355,41 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
     if log is None:
         import publish_watchdog as PW
         log = PW.conductor_log_path()
-    wrote, said = 0, []
+    owners_by_unit, owner_errors = (
+        (freeze_owners() if freeze_owners is not None else read_freeze_owners(root))
+        if any(l.get("reading") == FROZEN for l in looks.values()) else ({}, []))
+    wrote, said, relayed = 0, [], {}
     for unit, look in sorted(looks.items()):
         prev, _ = _try(read_relayed, unit, root)
-        told = (prev or {}).get("told") if (prev or {}).get("first_looked_at") == look.get("first_looked_at") else None
-        rec = dict(look, host=name, relayed_at=now, told=told, host_told=look.get("told"))
-        if look.get("reading") == NO_SIGN and not told:
+        same_job = (prev or {}).get("first_looked_at") == look.get("first_looked_at")
+        told = (prev or {}).get("told") if same_job else None
+        told_frozen = (prev or {}).get("told_frozen") if (
+            same_job and look.get("reading") == FROZEN
+            and (prev or {}).get("frozen_since") == look.get("frozen_since")) else None
+        rec = dict(look, host=name, relayed_at=now, told=told, told_frozen=told_frozen, host_told=look.get("told"))
+        if look.get("reading") == FROZEN:
+            owners = list(owners_by_unit.get(unit.removesuffix(".service")) or [])
+            if not owners and look.get("freeze_owner"):
+                owners = list(look["freeze_owner"])
+            frozen_since = look.get("frozen_since") if isinstance(look.get("frozen_since"), (int, float)) else (
+                look.get("looked_at") or now)
+            why, unowned = _frozen_why(owners, owner_errors, frozen_since, now, look.get("evidence") or "")
+            rec["freeze_owner"] = owners
+            rec["unowned_freeze"] = unowned
+            rec["why"] = why
+            if unowned and not told_frozen:
+                text = "%s (relayed from %s; lane job, clone %s): %s" % (unit, name, look.get("clone") or "?", why)
+                if dry:
+                    said.append("  %s: would write one NEEDS CONDUCTOR line" % unit)
+                else:
+                    how = _tell(text, now, log)
+                    if how.startswith("written"):
+                        rec["told_frozen"] = {"at": now, "how": how}
+                        wrote += 1
+                    else:
+                        rec["relay_failed"] = how
+                        said.append("  %s: could not relay its NEEDS CONDUCTOR line: %s" % (unit, how))
+        elif look.get("reading") == NO_SIGN and not told:
             text = "%s (relayed from %s; lane job, clone %s): %s" % (unit, name, look.get("clone") or "?", look.get("why"))
             if dry:
                 said.append("  %s: would write one NEEDS CONDUCTOR line" % unit)
@@ -1165,6 +1401,7 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
                 else:
                     rec["relay_failed"] = how
                     said.append("  %s: could not relay its NEEDS CONDUCTOR line: %s" % (unit, how))
+        relayed[unit] = rec
         if not dry:
             _write(relayed_path(unit, root), rec)
     if not dry:
@@ -1175,7 +1412,7 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
                 os.remove(p)
     return "\n".join(["%s %d lane job(s) looked at in the last hour, %d new NEEDS CONDUCTOR line(s)%s" % (
         head, len(looks), wrote, (" in %s" % log) if wrote else "")] + said
-        + ["  %s  %s" % (u, l.get("why")) for u, l in sorted(looks.items())])
+        + ["  %s  %s" % (u, l.get("why")) for u, l in sorted(relayed.items())])
 
 
 def main(argv=None):

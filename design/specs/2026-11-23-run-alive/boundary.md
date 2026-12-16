@@ -1,4 +1,4 @@
-# BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.2.1
+# BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.2.2
 
 Code: `src/RimMandrake/rimflow/run_alive.py`, its timer `src/RimMandrake/Utils/systemd/rm-run-alive.timer` (every 5 min),
 the `ALIVE:` part of `detached_helper.finish` and `detached_helper.status`, and the two renewal texts of a holder's brief
@@ -8,6 +8,10 @@ job's sign of work): line `RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD`; i
 "waiting on" line (`maturation_autonomy._klass`, through `run_alive.with_lane_notes`). Version 0.2.1 relays the lane
 look of a host with no Conductor log (SteveDesktop) to the machine that has one (`run_alive.relay_host_lanes`, in the
 beat's host relay beside `run_host.relay_ends`): line `RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_STEVEDESKTOP_WRITES_ITS`.
+Version 0.2.2 reads each lane unit's freezer state (`FreezerState` or cgroup `cgroup.events`) so a frozen unit reads
+`FROZEN` instead of `NO SIGN OF WORK`. The reading names the freeze record that owns it or alarms once when none does.
+Frozen time is excluded from silence after thaw, and an unreadable freezer state reads blind: line
+`RIMMANDRAKE_FIX_FROZEN_LANE_UNIT_NOT_SILENT`.
 Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_alive.py`. The item's acceptance test is
 `design/specs/2026-11-23-agent-work-to-code/acceptance/rank10_sign_of_life_accept.py`.
 
@@ -25,12 +29,15 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
   under the folder of that session. Any of them that grows is a sign of life.
 
 - **a-lane-job.** A unit `rm-codex-job-*` or `rm-gemini-job-*` that is active on this machine (`systemctl --user
-  show`: `MainPID`, `CPUUsageNSec`, `ExecMainStartTimestamp`). Its clone is the first line of `clone.txt` in
-  `~/rm/runs/conductor_jobs/<hash>/` or in the `--job` folder of its `codex_lane.py work` command. Its agent is the
-  topmost process of its control group whose program is `agy`, `codex`, `gemini` or `claude`; its commands are every
-  process below the agent. An interop command is a process whose argv is `/init <path>.exe ...` (WSL runs a Windows exe
-  so; measured 2026-12-14 on SteveDesktop and Archmagi). Its Windows side is the `Win32_Process` of the same image
-  whose command line holds the Linux argv after the program and which started at or after the Linux process (two
+  show`: `FreezerState`, `ControlGroup`, `MainPID`, `CPUUsageNSec`, `ExecMainStartTimestamp`). Its freezer state comes
+  from `FreezerState` (`running`, or `frozen`/`freezing`/`frozen-by-parent`/`thawing`), falling back to `cgroup.events`
+  (`frozen 0` or `frozen 1`) only when `FreezerState` is absent. Freeze ownership comes from `codex_lane.line_frozen` in
+  `list_dispatch/state.json` and `frozen` in `waiting_starts.json` on the coordinator host. Its clone is the first line
+  of `clone.txt` in `~/rm/runs/conductor_jobs/<hash>/` or in the `--job` folder of its `codex_lane.py work` command. Its
+  agent is the topmost process of its control group whose program is `agy`, `codex`, `gemini` or `claude`; its commands
+  are every process below the agent. An interop command is a process whose argv is `/init <path>.exe ...` (WSL runs a
+  Windows exe so; measured 2026-12-14 on SteveDesktop and Archmagi). Its Windows side is the `Win32_Process` of the same
+  image whose command line holds the Linux argv after the program and which started at or after the Linux process (two
   seconds of slack: `/proc/stat` gives boot time in whole seconds); of several, the one that started nearest.
 
 ## DOES NOT SURVIVE (not promised)
@@ -121,6 +128,21 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
 - **a-relay-failure-reads-could-not-relay.** An ssh that fails, an answer that is not a reading, or a Conductor log that
   cannot be written reads `could not relay` with its cause in the beat's output, never silence; the tick's note for
   that host's jobs says so. A line that could not be written is written at the next beat that can, once.
+- **a-frozen-lane-job-reads-frozen.** A lane job whose unit is frozen (`FreezerState` frozen/freezing/frozen-by-parent/thawing,
+  or `cgroup.events` `frozen 1` when `FreezerState` is absent) reads `FROZEN` — never `NO SIGN OF WORK` and never
+  `WORKS` — and ends no Windows child. When `codex_lane.line_frozen` or `waiting_starts.json` `frozen` names the unit,
+  the reading names who froze it and writes no `NEEDS CONDUCTOR` line (locally or when relayed from another host). When
+  neither record names the unit and the records were read cleanly, the reading says `frozen, no freeze record names it`.
+  That unowned freeze writes one `NEEDS CONDUCTOR` line once per freeze stretch, as its own line (locally or on relay).
+  When a freeze record cannot be read, the reading says so and writes no false `NEEDS CONDUCTOR` line. The tick line
+  carries `[FROZEN: ...]` (or `[on <host>, relayed <age> ago: FROZEN: ...]`).
+- **frozen-time-is-not-silence.** Time spent frozen does not count as silence. After a unit thaws (`FreezerState`
+  returns to `running`), silence counts from the thaw rather than from the last sign before the freeze, including after
+  an intervening blind look; neither `NO SIGN OF WORK` nor a Windows-child end fires immediately after thaw.
+- **an-unreadable-freezer-state-is-not-running.** When a lane unit's freezer state cannot be read (absent `FreezerState`
+  with no readable `cgroup.events`, or an unexpected `FreezerState`), the look answers `blind` naming that the freezer
+  state could not be read — never `running`, never `NO SIGN OF WORK`, ending no Windows child, writing no
+  `NEEDS CONDUCTOR` line, and preserving the earlier work and freeze history.
 
 ## LIMITS
 

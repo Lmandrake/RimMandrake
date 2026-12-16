@@ -592,8 +592,9 @@ DLL = r"D:\ClaudeWork\rimmandrake\build\FlowWorks\src\RimMandrake\FlowWorks\Sour
 class Lane:
     """The fakes of one lane job: systemd's unit, its control group, /proc, the clone's newest file, the Windows side."""
     def __init__(self, child_cpu=0.0, win_cpu=0.0, win_ws=3 << 20, unit_cpu=211.0, newest=LAST_FILE, win_blind=False,
-                 children=True, child_at=CHILD_AT):
+                 children=True, child_at=CHILD_AT, freezer="running", freezer_why=None, freeze_owners=None):
         self.unit_cpu, self.newest, self.win_blind = unit_cpu, newest, win_blind
+        self.freezer, self.freezer_why, self.freeze_owners = freezer, freezer_why, freeze_owners
         self.procs = {1037640: {"argv": ["/usr/bin/python3", "codex_lane.py", "work", "--job", "/j"], "ppid": 292,
                                 "cpu_s": 23.0, "start": L0},
                       1043982: {"argv": ["/home/m/.local/bin/agy", "--print", "Own the whole ticket"], "ppid": 1037640,
@@ -615,14 +616,20 @@ class Lane:
             if self.win_blind:
                 raise RA.CouldNotLook("powershell.exe: exit 1: the interop launch timed out")
             return [w for w in self.wins if w["name"] in images]
-        return {"units": lambda: {LANE: {"main_pid": 1037640, "cpu_s": self.unit_cpu, "started": L0, "job": "/j",
-                                         "clone": "/clone"}},
-                "pids": lambda unit: list(self.procs),
-                "proc": lambda pid: dict(self.procs[pid]),
-                "newest": lambda unit, info: (self.newest, "/clone/src/RimMandrake/FlowWorks/Assemblies/x.dll"),
-                "win": win,
-                "kill": lambda wpid: self.killed.append(wpid) or (True, "SUCCESS: The process with PID %d has been terminated." % wpid),
-                "log": log}
+        info = {"main_pid": 1037640, "cpu_s": self.unit_cpu, "started": L0, "job": "/j",
+                "clone": "/clone", "freezer": self.freezer}
+        if self.freezer_why is not None:
+            info["freezer_why"] = self.freezer_why
+        out = {"units": lambda: {LANE: dict(info)},
+               "pids": lambda unit: list(self.procs),
+               "proc": lambda pid: dict(self.procs[pid]),
+               "newest": lambda unit, info: (self.newest, "/clone/src/RimMandrake/FlowWorks/Assemblies/x.dll"),
+               "win": win,
+               "kill": lambda wpid: self.killed.append(wpid) or (True, "SUCCESS: The process with PID %d has been terminated." % wpid),
+               "log": log}
+        if self.freeze_owners is not None:
+            out["freeze_owners"] = self.freeze_owners
+        return out
 
 
 def lane_root(name):
@@ -921,6 +928,244 @@ def t_a_relay_failure_reads_could_not_relay():
     check("the beat's host relay carries the lane relay's failure", "could not relay" in text, text)
 
 
+def _write_line_frozen(root, units):
+    p = os.path.join(root, "list_dispatch", "state.json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as fh:
+        json.dump({"codex_lane": {"line_frozen": units}}, fh)
+
+
+def _write_waiting_frozen(root, units):
+    p = os.path.join(root, "waiting_starts.json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as fh:
+        json.dump({"waiting": {}, "running": {}, "frozen": units, "events": []}, fh)
+
+
+def _show_runner(blocks):
+    text = "\n\n".join("\n".join("%s=%s" % kv for kv in b.items()) for b in blocks) + "\n"
+    return lambda argv, **kw: subprocess.CompletedProcess(argv, 0, text, "")
+
+
+def t_a_frozen_lane_job_reads_frozen():
+    # 1. lane_units parses FreezerState (running, frozen, freezing, frozen-by-parent, thawing) and cgroup.events fallback
+    cg_fs = os.path.join(TMP, "cg_freezer_test")
+    os.makedirs(os.path.join(cg_fs, "u_cg_frozen"), exist_ok=True)
+    with open(os.path.join(cg_fs, "u_cg_frozen", "cgroup.events"), "w", encoding="ascii") as fh:
+        fh.write("populated 1\nfrozen 1\n")
+    os.makedirs(os.path.join(cg_fs, "u_cg_run"), exist_ok=True)
+    with open(os.path.join(cg_fs, "u_cg_run", "cgroup.events"), "w", encoding="ascii") as fh:
+        fh.write("populated 1\nfrozen 0\n")
+    u1 = "rm-codex-job-aaaa1111"
+    u2 = "rm-codex-job-bbbb2222"
+    u3 = "rm-codex-job-cccc3333"
+    u4 = "rm-codex-job-dddd4444"
+    u5 = "rm-codex-job-eeee5555"
+    units = RA.lane_units(runner=_show_runner([
+        {"Id": u1 + ".service", "ActiveState": "active", "FreezerState": "frozen", "ControlGroup": "/x",
+         "MainPID": "10", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j1"},
+        {"Id": u2 + ".service", "ActiveState": "active", "FreezerState": "freezing", "ControlGroup": "/x",
+         "MainPID": "11", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j2"},
+        {"Id": u3 + ".service", "ActiveState": "active", "FreezerState": "running", "ControlGroup": "/x",
+         "MainPID": "12", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j3"},
+        {"Id": u4 + ".service", "ActiveState": "active", "FreezerState": "", "ControlGroup": "/u_cg_frozen",
+         "MainPID": "13", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j4"},
+        {"Id": u5 + ".service", "ActiveState": "active", "ControlGroup": "/u_cg_run",
+         "MainPID": "14", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j5"},
+    ]), fs=cg_fs)
+    check("lane_units reads FreezerState and falls back to cgroup.events when FreezerState is absent",
+          units[u1].get("freezer") == "frozen" and units[u2].get("freezer") == "frozen"
+          and units[u3].get("freezer") == "running" and units[u4].get("freezer") == "frozen"
+          and units[u5].get("freezer") == "running", units)
+
+    # 2. Owned by codex_lane.line_frozen: FROZEN for 4+ hours, names owner, no NEEDS CONDUCTOR, no Windows kill
+    root, lane = lane_root("frozen_codex_line"), Lane(freezer="frozen")
+    _write_line_frozen(root, {LANE: {"at": CHILD_AT + 60, "machine": "Archmagi", "ok": True}})
+    log = os.path.join(root, "conductor.md")
+    t, readings = CHILD_AT + 125, []
+    while t <= HAND_FIND:
+        readings.append(RA.lane_beat(now=t, root=root, fx=lane.fx(log))[1][LANE]["reading"])
+        t += 300
+    got = RA.read_lane(LANE, root)
+    check("a frozen unit owned by codex_lane.line_frozen reads FROZEN for 4+ hours, never NO SIGN OF WORK",
+          set(readings) == {RA.FROZEN} and got["reading"] == RA.FROZEN and "codex_lane.line_frozen" in got["why"],
+          (sorted(set(readings)), got and got.get("why")))
+    check("an owned freeze writes no NEEDS CONDUCTOR line and kills no Windows child",
+          not lane_lines(log) and not lane.killed, (lane_lines(log), lane.killed))
+    tick = RA.with_lane_notes("waiting on %s" % LANE, now=HAND_FIND, root=root)
+    check("the tick line shows [FROZEN: ...] with the owner",
+          tick.startswith("waiting on %s [FROZEN:" % LANE) and "codex_lane.line_frozen" in tick, tick)
+
+    # 3. Owned by waiting_starts.frozen: FROZEN, names waiting_starts.frozen, no NEEDS CONDUCTOR
+    wroot, wlane = lane_root("frozen_ws"), Lane(freezer="frozen")
+    _write_waiting_frozen(wroot, {LANE: {"at": CHILD_AT + 60, "verb": "freeze", "unit": LANE, "machine": "Archmagi",
+                                         "ok": True, "why": "load"}})
+    wlog = os.path.join(wroot, "conductor.md")
+    wgot = RA.lane_beat(now=HAND_FIND, root=wroot, fx=wlane.fx(wlog))[1][LANE]
+    check("a frozen unit owned by waiting_starts.frozen reads FROZEN, names it, and writes no alarm",
+          wgot["reading"] == RA.FROZEN and "waiting_starts.frozen" in wgot["why"] and not lane_lines(wlog)
+          and not wlane.killed, (wgot.get("why"), lane_lines(wlog)))
+
+    # 4. Frozen unit with no child command still reads FROZEN, never WORKS
+    ncroot, nclane = lane_root("frozen_nocmd"), Lane(freezer="frozen", children=False)
+    _write_line_frozen(ncroot, {LANE: {"at": CHILD_AT + 60, "machine": "Archmagi", "ok": True}})
+    ncgot = RA.lane_beat(now=HAND_FIND, root=ncroot, fx=nclane.fx(os.path.join(ncroot, "c.md")))[1][LANE]
+    check("a frozen unit with no child command reads FROZEN, not WORKS",
+          ncgot["reading"] == RA.FROZEN, ncgot.get("why"))
+
+    # 5. Unowned freeze locally: real fault -> says "frozen, no freeze record names it", one NEEDS CONDUCTOR line, once
+    uroot, ulane = lane_root("frozen_unowned"), Lane(freezer="frozen")
+    ulog = os.path.join(uroot, "conductor.md")
+    ug1 = RA.lane_beat(now=CHILD_AT + 125, root=uroot, fx=ulane.fx(ulog))[1][LANE]
+    RA.lane_beat(now=CHILD_AT + 425, root=uroot, fx=ulane.fx(ulog))
+    RA.lane_beat(now=HAND_FIND, root=uroot, fx=ulane.fx(ulog))
+    ulines = [ln for ln in lane_lines(ulog) if "NEEDS CONDUCTOR" in ln]
+    check("an unowned frozen unit reads FROZEN with 'frozen, no freeze record names it' and writes one NEEDS CONDUCTOR line once",
+          ug1["reading"] == RA.FROZEN and "frozen, no freeze record names it" in ug1["why"]
+          and len(ulines) == 1 and "frozen, no freeze record names it" in ulines[0] and "NO SIGN OF WORK" not in ulines[0]
+          and not ulane.killed, (ug1.get("why"), ulines, ulane.killed))
+
+    # 6. Unreadable freeze record file: reads FROZEN, says records could not be read, no false NEEDS CONDUCTOR
+    croot, clane = lane_root("frozen_corrupt_rec"), Lane(freezer="frozen")
+    os.makedirs(os.path.join(croot, "list_dispatch"), exist_ok=True)
+    with open(os.path.join(croot, "list_dispatch", "state.json"), "w", encoding="utf-8") as fh:
+        fh.write("{corrupt")
+    clog = os.path.join(croot, "conductor.md")
+    cgot = RA.lane_beat(now=HAND_FIND, root=croot, fx=clane.fx(clog))[1][LANE]
+    check("a corrupt freeze record file never falsely alarms as unowned",
+          cgot["reading"] == RA.FROZEN and "could not be read" in cgot["why"] and not lane_lines(clog),
+          (cgot.get("why"), lane_lines(clog)))
+
+    # 7. Relayed frozen unit from SteveDesktop:
+    #    (a) SteveDesktop has no authoritative freeze records; Archmagi's codex_lane.line_frozen owns it -> no alarm on either host
+    sd_owners, sd_errs = RA.read_freeze_owners(root=None, me="stevedesktop")
+    check("on SteveDesktop, read_freeze_owners reports that freeze records live on Archmagi",
+          sd_owners == {} and any("Archmagi" in e and "SteveDesktop" in e for e in sd_errs), (sd_owners, sd_errs))
+    rhost, rhere = lane_root("frozen_relay_host"), lane_root("frozen_relay_here")
+    rhost_log = os.path.join(rhost, "conductor.md")
+    rlane = Lane(freezer="frozen", freeze_owners=lambda: ({}, ["freeze records are held on Archmagi (not SteveDesktop)"]))
+    t = CHILD_AT + 125
+    while t <= HAND_FIND:
+        RA.lane_beat(now=t, root=rhost, fx=rlane.fx(rhost_log))
+        t += 300
+    check("SteveDesktop writes no false alarm for a frozen unit whose freeze records live on Archmagi",
+          not lane_lines(rhost_log) and not rlane.killed, (lane_lines(rhost_log), rlane.killed))
+    _write_line_frozen(rhere, {LANE: {"at": CHILD_AT + 60, "machine": "SteveDesktop", "ok": True}})
+    rhere_log = os.path.join(rhere, "conductor.md")
+    rtext = RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=Ssh(rhost, HAND_FIND), log=rhere_log, root=rhere)
+    rrel = RA.read_relayed(LANE, rhere)
+    rtick = RA.with_lane_notes("waiting on %s" % LANE, now=HAND_FIND, root=rhere)
+    check("relayed frozen unit owned by Archmagi's codex_lane.line_frozen reads FROZEN with owner and writes no NEEDS CONDUCTOR",
+          rrel and rrel["reading"] == RA.FROZEN and "codex_lane.line_frozen" in rrel["why"]
+          and not lane_lines(rhere_log) and "0 new NEEDS CONDUCTOR" in rtext
+          and "[on SteveDesktop, relayed " in rtick and "FROZEN:" in rtick and "codex_lane.line_frozen" in rtick,
+          (rrel and rrel.get("why"), lane_lines(rhere_log), rtick))
+
+    #    (b) Relayed frozen unit with NO freeze record on Archmagi -> Archmagi writes ONE NEEDS CONDUCTOR line, once
+    ruhere = lane_root("frozen_relay_unowned_here")
+    ruhere_log = os.path.join(ruhere, "conductor.md")
+    RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=Ssh(rhost, HAND_FIND), log=ruhere_log, root=ruhere)
+    RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 300, runner=Ssh(rhost, HAND_FIND + 300), log=ruhere_log, root=ruhere)
+    rulines = [ln for ln in lane_lines(ruhere_log) if "NEEDS CONDUCTOR" in ln]
+    check("relayed unowned frozen unit writes one NEEDS CONDUCTOR line on Archmagi once",
+          len(rulines) == 1 and "relayed from SteveDesktop" in rulines[0]
+          and "frozen, no freeze record names it" in rulines[0] and "NO SIGN OF WORK" not in rulines[0], rulines)
+
+
+def t_frozen_time_is_not_silence():
+    root, lane = lane_root("thaw"), Lane(freezer="running")
+    _write_line_frozen(root, {LANE: {"at": CHILD_AT + 200, "machine": "Archmagi", "ok": True}})
+    log = os.path.join(root, "conductor.md")
+    # Running first look at CHILD_AT + 125
+    RA.lane_beat(now=CHILD_AT + 125, root=root, fx=lane.fx(log))
+    # Frozen for ~4.5 hours (well past LANE_HANG_SILENT_S = 15548 s)
+    lane.freezer = "frozen"
+    t = CHILD_AT + 425
+    while t <= HAND_FIND + 1000:
+        r = RA.lane_beat(now=t, root=root, fx=lane.fx(log))[1][LANE]
+        assert r["reading"] == RA.FROZEN, r
+        t += 300
+    check("while frozen for 4.5 hours, nothing was killed and no NEEDS CONDUCTOR was written",
+          not lane.killed and not lane_lines(log), (lane.killed, lane_lines(log)))
+    # Thaw! Job has not yet gained CPU or written a file since before the freeze.
+    thaw_at = HAND_FIND + 1300
+    lane.freezer = "running"
+    after = RA.lane_beat(now=thaw_at, root=root, fx=lane.fx(log))[1][LANE]
+    check("right after thaw, silence counts from the thaw (0 s -> WORKS), nothing killed, no alarm",
+          after["reading"] == RA.WORKS and after["silence_s"] == 0.0 and "thawed" in after["last_work_why"]
+          and not lane.killed and not lane_lines(log), (after.get("reading"), after.get("silence_s"), after.get("why"), lane.killed))
+    # 5 min after thaw: still WORKS (silence 300 s), still nothing killed
+    after5 = RA.lane_beat(now=thaw_at + 300, root=root, fx=lane.fx(log))[1][LANE]
+    check("5 min after thaw with no new activity, silence is 300 s (WORKS), not 4.5 h",
+          after5["reading"] == RA.WORKS and 290 <= after5["silence_s"] <= 310 and not lane.killed,
+          (after5.get("reading"), after5.get("silence_s"), lane.killed))
+    # 7000 s after thaw: UNDECIDED (counts from thaw)
+    mid = RA.lane_beat(now=thaw_at + 7000, root=root, fx=lane.fx(log))[1][LANE]
+    check("7000 s silent after thaw reads UNDECIDED (counting from thaw)",
+          mid["reading"] == RA.UNDECIDED and 6990 <= mid["silence_s"] <= 7010, (mid.get("reading"), mid.get("silence_s")))
+    # 11000 s after thaw: NO SIGN OF WORK, writes one NEEDS CONDUCTOR line
+    late = RA.lane_beat(now=thaw_at + 11000, root=root, fx=lane.fx(log))[1][LANE]
+    told = [ln for ln in lane_lines(log) if "NEEDS CONDUCTOR" in ln]
+    check("only after ~3 h of post-thaw silence does it read NO SIGN OF WORK and write one NEEDS CONDUCTOR line",
+          late["reading"] == RA.NO_SIGN and len(told) == 1, (late.get("reading"), told))
+
+    # Intervening blind look between FROZEN and running still counts silence from thaw
+    broot, blane = lane_root("thaw_blind"), Lane(freezer="frozen")
+    _write_line_frozen(broot, {LANE: {"at": CHILD_AT + 60, "machine": "Archmagi", "ok": True}})
+    blog = os.path.join(broot, "conductor.md")
+    RA.lane_beat(now=CHILD_AT + 125, root=broot, fx=blane.fx(blog))
+    blane.freezer = None
+    blane.freezer_why = "systemctl timed out"
+    bmid = RA.lane_beat(now=HAND_FIND, root=broot, fx=blane.fx(blog))[1][LANE]
+    blane.freezer = "running"
+    blane.freezer_why = None
+    bafter = RA.lane_beat(now=HAND_FIND + 300, root=broot, fx=blane.fx(blog))[1][LANE]
+    check("a blind look between frozen and thawed still resets silence from thaw",
+          bmid["reading"] == "blind" and bafter["reading"] == RA.WORKS and bafter["silence_s"] == 0.0
+          and not blane.killed and not lane_lines(blog),
+          (bmid.get("reading"), bafter.get("reading"), bafter.get("silence_s"), blane.killed))
+
+
+def t_an_unreadable_freezer_state_is_not_running():
+    # 1. lane_units with absent FreezerState + missing cgroup, or unknown FreezerState -> freezer is None (not "running")
+    u1, u2 = "rm-codex-job-ffff1111", "rm-codex-job-ffff2222"
+    units = RA.lane_units(runner=_show_runner([
+        {"Id": u1 + ".service", "ActiveState": "active", "ControlGroup": "/no_such_cg",
+         "MainPID": "10", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j1"},
+        {"Id": u2 + ".service", "ActiveState": "active", "FreezerState": "mystery-state", "ControlGroup": "/x",
+         "MainPID": "11", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j2"},
+    ]), fs=os.path.join(TMP, "missing_cg_root"))
+    check("absent FreezerState with unreadable cgroup is None with cause, never 'running'",
+          units[u1].get("freezer") is None and bool(units[u1].get("freezer_why")), units[u1])
+    check("unexpected FreezerState value is None with cause, never 'running'",
+          units[u2].get("freezer") is None and "mystery-state" in str(units[u2].get("freezer_why")), units[u2])
+
+    # 2. lane_beat with freezer=None answers blind naming freezer state, never NO SIGN OF WORK, kills nothing, no alarm
+    root, lane = lane_root("freezer_unreadable"), Lane(freezer="running")
+    log = os.path.join(root, "conductor.md")
+    first = RA.lane_beat(now=CHILD_AT + 125, root=root, fx=lane.fx(log))[1][LANE]
+    lane.freezer = None
+    lane.freezer_why = "FreezerState was absent and cgroup.events could not be read"
+    got = RA.lane_beat(now=HAND_FIND, root=root, fx=lane.fx(log))[1][LANE]
+    check("an unreadable freezer state reads blind with its cause, never NO SIGN OF WORK or WORKS",
+          got["reading"] == "blind" and "could not read the freezer state" in got["why"]
+          and "cgroup.events" in got["why"] and got.get("last_work_at") == first.get("last_work_at"),
+          got)
+    check("an unreadable freezer state kills no Windows child and writes no NEEDS CONDUCTOR line",
+          not lane.killed and not lane_lines(log), (lane.killed, lane_lines(log)))
+    note = RA.with_lane_notes("waiting on %s" % LANE, now=HAND_FIND, root=root)
+    check("the tick note names the unreadable freezer state",
+          "could not read the freezer state" in note, note)
+
+    # 3. Missing freezer key in info dict also reads blind, never defaults to running
+    mroot, mlane = lane_root("freezer_missing_key"), Lane(freezer="running")
+    mfx = mlane.fx(os.path.join(mroot, "c.md"))
+    mfx["units"] = lambda: {LANE: {"main_pid": 1037640, "cpu_s": 211.0, "started": L0, "job": "/j", "clone": "/clone"}}
+    mgot = RA.lane_beat(now=HAND_FIND, root=mroot, fx=mfx)[1][LANE]
+    check("a unit info dict missing the freezer key reads blind, never running",
+          mgot["reading"] == "blind" and "could not read the freezer state" in mgot["why"], mgot)
+
+
 def main():
     tests = (t_a_live_run_keeps_its_lease, t_a_long_wait_is_not_hung, t_a_dead_run_loses_its_lease,
              t_a_hung_run_loses_its_lease, t_a_blind_beat_changes_nothing, t_a_run_on_another_host_is_not_gone,
@@ -932,7 +1177,9 @@ def main():
              t_a_lane_job_that_works_reads_works, t_a_lane_job_with_a_dead_child_reads_no_sign_of_work,
              t_a_lane_reading_never_guesses_the_windows_side, t_a_lane_hang_tells_the_conductor_once,
              t_a_lane_hang_ends_only_a_windows_child_that_never_ran, t_the_tick_line_shows_the_lane_reading,
-             t_a_lane_hang_on_another_host_is_relayed_once, t_a_relay_failure_reads_could_not_relay)
+             t_a_lane_hang_on_another_host_is_relayed_once, t_a_relay_failure_reads_could_not_relay,
+             t_a_frozen_lane_job_reads_frozen, t_frozen_time_is_not_silence,
+             t_an_unreadable_freezer_state_is_not_running)
     for fn in tests:
         try:
             fn()
