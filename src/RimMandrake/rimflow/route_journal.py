@@ -270,7 +270,8 @@ def _infer_effort(provider, model, effort=None):
     if e:
         return e
     try:
-        sys.path.insert(0, HERE)
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
         import effort as EF
         if provider == "gemini" and model:
             for lvl in reversed(EF.LEVELS):

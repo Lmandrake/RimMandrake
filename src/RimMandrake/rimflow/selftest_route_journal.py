@@ -567,6 +567,19 @@ def t_list_dispatch_records_router_plan_reason():
                   f"direct line launch must keep its own text: {by_job.get(direct_item)}")
 
 
+def t_repeated_starts_do_not_grow_sys_path():
+    # Waste read 48: _infer_effort put HERE on sys.path again on every call; a launching process that records many
+    # starts grew sys.path by one entry per start.
+    with tempfile.TemporaryDirectory(prefix="rj_path_") as tmp:
+        jp = _tmp_journal(tmp)
+        RJ.record_start(job="JP0", kind="build", model="claude-opus-4", unit="u-path-0", now=T0, path=jp)
+        before = len(sys.path)
+        for i in range(1, 11):
+            RJ.record_start(job="JP%d" % i, kind="build", model="claude-opus-4", unit="u-path-%d" % i,
+                            now=T0 + i, path=jp)
+        check(len(sys.path) == before, "10 starts grew sys.path by %d entries" % (len(sys.path) - before))
+
+
 def main():
     t_every_start_writes_one_line()
     t_every_end_completes_its_line()
@@ -575,10 +588,11 @@ def main():
     t_missing_usage_reads_unmeasured()
     t_journal_never_gates()
     t_list_dispatch_records_router_plan_reason()
+    t_repeated_starts_do_not_grow_sys_path()
     if FAILS:
         print(f"FAILED ({len(FAILS)}): " + "; ".join(FAILS))
         return 1
-    print("OK: all 7 route_journal unit promises pass")
+    print("OK: all 7 route_journal unit promises and 1 regression check pass")
     return 0
 
 
