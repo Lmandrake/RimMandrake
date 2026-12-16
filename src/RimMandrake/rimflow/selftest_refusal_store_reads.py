@@ -38,8 +38,9 @@ def t_one_submission_counts_the_record_store_once():
 
         for attempt in range(2):
             if attempt == 1:
-                with open(R.records_path(), "a", encoding="utf-8") as f:
-                    f.write(json.dumps(recorded[0], sort_keys=True, ensure_ascii=False) + "\n")
+                with R._locked():
+                    pointer = R._store(dict(recorded[0], sha="intervening"))
+                assert pointer == "refusals.jsonl:%d" % (len(recorded) + 5), pointer
             verdict["sha"] = "attempt%d" % attempt
             reads.clear()
             with patch("builtins.open", opened), patch.object(R, "status", return_value="UNTESTED"):
