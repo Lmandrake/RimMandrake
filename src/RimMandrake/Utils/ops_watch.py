@@ -4350,6 +4350,14 @@ def ingame_visit_owed(now, rd, last, rules):
             del waiting[mod]
             queued.append(mod)
             continue
+        if row.get("decision") == "account_hold":
+            # the Dispatcher's account pick holds every Claude launch (the plan's pacing line, an account at runway 0, a
+            # planned account switch) and the tick launches the visit's driver when the gate lifts: the tick is the
+            # driver. A hold that never lifts starves it: ingame_visit_stuck's (DirectSun visit 3 rang "no driver" at
+            # 31 min on 2026-12-16 with its row at account_hold)
+            del waiting[mod]
+            queued.append(mod)
+            continue
         if row.get("decision") == "carry_waits":
             # the tick's carry step holds the visit's driver waiting (a free game, a switch, the account gate) and carries
             # it on when the wait lifts: the tick is the driver. A wait that never lifts starves it: ingame_visit_stuck's

@@ -758,6 +758,35 @@ def t_carry_wait_is_driven():
           % (state(p), p.get("v")))
 
 
+def t_account_hold_is_driven():
+    """2026-12-16 02:06Z: DirectSun visit 3 owed 19 bridge checks while the Dispatcher's account pick held every Claude
+    launch (decision account_hold, 38 min; steven's pacing line, lukas at runway 0), and INGAME_VISIT_NO_DRIVER rang at
+    31 min on a hold the plan itself set. A visit the tick holds at account_hold has a driver, the tick, which launches
+    it when the account gate lifts: 0 queued. A starved hold is the no-progress clock's (visit-stuck-clock), which keeps
+    running; an account_hold row of another visit leaves this visit waiting."""
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="account_hold", klass="wait",
+                                   why="waiting on account hold (38 min)")
+    p = waited(rd, 60)
+    check(p.get("m") == "MEASURED" and p.get("v") == 0 and state(p) == "queued"
+          and (p.get("x") or {}).get("queued") == "FlowWorks",
+          "account-hold-is-driven: a visit held at account_hold reads 0 queued naming FlowWorks (%s/%s/%r)"
+          % (state(p), p.get("v"), (p.get("x") or {}).get("queued")))
+    (OW.ops_dir() / OW.VISIT_PROGRESS).unlink(missing_ok=True)
+    s0 = stuck(NOW, dict(rd, at=NOW))
+    s = stuck(NOW + 5 * 3600, dict(rd, at=NOW + 5 * 3600))
+    check(s0.get("m") == "MEASURED" and state(s0) == "owed" and s0.get("v") == 0
+          and s.get("m") == "MEASURED" and state(s) == "owed" and s.get("v") == 5,
+          "account-hold-is-driven: the no-progress clock still counts an account hold (%s/%s)"
+          % (state(s), s.get("v")))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="account_hold", visit=1)
+    p = waited(rd, 60)
+    check(state(p) == "waiting" and p.get("v") == 60,
+          "account-hold-is-driven: an account_hold row of another visit leaves this visit waiting (%s/%s)"
+          % (state(p), p.get("v")))
+
+
 def t_queued_whole_job_is_driven():
     """2026-12-13 2:44 AM PST: GimmeSomeSlack visit 3 owed 13 bridge checks at decision `live`: its steward whole job
     RIMMANDRAKE_ROUTE_GIMMESOMESLACK_VISIT_THREE_FAILURES_RUN_TWO (Gemini) sat in codex_lane state `queued` (Archmagi load
@@ -839,7 +868,8 @@ def main():
         t_far_whole_job_is_busy()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
         check(False, "t_far_whole_job_is_busy raised %s: %s" % (type(e).__name__, e))
-    for t in (t_game_queue_is_driven, t_queued_whole_job_is_driven, t_carry_wait_is_driven):
+    for t in (t_game_queue_is_driven, t_queued_whole_job_is_driven, t_carry_wait_is_driven,
+              t_account_hold_is_driven):
         try:
             t()
         except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
