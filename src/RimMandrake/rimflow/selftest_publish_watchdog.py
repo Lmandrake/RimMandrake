@@ -164,12 +164,12 @@ def t_a_waiter_stuck_beside_a_free_slot_is_said_once(tmp):
         young = hold(os.path.join(gate, "queue", "%020d-%d-2" % (int((T0 - 300) * 1e9), 1)), "n=1\n", argv0="sleeper")
         procs += [old, young]
         said = []
-        for offset in (0, 1, 50, 110):
+        for offset in (0, 1, 49, 50, 110):
             t, log = ticker(tmp, T0 + offset, main_repo=os.path.join(tmp, "no-repo"), fetch=lambda r: (True, None))
             t.tick()
             said.append(len(log_lines(log)))
         lines = log_lines(log)
-        check(said == [0, 0, 1, 1] and "slot.1" in lines[0] and "n=1" in lines[0] and "older count" in lines[0],
+        check(said == [0, 0, 0, 1, 1] and "slot.1" in lines[0] and "n=1" in lines[0] and "older count" in lines[0],
               "a-waiter-stuck-beside-a-free-slot-is-said-once: lines after each look %s (%r)" % (said, lines))
     finally:
         for p in procs:
@@ -226,7 +226,8 @@ def t_a_publish_whose_work_is_on_main_is_ended_after_two_looks(tmp):
             record.write("%d tree checks ./publish [drops]\n" % holder.pid)
         main_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=seed, text=True).strip()[:12]
         got = []
-        for offset in (0, 1, 50, 51, 60, 110):
+        # Fetch recovers at +60. The next two looks bracket the 50-second confirmation threshold.
+        for offset in (0, 1, 50, 51, 60, 109, 110):
             fetch = (lambda repo: (False, "fetch failed")) if offset in (50, 51) else None
             t, log = ticker(tmp, T0 + offset, main_repo=mainc,
                             killer=lambda pid, sig: kills.append((pid, sig)), fetch=fetch)
@@ -235,7 +236,7 @@ def t_a_publish_whose_work_is_on_main_is_ended_after_two_looks(tmp):
         lines = log_lines(log)
         expected = sorted([(landed.pid, signal.SIGTERM), (holder.pid, signal.SIGTERM)])
         promise = "a-publish-whose-work-is-on-main-is-ended-after-two-looks"
-        check(got[:5] == [[], [], [], [], []] and sorted(got[5]) == expected,
+        check(not any(got[:-1]) and sorted(got[-1]) == expected,
               "%s: signals after each look %r" % (promise, got))
         ended = [line for line in lines if "already on" in line]
         check(len(ended) == 2 and all(
