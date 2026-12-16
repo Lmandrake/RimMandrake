@@ -112,7 +112,7 @@ def letter(text, mach=None):
     m, _dot, inst = k.partition(".")
     if m != here:
         raise GameNameError("%s is a game on %s, not on this machine (%s, whose games are %s)" % (
-            show_key(k), m, here, ", ".join(show(x, here) for x in ("a", "b"))))
+            show_key(k), m, here, ", ".join(show(x, here) for x in letters_on(here))))
     return inst or "a"
 
 

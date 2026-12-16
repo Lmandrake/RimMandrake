@@ -224,6 +224,18 @@ def t_another_machines_game_is_its_key_never_a_letter_here():
               "on SteveDesktop Steve2 is its letter b and ArchSmall is archmagi.b", GN.game_id("ArchSmall"))
 
 
+def t_a_refusal_names_every_game_of_this_machine():
+    """letter()'s refusal of another machine's game lists this machine's games from the one map (waste read 146:
+    the list was the letters a and b, so SteveDesktop's refusal left out Steve3)."""
+    with host("stevedesktop"):
+        e = raises(GN.letter, "ArchBig")
+    check(e is not None and all(n in e for n in ("Steve1", "Steve2", "Steve3")),
+          "on SteveDesktop a refusal of ArchBig names Steve1, Steve2 and Steve3", e)
+    with host("archmagi"):
+        e = raises(GN.letter, "Steve3")
+    check(e is not None and "ArchBig, ArchSmall)" in e, "on Archmagi a refusal of Steve3 names ArchBig and ArchSmall", e)
+
+
 def run_all(tests):
     del FAILS[:]
     for t in tests:
@@ -239,7 +251,8 @@ def main():
     tests = (t_every_reader_prints_the_games_name_never_a_bare_letter,
              t_every_input_takes_a_name_in_any_case_and_the_old_keys_and_both_reach_one_lock,
              t_an_unknown_name_is_refused_by_name_never_a_default_game,
-             t_another_machines_game_is_its_key_never_a_letter_here)
+             t_another_machines_game_is_its_key_never_a_letter_here,
+             t_a_refusal_names_every_game_of_this_machine)
     real = run_all(tests)
     print("real map: %d FAIL" % len(real))
     good = GN.GAMES
