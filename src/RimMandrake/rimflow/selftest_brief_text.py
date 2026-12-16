@@ -240,6 +240,35 @@ def t_the_fixer_prompt_commit_5f4fe4ae20_keeps_the_look_hash():
               hj(sub(got["5f4fe4ae20"], ("Lane 1 is sealed", "Lane one is sealed"))) != b)
 
 
+def t_a_brief_file_is_made_once_across_ticks():
+    """Two dispatch ticks that keep values across ticks (tick_scope.kept_dir) make the counted bytes of an unchanged
+    brief file once; a changed file is made again; the bytes are those made outside any scope."""
+    import brief_text as BT
+    import tick_scope as TS
+    made = []
+    real = BT._rule_bytes
+
+    def counting(rel, data, roots=()):
+        made.append(rel)
+        return real(rel, data, roots)
+    src = SRC.encode("utf-8")
+    plain = BT.rule_bytes("b.py", src, ())
+    BT._rule_bytes = counting
+    try:
+        with tempfile.TemporaryDirectory() as kept:
+            got = []
+            for _ in range(2):
+                with TS.scope(kept_dir=kept):
+                    got.append(BT.rule_bytes("b.py", src, ()))
+            check("a-brief-file-is-made-once-across-ticks", len(made) == 1 and got == [plain, plain], (made, got))
+            with TS.scope(kept_dir=kept):
+                edited = BT.rule_bytes("b.py", sub(SRC, ("judge the bar", "judge it")).encode("utf-8"), ())
+            check("a-brief-file-is-made-once-across-ticks: a changed file is made again",
+                  len(made) == 2 and edited != plain, made)
+    finally:
+        BT._rule_bytes = real
+
+
 def main():
     t_a_docstring_edit_keeps_the_hash()
     t_a_comment_or_blank_line_edit_keeps_the_hash()
@@ -255,6 +284,7 @@ def main():
     t_a_root_that_is_not_defined_counts_the_whole_file()
     t_a_reached_docstring_edit_keeps_the_hash()
     t_the_fixer_prompt_commit_5f4fe4ae20_keeps_the_look_hash()
+    t_a_brief_file_is_made_once_across_ticks()
     print("ALL PASS" if not FAILS else "%d FAILED: %s" % (len(FAILS), ", ".join(FAILS)))
     return 1 if FAILS else 0
 

@@ -7,6 +7,7 @@ those roots reach by name, so an edit of code that the judge never runs (a fixer
 calibration. Pages: design/specs/2026-11-24-brief-text-hash/boundary.md, design/specs/2026-12-02-look-judge-calibration/boundary.md."""
 import ast
 import io
+import sys
 import tokenize
 
 READERS = ("getdoc", "getsource", "getsourcelines")   # a call of one of these can put a docstring before a model
@@ -114,7 +115,9 @@ def rule_bytes(rel, data, roots=()):
     that reads its own docstrings; else its code lines, with no docstring, comment or blank line between them. With
     `roots` (names in a `.py` file), only the lines of the top-level statements those names reach (`reached_lines`).
     Inside a Dispatch tick scope each answer is made once for the same file bytes and roots (the tick hashed the same
-    eight briefs four times, 4 s, 2026-12-11; tick_scope.py)."""
+    eight briefs four times, 4 s, 2026-12-11; tick_scope.py). A tick scope that keeps values across ticks
+    (tick_scope.kept_dir) keeps each answer there until the file's bytes or this module's code change (each 60 s
+    dispatch tick made the same seven answers again, 1.2 s of 4.3 s of judge_calibration_watch.readings, 2026-12-16)."""
     if not rel.endswith(".py"):
         return data
     try:
@@ -122,8 +125,56 @@ def rule_bytes(rel, data, roots=()):
     except ImportError:
         return _rule_bytes(rel, data, roots)
     import hashlib
-    return TS.kept(("rule_bytes", rel, tuple(roots), hashlib.sha256(data).hexdigest()), [],
-                   lambda: _rule_bytes(rel, data, roots))
+    digest = hashlib.sha256(data).hexdigest()
+    return TS.kept(("rule_bytes", rel, tuple(roots), digest), [],
+                   lambda: _across(TS.kept_dir(), rel, tuple(roots), digest, lambda: _rule_bytes(rel, data, roots)))
+
+
+_CODE = []
+
+
+def _code():
+    """-> the digest of this module's source and the interpreter's version (ast and tokenize come with it): an answer
+    kept across ticks by other code is never served."""
+    if not _CODE:
+        import hashlib
+        try:
+            with open(__file__, "rb") as f:
+                _CODE.append(hashlib.sha256(f.read() + sys.version.encode()).hexdigest())
+        except OSError:
+            _CODE.append(None)
+    return _CODE[0]
+
+
+def _across(d, rel, roots, digest, make):
+    """-> make(), kept in d/brief_text.pickle: one slot per (rel, roots), replaced when its file's bytes change, so the
+    store holds at most one answer per brief entry. No d, or no code digest: make() every time."""
+    code = _code()
+    if not d or not code:
+        return make()
+    import os
+    import pickle
+    store = os.path.join(d, "brief_text.pickle")
+    try:
+        with open(store, "rb") as f:
+            got = pickle.load(f)
+        got = got if isinstance(got, dict) else {}
+    except Exception:       # noqa: BLE001  a kept record that cannot be read is made again, never trusted
+        got = {}
+    hit = got.get((rel, roots))
+    if isinstance(hit, tuple) and len(hit) == 3 and hit[:2] == (code, digest):
+        return hit[2]
+    v = make()
+    got[(rel, roots)] = (code, digest, v)
+    try:
+        os.makedirs(d, exist_ok=True)
+        tmp = "%s.%d.tmp" % (store, os.getpid())
+        with open(tmp, "wb") as f:
+            pickle.dump(got, f, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp, store)
+    except OSError:     # not kept: made again next tick
+        pass
+    return v
 
 
 def _rule_bytes(rel, data, roots=()):

@@ -52,3 +52,8 @@ judge's row read UNTESTED from then on, so its refusals bound nobody, and nothin
 - **a-reached-docstring-edit-keeps-the-hash.** The docstring and comment rules hold inside a reached entry.
 - **the-fixer-prompt-commit-5f4fe4ae20-keeps-the-look-hash.** `judge_beside.py` before and after 5f4fe4ae20 hashes
   the same under `::prepare,look`, and an edit of `JUDGE_INSTRUCTIONS` or of the lane-2 prompt moves it.
+- **a-brief-file-is-made-once-across-ticks.** Inside a tick scope that keeps values across ticks
+  (`tick_scope.kept_dir`, the 60 s maturation dispatch tick), the counted bytes of a brief entry whose file bytes,
+  roots, this module's code and the interpreter version are unchanged are made once and served from
+  `<kept_dir>/brief_text.pickle`; a changed file is made again, and the bytes equal those made outside any scope. The
+  store holds one slot per brief entry (path and roots). Added by waste read 153, 2026-12-16.
