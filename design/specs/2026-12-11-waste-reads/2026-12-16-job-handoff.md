@@ -17,9 +17,7 @@ The audit does not delete history or invent age limits. Local repairs have exact
 
 ## What is half-done, and where it stops
 
-- `RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT` — doing; NEXT: continue the first still-owed queue entry after checking origin evidence and ownership.
-- Ordered worker `/root/ordered_reads` owns queue positions 21–40 in order and writes source-local fixes, tests, pages and reports. The parent owns publication and required fresh reads.
-- At this checkpoint, positions 2–20 were read whole; reports 18–20 await publication. Position 21 repair and report are ready; 22 is read whole; worker is investigating 23. Position 1 already had whole-read evidence.
+- `RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT` — doing; NEXT: read the entries the item's ledger notes still owe (`rimflow show RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT`), after checking origin evidence and the item's lease.
 - The refusal-contract fresh reader is repairing its test gap in its own resumed Codex session. Required earlier fresh reads are sealed; parent must record all repair commits in progress.
 - No game or bridge action was taken. No bridge hold was acquired. No live game state is inferred.
 
@@ -42,8 +40,8 @@ The account gate and control hook remain binding. No new Codex run starts while 
 
 ## Account-line stopping point
 
-All source reads through position28 are complete. No source at29 or later was read by this job after the leave
-line. The next source is `src/RimMandrake/Utils/guiding_prose.py` at29. The whole_jobs effort repair is published
-as `c88ae44231304ea9e583714e7bafe37d306bd077`; its independent read is blocked by all-scope stop ct_001203.
-The ordered worker has reported and is idle. No game/bridge state changed. Resume only after the account gate
-and control store permit it, with fresh evidence and ownership checks.
+The Codex job read positions 1–28 and stopped at the account leave line. Positions 29 onward then went to Claude
+waste workers under a Work Desktop window's lease; the item's ledger notes, not this record, hold the current
+progress. The whole_jobs effort repair is published as `c88ae44231304ea9e583714e7bafe37d306bd077`; its fresh read
+is still owed: `fresh_reader.py read --fix c88ae44231304ea9e583714e7bafe37d306bd077 src/RimMandrake/rimflow/whole_jobs.py
+src/RimMandrake/rimflow/selftest_fast_add.py` (2026-12-16 12:20 PM PST: COULD NOT LOOK, Codex at its leave line).
