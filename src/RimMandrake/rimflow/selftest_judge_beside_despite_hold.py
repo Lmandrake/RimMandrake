@@ -249,15 +249,23 @@ def t_game_hold_reason_reaches_every_look():
                     stopped = "stop this run" in str(exc)
                 case("a game hold reason never passes a run stop", stopped)
 
-        first = {"verdict": "PASS"}
-        with (patch.object(JB, "_room_parent", return_value=store),
-              patch.object(JB, "prepare", return_value=None) as prepare):
-            got = JB.run_card_remediation(store, "Pyrelands", "live_game", sha, "opus", Mock(),
-                                          Mock(return_value=first), game="ArchBig", despite=WHY)
-        case("the remediation loop passes the reason to preparation",
-             got == first and prepare.call_args.kwargs.get("despite") == WHY, prepare.call_args)
+    # A repair changes the pin under the same hold. The prepared session and
+    # the CLI reason must still reach validation on the repaired commit.
+    fixed = "1" * 40
+    prep = {"session_id": "prepared"}
+    refusal = {"clause": "bar", "observed": "the walk marker disappeared",
+               "key": {"line_item": "bar", "target_id": "walk-marker", "fault_class": "missing"}}
+    first = {"verdict": "REFUSE", "starts_fix": True, "look_id": "initial", "scope": ["bar"],
+             "refusals": [refusal], "commit": sha}
+    passed = {"verdict": "PASS", "look_id": "validation", "scope": ["bar"], "commit": fixed}
+    run_loop = JB.run_judge_loop
 
-    # Drive the actual CLI into _live_look, including its validation callback.
+    def offline_loop(*args, **kwargs):
+        kwargs.update(fixer_clone=store, line_item_files={}, touched_since_fn=None,
+                      mod_fixer_fn=Mock(return_value={"commit": fixed, "published_from": store,
+                                                      "red_on_judged": True, "green_on_fix": True}))
+        return run_loop(*args, **kwargs)
+
     import scene_world
     with (tempfile.TemporaryDirectory() as store,
           patch.object(C, "blocked_with_order", return_value=None),
@@ -271,18 +279,23 @@ def t_game_hold_reason_reaches_every_look():
           patch.object(JB.LiveEvidence, "identity", return_value=("build", "list")),
           patch.object(JB, "card_launch_runner") as launch,
           patch.object(JB, "look_route", return_value={"model": "opus"}) as provider_route,
-          patch.object(JB, "look", return_value=first) as look):
-        def remediate(*args, **kw):
-            case("the live loop receives the CLI reason", kw.get("despite") == WHY, kw)
-            return args[6](sha, None, store, None)
-        with patch.object(JB, "run_card_remediation", side_effect=remediate), contextlib.redirect_stdout(io.StringIO()):
-            rc = JB.main(["look", "Pyrelands", "live_game", "--sha", sha, "--model", "opus", "--provider", "codex",
-                          "--game", "ArchBig", "--scene", "walk", "--despite-hold", WHY])
-        case("the live look passes the reason to model admission and validation",
-             rc == 0 and launch.call_args.kwargs.get("despite") == WHY
-             and look.call_args.kwargs.get("despite") == WHY
-             and provider_route.call_args.kwargs.get("despite") == WHY,
-             (launch.call_args, look.call_args, provider_route.call_args))
+          patch.multiple(JB, _room_parent=Mock(return_value=store), _commit_json=Mock(return_value={}),
+                         _bar_words=Mock(return_value={"bar": "Show the walk marker"}),
+                         read_sealed_verdicts=Mock(return_value=[]), valid_seal=Mock(return_value=True),
+                         verify_fork_target=Mock(return_value=(True, "")), run_judge_loop=offline_loop),
+          patch.object(JB, "prepare", return_value=prep) as prepare,
+          patch.object(JB, "look", side_effect=[first, passed]) as look,
+          contextlib.redirect_stdout(io.StringIO()) as output):
+        rc = JB.main(["look", "Pyrelands", "live_game", "--sha", sha, "--model", "opus", "--provider", "codex",
+                      "--game", "ArchBig", "--scene", "walk", "--despite-hold", WHY], root=store)
+    case("the live look passes the reason to model admission and routing",
+         launch.call_args.kwargs.get("despite") == WHY and provider_route.call_args.kwargs.get("despite") == WHY,
+         (launch.call_args, provider_route.call_args))
+    attempts = [(call.args[3], call.kwargs.get("prep"), call.kwargs.get("despite")) for call in look.call_args_list]
+    case("the prepared look keeps the reason through post-fix validation",
+         rc == 0 and prepare.call_count == 1 and prepare.call_args.kwargs.get("despite") == WHY
+         and attempts == [(sha, prep, WHY), (fixed, prep, WHY)],
+         (prepare.call_args, attempts, output.getvalue()))
 
 
 def t_ordered(db):
@@ -331,7 +344,7 @@ def main():
     os.environ["RM_CONTROL_DB"] = db
     try:
         C.init(db)
-        CS.seed_fixture_store(db, steps=("mod-pipeline-steering", "role-models"))
+        CS.seed_fixture_store(db, steps=("mod-pipeline-steering", "role-models", "steering-judges"))
         for t in (lambda: t_control(db), t_cli, t_prepare_and_capture_under_game_hold, t_cli_live_evidence, t_holder,
                   t_game_hold_reason_reaches_every_look, lambda: t_ordered(db)):
             try:
