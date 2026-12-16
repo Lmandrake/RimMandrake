@@ -1,0 +1,3 @@
+publish.py red_signature keeps traceback line numbers below 4 digits (only \d{4,} is blanked), so a pre-existing crash in a selftest reads as NEW once any edit above the crashing frames shifts their line numbers. Seen in waste read 145: selftest_steering_numbers.py's macOS /mnt OSError in t_store_change_reaches_next_call was red on origin/main and after the change, the same error, but publish refused it as new because frames moved 120->133, 138->152, 145->159. Workaround: confirm the tail differs only in frame line numbers, then land with RM_PUBLISH_SKIP_PIPELINE_CHECKS='<reason>'. Fix owed in publish.py: blank 'line N' in frame lines of the crash key.
+item: NONE
+home: NONE

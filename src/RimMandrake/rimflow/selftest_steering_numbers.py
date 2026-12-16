@@ -23,6 +23,19 @@ class SteeringNumbers(unittest.TestCase):
         self.assertTrue(N.source_faults('GEMINI_TRIES = S.setting("ticket_lane.gemini_tries")', ("GEMINI_TRIES",)))
         self.assertFalse(N.text_faults("Read ./pipe settings coverage.runs before the next launch."))
 
+    def test_declaration_patterns_built_once_per_set(self):
+        # Waste read 145: the publish check built 381 setting patterns again on each of 1,306 role lines.
+        names = tuple(f"probe.setting_{i}" for i in range(10))
+        text = "\n".join(["plain prose line"] * 49 + ["probe.setting_3 = 7"])
+        real = N.re.escape
+        calls = []
+        with patch.object(N.re, "escape", side_effect=lambda v: calls.append(v) or real(v)):
+            first = N.text_faults(text, names)
+            second = N.text_faults(text, names)
+        self.assertEqual(first, [(50, "probe.setting_3")])
+        self.assertEqual(second, first)
+        self.assertLessEqual(len(calls), len(names), len(calls))
+
     def test_check_tree_and_guiding_switch(self):
         self.assertFalse(N.CHECK_GUIDING_DOCUMENTS)
         with TemporaryDirectory(prefix="steering-check-") as tmp:
@@ -122,6 +135,7 @@ def t_store_change_reaches_next_call():
 
 def t_brief_numbers_have_one_home():
     SteeringNumbers("test_brief_numbers_have_one_home").test_brief_numbers_have_one_home()
+    SteeringNumbers("test_declaration_patterns_built_once_per_set").test_declaration_patterns_built_once_per_set()
     SteeringNumbers("test_check_tree_and_guiding_switch").test_check_tree_and_guiding_switch()
     SteeringNumbers("test_coverage_briefs_point_to_store").test_coverage_briefs_point_to_store()
     SteeringNumbers("test_launchers_point_to_store").test_launchers_point_to_store()

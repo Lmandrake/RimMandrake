@@ -2,6 +2,7 @@
 """Find second numeric homes in live instructions, without matching unrelated numbers."""
 import argparse
 import ast
+import functools
 import json
 from pathlib import Path
 import re
@@ -42,9 +43,17 @@ SUBJECTS = (
 )
 
 
+@functools.lru_cache(maxsize=4)
+def _declaration_patterns(names):
+    # Covers new subjects when the author names a declared setting, including table cells.
+    return tuple((name, re.compile(rf"(?<![\w.]){re.escape(name)}`?\s*(?:=|:|\|)\s*`?{NUMBER}(?![\w.])", re.I))
+                 for name in names)
+
+
 def text_faults(text, declarations=()):
     """Return policy instructions with a literal value; command pointers contain no such value."""
     faults = []
+    declared = _declaration_patterns(tuple(declarations))
     for line_no, line in enumerate(text.splitlines(), 1):
         # An explicit measured/historical quotation is evidence, never a current instruction.
         if re.match(r"\s*>|\s*(?:MEASURED|Historical|Recorded value):", line):
@@ -54,10 +63,8 @@ def text_faults(text, declarations=()):
         for subject, pattern in SUBJECTS:
             if re.search(pattern, line, re.I):
                 faults.append((line_no, subject))
-        for name in declarations:
-            # Covers new subjects when the author names a declared setting, including table cells.
-            pattern = rf"(?<![\w.]){re.escape(name)}`?\s*(?:=|:|\|)\s*`?{NUMBER}(?![\w.])"
-            if re.search(pattern, line, re.I):
+        for name, pattern in declared:
+            if pattern.search(line):
                 faults.append((line_no, name))
     return faults
 
