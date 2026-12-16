@@ -6,6 +6,7 @@ from pathlib import Path
 import os
 import shutil
 import sys
+import tempfile
 from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -304,16 +305,44 @@ def t_the_nightly_alarm_files_with_a_verb_its_seat_may_use(a, b):
     assert verb != "spawn" or argv[argv.index("--from") + 1] == "FIXTURE_ALARM_PARENT", argv
     assert "RIMMANDRAKE_FIX_NIGHTLY_DOOR_C52319848D05B" in argv, argv
 
+# These read no git history: each gets a plain folder, not SP.world()'s 6-git-call bare remote and two clones.
+NO_REPO = ("t_a_mixed_check_keeps_its_behaviour_result", "t_the_ledger_view_repair_reads_only_stale_or_missing_views",
+           "t_the_nightly_alarm_files_with_a_verb_its_seat_may_use", "t_pure_checks_build_no_git_world")
+
+
+def fixture(t):
+    """-> (folder to remove, a, b): a git world for a test that publishes, a plain folder for one in NO_REPO."""
+    if t.__name__ in NO_REPO:
+        os.makedirs(SP.ROOT, exist_ok=True)
+        d = tempfile.mkdtemp(dir=SP.ROOT)
+        return d, d, d
+    return SP.world()
+
+
+def t_pure_checks_build_no_git_world(a, b):
+    """The NO_REPO tests pass in a plain folder, and fixture() builds no git world for them."""
+    def refuse():
+        raise AssertionError("a NO_REPO test built a git world")
+    for name in NO_REPO[:-1]:
+        with patch.object(SP, "world", side_effect=refuse):
+            d, x, y = fixture(globals()[name])
+        try:
+            assert not os.path.isdir(os.path.join(x, ".git")), name
+            globals()[name](x, y)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
 def main():
     tests = (t_form_advises, t_behaviour_refuses, t_a_failed_repair_advises, t_nightly_checks_all,
              t_retry_preserves_writers, t_persistent_conflict_preserves_both_writers,
              t_a_mixed_check_keeps_its_behaviour_result,
              t_generated_repair_follows_the_pushed_tree, t_new_form_does_not_make_an_old_behaviour_red_new,
              t_the_ledger_view_repair_reads_only_stale_or_missing_views,
-             t_the_nightly_alarm_files_with_a_verb_its_seat_may_use)
+             t_the_nightly_alarm_files_with_a_verb_its_seat_may_use, t_pure_checks_build_no_git_world)
     ok = 0
     for t in tests:
-        d, a, b = SP.world()
+        d, a, b = fixture(t)
         try:
             t(a, b)
             ok += 1
