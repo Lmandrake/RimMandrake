@@ -3,9 +3,11 @@
 
 The replies of jawa/session and jawa/run_until are made from their wire page (design/specs/2026-11-23-bridge-v2-hands/
 boundary.md); they are not recorded. A fake proves what the Python does, never what the game does."""
+import atexit
 import copy
 import json
 import os
+import shutil
 import tempfile
 from types import SimpleNamespace
 
@@ -65,7 +67,7 @@ class FakeGame(object):
         self.companion_deviation = None # the deviation record a session with no overlay gives at open and state, as the real
                                         # companion does (overlay "none", tainted, ...); None: a companion that gives none
         self.echo = False               # planted: a staging tool whose block echoes the request (no readBack)
-        self.serial_id, self.acts_done, self.bound, self.pictures = 20000, {}, {}, {}
+        self.serial_id, self.acts_done, self.pictures = 20000, {}, {}
         self.map_size = (250, 250)
         self.load_windows, self.windows = [], []    # the windows that a save load opens; the windows open now
         self.camera = None              # the cell rimworld/jump_camera_to_cell put the camera on (None: the save's own place)
@@ -144,12 +146,11 @@ class FakeGame(object):
             self.status["paused"] = bool(a.get("pause", True))
             return {"success": True}
         if tool == "jawa/site_census":
-            # site_watch's quiet reading (JawaBenchSiteCensusTools): one quiet map unless a test plants interferers
+            # site_watch's quiet reading (JawaBenchSiteCensusTools): one quiet map
             return {"success": True, "ticksGame": self.status.get("tick"), "currentMap": 0, "storyteller": not self.calm_on,
                     "queued": 0, "calm": self.calm_on, "readErrors": [],
-                    "maps": copy.deepcopy(getattr(self, "site_maps", None) or [
-                        {"id": 0, "index": 0, "current": True, "size": "250x250", "hostiles": [], "hostilesTotal": 0,
-                         "lords": [], "threats": [], "colonists": [], "fires": 0, "fireCells": [], "conditions": []}])}
+                    "maps": [{"id": 0, "index": 0, "current": True, "size": "250x250", "hostiles": [], "hostilesTotal": 0,
+                              "lords": [], "threats": [], "colonists": [], "fires": 0, "fireCells": [], "conditions": []}]}
         if tool == "jawa/calm_profile":
             prof = getattr(self, "profile", None) or {"armed": False, "driver": None}
             self.profile = prof
@@ -471,8 +472,10 @@ class FakeWorld(object):
         # Danger guarded: scene._site_reading reads the quiet-reading journal of its game's port, and that journal lies on
         # the shared disk (site_watch.journal_dir). A fake world read a live ArchBig run's refused readings and turned
         # selftest_scene_conversion COULD NOT LOOK on the tip check (2026-12-15). A fake world gets a journal of its own.
+        # The folder goes at the process's exit: one per process was left before (36 on the Work Desktop, waste read 208).
         if not os.environ.get("RM_SITE_WATCH_DIR"):
             os.environ["RM_SITE_WATCH_DIR"] = tempfile.mkdtemp(prefix="fake_site_watch_")
+            atexit.register(shutil.rmtree, os.environ["RM_SITE_WATCH_DIR"], True)
         self.games = {"b": game or FakeGame()}
         self.lock, self.lock_code, self.released = None, 0, 0
         self.files, self.t, self.dead = {}, 0.0, False
