@@ -3567,12 +3567,18 @@ def t_weekly_service_reports_failure():
     exec_start = next(line.split("=", 1)[1] for line in unit.splitlines() if line.startswith("ExecStart="))
     command = shlex.split(exec_start.replace("%%", "%"))
     with tempfile.TemporaryDirectory(dir=TMP) as work:
+        fake_clone = os.path.join(work, "unit_nightly_clone")
         write(os.path.join(work, "python3"), "#!/bin/sh\nexit 1\n", mode=0o755)
-        result = subprocess.run(command, cwd=work, env=dict(os.environ, PATH=work + os.pathsep + os.environ["PATH"]),
-                                capture_output=True, text=True)
+        # Stub git and isolate RM_NIGHTLY_CLONE so this test never fetches or checks out the live nightly clone.
+        write(os.path.join(work, "git"), "#!/bin/sh\nprintf '%s\\n' \"$*\" >> git_args\nexit 0\n", mode=0o755)
+        env = dict(os.environ, PATH=work + os.pathsep + os.environ["PATH"], RM_NIGHTLY_CLONE=fake_clone)
+        result = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True)
         log = read(os.path.join(work, "Transient", "selftests_weekly.log"))
-    ok("exit 1" in log and result.returncode == 0,
-       "the weekly wrapper logs the failed run's status and exits 0 like the nightly: %s" % result.returncode)
+        git_args = read(os.path.join(work, "git_args"))
+    ok("exit 1" in log and result.returncode == 0
+       and git_args.count(fake_clone) == 2 and "/home/mandrake/rm/nightly" not in git_args,
+       "the weekly wrapper logs the failed run's status and exits 0 without touching the live nightly clone: %s %r"
+       % (result.returncode, git_args))
 
 
 def t_weekly_reds_route_to_build_cop():
