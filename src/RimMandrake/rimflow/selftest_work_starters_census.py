@@ -135,6 +135,59 @@ def t_a_tree_that_cannot_be_read_is_could_not_look():
     raise AssertionError("a missing tree read as a census")
 
 
+def t_each_file_is_read_from_disk_once():
+    """A file that the census both scans for start calls and parses is read from disk once (Graph.text keeps it): the
+    census read 520 of 1,482 files twice, 2,002 reads in one run (waste read 200, 2026-12-16)."""
+    g = W.Graph(W.SRC)
+    rels = [r for r in sorted(g.paths) if r.startswith("rimflow/")][:40]
+    opened = []
+    real_open = open
+
+    def counting_open(path, *a, **k):
+        opened.append(path)
+        return real_open(path, *a, **k)
+    W.open = counting_open
+    try:
+        for rel in rels:          # the census's order: the starters' paths parse modules, then each file is scanned
+            g.mod(rel)
+            REAL_START_CALLS(g, rel)
+    finally:
+        del W.open
+    again = sorted(p for p in set(opened) if opened.count(p) > 1)
+    assert not again, "%d of %d files read from disk more than once: %s" % (len(again), len(set(opened)), again[:3])
+
+
+def t_a_module_source_is_split_once_for_its_names():
+    """The names of each function are read from its source lines, and a module's source is split into lines once, not
+    once per function (ast.get_source_segment split the whole module again for each one: 2,024 splits, about 2 s of a
+    14 s census; waste read 200, 2026-12-16). The names found are those of ast.get_source_segment, a trailing comment
+    on the last line and a form feed in the body included."""
+    import ast
+    src = ("import control\nimport raid_pause\n\n\ndef f():\n    x = 1\n    return control  # raid_pause\n\n\n"
+           "def g():\n    \x0c\n    y = raid_pause; z = 2  # control\n\n\nclass K:\n    def h(self):\n"
+           "        return [control,\n                raid_pause]  # list_dispatch\n")
+    rel = "rimflow/zz_split_probe.py"
+    g = W.Graph(W.SRC, overlay={rel: src})
+    m = g.mod(rel)
+    splits = []
+    real = W._split_lines
+
+    def counting(text):
+        splits.append(1)
+        return real(text)
+    W._split_lines = counting
+    try:
+        got = {q: g._named_in(rel, q) for q in m.funcs}
+    finally:
+        W._split_lines = real
+    assert len(splits) <= 1, "%d splits of one module" % len(splits)
+    for q, node in m.funcs.items():
+        text = ast.get_source_segment(src, node)
+        want = sorted(g.pick(t, rel) for t in set(__import__("re").findall(r"[A-Za-z_][A-Za-z0-9_]*", text))
+                      if t in g.by_name and t != m.name and g.pick(t, rel))
+        assert sorted(got[q]) == want, "%s: %s, not %s" % (q, got[q], want)
+
+
 def instance(root):
     """The census of this list over the tree `root` (`--root`): the replay of an instance, for `rimflow guard`."""
     try:
@@ -158,7 +211,9 @@ def main(argv=None):
              t_the_filler_bug_planted_again_is_red,
              t_a_discarded_raid_reader_reference_is_red,
              t_each_entry_says_one_thing_of_each_kind,
-             t_a_tree_that_cannot_be_read_is_could_not_look]
+             t_a_tree_that_cannot_be_read_is_could_not_look,
+             t_each_file_is_read_from_disk_once,
+             t_a_module_source_is_split_once_for_its_names]
     for fn in tests:
         name = fn.__name__[2:]
         try:

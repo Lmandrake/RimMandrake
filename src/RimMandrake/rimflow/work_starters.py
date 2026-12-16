@@ -347,6 +347,27 @@ def files(root):
     return out
 
 
+_LINE = re.compile(r"[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$")
+
+
+def _split_lines(text):
+    """-> the lines of `text` with their ends, split as ast.get_source_segment splits them (at \\r\\n, \\r, \\n only)."""
+    return _LINE.findall(text)
+
+
+def _segment(lines, node):
+    """-> the source of `node` from its module's `lines` (_split_lines), as ast.get_source_segment gives it, or None. The
+    module is split once for all its functions; get_source_segment split it again for each one."""
+    end, endcol = getattr(node, "end_lineno", None), getattr(node, "end_col_offset", None)
+    if end is None or endcol is None:
+        return None
+    first, col = node.lineno - 1, node.col_offset
+    if end - 1 == first:
+        return lines[first].encode()[col:endcol].decode()
+    return "".join([lines[first].encode()[col:].decode()] + lines[first + 1:end - 1]
+                   + [lines[end - 1].encode()[:endcol].decode()])
+
+
 class Mod(object):
     """One parsed module: its functions (qualified names), its imports and aliases."""
 
@@ -358,6 +379,7 @@ class Mod(object):
         self.alias = {}      # local name -> module name, for `import x as X` at any depth
         self.fromimp = {}    # local name -> (module name, name), for `from x import name`
         self._asg = None
+        self._lines = None
         for n in ast.walk(tree):
             if isinstance(n, ast.Import):
                 for a in n.names:
@@ -380,6 +402,12 @@ class Mod(object):
                 else:
                     walk(ch, stack)
         walk(tree, [])
+
+    def lines(self):
+        """-> the source lines of the module (split once)."""
+        if self._lines is None:
+            self._lines = _split_lines(self.src)
+        return self._lines
 
     def assigned(self):
         """-> {name: [local function]} for each `name = L(...)` in the module (any scope), L a function of it."""
@@ -422,6 +450,8 @@ class Graph(object):
         """-> the source of `rel` (the overlay's, else the file's), or None."""
         if rel in self.overlay:
             return self.overlay[rel]
+        if self._mods.get(rel) is not None:
+            return self._mods[rel].src      # parsed already: its text is held, not read from disk again
         p = self.paths.get(rel)
         if p is None:
             return None         # no such module under the root: no file, not a file that could not be read
@@ -431,10 +461,12 @@ class Graph(object):
         except OSError as e:
             raise Unreadable("%s cannot be read: %s" % (rel, e))
 
-    def mod(self, rel):
-        """-> the Mod of `rel`, or None (no such file). Raises Unreadable when the file cannot be read or parsed."""
+    def mod(self, rel, src=None):
+        """-> the Mod of `rel`, or None (no such file). Raises Unreadable when the file cannot be read or parsed. src: the
+        text of `rel` that the caller has read already (Graph.text), so that the file is not read again."""
         if rel not in self._mods:
-            m, src = None, self.text(rel)
+            m = None
+            src = self.text(rel) if src is None else src
             if src is not None:
                 try:
                     m = Mod(rel, src, ast.parse(src, rel))
@@ -463,7 +495,7 @@ class Graph(object):
         key = (rel, q)
         if key not in self._named:
             m = self.mod(rel)
-            text = ast.get_source_segment(m.src, m.funcs[q])
+            text = _segment(m.lines(), m.funcs[q])
             if text is None:
                 raise Unreadable("%s: the source of %s() has no position to read" % (rel, q))
             out = []
@@ -581,7 +613,7 @@ def start_calls(g, rel):
     text = g.text(rel)
     if text is None or not any(h in text for h in START_HINTS):
         return []
-    m = g.mod(rel)
+    m = g.mod(rel, text)
     if m is None:
         return []
     doors = {}
