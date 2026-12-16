@@ -115,10 +115,6 @@ def transcript_of_this_run(env=None):
     return (path, "") if path else (None, why)
 
 
-def earlier_refusals(unit, state_dir, iid):
-    return FG.refusals_of(unit, state_dir, iid)
-
-
 # ---- the prompt and the answer -------------------------------------------------------------------------------------
 
 def build_prompt(sd, digest_text, digest_why, earlier):

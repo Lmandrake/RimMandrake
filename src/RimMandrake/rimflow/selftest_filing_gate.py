@@ -1147,7 +1147,7 @@ def t_each_judgment_starts_fresh_with_the_earlier_refusals():
     FG.record_refusal(UNIT, st, SD["id"], "t", "bug", "the judge: no experiment was run; next: run the scene twice",
                       now="2026-11-25T10:10:00Z")
     FG.record_refusal(UNIT, st, "RIMMANDRAKE_ANOTHER_ID_HERE", "t", "bug", "OTHER ID REFUSAL", now="2026-11-25T10:11:00Z")
-    earlier = SJ.earlier_refusals(UNIT, st, SD["id"])
+    earlier = FG.refusals_of(UNIT, st, SD["id"])   # what the door reads (filing_gate.py, judge_fn call)
     check("the earlier refusals of this unit and id", [r["why"][:9] for r in earlier] == ["the judge"], earlier)
     ask, seen = fake_judge('{"verdict": "PASS", "requirement": "fix-unknown", "missing": "", "next_act": ""}')
     SJ.judge(SD, transcript(os.path.join(st, "t.jsonl"), tx_rows()), earlier, ask=ask)
