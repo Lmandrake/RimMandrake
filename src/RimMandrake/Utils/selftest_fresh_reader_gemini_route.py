@@ -764,6 +764,33 @@ class GeminiChoices(unittest.TestCase):
                              GW.DEFAULT_DOOR_CMD[-1])
 
 
+class NoDeadCode(unittest.TestCase):
+    """Waste read 88 (2026-12-16): `import shutil` and `MARKS` were left unread when 9df214e5ec replaced split_remote's
+    marker search, and the list of caller variables a repair drops was written out twice."""
+    def setUp(self):
+        import ast
+        self.ast = ast
+        self.tree = ast.parse(Path(RIMFLOW, "fresh_read_gemini.py").read_text(encoding="utf-8"))
+        self.used = {n.id for n in ast.walk(self.tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+
+    def test_every_import_and_module_constant_of_the_gemini_reader_is_read(self):
+        ast = self.ast
+        unread = []
+        for node in self.tree.body:
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                unread += [(a.asname or a.name).split(".")[0] for a in node.names
+                           if (a.asname or a.name).split(".")[0] not in self.used]
+            elif isinstance(node, ast.Assign):
+                unread += [t.id for t in node.targets if isinstance(t, ast.Name) and t.id not in self.used]
+        self.assertEqual(unread, [])
+
+    def test_the_caller_variables_a_repair_drops_are_listed_once(self):
+        ast = self.ast
+        lists = [n for n in ast.walk(self.tree) if isinstance(n, ast.Tuple)
+                 and any(isinstance(e, ast.Constant) and e.value == "RM_WORK_BUNDLE" for e in n.elts)]
+        self.assertEqual(len(lists), 1)
+
+
 class SealedCallers(Fixture):
     """Every sealed-Codex caller gets the Gemini route from fresh_read_beside itself:
     fresh_read_beside (read_sealed / repair_sealed), fresh_reader, tweak, and fast_add."""

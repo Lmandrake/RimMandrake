@@ -19,7 +19,6 @@ import os
 from pathlib import Path
 import re
 import shlex
-import shutil
 import subprocess
 import tempfile
 
@@ -41,6 +40,9 @@ def reader_model():
 
 
 from agy_transport import PROMPT_FILE, agy_args, local_agy, prompt_file_instruction, prompt_fits
+# The caller's run and session variables a repair drops, so the reader is stamped as its own maker.
+CALLER_VARS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
+               "CODEX_SESSION_ID", "CODEX_THREAD_ID")
 
 def agy_host():
     """-> the ssh target of the host that holds agy: RM_FRESH_READER_AGY_HOST, else live_line.HOSTS' Archmagi."""
@@ -131,7 +133,6 @@ PATCH_LAND = ("""This checkout is a throwaway copy of the fix. Do not run ./publ
 flags (code_review_status.py flag) as changes of this checkout; the caller lands them as your repair. Do not start or file
 another reader. In the lines below, `the full published sha` means the word PATCHED.""",
               "Return the word PATCHED after tests pass, with no other words than the lines below.")
-MARKS = ("===REPLY===", "===ERR===", "===RC ", "===PATCH===")
 REMOTE_REPAIR = r"""d=$(mktemp -d) || exit 97; trap 'rm -rf "$d"' EXIT
 src=%(src)s; url=$(git -C "$src" remote get-url origin) || exit 98
 key=$(git -C "$src" config core.sshCommand)
@@ -233,8 +234,7 @@ def land_patch(root, patch, session, msg, runner=subprocess.run):
         raise CouldNotLook("the Gemini reader's patch changed no file")
     three_way = apply_patch(root, patch, paths, runner=runner)
     env = dict(os.environ, RM_INLINE_READER_REPAIR="1", ANTIGRAVITY_CONVERSATION_ID=session)
-    for var in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
-                "CODEX_SESSION_ID", "CODEX_THREAD_ID"):
+    for var in CALLER_VARS:
         env.pop(var, None)
     try:
         done = run_agy(runner, ["./publish", "-m", msg, *paths], "./publish of the Gemini repair", cwd=str(root),
@@ -309,8 +309,7 @@ def repair_with_gemini(root, store, records, hand=None, runner=subprocess.run):
     model = (record.get("reader") or {}).get("model") or reader_model()
     env = dict(os.environ, RM_INLINE_READER_REPAIR="1", ANTIGRAVITY_CONVERSATION_ID=record["session"],
                AUGUR_JOB_NAME=beside.job_name("Fresh read repair", findings, sha))
-    for var in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
-                "CODEX_SESSION_ID", "CODEX_THREAD_ID"):
+    for var in CALLER_VARS:
         env.pop(var, None)
     with tempfile.TemporaryDirectory(prefix="gemini-repair-") as folder:
         result = run_agy(runner, [exe, *agy_args(prompt, model, resume=record["session"], folder=folder)],
