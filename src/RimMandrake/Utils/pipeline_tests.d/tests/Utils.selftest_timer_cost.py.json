@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_timer_cost.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/timer_cost.py",
+    "src/RimMandrake/Utils/ops_watch.py",
+    "src/RimMandrake/Utils/ops_watch_rules.json",
+    "design/specs/2026-12-15-timer-cost/boundary.md",
+    "src/RimMandrake/Utils/systemd/rm-.service.d/50-timer-cost.conf",
+    "src/RimMandrake/Utils/systemd/testq-.service.d/50-timer-cost.conf",
+    "src/RimMandrake/Utils/systemd/account-plan.service.d/50-timer-cost.conf",
+    "src/RimMandrake/Utils/systemd/timer-guard.service.d/50-timer-cost.conf",
+    "src/RimMandrake/rimflow/fixtures/settings/Utils/ops_watch_rules.json"
+  ],
+  "_why": "Timer runs had no per-run CPU, wall and peak memory record or own-line alarm."
+}

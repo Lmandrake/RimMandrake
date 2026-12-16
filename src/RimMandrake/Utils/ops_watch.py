@@ -3089,8 +3089,20 @@ def deploy_update_age(now, root=None):
         return None, "stamp unreadable: %s" % str(e)
 
 
+def timer_cost_point():
+    """Unacknowledged per-job breaches; a later good run cannot erase an unseen overrun."""
+    import timer_cost
+    try:
+        rows = timer_cost.pending()
+        return M(len(rows), "timer jobs over their stated cost line", jobs=rows,
+                 why="; ".join("%s: %s; inspect timer_cost.py report, then timer_cost.py acknowledge %s" %
+                               (r["unit"], json.dumps(r["over"], sort_keys=True), r["unit"]) for r in rows))
+    except (OSError, ValueError, timer_cost.sqlite3.Error) as e:
+        return U("timer cost records: " + str(e))
+
+
 def c_timers(now, rules, ctx):
-    out = {}
+    out = {"timers.cost_over_line": timer_cost_point()}
     age, why = deploy_update_age(now)
     out["timers.deploy_update_age_min"] = (U(why, "min") if age is None
                                            else M(age, "min since the deploy checkout last fast-forwarded", why=why))
@@ -5964,7 +5976,7 @@ seats.blind seats.cause seats.distressed seats.idle_with_work_min seats.paused s
 steve.fault_min steve.heartbeat_age_min steve.invalid_24h steve.invalid_streak steve.jobs_24h steve.last_done_age_min
 steve.seats_absent_min steve.state steve.unowned_stall_min steve.watch_age_min
 testing.archmagi_nothing_h_7d testing.nothing_h_7d testing.steve_nothing_h_7d
-timers.failed_units timers.overdue_timers
+timers.failed_units timers.overdue_timers timers.cost_over_line
 tps.health_age_h tps.health_breaches tps.health_sessions tps.ratio_median tps.stall_max_s tps.stalls
 v3.accepted_per_day v3.failure_signal_share v3.keep_going_per_day
 """.split())

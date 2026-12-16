@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Timer costs: lost short runs and resource overruns must reach Operations. No live state writes."""
+import json
+import tempfile
+import os
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import timer_cost as TC
+
+
+class TimerCostTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.cg = self.root / "cgroup"
+        self.cg.mkdir()
+        (self.cg / "cpu.stat").write_text("usage_usec 2500000\nuser_usec 2000000\n")
+        (self.cg / "memory.peak").write_text("123456\n")
+        self.props = {"TriggeredBy": "rm-example.timer", "InvocationID": "a" * 32,
+                      "InactiveExitTimestampMonotonic": "1000000", "CPUUsageNSec": "9000000000",
+                      "MemoryPeak": "999999", "TimeoutStartUSec": "10s", "MemoryMax": "200000"}
+
+    def record(self, unit="rm-example.service", **kw):
+        return TC.record(unit, self.props, self.cg, self.root / "state", now_monotonic=5.0,
+                         environ={"SERVICE_RESULT": "success"}, **kw)
+
+    def test_records_each_run(self):
+        first = self.record()
+        self.assertEqual((first["wall_s"], first["cpu_s"], first["peak_memory_bytes"]), (4, 2.5, 123456))
+        self.assertEqual(first["result"], "success")
+        self.record()
+        self.props["InvocationID"] = "b" * 32
+        failed = TC.record("rm-example.service", self.props, self.cg, self.root / "state",
+                           now_monotonic=5, environ={"SERVICE_RESULT": "timeout", "EXIT_CODE": "killed"})
+        self.assertEqual(failed["result"], "timeout")
+        self.assertEqual(len(TC.history(self.root / "state", limit=10)), 2)
+        self.props["TriggeredBy"] = "rm-example.path"
+        self.assertIsNone(self.record())
+        self.assertEqual(len(TC.history(self.root / "state", limit=10)), 2)
+
+    def test_own_line_decides(self):
+        self.assertEqual(self.record()["over"], {})
+        for metric, below in (("wall_s", 3), ("cpu_s", 2), ("peak_memory_bytes", 123455)):
+            with self.subTest(metric=metric):
+                self.props["InvocationID"] = metric
+                row = TC.record("rm-example.service", self.props, self.cg, self.root / "state",
+                                now_monotonic=5, environ={"RM_TIMER_COST_LINE": json.dumps({metric: below})})
+                self.assertIn(metric, row["over"])
+        self.props["InvocationID"] = "equal"
+        line = {"wall_s": 4, "cpu_s": 2.5, "peak_memory_bytes": 123456}
+        row = TC.record("rm-other.service", self.props, self.cg, self.root / "state",
+                        now_monotonic=5, environ={"RM_TIMER_COST_LINE": json.dumps(line)})
+        self.assertFalse(row["over"])
+        self.assertIsNone(row["line"].get("unused"))
+        self.assertIsNone(TC.line_of(dict(self.props, TimeoutStartUSec="infinity", MemoryMax="infinity"), {})["wall_s"])
+
+    def test_breaches_reach_operations(self):
+        self.props["MemoryMax"] = "100000"
+        self.record()
+        self.props["InvocationID"] = "other"
+        self.record("rm-other.service")
+        self.props.update(InvocationID="good", MemoryMax="200000")
+        self.record()
+        self.assertEqual(len(TC.pending(self.root / "state")), 2)
+        import ops_watch as OW
+        with patch.object(TC, "state_dir", return_value=self.root / "state"):
+            point = OW.timer_cost_point()
+        self.assertEqual(point["v"], 2)
+        rules = json.loads(OW.rules_path().read_text())
+        target = next(t for t in rules["targets"] if t["key"] == "timers.cost_over_line")
+        self.assertTrue(target["alarm"])
+        self.assertGreater(point["v"], target["value"])
+        rules_file = self.root / "rules.json"
+        rules_file.write_text(json.dumps(rules))
+        env = dict(os.environ, RM_TIMER_COST_DIR=str(self.root / "state"),
+                   RM_OPS_WATCH_DIR=str(self.root / "ops"), RM_OPS_WATCH_RULES=str(rules_file))
+        run = subprocess.run([sys.executable, str(Path(TC.__file__).parent / "ops_watch.py"),
+                              "run", "--family", "timers"], env=env, capture_output=True, text=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        alarms = json.loads((self.root / "ops/alarms.json").read_text())
+        self.assertTrue(any("timers.cost_over_line" in key for key in alarms), alarms)
+        TC.acknowledge("rm-example.service", self.root / "state")
+        self.assertEqual([r["unit"] for r in TC.pending(self.root / "state")], ["rm-other.service"])
+
+    def test_missing_is_not_zero(self):
+        (self.cg / "cpu.stat").unlink()
+        (self.cg / "memory.peak").unlink()
+        self.props.update(CPUUsageNSec="[not set]", MemoryPeak="[not set]")
+        with self.assertRaises(ValueError):
+            self.record()
+        self.props.update(CPUUsageNSec="0", MemoryPeak="123456")
+        self.assertEqual(self.record()["cpu_s"], 0)
+
+    def test_hooks_cover_timer_jobs(self):
+        folder = Path(TC.__file__).parent / "systemd"
+        for timer in folder.rglob("*.timer"):
+            target = next((s.split("=", 1)[1].strip() for s in timer.read_text().splitlines()
+                           if s.startswith("Unit=")), timer.with_suffix(".service").name)
+            candidates = [folder / (target + ".d/50-timer-cost.conf")]
+            candidates += [folder / (target[:i+1] + ".service.d/50-timer-cost.conf")
+                           for i, c in enumerate(target) if c == "-"]
+            hooks = [p for p in candidates if p.exists()]
+            self.assertTrue(hooks, target)
+            body = hooks[0].read_text()
+            self.assertIn("CPUAccounting=yes", body)
+            self.assertIn("MemoryAccounting=yes", body)
+            self.assertIn("ExecStopPost=-/usr/bin/python3", body)
+            self.assertIn("timer_cost.py record %n", body)
+
+
+def run_case(name):
+    result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite([TimerCostTests(name)]))
+    if not result.wasSuccessful():
+        raise AssertionError(name)
+
+
+def t_records_each_run():
+    run_case("test_records_each_run")
+
+
+def t_own_line_decides():
+    run_case("test_own_line_decides")
+
+
+def t_breaches_reach_operations():
+    run_case("test_breaches_reach_operations")
+
+
+def t_missing_is_not_zero():
+    run_case("test_missing_is_not_zero")
+
+
+def t_hooks_cover_timer_jobs():
+    run_case("test_hooks_cover_timer_jobs")
+
+
+def main():
+    t_records_each_run()
+    t_own_line_decides()
+    t_breaches_reach_operations()
+    t_missing_is_not_zero()
+    t_hooks_cover_timer_jobs()
+
+
+if __name__ == "__main__":
+    main()
