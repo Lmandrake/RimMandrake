@@ -120,6 +120,10 @@ def t_a_ready_row_reads_its_time_by_the_one_decider(root):
     want = EL._instant("2026-11-30T09:00:00Z")
     check(len(rows) == 1 and rows[0]["at"] == want, "a zoneless save time reads as UTC, as _instant reads it (%s, want %s)"
           % ([r["at"] for r in rows], want))
+    make(root, plan=MARKED, record=dict(SAVED, at="not-a-time"))
+    bad_rows = EL.ready_rows(root, [MOD])
+    check(len(bad_rows) == 1 and bad_rows[0]["at"] == 0 and bad_rows[0]["at"] is not False,
+          "an unreadable save time reads as 0 (%s)" % ([r["at"] for r in bad_rows],))
 
 
 def t_an_unmarked_version_shows_no_line(root):
