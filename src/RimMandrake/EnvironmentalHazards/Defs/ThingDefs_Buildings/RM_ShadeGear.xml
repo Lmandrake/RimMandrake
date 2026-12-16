@@ -88,6 +88,13 @@
       <layers>
         <li>Belt</li>
       </layers>
+      <drawData>
+        <defaultData>
+          <layer>85</layer>
+          <offset>(0, 0, 0.35)</offset>
+        </defaultData>
+        <scale>1.25</scale>
+      </drawData>
       <tags>
         <li>Tribal</li>
       </tags>
@@ -126,7 +133,7 @@
     </graphicData>
     <size>(3,3)</size>
     <rotatable>false</rotatable>
-    <altitudeLayer>Building</altitudeLayer>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
     <passability>Standable</passability>
     <fillPercent>0.1</fillPercent>
     <canOverlapZones>true</canOverlapZones>

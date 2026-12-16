@@ -57,6 +57,9 @@
       <layers>
         <li>EyeCover</li>
       </layers>
+      <drawData>
+        <scale>0.72</scale>
+      </drawData>
       <tags>
         <li>RM_GlareProtection</li>
       </tags>
@@ -103,6 +106,9 @@
       <layers>
         <li>EyeCover</li>
       </layers>
+      <drawData>
+        <scale>0.72</scale>
+      </drawData>
       <tags>
         <li>RM_GlareProtection</li>
       </tags>

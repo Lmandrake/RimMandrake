@@ -101,6 +101,7 @@ namespace RimMandrake.CreatureBehaviors
 		// rebuilt with every recompute whatever the drawn-shadow setting (the drawer and the tint read the setting each
 		// frame, so a switch takes effect at once), so the drawer reads the same footprints the grid shades.
 		private readonly List<RM_RenderedCrown> renderedCrowns = new List<RM_RenderedCrown>();
+		private readonly List<RM_RenderedCrown> tintCrowns = new List<RM_RenderedCrown>();
 		// canopyOwner indexes this list: the tree whose crown raised the cell most (its species is its def). DirectSun
 		// 0.1.0 R_tree_never_shades_itself: a plant's light reads whether the crown over its cell is its own.
 		private readonly List<Plant> canopyTrees = new List<Plant>();
@@ -132,6 +133,7 @@ namespace RimMandrake.CreatureBehaviors
 		private int[] workCanopyOwner;
 		private readonly List<Plant> workCanopyTrees = new List<Plant>();
 		private readonly List<RM_RenderedCrown> workRenderedCrowns = new List<RM_RenderedCrown>();
+		private readonly List<RM_RenderedCrown> workTintCrowns = new List<RM_RenderedCrown>();
 		private bool spreadActive;
 		private int spreadSlice;
 		private int lastSettingsKey;
@@ -474,6 +476,9 @@ namespace RimMandrake.CreatureBehaviors
 
 		/// <summary>The crown shadows to draw, from the last recompute (RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE).</summary>
 		public List<RM_RenderedCrown> RenderedCrowns => renderedCrowns;
+
+		/// <summary>Smooth crown discs for trees that draw via canopyGroundTint instead of the renderedShadow layer.</summary>
+		public List<RM_RenderedCrown> TintCrowns => tintCrowns;
 
 		/// <summary>True when the crown that shades this cell index has its shadow drawn, so the ground tint skips the
 		/// cell and the two do not stack.</summary>
@@ -1030,6 +1035,7 @@ namespace RimMandrake.CreatureBehaviors
 			}
 			workCanopyTrees.Clear();
 			workRenderedCrowns.Clear();
+			workTintCrowns.Clear();
 			workDrawnSolids.Clear();
 			ResolveSun();
 			lastHazeFactor = RM_ShadeHaze.ShadowLengthFactor(map);
@@ -1052,7 +1058,7 @@ namespace RimMandrake.CreatureBehaviors
 				IntVec3 cell = map.cellIndices.IndexToCell(i);
 				RoofDef roof = map.roofGrid.RoofAt(cell);
 				workRoofShade[i] = roof != null ? 1f : 0f;
-				float h = CasterHeight(cell, out Plant tree);
+				float h = CasterHeight(cell, out Plant tree, out float solidHeight);
 				if (directional)
 				{
 					if (h > 0f)
@@ -1060,7 +1066,14 @@ namespace RimMandrake.CreatureBehaviors
 						float len = RM_SunHeatMath.ShadowLength(h, sunLengthPerHeight, MaxCastCells);
 						RM_SunHeatMath.CastInto(workCastShade, width, height, cell.x, cell.z,
 							sunShadowDir.x, sunShadowDir.y, len, ShadowTipShade);
-						workDrawnSolids.Add(new RM_DrawnCaster(cell.x, cell.z, len, 1f));
+						if (solidHeight > 0f)
+						{
+							if (solidHeight != h)
+							{
+								len = RM_SunHeatMath.ShadowLength(solidHeight, sunLengthPerHeight, MaxCastCells);
+							}
+							workDrawnSolids.Add(new RM_DrawnCaster(cell.x, cell.z, len, 1f));
+						}
 					}
 				}
 				else if (roof == null)
@@ -1099,6 +1112,9 @@ namespace RimMandrake.CreatureBehaviors
 			renderedCrowns.Clear();
 			renderedCrowns.AddRange(workRenderedCrowns);
 			workRenderedCrowns.Clear();
+			tintCrowns.Clear();
+			tintCrowns.AddRange(workTintCrowns);
+			workTintCrowns.Clear();
 			drawnSolids.Clear();
 			drawnSolids.AddRange(workDrawnSolids);
 			workDrawnSolids.Clear();
@@ -1136,6 +1152,7 @@ namespace RimMandrake.CreatureBehaviors
 			}
 			canopyTrees.Clear();
 			renderedCrowns.Clear();
+			tintCrowns.Clear();
 			drawnSolids.Clear();
 			ResolveSun();
 			lastHazeFactor = RM_ShadeHaze.ShadowLengthFactor(map);
@@ -1150,7 +1167,7 @@ namespace RimMandrake.CreatureBehaviors
 				int i = map.cellIndices.CellToIndex(cell);
 				RoofDef roof = map.roofGrid.RoofAt(cell);
 				roofShade[i] = roof != null ? 1f : 0f;
-				float h = CasterHeight(cell, out Plant tree);
+				float h = CasterHeight(cell, out Plant tree, out float solidHeight);
 				if (directional)
 				{
 					if (h > 0f)
@@ -1158,7 +1175,14 @@ namespace RimMandrake.CreatureBehaviors
 						float len = RM_SunHeatMath.ShadowLength(h, sunLengthPerHeight, MaxCastCells);
 						RM_SunHeatMath.CastInto(castShade, width, height, cell.x, cell.z,
 							sunShadowDir.x, sunShadowDir.y, len, ShadowTipShade);
-						drawnSolids.Add(new RM_DrawnCaster(cell.x, cell.z, len, 1f));
+						if (solidHeight > 0f)
+						{
+							if (solidHeight != h)
+							{
+								len = RM_SunHeatMath.ShadowLength(solidHeight, sunLengthPerHeight, MaxCastCells);
+							}
+							drawnSolids.Add(new RM_DrawnCaster(cell.x, cell.z, len, 1f));
+						}
 					}
 				}
 				else if (roof == null)
@@ -1231,12 +1255,16 @@ namespace RimMandrake.CreatureBehaviors
 			float cot = directional ? sunLengthPerHeight : 0f;
 			RM_SunHeatMath.CastCrown(canopyShade, width, height, tree.Position.x, tree.Position.z, r, hc,
 				sunShadowDir.x, sunShadowDir.y, cot, MaxCastCells, o, canopyOwner, id);
+			RM_SunHeatMath.CrownShadowQuad(tree.Position.x, tree.Position.z, r, hc, sunShadowDir.x, sunShadowDir.y,
+				cot, MaxCastCells, out float sx, out float sz, out float half);
 			if (RM_SunHeatMath.DrawsCrownShadow(RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled, directional,
 				RM_TreeCrownExtension.RenderedShadowOf(tree.def), o))
 			{
-				RM_SunHeatMath.CrownShadowQuad(tree.Position.x, tree.Position.z, r, hc, sunShadowDir.x, sunShadowDir.y,
-					cot, MaxCastCells, out float sx, out float sz, out float half);
 				renderedCrowns.Add(new RM_RenderedCrown(sx, sz, half, o));
+			}
+			else
+			{
+				tintCrowns.Add(new RM_RenderedCrown(sx, sz, half, o));
 			}
 		}
 
@@ -1261,12 +1289,16 @@ namespace RimMandrake.CreatureBehaviors
 			float cot = directional ? sunLengthPerHeight : 0f;
 			RM_SunHeatMath.CastCrown(dstCanopy, width, height, tree.Position.x, tree.Position.z, r, hc,
 				sunShadowDir.x, sunShadowDir.y, cot, MaxCastCells, o, dstOwner, id);
+			RM_SunHeatMath.CrownShadowQuad(tree.Position.x, tree.Position.z, r, hc, sunShadowDir.x, sunShadowDir.y,
+				cot, MaxCastCells, out float sx, out float sz, out float half);
 			if (RM_SunHeatMath.DrawsCrownShadow(RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled, directional,
 				RM_TreeCrownExtension.RenderedShadowOf(tree.def), o))
 			{
-				RM_SunHeatMath.CrownShadowQuad(tree.Position.x, tree.Position.z, r, hc, sunShadowDir.x, sunShadowDir.y,
-					cot, MaxCastCells, out float sx, out float sz, out float half);
 				dstRendered.Add(new RM_RenderedCrown(sx, sz, half, o));
+			}
+			else
+			{
+				workTintCrowns.Add(new RM_RenderedCrown(sx, sz, half, o));
 			}
 		}
 
@@ -1592,9 +1624,10 @@ namespace RimMandrake.CreatureBehaviors
 		/// <summary>Shadow height of whatever stands in this cell, 0 if none
 		/// (staticSunShadowHeight scale — a rock or wall is 1.0). `tree`: the shade tree standing here (the tallest), or
 		/// null; its strip is its crown height at its growth.</summary>
-		private float CasterHeight(IntVec3 cell, out Plant tree)
+		private float CasterHeight(IntVec3 cell, out Plant tree, out float solidHeight)
 		{
 			float best = 0f;
+			solidHeight = 0f;
 			tree = null;
 			float bestTree = 0f;
 			List<Thing> thingList = cell.GetThingList(map);
@@ -1613,6 +1646,7 @@ namespace RimMandrake.CreatureBehaviors
 						h = Mathf.Max(h, thing.def.fillPercent);
 					}
 					best = Mathf.Max(best, h);
+					solidHeight = Mathf.Max(solidHeight, h);
 				}
 				else if (thing is Plant plant && IsShadeTree(plant.def))
 				{

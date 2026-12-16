@@ -183,10 +183,13 @@ def main(argv):
                 raise Refused("build %s: %s" % (ops[:80], json.dumps(r)[:200]))
 
         def colonist(c, open_sun=False):
-            """A stripped adult colonist at c; open_sun: c must read open sun (a lee, band or tent cell does not)."""
+            """A stripped, healthy adult colonist at c; open_sun: c must read open sun (a lee, band or tent cell does not)."""
             if open_sun and not S.open_cells(s, [c]):
                 raise Refused("the colonist's cell %s is not open sun" % (c,))
-            return S.adult(s, c)
+            pid = S.adult(s, c)
+            # Clear pre-existing hediffs (cataracts / eye scars on random old pawns draw as grey X eyes on the walk).
+            S.call(s, "jawa/pawn_health", pawn=pid, action="healAll", confirmDestructive=True)
+            return pid
 
         # Colonists are placed last: the game undrafts a drafted colonist that has only waited 10,000 ticks, and a declared
         # clock jump (at_local_day) passes that at once; freed, the first build's colonists wandered off their cells and
@@ -287,7 +290,7 @@ def main(argv):
         xs0 = m_edge[0] - 10
         cells_b, rows_b = region(xs0, xs0 + 22, zb, zb + 5)
         cells_o, rows_o = region(xs0, xs0 + 22, ze + 2, ze + 7)
-        camp = None
+        candidates, fallback = [], []
         for x0 in range(xs0 + 1, xs0 + 17):
             pan_b = [(x, z) for x in range(x0, x0 + 4) for z in range(zb, zb + 4)]
             ric_b = [(x, z) for x in range(x0 + 5, x0 + 7) for z in range(zb, zb + 2)]
@@ -295,10 +298,18 @@ def main(argv):
             pan_o = [(x, z) for x in range(x0, x0 + 4) for z in range(ze + 2, ze + 6)]
             ric_o = [(x, z) for x in range(x0 + 5, x0 + 7) for z in range(ze + 2, ze + 4)]
             col_o = (x0 - 2, ze + 3)
-            if shaded_in_band(rows_b, col_b, 0.99) and all(shaded_in_band(rows_b, c) for c in pan_b + ric_b) and all(
-                    open_in(rows_o, c) for c in pan_o + ric_o + [col_o]):
-                camp = (x0, pan_b, ric_b, col_b, pan_o, ric_o, col_o)
-                break
+            if not (shaded_in_band(rows_b, col_b, 0.99) and all(shaded_in_band(rows_b, c) for c in pan_b + ric_b) and all(
+                    open_in(rows_o, c) for c in pan_o + ric_o + [col_o])):
+                continue
+            entry = (x0, pan_b, ric_b, col_b, pan_o, ric_o, col_o)
+            fallback.append(entry)
+            # Keep the in-band colonist and solar panel clear of the band's soft western and northern edges.
+            margin_b = [(col_b[0] - 1, col_b[1]), (col_b[0], col_b[1] + 1), (x0 - 1, zb + 3)] + [
+                (x, zb + 4) for x in range(x0, x0 + 4)]
+            if all(shaded_in_band(rows_b, c, 0.99) for c in pan_b + ric_b + margin_b):
+                candidates.append(entry)
+        pool = candidates or fallback
+        camp = pool[len(pool) // 2] if pool else None
         widths = {k: sum(1 for c in cells_b if c[1] == zb + k and shaded_in_band(rows_b, c)) for k in range(0, 6)}
         note("D2 band widths by row", widths)
         if camp is None:
@@ -329,7 +340,8 @@ def main(argv):
         build("Wall:%d,%d;Wall:%d,%d" % (w_sand + w_pave))
         S.looked(A.advance, s, S.RECOMPUTE)
         later("D4 bare on the sand", (gx - 3, gz - 3), True)
-        later("D4 bare on the paving", (gx + 1, gz - 2), True)
+        # Interior PavedTile cell (patch is gx+1..gx+4, gz-5..gz-2): clear of Sand edge bleed and of w_pave's lee.
+        later("D4 bare on the paving", (gx + 2, gz - 3), True)
         later("D4 goggled on the sand", (gx - 1, gz - 3), True, "RM_SunGogglesGlass")
         stations["D4 Sand beside paving, bare and goggled"] = [gx - 8, gz - 8, 17, 15]
 

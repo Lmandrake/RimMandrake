@@ -282,9 +282,25 @@ namespace RimMandrake.CreatureBehaviors
                     {
                         continue;
                     }
+                    // Smoothstep the binary coverage mask across [0.35, 0.65] so the band edge stays crisp (~0.3 cells)
+                    // instead of fading over 1-2 cells like smoke, while keeping exact band[cell] at every cell centre.
+                    float m00 = b00 > 0f ? 1f : 0f;
+                    float m10 = b10 > 0f ? 1f : 0f;
+                    float m01 = b01 > 0f ? 1f : 0f;
+                    float m11 = b11 > 0f ? 1f : 0f;
+                    float mTop = m00 + (m10 - m00) * fx;
+                    float mBot = m01 + (m11 - m01) * fx;
+                    float mask = mTop + (mBot - mTop) * fz;
+                    if (mask <= 0.35f)
+                    {
+                        continue;
+                    }
                     float top = b00 + (b10 - b00) * fx;
                     float bot = b01 + (b11 - b01) * fx;
-                    float a = Clamp01(top + (bot - top) * fz);
+                    float shade = (top + (bot - top) * fz) / mask;
+                    float t = Clamp01((mask - 0.35f) / 0.30f);
+                    float edge = t * t * (3f - 2f * t);
+                    float a = Clamp01(edge * shade);
                     int ti = texRow + tx;
                     if (a > alpha[ti])
                     {

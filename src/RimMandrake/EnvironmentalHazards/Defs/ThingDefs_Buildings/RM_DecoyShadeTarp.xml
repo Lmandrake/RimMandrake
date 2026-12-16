@@ -18,7 +18,7 @@
     </graphicData>
     <size>(3,3)</size>
     <rotatable>false</rotatable>
-    <altitudeLayer>Building</altitudeLayer>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
     <passability>Standable</passability>
     <fillPercent>0.05</fillPercent>
     <canOverlapZones>true</canOverlapZones>

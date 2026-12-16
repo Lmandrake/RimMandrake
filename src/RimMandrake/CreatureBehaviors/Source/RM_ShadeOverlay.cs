@@ -137,16 +137,18 @@ namespace RimMandrake.CreatureBehaviors
     public class RM_ShadeOverlayDrawers
     {
         private const float OverlayMinShade = 0.05f;
-        private const float TintMinCanopy = 0.5f;
-        private const float TintAlpha = 0.16f;
-        private const int MaxCellsPerMesh = 16383;
+        private const float TintAlpha = 0.24f;
 
         private readonly RM_MapComponent_ShadeGrid grid;
         private readonly Map map;
         private CellBoolDrawer overlay;
         private int overlayVersion = -1;
 
-        private readonly List<Mesh> tintMeshes = new List<Mesh>();
+        private Texture2D tintLayer;
+        private float[] tintAlpha;
+        private Color32[] tintPixels;
+        private Mesh tintQuad;
+        private int tintBuilt;
         private int tintVersion = -1;
         private Material tintMat;   // per drawer, made on the main thread at first draw (a static Material warns at startup)
 
@@ -267,13 +269,14 @@ namespace RimMandrake.CreatureBehaviors
                     RebuildTint();
                     tintVersion = tintKey;
                 }
-                if (tintMat == null)
+                if (tintBuilt > 0)
                 {
-                    tintMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0f, 0.03f, 0.02f, TintAlpha), false);
-                }
-                for (int k = 0; k < tintMeshes.Count; k++)
-                {
-                    Graphics.DrawMesh(tintMeshes[k], Vector3.zero, Quaternion.identity, tintMat, 0);
+                    if (tintMat == null)
+                    {
+                        tintMat = MaterialPool.MatFrom(tintLayer, ShaderDatabase.Transparent,
+                            new Color(0f, 0.03f, 0.02f, TintAlpha));
+                    }
+                    Graphics.DrawMesh(tintQuad, Vector3.zero, Quaternion.identity, tintMat, 0);
                 }
             }
             DrawCrownShadows();
@@ -511,62 +514,74 @@ namespace RimMandrake.CreatureBehaviors
 
         private void RebuildTint()
         {
-            for (int k = 0; k < tintMeshes.Count; k++)
-            {
-                tintMeshes[k].Clear();
-            }
             int w = map.Size.x;
             int h = map.Size.z;
-            float y = AltitudeLayer.Filth.AltitudeFor() - 0.01f;
-            List<Vector3> verts = new List<Vector3>();
-            List<int> tris = new List<int>();
-            int mesh = 0;
-            int cells = 0;
-            for (int z = 0; z < h; z++)
+            int tw = w * TexelsPerCell;
+            int th = h * TexelsPerCell;
+            if (tintLayer == null)
             {
-                for (int x = 0; x < w; x++)
+                tintLayer = new Texture2D(tw, th, TextureFormat.RGBA32, false)
                 {
-                    int ci = z * w + x;
-                    if (grid.CanopyShadeAtIndex(ci) < TintMinCanopy)
+                    name = "RM_CanopyTintLayer",
+                    wrapMode = TextureWrapMode.Clamp,
+                    filterMode = FilterMode.Bilinear
+                };
+                tintAlpha = new float[tw * th];
+                tintPixels = new Color32[tw * th];
+                float y = AltitudeLayer.Filth.AltitudeFor() - 0.01f;
+                tintQuad = new Mesh { name = "RM_CanopyTintQuad" };
+                tintQuad.SetVertices(new List<Vector3>
+                {
+                    new Vector3(0f, y, 0f), new Vector3(0f, y, h),
+                    new Vector3(w, y, h), new Vector3(w, y, 0f)
+                });
+                tintQuad.SetUVs(0, new List<Vector2>
+                {
+                    new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f)
+                });
+                tintQuad.SetTriangles(new[] { 0, 1, 2, 0, 2, 3 }, 0);
+                tintQuad.RecalculateBounds();
+            }
+            System.Array.Clear(tintAlpha, 0, tintAlpha.Length);
+            int built = 0;
+            List<RM_RenderedCrown> crowns = grid.TintCrowns;
+            for (int c = 0; c < crowns.Count; c++)
+            {
+                RM_RenderedCrown rc = crowns[c];
+                if (RM_SunHeatMath.StampCrownShadow(tintAlpha, tw, th, TexelsPerCell, rc.x, rc.z, rc.half,
+                    RM_SunHeatMath.CrownShadowCore, rc.opacity) > 0)
+                {
+                    built++;
+                }
+            }
+            if (built > 0 && RM_CreatureBehaviorsSettings.renderedCrownShadows)
+            {
+                for (int z = 0; z < h; z++)
+                {
+                    for (int x = 0; x < w; x++)
                     {
-                        continue;
-                    }
-                    if (RM_CreatureBehaviorsSettings.renderedCrownShadows && grid.RenderedCrownOwnsIndex(ci))
-                    {
-                        continue;
-                    }
-                    int b = verts.Count;
-                    verts.Add(new Vector3(x, y, z));
-                    verts.Add(new Vector3(x, y, z + 1));
-                    verts.Add(new Vector3(x + 1, y, z + 1));
-                    verts.Add(new Vector3(x + 1, y, z));
-                    tris.Add(b); tris.Add(b + 1); tris.Add(b + 2);
-                    tris.Add(b); tris.Add(b + 2); tris.Add(b + 3);
-                    if (++cells >= MaxCellsPerMesh)
-                    {
-                        Flush(mesh++, verts, tris);
-                        cells = 0;
+                        int ci = z * w + x;
+                        if (RM_CreatureBehaviorsSettings.renderedCrownShadows && grid.RenderedCrownOwnsIndex(ci))
+                        {
+                            for (int dz = 0; dz < TexelsPerCell; dz++)
+                            {
+                                int row = (z * TexelsPerCell + dz) * tw + x * TexelsPerCell;
+                                for (int dx = 0; dx < TexelsPerCell; dx++)
+                                {
+                                    tintAlpha[row + dx] = 0f;
+                                }
+                            }
+                        }
                     }
                 }
             }
-            Flush(mesh, verts, tris);
-        }
-
-        private void Flush(int index, List<Vector3> verts, List<int> tris)
-        {
-            if (verts.Count == 0)
+            for (int i = 0; i < tintAlpha.Length; i++)
             {
-                return;
+                tintPixels[i] = new Color32(255, 255, 255, (byte)(tintAlpha[i] * 255f + 0.5f));
             }
-            while (tintMeshes.Count <= index)
-            {
-                tintMeshes.Add(new Mesh { name = "RM_CanopyTint" });
-            }
-            Mesh m = tintMeshes[index];
-            m.SetVertices(verts);
-            m.SetTriangles(tris, 0);
-            verts.Clear();
-            tris.Clear();
+            tintLayer.SetPixels32(tintPixels);
+            tintLayer.Apply(false);
+            tintBuilt = built;
         }
     }
 }

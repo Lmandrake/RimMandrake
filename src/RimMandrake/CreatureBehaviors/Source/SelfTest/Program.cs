@@ -1819,6 +1819,36 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 }
             });
 
+            Case("StampBandShadow_edge_is_crisp_not_a_two_cell_fade", () =>
+            {
+                // Walk look D2 (2026-12-15): raw bilinear interpolation of the band fades linearly over a full cell
+                // (leaving a 1-2 cell smoke-like edge where the band end cannot be read). The edge must transition
+                // crisply (< 0.5 cells between alpha 0.05 and 0.95) while matching band[cell] at every cell centre.
+                const int sw = 12, sh = 6, tpc = 10;
+                var sb = new float[sw * sh];
+                for (int z = 0; z < sh; z++)
+                    for (int x = 0; x < 6; x++)
+                        sb[z * sw + x] = 1f;
+                // Also include a tip-shade cell on row z=3 at x=6 to verify exact tip value at cell centre.
+                sb[3 * sw + 6] = 0.45f;
+                var alpha = new float[sw * tpc * sh * tpc];
+                int n = RM_MountainShade.StampBandShadow(alpha, sw * tpc, sh * tpc, tpc, sb, sw, sh);
+                Assert(n == 6 * sh + 1, "expected " + (6 * sh + 1) + " cells, got " + n);
+                int row = (1 * tpc + tpc / 2) * (sw * tpc);
+                int midTexels = 0;
+                for (int tx = 5 * tpc + tpc / 2; tx <= 6 * tpc + tpc / 2; tx++)
+                {
+                    float a = alpha[row + tx];
+                    if (a > 0.05f && a < 0.95f) midTexels++;
+                }
+                float widthCells = (float)midTexels / tpc;
+                Assert(widthCells < 0.5f, "band edge fade spans " + widthCells.ToString("F2") + " cells (want < 0.50)");
+                float tipCentre = alpha[(3 * tpc + tpc / 2) * (sw * tpc) + (6 * tpc + tpc / 2)];
+                Assert(Math.Abs(tipCentre - 0.45f) < 1e-4f, "tip cell centre alpha " + tipCentre + ", want 0.45");
+                float openCentre = alpha[(1 * tpc + tpc / 2) * (sw * tpc) + (7 * tpc + tpc / 2)];
+                Assert(openCentre == 0f, "open cell centre alpha " + openCentre + ", want 0");
+            });
+
             Case("C_band_rebuild_equal", () =>
             {
                 // A band rebuilt from the same roof grid, after a save and a reload (the roof grid round-tripped through its
