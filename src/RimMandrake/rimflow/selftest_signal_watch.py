@@ -42,14 +42,20 @@ def test_sanity():
     assert run(sanity={})[0] == [], "no run yet"
     # RIMMANDRAKE_SLIM_SCRATCH_REAP_MEMORY_EIGHT_GIG_EVERY_HOUR: the alarm named the rule's base
     # OPS_SCRATCH_DIRT_MEASURE_AT_END, an item never filed; the item ops_watch holds for the rule is the one to name
-    held = {"SCRATCH_DIRTY_END:disk.scratch_dirty_end": {"name": "OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ",
-                                                         "item": "OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ", "state": "OPEN"}}
+    other = {"DISK_FULL:disk.free": {"name": "OPS_UNRELATED_ITEM", "item": "OPS_UNRELATED_ITEM", "state": "OPEN"},
+             "SCRATCH_DIRTY_START:disk.scratch_dirty_start": {"name": "OPS_SCRATCH_DIRT_MEASURE_AT_START_ABCD",
+                                                              "item": "OPS_SCRATCH_DIRT_MEASURE_AT_START_ABCD", "state": "OPEN"}}
+    held = dict(other, **{"SCRATCH_DIRTY_END:disk.scratch_dirty_end": {
+        "name": "OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ", "item": "OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ", "state": "OPEN"}})
     acts = run(sanity={"end": {"at": 9.0, "problems": ["1 failure(s)"]}}, alarms=held)[0]
     assert [a["kind"] for a in acts] == ["scratch:sanity:end"]
     assert "item OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ" in acts[0]["why"], acts[0]["why"]
-    acts = run(sanity={"end": {"at": 9.0, "problems": ["1 failure(s)"]}})[0]
+    assert "OPS_UNRELATED_ITEM" not in acts[0]["why"] and "OPS_SCRATCH_DIRT_MEASURE_AT_START_ABCD" not in acts[0]["why"], acts[0]["why"]
+    acts = run(sanity={"end": {"at": 9.0, "problems": ["1 failure(s)"]}}, alarms=other)[0]
     assert "item OPS_SCRATCH_DIRT_MEASURE_AT_END;" not in acts[0]["why"] + ";" and \
-        "SCRATCH_DIRTY_END" in acts[0]["why"], "no item held yet: the alarm names the rule, never a bare base as an item"
+        "none held yet" in acts[0]["why"] and "SCRATCH_DIRTY_END" in acts[0]["why"], \
+        "no item held yet: the alarm names the rule, never a bare base as an item"
+    assert "OPS_UNRELATED_ITEM" not in acts[0]["why"] and "OPS_SCRATCH_DIRT_MEASURE_AT_START_ABCD" not in acts[0]["why"], acts[0]["why"]
     assert [a["kind"] for a in run(sanity="unreadable")[0]] == ["signal:sanity"], "a torn record is blindness, said aloud"
 
 
