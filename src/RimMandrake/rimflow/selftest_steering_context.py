@@ -70,7 +70,9 @@ class SteeringContext(unittest.TestCase):
 
     def test_bundle_checkpoint_reads_store(self):
         import work_bundle as WB
+        # runs_dir is staged too: the real one makes the live state folder from a selftest (/mnt on the Mac: OSError)
         with patch.object(LOC, "result_reload", return_value=False), \
+                patch.object(LOC.DH, "runs_dir", return_value=self.tmp.name), \
                 patch.object(LOC, "ended_transcript", return_value=("bundle-session", "transcript")), \
                 patch.object(WB, "context_reading", return_value={"verdict": "GO ON", "tokens": 300000, "why": "read"}):
             self.set_value("context.checkpoint_resume_max_tokens", 310000)
