@@ -935,7 +935,7 @@ class Session(object):
     def state(self):
         rec = self._begin("s.state")
         try:
-            st = self._status()
+            st = self._begun
             live = self.hand.live() if self.hand else None
         except (Fault, CallFailed, ReplyLost) as e:
             raise self._fault_receipt(rec, e)
