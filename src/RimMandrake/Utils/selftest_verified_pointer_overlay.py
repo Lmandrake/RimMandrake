@@ -367,7 +367,8 @@ def t_overlay_imports_grep_reads_only_python_callers():
     with tempfile.TemporaryDirectory(prefix="vp_grep_scope_") as tmp:
         _, _, repo, root, land = make_fixture(tmp)
         callee = "src/RimMandrake/rimflow/callee.py"
-        caller = "src/RimMandrake/rimflow/caller.py"
+        # Without literal pathspecs this caller also selects the excluded selftest below.
+        caller = "src/RimMandrake/rimflow/self[t]est_unused.py"
         ignored = ["src/RimMandrake/rimflow/asset.bin", "src/RimMandrake/rimflow/selftest_unused.py"]
         head = land({callee: "stable = 1\n", caller: "from callee import missing\n",
                      **{"src/RimMandrake/rimflow/unused_%d.py" % n: "pass\n" for n in range(1200)},
@@ -375,7 +376,16 @@ def t_overlay_imports_grep_reads_only_python_callers():
         git(repo, "fetch", "-q", "origin")
         git(repo, "checkout", "-q", head)
         desired = {callee: VP._file_entry(repo, callee)}
-        with mock.patch.object(VP, "_git", wraps=VP._git) as calls:
+        matches = set()
+        real_git = VP._git
+
+        def record_matches(repo, command, *args, **kwargs):
+            result = real_git(repo, command, *args, **kwargs)
+            if command == "grep":
+                matches.update(result.stdout.splitlines())
+            return result
+
+        with mock.patch.object(VP, "_git", wraps=record_matches) as calls:
             problems = VP.check_overlay_imports(repo, head, head, desired, {callee})
         searched, batches = set(), []
         for c in calls.call_args_list:
@@ -383,9 +393,11 @@ def t_overlay_imports_grep_reads_only_python_callers():
             if args and args[0] == "grep":
                 paths = args[args.index("--") + 1:]
                 batches.append(len(paths))
-                searched.update(git(repo, "ls-files", "--", *paths).splitlines())
+                searched.update(git(repo, "--literal-pathspecs", "ls-files", "--", *paths).splitlines())
         ok(problems == [(caller, callee, "cannot import name 'missing'")],
            "overlay_imports_grep_reads_only_python_callers: incompatible caller still refuses; decoys decide nothing")
+        ok(matches == {caller},
+           f"overlay_imports_grep_reads_only_python_callers: literal grep matches={sorted(matches)}")
         ok(bool(searched) and not searched.intersection(ignored),
            "overlay_imports_grep_reads_only_python_callers: irrelevant search paths=%r, expected none" % sorted(searched.intersection(ignored)))
         ok(len(searched) == 1201 and len(batches) == 3 and max(batches) <= 500,
