@@ -196,6 +196,40 @@ def t_exempt_text_stays_green():
     check(ok, "exempt: the sentence after a quote is still read (%s)" % sorted(got))
 
 
+def t_said_blocks_are_never_checked():
+    """His captured words must never return a launch; authored instructions still can."""
+    from unittest.mock import patch
+    import said
+
+    long = ("The tick reads the lock and the tick starts the game and the game loads the list and the list names "
+            "the mods and the mods hold the defs today.")
+    words = long + "\n\n# His heading\n\n" + BAD + ".\n`src/RimMandrake/Utils/no_such_said_file.py`\n```"
+    keys = ["S20261215T153100Z-aaaa", "S20261215T153101Z-bbbb"]
+    entries = [{"ev": "said", "eid": key, "key": key, "at": "2026-12-15T15:31:00Z", "words": body}
+               for key, body in zip(keys, (words, "The reader should see above."))]
+    with patch.object(said, "events", return_value=entries):
+        block, _ = said.brief_block(keys)
+    check(long in block and words in block, "said: the generated block keeps his words whole")
+    check(G.sentences(block) == [], "said: neither captured payload nor metadata is a sentence to check")
+    check(faults(block, door="launch") == [], "said: captured words give no program fault")
+    brief = block + "Run the test.\n"
+    reader = Reader('{"faults": []}')
+    G.check_files(TOP, {G.BRIEF_PATH: brief}, {}, door="launch", reader=reader, status=lambda: "CALIBRATED")
+    targets = reader.prompts[0].split("=== SENTENCES TO CHECK ===")[-1] if reader.prompts else ""
+    check("Run the test." in targets and long not in targets and BAD not in targets,
+          "said: the model checks authored prose only")
+    rc, out, started = launch_main(brief, principal=True)
+    check(rc == 0 and len(started) == 1 and "GUIDING PROSE" not in out,
+          "said: a principal launch carrying long captured words starts without a prose fault (%s)" % out)
+    bad = block + "The author should wait.\n"
+    fs = faults(bad, door="launch")
+    check(len(fs) == 1 and fs[0]["kind"] == "should" and fs[0]["line"] == bad.count("\n"),
+          "said: authored prose after the block is checked at its original line (%s)" % fs)
+    rc, out, started = launch_main(bad, principal=True)
+    check(rc == 5 and started == [] and "The author should wait" in out,
+          "said: faulty authored prose after the block still returns the launch (%s)" % out)
+
+
 def t_only_changed_sentences_are_read():
     old = PIT_OLD + "\n" + POOL_OLD
     check(G.check_text("CLAUDE.md", old, [old], top=TOP)["sentences"] == 0, "changed: an unchanged old file reads no sentence")
@@ -585,6 +619,7 @@ def main():
     t_the_repaired_lines_stay_green()
     t_each_form_fault_is_caught_and_named()
     t_exempt_text_stays_green()
+    t_said_blocks_are_never_checked()
     t_only_changed_sentences_are_read()
     t_the_reader_gets_only_what_changed()
     t_the_reader_answer_is_bound_to_the_line()

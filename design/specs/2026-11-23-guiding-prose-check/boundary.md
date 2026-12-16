@@ -79,6 +79,9 @@ on the owner's own line, so the reader is Opus.
   coded name with no meaning and "see above" are each caught, and the fault names the words.
 - **exempt-text-stays-green.** An owner quote that breaks each rule (one line, many lines, a block quote), a table row, a
   fenced block, a code span, a heading, front matter, an existing path and a filed item id give no fault.
+- **said-blocks-are-never-checked.** The `<<<` through `>>>` payloads from `said.py brief_block` are exempt, including blank lines and Markdown.
+  A principal launch carrying those words starts with no prose fault. Authored prose after the closing marker is still checked.
+  Enforced by: `guiding_prose.py sentences`; test `selftest_guiding_prose.py::t_said_blocks_are_never_checked`.
 - **only-changed-sentences-are-read.** A sentence that the old text already holds gives nothing: an unchanged file with
   many faults, a re-wrapped bullet, a moved bullet, and the old lines of a file with one new line.
 - **the-reader-gets-only-what-changed.** The reader's prompt holds each changed sentence, its whole section, the file's

@@ -119,6 +119,10 @@ def is_guiding(path, cfg=None):
 CODE = re.compile(r"`(?:[^`\n]|\n(?!\s*\n))+`")
 QUOTE = re.compile(r'\*"(?:[^\n]|\n(?!\s*\n))*?"\*|"(?:[^"\n]|\n(?!\s*\n))*?"|“(?:[^“”\n]|\n(?!\s*\n))*?”')
 CARD_HEADING = "what the card said"
+# said.py brief_block carries his captured words, including blank lines and Markdown. Remove the whole generated
+# block before parsing Markdown, so a quoted heading or unmatched fence cannot change how authored prose is read.
+SAID_BLOCK = re.compile(r"(?m)^## His words \(captured by program, said\.py; whole and word for word\)\n\n"
+                        r"(?:[^\n]+\n<<<\n[\s\S]*?^>>>\n\n)+")
 SPLIT = re.compile(r"(?<=[.!?])\s{3,}|(?<=[.!?])(?<!e\.g\.)(?<!i\.e\.)(?<!vs\.)(?<!No\.)\s+(?=[A-Z(*“\"`0-9\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50])")
 COMMAND_LINE = re.compile(r"\s{2,}(?:\$ |python3? |\./[a-z]|git |bash |rimflow |systemctl )")     # an indented code line
 ITEM = re.compile(r"\s*(?:[-*] |\d+\. |> ?)")
@@ -143,6 +147,7 @@ def masked(text):
 
 def sentences(text):
     """-> [{l0, l1, raw, mask, head}] for each prose sentence. Headings, tables, fenced blocks and front matter are not."""
+    text = SAID_BLOCK.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
     raw, mk = text.split("\n"), masked(text).split("\n")
     fm = re.match(r"(?s)\A---\n.*?\n---\n", text)
     skip = fm.group(0).count("\n") if fm else 0
