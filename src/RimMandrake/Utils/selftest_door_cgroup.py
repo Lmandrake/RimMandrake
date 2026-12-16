@@ -394,7 +394,9 @@ def t_unbounded_fallback_uses_load_cap_and_verifier_stays_in_its_slice(tmp):
     check(info is None and "NO_CGROUP" in (why or ""),
           "unbounded-fallback-uses-load-cap-and-verifier-stays-in-its-slice: NO_CGROUP -> (%r, %r)" % (info, why))
     DC.reset_cache()
-    with patch.object(DC.shutil, "which", return_value=None):
+    # Pass the Linux/cgroup-v2 gate so the systemd-run branch is the one tested on any host (macOS read it first).
+    with patch.object(DC.sys, "platform", "linux"), patch.object(DC.Path, "exists", return_value=True), \
+            patch.object(DC.shutil, "which", return_value=None):
         info2, why2 = DC.probe("rm-door-checks.slice")
     check(info2 is None and "systemd-run" in (why2 or ""),
           "unbounded-fallback-uses-load-cap-and-verifier-stays-in-its-slice: no systemd-run -> (%r, %r)" % (info2, why2))
