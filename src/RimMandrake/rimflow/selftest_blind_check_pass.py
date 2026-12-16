@@ -76,7 +76,8 @@ def loop(validator, scope=("B1",)):
     def fixer(**kw):
         fixed.append(kw)
         return {"commit": "b" * 40, "published_from": clone, "changed_files": ["Tests.cs"],
-                "test_id": "selftest_original.py", "red_on_judged": True, "green_on_fix": True}
+                "test_id": "selftest_original.py", "test_command": [sys.executable, "selftest_original.py", "--original"],
+                "red_on_judged": True, "green_on_fix": True}
 
     def judge(packet, round_no, **kw):
         if round_no == 1:
@@ -95,6 +96,7 @@ def t_repaired_checks_validate_the_original_case():
         assert repairs and repairs[0]["refusals"][0]["observed"] == original["observed"], repairs
         assert "smallest_fix" not in repairs[0]["refusals"][0], repairs
         assert repairs[0]["test_id"] == "selftest_original.py", repairs
+        assert repairs[0].get("test_command") == [sys.executable, "selftest_original.py", "--original"], repairs
         return {"verdict": "PASS"}
     result, fixed = loop(validator)
     assert result["passed"] == ["B1"] and len(fixed) == 1, result

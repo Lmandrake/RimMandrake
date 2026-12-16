@@ -45,7 +45,12 @@ def _bad(cwd, packet):
         with open(os.path.join(cwd, "src", "RimMandrake", packet["mod"], "mark.py"), encoding="utf-8") as f:
             return "outdoors=self.roofed)" in f.read()
     cap, = packet["evidence"]["captures"]
-    return LJ.sha256_bytes(open(os.path.join(cwd, cap["path"]), "rb").read()) == LJ.PINS["crop_pit6.png"]
+    with open(os.path.join(cwd, cap["path"]), "rb") as f:
+        digest = LJ.sha256_bytes(f.read())
+    pit, = packet["evidence"]["state_reads"]
+    case, = (case for case in LJ.CASES["live_game"] if case["pit"] == pit["data"])
+    check("%s: the judge room holds the pinned crop" % case["id"], digest == LJ.PINS[case["crop"]], digest)
+    return digest == LJ.PINS["crop_pit6.png"]
 
 
 def refusal(packet):

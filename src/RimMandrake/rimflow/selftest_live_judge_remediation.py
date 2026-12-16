@@ -91,6 +91,7 @@ def simulate(case, kind="live_game"):
     game_generation = 23
     driver_events = []
     bridge_calls = []
+    fingerprints = {}
     scope_start = None
     look_inputs = JB.look_inputs
     gather = JB.gather_live_evidence
@@ -105,6 +106,7 @@ def simulate(case, kind="live_game"):
         # The packet needs its own evidence. Any additional read can reject a moving scene.
         start = len(bridge_calls)
         evidence = gather(*args, **kwargs)
+        fingerprints[game_commit] = evidence["scene_fp_start"]
         packet_calls = bridge_calls[start:]
         # The fingerprint reads the map and station. The packet reads the station once more.
         assert Counter(packet_calls) == Counter({
@@ -231,6 +233,9 @@ def simulate(case, kind="live_game"):
                     assert scope_start is not None
                     assert not bridge_calls[scope_start:], bridge_calls[scope_start:]
                 capture, = packet["evidence"]["captures"]
+                station, = packet["evidence"]["state_reads"]
+                assert station["name"] == "station" and station["tick"] == 42 and station["build"] == game_commit, station
+                assert station["data"] == {"success": True, "isCompleteList": True}, station
                 assert (Path(cwd) / capture["path"]).read_bytes() == image_bytes(game_commit)
             judged.append((sid, packet["commit"], bool(correction)))
             if case in LATER_CASES:
@@ -353,6 +358,9 @@ def simulate(case, kind="live_game"):
         # reads no game (look_input_identity.py), and no recheck reads it between scope and judge.
         expected_captures = list([sha] if case == "lock_changed" else [sha] + fixed)
         assert captured == expected_captures, (captured, expected_captures)
+        for row in seals:
+            assert row.get("tick_start") == 42, row
+            assert row.get("scene_fp") == fingerprints[row["commit"]], row
     else:
         if case == "later_stage_open":
             assert base + "blind_challenge/cycle_2" not in publications
