@@ -6,7 +6,7 @@ repo. S1-S4 of the item's verify section; S6 holds every way to done to the same
 
     python3 src/RimMandrake/rimflow/selftest_close_gate.py [--au4]
 """
-import json, os, shutil, subprocess, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile, time
 from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
@@ -149,6 +149,22 @@ def s1(a, b, led):
     ok("close", i, "--no-code", "a decision, no commit shows it")
     last = [e for e in events() if e.get("event") == "close"][-1]
     check(item(i).state == "done" and last.get("noCode"), "--no-code closes and says so on the event")
+    # RIMMANDRAKE_STAMP_NO_CODE_CLOSES_WITH_NO_UNRELATED_SHA: a no-code close once stamped this clone's HEAD as `sha`
+    # (two lane closes of 2026-12-16 cite 98b4f2a742, a commit about something else); it names no commit at all
+    check("sha" not in last and item(i).closed_sha is None,
+          "--no-code records no sha (got %r, closed_sha %r)" % (last.get("sha"), item(i).closed_sha))
+    hand = new("NO_CODE_HAND")      # a no-code close written by another writer, sha-less, replays to done
+    with open(LEDGER, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"seat": "BENCH", "event": "close", "id": hand, "noCode": "fixture", "ts": model.now(), "tsn": time.time_ns()}) + "\n")
+    herr = [e[2] for e in model.replay(events()).errors if hand in str(e[2])]
+    check(item(hand).state == "done" and item(hand).closed_sha is None,
+          "a sha-less no-code close replays to done (%s)" % ("; ".join(herr)[:300] or "no error"))
+    bare = new("BARE_CLOSE")        # a close with neither a sha nor noCode is still refused by the model
+    with open(LEDGER, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"seat": "BENCH", "event": "close", "id": bare, "ts": model.now(), "tsn": time.time_ns()}) + "\n")
+    errs = model.replay(events()).errors
+    check(item(bare).state != "done" and any("sha" in str(e[2]) for e in errs),
+          "a close with neither sha nor noCode is a schema error (%d errors read)" % len(errs))
 
     i = built("OWED", a, ("C1", "L1"), ("C2", "L2"))
     refused("owed criteria (no longer a warning)", "owed", "close", i, "--sha", a)

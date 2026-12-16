@@ -3655,7 +3655,9 @@ def _close(args, seat, evs, w):
             "somebody else's commit.\n\n🔑 COMMIT THE WORK FIRST, publish it, and pass the sha `./publish` prints:\n\n"
             "    python3 src/RimMandrake/rimflow/cli.py close %s --sha <sha>\n\n"
             "⚠️  Nothing is lost by the refusal — the item is untouched and still yours." % args.id)
-    # with --no-code the sha only says where the ledger stood; the `noCode` field says it is no claim about the work
+    # with --no-code, HEAD only says where the gates read (the guard's committed test); it is never written on the event:
+    # a no-code close names no commit (RIMMANDRAKE_STAMP_NO_CODE_CLOSES_WITH_NO_UNRELATED_SHA: two lane closes of
+    # 2026-12-16 cited 98b4f2a742, an unrelated HEAD, as their work)
     sha = args.sha or head_sha()
     if not sha:
         die("close: `git rev-parse --short HEAD` gave nothing: you are outside a repo with commits.")
@@ -3688,7 +3690,9 @@ def _close(args, seat, evs, w):
         if getattr(args, "ring_class", None) == "true-reading":
             gated = _true_reading_gate(args, gated, evidence or no_code)
         _close_gate(args, gated, sha, no_code)
-    ev = {"seat": seat, "event": "close", "id": args.id, "sha": sha}
+    ev = {"seat": seat, "event": "close", "id": args.id}
+    if not no_code:
+        ev["sha"] = sha
     if getattr(args, "ring_class", None):
         ev["ringClass"] = args.ring_class
     if getattr(args, "unchecked_lifted", False):
@@ -3742,13 +3746,15 @@ def _close(args, seat, evs, w):
     else:
         _emit(ev, w, quiet=True)
     _write_close_handoff({"kind": "ticket closed", "outcome": "done", "ticket": args.id, "ticket_state": "done",
-                          "evidence": "sha:" + sha})
+                          "evidence": ("no code: " + no_code) if no_code else "sha:" + sha})
+    # "closed at" is read by list_effect.close_item (WRITTEN, NOT PUBLISHED); a no-code close names no commit after it
+    at = "no commit (no code)" if no_code else sha
     if holder and holder != seat:
         print("%s closed at %s — ruled by %s (%s's item)%s"
-              % (args.id, sha, seat, holder,
+              % (args.id, at, seat, holder,
                  (": " + args.reason) if args.reason else ""))
     else:
-        print("%s closed at %s." % (args.id, sha))
+        print("%s closed at %s." % (args.id, at))
     _prooflint_say(args.id, it, "closed")
     _announce_unblocks(args.id)
     moved = _move_prose_to_closed(args.id)

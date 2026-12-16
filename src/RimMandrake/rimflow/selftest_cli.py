@@ -334,7 +334,7 @@ def t_close_refuses_unpublished_sha_and_head_fallback():
     assert rc == 0 and "closed at" in out, (rc, out, err)
 
 
-def t_close_no_code_records_where_head_stood():
+def t_close_no_code_records_no_sha():
     fresh()
     c, pub, loc = _git_fixture()
     subprocess.check_call(("git", "push", "-q", "origin", "HEAD:main"), cwd=c, env=_no_git_env())
@@ -344,9 +344,12 @@ def t_close_no_code_records_where_head_stood():
     prose("SHA_FROM_GIT_PROBE_FIXTURE")
     ok("claim", "SHA_FROM_GIT_PROBE_FIXTURE")
     out = ok("close", "SHA_FROM_GIT_PROBE_FIXTURE", "--no-code", "a fixture", env=e)
-    sha = out.split("closed at ")[1].split()[0].strip(" .")
-    assert len(sha) >= 7 and subprocess.check_output(("git", "rev-parse", "HEAD"), cwd=c, env=_no_git_env()).decode().strip().startswith(sha), (
-        "a close with no commit behind it is a claim, not a close: %s" % out)
+    # RIMMANDRAKE_STAMP_NO_CODE_CLOSES_WITH_NO_UNRELATED_SHA: HEAD is some other commit; a no-code close names none
+    # (two lane closes of 2026-12-16 cited the unrelated 98b4f2a742 this way). `closed at` stays for list_effect.
+    head = subprocess.check_output(("git", "rev-parse", "--short", "HEAD"), cwd=c, env=_no_git_env()).decode().strip()
+    ev = [x for x in _ledger_events() if x.get("event") == "close"][-1]
+    assert "sha" not in ev and ev.get("noCode") and "closed at no commit" in out and head not in out, (
+        "a no-code close stamped a commit it is not about: %r %s" % (ev, out))
 
 
 def t_close_evidence_warns_on_a_dead_path_as_verify_does():

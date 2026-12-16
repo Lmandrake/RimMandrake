@@ -1039,6 +1039,8 @@ def _check_item_reference(ev):
 def _check_required(ev, spec):
     verb = ev["event"]
     for f in spec["req"]:
+        if f == "sha" and verb == "close" and str(ev.get("noCode") or "").strip():
+            continue        # a no-code close names no commit (RIMMANDRAKE_STAMP_NO_CODE_CLOSES_WITH_NO_UNRELATED_SHA)
         if ev.get(f) in (None, ""):
             raise SchemaError(
                 "`%s` requires --%s. Every field this verb needs:\n"
@@ -2869,12 +2871,13 @@ def _fold_close_gate(ev, item):
     Conductor's act (his_or_conductor) also lift `unchecked`."""
     if str(ev["ts"]) < CLOSE_FOLD_FROM:
         return
-    found = [why for k, why in close_refusals(item, ev["sha"], bool(ev.get("noCode")),
+    found = [why for k, why in close_refusals(item, ev.get("sha"), bool(ev.get("noCode")),
                                             owner=_owner_word(ev), word=his_or_conductor(ev))
              if not (k == "unchecked" and ev.get("uncheckedLifted"))
              and not (k == "guard" and str(ev["ts"]) < GUARD_GATE_FROM)]
     if found:
-        raise TransitionError("%s: close at %s has not earned done: %s" % (item.id, str(ev["sha"])[:12], "; ".join(found)))
+        raise TransitionError("%s: close at %s has not earned done: %s" % (item.id, str(ev.get("sha") or "no code")[:12],
+                                                                            "; ".join(found)))
 
 
 def _apply_implemented(ev, item):
@@ -3110,7 +3113,7 @@ def _apply_item_verb(ev, index, item, seat, world):
         # A lane's unclassed no-code close on a clear reading preserves the alarm's settlement.
         item.reading_settled = ring == "true-reading" or (
             ring is None and bool(ev.get("noCode")) and item.reading_settled)
-        item.closed_sha = ev["sha"]
+        item.closed_sha = ev.get("sha")       # None on a no-code close: it names no commit
         item.held = False
         _live_promise(ev, item)
         # ⚠️ ALL THREE, exactly as `unblock` does it. Clearing the flag and leaving the

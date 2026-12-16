@@ -132,6 +132,8 @@ More traps for this section: [references/traps.md](references/traps.md) § Item 
 A close needs evidence, not only a commit. The code of the gate is `_close_gate` in `src/RimMandrake/rimflow/cli.py`.
 
 - `close` needs `--sha <published sha>` or `--no-code "<what>"`. rimflow never assumes HEAD.
+  A `--no-code` close writes no `sha` field (closed_sha None); before 2026-12-15 it stamped HEAD, so an older
+  no-code close's sha names an unrelated commit (RIMMANDRAKE_STAMP_NO_CODE_CLOSES_WITH_NO_UNRELATED_SHA).
 - rimflow refuses a sha that does not resolve here, and a local commit that is not on origin/main.
 - rimflow also refuses a sha that touches only the ledger, the item prose or the queue views.
 
