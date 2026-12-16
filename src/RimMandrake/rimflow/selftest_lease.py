@@ -506,21 +506,27 @@ def t_a_live_lease_of_another_run_stops_a_drop():
 
 
 def t_a_lapsed_lease_of_another_run_does_not_stop_a_drop():
-    """The refusal above guards a LIVE lease only: once the holder's lease lapsed (its run died), another run's drop and
-    supersede go on with no --despite-lease. A guard that ignored liveness would strand every item of a dead run until a
-    hand passed --despite-lease, and would tell the dropper to wait for a lapse that already came."""
+    """The refusal above guards a LIVE lease only: once the holder's lease lapsed (its run died), another run's drop,
+    supersede, start and close go on with no --despite-lease. A guard that ignored liveness would strand every item of a
+    dead run until a hand passed --despite-lease, and would tell the caller to wait for a lapse that already came."""
     fresh("drop_after_lapse")
     A, B = "rm-detached-bench-holder-probe", "rm-detached-bench-sweeper-probe"
-    for iid in ("LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE", "LAPSED_THEN_SUPERSEDED_BY_B_PROBE_FIXTURE",
-                "REPLACEMENT_PROBE_FIXTURE"):
+    lapsed_ids = ("LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE", "LAPSED_THEN_SUPERSEDED_BY_B_PROBE_FIXTURE",
+                  "LAPSED_THEN_STARTED_BY_B_PROBE_FIXTURE", "LAPSED_THEN_CLOSED_BY_B_PROBE_FIXTURE")
+    for iid in lapsed_ids + ("REPLACEMENT_PROBE_FIXTURE",):
         ok("file", iid, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="")
     S = int(time.time())     # the fake clock: the leases lapse at S+1 and are read at S+10
-    for iid in ("LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE", "LAPSED_THEN_SUPERSEDED_BY_B_PROBE_FIXTURE"):
+    for iid in lapsed_ids:
         ok("claim", iid, seat="BENCH", role_unit=A, ttl=1, now=S)
     ok("drop", "LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE", "--reason", "r", seat="BENCH", role_unit=B, now=S + 10)
     ok("supersede", "LAPSED_THEN_SUPERSEDED_BY_B_PROBE_FIXTURE", "--by", "REPLACEMENT_PROBE_FIXTURE",
        seat="BENCH", role_unit=B, now=S + 10)
+    ok("start", "LAPSED_THEN_STARTED_BY_B_PROBE_FIXTURE", seat="BENCH", role_unit=B, now=S + 10)
+    ok("close", "LAPSED_THEN_CLOSED_BY_B_PROBE_FIXTURE", "--no-code", "done", seat="BENCH", role_unit=B, now=S + 10)
     assert "LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE" in {e["id"] for e in events("drop")}, events("drop")
+    starts_b = [e for e in events("start") if e["id"] == "LAPSED_THEN_STARTED_BY_B_PROBE_FIXTURE" and e.get("role_unit") == B]
+    assert starts_b, events("start")
+    assert "LAPSED_THEN_CLOSED_BY_B_PROBE_FIXTURE" in {e["id"] for e in events("close")}, events("close")
 
 
 def t_a_live_lease_of_another_run_stops_a_close_and_a_start():
@@ -535,23 +541,34 @@ def t_a_live_lease_of_another_run_stops_a_close_and_a_start():
     A, B, SVC = "rm-detached-bench-holder-probe", "rm-codex-job-sweeperprobe", "rm-list-effect.service"
     ids = ("HELD_CLOSED_BY_B_PROBE_FIXTURE", "HELD_STARTED_BY_B_PROBE_FIXTURE", "HELD_CLOSED_BY_A_PROBE_FIXTURE",
            "HELD_CLOSED_BY_SERVICE_PROBE_FIXTURE", "HELD_CLOSED_BY_PRINCIPAL_PROBE_FIXTURE",
-           "HELD_CLOSED_BY_OTHER_WINDOW_PROBE_FIXTURE", "WINDOW_HELD_CLOSED_BY_B_PROBE_FIXTURE")
+           "HELD_CLOSED_BY_OTHER_WINDOW_PROBE_FIXTURE", "WINDOW_HELD_CLOSED_BY_B_PROBE_FIXTURE",
+           "RESERVED_STARTED_BY_B_PROBE_FIXTURE")
     for iid in ids:
         ok("file", iid, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="")
-    for iid in ids[:-1]:
+    for iid in ids[:-2]:
         ok("claim", iid, seat="BENCH", role_unit=A)
     ok("claim", "WINDOW_HELD_CLOSED_BY_B_PROBE_FIXTURE", seat="BENCH", role_unit="")
+    # reserve the last unstarted item under A's live lease via `next` (state stays non-`doing`)
+    ok("next", seat="BENCH", role_unit=A)
+    res_it = model.replay(_read()).items["RESERVED_STARTED_BY_B_PROBE_FIXTURE"]
+    assert res_it.state != "doing" and (res_it.lease or {}).get("role_unit") == A, (res_it.state, res_it.lease)
 
     def closes(iid):
         return [e for e in events("close") if e["id"] == iid]
 
+    def starts(iid):
+        return [e for e in events("start") if e["id"] == iid]
+
     err = refused("live lease", "close", "HELD_CLOSED_BY_B_PROBE_FIXTURE", "--no-code", "done", seat="BENCH", role_unit=B)
     assert A in err and "--despite-lease" in err, "the close refusal names the holder and its path to pass:\n" + err
     assert not closes("HELD_CLOSED_BY_B_PROBE_FIXTURE"), "a refused close wrote nothing"
-    # a bare start of a ready item another run reserved: make one ready under A's lease by a reclaim-free path is not
-    # possible (claim starts it), so the start case is a second start of the doing item, which re-stamps the worker
+    starts_before = len(starts("HELD_STARTED_BY_B_PROBE_FIXTURE"))
     err = refused("live lease", "start", "HELD_STARTED_BY_B_PROBE_FIXTURE", seat="BENCH", role_unit=B)
     assert A in err and "--despite-lease" in err, err
+    assert len(starts("HELD_STARTED_BY_B_PROBE_FIXTURE")) == starts_before, "a refused start wrote nothing"
+    err = refused("live lease", "start", "RESERVED_STARTED_BY_B_PROBE_FIXTURE", seat="BENCH", role_unit=B)
+    assert A in err and "--despite-lease" in err, err
+    assert not starts("RESERVED_STARTED_BY_B_PROBE_FIXTURE"), "a refused start of a reserved item wrote nothing"
     err = refused("live lease", "close", "WINDOW_HELD_CLOSED_BY_B_PROBE_FIXTURE", "--no-code", "done",
                   seat="BENCH", role_unit=B)
     assert "a window" in err, "a window's lease is named as a window's:\n" + err
@@ -573,6 +590,10 @@ def t_a_live_lease_of_another_run_stops_a_close_and_a_start():
     assert rc == 0 and "WARNING" in err and A in err, (rc, out[-400:], err[-600:])
     rc, out, err = run("note", "HELD_STARTED_BY_B_PROBE_FIXTURE", "own line", seat="BENCH", role_unit=A)
     assert rc == 0 and "WARNING" not in err, "the holder's own note warns of nothing:\n" + err
+    ok("start", "HELD_STARTED_BY_B_PROBE_FIXTURE", "--despite-lease", "its holder died at 03:05Z",
+       seat="BENCH", role_unit=B)
+    sev = starts("HELD_STARTED_BY_B_PROBE_FIXTURE")
+    assert len(sev) == starts_before + 1 and "its holder died at 03:05Z" in (sev[-1].get("override") or ""), sev
 
 
 def _read():
