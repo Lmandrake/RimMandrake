@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "1577e84b4a562e95b982c9c62cddcd325f3b100158016d5f9b1c958fa216741b",
+  "body_sha256": "fdeb9d24153e10e9b739446c1335d63a7b423269fc85e56d874063ec3fade533",
   "reducer": 1,
   "shards": {
    "BACKFILL": 57138,
@@ -30,6 +30,7 @@
    "HOLDER.run-1797265538": 1523,
    "HOLDER.run-1797269943": 805,
    "HOLDER.run-1797273155": 1482,
+   "HOLDER.run-1797408124": 1211,
    "STEWARD": 1256
   }
  },
@@ -296,11 +297,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797273155",
-   "done": "Fixed 14/15 Ignition walk_look run 6 defects at 8817ed2b2342 (stage_map snow/sand clear, walk_dense_stage+Fixtures SteamGeyser despawn, dark charred scorch ring RM_FireStartMark + drawSize 0.95, St3 ash dusting prose); fresh read sealed 0ed449e859b0; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_UNDER_GRASS",
-   "next": "Dispatch tick re-stages and re-judges Ignition walk on build 8817ed2b2342501e8cc5f976e1b2c2caf395ab28 while Ignition stays at his_walk",
-   "ruled_out": "St5 t03_x65_z64.png (75,68) faint dark ring outline on grass is a vanilla Soil TerrainScatter pebble under Plant_TallGrass blades, not an Ignition mark",
-   "ts": "2026-12-14T19:02:14Z"
+   "by": "HOLDER.run-1797408124",
+   "done": "Fixed 7/7 Ignition walk_look run 7 defects at dd1036b62762 (Transparent fractured RM_FireStartMark, 2-cell NearSootedFloor, wk_whole_fire lighter Wait, wk_ash_lane dual-emitter, St1/3/9 prose); fresh read sealed 61855f3b1fd6; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_UNDER_SMOKE",
+   "next": "Dispatch tick re-stages and re-judges Ignition walk on build dd1036b627623be04b327d7b0b8e9b39c398db1a while Ignition stays at his_walk",
+   "ruled_out": "St9 t21 RM_FireStartMark (Zone 9) never layers over Fire (PawnState 25); St6 t48 blurry pebbles left of Onesan are vanilla Soil TerrainScatter pebbles seen through lingering blast smoke",
+   "ts": "2026-12-16T08:38:24Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -392,7 +393,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 325,
+  "events": 327,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -750,7 +751,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-16T08:02:48Z",
+   "last": "2026-12-16T08:38:24Z",
    "lease": "run-1797408124",
    "released": false,
    "token": 31
@@ -800,6 +801,7 @@
    "HOLDER.run-1797265538",
    "HOLDER.run-1797269943",
    "HOLDER.run-1797273155",
+   "HOLDER.run-1797408124",
    "STEWARD"
   ],
   "spend_tokens": 0,
