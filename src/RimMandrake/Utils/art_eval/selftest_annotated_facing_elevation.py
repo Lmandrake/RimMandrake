@@ -108,13 +108,23 @@ def t_verified_swimmer_camera_uses_elevation():
             im.save(files[face])
         target = "Things/TestSwimmer"
         table = folder / "annotations.json"
-        table.write_text(json.dumps({target + "_" + f + ".png": {
+        annotations = {target + "_" + f + ".png": {
             "sha256": hashlib.sha256(files[f].read_bytes()).hexdigest(),
             "camera": "elevation", "why": "reviewed ground-camera swimmer; rigid base is occluded"
-        } for f in ("south", "north")}))
+        } for f in ("south", "north")}
         with patch.object(F, "GROUND", folder / "absent.json"):
             before = F.truth(files, "elevation", "quadruped", texpath=target)
         assert before["verdict"] == "FLAG", before
+        # Identical PNGs isolate the facing as the only difference between the two lookups.
+        south_key = target + "_south.png"
+        assert annotations[south_key]["sha256"] == annotations[target + "_north.png"]["sha256"]
+        table.write_text(json.dumps({south_key: annotations[south_key]}))
+        with patch.object(F, "GROUND", table):
+            south_only = F.truth(files, "elevation", "quadruped", texpath=target)
+        flags = {(flag["facing"], flag["key"]) for flag in south_only["flags"]}
+        assert ("north", "d_north") in flags, south_only
+        assert ("south", "d_south") not in flags, south_only
+        table.write_text(json.dumps(annotations))
         with patch.object(F, "GROUND", table):
             annotated = F.truth(files, "elevation", "quadruped", texpath=target)
             assert annotated["verdict"] == "ok", annotated
