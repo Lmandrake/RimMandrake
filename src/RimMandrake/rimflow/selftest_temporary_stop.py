@@ -264,65 +264,6 @@ def t_the_count_admits_the_first_mods_in_order():
     assert MD.count_gate({"advancing": list("ABCDE"), "mods_at_once": None}, rows, list("ACDE"), {}) == list("ACDE")
 
 
-def t_a_passed_mod_takes_no_place():
-    ts = TS()
-    advancing = ["Graffiti", "Held", "First", "WreckedMachines", "Second", "UtilityCreatures", "Unknown", "First"]
-    stages = {m: "passed" for m in ("Graffiti", "WreckedMachines", "UtilityCreatures")}
-    stages.update(First="in_game", Second="his_walk")
-    order = ts.count_order(advancing, {"Held"}, 1, stages=stages)
-    assert order == {"First": ("worked", 1), "Second": ("waiting", 1), "Unknown": ("waiting", 2)}, order
-    assert all(st[0] == "worked" for st in ts.count_order(advancing, {"Held"}, None, stages=stages).values())
-    assert ts.count_order(list(stages)[:3], set(), 1, stages=stages) == {}
-    # A new version re-enters the order; passing a mod releases its place immediately.
-    stages["Graffiti"] = "offline_build"
-    stages["First"] = "passed"
-    order = ts.count_order(advancing, {"Held"}, 1, stages=stages)
-    assert order == {"Graffiti": ("worked", 1), "Second": ("waiting", 1), "Unknown": ("waiting", 2)}, order
-
-
-def t_the_count_gate_skips_passed_mods():
-    import maturation_dispatch as MD
-    rows = [{"mod": m, "stage": stage, "decision": decision, "why": "w"} for m, stage, decision in (
-        ("Graffiti", "passed", "passed"), ("WreckedMachines", "passed", "passed"),
-        ("First", "in_game", "launch"), ("UtilityCreatures", "passed", "passed"),
-        ("Second", "his_walk", "launch"))]
-    before = [dict(r) for r in rows]
-    cfg = {"advancing": [r["mod"] for r in rows], "mods_at_once": 1}
-    left = MD.count_gate(cfg, rows, ["First", "Second"], {})
-    assert left == ["First"], (left, rows)
-    assert rows[:4] == before[:4], rows
-    assert rows[-1]["decision"] == "waiting" and "place 1 in line" in rows[-1]["why"], rows[-1]
-    assert MD.count_gate(cfg, rows, ["Second"], {"First": {}}) == ["Second"]
-
-
-def t_pipe_show_excludes_passed_mods_from_the_count():
-    from unittest.mock import patch
-    import maturation as M
-    C, p = fresh()
-    import control_settings as settings
-    settings.migrate("mods-at-once", p=p)
-    settings.set_values({TS().COUNT_SETTING: 1}, "offline fixture", p=p)
-    stages = {"Graffiti": "passed", "WreckedMachines": "passed", "First": "in_game",
-              "UtilityCreatures": "passed", "Second": "his_walk", "Unlisted": "in_game"}
-    # A stale tick has the opposite readings; the stage records decide current count membership.
-    tick = {"mods": {m: {"stage": "in_game" if s == "passed" else "passed"} for m, s in stages.items()}}
-    with patch.object(C, "known_mods", return_value=list(stages)[:-1]), \
-            patch.object(C, "game_lines", return_value=[]), \
-            patch("mod_next.tick_reading", return_value=(tick, None, None)), \
-            patch.object(M, "load", side_effect=lambda root, mod: {"stage": stages[mod]}):
-        lines = C.show(p=p, now=NOW)
-        selected = C.show(mod="First", p=p, now=NOW)
-    count = next(line for line in lines if line.startswith("COUNT OF MODS AT ONCE:"))
-    assert "worked: First; waiting: Second" in count, count
-    assert count in selected, selected
-    for m in ("Graffiti", "WreckedMachines", "UtilityCreatures"):
-        line = next(line for line in lines if line.startswith(m + " "))
-        assert "PASSED (takes no count place)" in line, line
-    assert "WORKED (1 of the count 1)" in next(line for line in lines if line.startswith("First "))
-    assert "WAITING (place 1 " in next(line for line in lines if line.startswith("Second "))
-    assert "ON (not in the advancing order)" in next(line for line in lines if line.startswith("Unlisted "))
-
-
 def t_the_copy_carries_the_class():
     C, p = fresh()
     ts = TS()
@@ -361,8 +302,6 @@ def main():
              t_migration_preserves_live_holds_and_stop_deadlines,
              t_pipe_show_prints_two_lists, t_a_stop_whose_expected_end_has_passed_reads_due,
              t_a_waiting_mod_reads_waiting_never_off, t_the_count_admits_the_first_mods_in_order,
-             t_a_passed_mod_takes_no_place, t_the_count_gate_skips_passed_mods,
-             t_pipe_show_excludes_passed_mods_from_the_count,
              t_the_copy_carries_the_class, t_each_limit_names_its_danger]
     for t in tests:
         try:

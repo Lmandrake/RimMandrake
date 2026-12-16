@@ -4254,10 +4254,7 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
     # the count of mods at once (a control parameter, never a stop): a mod it does not admit reads WAITING
     count, count_why = TS.read_count(p)
     stopped = {s["scope"][4:] for s in sw if s["scope"].startswith("mod:")}
-    advancing = known_mods(advancing_only=True)
-    stage_reader = MN.readers()["stage"]
-    stages = {m: stage_reader(REPO, m) for m in dict.fromkeys(advancing + mods)}
-    order = TS.count_order(advancing, stopped, count, stages=stages)
+    order = TS.count_order(known_mods(advancing_only=True), stopped, count)
     out.append("COUNT OF MODS AT ONCE: %s (%s); worked: %s; waiting: %s" % (
         count if count is not None else UNM, "./pipe set %s N --why \"<evidence>\"" % TS.COUNT_SETTING
         if count is not None else count_why,
@@ -4266,7 +4263,6 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
     for m in mods:
         ms = [s for s in sw if s["scope"] == "mod:" + m]
         state = ("UNMEASURED (no readable copy)" if copy_why else TS.mod_label(ms, now) if ms else
-                 "PASSED (takes no count place)" if stages.get(m) == "passed" else
                  TS.count_label(order[m], count) if m in order else "ON (not in the advancing order)")
         tr = tickmods.get(m) or {}
         look = [a for (am, _w), a in accts.items() if am == m]

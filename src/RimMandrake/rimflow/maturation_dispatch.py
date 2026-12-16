@@ -10452,13 +10452,12 @@ def ingame_testq(root, facts, holds, st=None, locks=None):
 
 def count_gate(cfg, rows, launches, holds):
     """The count of mods at once (`mod_pipeline.mods_at_once`, a control parameter and never a stop: his words of 8:28
-    AM PST 2026-12-15): the first N unfinished advancing mods that are neither stopped nor held are worked; every launch
-    of a mod after them is withheld, its row reads WAITING with its place in line. A count not yet set works every mod.
+    AM PST 2026-12-15): the first N advancing mods that are neither stopped nor held are worked; every launch of a mod
+    after them is withheld, its row reads WAITING with its place in line. A count not yet set works every mod.
     -> the launches left (page design/specs/2026-12-15-temporary-stop/boundary.md)."""
     import temporary_stop as TS
     n = cfg.get("mods_at_once")
-    stages = {r["mod"]: r.get("stage") for r in rows}
-    order = TS.count_order([OH.key(m) for m in cfg.get("advancing") or []], set(holds or {}), n, stages=stages)
+    order = TS.count_order([OH.key(m) for m in cfg.get("advancing") or []], set(holds or {}), n)
     waiting = {m for m, st in order.items() if st[0] == "waiting"}
     for r in rows:
         if r["mod"] in waiting and r["mod"] in launches:

@@ -260,14 +260,12 @@ def mod_label(rows, now):
     return "UNCLASSED: %s" % (rows[0]["why"] if rows else "")
 
 
-def count_order(advancing, stopped, n, *, stages=None):
+def count_order(advancing, stopped, n):
     """-> {mod: ('worked' | 'waiting', place)} over the advancing order, skipping every stopped or held mod: the
-    first `n` unfinished mods are worked; the rest wait, numbered in line. Passed mods take no place; a missing
-    stage still counts. n None (the count not yet set) works every unfinished mod."""
-    stages = stages or {}
+    first `n` are worked; the rest wait, numbered in line. n None (the count not yet set) works every mod."""
     out, worked, waiting = {}, 0, 0
     for m in advancing:
-        if m in stopped or m in out or stages.get(m) == "passed":
+        if m in stopped or m in out:
             continue
         if n is None or worked < int(n):
             worked += 1
