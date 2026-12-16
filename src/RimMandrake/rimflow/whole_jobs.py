@@ -69,7 +69,7 @@ def request(host, command, packet=None):
 
 
 def send(item, provider, brief="", host=None, sandbox=None, model=None, build_mod=None, sealed_steward=None,
-         game=None, wake_on_end=False):
+         game=None, wake_on_end=False, ordered_fix=None):
     """build_mod: the mod of a Stage 3 build, blind cycle, or in-game visit that the Maturation tick sends; the route
     never places it on the Work Desktop (place). sealed_steward: optional sealed Steward's decisions text for a blind
     cycle, written to {job}/steward_decisions.sealed.md outside prompt.md so the blind judge never reads it before lane
@@ -77,8 +77,11 @@ def send(item, provider, brief="", host=None, sandbox=None, model=None, build_mo
     wake_on_end: True to post the Conductor run-end wake (run_end_wake.post) when the job ends."""
     if local_host() == ARCH:
         return CL.send(item, brief, sandbox, provider=provider, model=model, routed=True, host=host,
-                       build_mod=build_mod, sealed_steward=sealed_steward, game=game, wake_on_end=wake_on_end)
+                       build_mod=build_mod, sealed_steward=sealed_steward, game=game, wake_on_end=wake_on_end,
+                       **({"ordered_fix": ordered_fix} if ordered_fix else {}))
     packet = dict(item=item, provider=provider, brief=brief, host=host, sandbox=sandbox, model=model)
+    if ordered_fix:
+        packet["ordered_fix"] = ordered_fix
     if build_mod:
         packet["build_mod"] = build_mod
     if sealed_steward:
@@ -263,7 +266,9 @@ def pickup(packet):
     now = time.time()
     model = packet.get("model") or (rec.get("request") or {}).get("model")
     build_mod = packet.get("build_mod") or (rec.get("request") or {}).get("build_mod")
-    facts = CL.mod_facts(iid, now, build_mod, provider=provider, model=model)
+    order = (rec.get("request") or {}).get("ordered_fix")
+    facts = CL.mod_facts(iid, now, build_mod, provider=provider, model=model,
+                         **({"ordered_fix": order} if order else {}))
     why = refusal(facts, iid, provider, now, model=model, host=packet.get("host"),
                   build_mod=build_mod)
     if not why and provider == "codex":
@@ -842,7 +847,9 @@ def run(packet):
     now = time.time()
     build_mod = packet.get("build_mod")
     model = packet.get("model")
-    facts = CL.mod_facts(iid, now, build_mod, provider=provider, model=model)
+    order = packet.get("ordered_fix")
+    facts = CL.mod_facts(iid, now, build_mod, provider=provider, model=model,
+                         **({"ordered_fix": order} if order else {}))
     why = refusal(facts, iid, provider, now, model=model, host=host, build_mod=build_mod)
     if not why and host == STEVE:
         why = LD.switch_refuses(host, facts["items"][iid])

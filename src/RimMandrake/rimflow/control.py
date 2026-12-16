@@ -776,10 +776,11 @@ def _said(r):
 
 def ordered_fix_passes(r, spec):
     """-> True when switch row `r` is a control off of `all`, of the run's own family or of one of the spec's mods, and
-    `spec` carries an ordered fix. A launch order (`auto`: the Conductor window's hand launch carried no --ordered-fix,
+    `spec` carries an ordered fix. A standing hold never passes. A launch order (`auto`: the Conductor window's hand launch carried no --ordered-fix,
     so its launch is the order; gate_order) never passes a stop that carries his words. Pure."""
     order = (spec or {}).get("ordered_fix")
-    if not valid_order(order) or r["layer"] != "control":
+    import temporary_stop
+    if not valid_order(order) or r["layer"] != "control" or temporary_stop.kind(r) == "standing":
         return False
     if order.get("auto") and _said(r):
         return False

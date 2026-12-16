@@ -147,14 +147,15 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   (./tweak, the fresh reader) gets the same order from the run's admitted spec in the store (`gate_order`, by
   `RM_DETACHED_UNIT`/`RM_ROLE_UNIT`), only for the mods the spec names; a principal's hand WHY passes the same way; a
   launched run's hand WHY is refused with the path to pass. Each gate's pass is its own `ordered_fix` act
-  (`record_order_pass`). A run with no order, or an order with no WHY, is refused as before; his owner hold and every
+  (`record_order_pass`). A run with no order, or an order with no WHY, is refused as before; a standing hold, his owner hold and every
   narrow off (an item, a unit, a game, a stage, a role) still refuse it; admission refuses an `ordered_fix` spec from a
   launched run (`RM_ROLE_UNIT` set). Why: on 2026-12-05 the owner ordered a two-line FlowWorks guard landed while `pipe
   off FlowWorks` (act ct_000395) stood, and the launcher, ./tweak and the fresh reader each refused it. Item
   RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD. The launcher's half: `hand_order_pass` refuses the flag
   from a launched run, another seat or a program's launch before any start, and `control_spec` carries the order; a
   launch on another host carries the flag (`run_host.plan`) (`t_an_ordered_fix_launch_passes_its_mod_off` in
-  `src/RimMandrake/rimflow/selftest_detached_helper.py`). Tested by `t_an_ordered_fix_passes_its_mod_off_by_its_own_act`.
+  `src/RimMandrake/rimflow/selftest_detached_helper.py`). Tested by `t_an_ordered_fix_passes_its_mod_off_by_its_own_act`; standing holds by
+  `selftest_whole_jobs.py::t_hand_send_order_never_passes_standing_or_owner_hold`.
 - **an-order-covers-the-mods-its-brief-names.** A hand launch from the Conductor window (or the owner's) whose brief
   names files of a mod that `pipe off <Mod>` holds (a repo path `src/<Tier>/<Mod>/...` or `design/concepts/<Mod>/...`,
   read by the fresh reader's own `_mod_of_rel`), with no `--ordered-fix`, prints a NOTE at launch that names the

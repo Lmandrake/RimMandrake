@@ -2836,7 +2836,7 @@ def ticket_is_published(item):
     return on_origin()
 
 
-def preview_send(item, provider, model=None, host=None):
+def preview_send(item, provider, model=None, host=None, ordered_fix=None):
     """Check the ticket itself before a whole-job pickup, without taking a claim."""
     import gemini_lane as GL
     from whole_jobs import refusal
@@ -2847,7 +2847,10 @@ def preview_send(item, provider, model=None, host=None):
             return dict(item=item, decision="refused",
                         why="agy work requires a gemini- or claude- model listed by 'agy models'")
     now = AP.clock()
-    why = refusal(CL.hand_facts(item, now), item, provider, now, model=model, host=host)
+    identity = {"provider": provider, "model": model}
+    if ordered_fix:
+        identity["ordered_fix"] = ordered_fix
+    why = refusal(CL.hand_facts(item, now, **identity), item, provider, now, model=model, host=host)
     return dict(item=item, decision="refused" if why else "admissible",
                 why=why or "ticket gates pass; pickup still checks machine and account room")
 
@@ -2963,6 +2966,10 @@ def main(argv=None):
     send.add_argument("item")
     send.add_argument("--provider", choices=("codex", "gemini"), default="codex")
     send.add_argument("--brief", type=Path)
+    send.add_argument("--ordered-fix", metavar="WHY",
+                      help="Conductor window or owner only: order a fix past a mod Temporary Stop; "
+                           "carry who ordered it and why into the job control spec for its fresh reader and judges. "
+                           "Standing holds and OWNER holds still bind.")
     send.add_argument("--dry-run", action="store_true", help="read the ticket gates without starting or queuing work")
     send.add_argument("--host", choices=(ARCH, STEVE, WORK_DESKTOP))
     send.add_argument("--sandbox", choices=CL.SANDBOXES)
@@ -2995,16 +3002,19 @@ def main(argv=None):
 
         try:
             brief = args.brief.read_text(encoding="utf-8") if args.brief else ""
-            if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", args.item):
+            refused, order_extra = DH.hand_order_pass(args)
+            if refused:
+                receipt = dict(item=args.item, decision="refused", why=refused)
+            elif not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", args.item):
                 receipt = dict(item=args.item, decision="refused", why="No job started. Give a ledger item ID.")
             elif not ticket_is_published(args.item):
                 receipt = dict(item=args.item, decision="refused",
                                why="No job started. The ticket is missing from origin/main. "
                                    "Publish its existing ledger filing and any item prose with ./publish, then retry.")
             elif args.dry_run:
-                receipt = preview_send(args.item, args.provider, model=args.model, host=args.host)
+                receipt = preview_send(args.item, args.provider, model=args.model, host=args.host, **order_extra)
             else:
-                receipt = send_whole(args.item, args.provider, brief, args.host, args.sandbox, args.model)
+                receipt = send_whole(args.item, args.provider, brief, args.host, args.sandbox, args.model, **order_extra)
                 if receipt.get("why") == "no open ledger item":
                     receipt["why"] = ("No job started. The Workshop has no open ledger item with this ID. "
                                       "If it was just published, retry after the Workshop checkout syncs.")

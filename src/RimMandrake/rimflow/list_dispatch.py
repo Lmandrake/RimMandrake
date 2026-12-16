@@ -3236,20 +3236,26 @@ def _mods():
     return sorted(set(out), key=lambda m: (-len(m), m))
 
 
-def _held(mod):
+def _held(mod, ordered_fix=None):
     if not mod:
         return None
     import mod_owner_hold as MOH
     h = MOH.held(mod)
     if not h:
         return None
+    # Control decides each mentioned mod too, including a secondary destination of the ticket.
+    if ordered_fix and h.get("control") and not h.get("unreadable"):
+        import control as C
+        rows = [r for r in C.switches() if r["scope"] == "mod:" + C.key(mod)]
+        if rows and all(C.ordered_fix_passes(r, {"mod": mod, "ordered_fix": ordered_fix}) for r in rows):
+            return None
     if h.get("control") or h.get("unreadable"):
         return "%s: %s" % (mod, MOH.status(h))
     return "HELD BY OWNER: %s (%s): %s (lift: %s)" % (
         mod, h.get("date") or "-", _one(h.get("said"), 120), MOH.LIFT % mod)
 
 
-def held_work(item, mods, items_dir):
+def held_work(item, mods, items_dir, ordered_fix=None):
     import mod_work
     from list_home import is_art_work
 
@@ -3263,10 +3269,12 @@ def held_work(item, mods, items_dir):
         if scopes:
             for switch in C.switches():
                 if switch["layer"] == "control" and switch["scope"] in scopes:
+                    if ordered_fix and C.ordered_fix_passes(switch, {"mods": list(destinations), "ordered_fix": ordered_fix}):
+                        continue
                     return C.describe(switch)
     else:
         for mod in destinations:
-            why = _held(mod)
+            why = _held(mod, ordered_fix=ordered_fix) if ordered_fix else _held(mod)
             if why:
                 return why
     return reading["unreadable"]
@@ -3638,7 +3646,7 @@ def game_pause_reading(items, pauses=None):
                         if str((d or {}).get("off") or "").startswith(GAME_PAUSE_PREFIX))}
 
 
-def _off(iid, mod, work=None, families=None, pauses=None, *, provider=None, model=None):
+def _off(iid, mod, work=None, families=None, pauses=None, *, provider=None, model=None, ordered_fix=None):
     """-> (why it is off or None, could-not-look text or None). work: work_of's facts of the ticket, which the game work
     pause reads (every route of the lane passes them). families: the switch families asked (default: the ticket lane's
     and "detached"). A build or repair that the Maturation tick sends for a mod passes ("detached",): the mod's own
@@ -3650,7 +3658,7 @@ def _off(iid, mod, work=None, families=None, pauses=None, *, provider=None, mode
     try:
         for fam in (families or (FAMILY, "detached")):
             why = C.blocked(dict({"family": fam, "item": iid, "mod": mod,
-                                  "provider": provider, "model": model}, **art))
+                                  "provider": provider, "model": model, "ordered_fix": ordered_fix}, **art))
             if why:
                 return why, None
     except Exception as e:  # noqa: BLE001 - could not look is never "nothing is off"

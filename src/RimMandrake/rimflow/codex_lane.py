@@ -1055,6 +1055,8 @@ def launch_work(iid, job, unit=None):
         args.extend(("-p", "ExecStopPost=-" + finish))
         args.extend(("-p", "TimeoutStopSec=%d" % WORK_END_STOP_S))
         spec["mod"] = request.get("mod")
+        if request.get("ordered_fix"):
+            spec["ordered_fix"] = request["ordered_fix"]
     args += ["--", sys.executable, os.path.abspath(__file__), "work", "--job", job]
     r = C.launch_unit(args, spec,
                       capture_output=True, text=True, timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
@@ -1954,7 +1956,8 @@ def step(cfg, st, facts, now, fx, apply, account):
                         request = cst["items"][iid].get("request") or {}
                         hand = fx["facts"](st) if "facts" in fx else mod_facts(
                             iid, now, request.get("build_mod"), provider=request.get("provider") or "codex",
-                            model=request.get("model"))
+                            model=request.get("model"),
+                            **({"ordered_fix": request["ordered_fix"]} if request.get("ordered_fix") else {}))
                         dispatch_queued(cfg, cst, iid, hand, now, dict(fx, persist_lane=persist))
                 except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
                     cst["items"][iid]["why"] = f"COULD NOT LOOK: routed job reconciliation: {exc}"
@@ -2479,7 +2482,7 @@ def offer_gemini(cfg, cst, out, facts, now, available, gemini=None):
                             + ("; %s" % _one(gemini.get("why"), 160) if gemini is not None else "")})
 
 
-def mod_facts(iid, now, build_mod, *, provider="codex", model=None):
+def mod_facts(iid, now, build_mod, *, provider="codex", model=None, ordered_fix=None):
     """-> hand_facts of `iid` for a queued job's dispatch, pickup or run. Mod work that the Maturation tick sent
     (build_mod) is not a ticket launch: the ticket lane's family switch does not decide it, as at send (a50812467b93).
     Without this the send was taken and the job then sat `queued for room (OFF (family:list_dispatch ...))`
@@ -2487,14 +2490,15 @@ def mod_facts(iid, now, build_mod, *, provider="codex", model=None):
     the pauses still decide."""
     import list_dispatch as LD
 
-    facts = hand_facts(iid, now, provider=provider, model=model)
+    order_kw = {"ordered_fix": ordered_fix} if ordered_fix else {}
+    facts = hand_facts(iid, now, provider=provider, model=model, **order_kw)
     item = (facts.get("items") or {}).get(iid)
     if build_mod and item and ("family:%s" % LD.FAMILY) in str(item.get("off") or ""):
-        facts = hand_facts(iid, now, families=("detached",), provider=provider, model=model)
+        facts = hand_facts(iid, now, families=("detached",), provider=provider, model=model, **order_kw)
     return facts
 
 
-def hand_facts(iid, now, families=None, *, provider="codex", model=None):
+def hand_facts(iid, now, families=None, *, provider="codex", model=None, ordered_fix=None):
     """The hand door needs one item, even if it has no automatic lane check. families: see list_dispatch._off."""
     import detached_helper as DH
     import list_dispatch as LD
@@ -2511,8 +2515,9 @@ def hand_facts(iid, now, families=None, *, provider="codex", model=None):
     mw = MW.reading(it, known, ledger_model.ITEMS)
     mod = mw.get("mod")
     work = LD.work_of(it, mw)
-    off, unreadable = LD._off(iid, mod, work, families=families, provider=provider, model=model)
-    held = LD.held_work(it, known, ledger_model.ITEMS)
+    order_kw = {"ordered_fix": ordered_fix} if ordered_fix else {}
+    off, unreadable = LD._off(iid, mod, work, families=families, provider=provider, model=model, **order_kw)
+    held = LD.held_work(it, known, ledger_model.ITEMS, **order_kw)
     def unit_live(unit):
         rec = DH.read_record(unit)
         return rec is None or DH.live_status(rec) in ("launching", "running")
@@ -2529,7 +2534,7 @@ def hand_facts(iid, now, families=None, *, provider="codex", model=None):
 
 
 def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=None, cfg=None, fx=None, now=None,
-         routed=False, host=None, build_mod=None, sealed_steward=None, game=None, wake_on_end=False):
+         routed=False, host=None, build_mod=None, sealed_steward=None, game=None, wake_on_end=False, ordered_fix=None):
     """Share the applied tick's lock and persist the same lane record."""
     import list_dispatch as LD
 
@@ -2585,12 +2590,13 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
                 LD._write(path, st)
         if rec.get("state") in ("queued", "sent", "built", "landing"):
             return refuse("the lane already holds this item (%s)" % rec["state"])
-        facts = fx["facts"](st) if "facts" in fx else hand_facts(iid, now, provider=provider, model=model)
+        order_kw = {"ordered_fix": ordered_fix} if ordered_fix else {}
+        facts = fx["facts"](st) if "facts" in fx else hand_facts(iid, now, provider=provider, model=model, **order_kw)
         item = (facts.get("items") or {}).get(iid)
         if (build_mod and "facts" not in fx and item
                 and ("family:%s" % LD.FAMILY) in str(item.get("off") or "")):
             # mod work that the Maturation tick sends: the ticket lane's family switch does not decide it
-            facts = hand_facts(iid, now, families=("detached",), provider=provider, model=model)
+            facts = hand_facts(iid, now, families=("detached",), provider=provider, model=model, **order_kw)
             item = (facts.get("items") or {}).get(iid)
         if not item:
             return refuse("no open ledger item")
@@ -2636,7 +2642,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
                 return refuse(str(exc))
             queue_routed(cst, iid, provider, model, host, now, brief=brief, sandbox=sandbox, paths=paths,
                          build_mod=build_mod, effort=effort, sealed_steward=sealed_steward,
-                         game=game, wake_on_end=wake_on_end)
+                         game=game, wake_on_end=wake_on_end, **order_kw)
             persist = lambda: LD._write(path, st)
             persist()
             try:
@@ -2672,7 +2678,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
 
 
 def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None, paths=None, build_mod=None,
-                 effort=None, sealed_steward=None, game=None, wake_on_end=False):
+                 effort=None, sealed_steward=None, game=None, wake_on_end=False, ordered_fix=None):
     """Write one routed whole-job request in the lane state (`queued`, waiting for pickup): the record that `send`
     (`work_router.py send`) writes, and that the ticket lane writes for a ticket the router's plan gave to Gemini or
     Codex (list_dispatch.router_sends). dispatch_queued picks it up; every applied tick tries it again. -> the record."""
@@ -2693,6 +2699,8 @@ def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None
     pool = GL.pool_of(model) if provider == "gemini" else "codex"
     request = dict(brief=brief, sandbox=sandbox, provider=provider, model=model, account=pool,
                    preferred=host, paths=list(paths or ()))
+    if ordered_fix:
+        request["ordered_fix"] = ordered_fix
     if build_mod:       # a Stage 3 build of this mod: never placed on the Work Desktop (whole_jobs.place)
         request["build_mod"] = build_mod
     if effort:          # named effort from router or climb (Codex: model_reasoning_effort; Gemini's is in its model id)
@@ -3341,6 +3349,8 @@ def host_start(attempt, packet):
         now = time.time()
         build_mod = packet.get("build_mod")
         identity = {"provider": packet.get("provider") or "codex", "model": packet.get("model")}
+        if packet.get("direct") and packet.get("ordered_fix"):
+            identity["ordered_fix"] = packet["ordered_fix"]
         f = mod_facts(iid, now, build_mod, **identity) if packet.get("direct") else hand_facts(iid, now, **identity)
         it = f["items"].get(iid)
         if packet.get("direct"):

@@ -25,6 +25,19 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 
 ## PROMISES
 
+- **hand_send_carries_ordered_fix_past_temporary_stop.** `work_router.py send --ordered-fix WHY` uses
+  `detached_helper.hand_order_pass` for authority. The order survives preview, the durable queue, pickup,
+  transport and control admission for Codex and Gemini. The admitted spec lets the job's fresh reader and
+  judge read the same order through `control.gate_order`; the mod's Temporary Stop stays set.
+- **hand_send_without_order_still_refuses_temporary_stop.** A send or preview with no order still refuses a stopped mod.
+- **hand_send_order_never_passes_standing_or_owner_hold.** An ordered send or preview still refuses a standing hold
+  or an OWNER hold. `control.ordered_fix_passes` decides the stop exception for every caller.
+- **hand_send_order_requires_conductor_window_or_owner.** A launched run or another seat cannot give
+  `send --ordered-fix`; the Conductor window and OWNER can. The order records who gave it and why.
+
+Offline simulation: yes; `selftest_whole_jobs.py` uses a temporary control store and ledger projection,
+with transport and provider calls replaced by fixtures. Enforced by: `selftest_whole_jobs.py`.
+
 - **whole_send_uses_measured_room_and_ticket_order.** An open Codex-ordered item with a non-selftest
   check reaches the whole runner. An over-line host, missing tools, a conflicting order, a stop or
   an existing claim keeps it from starting there.

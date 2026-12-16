@@ -1476,11 +1476,167 @@ def t_a_whole_job_takes_and_releases_its_ledger_lease():
             assert not called, "provider must not start when another worker holds a live lease"
 
 
+@contextlib.contextmanager
+def ordered_send_fixture():
+    """Real ledger projection, holds and control decisions; no transport or provider starts."""
+    import control as C
+    import detached_helper as DH
+    import mod_work as MW
+    import start_check as SC
+    import work_bundle as WB
+    import whole_jobs as WJ
+    import gemini_lane as GL
+
+    events = [dict(event="file", seat="BENCH", id=ITEM, title="Fix ModA", kind="task", needs="offline",
+                   ts=model.stamp(NOW - 100), **{"for": "BENCH"}),
+              dict(event="home", seat="BENCH", id=ITEM, home="mod:ModA", group="fixture",
+                   flag="LOOKS CURRENT", ts=model.stamp(NOW - 90))]
+    items = model.replay(events, strict=True).items
+    with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack:
+        root = Path(directory)
+        env = {"RM_CONTROL_DB": str(root / "control.db"), "RM_CONTROL_SNAPSHOT": "",
+               "RM_OWNER_HOLD_FILE": "", "RM_ROLE_UNIT": "", "RIMFLOW_SEAT": "BENCH", "AGENT_SEAT": "BENCH"}
+        stack.enter_context(patch.dict(os.environ, env))
+        C.init()
+        for obj, name, value in ((model, "ITEMS", directory), (SC, "read_items", items),
+                                 (MW, "mods", {"ModA"}), (LD, "_mods", ["ModA"]),
+                                 (LD, "sdir", directory), (LD, "load_cfg", {"machine_load_per_core": 1}),
+                                 (LD, "load_now", WJ.PR.value(2)), (LD, "_paused", None),
+                                 (LD, "_game_paused", (None, None)), (LD, "_paused_class", (None, None)),
+                                 (WB, "all_bundles", {}), (DH, "item_held", None),
+                                 (WR, "ticket_is_published", True), (WJ, "local_host", WR.ARCH),
+                                 (WJ, "owned_paths", []), (GL, "pool_room_refusal", None)):
+            if callable(getattr(obj, name)):
+                stack.enter_context(patch.object(obj, name, return_value=value))
+            else:
+                stack.enter_context(patch.object(obj, name, value))
+        packets = []
+        fx = {"whole_room": lambda h, p: dict(load=2, cores=18), "whole_records": lambda: ([], {}),
+              "codex_advice": lambda: {"state": "OK"}, "codex_policy": lambda: ({"rev": 1}, None),
+              "codex_remote_launch": lambda h, p: (packets.append(dict(p, host=h)) or (0, "", WJ.unit_of(p))),
+              "agy_pools": lambda now: {}, "control_db": env["RM_CONTROL_DB"]}
+        original_send = CL.send
+        stack.enter_context(patch.object(CL, "send", side_effect=lambda *a, **kw: original_send(*a, **kw, fx=fx)))
+        C.switch("mod:ModA", True, "wait for saved maps")
+        yield C, packets, fx, root
+
+
+def _send_ordered_cli(provider="codex", ordered=True, dry=False):
+    args = ["send", ITEM, "--provider", provider, "--host", WR.STEVE]
+    if ordered:
+        args += ["--ordered-fix", "Conductor: repair the saved maps"]
+    if dry:
+        args += ["--dry-run"]
+    with contextlib.redirect_stdout(io.StringIO()) as out:
+        code = WR.main(args)
+    return code, json.loads(out.getvalue())
+
+
+def t_hand_send_carries_ordered_fix_past_temporary_stop():
+    import whole_jobs as WJ
+    for provider in ("codex", "gemini"):
+        with ordered_send_fixture() as (C, packets, fx, root):
+            code, reply = _send_ordered_cli(provider, dry=True)
+            assert code == 0 and reply["decision"] == "admissible", reply
+            assert not packets
+            fx["whole_room"] = lambda h, p: dict(load=100, cores=18)
+            code, reply = _send_ordered_cli(provider)
+            assert code == 0 and reply["decision"] == "queued", reply
+            assert not packets, "a busy host keeps the request queued"
+            st = LD.saved_status("state.json")
+            cst = st["codex_lane"]
+            request = cst["items"][ITEM]["request"]
+            fx["whole_room"] = lambda h, p: dict(load=2, cores=18)
+            facts = CL.mod_facts(ITEM, NOW, None, provider=provider, model=request.get("model"),
+                                 ordered_fix=request["ordered_fix"])
+            CL.dispatch_queued({"machine_load_per_core": 1}, cst, ITEM, facts, NOW,
+                               dict(fx, persist_lane=lambda: LD._write(str(root / "state.json"), st)))
+            packet, = packets
+            order = {"why": "Conductor: repair the saved maps", "by": "conductor"}
+            assert packet["ordered_fix"] == order, packet
+            assert LD.saved_status("state.json")["codex_lane"]["items"][ITEM]["request"]["ordered_fix"] == order
+            job = root / "job"
+            job.mkdir()
+            (job / "job.json").write_text(json.dumps(packet))
+            admitted = []
+            def launch(args, spec, **kw):
+                answer = C.admit(spec)
+                assert answer["ok"], answer
+                admitted.append(spec)
+                return subprocess.CompletedProcess([], 0, "", "")
+            with patch.object(C, "launch_unit", side_effect=launch):
+                assert CL.launch_work(ITEM, str(job))[0] == 0
+            assert admitted[0]["ordered_fix"] == order, admitted
+            import fresh_read_beside as FRB
+            with patch.dict(os.environ, RM_ROLE_UNIT=WJ.unit_of(packet)), \
+                    patch.object(FRB, "_mod_of_rel", return_value="ModA"):
+                gate = FRB.check_stops(["src/RimMandrake/ModA/code.py"])
+                assert gate["order"]["why"] == order["why"], gate
+            with C.read() as db:
+                got = C.gate_order(db, ["ModA"], env={"RM_ROLE_UNIT": WJ.unit_of(packet)})
+                assert got and got["why"] == order["why"] and got["by"] == "conductor", got
+            assert C.blocked_with_order({"family": "card_look", "mod": "ModA"}, "card_look",
+                                        env={"RM_ROLE_UNIT": WJ.unit_of(packet)}) is None
+            # Pickup reads the persisted authority even though the coordinator is a launched program.
+            with patch.dict(os.environ, RM_ROLE_UNIT="rm-role-tick"), patch.object(CL, "share", return_value=(True, "")), \
+                    patch("gemini_lane.read_augur_pools", return_value={}):
+                assert WJ.pickup(packet)["why"] is None
+            with patch.object(WJ, "local_room", return_value={"load": 2, "cores": 18}), \
+                    patch.object(CL, "host_job", return_value=str(root / "host")), \
+                    patch.object(CL, "launch_work", return_value=(0, "", WJ.unit_of(packet))) as start:
+                assert not CL.host_start(packet["attempt"], packet)["refused"]
+                start.assert_called_once()
+            with patch.object(WJ, "local_room", return_value={"load": 2, "cores": 18}), \
+                    patch.object(WJ, "claim_lease", return_value=(None, "provider boundary reached")):
+                reading = WJ.run(dict(packet, route_protocol=0))
+                assert reading["reason"] == "provider boundary reached", reading
+            assert C.switches()[0]["scope"] == "mod:ModA", "the stop stays set"
+
+
+def t_hand_send_without_order_still_refuses_temporary_stop():
+    with ordered_send_fixture() as (_, packets, _, _):
+        for dry in (True, False):
+            code, reply = _send_ordered_cli(ordered=False, dry=dry)
+            assert code == 4 and reply["decision"] == "refused", reply
+        assert not packets
+
+
+def t_hand_send_order_never_passes_standing_or_owner_hold():
+    for layer, extra in (("control", {"standing": {"rule": "faction work waits"}}), ("owner", {})):
+        with ordered_send_fixture() as (C, packets, _, _):
+            C.switch("mod:ModA", True, "standing rule", layer=layer, extra=extra,
+                     owner_said="hold ModA" if layer == "owner" else None)
+            for dry in (True, False):
+                code, reply = _send_ordered_cli(dry=dry)
+                assert code == 4 and reply["decision"] == "refused", reply
+            assert not packets
+            assert C.blocked({"family": CL.FAMILY, "mod": "ModA", "ordered_fix": {"why": "fix", "by": "conductor"}})
+
+
+def t_hand_send_order_requires_conductor_window_or_owner():
+    import whole_jobs as WJ
+    for env in ({"RM_ROLE_UNIT": "rm-worker", "RIMFLOW_SEAT": "BENCH"},
+                {"RM_ROLE_UNIT": "", "RIMFLOW_SEAT": "FOUNDRY", "AGENT_SEAT": "FOUNDRY"}):
+        with ordered_send_fixture() as (_, packets, _, _), patch.dict(os.environ, env):
+            for dry in (True, False):
+                code, reply = _send_ordered_cli(dry=dry)
+                assert code == 4 and "Conductor window" in reply["why"], reply
+            assert not packets
+    with ordered_send_fixture(), patch.dict(os.environ, RIMFLOW_SEAT="OWNER"), \
+            patch.object(WJ, "local_host", return_value=WR.STEVE), patch.object(WJ, "request", return_value={"decision": "queued"}) as remote:
+        assert _send_ordered_cli()[0] == 0
+        assert remote.call_args.args[2]["ordered_fix"]["by"] == "owner"
+
+
 def main():
     import control
     import control_settings as CS
 
-    tests = (t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
+    tests = (t_hand_send_carries_ordered_fix_past_temporary_stop,
+                 t_hand_send_without_order_still_refuses_temporary_stop,
+                 t_hand_send_order_never_passes_standing_or_owner_hold,
+                 t_hand_send_order_requires_conductor_window_or_owner,
+                 t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
                  t_an_uncertain_send_keeps_one_claim,
                  t_routed_unit_and_fleet_folder_have_the_ticket_title,
                  t_whole_jobs_appear_in_work_in_hand, t_incidental_mod_mentions_do_not_hold_whole_jobs,
