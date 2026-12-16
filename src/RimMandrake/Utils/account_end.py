@@ -50,9 +50,9 @@ def burn_of(rows, account, now, cfg, since=None):
             continue
         if t is not None and (since is None or t >= since) and t <= now + 60 and isinstance(u, (int, float)) and not isinstance(u, bool):
             rd.append((t, float(u), rs))
-    none = {"rate": None, "stale": True, "age_s": None, "span_min": None}
+    none = stale_burn("")
     if not rd:
-        return {**none, "why": "no measured reading of %s" % account}
+        return stale_burn("no measured reading of %s" % account)
     rd.sort()
     t1, u1, rs = rd[-1]
     age = max(0.0, now - t1)
@@ -79,7 +79,7 @@ def read_burn(account, now, cfg, path=None, since=None):
             f.seek(max(0, f.tell() - SERIES_TAIL))
             lines = f.read().decode("utf-8", "replace").splitlines()
     except OSError as e:
-        return {"rate": None, "stale": True, "age_s": None, "span_min": None, "why": "series unreadable: %s" % e}
+        return stale_burn("series unreadable: %s" % e)
     rows = []
     for ln in lines:
         try:
@@ -110,11 +110,6 @@ def warning_line(line, burn, cfg):
     if burn is None or burn.get("stale") or burn.get("rate") is None or burn["rate"] > fast_rate(base, cfg):
         return base + (cfg["warn_fast_pct"] - cfg["warn_pct"])
     return base
-
-
-def target_line(line, cfg):
-    """No switch lands on an account at or under this: it would be warned at once."""
-    return max(line, cfg["warn_fast_pct"])
 
 
 def safe_rate(burn, cfg):

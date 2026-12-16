@@ -65,8 +65,8 @@ PLANTS = [
     ("each-step-is-recorded-once", S, '                state.pop("account_end", None)\n                save_state(state)\n        rec["result"], rc = res, 0 if ok',
      '        rec["result"], rc = res, 0 if ok'),
     ("an-order-spends-no-trial-and-blocks-nothing", A, 'if r["family"] in FAMILIES]', ']'),
-    ("an-order-spends-no-trial-and-blocks-nothing", C, '''                      (u, r["id"] if r else None, mode, act["id"], why.strip(), now, deadline))
-''', '''                      (u, r["id"] if r else None, mode, act["id"], why.strip(), now, deadline))
+    ("an-order-spends-no-trial-and-blocks-nothing", C, '''                                                       deadline, "pending" if ended_at is None else "done", ended_at))
+''', '''                                                       deadline, "pending" if ended_at is None else "done", ended_at))
             c.execute("INSERT OR IGNORE INTO voids VALUES (?,?,?,?,?,?)", (u, None, act["id"], why, None, now))
 '''),
     ("a-wrapped-run-is-carried-on-after-the-switch", L, '    waits_for = account_end_wait(now, plan_dir, carried=not new_account_gate)',
