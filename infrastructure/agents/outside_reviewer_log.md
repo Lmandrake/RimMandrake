@@ -16709,3 +16709,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_end_receipt_off_result.py` whole beside `control.py` (`launch_unit`, `permit_sync`, `condition`, `ended`, `_hook_quiet`, `_receipt`) and `role_launch.py` (`read_result`). `style_door.py` reads GREEN (`NO PAGE`, standalone regression selftest for `RIMMANDRAKE_MOVE_END_RECEIPT_OFF_RESULT_FILE_ROLES_FAILED`), and `selftest_end_receipt_off_result.py` passes (`PASS selftest_end_receipt_off_result`, ~1.17 s) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, exercising real `systemd-run --user` units with `StandardOutput=file:`/`StandardError=file:` against an isolated temp DB/permit dir and verifying byte-identical result files, empty stderr, control-store `ended` state and `rm-control` journal receipt, empty output, truncated output with stderr preserved, and temp-dir cleanup. Found no broken promise, test gap, wrong claim, live-state write, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: Archmagi (nothing)
+
+
+
+## PREFLIGHT   Wed Dec 16 12:10:54 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `7b9465c29 -> 4e672ab28d`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2803 matched`; 2548 read, 255 flagged), Kind 4 `rulings.csv` (336 BARE rows, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 136 mod audit files). No jobs left in Kinds 1-5 at `4e672ab28d`.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
