@@ -431,6 +431,25 @@ def check_walk_dense_stage_verifies_site_census():
           rc_bad == 1 and "Hive39082" in out.getvalue(),
           (rc_bad, out.getvalue()))
 
+    def run(reply):
+        said = io.StringIO()
+        with patch.object(SM, "connect", return_value=CensusBridge(reply)), patch.object(SM, "make", return_value=0), \
+             redirect_stdout(said):
+            rc = WDS.main(["--game", "ArchSmall"])
+        return rc, said.getvalue()
+
+    rc1, said1 = run(dict(clean, maps=[
+        clean["maps"][0],
+        dict(clean["maps"][1], conditions=[{"def": "WindyGameCondition", "forcedWeather": False}]),
+    ]))
+    check("walk_dense_stage_refuses_dirty_stage_map1_from_site_census",
+          rc1 == 1 and "WindyGameCondition" in said1, (rc1, said1))
+    for name, reply in (("failed", {"success": False, "message": "census did not answer"}),
+                        ("partly_unread", dict(clean, readErrors=["map 1 conditions: NullReferenceException"]))):
+        rc2, said2 = run(reply)
+        check("walk_dense_stage_could_not_look_on_%s_census" % name,
+              rc2 == 2 and "COULD NOT LOOK:" in said2, (rc2, said2))
+
 
 def check_walk_turn_north_declares_and_releases_calm_before_early_save():
     """walk_turn_north must declare its intentional fires and RM_SmokySky for scene.open, and dense.run's early-look

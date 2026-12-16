@@ -722,6 +722,15 @@ def t_an_open_line_comes_from_a_row_not_passed():
     labels, notes = W.walk_labels([("M", LB_CFG)], read=lambda m: (None, {}, "no file at test_table.json"))
     check("an_unread_table_says_so", all(any("UNMEASURED" in o and "test_table" in o for o in l["open"]) for l in labels),
           str([l["open"] for l in labels]))
+    # an offline row speaks through its `runs_today`: FAIL and never run each give an OPEN line
+    off = dict(LB_TT, tests=dict(LB_TT["tests"], T_RED={"kind": "offline", "observes": "red offline",
+                                                        "runs_today": {"result": "FAIL"}},
+                                 T_NEVER={"kind": "offline", "observes": "never run offline"}),
+               bars=[dict(b, decides=b["decides"] + ["T_RED", "T_NEVER"]) if b["id"] == "bar_b" else b
+                     for b in LB_TT["bars"]])
+    offl = W.open_lines(pair, off, LB_CARRIED)
+    check("a_failed_offline_row_gives_an_open_line", any(l.startswith("T_RED FAIL") for l in offl), str(offl))
+    check("an_unrun_offline_row_gives_an_open_line", any(l.startswith("T_NEVER UNRUN") for l in offl), str(offl))
 
 
 def t_a_label_size_is_tiny_small_or_medium():
