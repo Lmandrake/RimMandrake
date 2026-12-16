@@ -166,19 +166,25 @@ def main():
             save_path = saves / "Colony1.rws"
             save_path.write_bytes(save_bytes)
 
+            config_paths = [cfg / "ModsConfig.xml", cfg / "LastPlayedVersion.txt"]
+            config_before = {path: path.read_bytes() for path in config_paths}
             rc_dry, _ = run_cli([])
+            for path, original in config_before.items():
+                check("dry-run leaves %s bytes unchanged" % path.name,
+                      path.read_bytes() == original)
             check("dry-run leaves save bytes unchanged",
                   rc_dry == 0 and save_path.read_bytes() == save_bytes)
 
-            rc_apply, out_apply = run_cli(["--apply"])
+            rc_apply, out_apply = run_cli(["--apply", "--saves", "Colony1", "Colony1.rws"])
             after = save_path.read_bytes()
-            check("apply prefers runtime rev591, escapes &, preserves tail bytes, creates backup",
+            check("duplicate save selectors preserve the original backup",
+                  Path(str(save_path) + sms.BACKUP_SUFFIX).read_bytes() == save_bytes)
+            check("apply prefers runtime rev591, escapes &, preserves tail bytes",
                   rc_apply == 0
                   and b"<gameVersion>1.6.4871 rev591</gameVersion>" in after
                   and b"<li>Rocks &amp; Sand</li>" in after
                   and b"<li>42</li>" in after
-                  and after.endswith(tail_bytes)
-                  and Path(str(save_path) + sms.BACKUP_SUFFIX).read_bytes() == save_bytes,
+                  and after.endswith(tail_bytes),
                   "rc=%s out=%r" % (rc_apply, out_apply))
 
             rc_idem, out_idem = run_cli([])

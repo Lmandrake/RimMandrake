@@ -388,7 +388,8 @@ def list_saves(selector):
         if not hit:
             die("no save named %r in %s" % (want, SAVES))
         picked.append(os.path.join(SAVES, hit[0]))
-    return picked
+    # Back up each save once, even when both its stem and filename were given.
+    return list(dict.fromkeys(picked))
 
 
 # ------------------------------------------------------------------ reporting
