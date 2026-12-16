@@ -123,4 +123,9 @@ tests run the real program on real git, a local bare origin with real branches.
   fetch) and 10:12 PM PST (the publish); each failed the unit and raised a timer incident.
   Any other fetch or publish error runs once and fails the beat at once, naming its cause. Test of the same name:
   `t_a_lost_race_is_run_again`; it replays on the parent of the fix with `--subject <rev>` (the class guard).
+- **file-reads-take-one-git-call-per-branch.** A beat reads the files of one branch (its base and tip texts, and for a
+  branch that changes code the texts at tip, main and base) with one `git cat-file --batch` call, main's texts with one
+  more, and the receipts on main with one more; the plan is the same as reading each file alone. The measurement (waste
+  read 57, 2026-12-16, 310 branches): 2,480 git calls before, 895 after, the same plan. Test of the same name:
+  `t_file_reads_take_one_git_call_per_branch`.
 Later lists beside this page: `polish.md`; `next_version.md` (none yet).

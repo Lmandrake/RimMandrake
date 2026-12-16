@@ -82,11 +82,38 @@ def git(root, *args, ok_codes=(0,)):
     return r.stdout
 
 
+def blobs(root, wanted):
+    """[(rev, path)] -> [the file's text at rev, or None when rev has no such file], read by one git call.
+    A beat over 310 branches read each file with an ls-tree and a show: 1,858 of its 2,480 git calls (waste read 57)."""
+    if not wanted:
+        return []
+    feed = "".join("%s:%s\n" % (rev, path) for rev, path in wanted).encode("utf-8")
+    try:
+        r = _run(["git", "-C", root, "cat-file", "--batch"], input=feed, capture_output=True, timeout=GIT_TIMEOUT_S)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise CouldNotLook("git cat-file: %s" % e)
+    if r.returncode:
+        raise CouldNotLook("git cat-file exit %d: %s" % (r.returncode, r.stderr.decode("utf-8", "replace").strip()))
+    out, at, texts = r.stdout, 0, []
+    for _ in wanted:
+        end = out.find(b"\n", at)
+        if end < 0:
+            raise CouldNotLook("git cat-file: its answer stopped short")
+        head = out[at:end].split()
+        at = end + 1
+        if len(head) != 3 or not head[2].isdigit():   # "<rev:path> missing" (or ambiguous): no such file
+            texts.append(None)
+            continue
+        size = int(head[2])
+        body = out[at:at + size].decode("utf-8", "replace")
+        at += size + 1
+        texts.append(body.replace("\r\n", "\n").replace("\r", "\n"))   # the newlines git show gave in text mode
+    return texts
+
+
 def blob(root, rev, path):
     """-> the file's text at rev, or None when rev has no such file."""
-    if not git(root, "ls-tree", "--name-only", rev, "--", path).strip():
-        return None
-    return git(root, "show", "%s:%s" % (rev, path))
+    return blobs(root, [(rev, path)])[0]
 
 
 def lines(text):
@@ -149,15 +176,12 @@ def read_branch(root, main, name, tip):
             s, p = ln.split("\t", 1)
             paths.append((s, p))
     files = {}
-    for s, p in paths:
-        if s == "D":
-            continue
-        if allowed(p):
-            files[p] = (blob(root, base, p), blob(root, tip, p))
-        elif p.startswith(DEF_AUDIT):
-            tip_text = blob(root, tip, p)
-            if zero_finding_audit(p, tip_text):
-                files[p] = (blob(root, base, p), tip_text)
+    read = [p for s, p in paths if s != "D" and (allowed(p) or p.startswith(DEF_AUDIT))]
+    texts = blobs(root, [(rev, p) for p in read for rev in (base, tip)])
+    for i, p in enumerate(read):
+        base_text, tip_text = texts[2 * i], texts[2 * i + 1]
+        if allowed(p) or zero_finding_audit(p, tip_text):
+            files[p] = (base_text, tip_text)
     return {"name": name, "tip": tip, "base": base, "paths": paths, "files": files}
 
 
@@ -258,16 +282,16 @@ def change_on_main(root, main, b, foreign):
     """-> True when the branch's change to its foreign paths is on main: each line that the tip adds to a file (a line
     its base lacks) is a line of main's file, and a file the tip deletes is gone from main. Main may move on around a
     landed change; a later edit of an added line reads False, and the branch then waits, which a receipt clears."""
-    for path in foreign:
-        tip_text = blob(root, b["tip"], path)
-        main_text = blob(root, main, path)
+    texts = blobs(root, [(rev, path) for path in foreign for rev in (b["tip"], main, b["base"])])
+    for i, path in enumerate(foreign):
+        tip_text, main_text, base_text = texts[3 * i:3 * i + 3]
         if tip_text is None:
             if main_text is not None:
                 return False
             continue
         if main_text is None:
             return False
-        base_text = blob(root, b["base"], path)   # None: the tip made the file, so each of its lines is added
+        # base_text None: the tip made the file, so each of its lines is added
         base_lines = set() if base_text is None else set(x.rstrip() for x in base_text.split("\n"))
         main_lines = set(x.rstrip() for x in main_text.split("\n"))
         if any(x.rstrip() not in main_lines for x in tip_text.split("\n") if x.rstrip() not in base_lines):
@@ -291,18 +315,19 @@ def plan(root, fetch=True, main="origin/main"):
     read = [dict(read_branch(root, main, n, t), time=ct) for n, t, ct in rows]
     for b in read:
         paths |= set(b["files"])
-    main_text = {p: blob(root, main, p) for p in sorted(paths)}
+    main_text = dict(zip(sorted(paths), blobs(root, [(main, p) for p in sorted(paths)])))
     cur = {p: t for p, t in main_text.items() if t is not None}
     landing = []
     receipt_paths = set(git(root, "ls-tree", "-r", "--name-only", main, "--", RECEIPTS).splitlines())
+    held = [b["tip"] for b in read if "%s/%s.txt" % (RECEIPTS, b["tip"]) in receipt_paths]
+    receipts = dict(zip(held, blobs(root, [(main, "%s/%s.txt" % (RECEIPTS, t)) for t in held])))
     for b in read:
         row = {"branch": PREFIX + b["name"], "tip": b["tip"][:12], "full_tip": b["tip"],
                "paths": [p for _, p in b["paths"]]}
         out["branches"].append(row)
         # a reader's receipt decides its tip first: a refused tip stays off main whatever rule would land it
-        receipt_path = "%s/%s.txt" % (RECEIPTS, b["tip"])
-        if receipt_path in receipt_paths:
-            receipt = git(root, "show", "%s:%s" % (main, receipt_path)).rstrip("\n")
+        if b["tip"] in receipts:
+            receipt = (receipts[b["tip"]] or "").rstrip("\n")
             disposition, _, name = receipt.partition(" ")
             if disposition in ("landed", "refused") and name == row["branch"]:
                 row["class"], row["why"] = disposition, "reader receipt on main for this tip"

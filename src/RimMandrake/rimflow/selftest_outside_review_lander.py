@@ -684,13 +684,44 @@ def t_a_zero_finding_def_audit_lands():
         w.done()
 
 
+def t_file_reads_take_one_git_call_per_branch():
+    """Waste read 57 (2026-12-16): a beat over 310 branches started 2,480 git processes, 1,858 of them an ls-tree and a
+    show for each file read. The files of one branch are read in one git call; the plan is unchanged."""
+    w = World()
+    real = getattr(L, "_run", subprocess.run)
+    try:
+        for n in range(3):
+            w.branch("R%d" % n, None, append={REC: rec(10 + n) + "\n", LOG: "\n## R%d\n- result: ran\n" % n})
+        w.branch("CODE", {"src/x.py": "x = 5\n"})
+        git(w.land, "fetch", "-q", "origin", "+refs/heads/outside-review/*:refs/remotes/origin/outside-review/*")
+        git(w.land, "fetch", "-q", "origin", "main")
+        seen = []
+
+        def counting(cmd, **kw):
+            seen.append(cmd[3])
+            return real(cmd, **kw)
+        L._run = counting
+        p = L.plan(w.land, fetch=False)
+        reads = sum(1 for v in seen if v in ("ls-tree", "show", "cat-file"))
+        check(reads <= 4 + 1 + 1 + 1, "file reads take one git call per branch, one for main and two for receipts",
+              (reads, seen))
+        check([b["class"] for b in p["branches"]] == ["lands", "lands", "lands", "waits"],
+              "the plan's classes are unchanged", [b["class"] for b in p["branches"]])
+        check(p["writes"].get(REC) == "\n".join([rec(0)] + [rec(10 + n) for n in range(3)] + [""]),
+              "the joined records are unchanged", p["writes"].get(REC))
+        check("## R2" in (p["writes"].get(LOG) or ""), "the log is taken as before", p.get("log"))
+    finally:
+        L._run = real
+        w.done()
+
+
 def main():
     for t in (t_records_only_branch_lands, t_a_landed_branch_is_skipped, t_the_log_never_loses_a_line,
               t_a_reader_receipt_disposes_of_one_tip, t_polish_merges_or_waits, t_a_bad_record_waits, t_a_waiting_branch_is_named_once,
               t_a_failed_filing_names_it_once_and_files_again, t_settled_reads_the_plan,
               t_pause_and_off_stop_it, t_could_not_look_is_not_zero, t_a_landing_that_publish_missed_counts,
               t_a_behind_clone_levels_first, t_main_moves_after_planning, t_a_lost_race_is_run_again,
-              t_a_zero_finding_def_audit_lands):
+              t_a_zero_finding_def_audit_lands, t_file_reads_take_one_git_call_per_branch):
         print(t.__name__)
         t()
     print("FAIL: %d check(s) failed" % len(FAILS) if FAILS else "ALL PASS")
