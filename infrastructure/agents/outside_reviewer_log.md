@@ -16556,3 +16556,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/seat_model.py` whole beside `design/specs/2026-12-09-seat-model-in-store/boundary.md`, `src/RimMandrake/Utils/selftest_seat_model_from_store.py`, and its callers (`control.py`, `role_models.py`, `control_settings.py`, `effort.py`, `seat_restart.py`, `dispatcher.py`, `install_wt_seat_profiles.py`, `seat_loop.sh`, `messenger_loop.sh`). `style_door.py` reads GREEN, `boundary_check.py` covers 6 of 6 promises, and `selftest_seat_model_from_store.py` passes (7 tests, 0 failures) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified `set_seat` idempotency replay and `main()` exit codes (`0` / `REFUSED`). Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: Archmagi (nothing)
+
+
+
+## SCAN_UNREAD_PIPELINE close-remainder and half-made-pool-clone (3 files)   Wed Dec 16 09:23:58 PST 2026
+- files: src/RimMandrake/rimflow/close_remainder.py, src/RimMandrake/rimflow/selftest_close_remainder.py, design/specs/2026-11-23-half-made-pool-clone/boundary.md
+- result: TEST GAP
+- what: Read `close_remainder.py`, `selftest_close_remainder.py`, and `design/specs/2026-11-23-half-made-pool-clone/boundary.md` whole beside `design/specs/2026-11-24-close-files-its-remainder/boundary.md`, `cli.py`, `detached_helper.py`, `scratch_clone.py`, and `selftest_take_clone_half_made.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 10/10 close-files-its-remainder and 9/9 half-made-pool-clone promises. Found a Reason 2 test gap in `selftest_close_remainder.py::t_a_program_close_files_no_remainder_from_a_note_older_than_the_runs_newest_commit`: the promise states that when git cannot be read, the note is read as before, and that a commit touching only ledger shards leaves the note read, but neither unreadable git (non-zero `git log` or missing cwd) nor a mixed code+ledger commit was tested. Added both checks in `61cd772d74be`, confirmed 3 of 3 planted faults fail (`nonzero_git_log`, `missing_git_cwd`, `mixed_ledger_and_code`), and verified `selftest_close_remainder.py` (`PASS (0 failed)`) and `selftest_take_clone_half_made.py` (`PASS: 0 failure(s) of 32 checks read`) pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked all three files clean (`RESULT: 5 left of 2803 matched`).
+- landed: main 61cd772d74be (test gap fix); main (3 clean records and this log entry)
+- machine: nothing
