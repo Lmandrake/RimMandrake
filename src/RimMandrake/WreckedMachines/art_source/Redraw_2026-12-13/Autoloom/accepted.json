@@ -1,6 +1,6 @@
 {
   "machine": "Autoloom",
-  "judge": "ACCEPTED.json",
+  "judge": "source_status.json",
   "slots": [
     {
       "file": "Wrecked_south.png",

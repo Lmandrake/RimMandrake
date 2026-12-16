@@ -36,6 +36,6 @@ The generic single-scale fit left Kludged south 6.1 percent wider in aspect than
 
 ## Source-art outcome
 
-All sixteen conformed grade/facing sprites pass the unchanged sprite validator. Four Pristine views retain the initial independent KEEP and their exact bytes. The twelve new-grade focused repairs received KEEP from Gemini 4 Neon; focused_judge.json holds the read and its well-formed refusal contract, while focused_judge_raw.json preserves the returned record before path and criterion-map form repair. ACCEPTED.json binds the selected files, hashes, prompts and evidence. review_32_r2.png and review_128_r2.png are the accepted offline scale sheets. All raw outside output paths remain in raw_outputs.json.
+All sixteen conformed grade/facing sprites pass the unchanged sprite validator. Four Pristine views retain the initial independent KEEP and their exact bytes. The twelve new-grade focused repairs received KEEP from Gemini 4 Neon; focused_judge.json holds the read and its well-formed refusal contract, while focused_judge_raw.json preserves the returned record before path and criterion-map form repair. source_status.json binds the selected files, hashes, prompts and evidence. review_32_r2.png and review_128_r2.png are the accepted offline scale sheets. All raw outside output paths remain in raw_outputs.json.
 
 The root run installs the graphics through the art ledger, binds the Refurbished and Original texPaths, and stages the live walk and rotation grid. This source-art unit has not been seen in the running game.
