@@ -1014,17 +1014,26 @@ def main():
         wrong = decide(K, work / "unit", loud=True)
         eq(wrong, [], "every ledger decision on hand-built traces and real files")
         mutants(work)
-        shim_writes(K, work / "shim")
         blind_run_reader(work / "blind")
-        fixture(work / "repo")
-        counterexamples(work / "second")
         sys.path.insert(0, str(HERE.parent / "rimflow"))
         import incident as IN
         eq(IN.route_of(IN.load_table(), "selftest_false_hit").get("reader") is not None, True, "a false hit reaches a reader")
+        if sys.platform == "linux":
+            shim_writes(K, work / "shim")
+            fixture(work / "repo")
+            counterexamples(work / "second")
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    print(f"{'FAIL' if FAILS else 'ok'}: selftest_known_results - {len(FAILS)} failed")
-    return 1 if FAILS else 0
+    if FAILS:
+        print(f"FAIL: selftest_known_results - {len(FAILS)} failed")
+        return 1
+    if sys.platform != "linux":
+        sys.path.insert(0, str(HERE))
+        import unmeasured_exit as UE
+        print(f"Linux LD_PRELOAD shim checks skipped on {sys.platform} — {UE.UNMEASURED_PHRASE}")
+        return UE.UNMEASURED_RC
+    print("ok: selftest_known_results - 0 failed")
+    return 0
 
 
 if __name__ == "__main__":

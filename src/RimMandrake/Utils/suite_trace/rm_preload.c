@@ -117,8 +117,12 @@ static void absolute(int dirfd, const char *path, char *out, size_t cap) {
     if (path[0] != '/') {
         ssize_t n;
         if (dirfd == AT_FDCWD) {
+#ifdef SYS_getcwd
             n = syscall(SYS_getcwd, out, cap - 1);
             n = n > 0 ? n - 1 : 0;
+#else
+            n = 0;
+#endif
         } else {
             char link[40];
             memcpy(link, "/proc/self/fd/", 14);
@@ -130,6 +134,7 @@ static void absolute(int dirfd, const char *path, char *out, size_t cap) {
             n = syscall(SYS_readlink, link, out, cap - 1);
             if (n < 0) n = 0;
         }
+        if (n <= 0) return;
         at = (size_t)n;
         if (at + 1 < cap) out[at++] = '/';
     }
@@ -196,8 +201,13 @@ __attribute__((constructor)) static void start(void) {
     if (!real_##name) real_##name = (__typeof__(&name))dlsym(RTLD_NEXT, #name)
 
 /* ---- open ------------------------------------------------------------------------------------------------------- */
-#define OPEN_MODE() mode_t mode = 0; if (flags & (O_CREAT | O_TMPFILE)) { va_list a; va_start(a, flags); \
-    mode = va_arg(a, mode_t); va_end(a); }
+#ifdef O_TMPFILE
+#define OPEN_MODE_FLAGS (O_CREAT | O_TMPFILE)
+#else
+#define OPEN_MODE_FLAGS O_CREAT
+#endif
+#define OPEN_MODE() mode_t mode = 0; if (flags & OPEN_MODE_FLAGS) { va_list a; va_start(a, flags); \
+    mode = (mode_t)va_arg(a, int); va_end(a); }
 
 int open(const char *p, int flags, ...) { OPEN_MODE(); REAL(open); note_flags(AT_FDCWD, p, flags); return real_open(p, flags, mode); }
 int open64(const char *p, int flags, ...) { OPEN_MODE(); REAL(open64); note_flags(AT_FDCWD, p, flags); return real_open64(p, flags, mode); }
@@ -317,7 +327,11 @@ static void clock_read(void) {
 }
 int clock_gettime(clockid_t id, struct timespec *t) {
     REAL(clock_gettime);
+#ifdef CLOCK_REALTIME_COARSE
     if (id == CLOCK_REALTIME || id == CLOCK_REALTIME_COARSE) clock_read();
+#else
+    if (id == CLOCK_REALTIME) clock_read();
+#endif
     return real_clock_gettime(id, t);
 }
 time_t time(time_t *t) { REAL(time); clock_read(); return real_time(t); }

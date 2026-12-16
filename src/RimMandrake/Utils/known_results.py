@@ -116,6 +116,8 @@ ENV_NOISE = ("CLAUDE", "RM_SELFTEST", "CODEX")      # which session is asking is
 # --- the shim -----------------------------------------------------------------------------------------------------------
 def build_shim(state_dir: Path):
     """Path of the shim compiled from the current source, or None: no shim, no ledger, everything simply runs."""
+    if sys.platform != "linux":
+        return None
     try:
         src = SHIM_SRC.read_bytes()
         out = Path(state_dir) / "known_results" / f"rm_preload_{hashlib.sha1(src).hexdigest()[:12]}.so"
