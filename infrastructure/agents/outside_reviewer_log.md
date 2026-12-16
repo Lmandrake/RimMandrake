@@ -16010,3 +16010,11 @@ Outcome: CLEAN
 - what: Read all six files whole beside `judge_beside.py`, `selftest_blind_check_pass.py`, `selftest_report_cards.py`, `pick_image.py`, and `selftest_pick_image_grid.py`. All cited paths exist, `style_door.py` reads GREEN, `selftest_shared_lists.py` passes, and `tests_name_their_part.py check` refuses 0 of 595 files. `stages-are-report-cards` covers 152 of 152 promises and `selftest_report_cards.py` passes with 0 failures. `blind-check-pass` covers 5 of 5 promises with 0 guiding-prose faults; `selftest_blind_check_pass.py` passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. `art-pick-grid` covers 2 of 2 promises with 0 guiding-prose faults; `code_review_status.py check pick_image.py` reads CLEAN, and `selftest_pick_image_grid.py` passes across all three seats. Marked all six files clean at `28b5dec1f2` (`RESULT: 0 left of 2782 matched`).
 - landed: main (6 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE door-reads (1 file)   Tue Dec 15 22:34:50 PST 2026
+- files: design/specs/2026-11-26-door-reads/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-26-door-reads/boundary.md` whole beside `door_reads.py` and `selftest_door_reads.py`. All cited and relative paths exist. `boundary_check.py` covers 8 of 8 promises, and `style_door.py` reads GREEN across 6 lint rows. `selftest_door_reads.py` passes (`GREEN: 0 red`) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified `a-folder-gains-an-entry-only-by-an-added-path` matches `observed_input` and `_intersection` in `door_reads.py`. Marked clean at `db7d0cedc0` (`RESULT: 0 left of 2782 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
