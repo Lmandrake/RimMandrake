@@ -6,7 +6,7 @@ from unittest.mock import patch
 import range_live as L
 
 class Preparation(unittest.TestCase):
-    def driver(self,proof=None,prepare_fn=None,stage_fn=None,read_fn=None):
+    def driver(self,proof=None,prepare_fn=None,stage_fn=None,read_fn=None, *, mutate_proof=False):
         self.calls=[]
         payload={'native':'original proof'} if proof is None else proof
         def prepare(session,spec):
@@ -21,7 +21,10 @@ class Preparation(unittest.TestCase):
             self.calls.append(('read',copy.deepcopy(staged)))
             got=staged.get('proof') if isinstance(staged,dict) else None
             if not isinstance(got,dict) or not got:raise L.R.RangeFault('missing staged preparation proof')
-            return {'bar':{'value':'PASS','evidence':copy.deepcopy(got)}}
+            evidence = copy.deepcopy(got)
+            if mutate_proof:
+                got['reader_note'] = 'local to this read'
+            return {'bar':{'value':'PASS','evidence':evidence}}
         module=SimpleNamespace(prepare=prepare_fn or prepare,stage=stage_fn or stage,read=read_fn or read)
         session=SimpleNamespace(_aliases={},run=lambda *a,**k:None)
         spec=dict(mod='Example',null_ticks=1,scenes=[dict(name='one',size=[3,3],bars=['bar'],disturbs=['none'],interferers=['fire'])],
@@ -67,6 +70,7 @@ class Preparation(unittest.TestCase):
         self.assertEqual(prior['state'],'COMPLETE')
         before=copy.deepcopy(prior)
         reuse_driver,_=self.driver(
+            mutate_proof=True,
             prepare_fn=lambda *a:(_ for _ in ()).throw(AssertionError('source preparation called on reuse')),
             stage_fn=lambda *a:(_ for _ in ()).throw(AssertionError('stage called on reuse')))
         with self.transport(reuse_driver):
@@ -98,6 +102,7 @@ class Preparation(unittest.TestCase):
             prior=L.R.rehearse(fresh_driver,fresh_driver.spec,'fp1')
         before=copy.deepcopy(prior)
         visit_driver,_=self.driver(
+            mutate_proof=True,
             prepare_fn=lambda *a:(_ for _ in ()).throw(AssertionError('source preparation called on visit')),
             stage_fn=lambda *a:(_ for _ in ()).throw(AssertionError('stage called on visit')))
         with self.transport(visit_driver):

@@ -12,6 +12,7 @@ and plan; visits additionally require every current original saved fixture and s
 No mod verdict is written by rehearsal.
 """
 import argparse
+import copy
 import importlib.util
 import json
 import os
@@ -1239,7 +1240,8 @@ class _SingleMapDriver:
         if hand_call is not None:
             hand.call = watch(hand_call)
         try:
-            result = self.module(scene).read(self.s, staged['data'])
+            # Readers may annotate nested proof without changing the saved manifest.
+            result = self.module(scene).read(self.s, copy.deepcopy(staged['data']))
             down = getattr(self.s, 'range_quiet_down', None)
             if down:
                 raise R.RangeFault("SITE: the scene's own save %s was never loaded back: the quiet profile stayed down" % down)
