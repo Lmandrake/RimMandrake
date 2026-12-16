@@ -493,25 +493,10 @@ def _replay_live(bind_env=False):
     return model.replay()
 
 
-def safe_banner(seat="BENCH"):
-    """-> the first line from the live ledger, or a `did not run` line: a per-prompt caller must never fail."""
-    return safe_banner_and_ids(seat)[0]
-
-
-def safe_banner_and_ids(seat="BENCH"):
-    """-> (first line, the seat's open owed ids or None when the ledger could not be read), from one replay: the
-    per-prompt hook needs both (the banner, and what tracks a promise in promise_scan)."""
-    try:
-        w = _replay_live()
-        act, wait = split(w, seat)
-        return banner(w, seat), [i.id for i in act + wait]
-    except Exception as e:                      # noqa: BLE001 - said, never silent
-        return "OWED view did not run (%s: %s): run `rimflow queue CONDUCTOR --owed`" % (type(e).__name__, e), None
-
-
 def safe_banner_and_items(seat="BENCH"):
-    """-> (first line, {open owed id: (title, caused_by)} or None when the ledger could not be read): what
-    promise_scan.covered reads, so a promise an open owed item already tracks is not said again."""
+    """-> (first line, {open owed id: (title, caused_by)} or None when the ledger could not be read), from one replay:
+    the per-prompt hook (.claude/hooks/conductor_goodbye.py) needs both, the banner and what promise_scan.covered reads,
+    so a promise an open owed item already tracks is not said again. A per-prompt caller must never fail."""
     try:
         w = _replay_live()
         act, wait = split(w, seat)
