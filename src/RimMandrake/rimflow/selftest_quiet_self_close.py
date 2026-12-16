@@ -31,6 +31,7 @@ os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 sys.path.insert(0, HERE)
 from acceptance import steve_ends_in_conductor_log_accept as SteveAccept  # noqa: E402
 import detached_helper as DH  # noqa: E402
+import handoff_record as HR  # noqa: E402
 import run_end_wake as RW  # noqa: E402
 import run_host as RH  # noqa: E402
 
@@ -85,7 +86,11 @@ def end(unit, item_state, closer, env=OK_ENV, text="Closed it; sha abc123.", res
     before = log_count()
     live = functools.partial(RW.post, root=STATE, alive=lambda pid: pid == 4242)
     got = {"state": item_state, "notes": [], "rest": {"unit": closer}}
-    rc, said = DH.finish(unit, now=T0 + 600, env=env, runner=runner, item_reader=lambda c, i: dict(got), waker=live)
+    # SOME_ITEM is in no ledger, so the real ledger_state answers None after a whole live replay; the seam answers it
+    no_ledger = functools.partial(HR.shadow_write, state_of=lambda iid: None)
+    with patch.object(HR, "shadow_write", no_ledger):
+        rc, said = DH.finish(unit, now=T0 + 600, env=env, runner=runner, item_reader=lambda c, i: dict(got),
+                             waker=live)
     return rc, said, pending(), log_count() - before, DH.read_record(unit)
 
 
@@ -94,6 +99,24 @@ def t_a_run_that_closed_its_own_ticket_reports_nothing():
     rc, said, wakes, lines, rec = end(u, "done", u)
     check(rc == 0 and wakes == [] and lines == 0 and rec.get("quiet_end") and not rec.get("conductor_text"),
           "a-run-that-closed-its-own-ticket-reports-nothing: no wake, no log line, no relay text (%s)" % said[-200:])
+
+
+def t_an_end_reads_no_live_ledger():
+    # waste read 286 (2026-12-16): the failure case's end record asked handoff_record.ledger_state about the made-up
+    # SOME_ITEM, which replayed the whole live ledger (119,311 events, 63 MB; 3.2 s of a 4.1 s profiled run)
+    import model as LM
+    calls = []
+    real = LM.read
+
+    def count(*a, **k):
+        calls.append(1)
+        return []
+    LM.read = count
+    try:
+        end("rm-detached-bench-quiet-g-1800000007", "done", "rm-detached-bench-quiet-g-1800000007", env=FAIL_ENV)
+    finally:
+        LM.read = real
+    check(not calls, "an-end-reads-no-live-ledger: a selftest run end replays the live ledger %d times" % len(calls))
 
 
 def t_an_item_another_run_closed_still_reports():
