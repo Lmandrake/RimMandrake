@@ -95,9 +95,14 @@ def t_a_mod_table_or_verdict_line_selects_no_hermetic_test():
     with tempfile.TemporaryDirectory() as tmp:
         tests = fixture(tmp)
         for change in ([TABLE], [VERDICTS], [TABLE, VERDICTS]):
+            want = {"table_census.py"} if TABLE in change else set()
             for listed in (None, set(), set(change)):
                 got = selected(tmp, tests, change, listed)
-                assert set(got) <= {"table_census.py"}, (change, listed, got)
+                assert set(got) == want, (change, listed, got)
+        assert DR.observed_input(tmp, "concepts_guard.py", {TABLE}, {TABLE}, records=True)
+        assert DR.observed_input(tmp, "concepts_guard.py", {VERDICTS}, {VERDICTS}, records=True)
+        assert "concepts_guard.py" in selected(tmp, tests, ["design/concepts/FlowWorks/version/VERSION.json"])
+        assert "concepts_guard.py" in selected(tmp, tests, ["design/concepts/FlowWorks/version/VERSION.json"], listed=set())
         assert not DR.is_record("design/concepts/FlowWorks/version/test_table.md")
         assert not DR.is_record("design/concepts/FlowWorks/version/VERSION.json")
         assert not DR.is_record("src/RimMandrake/FlowWorks/test_table.json")
