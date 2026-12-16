@@ -18,3 +18,4 @@
 - `src/RimMandrake/rimflow/list_shape.py` own_check: a two-item holds cycle (A holds B, B holds A) is not caught; no call site makes one.
 - `src/RimMandrake/rimflow/list_shape.py` due: a `shape_from` that does not parse leaves None, and `filed < None` raises TypeError (config only).
 - `src/RimMandrake/rimflow/list_shape.py` status_main assumes every part is a dict.
+- `src/RimMandrake/rimflow/selftest_list_shape.py:31`: `os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="ls_selftest_ld_")` leaves its temp dir on exit (no `atexit` or `finally` cleanup).
