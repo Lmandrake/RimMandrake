@@ -18,7 +18,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
-import effort as EF  # noqa: E402
 import judge_beside as JB  # noqa: E402
 import look_judge_calibration as LJ  # noqa: E402
 import refusal_contract as RC  # noqa: E402
@@ -214,10 +213,13 @@ def t_a_case_goes_through_the_production_look():
         check("%s: one fresh prepared session per case, Read only, reading judge.md = JUDGE_INSTRUCTIONS" % fam,
               len(preps) == len(LJ.CASES[fam]) and all(c["judge_md"] == JB.JUDGE_INSTRUCTIONS for c in preps),
               len(preps))
-        check("%s: the prepared session launches on the production model and effort" % fam,
-              all(c["argv"][c["argv"].index("--model") + 1] == RL.launch_model(LJ.MODEL)
-                  and EF.effort_args(LJ.MODEL) == c["argv"][c["argv"].index(EF.effort_args(LJ.MODEL)[0]):][:2]
-                  for c in preps), [c["argv"] for c in preps])
+        expected_model = RL.launch_model(LJ.MODEL)
+        expected_effort = LJ._effort_args()
+        for call in preps + looks:
+            argv = call["argv"]
+            check("%s: %s launches on the production model and effort" % (fam, call["role"]),
+                  argv[argv.index("--model") + 1] == expected_model
+                  and argv[argv.index("--effort"):][:2] == expected_effort, argv)
         prep_ids = [p["sid"] for p in preps]
         check("%s: each look forks its case's prepared session (--resume <prep> --fork-session)" % fam,
               len(looks) == len(LJ.CASES[fam]) and len(set(prep_ids)) == len(LJ.CASES[fam])
