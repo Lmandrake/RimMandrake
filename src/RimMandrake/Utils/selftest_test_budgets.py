@@ -871,6 +871,41 @@ def t_tip_check_holds_the_pointer_on_a_check_that_could_not_look():
        "once the check looks and reads green the pointer moves: %s %s" % (r2, out[-400:]))
 
 
+def t_nightly_door_checks_results_row_reads_unmeasured_for_a_check_that_could_not_look():
+    """RIMMANDRAKE_MEASURE_THEN_REPAIR_THE_FIVE_SKIPPED_SUB_CHECKS: the nightly door's own results dict (the
+    `results[c["test"]] = (...)` ternary in publish.nightly_door_checks) must label a check that could not look
+    UNMEASURED, a green check PASS, and never fold either into a silent pass or a false fail. Exercises the real
+    function directly (no mock of nightly_door_checks itself), unlike selftest_tests_earn_their_place.py's door()
+    stub, which replaces the whole function and so never reads this ternary at all."""
+    import unmeasured_exit as UE
+    base = tempfile.mkdtemp(dir=TMP, prefix="nightly_door_")
+    origin, clone = os.path.join(base, "origin.git"), os.path.join(base, "clone")
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origin], check=True)
+    subprocess.run(["git", "clone", "-q", origin, clone], check=True, capture_output=True)
+    git(clone, "config", "user.email", "t@t"), git(clone, "config", "user.name", "t")
+    # BLIND_BODY takes the could-not-look branch only when a.txt reads "blind" (as in the two existing BLIND_BODY
+    # tests above); a passing green check needs only the exit code below, so one shared a.txt serves both.
+    write(os.path.join(clone, "a.txt"), "blind\n")
+    blind = check_script(clone, "blind.py", BLIND_BODY % (UE.UNMEASURED_PHRASE, UE.UNMEASURED_RC))
+    passing = check_script(clone, "pass.py", "print('ok'); sys.exit(0)")
+    write(os.path.join(clone, P.TREE_CHECKS), json.dumps({"checks": [blind, passing]}))
+    git(clone, "add", "-A"), git(clone, "commit", "-qm", "one"), git(clone, "push", "-q", "origin", "main")
+    # a push to a bare remote does not by itself move the pusher's own refs/remotes/origin/main (plain git behaviour,
+    # confirmed empirically against a throwaway repo before writing this test): nightly_door_checks refuses to run
+    # without a checkout *of* origin/main, so the fixture must fetch to make that true, same as level()/origin_tip().
+    git(clone, "fetch", "-q", "origin")
+    ok(git(clone, "rev-parse", "HEAD") == git(clone, "rev-parse", "refs/remotes/origin/main"),
+       "the fixture is a checkout of origin/main before the door runs")
+    results = {}
+    rc, alarm = quiet(P.nightly_door_checks, clone, results=results)[0]
+    ok(rc == 0 and alarm is None, "a could-not-look check does not refuse the nightly door: rc=%r alarm=%r" % (rc, alarm))
+    ok(results.get("pass.py", (None,))[0] == "PASS", "the green check's results row reads PASS: %s" % (results,))
+    ok(results.get("blind.py", (None,))[0] == "UNMEASURED",
+       "the could-not-look check's results row reads UNMEASURED, never PASS or FAIL: %s" % (results,))
+    ok(isinstance(results.get("blind.py", (None, None))[1], (int, float)),
+       "the UNMEASURED row still carries its seconds, not a placeholder: %s" % (results,))
+
+
 def t_tip_check_resumes_pinned_pass():
     fresh_root()
     _, clone = tip_fixture()
@@ -3892,7 +3927,8 @@ def main():
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,
              t_nightly_fits_on_the_check_line,
              t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_a_check_that_could_not_look_is_unmeasured_at_the_door,
-             t_tip_check_holds_the_pointer_on_a_check_that_could_not_look, t_tip_check_red_holds_the_pointer, t_tip_check_reopens_a_closed_fix_ticket, t_tip_check_does_not_reopen_for_stale_tip, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
+             t_tip_check_holds_the_pointer_on_a_check_that_could_not_look,
+             t_nightly_door_checks_results_row_reads_unmeasured_for_a_check_that_could_not_look, t_tip_check_red_holds_the_pointer, t_tip_check_reopens_a_closed_fix_ticket, t_tip_check_does_not_reopen_for_stale_tip, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_moves_the_pointer_to_the_commit_before_a_break, t_tip_check_rescues_a_held_pointer_at_once,

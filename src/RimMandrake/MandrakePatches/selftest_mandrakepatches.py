@@ -11,7 +11,9 @@ UTILS = os.path.abspath(os.path.join(HERE, "..", "Utils"))
 if UTILS not in sys.path:
     sys.path.insert(0, UTILS)
 import game_paths  # noqa: E402
+import unmeasured_exit as UE  # noqa: E402
 FAILS = []
+UNREAD = []
 
 
 def check(name, cond, detail=""):
@@ -20,13 +22,20 @@ def check(name, cond, detail=""):
         FAILS.append(name)
 
 
+def unread(line):
+    """A check that could not look: say so aloud and remember it, so a run with no FAIL but something unread is
+    UNMEASURED at the end of main(), never a silent pass (unmeasured_exit.py)."""
+    print("COULD NOT LOOK: %s - %s" % (line, UE.UNMEASURED_PHRASE))
+    UNREAD.append(line)
+
+
 def anima_check():
     """AnimaTree_NoRandomSpawn.xml: the two removals leave no random anima-tree route in Core's own XML
-    (skipped, not failed, where the game install is not readable)."""
+    (could-not-look, not failed, where the game install is not readable)."""
     try:
         from lxml import etree
     except ImportError:
-        print("skip  anima: lxml missing")
+        unread("anima: lxml missing")
         return
     core = os.path.join(game_paths.GAME_DATA, "Core", "Defs")
     pairs = [("MapGeneration/BasePlayerMapGenerator.xml", "/Defs/MapGeneratorDef[defName='Base_Player']/genSteps/li[text()='AnimaTrees']"),
@@ -37,7 +46,7 @@ def anima_check():
     for fn, xp in pairs:
         path = os.path.join(core, fn)
         if not os.path.exists(path):
-            print("skip  anima: %s not readable" % fn)
+            unread("anima: %s not readable" % fn)
             continue
         doc = etree.parse(path)
         before = doc.xpath(xp)
@@ -626,7 +635,7 @@ def metal_nonflammable_check():
         with open(dump, encoding="utf-8") as f:
             defs = json.load(f)["defs"]
     except Exception as e:
-        print("SKIP metal non-flammable: def dump unreadable (%s)" % str(e)[:80])
+        unread("metal non-flammable: def dump unreadable (%s)" % str(e)[:80])
         return
     hit = []
     for t in defs:
@@ -708,7 +717,10 @@ def main():
         installed = v._installed_names()
     except Exception as e:
         rows = None
-        print("UNMEASURED  fix effects vs dump: %s" % e)
+        unread("fix effects vs dump: %s" % e)
+        dump_unread = True
+    else:
+        dump_unread = False
     if rows:
         import collections
         kinds = collections.Counter(o["cls"] for o in ops)
@@ -806,11 +818,14 @@ def main():
     if FAILS:
         print("\n%d MandrakePatches selftest(s) FAILED" % len(FAILS))
         return 1
-    if not rows:
-        # the dump half never ran (unreadable dump, or an empty one): say so in the runner's own
-        # phrase, never "all passed" - a skipped check is not a pass.
-        print("\nUNMEASURED, not a pass or a fail (fix effects vs dump did not run)")
-        return 0
+    if not rows and not dump_unread:
+        unread("fix effects vs dump did not run")
+    if UNREAD:
+        # a FAIL wins over an UNMEASURED; with none, a check that could not look makes the whole run
+        # UNMEASURED, never a silent pass (unmeasured_exit.py): exit 0 here read green where the game
+        # install, the decomp tree or the def dump was absent, never proving what it claims.
+        print("\n%s (%d could not look)" % (UE.UNMEASURED_PHRASE, len(UNREAD)))
+        return UE.UNMEASURED_RC
     print("\nall MandrakePatches selftests passed")
     return 0
 

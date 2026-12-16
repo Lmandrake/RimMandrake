@@ -15,8 +15,10 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import plant_economy_census as pec  # noqa: E402
+import unmeasured_exit as UE  # noqa: E402
 
 FAIL = []
+UNREAD = []
 
 
 def check(cond, msg):
@@ -240,7 +242,8 @@ def part1():
 def part2():
     game = next((g for g in pec.GAME_DATA_CANDIDATES if os.path.isdir(g)), None)
     if not game:
-        print("part 2 SKIPPED: base game Data folder not found")
+        print("COULD NOT LOOK: part 2: base game Data folder not found - %s" % UE.UNMEASURED_PHRASE)
+        UNREAD.append("base game Data folder not found")
         return
     rows, meta = pec.census()
     off = [r["defName"] for r in rows if r["flags"]]
@@ -257,4 +260,10 @@ if __name__ == "__main__":
         for f in FAIL:
             print("FAIL", f)
         sys.exit(1)
+    if UNREAD:
+        # a FAIL wins; with none, a part that could not look makes the whole run UNMEASURED, never a
+        # silent pass (unmeasured_exit.py): exit 0 here read green where the base game's Data folder
+        # (the Ludeon parents PlantBase/TreeBase live there) was simply absent.
+        print(UE.UNMEASURED_PHRASE + " (%d could not look)" % len(UNREAD))
+        sys.exit(UE.UNMEASURED_RC)
     print("selftest_plant_economy_census: OK")
