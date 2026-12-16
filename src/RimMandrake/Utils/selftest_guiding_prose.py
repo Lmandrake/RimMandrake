@@ -4,10 +4,12 @@
 Offline: no model call (the reader is a planted answer), no network, a throwaway git remote in a temp dir. Every planted
 fault is one that must be caught and every must-stay-green case one that must not. Exit 0 = all pass, 1 = a case failed.
 """
+import atexit
 import contextlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,11 +19,15 @@ TOP = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(TOP, "src", "RimMandrake", "rimflow"))
 import selftest_maturation as _SM  # noqa: E402  # the ledger and run records of its own: no live state (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
-_SM.own_world(tempfile.mkdtemp(prefix="gprose_world_"))
+WORLD = tempfile.mkdtemp(prefix="gprose_world_")
+_SM.own_world(WORLD)
 import guiding_prose as G  # noqa: E402
 
 FAILS = []
 TMP = tempfile.mkdtemp(prefix="rm-selftest-gprose-")
+# waste read 204: each run left these two folders (and the gp-tree- one below) in the temp dir; 18 were found there
+for _d in (WORLD, TMP):
+    atexit.register(shutil.rmtree, _d, True)
 os.environ["RM_GUIDING_PROSE_DIR"] = os.path.join(TMP, "runs")
 os.environ["RM_GUIDING_PROSE_READER"] = "0"
 os.environ["RM_ROLE_UNIT"] = "rm-selftest-gprose"     # a launched run, never a principal, unless a test says otherwise
@@ -353,7 +359,6 @@ def t_a_publish_with_faults_still_lands():
         rows = G.rows()
         sha = g("rev-parse", "origin/main", cwd=c).strip()
         check(rows and rows[-1]["door"] == "publish" and sha in rows[-1]["landed"] and rows[-1]["faults"], "publish: the run is recorded with its sha")
-        n = len(G.rows())
         other = dict(os.environ, RM_DISPATCHER_STATE=os.path.join(TMP, "other"))
         other.pop("RM_GUIDING_PROSE_DIR")
         with open(p, "a") as f:
@@ -520,8 +525,8 @@ class Ledger:
 
 
 def t_an_item_exists_only_when_filed():
-    import tempfile
     top = tempfile.mkdtemp(prefix="gp-tree-")
+    atexit.register(shutil.rmtree, top, True)
     d = os.path.join(top, "infrastructure", "state", "ledger", "events")
     os.makedirs(d)
     with open(os.path.join(d, "BENCH.jsonl"), "w") as f:
