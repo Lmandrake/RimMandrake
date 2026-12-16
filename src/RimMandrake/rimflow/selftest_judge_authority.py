@@ -257,7 +257,9 @@ def t_calibrate_never_resets_a_row():
 
 
 def t_a_failed_or_long_untested_family_rings_one_alarm():
-    with Reg(brief=("j.md",)) as F:
+    from unittest.mock import patch
+
+    with Reg(brief=("j.md",)) as F, patch("incident.signal", return_value=True) as signal:
         go = F.launcher()
         # FAILED rings at once
         F.put("j.md", "changed words\n")
@@ -268,9 +270,12 @@ def t_a_failed_or_long_untested_family_rings_one_alarm():
         check("a FAILED family rings the one alarm id, subject calibration:fam",
               len(rows) == 1 and rows[0]["id"] == "REFUSAL_NOTHING_COULD_EVER_PASS"
               and rows[0]["subject"] == "calibration:fam" and r["rang"] == ["fam"], (rows, r))
+        check("the first FAILED tick sends one notification", signal.call_count == 1, signal.call_count)
+        signal.reset_mock()
         W.tick(NOW + 600, launcher=go, alive=lambda u: False)
         rows = RC.open_alarms()
-        check("a repeat pass updates the one row and tells nobody again",
+        check("a repeat FAILED tick sends no further notification", not signal.called, signal.call_count)
+        check("a repeat pass updates the one row",
               len(rows) == 1 and rows[0]["trips"] == 2, rows)
         # back to CALIBRATED closes it
         F.put("j.md", "fixed words\n")
