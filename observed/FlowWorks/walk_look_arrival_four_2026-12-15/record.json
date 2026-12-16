@@ -1,0 +1,317 @@
+{
+  "ticket": "RIMMANDRAKE_RECORD_FLOWWORKS_WALK_LOOK_JUDGE_ERRORS_ARRIVAL_FOUR",
+  "original_commit": "073c6a4266",
+  "original_state": "NOT READY",
+  "original_captures": "/mnt/d/ClaudeWork/rimmandrake/showings/walk_look_FlowWorks_20261213_213937_rm_walk_look_flowworks_1797226769",
+  "mod_changed": false,
+  "look_overridden": false,
+  "unopened_lines": [
+    "look: Works, three grades: the judge never opened tile t02_x200_z109_c00_x200_z109 (look/95_Works_three_grades/t02_x200_z109.png)",
+    "look: Works, three grades: the judge never opened tile t02_x200_z109_c01_x204_z109 (look/95_Works_three_grades/t02_x200_z109.png)",
+    "look: Works, three grades: the judge never opened tile t02_x200_z109_c02_x208_z109 (look/95_Works_three_grades/t02_x200_z109.png)",
+    "look: Works, three grades: the judge never opened tile t03_x212_z109_c00_x212_z109 (look/95_Works_three_grades/t03_x212_z109.png)",
+    "look: Works, three grades: the judge never opened tile t03_x212_z109_c01_x216_z109 (look/95_Works_three_grades/t03_x212_z109.png)"
+  ],
+  "station_90_lines": [
+    "FAULT station 90 Bodies under tar: The two signs over the bodies in tar are plain grey glossy blobs drawn overlapping each other at the top of the pit. They look like a placeholder, not a clear still sign for a colonist and a muffalo. (tile look/90_Bodies_under_tar/t00_x140_z108.png, cells 140,111,4,3)",
+    "FAULT station 90 Bodies under tar: The 'Semyon' label floats alone in the lower right of the tar pit, far from both blobs, so it is not tied to any body. The muffalo has no label at all. (tile look/90_Bodies_under_tar/t00_x140_z108.png, cells 144,111,4,3)",
+    "FAULT station 90 Bodies under tar: The dead colonist in clear water has no name label, while the colonist under tar shows 'Semyon', so the two pits label their bodies differently. (tile look/90_Bodies_under_tar/t01_x152_z108.png, cells 152,111,4,3)"
+  ],
+  "cases": [
+    {
+      "id": "station_95_unopened",
+      "stations": [
+        95
+      ],
+      "original_tiles": [
+        "look/95_Works_three_grades/t02_x200_z109.png",
+        "look/95_Works_three_grades/t03_x212_z109.png"
+      ],
+      "classification": "coverage failure",
+      "rejudged": false,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The original saved look lists five unopened crops. Empty dirt margins were asserted by the filing note; those five crops are unavailable here, so their contents are not independently verified. The coverage refusal stands."
+    },
+    {
+      "id": "station_91_92_battery",
+      "stations": [
+        91,
+        92
+      ],
+      "original_tiles": [
+        "look/91_Pipe_across_a_pit/t00_x175_z61.png",
+        "look/92_Buried_pipe_in_a_cut/t00_x175_z69.png"
+      ],
+      "classification": "reported corrected",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The filing identifies a vanilla battery and building shadow. The later note records battery guidance at 4efb0eee06; pool overlap was a separate real fault."
+    },
+    {
+      "id": "station_2_vanilla_body",
+      "stations": [
+        2
+      ],
+      "original_tiles": [
+        "look/02_Dry_0.5_m_hole/t00_x56_z18.png"
+      ],
+      "classification": "reported corrected",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The Thin colonist body and ground scatter were identified as vanilla. The later record names the legless colonist guidance; mod draw faults remain judged."
+    },
+    {
+      "id": "station_3_7_86_sun",
+      "stations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        86
+      ],
+      "original_tiles": [
+        "look/03_Dry_1_m_hole/t00_x61_z18.png",
+        "look/07_Dry_8_m_hole/t00_x81_z18.png",
+        "look/86_Fill_a_hole_yourself/t00_x56_z34.png"
+      ],
+      "classification": "reported corrected",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The filing attributes the face lighting to RM_PitReliefMath.FaceLight and the visible torsos to RM_SubmergeDraw. The later station lines name game-sun light and the unswallowed colonist; this does not excuse unrelated joins or rendering faults."
+    },
+    {
+      "id": "station_1_pit_geometry",
+      "stations": [
+        1
+      ],
+      "original_tiles": [
+        "look/01_Very_large_pit_many_shapes/t10_x26_z42.png",
+        "look/01_Very_large_pit_many_shapes/t06_x14_z33.png",
+        "look/01_Very_large_pit_many_shapes/t08_x38_z33.png",
+        "look/01_Very_large_pit_many_shapes/t05_x38_z24.png",
+        "look/01_Very_large_pit_many_shapes/t04_x26_z24.png",
+        "look/01_Very_large_pit_many_shapes/t07_x26_z33.png"
+      ],
+      "classification": "partly withdrawn by later evidence",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The filing explains wedges, stepped depths, submerged wall feet and bevels. Later station guidance names designed geometry, but the 4efb0eee06 commit records recurring foot tails as real faults. No blanket dismissal of station 1 is supported."
+    },
+    {
+      "id": "station_26_sluice_cap",
+      "stations": [
+        26
+      ],
+      "original_tiles": [
+        "look/26_Sluice_shut_E-W/t00_x14_z58.png"
+      ],
+      "classification": "reported corrected",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The filing identifies a submerged wall face and upright wooden post cap; the later note records the station-line correction."
+    },
+    {
+      "id": "station_28_lifted_sluice",
+      "stations": [
+        28
+      ],
+      "original_tiles": [
+        "look/28_Sluice_open/t00_x28_z58.png"
+      ],
+      "classification": "reported corrected",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The filing identifies the upward-lifted open gate, liftCells=0.56, and the 2026-10-24 ruling. Later station guidance describes the lifted sluice; unrelated visible faults remain judged."
+    },
+    {
+      "id": "station_31_art",
+      "stations": [
+        31
+      ],
+      "original_tiles": [
+        "look/31_The_moat/t00_x56_z52.png",
+        "look/31_The_moat/t01_x56_z61.png"
+      ],
+      "classification": "partly withdrawn by later evidence",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "Stepped wall depth was explained, but the later note explicitly withdraws the claim that mooring posts and the drain mouth are judge errors: they recurred in 2-3 of 3 passes. The separate art ticket explicitly carries the mooring-post fault; the drain-mouth fault remains a recurring real fault in the re-judge."
+    },
+    {
+      "id": "station_97_frame_line",
+      "stations": [
+        97
+      ],
+      "original_tiles": [
+        "look/97_Five_drawbridges/t00_x215_z140.png"
+      ],
+      "classification": "partly withdrawn by later evidence",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The upright gate frame is explained by 2.5D projection. The later note explicitly retains the winch-line fault on the separate art ticket; approved intent does not establish correct visible joins."
+    },
+    {
+      "id": "station_64_67_towers",
+      "stations": [
+        64,
+        65,
+        66,
+        67
+      ],
+      "original_tiles": [
+        "look/64_N-S_Scrapper/t00_x52_z164.png",
+        "look/65_N-S_Industrial/t00_x57_z164.png",
+        "look/66_N-S_Modern/t00_x62_z164.png",
+        "look/67_N-S_Futuristic/t00_x67_z164.png"
+      ],
+      "classification": "partly withdrawn by later evidence",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The original projection explanation did not dispose of the visible fault: the later note says invisible N-S towers recurred in 2-3 of 3 passes. They remain on the separate art ticket."
+    },
+    {
+      "id": "station_86_98_pawn_shadows",
+      "stations": [
+        86,
+        98
+      ],
+      "original_tiles": [
+        "look/86_Fill_a_hole_yourself/t00_x56_z34.png",
+        "look/98_Which_liquids_dampen_the_ground/t00_x148_z40.png"
+      ],
+      "classification": "reported corrected",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The filing identifies morning pawn shadows cast southwest. The later brief correction names low-sun shadows. Damp-ground patchwork is a separate fault, not excused by this entry."
+    },
+    {
+      "id": "station_90_corpse_label",
+      "stations": [
+        90
+      ],
+      "original_tiles": [
+        "look/90_Bodies_under_tar/t00_x140_z108.png",
+        "look/90_Bodies_under_tar/t01_x152_z108.png"
+      ],
+      "classification": "unverified historical claim",
+      "rejudged": false,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The filing says vanilla corpses have no label and Semyon is living. The original clear-water crop is unavailable, and the surviving later comparison shows a living label Chef rather than Semyon. No equivalent image or fresh re-judge proves the original claim; no new exemption or mod change is justified here."
+    },
+    {
+      "id": "station_89_rice_sprout",
+      "stations": [
+        89
+      ],
+      "original_tiles": [
+        "look/89_Two_pours/t00_x140_z80.png"
+      ],
+      "classification": "reported corrected",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The filing identifies vanilla Plant_Rice multi-sprout art. The later correction explicitly names the sprout in the brief and station line."
+    },
+    {
+      "id": "black_pit_rim",
+      "stations": [
+        28,
+        60,
+        61,
+        62,
+        78,
+        86,
+        91,
+        93,
+        98
+      ],
+      "original_tiles": [
+        "look/28_Sluice_open/t00_x28_z58.png",
+        "look/86_Fill_a_hole_yourself/t00_x56_z34.png",
+        "look/98_Which_liquids_dampen_the_ground/t00_x148_z40.png"
+      ],
+      "classification": "reported corrected",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The filing identifies the thin black rim as the 0.2.0 design. Later station lines identify that outline; this is no exemption for broken edge continuity."
+    },
+    {
+      "id": "station_27_98_damp_ground",
+      "stations": [
+        27,
+        98
+      ],
+      "original_tiles": [
+        "look/98_Which_liquids_dampen_the_ground/t00_x148_z40.png"
+      ],
+      "classification": "partly withdrawn by later evidence",
+      "rejudged": null,
+      "evidence": [
+        "original_look.json at 073c6a4266",
+        "source_events.json: filing note 1797230104329369576 and later note 1797253096848206080",
+        "git show 4efb0eee06"
+      ],
+      "disposition": "The later correction supplies stepped-damp-ground context but its commit message records damp patchwork recurring in 2-3 of 3 passes as a real fault. This added entry prevents the broad original lighting claims from dismissing that fault. The station-27 tile is from the later re-judge, not the original look.",
+      "later_tiles": [
+        "look/27_Sluice_shut_N-S/t00_x21_z58.png"
+      ]
+    }
+  ],
+  "tile_lists_scope": "original_tiles contains representative references from the filing and original look; later_tiles identifies later captures separately, not a complete per-station image inventory."
+}
