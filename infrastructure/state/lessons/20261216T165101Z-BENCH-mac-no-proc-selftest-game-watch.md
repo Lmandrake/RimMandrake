@@ -1,0 +1,3 @@
+On a Mac (no /proc), selftest_game_watch_tick.py reads 6 of 8 on unchanged origin/main 2ab48c2258 (2026-12-16): t_a_free_game_is_stopped_after_the_grace and t_idle_stop_holds_the_driver_lock fail because host_guard.self_identity() gives start=None, so game_lock.in_my_tree cannot match the watcher's own take and the fake taskkill's 'the stop must hold ArchSmall's driver lock' assert fires; stops.jsonl reads outcome failed. Both checks are pre-existing Mac host failures and do not show a fault in game_watch_tick.py; run them on WSL to decide.
+item: RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT
+home: NONE
