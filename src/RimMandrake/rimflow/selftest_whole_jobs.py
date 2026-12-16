@@ -1564,13 +1564,11 @@ def t_hand_send_carries_ordered_fix_past_temporary_stop():
             assert code == 0 and reply["decision"] == "queued", reply
             assert not packets, "a busy host keeps the request queued"
             st = LD.saved_status("state.json")
-            cst = st["codex_lane"]
-            request = cst["items"][ITEM]["request"]
             fx["whole_room"] = lambda h, p: dict(load=2, cores=18)
-            facts = CL.mod_facts(ITEM, NOW, None, provider=provider, model=request.get("model"),
-                                 ordered_fix=request["ordered_fix"])
-            CL.dispatch_queued({"machine_load_per_core": 1}, cst, ITEM, facts, NOW,
-                               dict(fx, persist_lane=lambda: LD._write(str(root / "state.json"), st)))
+            tick_facts = CL.hand_facts(ITEM, NOW)
+            assert tick_facts["items"][ITEM]["off"], tick_facts
+            CL.step({"machine_load_per_core": 1}, st, tick_facts, NOW,
+                    dict(fx, codex_notice=lambda: None, gemini_available=lambda: False), True, (True, "open"))
             packet, = packets
             order = {"why": "Conductor: repair the saved maps", "by": "conductor"}
             assert packet["ordered_fix"] == order, packet
@@ -1598,9 +1596,17 @@ def t_hand_send_carries_ordered_fix_past_temporary_stop():
             assert C.blocked_with_order({"family": "card_look", "mod": "ModA"}, "card_look",
                                         env={"RM_ROLE_UNIT": WJ.unit_of(packet)}) is None
             # Pickup reads the persisted authority even though the coordinator is a launched program.
+            claim = {k: v for k, v in packet.items() if k != "ordered_fix"}
             with patch.dict(os.environ, RM_ROLE_UNIT="rm-role-tick"), patch.object(CL, "share", return_value=(True, "")), \
                     patch("gemini_lane.read_augur_pools", return_value={}):
-                assert WJ.pickup(packet)["why"] is None
+                assert WJ.pickup(claim)["why"] is None
+                saved = LD.saved_status("state.json")
+                persisted = saved["codex_lane"]["items"][ITEM]["request"].pop("ordered_fix")
+                LD._write(str(root / "state.json"), saved)
+                refused = WJ.pickup(packet)["why"]
+                assert refused and "ModA" in refused, refused
+                saved["codex_lane"]["items"][ITEM]["request"]["ordered_fix"] = persisted
+                LD._write(str(root / "state.json"), saved)
             with patch.object(WJ, "local_room", return_value={"load": 2, "cores": 18}), \
                     patch.object(CL, "host_job", return_value=str(root / "host")), \
                     patch.object(CL, "launch_work", return_value=(0, "", WJ.unit_of(packet))) as start:
@@ -1657,7 +1663,7 @@ def t_a_whole_job_longer_than_the_lease_ttl_keeps_its_lease_live():
     import whole_jobs as WJ
 
     cli = str(Path(WJ.__file__).resolve().parent / "cli.py")
-    ttl = 4     # the lease's TTL for this case, in s; the job runs past it twice over
+    ttl = 4     # budget: fixture — the lease's TTL for this case, in s; the job runs past it twice over
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         ledger = str(root / "ledger" / "events.jsonl")
