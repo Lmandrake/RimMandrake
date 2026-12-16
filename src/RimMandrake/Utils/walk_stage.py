@@ -1695,6 +1695,14 @@ def _place_labels(labels, call, res, fail):
     res["labels"] = n
 
 
+def _rebuild_tail(text, limit=3):
+    """-> last `limit` non-empty lines of a failed rebuild child's output, skipping trailing `[scene-telemetry]` and
+    `[bridge split]` footer lines when substantive lines (such as `REFUSED: ...`) precede them."""
+    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    body = [ln for ln in lines if not ln.startswith(("[scene-telemetry]", "[bridge split]"))]
+    return (body or lines)[-limit:]
+
+
 def _rebuild(job, call, step, fail):
     rb = job["rebuild"]
     for s in rb["steps"]:
@@ -1719,11 +1727,11 @@ def _rebuild(job, call, step, fail):
             p = subprocess.run(argv, cwd=job["repo"], capture_output=True, text=True, timeout=REBUILD_S, env=env)
         except subprocess.TimeoutExpired:
             fail("rebuild", "%s did not end in %d s (the hang guard)" % (s["run"], REBUILD_S), blind=True)
+        combined = (p.stdout or "") + (p.stderr or "")
         with open(os.path.join(job["out"], "rebuild_%s.log" % os.path.basename(s["run"])), "w", encoding="utf-8") as f:
-            f.write((p.stdout or "") + (p.stderr or ""))
+            f.write(combined)
         if p.returncode != 0:
-            fail("rebuild", "%s exit %d: %s" % (s["run"], p.returncode, " | ".join(
-                ((p.stdout or "") + (p.stderr or "")).strip().splitlines()[-3:])))
+            fail("rebuild", "%s exit %d: %s" % (s["run"], p.returncode, " | ".join(_rebuild_tail(combined))))
         step("rebuild", "%s ok" % os.path.basename(s["run"]))
     return job["save_as"]
 

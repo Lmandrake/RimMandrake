@@ -352,7 +352,7 @@ def check_walk_stage_declares_fires_and_smoky_sky_and_rebuilds_past_dec12():
     import walk_look as WL
     cfg = WS.load_config("Ignition")
     check("ignition_walk_save_bumped_past_dec12_dirty_save",
-          cfg.get("save") != "IGNITION_0.2.0_WALK_REBUILT_20261212_071901",
+          cfg.get("save") not in ("IGNITION_0.2.0_WALK_REBUILT_20261212_071901", "IGNITION_0.2.0_WALK_REBUILT_20261216_R9"),
           repr(cfg.get("save")))
     decl = cfg.get("declared") or []
     check("ignition_walk_stage_declares_fire_and_smoky_sky_only",

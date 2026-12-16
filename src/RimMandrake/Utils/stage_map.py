@@ -154,6 +154,34 @@ def despawn_undestroyables(c, say):
         raise Stop(1, "despawn undestroyables returned %r, not a count" % (r.get("result"),))
 
 
+def clear_conditions(c, label, say=None):
+    """End active game conditions affecting the current map and advance 2 ticks so GameConditionManagerTick expires
+    them, then re-pause. jawa/game_condition(action=end) only sets Duration = TicksPassed, which never expires while
+    the game is paused (measured 2026-12-16, ArchSmall: map 0 kept Odyssey's WindyGameCondition at tick 1 through
+    save and site_census because dry_sky ran 0 ticks on a Clear stage map). Costs zero ticks when none are active."""
+    w = call(c, "jawa/weather_get")
+    conds = (w.get("conditions") or []) if isinstance(w, dict) else []
+    ended = []
+    for cond in conds:
+        if not isinstance(cond, dict) or cond.get("affectsThisMap") is False:
+            continue
+        cdef = cond.get("def")
+        if not cdef:
+            continue
+        kw = {"action": "end", "condition": cdef}
+        if cond.get("scope") == "world":
+            kw["worldWide"] = True
+        r = call(c, "jawa/game_condition", **kw)
+        if r.get("success") is not False:
+            ended.append(cdef)
+    if ended:
+        _run(c, 2)
+        must(call(c, "rimworld/pause_game", pause=True), "pause after ending conditions on %s" % label)
+        if say:
+            say("%s conditions ended: %s (2 ticks run to expire)" % (label, ", ".join(ended)))
+    return ended
+
+
 def empty_map(c, sx, sz, say):
     """Vanish every pawn (including fogged, dormant, held-in-casket and lord-only hostiles), clear every destroyable
     thing, threat structure and roof, lay one terrain, lift the fog. -> the census after."""
@@ -187,6 +215,7 @@ def empty_map(c, sx, sz, say):
     must(call(c, "jawa/kill_hostiles", hiddenOnly=True, destroyCorpses=True), "vanish hidden hostiles after unfog on stage")
     must(call(c, "jawa/kill_hostiles", hiddenOnly=False, destroyCorpses=True), "kill awake hostiles after unfog on stage")
     must(call(c, "jawa/quiet_site", action="apply", clearThreats=True, proximityLetters=True), "clear threat structures on stage")
+    clear_conditions(c, "stage", say)
     left = pawns_on(c)
     say("emptied: %d pawn(s) vanished, %s thing(s) cleared, %s undestroyable(s) despawned, terrain %s on %s cell(s) (read-back ok=%s), fog lifted, %d pawn(s) left, %.1f s"
         % (gone, destroyed, "no" if kept is None else kept, TERRAIN, rows, terrain_ok, len(left), time.time() - t0))
@@ -245,17 +274,13 @@ def provision(c, say):
          "kill awake hostiles after unfog on green room")
     must(call(c, "jawa/quiet_site", action="apply", clearThreats=True, proximityLetters=True),
          "clear threat structures on green room")
-    w = call(c, "jawa/weather_get")
-    for cond in (w.get("conditions") or []) if isinstance(w, dict) else []:
-        cdef = cond.get("def") if isinstance(cond, dict) else None
-        if cdef:
-            call(c, "jawa/game_condition", action="end", condition=cdef)
     meals = 0
     for p in col:
         for dx in range(MEAL_STACKS):
             s = call(c, "rimworld/spawn_thing", defName="MealSurvivalPack", x=int(p["x"]) + dx, z=int(p["z"]) + 1, stackCount=10)
             meals += 10 if s.get("success") is not False else 0
         must(call(c, "jawa/pawn_need", pawn=p["id"], action="need", need="Food", level=1.0), "food need of %s" % p["id"])
+    clear_conditions(c, "green room", say)
     say("green room quieted & fed: %d non-colonist(s) vanished, %d thing(s) cleared, %d meal(s) beside %d colonist(s), food need full"
         % (gone, destroyed, meals, len(col)))
 

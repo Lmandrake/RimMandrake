@@ -214,5 +214,9 @@ sidecar copying and stage dispatch without a game.
   and appended to `walk_look.WALK_DECLARED` in `look_stations.json`), so `walk_look.site_check` excuses only what the
   walk explicitly declares (such as Ignition's staged fires and `RM_SmokySky`) while still refusing undeclared
   interferers such as a lingering `WeatherController` or map-0 hostiles.
+- **a-rebuild-failure-shows-the-refusal-not-telemetry.** When a rebuild child exits non-zero, `walk_stage._rebuild`
+  summarizes its trailing substantive lines (skipping trailing `[scene-telemetry]` and `[bridge split]` footers when
+  preceded by output such as `REFUSED: ...`, and falling back to the raw tail when only telemetry lines were printed)
+  so the `NOT READY` verdict names the real refusal instead of only bridge telemetry.
 
 Enforced by: `src/RimMandrake/Utils/selftest_walk_stage.py`.

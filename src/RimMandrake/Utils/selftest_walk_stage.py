@@ -1744,6 +1744,62 @@ def t_walk_config_declared_interferers_reach_look_stations():
               repr(bad_site))
 
 
+def t_a_rebuild_failure_shows_the_refusal_not_telemetry():
+    """Ignition walk_look Run 9 (2026-12-16): walk_dense_stage.py exited 1 with
+    `REFUSED: dense stage is not quiet after make: condition: game condition WindyGameCondition, map 0`,
+    followed by 5 `[scene-telemetry]` / `[bridge split]` lines. Taking raw `[-3:]` hid the actual refusal
+    behind bridge telemetry footers in walk_look_arrival_1.json."""
+    with tempfile.TemporaryDirectory() as d:
+        stub = os.path.join(d, "fail_with_telemetry.py")
+        with open(stub, "w", encoding="utf-8") as f:
+            f.write(
+                "import sys\n"
+                "print('MADE settlement stage RM_Stage_ArchSmall_dense')\n"
+                "print('REFUSED: dense stage is not quiet after make: condition: game condition WindyGameCondition, map 0')\n"
+                "print('[scene-telemetry] walk_dense_stage.py | CALL REFUSED jawa/set_current_map -987654', file=sys.stderr)\n"
+                "print('[scene-telemetry] RUN walk_dense_stage.py ends in 18.1s: TEST FAULT (site)', file=sys.stderr)\n"
+                "print('[bridge split] 18.3 s wall: load 4.6 / ticks 0.0', file=sys.stderr)\n"
+                "sys.exit(1)\n"
+            )
+        only_tel = os.path.join(d, "fail_only_telemetry.py")
+        with open(only_tel, "w", encoding="utf-8") as f:
+            f.write(
+                "import sys\n"
+                "print('[scene-telemetry] RUN stub ends in 1.0s: TEST FAULT', file=sys.stderr)\n"
+                "sys.exit(1)\n"
+            )
+        seen = []
+
+        def fail(step, why, blind=False):
+            seen.append((step, why, blind))
+            raise RuntimeError("stopped")
+
+        job = {"repo": d, "out": d, "save_as": "W",
+               "rebuild": {"steps": [{"run": "fail_with_telemetry.py", "args": [], "loads": []}]}}
+        try:
+            W._rebuild(job, lambda *a, **k: {"success": True}, lambda *a: None, fail)
+        except RuntimeError:
+            pass
+        why = seen[0][1] if seen else ""
+        check("a_rebuild_failure_shows_the_refusal_not_telemetry",
+              len(seen) == 1 and "REFUSED:" in why and "WindyGameCondition" in why
+              and "[bridge split]" not in why,
+              repr(seen))
+
+        # Guard (stays green): a failure with only telemetry lines still falls back to showing them.
+        seen.clear()
+        job2 = {"repo": d, "out": d, "save_as": "W",
+                "rebuild": {"steps": [{"run": "fail_only_telemetry.py", "args": [], "loads": []}]}}
+        try:
+            W._rebuild(job2, lambda *a, **k: {"success": True}, lambda *a: None, fail)
+        except RuntimeError:
+            pass
+        why2 = seen[0][1] if seen else ""
+        check("a_rebuild_failure_with_only_telemetry_still_reports_it",
+              len(seen) == 1 and "[scene-telemetry]" in why2,
+              repr(seen))
+
+
 def main():
     for t in (t_a_dated_walk_is_loaded_without_rebuilding, t_a_stored_walk_is_loaded_without_rebuilding,
               t_a_walk_restart_does_not_wait_for_a_graceful_close, t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
@@ -1768,7 +1824,8 @@ def main():
               t_captures_hide_labels_and_restore_them, t_a_load_exception_stops_before_captures, t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp,
               t_a_rebuild_child_shares_the_bridge_lineage,
               t_a_save_built_before_a_rebuild_script_edit_is_rebuilt,
-              t_walk_config_declared_interferers_reach_look_stations):
+              t_walk_config_declared_interferers_reach_look_stations,
+              t_a_rebuild_failure_shows_the_refusal_not_telemetry):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

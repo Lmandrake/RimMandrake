@@ -333,6 +333,8 @@ class StormWorld(Fake):
         if tool == "jawa/map_drop":
             self.maps.pop(int(args["mapIndex"]))
             return {"success": True}
+        if tool == "jawa/safe_advance":
+            return {"success": True, "executed": int(args.get("ticks") or 0), "state": "done"}
         return {"success": True}
 
 
@@ -586,24 +588,59 @@ def check_empty_map_clears_snow_and_sand():
 
 def check_provision_and_empty_map_clear_hidden_hostiles_threats_and_conditions():
     """Danger: quicktest map 0 holds ancient casket sleepers (held, dormant), fogged fleshbeasts via lord, insect
-    hives/glowpods/eggsacs, and standing foreign conditions that jawa/list_pawns misses (Ignition walk_look_arrival_1,
-    2026-12-16: 17 map-0 SITE breaches). Both provision (map 0) and empty_map (stage map) must sweep hidden hostiles
-    before unfogging, sweep hidden + awake hostiles and threat structures after unfogging, and provision must end
-    standing conditions on map 0."""
+    hives/glowpods/eggsacs, and standing foreign conditions (e.g. Odyssey's WindyGameCondition from WindyMutator,
+    Ignition walk_look_arrival_1 Run 9 on ArchSmall 2026-12-16) that jawa/list_pawns misses and that
+    jawa/game_condition(action=end) only expires on the next game tick (never while paused). Both provision (map 0)
+    and empty_map (stage map) must sweep hidden hostiles before unfogging, sweep hidden + awake hostiles and threat
+    structures after unfogging, and end standing conditions + advance ticks to expire them + re-pause."""
     class DirtyGreenRoom(Fake):
+        def __init__(self, conds=None, pawns=None):
+            super().__init__()
+            self.active = list(conds) if conds is not None else [
+                {"def": "WindyGameCondition", "scope": "map", "affectsThisMap": True, "permanent": True},
+                {"def": "HeatWave", "scope": "world", "affectsThisMap": True, "permanent": False},
+                {"def": "OtherMapOnly", "scope": "map", "affectsThisMap": False, "permanent": True},
+            ]
+            self.pawns = list(pawns) if pawns is not None else [{"id": "Col1"}]
+            self.ending = set()
+            self.paused = True
+
         def call(self, tool, args, check=False):
-            self.calls.append((tool, dict(args)))
             if tool == "jawa/map_info":
+                self.calls.append((tool, dict(args)))
                 return {"success": True, "mapId": 0, "sizeX": 120, "sizeZ": 120}
             if tool == "jawa/pawn_census":
+                self.calls.append((tool, dict(args)))
                 return {"success": True, "pawns": [{"id": "Col1", "isColonist": True, "x": 60, "z": 60}]}
             if tool == "jawa/list_pawns":
-                return {"success": True, "pawns": [{"id": "Col1"}]}
-            if tool == "jawa/set_terrain_batch":
-                return {"success": True, "readBack": {"rows": 100, "ok": True}}
+                self.calls.append((tool, dict(args)))
+                return {"success": True, "pawns": list(self.pawns)}
             if tool == "jawa/weather_get":
-                return {"success": True, "conditions": [{"def": "HeatWave"}, {"def": "WeatherController"}]}
-            return {"success": True}
+                self.calls.append((tool, dict(args)))
+                return {"success": True, "conditions": list(self.active)}
+            if tool == "jawa/game_condition" and args.get("action") == "end":
+                self.calls.append((tool, dict(args)))
+                # RimWorld sets Duration=TicksPassed; the condition stays in ActiveConditions until a tick runs.
+                want_scope = "world" if args.get("worldWide") else "map"
+                cdef = args.get("condition")
+                hit = any(c["def"] == cdef and c.get("scope", "map") == want_scope for c in self.active)
+                if not hit:
+                    return {"success": False, "message": "not active on %s" % want_scope}
+                self.ending.add((cdef, want_scope))
+                return {"success": True, "endsNextTick": True}
+            if tool == "jawa/safe_advance":
+                self.calls.append((tool, dict(args)))
+                n = int(args.get("ticks") or 0)
+                if n > 0:
+                    self.paused = False
+                    self.active = [c for c in self.active if (c["def"], c.get("scope", "map")) not in self.ending]
+                    self.ending.clear()
+                return {"success": True, "executed": n, "state": "done"}
+            if tool == "rimworld/pause_game":
+                self.calls.append((tool, dict(args)))
+                self.paused = bool(args.get("pause", True))
+                return {"success": True}
+            return super().call(tool, args, check)
 
     g = DirtyGreenRoom()
     stage_map.provision(g, lambda s: None)
@@ -628,11 +665,25 @@ def check_provision_and_empty_map_clear_hidden_hostiles_threats_and_conditions()
                      and i > unfog_idx]
     if not threats_after:
         return "provision did not clear threat structures on map 0 after unfogAll"
-    ended = sorted(a.get("condition") for t, a in g.calls if t == "jawa/game_condition" and a.get("action") == "end")
-    if ended != ["HeatWave", "WeatherController"]:
-        return "provision did not end map 0 game conditions: got %r" % (ended,)
+    end_calls = [(a.get("condition"), bool(a.get("worldWide"))) for t, a in g.calls
+                 if t == "jawa/game_condition" and a.get("action") == "end"]
+    if sorted(end_calls) != [("HeatWave", True), ("WindyGameCondition", False)]:
+        return "provision did not end map-0 and world conditions with matching scope: got %r" % (end_calls,)
+    remaining = [c["def"] for c in g.active if c.get("affectsThisMap") is not False]
+    if remaining:
+        return "provision left active map-0 conditions un-expired (no tick ran after end): %r" % (remaining,)
+    if not g.paused:
+        return "provision did not re-pause the game after ticking to expire conditions"
 
-    e = Fake()
+    # Guard (stays green): a green room with no active conditions costs zero ticks.
+    g_clean = DirtyGreenRoom(conds=[])
+    stage_map.provision(g_clean, lambda s: None)
+    if any(t == "jawa/safe_advance" for t, _ in g_clean.calls):
+        return "provision advanced the clock when map 0 had no active conditions"
+
+    # Stage map (map 1): empty_map must also end and expire standing map-1 conditions (e.g. WindyMutator on stage tile).
+    e = DirtyGreenRoom(conds=[{"def": "WindyGameCondition", "scope": "map", "affectsThisMap": True, "permanent": True}],
+                       pawns=[])
     stage_map.empty_map(e, 100, 100, lambda s: None)
     e_unfog = next((i for i, (t, a) in enumerate(e.calls) if t == "jawa/set_fog" and a.get("action") == "unfogAll"), None)
     if e_unfog is None:
@@ -646,6 +697,14 @@ def check_provision_and_empty_map_clear_hidden_hostiles_threats_and_conditions()
     if not any(t == "jawa/quiet_site" and a.get("action") == "apply" and a.get("clearThreats") is True and i > e_unfog
                for i, (t, a) in enumerate(e.calls)):
         return "empty_map did not clear threat structures after unfogAll"
+    if e.active or not e.paused:
+        return "empty_map did not expire stage-map WindyGameCondition and re-pause: active=%r paused=%r" % (e.active, e.paused)
+
+    # Guard (stays green): empty_map with no active conditions costs zero ticks.
+    e_clean = Fake()
+    stage_map.empty_map(e_clean, 100, 100, lambda s: None)
+    if any(t == "jawa/safe_advance" for t, _ in e_clean.calls):
+        return "empty_map advanced the clock when stage map had no active conditions"
     return None
 
 
