@@ -16848,3 +16848,11 @@ Outcome: CLEAN
 - what: Read `selftest_whole_jobs.py` whole beside `design/specs/2026-12-01-whole-job-routing/boundary.md` and `whole_jobs.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 35 of 35 promises. All 37 tests pass under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, unset seat, and detached unit env (`RM_DETACHED_UNIT`, `RM_ROLE_UNIT`). Verified `ordered_send_fixture` blanks `RM_DETACHED_UNIT` and isolates control, ledger, dispatcher, and code-review paths with temp cleanup. Found no broken promise, test gap, wrong claim, live write, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Wed Dec 16 13:39:20 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `31a83175c -> e52132160`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2803 matched`; 2548 read, 255 flagged), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No jobs left across kinds 1 through 5 at `e52132160`.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
