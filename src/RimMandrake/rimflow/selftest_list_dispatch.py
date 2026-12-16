@@ -4223,6 +4223,9 @@ def t_room_is_published_before_launches():
                     and rd.get("items") == (prior["items"] if previous else {})
                     and (previous is not None or rd.get("partial") is True),
                     "early room preserves dated ticket rows or marks missing rows partial")
+                if previous is not None:
+                    chk(lambda: rd.get("counts") == previous["counts"],
+                        "early room preserves ticket counts before %s (only=%s)" % (name, only))
                 page = MN.machines({"lane": rd, "records": []}, NOW)
                 chk(lambda: any(MN.pac(NOW) in line for m in page for line in m["lines"]),
                     "the machine page dates room by machines_at")
