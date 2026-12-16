@@ -25,6 +25,32 @@
   "rc": 1,
   "test_blob": "852a1e9d0db6325b09c2cbdc90bc3760d7ec1b89"
  },
+ "T_EMBER_LOOK_OFFLINE": {
+  "at": "2026-12-16T00:21:15Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only ember_look",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/EmberLookTests.cs",
+  "last": "IGNITION_KERNELS (ember_look): FAIL (5/6 passed, 1 failed)",
+  "patch": "diff --git a/src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs b/src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs\nindex cedd05343f..935d9b1eb7 100644\n--- a/src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs\n@@ -276,7 +276,7 @@ namespace RimMandrake.Ignition\n             if (!landing.TouchedDown) return;\n             Touchdowns++;\n             _glows.Add(new Glow { X = landing.X + 0.5, Y = landing.Y + 0.5, Birth = tick, Life = _rng.Uniform(0.35, 0.75), Id = _nextId++ });\n-            if (landing.Lit) _flares.Add(new Glow { X = landing.X + 0.5, Y = landing.Y + 0.5, Birth = tick, Life = 0.6, Id = _nextId++ });\n+            if (true) _flares.Add(new Glow { X = landing.X + 0.5, Y = landing.Y + 0.5, Birth = tick, Life = 0.6, Id = _nextId++ });\n         }\n \n         // ------------------------------------------------------------ motion\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs"
+  ],
+  "patch_sha": "5ec4b0d6a5db45f1",
+  "rc": 1,
+  "test_blob": "aaf6015a95eb30c5b8c292ef3f47eb4a84a52a1c"
+ },
+ "T_EMBER_MOVES_SMOOTHLY": {
+  "at": "2026-12-16T00:21:51Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ember_moves_smoothly.py",
+  "file": "src/RimMandrake/Ignition/selftest_ember_moves_smoothly.py",
+  "last": "RED: 1 of 5 reading(s) not PASS",
+  "patch": "diff --git a/src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs b/src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs\nindex cedd05343f..d3d80061f2 100644\n--- a/src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs\n@@ -435,7 +435,7 @@ namespace RimMandrake.Ignition\n                     Width = StreakSigma * SigmaToWidth * e.Size, Alpha = Math.Min(1.0, 0.9 * g), R = br, G = bg, B = bb,\n                 });\n             into.Add(Round(EmberPieceKind.Halo, e.Id, hx, hz, HaloSigma * e.Size, 0.15 * g, HaloR, HaloG, HaloB));\n-            into.Add(Round(EmberPieceKind.Body, e.Id, hx, hz, BodySigma * e.Size, Math.Min(1.0, 1.05 * g), br, bg, bb));\n+            into.Add(Round(EmberPieceKind.Body, e.Id, hx, hz, BodySigma * e.Size, Math.Min(1.0, 1.05 * g), 1.0, 1.0, 1.0));\n             into.Add(Round(EmberPieceKind.Core, e.Id, hx, hz, CoreSigma * e.Size, Math.Min(1.0, 1.1 * g * g), CoreR, CoreG, CoreB));\n         }\n     }\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs"
+  ],
+  "patch_sha": "51d853eab3325503",
+  "rc": 1,
+  "test_blob": "487b09ad6e47257fd91988c4aa70748fe9d32bb4"
+ },
  "T_FIRE_SENSE_OFFLINE": {
   "at": "2026-12-07T06:15:57Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_sense",
@@ -65,17 +91,17 @@
   "test_blob": "f8ae6a75f69793a17d74fa2a5cf95571efc9adf3"
  },
  "T_HANDOFF_CENSUS_OFFLINE": {
-  "at": "2026-12-13T06:50:58Z",
+  "at": "2026-12-16T00:22:03Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",
   "file": "src/RimMandrake/Ignition/selftest_handoff_census.py",
   "last": "HANDOFF_CENSUS: FAIL (7 of 8 rows hold; 7 effects, 1 declarations)",
-  "patch": "diff --git a/src/RimMandrake/Ignition/Source/Game/Comps.cs b/src/RimMandrake/Ignition/Source/Game/Comps.cs\nindex 2dd528cf3c..f1c674c1e5 100644\n--- a/src/RimMandrake/Ignition/Source/Game/Comps.cs\n+++ b/src/RimMandrake/Ignition/Source/Game/Comps.cs\n@@ -212,6 +212,7 @@ namespace RimMandrake.Ignition\n                 Vector3 tailAt = DrawPoint(embers.TrailPosition(fl, t, TailTicks, over));\n                 Vector3 smokeAt = DrawPoint(embers.TrailPosition(fl, t, SmokeTicks, over));\n                 AddStreak(glowMatrices[SmokePicture], smokeAt, headAt, SmokeWidth, SmokeMinLength, SmokeAlt);\n+                FleckMaker.ThrowSmoke(headAt, map, 1f);\n                 AddStreak(glowMatrices[TailPicture], tailAt, headAt, TailWidth, TailMinLength, TailAlt);\n                 glowMatrices[HeadPicture].Add(Matrix4x4.TRS(new Vector3(headAt.x, HeadAlt, headAt.z), Quaternion.identity,\n                     new Vector3(HeadSize, 1f, HeadSize)));\n",
+  "patch": "diff --git a/src/RimMandrake/Ignition/Source/Game/Comps.cs b/src/RimMandrake/Ignition/Source/Game/Comps.cs\nindex 2e2c5b6e08..713395c031 100644\n--- a/src/RimMandrake/Ignition/Source/Game/Comps.cs\n+++ b/src/RimMandrake/Ignition/Source/Game/Comps.cs\n@@ -202,6 +202,7 @@ namespace RimMandrake.Ignition\n             pieces.Clear();\n             show.Frame(embers, tick, pieces);\n             if (pieces.Count == 0) return;\n+            FleckMaker.ThrowSmoke(new UnityEngine.Vector3(1f, 0f, 1f), map, 1f);\n             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(3);\n             for (int n = 0; n < pieces.Count; n++)\n             {\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Game/Comps.cs"
   ],
-  "patch_sha": "f71ed6f904a736d7",
+  "patch_sha": "c0c67835900587ec",
   "rc": 1,
-  "test_blob": "df1cfc6d3bf18640a6b3557519e3fb0ee861810b"
+  "test_blob": "8e1eafd56bfb7a5ccf3cd8a0a9eb89777df33316"
  },
  "T_INCOMING_FIRE_UPWIND_OFFLINE": {
   "at": "2026-12-07T15:38:57Z",

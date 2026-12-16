@@ -1394,11 +1394,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6,
+    "seconds": 7.04,
     "last": "PASS [csharp_kernels:ember_look]: IGNITION_KERNELS (ember_look): PASS (6/6 passed, 0 failed)",
-    "at": "2026-12-15T23:06:12Z",
+    "at": "2026-12-16T00:20:05Z",
     "result": "PASS",
-    "build": "c2111d1e1862f29d6da3",
+    "build": "770f780cdf03e0486d93",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only ember_look",
     "margins": []
    }
@@ -1421,11 +1421,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 19,
+    "seconds": 17.67,
     "last": "GREEN: 0 of 5 reading(s) not PASS",
-    "at": "2026-12-15T23:06:12Z",
+    "at": "2026-12-16T00:20:23Z",
     "result": "PASS",
-    "build": "c2111d1e1862f29d6da3",
+    "build": "aa4bf4f3aff7657efba8",
     "command": "python3 src/RimMandrake/Ignition/selftest_ember_moves_smoothly.py",
     "margins": []
    }
