@@ -593,8 +593,8 @@ DLL = r"D:\ClaudeWork\rimmandrake\build\FlowWorks\src\RimMandrake\FlowWorks\Sour
 class Lane:
     """The fakes of one lane job: systemd's unit, its control group, /proc, the clone's newest file, the Windows side."""
     def __init__(self, child_cpu=0.0, win_cpu=0.0, win_ws=3 << 20, unit_cpu=211.0, newest=LAST_FILE, win_blind=False,
-                 children=True, child_at=CHILD_AT, freezer="running", freezer_why=None, freeze_owners=None):
-        self.unit_cpu, self.newest, self.win_blind = unit_cpu, newest, win_blind
+                 children=True, child_at=CHILD_AT, freezer="running", freezer_why=None, freeze_owners=None, unit=LANE):
+        self.unit_cpu, self.newest, self.win_blind, self.unit = unit_cpu, newest, win_blind, unit
         self.freezer, self.freezer_why, self.freeze_owners = freezer, freezer_why, freeze_owners
         self.procs = {1037640: {"argv": ["/usr/bin/python3", "codex_lane.py", "work", "--job", "/j"], "ppid": 292,
                                 "cpu_s": 23.0, "start": L0},
@@ -621,7 +621,7 @@ class Lane:
                 "clone": "/clone", "freezer": self.freezer}
         if self.freezer_why is not None:
             info["freezer_why"] = self.freezer_why
-        out = {"units": lambda: {LANE: dict(info)},
+        out = {"units": lambda: {self.unit: dict(info)},
                "pids": lambda unit: list(self.procs),
                "proc": lambda pid: dict(self.procs[pid]),
                "newest": lambda unit, info: (self.newest, "/clone/src/RimMandrake/FlowWorks/Assemblies/x.dll"),
@@ -835,10 +835,10 @@ class Ssh:
         return subprocess.CompletedProcess(argv, 0, "some login banner\n" + out + "\n", "")
 
 
-def host_hang(name):
+def host_hang(name, unit=LANE):
     """The FlowWorks hang, looked at on a host with no Conductor log. -> (host root, here root, here log)."""
     host = lane_root(name + "_host")
-    lane = Lane()
+    lane = Lane(unit=unit)
     nolog = os.path.join(host, "no_such_dir", "conductor.md")
     t = CHILD_AT + 125
     while t <= HAND_FIND:
@@ -1218,16 +1218,18 @@ def t_an_unreadable_freezer_state_is_not_running():
 def t_a_lane_line_has_its_own_handoff_record():
     """2026-12-16T13:04:30Z: a relayed lane-job NO SIGN OF WORK line had no hand-off record, so measure.py read it as a
     hand-written ask and the daily assessment (14:20:00Z) sent the writer `hand` back to shadow. Each lane-look line
-    (local NO SIGN OF WORK, local unowned freeze, relayed hang) now has a record of writer run_alive, and the census
-    counts the line for run_alive, never for hand."""
+    (local NO SIGN OF WORK, local unowned freeze, relayed hang, relayed unowned freeze; one unit each) now has a record of
+    writer run_alive with its own subject and kind, and the census counts the line for run_alive, never for hand."""
     import datetime as dt
     import handoff_record as HR
     root = lane_root("handoff")
     log = os.path.join(root, "conductor.md")
     old_j = os.environ.get("RM_HANDOFF_JOURNAL")
     j = os.environ["RM_HANDOFF_JOURNAL"] = os.path.join(root, "handoffs.jsonl")
+    u_hang, u_frozen, u_rhang, u_rfrozen = ("rm-gemini-job-1111aaaa", "rm-codex-job-2222bbbb", "rm-gemini-job-3333cccc",
+                                            "rm-codex-job-4444dddd")
     try:
-        lane = Lane()                                   # a local hang: NO SIGN OF WORK
+        lane = Lane(unit=u_hang)                        # a local hang: NO SIGN OF WORK
         nroot = lane_root("handoff_nosign")
         t = CHILD_AT + 125
         while t <= HAND_FIND:
@@ -1235,12 +1237,13 @@ def t_a_lane_line_has_its_own_handoff_record():
             lane.unit_cpu += 0.4
             lane.procs[1043982]["cpu_s"] += 0.4
             t += 300
-        froot, flane = lane_root("handoff_frozen"), Lane(freezer="frozen")     # a local freeze no record owns
+        froot, flane = lane_root("handoff_frozen"), Lane(freezer="frozen", unit=u_frozen)  # a local unowned freeze
         RA.lane_beat(now=CHILD_AT + 125, root=froot, fx=flane.fx(log))
-        host, here, _ = host_hang("handoff_relay")                            # a hang relayed from another host
+        host, here, _ = host_hang("handoff_relay", unit=u_rhang)              # a hang relayed from another host
         RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=Ssh(host, HAND_FIND), log=log, root=here)
         rfhost, rfhere = lane_root("handoff_relay_frozen_host"), lane_root("handoff_relay_frozen_here")
-        rflane = Lane(freezer="frozen", freeze_owners=lambda: ({}, ["freeze records are held on Archmagi (not SteveDesktop)"]))
+        rflane = Lane(freezer="frozen", unit=u_rfrozen,
+                      freeze_owners=lambda: ({}, ["freeze records are held on Archmagi (not SteveDesktop)"]))
         RA.lane_beat(now=HAND_FIND, root=rfhost, fx=rflane.fx(os.path.join(rfhost, "no_such_dir", "conductor.md")))
         RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=Ssh(rfhost, HAND_FIND), log=log, root=rfhere)
     finally:
@@ -1274,9 +1277,11 @@ def t_a_lane_line_has_its_own_handoff_record():
     check("each lane-look line has its run_alive record (census both, every line matched)",
           got.get("old") == 4 and got.get("matched") == 4 and got.get("verdict") in ("both", "cutover"), got)
     recs = [r for r in HR.state(HR.read_events(j)).values() if r.get("writer") == "run_alive"]
-    check("each record routes to the Conductor by its own row, never a gap",
-          recs and all(r["to"] == "Conductor" and r.get("route_row") != "gap" for r in recs),
-          [(r["kind"], r["to"], r.get("route_row")) for r in recs])
+    hang, frozen = "lane job: no sign of work", "lane job: frozen, no freeze record names it"   # the table's kind names
+    want = {("run:" + u_hang, hang), ("run:" + u_frozen, frozen), ("run:" + u_rhang, hang), ("run:" + u_rfrozen, frozen)}
+    got_recs = {(r.get("about"), r.get("kind"), r.get("to"), r.get("route_row")) for r in recs}
+    check("each line's record carries its unit as subject and its own kind, routed to the Conductor by lane-look-alarms",
+          len(recs) == 4 and got_recs == {w + ("Conductor", "lane-look-alarms") for w in want}, sorted(got_recs))
     check("the writer hand has no line and no fault from them", not (c.get("hand") or {}).get("unmatched"), c.get("hand"))
     flog = os.path.join(root, "fallback_conductor.md")
     keep_sw = HR.shadow_write
