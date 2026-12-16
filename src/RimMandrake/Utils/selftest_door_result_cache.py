@@ -774,11 +774,16 @@ def t_lookup_fingerprints_each_input_once():
         store = os.path.join(tmp, "store")
         for i in range(5):
             _write(os.path.join(tree, f"in{i}.txt"), f"v{i}\n")
+        _write(os.path.join(tree, "probed.txt"), "probe\n")
         _write(os.path.join(tree, "chk.py"), """import os
 for i in range(5):
     with open(f"in{i}.txt") as f:
         f.read()
+os.path.exists("missing_probe.txt")
+os.stat("probed.txt")
 os.listdir(".")
+with open("out.art", "w") as out:
+    out.write("art\\n")
 print("ok")
 """)
         cache = C.DoorResultCache(store, mode="shadow")
@@ -788,33 +793,60 @@ print("ok")
         bpath = cache._bucket_path("chk.py", (), C.platform_fingerprint())
         base = cache._load_bucket(bpath)[0]
         n_files = len(base["manifest"]["files"])
+        n_absent = len(base["manifest"]["absent"])
+        n_probes = len(base["manifest"]["probes"])
+        n_dirs = len(base["manifest"]["dirs"])
+        n_idirs = len(base["manifest"]["import_dirs"])
+        n_arts = len(base["manifest"]["artifacts"])
+        check(n_absent >= 1 and n_probes >= 1 and n_dirs >= 1 and n_arts >= 1,
+              f"memo manifest covers all path kinds (files={n_files}, absent={n_absent}, probes={n_probes}, dirs={n_dirs}, arts={n_arts})")
         bucket = []
-        for i in range(C.MAX_RECORDS_PER_BUCKET):     # older versions of the last input: each record misses on it
+        for i in range(C.MAX_RECORDS_PER_BUCKET):     # miss only at the final stage (artifact target) so every earlier stage runs across all records
             rec = json.loads(json.dumps(base))
             rec["id"] = f"old{i}"
-            last = sorted(rec["manifest"]["files"])[-1]
-            rec["manifest"]["files"][last] = dict(rec["manifest"]["files"][last], sha256=f"{i:064d}")
+            art = rec["manifest"]["artifacts"]["out.art"]
+            art["fingerprint"] = dict(art["fingerprint"], sha256=f"{i:064d}")
+            art["captured"] = False
             bucket.append(rec)
         C._atomic_write_json(bpath, bucket)
-        calls = {"file": 0, "list": 0}
-        real_ff, real_lf = C.file_fingerprint, C.listing_fingerprint
+        calls = {"file": 0, "probe": 0, "list": 0, "lexists": 0}
+        real_ff, real_pf, real_lf, real_lexists = (
+            C.file_fingerprint, C.probe_fingerprint, C.listing_fingerprint, C.os.path.lexists
+        )
 
         def ff(path):
             calls["file"] += 1
             return real_ff(path)
 
+        def pf(path):
+            calls["probe"] += 1
+            return real_pf(path)
+
         def lf(path, names_filter=None):
             calls["list"] += 1
             return real_lf(path, names_filter)
 
-        C.file_fingerprint, C.listing_fingerprint = ff, lf
+        def lx(path):
+            calls["lexists"] += 1
+            return real_lexists(path)
+
+        C.file_fingerprint, C.probe_fingerprint, C.listing_fingerprint = ff, pf, lf
+        C.os.path.lexists = lx
         try:
             st, rec, why = cache.lookup("chk.py", (), tree, env)
         finally:
-            C.file_fingerprint, C.listing_fingerprint = real_ff, real_lf
-        check(st == "miss" and why.startswith("file_mismatch:"), f"memo bucket misses on the changed input ({st}, {why})")
-        check(calls["file"] == n_files, f"lookup fingerprints each of {n_files} inputs once (took {calls['file']})")
-        check(calls["list"] <= 1, f"lookup lists the tree's directory at most once (took {calls['list']})")
+            C.file_fingerprint, C.probe_fingerprint, C.listing_fingerprint = real_ff, real_pf, real_lf
+            C.os.path.lexists = real_lexists
+        check(st == "miss" and why.startswith("missing_uncaptured_artifact:"),
+              f"memo bucket misses on the mismatched artifact target ({st}, {why})")
+        check(calls["file"] == n_files + n_arts,
+              f"lookup fingerprints each of {n_files} files + {n_arts} artifact target once (took {calls['file']})")
+        check(calls["lexists"] == n_absent,
+              f"lookup checks each of {n_absent} absent path(s) once (took {calls['lexists']})")
+        check(calls["probe"] == n_probes,
+              f"lookup fingerprints each of {n_probes} probe(s) once (took {calls['probe']})")
+        check(calls["list"] == n_dirs + n_idirs,
+              f"lookup lists each of {n_dirs} dir(s) + {n_idirs} import dir(s) once (took {calls['list']})")
         bucket[3] = base                                # one matching record still hits, with the shared readings
         C._atomic_write_json(bpath, bucket)
         st2, rec2, _w = cache.lookup("chk.py", (), tree, env)
