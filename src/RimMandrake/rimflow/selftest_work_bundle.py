@@ -269,12 +269,19 @@ def t_the_record_is_written_at_launch():
     chk(lambda: "pipeline:judges" not in W.live_bundles(),
         "record: a launch_failed bundle is not live")
 
+    timed_out_id = None
+
     def boom(rec, brief):
+        nonlocal timed_out_id
+        timed_out_id = rec["id"]
         raise TimeoutError("the launch hung past its guard")
     try:
         W.launch_bundle("pipeline:art-pipeline", ["B3"], {"B3": item("B3")}, "why", "workshop", now=NOW + 20, launcher=boom)
     except TimeoutError:
         pass
+    failed = W.store_read(timed_out_id) if timed_out_id else None
+    chk(lambda: failed is not None and failed["state"] == "launch_failed",
+        "record: a launcher timeout preserves the bundle record as launch_failed")
     chk(lambda: "pipeline:art-pipeline" not in W.live_bundles(),
         "record: a launcher that raises leaves no live bundle behind, so the system is not blocked for good (%s)"
         % W.live_bundles())
