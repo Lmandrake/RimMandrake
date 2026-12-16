@@ -4827,6 +4827,72 @@ def t_a_repaired_check_is_not_hunted_again():
               % (sorted(holed["stopped"]), holed_looks, two["passed"], other["passed"], spread["passed"]))
 
 
+def _interleaved_repair_loop(shared=False):
+    """Real git history and production repair/stop code; model answers are fixture data only."""
+    root, _, table = _make_mod_repo()
+    table["bars"] = [{"id": b, "text": "works " + b} for b in ("B1", "B2")]
+    initial = commit_file(root, "design/concepts/%s/version/test_table.json" % MOD, json.dumps(table))
+    git(root, "update-ref", "refs/remotes/origin/main", initial)
+    looks, tests = [], []
+
+    def inspect(pin, prep, room, scope):
+        n = len(looks)
+        looks.append(pin)
+        ref = _loop_ref("B2" if n == 1 else "B1", "case_%d" % n)
+        return {"verdict": "REFUSE" if n < 3 else "PASS", "starts_fix": n < 3,
+                "scope": ["B1", "B2"], "version": table["version"], "commit": pin,
+                "look_id": "fixture-%d" % n, "refusals": [ref] if n < 3 else []}
+
+    def model(argv, cwd, env, prompt, runner, **kw):
+        n = len(tests)
+        # The same other-run file changes before each repair. It belongs to neither bar's repair.
+        commit_file(root, "other run.txt", "other run %d\n" % n)
+        source = "shared.cs" if shared else ("B2.cs" if n == 1 else "B1.cs")
+        test = "test_fix_%d.py" % n
+        for path in (source, test):
+            with open(os.path.join(root, path), "w") as fh:
+                fh.write("repair %d\n" % n)
+        git(root, "add", "--", source, test)
+        git(root, "commit", "-q", "-m", "repair", "--", source, test)
+        fixed = git(root, "rev-parse", "HEAD")
+        git(root, "update-ref", "refs/remotes/origin/main", fixed)
+        answer = {"commit": fixed, "published_from": root, "test_id": test,
+                  "red_on_judged": True, "green_on_fix": True,
+                  "test_command": "fixture regression", "red_rc": 1, "green_rc": 0,
+                  "earlier_tests": {t: {"class": "green"} for t in tests}}
+        tests.append(test)
+        return {"result": json.dumps(answer)}
+
+    with patch.object(JB, "prepare", return_value=None), \
+            patch.object(JB, "valid_seal", return_value=True), \
+            patch.object(JB, "look_store", return_value=tempfile.mkdtemp(dir=_TMP)), \
+            patch.object(JB, "_room_parent", return_value=_TMP), \
+            patch.object(JB, "_judge_process", side_effect=model), \
+            patch.object(JB, "_bar_words", return_value={"B1": "works B1", "B2": "works B2"}), \
+            patch.object(JB, "look_inputs", return_value=(table, ["B1", "B2"], {})):
+        return JB.run_card_remediation(root, MOD, "blind_round", initial, "opus", None, inspect,
+                                       fixer_clone=root), looks
+
+
+def t_other_runs_files_do_not_count_as_shared_fix_files():
+    out, looks = _interleaved_repair_loop()
+    return ok(out["verdict"] == "PASS" and out["loop"]["cause"] == "validated" and len(looks) == 4
+              and not out["loop"]["stopped"],
+              "other-runs-files-do-not-count-as-shared-fix-files: disjoint published repairs with interleaved "
+              "other-run changes reach PASS (verdict=%s, loop=%s, looks=%d)" %
+              (out["verdict"], out["loop"], len(looks)))
+
+
+def t_shared_published_repair_files_still_stop_both():
+    out, looks = _interleaved_repair_loop(shared=True)
+    stopped = out["loop"].get("stopped") or {}
+    return ok(out["verdict"] == "STOPPED" and out["loop"]["cause"] == "circle"
+              and sorted(stopped) == ["B1", "B2"] and len(looks) == 3
+              and all("shared.cs" in why and "other run.txt" not in why for why in stopped.values()),
+              "shared-published-repair-files-still-stop-both: only shared.cs stops B1 and B2 "
+              "(stopped=%s, looks=%d)" % (stopped, len(looks)))
+
+
 def t_two_line_items_that_take_turns_stop_both():
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
     clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
@@ -6210,6 +6276,8 @@ def main(argv=None):
              t_a_check_id_key_is_not_the_same_fault_again,
              t_a_repaired_check_is_not_hunted_again,
              t_two_line_items_that_take_turns_stop_both,
+             t_other_runs_files_do_not_count_as_shared_fix_files,
+             t_shared_published_repair_files_still_stop_both,
              t_three_faults_on_one_bar_do_not_stop_the_loop,
              t_the_third_refusal_of_a_bar_brings_the_neutral_fixer_and_the_alarm,
              t_a_repaired_check_owes_a_look,

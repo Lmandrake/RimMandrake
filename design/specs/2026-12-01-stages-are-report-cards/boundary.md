@@ -599,6 +599,15 @@ For a mod's line items, the judge loop repeats via forks until a judge passes. T
   When the refusals of a version go A, B, A between two line items and the fixes between them changed a file in
   common, the loop stops on both with one NEEDS CONDUCTOR line; the same record with no file in common stops
   nothing. (The case: "readable at night" against "does not hide the terrain".)
+- **other-runs-files-do-not-count-as-shared-fix-files.**
+  Stop 3 counts the paths changed by each published repair commit against its parent. Files that other runs landed
+  after the judged commit and before that repair do not belong to the repair. The next look still covers all touched
+  line items since the judged commit. Danger: unrelated parallel landings can falsely stop both bars as a circle
+  (DirectSun, 2026-12-11). The offline simulation interleaves other runs' commits with disjoint fixes and confirms
+  that both bars pass; genuine shared repair files still stop both.
+  Census validation still reads the full judged-to-repair interval and refuses a census older than the code.
+  Enforced by: `judge_beside.py:run_card_remediation`, `selftest_report_cards.py`,
+  `selftest_mod_built.py:t_remediation_refuses_stale_census_before_validation`.
 - **three-faults-on-one-bar-do-not-stop-the-loop.**
   Three refusals on one bar, each with a different key and each repaired with no earlier test turned red, stop
   nothing.

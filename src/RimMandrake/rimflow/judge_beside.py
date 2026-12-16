@@ -5545,7 +5545,13 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
         fixed_files = [path for path in os.fsdecode(changed).split("\0") if path]
         if not fixed_files:
             raise Refused("the repair changed no file")
-        fix.update(commit=fixed, changed_files=fixed_files)
+        # Stop 3 attributes paths to this repair alone. Census validation below still
+        # reads pin..fixed, including intervening code and page changes by other runs.
+        repair_changed = _git(root, "diff", "--name-only", "-z", fixed + "^", fixed)
+        if _is_blind(repair_changed):
+            raise CouldNotLook(repair_changed.cause)
+        repair_files = [path for path in os.fsdecode(repair_changed).split("\0") if path]
+        fix.update(commit=fixed, changed_files=repair_files)
         if mode == "mod_fault":
             verify_mod_fix(fix, room)
             tids = [t for t in (fix.get("test_ids") or ()) if isinstance(t, str) and t]
