@@ -32,6 +32,7 @@ RAIDS = [("jawa/fire_raid", {"dryRun": False}), ("jawa/raid_shape_fire", {"dryRu
          ("jawa/fire_incident", {"incidentDef": "RaidEnemy"}), ("jawa/storyteller_fire", {"incidentDef": "RaidEnemy", "dryRun": False}),
          ("jawa/incident_schedule", {"incidentDef": "RaidEnemy"}), ("jawa/spawn_mech_cluster", {}),
          ("jawa/lord_assault_spawn", {"pawns": "Human1"}), ("jawa/lord_set_job", {"lordJob": "LordJob_Siege"}),
+         ("jawa/lord_set_job", {"lordJob": "LordJob_AssaultColony"}),
          ("rimworld/execute_debug_action", {"path": "Incidents\\Execute raid..."})]
 OTHERS = [("jawa/fire_raid", {}), ("jawa/fire_raid", {"dryRun": True}), ("jawa/spawn_pawn", {"faction": "Pirate"}),
           ("jawa/fire_incident", {"incidentDef": "TraderCaravanArrival"}), ("jawa/fire_incident", {"incidentDef": "RaidEnemy", "dryRun": True}),
@@ -354,7 +355,7 @@ def t_one_command_lifts():
     assert cli("lift", "--why", "x", RM_ROLE_UNIT="u") == 2 and RP.paused()
     assert cli("lift", "--why", " ") == 2 and RP.paused()
     run.rc = 1
-    assert cli("lift", "--why", "x") == 4
+    assert cli("lift", "--why", "x") == 4 and not RP.paused()
 
 
 def t_briefs_carry_the_rule():
