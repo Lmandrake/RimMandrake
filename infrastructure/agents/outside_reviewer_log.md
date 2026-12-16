@@ -15901,3 +15901,11 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-10-quiet-range/boundary.md` whole beside `range_saves.py`. `boundary_check.py` covers 21 of 21 promises, `style_door.py` reads GREEN, `selftest_scene_range.py` exits 0, and `selftest_range_saves.py` passes 21 tests. Read `design/specs/2026-12-16-judge-held-game/boundary.md`, `judge_held_game.json`, and `rimflow.selftest_judge_beside_despite_hold.py.json` whole beside `selftest_judge_beside_despite_hold.py`, `judge_beside.py`, `work_router.py`, and `publish.py`. `boundary_check.py` covers 1 of 1 promise, `guiding_prose.py` reports 0 faults, `style_door.py` reads GREEN, and `tests_name_their_part.py` refuses 0 of 593 rows. `selftest_judge_beside_despite_hold.py` passes (32 of 32) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, and `selftest_walk_look.py` passes both walk-hold tests. Confirmed `publish.pipeline_delta` triggers `row["test"]` automatically on edits to the test or its registration. Read `design/specs/2026-11-24-work-bundles/boundary.md` and `selftest_work_bundle.py` whole. `boundary_check.py` covers 64 of 64 promises, `style_door.py` reads GREEN, and `selftest_work_bundle.py` passes (0 failed) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked all six files clean at `752d724884` (`RESULT: 0 left of 2774 matched`).
 - landed: main (6 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE selftest_list_dispatch (1 file)   Tue Dec 15 21:20:45 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_list_dispatch.py` whole at `493654cdd0` (4385 lines) beside `design/specs/2026-11-23-list-dispatch/boundary.md`. `boundary_check.py` covers 98 of 98 promises, and `style_door.py` reads GREEN across 6 lint rows. `selftest_list_dispatch.py` passes (0 fail) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked `src/RimMandrake/rimflow/selftest_list_dispatch.py` clean at `493654cdd0` (`RESULT: 0 left of 2774 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
