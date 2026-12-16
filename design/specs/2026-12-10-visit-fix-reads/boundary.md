@@ -13,6 +13,7 @@ Tests: `src/RimMandrake/rimflow/selftest_visit_fix_reads.py`.
 - **paperwork_holds_tag_not_visit.** An owed fresh read of a tested fix leaves the Stage 6 exit met and stays visible as pass paperwork. The pass tag refuses while any visit fix lacks its independent read. A stale census alone also holds the tag, while walk preparation continues. Actual failures, broken mod files and unread evidence remain failures.
 - **completed_read_clears_debt.** A read job records sound only after the existing fresh-reader evidence check passes; a missing reading clears nothing. The job also brings the build census up to date.
 - **live_loop_first_after_emergency.** An emergency repair starts first. A live judge, repair or retest starts before a build and a paperwork read, including reads of fixes made during a live visit. Existing capacity and stop gates bind.
+- **no_owed_job_reads_no_ledger.** A filing pass whose visit offers no owed read job files nothing and does not read or replay the ledger.
 - **passing_visit_stays_green.** A visit with passing checks and no mod fix still meets its exit.
 
 ## Offline simulation: yes

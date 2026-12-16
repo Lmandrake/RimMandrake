@@ -306,6 +306,17 @@ class VisitReads(unittest.TestCase):
             with self.assertRaises(OSError):
                 V.enqueue('/fixture', 'WMod', 1, run=run)
 
+    def test_no_owed_job_reads_no_ledger(self):
+        # Waste read 108: the whole-ledger replay (119,003 events, 1.49 s on 2026-12-16) ran before offers() answered,
+        # so a drain or sync visit that owed no read paid it for nothing.
+        import visit_fix_reads as V
+        import model
+        with patch.object(M, '_not_own_repo', return_value=None), \
+             patch.object(model, 'read', side_effect=AssertionError('ledger read with no owed job')) as read, \
+             patch.object(V, 'offers', return_value=[]):
+            self.assertEqual(V.enqueue('/fixture', 'WMod', 1, run=None), [])
+        self.assertEqual(read.call_count, 0)
+
     def test_passing_visit_stays_green(self):
         self.assertEqual(F.ingame(F.ALL_PASS, name='unchanged_visit')['state'], 'met')
 
@@ -343,6 +354,10 @@ def t_all_recorded_fixes_get_reads():
     VisitReads('test_all_recorded_fixes_get_reads').debug()
 
 
+def t_no_owed_job_reads_no_ledger():
+    VisitReads('test_no_owed_job_reads_no_ledger').debug()
+
+
 def t_passing_visit_stays_green():
     VisitReads('test_passing_visit_stays_green').debug()
 
@@ -350,7 +365,7 @@ def t_passing_visit_stays_green():
 def main():
     tests = [t_visit_row_queues_independent_read, t_paperwork_holds_tag_not_visit,
              t_completed_read_clears_debt, t_live_loop_first_after_emergency, t_passing_visit_stays_green,
-             t_all_recorded_fixes_get_reads]
+             t_all_recorded_fixes_get_reads, t_no_owed_job_reads_no_ledger]
     suite = unittest.TestSuite(unittest.FunctionTestCase(t) for t in tests)
     return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
 

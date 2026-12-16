@@ -74,10 +74,13 @@ def enqueue(root, mod, visit, run=subprocess.run):
     import maturation as M
     if M._not_own_repo(root):
         return []  # temporary/offline records never write the live ledger
+    jobs = offers(root, mod, visit)
+    if not jobs:
+        return []  # no owed job: the whole-ledger replay below would answer nothing
     import model
     known = model.replay(model.read()).items
     queued = []
-    for job in offers(root, mod, visit):
+    for job in jobs:
         if job['item'] in known:
             continue
         # --seat: the program files on BENCH's behalf; a driver's service sets no RIMFLOW_SEAT and cli.py refuses a
