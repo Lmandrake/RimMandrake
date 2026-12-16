@@ -237,9 +237,9 @@ def ack_shown(to, root=None, clock=time.time):
     """The session `to` ended a turn: mark read each unread line that was shown to it. -> the ids marked."""
     d, _, mp = _paths(root)
     with _locked(d):
-        _, _, read, _, _ = _folded(root)
-        ids = sorted({m.get("id") for m in marks(root) if m.get("ev") == "shown"
-                      if m.get("to") == to} - read)
+        ms = marks(root)            # the marks alone answer it: one read, the inbox not at all (each Stop runs this)
+        ids = sorted({m.get("id") for m in ms if m.get("ev") == "shown" and m.get("to") == to}
+                     - {m.get("id") for m in ms if m.get("ev") == "read"})
         if ids:
             _append(mp, [dict(ev="read", id=i, by=to, t=clock()) for i in ids])
     return ids

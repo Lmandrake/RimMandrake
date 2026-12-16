@@ -292,6 +292,24 @@ def t_read_only_after_a_turn_printed_it():
     check(len(OD.unread()) == 1, "read-only-after-a-turn-printed-it (another session's Stop reads nothing)")
     OD.ack_shown(RW.door_key("R1"))
     check(len(OD.unread()) == 0, "read-only-after-a-turn-printed-it (the same session's next Stop reads it)")
+    # every Conductor Stop runs ack_shown: the marks answer it alone, read once (waste read 91 measured 1 inbox + 2 marks)
+    import builtins
+    OD.say("second", date=fake_date, spawn=False)
+    OD.take_for(RW.door_key("R1"))
+    opened, real = [], builtins.open
+
+    def counting(path, mode="r", *a, **k):
+        if "r" in mode:
+            opened.append(os.path.basename(str(path)))
+        return real(path, mode, *a, **k)
+    builtins.open = counting
+    try:
+        ids = OD.ack_shown(RW.door_key("R1"))
+    finally:
+        builtins.open = real
+    got = sorted(x for x in opened if x.endswith(".jsonl"))
+    check(len(ids) == 1 and got == ["marks.jsonl"] and not OD.unread(),
+          "read-only-after-a-turn-printed-it (a Stop reads the marks once and the inbox not at all)", got)
 
 
 
@@ -382,7 +400,7 @@ def mutants():
     """-> 0 when the unmutated overlay passes and each planted fault fails."""
     plants = [
         ("owner_door.py", '"words": words,', '"words": " ".join(words.split()),', "the words are joined"),
-        ("owner_door.py", "if m.get(\"to\") == to", "if True", "a Stop reads lines shown to another session"),
+        ("owner_door.py", " and m.get(\"to\") == to}", "}", "a Stop reads lines shown to another session"),
         ("owner_door.py", "LEDGERED_EVS = (\"ledger\",)", "LEDGERED_EVS = ()", "the ledger is written twice"),
         ("owner_door.py", "ev=\"shown\"", "ev=\"read\"", "showing marks a line read"),
         ("owner_door.py", "or via or not live or terminal:", "or via or not live or True:", "a run speaks as him"),
