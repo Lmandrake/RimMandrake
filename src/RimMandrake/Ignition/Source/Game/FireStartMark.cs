@@ -108,6 +108,22 @@ namespace RimMandrake.Ignition
             burnRecord.NoteSpread(source, target, tick, cause, actor);
         }
 
+        /// <summary>A scorched fire-start mark visually burns down the standing flammable non-tree plant on its origin
+        /// cell so live grass blades never draw over the scorch ring while the fire burns; plants that regrow after the
+        /// burn draw normally over the fading mark.</summary>
+        public bool FireStartMarkHidesPlantAt(Plant p)
+        {
+            if (p == null || !p.Spawned || p.def.BaseFlammability <= 0f || p.def.plant == null || p.def.plant.IsTree) return false;
+            ThingDef def = FireStartMarkDef;
+            if (def == null || map.listerThings.ThingsOfDef(def).Count == 0) return false;
+            IntVec3 pos = p.Position;
+            if (!pos.InBounds(map)) return false;
+            int idx = Idx(pos);
+            bool burning = fireEdge != null && fireEdge.Fires.ContainsKey(C2(pos));
+            if (!burning && FuelRegrown(idx)) return false;
+            return pos.GetFirstThing(map, def) != null;
+        }
+
         /// <summary>Draws each spawned mark's cause beside it while the camera is at Middle zoom or closer (the labels would
         /// crowd a far view). The mark's picture is a ring; the words are what tell a person it is the fire's start.</summary>
         public override void MapComponentOnGUI()

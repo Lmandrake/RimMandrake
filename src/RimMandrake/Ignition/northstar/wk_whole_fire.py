@@ -52,20 +52,33 @@ def collect(s, rd):
     for name, cell in (("crewA", SRC.CREW["A"]), ("crewB", SRC.CREW["B"])):
         s.act.job(name, "Wait", cell=rd.at(cell))
     rest_face = (SRC.LIGHTER_REST[0], SRC.LIGHTER_REST[1] - 1)
+
+    def _on_rest(tag):
+        got = rd.pos("hold.lighter." + tag, "lighter")
+        return got.get("state") == K.OK and tuple(got.get("v") or ()) == tuple(SRC.LIGHTER_REST)
+
+    def hold_lighter(tag):
+        if _on_rest(tag):
+            s.act.job("lighter", "Wait", cell=rd.at(rest_face))
+        else:
+            s.act.job("lighter", "Goto", cell=rd.at(SRC.LIGHTER_REST))
+
     c = V.Clock(K, s)
-    # LightFire finishes around +116 (2-cell walk + 90-tick work); send lighter west to LIGHTER_REST right away and hold
-    # with Wait once arrived so colony AI (e.g. BuildRoof on Station 8) never pulls the lighter back across the grass bank.
+    # LightFire finishes around +116..+125; send lighter west to LIGHTER_REST right away and only switch to Wait once
+    # rd.pos confirms arrival on LIGHTER_REST (unconditional Wait at +260 froze Wonder on (116, 12) in Run 11).
     c.to(140)
     s.act.job("lighter", "Goto", cell=rd.at(SRC.LIGHTER_REST))
-    c.to(230)
-    s.act.job("lighter", "Goto", cell=rd.at(SRC.LIGHTER_REST))
     c.to(260)
-    s.act.job("lighter", "Wait", cell=rd.at(rest_face))
+    hold_lighter("t260")
     c.to(300)
     for name, cell in (("crewA", SRC.CREW["A"]), ("crewB", SRC.CREW["B"])):
         s.act.job(name, "Wait", cell=rd.at(cell))
-    c.to(450)
-    s.act.job("lighter", "Wait", cell=rd.at(rest_face))
+    c.to(360)
+    hold_lighter("t360")
+    c.to(460)
+    hold_lighter("t460")
+    c.to(540)
+    hold_lighter("t540")
     c.to(V.SAVE_AT)
     rd.map_field("diag.save.front", "frontCellCount")
 

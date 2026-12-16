@@ -269,6 +269,44 @@ namespace RimMandrake.Ignition.SelfTest
                 double coreHue = Hue(RM_EmberShow.CoreR, RM_EmberShow.CoreG, RM_EmberShow.CoreB);
                 TestRunner.AssertTrue(coreHue >= 30.0 && coreHue <= 60.0, "the core is yellow-white, hue " + coreHue.ToString("0"));
             });
+
+            t.RunCase("ember_look/warm_start_restores_embers_and_smoke_trails_on_paused_load", () =>
+            {
+                // Loading a saved map while paused (walk_look_arrival_1 Run 11 Station 1) must show glowing embers
+                // and wispy smoke trails above active burning fires immediately, without waiting for a tick.
+                var wind = new WindSample(RM_WindLevels.Ordinary, 0.0);
+                Vec2 airOut = RM_EmberShow.AirOf(wind, false);
+                Vec2 airIn = RM_EmberShow.AirOf(wind, true);
+                var show = new RM_EmberShow(41UL);
+                double now = 5105.0;
+                int added = 0;
+                for (int i = 0; i < 10; i++)
+                    added += show.WarmStart(now, 124.0, 121.5 + (i % 4), 11.5 + (i / 4), 0.75, airOut, minAgeTicks: 20.0);
+                TestRunner.AssertTrue(added > 0, "warm start populates live rising embers across an active 10-cell fire (" + added + ")");
+                var pieces = new List<EmberPiece>();
+                show.Frame(null, now, pieces);
+                int bodies = pieces.Count(p => p.Kind == EmberPieceKind.Body);
+                int smokes = pieces.Count(p => p.Kind == EmberPieceKind.Smoke);
+                TestRunner.AssertTrue(bodies >= 2, "paused load immediately draws glowing ember bodies (" + bodies + ")");
+                TestRunner.AssertTrue(smokes >= 2, "paused load immediately draws wispy smoke trails behind rising embers (" + smokes + ")");
+
+                // Brand-new fire (<= minAgeTicks old) or zero rate adds nothing.
+                var fresh = new RM_EmberShow(42UL);
+                TestRunner.AssertEqual(0, fresh.WarmStart(now, 10.0, 182.5, 13.5, 0.75, airOut, minAgeTicks: 20.0),
+                    "a 10-tick-old fire gets no pre-fire warm-start embers");
+                TestRunner.AssertEqual(0, fresh.WarmStart(now, 120.0, 121.5, 12.5, 0.0, airOut),
+                    "zero emission rate adds no warm-start embers");
+
+                // Sheltered indoor fire keeps its warm-start embers near the source with zero wind drift.
+                var indoor = new RM_EmberShow(43UL);
+                for (int i = 0; i < 20; i++)
+                    indoor.WarmStart(now, 144.0, 50.5, 50.5, 2.0, airIn);
+                pieces.Clear();
+                indoor.Frame(null, now, pieces);
+                double maxDrift = pieces.Where(p => p.Kind == EmberPieceKind.Body).Select(p => Math.Abs(p.X - 50.5)).DefaultIfEmpty(0.0).Max();
+                TestRunner.AssertTrue(pieces.Any(p => p.Kind == EmberPieceKind.Body) && maxDrift < 1.6,
+                    "sheltered warm-start embers stay above their flame (maxDrift " + maxDrift.ToString("0.00") + ")");
+            });
         }
 
         private static double Hue(double r, double g, double b)

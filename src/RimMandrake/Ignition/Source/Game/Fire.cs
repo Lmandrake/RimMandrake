@@ -39,6 +39,42 @@ namespace RimMandrake.Ignition
 
         private void AfterLoadFire()
         {
+            if (!S.EmbersOn || embers == null || fireEdge == null || gameMap == null) return;
+            int now = Now;
+            WindSample wind = hasLastFireWind ? lastFireWind : WeatherWind;
+            ShowNewFlights(wind, now);
+            // Draw-only RM_EmberShow is not saved; kernel Rise flights leave embers.Flights at LandsTick (~20-30 ticks)
+            // while drawn Rise embers live up to 2.4 s (144 ticks). Warm-start the older [20..144]-tick window for
+            // already-burning front cells and [0..144] for lit hearths so a paused loaded save immediately shows embers
+            // and wispy smoke trails without changing kernel simulation state.
+            foreach (KeyValuePair<Cell2, BurnRecord> kv in fireEdge.Fires)
+            {
+                double ageTicks = now - kv.Value.Born;
+                if (ageTicks <= 20.0) continue;
+                IntVec3 c = IV(kv.Key);
+                if (!c.InBounds(map)) continue;
+                bool sheltered = ShelteredAt(c);
+                double heat = RM_EmberKernel.SourceHeat(kv.Value, gameMap.DrynessAt(kv.Key), now);
+                double rate = RM_EmberKernel.EmberRate(heat, wind.Strength);
+                emberShow.WarmStart(now, ageTicks, c.x + 0.5, c.z + 0.5, rate, RM_EmberShow.AirOf(wind, sheltered), minAgeTicks: 20.0);
+            }
+            List<ThingDef> defs = HearthDefs();
+            for (int d = 0; d < defs.Count; d++)
+            {
+                List<Thing> things = map.listerThings.ThingsOfDef(defs[d]);
+                for (int k = 0; k < things.Count; k++)
+                {
+                    Thing h = things[k];
+                    if (!h.Spawned || !IsEmberHearthLit(h)) continue;
+                    var push = h.def.GetCompProperties<CompProperties_HeatPusher>();
+                    float perSecond = push != null ? push.heatPerSecond : 21f;
+                    double scale = Math.Max(ShowMinScale, Math.Min(1.0, perSecond / 21.0));
+                    bool sheltered = ShelteredAt(h.Position);
+                    UnityEngine.Vector3 at = h.TrueCenter();
+                    Vec2 air = RM_EmberShow.AirOf(wind, sheltered);
+                    emberShow.WarmStart(now, 144.0, at.x, at.z, HearthTricklePerSecond * scale * (1.0 + 0.055 * wind.Strength), air);
+                }
+            }
         }
 
         /// <summary>Spent ground reads Burned until a plant that sprouted after the burn stands on it.</summary>
@@ -477,14 +513,20 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>Hands the show every kernel flight it has not seen (after the Step that decided its kind).</summary>
-        private void ShowNewFlights()
+        private void ShowNewFlights(WindSample? windOverride = null, double maxBirthTick = double.PositiveInfinity)
         {
             long max = lastShownSerial;
             foreach (EmberFlight fl in embers.Flights.Values)
             {
                 if (fl.Serial <= lastShownSerial) continue;
                 if (fl.Serial > max) max = fl.Serial;
-                if (S.EmbersOn) emberShow.SeeFlight(fl, AirAt(IV(fl.Source), fl.Sheltered), embers, c => fireEdge.IsAvailable(gameMap, c));
+                if (S.EmbersOn)
+                {
+                    Vec2 air = windOverride.HasValue
+                        ? RM_EmberShow.AirOf(windOverride.Value, fl.Sheltered)
+                        : AirAt(IV(fl.Source), fl.Sheltered);
+                    emberShow.SeeFlight(fl, air, embers, c => fireEdge.IsAvailable(gameMap, c), maxBirthTick);
+                }
             }
             lastShownSerial = max;
         }

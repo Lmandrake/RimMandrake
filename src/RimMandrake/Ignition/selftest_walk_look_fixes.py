@@ -37,6 +37,10 @@ COMPS_GAME_CS = os.path.join(HERE, "Source", "Game", "Comps.cs")
 MAKE_MARK_PY = os.path.join(HERE, "make_fire_start_mark_texture.py")
 WALK_STAGE_JSON = os.path.join(REPO, "design", "concepts", "Ignition", "version", "walk_stage.json")
 BLAST_GAME_CS = os.path.join(HERE, "Source", "Game", "Blast.cs")
+FIRE_GAME_CS = os.path.join(HERE, "Source", "Game", "Fire.cs")
+FIRE_MARK_GAME_CS = os.path.join(HERE, "Source", "Game", "FireStartMark.cs")
+PATCHES_GAME_CS = os.path.join(HERE, "Source", "Game", "Patches.cs")
+WK_WHOLE_FIRE_PY = os.path.join(HERE, "northstar", "wk_whole_fire.py")
 MARK_XML = os.path.join(HERE, "Defs", "ThingDefs", "RM_Ignition_FireStartMark.xml")
 
 USER_SPAWNED_VISIBLE = frozenset({
@@ -222,6 +226,9 @@ def check_walk_stage_prose():
           (s9, s9_test))
     check("station9_fire_start_marks_notes_blast_smoke_over_middle_patch",
           "blast smoke" in s9,
+          s9)
+    check("station9_fire_start_marks_no_standing_grass_over_mark_apology",
+          "standing grass draws over ground marks" not in s9,
           s9)
 
 
@@ -412,9 +419,24 @@ def check_fire_start_mark_organic():
             max_r = max((p[0] for p in ember_rgb), default=255)
             mean_g = sum(p[1] for p in ember_rgb) / float(max(1, len(ember_rgb)))
             check("fire_start_mark_uses_muted_deep_red_coals_not_bright_orange_starburst",
-                  bool(ember_rgb) and max_r <= 165 and mean_g <= 45.0,
-                  "ember max_r=%d mean_g=%.1f (want deep charred-coal crimson max_r<=165, mean_g<=45 so it never glows bright red-orange under flames)"
+                  bool(ember_rgb) and max_r <= 165 and mean_g <= 28.0,
+                  "ember max_r=%d mean_g=%.1f (want deep charred-coal crimson max_r<=165, mean_g<=28 so it never glows bright orange under flames)"
                   % (max_r, mean_g))
+            core35_ember = sum(
+                1 for y in range(h) for x in range(w)
+                if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= 0.35 * (w / 2.0)
+                and px[x, y][3] / 255.0 >= 0.5
+                and colorsys.rgb_to_hsv(px[x, y][0] / 255.0, px[x, y][1] / 255.0, px[x, y][2] / 255.0)[1] >= 0.5
+                and colorsys.rgb_to_hsv(px[x, y][0] / 255.0, px[x, y][1] / 255.0, px[x, y][2] / 255.0)[2] >= 0.6
+            )
+            center_px = [px[x, y] for y in range(h) for x in range(w)
+                         if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= 0.25 * (w / 2.0)]
+            center_mean_a = sum(p[3] / 255.0 for p in center_px) / float(max(1, len(center_px)))
+            center_mean_r = sum(p[0] for p in center_px) / float(max(1, len(center_px)))
+            check("fire_start_mark_has_hollow_dark_charred_core_r35",
+                  core35_ember == 0 and center_mean_a >= 0.60 and center_mean_r <= 35.0,
+                  "core35_ember=%d center_mean_a=%.3f center_mean_r=%.1f (want 0 ember px in r<=0.35 and dark charred pit >=0.60 alpha, mean_r<=35)"
+                  % (core35_ember, center_mean_a, center_mean_r))
             outer_px = [px[x, y] for y in range(h) for x in range(w)
                         if 0.66 * (w / 2.0) <= ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= 0.84 * (w / 2.0)]
             outer_mean_a = sum(p[3] / 255.0 for p in outer_px) / float(max(1, len(outer_px)))
@@ -440,8 +462,8 @@ def check_fire_start_mark_organic():
                            and colorsys.rgb_to_hsv(px[x, y][0] / 255.0, px[x, y][1] / 255.0, px[x, y][2] / 255.0)[2] >= 0.6]
             mean_ember_a = sum(ember_alpha) / float(max(1, len(ember_alpha)))
             check("fire_start_mark_coals_fractured_and_translucent",
-                  ann_dark_share >= 0.10 and mean_ember_a <= 195.0,
-                  "ann_dark_share=%.3f mean_ember_a=%.1f (want >=10%% dark charcoal fissures in coal ring and translucent coals <=195 alpha, not a solid red badge)"
+                  ann_dark_share >= 0.22 and mean_ember_a <= 195.0,
+                  "ann_dark_share=%.3f mean_ember_a=%.1f (want >=22%% dark charcoal fissures in coal ring and translucent coals <=195 alpha, not a solid red badge)"
                   % (ann_dark_share, mean_ember_a))
     mark_root = ET.parse(MARK_XML).getroot()
     shader = (mark_root.findtext("ThingDef/graphicData/shaderType") or "").strip()
@@ -462,6 +484,29 @@ def check_shut_room_haze_isolation():
           "SmokePaint.cs must skip air-blocking cells (closed doors/walls) and roof-overhead puffs inside closed rooms")
 
 
+def check_run11_walk_look_fixes():
+    ftxt = open(FIRE_GAME_CS, encoding="utf-8").read()
+    m_alf = re.search(r"private\s+void\s+AfterLoadFire\(\)\s*\{(.*?)\n        \}", ftxt, re.S)
+    alf_body = m_alf.group(1) if m_alf else ""
+    check("ember_after_load_restores_flights_and_warm_starts_fires",
+          "S.EmbersOn" in alf_body and "ShowNewFlights(" in alf_body and "WarmStart(" in alf_body and "lastFireWind" in alf_body,
+          "Fire.cs AfterLoadFire() must restore saved flights and warm-start active fires using saved lastFireWind when S.EmbersOn")
+
+    mtxt = open(FIRE_MARK_GAME_CS, encoding="utf-8").read()
+    ptxt = open(PATCHES_GAME_CS, encoding="utf-8").read()
+    check("fire_start_mark_hides_standing_fuel_plant_until_regrown",
+          "FireStartMarkHidesPlantAt(" in ptxt
+          and "bool FireStartMarkHidesPlantAt(Plant" in mtxt
+          and "IsTree" in mtxt
+          and "FuelRegrown(" in mtxt,
+          "Patches.cs Plant.Print and FireStartMark.cs must hide standing non-tree fuel plants under an active fire-start mark until post-burn regrowth")
+
+    wtxt = open(WK_WHOLE_FIRE_PY, encoding="utf-8").read()
+    check("station1_lighter_waits_only_once_on_lighter_rest",
+          "rd.pos(" in wtxt and "LIGHTER_REST" in wtxt,
+          "wk_whole_fire.py must verify lighter has reached LIGHTER_REST via rd.pos before issuing Wait")
+
+
 def main():
     check_fixtures()
     check_tar_smoke_colour()
@@ -472,6 +517,7 @@ def main():
     check_ember_look_compact()
     check_fire_start_mark_organic()
     check_shut_room_haze_isolation()
+    check_run11_walk_look_fixes()
     check_walk_stage_prose()
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_look_fixes: %s (%d of %d)" % ("FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))

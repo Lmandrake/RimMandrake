@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "266f8190b978b6516ca9a38ce646323264abf60997448b3e0d3908b1af3c3cae",
+  "body_sha256": "247f7dd16d30f3118c302970d58eca0ce26584c95939c845d487c6aab81911e5",
   "reducer": 1,
   "shards": {
    "BACKFILL": 57138,
@@ -34,6 +34,7 @@
    "HOLDER.run-1797451593": 1513,
    "HOLDER.run-1797453707": 1341,
    "HOLDER.run-1797456279": 1264,
+   "HOLDER.run-1797459737": 280,
    "STEWARD": 1256
   }
  },
@@ -396,7 +397,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 346,
+  "events": 347,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -754,7 +755,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-16T22:22:48Z",
+   "last": "2026-12-16T22:39:57Z",
    "lease": "run-1797459737",
    "released": false,
    "token": 35
@@ -808,6 +809,7 @@
    "HOLDER.run-1797451593",
    "HOLDER.run-1797453707",
    "HOLDER.run-1797456279",
+   "HOLDER.run-1797459737",
    "STEWARD"
   ],
   "spend_tokens": 0,

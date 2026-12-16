@@ -231,10 +231,28 @@ def whole_fire_and_red_sun_cases():
         rest = (o[0] + SW.LIGHTER_REST[0], o[1] + SW.LIGHTER_REST[1])
         rest_face = (rest[0], rest[1] - 1)
         has_early_goto = any(t <= 200 and j == "Goto" and cell == rest for t, j, cell in lighter_jobs)
-        ends_waiting = bool(lighter_jobs) and lighter_jobs[-1][1] == "Wait" and lighter_jobs[-1][2] == rest_face
-        case("wk_whole_fire sends lighter to LIGHTER_REST early and holds Wait before the save",
-             has_early_goto and ends_waiting,
-             (lighter_jobs, rest, rest_face))
+        # On FakeSession lighter stays at its staged cell (5, 11) != LIGHTER_REST (1, 11): wk_whole_fire must NEVER
+        # prematurely freeze lighter with Wait while off LIGHTER_REST (Run 11 froze Wonder at (116, 12)).
+        no_premature_wait = not any(j == "Wait" for _t, j, _cell in lighter_jobs)
+        case("wk_whole_fire keeps sending Goto instead of Wait while lighter has not reached LIGHTER_REST",
+             has_early_goto and no_premature_wait and lighter_jobs[-1][1] == "Goto" and lighter_jobs[-1][2] == rest,
+             (lighter_jobs, rest))
+
+        # When lighter arrives at LIGHTER_REST after Goto, wk_whole_fire switches to Wait facing rest_face.
+        class ArrivingSession(TimedSession):
+            def read(self, target, path):
+                if target == tag_wf + "lighter" and path == "positionInt" and self.now >= 250:
+                    return types.SimpleNamespace(state="ok", v=list(rest))
+                return super().read(target, path)
+
+        fs_arr = ArrivingSession()
+        dense.collect_all(fs_arr, [WF], real_run=fs_arr.play, margin=W.MARGIN)
+        arr_jobs = [(t, a[1], k.get("cell")) for t, verb, a, k in fs_arr.timed
+                    if t < V.SAVE_AT and verb == "job" and len(a) > 1 and a[0] == tag_wf + "lighter"]
+        ends_waiting = bool(arr_jobs) and arr_jobs[-1][1] == "Wait" and arr_jobs[-1][2] == rest_face
+        case("wk_whole_fire sends lighter to LIGHTER_REST early and holds Wait once arrived before the save",
+             any(t <= 200 and j == "Goto" and cell == rest for t, j, cell in arr_jobs) and ends_waiting,
+             (arr_jobs, rest, rest_face))
     case("walk_turn_north replaces sc_ash with wk_ash_lane in its exact slot",
          "wk_ash_lane" in W.MEMBERS and "sc_ash" not in W.MEMBERS,
          W.MEMBERS)

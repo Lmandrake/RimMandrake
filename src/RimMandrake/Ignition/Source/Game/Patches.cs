@@ -100,7 +100,7 @@ namespace RimMandrake.Ignition
         }
     }
 
-    /// <summary>A plant the ash hides is not drawn (it stays alive in its real growth state).</summary>
+    /// <summary>A plant hidden by deep ash or scorched under an active fire-start mark is not drawn (it stays alive in its real growth state).</summary>
     [HarmonyPatch(typeof(Plant), nameof(Plant.Print))]
     public static class Patch_Plant_Print_AshHides
     {
@@ -108,7 +108,7 @@ namespace RimMandrake.Ignition
         {
             if (!__instance.Spawned) return true;
             RM_IgnitionMapComponent m = RM_IgnitionMapComponent.OfFast(__instance.Map);
-            return m == null || !m.AshHidesPlantAt(__instance.Position);
+            return m == null || (!m.AshHidesPlantAt(__instance.Position) && !m.FireStartMarkHidesPlantAt(__instance));
         }
     }
 

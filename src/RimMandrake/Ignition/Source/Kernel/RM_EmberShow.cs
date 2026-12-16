@@ -170,8 +170,7 @@ namespace RimMandrake.Ignition
         }
 
         // ------------------------------------------------------------ births
-        /// <summary>One rising ember born at <paramref name="birthTick"/> over the source centre (x, y).</summary>
-        public void AddRise(double birthTick, double x, double y, Vec2 air)
+        private Ember BuildRise(double birthTick, double x, double y, Vec2 air)
         {
             Ember e = NewEmber(EmberLookKind.Rise, birthTick, x, y, air);
             double speed = Math.Sqrt(air.X * air.X + air.Y * air.Y);
@@ -182,7 +181,36 @@ namespace RimMandrake.Ignition
             e.Wander = _rng.Uniform(0.25, 0.45) + 0.02 * speed;
             e.KickX = Normal(0.35);                                    // the pop out of the wood
             e.KickY = Normal(0.25);
-            _embers.Add(e);
+            return e;
+        }
+
+        /// <summary>One rising ember born at <paramref name="birthTick"/> over the source centre (x, y).</summary>
+        public void AddRise(double birthTick, double x, double y, Vec2 air)
+        {
+            _embers.Add(BuildRise(birthTick, x, y, air));
+        }
+
+        /// <summary>Seeds draw-only rising embers from the past <paramref name="historyTicks"/> (capped at max Rise life
+        /// 2.4 s) for a fire already burning when a save loads paused: exact stationary Poisson thinning of AddRise so a
+        /// paused loaded save immediately shows glowing embers and wispy smoke trails without touching kernel state.</summary>
+        public int WarmStart(double nowTick, double historyTicks, double x, double y, double perSecond, Vec2 air, double minAgeTicks = 0.0)
+        {
+            double maxHistory = Math.Min(historyTicks, 2.4 * IgnitionMath.TicksPerSecond);
+            if (perSecond <= 0.0 || maxHistory <= minAgeTicks) return 0;
+            double window = maxHistory - minAgeTicks;
+            int candidates = Poisson(perSecond * window * SecondsPerTick);
+            int alive = 0;
+            for (int i = 0; i < candidates; i++)
+            {
+                double ageTicks = minAgeTicks + _rng.NextDouble() * window;
+                Ember e = BuildRise(nowTick - ageTicks, x, y, air);
+                if (ageTicks * SecondsPerTick <= e.End)
+                {
+                    _embers.Add(e);
+                    alive++;
+                }
+            }
+            return alive;
         }
 
         /// <summary>A fire's steady trickle of rising embers: a Poisson count at <paramref name="perSecond"/> over the
@@ -212,13 +240,17 @@ namespace RimMandrake.Ignition
 
         /// <summary>A kernel flight, first seen (after the Step that decided its kind): a Lands flight draws as an arc with two
         /// or three duds toward cells at risk near its end; any other as a rising ember born within the step after its
-        /// launch.</summary>
-        public void SeeFlight(EmberFlight f, Vec2 air, RM_EmberKernel kernel, Func<Cell2, bool> atRisk)
+        /// launch. When <paramref name="maxBirthTick"/> is finite (on paused load), births stay at or before it.</summary>
+        public void SeeFlight(EmberFlight f, Vec2 air, RM_EmberKernel kernel, Func<Cell2, bool> atRisk,
+            double maxBirthTick = double.PositiveInfinity)
         {
             double sx = f.Source.X + 0.5, sy = f.Source.Y + 0.5;
             if (f.Kind != EmberFlightKind.Lands || kernel == null)
             {
-                AddRise(f.LaunchedTick + _rng.NextDouble() * IgnitionMath.StepTicks, sx, sy, air);
+                double span = double.IsPositiveInfinity(maxBirthTick)
+                    ? IgnitionMath.StepTicks
+                    : Math.Max(0.0, Math.Min(IgnitionMath.StepTicks, maxBirthTick - f.LaunchedTick));
+                AddRise(f.LaunchedTick + _rng.NextDouble() * span, sx, sy, air);
                 return;
             }
             double speed = Math.Sqrt(air.X * air.X + air.Y * air.Y);
@@ -250,7 +282,10 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < duds; i++)
             {
                 Cell2 c = near[(int)Math.Floor(_rng.NextDouble() * near.Count) % near.Count];
-                Ember dud = NewEmber(EmberLookKind.Dud, f.LaunchedTick + _rng.NextDouble() * 30.0, sx, sy, air);
+                double dudSpan = double.IsPositiveInfinity(maxBirthTick)
+                    ? 30.0
+                    : Math.Max(0.0, Math.Min(30.0, maxBirthTick - f.LaunchedTick));
+                Ember dud = NewEmber(EmberLookKind.Dud, f.LaunchedTick + _rng.NextDouble() * dudSpan, sx, sy, air);
                 dud.TargetX = c.X + 0.5 + _rng.Uniform(-0.3, 0.3);
                 dud.TargetY = c.Y + 0.5 + _rng.Uniform(-0.3, 0.3);
                 double dd = Math.Sqrt(Math.Pow(dud.TargetX - sx, 2) + Math.Pow(dud.TargetY - sy, 2));

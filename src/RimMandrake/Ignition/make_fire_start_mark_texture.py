@@ -63,61 +63,58 @@ def build():
             r = math.hypot(dx, dy)
             ang = math.atan2(dy, dx)
             n_edge = _fbm(dx + 1.5, dy + 1.5, 11) - 0.5
-            n_lobe = _vnoise(math.cos(ang) * 1.3 + 3.0, math.sin(ang) * 1.3 + 3.0, 2.4, 19) - 0.5
+            n_lobe = _vnoise(math.cos(ang) * 1.5 + 3.0, math.sin(ang) * 1.5 + 3.0, 2.8, 19) - 0.5
             n_coal = _fbm(dx + 4.1, dy + 2.7, 29)
-            n_fine = _vnoise(dx + 7.3, dy + 5.9, 16.0, 53)
+            n_fine = _vnoise(dx + 7.3, dy + 5.9, 18.0, 53)
+            n_grain = _vnoise(dx + 2.4, dy + 9.1, 30.0, 137)
 
             # Soft ragged charred-earth scorch bed fading smoothly into soil (Transparent shader; no Cutout rim).
-            rr_outer = r + 0.13 * n_edge + 0.07 * n_lobe
+            rr_outer = r + 0.14 * n_edge + 0.08 * n_lobe
             scorch = _smooth((0.97 - rr_outer) / 0.28)
             if scorch <= 0.01:
                 continue
 
-            # Domain-warped & rotated coordinates so charcoal fissures look organic rather than grid-aligned.
-            wx = 0.80 * dx - 0.60 * dy + 0.22 * (_fbm(dx + 2.1, dy + 5.4, 37) - 0.5)
-            wy = 0.60 * dx + 0.80 * dy + 0.22 * (_fbm(dx + 7.2, dy + 1.3, 47) - 0.5)
+            # Domain-warped & rotated coordinates so charred pockets and coal lumps look organic, not geometric.
+            wx = 0.80 * dx - 0.60 * dy + 0.24 * (_fbm(dx + 2.1, dy + 5.4, 37) - 0.5)
+            wy = 0.60 * dx + 0.80 * dy + 0.24 * (_fbm(dx + 7.2, dy + 1.3, 47) - 0.5)
 
-            # Organic fractured smoldering-coal ring in r ~ 0.23..0.69: dark charcoal fissures split the coals
-            # into irregular smoldering chunks embedded in scorched earth rather than a solid flat red disc.
-            rr_ring = r + 0.052 * n_edge + 0.022 * n_lobe
-            ring_inner = _smooth((rr_ring - 0.23) / 0.036)
-            ring_outer = _smooth((0.69 - rr_ring) / 0.036)
+            # Organic irregular hollow scorched ring: genuinely dark charred center pit inside r < 0.35 (0 ember px),
+            # fractured deep-crimson smoldering coals in r ~ 0.36..0.71, and wide ragged dark charcoal scorch halo.
+            rr_ring = r + 0.085 * n_edge + 0.048 * n_lobe + 0.03 * (n_fine - 0.5)
+            ring_inner = _smooth((rr_ring - 0.365) / 0.070)
+            ring_outer = _smooth((0.710 - rr_ring) / 0.080)
             ring_band = ring_inner * ring_outer
 
-            n_chunk = _vnoise(wx + 3.1, wy + 8.4, 7.2, 71)
-            n_chunk2 = _vnoise(wx + 9.4, wy + 2.1, 13.5, 83)
-            n_crack_a = abs(_vnoise(wx + 6.2, wy + 1.9, 5.4, 97) - 0.5) * 2.0
-            n_crack_b = abs(_vnoise(wx + 1.3, wy + 7.8, 9.0, 113) - 0.5) * 2.0
-            crack_gap = _smooth((n_crack_a - 0.075) / 0.04) * (0.12 + 0.88 * _smooth((n_crack_b - 0.05) / 0.045))
-            chunk_val = 0.58 * n_chunk + 0.42 * n_chunk2
-            coal_islands = _smooth((chunk_val - 0.14) / 0.07)
-            ember_raw = ring_band * coal_islands * crack_gap
-            ember = _smooth((ember_raw - 0.08) / 0.07)
+            n_lump = 0.50 * _vnoise(wx + 3.1, wy + 8.4, 8.5, 71) + 0.32 * _vnoise(wx + 9.4, wy + 2.1, 16.5, 83) + 0.18 * n_grain
+            n_void = _vnoise(wx + 5.7, wy + 3.3, 6.2, 97)
+            coal_mask = _smooth((n_lump - 0.23) / 0.13) * _smooth((n_void - 0.17) / 0.13)
+            ember_raw = ring_band * coal_mask
+            ember = _smooth((ember_raw - 0.11) / 0.13)
 
-            # Dark charred charcoal scorch bed: soft soot halo around & between coals, hollow scorched center.
-            outer_soot = _smooth((rr_outer - 0.22) / 0.16) * scorch * (0.78 + 0.18 * n_coal)
-            center_soot = _smooth((0.40 - rr_outer) / 0.20) * (0.32 + 0.16 * n_coal)
+            # Deep dark charred charcoal scorch bed: heavy dark charred pit in the center + ragged dark outer halo.
+            outer_soot = _smooth((rr_outer - 0.14) / 0.16) * scorch * (0.84 + 0.14 * n_coal)
+            center_soot = _smooth((0.48 - rr_outer) / 0.18) * (0.76 + 0.16 * n_coal)
             soot_alpha = _clamp(max(outer_soot, center_soot))
 
-            # Semi-translucent coals (alpha 0.58..0.69 >= 0.50 for T_FIRE_START_MARK_VISIBLE) blend naturally over
-            # dark scorched earth under Transparent shader instead of painting a flat opaque red badge.
-            coal_alpha = ember * (0.58 + 0.11 * n_fine)
-            bed_alpha = soot_alpha * (1.0 - 0.48 * ember)
+            # Subtle semi-translucent smoldering coals (alpha 0.53..0.59 >= 0.50 for T_FIRE_START_MARK_VISIBLE)
+            # blended into dark scorched charcoal so the ring reads dark and grounded even under RimWorld firelight.
+            coal_alpha = ember * (0.53 + 0.06 * n_fine)
+            bed_alpha = soot_alpha * (1.0 - 0.34 * ember)
             alpha = _clamp(max(bed_alpha, coal_alpha))
             if alpha <= 0.01:
                 continue
 
-            # Deep charred charcoal soot (14, 12, 11) warming into muted smoldering ember coals (162, 40, 11)
-            # (HSV v ~ 0.63 >= 0.60, s ~ 0.93 >= 0.50, hue ~ 10 deg; stays dark coal-crimson under firelight).
-            char_l = 12 + 15 * n_fine
-            warmth = 0.97 + 0.03 * n_fine
-            cr = char_l + (164 * warmth - char_l) * ember
-            cg = (char_l - 1) + (40 * warmth - (char_l - 1)) * ember
-            cb = (char_l - 2) + (11 * warmth - (char_l - 2)) * ember
+            # Deep charred charcoal soot (11..24) warming into muted deep-crimson smoldering coals (159, 21, 10)
+            # (HSV v ~ 0.62 >= 0.60, s ~ 0.94 >= 0.50, low green so warm firelight never shifts it into an orange blob).
+            char_l = 11 + 13 * n_fine
+            warmth = 0.98 + 0.03 * n_grain
+            cr = char_l + (159 * warmth - char_l) * ember
+            cg = (char_l - 1) + (21 * warmth - (char_l - 1)) * ember
+            cb = (char_l - 2) + (10 * warmth - (char_l - 2)) * ember
             px[x, y] = (int(_clamp(cr, 0, 255)), int(_clamp(cg, 0, 255)), int(_clamp(cb, 0, 255)),
                         int(_clamp(alpha * 255, 0, 255)))
 
-    img = img.filter(ImageFilter.GaussianBlur(0.45))
+    img = img.filter(ImageFilter.GaussianBlur(0.5))
     px = img.load()
     for i in range(N):
         for m in (0, 1, N - 2, N - 1):
