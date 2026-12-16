@@ -671,15 +671,84 @@ def t_a_restart_that_ended_by_itself_with_no_member_ended_raises():
             os.environ["RM_CONTROL_DB"] = keep
 
 
-def _step(LOC, unit, now, launch_fn, reader=lambda t: {"state": "proposed"}):
+def _step(LOC, unit, now, launch_fn, reader=lambda t: {"state": "proposed"}, gates=None):
     """LOC.run as the continuation unit runs it, offline: no gate, no account end, the fake launch."""
     keep = LOC.account_end_wait
     LOC.account_end_wait = lambda now, plan_dir=None, **kw: None
     try:
-        return LOC.run(unit, now=now, launch_fn=launch_fn, gates={k: (lambda a: None) for k in LOC.GATES},
+        return LOC.run(unit, now=now, launch_fn=launch_fn, gates=gates or {k: (lambda a: None) for k in LOC.GATES},
                        log_path=os.path.join(TMP, "conductor.log"), reader=reader)
     finally:
         LOC.account_end_wait = keep
+
+
+def t_a_game_only_bundle_restart_waits_for_a_free_game():
+    """WreckedMachines restarted twice on 2026-12-12 with ArchBig and ArchSmall held.
+    Exercise finish -> wait -> timed kick -> restart without a game or a real worker.
+    """
+    from unittest.mock import patch
+    import detached_helper as DH
+    import left_open_continue as LOC
+    W = WB()
+    held = "no game it may take is free (ArchBig: HELD; ArchSmall: HELD)"
+    for tag, offline, joined, unread in (("held", False, False, False),
+                                         ("mixed", True, False, False),
+                                         ("joined", True, True, False),
+                                         ("blind", False, False, True)):
+        lead, a, b = ["GAME_%s_%s" % (tag, x) for x in ("DONE", "A", "B")]
+        bundle = bundle_rec(W, [lead, a] if joined else [lead, a, b])
+        if joined:
+            bundle["waiting"] = [b]
+            W.store_write(bundle)
+        facts = facts_of(**{lead: {"state": "done"},
+                            a: {"needs_to": "bridge", "needs_ts": NOW - 50},
+                            b: {"needs_to": "offline" if offline else "game-up", "needs_ts": NOW - 50}})
+        run = dict(run_rec(W, bundle, unit="u-game-" + tag), status="finished")
+        DH.write_record(run)
+        gates = {k: (lambda x: None) for k in LOC.GATES}
+        games = [None if unread else []]
+        asked, launched = [], []
+        def free(rec):
+            asked.append(rec["unit"])
+            return games[0], "lock unreadable" if unread else held if not games[0] else None
+        gates["games"] = free
+        p, _ = LOC.at_finish(run, {"state": "done"}, TMP, NOW + 100,
+                             states_reader=lambda clone, ids: facts, gates=gates,
+                             continuer=lambda *args: "continue kicked")
+        chk(lambda: p["act"] == "continue" and p["target"] == a,
+            "game bundle %s: finish plans on the open member after the closed lead" % tag)
+        def launch(*args, **kw):
+            launched.append(kw)
+            return 0, "DETACHED u-game-new-" + tag
+        with patch.object(LOC, "resume_choice", return_value=(None, "test fresh", None)):
+            res = _step(LOC, run["unit"], NOW + 150, launch, gates=gates)
+            saved = DH.read_record(run["unit"])
+            if offline:
+                chk(lambda: len(launched) == 1 and not asked,
+                    "game bundle %s: offline work (including a joining member) restarts without reading games" % tag)
+                continue
+            if unread:
+                chk(lambda: not launched and "unreadable" in res["why"],
+                    "game bundle: unreadable games launch nothing and name the failed reading")
+                continue
+            chk(lambda: not launched and (saved.get("continue_waits") or {}).get("on") == "game"
+                and not saved.get("continue_skipped") and W.store_read(bundle["id"])["state"] == "restarting",
+                "game bundle: both games held -> no worker, recoverable game wait, bundle still restarting")
+            kicked = []
+            with patch.object(LOC, "kick", side_effect=lambda *args: kicked.append(args) or "continue kicked"), \
+                 patch("stop_resume.recent_records", return_value=[saved]), \
+                 patch("stop_resume.headroom", return_value=(True, "room")), \
+                 patch.object(LOC, "account_end_wait", return_value=None):
+                LOC.kick_waiting(now=NOW + 170, gates=gates)
+                chk(lambda: not kicked, "game bundle: timed pass leaves the wait while both games are held")
+                games[0] = ["ArchSmall"]
+                LOC.kick_waiting(now=NOW + 180, gates=gates)
+                chk(lambda: len(kicked) == 1, "game bundle: timed pass kicks once when ArchSmall frees")
+            _step(LOC, run["unit"], NOW + 200, launch, gates=gates)
+            _step(LOC, run["unit"], NOW + 210, launch, gates=gates)
+            chk(lambda: len(launched) == 1 and launched[0]["extra"].get("continue_games_free") == ["ArchSmall"]
+                and W.store_read(bundle["id"])["restarts"] == 1,
+                "game bundle: free ArchSmall -> exactly one worker and one recorded restart")
 
 
 def t_the_real_restart_path_keeps_the_progress_guard():
@@ -1609,6 +1678,8 @@ def t_a_member_sent_to_the_live_game_has_an_outcome():
     destinations = {"N2": "bridge", "N3": "harvest", "N4": "game-up"}
     events = [{"id": iid, "seat": "BENCH", "event": "file", "ts": filed, "title": "Needs handoff fixture",
                "kind": "task", "for": "BENCH"} for iid in ("N1", *destinations)]
+    events.append({"id": "FILE_GAME", "seat": "BENCH", "event": "file", "ts": filed,
+                   "title": "Filed game need", "kind": "task", "for": "BENCH", "needs": "bridge"})
     events.extend({"id": iid, "seat": "BENCH", "event": "needs", "ts": sent, "to": destination}
                   for iid, destination in {"N1": "game-up", **destinations}.items())
     events.append({"id": "N1", "seat": "BENCH", "event": "needs", "ts": returned, "to": "offline"})
@@ -1619,7 +1690,9 @@ def t_a_member_sent_to_the_live_game_has_an_outcome():
             for event in events:
                 stream.write(json.dumps(event) + "\n")
         with patch.dict(os.environ, CLAUDE_PROJECT_DIR=root):
-            members = W.read_members(REPO, ["N1", *destinations])
+            members = W.read_members(REPO, ["N1", *destinations, "FILE_GAME"])
+    chk(lambda: members["FILE_GAME"]["needs_to"] == "bridge" and members["FILE_GAME"]["needs_ts"] is None,
+        "read_members: a game need declared at filing is available to the restart gate")
     for iid, destination in destinations.items():
         member = members[iid]
         chk(lambda: member["needs_to"] == destination and member["needs_ts"] == sent,
@@ -1977,7 +2050,7 @@ def t_a_bundle_on_a_host_leaves_out_a_member_a_run_here_holds():
 
 
 def main():
-    for t in [t_a_bundle_on_a_host_leaves_out_a_member_a_run_here_holds, t_sort_runs_each_members_test_and_closes_only_green, t_sort_dry_closes_nothing, t_members_are_one_system,
+    for t in [t_a_game_only_bundle_restart_waits_for_a_free_game, t_a_bundle_on_a_host_leaves_out_a_member_a_run_here_holds, t_sort_runs_each_members_test_and_closes_only_green, t_sort_dry_closes_nothing, t_members_are_one_system,
               t_ready_members_only, t_one_live_bundle_per_system, t_the_record_is_written_at_launch,
               t_the_brief_names_every_member_and_the_role, t_the_brief_carries_the_polish_of_its_files, t_the_lane_launches_one_bundle_per_system,
               t_the_lane_bundles_a_home_not_a_ticket, t_a_bundle_on_another_machine_is_live_here,

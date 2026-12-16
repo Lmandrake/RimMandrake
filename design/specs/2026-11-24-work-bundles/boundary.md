@@ -126,6 +126,20 @@ bundle began), `routed`, `rehomed` and `needs` (see their promises). A member wi
   `killed: <its reason>`) is not restarted and the bundle reads `stopped`. A voided run, a pipeline pause, an owner hold
   and a `pipe off` refuse the restart, as for any run: the bundle reads `gated`, and its open members are the lane's
   again, owed one more run once the gate lifts.
+- **a-game-only-bundle-restart-waits-for-a-free-game.** When every remaining member
+  (including tickets joining at restart) needs `game-up` or `bridge`, the continuation step
+  checks the games available to that run even when its closed lead differs from its target.
+  With ArchBig and ArchSmall held it records a recoverable game wait and starts no worker;
+  the timed pass kicks the restart after a game frees, and the step starts one worker only.
+  An unreadable game reading starts nothing and names the cause. A bundle with offline work
+  restarts without reading games. Member facts include the need declared at filing and later
+  needs events. Existing handoff outcomes and the restart progress guard still apply.
+  Danger: repeated workers with no game can do no work and exhaust the progress guard.
+  Evidence: WreckedMachines restarted twice within an hour on 2026-12-12 with both Arch games held.
+  Offline simulation: yes; fake game readings, launches and timed passes decide this scheduler
+  promise without claiming a game. Test: `selftest_work_bundle.py::t_a_game_only_bundle_restart_waits_for_a_free_game`.
+  Enforced by: `work_bundle.loc_plan`, `left_open_continue.game_gate`, `recheck`, `run`, `kick_waiting`.
+
 - **a-restart-that-ended-no-member-raises.** A restart (not the first run) that ended no member since it began is not
   restarted again: the bundle reads `raised`, and one ALARM line in the Conductor log names the bundle, the open
   members and the unit of the restart that ended none. The 3-a-day count of single runs does not apply to a bundle; this guard on progress does.

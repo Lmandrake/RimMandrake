@@ -391,8 +391,11 @@ def free_games(rec):
 
 
 def game_gate(rec, gates=None):
-    """-> (free, why) for an in-game run, from the `games` gate (a test's) or free_games; (None, None) for any other."""
-    if not in_game_run(rec):
+    """-> (free, why) for a visit driver or game-only bundle restart; (None, None) for other work.
+    Bundle member needs are the finish reading, including tickets joining the restart (work_bundle.loc_plan).
+    """
+    p = rec.get("continue_plan") or {}
+    if not in_game_run(rec) and not (p.get("bundle") and p.get("bundle_game_only")):
         return None, None
     try:
         return ((gates or {}).get("games") or free_games)(rec)
@@ -1327,7 +1330,7 @@ def recheck(rec, now, gates=None, root=None, reader=None, seen=None):
     if not st or st in TERMINAL:
         return "the target %s is now %s" % (p["target"], st or "absent from the ledger")
     parked = waiting(got, now)
-    if parked or p["target"] != rec.get("item"):
+    if parked or (p["target"] != rec.get("item") and not p.get("bundle")):
         return parked
     free, gwhy = game_gate(rec, gates)
     if free is None and gwhy:       # could not look: a named no, never a wait that reads as fine

@@ -1625,7 +1625,8 @@ for i in sys.argv[1:]:
     home = home if isinstance(home, dict) else {}
     out[i] = None if x is None else {"state": x.state, "wait_until": x.wait_until, "wait_ts": None, "refusal": None,
                                      "refusal_ts": None, "close_ts": None, "route_ts": None,
-                                     "home": home.get("home"), "home_ts": home.get("at"), "needs_to": None, "needs_ts": None}
+                                     "home": home.get("home"), "home_ts": home.get("at"),
+                                     "needs_to": getattr(x, "needs", "offline"), "needs_ts": None}
 for e in evs:
     f = out.get(e.get("id"))
     if f is None:
@@ -1955,6 +1956,8 @@ def loc_plan(rec, facts, now, gates, base, gate_no):
     join = [] if b.get("kind") else take_waiting(b, facts, now)
     if join:
         out.update(open_lane=list(q["open"]) + join, bundle_join=join)
+    from maturation import LIVE_NEEDS
+    out["bundle_game_only"] = all((facts[m] or {}).get("needs_to") in LIVE_NEEDS for m in out["open_lane"])
     return dict(out, act="continue", target=q["target"], capped=LOC.capped(rec), note=None, progress=[],
                 bundle_ended_now=q["ended_now"],     # the restart's progress guard (at_finish drops bundle_plan)
                 n=int(rec.get("continue_n") or 0) + 1, why="work bundle %s: %s" % (bid, q["why"]))
