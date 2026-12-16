@@ -463,16 +463,24 @@ def observed_input(store, test, changed, names_changed, records=False):
     if not records:
         changed = {p for p in changed if not is_record(p)}
         names_changed = {p for p in names_changed if not is_record(p)}
-    for doc, _why in _documents(store, test):
-        if doc is not None:
-            answer, why = _intersection(doc, changed, names_changed)
-            if answer == "touched":
-                return why
+    docs = [doc for doc, _why in _documents(store, test) if doc is not None]
+    # Each folder's names as the newest record that listed it saw them: an older record's listing (the one-record file
+    # of 2026-11-27 among them) does not make a folder that a newer one saw read as new.
+    newest = {}
+    for doc in docs:
+        for d, names in (doc.get("dirs") or {}).items():
+            newest.setdefault(d, names)
+    for doc in docs:
+        answer, why = _intersection(doc, changed, names_changed, newest)
+        if answer == "touched":
+            return why
     return None
 
 
-def _intersection(doc, changed, names_changed):
+def _intersection(doc, changed, names_changed, listing=None):
+    """listing: folder -> the names that the newest record listing it saw (observed_input); None: this record's own."""
     files, dirs = doc.get("files") or {}, doc.get("dirs") or {}
+    listing = dirs if listing is None else listing
     git_paths = doc.get("git_paths") or ()
     for p in changed:
         if p in files:
@@ -481,12 +489,16 @@ def _intersection(doc, changed, names_changed):
             return "touched", "it listed %s" % (p.rpartition("/")[0] or ".")
         if any(p.startswith(f.rstrip("/") + "/") or (GLOB.search(f) and fnmatch.fnmatchcase(p, f)) for f in git_paths):
             return "touched", "a Git read covered %s" % p
-        # a folder it listed higher up gains an entry when p sits in a folder that is new there (a glob of
-        # specs/*/page.md, or a walk, finds the file in it)
+        # a folder it listed higher up gains an entry when the change adds (or deletes) p in a folder that is new
+        # there (a glob of specs/*/page.md, or a walk, finds the file in it); an edit of a file that exists adds no
+        # folder anywhere (2026-12-15: 9,296 door selections, 66,718 check-s, came from edits under folders that an
+        # old record's listing lacked)
+        if p not in names_changed:
+            continue
         parts = p.split("/")
         for k in range(len(parts) - 1):
             up = "/".join(parts[:k]) or "."
-            if up in dirs and parts[k] not in (dirs[up] or ()):
+            if up in dirs and parts[k] not in (listing.get(up, dirs[up]) or ()):
                 return "touched", "it listed %s, which gains %s" % (up, parts[k])
     lists = doc.get("lists") or []
     for p in sorted(names_changed):

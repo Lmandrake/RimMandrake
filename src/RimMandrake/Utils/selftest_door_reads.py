@@ -240,6 +240,44 @@ def t_an_untouched_test_is_left_out(tmp):
               % (sorted(changed)[0], ans, why))
 
 
+FMT = DR.FORMAT
+
+
+def t_a_folder_gains_an_entry_only_by_an_added_path(tmp):
+    """A folder listed higher up gains an entry only when the change adds (or deletes) a path in a folder new there. An
+    edit to a file that exists does not, and a newer record's listing of the folder decides over an older one's
+    (2026-12-15, Archmagi's door: the one-record file of 2026-11-27 of selftest_list_dispatch.py listed design/concepts
+    without Ignition, so every edit to design/concepts/Ignition/journal.md selected it; 9,296 such selections,
+    66,718 check-s in the door log of 12-03..12-16)."""
+    name = "a-folder-gains-an-entry-only-by-an-added-path"
+    store, test = os.path.join(tmp, "store"), "lister.py"
+    old = {"format": FMT, "test": test, "files": {}, "dirs": {"design/concepts": ["Contagion"]}, "lists": [],
+           "git_paths": [], "unknown": []}
+    os.makedirs(store)
+    with open(DR._path(store, test), "w", encoding="utf-8") as f:       # the one-record file of before 2026-11-27
+        json.dump(old, f)
+    blobs = ({}, {})
+    edit, new = "design/concepts/Ignition/journal.md", "design/concepts/Fresh/journal.md"
+    for changed, names, want in (({edit}, set(), "not touched"),       # an edit: the folder Ignition is not new
+                                 ({edit}, {edit}, "touched"),           # added, and the only listing lacks Ignition
+                                 ({edit}, None, "touched")):            # the caller cannot tell: as if added
+        ans, why = DR.relation(store, test, changed, blobs, listed=names)
+        check(ans == want, "%s: relation, %s %s -> %s (%s)" % (name, edit, "unknown" if names is None else
+                                                                 ("added" if names else "edited"), ans, why))
+        got = DR.observed_input(store, test, changed, changed if names is None else names)
+        check((got is not None) == (want == "touched"), "%s: observed_input, %s %s -> %s" % (
+            name, edit, "unknown" if names is None else ("added" if names else "edited"), got))
+    # a newer record lists design/concepts with Ignition in it: the older listing no longer says Ignition is new
+    rec = os.path.join(tmp, "rec")
+    with open(rec, "w", encoding="utf-8") as f:
+        f.write("D design/concepts\n")
+    DR.keep(store, test, rec, ({}, {"design/concepts": ["Contagion", "Ignition"]}))
+    for changed, want in ((edit, None), (new, "it listed design/concepts, which gains Fresh")):
+        got = DR.observed_input(store, test, {changed}, {changed})
+        check(got == want, "%s: a newer record listed Ignition; observed_input, %s added -> %s (want %s)"
+              % (name, changed, got, want))
+
+
 def t_a_record_of_other_code_decides_nothing(tmp):
     r = repo(tmp)
     write(r, "t.py", "import sys\nsys.path.insert(0, '.')\nimport lib\nopen('data.json').read()\n")
@@ -485,7 +523,8 @@ def t_a_listing_is_touched_only_by_a_path_it_gains_or_loses(tmp):
 def main():
     for t in (t_records_what_a_test_reads, t_a_read_the_hook_cannot_see_is_unknown, t_an_untouched_test_is_left_out,
               t_a_record_of_other_code_decides_nothing, t_a_tree_that_never_landed_hides_no_record,
-              t_the_door_runs_only_the_tests_a_change_touches, t_a_listing_is_touched_only_by_a_path_it_gains_or_loses):
+              t_the_door_runs_only_the_tests_a_change_touches, t_a_listing_is_touched_only_by_a_path_it_gains_or_loses,
+              t_a_folder_gains_an_entry_only_by_an_added_path):
         tmp = tempfile.mkdtemp(prefix="doorreads-")
         try:
             t(tmp)

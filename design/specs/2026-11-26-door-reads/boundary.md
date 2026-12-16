@@ -64,6 +64,12 @@ most pipeline files, so the time falls less than the count.
   file that the test read, or a folder that the test listed. A file in a folder that is new inside a listed folder
   changes that listing too (a glob of `design/specs/*/boundary.md`, or a walk, finds it). Any other change leaves the
   test out.
+- **a-folder-gains-an-entry-only-by-an-added-path.** A listed folder gains an entry only when the change adds or deletes
+  a path in a folder that is new there; an edit to a file that exists adds no folder. The publish delta's
+  `observed_input` reads every kept record, the one-record file of before 2026-11-27 too, and judges a gain against the
+  names that the newest record listing that folder saw, so an older listing never makes a folder read as new (2026-12-15,
+  Archmagi's door log of 12-03..12-16: 9,296 selections, 66,718 check-s, came from edits under folders that an old
+  record's listing lacked).
 - **a-listing-is-touched-only-by-a-path-it-gains-or-loses.** A `git ls-files` aimed at the tree with only the options
   that print names (`-z`, `-c`, `--cached`, `--full-name`, `--deduplicate`, `-t`, `-v`, `--error-unmatch`) records
   the listing of its pathspec (none or `.` is its folder; a path after `--` or bare; a glob by its literal head), not

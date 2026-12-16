@@ -773,6 +773,9 @@ def t_worker_bookkeeping_skips_tree_checks(root, cfg):
         "infrastructure/agents/gemini_worker/whole_job_room.json",
         "infrastructure/agents/gemini_worker/jobs/SAMPLE_JOB/receipt.json",
         "infrastructure/agents/outside_reviewer_log.md",
+        # the outside reviewer's record beside its log: 429 publishes of the two ran tree checks for 13,062 check-s in
+        # Archmagi's door log of 12-03..12-16 (door_reads.RECORD_GLOBS already names it a record)
+        "infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl",
     ]
     for path in bookkeeping:
         check(P.runs_no_tree_check(root, [path], skip), "worker bookkeeping skips tree checks: %s" % path)

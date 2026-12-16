@@ -10,7 +10,8 @@
     "infrastructure/agents/gemini_worker/STATUS.md",
     "infrastructure/agents/gemini_worker/whole_job_room.json",
     "infrastructure/agents/gemini_worker/jobs/*/receipt.json",
-    "infrastructure/agents/outside_reviewer_log.md"
+    "infrastructure/agents/outside_reviewer_log.md",
+    "infrastructure/state/code_review/*.jsonl"
   ],
   "checks": [
     {"test": ".claude/hooks/selftest_documented_commands.py", "seconds": 1.4, "door_first": "a doc tells a seat to run a command that does not run as written (render.py, w9_run.py --dry and cli.py game, 2026-08-21) and nothing ran the test that catches it (census design/RimMandrake/rule_enforcement_census_2026-12-14.md, row claude-46)", "fix": "make the documented line run as written, or correct the line", "inputs": ["CLAUDE.md", "infrastructure/agents/CHARTER.md", "infrastructure/agents/CONDUCTOR.md", "src/RimMandrake/Utils/deploy_custom_mods.py", "src/RimMandrake/Utils/winbuild.py", "src/RimMandrake/Utils/gpt_consult.py", "src/RimMandrake/Utils/scene.py", "src/RimMandrake/Utils/refresh.py", "src/RimMandrake/Utils/show.sh", "src/RimMandrake/Utils/open_front.py", "src/RimMandrake/Utils/run_selftests.py", "src/RimMandrake/Utils/system_screenshot.py", "src/RimMandrake/Utils/system_click.py", "src/RimMandrake/rimflow/game_lock.py", "skills/rimworld-modding/scripts/validate_patch.py", "mirror", "pipe", "game", "bridge"]},
