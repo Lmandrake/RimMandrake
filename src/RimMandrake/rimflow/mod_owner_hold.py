@@ -4,8 +4,7 @@
 The owner, 2026-11-16 ~5:20 PM PST: "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are
 poorly defined builds right now and the system choked at their lack of precision I think."
 
-One list of held mods, written by the control store and mirrored to mod_owner_hold.json beside this file (below). A
-mod on it:
+One list of held mods, kept in the control store (below). A mod on it:
   - the Dispatch tick (maturation_dispatch._tick) launches nothing on it: no builder, judge, live driver, steward, fixer
     or holder; its row reads decision owner_hold, klass held, status HELD BY OWNER with his words, date and the lift
     command, and it counts toward no idle, paused or stalled list;
@@ -20,10 +19,12 @@ ledger rows are still recorded by the tick. Names match by the last path part, s
 RimMandrake/Cauldron and Cauldron are one mod. An unreadable or malformed file raises Unreadable: a reader launches
 nothing it cannot prove unheld (never a calm "no holds").
 
-The control store (control.py) is the one writer of his hold; mod_owner_hold.json is its mirror, a read copy the store
-writes (item RIMMANDRAKE_BUILD_HOLD_FILE_MIRROR_HE_SAID_COMMISSION_ALL; page
-design/specs/2026-11-18-pipeline-control-surface/boundary.md). Every write below changes the store first, then rewrites
-the file from the store's rows. A file row the store lacks is learned into the store, never dropped; only `lift` lifts,
+The control store (control.py) is the one writer and the one home of his hold (item
+RIMMANDRAKE_MOVE_HOLDS_AND_PAUSES_INTO_STORE_ONE_HOME). The checked-in mod_owner_hold.json beside this file is a stub
+with no "holds" list: no live code writes it, and load_file() on it raises Unreadable. A hold file is read and
+mirrored only when RM_OWNER_HOLD_FILE names one (a test or the tick sweep; page
+design/specs/2026-11-18-pipeline-control-surface/boundary.md). Then every write below changes the store first, then
+rewrites that file from the store's rows. A file row the store lacks is learned into the store, never dropped; only `lift` lifts,
 with his words or as the Conductor's lift. A mirror that cannot be written raises the alarm control:owner_hold_mirror and exits 5; the store's hold
 stands.
 
