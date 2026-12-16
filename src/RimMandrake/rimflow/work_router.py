@@ -1982,6 +1982,8 @@ def _check_start_stop(request, pin_game=None, stops=None):
         spec["role"] = request["role"]
     if request.get("despite_off"):
         spec["despite_off"] = request["despite_off"]
+    if request.get("despite_hold"):
+        spec["despite_hold"] = request["despite_hold"]
     if _order_of(request.get("ordered_fix")):
         spec["ordered_fix"] = _order_of(request["ordered_fix"])
     if request.get("work"):

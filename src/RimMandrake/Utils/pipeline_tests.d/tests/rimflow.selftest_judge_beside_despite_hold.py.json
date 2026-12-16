@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_judge_beside_despite_hold.py",
+  "seconds": 4,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/game_lock.py"
+  ],
+  "_why": "A reason for passing the staged game's control hold must reach preparation, validation and model admission; owner holds and other stops still refuse."
+}

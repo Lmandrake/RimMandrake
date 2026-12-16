@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-16-judge-held-game/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_judge_beside_despite_hold.py"
+}

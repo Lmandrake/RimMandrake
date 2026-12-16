@@ -1045,7 +1045,7 @@ def look_order(mod, env=None):
 
 def route_judge_look(mod, kind, *, model=None, provider=None, effort=None, game=None, machine=None, maker_session=None,
                      work=None, binds=None, snapshot=None, holds=None, stops=None, game_lock=None, router_fn=None,
-                     ordered_fix=None):
+                     ordered_fix=None, despite=None):
     """Ask the work router for a blind judge route when `router.binds` is on (Step 3).
 
     With `router.binds` off, returns the unbound default (`model or 'opus'`) without calling the router.
@@ -1098,6 +1098,8 @@ def route_judge_look(mod, kind, *, model=None, provider=None, effort=None, game=
         "maker_session": makers,
         "pins": pins,
     }
+    if despite:
+        req["despite_hold"] = despite
     if not machine and not is_pipeline:
         # The look's evidence (captures, the room, the deployed payload, the game lock, the seal) stays on this host or the
         # game's; the judge process alone may start on the other host when this one is over its load line.
@@ -4411,7 +4413,7 @@ def judge_route_constraint(root, mod):
     return record["provider"]
 
 
-def look_route(mod, kind, model, *, provider=None, game=None, maker_session=None, work=None, rfx=None):
+def look_route(mod, kind, model, *, provider=None, game=None, maker_session=None, work=None, rfx=None, despite=None):
     """-> the router's route for a judge look: the ONE room question of a look. `look()` asks it before it judges, and the
     tick (maturation_dispatch.launch_card_look) asks it before it starts the unit that runs `look()`, so a tick that sees
     room never starts a loop that sees none. Raises RouteWait (no room, a hold, a stop: ends by itself) or Refused.
@@ -4436,12 +4438,13 @@ def look_route(mod, kind, model, *, provider=None, game=None, maker_session=None
         binds=binds() if callable(binds) else binds,
         snapshot=rfx.get("router_snapshot"), holds=rfx.get("holds"), stops=rfx.get("stops"),
         game_lock=rfx.get("game_lock"), router_fn=rfx.get("router_route"),
+        despite=despite,
     )
 
 
-def prepare(root, mod, kind, commit, model, runner, *, provider=None, game=None, work=None, router_fx=None):
+def prepare(root, mod, kind, commit, model, runner, *, provider=None, game=None, work=None, router_fx=None, despite=None):
     rfx = dict(router_fx or {})
-    routed = look_route(mod, kind, model, provider=provider, game=game, work=work, rfx=rfx)
+    routed = look_route(mod, kind, model, provider=provider, game=game, work=work, rfx=rfx, despite=despite)
     model = routed.get("model") or model
     if str(routed.get("provider")).lower() in ("codex", "gemini") or _remote_machine(routed):
         return None     # the routed provider has no verified prepared fork here: start independently, cold
@@ -4475,11 +4478,12 @@ def prepare(root, mod, kind, commit, model, runner, *, provider=None, game=None,
 
 
 def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=None, cycle=None,
-         look_options=None, room=None, maker_session=None, router_fx=None, work=None, provider=None):
+         look_options=None, room=None, maker_session=None, router_fx=None, work=None, provider=None, despite=None):
     import refusal_contract as RCON
 
     rfx = dict(router_fx or {})
-    routed = look_route(mod, kind, model, provider=provider, game=game, maker_session=maker_session, work=work, rfx=rfx)
+    routed = look_route(mod, kind, model, provider=provider, game=game, maker_session=maker_session, work=work, rfx=rfx,
+                        despite=despite)
     model = routed.get("model") or model
     if routed.get("bound") or provider:
         if prep and prep.get("session_id") in (routed.get("excluded_sessions") or ()):
@@ -4973,7 +4977,7 @@ def _process_spend(result_dict, model=None, *, is_fork_or_resume=False):
     return fork_spend(result_dict, model=model)
 
 
-def card_launch_runner(mod, kind, model, cap, runner, *, game=None):
+def card_launch_runner(mod, kind, model, cap, runner, *, game=None, despite=None):
     """Check admission and the shared spend line before each model process in the loop, and accumulate per-unit
     weighted_v2 spend across every model process (prepare, lane 1, looks, fixers, neutral readers)."""
     import control as C
@@ -5031,7 +5035,8 @@ def card_launch_runner(mod, kind, model, cap, runner, *, game=None):
     def bounded(argv, **kwargs):
         # the run's own ordered fix passes its mod's control off here too: the saved-family look of an ordered run
         # (LeaningScrub, 2026-12-15) starts its judge through this runner, not through `look`'s CLI admission
-        why = check_order() or C.blocked_with_order({"family": "card_look", "mod": mod, "stage": stage, "game": game},
+        why = check_order() or C.blocked_with_order({"family": "card_look", "mod": mod, "stage": stage, "game": game,
+                                                    "despite_hold": despite},
                                                     "card_look")
         if why:
             raise LoopStop("real_stop", why.cause if _is_blind(why) else str(why))
@@ -5154,7 +5159,7 @@ def neutral_read(item, bars, kind, model, store, runner):
 
 
 def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
-                         fixer_clone=None, take=None, game=None, scene=None, scene_at=None, build_at=None):
+                         fixer_clone=None, take=None, game=None, scene=None, scene_at=None, build_at=None, despite=None):
     """Production transport for the mod judge loop. Only sealed refusals can start a repair."""
     import control as C
     import detached_helper as DH
@@ -5421,7 +5426,7 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
     fix_tests = []
     try:
         with tempfile.TemporaryDirectory(prefix="loop-", dir=_room_parent(mod, kind)) as room:
-            prep = prepare(root, mod, kind, commit, model, runner, game=game)
+            prep = prepare(root, mod, kind, commit, model, runner, game=game, despite=despite)
             first = inspect(commit, prep, room, None)
             # The refusing session's actual model also selects its repair backend.
             model = (first.get("judge_session") or {}).get("model") or model
@@ -6166,7 +6171,7 @@ def _live_look(root, mod, commit, model, runner, g, game, scene, *, take=None, d
         raise CouldNotLook(str(exc)) from exc
     try:
         with tempfile.TemporaryDirectory(prefix="evidence-", dir=store) as folder:
-            bounded = card_launch_runner(mod, "live_game", model, None, runner, game=g)
+            bounded = card_launch_runner(mod, "live_game", model, None, runner, game=g, despite=despite)
             live = LiveEvidence(root, mod, g, contract, folder, bridge, commit, scene=scene, despite=despite)
             generation = live.holder(g)
             live.generation = generation
@@ -6188,7 +6193,7 @@ def _live_look(root, mod, commit, model, runner, g, game, scene, *, take=None, d
                 options = {"bridge": live, "game_lock": live, "scene_contract": scene_contract, "deployed_build": build,
                            "mod_list_hash": mod_list, "evidence_roots": [folder], "applicable": applicable}
                 return look(root, mod, "live_game", pin, model, bounded, prep=prep, game=game, scene=scene,
-                            look_options=options, room=room)
+                            look_options=options, room=room, despite=despite)
 
             def build_at(pin):
                 live.commit = pin
@@ -6196,7 +6201,7 @@ def _live_look(root, mod, commit, model, runner, g, game, scene, *, take=None, d
                 return read_identity()
 
             return run_card_remediation(root, mod, "live_game", commit, model, bounded, inspect, game=game, take=take,
-                                        scene=scene, scene_at=scene_at, build_at=build_at)
+                                        scene=scene, scene_at=scene_at, build_at=build_at, despite=despite)
     finally:
         bridge.close()
 
@@ -6391,7 +6396,8 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
             if a.cmd == "look" and a.kind == "live_game":
                 restage_repair(a.restage, a.no_restage)
             if a.provider:
-                routed = look_route(a.mod, a.kind, a.model, provider=a.provider, game=getattr(a, "game", None))
+                routed = look_route(a.mod, a.kind, a.model, provider=a.provider, game=getattr(a, "game", None),
+                                    despite=getattr(a, "despite", None))
                 a.model = routed["model"]
             if a.model is None:
                 import role_models as RM

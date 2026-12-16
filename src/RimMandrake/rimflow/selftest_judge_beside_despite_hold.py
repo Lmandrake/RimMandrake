@@ -16,6 +16,9 @@ import os
 import shutil
 import sys
 import tempfile
+import subprocess
+import contextlib
+import io
 from unittest.mock import Mock, patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -184,6 +187,104 @@ def t_holder():
         case("his OWNER hold still refuses a look with a reason", refused is not None, refused)
 
 
+def t_game_hold_reason_reaches_every_look():
+    """The CLI must carry its reason through preparation, routing, validation and model admission.
+    Real control reads use the throwaway store; no model or game is started.
+    """
+    import work_router as WR
+    import maturation_dispatch as MD
+    import report_cards as RC
+
+    C.switch("game:a", True, "the user's walk")
+    sha = "0" * 40
+    seen = []
+
+    def route(req):
+        why = WR._check_start_stop(req, pin_game="ArchBig")
+        seen.append((req, why))
+        return {"provider": None, "why": why} if why else {"provider": "Codex", "model": "gpt-6.3-astra"}
+
+    fx = {"binds": True, "router_route": route}
+    with tempfile.TemporaryDirectory() as store, patch.object(JB, "look_store", return_value=store):
+        for reason, allowed in ((WHY, True), (None, False), ("   ", False)):
+            try:
+                JB.prepare("/repo", "Pyrelands", "live_game", sha, "opus", Mock(),
+                           game="ArchBig", router_fx=fx, despite=reason)
+                got = True
+            except JB.RouteWait:
+                got = False
+            case("prepare routes with reason %r" % reason, got == allowed, seen)
+        with patch.object(JB, "look_inputs", side_effect=JB.CouldNotLook("PAST ROUTING")):
+            try:
+                JB.look("/repo", "Pyrelands", "live_game", sha, "opus", Mock(),
+                        game="ArchBig", router_fx=fx, despite=WHY)
+            except JB.CouldNotLook as exc:
+                case("validation routes past the same game hold", str(exc) == "PAST ROUTING", str(exc))
+
+        process = Mock(return_value=subprocess.CompletedProcess([], 0, stdout="{}", stderr=""))
+        with (patch.object(RC, "unit_stop_check", return_value=lambda: None),
+              patch.object(MD, "stage_spend", return_value=(0, 1000)),
+              patch.object(MD, "load_cfg", return_value={}),
+              patch.object(MD, "account_gate", return_value=(True, "")),
+              patch.object(JB, "_process_spend", return_value=0),
+              patch.object(JB, "_write_unit_spend")):
+            for reason, allowed in ((WHY, True), (None, False), ("   ", False)):
+                process.reset_mock()
+                bounded = JB.card_launch_runner("Pyrelands", "live_game", "opus", 1000, process,
+                                                game="a", despite=reason)
+                try:
+                    bounded(["true"])
+                    got = True
+                except JB.LoopStop:
+                    got = False
+                case("model admission with reason %r" % reason,
+                     got == allowed and process.call_count == int(allowed), process.call_count)
+            with patch.object(RC, "unit_stop_check", return_value=lambda: "write_now: stop this run"):
+                bounded = JB.card_launch_runner("Pyrelands", "live_game", "opus", 1000, process,
+                                                game="a", despite=WHY)
+                try:
+                    bounded(["true"])
+                    stopped = False
+                except JB.LoopStop as exc:
+                    stopped = "stop this run" in str(exc)
+                case("a game hold reason never passes a run stop", stopped)
+
+        first = {"verdict": "PASS"}
+        with (patch.object(JB, "_room_parent", return_value=store),
+              patch.object(JB, "prepare", return_value=None) as prepare):
+            got = JB.run_card_remediation(store, "Pyrelands", "live_game", sha, "opus", Mock(),
+                                          Mock(return_value=first), game="ArchBig", despite=WHY)
+        case("the remediation loop passes the reason to preparation",
+             got == first and prepare.call_args.kwargs.get("despite") == WHY, prepare.call_args)
+
+    # Drive the actual CLI into _live_look, including its validation callback.
+    import scene_world
+    with (tempfile.TemporaryDirectory() as store,
+          patch.object(C, "blocked_with_order", return_value=None),
+          patch.object(JB, "refuse_if_malformed_stopped"),
+          patch.object(JB, "published_commit", return_value=sha),
+          patch.object(JB, "built_or_refuse"), patch.object(JB, "dry_room_or_refuse"),
+          patch.object(JB, "_held_game", return_value=("a", "ArchBig")),
+          patch.object(JB, "scene_contract_at", return_value={"bars": ["bar"]}),
+          patch.object(JB, "look_store", return_value=store),
+          patch.object(scene_world, "bridge"), patch.object(JB.LiveEvidence, "holder", return_value=7),
+          patch.object(JB.LiveEvidence, "identity", return_value=("build", "list")),
+          patch.object(JB, "card_launch_runner") as launch,
+          patch.object(JB, "look_route", return_value={"model": "opus"}) as provider_route,
+          patch.object(JB, "look", return_value=first) as look):
+        def remediate(*args, **kw):
+            case("the live loop receives the CLI reason", kw.get("despite") == WHY, kw)
+            return args[6](sha, None, store, None)
+        with patch.object(JB, "run_card_remediation", side_effect=remediate), contextlib.redirect_stdout(io.StringIO()):
+            rc = JB.main(["look", "Pyrelands", "live_game", "--sha", sha, "--model", "opus", "--provider", "codex",
+                          "--game", "ArchBig", "--scene", "walk", "--despite-hold", WHY])
+        case("the live look passes the reason to model admission and validation",
+             rc == 0 and launch.call_args.kwargs.get("despite") == WHY
+             and look.call_args.kwargs.get("despite") == WHY
+             and provider_route.call_args.kwargs.get("despite") == WHY,
+             (launch.call_args, look.call_args, provider_route.call_args))
+
+
 def t_ordered(db):
     """RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE: three ordered runs on 2026-12-15 had their own
     judge_beside.py looks refused by the mod's pipe off: the look's control read never carried the run's order. Now a
@@ -231,11 +332,12 @@ def main():
     try:
         C.init(db)
         CS.seed_fixture_store(db, steps=("mod-pipeline-steering", "role-models"))
-        for t in (lambda: t_control(db), t_cli, t_prepare_and_capture_under_game_hold, t_cli_live_evidence, t_holder, lambda: t_ordered(db)):
+        for t in (lambda: t_control(db), t_cli, t_prepare_and_capture_under_game_hold, t_cli_live_evidence, t_holder,
+                  t_game_hold_reason_reaches_every_look, lambda: t_ordered(db)):
             try:
                 t()
             except Exception as e:  # noqa: BLE001 - a case that raises is a red case
-                case(getattr(t, "__name__", "case"), False, "raised %s: %s" % (type(e).__name__, e))
+                case(t.__name__, False, "raised %s: %s" % (type(e).__name__, e))
     finally:
         if old is None:
             os.environ.pop("RM_CONTROL_DB", None)
