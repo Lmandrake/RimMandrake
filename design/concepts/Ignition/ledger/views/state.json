@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "247f7dd16d30f3118c302970d58eca0ce26584c95939c845d487c6aab81911e5",
+  "body_sha256": "acd756dd5435f402d68c33d7584a8b2620db8c365580f6b1567a3a976692cbe8",
   "reducer": 1,
   "shards": {
    "BACKFILL": 57138,
@@ -34,7 +34,7 @@
    "HOLDER.run-1797451593": 1513,
    "HOLDER.run-1797453707": 1341,
    "HOLDER.run-1797456279": 1264,
-   "HOLDER.run-1797459737": 280,
+   "HOLDER.run-1797459737": 1498,
    "STEWARD": 1256
   }
  },
@@ -301,11 +301,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797456279",
-   "done": "Fixed walk_look Run 10 rebuild ENVIRONMENT FAULT at 323fd77f7147 (scene.Session._calm advances _site_since past pre-calm load readings; walk_stage.json bumped to R11, build a12c8eaee146); fresh read sealed dd32b4ae034c (repair 1e57edd1ab81).",
-   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R11 on build a12c8eaee146 and re-judges Ignition walk while Ignition stays at his_walk",
-   "ruled_out": "0 visual defects in walk_look_arrival_1 (rm-walk-look-ignition-1797455575): walk_turn_north passed 23/23 checks, IGNITION_0.1.0_WALK.rws had 0 WeatherController/WindyGameCondition; only pre-calm rimworld/load_game_ready (tick 753, storyteller=True) caused site_watch BREACH.",
-   "ts": "2026-12-16T21:51:02Z"
+   "by": "HOLDER.run-1797459737",
+   "done": "Fixed 5 mod/staging walk_look Run 11 defects at b7889d30248e (fresh read 75ad3a7622ef, repair 25a4dce7d939): paused-load embers, hollow dark fire-start mark + plant hide, St1 lighter Wait, R12; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_AND_WATER (d5ba8304a8).",
+   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R12 on the new build and runs walk_look Run 12 at his_walk",
+   "ruled_out": "3 Run 11 defects are vanilla judge errors: St7 DebrisStoneA, St10 DebrisStoneB (0 Ignition things/filth/ash), St4 t10/t11 and t02/t03 soil RGB identical within 0.08/255; Ash storm pass 2 COULD NOT LOOK was judge typo x21 vs x17.",
+   "ts": "2026-12-16T23:04:52Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -397,7 +397,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 347,
+  "events": 349,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -755,7 +755,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-16T22:39:57Z",
+   "last": "2026-12-16T23:04:52Z",
    "lease": "run-1797459737",
    "released": false,
    "token": 35
