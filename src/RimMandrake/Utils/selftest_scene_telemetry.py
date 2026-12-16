@@ -263,14 +263,18 @@ def t_a_starving_or_breaking_pawn_is_a_site_fault():
     # the funnel's own need replies are read too, and the newest reading of a pawn decides: a starving colonist that the
     # calm fed (site_calm -> bland_world.feed_colonists: a list, then a set whose reply holds the needs after) reads fed
     CLOCK[0] = 5500.0   # before t_the_store_is_bounded's starts (6000+), after t_the_look_finds_the_scene_record's cut (5000)
-    with contextlib.redirect_stderr(io.StringIO()):
+    with contextlib.redirect_stderr(io.StringIO()) as calm_err:
         ST.begin("sc_fed_by_calm", port=PORT)
         feed([("jawa/pawn_need", {"pawn": "C1", "action": "list"}, True, 5500.0, 5500.1, need_reply(0.0), None),
-              ("jawa/pawn_need", {"pawn": "C1", "action": "need", "need": "Food", "level": 1.0}, False, 5500.1, 5500.2,
+              ("jawa/pawn_need", {"pawn": "C1", "action": "list"}, True, 5500.1, 5500.2, need_reply(0.0), None),
+              ("jawa/pawn_need", {"pawn": "C1", "action": "need", "need": "Food", "level": 1.0}, False, 5500.2, 5500.3,
                need_reply(1.0), None)])
         CLOCK[0] = 5501.0
         with open(ST.end()) as f:
             fed_by_calm = json.load(f)
+    # Repeated polls of the same starving pawn should print only the transition.
+    lines = [line for line in calm_err.getvalue().splitlines() if "HUNGER" in line and "C1 starving" in line]
+    assert len(lines) == 1, lines
     assert [r["pawn"] for r in fed_by_calm["hunger"]["pawns"]] == ["C1"], fed_by_calm["hunger"]
     assert fed_by_calm["hunger"]["pawns"][0]["starving"] is False, fed_by_calm["hunger"]
     assert not any(f["key"].startswith("hunger:") for f in fed_by_calm["reading"]["facts"]), fed_by_calm["reading"]

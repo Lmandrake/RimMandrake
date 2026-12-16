@@ -32,12 +32,14 @@ class Split(object):
     def __init__(self, keep_on_site=False):
         self.keep_on_site = keep_on_site
         self.site_stop = None   # the 'SITE:' error that ended the scene under keep_on_site; later steps do not run
+        self._skipped = set()
         self.errors = []        # [{"step", "why", "failure_text"}] in the order they happened
         self._after = {}        # step -> [earlier error steps whose leavings it may have started on]
 
     def run(self, step, fn, *args, fresh=False, **kwargs):
         """fn(*args, **kwargs), or None when it raised an Exception that does not stop the scene."""
         if self.site_stop is not None:
+            self._skipped.add(step)
             return None
         if not fresh and self.errors:
             self._after[step] = [e["step"] for e in self.errors]
@@ -64,6 +66,10 @@ class Split(object):
     def unread(self, bar, step=None):
         """The UNMEASURED reading of a bar whose step raised (step None: a bar no step can be named for, after any
         error of the scene). The error is its evidence: a read error is never a FAIL."""
+        if step is not None and step in self._skipped:
+            stop = self.errors[-1]  # No step runs after the SITE error.
+            why = "unread: read step %s skipped after %s raised %s" % (step, stop["step"], stop["why"])
+            return dict(value="UNMEASURED", evidence=dict(why=why, bar=bar, read_error=stop))
         e = (self.error(step) if step else (self.errors[0] if self.errors else None)) or dict(
             step=step, why="the step returned no reading")
         steps = [step] if step else [x["step"] for x in self.errors]

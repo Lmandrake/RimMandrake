@@ -136,6 +136,7 @@ class Ecology(unittest.TestCase):
         self.assertEqual(row['venom_source'],'thorn');self.assertEqual(row['wound_delta'],3.)
         bad=dict(event,source='foreign')
         with self.assertRaises(self.M.G.Unmeasured):self.M.quill_reading('combat',bad,'thorn','victim',10,6010,[[10,6010]],[])
+        bad=dict(event)
         del bad['venom_after']
         with self.assertRaises(self.M.G.Unmeasured):self.M.quill_reading('combat',bad,'thorn','victim',10,6010,[[10,6010]],[])
     def test_roll_snapshot_requires_original_corpse_and_actual_carry(self):

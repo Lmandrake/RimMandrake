@@ -95,6 +95,11 @@ def t_a_site_stop_keeps_the_finished_steps():
     check("the SITE error is the scene's one read error", [e["step"] for e in split.errors] == ["b"]
           and split.errors[0]["text"].startswith("SITE:"), split.errors)
     check("a later bar is unread with the SITE error", split.unread("bar_c")["evidence"]["read_error"]["step"] == "b")
+    readings = {"bar_b": split.unread("bar_b", "b"), "bar_c": split.unread("bar_c", "c")}
+    skipped = readings["bar_c"]
+    check("a named skipped step adds no fault", SR.read_errors(readings) == split.errors, SR.read_errors(readings))
+    check("the skipped bar names the SITE stop", skipped["value"] == "UNMEASURED"
+          and "skipped" in skipped["evidence"]["why"] and skipped["evidence"]["read_error"] == split.error("b"), skipped)
     check("scene_range classes the kept error SITE", R.fault_class(split.errors[0]["text"]) == ("SITE", "named"))
     for exc in (KeyboardInterrupt(), type("Poisoned", (Exception,), {})("SITE: range gone")):
         kept = SR.Split(keep_on_site=True)
