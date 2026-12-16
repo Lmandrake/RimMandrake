@@ -4289,6 +4289,19 @@ def planned_stop(rd, mod):
     return str(row.get("why") or row.get("klass")) if row.get("klass") in ("planned", "held") else ""
 
 
+def account_stop(rd, mod):
+    """-> the dispatch row's account gate text when the fleet is stopped by the account plan (every Claude account at its
+    line; nothing starts until a reset), else "". Such a visit has no driver by plan, and accounts.fleet_stop_h and the
+    runway alarms already ring it; the visit clock starts again at the reset, so a stall after it still rings within
+    4 h (DirectSun visit 3, 2026-12-16: rang at 4.1 h with every Claude account at its line and 14 h to the first reset,
+    on the 49th outage of this alarm)."""
+    row = _obj(_obj(rd.get("mods")).get(mod))
+    why = str(row.get("why") or "")
+    if row.get("decision") == "account_hold" and "the fleet is stopped" in why:
+        return why
+    return ""
+
+
 def far_run(unit):
     """True when this machine's run record puts `unit` on another host, still launching or running: that host's run,
     which this machine's systemd never holds. The dispatch tick named it live after reading it through its host
@@ -4483,7 +4496,7 @@ def ingame_visit_stuck(now, rd):
     for mod, e in entries.items():
         if not isinstance(e, dict) or e.get("hold_unreadable") or e.get("error"):
             return U("%s: %s" % (mod, _obj(e).get("error") or "visit or hold unreadable"), unit)
-        if e.get("blocked") or e.get("held") or e.get("owed") == "exit met" or planned_stop(rd, mod):
+        if e.get("blocked") or e.get("held") or e.get("owed") == "exit met" or planned_stop(rd, mod) or account_stop(rd, mod):
             continue
         checks = e.get("bridge_checks")
         if not isinstance(checks, list):

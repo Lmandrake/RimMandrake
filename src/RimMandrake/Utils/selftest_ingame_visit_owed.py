@@ -476,7 +476,8 @@ def t_visit_stuck_quiet_resets():
                      ("exit met", {"exit_met": True}), ("no owed checks", {"owed": ()}),
                      ("paused", {"row": {"decision": "pipeline_paused", "klass": "planned",
                                          "pipeline_paused": "PIPELINE PAUSED (all): his order"}}),
-                     ("pipe-off", {"row": {"decision": "control_off", "klass": "held"}})):
+                     ("pipe-off", {"row": {"decision": "control_off", "klass": "held"}}),
+                     ("account-stop", {"row": {"decision": "account_hold", "klass": "wait", "why": "waiting: account switch: refused: ACCOUNT GATE (./acct can-use): the account steven is out: the fleet is stopped and nothing starts until an account resets"}})):
         stuck(t, visit_rd(t))
         before = stuck(t + 7200, visit_rd(t + 7200))
         p = stuck(t + 7300, visit_rd(t + 7300, **kw))
