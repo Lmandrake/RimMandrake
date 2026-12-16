@@ -185,6 +185,19 @@ def t_the_kept_tree_is_exactly_the_commit():
     check(om == b and _t == t, "the-kept-tree-is-exactly-the-commit: the next use without lands has origin/main as a "
                                "fresh clone has it (the clone's main)")
 
+    # Either index flag can hide a tracked edit from git status. Read the file and its flag inside the next checkout.
+    path = "d2/f3.txt"
+    for flag in ("--assume-unchanged", "--skip-worktree"):
+        top, _a, _b = repo("exact" + flag)
+        t, _r, _o = tree_at(top)
+        g(t, "update-index", flag, "--", path)
+        Path(t, path).write_text("hidden edit\n")
+        t, (content, entry), _o = tree_at(top, keep=lambda tree: (
+            Path(tree, path).read_text(), g(tree, "ls-files", "-v", "--", path)))
+        check(content == "file 2 3\n" and entry == "H " + path,
+              "the-kept-tree-is-exactly-the-commit: after %s the tracked file is restored and unflagged (%r, %r)"
+              % (flag, content, entry))
+
 
 def ro_folder(t):
     os.makedirs(os.path.join(t, "ro"))
