@@ -64,6 +64,9 @@ class ProviderScopedStops(unittest.TestCase):
                  for p in ("claude", "codex", "gemini")}
         admitted = {p: C.admit(s) for p, s in specs.items()}
         self.stop("family:detached", extra={"provider": "claude"})
+        fresh = C.admit(dict(specs["claude"], unit="rm-probe-claude-fresh"))
+        self.assertFalse(fresh["ok"], fresh)
+        self.assertIn("family:detached", fresh["why"])
         self.assertIn("OFF", C.blocked(specs["claude"]))
         for p in ("codex", "gemini"):
             self.assertIsNone(C.blocked(specs[p]), p)

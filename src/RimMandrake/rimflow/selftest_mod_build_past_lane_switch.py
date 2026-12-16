@@ -47,11 +47,12 @@ def main():
     # the queue's pickup and run read the same switch (whole_jobs.mod_facts): a taken send must not sit queued on it
     import whole_jobs as WJ
     calls = []
+    lane_stop = "OFF (family:%s, act ct_1 at now): test" % LD.FAMILY
 
     def facts(iid, now, families=None, *, provider="codex", model=None):
         assert provider == "codex" and model is None, (provider, model)
         calls.append(families)
-        off = None if families == ("detached",) else "OFF (family:%s, act ct_1 at now): test" % LD.FAMILY
+        off = None if families == ("detached",) else lane_stop
         return {"items": {iid: {"off": off, "effect": "test-effect"}}, "runs": {}}
 
     with patch.object(WJ.CL, "hand_facts", facts):
@@ -84,8 +85,12 @@ def main():
 
     # Exercise the applied drain with the accepted build request and no live probes or starts.
     lane = WJ.CL
-    state = {"codex_lane": {"items": {"X_ITEM": dict(sent, state="queued")}}}
-    off = {"items": {"X_ITEM": {"off": "OFF (family:list_dispatch, test)"}}, "runs": {}}
+    queued = {
+        "X_ITEM": dict(sent, state="queued"),
+        "X_TICKET": dict(sent, state="queued", attempt="ticket-attempt", request={"provider": "codex"}),
+    }
+    state = {"codex_lane": {"items": queued}}
+    off = {"items": {iid: {"off": "OFF (family:list_dispatch, test)"} for iid in queued}, "runs": {}}
     with patch.multiple(lane, sync_host_results=lambda *a, **k: None,
                         retry_routed_showings=lambda *a: None,
                         retire_closed_unpicked=lambda *a: False, reconcile_routed=lambda *a: None,
@@ -95,8 +100,12 @@ def main():
             patch.object(lane, "dispatch_queued") as dispatch:
         lane.step({}, state, off, 0, {"codex_notice": lambda: None, "codex_advice": lambda: {},
                                       "gemini_available": lambda: False}, True, (True, ""))
-    drained = [(call.args[2], call.args[3]["items"]["X_ITEM"]["off"]) for call in dispatch.call_args_list]
-    check(drained == [("X_ITEM", None)], "the applied queue drain passes the mod build past the lane switch (%r)" % drained)
+    drained = []
+    for call in dispatch.call_args_list:
+        iid, hand = call.args[2:4]
+        drained.append((iid, hand["items"][iid]["off"]))
+    check(sorted(drained) == [("X_ITEM", None), ("X_TICKET", lane_stop)],
+          "the applied queue drain passes only the mod build past the lane switch (%r)" % drained)
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 
