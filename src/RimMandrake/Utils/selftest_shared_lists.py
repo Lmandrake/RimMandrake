@@ -219,6 +219,41 @@ def t_the_git_tree_reads_as_the_checkout():
             check(True, "an unknown rev is Unreadable")
 
 
+def t_the_git_tree_reads_in_two_git_calls():
+    with tempfile.TemporaryDirectory() as d:
+        _repo(d)
+        cfg = S.read_pipeline_tests(d)
+        cfg["tests"] = cfg["tests"] + [{"test": "pipe/t_%02d.py" % i, "seconds": i, "_why": "caf\u00e9 \"q\"\n"}
+                                       for i in range(12)]
+        S.write_pipeline_tests(d, cfg)
+        git(d, "add", "-A")
+        git(d, "commit", "-qm", "many rows")
+        calls = []
+
+        def run(*a):
+            calls.append(a[0])
+            return subprocess.run(["git", "-C", d] + list(a), capture_output=True, text=True,
+                                  timeout=120)
+        got = S.read_pipeline_tests_at(run, "HEAD")
+        check(got == S.read_pipeline_tests(d), "a tree of many rows reads as its checkout")
+        check(len(calls) <= 2, "the git tree is read in two git calls, not one per row", calls)
+        with open(os.path.join(d, S.PIPELINE_DIR, S.FILES, "crlf.json"), "w", newline="") as f:
+            f.write('{\r\n  "glob": "crlf/*.py"\r\n}\r\n')
+        git(d, "add", "-A")
+        git(d, "commit", "-qm", "a CRLF row")
+        check(S.read_pipeline_tests_at(run, "HEAD") == S.read_pipeline_tests(d),
+              "a row whose text git's text mode changes (CRLF) still reads as its checkout")
+        with open(os.path.join(d, S.PIPELINE_DIR, S.FILES, "empty.json"), "w"):
+            pass
+        git(d, "add", "-A")
+        git(d, "commit", "-qm", "an empty row")
+        try:
+            S.read_pipeline_tests_at(run, "HEAD")
+            check(False, "an empty committed row is Unreadable", "read")
+        except S.Unreadable as e:
+            check("empty.json" in str(e), "an empty committed row is Unreadable, named", str(e))
+
+
 def t_the_digest_moves_with_each_row():
     with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as e:
         S.write_pipeline_tests(d, CFG)
@@ -245,7 +280,7 @@ def t_the_real_folders_read():
 def main():
     for t in (t_the_folder_reads_as_the_old_list, t_a_bad_row_is_unreadable, t_the_retired_file_is_refused,
               t_two_writers_of_two_rows_merge_clean, t_distinct_paths_with_the_same_flattened_name,
-              t_write_then_read_is_equal, t_the_git_tree_reads_as_the_checkout,
+              t_write_then_read_is_equal, t_the_git_tree_reads_as_the_checkout, t_the_git_tree_reads_in_two_git_calls,
               t_the_digest_moves_with_each_row, t_the_real_folders_read):
         t()
     print("FAIL: %d check(s) failed" % len(FAILS) if FAILS else "ALL PASS")

@@ -57,6 +57,10 @@ the real `git merge` on two branches that each add one row.
   folders so that the reader returns `cfg` and `pages` again (rows in file-name order).
 - **the-git-tree-reads-as-the-checkout.** `read_pipeline_tests_at(git, rev)` returns, for a committed tree, what
   `read_pipeline_tests` returns on its checkout, and None when the tree has no folder.
+- **the-git-tree-reads-in-two-git-calls.** `read_pipeline_tests_at` reads a committed tree of many rows with one
+  `git ls-tree` and one `git show` (more only when the argument list passes `SHOW_ARG_BYTES`), not one `git show`
+  per row, and returns what the checkout reads. A row whose text git changes (CRLF) is read alone and still reads
+  as its checkout; an empty committed row is `Unreadable`, named.
 - **the-digest-moves-with-each-row.** `digest(root, folder)` changes when a row is added, changed or removed, and is
   the same for equal folders.
 

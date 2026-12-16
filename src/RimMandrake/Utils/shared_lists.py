@@ -162,22 +162,66 @@ def need_pipeline_tests(root=TOP):
 
 def read_pipeline_tests_at(git, rev):
     """-> the pipeline test list of commit `rev`, read with `git` (a function: git(*args) -> CompletedProcess with text
-    stdout), or None when the tree has no folder. Raises Unreadable when git cannot read the tree."""
-    r = git("ls-tree", "-r", "-z", "--name-only", rev, "--", PIPELINE_DIR + "/", RETIRED[PIPELINE_DIR])
+    stdout), or None when the tree has no folder. Raises Unreadable when git cannot read the tree. One `ls-tree` and
+    one `git show` for every SHOW_ARG_BYTES of arguments read the rows, not one `git show` per row (1,093 git calls and
+    42 s on the 1,092-row folder of 2026-12-16)."""
+    r = git("ls-tree", "-r", "-z", "-l", rev, "--", PIPELINE_DIR + "/", RETIRED[PIPELINE_DIR])
     if r.returncode:
         raise Unreadable("git ls-tree %s: %s" % (rev, (r.stderr or "").strip()))
-    names = [n for n in (r.stdout or "").split("\0") if n]
+    entries = []                                  # (path, size or None): "<mode> <type> <oid> <size>\t<path>"
+    for e in (r.stdout or "").split("\0"):
+        if e:
+            head, _, n = e.partition("\t")
+            size = head.split()[-1]
+            entries.append((n, int(size) if size.isdigit() else None))
+    names = [n for n, _ in entries]
     if RETIRED[PIPELINE_DIR] in names:
         raise Unreadable("%s is retired: its rows live in %s/" % (RETIRED[PIPELINE_DIR], PIPELINE_DIR))
     if not names:
         return None
     files = {}
-    for n in names:
-        s = git("show", "%s:%s" % (rev, n))
-        if s.returncode:
-            raise Unreadable("git show %s:%s: %s" % (rev, n, (s.stderr or "").strip()))
-        files[n[len(PIPELINE_DIR) + 1:]] = s.stdout
-    return assemble_pipeline(files)
+    chunk, used = [], 0
+    for n, size in entries + [(None, None)]:
+        if n is None or used + len(n) > SHOW_ARG_BYTES:
+            files.update(_show_rows(git, rev, chunk))
+            chunk, used = [], 0
+        if n is not None:
+            chunk.append((n, size))
+            used += len(n) + len(rev) + 2
+    return assemble_pipeline({n[len(PIPELINE_DIR) + 1:]: v for n, v in files.items()})
+
+
+SHOW_ARG_BYTES = 100000   # danger: one argv over the OS limit (E2BIG; macOS ARG_MAX 1 MiB) fails the read; 1,092 rows
+#                           took ~125 kB on 2026-12-16, so a list ten times longer still reads in about 13 calls
+
+
+def _show(git, rev, n):
+    s = git("show", "%s:%s" % (rev, n))
+    if s.returncode:
+        raise Unreadable("git show %s:%s: %s" % (rev, n, (s.stderr or "").strip()))
+    return s.stdout
+
+
+def _show_rows(git, rev, chunk):
+    """chunk: [(path, blob size)] -> {path: text}. One `git show` prints the blobs back to back; the sizes from ls-tree
+    split them. When the text is not the blobs' bytes (a text-mode newline change, another locale, a size unknown) each
+    row is read alone, as before."""
+    if not chunk:
+        return {}
+    if all(size is not None for _, size in chunk):
+        s = git("show", *["%s:%s" % (rev, n) for n, _ in chunk])
+        out = s.stdout or ""
+        try:
+            raw = out.encode("utf-8", "surrogateescape")
+        except UnicodeEncodeError:
+            raw = None
+        if not s.returncode and raw is not None and len(raw) == sum(size for _, size in chunk):
+            got, at = {}, 0
+            for n, size in chunk:
+                got[n] = raw[at:at + size].decode("utf-8", "surrogateescape")
+                at += size
+            return got
+    return {n: _show(git, rev, n) for n, _ in chunk}
 
 
 def digest(root, folder):
