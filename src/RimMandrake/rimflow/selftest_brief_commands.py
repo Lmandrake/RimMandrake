@@ -74,8 +74,16 @@ def fake(drop=None, lose=None, add=None, help_=None, n_other=0):
     return p
 
 
+_REAL = []
+
+
 def got(**k):
-    return BC().filled(IT, "BENCH", **k)
+    """The real tools' answer is the same for the whole run: build their four parsers once, not once per check."""
+    if k:
+        return BC().filled(IT, "BENCH", **k)
+    if not _REAL:
+        _REAL.append(BC().filled(IT, "BENCH"))
+    return _REAL[0]
 
 
 class Broken:
@@ -198,9 +206,9 @@ def t_the_text_stays_short():
 
 def t_every_detached_launch_carries_the_lines():
     import detached_helper as DH
-    chk(lambda: got()["text"] in DH.brief_message("Do the work.", IT, "BENCH", "/tmp/clone"),
-        "every-detached-launch-carries-the-lines: brief_message holds them")
-    chk(lambda: DH.brief_message("Do the work.", IT, "BENCH", "/tmp/clone").startswith("Do the work.")
+    m = DH.brief_message("Do the work.", IT, "BENCH", "/tmp/clone")
+    chk(lambda: got()["text"] in m, "every-detached-launch-carries-the-lines: brief_message holds them")
+    chk(lambda: m.startswith("Do the work.")
         and "Wall-time bound: 60 s" in DH.brief_message("x", IT, "BENCH", "/c", 60)
         and "no wall-time bound" in DH.brief_message("x", IT, "BENCH", "/c"),
         "every-detached-launch-carries-the-lines: the brief comes first and the bound is said")
