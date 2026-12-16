@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":57138,"DISPATCH":45028,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"HOLDER.run-1797244683":1553,"HOLDER.run-1797250928":1575,"HOLDER.run-1797259660":1649,"HOLDER.run-1797265538":1523,"HOLDER.run-1797269943":805,"HOLDER.run-1797273155":1482,"HOLDER.run-1797408124":1211,"HOLDER.run-1797451593":1513,"HOLDER.run-1797453707":1341,"HOLDER.run-1797456279":1264,"HOLDER.run-1797459737":1498,"STEWARD":1256} body_sha256=689243f102710c128d62ecea63a4c996f41561787042e68b5152fb9e49fae208 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":57138,"DISPATCH":45672,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"HOLDER.run-1797244683":1553,"HOLDER.run-1797250928":1575,"HOLDER.run-1797259660":1649,"HOLDER.run-1797265538":1523,"HOLDER.run-1797269943":805,"HOLDER.run-1797273155":1482,"HOLDER.run-1797408124":1211,"HOLDER.run-1797451593":1513,"HOLDER.run-1797453707":1341,"HOLDER.run-1797456279":1264,"HOLDER.run-1797459737":1498,"STEWARD":1256} body_sha256=94e3d92c08eb6222f9c0b8eec9682bcb331d0465dfe018b00ee5e2317778caec -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage his_walk · 350 events in 33 shards · reducer 1
-holder lease run-1797459737, token 35, last active 2026-12-16T23:04:52Z
+version 0.2.0 · stage his_walk · 352 events in 33 shards · reducer 1
+holder lease run-1797463804, token 36, last active 2026-12-16T23:31:05Z
 holder session 5b5c6db0-a4ea-4907-bc12-258cbf973759, context 418621 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1797459737, 2026-12-16T23:04:52Z)
@@ -113,6 +113,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 350 events (views/history.md; never read whole)
+- the full history: 352 events (views/history.md; never read whole)
 
-cursor: t=2026-12-16T23:09:08Z.1797462548908414269 (modledger.py since --mod Ignition t=2026-12-16T23:09:08Z.1797462548908414269 prints what changed after this packet)
+cursor: t=2026-12-16T23:31:05Z.1797463865653653919 (modledger.py since --mod Ignition t=2026-12-16T23:31:05Z.1797463865653653919 prints what changed after this packet)
