@@ -617,6 +617,68 @@ def t_a_job_claims_for_the_callers_driver():
     need("DRIVER 4242" in out, "the job ran under the caller's driver: %r" % out[-300:])
 
 
+def _count_wait_reads():
+    """-> (job.json reads, exit.json reads, boot id reads, polls) of one 10 s wait of a live job, with the process table,
+    the clock and the control store stubbed (no /proc needed)."""
+    d = os.path.join(TMP, "count_reads")
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "out"), "w").close()
+    with open(os.path.join(d, "job.json"), "w") as fh:
+        json.dump({"pid": 4242, "start": 7, "boot": "B", "sup": 4243, "sup_start": 8, "cmd": ["x"]}, fh)
+    n = {"job": 0, "exit": 0, "boot": 0, "polls": 0}
+    real_read, keep = W.read_json, (W.read_json, W.boot_id, W.alive, W.tree_of)
+
+    def read_json(path):
+        if os.path.basename(path) in ("job.json", "exit.json"):
+            n["job" if path.endswith("job.json") else "exit"] += 1
+        return real_read(path)
+    clock = [0.0]
+
+    def sleep(s):
+        n["polls"] += 1
+        clock[0] += s
+    W.read_json, W.alive, W.tree_of = read_json, lambda pid, start: True, lambda job, extra=(): ({}, set())
+    W.boot_id = lambda: n.__setitem__("boot", n["boot"] + 1) or "B"
+    try:
+        code, _text, _facts = W.wait(d, 10, 600, now=lambda: clock[0], sleep=sleep, stop_fn=lambda: None)
+    finally:
+        W.read_json, W.boot_id, W.alive, W.tree_of = keep
+    need(code == W.RUNNING, "the stubbed live job reads STILL RUNNING at --max: %s" % code)
+    return n["job"], n["exit"], n["boot"], n["polls"]
+
+
+def t_a_wait_reads_the_job_record_once():
+    """Waste read 41 (2026-12-16): each poll of wait() read exit.json twice, job.json once and the boot id once (through
+    running()), though job.json is written once and the boot id cannot change under a wait: 57 polls of a 10 s wait read
+    job.json 58 times. Now job.json and the boot id are read once a wait, exit.json once a poll."""
+    job, end, boot, polls = _count_wait_reads()
+    need(polls > 10, "the wait polled %d times" % polls)
+    need(job == 1 and boot == 1 and end <= polls + 1,
+         "a %d-poll wait read job.json %d times, exit.json %d times, the boot id %d times" % (polls, job, end, boot))
+
+
+def t_a_look_reads_each_argv_once():
+    """Waste read 41 (2026-12-16): Look.look read /proc/<pid>/cmdline of each process of the job's tree twice a look
+    (publish_jobs, then the Windows and scene loop): 2 reads per process per 2 s poll. Now once."""
+    reads = {}
+    keep = (W.tree_of, W.argv_of, W.is_windows)
+    procs = {p: ("S", 1, 4242, 0, 0) for p in range(4242, 4247)}
+    W.tree_of = lambda job, extra=(): (procs, set(procs))
+    W.argv_of = lambda pid: reads.__setitem__(pid, reads.get(pid, 0) + 1) or ["python3", "scene.py", "x.py"]
+    W.is_windows = lambda pid: False
+    try:
+        d = os.path.join(TMP, "count_argv")
+        os.makedirs(d, exist_ok=True)
+        L = W.Look(d, {"pid": 4242, "start": 1}, None, 1.0, 0.0)
+        reads.clear()
+        L.root = TMP        # the scene folder source is read from a test folder, never the data root
+        L.look(1.0)
+    finally:
+        W.tree_of, W.argv_of, W.is_windows = keep
+    need(sorted(reads) == sorted(procs) and set(reads.values()) == {1},
+         "one look read the argv of %d processes %d times: %r" % (len(procs), sum(reads.values()), reads))
+
+
 def _no_proc_contract():
     need(W.MAX_WAIT_S <= 3300, "MAX_WAIT_S %s" % W.MAX_WAIT_S)
     DH, _ = launch_argv()
@@ -636,13 +698,16 @@ def main():
              t_the_brief_names_the_command, t_a_stop_order_ends_the_wait,
              t_a_reading_that_cannot_be_taken_is_not_silence, t_a_publish_and_a_live_pass_need_no_flag,
              t_the_ignition_pass_two_is_alive, t_a_hung_verdict_names_its_evidence,
-             t_a_job_drives_under_the_callers_take, t_a_job_claims_for_the_callers_driver]
+             t_a_job_drives_under_the_callers_take, t_a_job_claims_for_the_callers_driver,
+             t_a_wait_reads_the_job_record_once, t_a_look_reads_each_argv_once]
     # Tests that patch shared module W or os.environ run serially.
     serial = [t_could_not_look_is_its_own_answer, t_a_job_claims_for_the_callers_driver,
               t_a_job_drives_under_the_callers_take, t_no_wait_outlives_the_cache,
-              t_the_setting_stands_on_the_experiment, t_the_brief_names_the_command]
+              t_the_setting_stands_on_the_experiment, t_the_brief_names_the_command,
+              t_a_wait_reads_the_job_record_once, t_a_look_reads_each_argv_once]
     if not os.path.exists("/proc/self/stat"):
-        portable = [t_the_setting_stands_on_the_experiment, t_the_brief_names_the_command, _no_proc_contract]
+        portable = [t_the_setting_stands_on_the_experiment, t_the_brief_names_the_command, _no_proc_contract,
+                    t_a_wait_reads_the_job_record_once, t_a_look_reads_each_argv_once]
         got = {t: run_one(t) for t in portable}
         for t, why in got.items():
             name = t.__name__.lstrip("_")[2:] if t.__name__.startswith("t_") else t.__name__.lstrip("_")
@@ -653,7 +718,7 @@ def main():
             print("FAIL %d/%d" % (len(got) - bad, len(got)))
             return 1
         print("UNMEASURED, not a pass or a fail: no /proc/self/stat on %s (%d /proc promises unmeasured)"
-              % (sys.platform, len(tests) - 2))
+              % (sys.platform, len(tests) - 4))
         return 0
     with ThreadPoolExecutor(6) as ex:       # each test waits far more than it works
         got = dict(zip([t for t in tests if t not in serial], ex.map(run_one, [t for t in tests if t not in serial])))

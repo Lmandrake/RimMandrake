@@ -222,7 +222,13 @@ def running(d):
     if read_json(os.path.join(d, "exit.json")) is not None:
         return False
     job = read_json(os.path.join(d, "job.json"))
-    if not job or job.get("boot") != boot_id():
+    return bool(job) and lives(job, boot_id())
+
+
+def lives(job, boot):
+    """True while the job of record `job` (or its supervisor) runs on the boot `boot`. A job record is written once and
+    the boot does not change under a wait, so a wait reads both once (running() reads them each time)."""
+    if job.get("boot") != boot:
         return False
     return alive(job.get("pid"), job.get("start")) or alive(job.get("sup"), job.get("sup_start"))
 
@@ -439,13 +445,13 @@ def git_dir_of(cwd):
         d = up
 
 
-def publish_jobs(pids):
+def publish_jobs(pids, argv=argv_of):
     """-> [(job folder, worker pid or None)] of each ./publish caller among pids. A ./publish runs its work in a worker of
     its own session (publish_job.py), outside the job's tree: its folder is <git dir>/publish-jobs/<time_ns>-<caller pid>,
     and its file `pid` holds "worker-pid start-ticks"."""
     found = []
     for pid in pids:
-        if not any(os.path.basename(a) == "publish.py" for a in argv_of(pid)[:3]):
+        if not any(os.path.basename(a) == "publish.py" for a in argv(pid)[:3]):
             continue
         try:
             g = git_dir_of(os.readlink("/proc/%d/cwd" % pid))
@@ -556,18 +562,23 @@ class Look:
         """-> True when a reading moved since the last look."""
         life, new_root = False, False
         if self.job:
+            args = {}       # each process's argument list is read once per look, by publish_jobs and the loop below
+
+            def argv(p):
+                if p not in args:
+                    args[p] = argv_of(p)
+                return args[p]
             procs, mine = tree_of(self.job["pid"], [w for w in self.workers.values() if w])
-            for jd, w in publish_jobs(mine):
+            for jd, w in publish_jobs(mine, argv):
                 if w and self.workers.get(jd) != w:
                     new_root = True
                 self.workers[jd] = w      # None once it ended: a pid that is reused later is no part of the job
             if new_root:
                 procs, mine = tree_of(self.job["pid"], [w for w in self.workers.values() if w])
             for p in mine:
-                argv = argv_of(p)
                 if is_windows(p):
-                    self.win[p] = win_name(argv)
-                sc = scene_of(argv)
+                    self.win[p] = win_name(argv(p))
+                sc = scene_of(argv(p))
                 if sc and sc[0]:
                     self.scenes.add(sc)
             c = sum(procs[p][3] for p in mine) / float(TICK)
@@ -656,9 +667,10 @@ def wait(d, max_s, silence_s, progress=None, now=time.monotonic, sleep=time.slee
     facts = {"pid": job and job.get("pid"), "waited_s": 0, "silent_s": 0}
     stop_fn = stop_order if stop_fn is None else stop_fn
     polled = None
+    boot = boot_id() if job else None
     while True:
         end = read_json(os.path.join(d, "exit.json"))
-        if end is None and not running(d):      # ended between the two reads, or gone without a record
+        if end is None and not (lives(job, boot) if job else running(d)):  # ended between the reads, or gone unrecorded
             sleep(0.3)
             end = read_json(os.path.join(d, "exit.json"))
             if end is None:

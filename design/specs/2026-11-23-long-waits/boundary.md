@@ -135,6 +135,12 @@ ends uses the background command.
   too. A caller that already carries a take keeps it; a caller that holds no game or two games, or whose lock cannot be
   read, hands on nothing, and the job runs as before. (judge_beside.py under waitalive.py refused its own run's
   ArchSmall hold on 2026-12-05.)
+
+- **a-wait-reads-the-job-record-once.** One wait reads `job.json` and the boot id once; each poll reads `exit.json`
+  once and the liveness of the recorded processes. (Waste read 41, 2026-12-16: a 51-poll wait read `job.json` 53 times.)
+
+- **a-look-reads-each-argv-once.** One look reads the argument list of each process of the job's tree once.
+  (Waste read 41, 2026-12-16: a 5-process look read it 10 times.)
 ## What a HUNG means, and what the lessons about this tool said (folded 2026-12-03)
 
 A HUNG is a finding, never noise. It means that the output, every progress source and the CPU time of the job's
