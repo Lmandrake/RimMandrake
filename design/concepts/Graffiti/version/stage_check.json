@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T08:12:20Z",
+ "at": "2026-12-16T23:25:56Z",
  "command": "python3 src/RimMandrake/Utils/stage_check.py run Graffiti --write",
  "facts": {
   "builder": "src/RimMandrake/Utils/stage_check.py facts",
@@ -8,17 +8,16 @@
   "dump": "defs.sqlite"
  },
  "faults": [],
- "fingerprint": "44594060b06b2b8fe70a3252cfb14423231392436a766d6cc89f13a65380fcf6",
+ "fingerprint": "30608ee3bae3bc4b0c7dbf8676aefc16bea0202a64f09fffdff64a6a17d5a2af",
  "mod": "Graffiti",
  "notes": [],
  "schema": 1,
- "seconds": 1.48,
+ "seconds": 1.89,
  "sources": [
-  "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
-  "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
-  "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
-  "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
-  "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py"
+  "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
+  "src/RimMandrake/Graffiti/northstar_site.py",
+  "src/RimMandrake/Graffiti/range_scenes.py",
+  "src/RimMandrake/Graffiti/validation.py"
  ],
  "state": "GREEN"
 }

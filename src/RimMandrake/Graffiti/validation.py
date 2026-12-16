@@ -40,6 +40,7 @@ import os
 import re
 
 from modcheck import Suite, ExpectationFailed
+import scene_cast  # noqa: E402  Utils, on sys.path with modcheck: the fixed cast
 
 # The mod's suite: the chains live in the five scene modules (scenes/dn_*.py, one per scenario of
 # design/concepts/Graffiti/version/live_plan.md) and are gathered into this suite at the end of this file (_gather_scenes).
@@ -1292,7 +1293,14 @@ def _spree_lanes(t):
     t.bridge_call("jawa/map_commit")
     for ln in lanes:
         r = t.bridge_call("jawa/spawn_pawn", kindDef="Colonist", x=ln["x0"] + LANE_LEN // 2, z=ln["wall_z"] + 2, faction="player", count=1)
-        painters.append((((r or {}).get("pawns") or [{}])[0]).get("id"))
+        pid = (((r or {}).get("pawns") or [{}])[0]).get("id")
+        painters.append(pid)
+        if pid and t._guard():
+            # the fixed cast, as spree_wall: a random backstory, trait or age can disable Art (offline stage check rule cast_random)
+            try:
+                scene_cast.fix(lambda tool, **a: t.bridge_call(tool, **a), pid)
+            except scene_cast.CastFault as exc:
+                raise ExpectationFailed("SITE: painter %s did not take the fixed cast: %s" % (pid, exc))
     _no_cleaning(t)
     for pid in painters:
         if pid:
