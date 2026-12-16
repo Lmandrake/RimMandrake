@@ -16188,3 +16188,12 @@ Outcome: CLEAN
 - what: Read all four unread files whole beside `publish_watchdog.py`, `red_dispatch.py`, `fresh_read_beside.py`, and their selftests. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 15/15 publish-watchdog, 22/22 red-dispatch, and 29/29 fresh-read-beside promises. `selftest_publish_watchdog.py --mutants` caught 25 of 25 plants, and all three selftests pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Found a Reason 2 test gap in `selftest_red_dispatch_build_live.py::t_gather_reads_run_records_once` for `gather-reads-run-records-once`. Every fixture record was `finished`, so exhausting the `all_records` generator before `mod_runs` still passed every test. Added a live-mod-run case and `len(calls) == 1` in `bfac6dba9523`. Confirmed all three planted faults fail and real code passes across all three seats. Marked all five files clean at `bfac6dba95` (`RESULT: 2 left of 2803 matched` after upstream arrivals).
 - landed: main bfac6dba9523 (test gap fix); main (5 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE fast-add-lane (2 files)   Wed Dec 16 02:05:59 PST 2026
+- files: src/RimMandrake/rimflow/selftest_fast_add.py, design/specs/2026-11-28-fast-add-lane/boundary.md
+- result: CLEAN
+- what: Read both unread files whole beside `fast_add.py` and `whole_jobs.py`. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 19 of 19 promises, and `selftest_fast_add.py` passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified `t_open_carries_routed_effort_to_whole_worker` exercises real `whole_jobs.send` on both hosts and providers with explicit and omitted effort. Marked both files clean at `eaa4164b06` (`RESULT: 0 left of 2803 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
