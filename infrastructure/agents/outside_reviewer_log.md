@@ -16691,3 +16691,12 @@ Outcome: CLEAN
 - what: Read all three selftests whole beside `design/specs/2026-11-23-scene-library/boundary.md` (§STATIONS), `design/specs/2026-12-01-slender-pipeline/gates/boundary.md`, and `design/specs/2026-11-26-wake-state-changes-only/boundary.md`. `style_door.py` reads GREEN across all three paths, and `boundary_check.py` covers 5/5 wake-state-changes-only promises. All three selftests pass under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat (`selftest_scene_stage_station.py` `8 checks passed`, including 0 `game_defs.read_ours` calls on fake worlds; `selftest_quiet_self_close.py` `15 of 15 checks pass`, including 0 live ledger replays and full temp/env cleanup; `selftest_run_end_wake_slim.py` `ALL PASS: 0 of 13 failed`, including temp-dir cleanup verification). Found no broken promise, test gap, wrong claim, or significant waste. Marked all three files clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE lock-commit-is-landed (1 file)   Wed Dec 16 11:46:15 PST 2026
+- files: src/RimMandrake/rimflow/selftest_lock_commit_is_landed.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_lock_commit_is_landed.py` whole beside `design/specs/2026-11-27-lock-commit-is-landed/boundary.md`. `style_door.py` reads GREEN, `boundary_check.py` covers 3 of 3 promises, and `selftest_lock_commit_is_landed.py` passes (`PASS (0 failed)`) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, covering unlanded ledger commits at HEAD, fresh-clone `lock_bars`, unlanded changes to every `M.LOCK_PINNED` file (reusing one clone), missing lock commits vs missing `tree.json`, and temp-dir cleanup in `finally:`. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
