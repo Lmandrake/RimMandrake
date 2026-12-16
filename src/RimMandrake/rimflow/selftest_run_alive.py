@@ -561,18 +561,28 @@ def t_it_raises_no_alarm():
 
 
 def t_the_beat_relays_host_ends():
-    """The beat relays each other host's run ends (run_host.relay_ends, tested in selftest_run_host); a host never relays
-    to itself, and a host that raises is said, never stops the beat."""
+    """The beat relays each other host's run ends (run_host.relay_ends, tested in selftest_run_host); --dry skips
+    relay_ends, a host never relays to itself, and a host that raises is said, never stops the beat."""
     import run_host
     calls = []
     check("the host itself relays nothing to itself",
           RA.relay_host_ends(runner=lambda *a, **k: calls.append(a), me="stevedesktop") == "" and not calls, calls)
     real = run_host.relay_ends
+    fail_runner = lambda *a, **k: subprocess.CompletedProcess(a, 255, "", "down")  # noqa: E731
     try:
+        seen = []
+        run_host.relay_ends = lambda host, runner=None: (seen.append(host), "relay ends: %s: 1 new" % host)
+        ok_text = RA.relay_host_ends(me="archmagi", runner=fail_runner)
+        dry_seen = []
+        run_host.relay_ends = lambda host, runner=None: (dry_seen.append(host), "relay ends: %s: 1 new" % host)
+        dry_text = RA.relay_host_ends(me="archmagi", dry=True, runner=fail_runner)
         run_host.relay_ends = lambda host, runner=None: (_ for _ in ()).throw(OSError("boom"))
-        text = RA.relay_host_ends(me="archmagi", runner=lambda *a, **k: subprocess.CompletedProcess(a, 255, "", "down"))
+        text = RA.relay_host_ends(me="archmagi", runner=fail_runner)
     finally:
         run_host.relay_ends = real
+    check("a non-dry beat calls run_host.relay_ends for another host and carries its line",
+          seen == ["stevedesktop"] and "relay ends: stevedesktop: 1 new" in ok_text, (seen, ok_text))
+    check("--dry skips run_host.relay_ends", not dry_seen and "relay ends:" not in dry_text, (dry_seen, dry_text))
     check("a host that raises is said", "stevedesktop FAILED: OSError: boom" in text, text)
 
 
