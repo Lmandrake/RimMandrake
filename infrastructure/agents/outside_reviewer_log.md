@@ -15778,3 +15778,11 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_control_settings.py` whole beside `design/specs/2026-11-29-one-control-store/boundary.md`. All 46 `t_*` tests run in `main()` with no unused helpers and isolated scratch stores. `code_review_status.py check` reads CLEAN on `control_settings.py` (35 of 35 promises covered, `selftest_control_settings.py` passes). Marked `selftest_control_settings.py` clean at `3a80e390e9`.
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE stages-are-report-cards boundary.md (1 file)   Tue Dec 15 19:51:39 PST 2026
+- files: design/specs/2026-12-01-stages-are-report-cards/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-stages-are-report-cards/boundary.md` whole beside `report_cards.py`, `judge_beside.py`, `bar_text_repair.py`, and `selftest_report_cards.py`. Verified all 22 cited paths exist. `boundary_check.py` covers 153 of 153 promises, `style_door.py` reads GREEN, and `selftest_report_cards.py` passes (0 failed). Added one polish note to `polish.md` for two migrated constant names and the footer note. Marked `boundary.md` clean at `84d2063318`.
+- landed: main (1 clean record, polish note, and this log entry)
+- machine: nothing
