@@ -1470,7 +1470,7 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     metadata = RW.offer(job)
     metadata.pop("item")
     offer = dict(offer, **metadata)
-    result = _route_offer_core(offer, snapshot, marks, reservations)
+    result = _route_offer_core(offer, RW.pool_snapshot(account, snapshot), marks, reservations)
     if result.get("provider") and result.get("account") != account:
         return dict(result, provider=None, machine=None, account=None,
                     why="reserve work waits for its expiring account pool: " + str(account))

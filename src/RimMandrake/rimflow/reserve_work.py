@@ -118,6 +118,14 @@ def progress(job, item, snap):
 
 
 
+def pool_snapshot(account, snap):
+    # A Claude login selects its pool. Other providers carry their pool in the
+    # route/model and may use either host without switching a Claude login.
+    if provider(account,snap) != 'claude':
+        return snap
+    return dict(snap,machines={n:h for n,h in snap['machines'].items() if h.get('live_account') == account})
+
+
 def normal_blocker(snap, account, route):
     if snap.get('offers') is None:
         return 'COULD NOT LOOK at normal ready offers'
@@ -125,7 +133,7 @@ def normal_blocker(snap, account, route):
         members = [normal.get('item'), *(normal.get('members') or ())]
         if any(is_reserve(i) for i in members):
             continue
-        placed = route(normal, snap)
+        placed = route(normal, pool_snapshot(account,snap))
         if placed.get('provider') and placed.get('account') == account:
             return 'normal ready work goes first: '+str(normal['item'])
     return None
@@ -211,7 +219,7 @@ def step(cfg, burn, snap, state, items, now, *, root=REPO, file_job=None, route=
                         'Do not take a game or bridge. Use the normal launcher RESULT.md contract.')
                 if job['account'] != account or job['ends'] != reset:
                     continue
-                placed = route(offer(job), snap)
+                placed = route(offer(job), pool_snapshot(account,snap))
                 if not placed.get('provider') or placed.get('account') != account:
                     block = placed.get('why') or 'no route on the expiring pool'
                     break

@@ -251,6 +251,30 @@ def t_ordinary_plan_reads_current_burn_mode_for_reserve_offers():
         assert WR.plan(snap)[0]['provider'] is None
 
 
+def t_claude_reserve_selects_its_account_host_and_gemini_still_runs():
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp); snap=snapshot(); filed=[]; state={}
+        snap['accounts']['lukas']=dict(snap['accounts']['steven'])
+        snap['machines']['SteveDesktop']['live_account']='lukas'
+        bm=burn(); bm['accounts']['steven']=bm['accounts'].pop('codex')
+        result=RW.step(config(),bm,snap,state,{},NOW,root=root,file_job=filed.append)
+        assert len(filed)==1 and filed[0]['account']=='steven',result
+        job=filed[0];snap.update(burn_mode=bm,reserve_work=dict(config=config(),jobs=state['jobs']),offers=[RW.offer(job)])
+        placed=WR.plan(snap)[0]
+        assert (placed['provider'],placed['account'],placed['machine'])==('Claude','steven','Archmagi'),placed
+        # Normal work that can use steven's host goes first even when the
+        # unfiltered router would prefer lukas on SteveDesktop.
+        snap['offers']=[dict(item='NORMAL_CLAUDE',provider_order='claude',needs='offline')]
+        state2={};more=[]
+        result=RW.step(config(),bm,snap,state2,{},NOW,root=root,file_job=more.append)
+        assert not more and 'NORMAL_CLAUDE' in result['accounts']['steven']['blocker'],result
+        # Gemini takes its measured pool through the same real router.
+        snap=snapshot(); snap['accounts']['agy']=dict(snap['accounts']['steven'],provider='Gemini',left=80,line=20)
+        bm=burn();bm['accounts']['agy']=bm['accounts'].pop('codex');more=[];state3={}
+        result=RW.step(config(),bm,snap,state3,{},NOW,root=root,file_job=more.append)
+        assert len(more)==1 and more[0]['provider']=='gemini' and more[0]['account']=='agy',result
+
+
 def main():
     t_standing_list_generates_small_deduplicated_jobs()
     print("PASS t_standing_list_generates_small_deduplicated_jobs")
@@ -270,6 +294,8 @@ def main():
     print("PASS t_expired_unclaimed_jobs_are_retired_without_touching_running_work")
     t_ordinary_plan_reads_current_burn_mode_for_reserve_offers()
     print("PASS t_ordinary_plan_reads_current_burn_mode_for_reserve_offers")
+    t_claude_reserve_selects_its_account_host_and_gemini_still_runs()
+    print("PASS t_claude_reserve_selects_its_account_host_and_gemini_still_runs")
     print("PASS reserve work promises")
 
 if __name__=="__main__": main()
