@@ -16772,3 +16772,12 @@ Outcome: CLEAN
 - what: Read all five files whole beside `design/specs/2026-11-23-run-alive/boundary.md` and `run_alive.py`. `style_door.py` reads GREEN across all five paths. `boundary_check.py` covers 28/28 run-alive and 29/29 pipeline-integration promises. `selftest_handoff_record.py` and `selftest_handoff_record_writers.py` both pass, and all 36 manifest input paths exist. Found a Reason 2 test gap in `selftest_run_alive.py::t_a_lane_line_has_its_own_handoff_record` under `a-lane-line-has-its-own-handoff-record`. The test never exercised a relayed unowned freeze (`run_alive.py:1410`) or a failing `shadow_write`, so both faults passed all 186 checks. Added both cases and `finally:` temp-dir cleanup in `6cbadf9cfeea`. Confirmed FAIL on both planted faults (`relay_frozen_plain_tell`, `tell_lane_no_except`) and `PASS 187/187` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat under `RM_LIVE_SETTINGS_GUARD=1`. Marked all five files clean (`RESULT: 1 left of 2803 matched`).
 - landed: main 6cbadf9cfeea (test gap fix); main (5 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE gemini-scan-census (1 file)   Wed Dec 16 12:44:38 PST 2026
+- files: src/RimMandrake/rimflow/selftest_gemini_scan_census.py
+- result: CLEAN
+- what: Read `selftest_gemini_scan_census.py` whole beside `design/specs/2026-12-03-gemini-scan-census/boundary.md` and `src/RimMandrake/rimflow/gemini_scan_census.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 7 of 7 promises. `selftest_gemini_scan_census.py` passes (`RESULT: PASS (0 failed)`, 1.46 s) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified one-pass glob-matching check, unmerged index deduplication, Tweak unread C# coverage, `COULD NOT LOOK` exit 2 checks, and `own_dirs` temp cleanup. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
