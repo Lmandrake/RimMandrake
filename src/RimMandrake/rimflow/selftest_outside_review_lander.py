@@ -693,6 +693,24 @@ def t_file_reads_take_one_git_call_per_branch():
         for n in range(3):
             w.branch("R%d" % n, None, append={REC: rec(10 + n) + "\n", LOG: "\n## R%d\n- result: ran\n" % n})
         w.branch("CODE", {"src/x.py": "x = 5\n"})
+        flag_done = json.dumps({"file": "src/x.py", "flag": "done-batch"})
+        w.branch("CODE_DONE", {"src/x.py": "x = 7\n", "src/y.py": "y = 2\n", FLG: flag_done + "\n"})
+        w.branch("REC0", {"src/r0.py": "r = 0\n"})
+        w.branch("REC1", {"src/r1.py": "r = 1\n"})
+        tip0 = git(w.origin, "rev-parse", "refs/heads/outside-review/REC0").strip()
+        tip1 = git(w.origin, "rev-parse", "refs/heads/outside-review/REC1").strip()
+        receipt0 = "infrastructure/state/outside_review_receipts/%s.txt" % tip0
+        receipt1 = "infrastructure/state/outside_review_receipts/%s.txt" % tip1
+        git(w.rev, "checkout", "-q", "main")
+        git(w.rev, "pull", "-q", "--rebase", "origin", "main")
+        put(w.rev, FLG, (w.origin_text(FLG) or "") + flag_done + "\n")
+        put(w.rev, "src/x.py", "x = 7\n")
+        put(w.rev, "src/y.py", "y = 2\n")
+        put(w.rev, receipt0, "refused outside-review/REC0\n")
+        put(w.rev, receipt1, "landed outside-review/REC1\n")
+        git(w.rev, "add", "--", FLG, "src/x.py", "src/y.py", receipt0, receipt1)
+        git(w.rev, "commit", "-qm", "land flag-only code change and two receipts")
+        git(w.rev, "push", "-q", "origin", "HEAD:main")
         git(w.land, "fetch", "-q", "origin", "+refs/heads/outside-review/*:refs/remotes/origin/outside-review/*")
         git(w.land, "fetch", "-q", "origin", "main")
         seen = []
@@ -703,11 +721,15 @@ def t_file_reads_take_one_git_call_per_branch():
         L._run = counting
         p = L.plan(w.land, fetch=False)
         reads = sum(1 for v in seen if v in ("ls-tree", "show", "cat-file"))
-        check(reads <= 4 + 1 + 1 + 1, "file reads take one git call per branch, one for main and two for receipts",
+        # 4 read_branch (R0..R2, CODE_DONE) + 1 main_text + 2 receipts (ls-tree + cat-file) + 1 change_on_main = 8
+        check(reads <= 8, "file reads take one git call per branch, one for main, one for change_on_main and two for receipts",
               (reads, seen))
         classes = {b["branch"][len(L.PREFIX):]: b["class"] for b in p["branches"]}   # one commit second ties: by name
-        check(classes == {"R0": "lands", "R1": "lands", "R2": "lands", "CODE": "waits"},
-              "the plan's classes are unchanged", classes)
+        want_classes = {
+            "R0": "lands", "R1": "lands", "R2": "lands", "CODE": "waits",
+            "CODE_DONE": "landed", "REC0": "refused", "REC1": "landed",
+        }
+        check(classes == want_classes, "the plan's classes are unchanged", classes)
         check(p["writes"].get(REC) == "\n".join([rec(0)] + [rec(10 + n) for n in range(3)] + [""]),
               "the joined records are unchanged", p["writes"].get(REC))
         check("## R2" in (p["writes"].get(LOG) or ""), "the log is taken as before", p.get("log"))
