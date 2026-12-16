@@ -95,6 +95,7 @@ class FakeJudge:
             for f in sorted(files):
                 if f.endswith(".png"):
                     tiles.append(os.path.join(root, f))
+        self.calls[-1]["skipped"] = [] if self.read_all else tiles[1:]
         if not self.read_all:
             tiles = tiles[:1]
         if self.outside:
@@ -642,17 +643,27 @@ def t_a_crop_the_judge_skipped_is_asked_for_again():
     with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
         doc = _folder(d)
 
+        def check_retry_paths(calls):
+            for previous, retry in zip(calls, calls[1:]):
+                if retry["resume"] is None:
+                    continue
+                skipped = previous["skipped"]
+                omitted = [path for path in skipped if path not in retry["prompt"]]
+                check("retry_names_every_skipped_crop_" + retry["resume"],
+                      len(skipped) > 1 and not omitted, "skipped=%d omitted=%s" % (len(skipped), omitted))
+
         class Skips(FakeJudge):
             def __call__(self, spec, prompt, resume=None):
                 self.read_all = resume is not None      # the first ask skips crops; the resumed ask opens them
                 return FakeJudge.__call__(self, spec, prompt, resume)
         fj = Skips(lambda n: _clean(doc))
         rec, _ = _judge(d, fj)
+        check_retry_paths(fj.calls)
         again = [c for c in fj.calls if c["resume"]]
         check("a_crop_the_judge_skipped_is_asked_for_again",
               rec["state"] == WL.READY and len(again) == len(doc["stations"])
               and all(c["resume"].startswith("sess-") for c in again)
-              and all("_c01_" in c["prompt"] and "Read" in c["prompt"] for c in again),
+              and all("Read" in c["prompt"] for c in again),
               "%s %s" % (rec.get("lines"), [(c["resume"], c["prompt"][:160]) for c in again]))
 
         class SkipsTwice(FakeJudge):
@@ -665,11 +676,10 @@ def t_a_crop_the_judge_skipped_is_asked_for_again():
             fj = SkipsTwice(lambda n: _clean(single_doc))
             with patch.object(WL, "_malformed_limit", return_value=2):
                 rec, _ = _judge(single, fj)
-            missing = os.path.join(fj.calls[0]["spec"]["cwd"], "t00_x16_z30_c01_x20_z30.png")
+            check_retry_paths(fj.calls)
             resumes = [c["resume"] for c in fj.calls]
             check("a_crop_still_skipped_on_the_first_retry_is_asked_for_again",
-                  rec["state"] == WL.READY and resumes == [None, "sess-1", "sess-2"]
-                  and all(missing in c["prompt"] for c in fj.calls[1:]),
+                  rec["state"] == WL.READY and resumes == [None, "sess-1", "sess-2"],
                   "%s resumes=%s" % (rec.get("lines"), resumes))
 
         def fault_then_unreadable(n):
@@ -683,6 +693,7 @@ def t_a_crop_the_judge_skipped_is_asked_for_again():
         fj = FakeJudge(fault_then_unreadable, read_all=False)
         with patch.object(WL, "_malformed_limit", return_value=1):
             rec, _ = _judge(d, fj)
+        check_retry_paths(fj.calls)
         check("a_skipped_crop_ask_that_comes_back_unreadable_keeps_the_faults",
               rec["state"] == WL.NOT_READY and len(rec["faults"]) == len(doc["stations"])
               and any("never opened" in x for x in rec["lines"]), str(rec.get("lines"))[:400])
