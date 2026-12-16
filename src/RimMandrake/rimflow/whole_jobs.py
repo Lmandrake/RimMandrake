@@ -14,6 +14,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 import codex_lane as CL
@@ -803,6 +804,47 @@ def claim_lease(iid, unit, provider):
     return None, None
 
 
+# How often a running whole job renews its ledger lease: the lease contract's own interval (lease.RENEW_EVERY_S, 10 min,
+# inside its 45 min TTL). Measured: 30 of 464 whole jobs ran past 45 min, so a lease taken once lapses mid-run.
+LEASE_RENEW_S = None
+
+
+def renew_every_s():
+    import lease
+    return LEASE_RENEW_S or lease.RENEW_EVERY_S
+
+
+def keep_lease(iid, token, unit, provider):
+    """Start renewing the whole job's ledger lease every renew_every_s() until the returned Event is set. A refused
+    renewal (the item ended, the lease was revoked) stops the renewing and says so. -> threading.Event or None."""
+    if not token:
+        return None
+    stop = threading.Event()
+
+    def loop():
+        while not stop.wait(renew_every_s()):
+            argv = [sys.executable, _lease_cli_path(), "renew", iid, "--token", token, "--seat", "BENCH",
+                    "--why", f"whole_jobs.run still running ({provider} unit {unit})"]
+            if not os.environ.get("RIMFLOW_LEDGER"):
+                argv.append("--publish")
+            env = dict(os.environ, RIMFLOW_SEAT="BENCH", RM_ROLE_UNIT=unit)
+            try:
+                reply = subprocess.run(argv, cwd=LD.REPO, env=env, capture_output=True, text=True,
+                                       stdin=subprocess.DEVNULL, timeout=CL.GIT_TIMEOUT_S)
+            except (OSError, subprocess.SubprocessError) as exc:
+                print(f"whole_jobs: lease renew failed for {unit}: {exc}", file=sys.stderr)
+                continue
+            if reply.returncode not in (0, 4):
+                said = ((reply.stdout or "") + "\n" + (reply.stderr or "")).strip()
+                print(f"whole_jobs: lease renew refused for {unit}, renewing stops (exit {reply.returncode}): "
+                      f"{LD._one(said, 240)}", file=sys.stderr)
+                return
+
+    stop.thread = threading.Thread(target=loop, name=f"lease-{unit}", daemon=True)
+    stop.thread.start()
+    return stop
+
+
 def release_lease(iid, token, unit, provider):
     """Release the whole job's ledger lease on exit when the item is still open (non-terminal)."""
     if not token or not _lease_ledger_ready():
@@ -905,6 +947,7 @@ def run(packet):
                 print(f"whole_jobs: game_lock release failed for {claimed_game}: {exc}", file=sys.stderr)
         return dict(state="queued", reason=lease_refusal)
     saved_game_env = {}
+    renewing = None
     try:
         job = job_root() / packet["attempt"].rsplit("-", 1)[-1]
         job.mkdir(parents=True, exist_ok=False)
@@ -982,11 +1025,15 @@ def run(packet):
                     saved_game_env[k] = os.environ.get(k)
                     os.environ[k] = v
         runner = run_codex_job if provider == "codex" else run_gemini_job
+        renewing = keep_lease(iid, lease_token, unit, provider)
         try:
             result = runner.run(str(job))
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
             result = dict(ok=False, state=str(exc), outcome="hang guard" if isinstance(exc, subprocess.TimeoutExpired) else "error")
     finally:
+        if renewing is not None:     # stop, and let an in-flight renew land before the release below
+            renewing.set()
+            renewing.thread.join(CL.GIT_TIMEOUT_S)
         for k, prev in saved_game_env.items():
             if prev is None:
                 os.environ.pop(k, None)

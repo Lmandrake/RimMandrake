@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 from unittest.mock import patch
 
 import codex_lane as CL
@@ -1647,6 +1648,77 @@ def t_hand_send_order_requires_conductor_window_or_owner():
         assert remote.call_args.args[2]["ordered_fix"]["by"] == "owner"
 
 
+def t_a_whole_job_longer_than_the_lease_ttl_keeps_its_lease_live():
+    """RIMMANDRAKE_LEASE_CODEX_JOBS_AND_PASS_A_RELAUNCHED_SUCCESSOR_UNIT: a whole job renews its ledger lease while the
+    provider runs, so a job longer than lease.LEASE_TTL_S (30 of 464 measured whole jobs ran past 45 min) still reads as
+    the live holder and a rival close is still refused; the renewing stops when the job ends."""
+    import model as LM
+    import run_codex_job
+    import whole_jobs as WJ
+
+    cli = str(Path(WJ.__file__).resolve().parent / "cli.py")
+    ttl = 4     # the lease's TTL for this case, in s; the job runs past it twice over
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        ledger = str(root / "ledger" / "events.jsonl")
+        Path(root / "items").mkdir(parents=True)
+        gitfix = root / "gitfixture.json"
+        gitfix.write_text(json.dumps({"ref": "origin/main", "head": "f" * 40, "commits": []}))
+        env = {"RIMFLOW_LEDGER": ledger, "RIMFLOW_ITEMS": str(root / "items"), "RIMFLOW_GITINDEX": str(gitfix),
+               "RIMFLOW_PROBE": "no-reading", "RIMFLOW_SEAT": "BENCH", "RM_DISPATCHER_STATE": str(root / "dispatcher"),
+               "RIMFLOW_LEASE_TTL": str(ttl)}
+
+        def read_ledger():
+            saved = LM.EVENTS
+            try:
+                LM.EVENTS = ledger
+                return LM.read()
+            finally:
+                LM.EVENTS = saved
+
+        def run_cli(*argv, role_unit=""):
+            e = dict(os.environ)
+            e.pop("RM_ROLE_UNIT", None)
+            if role_unit:
+                e["RM_ROLE_UNIT"] = role_unit
+            return subprocess.run([sys.executable, cli, *argv], cwd=LD.REPO, env=e, capture_output=True, text=True,
+                                  stdin=subprocess.DEVNULL)
+
+        with patch.dict(os.environ, env):
+            assert run_cli("file", ITEM, "--for", "BENCH", "--title", "long job", "--seat", "BENCH").returncode == 0
+            packet = dict(item=ITEM, title="long job", effect=None, provider="codex", attempt=f"{ITEM}-codexlong1",
+                          brief="")
+            seen = {}
+
+            def long_runner(job_dir):
+                time.sleep(2 * ttl + 1)
+                it = LM.replay(read_ledger()).items[ITEM]
+                seen["status"] = LM.lease_status(it, LM.epoch_now())
+                seen["unit"] = (it.lease or {}).get("role_unit")
+                rival = run_cli("close", ITEM, "--no-code", "rival", "--seat", "BENCH",
+                                role_unit="rm-detached-bench-rival-long")
+                seen["rival_rc"] = rival.returncode
+                return {"ok": False, "state": "error", "run": "left open"}
+
+            with patch.object(WJ, "LEASE_RENEW_S", 1), \
+                    patch.object(WJ, "job_root", return_value=root / "jobs"), \
+                    patch.object(WJ, "local_host", return_value=WR.ARCH), \
+                    patch.object(WJ, "local_room", return_value={"load": 2, "cores": 14}), \
+                    patch.object(CL, "hand_facts", return_value={"items": {ITEM: {"title": "Long"}}, "runs": {}}), \
+                    patch.object(run_codex_job, "run", long_runner):
+                WJ.run(packet)
+            evs = read_ledger()
+            renews = [e for e in evs if e.get("event") == "lease" and e.get("action") == "renew"]
+            print("long job: lease %s after %d s with ttl %d s; %d renew(s); rival close rc %s"
+                  % (seen.get("status"), 2 * ttl + 1, ttl, len(renews), seen.get("rival_rc")))
+            assert seen.get("status") == "live", seen
+            assert seen.get("unit") == WJ.unit_of(packet), seen
+            assert seen.get("rival_rc") != 0, seen
+            assert LM.lease_status(LM.replay(evs).items[ITEM], LM.epoch_now()) == "released"
+            time.sleep(1.5)     # no renew after the job ended and released
+            assert len([e for e in read_ledger() if e.get("event") == "lease" and e.get("action") == "renew"]) == len(renews)
+
+
 def main():
     import control
     import control_settings as CS
@@ -1674,7 +1746,8 @@ def main():
                  t_a_done_mod_build_end_is_quiet, t_a_direct_ticket_job_end_reaches_the_conductor,
                  t_a_mod_build_offline_fixer_takes_non_live_needs,
                  t_an_end_reads_the_result_on_the_jobs_host, t_a_local_or_unread_end_keeps_its_reading,
-                 t_a_whole_job_takes_and_releases_its_ledger_lease)
+                 t_a_whole_job_takes_and_releases_its_ledger_lease,
+                 t_a_whole_job_longer_than_the_lease_ttl_keeps_its_lease_live)
     # Isolate offline tests from the host's live ledger, dispatcher state, control DB and code-review flags:
     # otherwise reconcile_routed -> end_check -> hand_facts replays the full live ledger on every routed end.
     with tempfile.TemporaryDirectory() as test_dir:
