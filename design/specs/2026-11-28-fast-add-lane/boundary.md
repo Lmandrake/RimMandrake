@@ -53,8 +53,9 @@ close; a note never closes it.
   carries his words in `--owner-said`, the bar, the pass or fail test, and the outcome check `fast_add.py status <ID>`.
 - **open-writes-one-brief-with-words-design-and-bar.** The same `open` writes one brief. The brief holds his words, the
   design paragraph, the bar sentence, the test, the mod and its version, and no unfilled slot.
-- **open-asks-the-launcher-for-one-worker.** The same `open` asks `detached_helper.py launch` once, for that ticket and
-  that brief, after the ticket is filed.
+- **open-asks-the-launcher-for-one-worker.** The same `open` asks its selected launcher once, for that ticket and
+  that brief, after the ticket is filed: `detached_helper.py launch` for the detached route or `whole_jobs.send` for
+  a bound Codex/Gemini route.
 - **open-refuses-a-held-mod-and-names-the-lift.** A mod that his hold or a `pipe off` row holds is refused. The refusal
   quotes the hold and names how it is lifted. Nothing is filed, written or launched.
 - **open-refuses-a-passed-version-and-writes-the-next-version-line.** A mod whose current version is passed is refused.
@@ -91,6 +92,11 @@ close; a note never closes it.
   of the pilot brief (`ladder_weight_limit_20261128.md`): his words, the design, the job, the acceptance test, another
   run on the mod, the rules that bind, and how the run ends. It also has the section on an idea that is not small.
 - **the-template-holds-no-spend-figure.** The template and every brief it makes hold no spend, cap or remainder figure.
+
+- **open-carries-routed-effort-to-whole-worker.** A bound Codex or Gemini route sends the filed fast add once
+  through the whole-job sender, preserving explicit routed effort locally or in the coordinator packet. An omitted
+  effort keeps downstream defaults. `selftest_fast_add.py::t_open_carries_routed_effort_to_whole_worker` exercises
+  the actual sender with only its transport stubbed, and reaches no detached launcher.
 
 ## LIMITS
 

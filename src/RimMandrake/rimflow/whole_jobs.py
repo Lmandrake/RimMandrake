@@ -70,7 +70,7 @@ def request(host, command, packet=None):
 
 
 def send(item, provider, brief="", host=None, sandbox=None, model=None, build_mod=None, sealed_steward=None,
-         game=None, wake_on_end=False, ordered_fix=None):
+         game=None, wake_on_end=False, ordered_fix=None, effort=None):
     """build_mod: the mod of a Stage 3 build, blind cycle, or in-game visit that the Maturation tick sends; the route
     never places it on the Work Desktop (place). sealed_steward: optional sealed Steward's decisions text for a blind
     cycle, written to {job}/steward_decisions.sealed.md outside prompt.md so the blind judge never reads it before lane
@@ -79,8 +79,11 @@ def send(item, provider, brief="", host=None, sandbox=None, model=None, build_mo
     if local_host() == ARCH:
         return CL.send(item, brief, sandbox, provider=provider, model=model, routed=True, host=host,
                        build_mod=build_mod, sealed_steward=sealed_steward, game=game, wake_on_end=wake_on_end,
-                       **({"ordered_fix": ordered_fix} if ordered_fix else {}))
+                       **({"ordered_fix": ordered_fix} if ordered_fix else {}),
+                       **({"effort": effort} if effort is not None else {}))
     packet = dict(item=item, provider=provider, brief=brief, host=host, sandbox=sandbox, model=model)
+    if effort is not None:
+        packet["effort"] = effort
     if ordered_fix:
         packet["ordered_fix"] = ordered_fix
     if build_mod:

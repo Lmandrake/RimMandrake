@@ -584,11 +584,57 @@ def t_a_flagged_fixed_path_owes_no_read():
         FR.beside.published_sha, FR.beside.git, FR.read_owed = saved
 
 
+
+def t_open_carries_routed_effort_to_whole_worker():
+    from unittest.mock import patch
+    import whole_jobs as WJ
+    import codex_lane as CL
+    for provider in ("Codex", "Gemini"):
+        for host in (WJ.ARCH, WJ.STEVE):
+            for effort in (None, "high"):
+                root = fake_root("route_%s_%s_%s" % (provider, host, effort))
+                route = {"bound": True, "provider": provider, "model": "model-fixture", "effort": effort,
+                         "machine": WJ.ARCH}
+                reply = {"decision": "queued", "unit": "rm-whole-fixture"}
+                with patch.object(FA, "route_fast_add", return_value=route), \
+                        patch.object(FA, "opus_cap", return_value=1), \
+                        patch.object(FA, "fresh_judge", return_value="isolated judge instructions"), \
+                        patch.object(WJ, "local_host", return_value=host), \
+                        patch.object(CL, "send", return_value=reply) as send, \
+                        patch.object(WJ, "request", return_value=reply) as request:
+                    # No whole_send fake: exercise the real default sender and its actual signature.
+                    result, refusal, runner, _ = opened(root, model="model-fixture")
+                    check(refusal is None and result["unit"] == reply["unit"], "whole route returns one worker")
+                    check(len(ticket_of(runner)) == 1 and not runner.of("detached_helper.py"),
+                          "whole route files once and reaches no detached launcher")
+                    check(send.call_count + request.call_count == 1, "whole route sends once")
+                    if host == WJ.ARCH:
+                        sent = send.call_args.kwargs
+                        check(sent["provider"] == provider.lower() and sent["model"] == route["model"],
+                              "local route preserves provider and model")
+                    else:
+                        check(request.call_args.args[:2] == (WJ.ARCH, "send"), "remote asks the coordinator")
+                        sent = request.call_args.args[2]
+                        check(sent["provider"] == provider.lower() and sent["model"] == route["model"],
+                              "remote route preserves provider and model")
+                    check(sent.get("effort") == effort and (effort is not None or "effort" not in sent),
+                          "routed explicit effort preserved; unspecified effort leaves downstream default")
+    # Existing callers omit the argument entirely: retain the same downstream shape for each host.
+    for host in (WJ.ARCH, WJ.STEVE):
+        with patch.object(WJ, "local_host", return_value=host), \
+                patch.object(CL, "send", return_value={}) as send, \
+                patch.object(WJ, "request", return_value={}) as request:
+            WJ.send("RIMMANDRAKE_EXISTING_WHOLE_CALL", "codex")
+            sent = send.call_args.kwargs if host == WJ.ARCH else request.call_args.args[2]
+            check("effort" not in sent, "omitted effort preserves downstream defaults")
+
+
 def main():
     try:
         if FA is None:
             print("FAIL %d" % len(FAILS))
             return 1
+        t_open_carries_routed_effort_to_whole_worker()
         t_open_files_one_ticket_with_his_words()
         t_open_writes_one_brief_with_words_design_and_bar()
         t_open_asks_the_launcher_for_one_worker()
