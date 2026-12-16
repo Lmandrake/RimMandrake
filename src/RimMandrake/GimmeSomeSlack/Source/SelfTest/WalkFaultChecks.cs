@@ -1307,6 +1307,13 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 Check(apBody.Contains("GetComponent<Aerial.RM_MapComponent_Aerial>()?.Notify_SettingsChanged()"),
                       "GimmeSomeSlackSettings.Apply (a default-look change) tells the aerial component, so a fallen wire re-lays on the new look's insulators instead of keeping the old look's tie point");
 
+                // a cut end the ground layer draws (a dead end, or a live one that does not writhe) ends in the look's own cable family at
+                // the fallen wire's width (fresh judge 2026-12-15, look 4, 3 of 3: "cut wire ends tipped with orange blobs" on dead ends:
+                // the floor cord's decal at the floor cord's size)
+                string ground = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "SectionLayer_RM_AerialGround.cs"));
+                Check(ground.Contains("AerialMath.FrayTipHeight(") && ground.Contains("am?.FrayDead ?? AerialMaterials.FrayDead") && !ground.Contains("sz = (float)RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayScale;"),
+                      "SectionLayer_RM_AerialGround draws a cut end's tip in the look's own family (AerialMaterials look mats Fray / FrayDead) at AerialMath.FrayTipHeight, never the floor cord's decal at the floor cord's size (CordBuilder.FrayScale)");
+
                 string probe = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialProbe.cs"));
                 Check(probe.Contains("\"clearundestroyable\"") && probe.Contains("DeSpawn(DestroyMode.Vanish)"),
                       "AerialProbe supports clearundestroyable so walk_save.py removes SteamGeyser/undestroyable natural buildings on map clear");

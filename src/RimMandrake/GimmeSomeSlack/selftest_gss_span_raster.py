@@ -27,7 +27,9 @@ the planted arm, which must read what the judges saw):
     at the ground queue still shows wherever the mast's art is clear, so drawing it under the mast hides only what the mast covers.
  5. cut end: the frayed tip's drawn band (its height times the band share measured here from its PNG in the drawn crop) as a share
     of the fallen wire's width ("an orange blob about twice as wide as the thin black wire"). Works 1.0; fails 1.8. And the tip art
-    is the look's own cable family: no look draws the extension cord's orange end.
+    is the look's own cable family: no look draws the extension cord's orange end. The dead cut end (drawn by the ground layer) reads
+    the same, against the walk build's floor-cord dead decal at the floor cord's size ("cut wire ends tipped with orange blobs" on the
+    dead ends of the fix's fourth look).
  6. Futuristic colour: the cable texels' mean colour (alpha over 200): saturation works 0.06, fails 0.19 (the teal source); value
     works 0.72, fails 0.46 ("a saturated teal, another colour from the pale steel masts").
  The judges' "coarse pixel staircases" are not read here: RimWorld samples the cable trilinear with 2x anisotropic filtering
@@ -63,6 +65,9 @@ LINES = {"dashes": (0, 6), "blink": (0, 6), "crossing": (0, 1), "fused": (0.0, 0
          "fray_band": (1.0, 1.8), "steel_sat": (0.06, 0.19), "steel_val": (0.72, 0.46),
          "clearance": (1.5, 0.5)}
 # The readings the judges of 2026-12-15 named for each look (named by 2 or 3 of 3 passes, walk_look.md): the planted arm must FAIL these.
+# the dead cut end the walk build drew: the floor cord's dead decal of the look's floor style (CordMaterials FrayDead), at CordBuilder.FrayScale
+OLD_DEAD_FRAY = {"Scrapper": "EndFrayed_Dead", "Industrial": "Styles/StarWars/EndFrayed_Dead", "Modern": "Styles/ExtCord/EndFrayed_Dead",
+                 "Futuristic": "Styles/Cybertek/EndFrayed_Dead"}
 JUDGED = {"Scrapper": {"dashes", "crossing", "fallen_over_mast", "fray_band"},
           "Industrial": {"dashes", "crossing", "fallen_over_mast", "fray_band"},
           "Modern": {"fused", "crossing", "fallen_over_mast", "fray_band"},
@@ -268,11 +273,11 @@ def clearance(span, arm, tips):
 
 
 def densify(pts, step):
-    """The strand's points with more between them, no two further apart than step (cells)."""
+    """The strand's points with more between them, no two further apart than step (cells); each point keeps all its components."""
     out = [pts[0]]
     for p, q in zip(pts, pts[1:]):
         n = max(1, int(math.ceil(math.hypot(q[0] - p[0], q[1] - p[1]) / step)))
-        out += [[p[k] + (q[k] - p[k]) * i / n for k in range(3)] for i in range(1, n + 1)]
+        out += [[p[k] + (q[k] - p[k]) * i / n for k in range(len(p))] for i in range(1, n + 1)]
     return out
 
 
@@ -392,6 +397,18 @@ def main(argv):
             fails.append(look + " fray band table")
         note(look + " fray", "fray_band", fr["height"] * band / v["fallenWidth"], data["frayScaleOld"] * band / v["fallenWidth"],
              "fray_band" in J)
+        # the dead cut end (the ground layer's tip): the walk build drew the floor cord's dead decal at the floor cord's size
+        fd = v["frayDead"]
+        dband = fray_band(fd["tex"])
+        if abs(dband - fd["band"]) > 0.02:
+            print("FAIL %s dead fray: FrayBandFrac %.3f, the PNG %s measures %.3f" % (look, fd["band"], fd["tex"], dband))
+            fails.append(look + " dead fray band table")
+        old_dead = OLD_DEAD_FRAY[look]
+        note(look + " dead fray", "fray_band", fd["height"] * dband / v["fallenWidth"],
+             data["frayScaleOld"] * fray_band(old_dead) / v["fallenWidth"], "fray_band" in J)
+        if "ExtCord" in fd["tex"] or "Live" in fd["tex"]:
+            print("FAIL %s dead fray: the dead tip is %s, not the look's own dead end" % (look, fd["tex"]))
+            fails.append(look + " dead fray family")
         if "ExtCord" in fr["tex"]:
             print("FAIL %s fray: the tip is the extension cord's (%s)" % (look, fr["tex"]))
             fails.append(look + " fray family")

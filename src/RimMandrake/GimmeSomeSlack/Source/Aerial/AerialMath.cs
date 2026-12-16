@@ -1070,33 +1070,45 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>The live cut end's frayed-tip decal an overhead cable of <paramref name="look"/> ends in (path under the mod's
         /// Textures/RimMandrake/GimmeSomeSlack/): the look's own cable family, never the floor cords' (Modern's black line drew the orange
         /// extension cord's end).</summary>
-        public static string FrayTexFor(string look)
+        public static string FrayTexFor(string look) => FrayTexFor(look, true);
+
+        /// <summary>The cut end's frayed-tip decal of <paramref name="look"/>'s cable family, the live end's (copper strands lit) or the dead
+        /// end's (dark strands): a dead end drawn with the floor cord's decal at the floor cord's size read as "cut wire ends tipped with
+        /// orange blobs" (fresh judge of the fix, 2026-12-15, look 4, 3 of 3).</summary>
+        public static string FrayTexFor(string look, bool live)
         {
+            string end = live ? "EndFrayed_Live" : "EndFrayed_Dead";
             switch (look)
             {
-                case "Futuristic": return "Styles/Cybertek/EndFrayed_Live";
+                case "Futuristic": return "Styles/Cybertek/" + end;
                 case "Industrial":
-                case "Modern": return "Styles/StarWars/EndFrayed_Live";
-                default: return "EndFrayed_Live";
+                case "Modern": return "Styles/StarWars/" + end;
+                default: return end;
             }
         }
 
         /// <summary>The share of the decal's height its opaque band takes inside the drawn crop (u from CordBuilder.FrayU0; every row a
         /// column of the crop holds, alpha over 128), measured from each <see cref="FrayTexFor"/> PNG (selftest_gss_span_raster.py re-reads it).</summary>
-        public static double FrayBandFrac(string look)
+        public static double FrayBandFrac(string look) => FrayBandFrac(look, true);
+
+        /// <summary>The band share of <see cref="FrayTexFor(string, bool)"/>'s PNG, live or dead (selftest_gss_span_raster.py re-reads each).</summary>
+        public static double FrayBandFrac(string look, bool live)
         {
             switch (look)
             {
                 case "Futuristic": return 0.266;
                 case "Industrial":
                 case "Modern": return 0.3125;
-                default: return 0.453;
+                default: return live ? 0.453 : 0.344;
             }
         }
 
         /// <summary>The cut end's decal height (cells, across the wire) so its band is no wider than the fallen wire of
         /// <paramref name="fallenWidth"/>: the floor cord's size (0.39) drew it "about twice as wide as the thin black wire ... a pasted-on tip".</summary>
         public static double FrayTipHeight(double fallenWidth, string look) => fallenWidth / FrayBandFrac(look);
+
+        /// <summary>The live or dead cut end's decal height (cells) so its band is no wider than the fallen wire.</summary>
+        public static double FrayTipHeight(double fallenWidth, string look, bool live) => fallenWidth / FrayBandFrac(look, live);
 
         /// <summary>The drawn width (cells) of a span wire when the caller names none (AerialMaterials.WireWidth).</summary>
         public const double DefaultWireWidth = 0.095;

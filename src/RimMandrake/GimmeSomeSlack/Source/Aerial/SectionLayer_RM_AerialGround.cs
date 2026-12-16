@@ -69,7 +69,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                                 if (dsh.Count >= 2) verts += Ribbon(AerialMaterials.Shadow, dsh, 0.22f, shadowY);
                             }
                             if (comp.FallenWrithes(a) && AerialMath.WireTailCount(lay, RimMandrake.GimmeSomeSlack.Core.CordMotion.WireWhipLen) > 0) continue;   // a writhing end's fray rides it, per frame
-                            Material fray = live ? AerialMaterials.FrayLive : AerialMaterials.FrayDead;
+                            // the tip in the look's own cable family at the fallen wire's width (fresh judge 2026-12-15, look 4: the floor cord's
+                            // decal at the floor cord's 0.39 cells drew "cut wire ends tipped with orange blobs")
+                            AerialMaterials.LookMats am = AerialMaterials.AnchorMats(a);
+                            Material fray = live ? (am?.Fray ?? AerialMaterials.FrayLive) : (am?.FrayDead ?? AerialMaterials.FrayDead);
                             if (fray != null)
                             {
                                 P2 p0 = lay.Pts[lay.Pts.Count - 2], p1 = lay.Tip;
@@ -77,9 +80,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                                 if (dl < 1e-6) { dx = 1; dz = 0; dl = 1; }
                                 double ux = dx / dl, uz = dz / dl;
                                 float u0 = (float)RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayU0;
-                                float sx = (float)(RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayScale * (1.0 - u0));
-                                float sz = (float)RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayScale;
-                                double fwd = sx * 0.5 - RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayOverlap;
+                                float sz = (float)AerialMath.FrayTipHeight(AerialMath.FallenWidth(am?.Width ?? (float)AerialMath.DefaultWireWidth), am?.Look, live);
+                                float sx = (float)(sz * (1.0 - u0));
+                                double fwd = sx * 0.5 - RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayOverlap * sz / RimMandrake.GimmeSomeSlack.Core.CordBuilder.FrayScale;
                                 var pos = new P2(p1.X + ux * fwd, p1.Z + uz * fwd);
                                 verts += Quad(fray, pos, (float)Math.Atan2(uz, ux), sx, sz, cordY + 0.002f, u0);
                             }

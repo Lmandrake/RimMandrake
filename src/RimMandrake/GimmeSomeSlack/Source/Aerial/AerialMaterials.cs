@@ -118,6 +118,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             public Material GroundSpan;
             /// <summary>The live cut end's frayed tip in this look's cable family (AerialMath.FrayTexFor), drawn the fallen wire's width.</summary>
             public Material Fray;
+            /// <summary>The dead cut end's frayed tip in this look's cable family (AerialMath.FrayTexFor(look, false)), drawn the fallen wire's width.</summary>
+            public Material FrayDead;
             /// <summary>The cable's core width (cells); its ribbon is drawn the cable draw scale (AerialMath.CableDrawScaleFor) times wider to hold the
             /// softened edges of its texture.</summary>
             public float Width;
@@ -219,6 +221,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 m.GroundSpan = Tiled(m.SpanPath, null, false) ?? Tiled(Dir + "Strand_Jawa", null, false);
             }
             m.Fray = Plain(Dir + AerialMath.FrayTexFor(look), Color.white);
+            m.FrayDead = Plain(Dir + AerialMath.FrayTexFor(look, false), Color.white);
             byLook[look] = m;
             return m;
         }

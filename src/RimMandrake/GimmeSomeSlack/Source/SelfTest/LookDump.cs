@@ -223,6 +223,9 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 // the cut end's tip
                 sb.Append(",\"fray\":{\"tex\":\"").Append(AerialMath.FrayTexFor(look)).Append("\",\"height\":").Append(F(AerialMath.FrayTipHeight(fw, look)))
                   .Append(",\"band\":").Append(F(AerialMath.FrayBandFrac(look))).Append('}');
+                // the dead cut end's tip (the ground layer draws it; the look of 2026-12-15 judged its orange blobs)
+                sb.Append(",\"frayDead\":{\"tex\":\"").Append(AerialMath.FrayTexFor(look, false)).Append("\",\"height\":").Append(F(AerialMath.FrayTipHeight(fw, look, false)))
+                  .Append(",\"band\":").Append(F(AerialMath.FrayBandFrac(look, false))).Append('}');
                 // the cable texels: the source strand art and the remade cable, each column's mean alpha profile and the opaque texels' colour
                 string rel = AerialMath.SpanCableRel(look);
                 string png = tex == null ? null : Path.Combine(tex, "RimMandrake", "GimmeSomeSlack", rel.Replace('/', Path.DirectorySeparatorChar) + ".png");
