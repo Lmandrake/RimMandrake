@@ -70,6 +70,31 @@ def _live_dir():
     return os.path.join(doorbell.DEFAULT_STATE, "owner_door")
 
 
+def _real_ledger_dir():
+    return os.path.realpath(os.path.join(REPO, "infrastructure", "state", "ledger"))
+
+
+def _ledger_is_real():
+    """True when RIMFLOW_LEDGER is unset or resolves into this checkout's real ledger."""
+    led = (os.environ.get("RIMFLOW_LEDGER") or "").strip()
+    if not led:
+        return True
+    real = _real_ledger_dir()
+    resolved = os.path.realpath(led)
+    return resolved == real or resolved.startswith(real + os.sep)
+
+
+def _guard_ledger():
+    """A test process never writes the real ledger (test_process.py): point RIMFLOW_LEDGER at a temp file."""
+    try:
+        from test_process import under_test
+    except ImportError:
+        return
+    if under_test() and _ledger_is_real():
+        raise TestDoor("a test process may not write the real ledger (%s): point RIMFLOW_LEDGER at a temp file"
+                       % (os.environ.get("RIMFLOW_LEDGER") or _real_ledger_dir()))
+
+
 def _guard(d):
     """A test process never reads or writes his real inbox (test_process.py, the one definition of a test)."""
     try:
@@ -292,6 +317,8 @@ def ledger_pass(root=None, run=None, clock=time.time):
     unless the caller brings its own `run` (a test's fake ledger command)."""
     if run is None and not is_live(root):
         return []
+    if run is None:
+        _guard_ledger()
     run = run or subprocess.run
     d, _, mp = _paths(root)
     done = []
@@ -325,6 +352,7 @@ def spawn_ledger(root=None):
     the live door (ledger_pass)."""
     if not is_live(root):
         return False
+    _guard_ledger()
     try:
         env = dict(os.environ, **({"RM_OWNER_DOOR_DIR": root} if root else {}))
         subprocess.Popen([sys.executable, os.path.abspath(__file__), "ledger"], cwd=REPO, env=env,

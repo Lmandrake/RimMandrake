@@ -19,8 +19,27 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+REL = os.path.relpath(HERE, REPO)          # src/RimMandrake/rimflow
 FAILS = []
 WORDS = "  Stop the Ignition walk NOW.\nSecond line: 取消 — don't touch ArchBig!  "
+
+
+def _real_ledger_dir():
+    return os.path.realpath(os.path.join(REPO, "infrastructure", "state", "ledger"))
+
+
+def assert_temp_ledger_root(env=None):
+    """Fail loudly if RIMFLOW_LEDGER is unset or resolves into the real repo ledger."""
+    env = os.environ if env is None else env
+    led = (env.get("RIMFLOW_LEDGER") or "").strip()
+    real = _real_ledger_dir()
+    if not led:
+        raise RuntimeError("selftest_owner_door: RIMFLOW_LEDGER is unset (would reach the real ledger %s)" % real)
+    resolved = os.path.realpath(led)
+    if resolved == real or resolved.startswith(real + os.sep):
+        raise RuntimeError("selftest_owner_door: RIMFLOW_LEDGER points at the real ledger (%s -> %s)" % (led, resolved))
+    return led
 
 
 def check(ok, name, detail=""):
@@ -31,9 +50,13 @@ def check(ok, name, detail=""):
 
 def fresh_state():
     d = tempfile.mkdtemp(prefix="owner_door_test_")
+    os.environ["RM_UNDER_SELFTEST"] = "1"
     os.environ["RM_DISPATCHER_STATE"] = d
     os.environ.pop("RM_OWNER_DOOR_DIR", None)
     os.environ["RM_CONDUCTOR_LOG"] = os.path.join(d, "conductor_log.md")
+    os.environ["RIMFLOW_LEDGER"] = os.path.join(d, "ledger", "events.jsonl")
+    os.environ["RIMFLOW_ITEMS"] = os.path.join(d, "items")
+    assert_temp_ledger_root()
     return d
 
 
@@ -233,6 +256,7 @@ def t_his_words_on_the_ledger_once():
 
     # only the live door writes the real ledger: a door on another folder (a test, a try from a shell) never does
     st = fresh_state()
+    assert_temp_ledger_root()
     OD.say(WORDS, date=fake_date, spawn=False)
     done = OD.ledger_pass()
     check(done == [] and OD.ledger_owed() and not OD.spawn_ledger_if_owed(),
@@ -373,8 +397,98 @@ def t_a_run_cannot_speak_as_him():
           "a-run-cannot-speak-as-him (say command on a test door writes)", (rc, rows, err.getvalue()))
 
 
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-REL = os.path.relpath(HERE, REPO)          # src/RimMandrake/rimflow
+def t_selftest_never_reaches_real_ledger():
+    """The selftest binds a temp ledger root, fails loudly if pointed at the real ledger, and owner_door refuses a test
+    ledger write to the real ledger even if is_live() is True."""
+    import owner_door as OD
+    from unittest.mock import patch
+    os.environ.pop("RM_UNDER_SELFTEST", None)
+    st = fresh_state()
+    real_ledger = os.path.realpath(os.path.join(REPO, "infrastructure", "state", "ledger"))
+    led = os.environ.get("RIMFLOW_LEDGER") or ""
+    items = os.environ.get("RIMFLOW_ITEMS") or ""
+    check(bool(led) and os.path.realpath(led).startswith(os.path.realpath(st) + os.sep)
+          and not os.path.realpath(led).startswith(real_ledger + os.sep),
+          "selftest-temp-ledger-root (fresh_state binds RIMFLOW_LEDGER under temp root)", (led, st))
+    check(bool(items) and os.path.realpath(items).startswith(os.path.realpath(st) + os.sep),
+          "selftest-temp-ledger-root (fresh_state binds RIMFLOW_ITEMS under temp root)", (items, st))
+    check(os.environ.get("RM_UNDER_SELFTEST") == "1",
+          "selftest-temp-ledger-root (fresh_state sets RM_UNDER_SELFTEST=1)", os.environ.get("RM_UNDER_SELFTEST"))
+
+    guard_fn = globals().get("assert_temp_ledger_root")
+    if guard_fn is None:
+        check(False, "selftest-temp-ledger-root (assert_temp_ledger_root exists and fails loudly on real ledger)",
+              "missing assert_temp_ledger_root")
+    else:
+        sym = os.path.join(st, "sym_ledger")
+        os.symlink(real_ledger, sym)
+        for label, bad_env in (
+            ("unset", {}),
+            ("real path", {"RIMFLOW_LEDGER": os.path.join(real_ledger, "events.jsonl")}),
+            ("symlink to real", {"RIMFLOW_LEDGER": os.path.join(sym, "events.jsonl")}),
+        ):
+            try:
+                guard_fn(bad_env)
+                raised = False
+            except RuntimeError:
+                raised = True
+            check(raised, "selftest-temp-ledger-root (fails loudly on %s)" % label)
+        check(guard_fn({"RIMFLOW_LEDGER": led}) == led,
+              "selftest-temp-ledger-root (stays green on temp ledger path)")
+
+    # Even if is_live() is True (or its guard is bypassed), owner_door must refuse to invoke cli.py against the real
+    # ledger under a test process. Patch subprocess so a red run on old code never spawns real cli.py.
+    OD.say(WORDS, date=fake_date, spawn=False)
+    calls = []
+
+    def sentinel(*a, **k):
+        calls.append(a)
+        return subprocess.CompletedProcess(a[0] if a else [], 1, stdout="", stderr="sentinel")
+
+    saved_led = os.environ.pop("RIMFLOW_LEDGER", None)
+    saved_mark = os.environ.get("RM_UNDER_SELFTEST")
+    os.environ["RM_UNDER_SELFTEST"] = "1"
+    try:
+        with patch.object(OD, "is_live", return_value=True), \
+             patch.object(OD.subprocess, "run", side_effect=sentinel), \
+             patch.object(OD.subprocess, "Popen", side_effect=sentinel):
+            try:
+                OD.ledger_pass()
+                lp_refused = False
+            except OSError:
+                lp_refused = True
+            try:
+                OD.spawn_ledger()
+                sp_refused = False
+            except OSError:
+                sp_refused = True
+    finally:
+        if saved_led is not None:
+            os.environ["RIMFLOW_LEDGER"] = saved_led
+        if saved_mark is None:
+            os.environ.pop("RM_UNDER_SELFTEST", None)
+        else:
+            os.environ["RM_UNDER_SELFTEST"] = saved_mark
+    check(lp_refused and sp_refused and not calls,
+          "selftest-temp-ledger-root (owner_door refuses real ledger write under test even if live)",
+          (lp_refused, sp_refused, len(calls)))
+    # STAYS GREEN: non-test process on real ledger is not refused by _guard_ledger
+    guard_ledger = getattr(OD, "_guard_ledger", None)
+    if guard_ledger is None:
+        check(False, "selftest-temp-ledger-root (owner_door._guard_ledger exists)", "missing _guard_ledger")
+    else:
+        import test_process as TP
+        saved_led = os.environ.pop("RIMFLOW_LEDGER", None)
+        try:
+            with patch.object(TP, "under_test", return_value=False):
+                guard_ledger()
+            prod_ok = True
+        except OSError:
+            prod_ok = False
+        finally:
+            if saved_led is not None:
+                os.environ["RIMFLOW_LEDGER"] = saved_led
+        check(prod_ok, "selftest-temp-ledger-root (stays green for non-test production process)")
 
 
 def overlay(name, text):
@@ -410,6 +524,7 @@ def mutants():
         ("seat_restart.py", "    _wake_door(seat)\n    sch, bad", "    sch, bad", "the wake prints no door line"),
         ("role_launch.py", "lines += _door_lines(role, unit)", "pass", "the quick run carries no door line"),
         ("owner_door.py", "if run is None and not is_live(root):", "if False:", "a test door writes the real ledger"),
+        ("owner_door.py", "if under_test() and _ledger_is_real():", "if False:", "a test process writes the real ledger"),
         ("seat_restart.py", "    _wake_door(seat)\n    sch, bad = _read_schedule()",
          "    sch, bad = _read_schedule()\n    _wake_door(seat)", "the door comes after the schedule line"),
     ]
@@ -421,11 +536,19 @@ def mutants():
             bad += 1
             continue
         root = overlay(src, text.replace(old, new, 1) if old else text)
+        mut_tmp = tempfile.mkdtemp(prefix="owner_door_mut_state_")
+        env = dict(os.environ, RM_UNDER_SELFTEST="1", RM_DISPATCHER_STATE=mut_tmp,
+                   RM_CONDUCTOR_LOG=os.path.join(mut_tmp, "conductor_log.md"),
+                   RIMFLOW_LEDGER=os.path.join(mut_tmp, "ledger", "events.jsonl"),
+                   RIMFLOW_ITEMS=os.path.join(mut_tmp, "items"))
+        env.pop("RM_OWNER_DOOR_DIR", None)
+        assert_temp_ledger_root(env)
         try:
             r = subprocess.run([sys.executable, os.path.join(root, REL, os.path.basename(__file__))],
-                               capture_output=True, text=True, timeout=600)
+                               capture_output=True, text=True, env=env, timeout=600)
         finally:
             shutil.rmtree(root, ignore_errors=True)
+            shutil.rmtree(mut_tmp, ignore_errors=True)
         ok = (r.returncode == 0) == (not old)
         print("%s  mutant %s: %s (exit %d)" % ("PASS" if ok else "FAIL", src, why, r.returncode))
         if not ok and not old:
@@ -435,12 +558,16 @@ def mutants():
 
 
 def main(argv):
+    if os.environ.get("RIMFLOW_LEDGER"):
+        assert_temp_ledger_root()
     if "--mutants" in argv:
         return mutants()
+    os.environ["RM_UNDER_SELFTEST"] = "1"
     sys.path.insert(0, HERE)
     for t in (t_one_command_one_line, t_one_command_one_line_edges, t_the_words_whole, t_shown_at_the_ended_turn, t_read_only_after_a_turn_printed_it, t_a_run_cannot_speak_as_him,
               t_no_line_lost_at_a_restart, t_first_in_the_wake, t_the_quick_run_carries_them,
-              t_his_words_on_the_ledger_once, t_a_test_process_reads_no_real_door):
+              t_his_words_on_the_ledger_once, t_a_test_process_reads_no_real_door,
+              t_selftest_never_reaches_real_ledger):
         t()
     fresh_state()
     print("%d failed" % len(FAILS) if FAILS else "all passed")
