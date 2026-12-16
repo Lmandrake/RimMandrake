@@ -418,6 +418,21 @@ def t_visit_plan_reowes_a_check_the_ledger_refuses():
 
 
 
+def t_exit_gives_one_hunt_notice_per_run():
+    """Several checks whose commands run one dense scenario share its runs: the exit gives a serious UNRESOLVED run's hunt
+    notice once, not once per check (waste read 75, 2026-12-16: four checks on one scene gave four copies of one notice;
+    Ignition has four scenes that hold three or four checks each)."""
+    r = root()
+    os.makedirs(os.path.dirname(SV.path(r, MOD)))
+    with open(SV.path(r, MOD), "w", encoding="utf-8") as f:
+        f.write(json.dumps(run(LK.UNRESOLVED, scene="dn_two", serious=True)) + "\n")
+    spec = dict(A, command="python3 src/RimMandrake/Utils/scene.py accept src/RimMandrake/WMod/scenes/dn_two.py")
+    checks = [("c%d" % i, spec) for i in range(4)]
+    veto, notices = SV.exit_veto(r, MOD, checks, {t: "pass" for t, _ in checks})
+    return (len(notices) == 1 and set(veto) == {t for t, _ in checks}
+            and all(c == "unresolved" for c, _ in veto.values())), (len(notices), veto)
+
+
 def check(tests, quiet=False):
     fails = []
     for fn in tests:
@@ -512,7 +527,8 @@ def main(argv):
              t_a_serious_unresolved_opens_a_hunt_notice, t_zero_none_could_not_look_and_failed_are_four_answers,
              t_a_rejudged_run_shows_both_outcomes, t_a_line_without_identity_is_refused, t_exit_holds_a_pass_the_ledger_refuses,
              t_exit_reads_the_scene_its_command_runs, t_a_claimed_overlay_counts_for_its_own_check,
-             t_exit_reads_a_repaired_scene_at_its_repair_commit, t_visit_plan_reowes_a_check_the_ledger_refuses]
+             t_exit_reads_a_repaired_scene_at_its_repair_commit, t_visit_plan_reowes_a_check_the_ledger_refuses,
+             t_exit_gives_one_hunt_notice_per_run]
     names = {a.replace("-", "_") for a in argv}
     tests = [t for t in TESTS if not names or t.__name__[2:] in names]
     if names and len(tests) != len(names):

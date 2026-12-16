@@ -380,10 +380,13 @@ def exit_veto(root, mod, checks, counts, builds=None, relation=None):
                 for t, _ in checks if counts.get(t) == "pass"}, []
     if not there:
         return {}, []
-    out, notices = {}, []
+    out, notices, noticed = {}, [], set()
     for t, spec in checks:
         s = summary(spec, lines, ledger_scene(t, spec), build=(builds or {}).get(t), relation=relation, check=t)
-        notices.extend(s["hunts"])
+        for n in s["hunts"]:        # checks that share one scene share its runs: one notice per run
+            if n["run"] not in noticed:
+                noticed.add(n["run"])
+                notices.append(n)
         if s["state"] == NONE or counts.get(t) != "pass" or s["verdict"] == "PASS":
             continue
         if s["state"] in (ZERO, FAILED):

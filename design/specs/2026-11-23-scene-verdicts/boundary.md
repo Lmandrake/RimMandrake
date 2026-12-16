@@ -71,6 +71,8 @@ receipt is not seen before. A **cluster** is a set of side-by-side copies with o
 - **a-serious-unresolved-opens-a-hunt-notice.** A serious UNRESOLVED run, or a symptom seen on a second UNRESOLVED run,
   gives one notice with the four parts of `hunt_open.py`, the parts that are missing, and the `hunt_open.py` command.
   This module writes no log and no note.
+- **exit-gives-one-hunt-notice-per-run.** When several checks run one scene, the exit gives each run's hunt notice once,
+  not once per check.
 - **zero-none-could-not-look-and-failed-are-four-answers.** The summary's state is NONE (no run of the scene), ZERO
   (runs, none counted), COULD NOT LOOK (the ledger cannot be read) or FAILED (the test's tag cannot be used), each with
   its own exit code and no verdict, apart from READ.
