@@ -4,7 +4,7 @@
 
 `judge_beside.py look <Mod> live_game --game <game> --scene <scene> --despite-hold <reason>`,
 with the game's driver lock held by the calling run. The control store decides which hold the reason passes.
-Files: `src/RimMandrake/rimflow/judge_beside.py`, `src/RimMandrake/rimflow/work_router.py`.
+Code: `src/RimMandrake/rimflow/judge_beside.py`, `src/RimMandrake/rimflow/work_router.py`.
 
 ## DOES NOT SURVIVE
 
