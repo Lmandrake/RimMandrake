@@ -559,6 +559,24 @@ def t_a_refusal_that_no_wait_ends_is_told_once():
         W.admit([offer('plain','C')],snap(at=1000),route,P,path=path,effect=lambda *a:(True,''),tell=lambda text,now:told.append((text,now)))
         check.assertEqual(len(told),2,told)
 
+def t_switch_off_writes_nothing_without_a_freeze():
+    """switch_off_writes_nothing_without_a_freeze: with the rule off and no frozen unit, an applying admission has
+    nothing to thaw, so it takes no lock and writes no state. Measured 2026-12-16 on the live Archmagi copy
+    (65,871 bytes, rule off, frozen empty): each call rewrote the whole file once (1.0 write, ~1 ms) for an equal
+    content. The plan also projects each offer once (it was twice)."""
+    with TemporaryDirectory() as t:
+        p=Path(t)/'wait.json';state=W.empty();state['running']['review']=dict(machine='Archmagi',rank='E');W.save(state,p)
+        before=p.read_bytes();saves=[]
+        with patch.object(W,'save',side_effect=lambda *a,**k: saves.append(a)):
+            rows=W.admit([offer('e','E')],snap(),route,dict(enabled=False),path=p,effect=lambda *a:(_ for _ in ()).throw(AssertionError(a)))
+        check.assertEqual(saves,[]);check.assertEqual(p.read_bytes(),before);check.assertTrue(rows[0]['provider'])
+        check.assertFalse(Path(t,'wait.lock').exists())
+    jobs=[offer('e','E'),offer('a','A'),offer('d','D')];calls=[];orig=W.project
+    with patch.object(W,'project',side_effect=lambda o,s:(calls.append(o['item']),orig(o,s))[1]):
+        rows=W.plan(jobs,snap(offers=jobs),route,P)
+    check.assertEqual(sorted(calls),['a','d','e']);check.assertEqual([r['item'] for r in rows],['a','d','e'])
+
+
 def main():
     t_dec10_judge_precedes_later_reviews()
     t_facts_decide_class()
@@ -588,7 +606,8 @@ def main():
     t_a_refusal_that_no_wait_ends_is_told_once()
     t_end_of_a_frozen_run_thaws_its_unit()
     t_a_unit_that_is_gone_holds_no_freeze_record()
-    print('PASS: '+str(28))
+    t_switch_off_writes_nothing_without_a_freeze()
+    print('PASS: '+str(29))
     return 0
 
 

@@ -163,7 +163,7 @@ def plan(offers, snap, route, p):
         return [dict(route(o,snap),provider=None,machine=None,why=p.get('unread') or str(exc)) for o in offers]
     pending={o['item']:o for o in snap.get('waiting') or []}
     for o in offers: pending[o['item']]=o
-    ordered=[dict(project(o,snap),**rank(project(o,snap),snap)) for o in pending.values()]
+    ordered=[dict(q,**rank(q,snap)) for q in (project(o,snap) for o in pending.values())]
     ordered.sort(key=key); results={}; ahead={}
     for offer in ordered:
         cls=offer['rank']; adjusted=lowered(snap,cls,p)
@@ -349,8 +349,9 @@ def tell_refusal(req, row, now, tell=None):
 def admit(offers, snap, route, p=None, *, path=None, effect=systemctl, tell=None):
     p=p if p is not None else policy()
     if not p.get('enabled'):
-        # Disabling is reversible: release freezes that this rule owns, and retain the historical events.
-        if Path(path or state_path()).exists():
+        # Disabling is reversible: release freezes that this rule owns, and retain the historical events. With no
+        # frozen unit there is nothing to thaw, so the state is not locked or written (test switch_off_writes_nothing).
+        if Path(path or state_path()).exists() and read(path).get('frozen'):
             with transaction(path) as s: maintain(s,snap,p,effect,checkpoint=lambda v: save(v,path))
         return [route(o,snap) for o in offers]
     validate(p)
