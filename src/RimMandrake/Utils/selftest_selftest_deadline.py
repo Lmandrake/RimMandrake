@@ -54,13 +54,23 @@ def t_a_deadline_reads_only_the_header():
     bad = []
 
     class Counted(io.StringIO):
-        lines_read = 0
+        furthest = 0
+
+        def _record(self, result):
+            self.furthest = max(self.furthest, self.tell())
+            return result
+
+        def read(self, size=-1):
+            return self._record(super().read(size))
+
+        def readline(self, size=-1):
+            return self._record(super().readline(size))
+
         def __next__(self):
-            line = super().__next__()
-            self.lines_read += 1
-            return line
+            return self._record(super().__next__())
+
         def readlines(self, hint=-1):
-            return list(self)
+            return self._record(super().readlines(hint))
 
     class Source:
         def __init__(self, text):
@@ -71,11 +81,12 @@ def t_a_deadline_reads_only_the_header():
     for lineno, want in ((40, 9000), (41, DEFAULT)):
         lines = ["# filler\n"] * 20000
         lines[lineno - 1] = "# selftest-timeout: 9000\n"
+        header_end = sum(map(len, lines[:40]))
         src = Source("".join(lines))
         got = RS.per_test_timeout(src)
-        if got != want or src.stream.lines_read > 40:
-            bad.append("tag line%d: deadline=%s expected%s, consumed%d lines (at most40)" %
-                       (lineno, got, want, src.stream.lines_read))
+        if got != want or src.stream.furthest > header_end:
+            bad.append("tag line %d: deadline=%s expected %s, read to offset %d (line 40 ends at %d)" %
+                       (lineno, got, want, src.stream.furthest, header_end))
     return bad
 
 
