@@ -378,9 +378,11 @@ def t_a_stale_list_mate_the_check_does_not_read_keeps_the_row():
     row = {"mod_hash": walk["mod_hash"], "game_build": walk["game_build"], "active_mods": am, "tier": "flowworks_list"}
     own = {"tier": "flowworks_list", "reads": ["src/RimMandrake/FlowWorks/Defs/a.xml"]}
     tests = {"sc_own": own, "sc_pyre": dict(own, reads=own["reads"] + ["src/RimMandrake/Pyrelands/Patches/x.xml"]),
+             "sc_above": dict(own, reads=own["reads"] + ["src/RimStarWars/"]),
              "sc_beside": dict(own), "sc_blank": {"tier": "flowworks_list"}}
     t = Tree()
     try:
+        put(os.path.join(t.root, "src", "RimStarWars", "Mate", "About", "About.xml"), about("test.rsw.mate"))
         put(os.path.join(t.root, "design", "concepts", "FlowWorks", "version", "exercises.json"),
             json.dumps({"checks": {"sc_beside": ["src/RimMandrake/Pyrelands/"]}}))
         reader = getattr(BM, "visit_relation", None)        # the parent has none: its rows are judged as before
@@ -390,6 +392,7 @@ def t_a_stale_list_mate_the_check_does_not_read_keeps_the_row():
             return BM.judge_row(test, tests[test], dict(row, list_builds=builds), walk, tiers, relation)
         kept, why = counts("sc_own", pyre_old)
         reads_it = not counts("sc_pyre", pyre_old)[0]                   # the check reads the list-mate
+        above = not counts("sc_above", {"Mate": {"current": False, "why": "differs"}})[0]   # path above list-mate
         beside = not counts("sc_beside", pyre_old)[0]                   # declared beside the table
         blank = not counts("sc_blank", pyre_old)[0]                     # declares nothing: no readable relation
         needed = not counts("sc_own", {"GimmeSomeSlack": {"current": False, "why": "differs"}})[0]   # FlowWorks needs it
@@ -398,7 +401,8 @@ def t_a_stale_list_mate_the_check_does_not_read_keeps_the_row():
         put(os.path.join(t.root, "design", "concepts", "FlowWorks", "version", "exercises.json"), "{not json")
         bad_decl = not counts("sc_own", pyre_old, reader(t.root, "FlowWorks", list(tests.items()), {}) if reader
                               else {})[0]
-        return kept and "Pyrelands" in why and reads_it and beside and blank and needed and blind and unread and bad_decl
+        return (kept and "Pyrelands" in why and reads_it and above and beside and blank and needed and blind
+                and unread and bad_decl)
     finally:
         t.close()
 
