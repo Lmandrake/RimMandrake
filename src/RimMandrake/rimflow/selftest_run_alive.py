@@ -646,6 +646,30 @@ def lane_lines(log):
         return [ln for ln in fh.read().splitlines() if ln.strip()]
 
 
+def _check_lane_torn_journal():
+    """A torn journal makes real shadow_write return (None, 'error'); _tell_lane must still write the Conductor line."""
+    import contextlib
+    import io
+    torn_root = lane_root("handoff_torn")
+    torn_log = os.path.join(torn_root, "conductor.md")
+    torn_j = os.path.join(torn_root, "torn_handoffs.jsonl")
+    with open(torn_j, "w", encoding="utf-8") as fh:
+        fh.write("{not json\n")
+    prev_j = os.environ.get("RM_HANDOFF_JOURNAL")
+    os.environ["RM_HANDOFF_JOURNAL"] = torn_j
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            RA.lane_beat(now=CHILD_AT + 125, root=torn_root, fx=Lane(freezer="frozen").fx(torn_log))
+    finally:
+        if prev_j is None:
+            os.environ.pop("RM_HANDOFF_JOURNAL", None)
+        else:
+            os.environ["RM_HANDOFF_JOURNAL"] = prev_j
+    torn_told = [ln for ln in lane_lines(torn_log) if "NEEDS CONDUCTOR" in ln]
+    check("a torn journal (shadow_write returning None) never stops the NEEDS CONDUCTOR line",
+          len(torn_told) == 1 and LANE in torn_told[0] and "FROZEN:" in torn_told[0], torn_told)
+
+
 def lane_hang(name, **kw):
     """Looks every 5 min from the first look after the dead child's start until the hand find; -> (root, fake, rows)."""
     root, lane = lane_root(name), Lane(**kw)
@@ -1262,6 +1286,7 @@ def t_a_lane_line_has_its_own_handoff_record():
         lines = HR.conductor_lines(t0, t1, M=M, tagged=True)
     finally:
         M.SRC["conductor_log"] = keep
+    _check_lane_torn_journal()
     hand = [ln["first"][:120] for ln in lines if ln["writer"] == "hand"]
     check("measure.py counts no lane-look line against the writer hand", not hand, hand)
     mine = [ln for ln in lines if ln["writer"] == "run_alive"]
