@@ -1,17 +1,26 @@
 ## spec
-Found by the Graffiti 0.1.0 blind challenge, cycle 2 (RIMMANDRAKE_JUDGE_GRAFFITI_BLIND_CYCLE_TWO_TESTS_FIRST), 2026-11-17. Class: **Polish**, bar `raider_pressure`.
-
-**Criterion:** sooner mode: the faction's next raid comes sooner, by the setting's delay
-
-**Evidence:**
-- RaiderPressure.Refresh: an entry made in Larger mode keeps returnTick -1; switching to Sooner then sets returnTick = since + ret, so a claim older than 15/push days fires its return raid on the next refresh (250 ticks), not ret after the switch [read, not run: game-side]
-
-**Smallest fix:** returnTick = Math.Max(since + ret, now + some floor) when the entry first enters Sooner, or count from now
-
-Record: `design/concepts/Graffiti/version/blind_challenge/cycle_2/lane2/faults.json`.
+Polish for Graffiti's `raider_pressure` bar, found by blind challenge cycle 2 on 2026-11-17.
+The original `since + ret` scheduler could immediately dispatch a return when the player
+switched an old claim from Larger to Sooner. The production fix landed in
+`f031c9e1bca8032888513d7c3b55fa5e823af67b`: initialize the deadline with `now + ret`.
 
 ## criteria
 a mode switch mid-claim schedules the return no earlier than the switch plus ret (or keeps since + ret only when that is still ahead)
 
 ## verify
-Acceptance test: none offline, game-side (RaiderPressure.Refresh is Verse); the live check is sc_raider_pressure with the mode flipped to sooner after the claim's 15/push days, reading returnIn > 0.
+Evidence: `observed/Graffiti/2026-12-15-sooner-return.md`.
+
+`python3 src/RimMandrake/Graffiti/selftest_graffiti_sooner_return.py` compiles the
+production Refresh body and kernel with fake engine services. The expired-claim
+case was RED on `34566d88f5d1a4adfc27a9dc373de49ae4a014ab` and GREEN on
+`7328f70d054c7994bb222eaca49a0e93ce7bbfa2` and the independent reader repair
+`1fff9545cb88cddbf2a50d4d2f6ab1f8421108cc`.
+
+The old `sc_raider_pressure` is now `sc_pressure_points_read`, selected by the
+row `sooner_flip_mid_claim_returns_after_the_delay`. Live job
+`J20261216T030648Z-f13cfe` on Steve1 at `7328f70d054c7994bb222eaca49a0e93ce7bbfa2`
+passed all three requested rows. The switch read `claimAge >= 600250,
+returnIn 600000, delay 600000`, covering the old claim requested by this ticket.
+The fresh reader subsequently shortened future live probes to half the delay to
+avoid dispatching a raid on a regressed build; the offline test covers expired
+claims with one or two marks across the settings slider. Shipping C# is unchanged.
