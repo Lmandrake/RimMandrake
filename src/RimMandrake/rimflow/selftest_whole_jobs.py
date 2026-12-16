@@ -1377,6 +1377,25 @@ def t_a_whole_job_takes_and_releases_its_ledger_lease():
                 after = LM.replay(read_ledger(ledger)).items[ITEM]
                 assert LM.lease_status(after, LM.epoch_now()) == "released", after.lease
 
+                # A provider exception must also free the ticket for the next worker.
+                retry = dict(packet, attempt=f"{ITEM}-{provider}error123")
+
+                def failing_runner(job_dir):
+                    held = LM.replay(read_ledger(ledger)).items[ITEM]
+                    assert LM.lease_status(held, LM.epoch_now()) == "live", held.lease
+                    assert held.lease["role_unit"] == WJ.unit_of(retry), held.lease
+                    raise OSError("provider output unavailable")
+
+                with patch.object(WJ, "job_root", return_value=root / "jobs"), \
+                        patch.object(WJ, "local_host", return_value=WR.ARCH), \
+                        patch.object(WJ, "local_room", return_value={"load": 2, "cores": 14}), \
+                        patch.object(CL, "hand_facts", return_value={"items": {ITEM: {"title": "Lease"}}, "runs": {}}), \
+                        patch.object(runner_mod, "run", failing_runner):
+                    failed = WJ.run(retry)
+                assert failed["outcome"] == "error" and "provider output unavailable" in failed["reason"], failed
+                after_error = LM.replay(read_ledger(ledger)).items[ITEM]
+                assert LM.lease_status(after_error, LM.epoch_now()) == "released", after_error.lease
+
         # Case 2: whole job closes the item itself -> own close passes cleanly, no extra release after close.
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
