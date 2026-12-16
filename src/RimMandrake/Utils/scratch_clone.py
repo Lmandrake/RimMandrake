@@ -711,8 +711,21 @@ def dirty_beyond_origin(c: Path) -> bool:
             continue
         if e[:2] in (" M", "M ", "MM") and rebuilt_from_head(c, e[3:]):
             continue
+        if e[:2] == " M" and same_bytes_as_head(c, e[3:]):
+            continue
         return True
     return False
+
+
+def same_bytes_as_head(c: Path, path: str) -> bool:
+    """A worktree file whose bytes equal HEAD's: git lists it only for a mode change (a tool rewrote it and dropped the
+    exec bit), so it holds nothing to lose. IGN_NIGHT_ORDER stranded on that alone on 2026-12-15
+    (work_belt-20261215191905). Any doubt is not covered."""
+    f = c / path
+    try:
+        return f.is_file() and not f.is_symlink() and f.read_bytes() == blob_at(c, "HEAD", path)
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def rebuilt_from_head(c: Path, path: str) -> bool:
