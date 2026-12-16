@@ -86,6 +86,9 @@ a recording killer, an injectable verifier act and a fake ssh. The real code run
   `/proc`). Progress resets the holder's clock; `NO_PROGRESS_S` (120 s) without a new door-timing or check line
   triggers a reconcile and raises one explicit `holder-no-progress` outcome (once per stall until progress resumes, when
   one recovery line says so).
+- **holders-share-one-timing-observation-per-tick.** All live holders in one tick receive one shared door-timing
+  byte/line observation. Their exact timing signatures stay the same for fixed input, and the next tick observes
+  newly appended timing bytes. A tick with no live holders does no timing-log read.
 - **verifier-oldest-uncovered-age-is-read-and-acted-on.** When `<rm_root>/door-reads-refresh` exists (on the real
   machines `/home/mandrake/rm/door-reads-refresh/reading.json`), each tick reads `oldest_uncovered_s` and its timestamp
   `at`. When `oldest_uncovered_s` exceeds `VERIFIER_MAX_UNCOVERED_S` (900 s), or the reading is missing, unreadable,

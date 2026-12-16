@@ -464,9 +464,10 @@ def _fd_targets(pid, proc_root="/proc"):
     return found
 
 
-def _holder_progress_sig(pid, proc_root, timing_log, check_log, check_gate_data):
+def _holder_progress_sig(pid, proc_root, timing_log, check_log, check_gate_data, *, timing=None):
     """Snapshot of a slot holder's observable progress: door-timing log, check output logs, and .check-slots."""
-    timing = _file_progress(timing_log) if timing_log else (-1, -1)
+    if timing is None:
+        timing = _file_progress(timing_log) if timing_log else (-1, -1)
     log_paths = ([check_log] if check_log else []) + _fd_targets(pid, proc_root)
     check_logs = [_file_progress(p) for p in log_paths]
     cslots = []
@@ -792,12 +793,13 @@ class Ticker:
             stalled = []
             stalled_texts = []
             cgate = gate_data.get(CHECK)
+            timing = _file_progress(self.timing_log) if live_holders and self.timing_log else (-1, -1)
             for s in live_holders:
                 pid = s["pid"]
                 st = start_ticks(pid, proc_root=self.proc_root)
                 hkey = "slot.%d:%d:%s" % (s["i"], pid, st)
                 active_prog_keys.add(hkey)
-                cur_sig = _holder_progress_sig(pid, self.proc_root, self.timing_log, self.check_log, cgate)
+                cur_sig = _holder_progress_sig(pid, self.proc_root, self.timing_log, self.check_log, cgate, timing=timing)
                 prev = self.state["progress"].get(hkey)
                 if prev is None:
                     self.state["progress"][hkey] = {"since": self.now, "last_progress": self.now, "sig": cur_sig}

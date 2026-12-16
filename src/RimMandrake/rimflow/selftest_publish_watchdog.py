@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(HERE, "..", "Utils")
@@ -496,6 +497,41 @@ def t_slot_holder_without_progress_for_two_minutes_raises(tmp):
             p.communicate()
 
 
+def t_holders_share_one_timing_observation_per_tick(tmp):
+    """Two holders receive the same timing fact; a later tick observes appended timing bytes."""
+    gate = os.path.join(tmp, "rm", W.WIDE)
+    os.makedirs(gate)
+    timing = os.path.join(tmp, "publish_door.jsonl")
+    body = b'{"result":"PUBLISHED 33eeffcd1d24c4634078d43c8cd9f137f42be567"}\n'
+    with open(timing, "wb") as f:
+        f.write(body)
+    slots = [{"i": i, "state": "held", "pid": 45001 + i, "alive": True, "record": "held", "mtime_ns": 1}
+             for i in range(2)]
+    data = {"slots": slots, "waiters": [], "acts": [], "quiet_cleared": 0, "dead_slots": []}
+    actual = W._file_progress
+    with patch.object(W, "read_gate", return_value=data), \
+            patch.object(W, "work_on_main", return_value=(False, None, "not landed", None)), \
+            patch.object(W, "_file_progress", wraps=actual) as reads:
+        for dt, expected in ((0, body), (60, body + b'new timing line\n')):
+            with open(timing, "wb") as f:
+                f.write(expected)
+            reads.reset_mock()
+            t, _ = ticker(tmp, T0 + dt, timing_log=timing, proc_root=os.path.join(tmp, "proc"),
+                          fetch=lambda root: (True, None))
+            t.tick()
+            signatures = [v["sig"]["timing"] for v in t.state["progress"].values()]
+            check(signatures == [[len(expected), expected.count(b"\n")]] * 2,
+                  "holders-share-one-timing-observation-per-tick: both exact signatures %r" % signatures)
+            check(reads.call_count == 1,
+                  "holders-share-one-timing-observation-per-tick: timing reads %d, expected 1" % reads.call_count)
+        data["slots"] = []
+        reads.reset_mock()
+        t, _ = ticker(tmp, T0 + 120, timing_log=timing)
+        t.tick()
+        check(reads.call_count == 0 and not t.state["progress"],
+              "holders-share-one-timing-observation-per-tick: no holders, no timing read")
+
+
 def t_verifier_oldest_uncovered_age_is_read_and_acted_on(tmp):
     """Reads <rm_root>/door-reads-refresh/reading.json oldest_uncovered_s: healthy stays ok; > 900 s invokes the
     automatic verifier act and emits one outcome; corrupt/stale/missing reading reads UNKNOWN (never ok/free) and acts."""
@@ -664,6 +700,7 @@ def main():
               t_a_stale_relay_reading_is_unknown, t_the_service_runs_a_watchdog_tick,
               t_oldest_waiting_ticket_age_is_read_and_acted_on,
               t_slot_holder_without_progress_for_two_minutes_raises,
+              t_holders_share_one_timing_observation_per_tick,
               t_verifier_oldest_uncovered_age_is_read_and_acted_on,
               t_each_reading_has_explicit_outcome_and_unreachable_reads_unknown,
               t_fenced_tree_reclaim_never_yields_two_writers):
