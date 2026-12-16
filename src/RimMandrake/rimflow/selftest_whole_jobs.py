@@ -1421,7 +1421,8 @@ def t_a_whole_job_takes_and_releases_its_ledger_lease():
                 assert LM.replay(evs).items[ITEM].state == "done"
                 assert not [e for e in evs if e.get("event") == "lease" and e.get("action") == "release"], evs
 
-    # Case 3: item already leased by another worker at claim_lease -> re-queues without calling provider.
+    # Case 3: item already leased by another worker at claim_lease -> re-queues without calling provider,
+    # and releases any game lock claimed before claim_lease.
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         ledger = str(root / "ledger" / "events.jsonl")
@@ -1451,6 +1452,27 @@ def t_a_whole_job_takes_and_releases_its_ledger_lease():
                     patch.object(run_codex_job, "run", lambda j: called.append(j)):
                 res = WJ.run(packet)
             assert res["state"] == "queued" and "live lease" in res["reason"], res
+            assert not called, "provider must not start when another worker holds a live lease"
+
+            import game_lock as GLOCK
+            claimed_games, released_games = [], []
+            game_packet = dict(item=ITEM, title="contested bridge", effect=None, provider="gemini",
+                               model="claude-opus-5-5-high", game="a",
+                               attempt=f"{ITEM}-contestedgame1", brief="")
+            with patch.object(WJ, "job_root", return_value=root / "jobs"), \
+                    patch.object(WJ, "local_host", return_value=WR.ARCH), \
+                    patch.object(WJ, "local_room", return_value={"load": 2, "cores": 14}), \
+                    patch.object(CL, "hand_facts",
+                                 return_value={"items": {ITEM: {"title": "Contested", "needs": "bridge"}}, "runs": {}}), \
+                    patch.object(GLOCK, "claim",
+                                 side_effect=lambda g, purpose, seat="BENCH": claimed_games.append(g) or (
+                                     0, {"game": g, "generation": 1, "line": f"{g} claimed"})), \
+                    patch.object(GLOCK, "release",
+                                 side_effect=lambda g: released_games.append(g) or (0, f"{g} released")), \
+                    patch.object(run_gemini_job, "run", lambda j: called.append(j)):
+                game_res = WJ.run(game_packet)
+            assert game_res["state"] == "queued" and "live lease" in game_res["reason"], game_res
+            assert claimed_games == ["a"] and released_games == ["a"], (claimed_games, released_games)
             assert not called, "provider must not start when another worker holds a live lease"
 
 
