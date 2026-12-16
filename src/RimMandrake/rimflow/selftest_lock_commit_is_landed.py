@@ -123,11 +123,14 @@ def t_a_lock_over_unlanded_locked_files_is_refused():
     check(not (isinstance(v, dict) and str(v.get("state") or "").startswith("locked")),
           "the refused lock leaves no locked VERSION.json", v)
     # each locked file, not tree.json alone: record.json's inventory also feeds the bars that lock_bars derives
+    # one clone, put back to the landed commit before each file: a fresh origin and clone per file cost 8 clones
     missed = []
+    r_f, landed_f_sha = clone_with_landed_concept("ahead_each")
     for f in M.LOCK_PINNED:
         if f == "tree.json":
             continue
-        r_f, _ = clone_with_landed_concept("ahead_" + f.replace(".", "_"))
+        git(r_f, "reset", "-q", "--hard", landed_f_sha)
+        git(r_f, "clean", "-q", "-fdx")
         unlanded_commit(r_f, M.rel(MOD, f), "{}\n", "an unlanded %s" % f)
         v_f, landed_f, err_f = lock(r_f)
         if err_f is None or landed_f or f not in str(err_f):
