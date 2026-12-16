@@ -28,6 +28,11 @@ class Game(FakeBridge):
             raise JB.CouldNotLook('the requested thing is absent')
         return {'success': True, 'things': [{'id': 'lamp1', 'lit': False}]}
 
+    def read_state(self, name):
+        if name == 'map':
+            return {'map_id': 'fixture-map-17'}
+        return super().read_state(name)
+
     def take_capture(self, name, rect=None):
         self.calls.append(('capture', rect or name))
         path = self.folder / (name + '.png')
@@ -78,6 +83,7 @@ def t_judge_chooses_evidence():
         rows = packet['evidence']['investigation']
         assert [r['request'] for r in rows[:5]] == wanted
         assert rows[0]['data']['things'][0]['lit'] is False
+        assert rows[2]['data'] == {'map_id': 'fixture-map-17'}
         assert rows[4]['error'] == 'the requested thing is absent'
         assert all(r['build'] == 'b1' and r['tick'] == 100 and r['game'] == 'ArchBig'
                    and r['judge_session'] == 'judge-1' for r in rows[:5])
@@ -85,6 +91,8 @@ def t_judge_chooses_evidence():
         # A second hypothesis is chosen only after the first observations.
         if n == 2:
             return {'investigate': [request('state', name='map')]}
+        assert rows[5]['request'] == wanted[2]
+        assert rows[5]['data'] == {'map_id': 'fixture-map-17'}
         return _pass_of(packet)
 
     _, _, game, calls, result = run_case(answer)
