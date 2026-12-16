@@ -705,8 +705,9 @@ def t_file_reads_take_one_git_call_per_branch():
         reads = sum(1 for v in seen if v in ("ls-tree", "show", "cat-file"))
         check(reads <= 4 + 1 + 1 + 1, "file reads take one git call per branch, one for main and two for receipts",
               (reads, seen))
-        check([b["class"] for b in p["branches"]] == ["lands", "lands", "lands", "waits"],
-              "the plan's classes are unchanged", [b["class"] for b in p["branches"]])
+        classes = {b["branch"][len(L.PREFIX):]: b["class"] for b in p["branches"]}   # one commit second ties: by name
+        check(classes == {"R0": "lands", "R1": "lands", "R2": "lands", "CODE": "waits"},
+              "the plan's classes are unchanged", classes)
         check(p["writes"].get(REC) == "\n".join([rec(0)] + [rec(10 + n) for n in range(3)] + [""]),
               "the joined records are unchanged", p["writes"].get(REC))
         check("## R2" in (p["writes"].get(LOG) or ""), "the log is taken as before", p.get("log"))
