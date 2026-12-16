@@ -259,8 +259,11 @@ def t_owner_pass_from_every_stage(tmp):
         else:
             args += ["--owner-said", words]
         result = subprocess.run(args, capture_output=True, text=True)
+        added = git(work, "log", "--diff-filter=A", "--format=%H", "origin/main", "--",
+                    os.path.relpath(pass_file(work), work))
+        on_origin = remote_tag(work)
         check(result.returncode == 0 and M.load(work, MOD)["stage"] == "passed"
-              and remote_tag(work) == git(work, "rev-parse", "origin/main"),
+              and bool(added) and on_origin == added and on_origin == git(work, "rev-parse", "origin/main"),
               "owner_pass_from_every_stage: " + stage, (result.stdout + result.stderr).strip()[-500:])
         if result.returncode == 0:
             with open(pass_file(work)) as f:
@@ -322,7 +325,8 @@ def t_owner_pass_detects_an_occupied_remote_tag(tmp):
     old = git(work, "rev-parse", "HEAD")
     r = M.record_owner_pass(work, MOD, words="The fixture version passes.")
     check(not r.get("ok") and (r.get("tag_taken") or TAG in str(r.get("why")))
-          and M.load(work, MOD)["stage"] == "his_walk" and git(work, "rev-parse", "HEAD") == old,
+          and M.load(work, MOD)["stage"] == "his_walk" and git(work, "rev-parse", "HEAD") == old
+          and not os.path.exists(pass_file(work)),
           "owner_pass_detects_an_occupied_remote_tag", r)
 
 
@@ -346,6 +350,28 @@ def t_pass_notes_an_unreadable_remote_tag_check(tmp):
           "pass_notes_an_unreadable_remote_tag_check", notes)
 
 
+def t_owner_pass_repeat_retries_publish_and_tag(tmp):
+    words = "The fixture version passes."
+    work, _ = fixture(tmp, "owner_retry")
+    fail_publish = os.path.join(work, "FAIL_PUBLISH")
+    open(fail_publish, "w").close()
+    r1 = M.record_owner_pass(work, MOD, words=words)
+    first_note = open(pass_file(work)).read() if os.path.isfile(pass_file(work)) else ""
+    check(r1.get("ok") and (r1.get("untagged") or {}).get("step") == "land"
+          and M.load(work, MOD)["stage"] == "passed" and bool(first_note) and remote_tag(work) is None,
+          "first owner-pass with failed publish leaves retryable pass record", r1.get("untagged"))
+    os.remove(fail_publish)
+    r2 = M.record_owner_pass(work, MOD, words=words)
+    added = git(work, "log", "--diff-filter=A", "--format=%H", "origin/main", "--",
+                os.path.relpath(pass_file(work), work))
+    on_origin = remote_tag(work)
+    check(r2.get("ok") and not r2.get("untagged") and (r2.get("tag") or {}).get("pushed") is True
+          and bool(added) and on_origin == added and (r2.get("tag") or {}).get("commit") == added
+          and open(pass_file(work)).read() == first_note,
+          "repeating owner-pass publishes and tags the same pass record",
+          (on_origin and on_origin[:10], added[:10], r2.get("untagged")))
+
+
 def t_fixture_is_copied_from_one_template(tmp):
     fixture(tmp, "copied_first")
     before = GIT_STARTS[0]
@@ -362,7 +388,8 @@ def main():
     tests = [t_fixture_is_copied_from_one_template, t_pass_lands_and_tags, t_untagged_pass_is_loud,
              t_tag_taken_refuses_before_write, t_retry_tags_the_recorded_commit, t_no_commit_outside_its_own_root, t_owner_pass_from_every_stage,
              t_owner_pass_week_replay, t_pass_note_distinguishes_the_walked_build,
-             t_owner_pass_detects_an_occupied_remote_tag, t_pass_notes_an_unreadable_remote_tag_check]
+             t_owner_pass_detects_an_occupied_remote_tag, t_pass_notes_an_unreadable_remote_tag_check,
+             t_owner_pass_repeat_retries_publish_and_tag]
     saved_env = {k: os.environ.get(k) for k in GIT_ENV}
     os.environ.update(GIT_ENV)
     tmp = tempfile.mkdtemp(prefix="pass_tag_selftest_")
