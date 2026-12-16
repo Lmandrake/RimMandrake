@@ -15909,3 +15909,11 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_list_dispatch.py` whole at `493654cdd0` (4385 lines) beside `design/specs/2026-11-23-list-dispatch/boundary.md`. `boundary_check.py` covers 98 of 98 promises, and `style_door.py` reads GREEN across 6 lint rows. `selftest_list_dispatch.py` passes (0 fail) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked `src/RimMandrake/rimflow/selftest_list_dispatch.py` clean at `493654cdd0` (`RESULT: 0 left of 2774 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE whole-job-routing (2 files)   Tue Dec 15 21:23:08 PST 2026
+- files: src/RimMandrake/rimflow/selftest_whole_jobs.py, design/specs/2026-12-01-whole-job-routing/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-whole-job-routing/boundary.md` (87 lines) and `src/RimMandrake/rimflow/selftest_whole_jobs.py` (1353 lines) whole beside `whole_jobs.py`. `boundary_check.py` covers 30 of 30 promises, and `style_door.py` reads GREEN across 6 lint rows. `selftest_whole_jobs.py` passes all 31 tests across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified remote `read-result` handling, local reads without SSH, and unread fallback refusal in `whole_jobs.result_reading`. Marked both files clean at `b3c4fcc3a2` (`RESULT: 0 left of 2774 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
