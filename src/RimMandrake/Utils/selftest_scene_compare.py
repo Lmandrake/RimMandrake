@@ -157,12 +157,40 @@ def t_run_whose_rand_was_not_written_back_is_refused():
     assert SC.refuse(sample(), dict(ORIGIN, rand=None))[0] == "RAND_NOT_WRITTEN"
 
 
+def t_save_identity_is_the_sessions_one_reading():
+    """The run's save sha256 is the one that scene.open read when it loaded the fixture (Session.fixture), not a second
+    whole-file hash by other code: the old second reading opened the save folder's Windows path as is, so on a POSIX driver it
+    gave None where scene.py's own reading (game_paths.win_to_wsl) gives the sha. A fixture that could not be read stays None."""
+    import builtins
+    class S:
+        _saves = "D:\\Steam\\Saves"
+        fixture = {"name": "fixture_carrier", "sha256": "ab" * 32}
+        def _has_save(self, name):
+            raise AssertionError("a second bridge listing of the saves")
+    opened = []
+    real = builtins.open
+    def counting(f, *a, **k):
+        opened.append(f)
+        return real(f, *a, **k)
+    builtins.open = counting
+    try:
+        got = SC._save_sha(S(), "fixture_carrier")
+        none = S()
+        none.fixture = {"name": "fixture_carrier", "sha256": None, "could_not_look": "no file"}
+        got_none = SC._save_sha(none, "fixture_carrier")
+    finally:
+        builtins.open = real
+    assert got == "ab" * 32, got
+    assert got_none is None, got_none
+    assert opened == [], opened
+
+
 def main():
     checks = (t_equal_traces_compare_equal, t_track_or_tap_difference_names_tick_and_value, t_wall_time_only_is_no_difference,
               t_act_result_names_tick_and_both_values, t_valid_comparison_stands_until_a_divergence,
               t_missing_tick_range_is_could_not_compare, t_render_handles_missing_ticks_and_zero_n_never_counts,
               t_replay_is_never_a_sample, t_runs_not_from_one_save_are_refused,
-              t_run_whose_rand_was_not_written_back_is_refused)
+              t_run_whose_rand_was_not_written_back_is_refused, t_save_identity_is_the_sessions_one_reading)
     passed = 0
     for check in checks:
         try:

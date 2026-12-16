@@ -277,15 +277,11 @@ def _load_plan(path):
 
 
 def _save_sha(s, name):
-    folder = getattr(s, "_saves", None)
-    if not folder:
-        s._has_save(name)
-        folder = s._saves
-    for p in (os.path.join(folder, name + ".rws"), os.path.join(folder, name)):
-        if os.path.isfile(p):
-            with open(p, "rb") as f:
-                return hashlib.sha256(f.read()).hexdigest()
-    return None
+    """The save's sha256 as scene.open read it when it loaded the fixture (Session.fixture); one reading, one decider."""
+    f = getattr(s, "fixture", None)
+    if f and f.get("name") == name:
+        return f.get("sha256")
+    return s._fixture_sha(name)[0]
 
 
 def run_live(plan_path, arms, n, game, out_md, store_path):
