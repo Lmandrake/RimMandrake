@@ -1,49 +1,29 @@
 {
   "schema": 1,
   "mod": "Ignition",
-  "fingerprint": "325dfb4d298b5eb56a5fbcc7495fc7fc08ff48b3bda22e288ac825dc5e87a8fa",
-  "state": "INCOMPLETE",
-  "at": 1797414117.2415864,
-  "written": 1797431279.292995,
+  "fingerprint": "9de895267f1222483e06cb60ad48c89c4945b7443a28c2a812f858ade8fda58e",
+  "state": "COMPLETE",
+  "at": 1797453840.1885056,
+  "written": 1797456668.9923208,
   "game": "ArchBig",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game ArchBig",
   "rehearsal_speed": "per scene: {\"dn_ash_storm\": \"Ultrafast\", \"dn_fire_weather\": \"Ultrafast\", \"dn_red_sun\": \"Ultrafast\", \"dn_turning_wind\": \"Ultrafast\"}",
-  "why": "dn_steady_works: RangeFault: SITE: range environment pins expired during the scene (0 s since the previous driver call, 15010 s since the last renewal; 2 renewals); missing readings ['blast', 'blast_show_smoke', 'blast_show_soot_on_pawns', 'blast_show_soot_on_things', 'fan', 'fire_orders', 'hot_wall']; unread []",
-  "fault_list": [
-    {
-      "id": 1,
-      "phase": "read",
-      "scene": "dn_steady_works",
-      "why": "SITE: range environment pins expired during the scene (0 s since the previous driver call, 15010 s since the last renewal; 2 renewals)",
-      "class": "SITE",
-      "class_basis": "named",
-      "independent": true,
-      "after": [],
-      "reading": {
-        "failure_text": "Traceback (most recent call last):\n  File \"/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-ignition-launch-th-c74fe3f9-1797412892/src/RimMandrake/Utils/range_live.py\", line 1248, in read\n    self.refresh_environment()\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-ignition-launch-th-c74fe3f9-1797412892/src/RimMandrake/Utils/range_map_driver.py\", line 132, in refresh_environment\n    return super().refresh_environment()\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-ignition-launch-th-c74fe3f9-1797412892/src/RimMandrake/Utils/range_live.py\", line 897, in refresh_environment\n    raise R.RangeFault('SITE: range environment pins expired during the scene (%.0f s since the previous driver '\n                       'call, %.0f s since the last renewal; %d renewals)'\n                       % (gap, now - getattr(self, '_renewed_at', now), self.control_renewals))\nscene_range.RangeFault: SITE: range environment pins expired during the scene (0 s since the previous driver call, 15010 s since the last renewal; 2 renewals)\n",
-        "census": {
-          "state": "UNREAD",
-          "why": "RangeFault: SITE: range environment pin expired or failed"
-        }
-      },
-      "at_s": 15643.7
-    }
-  ],
+  "fault_list": [],
   "stopped": null,
   "scene_fingerprints": {
-    "dn_calm_air": "463acfa121b63a6bfb1ea8914720d55ef793bcedcef044dac007d25b8ed600a7",
-    "dn_steady_works": "e654b8d538ae985e5159c72009fdc479670e6457a6d11e638ed5b8d1d83af157",
-    "dn_steady_front": "4d4db7414824faef02ed124f07329ec7c38e4f0e369a121cc734230f32f395cd",
-    "dn_fire_weather": "0104229bcbfe4ef1f5a61aaa6f4e58a51d71e88cc642278566a549c433949784",
-    "dn_turn_north": "ddaadf5bd48bcab4225e587bfc577084785759a5e7d5bff4917a884fcba7a931",
-    "dn_turning_wind": "72becb2ca9a9e60502f2081b46b5912133bbfa0200bb947998c5dcefc8cfaf9c",
-    "dn_fire_edge": "1f6591bc830e3bd5c77f0113a0a0dbfc10ff6642ecb32d6b2e122a2bd243a89d",
-    "dn_embers": "50d558f3d482fbb855d319a32b3f3fab2b1a1969772137eb8d726cfb69d2973d",
-    "dn_red_sun": "e3b1901de811058f597179a91393ea736876845fcabb63a9e02c3ff63be5fe98",
-    "dn_fire_rules": "651395aea5939811d2a8af71dad81d1df2fb3e0af01227cac3479125b39e2d49",
-    "dn_ash_storm": "6c4df84d35de57fe436aa918a4decf5a593771a96876c3a1c769720ddc6b8aed",
-    "dn_each_effect_once": "ddd78c052a786d3387b0049801fd7df4b539332d32cb52564d52cb77399f993d",
-    "sc_settings": "7431d755ef496d484931592a4ccac884a272fbdadc7f8a06ffc769103e3ebd1a"
+    "dn_calm_air": "e5acd2cdd16b100a92234a2ac1606560c67698255c46f97cbb8cb12bb8e25e65",
+    "dn_steady_works": "7923fb3d5f1e15db72026bc510b4870c388b979de376c7fdabca8184968cd0fa",
+    "dn_steady_front": "0aff07b255631bbc3c299813c9296308c1e4e4ce7e0d610c1037c48218ce7bd4",
+    "dn_fire_weather": "ad240277de7b18060b470a4cabbee9f64c2159f075d315577f44831f4122f0a5",
+    "dn_turn_north": "1b468dac4a9e5f15f304dce85724daadf2f5d072850b7a19c95101036d5f6ae3",
+    "dn_turning_wind": "742d83674cd18fefa50d030e8a8a5637c44fa034d8c0fe87102e1babd67db94f",
+    "dn_fire_edge": "8ed56c4bcdb38bb6319b7643c3a6d0691555e1b22b310c18866427f2770f4422",
+    "dn_embers": "295b2af5d3683349faee66726f9c9c1570c3444f4f558bf7b3c4e17bc13c2f2a",
+    "dn_red_sun": "52df46ed6d820d99f9a272f29656b0f80dc35035f5ceee147a64d617f57785e5",
+    "dn_fire_rules": "78702f2f1cab450fc78983613100c80540fc34eae4279dc05c9ee5a46824821c",
+    "dn_ash_storm": "dd0d82c35e1aef3e93819f080f4dc9b7a851eb03678c60a55e56b667ba161b6e",
+    "dn_each_effect_once": "56431bcd7f6d8baf676747595f4459ac7a9ca37d5b993f7bac31b43d61d7ff13",
+    "sc_settings": "4bfd036fdcab3c416d73b29b3ad2df7fd73a7c44681f3940d0fd9e5540be5dfa"
   },
   "cast_fixture": {
     "generated": false,
@@ -141,13 +121,13 @@
     }
   },
   "loaded_mods": {
-    "hash": "eb646b2c9b49dedcbb212880442e29fc152d73a88831df27631ab6b3ba9f594d"
+    "hash": "9a5f57e5514ed298969233fac8ea5bceb82e2e007b420cf71284309a2880e6e4"
   },
   "saved": {
     "save": "RM_Range_Ignition",
     "confirmed": true,
-    "sha256": "e277510a52a2288c03e1a2e67094e9913f5089e63c4857ed89b489d443800c2f",
-    "defs": "e114d8a967efcd8a2e1dda061563c5dfdd302202b21c28e306a95d0981f6ca46",
+    "sha256": "438f1f64d6d08a97d00e7afee9108c6254ca3721b67a8a00ca4aa6bcaabb0a3c",
+    "defs": "8b8ba2121b49bedfe1a0f3f96e997f33dc33bff3a207f8185792a8e4ee11d257",
     "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_Ignition.rws"
   },
   "null": {
@@ -172,7 +152,7 @@
   },
   "scenes": {
     "dn_calm_air": {
-      "wall_seconds": 679.5627824559997,
+      "wall_seconds": 705.8555284309987,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -198,16 +178,45 @@
       }
     },
     "dn_steady_works": {
-      "wall_seconds": 14921.691858137001,
+      "wall_seconds": 564.5663192779975,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
         "positions": {}
       },
-      "readings": {}
+      "readings": {
+        "hot_wall": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_fire_stone', 'verdict': 'PASS', 'text': 'the near fire against the stone run burns at the hot sample -- read [[1.587418794631958, 1.6872482299804688, 1.587418794631958]]'}, {'"
+        },
+        "fan": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_released', 'verdict': 'PASS', 'text': 'every gas puff ended its finite release by +60 (the source adds nothing after) -- read [22071.0, 22071.0, 22071.0, 22071.0, 22071.0, 220"
+        },
+        "fire_orders": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_wind', 'verdict': 'PASS', 'text': 'the steady wind blows (the upwind side is the safe side) -- read [3.0]'}, {'id': 'staged_grass_wetted', 'verdict': 'PASS', 'text': 'the wate"
+        },
+        "blast": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_door_shut', 'verdict': 'PASS', 'text': \"the shed's door is shut -- read [false]\"}, {'id': 'staged_clean', 'verdict': 'PASS', 'text': 'before the blast no notice was handled an"
+        },
+        "blast_show_smoke": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_door_shut', 'verdict': 'PASS', 'text': \"the shed's door is shut -- read [false]\"}, {'id': 'staged_clean', 'verdict': 'PASS', 'text': 'before the blast no notice was handled an"
+        },
+        "blast_show_soot_on_things": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_soot_clean', 'verdict': 'PASS', 'text': 'before the blast no wall, floor or pawn wears soot -- read [[0.0, 0.0, 0.0], [0.0, 0.0], 0.0]'}, {'id': 'soot_wall_facing', 'verdict':"
+        },
+        "blast_show_soot_on_pawns": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_soot_clean', 'verdict': 'PASS', 'text': 'before the blast no wall, floor or pawn wears soot -- read [[0.0, 0.0, 0.0], [0.0, 0.0], 0.0]'}, {'id': 'soot_on_pawns', 'verdict': 'P"
+        }
+      }
     },
     "dn_steady_front": {
-      "wall_seconds": 231.87472019000234,
+      "wall_seconds": 232.82193621699844,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -216,12 +225,12 @@
       "readings": {
         "black": {
           "value": "PASS",
-          "evidence": "{'rows': [{'id': 'staged_black_spent', 'verdict': 'PASS', 'text': \"every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell) -- read [[23530.0, 23660.0, 23780.0, 23910.0, 24030.0, 24"
+          "evidence": "{'rows': [{'id': 'staged_black_spent', 'verdict': 'PASS', 'text': \"every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell) -- read [[24290.0, 24420.0, 24540.0, 24670.0, 24790.0, 24"
         }
       }
     },
     "dn_fire_weather": {
-      "wall_seconds": 43.84373985699858,
+      "wall_seconds": 47.55530069299857,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -235,7 +244,7 @@
       }
     },
     "dn_turn_north": {
-      "wall_seconds": 355.1515610949982,
+      "wall_seconds": 357.12632563600346,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -261,7 +270,7 @@
       }
     },
     "dn_turning_wind": {
-      "wall_seconds": 20.070131733999915,
+      "wall_seconds": 19.76872644499963,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -275,7 +284,7 @@
       }
     },
     "dn_fire_edge": {
-      "wall_seconds": 204.86499561299843,
+      "wall_seconds": 203.93104385300103,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -289,7 +298,7 @@
       }
     },
     "dn_embers": {
-      "wall_seconds": 285.1840093960018,
+      "wall_seconds": 281.364374140001,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -303,7 +312,7 @@
       }
     },
     "dn_red_sun": {
-      "wall_seconds": 20.393957296000735,
+      "wall_seconds": 25.986018467003305,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -317,7 +326,7 @@
       }
     },
     "dn_fire_rules": {
-      "wall_seconds": 124.97674347200063,
+      "wall_seconds": 119.92807581900706,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -339,7 +348,7 @@
       }
     },
     "dn_ash_storm": {
-      "wall_seconds": 37.16667494200101,
+      "wall_seconds": 38.646691973001,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -353,7 +362,7 @@
       }
     },
     "dn_each_effect_once": {
-      "wall_seconds": 7.622579825000685,
+      "wall_seconds": 7.628386385003978,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -367,7 +376,7 @@
       }
     },
     "sc_settings": {
-      "wall_seconds": 53.99773126499986,
+      "wall_seconds": 53.9725487159958,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],

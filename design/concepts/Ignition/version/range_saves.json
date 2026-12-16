@@ -5,10 +5,10 @@
     {
       "save": "RM_Range_Ignition",
       "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_Ignition.rws",
-      "sha256": "e277510a52a2288c03e1a2e67094e9913f5089e63c4857ed89b489d443800c2f",
+      "sha256": "438f1f64d6d08a97d00e7afee9108c6254ca3721b67a8a00ca4aa6bcaabb0a3c",
       "game": "ArchBig",
       "machine": "archmagi",
-      "build": "bc53fe86522d",
+      "build": "108af3930b59",
       "revision": 3,
       "bays": [
         {
@@ -195,11 +195,11 @@
         }
       ],
       "made": "2026-12-15T01:54:56-08:00",
-      "updated": "2026-12-16T06:27:59-08:00",
+      "updated": "2026-12-16T13:31:08-08:00",
       "last_null": {
         "state": "PASS",
         "interferers": [],
-        "at": "2026-12-16T06:27:59-08:00"
+        "at": "2026-12-16T13:31:08-08:00"
       },
       "kind": "range",
       "changes": [
