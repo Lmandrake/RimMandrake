@@ -50,6 +50,10 @@ def _fresh_env(name):
     os.environ["RM_REFUSAL_DIR"] = refusal
     os.environ["RM_DISPATCHER_STATE"] = state
     os.environ["RM_HANDOFF_JOURNAL"] = str(root / "handoffs.jsonl")
+    ledger = root / "ledger" / "events.jsonl"
+    ledger.parent.mkdir()
+    ledger.write_text("", encoding="utf-8")
+    os.environ["RIMFLOW_LEDGER"] = str(ledger)  # an empty ledger of its own: no fold of the checkout's real ledger
     C.init(db)
     return root, db, refusal
 
@@ -377,7 +381,22 @@ def stale_lease():
     assert RC.open_alarms() == [], f"unknown alarm must close after confirmed end: {RC.open_alarms()}"
 
 
+def _ledger_reads():
+    """Record every ledger file that model._read_one parses while the scenarios run. -> (list, undo)."""
+    import model as LM
+    seen = []
+    orig = LM._read_one
+
+    def spy(path, *a, **k):
+        seen.append(os.path.abspath(path))
+        return orig(path, *a, **k)
+
+    LM._read_one = spy
+    return seen, lambda: setattr(LM, "_read_one", orig)
+
+
 def main():
+    seen, undo = _ledger_reads()
     scenarios = [
         hundred_and_ten_missing_program,
         ordered_ticket_waits_with_cause,
@@ -395,9 +414,17 @@ def main():
             except Exception as exc:  # noqa: BLE001 - report every scenario
                 failed += 1
                 print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, str(exc)[:600]))
+        outside = sorted({p for p in seen if not p.startswith(os.path.abspath(_TMP) + os.sep)})
+        if outside:
+            failed += 1
+            print("FAIL ledger_reads_stay_in_temp: the scenarios parsed %d ledger file(s) outside the temporary root, "
+                  "e.g. %s" % (len(outside), outside[0]))
+        else:
+            print("ok   ledger_reads_stay_in_temp (%d ledger file reads, all temporary)" % len(seen))
     finally:
+        undo()
         shutil.rmtree(_TMP, ignore_errors=True)
-    print("%d of %d route-down acceptance scenarios passed" % (len(scenarios) - failed, len(scenarios)))
+    print("%d of %d route-down acceptance scenarios passed" % (len(scenarios) + 1 - failed, len(scenarios) + 1))
     return 1 if failed else 0
 
 
