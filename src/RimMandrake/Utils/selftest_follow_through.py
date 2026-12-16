@@ -437,6 +437,34 @@ def t_tick_files_once_launches_the_reader_once_and_is_dry_by_default():
     chk(calls == [] and [x["action"] for x in r["actions"]] == ["not_yet"], "before FIRST_WEEK: nothing")
 
 
+def t_the_tick_replays_the_ledger_without_parsing_it_a_second_time():
+    """The daily timer's beat needs only the replayed World: it builds no wake_words.Ledger (a second whole parse of
+    every shard, 109,144 events and about 190 MB of peak memory on 2026-12-16) and plans on the same World."""
+    import wake_words as WW
+    from rimflow import model as M
+    built, replays = [], []
+    world = World(It(F().planted_id("2026-12-06")), It(F().reader_id("2026-11-29"), state="done"))
+    old_l, old_r = WW.Ledger, M.replay
+
+    class Counted(object):
+        def __init__(self, clone):
+            built.append(clone)
+            self.events, self.bad = [], []
+
+    def replay(*a, **k):
+        replays.append(1)
+        return world
+    WW.Ledger, M.replay = Counted, replay
+    try:
+        r = F().tick(apply=False, date="2026-11-29", now=NOW,
+                     fx=dict(reading_path=False, gate=None, runs={"n": 0, "live": []}))
+    finally:
+        WW.Ledger, M.replay = old_l, old_r
+    chk([x["action"] for x in r["actions"]] == ["reader_done"], "the beat plans on the replayed World")
+    chk(len(replays) == 1 and built == [], "one replay and no Ledger parse (%d replays, %d Ledger)"
+        % (len(replays), len(built)))
+
+
 def t_the_planted_need_is_read_from_outside():
     pid = "P"
     chk(F().planted_reading(World(), [], pid) == {"id": pid, "unmeasured": "not filed"}, "not filed: UNMEASURED")
@@ -477,6 +505,7 @@ def main():
                   t_judged_holds_only_when_every_need_has_a_verdict_evidence_and_the_page_has_rates,
                   t_the_page_says_unmeasured_for_each_stream_it_could_not_read,
                   t_tick_files_once_launches_the_reader_once_and_is_dry_by_default,
+                  t_the_tick_replays_the_ledger_without_parsing_it_a_second_time,
                   t_the_planted_need_is_read_from_outside,
                   t_launch_pins_the_reader_to_the_machine_that_holds_the_talk,
                   t_the_headline_names_the_unmeasured_stream_and_its_cause):

@@ -462,6 +462,12 @@ def _world_and_events(root=None):
     return M.replay(), led.events, led.bad
 
 
+def _world():
+    """-> the replayed World alone: the tick plans on it and reads no event list, so it parses no Ledger."""
+    from rimflow import model as M
+    return M.replay()
+
+
 def _runs_on(iid):
     try:
         import detached_helper as DH
@@ -732,7 +738,7 @@ def tick(apply=False, date=None, now=None, fx=None):
     now = time.time() if now is None else now
     fx = fx or {}
     date = date or latest_sunday(now)
-    world = fx["world"] if "world" in fx else _world_and_events()[0]
+    world = fx["world"] if "world" in fx else _world()
     rid = reader_id(date)
     runs = fx["runs"] if "runs" in fx else _runs_on(rid)
     gate = fx["gate"] if "gate" in fx else _gates(rid, now)

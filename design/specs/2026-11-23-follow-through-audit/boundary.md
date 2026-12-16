@@ -108,6 +108,8 @@ what was asked in a week reached its result without his hand. Each promise below
   was ever launched on it, and no gate holds (the pipeline's pause, `./pipe off family:follow_through` or
   `item:<ID>`, the Dispatcher's account pick; a gate that cannot be read holds). A second beat files nothing again and
   launches nothing again. Before `FIRST_WEEK` it does nothing and says so.
+- **the-tick-replays-the-ledger-without-parsing-it-a-second-time.** The daily beat plans on the replayed World alone
+  (`model.replay`). It builds no `wake_words.Ledger`, because it reads no event list. Only `draw` parses the shards.
 - **the-planted-need-is-read-from-outside.** `planted_reading(world, events, item)` says whether the planted need is
   closed, when and by whom (the closing event's `role_unit` or seat), how many window acts it took, and how many runs
   were launched on it. A planted item that is not on the ledger reads `UNMEASURED: not filed`.
