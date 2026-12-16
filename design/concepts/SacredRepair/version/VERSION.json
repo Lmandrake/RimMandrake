@@ -1,0 +1,21 @@
+{
+ "mod": "SacredRepair",
+ "version": "0.1.0",
+ "state": "open: admitted to the Designer 2026-12-15 after generic WreckedMachines 0.1.0 locked (2026-11-27) and passed (2026-12-13); no locked design yet",
+ "ruled_on": "2026-11-19",
+ "ruled_by": "owner",
+ "owner_words": "2026-11-19 ~8:35 AM PST (OWNER:1795106694655684530, on RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST): \"It has a generic possible implementation and then the Utinni-specific weaving it into the god-ship concept. ... Then the Utinni specialization would bring in the holy aspects of repairing the work.\"",
+ "record": "SacredRepair",
+ "bars_total": "UNMEASURED",
+ "bars_met": "UNMEASURED",
+ "judge_rounds": 0,
+ "tokens_spent": 0,
+ "measured_from": {
+  "bars_total": "no Designer tree yet; the Designer's Lock step sets the bars",
+  "tokens_spent": "no Designer stage has run on this concept"
+ },
+ "caveats": [
+  "admitted under item RIMMANDRAKE_DESIGN_UTINNI_HOLY_REPAIR_AFTER_GENERIC (Conductor delegated split CONDUCTOR:1795106957887418537, CONDUCTOR:1795106994878118341)",
+  "RimUtinni tier: src/RimUtinni/SacredRepair, packageId mandrake.rut.sacredrepair, prefix RUT_, namespace RimMandrake.Utinni.SacredRepair"
+ ]
+}
