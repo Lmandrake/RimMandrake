@@ -162,6 +162,11 @@ def _spaced_mod_name(mod):
 _HEADING_RE = re.compile(r"[ \t]*([A-Za-z0-9]+(?:[ \t]+[A-Za-z0-9]+){0,3})(?:[ \t]+\([^()\n]+\))?[ \t]*:")
 
 
+# A heading that a mod's name opens, for the hold reading: up to six words, a word may hold `_` or `-`
+# (`FlowWorks walk_look arrival 4:`).
+_HEAD_LEAD_RE = re.compile(r"[ \t]*([A-Za-z0-9][\w-]*(?:[ \t]+[\w-]+){0,5})(?:[ \t]+\([^()\n]+\))?[ \t]*:")
+
+
 def heading_mod(title, modset):
     """-> [the one mod whose heading opens `title`] or []: `Mod:`, `Mod (words):`, or spaced CamelCase `Wrecked Machines:`
     at the start, and that mod is the only mod the title names as a whole word (or spaced form). A title that only
@@ -190,15 +195,21 @@ def heading_mod(title, modset):
 
 
 def heading_head(title, modset):
-    """-> [the mod whose heading opens `title`] or [], whatever other mods the title mentions: `Mod: ... Other ...`
-    gives [Mod]. The hold reading uses it, because a stop on the heading's mod holds that mod's ticket (item
-    RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE was launched under `pipe off UtilityCreatures` because
-    its title also named FlowWorks). game_work keeps heading_mod, where a title that names two mods stays eligible."""
-    heading = _HEADING_RE.match(str(title or ""))
+    """-> [the mod whose name opens `title`'s heading] or [], whatever other mods the title mentions: `Mod: ... Other
+    ...` and `Mod walk_look arrival 4: ...` give [Mod]. The hold reading uses it, because a stop on the heading's mod
+    holds that mod's ticket (item RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE was launched under
+    `pipe off UtilityCreatures` because its title also named FlowWorks; item
+    RIMMANDRAKE_REDRAW_FLOWWORKS_WALK_LOOK_ART_FAULTS_WITH_CODEX was launched under `pipe off FlowWorks` because its
+    heading went on past the mod's name). game_work keeps heading_mod, where a title that names two mods stays
+    eligible."""
+    heading = _HEAD_LEAD_RE.match(str(title or ""))
     if not heading:
         return []
-    head_key = re.sub(r"\s+", "", heading[1]).upper()
-    return [mod for mod in modset if mod and mod.upper() == head_key][:1]
+    for mod in sorted((m for m in modset if m), key=lambda m: (-len(m), m)):
+        for form in dict.fromkeys((mod, _spaced_mod_name(mod))):
+            if re.match(re.escape(form).replace(r"\ ", r"[ \t]+") + r"(?!\w)", heading[1], re.I):
+                return [mod]
+    return []
 
 
 def reading(item, modset, items_dir=None):

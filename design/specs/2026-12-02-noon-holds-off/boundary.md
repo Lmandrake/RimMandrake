@@ -85,6 +85,13 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
   `heading_mod`, where a title that names two mods stays eligible under the game work pause. The real case:
   `RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE` (heading `UtilityCreatures:`, the title also names
   FlowWorks) was launched by the ticket lane on 2026-12-08 while `pipe off UtilityCreatures` stood.
+- **a-heading-that-opens-with-a-mod-holds-it.** `mod_work.heading_head` reads the heading of a homeless ticket's title
+  (up to six words before the first colon; a word may hold `_` or `-`) as its hold target when the heading's first
+  word is a mod's name, or its first words are the mod's spaced CamelCase form. A longer mod name wins over its prefix
+  (`PyrelandsMechanics ...:` is PyrelandsMechanics), and a word that only begins with a mod's name (`FlowWorksX`) is
+  no mod. The real case: `RIMMANDRAKE_REDRAW_FLOWWORKS_WALK_LOOK_ART_FAULTS_WITH_CODEX` (no home, no prose, heading
+  `FlowWorks walk_look arrival 4:`) was launched by the Workshop dispatcher on 2026-12-16 while `pipe off FlowWorks`
+  stood. Test: `selftest_one_mod_rule.py::t_a_heading_that_opens_with_a_mod_holds_it`.
 - **a-reopened-items-prose-in-closed-holds-it.** `mod_work.prose_of` reads an item's prose where it is: `items/<ID>.md`
   first, then `items/closed/<ID>.md` (as `model.item_path`). A reopened item keeps its prose in `closed/`, so the hold
   reading still sees the mod paths in it, and an owner hold or a `pipe off` on that mod holds the ticket. The live prose

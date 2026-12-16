@@ -63,5 +63,7 @@ checks, and publish printed PUBLISHED with origin's sha for a commit that never 
   at the door of 3d0e552e67 (2026-11-28 11:25 PM PST) has no recorded cause, and 256 runs here under 30-40 CPU burners did not
   reproduce it (`RIMMANDRAKE_STEADY_LEASE_CLAIM_TEST_FLAKED_AT_PUBLISH_DOOR_TONIGHT`). In the pipeline comparison with the
   base, `red_signature` counts failed case names and keeps the full FAIL lines for the report. A new failed case, an extra
-  occurrence, a new crash, or a changed exit code still refuses. `src/RimMandrake/Utils/selftest_publish_red_case_names.py`
-  covers the comparison with changing load readings.
+  occurrence, a new crash, or a changed exit code still refuses. A crash is compared with its long numbers and clock
+  times (`12:27:25`) taken out, so one crash whose message carries the time it ran reads the same on both sides.
+  `src/RimMandrake/Utils/selftest_publish_red_case_names.py` covers the comparison with changing load readings and clock
+  times.

@@ -2516,6 +2516,9 @@ def _norm(ln, tree):
     return TMP_RX.sub("<TMP>", ln)
 
 
+CLOCK_RX = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?\b")
+
+
 def red_signature(o, tree, rc, *, strict_details=False):
     """Count failed case names, any traceback, and the exit code, retaining raw lines for the refusal.
 
@@ -2540,7 +2543,9 @@ def red_signature(o, tree, rc, *, strict_details=False):
         raw[key] = ln
     if crash_at < len(lines):
         tail = lines[max(crash_at, len(lines) - 20):]
-        k = "CRASH: " + " / ".join(re.sub(r"\d{4,}", "N", SHA_RX.sub("N", _norm(ln, tree))) for ln in tail)
+        # A clock time (12:27:25) is a reading of when it ran, like a long number: two runs of one crash differ in it.
+        k = "CRASH: " + " / ".join(re.sub(r"\d{4,}", "N", CLOCK_RX.sub("T", SHA_RX.sub("N", _norm(ln, tree))))
+                                   for ln in tail)
         keys[k] += 1
         raw[k] = "crash: " + tail[-1]
     if not keys:

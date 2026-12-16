@@ -36,6 +36,11 @@ def compare(base_output, head_output, head_rc):
             return publish.split_pre_existing(tmp, ("1234567890", None), [(check, head_output, head_rc)], run_one)
 
 
+def timed(clock, what="a stop on ModA"):
+    return ('Traceback (most recent call last):\n  File "fixture.py", line 3, in <module>\n'
+            'fixture.Stopped: OFF by pipe (act ct_000035 at 2026-12-16 %s PST): %s\n' % (clock, what))
+
+
 def main():
     old, changed = held(OLD_CASE, "20.3"), held(OLD_CASE, "29.7")
     added = held(NEW_CASE, "29.7")
@@ -58,6 +63,13 @@ def main():
         ("an additional occurrence of the same case still refuses", old, changed + changed, 1, OLD_CASE),
         ("the same traceback and case with a new load are pre-existing", old + crash, changed + crash, 1, None),
         ("a new traceback still refuses", old, changed + crash, 1, "crash: RuntimeError: boom"),
+        # selftest_whole_jobs.py crashed the same way on origin/main and at the door of the hold-reading fix of
+        # RIMMANDRAKE_REDRAW_FLOWWORKS_WALK_LOOK_ART_FAULTS_WITH_CODEX (2026-12-16): its message carries the clock
+        # time of the stop act ("12:27:25 PM PST" vs "12:27:53 PM PST"), and the door refused it as new.
+        ("the same traceback with a new clock time is pre-existing", old + timed("12:27:25 PM"),
+         changed + timed("12:27:53 PM"), 1, None),
+        ("a traceback with a new message and a new clock time still refuses", old + timed("12:27:25 PM"),
+         changed + timed("12:27:53 PM", "a hold on ModB"), 1, "a hold on ModB"),
         ("a changed exit code still refuses", old, changed, 2, "exit 2"),
         ("an aggregate alone cannot prove a failure pre-existing", "FAIL: 1 failure(s)\n", "FAIL: 1 failure(s)\n",
          1, "no FAIL line and no traceback"),

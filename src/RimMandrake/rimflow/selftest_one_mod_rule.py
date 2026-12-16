@@ -786,6 +786,35 @@ def t_a_heading_mods_stop_holds_a_title_that_mentions_another():
     ok(r["names"] == ["WreckedMachines"], "a spaced CamelCase heading reads the same (read %r)" % (r,))
 
 
+def t_a_heading_that_opens_with_a_mod_holds_it():
+    """The real ticket RIMMANDRAKE_REDRAW_FLOWWORKS_WALK_LOOK_ART_FAULTS_WITH_CODEX (no home, no prose, heading
+    'FlowWorks walk_look arrival 4:') was launched by the Workshop dispatcher on 2026-12-16 while `pipe off FlowWorks`
+    stood: heading_head read only a heading that is the mod's name whole, and a word with an underscore ended the
+    heading, so the hold reading named no mod. A heading whose first word is a mod's name (or its spaced form) holds
+    the ticket under that mod."""
+    from unittest.mock import patch
+    import list_dispatch as LD
+    import mod_work
+    mods = {"FlowWorks", "Pyrelands", "PyrelandsMechanics", "WreckedMachines", "UtilityCreatures"}
+    title = ("FlowWorks walk_look arrival 4: Codex art redraws and owner picks (works facings, fountains, pipes, "
+             "pours, bridges, drawbridge winch)")
+    item = {"id": "RIMMANDRAKE_REDRAW_FLOWWORKS_WALK_LOOK_ART_FAULTS_WITH_CODEX", "home": None, "kind": "task",
+            "effect": None, "live": None, "parent_home": None, "title": title}
+    r = mod_work.hold_reading(item, mods, None)
+    ok(r["names"] == ["FlowWorks"], "a 'FlowWorks walk_look arrival 4:' heading names FlowWorks (read %r)" % (r,))
+    with patch.object(LD, "_held", side_effect=lambda m: ("OFF: %s" % m) if m == "FlowWorks" else None):
+        held = LD.held_work(_Obj(item), mods, None)
+    ok(held and "FlowWorks" in held, "a stop on FlowWorks holds it (read %r)" % (held,))
+    for t, want in (("PyrelandsMechanics tribe camp: art", ["PyrelandsMechanics"]),
+                    ("Pyrelands sun-heat map: rows", ["Pyrelands"]),
+                    ("Wrecked Machines smelter stall: hunt", ["WreckedMachines"]),
+                    ("When the hold on UtilityCreatures lifts: repair the art router", []),
+                    ("FlowWorksX notes: none", []),
+                    ("Repair the tool that refused creature art as FlowWorks", [])):
+        r = mod_work.hold_reading(dict(item, title=t), mods, None)
+        ok(r["names"] == want, "the heading of %r names %r (read %r)" % (t, want, r))
+
+
 def t_a_reopened_items_prose_in_closed_holds_it():
     """The real ticket RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY closed (its prose moved to items/closed/), the
     tip check reopened it (`rimflow live --result broken`), and its prose stayed in items/closed/. prose_of read only
@@ -822,6 +851,7 @@ def main():
     for t in (t_a_mod_off_the_advancing_list_gets_no_tick_launch,
               t_a_reopened_items_prose_in_closed_holds_it,
               t_a_heading_mods_stop_holds_a_title_that_mentions_another,
+              t_a_heading_that_opens_with_a_mod_holds_it,
               t_a_single_mod_heading_is_game_work,
               t_a_homeless_non_game_ticket_is_not_held_by_intake,
               t_list_home_offer_applies_the_one_mod_rule,
