@@ -14,7 +14,7 @@ Each row is a Water terrain the biome paints (its BiomeDef's terrains, or a Wate
 | RM_GreySea | 9 | RM_WaterBrineDeep | RM_Liquid_Brine | BreakOnly | drinks (Q12 native rule, BreakOnly) |
 | RM_GreySea | 9 | RM_WaterBrineShallow | RM_Liquid_Brine | BreakOnly | drinks (Q12 native rule, BreakOnly) |
 | RM_LanternDeeps | 12 | WaterShallow | RM_Liquid_FreshWater | Potable | drinks (potable for everyone) |
-| RM_LeaningScrub | 19 | Riverbank | RM_Liquid_FreshWater | Potable | drinks (potable for everyone) |
+| RM_LeaningScrub | 20 | Riverbank | RM_Liquid_FreshWater | Potable | drinks (potable for everyone) |
 | RM_LongShade | 19 | RM_DeepSand | RM_Liquid_NotDrinkable | Never | not water: deep sand; Water-tagged for wading only (DEEP_SAND_FIX_READS_AS_FRESHWATER) |
 | RM_Miasma | 22 | RM_WaterBrackishDeep | RM_Liquid_NotDrinkable | Never | drinks (home water, nativeWater) |
 | RM_Miasma | 22 | RM_WaterBrackishShallow | RM_Liquid_NotDrinkable | Never | drinks (home water, nativeWater) |
