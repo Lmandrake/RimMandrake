@@ -961,6 +961,8 @@ def t_a_frozen_lane_job_reads_frozen():
     u3 = "rm-codex-job-cccc3333"
     u4 = "rm-codex-job-dddd4444"
     u5 = "rm-codex-job-eeee5555"
+    u6 = "rm-codex-job-ffff6666"
+    u7 = "rm-codex-job-7777aaaa"
     units = RA.lane_units(runner=_show_runner([
         {"Id": u1 + ".service", "ActiveState": "active", "FreezerState": "frozen", "ControlGroup": "/x",
          "MainPID": "10", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j1"},
@@ -972,11 +974,16 @@ def t_a_frozen_lane_job_reads_frozen():
          "MainPID": "13", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j4"},
         {"Id": u5 + ".service", "ActiveState": "active", "ControlGroup": "/u_cg_run",
          "MainPID": "14", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j5"},
+        {"Id": u6 + ".service", "ActiveState": "active", "FreezerState": "frozen-by-parent", "ControlGroup": "/x",
+         "MainPID": "15", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j6"},
+        {"Id": u7 + ".service", "ActiveState": "active", "FreezerState": "thawing", "ControlGroup": "/x",
+         "MainPID": "16", "CPUUsageNSec": "1000000000", "ExecMainStartTimestamp": "@100", "ExecStart": "--job /j7"},
     ]), fs=cg_fs)
     check("lane_units reads FreezerState and falls back to cgroup.events when FreezerState is absent",
           units[u1].get("freezer") == "frozen" and units[u2].get("freezer") == "frozen"
           and units[u3].get("freezer") == "running" and units[u4].get("freezer") == "frozen"
-          and units[u5].get("freezer") == "running", units)
+          and units[u5].get("freezer") == "running" and units[u6].get("freezer") == "frozen"
+          and units[u7].get("freezer") == "frozen", units)
 
     # 2. Owned by codex_lane.line_frozen: FROZEN for 4+ hours, names owner, no NEEDS CONDUCTOR, no Windows kill
     root, lane = lane_root("frozen_codex_line"), Lane(freezer="frozen")
@@ -1024,6 +1031,23 @@ def t_a_frozen_lane_job_reads_frozen():
           ug1["reading"] == RA.FROZEN and "frozen, no freeze record names it" in ug1["why"]
           and len(ulines) == 1 and "frozen, no freeze record names it" in ulines[0] and "NO SIGN OF WORK" not in ulines[0]
           and not ulane.killed, (ug1.get("why"), ulines, ulane.killed))
+    ulane.freezer = "running"
+    RA.lane_beat(now=HAND_FIND + 300, root=uroot, fx=ulane.fx(ulog))
+    ulane.freezer = "frozen"
+    RA.lane_beat(now=HAND_FIND + 600, root=uroot, fx=ulane.fx(ulog))
+    RA.lane_beat(now=HAND_FIND + 900, root=uroot, fx=ulane.fx(ulog))
+    ulines2 = [ln for ln in lane_lines(ulog) if "NEEDS CONDUCTOR" in ln]
+    check("a second unowned freeze stretch after thaw writes a second NEEDS CONDUCTOR line once",
+          len(ulines2) == 2 and "frozen, no freeze record names it" in ulines2[1]
+          and "NO SIGN OF WORK" not in ulines2[1] and not ulane.killed, (ulines2, ulane.killed))
+    ulane.freezer = "running"
+    uthaw = HAND_FIND + 1200
+    RA.lane_beat(now=uthaw, root=uroot, fx=ulane.fx(ulog))
+    uhang = RA.lane_beat(now=uthaw + 11000, root=uroot, fx=ulane.fx(ulog))[1][LANE]
+    ulines3 = [ln for ln in lane_lines(ulog) if "NEEDS CONDUCTOR" in ln]
+    check("after thawing from an unowned freeze, a NO SIGN OF WORK hang still writes its own NEEDS CONDUCTOR line",
+          uhang["reading"] == RA.NO_SIGN and len(ulines3) == 3 and "NO SIGN OF WORK" in ulines3[2],
+          (uhang.get("reading"), ulines3))
 
     # 6. Unreadable freeze record file: reads FROZEN, says records could not be read, no false NEEDS CONDUCTOR
     croot, clane = lane_root("frozen_corrupt_rec"), Lane(freezer="frozen")
@@ -1070,6 +1094,30 @@ def t_a_frozen_lane_job_reads_frozen():
     check("relayed unowned frozen unit writes one NEEDS CONDUCTOR line on Archmagi once",
           len(rulines) == 1 and "relayed from SteveDesktop" in rulines[0]
           and "frozen, no freeze record names it" in rulines[0] and "NO SIGN OF WORK" not in rulines[0], rulines)
+    rlane.freezer = "running"
+    RA.lane_beat(now=HAND_FIND + 600, root=rhost, fx=rlane.fx(rhost_log))
+    RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 600, runner=Ssh(rhost, HAND_FIND + 600), log=ruhere_log, root=ruhere)
+    rlane.freezer = "frozen"
+    RA.lane_beat(now=HAND_FIND + 900, root=rhost, fx=rlane.fx(rhost_log))
+    RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 900, runner=Ssh(rhost, HAND_FIND + 900), log=ruhere_log, root=ruhere)
+    RA.lane_beat(now=HAND_FIND + 1200, root=rhost, fx=rlane.fx(rhost_log))
+    RA.relay_host_lanes("stevedesktop", now=HAND_FIND + 1200, runner=Ssh(rhost, HAND_FIND + 1200), log=ruhere_log, root=ruhere)
+    rulines2 = [ln for ln in lane_lines(ruhere_log) if "NEEDS CONDUCTOR" in ln]
+    check("a second relayed unowned freeze stretch after thaw writes a second NEEDS CONDUCTOR line once",
+          len(rulines2) == 2 and "relayed from SteveDesktop" in rulines2[1]
+          and "frozen, no freeze record names it" in rulines2[1] and "NO SIGN OF WORK" not in rulines2[1], rulines2)
+    rlane.freezer = "running"
+    rthaw = HAND_FIND + 1500
+    RA.lane_beat(now=rthaw, root=rhost, fx=rlane.fx(rhost_log))
+    RA.relay_host_lanes("stevedesktop", now=rthaw, runner=Ssh(rhost, rthaw), log=ruhere_log, root=ruhere)
+    rhang = rthaw + 11000
+    rhang_got = RA.lane_beat(now=rhang, root=rhost, fx=rlane.fx(rhost_log))[1][LANE]
+    RA.relay_host_lanes("stevedesktop", now=rhang, runner=Ssh(rhost, rhang), log=ruhere_log, root=ruhere)
+    rulines3 = [ln for ln in lane_lines(ruhere_log) if "NEEDS CONDUCTOR" in ln]
+    check("after thawing from a relayed unowned freeze, a relayed NO SIGN OF WORK hang still writes its own NEEDS CONDUCTOR line",
+          rhang_got["reading"] == RA.NO_SIGN and len(rulines3) == 3
+          and "relayed from SteveDesktop" in rulines3[2] and "NO SIGN OF WORK" in rulines3[2],
+          (rhang_got.get("reading"), rulines3))
 
 
 def t_frozen_time_is_not_silence():
