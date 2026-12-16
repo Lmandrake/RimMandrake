@@ -819,6 +819,8 @@ def _cut_fields(packet):
     if isinstance(evidence, dict):
         for i, row in enumerate(evidence.get("state_reads") or ()):
             add(1, "evidence.state_reads[%d].%s" % (i, row.get("name") if isinstance(row, dict) else i), row, "data")
+        for i, row in enumerate(evidence.get("investigation") or ()):
+            add(1, "evidence.investigation[%d]" % i, row, "data")
         add(1, "evidence.repair_readings", evidence, "repair_readings")
     add(2, "eye_checks", packet, "eye_checks")
     add(2, "round_checks", packet, "round_checks")
@@ -840,6 +842,8 @@ def cut_by_reference(packet, room, excess):
         evidence = dict(evidence)
         if isinstance(evidence.get("state_reads"), list):
             evidence["state_reads"] = [dict(r) if isinstance(r, dict) else r for r in evidence["state_reads"]]
+        if isinstance(evidence.get("investigation"), list):
+            evidence["investigation"] = [dict(r) for r in evidence["investigation"]]
         packet["evidence"] = evidence
     moved = list(packet.get("cut_by_reference") or ())
     saved = 0
@@ -920,6 +924,7 @@ def build_packet(req, computed_scope, role_file, bars, evidence, room_manifest, 
         "look_id": look_id,
         "mod": req["mod"],
         "kind": req["kind"],
+        **{k: req[k] for k in ("game", "scene") if req.get(k)},
         "commit": req["sha"],
         "role_file": role_file,
         "scope": list(computed_scope),
@@ -2043,6 +2048,7 @@ def scene_telemetry_evidence(bridge):
         got = take() or {"match": "none", "why": "no record"}
     except Exception as exc:  # noqa: BLE001 - a missing record is said, and the judge may answer CANNOT TELL
         return {"match": "none", "why": "%s: %s" % (type(exc).__name__, exc)}
+    got = {k: got[k] for k in ("match", "path", "why", "record") if k in got}
     rec = got.get("record")
     if isinstance(rec, dict):
         rec = {k: rec[k] for k in TELEMETRY_KEEP if k in rec}
@@ -2073,6 +2079,128 @@ def site_reading(bridge, scene_contract):
     if j["state"] == SW.UNREAD:
         raise CouldNotLook("the quiet reading is not complete: %s" % "; ".join(out["unread"][:4]))
     return out
+
+
+# The judge can choose observations, but cannot drive or restage the game. Explicit tools AND argument names
+# prevent mixed read/write tools, an output path, a script or a builder-file read from crossing this boundary.
+INVESTIGATION_READS = {
+    "rimworld/get_game_info": (),
+    "jawa/map_info": (),
+    "jawa/list_things": ("rect", "defName", "includePawns", "limit"),
+    "jawa/thing_read": ("rect", "defName", "members", "limit"),
+    "jawa/map_comp_read": ("comp", "members", "depth", "limit"),
+}
+
+
+def investigation_read(request, bridge, scene_contract):
+    """Execute only a judge's read-only observation. No builder paths, arbitrary commands or changing tools."""
+    if not isinstance(request, dict):
+        raise Refused("an investigation request is an object")
+    op = request.get("op")
+    fields = {"state": {"name"}, "read": {"tool", "args"}, "capture": {"name", "rect"}, "telemetry": set()}
+    if op not in fields or set(request) - (fields[op] | {"op", "hypothesis"}):
+        raise Refused("unknown investigation operation or argument")
+    if op == "telemetry":
+        return scene_telemetry_evidence(bridge)
+    if op == "state":
+        names = {"map"} | set((scene_contract or {}).get("captures") or ())
+        names |= set((scene_contract or {}).get("thing_reads") or ()) | set((scene_contract or {}).get("comp_reads") or ())
+        if request.get("name") not in names:
+            raise Refused("state read names map or a committed scene read")
+        return bridge.read_state(request["name"])
+    if op == "read":
+        tool, args = request.get("tool"), request.get("args", {})
+        if tool not in INVESTIGATION_READS or not isinstance(args, dict) or set(args) - set(INVESTIGATION_READS[tool]):
+            raise Refused("only the listed read-only tools and their arguments are available")
+        return bridge.call(tool, **args)
+    if "name" in request and "rect" not in request:
+        if request["name"] not in ((scene_contract or {}).get("captures") or {}):
+            raise Refused("capture name is not in this scene")
+        return bridge.take_capture(request["name"])
+    rect = request.get("rect")
+    if ("name" in request or not isinstance(rect, list) or len(rect) != 4
+            or not all(type(n) is int for n in rect) or min(rect[:2]) < 0 or min(rect[2:]) < 1):
+        raise Refused("a capture chooses one named capture or an integer rectangle [x,z,width,height]")
+    return bridge.take_capture("judge-" + uuid.uuid4().hex[:12], rect=rect)
+
+
+def investigate_before_verdict(ask, *, packet, launch, attempt, retry_errors, bridge, contract, manifest,
+                               evidence_roots, rows, prep_rec, root):
+    """Provider-neutral request/reply exchange. Each answer is checked before its observations are dispatched;
+    the judge can use the readings to choose its next hypothesis. Existing external launch stops bound the work."""
+    usages = []
+    while True:
+        result = ask(packet=packet, launch=launch, attempt=attempt, retry_errors=retry_errors)
+        usages.append(result.get("usage"))
+        answer = result.get("verdict_obj")
+        requests = answer.get("investigate") if isinstance(answer, dict) else None
+        if not requests or not isinstance(requests, list) or answer.get("verdict"):
+            break
+        tp = result.get("transcript")
+        outside = check_look_transcript_in_room(tp, launch["cwd"],
+            reading_list=(prep_rec or {}).get("reading_list") or (), repo_root=root,
+            skip_message_ids=result.get("prep_message_ids") or ()) if tp and os.path.isfile(tp) else []
+        if result.get("blindness_refused") or outside:
+            result = dict(result, blindness_refused=result.get("blindness_refused") or "read outside room: " + ", ".join(outside))
+            break
+        evidence = packet["evidence"]
+        if bridge.read_tick() != evidence["tick_start"] or bridge.scene_fingerprint() != evidence["scene_fp_start"]:
+            break       # run_look's unchanged-scene check voids the attempt, before executing any request
+        for request in requests:
+            row = {"request": request, "judge_session": result.get("session_id"), "build": evidence["loaded_build"],
+                   "game": packet.get("game") or "ArchBig", "scene": packet.get("scene"),
+                   "tick": evidence["tick_start"], "at": iso()}
+            try:
+                data = investigation_read(request, bridge, contract)
+                if data is None or (isinstance(data, dict) and (data.get("error") or data.get("success") is False)):
+                    raise CouldNotLook(str((data or {}).get("error") or "the requested observation returned no reading"))
+                if request.get("op") == "capture":
+                    if not data.get("path") or not evidence_roots:
+                        raise CouldNotLook("the capture has no readable evidence path")
+                    copied, = copy_evidence_no_links([data["path"]], evidence_roots, launch["cwd"])
+                    data = dict(data, path=copied)
+                    manifest["files"].append(copied)
+                row["data"] = data
+            except (Refused, CouldNotLook, OSError, ValueError, TypeError) as exc:
+                row["error"] = str(exc)
+            rows.append(row)
+            rel = "evidence/investigation_%d.json" % len(rows)
+            _write_room_file(launch["cwd"], rel, json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
+            manifest["files"].append(rel)
+            if bridge.read_tick() != evidence["tick_start"] or bridge.scene_fingerprint() != evidence["scene_fp_start"]:
+                break
+        else:
+            packet["evidence"]["investigation"] = list(rows)
+            packet["files"] = list(manifest["files"])
+            retry_errors = None
+            continue
+        break           # the scene moved while a requested observation was being read
+    # All the investigation processes belong to this look, including an intermediate answer that breached blindness.
+    result = dict(result)
+    if all(isinstance(u, dict) for u in usages):
+        result["usage"] = {key: sum(u.get(key, 0) for u in usages) for key in
+            ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")}
+    else:
+        result.pop("usage", None)
+    return result
+
+
+def retain_investigation(root, mod, look_id, room, rows):
+    """Retain exact observation files outside the disposable room before sealing their hashes with the verdict."""
+    files = []
+    for n, row in enumerate(rows, 1):
+        sources = ["evidence/investigation_%d.json" % n]
+        if isinstance(row.get("request"), dict) and row["request"].get("op") == "capture" and row.get("data", {}).get("path"):
+            sources.append(row["data"]["path"])
+        for source in sources:
+            rel = "design/concepts/%s/version/judge_looks/evidence/%s/%s" % (mod, look_id, os.path.basename(source))
+            src = os.path.join(room, _check_safe_rel(source))
+            if os.path.islink(src) or not os.path.isfile(src) or not os.path.realpath(src).startswith(os.path.realpath(room) + os.sep):
+                raise CouldNotLook("the judge's own evidence is missing or outside its room: " + source)
+            with open(src, "rb") as fh:
+                _write_room_file(root, rel, fh.read())
+            files.append({"source": source, "path": rel, "sha256": sha256_file(os.path.join(root, rel))})
+    return files
 
 
 # ------------------------------------------------------------------ sealing & persistence
@@ -2491,6 +2619,7 @@ def run_look(
         lock_held = False
         prev_holder = None
         live_ev = None
+        investigation = []
         try:
             if is_live:
                 prev_holder = game_lock.holder(req.get("game") or "ArchBig")
@@ -2524,7 +2653,13 @@ def run_look(
             launch = judge_launch_spec(room, kind, model=(launch_model or (prep_rec or {}).get("model") or _judge_role_model()),
                                        fork_session_id=fork_sid, effort=launch_effort)
 
-            res = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
+            def ask_judge(**kwargs):
+                if not is_live:
+                    return judge_runner(**kwargs)
+                return investigate_before_verdict(judge_runner, **kwargs, bridge=bridge, contract=scene_contract,
+                    manifest=manifest, evidence_roots=evidence_roots, rows=investigation, prep_rec=prep_rec, root=root)
+
+            res = ask_judge(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
             sp = fork_spend(res, model=(launch_model or (prep_rec or {}).get("model") or _judge_role_model()))
             spend_tokens = 0 if _is_blind(sp) else sp
             last_spend += spend_tokens
@@ -2602,7 +2737,7 @@ def run_look(
             set_aside = []
             if errs:
                 reasked = True
-                res2 = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=errs)
+                res2 = ask_judge(packet=packet, launch=launch, attempt=attempt, retry_errors=errs)
                 sp2 = fork_spend(res2, model=(launch_model or (prep_rec or {}).get("model") or _judge_role_model()))
                 if not _is_blind(sp2):
                     total_reask_spend += sp2
@@ -2637,7 +2772,7 @@ def run_look(
                 if phase_observation is not None:
                     packet.update(phase_only=True, bar_acceptance=False, phase_observation=phase_observation)
                 given = live_given(given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live), is_live, live_ev)
-                res_rep = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
+                res_rep = ask_judge(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
                 sp_rep = fork_spend(res_rep, model=(launch_model or (prep_rec or {}).get("model") or _judge_role_model()))
                 if not _is_blind(sp_rep):
                     total_reask_spend += sp_rep
@@ -2734,6 +2869,8 @@ def run_look(
                     "tick_start": live_ev["tick_start"],
                     "tick_end": tick_end,
                     "scene_fp": live_ev["scene_fp_start"],
+                    "investigation": investigation,
+                    "investigation_files": retain_investigation(root, mod, look_id, room, investigation),
                     "telemetry_match": {k: (live_ev.get("telemetry") or {}).get(k) for k in ("match", "path", "why")},
                     **({"scene_input":scene_input} if scene_input is not None else {}),
                 })
@@ -3639,6 +3776,20 @@ def run_judge_loop(
 
 JUDGE_INSTRUCTIONS = """You are the independent judge. Read only the listed room and use only the scope in the program's packet.
 Judge the work against the bar and its evidence. A Problem requires a concrete input and wrong observable result.
+In a live_game look you can investigate the standing game before deciding. Return only
+{"investigate":[{"op":"read","tool":"jawa/thing_read","args":{"rect":"1,2,3,4","members":"Position"},
+"hypothesis":"the object is at the wrong cell"}]} with no verdict. The program returns another packet with your
+requests and observations in evidence.investigation; ask again to test another hypothesis, or give your verdict.
+Other operations: {"op":"state","name":"map"} (or a committed capture/thing-read/comp-read name),
+{"op":"capture","name":"a committed capture"} or {"op":"capture","rect":[x,z,width,height]}, and
+{"op":"telemetry"}. Each request can carry your hypothesis. Capture paths and JSON readings appear in files;
+read them in the room and cite them in your verdict. An error is unavailable evidence, never proof of a mod fault.
+Read tools and allowed args: rimworld/get_game_info and jawa/map_info (no args); jawa/list_things
+(rect,defName,includePawns,limit); jawa/thing_read (rect,defName,members,limit); jawa/map_comp_read
+(comp,members,depth,limit). Arguments use the bridge's documented types; inspect the copied tool source when needed.
+Access is read-only: no driving, changing, loading, tick stepping, file paths or builder notes. The builder's reasoning
+is absent. Stop requesting evidence once the scope is decided. The program enforces access and seals your own evidence
+with your verdict (investigation_read, investigate_before_verdict, retain_investigation).
 Return only a JSON object with verdict PASS, REFUSE, COULD NOT LOOK, LATER STAGE, BAR FLAWED, POLISH or TO HIS EYE, and the arrays
 refusals, passed, could_not_look, later_stage, bar_flawed, polish and to_his_eye (omit or leave empty any unused array).
 Every bar of the scope is in exactly one of passed, refusals, could_not_look, later_stage, bar_flawed or to_his_eye:
@@ -5948,11 +6099,11 @@ class LiveEvidence:
         import look_input_identity as LI
         return dict(LI.LIVE_EVIDENCE)
 
-    def take_capture(self, name):
+    def take_capture(self, name, rect=None):
         import scene_names
         import scene_world
 
-        x, z, w, h = self.contract["captures"][name]
+        x, z, w, h = rect if rect is not None else self.contract["captures"][name]
         stem = name + "-" + uuid.uuid4().hex[:8]
         local = os.path.join(self.folder, stem + ".png")
         if self.contract.get("capture_with") == "screen":

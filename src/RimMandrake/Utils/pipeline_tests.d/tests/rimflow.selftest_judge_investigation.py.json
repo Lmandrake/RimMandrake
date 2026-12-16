@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_judge_investigation.py",
+  "seconds": 12,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/selftest_report_cards.py",
+    "design/specs/2026-12-15-judge-investigation/boundary.md"
+  ],
+  "_why": "Live judges choose observations without driving the game or receiving builder reasoning, and retain their own evidence with the sealed verdict"
+}
