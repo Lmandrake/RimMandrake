@@ -40,6 +40,7 @@ SWALLOW = (OSError, ValueError, TypeError, subprocess.SubprocessError)   # what 
 
 _STACK = []
 _LOCK = threading.Lock()
+_ROOT = []      # the storage root once read: one helper start per process (a run's return asks for the path six times)
 
 
 def _now_iso():
@@ -110,12 +111,14 @@ def log_path(top):
         return named
     if os.environ.get("RM_UNDER_SELFTEST") or not _holds_the_door(top):
         return None
-    r = subprocess.run([sys.executable, STORAGE_HELPER], capture_output=True, text=True, timeout=STORAGE_TIMEOUT_S)
-    root = r.stdout.strip()
-    if r.returncode or not root:
-        raise OSError("the agent storage root could not be read (%s exit %d: %s)"
-                      % (STORAGE_HELPER, r.returncode, (r.stderr or "").strip()[:200]))   # cut-ok: a warning's cause
-    return os.path.join(root, LOG_REL)
+    if not _ROOT:
+        r = subprocess.run([sys.executable, STORAGE_HELPER], capture_output=True, text=True, timeout=STORAGE_TIMEOUT_S)
+        root = r.stdout.strip()
+        if r.returncode or not root:
+            raise OSError("the agent storage root could not be read (%s exit %d: %s)"
+                          % (STORAGE_HELPER, r.returncode, (r.stderr or "").strip()[:200]))   # cut-ok: a warning's cause
+        _ROOT.append(root)
+    return os.path.join(_ROOT[0], LOG_REL)
 
 
 def _append(path, line):

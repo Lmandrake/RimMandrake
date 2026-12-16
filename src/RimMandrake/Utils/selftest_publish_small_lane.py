@@ -261,6 +261,22 @@ def t_no_record_from_a_fixture_by_default():
         assert door_timing.log_path(tmp) is None, "a fixture repo would write the machine's timing record"
 
 
+def t_the_storage_root_is_read_once_per_process():
+    """log_path starts the agent-storage helper once per process: a run's return asks for it six times (run_speed)."""
+    import door_timing
+    calls = []
+
+    def helper(cmd, **kw):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, "/probe-root\n", "")
+    with patch.dict(os.environ, {"PUBLISH_TIMING_LOG": ""}), patch.object(door_timing, "_holds_the_door", lambda top: True), \
+            patch.object(door_timing.subprocess, "run", helper), patch.object(door_timing, "_ROOT", [], create=True):
+        os.environ.pop("RM_UNDER_SELFTEST", None)
+        got = [door_timing.log_path("/x") for _ in range(6)]
+    assert got == [os.path.join("/probe-root", door_timing.LOG_REL)] * 6, got
+    assert len(calls) == 1, "the storage helper ran %d times for 6 asks" % len(calls)
+
+
 # ---- part 3: the read-record refresh (door_reads_refresh.py) ---------------------------------------------------
 
 READS_A = "import lib_a\nprint('A green')\n"
@@ -676,6 +692,7 @@ TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_o
          t_independent_trees_never_shared, t_small_publishes_check_in_distinct_trees,
          t_extra_independent_trees_are_removed, t_door_keeps_a_timing_record,
          t_a_refused_publish_is_recorded, t_record_failure_never_stops_a_publish, t_no_record_from_a_fixture_by_default, t_record_warning_failure_never_escapes,
+         t_the_storage_root_is_read_once_per_process,
          t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
          t_refresh_red_is_not_a_failed_unit, t_refresh_runs_only_under_the_load_line, t_refresh_rechecks_load_between_batches,
          t_refresh_records_checkout_failure, t_a_long_refresh_pass_keeps_its_reading_alive, t_refresh_takes_no_tree_check_slot, t_refresh_retries_a_lost_fetch_race,
