@@ -419,7 +419,7 @@ def migrate(apply=False, now=None, p=None, table=None):
                            "class the switch as a %s (his ruling of 8:27 AM PST 2026-12-15)" % out[-1]["kind"],
                            None, RULING, now=now)
                 tc.execute("UPDATE switches SET extra=?, until=? WHERE scope=? AND layer='control' AND act IS ?",
-                           (json.dumps(x), until, r["scope"], r["act"]))
+                           (json.dumps(x, sort_keys=True), until, r["scope"], r["act"]))   # as its act holds it
                 out[-1]["act"] = a["id"]
     if apply and out:
         try:

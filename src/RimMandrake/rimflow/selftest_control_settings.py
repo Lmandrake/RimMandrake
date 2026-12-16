@@ -727,6 +727,48 @@ def t_the_restore_rebuilds_the_switches(tmp):
     assert not (tmp / "forged.db").exists()
 
 
+def t_the_restore_reads_a_classified_row_by_its_meaning(tmp):
+    """temporary_stop.migrate writes a row's extra in its own key order while its classify act holds the extra
+    sorted. A later act that read the row records those live bytes; the restore takes that row, and still refuses a
+    row whose extra means something else (acts.jsonl line 1166, ct_001166, 2026-12-15)."""
+    import temporary_stop as TSM
+    db = start(tmp, migrate=False)
+    # an off written before switch() classed its rows (as ct_001022 was): the row is unclassed until migrate
+    with patch.object(TSM, "repair", lambda scope, why, said, until, extra, now: (until, extra, [])):
+        C.switch("mod:Graffiti", True, "stop the flailing mod", owner_said="please stop it", p=db, now=100)
+    assert [x["scope"] for x in TSM.migrate(True, now=200, p=db)] == ["mod:Graffiti"]
+    live = switch_rows(db)[0]["extra"]
+    assert live == json.dumps(json.loads(live), sort_keys=True), live     # the writer now writes its act's bytes
+    # the rows written before 2026-12-15 hold migrate's insertion order: plant that order (keys reversed)
+    def unsorted(v):
+        return {k: unsorted(v[k]) for k in reversed(list(v))} if isinstance(v, dict) else v
+    planted = json.dumps(unsorted(json.loads(live)))
+    assert planted != live and json.loads(planted) == json.loads(live)
+    with closing(C.connect(db)) as c, c:
+        c.execute("UPDATE switches SET extra=? WHERE scope='mod:Graffiti'", (planted,))
+    C.switch("mod:Graffiti", True, "stop it again, by card", owner_said="the card", p=db, now=300)
+    switches, revision = switch_rows(db), acts(db)[0]
+    exported = tmp / "acts.jsonl"
+    assert C.export_acts(exported, p=db) == revision
+    code, output = restore_command(exported, tmp / "restored.db")
+    assert code == 0 and f"revision {revision}" in output, output
+    assert switch_rows(tmp / "restored.db") == switches
+    # an extra whose meaning differs is still refused, by line
+    lines = exported.read_text(encoding="utf-8").split("\n")
+    number = revision
+    act = json.loads(lines[number - 1])
+    before = json.loads(act["before"])
+    ex = json.loads(before["extra"])
+    ex["temporary_stop"]["what"] = "something else"
+    act["before"] = json.dumps(dict(before, extra=json.dumps(ex)), sort_keys=True)
+    forged = tmp / "forged.jsonl"
+    forged.write_text("\n".join(lines[:number - 1] + [json.dumps(act, sort_keys=True, ensure_ascii=False)]
+                                 + lines[number:]), encoding="utf-8")
+    code, output = restore_command(forged, tmp / "forged.db")
+    assert code != 0 and f"line {number}" in output and "mod:Graffiti" in output, output
+    assert not (tmp / "forged.db").exists()
+
+
 def digest(tmp, date, cut, db):
     """One daily digest over the store `db` alone (every other source read and empty; db None: a digest from before
     the store source). -> (agents' page, owner file or None)."""
@@ -2665,6 +2707,7 @@ def main():
         t_every_act_is_copied_to_git,
         t_the_store_is_restored_from_the_acts_file,
         t_the_restore_rebuilds_the_switches,
+        t_the_restore_reads_a_classified_row_by_its_meaning,
         t_every_act_reaches_the_digest_with_its_undo,
         t_a_test_never_reads_a_live_value,
         t_each_starter_of_work_reads_what_binds_it,

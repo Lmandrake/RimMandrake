@@ -3230,11 +3230,32 @@ def _legacy_switch_fields(act, after):
     return said, date
 
 
+def _same_but_extra_bytes(before, row):
+    """True when two switch rows differ only in how their extra JSON text is written (key order, spacing)."""
+    if not (isinstance(before, dict) and isinstance(row, dict) and set(before) == set(row)):
+        return False
+    if any(before[k] != row[k] for k in before if k != "extra"):
+        return False
+    a, b = before.get("extra"), row.get("extra")
+    if not (isinstance(a, str) and isinstance(b, str)):
+        return False
+    try:
+        return json.loads(a) == json.loads(b)
+    except ValueError:
+        return False
+
+
 def _check_read(conn, act, scope, layer, before, legacy):
     """An act that read a switch row recorded it as its before. The replayed row must be that row; a row rebuilt from
     an act written before acts carried the whole row takes the recorded row when their exact fields agree."""
     row = _switch_row(conn, scope, layer)
     if before == row:
+        legacy.discard((scope, layer))
+        return
+    if _same_but_extra_bytes(before, row):
+        # A classify act (temporary_stop.migrate) wrote extra in its own key order, but its act holds the extra
+        # sorted, so the replay can only rebuild the sorted bytes. The recorded row holds the live bytes: take it.
+        _put_switch(conn, before)
         legacy.discard((scope, layer))
         return
     if (row is not None and isinstance(before, dict) and (scope, layer) in legacy and set(before) == set(row)
