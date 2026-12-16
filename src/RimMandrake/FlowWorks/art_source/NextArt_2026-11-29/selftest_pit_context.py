@@ -27,6 +27,11 @@ def main():
             assert shown.getpixel((4*R.PPC+R.PPC//2,2*R.PPC))==(70,60,50,255)
             untouched=R.pit_panel('soil',None)
             assert untouched.getpixel((2*R.PPC,2*R.PPC))==(70,60,50,255)
+
+            # Restore the expected footprint so any spill into the margins is visible.
+            footprint = (R.PPC, R.PPC, 4 * R.PPC, 5 * R.PPC)
+            shown.paste(untouched.crop(footprint), footprint)
+            assert shown == untouched, "cover extends outside the 3x4 region"
     print('PASS kept region uses 12 original one-cell tiles; ordinary uncovered scene stays unchanged')
     return 0
 
