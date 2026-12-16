@@ -222,6 +222,11 @@ class RangeTests(unittest.TestCase):
         reading = R.null_reading(planted, planted)
         self.assertIn('fire', ' '.join(reading['interferers']))
         self.assertNotEqual(reading['state'], 'PASS')
+        # A fire can burn out before the ending census.
+        reading = R.null_reading(planted, census())
+        self.assertEqual(reading['state'], 'SITE')
+        self.assertTrue(any('fire' in reason and 'opening_front' in reason
+                            for reason in reading['interferers']), reading)
         self.assertNotEqual(R.null_reading({}, {})['state'], 'PASS')
 
     def test_dormant_threat_structures_are_cleared_with_the_hidden_hostiles(self):

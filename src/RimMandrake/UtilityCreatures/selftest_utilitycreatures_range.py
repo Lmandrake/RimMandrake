@@ -262,7 +262,9 @@ class UtilityRangeTests(unittest.TestCase):
                      patch.object(V,'_ready'),patch.object(V,'_protect_colony'),patch.object(V,'_depth',side_effect=depth), \
                      patch.object(V,'_drag',side_effect=session.drag),patch.object(V,'_advance',side_effect=session.advance):
                     V._handler_pauses(scene,staged)
-                self.assertEqual(len(session.runs),3 if case in ('fallback','no_rope') else 2)
+                # A longer natural wait could accept a late roper and skip the fallback.
+                expected_limits = [6000, 3000, 4000] if case in ('fallback', 'no_rope') else [6000, 4000]
+                self.assertEqual([run['limit'] for run in session.runs], expected_limits)
                 self.assertNotIn(5,session.polls);self.assertNotIn(20,session.polls)
                 self.assertIn(100,session.polls);self.assertIn(250,session.polls)
                 self.assertEqual([row['verdict'] for row in scene.claims.values()],expected)
