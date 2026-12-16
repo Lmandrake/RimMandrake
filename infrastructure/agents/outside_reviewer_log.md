@@ -16071,3 +16071,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/Utils/selftest_door_record_files.py` whole (201 lines) beside `design/specs/2026-12-01-publish-door-delta/boundary.md`. Verified `t_a_mod_table_or_verdict_line_selects_no_hermetic_test` checks exact selection sets, `observed_input(..., records=True)`, and non-record `VERSION.json` selection. `style_door.py` reads GREEN across 6 lint rows. `selftest_door_record_files.py` passes (`ALL PASS`) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked clean at `1bbf216e34` (`RESULT: 0 left of 2788 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_reserve_work (1 file)   Tue Dec 15 23:22:36 PST 2026
+- files: src/RimMandrake/rimflow/selftest_reserve_work.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_reserve_work.py` whole (445 lines) beside `design/specs/2026-12-07-one-decider/reserve_work_boundary.md`. Verified all 13 test functions run in `main()`, including partial-filing retry, global queue bound, stale-off alarm guard, `list_home.offer`, and corrupt-state refusal. `boundary_check.py` covers 4 of 4 promises, and `style_door.py` reads GREEN across 6 lint rows. `selftest_reserve_work.py` passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat with isolated temporary directories. Marked clean at `5421bc4620` (`RESULT: 0 left of 2788 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
