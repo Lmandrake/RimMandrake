@@ -218,21 +218,33 @@ def t_history_reads_and_the_filing_use_it():
     spec.loader.exec_module(ing)
     root = os.path.join(TMP, "hist")
     os.makedirs(os.path.join(root, "src", "RimMandrake", "M"))
-    subprocess.run(["git", "init", "-q", root], check=True)
+    subprocess.run(["git", "init", "-q", "-b", "main", root], check=True)
     DAY, T0 = 86400, 1790000000
+    stream, marks = [], os.path.join(TMP, "hist.marks")
 
     def commit(n, t):
-        with open(os.path.join(root, "src", "RimMandrake", "M", "a.xml"), "w") as f:
-            f.write("<a>%d</a>\n" % n)
-        env = dict(os.environ, GIT_COMMITTER_DATE="%d +0000" % t, GIT_AUTHOR_DATE="%d +0000" % t)
-        subprocess.run(["git", "-C", root, "add", "-A"], check=True)
-        subprocess.run(["git", "-C", root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", str(n)], env=env, check=True)
-        return subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    for i in range(30):         # an old history: what the read must not walk
-        commit(i, T0 - (60 - i) * DAY)
-    at_line = commit(100, T0)
-    a, skew, b = commit(101, T0 + 60), commit(102, T0 - 3600), commit(103, T0 + 120)      # skew: a clock an hour back
-    late = commit(104, T0 + 999)
+        """Queues commit n of a.xml at committer and author time t; the history is written by one git fast-import."""
+        body, msg, k = "<a>%d</a>\n" % n, str(n), len(stream) + 1
+        stream.append("commit refs/heads/main\nmark :%d\nauthor t <t@t> %d +0000\ncommitter t <t@t> %d +0000\n"
+                      "data %d\n%s\n%sM 100644 inline src/RimMandrake/M/a.xml\ndata %d\n%s\n"
+                      % (k, t, t, len(msg), msg, "from :%d\n" % (k - 1) if k > 1 else "", len(body), body))
+        return k
+    starts, real_run = [], subprocess.run
+    subprocess.run = lambda *x, **k: starts.append(1) or real_run(*x, **k)
+    try:
+        for i in range(30):         # an old history: what the read must not walk
+            commit(i, T0 - (60 - i) * DAY)
+        at_line = commit(100, T0)
+        a, skew, b = commit(101, T0 + 60), commit(102, T0 - 3600), commit(103, T0 + 120)      # skew: a clock an hour back
+        late = commit(104, T0 + 999)
+        subprocess.run(["git", "-C", root, "fast-import", "--quiet", "--export-marks=" + marks], input="".join(stream),
+                       text=True, check=True)
+        sha = dict(ln.split() for ln in open(marks).read().split("\n") if ln)
+        at_line, a, skew, b, late = (sha[":%d" % k] for k in (at_line, a, skew, b, late))
+    finally:
+        subprocess.run = real_run
+    ok("history-reads-and-the-filing-use-it: the 35-commit fixture is built in one git start, not 3 per commit "
+       "(105 starts took 8-12 s of each ./publish run on the Work Desktop, 2026-12-16)", len(starts) == 1, len(starts))
     seen, keep = [], OC.run
 
     def spy(argv, **kw):
