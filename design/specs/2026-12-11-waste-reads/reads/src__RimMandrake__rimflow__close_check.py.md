@@ -14,7 +14,8 @@ The file is not flagged. Its newest commit was `76e3385a3f` (window start held b
 ## Recurring caller
 
 `src/RimMandrake/Utils/systemd/rm-close-check.timer` (daily 06:20) runs `rm-close-check.service`, whose second
-`ExecStart` is `close_check.py run --apply`. One run per day. `fresh` is read by the dead-man alarm path.
+`ExecStart` is `close_check.py run --apply`. One run per day. No program calls `fresh`: a whole-repo grep for `close_check.py fresh` finds only the boundary page
+(`design/specs/2026-11-23-close-check/boundary.md:13`) and this file. `ops_clocks.json:37` watches the timer, not `fresh`.
 No other importer: `direct_line.py:26` cites `SOURCE_EXTS` in a comment only.
 
 ## Measured findings
@@ -44,7 +45,9 @@ Measured on this clone against the live ledger (119,013 events) and git (89,140 
 
 - Growth with no bound: none. The reading is rewritten whole (atomic `os.replace`), not appended; the window
   is bounded by `OVERLAP_S` plus one day except after a failed reopen, by design.
-- Dead code: none found. Both subcommands have callers (timer, dead-man); every helper is reached from `cmd_run`.
+- Dead code: none by the method's rule. `fresh` has no program caller, but its boundary page documents it as a
+  command with a promise (`fresh-says-stale-missing-and-unreadable-apart`) and tests, so a document reaches it.
+  Every helper is reached from `cmd_run`.
 - Two deciders of one fact: `_unearned` counts "earned" through `close_audit`'s rule instead of recomputing it;
   `_states` uses `model.replay`. No second decider found.
 - Stale requirement: `START` (2026-11-01, Auditor era) is still the fallback window start for the first run and
