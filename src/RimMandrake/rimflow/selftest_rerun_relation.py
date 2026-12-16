@@ -2474,14 +2474,14 @@ def t_part_hits_are_read_once_per_declaration():
     try:
         tr.edit(S, "return 4;", "return 5;")
         tr.edit(H, "return 1;", "return 2;")
-        tr.commit("the change")
+        after_fire = tr.commit("change Settings.Reset and Fire.Spot")
         RR.forget()
         # the reading itself: `_part_hits` where the asks are kept apart from it, else each ask of `part_hits` reads
         inner = "_part_hits" if hasattr(RR.Relation, "_part_hits") else "part_hits"
         calls, real = [], getattr(RR.Relation, inner)
 
         def counted(self, tid, f, o, spec=None):
-            calls.append(tid)
+            calls.append((tid, f, o))
             return real(self, tid, f, o, spec)
         with patch.object(RR.Relation, inner, counted):
             res = relate(tr, all_rows(base, tests), tests)
@@ -2491,6 +2491,21 @@ def t_part_hits_are_read_once_per_declaration():
            (_states(res, ck), res["undeclared"]))
         ok(name + ": two declarations and two changed part files read four times, not once per check and asker",
            len(calls) == 4, "%d part reads: %s" % (len(calls), calls))
+
+        # Both rows see H.cs change, but only the older row predates the change to Fire.Spot.
+        tr.edit(H, "return Settings.beta;", "return Settings.beta + 1;")
+        tr.commit("change only Rain.Douse")
+        fire_tests = {t: tests[t] for t in ("c0", "c1")}
+        rows = {"c0": {"mod_sha": base}, "c1": {"mod_sha": after_fire}}
+        calls.clear()
+        with patch.object(RR.Relation, inner, counted):
+            res = relate(tr, rows, fire_tests)
+        got = _states(res, fire_tests)
+        ok(name + ": only the row from before the Fire edit reruns",
+           got == {"c0": "touched", "c1": "untouched"}, got)
+        reads = [old for _, path, old in calls if path == H]
+        ok(name + ": the shared Fire declaration reads H.cs once per old commit",
+           sorted(reads) == sorted([base, after_fire]), reads)
     finally:
         RR.forget()
         tr.close()
