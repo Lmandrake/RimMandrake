@@ -125,9 +125,9 @@ def open(game, contract=None, needs=None, with_owner=None):  # noqa: A001 - the 
     game = LAUNCH.get("game") or game        # `accept --game <name>`: the free game, named at the command line (never the environment)
     name, key, letter = _game_key(game)
     needs = dict(needs or {})
-    odd = sorted(set(needs) - {"mods", "map", "calm", "overlay", "interferers"})
+    odd = sorted(set(needs) - {"mods", "map", "calm", "overlay", "interferers", "declared"})
     if odd:
-        raise Refused("BAD_ARGS", "needs takes mods, map, calm, overlay and interferers, not %s" % ", ".join(odd))
+        raise Refused("BAD_ARGS", "needs takes mods, map, calm, overlay, interferers and declared, not %s" % ", ".join(odd))
     if needs.get("calm") not in (None,) + CALM_PROFILES:
         raise Refused("BAD_ARGS", "no calm profile %r; the profiles: %s" % (needs["calm"], ", ".join(CALM_PROFILES)))
     if LAUNCH.get("overlay"):                  # the drawn mutant of a red run (scene_mutants.py): the scene cannot add its own

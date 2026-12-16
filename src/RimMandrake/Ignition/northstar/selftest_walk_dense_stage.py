@@ -58,6 +58,16 @@ class FakeBridge:
             return {"success": True}
         if tool == "jawa/static_call":
             return dict(self.static_reply) if hasattr(self, "static_reply") else {"success": True, "result": "0"}
+        if tool == "jawa/site_census":
+            return {
+                "success": True, "ticksGame": 100, "storyteller": True, "queued": 0, "calm": False, "readErrors": [],
+                "maps": [
+                    {"id": 0, "index": 0, "current": False, "hostiles": [], "hostilesTotal": 0, "lords": [], "threats": [],
+                     "colonists": [], "fires": 0, "fireCells": [], "conditions": []},
+                    {"id": 1, "index": 1, "current": True, "hostiles": [], "hostilesTotal": 0, "lords": [], "threats": [],
+                     "colonists": [], "fires": 0, "fireCells": [], "conditions": []},
+                ],
+            }
         return {"success": True}
 
     def close(self):
@@ -335,11 +345,151 @@ namespace RimMandrake.Ignition
         check("despawn_undestroyables_cs_only_vanishes_spawned_non_pawn_undestroyables", run_cs(probe), "C# probe failed")
 
 
+def check_walk_stage_declares_fires_and_smoky_sky_and_rebuilds_past_dec12():
+    """walk_look_arrival_1 (2026-12-16): Ignition's walk_stage.json still pointed at the Dec 12 multi-map save
+    (map 0 had 17 hostiles/lords/threats) and declared neither its intentional walk fires nor RM_SmokySky."""
+    import site_watch as SW
+    import walk_look as WL
+    cfg = WS.load_config("Ignition")
+    check("ignition_walk_save_bumped_past_dec12_dirty_save",
+          cfg.get("save") != "IGNITION_0.2.0_WALK_REBUILT_20261212_071901",
+          repr(cfg.get("save")))
+    decl = cfg.get("declared") or []
+    check("ignition_walk_stage_declares_fire_and_smoky_sky_only",
+          SW.check_declared(decl) == []
+          and any(d.get("kind") == "fire" for d in decl)
+          and any(d.get("kind") == "condition" and d.get("def") == "RM_SmokySky" for d in decl)
+          and not any(d.get("def") == "WeatherController" for d in decl)
+          and not any(d.get("kind") in SW.HOSTILE_KINDS or d.get("kind") in ("lord", "threat") for d in decl),
+          repr(decl))
+    reading = {
+        "at": 1.0, "trigger": "walk_stage capture", "tick": 604, "source": SW.CENSUS_TOOL,
+        "storyteller": True, "queued": 0, "calm": False, "unread": [],
+        "maps": [
+            {"id": 0, "index": 0, "current": False, "hostiles": [], "hostilesTotal": 0, "lords": [], "threats": [],
+             "colonists": [], "fires": 0, "fireCells": [], "conditions": []},
+            {"id": 1, "index": 1, "current": True, "hostiles": [], "hostilesTotal": 0, "lords": [], "threats": [],
+             "colonists": [], "fires": 64, "fireCells": ["125,105"],
+             "conditions": [{"def": "RM_SmokySky", "forcedWeather": False}]},
+        ],
+    }
+    res = WL.site_check({"stations": [], "site": reading, "declared": list(WL.WALK_DECLARED) + list(decl)})
+    check("ignition_clean_walk_reading_is_quiet_with_declared",
+          res["state"] == SW.QUIET and not res["breaches"],
+          repr(res))
+    bad_wc = dict(reading, maps=[reading["maps"][0], dict(reading["maps"][1], conditions=[
+        {"def": "RM_SmokySky", "forcedWeather": False}, {"def": "WeatherController", "forcedWeather": False}])])
+    res_wc = WL.site_check({"stations": [], "site": bad_wc, "declared": list(WL.WALK_DECLARED) + list(decl)})
+    check("ignition_walk_still_breaches_on_weather_controller",
+          res_wc["state"] == SW.BREACH and any("WeatherController" in b for b in res_wc["breaches"]),
+          repr(res_wc))
+
+
+def check_walk_dense_stage_verifies_site_census():
+    """walk_dense_stage must verify via jawa/site_census that both map 0 (green room) and map 1 (stage) are quiet
+    before returning 0, refusing any leftover hostile, dormant, fogged, lord, threat, fire, or foreign condition."""
+    import walk_dense_stage as WDS
+
+    class CensusBridge(FakeBridge):
+        def __init__(self, census_reply):
+            super().__init__([{"success": True, "state": {"programState": "Entry", "longEventPending": False}}])
+            self.census_reply = census_reply
+
+        def call(self, tool, args=None, check=True):
+            if tool == "jawa/site_census":
+                self.calls.append((tool, dict(args or {})))
+                return dict(self.census_reply)
+            return super().call(tool, args, check=check)
+
+    clean = {
+        "success": True, "ticksGame": 100, "storyteller": True, "queued": 0, "calm": False, "readErrors": [],
+        "maps": [
+            {"id": 0, "index": 0, "current": False, "hostiles": [], "hostilesTotal": 0, "lords": [], "threats": [],
+             "colonists": [], "fires": 0, "fireCells": [], "conditions": []},
+            {"id": 1, "index": 1, "current": True, "hostiles": [], "hostilesTotal": 0, "lords": [], "threats": [],
+             "colonists": [], "fires": 0, "fireCells": [], "conditions": []},
+        ],
+    }
+    fb_ok = CensusBridge(clean)
+    with patch.object(SM, "connect", return_value=fb_ok), patch.object(SM, "make", return_value=0):
+        rc_ok = WDS.main(["--game", "ArchSmall"])
+    check("walk_dense_stage_checks_site_census_and_passes_quiet",
+          rc_ok == 0 and any(t == "jawa/site_census" for t, _ in fb_ok.calls),
+          (rc_ok, fb_ok.calls))
+
+    dirty = dict(clean, maps=[
+        dict(clean["maps"][0], threats=[{"id": "Hive39082", "def": "Hive", "faction": "Insect", "x": 188, "z": 203,
+                                         "spawner": True}]),
+        clean["maps"][1],
+    ])
+    fb_bad = CensusBridge(dirty)
+    out = io.StringIO()
+    with patch.object(SM, "connect", return_value=fb_bad), patch.object(SM, "make", return_value=0), \
+         redirect_stdout(out):
+        rc_bad = WDS.main(["--game", "ArchSmall"])
+    check("walk_dense_stage_refuses_dirty_map0_from_site_census",
+          rc_bad == 1 and "Hive39082" in out.getvalue(),
+          (rc_bad, out.getvalue()))
+
+
+def check_walk_turn_north_declares_and_releases_calm_before_early_save():
+    """walk_turn_north must declare its intentional fires and RM_SmokySky for scene.open, and dense.run's early-look
+    save hook must release calm before rimworld/save_game (so WeatherController is not saved into IGNITION_0.1.0_WALK)
+    and reassert calm (clear=False) afterward even if save_game raises."""
+    import site_watch as SW
+    import walk_turn_north as WTN
+    decl = getattr(WTN, "DECLARED", None)
+    check("walk_turn_north_declares_fire_and_smoky_sky",
+          isinstance(decl, (list, tuple)) and SW.check_declared(decl) == []
+          and any(d.get("kind") == "fire" for d in decl)
+          and any(d.get("kind") == "condition" and d.get("def") == "RM_SmokySky" for d in decl),
+          repr(decl))
+
+    # Exercise dense._keep_early_look (or dense.run's keep helper) with both success and failing save_game.
+    calls = []
+
+    class FakeS:
+        def __init__(self, fail_save=False):
+            self.fail_save = fail_save
+
+        def raw(self, tool, **kw):
+            calls.append((tool, dict(kw)))
+            if tool == "rimworld/save_game" and self.fail_save:
+                raise RuntimeError("disk full")
+            return {"success": True}
+
+    kept = {}
+    ok_fn = getattr(dense, "save_early_look", None)
+    check("dense_exposes_save_early_look_helper", callable(ok_fn), repr(ok_fn))
+    if callable(ok_fn):
+        ok_fn(FakeS(False), {"tick": 600, "save": "IGNITION_0.1.0_WALK"}, 600, kept, has_calm=True)
+        check("early_look_releases_calm_saves_then_reasserts_without_clear",
+              calls == [
+                  ("jawa/quiet_site", {"action": "release"}),
+                  ("rimworld/save_game", {"saveName": "IGNITION_0.1.0_WALK"}),
+                  ("jawa/quiet_site", {"action": "reassert", "clear": False}),
+              ] and kept == {"save": "IGNITION_0.1.0_WALK", "tick": 600},
+              (calls, kept))
+        calls.clear()
+        kept_err = {}
+        ok_fn(FakeS(True), {"tick": 600, "save": "IGNITION_0.1.0_WALK"}, 600, kept_err, has_calm=True)
+        check("early_look_reasserts_calm_even_if_save_fails",
+              calls == [
+                  ("jawa/quiet_site", {"action": "release"}),
+                  ("rimworld/save_game", {"saveName": "IGNITION_0.1.0_WALK"}),
+                  ("jawa/quiet_site", {"action": "reassert", "clear": False}),
+              ] and "disk full" in str(kept_err.get("error")),
+              (calls, kept_err))
+
+
 def main():
     check_walk_stage_config()
     check_walk_dense_stage_module()
     check_despawn_undestroyables()
     check_stays_green_stale_save_still_refused()
+    check_walk_stage_declares_fires_and_smoky_sky_and_rebuilds_past_dec12()
+    check_walk_dense_stage_verifies_site_census()
+    check_walk_turn_north_declares_and_releases_calm_before_early_save()
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_dense_stage: %s (%d of %d)" % (
         "FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))

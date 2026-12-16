@@ -1651,6 +1651,99 @@ def t_a_walk_restart_does_not_wait_for_a_graceful_close():
     check("down_walk_game_is_not_stopped", not gi.called)
 
 
+def t_walk_config_declared_interferers_reach_look_stations():
+    """A mod's walk_stage.json may declare intentional walk-site elements (e.g. Ignition's staged fires and RM_SmokySky).
+    load_config validates them via site_watch.check_declared, joint_config merges them, stage_job forwards them, and
+    _stage writes WALK_DECLARED + job['declared'] into look_stations.json so walk_look.site_check excuses only what was
+    declared while still refusing undeclared interferers."""
+    import site_watch as SW
+    import walk_look as WL
+    decl = [
+        {"kind": "fire", "why": "the walk stages active burning grass stations"},
+        {"kind": "condition", "def": "RM_SmokySky", "why": "the walk's red sky station raises smoky sky"},
+    ]
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "walk_stage.json")
+        base = {"save": "WALK_S", "stations": [{"name": "Fire", "rect": [1, 1, 10, 10]}], "declared": decl}
+        with open(p, "w") as f:
+            json.dump(base, f)
+        cfg = W.load_config("M", path=p)
+        check("load_config_keeps_valid_declared", cfg.get("declared") == decl, repr(cfg.get("declared")))
+        for bad in ("not-a-list", [{"kind": "fire", "why": "short"}], [{"kind": "goblin", "why": "a goblin stands here"}]):
+            with open(p, "w") as f:
+                json.dump(dict(base, declared=bad), f)
+            err = raises_stop(W.load_config, "M", path=p)
+            check("load_config_refuses_bad_declared_%s" % type(bad).__name__, err is not None, str(bad))
+
+    joint = W.joint_config([
+        ("ModA", {"save": "A", "stations": [{"name": "A1", "rect": [1, 1, 10, 10]}], "declared": decl[:1]}),
+        ("ModB", {"save": "B", "stations": [{"name": "B1", "rect": [20, 1, 10, 10]}], "declared": decl[1:]}),
+    ])
+    check("joint_config_merges_declared", joint.get("declared") == decl, repr(joint.get("declared")))
+
+    job = W.stage_job(cfg, "load", "WALK_S", "M")
+    check("stage_job_forwards_declared", job.get("declared") == decl, repr(job.get("declared")))
+
+    # Run _stage offline with a fake bridge returning fires + RM_SmokySky and verify look_stations.json["declared"].
+    with tempfile.TemporaryDirectory() as out:
+        from PIL import Image
+        shot_png = os.path.join(out, "raw.png")
+        Image.new("RGB", (64, 64), (10, 20, 30)).save(shot_png)
+        census_reply = {
+            "success": True, "ticksGame": 604, "storyteller": True, "queued": 0, "calm": False, "readErrors": [],
+            "maps": [
+                {"id": 0, "index": 0, "current": False, "hostiles": [], "hostilesTotal": 0, "lords": [], "threats": [],
+                 "colonists": [], "fires": 0, "fireCells": [], "conditions": []},
+                {"id": 1, "index": 1, "current": True, "hostiles": [], "hostilesTotal": 0, "lords": [], "threats": [],
+                 "colonists": [], "fires": 4, "fireCells": ["3,3"],
+                 "conditions": [{"def": "RM_SmokySky", "forcedWeather": False}]},
+            ],
+        }
+        def fake_call(tool, **kw):
+            if tool == "jawa/companion_handshake":
+                return {"game": {"programState": "Playing", "save": "WALK_S"}}
+            if tool == "jawa/first_exception":
+                return {"state": "NONE_SEEN", "window": {}}
+            if tool == "jawa/list_things":
+                return {"success": True, "countMatched": 5}
+            if tool == "jawa/kill_hostiles":
+                return {"success": True, "killed": 0}
+            if tool == "jawa/list_pawns":
+                return {"success": True, "pawns": []}
+            if tool == "rimworld/get_game_info":
+                return {"ticksGame": 604}
+            if tool == "jawa/map_info":
+                return {"sizeX": 100, "sizeZ": 100}
+            if tool == "rimworld/screenshot_cell_rect":
+                return {"success": True, "path": shot_png}
+            if tool == "jawa/site_census":
+                return census_reply
+            return {"success": True}
+        j = dict(job, out=out, labels=[], look=W.look_entries(cfg, []))
+        res = {"ok": False, "steps": []}
+        import modcheck.play_zoom as PZ
+        with patch.object(W.time, "sleep", lambda _s: None), \
+             patch.object(W, "answer_load_windows", return_value=([], [])), \
+             patch.object(PZ, "calibrate", lambda *a, **k: None), \
+             patch.object(PZ, "fit", return_value=(12, 9)), \
+             patch.object(PZ, "shoot", return_value=shot_png), \
+             patch.object(PZ, "local_path", lambda p: p):
+            W._stage(j, fake_call, res, lambda *a: None)
+        st_path = os.path.join(out, WL.STATIONS_FILE)
+        doc = json.load(open(st_path, encoding="utf-8"))
+        site = WL.site_check(doc)
+        check("stage_writes_declared_and_site_check_reads_quiet",
+              res.get("ok") is True and site["state"] == SW.QUIET and len(site["excused"]) >= 3,
+              repr((res.get("ok"), res.get("why"), site)))
+        # Guard: an undeclared WeatherController in the same reading still breaches.
+        bad_doc = json.loads(json.dumps(doc))
+        bad_doc["site"]["maps"][1]["conditions"].append({"def": "WeatherController", "forcedWeather": False})
+        bad_site = WL.site_check(bad_doc)
+        check("undeclared_weather_controller_still_breaches",
+              bad_site["state"] == SW.BREACH and any("WeatherController" in b for b in bad_site["breaches"]),
+              repr(bad_site))
+
+
 def main():
     for t in (t_a_dated_walk_is_loaded_without_rebuilding, t_a_stored_walk_is_loaded_without_rebuilding,
               t_a_walk_restart_does_not_wait_for_a_graceful_close, t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
@@ -1674,7 +1767,8 @@ def main():
               t_a_rebuild_arms_the_exception_tap_at_its_load, t_no_save_that_names_a_removed_class_is_loaded,
               t_captures_hide_labels_and_restore_them, t_a_load_exception_stops_before_captures, t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp,
               t_a_rebuild_child_shares_the_bridge_lineage,
-              t_a_save_built_before_a_rebuild_script_edit_is_rebuilt):
+              t_a_save_built_before_a_rebuild_script_edit_is_rebuilt,
+              t_walk_config_declared_interferers_reach_look_stations):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

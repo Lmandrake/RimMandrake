@@ -209,5 +209,10 @@ sidecar copying and stage dispatch without a game.
 - **a-walk-restart-does-not-wait-for-a-graceful-close.** A staging restart sends `game_instance stop --force` for
   its named instance. The existing stop's process ownership, pipe hold and bridge checks still decide permission.
   An unsuccessful stop is a staging fault; a game that is already down receives no stop.
+- **walk-config-declared-interferers-reach-look-stations.** A mod's `walk_stage.json` may declare intentional walk-site
+  elements in `declared` (validated via `site_watch.check_declared`, merged in joint walks, forwarded by `stage_job`,
+  and appended to `walk_look.WALK_DECLARED` in `look_stations.json`), so `walk_look.site_check` excuses only what the
+  walk explicitly declares (such as Ignition's staged fires and `RM_SmokySky`) while still refusing undeclared
+  interferers such as a lingering `WeatherController` or map-0 hostiles.
 
 Enforced by: `src/RimMandrake/Utils/selftest_walk_stage.py`.

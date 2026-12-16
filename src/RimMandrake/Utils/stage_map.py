@@ -155,8 +155,12 @@ def despawn_undestroyables(c, say):
 
 
 def empty_map(c, sx, sz, say):
-    """Vanish every pawn, clear every destroyable thing and roof, lay one terrain, lift the fog. -> the census after."""
+    """Vanish every pawn (including fogged, dormant, held-in-casket and lord-only hostiles), clear every destroyable
+    thing, threat structure and roof, lay one terrain, lift the fog. -> the census after."""
     t0 = time.time()
+    # Sweep hidden hostiles, sleeping lords and fogged/dormant threat structures BEFORE clear_area/unfogAll so casket
+    # sleepers vanish cleanly instead of ejecting when caskets are destroyed.
+    must(call(c, "jawa/kill_hostiles", hiddenOnly=True, destroyCorpses=True), "vanish hidden hostiles on stage")
     gone = 0
     for p in pawns_on(c):
         if isinstance(p, dict) and p.get("id"):
@@ -180,6 +184,9 @@ def empty_map(c, sx, sz, say):
             terrain_ok = terrain_ok and (te.get('readBack') or {}).get('ok') is True
     kept = despawn_undestroyables(c, say)
     must(call(c, "jawa/set_fog", action="unfogAll"), "set_fog unfogAll")
+    must(call(c, "jawa/kill_hostiles", hiddenOnly=True, destroyCorpses=True), "vanish hidden hostiles after unfog on stage")
+    must(call(c, "jawa/kill_hostiles", hiddenOnly=False, destroyCorpses=True), "kill awake hostiles after unfog on stage")
+    must(call(c, "jawa/quiet_site", action="apply", clearThreats=True, proximityLetters=True), "clear threat structures on stage")
     left = pawns_on(c)
     say("emptied: %d pawn(s) vanished, %s thing(s) cleared, %s undestroyable(s) despawned, terrain %s on %s cell(s) (read-back ok=%s), fog lifted, %d pawn(s) left, %.1f s"
         % (gone, destroyed, "no" if kept is None else kept, TERRAIN, rows, terrain_ok, len(left), time.time() - t0))
@@ -199,21 +206,28 @@ def _clear_band(c, bx, bz, bw, bh):
 
 
 def provision(c, say):
-    """Feed and quiet the green room: vanish non-colonist pawns, clear Ancient Dangers and clutter outside the
-    colonists' box, lift fog, and place survival meals beside each colonist with food full. A quicktest map holds
-    wild predators and an Ancient Danger whose proximity letter auto-pauses the game while a test runs on map 1
-    (measured 2026-12-11 on ArchSmall, tick 39367)."""
+    """Feed and quiet the green room: vanish hidden and awake hostiles/lords/non-colonists, clear Ancient Dangers,
+    threat structures and clutter outside the colonists' box, lift fog, end standing map-0 conditions, and place
+    survival meals beside each colonist with food full. A quicktest map holds wild predators, insect caves, an Ancient
+    Danger (held casket sleepers and fogged fleshbeasts via lord) whose proximity letter auto-pauses the game and
+    triggers site_watch SITE breaches while a test or walk runs on map 1 (measured 2026-12-11 on ArchSmall, tick 39367;
+    Ignition walk_look_arrival_1, 2026-12-16: 17 map-0 breaches)."""
     r = call(c, "jawa/pawn_census", faction="player")
     col = [p for p in r.get("pawns") or [] if p.get("isColonist")]
     if not col:
         raise Stop(2, "the green room's colonists could not be read: %s" % str(r))
     col_ids = {p.get("id") for p in col if p.get("id")}
+    mi = current(c)
+    mid = mi.get("mapId")
+    kh_args = {"mapId": mid} if mid is not None else {}
+    # Sweep casket sleepers, fogged fleshbeasts via lord, and fogged/dormant threat structures BEFORE clear_area/unfogAll.
+    must(call(c, "jawa/kill_hostiles", hiddenOnly=True, destroyCorpses=True, **kh_args),
+         "vanish hidden hostiles on green room")
     gone = 0
     for p in pawns_on(c):
         if isinstance(p, dict) and p.get("id") and p["id"] not in col_ids:
             must(call(c, "jawa/pawn_force_incapacitate", pawn=p["id"], action="vanish"), "vanish green-room %s" % p["id"])
             gone += 1
-    mi = current(c)
     sx, sz = int(mi["sizeX"]), int(mi["sizeZ"])
     kx0 = max(0, min(int(p["x"]) for p in col) - 2)
     kz0 = max(0, min(int(p["z"]) for p in col) - 2)
@@ -225,6 +239,17 @@ def provision(c, say):
         if bw > 0 and bh > 0:
             destroyed += _clear_band(c, bx, bz, bw, bh)
     must(call(c, "jawa/set_fog", action="unfogAll"), "green room unfogAll")
+    must(call(c, "jawa/kill_hostiles", hiddenOnly=True, destroyCorpses=True, **kh_args),
+         "vanish hidden hostiles after unfog on green room")
+    must(call(c, "jawa/kill_hostiles", hiddenOnly=False, destroyCorpses=True, **kh_args),
+         "kill awake hostiles after unfog on green room")
+    must(call(c, "jawa/quiet_site", action="apply", clearThreats=True, proximityLetters=True),
+         "clear threat structures on green room")
+    w = call(c, "jawa/weather_get")
+    for cond in (w.get("conditions") or []) if isinstance(w, dict) else []:
+        cdef = cond.get("def") if isinstance(cond, dict) else None
+        if cdef:
+            call(c, "jawa/game_condition", action="end", condition=cdef)
     meals = 0
     for p in col:
         for dx in range(MEAL_STACKS):

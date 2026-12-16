@@ -359,6 +359,29 @@ def finish(s, con):
     return K.final_run(s, con)
 
 
+def save_early_look(s, early, now, kept, has_calm=False):
+    """Save the early-look keeper once the clock reaches early['tick']. When the session holds calm, release it before
+    saving so WeatherController (calm's forced weather) is not saved into the walk save (JawaBenchQuietSiteTools.cs:
+    'Its forced weather is saved with the map: release before a save'), then reassert calm with clear=False so staged
+    fires and stations stay intact for the rest of the run."""
+    if not early or kept or now < early["tick"]:
+        return
+    released = False
+    try:
+        if has_calm:
+            rel = s.raw("jawa/quiet_site", action="release")
+            if isinstance(rel, dict) and rel.get("success") is False:
+                raise RuntimeError("quiet_site release failed: %s" % (rel.get("message") or rel))
+            released = True
+        s.raw("rimworld/save_game", saveName=early["save"])
+        kept.update(save=early["save"], tick=now)
+    except Exception as e:   # the look is opportunistic: a failed save stops nothing
+        kept.update(error="%s: %s" % (type(e).__name__, e), tick=now)
+    finally:
+        if released:
+            s.raw("jawa/quiet_site", action="reassert", clear=False)
+
+
 def run(module):
     """The walk's own stage map (`scene.py accept src/RimMandrake/Ignition/northstar/walk_turn_north.py [--game G]`).
     The live tests stage in the bays of the quiet range instead (scenes/range_scenes.py)."""
@@ -371,6 +394,8 @@ def run(module):
     mods = [K.S.MOD] + sorted({x for m in members for x in getattr(m, "NEEDS_MODS", [])} | set(getattr(module, "NEEDS_MODS", [])))
     needs = {"mods": mods, "map": dense_save(game) if getattr(module, "BIG_MAP", False) else K.stage_save(game),
              "calm": "standard"}
+    if getattr(module, "DECLARED", None):
+        needs["declared"] = list(module.DECLARED)
     if planted:
         feats = {getattr(m, "FEATURE", None) for m in members}
         if planted not in {"%s_off" % f for f in feats if f}:
@@ -383,13 +408,7 @@ def run(module):
         kept = {}
 
         def keep(now):
-            # the early-look keeper save (plan.md line 12; early_look.py): once, when the clock reaches its tick
-            if early and not kept and now >= early["tick"]:
-                try:
-                    s.raw("rimworld/save_game", saveName=early["save"])
-                    kept.update(save=early["save"], tick=now)
-                except Exception as e:   # the look is opportunistic: a failed save stops nothing
-                    kept.update(error="%s: %s" % (type(e).__name__, e), tick=now)
+            save_early_look(s, early, now, kept, has_calm=bool(needs.get("calm")))
         got, clock = collect_all(s, members, margin=getattr(module, "MARGIN", None), at_tick=keep if early else None)
         finish(s, con)
         folder = s.run_dir

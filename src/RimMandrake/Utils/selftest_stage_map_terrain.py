@@ -584,6 +584,71 @@ def check_empty_map_clears_snow_and_sand():
     return None
 
 
+def check_provision_and_empty_map_clear_hidden_hostiles_threats_and_conditions():
+    """Danger: quicktest map 0 holds ancient casket sleepers (held, dormant), fogged fleshbeasts via lord, insect
+    hives/glowpods/eggsacs, and standing foreign conditions that jawa/list_pawns misses (Ignition walk_look_arrival_1,
+    2026-12-16: 17 map-0 SITE breaches). Both provision (map 0) and empty_map (stage map) must sweep hidden hostiles
+    before unfogging, sweep hidden + awake hostiles and threat structures after unfogging, and provision must end
+    standing conditions on map 0."""
+    class DirtyGreenRoom(Fake):
+        def call(self, tool, args, check=False):
+            self.calls.append((tool, dict(args)))
+            if tool == "jawa/map_info":
+                return {"success": True, "mapId": 0, "sizeX": 120, "sizeZ": 120}
+            if tool == "jawa/pawn_census":
+                return {"success": True, "pawns": [{"id": "Col1", "isColonist": True, "x": 60, "z": 60}]}
+            if tool == "jawa/list_pawns":
+                return {"success": True, "pawns": [{"id": "Col1"}]}
+            if tool == "jawa/set_terrain_batch":
+                return {"success": True, "readBack": {"rows": 100, "ok": True}}
+            if tool == "jawa/weather_get":
+                return {"success": True, "conditions": [{"def": "HeatWave"}, {"def": "WeatherController"}]}
+            return {"success": True}
+
+    g = DirtyGreenRoom()
+    stage_map.provision(g, lambda s: None)
+    unfog_idx = next((i for i, (t, a) in enumerate(g.calls) if t == "jawa/set_fog" and a.get("action") == "unfogAll"), None)
+    if unfog_idx is None:
+        return "provision did not call unfogAll"
+    hidden_before = [i for i, (t, a) in enumerate(g.calls)
+                     if t == "jawa/kill_hostiles" and a.get("hiddenOnly") is True and a.get("destroyCorpses") is True
+                     and a.get("mapId") == 0 and i < unfog_idx]
+    if not hidden_before:
+        return "provision did not sweep hidden hostiles on map 0 before unfogAll"
+    hidden_after = [i for i, (t, a) in enumerate(g.calls)
+                    if t == "jawa/kill_hostiles" and a.get("hiddenOnly") is True and a.get("destroyCorpses") is True
+                    and a.get("mapId") == 0 and i > unfog_idx]
+    awake_after = [i for i, (t, a) in enumerate(g.calls)
+                   if t == "jawa/kill_hostiles" and a.get("hiddenOnly") is False and a.get("destroyCorpses") is True
+                   and a.get("mapId") == 0 and i > unfog_idx]
+    if not hidden_after or not awake_after:
+        return "provision did not sweep hidden and awake hostiles on map 0 after unfogAll"
+    threats_after = [i for i, (t, a) in enumerate(g.calls)
+                     if t == "jawa/quiet_site" and a.get("action") == "apply" and a.get("clearThreats") is True
+                     and i > unfog_idx]
+    if not threats_after:
+        return "provision did not clear threat structures on map 0 after unfogAll"
+    ended = sorted(a.get("condition") for t, a in g.calls if t == "jawa/game_condition" and a.get("action") == "end")
+    if ended != ["HeatWave", "WeatherController"]:
+        return "provision did not end map 0 game conditions: got %r" % (ended,)
+
+    e = Fake()
+    stage_map.empty_map(e, 100, 100, lambda s: None)
+    e_unfog = next((i for i, (t, a) in enumerate(e.calls) if t == "jawa/set_fog" and a.get("action") == "unfogAll"), None)
+    if e_unfog is None:
+        return "empty_map did not call unfogAll"
+    if not any(t == "jawa/kill_hostiles" and a.get("hiddenOnly") is True and i < e_unfog for i, (t, a) in enumerate(e.calls)):
+        return "empty_map did not sweep hidden hostiles before unfogAll"
+    if not any(t == "jawa/kill_hostiles" and a.get("hiddenOnly") is True and i > e_unfog for i, (t, a) in enumerate(e.calls)):
+        return "empty_map did not sweep hidden hostiles after unfogAll"
+    if not any(t == "jawa/kill_hostiles" and a.get("hiddenOnly") is False and i > e_unfog for i, (t, a) in enumerate(e.calls)):
+        return "empty_map did not sweep awake hostiles after unfogAll"
+    if not any(t == "jawa/quiet_site" and a.get("action") == "apply" and a.get("clearThreats") is True and i > e_unfog
+               for i, (t, a) in enumerate(e.calls)):
+        return "empty_map did not clear threat structures after unfogAll"
+    return None
+
+
 def main():
     checks = [
         ("empty_map paints with clearOverlays", check_empty_map),
@@ -601,6 +666,7 @@ def main():
         ("the stage sky is settled clear before the empty", check_stage_sky_is_settled_clear_before_the_empty),
         ("make treats unreadable game_info as exit 2 and stuck menu as exit 1", check_unreadable_game_info_exits_two),
         ("empty_map despawns undestroyables (steam geysers) once, after the clears", check_empty_map_despawns_undestroyables),
+        ("provision and empty_map clear hidden hostiles, threats and conditions", check_provision_and_empty_map_clear_hidden_hostiles_threats_and_conditions),
     ]
     bad = 0
     for name, fn in checks:

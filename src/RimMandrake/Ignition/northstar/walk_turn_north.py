@@ -29,6 +29,14 @@ MEMBERS = tuple(_WALK_SWAP.get(m, m) for m in D.MEMBERS) + (
 BIG_MAP = True
 MARGIN = D.MARGIN
 EARLY_LOOK = {"tick": 600, "save": "IGNITION_0.1.0_WALK"}
+# site_watch declarations for scene.open: walk_turn_north stages active fires across stations 1, 2, 6, 7, 8 and 9 and
+# raises Ignition's own RM_SmokySky game condition; every other interferer (hostile, lord, threat, WeatherController) stays a breach.
+DECLARED = (
+    {"kind": "fire",
+     "why": "Ignition's walk stations stage active grass and hay fires for the owner to inspect and play forward"},
+    {"kind": "condition", "def": "RM_SmokySky",
+     "why": "Ignition's Red sky station and active walk fires raise RM_SmokySky on the walk map"},
+)
 
 if __name__ == "__main__":
     dense.run(sys.modules[__name__])

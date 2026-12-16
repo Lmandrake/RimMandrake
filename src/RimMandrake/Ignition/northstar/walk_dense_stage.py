@@ -107,6 +107,21 @@ def clear_undestroyables(c, save, say):
     return removed
 
 
+def verify_quiet_site(c, say):
+    """Read jawa/site_census across every loaded map (green room map 0 and stage map 1) and refuse if any hostile,
+    dormant, fogged, lord, threat structure, fire, downed/mental colonist or foreign game condition remains."""
+    import site_watch as SW
+    import walk_look as WL
+    reading = SW.census(lambda tool, params: stage_map.call(c, tool, **params), trigger="walk_dense_stage")
+    j = SW.judge([reading], list(WL.WALK_DECLARED))
+    if j["state"] == SW.BREACH:
+        raise stage_map.Stop(1, "dense stage is not quiet after make: %s" % "; ".join(SW.lines(j["breaches"])[:8]))
+    if j["state"] == SW.UNREAD:
+        raise stage_map.Stop(2, "dense stage quiet census is incomplete: %s" % "; ".join(j["unread"][:4]))
+    say("dense stage site_census QUIET over %d map(s)" % len(reading.get("maps") or []))
+    return j
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="walk_dense_stage.py")
     ap.add_argument("--game", required=True, help="game name (ArchBig, ArchSmall, Steve1, Steve2, Steve3)")
@@ -131,6 +146,7 @@ def main(argv=None):
         if rc != 0:
             return rc
         clear_undestroyables(c, save, say)
+        verify_quiet_site(c, say)
         return 0
     except stage_map.Stop as e:
         say("%s: %s" % ("REFUSED" if e.code == 1 else "COULD NOT LOOK", e.why))

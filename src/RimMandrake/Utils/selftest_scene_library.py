@@ -1863,6 +1863,19 @@ def t_a_run_reads_the_paused_game_once_before_it_starts():
     must(n == 1, "the run read the bridge status %d times before its start: %s" % (n, before))
 
 
+def t_scene_open_accepts_declared_interferers():
+    """scene.open accepts needs['declared'] (site_watch declarations), validates its entries, and carries them to
+    site.json so a scene that legitimately stages fires or its own game condition is not turned into ENVIRONMENT FAULT."""
+    decl = [{"kind": "fire", "why": "the scene stages active grass fires for the walk"},
+            {"kind": "condition", "def": "RM_SmokySky", "why": "the scene raises Ignition's smoky sky condition"}]
+    W, s = opened(declared=decl)
+    must(s._declared == decl, "s._declared not stored: %r" % (s._declared,))
+    s.close()
+    must(s.site_reading and s.site_reading.get("declared") == decl, "site_reading missing declared: %r" % (s.site_reading,))
+    refused("BAD_ARGS", scene.open, "ArchSmall", needs={"declared": [{"kind": "fire", "why": "short"}]})
+    refused("BAD_ARGS", scene.open, "ArchSmall", needs={"declared": "not-a-list"})
+
+
 def main():
     ticket = [test_open_refuses_unknown_game, test_open_refuses_game_held, test_open_refuses_owner_hold, test_open_refuses_session_open,
               test_open_refuses_mod_not_loaded, test_open_refuses_wrong_build, test_open_refuses_canonical_save, test_open_refuses_fixture_missing,
@@ -1900,7 +1913,7 @@ def main():
             t_act_explode_sends_explosion_at, t_act_tune_writes_settings_and_extensions,
             t_act_draft_fire_excavate_vent_gas_and_counts, t_act_damage_allows_explicit_player_target,
             t_a_humanlike_cast_is_the_fixed_cast,
-            t_focus_and_screen_shot_capture_without_explored, t_screen_shot_saves_its_crop_from_wsl, t_screen_shot_reads_a_raw_file_still_being_written, t_a_short_run_is_read_soon, t_a_run_reads_the_paused_game_once_before_it_starts]
+            t_focus_and_screen_shot_capture_without_explored, t_screen_shot_saves_its_crop_from_wsl, t_screen_shot_reads_a_raw_file_still_being_written, t_a_short_run_is_read_soon, t_a_run_reads_the_paused_game_once_before_it_starts, t_scene_open_accepts_declared_interferers]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

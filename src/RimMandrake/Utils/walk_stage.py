@@ -269,6 +269,13 @@ def load_config(mod, path=None, root=REPO):
                     # 2026-12-13: northstar_site.py reloaded a site of 2026-11-29); [] says it loads none
                     bad.append("rebuild step %d (run) needs `loads`: the saves it loads that it did not write, [] for "
                                "none" % i)
+    decl = c.get("declared")
+    if decl is not None:
+        import site_watch as SW
+        if not isinstance(decl, list):
+            bad.append("`declared` must be a list of site_watch declarations")
+        else:
+            bad += ["declared: %s" % e for e in SW.check_declared(decl)]
     if bad:
         raise Stop("config", "%s: %s" % (p, "; ".join(bad)))
     if c.get("layout"):
@@ -488,6 +495,7 @@ def stage_job(cfg, action, name, mod, game=None, despite=None):
     return {"do": "stage", "action": action, "save": name, "resave": resave_name(cfg["save"]),
             "signposts": cfg.get("signposts") or ([post] if post else []),
             "rebuild": stamped(on_game(cfg.get("rebuild"), game), stamp), "stations": cfg["stations"], "mod": mod,
+            "declared": list(cfg.get("declared") or []),
             "save_as": "%s_%s" % ((cfg.get("rebuild") or {}).get("save_as") or cfg["save"], stamp),
             "despite": despite.strip() if isinstance(despite, str) and despite.strip() else None}
 
@@ -720,9 +728,13 @@ def joint_config(cfgs, save=None):
         rebuild = {"steps": steps, "save_as": "JOINT_%s_REBUILT" % "_".join(mods)}
     import walk_order
     posts = [p for m, c in cfgs if (p := walk_order.signpost(m, c))]
-    return {"save": save or "JOINT_%s_WALK" % "_".join(mods), "mods": mods, "rebuild": rebuild, "signposts": posts,
-            "stations": [dict({"mod": r["mod"], "n": r["n"], "name": r["name"], "rect": r["rect"]},
-                              **({"holds": r["holds"]} if r.get("holds") else {})) for r in rows]}
+    declared = [dict(d) for _m, c in cfgs for d in (c.get("declared") or [])]
+    out = {"save": save or "JOINT_%s_WALK" % "_".join(mods), "mods": mods, "rebuild": rebuild, "signposts": posts,
+           "stations": [dict({"mod": r["mod"], "n": r["n"], "name": r["name"], "rect": r["rect"]},
+                             **({"holds": r["holds"]} if r.get("holds") else {})) for r in rows]}
+    if declared:
+        out["declared"] = declared
+    return out
 
 
 def joint_offer(stages):
@@ -1570,7 +1582,7 @@ def _stage(job, call, res, step):
             # starts, and a breach makes the look SITE (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED)
             import site_watch as SW
             doc["site"] = SW.census(lambda tool, params: call(tool, **params), trigger="walk_stage capture")
-            doc["declared"] = list(WL.WALK_DECLARED)
+            doc["declared"] = list(WL.WALK_DECLARED) + list(job.get("declared") or [])
             WL.write_stations(job["out"], doc)
             have = WL.present(job["out"], doc)
             res["tiles"] = {k: have[k] for k in ("files", "planned")}

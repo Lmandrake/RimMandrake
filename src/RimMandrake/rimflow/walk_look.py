@@ -349,9 +349,9 @@ def site_line(site):
     """The quiet reading's line in each judge's prompt: the state, its tick and maps, and what the walk excuses."""
     if not isinstance(site, dict):
         return None
-    return "the quiet reading taken with these pictures reads %s at tick %s over %s map(s) (no hostile, lord, fire or " \
-           "downed colonist)%s" % (site.get("state"), site.get("tick"), site.get("maps"),
-                                   "; excused: " + "; ".join(site["excused"]) if site.get("excused") else "")
+    return "the quiet reading taken with these pictures reads %s at tick %s over %s map(s) (no undeclared hostile, lord, " \
+           "fire or downed colonist)%s" % (site.get("state"), site.get("tick"), site.get("maps"),
+                                           "; excused: " + "; ".join(site["excused"]) if site.get("excused") else "")
 
 
 # ------------------------------------------------------------------ the answer
