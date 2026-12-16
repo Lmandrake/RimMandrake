@@ -16,6 +16,7 @@ from selftest_work_router import snapshot, NOW
 
 
 def config():
+    # budget: fixture
     return dict(enabled=True, max_queued=2, stalled_s=1200, entries=[
         dict(key="docs", task="Read one document for contradictions; fix a concrete error with evidence.",
              sources=["design/*.md"], providers=["codex", "gemini", "claude"], max_queued=1)])
@@ -97,7 +98,7 @@ def t_stalled_reserve_work_rings_operations():
         assert signals[-1][0]==key, "outside consumption is no reserve progress"
         # The real incident route and fold deduplicate signals and send Operations.
         import incident as I
-        table=json.loads((RW.HERE/"alarm_routes.json").read_text())
+        table=I.load_table()
         assert I.route_of(table,key)["reader"]=="Operations"
         journal=root/"told.jsonl"
         for key,why,at in signals: I.signal(dict(incident={"enabled":True}),key,why,at,path=str(journal))
@@ -205,7 +206,7 @@ def t_incident_standing_holds_on_unknown_and_clears_on_progress():
             assert I.standing_of(st['standing'],key,NOW+1300,2700)=='stale'
             (root/'burn_mode.json').write_text(json.dumps(burn(NOW+1300,state='off')))
             assert RW.standing(NOW+1300)==[]
-        table=json.loads((RW.HERE/'alarm_routes.json').read_text())
+        table=I.load_table()
         signal=dict(kind=key,metric=key,why='load line',told_at=I.iso(NOW+1300))
         status=dict(t=NOW+1300,points={},alarms={})
         first=I.step(table,[signal],status,NOW+1300,standing={'reserve-work':dict(t=NOW+1300,keys=[key])})
