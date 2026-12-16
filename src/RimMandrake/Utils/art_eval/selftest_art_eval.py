@@ -853,6 +853,25 @@ def departures_checks():
             check("a departure the edited description no longer states is dropped at card time",
                   s3["departures"] == ["Long hollow fangs"], s3)
             check("audit-briefs passes a current grounded brief", C.audit_briefs(["RM_Flamefang"], {"RM_Flamefang": desc}) == [])
+            facing = C.apply_brief(dict(spec, subject="RM_Flamefang_n",
+                                       artpipe_job="arteval_RM_Flamefang_s1r3_n",
+                                       departures=["old invented departure"], earth_body_named=False))
+            check("a facing-audit card uses the race brief instead of stale saved departures",
+                  facing["departures"] == ["Long hollow fangs", "A ridge of bony spines down the back"], facing)
+            variant = C.apply_brief(dict(spec, subject="RM_Flamefang_n__alternate",
+                                        artpipe_job="direct_whole_RM_Flamefang_r1_n",
+                                        description="A venomous snake. Its fangs are long and hollow.",
+                                        departures=["old invented departure"]))
+            check("a tagged facing variant re-grounds the race brief against the current description",
+                  variant["departures"] == ["Long hollow fangs"], variant)
+            (Path(td) / "RM_Flamefang_n.json").write_text(json.dumps({
+                "departures": [{"feature": "Long hollow fangs", "quote": "fangs are long and hollow"}],
+                "earth_body_named": True, "body_plan": "serpent",
+                "prompt_version": {"tag": C.BRIEF_TAG}}))
+            literal = C.apply_brief(dict(spec, subject="RM_Flamefang_n", departures=["stale"]))
+            check("a literal name ending in n keeps its own brief without audit-tag evidence",
+                  literal["departures"] == ["Long hollow fangs"] and literal["earth_body_named"] is True, literal)
+
         finally:
             C.BRIEFS = old
 

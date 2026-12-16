@@ -443,7 +443,8 @@ def apply_brief(spec: dict) -> dict:
     """Copy the subject's brief onto the spec: departures (feature strings, re-grounded against THIS spec's
     description, so a description edited since the brief drops what it no longer states), earth_body_named,
     body_plan. A brief from an older prompt sets `departures_stale` and no departures."""
-    bf = BRIEFS / f"{spec.get('subject', '').split('__')[0]}.json"
+    from shadow import row_id  # one subject identity for the sheet and its facing-audit card
+    bf = BRIEFS / f"{row_id(spec)}.json"
     if not bf.is_file():
         return spec
     b = json.loads(bf.read_text())
