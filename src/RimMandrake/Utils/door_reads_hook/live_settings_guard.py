@@ -37,8 +37,7 @@ def install(root, report):
         path = os.fsdecode(path)
         if path.startswith("file:"):
             path = unquote(urlsplit(path).path)
-        if cwd:  # a relative name resolves as the process cwd does: os.getcwd() costs most of an unmatched open
-            path = os.path.join(cwd, path)
+        path = os.path.join(cwd or os.getcwd(), path)
         if os.path.basename(path) not in basenames and not os.path.islink(path):
             return
         resolved = os.path.realpath(path)
