@@ -250,6 +250,35 @@ def t_a_half_made_clone_holding_work_is_never_destroyed(w):
     case_half_with_unreadable_git(w)
 
 
+def t_a_test_never_writes_the_real_retired_trees(w):
+    # the failure that happened (2026-12-01..08): a selftest that named no RM_RETIRED_TREES left twelve
+    # SOME_ITEM_TO_BUILD.det.halfcheckout-<time> folders in the agent storage root's retired-trees. Here the "real" root is
+    # a fixture (AGENT_STORAGE_ROOT), and a clone holding work is set aside with no RM_RETIRED_TREES named.
+    fake_root = os.path.join(os.path.dirname(w.pool), "agent-storage")
+    os.makedirs(fake_root)
+    d = w.dest("K_NO_RETIRED_ENV")
+    git(w.pool, "clone", "-q", "--no-checkout", w.origin, d)
+    with open(os.path.join(d, "untracked.txt"), "w") as fh:
+        fh.write("work\n")
+    saved = {k: os.environ.pop(k, None) for k in ("RM_RETIRED_TREES", "AGENT_STORAGE_ROOT")}
+    os.environ["AGENT_STORAGE_ROOT"] = fake_root
+    os.environ["RM_DETACHED_POOL"] = w.pool
+    try:
+        root = DH.retired_trees_root()
+        got, line = DH.take_clone("K_NO_RETIRED_ENV", runner=w.runner)
+    finally:
+        for k in ("RM_DETACHED_POOL", "AGENT_STORAGE_ROOT"):
+            os.environ.pop(k, None)
+        for k, v in saved.items():
+            if v is not None:
+                os.environ[k] = v
+    real = os.path.join(fake_root, "retired-trees")
+    kept = [n for r in (root, os.path.join(w.pool, "retired-trees")) for n in w.aside(r, "K_NO_RETIRED_ENV")]
+    check(not os.listdir(fake_root) and not root.startswith(fake_root) and w.usable(got) and len(kept) == 1,
+          "a-test-never-writes-the-real-retired-trees: a test naming no RM_RETIRED_TREES sets aside into %s, not %s; "
+          "the real one holds %s (%s)" % (root, real, os.listdir(fake_root), line[:120]))
+
+
 def t_a_set_aside_half_checkout_with_no_work_is_not_stranded(w):
     # the failure that happened (2026-12-04T15:36Z): two set-aside checkouts, every file "D ", rang disk.pool_breach = 2
     sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
@@ -408,6 +437,7 @@ def main():
         t_a_directory_with_no_git_is_moved_aside_and_replaced(w)
         t_a_stale_lock_file_never_blocks_a_launch(w)
         t_a_set_aside_half_checkout_with_no_work_is_not_stranded(w)
+        t_a_test_never_writes_the_real_retired_trees(w)
         t_a_half_made_clone_is_never_copied_to_another_disk(w)
         t_a_disk_that_cannot_be_read_is_could_not_look_not_another_disk(w)
         t_a_launch_says_what_it_does_before_a_slow_step(w)

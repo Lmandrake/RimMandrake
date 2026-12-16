@@ -884,10 +884,23 @@ def _restore_into(item, bundle, unit, clone, restorer=None):
     return "restored the work of run %s from %s%s" % (unit, bundle, "; NOT restored: " + "; ".join(bad) if bad else "")
 
 
+_TEST_RETIRED_TREES = []
+
+
 def retired_trees_root():
-    """The agent storage root's retired-trees folder (a half-made clone that holds work is moved here, never deleted)."""
+    """The agent storage root's retired-trees folder (a half-made clone that holds work is moved here, never deleted).
+    A test process (test_process.under_test) that names no RM_RETIRED_TREES gets a temp folder of its own, made once per
+    process, never the real one: 2026-12-01..08, the syncfail case of selftest_codex_review_fixes.py left twelve
+    SOME_ITEM_TO_BUILD.det.halfcheckout-<time> folders (each an empty .git) in the real retired-trees
+    (promise a-test-never-writes-the-real-retired-trees, selftest_take_clone_half_made.py)."""
     if os.environ.get("RM_RETIRED_TREES"):
         return os.environ["RM_RETIRED_TREES"]
+    import test_process
+    if test_process.under_test():
+        if not _TEST_RETIRED_TREES:
+            import tempfile
+            _TEST_RETIRED_TREES.append(tempfile.mkdtemp(prefix="rm_retired_trees_of_a_test_"))
+        return _TEST_RETIRED_TREES[0]
     sys.path.insert(0, os.path.expanduser("~/dev/Lodestar/bin/lib"))
     import agent_storage
     return agent_storage.subdir("retired-trees", create=True)

@@ -486,11 +486,14 @@ def syncfail():  # RIMMANDRAKE_REFUSE_STALE_DET_CLONE_WHEN_SYNC_FAILS
     os.environ["RM_DETACHED_POOL"] = pool
     try:
         os.makedirs(os.path.join(pool, "clones", ITEM + ".det", ".git"))
+        # a whole clone has its ./sync: without it the clone is half-made, take_clone set it aside (into the REAL
+        # retired-trees, 2026-12-01..08) and this case never reached the failing ./sync it is named for
+        open(os.path.join(pool, "clones", ITEM + ".det", "sync"), "w").close()
         try:
             DH.take_clone(ITEM, runner=lambda argv, **kw: R(1, "", "CONFLICT"))
             refused = False
-        except RuntimeError:
-            refused = True
+        except RuntimeError as e:
+            refused = "./sync failed" in str(e)
     finally:
         os.environ.pop("RM_DETACHED_POOL", None)
     check(refused, "syncfail: a reused clone whose ./sync failed is refused")

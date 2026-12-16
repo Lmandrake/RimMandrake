@@ -48,3 +48,9 @@ take_clone reused any pool directory that had a `.git`. A hand moved the clone a
 - **a-set-aside-half-checkout-with-no-work-is-not-stranded.** A `.halfcheckout-` clone that holds only `.git`, with every
   status entry a deletion, reads nothing unpushed, so `disk.pool_breach` does not count it. A reuse still passes it over.
   A set-aside clone that holds a file, and any other clone with deleted files, reads dirty.
+- **a-test-never-writes-the-real-retired-trees.** A test process (`test_process.under_test`: run_selftests.py's mark, a
+  program named selftest*.py, or a child of one) that names no `RM_RETIRED_TREES` gets a temp folder of its own from
+  `retired_trees_root`, never the agent storage root's retired-trees. The measured case: 2026-12-01..08, the `syncfail` case of
+  `selftest_codex_review_fixes.py` gave take_clone a fake clone (an empty `.git`, no `./sync`), so it was half-made, and
+  twelve `SOME_ITEM_TO_BUILD.det.halfcheckout-<time>` folders landed in the real retired-trees. Red on the base: the set-aside
+  clone lands in the agent storage root's retired-trees.
