@@ -1028,6 +1028,103 @@ def t_publish_failure_keeps_finished_fix_and_retries_without_another_session():
     assert ticket not in (repo / GW.STATUS_REL).read_text().split("## Waiting for Conductor", 1)[1]
 
 
+def t_kept_branch_names_are_valid_git_refs_even_for_colon_bearing_tickets():
+    """2026-12-09: a kept quiet-scan or whole-job ticket id carrying a ':' (e.g. the claim_key
+    `quiet_scan:src/RimMandrake/foo.py`) built a branch name with that ':' still in it. Git refuses
+    such a push (':' is the refspec src/dst separator), so `push_kept_branch` raised and the finished
+    fix's branch never reached origin while still being reported kept. `sanitize_ref_branch` must turn
+    every ticket id this worker can see (quiet_scan:, whole_job:, a plain ticket id) into a name that
+    `git check-ref-format` accepts, and `keep_failed_fix` -> `push_kept_branch` must actually land that
+    branch on origin."""
+    GW = _gw()
+    repo = Path(_make_fake_repo("kept_branch_colon"))
+
+    def git(*args, cwd=repo):
+        return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True).stdout
+
+    upstream = Path(TMP) / "kept_branch_colon_origin.git"
+    git("init", "-b", "main")
+    git("init", "--bare", "-b", "main", str(upstream))
+    git("config", "user.name", "Fixture")
+    git("config", "user.email", "fixture@example.invalid")
+    git("remote", "add", "origin", str(upstream))
+    fixed = "fixed.py"
+    (repo / fixed).write_text("# old\n")
+    git("add", fixed)
+    git("commit", fixed, "-m", "fixture base")
+    git("push", "origin", "main")
+
+    def check_one(ticket, binary_tag):
+        (repo / fixed).write_text("# fixed %s\n" % binary_tag)
+        folder = Path(TMP) / ("kept_branch_colon_folder_" + binary_tag)
+        folder.mkdir(parents=True, exist_ok=True)
+        base, tree = GW.save_fix_patch(repo, folder, [fixed])
+        record = GW.claim_end(ticket, "Fixture", "claim-" + binary_tag, NOW, "publish_failed",
+                              "publish failed: fixture", log_lines_delta=1)
+        pending = GW.keep_failed_fix(repo, folder, (base, tree), [fixed], record, "fixture output\n", None)
+        assert "branch_error" not in record, (
+            "push_kept_branch raised for ticket %r: %s" % (ticket, record.get("branch_error")))
+        branch = record["branch"]
+        rc = subprocess.run(["git", "check-ref-format", "refs/heads/" + branch]).returncode
+        assert rc == 0, "sanitize_ref_branch produced an invalid ref %r for ticket %r (rc=%d)" % (
+            branch, ticket, rc)
+        shown = git("show", "refs/heads/" + branch + ":" + fixed, cwd=upstream)
+        assert shown == ("# fixed %s\n" % binary_tag).encode(), (ticket, branch, shown)
+        GW.clean_publish_attempt(repo, folder, pending)
+        return branch
+
+    # Worst case over every branch-name source this worker builds: a plain ticket id, a
+    # "quiet_scan:<path>" claim key (the reported bug, ':' plus '/'), and a "whole_job:<name>" claim
+    # key (prefixed to "whole-jobs/<name>" before sanitizing). Left out: ticket ids containing the
+    # other git-ref-illegal characters (space ~ ^ ? * [ \ .. @{); sanitize_ref_branch's own fuzz check
+    # below covers those over 500 random cases instead of one fixed id per case here.
+    cases = [
+        ("RM_PLAIN_TICKET", "plain"),
+        (GW.quiet_scan_claim_key("src/RimMandrake/foo.py"), "quiet"),
+        (GW.whole_job_claim_key("RM_SOMETHING-abcd1234"), "whole"),
+    ]
+    seen_branches = set()
+    for ticket, tag in cases:
+        branch = check_one(ticket, tag)
+        assert branch not in seen_branches, (branch, seen_branches)
+        seen_branches.add(branch)
+    # Only the fixture file this test touches must be clean after each kept-and-cleaned cycle; the
+    # repo fixture also seeds untracked support files (hands_off.txt, mod_owner_hold.json, ...) that
+    # no step here ever adds, so they stay untracked on purpose and are not part of this check.
+    assert git("status", "--porcelain", "--", fixed) == b"", git("status", "--porcelain", "--", fixed)
+    print("t_kept_branch_names_are_valid_git_refs_even_for_colon_bearing_tickets: %d ticket-id cases, "
+          "0 git check-ref-format failures" % len(cases))
+
+
+def t_sanitize_ref_branch_holds_over_fuzzed_bad_ref_characters():
+    """Fuzz sanitize_ref_branch over every character git-check-ref-format(1) refuses (control chars,
+    space, ~ ^ : ? * [ \\, '..', '@{', a '.'-only component, a component ending '.lock') mixed with
+    ordinary ticket-id characters, and prove every output passes `git check-ref-format` for
+    `refs/heads/gemini-worker/<sanitized>` -- the exact ref push_kept_branch builds."""
+    import random
+
+    GW = _gw()
+    random.seed(20261213)  # fixed seed: deterministic, reproducible worst-case report
+    bad_chars = " ~^:?*[\\\t\x01\x1f\x7f@{}.." + "abcXYZ019/_-"
+    cases = 500
+    worst_len = 0
+    checked = 0
+    fails = []
+    for _ in range(cases):
+        n = random.randint(1, 60)
+        raw = "".join(random.choice(bad_chars) for _ in range(n))
+        branch = "gemini-worker/" + GW.sanitize_ref_branch(raw)
+        worst_len = max(worst_len, len(branch))
+        checked += 1
+        rc = subprocess.run(["git", "check-ref-format", "refs/heads/" + branch],
+                            capture_output=True).returncode
+        if rc != 0:
+            fails.append((raw, branch))
+    print("t_sanitize_ref_branch_holds_over_fuzzed_bad_ref_characters: checked=%d worst_len=%d limit=%d "
+          "fails=%d" % (checked, worst_len, cases, len(fails)))
+    assert not fails, fails[:5]
+
+
 def t_landed_fix_recovers_failed_end_record():
     import selftest_gemini_worker_slots as S
 
@@ -2735,6 +2832,8 @@ def main():
         t_concurrent_fresh_reads_keep_separate_verdicts,
         t_status_file_reports_pass_and_lands_only_on_results,
         t_publish_failure_keeps_finished_fix_and_retries_without_another_session,
+        t_kept_branch_names_are_valid_git_refs_even_for_colon_bearing_tickets,
+        t_sanitize_ref_branch_holds_over_fuzzed_bad_ref_characters,
         t_landed_fix_recovers_failed_end_record,
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
         t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk,

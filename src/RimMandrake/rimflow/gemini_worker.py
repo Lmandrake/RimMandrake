@@ -2260,6 +2260,29 @@ def quiet_scan_claim_key(rel_path):
     return "quiet_scan:" + _strip_dot_slash(str(rel_path))
 
 
+_REF_BAD_CHARS_RE = re.compile(r'[\x00-\x1f\x7f\t :?*\[\\^~]')
+
+
+def sanitize_ref_branch(name):
+    """Turn an arbitrary ticket/path string into a valid git branch name (git-check-ref-format(1) rules):
+    no control chars, space, ~ ^ : ? * [ \\, no "..", no "@{", no empty/"."-only path component, no
+    component ending ".lock", no leading/trailing/doubled "/". Deterministic and readable: bad
+    characters become "_" in place, so two different inputs rarely collide and a human can still read
+    the ticket/path inside the branch name."""
+    parts = [p for p in name.split("/") if p != ""]
+    cleaned = []
+    for part in parts:
+        part = _REF_BAD_CHARS_RE.sub("_", part)
+        part = part.replace("@{", "_")
+        while ".." in part:
+            part = part.replace("..", "_")
+        part = part.strip(".")
+        if part.endswith(".lock"):
+            part = part[:-len(".lock")] + "_lock"
+        cleaned.append(part or "_")
+    return "/".join(cleaned) or "_"
+
+
 def _repo_review_status(repo):
     """Read (clean_hashes_by_path, flagged_paths) from `repo/infrastructure/state/code_review`."""
     rec_dir = os.path.join(repo, "infrastructure", "state", "code_review")
@@ -3559,7 +3582,7 @@ def keep_failed_fix(repo, folder, snapshot, paths, record, output, fresh_read, *
     log_path.write_text(output, encoding="utf-8")
     ticket = record["ticket"]
     job = ticket.removeprefix(whole_job_claim_key(""))
-    branch = "gemini-worker/" + ("whole-jobs/" + job if job != ticket else ticket)
+    branch = "gemini-worker/" + sanitize_ref_branch("whole-jobs/" + job if job != ticket else ticket)
     record.update(patch_path=str(patch_path), log_path=str(log_path), branch=branch)
     pending = {"paths": paths, "tree": tree, "record": record, "cleanup": [base, paths], "fresh_read": fresh_read}
     if in_slot:
