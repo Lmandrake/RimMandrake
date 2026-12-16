@@ -415,6 +415,45 @@ def t_standing_conductor_log_watcher():
           "standing-conductor-log-watcher: hook_main wires default_conductor_log() automatically")
 
 
+def t_an_idle_poll_reads_no_unchanged_door():
+    """Each 3 s poll of an idle waiter asked the owner door whole (inbox.jsonl and marks.jsonl replayed, 2 reads a poll)
+    though neither file had changed. The door is read again only when one of its files changed; a line written mid-wait
+    still wakes the window at the next poll."""
+    import owner_door as OD
+    door = os.path.join(STATE, "owner_door")
+    shutil_rm = __import__("shutil").rmtree
+    shutil_rm(door, ignore_errors=True)
+    OD.say("before the wait", who="OWNER", root=door, spawn=False, date=lambda *a, **k: type("R", (), {
+        "returncode": 0, "stdout": "2026-12-16 08:00:00 PST"})())
+    OD.take_for(RW.door_key("S-door"), door)          # shown to this session already: not pending
+    reads, real = [], OD._read_jsonl
+    polls = [0]
+
+    def counting(path):
+        reads.append(os.path.basename(path))
+        return real(path)
+
+    def sleep(_s):
+        polls[0] += 1
+        if polls[0] == 20:                            # a new line of his arrives mid-wait
+            OD.say("NEW_WORDS_MID_WAIT", who="OWNER", root=door, spawn=False, date=lambda *a, **k: type("R", (), {
+                "returncode": 0, "stdout": "2026-12-16 08:01:00 PST"})())
+    t = iter(range(0, 200)).__next__
+    OD._read_jsonl = counting
+    try:
+        code, text = RW.wait("S-door", 4242, root=STATE, me=99, clock=lambda: t(), sleep=sleep, max_wait=100,
+                             alive=lambda pid: True)  # budget: fixture
+    finally:
+        OD._read_jsonl = real
+    check(code == 2 and "NEW_WORDS_MID_WAIT" in text and polls[0] == 20,
+          "an-idle-poll-reads-no-unchanged-door: a line written mid-wait wakes the window at the next poll")
+    # 20 idle polls: the old code read the door's two files at each (44 reads with the wake); now the door is read at
+    # the first poll, again only when a file changed, and by the delivery's take.
+    check(len(reads) <= 8, "an-idle-poll-reads-no-unchanged-door: %d door file reads over 20 idle polls and one wake"
+          % len(reads))
+    shutil_rm(door, ignore_errors=True)
+
+
 def main():
     t_the_whole_last_message()
     t_could_not_look_is_said()
@@ -426,6 +465,7 @@ def main():
     t_the_window_reads_it_whole()
     t_a_wake_is_never_lost()
     t_standing_conductor_log_watcher()
+    t_an_idle_poll_reads_no_unchanged_door()
     passed = sum(ok for ok, _ in RESULTS)
     for ok, what in RESULTS:
         print("%s  %s" % ("ok  " if ok else "FAIL", what))

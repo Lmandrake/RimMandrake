@@ -548,6 +548,47 @@ def _door_waiting(session_id, root=None):
         return False
 
 
+def _door_files(root=None):
+    """-> the door's two files (inbox, marks), or None when the door cannot be named (a test door, an unreadable rule)."""
+    try:
+        import owner_door
+        _, inbox, marks = owner_door._paths(_door_root(root))
+        return inbox, marks
+    except Exception:  # noqa: BLE001 - None: every poll asks the door itself
+        return None
+
+
+def _door_sig(files):
+    """-> what tells a change of the door's files: each file's inode, size and mtime (None when it is missing). Both files
+    are append-only (the door's page), so a line or a mark that was written changes the size."""
+    out = []
+    for p in files:
+        try:
+            st = os.stat(p)
+            out.append((st.st_ino, st.st_size, st.st_mtime_ns))
+        except OSError:
+            out.append(None)
+    return tuple(out)
+
+
+def _door_watch(session_id, root=None):
+    """-> a callable that answers _door_waiting, asking the door again only when one of its files changed since the last
+    answer. An idle waiter polls every POLL_S for up to MAX_WAIT_S: without this, each poll replayed both files whole."""
+    files = _door_files(root) if session_id else None
+    seen = []
+
+    def waiting():
+        if files is None:
+            return _door_waiting(session_id, root)
+        sig = _door_sig(files)
+        if seen and seen[0] == sig:
+            return seen[1]
+        ans = _door_waiting(session_id, root)
+        seen[:] = [sig, ans]
+        return ans
+    return waiting
+
+
 def _door_take(session_id, root=None):
     """-> the door's unread lines for this session, word for word, marked shown to it (read at its next Stop); "" for
     none. A door that cannot be read says so in one line."""
@@ -791,11 +832,12 @@ def wait(session_id, window_pid, root=None, me=None, clock=time.time, sleep=time
         if log_path:
             init_log_cursor(log_path, root, clock=clock)
     end = clock() + max_wait
+    door_waiting = _door_watch(session_id, root)
     while clock() < end:
         if not alive(window_pid):
             _disarm_if_mine(me, root)
             return 0, "the window is gone"
-        runs, door, log_new = has_pending(root), _door_waiting(session_id, root), _log_waiting(log_path, root)
+        runs, door, log_new = has_pending(root), door_waiting(), _log_waiting(log_path, root)
         ready, block, memo = (runs or door or log_new) and not hold(), None, None
         if ready and state and runs:
             block = _state_text(state)
