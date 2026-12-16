@@ -18,13 +18,13 @@ Driver: detached run RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO, seat
 
 - Owed from the blind challenge: none on record. Owed from the road back: none on record (`unrun.jsonl`).
 - Red-seen records for the live deciders of `live_direct_sun_scenes.py` and `live_direct_sun_angle.py` (each needs a planted mod fault, a DLL build and a live run; visit 1 left it owed too). The toy world's planted faults (`selftest_live_direct_sun_scenes.py`, every one CAUGHT) are the offline proof; no `red-seen` row was written for the sc_ checks.
-- The labelled walk savegame for his walk is not built: DirectSun has no walk script and no `walk_stage.json`, the six range bays are staged on throwaway scene maps (not a dense labelled map), and the mod's drawing was reworked while this run stood. It is a separate build (stations for the 19 checks, signs, START and AFTER twins, a fresh judge's look). Until it exists, `savegame` reads none and the exit is not met.
+- The labelled walk savegame is built (2026-12-15, continuation 2): `src/RimMandrake/CreatureBehaviors/walk_build_direct_sun.py` stages seven stations on one fixed-sun Desert map (the casters and their lees, a mountain and its band with a half-and-half camp, a ridge, sand beside paving, a tree START and AFTER, the settings sign) and saves it; `walk_twins.py check` reads ok (7 signs, 1 aftermath with its START twin). `walk_stage.py DirectSun --game ArchSmall --rebuild` reads NOT READY: its fresh judge's look names defects, several of them the drawn shade's own art (the tent's halo, the mast's slab, the band's soft edge, the crown shade as a box) and the parasol and goggles art, which are the owner's. Exit stays unmet until that look reads READY or the Conductor decides the open art lines.
 - Strange things: none seen outside the bars (`strange.jsonl` is empty).
 
 ## Exit
 ```
 ingame_rows: {sc_sun_by_height: pass, sc_sun_stands_still: pass, sc_cover_at_two_heights: pass, sc_lee_of_solids: pass, sc_creature_lee_moves: pass, sc_crown_disc_and_felling: pass, sc_mountain_bulk_and_height: pass, sc_mountain_band_drawn: pass, sc_crops_in_shade: pass, sc_panels_in_shade: pass, sc_readouts_name_cause: pass, sc_animals_dash: pass, sc_colonist_shade_path: pass, sc_sand_glare: pass, sc_air_heat_not_cooled: pass, sc_settings_each_off: pass, sc_whole_mountain_camp: pass, sc_band_takes_heat_and_light: pass, sc_drawn_shade: pass}
 strange_open: 0
-savegame: none (owed: the labelled walk save is not built)
+savegame: D:\ClaudeWork\rimmandrake\instances\b\Saves\DIRECTSUN_0.1.0_WALK_REBUILT_20261215_162335.rws
 exit_met: false
 ```

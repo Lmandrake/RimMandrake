@@ -1,0 +1,170 @@
+{
+  "mod": "DirectSun",
+  "why": "Visit 2 of 0.1.0 (2026-12-15): the walk map that src/RimMandrake/CreatureBehaviors/walk_build_direct_sun.py builds on one fresh fixed-sun Desert map (a mid-sun tile, E 25 to 45) with the stage-6 scenes' own staging helpers. One map has one sun, so every station stands on the same sun and 50 cells and more from the others. No station shows a raid. The tree's crown is the one aftermath: a standing tree (START) and the same tree felled (AFTER). What a station cannot show (the Mod Settings screen, the Forge's air heat, the herds' dashes, a walking colonist's path in the shade, the sun standing still over a day) is decided by the stage-6 checks and named in the signs. Rects are what walk_build_direct_sun.py reports on its 200 x 200 map.",
+  "save": "DIRECTSUN_0.1.0_WALK_REBUILT_20261215_162335",
+  "rebuild": {
+    "why": "one fresh fixed-sun Desert map, every station built by walk_build_direct_sun.py, which saves DIRECTSUN_0.1.0_WALK; the load step loads it back",
+    "steps": [
+      {
+        "run": "src/RimMandrake/CreatureBehaviors/walk_build_direct_sun.py",
+        "args": [
+          "{out}",
+          "--save",
+          "DIRECTSUN_0.1.0_WALK",
+          "--record-as",
+          "DIRECTSUN_0.1.0_WALK_REBUILT"
+        ],
+        "loads": []
+      },
+      {
+        "load": "DIRECTSUN_0.1.0_WALK"
+      }
+    ],
+    "save_as": "DIRECTSUN_0.1.0_WALK_REBUILT"
+  },
+  "stations": [
+    {
+      "number": 1,
+      "name": "D1 The casters and their lees",
+      "rect": [
+        31,
+        31,
+        29,
+        29
+      ],
+      "bars": [
+        "inv_cover",
+        "cover_takes_sun",
+        "inv_wall_lee",
+        "inv_standing_lee_casters",
+        "solid_things_cast_lee",
+        "sun_felt_by_height",
+        "inv_direct_sun_heat",
+        "drawn_shade_is_real_shade",
+        "inv_fixed_sun"
+      ],
+      "look": "A wall, a sandstone rock, the long-shade mast, the lure awning, a shade tent and a colonist under a parasol on open soil, one colonist in the wall's lee, one just past it and one under the tent. The wall, the rock and the mast each throw one soft shadow along the same fixed sun (the mast's is the longest); the awning and the tent shade the ground under them; the base game's own clock shadows are gone.",
+      "test_now": "Select each colonist and read the sun lines in the inspect pane: the colonists in the wall's lee and under the tent read far less sun heat than the one past the lee.",
+      "holds": [
+        "RM_LongShadeMast",
+        "RM_LureAwning",
+        "RM_ShadeTent"
+      ]
+    },
+    {
+      "name": "D2 A mountain, its band of shade and a camp across the band's edge",
+      "rect": [
+        119,
+        26,
+        36,
+        46
+      ],
+      "bars": [
+        "inv_mountain_shade",
+        "mountain_long_shadow",
+        "inv_drawn_crown_shadow",
+        "mountain_band_drawn",
+        "inv_shade_takes_light",
+        "shade_takes_light",
+        "inv_shade_readable",
+        "shade_readable"
+      ],
+      "look": "A 16 x 16 sandstone massif (drawn as a dark rock mass under its thick rock roof) with its band of shade behind it, drawn dark and ending in open sun; in the band, a solar panel, a patch of rice and a colonist, and past the band's end, in open sun, the same again.",
+      "test_now": "Hover cells in the band: each reads shade caused by the mountain; the first open cell past the band's end reads open sun, and the drawn dark patch covers the same cells. Select the rice and the panel in the band, then the ones in the open: the band's grow slower and give less power, and their inspect text names the mountain's shade and its share. The colonist in the band reads no sun heat.",
+      "holds": [
+        "Sandstone",
+        "SolarGenerator",
+        "Plant_Rice"
+      ],
+      "number": 2
+    },
+    {
+      "name": "D3 A ridge and its shorter band",
+      "rect": [
+        159,
+        26,
+        16,
+        16
+      ],
+      "bars": [
+        "mountain_long_shadow"
+      ],
+      "look": "A thin three-cell ridge on the same sun as the massif: its band is far shorter.",
+      "test_now": "Compare the band behind the ridge with the one behind the massif: the ridge's is far shorter though the sun is the same.",
+      "holds": [
+        "Sandstone"
+      ],
+      "number": 3
+    },
+    {
+      "number": 4,
+      "name": "D4 Sand beside paving, bare and goggled",
+      "rect": [
+        37,
+        132,
+        17,
+        15
+      ],
+      "bars": [
+        "inv_sand_glare",
+        "sand_glare"
+      ],
+      "look": "Natural sand and paved sand side by side, each with a wall's lee beside it, with three colonists: bare on the sand, bare on the paving, and one in goggles on the sand.",
+      "test_now": "Unpause for a day: the bare colonist on the sand gathers the Glare blind hediff; the one on the paving and the one in goggles gather none. Select a cell in each wall's lee: the sand's lee keeps a floor of exposure and the paving's lee reads none.",
+      "holds": [
+        "Wall"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "D5 A tree's crown on the ground START",
+      "rect": [
+        101,
+        141,
+        19,
+        19
+      ],
+      "bars": [
+        "inv_tree_crowns",
+        "crowns_shade_ground"
+      ],
+      "look": "A grown tree, standing, with its crown's shade on the ground, shifted down-sun from the trunk.",
+      "test_now": "Hover the cells under the crown: each reads shade from the tree's canopy. The same tree, felled, is the AFTER station.",
+      "holds": [
+        "Plant_TreePine"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "D5 A tree's crown on the ground AFTER",
+      "rect": [
+        136,
+        141,
+        19,
+        19
+      ],
+      "bars": [
+        "inv_tree_crowns",
+        "crowns_shade_ground"
+      ],
+      "look": "Bare ground where the tree stood before it was felled: the shade its crown threw is gone.",
+      "test_now": "Hover the cells where the crown lay: each reads open sun, with no shade and no cause."
+    },
+    {
+      "number": 7,
+      "name": "D6 Settings and what the map cannot show",
+      "rect": [
+        8,
+        8,
+        14,
+        8
+      ],
+      "bars": [
+        "inv_settings",
+        "switches_off_cleanly"
+      ],
+      "look": "Not on this map: Options, Mod settings, Direct Sun holds one switch for each part of the mod.",
+      "test_now": "Open the Mod settings screen and switch one part off: the parts that do not own it keep working, and the sentence beside the switch says when it takes effect."
+    }
+  ]
+}

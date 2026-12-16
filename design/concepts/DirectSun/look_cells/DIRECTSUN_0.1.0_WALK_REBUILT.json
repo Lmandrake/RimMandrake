@@ -1,0 +1,34 @@
+{
+ "cells": {
+  "D1_0": {
+   "hash": "faad33342a0697af8cb39b1897054af4d75801ba6f1e7801eda3090d706b932c",
+   "name": "D1 The casters and their lees"
+  },
+  "D2_1": {
+   "hash": "38219d66ac60b0b877ef8edb03c517173cd4cd32b0299a3a5c739efcc349dd1a",
+   "name": "D2 A mountain, its band of shade and a camp across the band's edge"
+  },
+  "D3_2": {
+   "hash": "0f864b7c10cbd48730315bdae7bd0ac9093b9fdd0a4ce91af8205d583dffd0f0",
+   "name": "D3 A ridge and its shorter band"
+  },
+  "D4_3": {
+   "hash": "bcb958c8845fba0be7d05bf48cb54eeef25b754321d6b365b06f72f32446b00f",
+   "name": "D4 Sand beside paving, bare and goggled"
+  },
+  "D5_4": {
+   "hash": "5e6168cf3ecf0883714d46f25ee5d8c2e37b4cd0a72fece1ba86d9453cc9265a",
+   "name": "D5 A tree's crown on the ground START"
+  },
+  "D5_5": {
+   "hash": "78412d7f5652b7e2f7740521f065764e62fa0a9d846cb4cf67e1c577d3eb243e",
+   "name": "D5 A tree's crown on the ground AFTER"
+  },
+  "D6_6": {
+   "hash": "a1979e928d9fb86de00eb0e20b712eb674c5f14e51bebfb06d8efc40b546c23c",
+   "name": "D6 Settings and what the map cannot show"
+  }
+ },
+ "save": "DIRECTSUN_0.1.0_WALK_REBUILT",
+ "staged_at": "2026-12-15T16:24:15-08:00"
+}
