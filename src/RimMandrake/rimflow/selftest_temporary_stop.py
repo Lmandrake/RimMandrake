@@ -224,6 +224,7 @@ def t_pipe_show_prints_two_lists():
 
 
 def t_a_stop_whose_expected_end_has_passed_reads_due():
+    from unittest.mock import patch
     C, p = fresh()
     ts = TS()
     rec = ts.record(["mod:Graffiti"], what="x", why="y", expected_end="2027-01-15 10:00", ages_out="3d",
@@ -234,6 +235,13 @@ def t_a_stop_whose_expected_end_has_passed_reads_due():
     r = C.switches(p, end + 60)[0]
     assert ts.due(r, end + 60) and not ts.due(r, end - 60)
     assert "DUE" in "\n".join(ts.lists([r], end + 60)) and ts.mod_label([r], end + 60).startswith("TEMPORARY STOP DUE")
+    empty_concepts = tempfile.mkdtemp(prefix="due_concepts_", dir=TMP)
+    with patch.dict(os.environ, RM_CONTROL_MODS="Graffiti", RM_CONTROL_CONCEPTS=empty_concepts), \
+            patch.object(C, "game_lines", return_value=[]), \
+            patch("mod_next.tick_reading", return_value=(None, None, "offline")):
+        lines = C.show(p=p, now=end + 60)
+    mod_line = next(line for line in lines if line.startswith("Graffiti "))
+    assert "TEMPORARY STOP DUE" in mod_line, mod_line
 
 
 def t_a_waiting_mod_reads_waiting_never_off():
@@ -271,7 +279,9 @@ def t_a_passed_mod_takes_no_place():
     stages.update(First="in_game", Second="his_walk")
     order = ts.count_order(advancing, {"Held"}, 1, stages=stages)
     assert order == {"First": ("worked", 1), "Second": ("waiting", 1), "Unknown": ("waiting", 2)}, order
-    assert all(st[0] == "worked" for st in ts.count_order(advancing, {"Held"}, None, stages=stages).values())
+    assert ts.count_order(advancing, {"Held"}, None, stages=stages) == {
+        "First": ("worked", 1), "Second": ("worked", 2), "Unknown": ("worked", 3)}, \
+        ts.count_order(advancing, {"Held"}, None, stages=stages)
     assert ts.count_order(list(stages)[:3], set(), 1, stages=stages) == {}
     # A new version re-enters the order; passing a mod releases its place immediately.
     stages["Graffiti"] = "offline_build"
@@ -285,13 +295,13 @@ def t_the_count_gate_skips_passed_mods():
     rows = [{"mod": m, "stage": stage, "decision": decision, "why": "w"} for m, stage, decision in (
         ("Graffiti", "passed", "passed"), ("WreckedMachines", "passed", "passed"),
         ("First", "in_game", "launch"), ("UtilityCreatures", "passed", "passed"),
-        ("Second", "his_walk", "launch"))]
+        ("Second", "his_walk", "launch"), ("Live", "in_game", "running"))]
     before = [dict(r) for r in rows]
     cfg = {"advancing": [r["mod"] for r in rows], "mods_at_once": 1}
     left = MD.count_gate(cfg, rows, ["First", "Second"], {})
     assert left == ["First"], (left, rows)
-    assert rows[:4] == before[:4], rows
-    assert rows[-1]["decision"] == "waiting" and "place 1 in line" in rows[-1]["why"], rows[-1]
+    assert rows[:4] == before[:4] and rows[5] == before[5], rows
+    assert rows[4]["decision"] == "waiting" and "place 1 in line" in rows[4]["why"], rows[4]
     assert MD.count_gate(cfg, rows, ["Second"], {"First": {}}) == ["Second"]
 
 
