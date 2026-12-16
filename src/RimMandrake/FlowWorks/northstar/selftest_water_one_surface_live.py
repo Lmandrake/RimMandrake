@@ -141,8 +141,15 @@ check("can-fail: the gate's sheet over its drained half -> SLUICE FAIL", v["SLUI
 # Visit 1 of 0.2.0 (ArchBig 2026-12-07): gates 8 and 10 hold 0 dL themselves, and 0.2.0's water_reaches_shut_sluice_face
 # draws the wet side's sheet up to the panel (0.58 of the square). A shut gate's square is the sluice rule's, never a
 # drained floor: both PASS. A drained FLOOR square that draws a sheet still FAILs, and so does a gate sheet past the panel.
-v = world(extra=lambda r, w: [w.__setitem__(W.GATES[st], False) for st in (8, 10)])
-check("a 0 dL shut gate with the wet side's sheet to its panel: DRAINED and SLUICE PASS",
+def plant_zero_dl_gates(reads, wet):
+    for st in (8, 10):
+        gate = W.GATES[st]
+        wet[gate] = False
+        reads[gate] = census(tri_draw([(SHEET, 0.58), (OUT, 0.08)], []))
+
+
+v = world(extra=plant_zero_dl_gates)
+check("0 dL shut gates with 0.58 sheet coverage to the panel: DRAINED and SLUICE PASS",
       v["DRAINED_SQUARE_DRAWS_DRY"][0] == "PASS" and v["SLUICE_SHEET_ON_WET_HALF"][0] == "PASS"
       and len(v["SLUICE_SHEET_ON_WET_HALF"][1]["gates"]) == 4)
 v = world(extra=lambda r, w: [w.__setitem__(W.GATES[8], False), r.__setitem__(W.GATES[8], copy.deepcopy(gate_full))])
