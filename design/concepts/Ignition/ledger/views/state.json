@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "8ba3fc0502b1d8dbe93df6f66d63910098412b182defb50dbf201a15e2b062fc",
+  "body_sha256": "16eabf40b4476e38e2c6fbb765e45b898c9620f26e4e48a4343fccd0ef3d87e7",
   "reducer": 1,
   "shards": {
    "BACKFILL": 57138,
@@ -31,6 +31,7 @@
    "HOLDER.run-1797269943": 805,
    "HOLDER.run-1797273155": 1482,
    "HOLDER.run-1797408124": 1211,
+   "HOLDER.run-1797451593": 1513,
    "STEWARD": 1256
   }
  },
@@ -297,11 +298,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797408124",
-   "done": "Fixed 7/7 Ignition walk_look run 7 defects at dd1036b62762 (Transparent fractured RM_FireStartMark, 2-cell NearSootedFloor, wk_whole_fire lighter Wait, wk_ash_lane dual-emitter, St1/3/9 prose); fresh read sealed 61855f3b1fd6; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_UNDER_SMOKE",
-   "next": "Dispatch tick re-stages and re-judges Ignition walk on build dd1036b627623be04b327d7b0b8e9b39c398db1a while Ignition stays at his_walk",
-   "ruled_out": "St9 t21 RM_FireStartMark (Zone 9) never layers over Fire (PawnState 25); St6 t48 blurry pebbles left of Onesan are vanilla Soil TerrainScatter pebbles seen through lingering blast smoke",
-   "ts": "2026-12-16T08:38:24Z"
+   "by": "HOLDER.run-1797451593",
+   "done": "Fixed 20/20 walk_look_arrival_1 SITE breaches at e5b3b810545a (stage_map map-0/1 sweep, walk_dense_stage site_census, dense calm release before early save, scene needs[declared], walk_stage declared forwarding, walk_stage.json save bump + fire/RM_SmokySky); fresh read sealed 0f6e57b20f95.",
+   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R9 on e5b3b810545a and re-judges Ignition walk while Ignition stays at his_walk",
+   "ruled_out": "0 visual defects in walk_look_arrival_1 (rm-walk-look-ignition-1797451251): all 20 lines were SITE breaches (17 map-0 from Dec 12 save, WeatherController leaked from calm, undeclared fire + RM_SmokySky)",
+   "ts": "2026-12-16T20:33:06Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -393,7 +394,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 330,
+  "events": 333,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -751,7 +752,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-16T20:07:28Z",
+   "last": "2026-12-16T20:33:06Z",
    "lease": "run-1797451593",
    "released": false,
    "token": 32
@@ -802,6 +803,7 @@
    "HOLDER.run-1797269943",
    "HOLDER.run-1797273155",
    "HOLDER.run-1797408124",
+   "HOLDER.run-1797451593",
    "STEWARD"
   ],
   "spend_tokens": 0,
