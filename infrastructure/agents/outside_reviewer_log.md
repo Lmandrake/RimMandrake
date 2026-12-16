@@ -16700,3 +16700,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_lock_commit_is_landed.py` whole beside `design/specs/2026-11-27-lock-commit-is-landed/boundary.md`. `style_door.py` reads GREEN, `boundary_check.py` covers 3 of 3 promises, and `selftest_lock_commit_is_landed.py` passes (`PASS (0 failed)`) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, covering unlanded ledger commits at HEAD, fresh-clone `lock_bars`, unlanded changes to every `M.LOCK_PINNED` file (reusing one clone), missing lock commits vs missing `tree.json`, and temp-dir cleanup in `finally:`. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE end-receipt-off-result (1 file)   Wed Dec 16 11:54:08 PST 2026
+- files: src/RimMandrake/rimflow/selftest_end_receipt_off_result.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_end_receipt_off_result.py` whole beside `control.py` (`launch_unit`, `permit_sync`, `condition`, `ended`, `_hook_quiet`, `_receipt`) and `role_launch.py` (`read_result`). `style_door.py` reads GREEN (`NO PAGE`, standalone regression selftest for `RIMMANDRAKE_MOVE_END_RECEIPT_OFF_RESULT_FILE_ROLES_FAILED`), and `selftest_end_receipt_off_result.py` passes (`PASS selftest_end_receipt_off_result`, ~1.17 s) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, exercising real `systemd-run --user` units with `StandardOutput=file:`/`StandardError=file:` against an isolated temp DB/permit dir and verifying byte-identical result files, empty stderr, control-store `ended` state and `rm-control` journal receipt, empty output, truncated output with stderr preserved, and temp-dir cleanup. Found no broken promise, test gap, wrong claim, live-state write, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: Archmagi (nothing)
