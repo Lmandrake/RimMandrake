@@ -15794,3 +15794,11 @@ Outcome: CLEAN
 - what: Read `design/specs/annotated-facing-elevation/boundary.md` whole beside `facing_scale_lint.py`, `runner.py`, `facing_ground_rows.json`, and `selftest_annotated_facing_elevation.py`. `boundary_check.py` covers 4 of 4 promises and `style_door.py` reads GREEN. `selftest_annotated_facing_elevation.py` passes (5 of 5 checks), and `code_review_status.py check` reads CLEAN on both code files. Marked `boundary.md` clean at `a25ca9a6cd`.
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE timer-cost and ops_watch_rules fixture (4 files + 1 test file)   Tue Dec 15 20:01:30 PST 2026
+- files: design/specs/2026-12-15-timer-cost/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-15-timer-cost.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_timer_cost.py.json, src/RimMandrake/rimflow/fixtures/settings/Utils/ops_watch_rules.json, src/RimMandrake/Utils/selftest_timer_cost.py
+- result: PROBLEM
+- what: Read all four unread files whole beside `timer_cost.py`, `ops_watch.py`, `ops_clocks.py`, and `selftest_timer_cost.py`. Found a Reason 3 fault in `Utils.selftest_timer_cost.py.json` against `hooks-cover-timer-jobs`. Its `inputs` omitted `src/RimMandrake/Utils/systemd/*.timer`, so `./publish` (`publish.pipeline_delta`) skipped `selftest_timer_cost.py` on a new or edited `.timer` file. Added a failing regression test in `selftest_timer_cost.py`, saw it fail, then added `src/RimMandrake/Utils/systemd/*.timer` and `whole_why`. Verified `selftest_timer_cost.py` passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified `tests_name_their_part.py check` (0 refused), `selftest_shared_lists.py`, `boundary_check.py` (6 of 6), `style_door.py` (GREEN), and `code_review_status.py check` (CLEAN). Verified `ops_watch_rules.json` fixture against `selftest_ops_watch_machine_load.py`, `selftest_ops_watch_alarm_names.py` (64 rules), and `selftest_ops_watch.py` (all PASS). Published fix as `abf9853360ce`, flagged `Utils.selftest_timer_cost.py.json`, and marked the other four files clean.
+- landed: main abf9853360ce (pipeline test input fix and regression test); main (1 flag, 4 clean records, and this log entry)
+- machine: nothing
