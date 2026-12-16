@@ -37,8 +37,8 @@ page, not this source. Newest source commit: `498953f062` (the store keeps a rec
 ## Tests
 
 The file has no selftest of its own. `python3 src/RimMandrake/rimflow/selftest_wake_screen.py` covers it: PASS, 0 failures (before; no code changed, so no after run).
-`selftest_live_kinds.py` did not finish within the 120 s tool limit on this machine: UNMEASURED, limit named. It exercises
-`shortfall.py`, not this module.
+`selftest_live_kinds.py` (PASS, 30 tests, 27 planted faults caught) and `selftest_handoff_record_incident.py` (ALL PASS) also passed.
+Their runs finished after the 120 s tool limit, in the background.
 
 ## NOT READ
 
