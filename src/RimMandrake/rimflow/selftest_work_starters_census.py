@@ -153,6 +153,7 @@ def t_each_file_is_read_from_disk_once():
             REAL_START_CALLS(g, rel)
     finally:
         del W.open
+    assert rels and len(set(opened)) >= len(rels), "hook saw %d of %d files opened" % (len(set(opened)), len(rels))
     again = sorted(p for p in set(opened) if opened.count(p) > 1)
     assert not again, "%d of %d files read from disk more than once: %s" % (len(again), len(set(opened)), again[:3])
 
@@ -160,15 +161,18 @@ def t_each_file_is_read_from_disk_once():
 def t_a_module_source_is_split_once_for_its_names():
     """The names of each function are read from its source lines, and a module's source is split into lines once, not
     once per function (ast.get_source_segment split the whole module again for each one: 2,024 splits, about 2 s of a
-    14 s census; waste read 200, 2026-12-16). The names found are those of ast.get_source_segment, a trailing comment
-    on the last line and a form feed in the body included."""
+    14 s census; waste read 200, 2026-12-16). The names found are those of ast.get_source_segment, including a trailing
+    comment on the last line, a form feed in the body, indented single-line functions, and multi-byte UTF-8 lines."""
     import ast
     src = ("import control\nimport raid_pause\n\n\ndef f():\n    x = 1\n    return control  # raid_pause\n\n\n"
-           "def g():\n    \x0c\n    y = raid_pause; z = 2  # control\n\n\nclass K:\n    def h(self):\n"
-           "        return [control,\n                raid_pause]  # list_dispatch\n")
+           "def g():\n    \x0c\n    y = raid_pause; z = 2  # control\n\n\n"
+           "def u():\n    return '\u2014\u2014\u2014\u2014\u2014\u2014\u2014' or control  # raid_pause\n\n\n"
+           "class K:\n    def h(self):\n        return [control,\n                raid_pause]  # list_dispatch\n"
+           "    def s(self): return control  # raid_pause\n"
+           "    def w(self):\n        if True:\n            def inner(): return raid_pause  # control\n"
+           "        return inner\n")
     rel = "rimflow/zz_split_probe.py"
     g = W.Graph(W.SRC, overlay={rel: src})
-    m = g.mod(rel)
     splits = []
     real = W._split_lines
 
@@ -177,10 +181,11 @@ def t_a_module_source_is_split_once_for_its_names():
         return real(text)
     W._split_lines = counting
     try:
+        m = g.mod(rel)
         got = {q: g._named_in(rel, q) for q in m.funcs}
     finally:
         W._split_lines = real
-    assert len(splits) <= 1, "%d splits of one module" % len(splits)
+    assert len(splits) == 1, "%d splits of one module" % len(splits)
     for q, node in m.funcs.items():
         text = ast.get_source_segment(src, node)
         want = sorted(g.pick(t, rel) for t in set(__import__("re").findall(r"[A-Za-z_][A-Za-z0-9_]*", text))
