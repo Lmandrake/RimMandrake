@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-2118-9c702ae3",
+ "record_path": "conversations/2026-11-21-2118-9c702ae3.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:48:11-0800",
+   "seconds": 62.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4dd84ba211f3cdfb8f68e9b09b9b5dbeae0578fdee1ef82a250a35b4b3b4aa3b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Fix:** a run now names game a only if it says so (`RM_GAME_INSTANCE`) or if its item is an in-game visit. A steward run that needs a game later takes a free one through `game_lock`, which already refuses a held game. The new promise is on the per-game hold page.\", \"line\": 290},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The tick's retry at about 1:40 PM PST was refused by a clone hold. Two of the mis-reaped records were marked finished but never gave the clone back.\", \"line\": 298},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the game-a hold no longer refuses the Pyrelands steward run. The fix is published as `9f0336de6e` and the item is closed. But I have not yet seen the steward run launch live: a different leftover is holding its clone.\", \"line\": 287}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"per-game walk hold refusal bug\",\n  \"Pyrelands offline steward run launch\",\n  \"refused runs reaped as killed\",\n  \"detached helper and dispatcher fixes\",\n  \"leftover clone hold blocking launch\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 65\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Tracing the refusal: found that `detached_helper.py` stamps any run of a mod at stage `in_game` as driving game a; reading the two run records now.\",\n   \"line\": 105\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Base reads 5 FAIL on the new page test; fixed reads ALL PASS. Now the pipeline tests the change touches.\",\n   \"line\": 216\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the game-a hold no longer refuses the Pyrelands steward run. The fix is published as `9f0336de6e` and the item is closed. But I have not yet seen the steward run launch live: a different leftover is holding its clone.\",\n   \"line\": 287\n  }\n ],\n \"project_state\": \"The automated mod-maturation pipeline had Pyrelands stalled at its in_game stage under the owner's walk hold on game a; a detached repair agent landed commit 9f0336de6e fixing both the erroneous game-a refusal and the mis-reaping of refused runs, leaving the steward run waiting only on a separate repair run to release a leftover clone hold.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bb8c7cc51c1a20d2a053b940645c984b19abe6b31e3a5a97b241eb20e02e8533",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fix:** a run now names game a only if it says so (`RM_GAME_INSTANCE`) or if its item is an in-game visit. A steward run that needs a game later takes a free one through `game_lock`, which already refuses a held game. The new promise is on the per-game hold page.",
+    "line": 290
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The tick's retry at about 1:40 PM PST was refused by a clone hold. Two of the mis-reaped records were marked finished but never gave the clone back.",
+    "line": 298
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the game-a hold no longer refuses the Pyrelands steward run. The fix is published as `9f0336de6e` and the item is closed. But I have not yet seen the steward run launch live: a different leftover is holding its clone.",
+    "line": 287
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "per-game walk hold refusal bug",
+   "Pyrelands offline steward run launch",
+   "refused runs reaped as killed",
+   "detached helper and dispatcher fixes",
+   "leftover clone hold blocking launch"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 65
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Tracing the refusal: found that `detached_helper.py` stamps any run of a mod at stage `in_game` as driving game a; reading the two run records now.",
+    "line": 105
+   },
+   {
+    "who": "agent",
+    "text": "Base reads 5 FAIL on the new page test; fixed reads ALL PASS. Now the pipeline tests the change touches.",
+    "line": 216
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the game-a hold no longer refuses the Pyrelands steward run. The fix is published as `9f0336de6e` and the item is closed. But I have not yet seen the steward run launch live: a different leftover is holding its clone.",
+    "line": 287
+   }
+  ],
+  "project_state": "The automated mod-maturation pipeline had Pyrelands stalled at its in_game stage under the owner's walk hold on game a; a detached repair agent landed commit 9f0336de6e fixing both the erroneous game-a refusal and the mis-reaping of refused runs, leaving the steward run waiting only on a separate repair run to release a leftover clone hold."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:48:11-0800",
+ "seconds": 62.2,
+ "state": "good"
+}

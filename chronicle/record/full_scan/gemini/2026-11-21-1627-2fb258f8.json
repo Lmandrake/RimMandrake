@@ -1,0 +1,95 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1627-2fb258f8",
+ "record_path": "conversations/2026-11-21-1627-2fb258f8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:38:03-0800",
+   "seconds": 57.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "113a2973d225556fbfe7050276c40ec2f1d2edf94c120e0a1b4fa9aa0ef4571d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"agent environment probe\",\n    \"loaded tool schemas check\",\n    \"system prompt sections verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only turn is a non-interactive probe prompt requesting formatted answers and forbidding tool calls.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Probe, reply only: (1) every tool name you can call, comma-separated; (2) does your context hold a section headed 'Compact Instructions' (yes/no); (3) does your system prompt hold a heading 'Context discipline' (yes/no). Call no tools.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"(1) Bash, Read, Edit, Write, Skill, SendMessage. The system prompt names other tools (for example the Atlassian and Todoist MCP tools), but no schemas for them are loaded here, so I can't call them.\",\n      \"line\": 16\n    }\n  ],\n  \"project_state\": \"The project's agent pipeline on main is being probed for configuration, showing six callable tools without loaded MCP tool schemas alongside 'Compact Instructions' in context and 'Context discipline' in the system prompt.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7965dc23aef08a088cd078ed4bd5093221d55f2a220acdc3cecc434e79c7e739",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "agent environment probe",
+   "loaded tool schemas check",
+   "system prompt sections verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only turn is a non-interactive probe prompt requesting formatted answers and forbidding tool calls.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Probe, reply only: (1) every tool name you can call, comma-separated; (2) does your context hold a section headed 'Compact Instructions' (yes/no); (3) does your system prompt hold a heading 'Context discipline' (yes/no). Call no tools.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "(1) Bash, Read, Edit, Write, Skill, SendMessage. The system prompt names other tools (for example the Atlassian and Todoist MCP tools), but no schemas for them are loaded here, so I can't call them.",
+    "line": 16
+   }
+  ],
+  "project_state": "The project's agent pipeline on main is being probed for configuration, showing six callable tools without loaded MCP tool schemas alongside 'Compact Instructions' in context and 'Context discipline' in the system prompt."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:38:03-0800",
+ "seconds": 57.1,
+ "state": "good"
+}

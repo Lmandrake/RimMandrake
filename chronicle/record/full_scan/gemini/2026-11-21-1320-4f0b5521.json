@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1320-4f0b5521",
+ "record_path": "conversations/2026-11-21-1320-4f0b5521.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:22:46-0800",
+   "seconds": 49.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "267954fc39df3a8824a7d907748fad7bb4bfed4a66905264ed32d406c70d50fd",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Tests:** I added four launch selftests and one `build.py` selftest. They failed on the parent and pass on the fix. The six existing selftests that touch this code all pass, and the boundary page reads CLEAN (17 of 17 promises).\",\n      \"line\": 173\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Publish refused with a named repair: the calibration row for `maturation_advance` needs recalibrating after the `maturation.py` change. Running it.\",\n      \"line\": 139\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Landed and closed:** the first `./publish` was refused because the `maturation_advance` calibration row was out of date after the change. I ran the recalibration the refusal named and published again as `b520ffc5c8`. The item is closed at that sha, and the ledger shard landed as `9e8908e6b1`.\",\n      \"line\": 174\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"stale JawaBench companion auto-rebuild\",\n    \"FlowWorks launch gate refusal fix\",\n    \"per-instance BridgeTools process check\",\n    \"maturation_advance calibration update\",\n    \"detached helper repair run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Automated detached helper launch brief; the other two Lukas turns are task notifications.\",\n    \"line\": 32\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Writing the selftests first (red on the parent), then the fix in `maturation.py` and `build.py`.\",\n      \"line\": 72\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Publish refused with a named repair: the calibration row for `maturation_advance` needs recalibrating after the `maturation.py` change. Running it.\",\n      \"line\": 139\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the in-game launch now rebuilds a stale JawaBench companion itself instead of refusing, so FlowWorks visit 3 can launch on the next tick. I could not run that repair on the real game here, because my brief said to take no bridge; the next tick is its first real run.\",\n      \"line\": 169\n    }\n  ],\n  \"project_state\": \"The automated RimMandrake pipeline is running FlowWorks in-game acceptance visit 3 across two game instances, and a detached repair helper just landed and closed a fix so the next tick will automatically rebuild the stale JawaBench companion in game a instead of refusing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4a28be0e93e3b5c8393bf42d82f8bb99830f2d36be71f9e7779edc0789af9536",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Tests:** I added four launch selftests and one `build.py` selftest. They failed on the parent and pass on the fix. The six existing selftests that touch this code all pass, and the boundary page reads CLEAN (17 of 17 promises).",
+    "line": 173
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused with a named repair: the calibration row for `maturation_advance` needs recalibrating after the `maturation.py` change. Running it.",
+    "line": 139
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Landed and closed:** the first `./publish` was refused because the `maturation_advance` calibration row was out of date after the change. I ran the recalibration the refusal named and published again as `b520ffc5c8`. The item is closed at that sha, and the ledger shard landed as `9e8908e6b1`.",
+    "line": 174
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "stale JawaBench companion auto-rebuild",
+   "FlowWorks launch gate refusal fix",
+   "per-instance BridgeTools process check",
+   "maturation_advance calibration update",
+   "detached helper repair run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated detached helper launch brief; the other two Lukas turns are task notifications.",
+   "line": 32
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the selftests first (red on the parent), then the fix in `maturation.py` and `build.py`.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "Publish refused with a named repair: the calibration row for `maturation_advance` needs recalibrating after the `maturation.py` change. Running it.",
+    "line": 139
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the in-game launch now rebuilds a stale JawaBench companion itself instead of refusing, so FlowWorks visit 3 can launch on the next tick. I could not run that repair on the real game here, because my brief said to take no bridge; the next tick is its first real run.",
+    "line": 169
+   }
+  ],
+  "project_state": "The automated RimMandrake pipeline is running FlowWorks in-game acceptance visit 3 across two game instances, and a detached repair helper just landed and closed a fix so the next tick will automatically rebuild the stale JawaBench companion in game a instead of refusing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:22:46-0800",
+ "seconds": 49.7,
+ "state": "good"
+}

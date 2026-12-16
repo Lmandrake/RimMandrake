@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1047-9a47db11",
+ "record_path": "conversations/2026-11-21-1047-9a47db11.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:10:14-0800",
+   "seconds": 42.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0c2e9f84b0b9254ea7d534dbf8e1e4f4694edc97d69fb3176bf3166f88f46a93",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"1. **Records that looked incomplete were faults in the exit reader, and I fixed both.** Tests went red on the old code and green on the fix (17 of 17, every planted fault caught).\", \"line\": 331},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The calibration file moved on origin again during the 3-minute checks. Checking who is writing it.\", \"line\": 307},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Pyrelands visit 2 is sent back to Offline build (Stage 3). Everything is published in `3fedb9f4f5`, the ledger close in `1535262dce`, and this item is closed.\", \"line\": 329}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands Stage 6 steward triage\",\n  \"Maturation exit reader bug fixes\",\n  \"Needless in-game check removal\",\n  \"Routing Pyrelands to offline build\",\n  \"Publish gate calibration rebase races\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_TWO_FAILURES_BACK.det (your cwd).\",\n  \"line\": 99\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Drivers on four mods write `status: explained` + `why`/`note` instead of an `explained` field; the reader reads them as unsettled. A recurring fault of form, so the reader should take it. Test first.\",\n   \"line\": 191\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The calibration file moved on origin again during the 3-minute checks. Checking who is writing it.\",\n   \"line\": 307\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pyrelands visit 2 is sent back to Offline build (Stage 3). Everything is published in `3fedb9f4f5`, the ledger close in `1535262dce`, and this item is closed.\",\n   \"line\": 329\n  }\n ],\n \"project_state\": \"The Pyrelands mod failed Stage 6 in-game visit 2 and was routed back to Stage 3 offline build with two open mod faults and 16 undecided bars, while autonomous steward agents concurrently maintain and fix the RimMandrake maturation pipeline.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c26cbdb969aba22c3c7b1e86512f3d66b64a27ade1a29c7a7e8ff5401eec1b5c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "1. **Records that looked incomplete were faults in the exit reader, and I fixed both.** Tests went red on the old code and green on the fix (17 of 17, every planted fault caught).",
+    "line": 331
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The calibration file moved on origin again during the 3-minute checks. Checking who is writing it.",
+    "line": 307
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Pyrelands visit 2 is sent back to Offline build (Stage 3). Everything is published in `3fedb9f4f5`, the ledger close in `1535262dce`, and this item is closed.",
+    "line": 329
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 6 steward triage",
+   "Maturation exit reader bug fixes",
+   "Needless in-game check removal",
+   "Routing Pyrelands to offline build",
+   "Publish gate calibration rebase races"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_TWO_FAILURES_BACK.det (your cwd).",
+   "line": 99
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Drivers on four mods write `status: explained` + `why`/`note` instead of an `explained` field; the reader reads them as unsettled. A recurring fault of form, so the reader should take it. Test first.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "The calibration file moved on origin again during the 3-minute checks. Checking who is writing it.",
+    "line": 307
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands visit 2 is sent back to Offline build (Stage 3). Everything is published in `3fedb9f4f5`, the ledger close in `1535262dce`, and this item is closed.",
+    "line": 329
+   }
+  ],
+  "project_state": "The Pyrelands mod failed Stage 6 in-game visit 2 and was routed back to Stage 3 offline build with two open mod faults and 16 undecided bars, while autonomous steward agents concurrently maintain and fix the RimMandrake maturation pipeline."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:10:14-0800",
+ "seconds": 42.6,
+ "state": "good"
+}

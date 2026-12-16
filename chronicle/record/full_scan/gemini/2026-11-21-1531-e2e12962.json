@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1531-e2e12962",
+ "record_path": "conversations/2026-11-21-1531-e2e12962.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:34:05-0800",
+   "seconds": 76.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "77b4d402c4713f412ca71e6d40692964b415ec2bf99bcd82fb9c93acbfc68514",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Site selftest green: 383 checks, 0 failures (red copy kept: 6 failures on the old code). Running every other selftest that names these tiers or the Tribes mod.\", \"line\": 280},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"One regression: the `src_drift` planted-fault case now reads PASS. Likely the fake planted its drift on the Tribes DLL I removed. Checking.\", \"line\": 268},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The item is closed at `23cd86d724d8`: the stop lost nothing, and the resume only added the Conductor's note and one filing (`3fc5797eba30`). It closed on its offline test; the live burn_line run has not happened.\", \"line\": 443}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 45,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands fire-hawk Manhunter diagnosis\",\n  \"Tribes fire rite animal revenge\",\n  \"Removing Tribes from Pyrelands tiers\",\n  \"Site selftest and preflight updates\",\n  \"Ledger closure and Conductor resume\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both turns are automated detached-helper briefs; line 57 says 'You are a DETACHED helper: you run in your own systemd unit, outside any window'\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The telemetry is rich: pawn rows carry each hawk's job, health and mental state. Pulling the Manhunter moment, the hawk's rows just before it, and every letter nearby.\",\n   \"line\": 184\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Site selftest green: 383 checks, 0 failures (red copy kept: 6 failures on the old code). Running every other selftest that names these tiers or the Tribes mod.\",\n   \"line\": 280\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The item is closed at `23cd86d724d8`: the stop lost nothing, and the resume only added the Conductor's note and one filing (`3fc5797eba30`). It closed on its offline test; the live burn_line run has not happened.\",\n   \"line\": 443\n  }\n ],\n \"project_state\": \"Pyrelands 0.1.0 is in Stage 6 maturation with its test tiers cleaned offline of the out-of-scope Tribes mod while awaiting live burn-walk verification, as the automated multi-agent pipeline concurrently runs a live FlowWorks visit and tracks remaining mod and selftest faults.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a8a13bbf9d223d35ceabb96cb3b236a0a2e28cd8b2675cb5fe62f5d675982e94",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Site selftest green: 383 checks, 0 failures (red copy kept: 6 failures on the old code). Running every other selftest that names these tiers or the Tribes mod.",
+    "line": 280
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "One regression: the `src_drift` planted-fault case now reads PASS. Likely the fake planted its drift on the Tribes DLL I removed. Checking.",
+    "line": 268
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The item is closed at `23cd86d724d8`: the stop lost nothing, and the resume only added the Conductor's note and one filing (`3fc5797eba30`). It closed on its offline test; the live burn_line run has not happened.",
+    "line": 443
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 55,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands fire-hawk Manhunter diagnosis",
+   "Tribes fire rite animal revenge",
+   "Removing Tribes from Pyrelands tiers",
+   "Site selftest and preflight updates",
+   "Ledger closure and Conductor resume"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both turns are automated detached-helper briefs; line 57 says 'You are a DETACHED helper: you run in your own systemd unit, outside any window'",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The telemetry is rich: pawn rows carry each hawk's job, health and mental state. Pulling the Manhunter moment, the hawk's rows just before it, and every letter nearby.",
+    "line": 184
+   },
+   {
+    "who": "agent",
+    "text": "Site selftest green: 383 checks, 0 failures (red copy kept: 6 failures on the old code). Running every other selftest that names these tiers or the Tribes mod.",
+    "line": 280
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed at `23cd86d724d8`: the stop lost nothing, and the resume only added the Conductor's note and one filing (`3fc5797eba30`). It closed on its offline test; the live burn_line run has not happened.",
+    "line": 443
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 is in Stage 6 maturation with its test tiers cleaned offline of the out-of-scope Tribes mod while awaiting live burn-walk verification, as the automated multi-agent pipeline concurrently runs a live FlowWorks visit and tracks remaining mod and selftest faults."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:34:05-0800",
+ "seconds": 76.4,
+ "state": "good"
+}

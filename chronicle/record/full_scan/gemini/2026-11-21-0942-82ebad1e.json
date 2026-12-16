@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0942-82ebad1e",
+ "record_path": "conversations/2026-11-21-0942-82ebad1e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:04:51-0800",
+   "seconds": 61.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a53698e9c23487f047e7bf7a8986317bc80e8301a482daf832b6f3b2e9eb4684",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Second fix built. Restarting game b with it, and repairing the scene's offline selftest that my depth change turned red.\",\n   \"line\": 715\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Fix took (on-square reach now reads False for every raider), but still no ladder: the next link — the ladder plan itself — returns nothing. Reading the plan code to see why.\",\n   \"line\": 694\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The item is closed at `58cfa254e87e`: raiders now set a ladder for comrades the pit holds and bring one out. The live scene on game b passed all four rows in 3 of 3 runs before the 2:35 AM stop; I did not re-run it after the resume because nothing it reads has changed since.\",\n   \"line\": 855\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks raider pit ladder rescue\",\n  \"Live debugging on game b\",\n  \"RM_RaiderFetchFallen and LadderSlots fixes\",\n  \"Downed raider pit carry verification\",\n  \"Four-metre pit ladder design conflict\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Item: RIMMANDRAKE_TRACE_FLOWWORKS_FALLEN_RAIDER_WAITS_FOR_NO_LADDER. Seat BENCH. Launched by the Maturation tick's Test Pilot step.\",\n  \"line\": 533\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fix took (on-square reach now reads False for every raider), but still no ladder: the next link — the ladder plan itself — returns nothing. Reading the plan code to see why.\",\n   \"line\": 694\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A ladder went in: at 3 m, raiders with a carried ladder set it, others started chopping for wood, and a held raider walked to the ladder. Looking at the capture, then running the real scene.\",\n   \"line\": 728\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The item is closed at `58cfa254e87e`: raiders now set a ladder for comrades the pit holds and bring one out. The live scene on game b passed all four rows in 3 of 3 runs before the 2:35 AM stop; I did not re-run it after the resume because nothing it reads has changed since.\",\n   \"line\": 855\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in its in_game testing and bug-fixing stage with 178 open ledger findings and 57 verification bars, where automated detached Test Pilot runs are fixing live defects such as raider pit-ladder rescues while flagging remaining design conflicts for the owner.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9c1dbabfc7144229accb1cb31511ea7a772cf28d29f31d02e8841b8a65ba4db2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Second fix built. Restarting game b with it, and repairing the scene's offline selftest that my depth change turned red.",
+    "line": 715
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Fix took (on-square reach now reads False for every raider), but still no ladder: the next link — the ladder plan itself — returns nothing. Reading the plan code to see why.",
+    "line": 694
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The item is closed at `58cfa254e87e`: raiders now set a ladder for comrades the pit holds and bring one out. The live scene on game b passed all four rows in 3 of 3 runs before the 2:35 AM stop; I did not re-run it after the resume because nothing it reads has changed since.",
+    "line": 855
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 65,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks raider pit ladder rescue",
+   "Live debugging on game b",
+   "RM_RaiderFetchFallen and LadderSlots fixes",
+   "Downed raider pit carry verification",
+   "Four-metre pit ladder design conflict"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Item: RIMMANDRAKE_TRACE_FLOWWORKS_FALLEN_RAIDER_WAITS_FOR_NO_LADDER. Seat BENCH. Launched by the Maturation tick's Test Pilot step.",
+   "line": 533
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fix took (on-square reach now reads False for every raider), but still no ladder: the next link — the ladder plan itself — returns nothing. Reading the plan code to see why.",
+    "line": 694
+   },
+   {
+    "who": "agent",
+    "text": "A ladder went in: at 3 m, raiders with a carried ladder set it, others started chopping for wood, and a held raider walked to the ladder. Looking at the capture, then running the real scene.",
+    "line": 728
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed at `58cfa254e87e`: raiders now set a ladder for comrades the pit holds and bring one out. The live scene on game b passed all four rows in 3 of 3 runs before the 2:35 AM stop; I did not re-run it after the resume because nothing it reads has changed since.",
+    "line": 855
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in its in_game testing and bug-fixing stage with 178 open ledger findings and 57 verification bars, where automated detached Test Pilot runs are fixing live defects such as raider pit-ladder rescues while flagging remaining design conflicts for the owner."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:04:51-0800",
+ "seconds": 61.0,
+ "state": "good"
+}

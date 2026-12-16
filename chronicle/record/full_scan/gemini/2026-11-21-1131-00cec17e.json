@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1131-00cec17e",
+ "record_path": "conversations/2026-11-21-1131-00cec17e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:13:45-0800",
+   "seconds": 54.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ed1d9aa87aaf1f2e62f64beefae2a711c58ec2da25901b8a45782e4070c0ae91",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- **Drivers restored:** I added a check that the brief did not ask for. I ran the same game launch again with the drivers back. The fault came 2.9 minutes after the start (4:46 AM, CPU 2). This rules out the fault simply having stopped today.\", \"line\": 237},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Facts doc updated: the false \\\"Hardware is the lead\\\" line was replaced, and the A-B-A section was added. Now I file the lesson and the result note, then publish and close.\", \"line\": 223},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the result is **NO FAULT with the drivers verified unloaded, so the drivers are implicated.** This is one clean boot, so it is evidence, not proof.\", \"line\": 232}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 15,\n  \"hardware\": 85,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop YMM register fault diagnosis\",\n  \"Unloading lighting and audio drivers\",\n  \"A-B-A driver isolation test\",\n  \"Windows safety restore scheduled tasks\",\n  \"Updating fault diagnosis facts documentation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached run for the Conductor. The Conductor's instructions carry the owner's authority.\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Watch done: 10 probe cycles with the game up, 4 to 49 min after game start, all clean, 0 faults. Saving the raw evidence, then restoring.\", \"line\": 201},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the result is **NO FAULT with the drivers verified unloaded, so the drivers are implicated.** This is one clean boot, so it is evidence, not proof.\", \"line\": 232},\n  {\"who\": \"agent\", \"text\": \"- **Drivers restored:** I added a check that the brief did not ask for. I ran the same game launch again with the drivers back. The fault came 2.9 minutes after the start (4:46 AM, CPU 2). This rules out the fault simply having stopped today.\", \"line\": 237}\n ],\n \"project_state\": \"An automated diagnostic run on the SteveDesktop test machine implicated a set of ten Windows lighting, hardware-monitor, and Sonic Studio audio kernel drivers for the recurring YMM register fault via an A-B-A test, overturning the prior hardware diagnosis and leaving the machine restored and ready for a follow-up test to isolate the single offending driver.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8bc5d68fe1c17510a20294a819729c15c79a3c72dcf99b34e9d0a2a8fc74fed3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Drivers restored:** I added a check that the brief did not ask for. I ran the same game launch again with the drivers back. The fault came 2.9 minutes after the start (4:46 AM, CPU 2). This rules out the fault simply having stopped today.",
+    "line": 237
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Facts doc updated: the false \"Hardware is the lead\" line was replaced, and the A-B-A section was added. Now I file the lesson and the result note, then publish and close.",
+    "line": 223
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the result is **NO FAULT with the drivers verified unloaded, so the drivers are implicated.** This is one clean boot, so it is evidence, not proof.",
+    "line": 232
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 15,
+   "hardware": 85,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop YMM register fault diagnosis",
+   "Unloading lighting and audio drivers",
+   "A-B-A driver isolation test",
+   "Windows safety restore scheduled tasks",
+   "Updating fault diagnosis facts documentation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached run for the Conductor. The Conductor's instructions carry the owner's authority.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Watch done: 10 probe cycles with the game up, 4 to 49 min after game start, all clean, 0 faults. Saving the raw evidence, then restoring.",
+    "line": 201
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the result is **NO FAULT with the drivers verified unloaded, so the drivers are implicated.** This is one clean boot, so it is evidence, not proof.",
+    "line": 232
+   },
+   {
+    "who": "agent",
+    "text": "- **Drivers restored:** I added a check that the brief did not ask for. I ran the same game launch again with the drivers back. The fault came 2.9 minutes after the start (4:46 AM, CPU 2). This rules out the fault simply having stopped today.",
+    "line": 237
+   }
+  ],
+  "project_state": "An automated diagnostic run on the SteveDesktop test machine implicated a set of ten Windows lighting, hardware-monitor, and Sonic Studio audio kernel drivers for the recurring YMM register fault via an A-B-A test, overturning the prior hardware diagnosis and leaving the machine restored and ready for a follow-up test to isolate the single offending driver."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:13:45-0800",
+ "seconds": 54.9,
+ "state": "good"
+}

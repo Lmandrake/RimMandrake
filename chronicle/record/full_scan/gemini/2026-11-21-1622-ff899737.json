@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1622-ff899737",
+ "record_path": "conversations/2026-11-21-1622-ff899737.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:37:18-0800",
+   "seconds": 75.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9b15c67d8eb94b9b9f59ea9bdf6fd7bde5b17af3fbc04d076c6d9508aedb84ab",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Planted slow query: red (CPU 103–129 ms). Real query: green. Publishing with the repaired check included.\", \"line\": 352},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **game_lock timing check:** it failed three times under machine load. I repaired it and saw it fail on a planted slow query and pass on the real one.\", \"line\": 389},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, all three parts are done, published in `84ae32f6e8`, and the item is closed (`19ed7fca44`).\", \"line\": 377}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"large-context session resume policy\",\n  \"modledger token estimate and packet budget\",\n  \"test pilot agent launch switch\",\n  \"holder resume review fix\",\n  \"publish gate repairs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STOP_RESUME_REWRITING_CONTEXT_A_MILLION_AT_ONCE.det (your cwd).\",\n  \"line\": 15\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Risk check: FlowWorks already needed the briefest render level to fit 15k under `bytes/4`. Simulating the corrected count before changing anything.\",\n   \"line\": 108\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The sync brought new FlowWorks ledger events, so its view moved again. Rebuilding all three and publishing straight after.\",\n   \"line\": 358\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, all three parts are done, published in `84ae32f6e8`, and the item is closed (`19ed7fca44`).\",\n   \"line\": 377\n  }\n ],\n \"project_state\": \"The project runs a test-gated multi-agent pipeline managing pilot mods like FlowWorks, and this detached run landed three context-burn reductions—a 150k fresh-resume policy, corrected token/packet budgets, and `--agent rm-testpilot` launches—which are published and tested offline but not yet verified in live sittings.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a7e6d4ead9b1f803bfdc38ff7dcb7eae2dafda8a39a56d899ad272d0f5869e68",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Planted slow query: red (CPU 103–129 ms). Real query: green. Publishing with the repaired check included.",
+    "line": 352
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **game_lock timing check:** it failed three times under machine load. I repaired it and saw it fail on a planted slow query and pass on the real one.",
+    "line": 389
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, all three parts are done, published in `84ae32f6e8`, and the item is closed (`19ed7fca44`).",
+    "line": 377
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "large-context session resume policy",
+   "modledger token estimate and packet budget",
+   "test pilot agent launch switch",
+   "holder resume review fix",
+   "publish gate repairs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STOP_RESUME_REWRITING_CONTEXT_A_MILLION_AT_ONCE.det (your cwd).",
+   "line": 15
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Risk check: FlowWorks already needed the briefest render level to fit 15k under `bytes/4`. Simulating the corrected count before changing anything.",
+    "line": 108
+   },
+   {
+    "who": "agent",
+    "text": "The sync brought new FlowWorks ledger events, so its view moved again. Rebuilding all three and publishing straight after.",
+    "line": 358
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, all three parts are done, published in `84ae32f6e8`, and the item is closed (`19ed7fca44`).",
+    "line": 377
+   }
+  ],
+  "project_state": "The project runs a test-gated multi-agent pipeline managing pilot mods like FlowWorks, and this detached run landed three context-burn reductions—a 150k fresh-resume policy, corrected token/packet budgets, and `--agent rm-testpilot` launches—which are published and tested offline but not yet verified in live sittings."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:37:18-0800",
+ "seconds": 75.1,
+ "state": "good"
+}

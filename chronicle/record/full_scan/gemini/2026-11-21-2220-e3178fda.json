@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-2220-e3178fda",
+ "record_path": "conversations/2026-11-21-2220-e3178fda.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:50:29-0800",
+   "seconds": 41.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c27895c4439e7ed309eafe2d94292d9b157ec39e6682ebcb5de9d932d9a93067",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"I wrote the missing description files for the four main items: what was measured, the in-game check, the live command and the acceptance test.\", \"line\": 190},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"1. **Why it went back:** visit 3 read 33 PASS, 2 FAIL and 3 UNMEASURED of 38 checks [measured]. Both failures are faults in the mod itself, and the driver could not fix either in the sitting:\", \"line\": 180},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I sent Pyrelands back from in-game acceptance (Stage 6) to the offline build (Stage 3). The move is published at `7860224660`, and the steward item is closed (ledger at `78e9725754`).\", \"line\": 178}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands Stage 6 steward review\",\n  \"Visit 3 in-game test failures\",\n  \"Routing mod back to offline_build\",\n  \"Firefoam sprayer and flamefang venom\",\n  \"Auditing driver test code edits\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_THREE_FAILURES_BACK_RUN_TWO.det (your cwd).\",\n  \"line\": 100\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Sprayer row was strengthened (foam now required), venom wait-out strengthened (a death is a FAIL); no assertion was weakened. Now re-sorting the venom item and giving the road-back items their prose.\",\n   \"line\": 155\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I sent Pyrelands back from in-game acceptance (Stage 6) to the offline build (Stage 3). The move is published at `7860224660`, and the steward item is closed (ledger at `78e9725754`).\",\n   \"line\": 178\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"5. **One call made on Mandrake's authority:** the venom fix does not wait for the card the driver promised him after his walk. I logged this as a delegated call under the evidence-for-ask ruling, because the bar's own words decide it and no word of his says otherwise.\",\n   \"line\": 192\n  }\n ],\n \"project_state\": \"Pyrelands failed Stage 6 in-game acceptance visit 3 (33 pass, 2 fail, 3 unmeasured of 38 checks) due to firefoam sprayer and flamefang venom faults, and an automated maturation steward routed the mod back to Stage 3 (offline build) for fixers to address the open items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2651dd33c37f26db9dec8a878bd0628580d6415af2191cffb98a6a9ccf9f074f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I wrote the missing description files for the four main items: what was measured, the in-game check, the live command and the acceptance test.",
+    "line": 190
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "1. **Why it went back:** visit 3 read 33 PASS, 2 FAIL and 3 UNMEASURED of 38 checks [measured]. Both failures are faults in the mod itself, and the driver could not fix either in the sitting:",
+    "line": 180
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I sent Pyrelands back from in-game acceptance (Stage 6) to the offline build (Stage 3). The move is published at `7860224660`, and the steward item is closed (ledger at `78e9725754`).",
+    "line": 178
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 6 steward review",
+   "Visit 3 in-game test failures",
+   "Routing mod back to offline_build",
+   "Firefoam sprayer and flamefang venom",
+   "Auditing driver test code edits"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_THREE_FAILURES_BACK_RUN_TWO.det (your cwd).",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Sprayer row was strengthened (foam now required), venom wait-out strengthened (a death is a FAIL); no assertion was weakened. Now re-sorting the venom item and giving the road-back items their prose.",
+    "line": 155
+   },
+   {
+    "who": "agent",
+    "text": "I sent Pyrelands back from in-game acceptance (Stage 6) to the offline build (Stage 3). The move is published at `7860224660`, and the steward item is closed (ledger at `78e9725754`).",
+    "line": 178
+   },
+   {
+    "who": "agent",
+    "text": "5. **One call made on Mandrake's authority:** the venom fix does not wait for the card the driver promised him after his walk. I logged this as a delegated call under the evidence-for-ask ruling, because the bar's own words decide it and no word of his says otherwise.",
+    "line": 192
+   }
+  ],
+  "project_state": "Pyrelands failed Stage 6 in-game acceptance visit 3 (33 pass, 2 fail, 3 unmeasured of 38 checks) due to firefoam sprayer and flamefang venom faults, and an automated maturation steward routed the mod back to Stage 3 (offline build) for fixers to address the open items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:50:29-0800",
+ "seconds": 41.9,
+ "state": "good"
+}

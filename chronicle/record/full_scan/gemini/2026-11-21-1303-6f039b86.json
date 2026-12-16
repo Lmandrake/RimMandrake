@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1303-6f039b86",
+ "record_path": "conversations/2026-11-21-1303-6f039b86.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:21:56-0800",
+   "seconds": 60.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "00ef6fdd9d97053b7921a238277bfb420c8a8eb12afd302fa08db42f3574a881",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Fuzz goes red on the planted fault and green on the fix. Now the mod build and the regression tests that read the same code.\", \"line\": 184},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"4. **Review:** the fresh reader found one real defect in my first version: the new gate would have let a tamed ashwallow dive on any biome's map. I fixed it, a new row in the test went red then green on it, and I flagged `RM_JobGiver_BurrowOnFire.cs` as the review rule requires.\", \"line\": 267},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the mod offline, published it (`675ab57651`) and closed the item. The live check still has to run in Stage 6: I recorded `sc_ashwallow` and `sc_heat_dome` as UNRUN, with their exact commands (chains `burrowers` and `heat_dome`).\", \"line\": 251}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands ashwallow fire-dive bug fix\",\n  \"think-tree priority and shade dash\",\n  \"offline regime and fuzz testing\",\n  \"fresh reader code review\",\n  \"Stage 6 unrun check recording\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Automated detached-helper launch brief: 'You are a DETACHED helper: you run in your own systemd unit, outside any window'\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Night run also failed, so the sun dash isn't the whole cause; checking the night evidence for the pawn's position and fire distance.\", \"line\": 118},\n  {\"who\": \"agent\", \"text\": \"Red on the current build: 66 of 108 cases do not dive; all three rows fail as the live run did. Now the fix.\", \"line\": 153},\n  {\"who\": \"agent\", \"text\": \"I fixed the mod offline, published it (`675ab57651`) and closed the item. The live check still has to run in Stage 6: I recorded `sc_ashwallow` and `sc_heat_dome` as UNRUN, with their exact commands (chains `burrowers` and `heat_dome`).\", \"line\": 251}\n ],\n \"project_state\": \"Pyrelands is in automated road-back defect repair under a structured multi-stage pipeline, with the ashwallow fire-dive bug now fixed and verified offline while awaiting Stage 6 in-game verification.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f57b5bf377f0f13acb94e4c88dcc9f9d344e9c14b7e19f499fa286180df8537c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Fuzz goes red on the planted fault and green on the fix. Now the mod build and the regression tests that read the same code.",
+    "line": 184
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "4. **Review:** the fresh reader found one real defect in my first version: the new gate would have let a tamed ashwallow dive on any biome's map. I fixed it, a new row in the test went red then green on it, and I flagged `RM_JobGiver_BurrowOnFire.cs` as the review rule requires.",
+    "line": 267
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the mod offline, published it (`675ab57651`) and closed the item. The live check still has to run in Stage 6: I recorded `sc_ashwallow` and `sc_heat_dome` as UNRUN, with their exact commands (chains `burrowers` and `heat_dome`).",
+    "line": 251
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 55,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands ashwallow fire-dive bug fix",
+   "think-tree priority and shade dash",
+   "offline regime and fuzz testing",
+   "fresh reader code review",
+   "Stage 6 unrun check recording"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated detached-helper launch brief: 'You are a DETACHED helper: you run in your own systemd unit, outside any window'",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Night run also failed, so the sun dash isn't the whole cause; checking the night evidence for the pawn's position and fire distance.",
+    "line": 118
+   },
+   {
+    "who": "agent",
+    "text": "Red on the current build: 66 of 108 cases do not dive; all three rows fail as the live run did. Now the fix.",
+    "line": 153
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the mod offline, published it (`675ab57651`) and closed the item. The live check still has to run in Stage 6: I recorded `sc_ashwallow` and `sc_heat_dome` as UNRUN, with their exact commands (chains `burrowers` and `heat_dome`).",
+    "line": 251
+   }
+  ],
+  "project_state": "Pyrelands is in automated road-back defect repair under a structured multi-stage pipeline, with the ashwallow fire-dive bug now fixed and verified offline while awaiting Stage 6 in-game verification."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:21:56-0800",
+ "seconds": 60.9,
+ "state": "good"
+}

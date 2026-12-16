@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-1610-d5caf856",
+ "record_path": "conversations/2026-11-23-1610-d5caf856.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:35:04-0800",
+   "seconds": 908.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "46c55e4d6b3402c1d7f56f8686ffbd12f928aa2b3363c2e59f01280dd61893ca",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Decide, with evidence, which of these a program can decide and which need a model reader.\",\n      \"line\": 61\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"**Planted breaks:** of 42 in the check and both doors, 40 were caught at first. I added a test for each of the other two. [measured]\",\n      \"line\": 164\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Sonnet missed `D/F` on your own line, so the reader is Opus.\",\n      \"line\": 162\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**The guiding-prose check is live, and the item is closed.** It landed in `d54c7d6bc0` and `1e9299009b`; the close is `72a3237a55`.\",\n      \"line\": 150\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Guiding prose clarity checks\",\n    \"Publish and launch hooks\",\n    \"Model reader calibration\",\n    \"False alarm measurement\",\n    \"Operational monitoring\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a detached-helper launch brief containing a previously quoted owner order.\",\n    \"line\": 105\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"No more searching across whole documents\\nto figure out what something means.\",\n      \"line\": 20\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**The guiding-prose check is live, and the item is closed.** It landed in `d54c7d6bc0` and `1e9299009b`; the close is `72a3237a55`.\",\n      \"line\": 150\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"37 of the program's 51 faults are bare pronouns. Most stand right after the sentence that holds their noun, so a writer may feel those as noise.\",\n      \"line\": 174\n    }\n  ],\n  \"project_state\": \"The agent reports the guiding-prose checker deployed and its item closed, with publish and launch integration, measured false alarms, and some live-use coverage still untested.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "147664b425ec8c4f974c4634ce18c04b0473da933bf555d669433a9f56742ce9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Decide, with evidence, which of these a program can decide and which need a model reader.",
+    "line": 61
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Planted breaks:** of 42 in the check and both doors, 40 were caught at first. I added a test for each of the other two. [measured]",
+    "line": 164
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Sonnet missed `D/F` on your own line, so the reader is Opus.",
+    "line": 162
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**The guiding-prose check is live, and the item is closed.** It landed in `d54c7d6bc0` and `1e9299009b`; the close is `72a3237a55`.",
+    "line": 150
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Guiding prose clarity checks",
+   "Publish and launch hooks",
+   "Model reader calibration",
+   "False alarm measurement",
+   "Operational monitoring"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a detached-helper launch brief containing a previously quoted owner order.",
+   "line": 105
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "No more searching across whole documents\nto figure out what something means.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "**The guiding-prose check is live, and the item is closed.** It landed in `d54c7d6bc0` and `1e9299009b`; the close is `72a3237a55`.",
+    "line": 150
+   },
+   {
+    "who": "agent",
+    "text": "37 of the program's 51 faults are bare pronouns. Most stand right after the sentence that holds their noun, so a writer may feel those as noise.",
+    "line": 174
+   }
+  ],
+  "project_state": "The agent reports the guiding-prose checker deployed and its item closed, with publish and launch integration, measured false alarms, and some live-use coverage still untested."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:35:04-0800",
+ "seconds": 908.9,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0203-93560c0a",
+ "record_path": "conversations/2026-11-22-0203-93560c0a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:55:21-0800",
+   "seconds": 53.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "724f254bdefb6e37c31b438fd7e6d7831ec220206ebd18cef87ffb2d32ed2e1e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Filed. Now the item prose with spec, verify and criteria, and the acceptance test committed beside it.\", \"line\": 763},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"FlowWorks visit 5 is done, and its exit is **not met**. 23 of the 24 checks the change touched pass; `sc_hung_bridge` fails on a real mod fault.\", \"line\": 1852},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"FlowWorks 0.1.0 now waits for your walk (Stage 8). I wrote the walk brief and advanced the mod. Published at `fbd23332f1`, and the item is closed.\", \"line\": 822}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks Stage 7 walk brief\",\n  \"build-match missing C# declarations\",\n  \"FlowWorks visit 5 in-game acceptance\",\n  \"grate fire solid deck failure\",\n  \"intermittent prisoner meal test flake\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_FLOWWORKS_PRE_HUMAN_STAGE.det (your cwd).\",\n  \"line\": 620\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"FlowWorks 0.1.0 now waits for your walk (Stage 8). I wrote the walk brief and advanced the mod. Published at `fbd23332f1`, and the item is closed.\", \"line\": 822},\n  {\"who\": \"agent\", \"text\": \"Intermittent: FAIL then PASS on the same build [measured]. I'll file it as a strange line at the end, cause unknown. Continuing: moat raid.\", \"line\": 1720},\n  {\"who\": \"agent\", \"text\": \"FlowWorks visit 5 is done, and its exit is **not met**. 23 of the 24 checks the change touched pass; `sc_hung_bridge` fails on a real mod fault.\", \"line\": 1852}\n ],\n \"project_state\": \"FlowWorks 0.1.0 advanced to Stage 8 with its walk brief before being sent back to Stage 6 for visit 5 over undeclared C# scene checks, where 23 of 24 live checks passed on the rebuilt pit drawing but exit remained unmet due to a solid-deck grate-fire fault in `sc_hung_bridge`.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "09f4dcd037422251f07feaf5785f3e45240be6c390139ab474ccaf988b82121a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Filed. Now the item prose with spec, verify and criteria, and the acceptance test committed beside it.",
+    "line": 763
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "FlowWorks visit 5 is done, and its exit is **not met**. 23 of the 24 checks the change touched pass; `sc_hung_bridge` fails on a real mod fault.",
+    "line": 1852
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "FlowWorks 0.1.0 now waits for your walk (Stage 8). I wrote the walk brief and advanced the mod. Published at `fbd23332f1`, and the item is closed.",
+    "line": 822
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks Stage 7 walk brief",
+   "build-match missing C# declarations",
+   "FlowWorks visit 5 in-game acceptance",
+   "grate fire solid deck failure",
+   "intermittent prisoner meal test flake"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_FLOWWORKS_PRE_HUMAN_STAGE.det (your cwd).",
+   "line": 620
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "FlowWorks 0.1.0 now waits for your walk (Stage 8). I wrote the walk brief and advanced the mod. Published at `fbd23332f1`, and the item is closed.",
+    "line": 822
+   },
+   {
+    "who": "agent",
+    "text": "Intermittent: FAIL then PASS on the same build [measured]. I'll file it as a strange line at the end, cause unknown. Continuing: moat raid.",
+    "line": 1720
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks visit 5 is done, and its exit is **not met**. 23 of the 24 checks the change touched pass; `sc_hung_bridge` fails on a real mod fault.",
+    "line": 1852
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 advanced to Stage 8 with its walk brief before being sent back to Stage 6 for visit 5 over undeclared C# scene checks, where 23 of 24 live checks passed on the rebuilt pit drawing but exit remained unmet due to a solid-deck grate-fire fault in `sc_hung_bridge`."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:55:21-0800",
+ "seconds": 53.6,
+ "state": "good"
+}

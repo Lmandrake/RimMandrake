@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1430-3de3867f",
+ "record_path": "conversations/2026-11-21-1430-3de3867f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:30:17-0800",
+   "seconds": 49.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "83d9f78c202a350646ea4025c90fb8bfc04176243074bc5f207f65d03930b5c7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"- **What I did:** I started one Pyrelands stage-5 run as the Conductor at 6:32 AM PST. The pipeline launches it on its next check. Then I acknowledged the incident with this plan and wrote your one-line summary for it.\",\n      \"line\": 75\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The voided Designer run was refused by a dirty clone (since repaired); now checking why nothing relaunched Pyrelands.\",\n      \"line\": 41\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, I took the Designer-stall incident (`queues-20261121133600`) and restarted the stuck Pyrelands design run. Nothing is needed from you.\",\n      \"line\": 70\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"designer queue stall incident\",\n    \"Pyrelands stage 5 design run\",\n    \"dirty Designer clone conflict\",\n    \"RimFlow Conductor incident triage\",\n    \"Operations alarm assessment review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795271411]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Operations judged the alarm \\\"nothing to launch\\\"; checking whether that holds, since the stage-5 run was voided by a clone fault that is now repaired.\",\n      \"line\": 52\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I took the Designer-stall incident (`queues-20261121133600`) and restarted the stuck Pyrelands design run. Nothing is needed from you.\",\n      \"line\": 70\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Untested:** I have not seen the new run start. If it is refused for the same reason, the root cause is still live and the open trace ticket is the fix.\",\n      \"line\": 76\n    }\n  ],\n  \"project_state\": \"The project's RimFlow pipeline is operating autonomously under a RED throttle band while a Pyrelands play-test runs and the Conductor restarts a stalled Pyrelands stage-5 design lock after an earlier Designer clone conflict.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4cbedab5510b509c783e18fa9d040d09393b0d239d1c6d779a39494cb366abad",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **What I did:** I started one Pyrelands stage-5 run as the Conductor at 6:32 AM PST. The pipeline launches it on its next check. Then I acknowledged the incident with this plan and wrote your one-line summary for it.",
+    "line": 75
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The voided Designer run was refused by a dirty clone (since repaired); now checking why nothing relaunched Pyrelands.",
+    "line": 41
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, I took the Designer-stall incident (`queues-20261121133600`) and restarted the stuck Pyrelands design run. Nothing is needed from you.",
+    "line": 70
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "designer queue stall incident",
+   "Pyrelands stage 5 design run",
+   "dirty Designer clone conflict",
+   "RimFlow Conductor incident triage",
+   "Operations alarm assessment review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795271411]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Operations judged the alarm \"nothing to launch\"; checking whether that holds, since the stage-5 run was voided by a clone fault that is now repaired.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I took the Designer-stall incident (`queues-20261121133600`) and restarted the stuck Pyrelands design run. Nothing is needed from you.",
+    "line": 70
+   },
+   {
+    "who": "agent",
+    "text": "- **Untested:** I have not seen the new run start. If it is refused for the same reason, the root cause is still live and the open trace ticket is the fix.",
+    "line": 76
+   }
+  ],
+  "project_state": "The project's RimFlow pipeline is operating autonomously under a RED throttle band while a Pyrelands play-test runs and the Conductor restarts a stalled Pyrelands stage-5 design lock after an earlier Designer clone conflict."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:30:17-0800",
+ "seconds": 49.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1424-ec968ce2",
+ "record_path": "conversations/2026-11-21-1424-ec968ce2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:29:27-0800",
+   "seconds": 92.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2dedae531ee44e4a76c4b25fe14775d254af92dc691c3a464191707daae62d86",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The companion builds with 0 errors. I only ran the plan; nothing was deployed. Now the Python half: a repair step on `clockgate.expected_disturbance`.\",\n      \"line\": 138\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I fixed the guard and the walk scene, not the mod, and closed the item at `cea8d0bae6`. The live walk has not been run again: `sc_walk` is recorded UNRUN for Stage 6 (`a4138088e5`), and the close landed at `1ac1af7302` (06:40 PST).\",\n      \"line\": 209\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands walk scene harness fix\",\n    \"Companion vitals injury detection\",\n    \"Clockgate disturbance repair step\",\n    \"Offline selftests and planted faults\",\n    \"Stage 6 UNRUN ledger closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SHIELD_PYRE_WALK_FROM_FULL_LIST_EVENTS.det (your cwd).\",\n    \"line\": 57\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Planted fault turns two checks red, and the real core passes 183/183. Next, checking that the full companion (including the game-dependent `JawaBenchVitals.cs`) compiles, without deploying it:\",\n      \"line\": 131\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The parent fails the same 4 checks, so they are older than this change and not caused by it. Planting a fault in the shield (drop the own-cast exclusion) to watch its test go red:\",\n      \"line\": 185\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I fixed the guard and the walk scene, not the mod, and closed the item at `cea8d0bae6`. The live walk has not been run again: `sc_walk` is recorded UNRUN for Stage 6 (`a4138088e5`), and the close landed at `1ac1af7302` (06:40 PST).\",\n      \"line\": 209\n    }\n  ],\n  \"project_state\": \"Pyrelands is undergoing automated road-back validation in a multi-stage agent pipeline, with its walk-scene test harness and companion vitals guard repaired and passing offline tests while awaiting Stage 6 companion deployment and live-game verification.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2bb781f37dd35bf70d94e83b5c697bccb5b75d2bb498f2fa57da21864f1aa3e1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The companion builds with 0 errors. I only ran the plan; nothing was deployed. Now the Python half: a repair step on `clockgate.expected_disturbance`.",
+    "line": 138
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the guard and the walk scene, not the mod, and closed the item at `cea8d0bae6`. The live walk has not been run again: `sc_walk` is recorded UNRUN for Stage 6 (`a4138088e5`), and the close landed at `1ac1af7302` (06:40 PST).",
+    "line": 209
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands walk scene harness fix",
+   "Companion vitals injury detection",
+   "Clockgate disturbance repair step",
+   "Offline selftests and planted faults",
+   "Stage 6 UNRUN ledger closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SHIELD_PYRE_WALK_FROM_FULL_LIST_EVENTS.det (your cwd).",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Planted fault turns two checks red, and the real core passes 183/183. Next, checking that the full companion (including the game-dependent `JawaBenchVitals.cs`) compiles, without deploying it:",
+    "line": 131
+   },
+   {
+    "who": "agent",
+    "text": "The parent fails the same 4 checks, so they are older than this change and not caused by it. Planting a fault in the shield (drop the own-cast exclusion) to watch its test go red:",
+    "line": 185
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the guard and the walk scene, not the mod, and closed the item at `cea8d0bae6`. The live walk has not been run again: `sc_walk` is recorded UNRUN for Stage 6 (`a4138088e5`), and the close landed at `1ac1af7302` (06:40 PST).",
+    "line": 209
+   }
+  ],
+  "project_state": "Pyrelands is undergoing automated road-back validation in a multi-stage agent pipeline, with its walk-scene test harness and companion vitals guard repaired and passing offline tests while awaiting Stage 6 companion deployment and live-game verification."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:29:27-0800",
+ "seconds": 92.5,
+ "state": "good"
+}

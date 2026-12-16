@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1633-49a27625",
+ "record_path": "conversations/2026-11-21-1633-49a27625.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:39:20-0800",
+   "seconds": 75.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c70819fb4090b22a0a006828666cb9883b84f1fd6b8a39761a172e67369bf28b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Repairs made:** I repaired the wall-paint and no-rain checks and showed each failing on a planted fault and passing on the real build. The owed ash-fall lightning case reads PASS real and FAIL planted.\",\n      \"line\": 1195\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Pyrelands visit 3 ran on game b and its record is published, but the exit is **not met**: 2 checks fail because the mod is wrong, and 3 are not counted.\",\n      \"line\": 1185\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Result:** of 38 checks, 33 PASS, 2 FAIL and 3 UNMEASURED, by each check's last row [measured, `rows.jsonl`]. All 38 rows count against the walk build. Visit 2's ashwallow dive, watered ash, plant census and both controls with no tool before now pass.\",\n      \"line\": 1187\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands Stage 6 in-game acceptance\",\n    \"live game check repairs\",\n    \"cross-game bridge concurrency fix\",\n    \"planted fault verification\",\n    \"mod bug triage and filing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both Lukas turns were written by programs: launch brief by maturation.py (line 14) and auto-continuation by left_open_continue.py (line 1109).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Same cause again, one layer over: the concurrency guard refuses game b because game a's FlowWorks client is active. Stopping my runner and fixing the guard (same ticket's cause).\",\n      \"line\": 513\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Owed lightning case settled both ways: real run PASS with the ash-fall fire named \\\"not lightning\\\"; planted DryThunderstorm under ash fall → FAIL (8 strikes). Reading firefoam's second pair.\",\n      \"line\": 752\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands visit 3 ran on game b and its record is published, but the exit is **not met**: 2 checks fail because the mod is wrong, and 3 are not counted.\",\n      \"line\": 1185\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 is in Stage 6 in-game acceptance (visit 3) with 33 of 38 checks passing on a minimal tier build, 2 mod faults filed (firefoam sprayer unused, flamefang venom too lethal), 3 checks unmeasured (including the full-list walk still owed on game a), and a cross-game bridge concurrency bug fixed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fb70893214e0736ce2d4caf9e6370a0d1c591e0ed255536c5931f41f7e84b656",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Repairs made:** I repaired the wall-paint and no-rain checks and showed each failing on a planted fault and passing on the real build. The owed ash-fall lightning case reads PASS real and FAIL planted.",
+    "line": 1195
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Pyrelands visit 3 ran on game b and its record is published, but the exit is **not met**: 2 checks fail because the mod is wrong, and 3 are not counted.",
+    "line": 1185
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Result:** of 38 checks, 33 PASS, 2 FAIL and 3 UNMEASURED, by each check's last row [measured, `rows.jsonl`]. All 38 rows count against the walk build. Visit 2's ashwallow dive, watered ash, plant census and both controls with no tool before now pass.",
+    "line": 1187
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 6 in-game acceptance",
+   "live game check repairs",
+   "cross-game bridge concurrency fix",
+   "planted fault verification",
+   "mod bug triage and filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns were written by programs: launch brief by maturation.py (line 14) and auto-continuation by left_open_continue.py (line 1109).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Same cause again, one layer over: the concurrency guard refuses game b because game a's FlowWorks client is active. Stopping my runner and fixing the guard (same ticket's cause).",
+    "line": 513
+   },
+   {
+    "who": "agent",
+    "text": "Owed lightning case settled both ways: real run PASS with the ash-fall fire named \"not lightning\"; planted DryThunderstorm under ash fall → FAIL (8 strikes). Reading firefoam's second pair.",
+    "line": 752
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands visit 3 ran on game b and its record is published, but the exit is **not met**: 2 checks fail because the mod is wrong, and 3 are not counted.",
+    "line": 1185
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 is in Stage 6 in-game acceptance (visit 3) with 33 of 38 checks passing on a minimal tier build, 2 mod faults filed (firefoam sprayer unused, flamefang venom too lethal), 3 checks unmeasured (including the full-list walk still owed on game a), and a cross-game bridge concurrency bug fixed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:39:20-0800",
+ "seconds": 75.7,
+ "state": "good"
+}

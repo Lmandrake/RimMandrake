@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1933-034a089a",
+ "record_path": "conversations/2026-11-21-1933-034a089a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:42:44-0800",
+   "seconds": 59.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "667d2b163da11bf7861b2f44dc14a5e5394aa2ed822e50e010328df6f2721f80",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Fix:** `RIMMANDRAKE_LIFT_VOID_HOLD_ON_DONE_RUN_NOT_MIDNIGHT`, published as `36e31b05f0`. The hold now lifts once a run on the same concept, launched after the last void, finishes done.\", \"line\": 376},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Reading the two incidents now: the Steve trigger crossed only because the lane fault keeps aging a blocked item. Next I check whether the cure card reached anyone, then re-ack both.\", \"line\": 250},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Green, and the live state now reads not-held for Pyrelands. Adding the promise to the void-counters page.\", \"line\": 300}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Operations incident revisit run\",\n  \"Pyrelands Designer queue stall\",\n  \"Void hold rule fix and test\",\n  \"SteveDesktop lane stop hand-up\",\n  \"Incident acks and forecast notes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795289617]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Designer side: Pyrelands sits ready at stage 4 since 14:38Z and nothing has launched it. Checking why the Dispatcher skips it.\",\n   \"line\": 261\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Green, and the live state now reads not-held for Pyrelands. Adding the promise to the void-counters page.\",\n   \"line\": 300\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I took both incidents. The Pyrelands design stall had a pipeline defect behind it, and I fixed and published that. The Steve incident has not moved: it still waits for the owner to pick a cure.\",\n   \"line\": 372\n  }\n ],\n \"project_state\": \"The project's automated RimFlow pipeline is running in a RED throttle band with the SteveDesktop lane still braked awaiting the owner's audio-setup decision, while a void-hold bug stalling the Pyrelands stage-4 design run has been fixed, tested, and published pending pickup by the Dispatcher's clone.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "62852853dc3e84af31b8405bbdb31ed9e11ce21cf0bfb66377380e32fa99f5e4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fix:** `RIMMANDRAKE_LIFT_VOID_HOLD_ON_DONE_RUN_NOT_MIDNIGHT`, published as `36e31b05f0`. The hold now lifts once a run on the same concept, launched after the last void, finishes done.",
+    "line": 376
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Reading the two incidents now: the Steve trigger crossed only because the lane fault keeps aging a blocked item. Next I check whether the cure card reached anyone, then re-ack both.",
+    "line": 250
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Green, and the live state now reads not-held for Pyrelands. Adding the promise to the void-counters page.",
+    "line": 300
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Operations incident revisit run",
+   "Pyrelands Designer queue stall",
+   "Void hold rule fix and test",
+   "SteveDesktop lane stop hand-up",
+   "Incident acks and forecast notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795289617]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Designer side: Pyrelands sits ready at stage 4 since 14:38Z and nothing has launched it. Checking why the Dispatcher skips it.",
+    "line": 261
+   },
+   {
+    "who": "agent",
+    "text": "Green, and the live state now reads not-held for Pyrelands. Adding the promise to the void-counters page.",
+    "line": 300
+   },
+   {
+    "who": "agent",
+    "text": "I took both incidents. The Pyrelands design stall had a pipeline defect behind it, and I fixed and published that. The Steve incident has not moved: it still waits for the owner to pick a cure.",
+    "line": 372
+   }
+  ],
+  "project_state": "The project's automated RimFlow pipeline is running in a RED throttle band with the SteveDesktop lane still braked awaiting the owner's audio-setup decision, while a void-hold bug stalling the Pyrelands stage-4 design run has been fixed, tested, and published pending pickup by the Dispatcher's clone."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:42:44-0800",
+ "seconds": 59.7,
+ "state": "good"
+}

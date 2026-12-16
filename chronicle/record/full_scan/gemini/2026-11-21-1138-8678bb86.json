@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1138-8678bb86",
+ "record_path": "conversations/2026-11-21-1138-8678bb86.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:15:47-0800",
+   "seconds": 98.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d34238eaa296e2bcdda75e7033b101d08e63af00903b1bc067f08100d396fc7c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"And Biome mechanics in general do NOT stay confined to the biome of origin: they are universal, but that biome depends on them, showcases them, or has the materials or sources to make them or make them shine.\",\n      \"line\": 1613\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"**The count for Pyrelands visit 2 is now complete:** of seven failures traced tonight, six were faults of a check, a scene or the mod list, and one was a real mod fault (the ashwallow). All seven have offline fixes, and all wait for the next in-game visit to be seen live.\",\n      \"line\": 1009\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the last no-cost attempt on SteveDesktop failed: moving the game's sound after it starts is too late. I have run out of cures that cost Steve nothing, so the choice now waits for you. I am launching no further SteveDesktop test before you pick.\",\n      \"line\": 1186\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the SteveDesktop fault has a named cause: the ASUS Sonic Studio audio driver. It is confirmed both ways. One choice waits for you when you are up, and I started one more test so you have its answer before you choose.\",\n      \"line\": 770\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 35,\n    \"hardware\": 15,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Mod visits, fixes, and walk staging\",\n    \"SteveDesktop audio driver fault isolation\",\n    \"Game lock and pipeline automation\",\n    \"Rule compression and spend-stop fixes\",\n    \"Universal biome mechanics guiding principles\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I remember we had to install a sound card because his native sound stopped working on stevedesktop.\",\n    \"line\": 1290\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the investigation of the spend stops is done (`815489ddf5ee`), and it proved my own theory wrong. Part of the waste was my doing. Nothing needs you; the fix is launched.\",\n      \"line\": 1075\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, your Gimme Some Slack walk is staged on game a and ready now: paused on the walk save, camera on station 1. The clock is yours; nothing will advance until you run it.\",\n      \"line\": 1491\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Push back, question card me, expand, and even GPT review this concept as needed to make this a GREAT ruling... it's important in the new way we are guiding projects.\",\n      \"line\": 1613\n    }\n  ],\n  \"project_state\": \"The autonomous multi-mod pipeline is actively advancing three mods—Gimme Some Slack 0.1.1 staged for owner review while FlowWorks and Pyrelands iterate through offline fixes and in-game visits—alongside newly landed pipeline infrastructure, an isolated SteveDesktop audio-driver fault being disabled, and a fresh universal-biome Guiding Principles ruling now being codified.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0980ded5967eaec27efec578b36823b513dcc7583717d5bc61a22b65a1e87e38",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "And Biome mechanics in general do NOT stay confined to the biome of origin: they are universal, but that biome depends on them, showcases them, or has the materials or sources to make them or make them shine.",
+    "line": 1613
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**The count for Pyrelands visit 2 is now complete:** of seven failures traced tonight, six were faults of a check, a scene or the mod list, and one was a real mod fault (the ashwallow). All seven have offline fixes, and all wait for the next in-game visit to be seen live.",
+    "line": 1009
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the last no-cost attempt on SteveDesktop failed: moving the game's sound after it starts is too late. I have run out of cures that cost Steve nothing, so the choice now waits for you. I am launching no further SteveDesktop test before you pick.",
+    "line": 1186
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the SteveDesktop fault has a named cause: the ASUS Sonic Studio audio driver. It is confirmed both ways. One choice waits for you when you are up, and I started one more test so you have its answer before you choose.",
+    "line": 770
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 30,
+   "pipeline": 35,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Mod visits, fixes, and walk staging",
+   "SteveDesktop audio driver fault isolation",
+   "Game lock and pipeline automation",
+   "Rule compression and spend-stop fixes",
+   "Universal biome mechanics guiding principles"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I remember we had to install a sound card because his native sound stopped working on stevedesktop.",
+   "line": 1290
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the investigation of the spend stops is done (`815489ddf5ee`), and it proved my own theory wrong. Part of the waste was my doing. Nothing needs you; the fix is launched.",
+    "line": 1075
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, your Gimme Some Slack walk is staged on game a and ready now: paused on the walk save, camera on station 1. The clock is yours; nothing will advance until you run it.",
+    "line": 1491
+   },
+   {
+    "who": "user",
+    "text": "Push back, question card me, expand, and even GPT review this concept as needed to make this a GREAT ruling... it's important in the new way we are guiding projects.",
+    "line": 1613
+   }
+  ],
+  "project_state": "The autonomous multi-mod pipeline is actively advancing three mods—Gimme Some Slack 0.1.1 staged for owner review while FlowWorks and Pyrelands iterate through offline fixes and in-game visits—alongside newly landed pipeline infrastructure, an isolated SteveDesktop audio-driver fault being disabled, and a fresh universal-biome Guiding Principles ruling now being codified."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:15:47-0800",
+ "seconds": 98.2,
+ "state": "good"
+}

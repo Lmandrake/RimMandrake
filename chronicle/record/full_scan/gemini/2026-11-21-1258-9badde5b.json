@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1258-9badde5b",
+ "record_path": "conversations/2026-11-21-1258-9badde5b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:20:13-0800",
+   "seconds": 48.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e95d21f91a53cfe0323160c494b0d13772a31091a41fac3366b8e25933b4d795",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Red on the parent as expected (2 failures: the wrongly owed repair, and the missing `rerun_landed`). Now writing the fix in `maturation_dispatch.py`.\",\n      \"line\": 96\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The could-not-look lint refused the new helper's `None` return, which is a deliberate \\\"unknown\\\". I listed it in the lint's allowlist with that reason. Publishing again.\",\n      \"line\": 113\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"FlowWorks's certificate now passes: `maturation.py certificate FlowWorks --to in_game` exits 0 and reads OK [measured]. The fix is published as `b3f3113a32`, and the item is closed at that sha.\",\n      \"line\": 120\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks maturation certificate repair\",\n    \"Planted mutant red-seen verification\",\n    \"Dispatcher sync race condition fix\",\n    \"Maturation dispatch selftest updates\",\n    \"Lint allowlist update\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_THREE.det (your cwd).\",\n    \"line\": 32\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Writing the four planted-fault patches now (one mutant each, taken from the test's own mutant list), then running `red-seen` on each.\",\n      \"line\": 72\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The could-not-look lint refused the new helper's `None` return, which is a deliberate \\\"unknown\\\". I listed it in the lint's allowlist with that reason. Publishing again.\",\n      \"line\": 113\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"FlowWorks's certificate now passes: `maturation.py certificate FlowWorks --to in_game` exits 0 and reads OK [measured]. The fix is published as `b3f3113a32`, and the item is closed at that sha.\",\n      \"line\": 120\n    }\n  ],\n  \"project_state\": \"The project's automated maturation pipeline was running detached repair helpers for FlowWorks ahead of its third in-game visit, and this run cleared its blocked certificate and patched a dispatch commit-sync race.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5057d27880fc03f8ce87f04f5e9e0cf6a0322e7942c3d14947d48631b627ae24",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the parent as expected (2 failures: the wrongly owed repair, and the missing `rerun_landed`). Now writing the fix in `maturation_dispatch.py`.",
+    "line": 96
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The could-not-look lint refused the new helper's `None` return, which is a deliberate \"unknown\". I listed it in the lint's allowlist with that reason. Publishing again.",
+    "line": 113
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "FlowWorks's certificate now passes: `maturation.py certificate FlowWorks --to in_game` exits 0 and reads OK [measured]. The fix is published as `b3f3113a32`, and the item is closed at that sha.",
+    "line": 120
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks maturation certificate repair",
+   "Planted mutant red-seen verification",
+   "Dispatcher sync race condition fix",
+   "Maturation dispatch selftest updates",
+   "Lint allowlist update"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_THREE.det (your cwd).",
+   "line": 32
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the four planted-fault patches now (one mutant each, taken from the test's own mutant list), then running `red-seen` on each.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "The could-not-look lint refused the new helper's `None` return, which is a deliberate \"unknown\". I listed it in the lint's allowlist with that reason. Publishing again.",
+    "line": 113
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks's certificate now passes: `maturation.py certificate FlowWorks --to in_game` exits 0 and reads OK [measured]. The fix is published as `b3f3113a32`, and the item is closed at that sha.",
+    "line": 120
+   }
+  ],
+  "project_state": "The project's automated maturation pipeline was running detached repair helpers for FlowWorks ahead of its third in-game visit, and this run cleared its blocked certificate and patched a dispatch commit-sync race."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:20:13-0800",
+ "seconds": 48.1,
+ "state": "good"
+}

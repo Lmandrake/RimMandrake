@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-2140-b1130928",
+ "record_path": "conversations/2026-11-21-2140-b1130928.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:49:06-0800",
+   "seconds": 55.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0b62d087cf43db6a2249ec09fdcf6551480778438546a97cf29c97271ee407a0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red on the unchanged launcher [measured]: the 6 new checks fail for the reported reasons, and the must-stay-green case (live or dead holders) passes. Now the fix in `detached_helper.py`.\", \"line\": 118},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"My first publish was refused on one of my own new checks: a long clone path pushed the reason past the refusal's 160-character cut. I fixed that, and the check failed on the old version and passed on the fix [measured].\", \"line\": 188},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the refusal. The next launch of the Pyrelands item will no longer hit it, and the code is published as `a3a3399440`.\", \"line\": 181}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"detached helper clone-holder refusal\",\n  \"auto-returning kept clones on launch\",\n  \"pipeline form fault repair\",\n  \"overlapping runs in shared clone\",\n  \"detached helper selftests and publish\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Every Lukas turn is program-generated: a detached helper launch brief (line 32) and a system task-notification (line 196).\",\n  \"line\": 32\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Still on it. The four stuck returns are explained. I also found six runs of one item that overlapped in a single clone. Next I check how the launcher let them overlap, then do the repair and fix.\", \"line\": 84},\n  {\"who\": \"agent\", \"text\": \"My first publish was refused on one of my own new checks: a long clone path pushed the reason past the refusal's 160-character cut. I fixed that, and the check failed on the old version and passed on the fix [measured].\", \"line\": 188},\n  {\"who\": \"agent\", \"text\": \"I fixed the refusal. The next launch of the Pyrelands item will no longer hit it, and the code is published as `a3a3399440`.\", \"line\": 181}\n ],\n \"project_state\": \"An autonomous detached-helper pipeline is actively running and self-repairing form-fault gates around Pyrelands in-game tasks, with the kept-clone launcher refusal fixed and published while an underlying bug that allowed six runs to overlap in one clone and one pre-existing red guard check remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5420239fb0e8ee267745dec4ab80b3d1ccb1e3819e093b0ddd3905d44aa58879",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the unchanged launcher [measured]: the 6 new checks fail for the reported reasons, and the must-stay-green case (live or dead holders) passes. Now the fix in `detached_helper.py`.",
+    "line": 118
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My first publish was refused on one of my own new checks: a long clone path pushed the reason past the refusal's 160-character cut. I fixed that, and the check failed on the old version and passed on the fix [measured].",
+    "line": 188
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the refusal. The next launch of the Pyrelands item will no longer hit it, and the code is published as `a3a3399440`.",
+    "line": 181
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "detached helper clone-holder refusal",
+   "auto-returning kept clones on launch",
+   "pipeline form fault repair",
+   "overlapping runs in shared clone",
+   "detached helper selftests and publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is program-generated: a detached helper launch brief (line 32) and a system task-notification (line 196).",
+   "line": 32
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Still on it. The four stuck returns are explained. I also found six runs of one item that overlapped in a single clone. Next I check how the launcher let them overlap, then do the repair and fix.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "My first publish was refused on one of my own new checks: a long clone path pushed the reason past the refusal's 160-character cut. I fixed that, and the check failed on the old version and passed on the fix [measured].",
+    "line": 188
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the refusal. The next launch of the Pyrelands item will no longer hit it, and the code is published as `a3a3399440`.",
+    "line": 181
+   }
+  ],
+  "project_state": "An autonomous detached-helper pipeline is actively running and self-repairing form-fault gates around Pyrelands in-game tasks, with the kept-clone launcher refusal fixed and published while an underlying bug that allowed six runs to overlap in one clone and one pre-existing red guard check remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:49:06-0800",
+ "seconds": 55.0,
+ "state": "good"
+}

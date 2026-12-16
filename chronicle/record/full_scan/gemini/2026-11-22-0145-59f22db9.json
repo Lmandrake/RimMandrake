@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0145-59f22db9",
+ "record_path": "conversations/2026-11-22-0145-59f22db9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:54:27-0800",
+   "seconds": 83.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fc24591a31e320a7085c7582ba4b869589516dc23a8afc954050d41996d13474",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Fix:** a fixer now skips any item a live run is working on, and a working copy held by a live run is a wait, not a fault. Four new tests failed on the old code and pass on the fix.\", \"line\": 434},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The visit run said a 3-hour bound kept it from fixing the fire fault with a live proof. Your standing word is no time limits on runs. I have not found where that bound comes from.\", \"line\": 354},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, Gimme Some Slack 0.1.1 passed its re-test: in-game visit 3 ended with every check passing, and the stage exit reads met (203 of 203) `[measured]`. The pipeline's confirm run comes next and moves the mod back to your walk; I have not seen it start yet.\", \"line\": 402}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Account switch verification\",\n  \"Automated Conductor pipeline monitoring\",\n  \"Stale in-game check re-testing\",\n  \"Pyrelands stall and mod fixes\",\n  \"Pipeline refusal and lock-test repairs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"wake. Fresh CONDUCTOR window, session name CONDUCTOR, seat key BENCH, from a fleet launch, boot or account switch: nobody typed this.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the switch worked and no work was lost: your account went live at 5:45 PM PST, after the FlowWorks run ended by itself `[measured]`.\",\n   \"line\": 53\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, FlowWorks 0.1.0 reached your walk (Stage 8) at about 6:18 PM PST, but I am sending part of it back for a re-test first. The launch of that re-test run is in progress; I have not yet seen it confirm.\",\n   \"line\": 192\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, all three mods are moving again; nothing needs you.\",\n   \"line\": 326\n  }\n ],\n \"project_state\": \"After a clean account switch, an autonomous Conductor kept three mods advancing through automated testing and pipeline self-repairs, leaving Gimme Some Slack 0.1.1 at walk-brief generation (Stage 7), Pyrelands entering in-game acceptance (Stage 6), and FlowWorks awaiting two mod fixes before visit 6.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3bba428f459e37a255c9daf32802eee9f71853eccba02e511e62410c80c9595c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fix:** a fixer now skips any item a live run is working on, and a working copy held by a live run is a wait, not a fault. Four new tests failed on the old code and pass on the fix.",
+    "line": 434
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The visit run said a 3-hour bound kept it from fixing the fire fault with a live proof. Your standing word is no time limits on runs. I have not found where that bound comes from.",
+    "line": 354
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, Gimme Some Slack 0.1.1 passed its re-test: in-game visit 3 ended with every check passing, and the stage exit reads met (203 of 203) `[measured]`. The pipeline's confirm run comes next and moves the mod back to your walk; I have not seen it start yet.",
+    "line": 402
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 35,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Account switch verification",
+   "Automated Conductor pipeline monitoring",
+   "Stale in-game check re-testing",
+   "Pyrelands stall and mod fixes",
+   "Pipeline refusal and lock-test repairs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "wake. Fresh CONDUCTOR window, session name CONDUCTOR, seat key BENCH, from a fleet launch, boot or account switch: nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the switch worked and no work was lost: your account went live at 5:45 PM PST, after the FlowWorks run ended by itself `[measured]`.",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, FlowWorks 0.1.0 reached your walk (Stage 8) at about 6:18 PM PST, but I am sending part of it back for a re-test first. The launch of that re-test run is in progress; I have not yet seen it confirm.",
+    "line": 192
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, all three mods are moving again; nothing needs you.",
+    "line": 326
+   }
+  ],
+  "project_state": "After a clean account switch, an autonomous Conductor kept three mods advancing through automated testing and pipeline self-repairs, leaving Gimme Some Slack 0.1.1 at walk-brief generation (Stage 7), Pyrelands entering in-game acceptance (Stage 6), and FlowWorks awaiting two mod fixes before visit 6."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:54:27-0800",
+ "seconds": 83.9,
+ "state": "good"
+}

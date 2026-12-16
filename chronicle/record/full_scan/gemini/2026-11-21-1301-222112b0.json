@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1301-222112b0",
+ "record_path": "conversations/2026-11-21-1301-222112b0.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:20:55-0800",
+   "seconds": 42.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4c8950cb03cb4135939a833f602c1ad6faa672c3fb297fa594969d121800bcd3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Boot 1 verified: AVoluteSS3Vad absent, the other nine loaded, probe control ok. Fixing one verify-script bug (the non-verbose driverquery has no State column), then launching the game.\",\n      \"line\": 105\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the driver is named: **AVoluteSS3Vad**, the ASUS Sonic Studio kernel audio driver (A-Volute Sonic Suite VAD 10.0.10011.16384, dated 2021-10-14). The fault needs it. This is **confirmed**, a both-ways pair.\",\n      \"line\": 154\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 15,\n    \"hardware\": 85,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"SteveDesktop kernel driver fault bisection\",\n    \"ASUS Sonic Studio audio driver AVoluteSS3Vad\",\n    \"Both-ways A-B driver confirmation boots\",\n    \"CPU register upper-half loss diagnosis\",\n    \"Machine restoration and remediation options\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a Conductor brief for a detached helper: \\\"The owner is asleep; do not wait for him.\\\"\",\n    \"line\": 15\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Boot 1 verified: AVoluteSS3Vad absent, the other nine loaded, probe control ok. Fixing one verify-script bug (the non-verbose driverquery has no State column), then launching the game.\",\n      \"line\": 105\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Boot 2 faulted 4.0 min after game start (CPU 0, upper_half_loss). With boot 1 that is a both-ways pair naming the audio driver. Restoring everything now.\",\n      \"line\": 135\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the driver is named: **AVoluteSS3Vad**, the ASUS Sonic Studio kernel audio driver (A-Volute Sonic Suite VAD 10.0.10011.16384, dated 2021-10-14). The fault needs it. This is **confirmed**, a both-ways pair.\",\n      \"line\": 154\n    }\n  ],\n  \"project_state\": \"An autonomous Conductor-dispatched diagnostic session confirmed via a both-ways boot test that the ASUS Sonic Studio audio driver (AVoluteSS3Vad) causes SteveDesktop's CPU register fault, restored the machine to its original state, and left Steve's lane braked pending the owner's choice of remediation.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9ed1677774d97948efb8af4735b745a9568c221d390263c4f8c58cd0682beea0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Boot 1 verified: AVoluteSS3Vad absent, the other nine loaded, probe control ok. Fixing one verify-script bug (the non-verbose driverquery has no State column), then launching the game.",
+    "line": 105
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the driver is named: **AVoluteSS3Vad**, the ASUS Sonic Studio kernel audio driver (A-Volute Sonic Suite VAD 10.0.10011.16384, dated 2021-10-14). The fault needs it. This is **confirmed**, a both-ways pair.",
+    "line": 154
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 15,
+   "hardware": 85,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop kernel driver fault bisection",
+   "ASUS Sonic Studio audio driver AVoluteSS3Vad",
+   "Both-ways A-B driver confirmation boots",
+   "CPU register upper-half loss diagnosis",
+   "Machine restoration and remediation options"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a Conductor brief for a detached helper: \"The owner is asleep; do not wait for him.\"",
+   "line": 15
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Boot 1 verified: AVoluteSS3Vad absent, the other nine loaded, probe control ok. Fixing one verify-script bug (the non-verbose driverquery has no State column), then launching the game.",
+    "line": 105
+   },
+   {
+    "who": "agent",
+    "text": "Boot 2 faulted 4.0 min after game start (CPU 0, upper_half_loss). With boot 1 that is a both-ways pair naming the audio driver. Restoring everything now.",
+    "line": 135
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the driver is named: **AVoluteSS3Vad**, the ASUS Sonic Studio kernel audio driver (A-Volute Sonic Suite VAD 10.0.10011.16384, dated 2021-10-14). The fault needs it. This is **confirmed**, a both-ways pair.",
+    "line": 154
+   }
+  ],
+  "project_state": "An autonomous Conductor-dispatched diagnostic session confirmed via a both-ways boot test that the ASUS Sonic Studio audio driver (AVoluteSS3Vad) causes SteveDesktop's CPU register fault, restored the machine to its original state, and left Steve's lane braked pending the owner's choice of remediation."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:20:55-0800",
+ "seconds": 42.3,
+ "state": "good"
+}

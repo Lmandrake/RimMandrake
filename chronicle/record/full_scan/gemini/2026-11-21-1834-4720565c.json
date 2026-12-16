@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1834-4720565c",
+ "record_path": "conversations/2026-11-21-1834-4720565c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:40:59-0800",
+   "seconds": 99.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c183c82e7637cf23baa845b433df93858241c275a177a967a94af86e4183c7ea",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"OL wiring confirmed both ways: red on the old script (rows BLOCKED whatever the reader says, 26 bad) and green on the fix (0 bad). Publishing it.\", \"line\": 1461},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The probe scripts and their logs were never committed and are gone from this clone; the notes keep all their readings. I filed a lesson: a debug read can change what it measures. A trace call freed the stuck raid in 6 of 6 runs, where no reads left it stuck in 3 of 3.\", \"line\": 2153},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"1. **OL wiring (closed, `7f87c7714c05`).** The two owner-look rows `OL_label_text_true_depth` and `OL_overlays_hidden` now read their in-game readers instead of always reading BLOCKED. The selftest went red on the old script (26 bad) and green on the fix (0 bad).\", \"line\": 2149}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks visit three failure routing\",\n  \"owner-look test reader wiring\",\n  \"drawbridge islands raid bug reproduction\",\n  \"dig call latency diagnosis\",\n  \"context limit handoff and notes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Every Lukas turn is a program-generated mod ledger packet and detached-helper brief (e.g. 'You are a DETACHED helper: you run in your own systemd unit, outside any window').\",\n  \"line\": 625\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've sent FlowWorks back from the in-game stage (6) to the offline build stage (3). That move is published as `1a687f690fe4`, and this item is closed, with the close published as `9b971df101bc`.\",\n   \"line\": 710\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I fixed and closed one of the four FlowWorks items. The other three stay open with LEFT OPEN notes that hold every reading and the next step. A fresh session has to carry them on, because this one ran to its context limit.\",\n   \"line\": 2147\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The probe scripts and their logs were never committed and are gone from this clone; the notes keep all their readings. I filed a lesson: a debug read can change what it measures. A trace call freed the stuck raid in 6 of 6 runs, where no reads left it stuck in 3 of 3.\",\n   \"line\": 2153\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 was in Stage 6 in-game acceptance under an automated maturation pipeline, cycling back after visit 3 failures while autonomous agents fixed owner-look test wiring, diagnosed live drawbridge and dig-latency issues on a second game instance, and handed remaining items off at the context limit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ab10a2c695073bfab4b69978845c321500294791f926287519c3f86a84800664",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "OL wiring confirmed both ways: red on the old script (rows BLOCKED whatever the reader says, 26 bad) and green on the fix (0 bad). Publishing it.",
+    "line": 1461
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The probe scripts and their logs were never committed and are gone from this clone; the notes keep all their readings. I filed a lesson: a debug read can change what it measures. A trace call freed the stuck raid in 6 of 6 runs, where no reads left it stuck in 3 of 3.",
+    "line": 2153
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "1. **OL wiring (closed, `7f87c7714c05`).** The two owner-look rows `OL_label_text_true_depth` and `OL_overlays_hidden` now read their in-game readers instead of always reading BLOCKED. The selftest went red on the old script (26 bad) and green on the fix (0 bad).",
+    "line": 2149
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit three failure routing",
+   "owner-look test reader wiring",
+   "drawbridge islands raid bug reproduction",
+   "dig call latency diagnosis",
+   "context limit handoff and notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is a program-generated mod ledger packet and detached-helper brief (e.g. 'You are a DETACHED helper: you run in your own systemd unit, outside any window').",
+   "line": 625
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I've sent FlowWorks back from the in-game stage (6) to the offline build stage (3). That move is published as `1a687f690fe4`, and this item is closed, with the close published as `9b971df101bc`.",
+    "line": 710
+   },
+   {
+    "who": "agent",
+    "text": "I fixed and closed one of the four FlowWorks items. The other three stay open with LEFT OPEN notes that hold every reading and the next step. A fresh session has to carry them on, because this one ran to its context limit.",
+    "line": 2147
+   },
+   {
+    "who": "agent",
+    "text": "The probe scripts and their logs were never committed and are gone from this clone; the notes keep all their readings. I filed a lesson: a debug read can change what it measures. A trace call freed the stuck raid in 6 of 6 runs, where no reads left it stuck in 3 of 3.",
+    "line": 2153
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 was in Stage 6 in-game acceptance under an automated maturation pipeline, cycling back after visit 3 failures while autonomous agents fixed owner-look test wiring, diagnosed live drawbridge and dig-latency issues on a second game instance, and handed remaining items off at the context limit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:40:59-0800",
+ "seconds": 99.6,
+ "state": "good"
+}

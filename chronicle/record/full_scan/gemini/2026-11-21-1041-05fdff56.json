@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1041-05fdff56",
+ "record_path": "conversations/2026-11-21-1041-05fdff56.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:09:19-0800",
+   "seconds": 80.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b3fbcbc66c5595765e10590b1a6ffcd715963ff5423929f4ad078e94dc39fc93",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Cause confirmed (harness: two grenades kill a 200 HP winch inside one reset chunk). The real hold is built into the mod's proof hooks; now wiring the scene to it and its offline test.\",\n      \"line\": 642\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Publish stopped on a conflict in the mod ledger's generated view files (main moved). Resolving by taking main and regenerating the views.\",\n      \"line\": 744\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The item is closed: the islands control now passes live, and the cause was the test harness, not the mod.\",\n      \"line\": 773\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks drawbridge winch test failure\",\n    \"Test Pilot live game experiments\",\n    \"ProofWinchHold harness fix and verification\",\n    \"North-star settings table selftest repair\",\n    \"Mod ledger conflict and publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Item: RIMMANDRAKE_TRACE_FLOWWORKS_HELD_WINCH_FELL_IN_THE_CONTROL. Seat BENCH. Launched by the Maturation tick's Test Pilot step.\",\n    \"line\": 533\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Cause confirmed (harness: two grenades kill a 200 HP winch inside one reset chunk). The real hold is built into the mod's proof hooks; now wiring the scene to it and its offline test.\",\n      \"line\": 642\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Publish stopped on a conflict in the mod ledger's generated view files (main moved). Resolving by taking main and regenerating the views.\",\n      \"line\": 744\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The item is closed: the islands control now passes live, and the cause was the test harness, not the mod.\",\n      \"line\": 773\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 is in its in_game live-testing stage with 178 open findings and automated detached Test Pilot runs; this sitting resolved the islands drawbridge winch control failure as a test-harness bug, fixed a pre-existing north-star settings-table selftest, and left four wetting checks in selftest_stage3_owed.py still red.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a663f850a09d367f478eed0d41f6bded032f90ac6dbaf14c7923bde7a677960a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Cause confirmed (harness: two grenades kill a 200 HP winch inside one reset chunk). The real hold is built into the mod's proof hooks; now wiring the scene to it and its offline test.",
+    "line": 642
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish stopped on a conflict in the mod ledger's generated view files (main moved). Resolving by taking main and regenerating the views.",
+    "line": 744
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The item is closed: the islands control now passes live, and the cause was the test harness, not the mod.",
+    "line": 773
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 70,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks drawbridge winch test failure",
+   "Test Pilot live game experiments",
+   "ProofWinchHold harness fix and verification",
+   "North-star settings table selftest repair",
+   "Mod ledger conflict and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Item: RIMMANDRAKE_TRACE_FLOWWORKS_HELD_WINCH_FELL_IN_THE_CONTROL. Seat BENCH. Launched by the Maturation tick's Test Pilot step.",
+   "line": 533
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Cause confirmed (harness: two grenades kill a 200 HP winch inside one reset chunk). The real hold is built into the mod's proof hooks; now wiring the scene to it and its offline test.",
+    "line": 642
+   },
+   {
+    "who": "agent",
+    "text": "Publish stopped on a conflict in the mod ledger's generated view files (main moved). Resolving by taking main and regenerating the views.",
+    "line": 744
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed: the islands control now passes live, and the cause was the test harness, not the mod.",
+    "line": 773
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in its in_game live-testing stage with 178 open findings and automated detached Test Pilot runs; this sitting resolved the islands drawbridge winch control failure as a test-harness bug, fixed a pre-existing north-star settings-table selftest, and left four wetting checks in selftest_stage3_owed.py still red."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:09:19-0800",
+ "seconds": 80.6,
+ "state": "good"
+}

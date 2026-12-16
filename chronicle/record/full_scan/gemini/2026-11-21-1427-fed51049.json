@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1427-fed51049",
+ "record_path": "conversations/2026-11-21-1427-fed51049.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:29:17-0800",
+   "seconds": 63.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "425598ad3b46cc86f95b1a2da2fa9374f11a1c4107163c2d1771bdd9329a5407",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Found it: PowerShell variables are case-insensitive, so the loop variable `$l` clobbered the log path `$L`. Fixing and re-running case 4 as SYSTEM.\",\n      \"line\": 83\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Guard cases 1-3 pass as SYSTEM; case 4 (the real restore call) logged nothing, so I'm capturing its error before arming.\",\n      \"line\": 75\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The test boot came back CLEAN: the fault did not come with the audio driver loaded once the game's sound went to Realtek. This is one boot, so it is evidence, not confirmed.\",\n      \"line\": 166\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 20,\n    \"hardware\": 80,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"SteveDesktop audio driver fault diagnosis\",\n    \"Realtek vs Sonic Studio audio routing\",\n    \"AVoluteSS3Vad kernel driver clean test\",\n    \"PowerShell COM audio default switching\",\n    \"detached lane maintenance and restoration\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"From the Conductor, with the owner's authority; he is asleep, do not wait for him, and no step may need a hand at SteveDesktop's keyboard.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found it: PowerShell variables are case-insensitive, so the loop variable `$l` clobbered the log path `$L`. Fixing and re-running case 4 as SYSTEM.\",\n      \"line\": 83\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Past the 20-minute FAULT line (15:02:23Z) with no fault: cycles at 2.9, 8.0, 12.9 and 18.0 min all clean. Writing the 20-minute ledger note, re-reading the sessions, and continuing to 45 min.\",\n      \"line\": 121\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The test boot came back CLEAN: the fault did not come with the audio driver loaded once the game's sound went to Realtek. This is one boot, so it is evidence, not confirmed.\",\n      \"line\": 166\n    }\n  ],\n  \"project_state\": \"The project's automated testing pipeline on SteveDesktop has its lane braked due to a recurring audio-driver fault during 315-mod RimWorld runs, and a detached diagnostic test just produced single-boot evidence that routing game audio to Realtek avoids the fault even with AVoluteSS3Vad loaded.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "77bdf675587804108e224050b40b367eb8161447df8253ff968807fbdf5c1ff2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Found it: PowerShell variables are case-insensitive, so the loop variable `$l` clobbered the log path `$L`. Fixing and re-running case 4 as SYSTEM.",
+    "line": 83
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Guard cases 1-3 pass as SYSTEM; case 4 (the real restore call) logged nothing, so I'm capturing its error before arming.",
+    "line": 75
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The test boot came back CLEAN: the fault did not come with the audio driver loaded once the game's sound went to Realtek. This is one boot, so it is evidence, not confirmed.",
+    "line": 166
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 20,
+   "hardware": 80,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop audio driver fault diagnosis",
+   "Realtek vs Sonic Studio audio routing",
+   "AVoluteSS3Vad kernel driver clean test",
+   "PowerShell COM audio default switching",
+   "detached lane maintenance and restoration"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "From the Conductor, with the owner's authority; he is asleep, do not wait for him, and no step may need a hand at SteveDesktop's keyboard.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found it: PowerShell variables are case-insensitive, so the loop variable `$l` clobbered the log path `$L`. Fixing and re-running case 4 as SYSTEM.",
+    "line": 83
+   },
+   {
+    "who": "agent",
+    "text": "Past the 20-minute FAULT line (15:02:23Z) with no fault: cycles at 2.9, 8.0, 12.9 and 18.0 min all clean. Writing the 20-minute ledger note, re-reading the sessions, and continuing to 45 min.",
+    "line": 121
+   },
+   {
+    "who": "agent",
+    "text": "The test boot came back CLEAN: the fault did not come with the audio driver loaded once the game's sound went to Realtek. This is one boot, so it is evidence, not confirmed.",
+    "line": 166
+   }
+  ],
+  "project_state": "The project's automated testing pipeline on SteveDesktop has its lane braked due to a recurring audio-driver fault during 315-mod RimWorld runs, and a detached diagnostic test just produced single-boot evidence that routing game audio to Realtek avoids the fault even with AVoluteSS3Vad loaded."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:29:17-0800",
+ "seconds": 63.7,
+ "state": "good"
+}

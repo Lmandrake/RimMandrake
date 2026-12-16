@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-2352-1e99cd85",
+ "record_path": "conversations/2026-11-21-2352-1e99cd85.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:53:18-0800",
+   "seconds": 39.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9140a0000242ad4acbe70b165821ce9a5c6ab9f39e5a3de3cab0321a6294c751",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"`maturation_dispatch.py status` shows Pyrelands paused with \\\"the steward run is spent\\\". It has used all 12 automatic fixer runs allowed at its current version.\", \"line\": 186},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ops_watch maturation paused alarm\",\n  \"Pyrelands fixer allowance exhausted\",\n  \"RimFlow Operations alarm triage\",\n  \"Conductor hand-up note dropped\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795305143]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The alarm is real. Its cause is a designed stop, and the fix belongs to the Conductor. I noted this on `OPS_MATURATION_MOD_PAUSED_FYEB`.\",\n   \"line\": 184\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"`maturation_dispatch.py status` shows Pyrelands paused with \\\"the steward run is spent\\\". It has used all 12 automatic fixer runs allowed at its current version.\",\n   \"line\": 186\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"`rimflow` printed \\\"dropped\\\" for that note instead of the usual \\\"proposed\\\". I did not investigate. The Conductor may not see that note, so the note on `OPS_MATURATION_MOD_PAUSED_FYEB` is the one that is certain to be on record.\",\n   \"line\": 191\n  }\n ],\n \"project_state\": \"The headless RimFlow operations pipeline is running at floor throttle (0.05 account runway, 7% week left) with Pyrelands paused after exhausting its 12 automatic fixer runs and three other mods (ExplosiveKnockback, PyrelandsMechanics, WreckedMachines) on owner or pipe holds.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e945f9bb977d194238f156cdf4fbc10d5fe6e9ed2c7e01dcff9f8428a09ff06c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`maturation_dispatch.py status` shows Pyrelands paused with \"the steward run is spent\". It has used all 12 automatic fixer runs allowed at its current version.",
+    "line": 186
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ops_watch maturation paused alarm",
+   "Pyrelands fixer allowance exhausted",
+   "RimFlow Operations alarm triage",
+   "Conductor hand-up note dropped"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795305143]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The alarm is real. Its cause is a designed stop, and the fix belongs to the Conductor. I noted this on `OPS_MATURATION_MOD_PAUSED_FYEB`.",
+    "line": 184
+   },
+   {
+    "who": "agent",
+    "text": "`maturation_dispatch.py status` shows Pyrelands paused with \"the steward run is spent\". It has used all 12 automatic fixer runs allowed at its current version.",
+    "line": 186
+   },
+   {
+    "who": "agent",
+    "text": "`rimflow` printed \"dropped\" for that note instead of the usual \"proposed\". I did not investigate. The Conductor may not see that note, so the note on `OPS_MATURATION_MOD_PAUSED_FYEB` is the one that is certain to be on record.",
+    "line": 191
+   }
+  ],
+  "project_state": "The headless RimFlow operations pipeline is running at floor throttle (0.05 account runway, 7% week left) with Pyrelands paused after exhausting its 12 automatic fixer runs and three other mods (ExplosiveKnockback, PyrelandsMechanics, WreckedMachines) on owner or pipe holds."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:53:18-0800",
+ "seconds": 39.8,
+ "state": "good"
+}

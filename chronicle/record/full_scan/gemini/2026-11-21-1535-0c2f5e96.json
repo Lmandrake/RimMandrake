@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1535-0c2f5e96",
+ "record_path": "conversations/2026-11-21-1535-0c2f5e96.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:35:05-0800",
+   "seconds": 60.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "88c22a345ebd2e0edc2323a3a9ac5e992383921c7fc4251af08f822c238817b9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Not tried, your call:** re-applying the route a few seconds after each game start, or moving the system default to Realtek, which changes the sound for every app.\",\n   \"line\": 154\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Found SteveDesktop already has per-app audio routes (Spotify, The Forest) — so the blanket \\\"clear all\\\" API is off-limits; I'm writing the per-app tool now.\",\n   \"line\": 65\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **After a reboot:** the setting was still saved, but a freshly started game played through Sonic Studio anyway. That happened with my direct launch and with the lane's own launch (`rw_game.sh up`), 2 of 2. So the reading is UNMEASURED, not CLEAN.\",\n   \"line\": 151\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"Route set and verified live (game moved to Realtek, defaults unchanged, a second app stays on Sonic Studio). Finding where Windows persists it, then rebooting.\",\n   \"line\": 87\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 20,\n  \"hardware\": 80,\n  \"other\": 0\n },\n \"topics\": [\n  \"Windows per-app audio routing\",\n  \"SteveDesktop CPU fault diagnosis\",\n  \"Realtek vs Sonic Studio audio\",\n  \"AudioPolicyConfig PowerShell scripting\",\n  \"Reboot persistence and lane testing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"From the Conductor, with the owner's authority; he is asleep, do not wait for him, and no step may need a hand at SteveDesktop's keyboard.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found SteveDesktop already has per-app audio routes (Spotify, The Forest) — so the blanket \\\"clear all\\\" API is off-limits; I'm writing the per-app tool now.\",\n   \"line\": 65\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake: routing only RimWorld to Realtek doesn't hold once the game is restarted, so I removed the route and left SteveDesktop exactly as I found it.\",\n   \"line\": 148\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The earlier test, with the game's sound on Realtek, ran 48 minutes clean. Together they point to the fault following the game's sound through the Sonic Studio mixer (one boot each side, about 88% confidence).\",\n   \"line\": 152\n  }\n ],\n \"project_state\": \"The project's automated infrastructure is diagnosing a recurring CPU fault on the SteveDesktop machine while keeping the lane brake in place, narrowing the fault to RimWorld's audio going through the Sonic Studio mixer (~88% confidence) and finding that Windows per-app routing to Realtek does not persist across game restarts.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d4d481b0bd85035dfaa5da957ff01bbdd2c45f25b4c4d86b32e7d2d63c10fd99",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Not tried, your call:** re-applying the route a few seconds after each game start, or moving the system default to Realtek, which changes the sound for every app.",
+    "line": 154
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Found SteveDesktop already has per-app audio routes (Spotify, The Forest) — so the blanket \"clear all\" API is off-limits; I'm writing the per-app tool now.",
+    "line": 65
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **After a reboot:** the setting was still saved, but a freshly started game played through Sonic Studio anyway. That happened with my direct launch and with the lane's own launch (`rw_game.sh up`), 2 of 2. So the reading is UNMEASURED, not CLEAN.",
+    "line": 151
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Route set and verified live (game moved to Realtek, defaults unchanged, a second app stays on Sonic Studio). Finding where Windows persists it, then rebooting.",
+    "line": 87
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 20,
+   "hardware": 80,
+   "other": 0
+  },
+  "topics": [
+   "Windows per-app audio routing",
+   "SteveDesktop CPU fault diagnosis",
+   "Realtek vs Sonic Studio audio",
+   "AudioPolicyConfig PowerShell scripting",
+   "Reboot persistence and lane testing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "From the Conductor, with the owner's authority; he is asleep, do not wait for him, and no step may need a hand at SteveDesktop's keyboard.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found SteveDesktop already has per-app audio routes (Spotify, The Forest) — so the blanket \"clear all\" API is off-limits; I'm writing the per-app tool now.",
+    "line": 65
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake: routing only RimWorld to Realtek doesn't hold once the game is restarted, so I removed the route and left SteveDesktop exactly as I found it.",
+    "line": 148
+   },
+   {
+    "who": "agent",
+    "text": "The earlier test, with the game's sound on Realtek, ran 48 minutes clean. Together they point to the fault following the game's sound through the Sonic Studio mixer (one boot each side, about 88% confidence).",
+    "line": 152
+   }
+  ],
+  "project_state": "The project's automated infrastructure is diagnosing a recurring CPU fault on the SteveDesktop machine while keeping the lane brake in place, narrowing the fault to RimWorld's audio going through the Sonic Studio mixer (~88% confidence) and finding that Windows per-app routing to Realtek does not persist across game restarts."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:35:05-0800",
+ "seconds": 60.1,
+ "state": "good"
+}

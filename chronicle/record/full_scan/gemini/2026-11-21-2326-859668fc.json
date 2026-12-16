@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-2326-859668fc",
+ "record_path": "conversations/2026-11-21-2326-859668fc.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:52:38-0800",
+   "seconds": 76.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "426d71dcdddb125eefde668ef789ea9aa430a5967a1045b6b67b3b123a1b827b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Rule files mostly agree now; fixing the selftest's own stale heading check and quote handling, then the Designer files and the floor line.\", \"line\": 248},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Fresh reader:** it found one significant fault. My example of a hidden limit (the Rot mat's bud cap) is actually a Mod Settings dial.\", \"line\": 310},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, both of your cards of 2026-11-21 and your typed correction are now in every rule file. The work is published as `cba242eda8` and the ledger as `4f3457dc67`; my item is closed.\", \"line\": 302}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"enacting guiding principles cards\",\n  \"universal biome mechanics default rule\",\n  \"removing offline name-swap test\",\n  \"updating pipeline rules and selftests\",\n  \"fresh reader audit and publish\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 95\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Updating the boundary page first, then the tests (red), then the code.\",\n   \"line\": 197\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, both of your cards of 2026-11-21 and your typed correction are now in every rule file. The work is published as `cba242eda8` and the ledger as `4f3457dc67`; my item is closed.\",\n   \"line\": 302\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Untested:** none of this is checked in the game, because it is rule text and pipeline code. Every mod's code is unchanged.\",\n   \"line\": 311\n  }\n ],\n \"project_state\": \"The project's guiding principles, rule files, and Designer pipeline code have been updated and published to state condition-based biome mechanics as a default and remove the offline name-swap test, leaving mod code untouched while a few remaining biome-ruling questions wait on the owner.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "849b41c00d700137141d713dff42c35905a863945e89ab2a4b51523e387fec0a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Rule files mostly agree now; fixing the selftest's own stale heading check and quote handling, then the Designer files and the floor line.",
+    "line": 248
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Fresh reader:** it found one significant fault. My example of a hidden limit (the Rot mat's bud cap) is actually a Mod Settings dial.",
+    "line": 310
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, both of your cards of 2026-11-21 and your typed correction are now in every rule file. The work is published as `cba242eda8` and the ledger as `4f3457dc67`; my item is closed.",
+    "line": 302
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "enacting guiding principles cards",
+   "universal biome mechanics default rule",
+   "removing offline name-swap test",
+   "updating pipeline rules and selftests",
+   "fresh reader audit and publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 95
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Updating the boundary page first, then the tests (red), then the code.",
+    "line": 197
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, both of your cards of 2026-11-21 and your typed correction are now in every rule file. The work is published as `cba242eda8` and the ledger as `4f3457dc67`; my item is closed.",
+    "line": 302
+   },
+   {
+    "who": "agent",
+    "text": "- **Untested:** none of this is checked in the game, because it is rule text and pipeline code. Every mod's code is unchanged.",
+    "line": 311
+   }
+  ],
+  "project_state": "The project's guiding principles, rule files, and Designer pipeline code have been updated and published to state condition-based biome mechanics as a default and remove the offline name-swap test, leaving mod code untouched while a few remaining biome-ruling questions wait on the owner."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:52:38-0800",
+ "seconds": 76.7,
+ "state": "good"
+}

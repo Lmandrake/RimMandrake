@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1445-59b1ea4f",
+ "record_path": "conversations/2026-11-21-1445-59b1ea4f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:31:43-0800",
+   "seconds": 74.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e61b6d937e51b2ab264b94b07f7ef6c8c42be12ad1185d910e89f2e1681604a6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"Sibling selftests all green. I'll add a check that every bridge tool and argument the scene sends is declared in the companion's `tool_schemas.json`, then run the defs selftest.\", \"line\": 159},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Writing the fix now: one-bite latch (poll under the 99-tick bite cooldown), a verified removal of the biter, a respawn when the victim kills it first, and the bite wounds cleared on the long rows.\", \"line\": 121},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The certificate refuses 14 of 16 offline bars on build stamps. I'm checking whether my edit caused any of that, starting with the `T_SITE` red-seen line.\", \"line\": 212},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the flamefang venom scene and closed the item at `fcfdc7c0e136`. The in-game check is recorded UNRUN for Stage 6, so the live run is still owed.\", \"line\": 244}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands flamefang venom test scene\",\n  \"Offline staging simulator and selftest\",\n  \"Tend criterion hourly rise fix\",\n  \"Planted fault red-seen certificate verification\",\n  \"Untended lethal venom design question\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STAGE_PYRE_FLAMEFANG_BITES_LAND_ONCE_NOT_MAUL.det (your cwd).\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Writing the fix now: one-bite latch (poll under the 99-tick bite cooldown), a verified removal of the biter, a respawn when the victim kills it first, and the bite wounds cleared on the long rows.\", \"line\": 121},\n  {\"who\": \"agent\", \"text\": \"The certificate refuses 14 of 16 offline bars on build stamps. I'm checking whether my edit caused any of that, starting with the `T_SITE` red-seen line.\", \"line\": 212},\n  {\"who\": \"agent\", \"text\": \"I fixed the flamefang venom scene and closed the item at `fcfdc7c0e136`. The in-game check is recorded UNRUN for Stage 6, so the live run is still owed.\", \"line\": 244}\n ],\n \"project_state\": \"The Pyrelands mod is undergoing automated offline test-scene repair and certification via detached pipeline agents, with the flamefang venom validation scene fixed and verified offline while live Stage 6 checks and a venom lethality design question remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "130f1820ca951500123e1db47ac0d05b42e5a04ec86853f9cc78a4da58419028",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Sibling selftests all green. I'll add a check that every bridge tool and argument the scene sends is declared in the companion's `tool_schemas.json`, then run the defs selftest.",
+    "line": 159
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Writing the fix now: one-bite latch (poll under the 99-tick bite cooldown), a verified removal of the biter, a respawn when the victim kills it first, and the bite wounds cleared on the long rows.",
+    "line": 121
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The certificate refuses 14 of 16 offline bars on build stamps. I'm checking whether my edit caused any of that, starting with the `T_SITE` red-seen line.",
+    "line": 212
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the flamefang venom scene and closed the item at `fcfdc7c0e136`. The in-game check is recorded UNRUN for Stage 6, so the live run is still owed.",
+    "line": 244
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands flamefang venom test scene",
+   "Offline staging simulator and selftest",
+   "Tend criterion hourly rise fix",
+   "Planted fault red-seen certificate verification",
+   "Untended lethal venom design question"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STAGE_PYRE_FLAMEFANG_BITES_LAND_ONCE_NOT_MAUL.det (your cwd).",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the fix now: one-bite latch (poll under the 99-tick bite cooldown), a verified removal of the biter, a respawn when the victim kills it first, and the bite wounds cleared on the long rows.",
+    "line": 121
+   },
+   {
+    "who": "agent",
+    "text": "The certificate refuses 14 of 16 offline bars on build stamps. I'm checking whether my edit caused any of that, starting with the `T_SITE` red-seen line.",
+    "line": 212
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the flamefang venom scene and closed the item at `fcfdc7c0e136`. The in-game check is recorded UNRUN for Stage 6, so the live run is still owed.",
+    "line": 244
+   }
+  ],
+  "project_state": "The Pyrelands mod is undergoing automated offline test-scene repair and certification via detached pipeline agents, with the flamefang venom validation scene fixed and verified offline while live Stage 6 checks and a venom lethality design question remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:31:43-0800",
+ "seconds": 74.9,
+ "state": "good"
+}

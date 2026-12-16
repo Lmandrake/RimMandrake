@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-2146-1390025a",
+ "record_path": "conversations/2026-11-21-2146-1390025a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:49:51-0800",
+   "seconds": 45.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "48dfe732d99160dedcda4bad2756741fed361c7b5d5315ac5b6928561f39c619",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Red 314.6 ms on base, green 34.6 ms on the fix [measured]. Adding the promise to the boundary page and running the tests that read the same code.\", \"line\": 724},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The owner_hold reds name `archmagi.b`: my run's `RM_GAME_INSTANCE=b` leaks into the tests. Re-running them with it unset:\", \"line\": 742},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Live on game b, same sitting [measured]: fixed client **42.5 ms** a dig call, base behaviour **273.9 ms**, 100 calls each, 0 failures. That is under the 50 ms bar. Releasing the bridge and recording:\", \"line\": 802}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"bridge client per-call latency fix\",\n  \"publish script environment variable leak\",\n  \"FlowWorks filter scene verification\",\n  \"social-fight site-stop classifier fix\",\n  \"FlowWorks drawbridge raid debugging\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-21 01:45 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_MEASURE_FLOWWORKS_DIG_CALL_QUARTER_SECOND_ON_SITTING_MAP.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reproduced offline: 243 ms a call with a held lock vs 15 ms without. Profiling to confirm the step.\",\n   \"line\": 680\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Live on game b, same sitting [measured]: fixed client **42.5 ms** a dig call, base behaviour **273.9 ms**, 100 calls each, 0 failures. That is under the 50 ms bar. Releasing the bridge and recording:\",\n   \"line\": 802\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red on the base both ways: the classifier reads the fight as a real stop, and the mock run dies with the same GovernorStop that voided run 3. Now the fix:\",\n   \"line\": 891\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in its in-game validation stage with 178 open findings and many pending bars, being worked autonomously across dual RimWorld instances while detached agents fix bridge, publish, and test-harness bugs alongside live mod checks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a8948ffd9aa1a754c1fbe8288246620da4b082a34f878bbc1976578c29b2d05f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red 314.6 ms on base, green 34.6 ms on the fix [measured]. Adding the promise to the boundary page and running the tests that read the same code.",
+    "line": 724
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The owner_hold reds name `archmagi.b`: my run's `RM_GAME_INSTANCE=b` leaks into the tests. Re-running them with it unset:",
+    "line": 742
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Live on game b, same sitting [measured]: fixed client **42.5 ms** a dig call, base behaviour **273.9 ms**, 100 calls each, 0 failures. That is under the 50 ms bar. Releasing the bridge and recording:",
+    "line": 802
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "bridge client per-call latency fix",
+   "publish script environment variable leak",
+   "FlowWorks filter scene verification",
+   "social-fight site-stop classifier fix",
+   "FlowWorks drawbridge raid debugging"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-21 01:45 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_MEASURE_FLOWWORKS_DIG_CALL_QUARTER_SECOND_ON_SITTING_MAP.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reproduced offline: 243 ms a call with a held lock vs 15 ms without. Profiling to confirm the step.",
+    "line": 680
+   },
+   {
+    "who": "agent",
+    "text": "Live on game b, same sitting [measured]: fixed client **42.5 ms** a dig call, base behaviour **273.9 ms**, 100 calls each, 0 failures. That is under the 50 ms bar. Releasing the bridge and recording:",
+    "line": 802
+   },
+   {
+    "who": "agent",
+    "text": "Red on the base both ways: the classifier reads the fight as a real stop, and the mock run dies with the same GovernorStop that voided run 3. Now the fix:",
+    "line": 891
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in its in-game validation stage with 178 open findings and many pending bars, being worked autonomously across dual RimWorld instances while detached agents fix bridge, publish, and test-harness bugs alongside live mod checks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:49:51-0800",
+ "seconds": 45.5,
+ "state": "good"
+}

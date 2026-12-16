@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1328-99d7e936",
+ "record_path": "conversations/2026-11-21-1328-99d7e936.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:25:00-0800",
+   "seconds": 72.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3126520569eacaec29c15840a4337998e21a1ada3820d0223d540c6eb6f11528",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Three acks, three owner lines and the ledger block are done. Last step: leave graded notes.\",\n   \"line\": 307\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- The hand restart job ended INVALID (LOAD), so the streak is 3. As the last plan said, no second restart job was sent.\",\n   \"line\": 319\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 85,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"headless operations incident revisit\",\n  \"SteveDesktop kernel driver fault\",\n  \"disk scratch cleaner sanity limits\",\n  \"account burn rate and runway\",\n  \"incident acks and graded notes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795267673]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"None of the three incidents is fixed. All three are re-acked with a current plan and a trigger line a program can check, and each owner line is rewritten. Nothing is owed by the owner.\",\n   \"line\": 316\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- The cause is close to named. With 10 vendor kernel drivers unloaded, the register fault stayed away. It came back 2.9 min after a game start with them restored.\",\n   \"line\": 320\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- Steven reaches its line about 9 AM PST, and the fleet then moves to lukas. At this pace lukas is spent about 9 AM PST Sunday. The fleet would then be dry about 74 h until the Wednesday reset. A pace that fits is about 1.1%/h, and the Conductor sets it.\",\n   \"line\": 333\n  }\n ],\n \"project_state\": \"An automated RimFlow agent fleet is running three mods in parallel under tight RED-band account runway while three operations incidents—a stopped SteveDesktop test lane undergoing kernel-driver bisection, a stuck scratch-cleaner disk alert, and heavy account burn—remain open and managed by headless Operations revisits.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1ddb37ca5f8411cbdfb66ca6920e4c42cbeddf6af585771707e0500f8de1cf4d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Three acks, three owner lines and the ledger block are done. Last step: leave graded notes.",
+    "line": 307
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The hand restart job ended INVALID (LOAD), so the streak is 3. As the last plan said, no second restart job was sent.",
+    "line": 319
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "headless operations incident revisit",
+   "SteveDesktop kernel driver fault",
+   "disk scratch cleaner sanity limits",
+   "account burn rate and runway",
+   "incident acks and graded notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795267673]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "None of the three incidents is fixed. All three are re-acked with a current plan and a trigger line a program can check, and each owner line is rewritten. Nothing is owed by the owner.",
+    "line": 316
+   },
+   {
+    "who": "agent",
+    "text": "- The cause is close to named. With 10 vendor kernel drivers unloaded, the register fault stayed away. It came back 2.9 min after a game start with them restored.",
+    "line": 320
+   },
+   {
+    "who": "agent",
+    "text": "- Steven reaches its line about 9 AM PST, and the fleet then moves to lukas. At this pace lukas is spent about 9 AM PST Sunday. The fleet would then be dry about 74 h until the Wednesday reset. A pace that fits is about 1.1%/h, and the Conductor sets it.",
+    "line": 333
+   }
+  ],
+  "project_state": "An automated RimFlow agent fleet is running three mods in parallel under tight RED-band account runway while three operations incidents—a stopped SteveDesktop test lane undergoing kernel-driver bisection, a stuck scratch-cleaner disk alert, and heavy account burn—remain open and managed by headless Operations revisits."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:25:00-0800",
+ "seconds": 72.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-2348-a60463b9",
+ "record_path": "conversations/2026-11-21-2348-a60463b9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:53:03-0800",
+   "seconds": 61.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c8a66a4f22d35c6fadc4ce13afc11e0b87969d56ce38f68a0ab596bfcf3f00b5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Red on the parent reader, green on the fix (18 tests, every planted fault caught) [measured]. Filing the pipeline item with its acceptance test, then publishing; `./publish` runs the pipeline tests.\", \"line\": 1196},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"That rewrite collapsed the file's formatting and left 31 mentions; reverting and doing it properly.\", \"line\": 1158},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"FlowWorks visit 4 is finished and pushed. By the pipeline's own reader (`maturation.py next`) the exit is **met**: 30 of 31 in-game checks pass [measured]. The Conductor still has to read the record and advance it; I did not advance anything.\", \"line\": 1372}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks in-game acceptance testing\",\n  \"Review map station repairs\",\n  \"Planted fault test check repair\",\n  \"Pipeline exit reader bug fix\",\n  \"Labelled walk savegame and screenshots\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOUR.det (your cwd).\",\n  \"line\": 733\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Stage done in 122 s (visit 3 needed ~28 min before the dig-cost fix) [measured]. Now `fill` and `verify`.\",\n   \"line\": 1085\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"That rewrite collapsed the file's formatting and left 31 mentions; reverting and doing it properly.\",\n   \"line\": 1158\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"FlowWorks visit 4 is finished and pushed. By the pipeline's own reader (`maturation.py next`) the exit is **met**: 30 of 31 in-game checks pass [measured]. The Conductor still has to read the record and advance it; I did not advance anything.\",\n   \"line\": 1372\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 has met its Stage 6 in-game acceptance exit in visit 4 with 30 of 31 checks passing and a repaired full-list walk savegame staged, awaiting a steward review to advance to the walk stage while leaving one blocked look-reader row and a few unjudged visual captures.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d85d6dfcf44e9411d986b432f23d4d5a504d09302ef15d0c9ca40d7b5c9c8078",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red on the parent reader, green on the fix (18 tests, every planted fault caught) [measured]. Filing the pipeline item with its acceptance test, then publishing; `./publish` runs the pipeline tests.",
+    "line": 1196
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "That rewrite collapsed the file's formatting and left 31 mentions; reverting and doing it properly.",
+    "line": 1158
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "FlowWorks visit 4 is finished and pushed. By the pipeline's own reader (`maturation.py next`) the exit is **met**: 30 of 31 in-game checks pass [measured]. The Conductor still has to read the record and advance it; I did not advance anything.",
+    "line": 1372
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks in-game acceptance testing",
+   "Review map station repairs",
+   "Planted fault test check repair",
+   "Pipeline exit reader bug fix",
+   "Labelled walk savegame and screenshots"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOUR.det (your cwd).",
+   "line": 733
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Stage done in 122 s (visit 3 needed ~28 min before the dig-cost fix) [measured]. Now `fill` and `verify`.",
+    "line": 1085
+   },
+   {
+    "who": "agent",
+    "text": "That rewrite collapsed the file's formatting and left 31 mentions; reverting and doing it properly.",
+    "line": 1158
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks visit 4 is finished and pushed. By the pipeline's own reader (`maturation.py next`) the exit is **met**: 30 of 31 in-game checks pass [measured]. The Conductor still has to read the record and advance it; I did not advance anything.",
+    "line": 1372
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 has met its Stage 6 in-game acceptance exit in visit 4 with 30 of 31 checks passing and a repaired full-list walk savegame staged, awaiting a steward review to advance to the walk stage while leaving one blocked look-reader row and a few unjudged visual captures."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:53:03-0800",
+ "seconds": 61.4,
+ "state": "good"
+}

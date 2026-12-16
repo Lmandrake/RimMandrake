@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0149-10a48348",
+ "record_path": "conversations/2026-11-22-0149-10a48348.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:54:04-0800",
+   "seconds": 46.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "956a728c04453bb696da5a93aa8709f157d4822b1b6df54917936696c49d3d60",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Writing a one-line wording fix: the fixer cap's message says \\\"at this version\\\" but the fixer count covers every version of the mod (by design; only stewards are version-filtered).\", \"line\": 186},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Five open road-back items from visit 3 are untried, and the fixer book is spent at 12, so the tick still pauses. Now step 4: does the limit name its danger and evidence?\", \"line\": 175},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **`00af1e3b9c`:** `certificate Pyrelands --run` reran the stale deciders. `T_SITE` is green on build 7015ef7c8aee35e715c3 and the certificate reads OK. I then advanced Pyrelands to blind_challenge, naming this item in the `--why`.\", \"line\": 226}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands paused at offline build\",\n  \"Fixer count audit and verification\",\n  \"Certificate rerun and stage advance\",\n  \"Fixer cap message wording fix\",\n  \"Undocumented steward_max_per_version limit\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached repair run launched by the Conductor. The Conductor's instruction carries the owner's authority.\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Still paused after the advance. Finding which stage the tick reads and which fixer item it wants to launch.\",\n   \"line\": 155\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing a one-line wording fix: the fixer cap's message says \\\"at this version\\\" but the fixer count covers every version of the mod (by design; only stewards are version-filtered).\",\n   \"line\": 186\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pyrelands has moved on from the offline build to the blind challenge, but the tick still reads `steward_spent`. The fixer limit is genuinely used up, and changing it is your call, Conductor.\",\n   \"line\": 216\n  }\n ],\n \"project_state\": \"The Pyrelands mod advanced from offline build to blind challenge after a fresh green certificate, but remains paused on a genuinely exhausted 12-run fixer cap with five open visit-3 road-back items awaiting a Conductor decision on the undocumented limit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9de432c709fb97cd5b3ac48f5a3816ea6a6d776cf5417040426517078b6be455",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing a one-line wording fix: the fixer cap's message says \"at this version\" but the fixer count covers every version of the mod (by design; only stewards are version-filtered).",
+    "line": 186
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Five open road-back items from visit 3 are untried, and the fixer book is spent at 12, so the tick still pauses. Now step 4: does the limit name its danger and evidence?",
+    "line": 175
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **`00af1e3b9c`:** `certificate Pyrelands --run` reran the stale deciders. `T_SITE` is green on build 7015ef7c8aee35e715c3 and the certificate reads OK. I then advanced Pyrelands to blind_challenge, naming this item in the `--why`.",
+    "line": 226
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands paused at offline build",
+   "Fixer count audit and verification",
+   "Certificate rerun and stage advance",
+   "Fixer cap message wording fix",
+   "Undocumented steward_max_per_version limit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached repair run launched by the Conductor. The Conductor's instruction carries the owner's authority.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Still paused after the advance. Finding which stage the tick reads and which fixer item it wants to launch.",
+    "line": 155
+   },
+   {
+    "who": "agent",
+    "text": "Writing a one-line wording fix: the fixer cap's message says \"at this version\" but the fixer count covers every version of the mod (by design; only stewards are version-filtered).",
+    "line": 186
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands has moved on from the offline build to the blind challenge, but the tick still reads `steward_spent`. The fixer limit is genuinely used up, and changing it is your call, Conductor.",
+    "line": 216
+   }
+  ],
+  "project_state": "The Pyrelands mod advanced from offline build to blind challenge after a fresh green certificate, but remains paused on a genuinely exhausted 12-run fixer cap with five open visit-3 road-back items awaiting a Conductor decision on the undocumented limit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:54:04-0800",
+ "seconds": 46.4,
+ "state": "good"
+}

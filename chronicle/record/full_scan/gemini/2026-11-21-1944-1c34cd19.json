@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-1944-1c34cd19",
+ "record_path": "conversations/2026-11-21-1944-1c34cd19.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:43:45-0800",
+   "seconds": 61.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a17056c52a19303d2f54ca42039fd805191e4c9e6333c564e7f8f4a9ec53521b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Preflight check written, its selftest is green (0 failed). Next: a mutant run to prove it goes red, then a probe poll.\", \"line\": 120},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The job record says DONE, but its result is **INVALID LOAD** (load phase 602 s), so the brake still holds. Reading why the load failed.\", \"line\": 254},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"SteveDesktop's Sonic Studio audio driver (`AVoluteSS3Vad`) is now off for good. A test boot with it off ran clean, and the lane brake has ended. Both items are closed and published.\", \"line\": 334}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 65,\n  \"hardware\": 35,\n  \"other\": 0\n },\n \"topics\": [\n  \"disabling Sonic Studio audio driver\",\n  \"driver persistence and soak test\",\n  \"preflight and timer driver checks\",\n  \"fixing canary cold load timeout\",\n  \"lifting the SteveDesktop lane brake\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 15\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**CLEAN:** 10 probe cycles with the game up, 3.8 to 48.7 min, 0 faults; the watch also read 10 of 10 clean. Disarming the timed restore, then rebooting to check that the driver stays off.\",\n   \"line\": 183\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The job record says DONE, but its result is **INVALID LOAD** (load phase 602 s), so the brake still holds. Reading why the load failed.\",\n   \"line\": 254\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"SteveDesktop's Sonic Studio audio driver (`AVoluteSS3Vad`) is now off for good. A test boot with it off ran clean, and the lane brake has ended. Both items are closed and published.\",\n   \"line\": 334\n  }\n ],\n \"project_state\": \"The project's automated SteveDesktop test lane is running cleanly with its brake lifted after permanently disabling the faulty Sonic Studio audio driver, adding preflight and health-timer guards against its return, and raising the cold-load timeout so canary jobs pass.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8da92ea8c4bb95c44d9107aed098abbc99d6b617c062d5403f2f30d7f28b3880",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Preflight check written, its selftest is green (0 failed). Next: a mutant run to prove it goes red, then a probe poll.",
+    "line": 120
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The job record says DONE, but its result is **INVALID LOAD** (load phase 602 s), so the brake still holds. Reading why the load failed.",
+    "line": 254
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "SteveDesktop's Sonic Studio audio driver (`AVoluteSS3Vad`) is now off for good. A test boot with it off ran clean, and the lane brake has ended. Both items are closed and published.",
+    "line": 334
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 65,
+   "hardware": 35,
+   "other": 0
+  },
+  "topics": [
+   "disabling Sonic Studio audio driver",
+   "driver persistence and soak test",
+   "preflight and timer driver checks",
+   "fixing canary cold load timeout",
+   "lifting the SteveDesktop lane brake"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 15
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**CLEAN:** 10 probe cycles with the game up, 3.8 to 48.7 min, 0 faults; the watch also read 10 of 10 clean. Disarming the timed restore, then rebooting to check that the driver stays off.",
+    "line": 183
+   },
+   {
+    "who": "agent",
+    "text": "The job record says DONE, but its result is **INVALID LOAD** (load phase 602 s), so the brake still holds. Reading why the load failed.",
+    "line": 254
+   },
+   {
+    "who": "agent",
+    "text": "SteveDesktop's Sonic Studio audio driver (`AVoluteSS3Vad`) is now off for good. A test boot with it off ran clean, and the lane brake has ended. Both items are closed and published.",
+    "line": 334
+   }
+  ],
+  "project_state": "The project's automated SteveDesktop test lane is running cleanly with its brake lifted after permanently disabling the faulty Sonic Studio audio driver, adding preflight and health-timer guards against its return, and raising the cold-load timeout so canary jobs pass."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:43:45-0800",
+ "seconds": 61.0,
+ "state": "good"
+}
