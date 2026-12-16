@@ -188,6 +188,11 @@ bundle began), `routed`, `rehomed` and `needs` (see their promises). A member wi
   are done, the local start time, a step note that names no ticket, the restarts and a call for help. No ticket name,
   bundle id or unit name is on the page (the records keep them). Bundles that ended or failed to launch are one count
   line. A store that cannot be read is one UNMEASURED line, never an empty block.
+- **mod-members-prepare-one-ledger-view.** One `mod_members` call prepares one ledger view for all candidate
+  tickets, preserving sorted membership and the block, lease, refusal, wait, owed-ticket and stale-old-block rules.
+  Test: `selftest_work_bundle.py::t_mod_members_prepare_one_ledger_view` (the synthetic membership fixture is in
+  `selftest_work_bundle_member_reads.py`).
+  Enforced by: `work_bundle.mod_members`, `work_bundle.ready_split`.
 - **the-maturation-road-back-is-one-bundle.** On a pilot mod's road back, the holder run (`maturation_dispatch.
   road_back_holder`, which already took every open road-back item in one run) is that mod's one bundle: its record,
   `RM_WORK_BUNDLE` in its env, the bundle named in its brief, and the mod's ready tickets that carry a test joined to it

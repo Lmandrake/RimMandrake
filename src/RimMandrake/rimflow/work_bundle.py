@@ -2133,11 +2133,10 @@ def mod_members(mod, exclude, now, items=None, reading=None, prose_of=None, refu
             continue
         if not test_of(it, prose_of(i)) and not (onboard and is_old(it)):
             continue
-        ready, _out = ready_split([i], items, now, refused=(refused or {}).get, held=lambda x: None, leased=leased,
-                                  stale=(stale if onboard and is_old(it) else None))
-        if ready:
-            out.append(i)
-    return out
+        out.append(i)
+    ready, _out = ready_split(out, items, now, refused=(refused or {}).get, held=lambda x: None, leased=leased,
+                              stale=(lambda it: stale(it) if is_old(it) else None) if onboard and stale else None)
+    return ready
 
 
 def holder_bundle(mod, lead, ids, extra, now, why=None):

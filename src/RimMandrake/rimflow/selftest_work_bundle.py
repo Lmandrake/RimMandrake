@@ -2056,8 +2056,15 @@ def t_a_bundle_on_a_host_leaves_out_a_member_a_run_here_holds():
         "launch_remote: every member held: nothing goes over ssh and no placeholder stays (%s %s)" % (rc2, why2))
 
 
+def t_mod_members_prepare_one_ledger_view():
+    from selftest_work_bundle_member_reads import MemberReads
+    case = MemberReads()
+    case.test_mod_members_prepare_one_ledger_view()
+    case.test_membership_keeps_blocks_leases_waits_and_stale_exception()
+
+
 def main():
-    for t in [t_a_game_only_bundle_restart_waits_for_a_free_game, t_a_bundle_on_a_host_leaves_out_a_member_a_run_here_holds, t_sort_runs_each_members_test_and_closes_only_green, t_sort_dry_closes_nothing, t_members_are_one_system,
+    for t in [t_mod_members_prepare_one_ledger_view, t_a_game_only_bundle_restart_waits_for_a_free_game, t_a_bundle_on_a_host_leaves_out_a_member_a_run_here_holds, t_sort_runs_each_members_test_and_closes_only_green, t_sort_dry_closes_nothing, t_members_are_one_system,
               t_ready_members_only, t_one_live_bundle_per_system, t_the_record_is_written_at_launch,
               t_the_brief_names_every_member_and_the_role, t_the_brief_carries_the_polish_of_its_files, t_the_lane_launches_one_bundle_per_system,
               t_the_lane_bundles_a_home_not_a_ticket, t_a_bundle_on_another_machine_is_live_here,
