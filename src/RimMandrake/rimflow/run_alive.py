@@ -11,8 +11,9 @@
                                  relays (relay_host_lanes; SteveDesktop has no Conductor log)
 
 Its look at a detached run launches nothing, stops nothing, files nothing and writes no rimflow note. The lane look's only
-acts are one NEEDS CONDUCTOR line per hung job and the end of a Windows child that never ran; the lane relay writes that line
-here for a hung job of a host with no Conductor log (page §PROMISES). It renews a live run's mod lease with the
+acts are one NEEDS CONDUCTOR line per hung job (with its hand-off record, writer run_alive) and the end of a Windows
+child that never ran; the lane relay writes that line here for a hung job of a host with no Conductor log (page
+§PROMISES). It renews a live run's mod lease with the
 run's own writer and token, in the run's own clone, and keeps `<unit>.alive.json` beside the run record.
 """
 import argparse
@@ -1067,15 +1068,37 @@ def lane_fx(runner=subprocess.run):
             "kill": lambda wpid: win_kill(wpid, runner), "log": PW.conductor_log_path()}
 
 
-def _tell(text, now, log, head="NEEDS CONDUCTOR"):
+def _tell(text, now, log, head="NEEDS CONDUCTOR", owed=True):
     """One line (head NEEDS CONDUCTOR), where this machine has a Conductor log. -> what happened, in words."""
     if not log or not os.path.isdir(os.path.dirname(log)):
         return "not written: this machine has no Conductor log (%s)" % log
     try:
-        DH.conductor_line(text, now, log, head=head)
+        DH.conductor_line(text, now, log, head=head, owed=owed)
     except Exception as e:  # noqa: BLE001  a log that cannot be written never stops the look
         return "not written: %s: %s" % (type(e).__name__, e)
     return "written %s" % log
+
+
+LANE_WRITER = "run_alive"            # the lane look's writer in handoff_routes.json
+LANE_KIND = {NO_SIGN: "lane job: no sign of work", FROZEN: "lane job: frozen, no freeze record names it"}
+
+
+def _tell_lane(text, now, log, reading, unit, evidence):
+    """One lane-look NEEDS CONDUCTOR line with its hand-off record (writer run_alive; page §PROMISES
+    a-lane-line-has-its-own-handoff-record): the record first, carrying the line's own text so the census matches it,
+    then the line while handoff_record.old_line_owed. A record that cannot be written never stops the line. -> as _tell."""
+    if not log or not os.path.isdir(os.path.dirname(log)):
+        return "not written: this machine has no Conductor log (%s)" % log
+    rec = None
+    try:
+        import handoff_record as HR
+        rec, _ = HR.shadow_write({"writer": LANE_WRITER, "ticket": "none", "about": "run:" + unit.removesuffix(".service"),
+                                  "kind": LANE_KIND[reading], "outcome": "alarm", "reason": "-", "evidence": evidence,
+                                  "text": ("NEEDS CONDUCTOR: %s" % text).split("\n\n")[0]}, now=now)
+        owed = HR.old_line_owed(rec)
+    except Exception:  # noqa: BLE001  the line is the delivery
+        owed = True
+    return _tell(text, now, log, owed=owed)
 
 
 _BLIND_KEEP = ("last_work_at", "last_work_why", "commands", "first_looked_at", "first_unit_cpu_s", "told",
@@ -1172,10 +1195,12 @@ def lane_look(unit, info, now, root=None, fx=None, dry=False, freeze_owners=None
     if d["reading"] == NO_SIGN and not prev.get("told"):
         text = "%s (lane job %s): %s%s" % (unit, info.get("job") or "?", d["why"],
                                             "".join(". " + s for s in said))
-        out["told"] = {"at": now, "how": "dry: not written" if dry else _tell(text, now, fx.get("log"))}
+        out["told"] = {"at": now, "how": "dry: not written" if dry else _tell_lane(
+            text, now, fx.get("log"), NO_SIGN, unit, "run_alive lane look of %s" % unit)}
     elif d["reading"] == FROZEN and d["unowned_freeze"] and not told_frozen:
         text = "%s (lane job %s): %s" % (unit, info.get("job") or "?", d["why"])
-        out["told_frozen"] = {"at": now, "how": "dry: not written" if dry else _tell(text, now, fx.get("log"))}
+        out["told_frozen"] = {"at": now, "how": "dry: not written" if dry else _tell_lane(
+            text, now, fx.get("log"), FROZEN, unit, "run_alive lane look of %s" % unit)}
     elif said and not dry:          # a child ended after the run's one line: its end is said once, on its own line
         _tell("%s: %s" % (unit, ". ".join(said)), now, fx.get("log"), head="RUN ALIVE")
     if not dry:
@@ -1382,7 +1407,7 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
                 if dry:
                     said.append("  %s: would write one NEEDS CONDUCTOR line" % unit)
                 else:
-                    how = _tell(text, now, log)
+                    how = _tell_lane(text, now, log, FROZEN, unit, "run_alive lane look of %s, relayed from %s" % (unit, name))
                     if how.startswith("written"):
                         rec["told_frozen"] = {"at": now, "how": how}
                         wrote += 1
@@ -1394,7 +1419,7 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
             if dry:
                 said.append("  %s: would write one NEEDS CONDUCTOR line" % unit)
             else:
-                how = _tell(text, now, log)
+                how = _tell_lane(text, now, log, NO_SIGN, unit, "run_alive lane look of %s, relayed from %s" % (unit, name))
                 if how.startswith("written"):
                     rec["told"] = {"at": now, "how": how}
                     wrote += 1

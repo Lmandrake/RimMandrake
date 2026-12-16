@@ -19,7 +19,8 @@ TMP = tempfile.mkdtemp(prefix="selftest_run_alive_")
 STATE = os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 os.environ["RM_UNDER_SELFTEST"] = "1"
-for _k in ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN", "RM_MODLEDGER_ROOT"):
+os.environ["RM_HANDOFF_JOURNAL"] = os.path.join(TMP, "handoffs.jsonl")
+for _k in ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN", "RM_MODLEDGER_ROOT", "RM_HANDOFF_WRITERS"):
     os.environ.pop(_k, None)
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
@@ -1214,6 +1215,67 @@ def t_an_unreadable_freezer_state_is_not_running():
           mgot["reading"] == "blind" and "could not read the freezer state" in mgot["why"], mgot)
 
 
+def t_a_lane_line_has_its_own_handoff_record():
+    """2026-12-16T13:04:30Z: a relayed lane-job NO SIGN OF WORK line had no hand-off record, so measure.py read it as a
+    hand-written ask and the daily assessment (14:20:00Z) sent the writer `hand` back to shadow. Each lane-look line
+    (local NO SIGN OF WORK, local unowned freeze, relayed hang) now has a record of writer run_alive, and the census
+    counts the line for run_alive, never for hand."""
+    import datetime as dt
+    import handoff_record as HR
+    root = lane_root("handoff")
+    log = os.path.join(root, "conductor.md")
+    old_j = os.environ.get("RM_HANDOFF_JOURNAL")
+    j = os.environ["RM_HANDOFF_JOURNAL"] = os.path.join(root, "handoffs.jsonl")
+    try:
+        lane = Lane()                                   # a local hang: NO SIGN OF WORK
+        nroot = lane_root("handoff_nosign")
+        t = CHILD_AT + 125
+        while t <= HAND_FIND:
+            RA.lane_beat(now=t, root=nroot, fx=lane.fx(log))
+            lane.unit_cpu += 0.4
+            lane.procs[1043982]["cpu_s"] += 0.4
+            t += 300
+        froot, flane = lane_root("handoff_frozen"), Lane(freezer="frozen")     # a local freeze no record owns
+        RA.lane_beat(now=CHILD_AT + 125, root=froot, fx=flane.fx(log))
+        host, here, _ = host_hang("handoff_relay")                            # a hang relayed from another host
+        RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=Ssh(host, HAND_FIND), log=log, root=here)
+    finally:
+        if old_j is None:
+            os.environ.pop("RM_HANDOFF_JOURNAL", None)
+        else:
+            os.environ["RM_HANDOFF_JOURNAL"] = old_j
+    told = [ln for ln in lane_lines(log) if "NEEDS CONDUCTOR" in ln]
+    check("the three lane looks write three NEEDS CONDUCTOR lines", len(told) == 3, told)
+    M = HR._measure()
+    keep = M.SRC["conductor_log"]
+    M.SRC["conductor_log"] = log
+    t0 = dt.datetime.fromtimestamp(L0 - 3600, dt.timezone.utc)
+    t1 = dt.datetime.fromtimestamp(HAND_FIND + 3600, dt.timezone.utc)
+    try:
+        lines = HR.conductor_lines(t0, t1, M=M, tagged=True)
+    finally:
+        M.SRC["conductor_log"] = keep
+    hand = [ln["first"][:120] for ln in lines if ln["writer"] == "hand"]
+    check("measure.py counts no lane-look line against the writer hand", not hand, hand)
+    mine = [ln for ln in lines if ln["writer"] == "run_alive"]
+    check("measure.py counts each lane-look line for the writer run_alive", len(mine) == 3,
+          [(ln["writer"], ln["first"][:80]) for ln in lines])
+    states = {"writers": {w: {"state": "shadow", "since": HR.iso(t0)} for w in ("run_alive", "hand")}, "last": {}}
+    try:
+        c = HR.census(path=j, now=t1, lines=lines, states=states)
+    except Exception as e:  # noqa: BLE001  red before the writer is in the table
+        check("the census reads the writer run_alive", False, "%s: %s" % (type(e).__name__, e))
+        return
+    got = c.get("run_alive") or {}
+    check("each lane-look line has its run_alive record (census both, every line matched)",
+          got.get("old") == 3 and got.get("matched") == 3 and got.get("verdict") in ("both", "cutover"), got)
+    recs = [r for r in HR.state(HR.read_events(j)).values() if r.get("writer") == "run_alive"]
+    check("each record routes to the Conductor by its own row, never a gap",
+          recs and all(r["to"] == "Conductor" and r.get("route_row") != "gap" for r in recs),
+          [(r["kind"], r["to"], r.get("route_row")) for r in recs])
+    check("the writer hand has no line and no fault from them", not (c.get("hand") or {}).get("unmatched"), c.get("hand"))
+
+
 def main():
     tests = (t_a_live_run_keeps_its_lease, t_a_long_wait_is_not_hung, t_a_dead_run_loses_its_lease,
              t_a_hung_run_loses_its_lease, t_a_blind_beat_changes_nothing, t_a_run_on_another_host_is_not_gone,
@@ -1227,7 +1289,7 @@ def main():
              t_a_lane_hang_ends_only_a_windows_child_that_never_ran, t_the_tick_line_shows_the_lane_reading,
              t_a_lane_hang_on_another_host_is_relayed_once, t_a_relay_failure_reads_could_not_relay,
              t_a_frozen_lane_job_reads_frozen, t_frozen_time_is_not_silence,
-             t_an_unreadable_freezer_state_is_not_running)
+             t_an_unreadable_freezer_state_is_not_running, t_a_lane_line_has_its_own_handoff_record)
     for fn in tests:
         try:
             fn()

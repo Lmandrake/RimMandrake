@@ -1,4 +1,4 @@
-# BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.2.2
+# BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.2.3
 
 Code: `src/RimMandrake/rimflow/run_alive.py`, its timer `src/RimMandrake/Utils/systemd/rm-run-alive.timer` (every 5 min),
 the `ALIVE:` part of `detached_helper.finish` and `detached_helper.status`, and the two renewal texts of a holder's brief
@@ -11,7 +11,9 @@ beat's host relay beside `run_host.relay_ends`): line `RIMMANDRAKE_A_LANE_JOB_TH
 Version 0.2.2 reads each lane unit's freezer state (`FreezerState` or cgroup `cgroup.events`) so a frozen unit reads
 `FROZEN` instead of `NO SIGN OF WORK`. The reading names the freeze record that owns it or alarms once when none does.
 Frozen time is excluded from silence after thaw, and an unreadable freezer state reads blind: line
-`RIMMANDRAKE_FIX_FROZEN_LANE_UNIT_NOT_SILENT`.
+`RIMMANDRAKE_FIX_FROZEN_LANE_UNIT_NOT_SILENT`. Version 0.2.3 gives each lane-look `NEEDS CONDUCTOR` line its own
+hand-off record (writer `run_alive`), so the daily assessment no longer counts it against the writer `hand`: line
+`RIMMANDRAKE_GIVE_LANE_FREEZE_LINE_ITS_OWN_HANDOFF_WRITER`.
 Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_alive.py`. The item's acceptance test is
 `design/specs/2026-11-23-agent-work-to-code/acceptance/rank10_sign_of_life_accept.py`.
 
@@ -143,6 +145,14 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
   with no readable `cgroup.events`, or an unexpected `FreezerState`), the look answers `blind` naming that the freezer
   state could not be read — never `running`, never `NO SIGN OF WORK`, ending no Windows child, writing no
   `NEEDS CONDUCTOR` line, and preserving the earlier work and freeze history.
+- **a-lane-line-has-its-own-handoff-record.** Each `NEEDS CONDUCTOR` line of the lane look (a local `NO SIGN OF WORK`, a
+  local unowned freeze, and each relayed one) is written with one hand-off record of the writer `run_alive`
+  (`handoff_record.shadow_write`, page `design/specs/2026-12-06-pipeline-integration/boundary.md`): kind `lane job: no
+  sign of work` or `lane job: frozen, no freeze record names it`, subject `run:<unit>`, the line's own text, routed to the
+  Conductor by the table's row `lane-look-alarms`. The record is written first, and the line while
+  `handoff_record.old_line_owed` (a record to the Conductor keeps its line). `measure.py` classes these lines as the
+  lane look's (`lane look (run_alive.py)`), so the census counts each for `run_alive` and never for the writer `hand`.
+  A record that cannot be written never stops the line.
 
 ## LIMITS
 

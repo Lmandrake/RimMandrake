@@ -343,6 +343,27 @@ def t_small_table1_writers_shadow_and_match_census():
             assert recs[0]["to"] == "Conductor", recs[0]
 
 
+def t_run_alive_lane_lines_shadow_and_match_census():
+    """The lane look's NEEDS CONDUCTOR lines (run_alive._tell_lane: a local hang, a local unowned freeze, a relayed hang)
+    each carry a run_alive record; none counts for the writer hand."""
+    import run_alive as RA
+    d, log_p, j_p = _env_ctx("run_alive_lane")
+    u = "rm-codex-job-00e1470d29184c879eb2a9586e1fc419"
+
+    def go():
+        RA._tell_lane("%s (lane job /j): NO SIGN OF WORK: silent 3 h 0 min since 2:00 AM" % u, TS, log_p, RA.NO_SIGN, u,
+                      "run_alive lane look of %s" % u)
+        RA._tell_lane("%s (lane job /j): FROZEN: frozen, no freeze record names it (seen frozen 5 min since 2:00 AM)" % u,
+                      TS + 1, log_p, RA.FROZEN, u, "run_alive lane look of %s" % u)
+        RA._tell_lane("%s (relayed from SteveDesktop; lane job, clone /c): NO SIGN OF WORK: silent 3 h" % (u + "x"),
+                      TS + 2, log_p, RA.NO_SIGN, u + "x", "relayed")
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    got, recs = _check_census(log_p, j_p, "run_alive")
+    assert got["old"] == 3 and len(recs) == 3, (got, len(recs))
+    assert not [ln for ln in _lines(log_p) if ln["writer"] == "hand"], "a lane line counted for hand"
+
+
 def t_zero_router_gaps_across_all_measure_rules():
     M = _get_measure()
     T = HR.load_routes()
@@ -494,7 +515,8 @@ def t_a_live_writer_writes_no_old_line_off_the_conductor():
                t_dispatcher_and_seat_restart_shadow_and_match_census,
                t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census,
                t_lander_left_open_and_publish_watchdog_shadow_and_match_census,
-               t_small_table1_writers_shadow_and_match_census):
+               t_small_table1_writers_shadow_and_match_census,
+               t_run_alive_lane_lines_shadow_and_match_census):
         try:
             with patch.object(HR, "shadow_write", side_effect=check_record_order):
                 fn()
@@ -513,6 +535,7 @@ def main():
             t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census,
             t_lander_left_open_and_publish_watchdog_shadow_and_match_census,
             t_small_table1_writers_shadow_and_match_census,
+            t_run_alive_lane_lines_shadow_and_match_census,
             t_zero_router_gaps_across_all_measure_rules,
             t_a_line_that_measure_leaves_unclassified_counts_by_its_tag,
     ):

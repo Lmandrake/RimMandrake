@@ -79,9 +79,11 @@ C_LOGIN, C_HELP, C_MAT = "login watch (login_watch.py)", "helper watch", "Dispat
 C_WB, C_PW, C_ACCT = "work bundle", "publish watchdog", "account plan (account_plan.py)"
 C_PUB, C_RED, C_OVER = "./publish", "red dispatch (red_dispatch.py)", "over-measure (overmeasure.py)"
 C_CW, C_CR = "Conductor window", "Conductor role (headless runs)"
+C_RA = "lane look (run_alive.py)"
 COND, OWNER, NOBODY = "Conductor", "owner", "nobody"
 NC = r"^NEEDS CONDUCTOR \(%s\):?\s*"
 DE = r"^DISPATCHER ESCALATION \(%s"
+LANE_NC = r"^NEEDS CONDUCTOR: rm-[\w-]+ \((?:relayed from [^;)]+; )?lane job\b[^)]*\): "   # run_alive._tell_lane's line
 RULES = [
     # ticket lane
     (C_LD, C_LD, "lane idle while a machine is free", "alarm", COND, NC % "list_dispatch" + r"the Workshop lane holds"),
@@ -133,6 +135,9 @@ RULES = [
     ("repairs-told (repairs_told)", "repairs-told (repairs_told)", "tell him a line", "info", COND, NC % "repairs_told"),
     (C_RED, C_LAUNCH, "fix attempt ended, red item still ready", "failure", COND, NC % "red_dispatch"),
     (C_CW, C_CW, "a timed wake the window set", "info", COND, NC % r"noon wake[^)]*"),
+    # the lane look (run_alive.py): a lane job's hang or a freeze no record owns, here or relayed from another host
+    (C_RA, C_RA, "lane job: frozen, no freeze record names it", "alarm", COND, LANE_NC + r"FROZEN:"),
+    (C_RA, C_RA, "lane job: no sign of work", "alarm", COND, LANE_NC + r"NO SIGN OF WORK"),
     # the Ops dispatcher's escalations, by origin
     (C_OPS, C_INC, "incident unacked: maturation.paused", "alarm", COND, DE % r"incident:maturation-.*: maturation\.paused"),
     (C_OPS, C_INC, "incident unacked: maturation (other)", "alarm", COND, DE % r"incident:maturation-"),

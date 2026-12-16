@@ -776,6 +776,7 @@ WRITER_OF_COMPONENT = {
     "red dispatch (red_dispatch.py)": "red_dispatch",
     "incident ladder (incident.py)": "incident",
     "left-open continuation": "left_open_continue",
+    "lane look (run_alive.py)": "run_alive",
 }
 WRITER_OF_OPS_ORIGIN = {
     "incident ladder (incident.py)": "incident",

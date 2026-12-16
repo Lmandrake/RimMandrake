@@ -53,7 +53,8 @@
   "hand": "shadow",
   "rimflow_close": "live",
   "Operations": "live",
-  "handoff_assess": "live"
+  "handoff_assess": "live",
+  "run_alive": "shadow"
  },
  "receivers": [
   "list_dispatch",
@@ -107,6 +108,8 @@
   "tell him a line",
   "fix attempt ended, red item still ready",
   "a timed wake the window set",
+  "lane job: no sign of work",
+  "lane job: frozen, no freeze record names it",
   "incident unacked: maturation.paused",
   "incident unacked: maturation (other)",
   "incident unacked: disk.pool or seat dirt",
@@ -714,6 +717,17 @@
    "act": "inspect why checks ran that no change touched"
   },
   {
+   "id": "lane-look-alarms",
+   "match": {
+    "kind": [
+     "lane job: no sign of work",
+     "lane job: frozen, no freeze record names it"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the lane job's evidence in the line (run_alive/lanes/<unit>.json, or relayed_lanes/ for another host): end the hung job or its child, or name the freeze's owner"
+  },
+  {
    "id": "decisions",
    "match": {
     "kind": [
@@ -751,9 +765,10 @@
   "hand": "2026-12-07T11:35:22Z",
   "rimflow_close": "2026-12-07T11:35:22Z",
   "Operations": "2026-12-07T11:35:22Z",
-  "handoff_assess": "2026-12-07T11:35:22Z"
+  "handoff_assess": "2026-12-07T11:35:22Z",
+  "run_alive": "2026-12-16T20:30:00Z"
  },
- "_writers_since_doc": "The time each writer's start state (in `writers`) began: the count of the daily assessment starts here, so lines a writer wrote before it shadowed are not evidence. 2026-12-07T11:35:22Z: every shadow commit of design.md §7 step 1 had landed (ledger note on RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY). work_bundle starts live at 2026-12-07T17:28:58Z, its switch in handoff_writers.json on Archmagi (census of 2026-12-14: form, 13 records, 0 old lines; item RIMMANDRAKE_CUT_OVER_BUNDLE_REFUSALS_AFTER_SHADOW_CENSUS). A switch since is in handoff_writers.json beside the journal, and wins (handoff_record.writer_state).",
+ "_writers_since_doc": "The time each writer's start state (in `writers`) began: the count of the daily assessment starts here, so lines a writer wrote before it shadowed are not evidence. 2026-12-07T11:35:22Z: every shadow commit of design.md §7 step 1 had landed (ledger note on RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY). work_bundle starts live at 2026-12-07T17:28:58Z, its switch in handoff_writers.json on Archmagi (census of 2026-12-14: form, 13 records, 0 old lines; item RIMMANDRAKE_CUT_OVER_BUNDLE_REFUSALS_AFTER_SHADOW_CENSUS). A switch since is in handoff_writers.json beside the journal, and wins (handoff_record.writer_state). run_alive (the lane look's NEEDS CONDUCTOR lines, line RIMMANDRAKE_GIVE_LANE_FREEZE_LINE_ITS_OWN_HANDOFF_WRITER) starts in shadow at 2026-12-16T20:30:00Z, after its one earlier line (2026-12-16T13:04:30Z, counted then against hand).",
  "switch_rule": {
   "events": 3,
   "rare_after_days": 3,

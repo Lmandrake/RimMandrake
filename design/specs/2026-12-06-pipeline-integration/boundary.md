@@ -141,6 +141,10 @@ Each promise below exercises the §7 writer call sites across the pipeline and h
   outcome, reason and ticket state, the relayed line as its text, settled at once (the host's receiver acts there), so
   the census matches the line (`t_relay_copies_the_hosts_end_record_and_the_census_matches_it`,
   `t_host_ends_script_carries_the_hosts_end_record`).
+- **a-lane-look-line-is-the-lane-looks-not-hands.** Each `NEEDS CONDUCTOR` line of `run_alive`'s lane look (a local
+  hang, a local unowned freeze, a relayed one) carries a record of the writer `run_alive` with the line's text, and
+  `measure.py` classes the line `lane look (run_alive.py)`, so the census counts it for `run_alive` and never for the
+  writer `hand` (`t_run_alive_lane_lines_shadow_and_match_census`; page `design/specs/2026-11-23-run-alive/boundary.md`).
 - **a-run-end-that-names-a-clone-return-is-still-a-run-end.** `detached_helper._shadow_run_end_line` takes a line for a
   clone return only in `clone_return_text`'s own shape; a killed run whose words say "once its clone is returned" keeps
   its record (`t_detached_helper_run_ends_and_clone_kept_match_census`).

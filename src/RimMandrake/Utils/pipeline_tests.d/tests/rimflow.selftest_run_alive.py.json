@@ -8,6 +8,9 @@
     "src/RimMandrake/rimflow/maturation_dispatch.py",
     "src/RimMandrake/rimflow/spend_talk.py",
     "src/RimMandrake/Utils/systemd/rm-run-alive.*",
-    "design/specs/2026-11-23-run-alive/boundary.md"
+    "design/specs/2026-11-23-run-alive/boundary.md",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "design/specs/2026-12-06-pipeline-integration/measure.py"
   ]
 }
