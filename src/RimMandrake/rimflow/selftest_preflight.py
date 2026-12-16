@@ -418,6 +418,83 @@ def t_a_bar_source_names_a_real_file():
             shutil.rmtree(root, ignore_errors=True)
 
 
+def t_pins_hash_in_one_git_call_and_scene_files_read_once():
+    """Waste read 71: every bars.md pin hashes in one git call, and each live test file is read once per run."""
+    tests = {"sc_a": {"stage": "6", "kind": "live_minimal", "file": "src/Mod/live.py", "entry": "scene_a",
+                      "reads": ["src/Mod/A.cs"], "why_game": "needs the game"},
+             "sc_b": {"stage": "6", "kind": "live_minimal", "file": "src/Mod/live.py", "entry": "scene_b",
+                      "reads": ["src/Mod/A.cs"], "why_game": "needs the game"},
+             "sc_c": {"stage": "6", "kind": "live_minimal", "file": "src/Mod/live.py", "entry": "scene_a",
+                      "reads": ["src/Mod/A.cs"], "why_game": "needs the game"}}
+    root = fixture()
+    try:
+        blobs = {}
+        for rel in ("record.json", "version/locked_bars.json"):
+            blobs[rel] = subprocess.run(["git", "hash-object", os.path.join(root, CON, rel)], capture_output=True,
+                                        text=True).stdout.strip()
+        with open(os.path.join(root, CON, "version", "bars.md"), "a", encoding="utf-8") as fh:
+            for rel, b in blobs.items():
+                fh.write("| `%s/%s` | `%s` | locked |\n" % (CON, rel, b))
+            fh.write("| `%s/gone.json` | `%s` | locked |\n" % (CON, "0" * 40))
+        tt = table()
+        tt["tests"].update(tests)
+        write(root, CON + "/version/test_table.json", tt)
+        calls, opened = [], []
+        real_run, real_open = PF.subprocess.run, open
+
+        def counting_run(cmd, *a, **k):
+            calls.append(list(cmd))
+            return real_run(cmd, *a, **k)
+
+        def counting_open(path, *a, **k):
+            opened.append(os.path.abspath(str(path)))
+            return real_open(path, *a, **k)
+        PF.subprocess.run, PF.open = counting_run, counting_open
+        try:
+            pf = PF.preflight(root, MOD, run_tests=False)
+        finally:
+            PF.subprocess.run = real_run
+            del PF.open
+        git_calls = [c for c in calls if c[:2] == ["git", "hash-object"]]
+        live_reads = opened.count(os.path.abspath(os.path.join(root, "src/Mod/live.py")))
+        pins = next(c for c in pf["checks"] if c["id"] == "pins_current")
+        moved = [r["line"] for r in pf["refusals"] if r["check"] == "pins_current"]
+        ok(len(git_calls) == 1 and pins["evidence"] == "4 pins read" and moved == [CON + "/gone.json"],
+           "four pins hash in one git call, only the absent pin is refused (%d calls, %s, %s)"
+           % (len(git_calls), pins["evidence"], moved))
+        ok(live_reads == 1 and has(pf, "entries_written", "Stage 3", "scene_b")
+           and not has(pf, "entries_written", "Stage 3", "entry scene_a"),
+           "three live rows on one file read it once and still refuse only the missing entry (%d reads)" % live_reads)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_ledger_ids_streams_each_shard():
+    """Waste read 71: the ledger id set is read line by line; the peak memory stays far below one shard's size."""
+    import tracemalloc
+    root = tempfile.mkdtemp(prefix="selftest_preflight_")
+    try:
+        line = '{"event": "note", "id": "ITEM_%d", "text": "%s"}\n'
+        with open(os.path.join(root, "events.jsonl"), "w", encoding="utf-8") as fh:
+            fh.write('{"id": "OLD_ONE"}\n')
+        write(root, "infrastructure/state/ledger/events/BENCH.jsonl", "")
+        shard = os.path.join(root, "infrastructure/state/ledger/events/BENCH.jsonl")
+        with open(shard, "w", encoding="utf-8") as fh:
+            for i in range(40000):
+                fh.write(line % (i % 50, "x" * 150))
+        os.makedirs(os.path.join(root, "infrastructure/state/ledger"), exist_ok=True)
+        shutil.move(os.path.join(root, "events.jsonl"), os.path.join(root, "infrastructure/state/ledger/events.jsonl"))
+        size = os.path.getsize(shard)
+        tracemalloc.start()
+        ids = PF.ledger_ids(root)
+        peak = tracemalloc.get_traced_memory()[1]
+        tracemalloc.stop()
+        ok(ids == {"OLD_ONE"} | {"ITEM_%d" % i for i in range(50)} and peak < size / 4,
+           "the ledger ids of a %d-byte shard read with a %d-byte peak (%d ids)" % (size, peak, len(ids or ())))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
     for c in (t_a_sound_table_passes, t_work_owed_to_the_build_routes_to_stage_three,
               t_a_table_fault_routes_to_stage_two, t_a_table_missing_runnable_flags_routes_to_stage_two,
@@ -425,7 +502,8 @@ def main():
               t_an_interaction_removed_or_moved_scene_passes,
               t_a_whole_unit_declaration_is_refused,
               t_a_design_fault_routes_to_stage_one, t_a_legacy_ledger_item_passes, t_a_bar_source_names_a_real_file,
-              t_could_not_look_is_not_a_verdict, t_an_absent_table_routes_to_stage_two, t_no_run_is_unmeasured):
+              t_could_not_look_is_not_a_verdict, t_an_absent_table_routes_to_stage_two, t_no_run_is_unmeasured,
+              t_pins_hash_in_one_git_call_and_scene_files_read_once, t_ledger_ids_streams_each_shard):
         c()
     print("%s: %d failed" % ("FAIL" if FAILS else "ALL PASS", len(FAILS)))
     return 1 if FAILS else 0

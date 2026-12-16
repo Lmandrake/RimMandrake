@@ -100,10 +100,11 @@ def ledger_ids(root):
     files = model.ledger_files(os.path.join(root, "infrastructure", "state", "ledger", "events.jsonl"))
     if not files:
         return None
-    ids = set()
+    ids, pat = set(), re.compile(r'"id"\s*:\s*"([^"]+)"')
     for f in files:
         with open(f, encoding="utf-8", errors="replace") as fh:
-            ids.update(re.findall(r'"id"\s*:\s*"([^"]+)"', fh.read()))
+            for ln in fh:          # line by line: the shards hold tens of MB, the id set a few hundred KB
+                ids.update(pat.findall(ln))
     return ids
 
 
@@ -283,15 +284,20 @@ def preflight(root, mod, run_tests=True, runner=run_command):
     check("files_real", "every built test's file and reads are real", f, "%d tests" % len(T))
 
     # entries_written (a built live test's entry is in its file)
-    f = []
+    f, texts = [], {}       # one read of each scene file, however many rows name it
     for tid, x in T.items():
         if x.get("new") or not str(x.get("kind", "")).startswith("live") or not x.get("entry") or not x.get("file"):
             continue
         p = os.path.join(root, RR._clean(x["file"]))
-        if not os.path.isfile(p):
+        if p not in texts:
+            if not os.path.isfile(p):
+                texts[p] = None
+            else:
+                with open(p, encoding="utf-8", errors="replace") as fh:
+                    texts[p] = fh.read()
+        src = texts[p]
+        if src is None:
             continue        # files_real names it
-        with open(p, encoding="utf-8", errors="replace") as fh:
-            src = fh.read()
         e = re.escape(x["entry"])
         if not re.search(r"^\s*def %s\(|[\"']%s[\"']" % (e, e), src, re.M):
             f.append(("test " + tid, "entry %s is not in %s" % (x["entry"], x["file"]), "write the scene's entry", S3))
@@ -354,11 +360,13 @@ def preflight(root, mod, run_tests=True, runner=run_command):
     if os.path.exists(bars_md):
         with open(bars_md, encoding="utf-8", errors="replace") as fh:
             pins = re.findall(r"\|\s*`(%s/[\w./-]+)`\s*\|\s*`([0-9a-f]{40})`" % re.escape(con), fh.read())
+        present = [path for path, _ in pins if os.path.exists(os.path.join(root, path))]
+        hashed = subprocess.run(["git", "hash-object", "--"] + [os.path.join(root, x) for x in present],
+                                capture_output=True, text=True, timeout=time_budget.CALL_S).stdout.split() \
+            if present else []     # one git call hashes every pin, in argument order
+        blobs = dict(zip(present, hashed))
         for path, blob in pins:
-            p = os.path.join(root, path)
-            now = subprocess.run(["git", "hash-object", p], capture_output=True, text=True,
-                                 timeout=time_budget.CALL_S).stdout.strip() \
-                if os.path.exists(p) else "absent"
+            now = blobs.get(path, "absent") if path in present else "absent"
             if now != blob:
                 f.append((path, "blob %s, pinned %s" % (now[:12], blob[:12]), "re-pin it in bars.md (an amendment "
                           "under the re-pin rule) or restore the pinned bytes", S1))
