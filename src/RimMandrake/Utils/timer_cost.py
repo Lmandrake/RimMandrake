@@ -20,6 +20,7 @@ import subprocess
 import time
 
 
+CEILING_SLACK = 0.01
 METRICS = ("wall_s", "cpu_s", "peak_memory_bytes")
 PROPERTIES = ("TriggeredBy", "InvocationID", "ControlGroup", "InactiveExitTimestampMonotonic",
               "CPUUsageNSec", "MemoryPeak", "TimeoutStartUSec", "MemoryMax")
@@ -105,8 +106,13 @@ def record(unit, props, cgroup, directory=None, *, now_monotonic=None, environ=N
            "result": environ.get("SERVICE_RESULT", "unknown"),
            "exit_code": environ.get("EXIT_CODE"), "exit_status": environ.get("EXIT_STATUS"),
            "line": line_of(props, environ)}
+    # MemoryMax is the kernel's own ceiling: a cgroup that reclaims page cache at it peaks a few KB past it and
+    # succeeds (rm-ops-census 2026-12-16: 2147672064 on 2G, result success). That is no breach; an OOM kill
+    # (result not success) or a clear overshoot is. A line the service states itself stays exact.
+    slack = {"peak_memory_bytes": 0 if "peak_memory_bytes" in json.loads(environ.get("RM_TIMER_COST_LINE", "{}"))
+             or row["result"] != "success" else CEILING_SLACK}
     row["over"] = {k: {"observed": row[k], "line": row["line"][k]} for k in METRICS
-                   if row["line"][k] is not None and row[k] > row["line"][k]}
+                   if row["line"][k] is not None and row[k] > row["line"][k] * (1 + slack.get(k, 0))}
     db = connect(directory or state_dir())
     try:
         with db:

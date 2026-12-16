@@ -47,6 +47,10 @@ systemctl output is stood in. A temporary systemd service can decide the real ex
   repeated delivery of one invocation records it once, and non-timer services write nothing.
 - **own-line-decides.** Every metric strictly above its own stated line creates a pending breach. Equal and lower
   readings and metrics with no line do not breach. One job's line never decides another job.
+- **kernel-ceiling-touch-is-not-a-breach.** A peak within 1% above a line taken from the service's MemoryMax, on a run
+  that ended `success`, is not a breach (reclaimable page cache peaks a few KB past the ceiling; the danger the line
+  guards is an OOM kill). An OOM-killed run, a clear overshoot, and a line the service states in RM_TIMER_COST_LINE
+  stay exact. Evidence: rm-ops-census 2026-12-16, peak 2147672064 on MemoryMax=2G, result success.
 - **breaches-reach-operations.** A breach remains visible after a later good run, reaches the Operations alarm rule,
   and acknowledgement clears only the named service's pending breaches.
 - **missing-is-not-zero.** Missing counters fail the reading, while genuine zero CPU is recorded as zero.

@@ -83,6 +83,25 @@ class TimerCostTests(unittest.TestCase):
         self.assertIsNone(row["line"].get("unused"))
         self.assertIsNone(TC.line_of(dict(self.props, TimeoutStartUSec="infinity", MemoryMax="infinity"), {})["wall_s"])
 
+    def test_kernel_ceiling_touch_is_not_a_breach(self):
+        # rm-ops-census 2026-12-16: peak 2147672064 on MemoryMax=2G, result success (reclaimable page cache
+        # charged before reclaim); the kernel's own ceiling is only breached by an OOM kill or a clear overshoot.
+        self.props.update(MemoryMax="2147483648", InvocationID="touch")
+        (self.cg / "memory.peak").write_text("2147672064\n")
+        self.assertEqual(self.record()["over"], {})
+        self.props["InvocationID"] = "oom"
+        row = TC.record("rm-example.service", self.props, self.cg, self.root / "state", now_monotonic=5.0,
+                        environ={"SERVICE_RESULT": "oom-kill"})
+        self.assertIn("peak_memory_bytes", row["over"])
+        self.props["InvocationID"] = "far"
+        (self.cg / "memory.peak").write_text(str(2147483648 * 11 // 10) + "\n")
+        self.assertIn("peak_memory_bytes", self.record()["over"])
+        self.props["InvocationID"] = "own"
+        row = TC.record("rm-example.service", self.props, self.cg, self.root / "state", now_monotonic=5.0,
+                        environ={"SERVICE_RESULT": "success",
+                                 "RM_TIMER_COST_LINE": json.dumps({"peak_memory_bytes": 2147483648})})
+        self.assertIn("peak_memory_bytes", row["over"])
+
     def test_breaches_reach_operations(self):
         self.props["MemoryMax"] = "100000"
         self.record()
@@ -193,6 +212,10 @@ def t_own_line_decides():
     run_case("test_long_timeouts")
 
 
+def t_kernel_ceiling_touch_is_not_a_breach():
+    run_case("test_kernel_ceiling_touch_is_not_a_breach")
+
+
 def t_breaches_reach_operations():
     run_case("test_breaches_reach_operations")
 
@@ -212,6 +235,7 @@ def t_hooks_cover_timer_jobs():
 def main():
     t_records_each_run()
     t_own_line_decides()
+    t_kernel_ceiling_touch_is_not_a_breach()
     t_breaches_reach_operations()
     t_fleet_breaches_reach_operations()
     t_missing_is_not_zero()
