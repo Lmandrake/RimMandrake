@@ -89,9 +89,13 @@ namespace RimMandrake.Ignition
         private float[] sootDepth;
         private int[] ashPathCost;
         private bool[] ashHidesPlant;
+        private readonly HashSet<(int, int)> fireStartMarkHidesPlant = new();
         private RM_AshKernel ash;
         private RM_AshShow ashShow;
         private AshShowWorld ashShowWorld;
+
+        public bool FireStartMarkHidesPlantAt(Plant p) =>
+            p != null && fireStartMarkHidesPlant.Contains((p.Position.x, p.Position.z));
 
         /// <summary>One air step of the shipped ShowAsh: every tick of it, so every cell is visited once.</summary>
         private void ShowAirStep(int step)
@@ -110,8 +114,9 @@ namespace RimMandrake.Ignition
             ashShowWorld = new AshShowWorld(this);
             int index = Idx(1, 1), grass = Idx(3, 2), sooted = Idx(5, 4);
             var cell = CellOf(index);
-            map.Plants[(3, 2)] = new Plant { Growth = 1f };
-            map.Plants[(3, 2)].def.hideAtSnowOrSandDepth = 0.2f;
+            var grassPlant = new Plant { Growth = 1f, Map = map, Position = CellOf(grass), Spawned = true };
+            grassPlant.def.hideAtSnowOrSandDepth = 0.2f;
+            map.Plants[(3, 2)] = grassPlant;
 
             ashDepth[index] = AshVisibleDepth;
             ShowAirStep(0);
@@ -159,10 +164,25 @@ namespace RimMandrake.Ignition
             ShowAirStep(2);
             if (!ashHidesPlant[grass] || !map.mapDrawer.Dirty.Contains((3, 2)))
                 throw new Exception("Grass under ash deeper than its show-through depth must hide, and its mesh redraw.");
+            if (Patch_Plant_Print_AshHides.Prefix(grassPlant))
+                throw new Exception("Plant.Print prefix must hide a spawned plant buried by ash.");
             ashDepth[grass] = 0.1f;
             ShowAirStep(3);
             if (ashHidesPlant[grass])
                 throw new Exception("Grass must show again when the ash falls under its show-through depth.");
+            if (!Patch_Plant_Print_AshHides.Prefix(grassPlant))
+                throw new Exception("Plant.Print prefix must draw a spawned plant hidden by neither ash nor a fire-start mark.");
+            fireStartMarkHidesPlant.Add((3, 2));
+            if (Patch_Plant_Print_AshHides.Prefix(grassPlant))
+                throw new Exception("Plant.Print prefix must hide a spawned plant under an active fire-start mark even without deep ash.");
+            grassPlant.Spawned = false;
+            if (!Patch_Plant_Print_AshHides.Prefix(grassPlant))
+                throw new Exception("Plant.Print prefix must leave an unspawned plant untouched.");
+            grassPlant.Spawned = true;
+            fireStartMarkHidesPlant.Remove((3, 2));
+            var orphanPlant = new Plant { Growth = 1f, Map = new Map(), Position = CellOf(grass), Spawned = true };
+            if (!Patch_Plant_Print_AshHides.Prefix(orphanPlant))
+                throw new Exception("Plant.Print prefix must draw normally on a map without RM_IgnitionMapComponent.");
 
             // Tall grass (hideAtSnowOrSandDepth 0.80, like Pyrelands EmberGrass) stays visible at BuryDepth (0.35..0.75),
             // and crossing BuryDepth must mark Things dirty once so ash-dusted plant graphics update during live ash falls.

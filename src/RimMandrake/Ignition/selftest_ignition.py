@@ -326,10 +326,13 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
         )
         shutil.copyfile(HERE / "Source" / "SelfTest" / "SootReachChecks.cs.txt", folder / "SootReachChecks.cs")
         patches = (game / "Patches.cs").read_text(encoding="utf-8")
-        start = patches.index("public static class Patch_Thing_Print_AshCoverHidesClumps")
-        end = patches.index("\n    }", start) + len("\n    }")
+        patch_classes = []
+        for cls in ("Patch_Plant_Print_AshHides", "Patch_Thing_Print_AshCoverHidesClumps"):
+            start = patches.index("public static class " + cls)
+            end = patches.index("\n    }", start) + len("\n    }")
+            patch_classes.append(patches[start:end])
         (folder / "AshClumpPrint.cs").write_text(
-            "using RimWorld; using Verse; namespace RimMandrake.Ignition {\n" + patches[start:end] + "\n}",
+            "using RimWorld; using Verse; namespace RimMandrake.Ignition {\n" + "\n".join(patch_classes) + "\n}",
             encoding="utf-8",
         )
         ash = (game / "HeatAshSky.cs").read_text(encoding="utf-8")

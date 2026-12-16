@@ -306,6 +306,50 @@ namespace RimMandrake.Ignition.SelfTest
                 double maxDrift = pieces.Where(p => p.Kind == EmberPieceKind.Body).Select(p => Math.Abs(p.X - 50.5)).DefaultIfEmpty(0.0).Max();
                 TestRunner.AssertTrue(pieces.Any(p => p.Kind == EmberPieceKind.Body) && maxDrift < 1.6,
                     "sheltered warm-start embers stay above their flame (maxDrift " + maxDrift.ToString("0.00") + ")");
+
+                // A long-burning fire (history far above max Rise life 2.4 s) caps its thinning window at 2.4 s
+                // rather than underflowing Poisson and returning an empty warm-start.
+                var longBurn = new RM_EmberShow(44UL);
+                int longAdded = 0;
+                for (int i = 0; i < 10; i++)
+                    longAdded += longBurn.WarmStart(now, 100000.0, 121.5 + (i % 4), 11.5 + (i / 4), 0.75, airOut, minAgeTicks: 20.0);
+                pieces.Clear();
+                longBurn.Frame(null, now, pieces);
+                TestRunner.AssertTrue(longAdded > 0 && pieces.Count(p => p.Kind == EmberPieceKind.Body) >= 2
+                    && pieces.Count(p => p.Kind == EmberPieceKind.Smoke) >= 2,
+                    "long-burning fire warm-start caps history at 2.4 s and still draws embers and smoke (added " + longAdded + ")");
+
+                // SeeFlight with a finite maxBirthTick (paused load) clamps both Rise births and Lands dud births
+                // to <= now so flights launched just before the save draw immediately on Frame(k, now, ...).
+                var riseShow = new RM_EmberShow(45UL);
+                for (int i = 0; i < 12; i++)
+                {
+                    var rf = new EmberFlight { Serial = 100 + i, Source = new Cell2(30, 30), LaunchedTick = (int)now - 2, LandsTick = (int)now + 60, Kind = EmberFlightKind.Rise };
+                    riseShow.SeeFlight(rf, airOut, null, null, maxBirthTick: now);
+                }
+                pieces.Clear();
+                riseShow.Frame(null, now, pieces);
+                int riseDrawn = pieces.Where(p => p.Kind == EmberPieceKind.Body).Select(p => p.Id).Distinct().Count();
+                TestRunner.AssertEqual(12, riseDrawn, "maxBirthTick clamps every restored Rise flight to <= now (" + riseDrawn + "/12)");
+
+                var galeMap = new FakeMap(64, FuelKind.Dry, 1.0);
+                var galeEdge = new RM_FireEdgeKernel();
+                var galeK = new RM_EmberKernel(46UL);
+                var gale = new WindSample(RM_WindLevels.Gale, 0.0);
+                Vec2 galeAir = RM_EmberShow.AirOf(gale, false);
+                for (int i = 0; i < 6; i++)
+                    galeK.Launch((int)now - 4, new Cell2(20, 30), 1.5);
+                galeK.Step(galeMap, galeEdge, (int)now, gale, gale, null, null);
+                var landsShow = new RM_EmberShow(47UL);
+                foreach (EmberFlight lf in galeK.Flights.Values.Where(f => f.Kind == EmberFlightKind.Lands).OrderBy(f => f.Serial))
+                    landsShow.SeeFlight(lf, galeAir, galeK, c => galeEdge.IsAvailable(galeMap, c), maxBirthTick: now);
+                TestRunner.AssertTrue(landsShow.Arcs > 0 && landsShow.Duds >= 2 * landsShow.Arcs,
+                    "restored Lands flights create arcs and duds (" + landsShow.Arcs + " arcs, " + landsShow.Duds + " duds)");
+                pieces.Clear();
+                landsShow.Frame(galeK, now, pieces);
+                int landsDrawn = pieces.Where(p => p.Kind == EmberPieceKind.Body).Select(p => p.Id).Distinct().Count();
+                TestRunner.AssertEqual(landsShow.Arcs + landsShow.Duds, landsDrawn,
+                    "maxBirthTick clamps every restored Lands arc and dud to <= now (" + landsDrawn + "/" + (landsShow.Arcs + landsShow.Duds) + ")");
             });
         }
 
