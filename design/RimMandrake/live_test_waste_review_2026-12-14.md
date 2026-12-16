@@ -136,4 +136,7 @@ The original fresh-read command including `LeaningScrub/saved_family_look.py` an
 launch. The successful third command omitted both LeaningScrub paths. Its sealed directory for `bf5460f8f63f`
 therefore does not prove a LeaningScrub read. Those command endings were read directly, not inferred from the earlier
 job's summary. The mod's current stop remains in place; this follow-through neither clears it nor starts a reader.
-A run with the recorded order, or a run after the stop lifts, still owes the read of these two files.
+The current `fresh_reader.py holds bf5460f8f63f` check narrows that historical gap: `saved_family_look.py` reads
+FLAGGED on older bytes, so the rule forbids another reader; the weekly examination reads that file.
+`selftest_saved_family_look.py` reads DIRTY (never marked clean), and the combined command exits 1.
+A run with the recorded order, or a run after the stop lifts, still owes the selftest read only.
