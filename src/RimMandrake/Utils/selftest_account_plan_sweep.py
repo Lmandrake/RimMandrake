@@ -221,13 +221,38 @@ def t_the_bound_applies_a_schedule_when_written():
           (result["measures"]["erased"], result["bound"]))
 
 
+def t_the_sweep_leaves_no_scratch_folder():
+    """A sweep removes every scratch world it made: the main one, each pool worker's, and an importer's."""
+    n = "the_sweep_leaves_no_scratch_folder"
+    tmp = Path(tempfile.mkdtemp(prefix="account_plan_sweep_selftest_tmp_"))
+    try:
+        env = dict(os.environ, TMPDIR=str(tmp), PYTHONDONTWRITEBYTECODE="1")
+        r = subprocess.run([sys.executable, str(HERE / "account_plan_sweep.py"), "quick", "--only", BROKEN_Q],
+                           capture_output=True, text=True, timeout=900, env=env)   # budget: class=call (a hang guard)
+        left = sorted(p.name for p in tmp.iterdir())
+        check(n + ": `quick` with two pool workers leaves no folder", r.returncode == 0 and not left,
+              (r.returncode, left, r.stdout[-300:] + r.stderr[-300:]))
+        for x in tmp.iterdir():
+            shutil.rmtree(x, ignore_errors=True)
+        probe = ("import sys; sys.path.insert(0, sys.argv[1]); import account_plan_sweep as SW\n"
+                 "SW.run_regime(SW.realize(SW.QUICK[2][1], 1, 1))\n")
+        r = subprocess.run([sys.executable, "-c", probe, str(HERE)], capture_output=True, text=True, timeout=900,
+                           env=env)   # budget: class=call (a hang guard)
+        left = sorted(p.name for p in tmp.iterdir())
+        check(n + ": an importer that runs a regime leaves no folder", r.returncode == 0 and not left,
+              (r.returncode, left, r.stderr[-300:]))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     try:
         for t in (t_a_kept_window_is_pending_only_near_emergency, t_kept_window_notices_match_the_sweep_check,
                   t_the_bound_applies_a_schedule_when_written, t_the_sweep_runs_the_real_pass, t_the_sweep_is_deterministic, t_the_sweep_touches_no_live_folder,
                   t_the_quick_part_is_green_on_this_code, t_the_sweep_finds_the_fault_of_391283b692,
                   t_the_sweep_finds_the_fault_of_d469f03d9d, t_the_sweep_finds_a_schedule_read_as_flat,
-                  t_the_sweep_finds_a_ramp_read_as_a_hold, t_the_sweep_finds_an_unreadable_schedule_free_to_burn):
+                  t_the_sweep_finds_a_ramp_read_as_a_hold, t_the_sweep_finds_an_unreadable_schedule_free_to_burn,
+                  t_the_sweep_leaves_no_scratch_folder):
             try:
                 t()
             except Exception as e:  # noqa: BLE001  a check that broke is a FAIL of its promise, by name

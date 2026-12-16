@@ -14,6 +14,7 @@ reads no live meter and writes only under its own scratch folder.
     account_plan_sweep.py grid --map <path>    write the regime map
 """
 import argparse
+import atexit
 import contextlib
 import copy
 import io
@@ -29,6 +30,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(tempfile.mkdtemp(prefix="account_plan_sweep_"))
+_OWNER = os.getpid()
+# an importer (steve_lane_sweep, a selftest probe) removes it too; a forked worker never removes its parent's
+atexit.register(lambda root=str(ROOT): os.getpid() == _OWNER and shutil.rmtree(root, ignore_errors=True))
 # the scratch world, set before the plan code is imported (account_actuator reads its folders at import)
 os.environ.update({"RM_ACCOUNT_PLAN_DIR": str(ROOT / "plan"), "RM_SWITCH_PLAN_DIR": str(ROOT / "out"),
                    "RM_ACCOUNTS_DIR": str(ROOT / "accounts"), "RM_UNDER_SELFTEST": "1",
@@ -580,7 +584,7 @@ def use_root(root):
 
 
 def _worker():
-    use_root(tempfile.mkdtemp(prefix="account_plan_sweep_w_"))
+    use_root(tempfile.mkdtemp(prefix="w_", dir=str(ROOT)))     # inside the parent's root: its removal takes it
 
 
 def _one(job):
@@ -855,7 +859,6 @@ def check_pass(w, reg, st, flag, machine_ds, ev0, live0):
         rl_from = w.line_of(e["from"], e["t"])
         if rl_from is not None and e["left"][e["from"]] > rl_from["line"] + 1:
             why = str(d.get("why")) if e["machine"] == "Archmagi" else ""
-            stated = e["machine"] == STEVE and False
             if e["machine"] == "Archmagi":
                 stated = any(s in why for s in ("rescue", "the step", "no step uses", "requested", "is at its",
                                                 "the fleet is stopped on"))
@@ -1128,8 +1131,6 @@ def codex_week(reg):
         if rc != AP.OK:
             if demand > 0:
                 m["dark_h"] += PASS_S / 3600
-            if not rd["ok"] and rc == AP.OK:
-                pass
         elif not rd["ok"]:
             flag("FREE_TO_BURN", {"key": "blind", "why": why})     # a yes on a level that is not read
         hi = plan["steps"][AP.find_step(plan, "codex")]["leave"]
