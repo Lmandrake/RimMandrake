@@ -24,11 +24,9 @@ import json
 import os
 import shutil
 import signal
-import stat
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -82,19 +80,11 @@ def _clean_env(extra=None):
     return env
 
 
-def _run_count(counter_file):
-    if not os.path.isfile(counter_file):
-        return 0
-    with open(counter_file, encoding="utf-8") as fh:
-        return int(fh.read().strip())
-
-
 def t_shadow_mode_verifies_and_evicts_disagreement():
     """Shadow mode (default) runs would-be hits, compares verdict + deps, and evicts on disagreement."""
     with tempfile.TemporaryDirectory(prefix="drc_shadow_") as tmp:
         tree = os.path.join(tmp, "tree")
         store = os.path.join(tmp, "store")
-        side_counter = os.path.join(tmp, "runs.txt")
         _write(os.path.join(tree, "data.txt"), "hello\n")
         _write(os.path.join(tree, "chk.py"), """import os
 with open("data.txt") as f:
@@ -163,7 +153,6 @@ print("ok extra")
         dep_out = cache.run_with_cache("chk.py", (), tree, env, _make_runner(tree, "chk_extra.py"))
         check(dep_out.rc == 0 and dep_out.status == "shadow_disagree" and "dep_mismatch" in dep_out.reason,
               f"shadow mode catches newly observed dependency disagreement ({dep_out.status}, {dep_out.reason})")
-        check(not os.path.exists(side_counter), "sanity: unused temp path stays absent")
 
 
 def t_missing_probed_file_appearing_invalidates():
