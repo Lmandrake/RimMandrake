@@ -97,3 +97,17 @@ No code, prompt, control parameter, mod content, game or bridge state changed. A
 ## Remaining action
 
 The interactive-window handoff and Archmagi restart decision precede the restart and post-restart evidence. Work Desktop resumes only after the user ends its stop. Every other open source ticket retains the hold, showing, program or phase prerequisite named above. The parent line remains open rather than claiming these acts complete.
+
+## Sample check of 2026-12-16
+
+Item: `RIMMANDRAKE_CHECK_A_SAMPLE_OF_THE_28_TICKET_DECISIONS_THAT`. A second run read five of the 28 decisions above against the code and the ledger at origin/main `dfd6a79451`, at 9:41 AM PST 2026-12-16. The draw is `random.Random("ac0e604deef14e6f89c707efafb5ccbe").sample(rows, 5)` over the 28 rows of §Current decisions in table order, so nobody picked the easy rows. The command outputs are in the job folder `/home/mandrake/rm/runs/conductor_jobs/ac0e604deef14e6f89c707efafb5ccbe/sample_evidence.txt` on Archmagi.
+
+All five decisions hold. The sample gives no reason to doubt the other 23.
+
+| Ticket | Disposition | Verdict | Reading |
+|---|---|---|---|
+| `RIMMANDRAKE_ADMIT_INHABITED_TO_PIPELINE_AFTER_FOUR_MODS_NEVER_SEEN_IT` | TRIGGER | HOLDS | `maturation.py show Pyrelands` reads In-game acceptance (Stage 6) since 2026-12-14, so the four-mod trigger is not met. `maturation.py show Inhabited` reads no stage record. The four mods have Temporary Stops in `./pipe show`, as the decision says. The stage facts in the wait reason of 2026-12-11 are old: FlowWorks and GimmeSomeSlack are at Stage 8 and ExplosiveKnockback is at Stage 7. A ledger note on the ticket corrects them. Pyrelands alone now keeps the trigger shut. |
+| `MURRELITH_FLIGHT_DECIDE_SIX_COATS_ONE_WING` | HOLD | HOLDS | `./pipe show` lists the FeverWood standing hold (CLAUDE.md §Biome mods on hold). The judge verdict (b) is in the ledger note of 2026-11-27. Nothing is built: `flyer_gate.py flipbook Murrelith` exits 2, the six `RM_MurrelithV_` coats have no flip-book, no FeverWood file patches `GetBestFlyAnimation`, and the plan row is tier 1. |
+| `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM` | RECORD | HOLDS | The item is kind standing. `src/RimMandrake/Utils/ops_watch_rules.json` line 561 names it as the alarm parent. The roles wrote 24 notes on it on 2026-12-15 and 2026-12-16. |
+| `BIOME_ARRIVAL_LETTERS_ALL_1` | HOLD | HOLDS | `./pipe show` lists the FeverWood and Stillsand standing holds. The open criteria are A2 (a live landing on a Fever Wood map) and H1 (the user's review of the texts). The item spec says the held mods' letters change only when those mods next advance, never under the hold. |
+| `FIXTURES_FIX_REST_STILL_COMPRESSED` | TRIGGER | HOLDS | None of the 11 `small_list.json` files holds `Elshender.stackablechunks`. `standing_rulings.md` line 647 keeps full-list testing retired until the integration phase. `owner_rulings.py --grep "integration phase" --since 2026-12-07` finds no ruling. The offline part still stands: `save_uncompress.py check` passes on the four v3 saves. |
