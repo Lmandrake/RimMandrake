@@ -1,0 +1,2 @@
+A detached claude -p fleet on the Work Desktop (2026-12-16): one setsid'd bash loop per worker, each in its own --local clone under the agent storage root, taking queue positions by atomic mkdir of claims/<pos>, one fresh claude -p per item, and publishing with a wrapper that restores a temp control store (RM_CONTROL_DB). 12 loops ran at load 20-40 on 16 cores with 70% memory free. Scripts kept at ~/ClaudeWork/rimmandrake/waste_run/ (worker.sh, brief_*.md, status.sh, fixup.sh).
+home: NONE
