@@ -896,8 +896,11 @@ def owned_by_item(c: Path) -> bool:
 
 
 def clone_idle_s(c: Path) -> float:
+    """Seconds since work last touched the clone's git state. No FETCH_HEAD: a fetch is a read, and a fixer's fetch in a
+    stranded clone restarted this clock and closed the breach with no repair (2026-12-16T06:36Z,
+    OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL). Work writes the index, HEAD or its reflog, and files (clone_unlanded's newest)."""
     newest = 0.0
-    for n in (".git/index", ".git/HEAD", ".git/FETCH_HEAD", ".git/logs/HEAD"):
+    for n in (".git/index", ".git/HEAD", ".git/logs/HEAD"):
         try:
             newest = max(newest, (c / n).stat().st_mtime)
         except OSError:
@@ -922,8 +925,8 @@ def _per_clone(fn, clones: list) -> list:
 
 def level_origin_ref(c: Path, refreshed: list) -> bool:
     """Bring an idle clone's origin/main up to the store's, so a verdict is not against a ref a day old; the store is refreshed
-    once per reading, from the mirror (rm-mirror.timer, minutes behind GitHub against an hour's idle). No FETCH_HEAD: it is
-    one of clone_idle_s's clocks, and a reading that wrote it would keep every clone it looks at from ever going idle.
+    once per reading, from the mirror (rm-mirror.timer, minutes behind GitHub against an hour's idle). The fetch writes
+    the ref alone, not FETCH_HEAD: a reading leaves no trace in the clone it reads.
     False = the ref stayed as it was; the verdict then errs toward stranded."""
     with _REFRESH_LOCK:      # pool_reading levels clones from threads: the store is refreshed once, before any fetch from it
         try:

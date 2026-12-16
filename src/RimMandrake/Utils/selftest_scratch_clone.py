@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -288,6 +289,24 @@ def t_a_scratch_clones_only_residue_is_a_transcript(work: Path, scr: Path, plant
     check(len(list((BASE / "transcripts").glob("2026-12-13-1051-23e42e5b-*.md"))) == 1, "and its bytes are kept")
     (c / "conversations" / "w.txt").write_text("not a record\n")
     check(sc.clone_unlanded(c)[0] == ["1 dirty file(s)"], f"a non-record beside it still strands: {sc.clone_unlanded(c)}")
+
+
+def t_a_readers_fetch_does_not_restart_the_idle_clock(work: Path, scr: Path, plant) -> None:
+    """OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL, 2026-12-16T06:25Z: scratch/BENCH/cx-facing-capped-redraw-stubborn-* held 54
+    untracked files and read stranded; a fixer's `git fetch` in it wrote .git/FETCH_HEAD, the idle clock restarted, the
+    breach read 0 and the cause closed with no repair, then reopened (06:36Z, 06:48Z). A fetch is a read, not work."""
+    c = BASE / "fetch_idle"
+    sh("git", "clone", "-q", str(work), str(c))
+    for n in (".git/HEAD", ".git/logs/HEAD", ".git/index", ".git/FETCH_HEAD"):
+        if (c / n).exists():
+            t0 = time.time() - 7300
+            os.utime(c / n, (t0, t0))
+    check(sc.clone_idle_s(c) >= sc.POOL_IDLE_S, "an aged clone reads idle")
+    sh("git", "-C", str(c), "fetch", "-q", str(work))
+    check((c / ".git" / "FETCH_HEAD").stat().st_mtime > time.time() - 60, "the fetch wrote FETCH_HEAD (the fault is planted)")
+    check(sc.clone_idle_s(c) >= sc.POOL_IDLE_S, f"a reader's fetch does not restart the idle clock: {sc.clone_idle_s(c):.0f} s")
+    (c / ".git" / "index").touch()
+    check(sc.clone_idle_s(c) < 60, "work on the index still restarts it")
 
 
 def sweep_dead_fixtures() -> None:
@@ -1054,6 +1073,7 @@ def main() -> int:
         t_clone_unlanded_batches_mirror_blob_checks(work, scr, plant)
         t_clone_unlanded_skips_unchecked_and_creating_clones(work, scr, plant)
         t_a_scratch_clones_only_residue_is_a_transcript(work, scr, plant)
+        t_a_readers_fetch_does_not_restart_the_idle_clock(work, scr, plant)
         sr_git, sr.git = sr.git, lambda *a, **k: subprocess.CompletedProcess(a, 128, "", "fatal: planted")
         try:
             check("unreadable" in " ".join(sc.clone_unlanded(scr / "pushed")[0]), "a clone that cannot be read is held, not clean")
