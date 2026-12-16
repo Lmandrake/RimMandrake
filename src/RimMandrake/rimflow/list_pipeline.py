@@ -163,7 +163,7 @@ def _run_state(r):
 
 
 def facts(it, runs=(), lane_row=None, lane_at=None, lane_cause=None, his=False, ready_note=None, last_event=None,
-          end_kind=None, open_ids=None, now=None, age_from=None, mod_work=None):
+          end_kind=None, open_ids=None, now=None, mod_work=None):
     """-> the plain item dict stage_of reads, from one ledger item and what is known about it.
     runs: its detached-run records, oldest first; lane_row: list_dispatch's reading row ({decision, why}) or None;
     lane_at: that reading's time, None when unreadable (lane_cause says why); his: owner_queue.is_his; ready_note: the
@@ -243,8 +243,6 @@ def facts(it, runs=(), lane_row=None, lane_at=None, lane_cause=None, his=False, 
         d["route"] = {"who": "owner", "ask": _clip(g(it, "title") or "his answer", 120), "resumes": "his answer"}
     elif ready_note:
         d["route"] = {"who": "review", "ask": _clip(ready_note, 120), "resumes": "his look"}
-    if age_from is not None:
-        d["age_h"] = age_from
     return d
 
 
