@@ -362,6 +362,36 @@ def t_overlay_imports_batches_blobs():
            "overlay_imports_batches_blobs: absent worktree source loads from target")
 
 
+def t_overlay_imports_grep_reads_only_python_callers():
+    """The import search must not read mod assets or selftests that never enter the compatibility decision."""
+    with tempfile.TemporaryDirectory(prefix="vp_grep_scope_") as tmp:
+        _, _, repo, root, land = make_fixture(tmp)
+        callee = "src/RimMandrake/rimflow/callee.py"
+        caller = "src/RimMandrake/rimflow/caller.py"
+        ignored = ["src/RimMandrake/rimflow/asset.bin", "src/RimMandrake/rimflow/selftest_unused.py"]
+        head = land({callee: "stable = 1\n", caller: "from callee import missing\n",
+                     **{"src/RimMandrake/rimflow/unused_%d.py" % n: "pass\n" for n in range(1200)},
+                     **{p: "from callee import decoy\n" for p in ignored}}, "import search fixture")
+        git(repo, "fetch", "-q", "origin")
+        git(repo, "checkout", "-q", head)
+        desired = {callee: VP._file_entry(repo, callee)}
+        with mock.patch.object(VP, "_git", wraps=VP._git) as calls:
+            problems = VP.check_overlay_imports(repo, head, head, desired, {callee})
+        searched, batches = set(), []
+        for c in calls.call_args_list:
+            args = c.args[1:]
+            if args and args[0] == "grep":
+                paths = args[args.index("--") + 1:]
+                batches.append(len(paths))
+                searched.update(git(repo, "ls-files", "--", *paths).splitlines())
+        ok(problems == [(caller, callee, "cannot import name 'missing'")],
+           "overlay_imports_grep_reads_only_python_callers: incompatible caller still refuses; decoys decide nothing")
+        ok(bool(searched) and not searched.intersection(ignored),
+           "overlay_imports_grep_reads_only_python_callers: irrelevant search paths=%r, expected none" % sorted(searched.intersection(ignored)))
+        ok(len(searched) == 1201 and len(batches) == 3 and max(batches) <= 500,
+           "overlay_imports_grep_reads_only_python_callers: 1201 possible callers searched in bounded batches %r" % batches)
+
+
 def t_overlay_imports_checks_dotted_modules():
     """An unaliased dotted import checks the submodule but binds the package name."""
     with tempfile.TemporaryDirectory(prefix="vp_dotted_") as tmp:
@@ -468,6 +498,26 @@ def t_collect_import_refs_scopes_guards_once():
        "collect_import_refs_scopes_guards_once: only the guarded branch suppresses the reference")
 
 
+def t_collect_import_refs_skips_unbound_expressions():
+    """Without a bound module alias no expression can add an attribute reference; imports still decide exports."""
+    mod = "src/RimMandrake/rimflow/callee.py"
+    source = ("from callee import stable\nvalues = [" + ",".join(["'irrelevant'"] * 1000) + "]\n"
+              "def caller():\n    from callee import required\n    return stable(values)\n")
+    visits = []
+    children = VP.ast.iter_child_nodes
+
+    def counted(node):
+        visits.append(node)
+        return children(node)
+
+    with mock.patch.object(VP.ast, "iter_child_nodes", counted):
+        imported, refs, gone = VP._collect_import_refs(
+            "src/RimMandrake/rimflow/caller.py", source, {mod}, {"callee": [mod]}, set(), {})
+    ok(imported == {mod} and refs == [(mod, "stable", "import"), (mod, "required", "import")] and not gone,
+       "collect_import_refs_skips_unbound_expressions: direct and nested imports retain their required exports")
+    ok(not visits, "collect_import_refs_skips_unbound_expressions: expression child walks=%d, expected 0" % len(visits))
+
+
 def t_collect_import_refs_keeps_conditional_guards():
     """Keep the optional-module idiom used by control.py:3831 compatible after guard scoping."""
     mod = "src/RimMandrake/rimflow/callee.py"
@@ -545,6 +595,8 @@ def t_overlay_reuses_unchanged_restoration_check():
 
 
 def main():
+    t_overlay_imports_grep_reads_only_python_callers()
+    t_collect_import_refs_skips_unbound_expressions()
     t_collect_import_refs_keeps_conditional_guards()
     t_overlay_reuses_unchanged_restoration_check()
     t_pointer_code_paths_batches_tree_reads()

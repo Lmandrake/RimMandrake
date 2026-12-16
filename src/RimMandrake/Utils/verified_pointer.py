@@ -744,7 +744,7 @@ def _collect_import_refs(caller_path, src, all_py_set, by_stem, deleted_py, dele
         def scan_expr(node, cur_aliases, cur_attr_try, cur_guarded=None):
             if cur_guarded is None:
                 cur_guarded = guarded
-            if node is None:
+            if node is None or not cur_aliases:
                 return
             if isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Load):
                 if isinstance(node.value, ast.Name) and node.value.id in cur_aliases:
@@ -989,17 +989,15 @@ def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_
     candidates = (overlaid_py - deleted_py) | (hand_set & all_py) | (diff_py & all_py)
     watched_packages = {os.path.dirname(p) + "/" for p in watch_py if p.endswith("/__init__.py")}
     candidates.update(p for p in all_py if any(p.startswith(pkg) for pkg in watched_packages))
-    existing_dirs = [d for d in CODE_DIRS if os.path.isdir(os.path.join(repo, d.rstrip("/")))]
-    if stems and existing_dirs:
+    search_paths = sorted(p for p in all_py - candidates if not _is_test_file(p))
+    if stems and search_paths:
         grep_args = ["grep", "-l", "-F"]
         for s in stems:
             grep_args += ["-e", s]
-        grep_args += ["--", *existing_dirs]
-        r = _git(repo, *grep_args, check=False)
-        if r.returncode == 0:
-            for ln in r.stdout.splitlines():
-                if ln in all_py:
-                    candidates.add(ln)
+        for i in range(0, len(search_paths), 500):
+            r = _git(repo, *grep_args, "--", *search_paths[i:i + 500], check=False)
+            if r.returncode == 0:
+                candidates.update(ln for ln in r.stdout.splitlines() if ln in all_py)
 
     src_cache = {}
     blob_specs = {}
