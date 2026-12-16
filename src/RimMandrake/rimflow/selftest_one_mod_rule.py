@@ -808,11 +808,19 @@ def t_a_heading_that_opens_with_a_mod_holds_it():
     for t, want in (("PyrelandsMechanics tribe camp: art", ["PyrelandsMechanics"]),
                     ("Pyrelands sun-heat map: rows", ["Pyrelands"]),
                     ("Wrecked Machines smelter stall: hunt", ["WreckedMachines"]),
+                    ("FlowWorks walk_look arrival 4 redraw pass: art", ["FlowWorks"]),
+                    ("FlowWorks walk_look arrival 4 redraw pass extra: art", []),
                     ("When the hold on UtilityCreatures lifts: repair the art router", []),
                     ("FlowWorksX notes: none", []),
                     ("Repair the tool that refused creature art as FlowWorks", [])):
         r = mod_work.hold_reading(dict(item, title=t), mods, None)
         ok(r["names"] == want, "the heading of %r names %r (read %r)" % (t, want, r))
+    pipe = dict(item, home={"home": "pipeline:list-dispatch"})
+    r = mod_work.hold_reading(pipe, mods, None)
+    ok(r["names"] == [], "a pipeline home does not read its title heading as a mod hold (read %r)" % (r,))
+    with patch.object(LD, "_held", side_effect=lambda m: ("OFF: %s" % m) if m == "FlowWorks" else None):
+        held = LD.held_work(_Obj(pipe), mods, None)
+    ok(held is None, "a stop on FlowWorks does not hold a pipeline-homed ticket (read %r)" % (held,))
 
 
 def t_a_reopened_items_prose_in_closed_holds_it():
