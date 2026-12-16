@@ -61,22 +61,25 @@ def git(repo, *a, check_=True):
     return r.stdout.strip()
 
 
-def world():
-    """-> (store, origin, work, peer, reading): a fresh store with two acts, a bare origin with one commit, and two
-    clones of it."""
-    N[0] += 1
-    d = os.path.join(TMP, "w%d" % N[0])
+TEMPLATE = []
+
+
+def _git_template():
+    """-> the folder of a bare origin with one commit and two clones of it (work, peer) whose origin URL is
+    `../origin.git`, so a copy of the folder is a world of its own. Built by git once per selftest run: the 11 git
+    starts it costs took 1.2-3.4 s on each of the 11 tests (Work Desktop, 2026-12-16), and copying the folder starts
+    none."""
+    if TEMPLATE:
+        return TEMPLATE[0]
+    d = os.path.join(TMP, "template")
     os.makedirs(d)
-    store = os.path.join(d, "c.db")
-    C.init(store)
-    C.switch("mod:Graffiti", True, "first act", p=store)
-    C.switch("mod:Graffiti", False, "second act", p=store)
     origin = os.path.join(d, "origin.git")
     subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origin], check=True)
     clones = []
     for name in ("work", "peer"):
         c = os.path.join(d, name)
         subprocess.run(["git", "clone", "-q", origin, c], check=True, capture_output=True)
+        git(c, "config", "remote.origin.url", "../origin.git")
         git(c, "config", "user.name", "Selftest")
         git(c, "config", "user.email", "selftest@example.invalid")
         clones.append(c)
@@ -86,6 +89,22 @@ def world():
     git(clones[0], "commit", "-q", "-m", "base")
     git(clones[0], "push", "-q", "origin", "HEAD:main")
     git(clones[1], "pull", "-q", "origin", "main")
+    TEMPLATE.append(d)
+    return d
+
+
+def world():
+    """-> (store, origin, work, peer, reading): a fresh store with two acts, a bare origin with one commit, and two
+    clones of it (a copy of the git template)."""
+    N[0] += 1
+    d = os.path.join(TMP, "w%d" % N[0])
+    shutil.copytree(_git_template(), d, symlinks=True)
+    store = os.path.join(d, "c.db")
+    C.init(store)
+    C.switch("mod:Graffiti", True, "first act", p=store)
+    C.switch("mod:Graffiti", False, "second act", p=store)
+    origin = os.path.join(d, "origin.git")
+    clones = [os.path.join(d, "work"), os.path.join(d, "peer")]
     return store, origin, clones[0], clones[1], os.path.join(d, "reading.json")
 
 
@@ -390,6 +409,26 @@ def t_fetch_race_retries():
           "a stalled fetch exits 4 after one attempt and leaves the reading alone", (code, lines, unchanged))
 
 
+def t_worlds_copy_one_git_template():
+    """After the first world, a world starts no git process (its origin and clones are a copy), and each copy is its
+    own world: a push in one leaves the other's origin where it was."""
+    world()
+    starts, real_run = [], subprocess.run
+    subprocess.run = lambda *x, **k: starts.append(x[0] if x else k.get("args")) or real_run(*x, **k)
+    try:
+        a, b = world(), world()
+    finally:
+        subprocess.run = real_run
+    check(len(starts) == 0, "two more worlds start no git process (11 each took 1.2-3.4 s on the Work Desktop, "
+          "2026-12-16)", len(starts))
+    tip = git(b[1], "rev-parse", "main")
+    run(a[0], a[2], a[4])
+    git(a[3], "pull", "-q", "origin", "main")
+    check(published(a[1]) and published(b[1]) is None and git(b[1], "rev-parse", "main") == tip
+          and git(a[3], "rev-parse", "HEAD") == git(a[1], "rev-parse", "main") != tip,
+          "a push in one copied world leaves the other's origin as it was, and its peer pulls from its own origin")
+
+
 def main():
     global X
     X = subject(sys.argv)
@@ -397,7 +436,7 @@ def main():
               t_snapshot_rides_with_acts, t_snapshot_rides_with_acts_after_an_acts_only_landing,
               t_snapshot_read_race_reads_again,
               t_never_loses_a_published_act, t_could_not_look_publishes_nothing, t_reading_only_on_success,
-              t_push_race_rebuilds, t_fetch_race_retries):
+              t_push_race_rebuilds, t_fetch_race_retries, t_worlds_copy_one_git_template):
         print("== %s" % t.__name__)
         try:
             t()
