@@ -90,7 +90,8 @@ def t_stop_checks_each_machine():
     check.assertEqual(sim.attempts["a"].state, "void")
 
 
-def t_adversarial_events_are_reproducible():
+def adversarial_scenarios():
+    """Each distinct (batch, pickup position) once: named pairs first, then seeded draws; a repeat adds no coverage."""
     orders = [
         ("order", {"item": "a", "provider": "codex"}),
         ("hold", {"scope": "item:a", "on": True}),
@@ -111,11 +112,28 @@ def t_adversarial_events_are_reproducible():
         rng = random.Random(seed)
         batch = rng.sample(orders, rng.randint(2, len(orders)))
         generated.append((seed, batch, rng.randint(0, len(batch))))
+    seen, unique = set(), []
     for seed, batch, arrival in pairs + generated:
         events = [[0, "file", {"item": "a"}], [0, "plan", {"item": "a"}]]
         actions = list(batch)
         actions.insert(arrival, ("pickup", {"item": "a", "host": S.STEVE}))
         events.extend([1, action, data] for action, data in actions)
+        key = json.dumps(events, sort_keys=True)
+        if key not in seen:
+            seen.add(key)
+            unique.append((seed, batch, arrival, events))
+    return unique
+
+
+def t_adversarial_scenarios_are_distinct():
+    scenarios = adversarial_scenarios()
+    keys = [json.dumps(events, sort_keys=True) for *_, events in scenarios]
+    check.assertEqual(len(keys), len(set(keys)))
+    check.assertEqual(len(keys), 792)  # 330 pairs x 3 pickups + 512 seeds = 842 drawn, 50 repeats
+
+
+def t_adversarial_events_are_reproducible():
+    for seed, batch, arrival, events in adversarial_scenarios():
         with check.subTest(seed=seed, events=events):
             sim = S.replay(events)
             check.assertFalse(sim.violations, sim.trace)
@@ -261,7 +279,7 @@ def main():
     tests = unittest.TestSuite(RouterSimCase(fn) for fn in (
         t_history_checkpoints_use_real_decisions, t_event_arrival_and_pickup_are_distinct,
         t_quota_truth_and_observations_are_distinct, t_stop_checks_each_machine,
-        t_adversarial_events_are_reproducible, t_planted_faults_turn_checks_red, t_review_counterexamples, t_recorded_account_passes_calibrate,
+        t_adversarial_scenarios_are_distinct, t_adversarial_events_are_reproducible, t_planted_faults_turn_checks_red, t_review_counterexamples, t_recorded_account_passes_calibrate,
         t_simulation_isolates_live_host_state,
     ))
     return not unittest.TextTestRunner(verbosity=2).run(tests).wasSuccessful()
