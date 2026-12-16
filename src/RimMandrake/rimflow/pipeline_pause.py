@@ -67,9 +67,7 @@ def path():
     return os.path.join(MD.sdir(), "pause.json")
 
 
-def key(mod):
-    """design/concepts/Graffiti, Graffiti/ -> Graffiti (mod_owner_hold's key, so a concept path and a mod name agree)."""
-    return os.path.basename(os.path.normpath(str(mod or "")))
+from mod_owner_hold import key     # noqa: E402  design/concepts/Graffiti -> Graffiti: the hold's one decider, so a pause and a hold agree
 
 
 def _num(v):

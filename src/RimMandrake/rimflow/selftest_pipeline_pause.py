@@ -71,6 +71,9 @@ def main():
     except ImportError as e:
         ok(False, "the pause store and its readers import (%s)" % e)
         return 1
+    import mod_owner_hold as OH
+    ok(PP.key is OH.key, "one decider of a mod's key: pipeline_pause.key is mod_owner_hold.key, so a pause and a hold "
+       "on one concept path always name the same mod")
     root = tempfile.mkdtemp(prefix="pipeline_pause_")
     keys = ("RM_MATURATION_DISPATCH_DIR", "RM_PIPELINE_PAUSE_FILE")
     was = {k: os.environ.get(k) for k in keys}
