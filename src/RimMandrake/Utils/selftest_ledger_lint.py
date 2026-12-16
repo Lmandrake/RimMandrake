@@ -157,6 +157,58 @@ finally:
     import shutil
     shutil.rmtree(_root, ignore_errors=True)
 
+def _old_fault_repo():
+    """base: shard OLD holds a torn (MALFORMED) line; tip: only shard NEW changes."""
+    import subprocess
+    import tempfile
+    root = tempfile.mkdtemp(prefix="ledger_lint_oldfault_")
+    g = lambda *a: subprocess.run(["git", "-C", root, *a], capture_output=True, check=True)  # noqa: E731
+    g("init", "-q")
+    g("config", "user.email", "selftest@example.invalid")
+    g("config", "user.name", "selftest")
+    os.makedirs(os.path.join(root, L.SHARD_DIR))
+    old, new = L.SHARD_DIR + "/OLD.jsonl", L.SHARD_DIR + "/NEW.jsonl"
+    for p, body in ((old, A + "\n{torn\n"), (new, A + "\n")):
+        with open(os.path.join(root, p), "w") as fh:
+            fh.write(body)
+    g("add", old, new)
+    g("commit", "-q", "-m", "base")
+    g("tag", "base")
+    with open(os.path.join(root, new), "a") as fh:
+        fh.write(B + "\n")
+    g("add", new)
+    g("commit", "-q", "-m", "append to NEW only")
+    return root, old
+
+
+# RIMMANDRAKE_LINT_WHOLE_LEDGER_EACH_NIGHT_NOT_AT_PUSH: the push lint reads only changed shards (d5abff26f0), so an
+# old MALFORMED or NO_NEWLINE line in an untouched shard is no longer re-reported on unrelated pushes. A push that does
+# not touch a shard cannot put a fault in it; the whole-ledger lint runs in the nightly instead, as a nightly_only row.
+_root, _old = _old_fault_repo()
+try:
+    check("an old fault in an untouched shard is not re-reported by the push lint",
+          sorted({(f[0], f[1]) for f in L.lint(_root, "HEAD", "base")[0]}), [])
+    check("the whole lint (worktree, every shard) still sees the old fault",
+          sorted({(f[0], f[1]) for f in L.lint(_root, None, "base")[0]}), [("MALFORMED", _old)])
+finally:
+    import shutil
+    shutil.rmtree(_root, ignore_errors=True)
+
+_cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish_tree_checks.json"),
+                      encoding="utf-8"))
+_rows = [c for c in _cfg["checks"] if c["test"] == "src/RimMandrake/Utils/ledger_lint.py"]
+check("the nightly runs ledger_lint.py over the whole ledger (one nightly_only row, no --rev)",
+      [(bool(str(c.get("nightly_only") or "").strip()), "--rev" in (c.get("args") or ())) for c in _rows],
+      [(True, False)])
+import publish as _P                                               # noqa: E402
+check("the nightly's door list holds the row", ("src/RimMandrake/Utils/ledger_lint.py", ()) in _P.nightly_door_list(
+    os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))), True)
+check("no door or tip-check selection takes the row (it is no per-push cost)",
+      "src/RimMandrake/Utils/ledger_lint.py" in [c["test"] for c in _P.tree_selection(
+          os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), None, _cfg)],
+      False)
+
+
 findings, notes = L.lint()
 for n in notes:
     print("note: " + n)
