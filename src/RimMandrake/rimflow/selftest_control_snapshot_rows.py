@@ -146,11 +146,42 @@ def t_pipe_settings_on_steve_shows_the_copy_its_readers_read():
         os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "unused.db")
 
 
+def t_build_reads_each_settings_row_once():
+    """Waste read 84: the 1-minute rm-control-snapshot push built the copy with two SQL statements per declared
+    setting after one query had already loaded every row (768 statements on the store restored from acts.jsonl on
+    2026-12-16). The copy stays the same and the statements no longer grow with the declarations."""
+    p = store("reads")
+    bumped = stored(p, NAME) + 3
+    with C.txn(p) as conn:
+        conn.execute("UPDATE settings SET value=? WHERE name=?", (json.dumps(bumped), NAME))
+    stmts = []
+    orig = C.read
+
+    def traced(path=None, timeout=1.5):
+        c = orig(path, timeout)
+        c.set_trace_callback(stmts.append)
+        return c
+    with patch.object(C, "read", traced):
+        doc = SNAP.build(p=p, now=1000.0)
+    with C.txn(p) as conn:
+        want = {}
+        for name, decl in S.DECLARATIONS.items():
+            try:
+                want[name] = S._stored(decl, conn)
+            except S.SettingMissing:
+                pass
+    got = {k: doc["settings"][k] for k in want}
+    check(got == want, "every declared row in the copy equals the per-row read", [k for k in want if got[k] != want[k]])
+    check(len(stmts) <= 12, "one build runs a fixed few statements, not two per declaration (%d declarations)"
+          % len(S.DECLARATIONS), len(stmts))
+
+
 def main():
     for t in (t_a_row_the_sender_does_not_declare_is_sent,
               t_a_row_the_senders_older_declaration_refuses_is_sent_and_stops_nothing,
               t_a_declared_row_is_still_validated_and_derived,
-              t_pipe_settings_on_steve_shows_the_copy_its_readers_read):
+              t_pipe_settings_on_steve_shows_the_copy_its_readers_read,
+              t_build_reads_each_settings_row_once):
         print("== %s" % t.__name__)
         try:
             t()

@@ -103,6 +103,17 @@ def _refusal(decl, row):
     return None
 
 
+def _from_rows(decl, rows, conn):
+    """S._stored on the rows that build already loaded: the same value, with no further query per setting
+    (waste read 84: two statements per declaration on each 1-minute push)."""
+    if decl.name in S.SETTING_ALIASES:
+        source, factor = S.SETTING_ALIASES[decl.name]
+        return _from_rows(S._declaration(source), rows, conn) * factor
+    if decl.name == "owner_holds.mods":
+        return S._owner_holds_from_switches(conn)
+    return S._decode(decl, rows[decl.name])
+
+
 def build(p=None, *, now=None):
     """Build one whole snapshot dict from a single SQLite snapshot transaction on Archmagi's store."""
     ts = float(time.time() if now is None else now)
@@ -116,7 +127,7 @@ def build(p=None, *, now=None):
                 for name, decl in sorted(S.DECLARATIONS.items()):
                     source = S.SETTING_ALIASES.get(name, (name, 1))[0]
                     if source in rows and _refusal(S.DECLARATIONS.get(source, decl), rows[source]) is None:
-                        settings_map[name] = S._stored(decl, conn)
+                        settings_map[name] = _from_rows(decl, rows, conn)
                 # This sender runs the tip-check pointer's code, which can be older than the code that declared or
                 # widened a row: such a row goes as stored, and each reader's own declaration validates it
                 # (snapshot_settings). Leaving it out kept new steps' rows from SteveDesktop, and validating it here
