@@ -62,4 +62,4 @@ found. Unknown elapsed time, peak allocation and live submission frequency are C
   and test-store isolation cases.
 - `boundary_check.py design/specs/2026-12-16-refusal-store-reading/boundary.md --tests src/RimMandrake/rimflow/selftest_refusal_store_reads.py`: 2/2 promises covered.
 - All test writes use temporary stores; no outside output artifact, production write, model or game action.
-- Parent owns publication/fresh read; awaiting publication. Historical flag remains; no clean-code verdict claimed.
+- Repair landed as `4a6b4d8530054ca074485ba0742a807e51585fc1`; required fresh read is sealed. Historical source flags remain debt.

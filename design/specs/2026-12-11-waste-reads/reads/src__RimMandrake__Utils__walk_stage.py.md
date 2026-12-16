@@ -44,4 +44,4 @@ measured waste/rot Problem was established. This whole-read report clears no fla
 - Repaired focused fixture: early known exception, clean load, and late capture exception all pass.
 - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-26-one-call-walk-stage/boundary.md --tests src/RimMandrake/Utils/selftest_walk_stage.py`: 35/35 promises covered.
 - Full `python3 src/RimMandrake/Utils/selftest_walk_stage.py`: PASS, 0 fail; the subsequently added late-exception companion also passes in the focused run.
-- Publication and fresh read belong to the parent; awaiting publication.
+- Repair landed as `4f8e47d68a707a1adf17a546412e471b334423f7`; required fresh read is sealed. Historical source flags remain debt.

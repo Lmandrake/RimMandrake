@@ -52,4 +52,15 @@ and retained-store growth are COULD NOT LOOK without further measurement.
 - `python3 src/RimMandrake/rimflow/selftest_fresh_read_beside.py`: 61 tests OK, no real provider call or live write.
 - `boundary_check.py design/specs/2026-12-01-fresh-read-beside-run/boundary.md --tests src/RimMandrake/rimflow/selftest_fresh_read_beside.py`: 29/29 promises covered.
 - Whole boundary and relevant callers/tests read. Test repositories, records and controls are disposable fixtures.
-- Parent owns publication and fresh read; awaiting publication. Historical flag retained; no clean-code verdict.
+- Repair landed as `2220f7855a46cffb18bf6c1ab9dae6c95c1301e0`. The required fresh-reader command returned "No paths need a fresh read": both existing code files are flagged. No flag is cleared and no sealed reread is claimed.
+
+## Finding and refusal record
+
+```json
+{"id": "packet-page-reads", "class": "problem", "reason": "wasteful", "page_entry": "fresh_reader.read_published -> read_fix -> build_packet", "why": "A fixed published two-file packet made 39 source reads, including five contributing page bodies read twice; shared committed bodies reduce reads to 34 with identical packet digest.", "fix": "2220f7855a46cffb18bf6c1ab9dae6c95c1301e0; selftest_fresh_read_beside.py::test_packet_reuses_its_page_reads RED then GREEN"}
+```
+
+Refusal family `code_review`: evidence `fresh_read_beside.py:312 page_inputs` and `:358 build_packet`;
+observed five duplicate committed page reads in a launch/landing read packet; would_pass exact packet bytes and
+associations with one read per contributing page; smallest_fix reuse the already-read committed page bodies within
+this packet. No input refusal is needed for this accepted fixed-commit packet.
