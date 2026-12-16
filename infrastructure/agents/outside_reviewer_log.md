@@ -16448,3 +16448,12 @@ Outcome: CLEAN
 - what: Read all four unread files whole beside `selftest_maturation_trend.py`, `stop_hold.py`, and `list_dispatch.py`. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 14/14 trend-graph and 8/8 stop-hold promises. Found two Reason 2 test gaps. `selftest_maturation_trend.py::t_lane_reads_each_shared_setting_once` never tested failed mod-folder or pause-setting reads. `selftest_stop_hold.py::t_a_unit_absent_from_the_ledger_skips_the_ledger_parse` never tested JSON-escaped unit names or unreadable ledger paths. Added both cases in `f46368e2fc60`, confirmed 4 of 4 planted faults fail, and verified both selftests pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked all five files clean (`RESULT: 3 left of 2803 matched`).
 - landed: main f46368e2fc60 (test gap fixes); main (5 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE tests-name-their-part, waiting-starts, and publish-outlives-its-caller (3 files)   Wed Dec 16 07:55:24 PST 2026
+- files: src/RimMandrake/rimflow/selftest_tests_name_their_part.py, src/RimMandrake/rimflow/selftest_waiting_starts.py, design/specs/2026-11-29-publish-outlives-its-caller/boundary.md
+- result: CLEAN
+- what: Read all three files whole beside `tests_name_their_part.py`, `waiting_starts.py`, `publish_job.py`, and `selftest_publish_job.py`. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 16/16 tests-name-their-part, 18/18 who-starts-next, and 14/14 publish-outlives-its-caller promises. `selftest_tests_name_their_part.py` (0 failed, 3 mutants caught) and `selftest_waiting_starts.py` (PASS: 29) pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. `selftest_publish_job.py` passes (PASS: 0 red). Found no broken promise, test gap, wrong claim, or significant waste. Marked all three files clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
