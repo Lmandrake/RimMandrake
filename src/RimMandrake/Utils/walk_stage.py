@@ -360,16 +360,17 @@ def rebuild_digest(cfg, root=REPO):
     return h.hexdigest()
 
 
-def save_decision(want, saves_dir, save, rebuild=False, gone=_gone, rebuild_hash=None):
+def save_decision(want, saves_dir, save, rebuild=False, gone=_gone, rebuild_hash=None, names=None):
     """-> (action, name, why). action: load (the save is on the list), load_resave (it lacks only harness mods: load
     it, save it once as <save>_SMALL), or rebuild. A <save>_SMALL already on the list is loaded first. A save that names a
     class the source no longer holds is never loaded: its load logs an exception, which is NOT READY (rebuild). When
     `rebuild_hash` is given, a save whose `.walk_rebuild.sha256` sidecar records a different digest is rebuilt.
-    An absent stamp alone says nothing about a legacy standing save's compatibility."""
+    An absent stamp alone says nothing about a legacy standing save's compatibility. `names` checks only those
+    candidate names when discovery must keep a foreign SMALL twin from choosing a different local file."""
     w = set(want)
     if rebuild:
         return "rebuild", None, "asked (--rebuild)"
-    for name in (save + "_SMALL", save):
+    for name in (names if names is not None else (save + "_SMALL", save)):
         path = os.path.join(saves_dir, name + ".rws")
         mods = save_mods(path)
         if mods is None:
@@ -562,7 +563,7 @@ def recover_walk_save(want, save, mod, here, others, rebuild=False, rebuild_hash
                     stamp = rebuild_stamp_path(folder, name)
                     if os.path.exists(stamp):
                         shutil.copy2(stamp, rebuild_stamp_path(tmp, name))
-                picked = save_decision(want, source, name, rebuild_hash=rebuild_hash)
+                picked = save_decision(want, source, name, rebuild_hash=rebuild_hash, names=[name])
                 if picked[0] == "rebuild":
                     continue
                 copied = copy_walk_save(name, here, source, labels or os.path.join(folder, "JawaBenchReviewSigns"))

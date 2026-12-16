@@ -1525,6 +1525,14 @@ def t_a_dated_walk_is_loaded_without_rebuilding():
         check("local_dated_keeper_is_reused", phase.call_args.args[0]["action"] == "load")
         decision, copied = W.recover_walk_save(LIST, "WALK", "M", here, [other], rebuild=True, rebuild_hash=digest)
         check("explicit_walk_rebuild_is_preserved", decision[0] == "rebuild" and not copied)
+        # A foreign SMALL twin must not decide the load when a different local file owns that name.
+        save(here, "EXACT_SMALL", ["wrong.mod"])
+        save(other, "EXACT_SMALL", LIST)
+        save(other, "EXACT", LIST)
+        decision, copied = W.recover_walk_save(LIST, "EXACT", "M", here, [other])
+        check("foreign_small_twin_does_not_choose_an_incompatible_local_save",
+              decision[:2] == ("load", "EXACT") and W.save_mods(os.path.join(here, "Saves", "EXACT.rws")) == LIST,
+              str((decision, copied)))
 
 
 def t_a_stored_walk_is_loaded_without_rebuilding():
