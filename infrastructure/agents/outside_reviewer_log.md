@@ -16930,3 +16930,11 @@ Outcome: CLEAN
 - what: Read `infrastructure/state/judge_calibration/art_judge_brief.json` whole beside `art_calibration.py` and `design/specs/2026-12-07-keep-judge-authority/boundary.md`. `refusal_contract` reads CALIBRATED, not stale, with hash `cdb14da25ba8fa9d` matching `brief_hash`. All 17 planted cases match `art_calibration.planted()` and came out as planted (`judge_cases` reads CALIBRATED). `style_door.py` reads GREEN, and `selftest_art_calibration.py`, `selftest_judge_calibration.py`, and `selftest_judge_authority.py` all pass. The stale `cases` count prose is already listed in `2026-12-07-keep-judge-authority/polish.md`. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE blind-round-cal (1 file)   Wed Dec 16 15:14:54 PST 2026
+- files: infrastructure/state/judge_calibration/blind_round.json
+- result: CLEAN
+- what: Read `infrastructure/state/judge_calibration/blind_round.json` whole beside `look_judge_calibration.py` and `design/specs/2026-12-02-look-judge-calibration/boundary.md`. `refusal_contract` reads CALIBRATED, not stale, with hash `02cf3cc1f8e68738` matching `brief_hash`. Both planted cases match `look_judge_calibration.planted('blind_round')` and came out as planted (`judge_cases` reads CALIBRATED). `timeout_s` is `68400`, matching LIMITS. `style_door.py` reads GREEN and `selftest_look_judge_calibration.py` passes. The stale `note` line is already listed in `2026-12-02-look-judge-calibration/polish.md`. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
