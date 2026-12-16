@@ -11,6 +11,7 @@ sys.path.insert(0, HERE)
 import scene                      # noqa: E402
 import scene_fake as F            # noqa: E402
 import scene_stations as ST       # noqa: E402
+import game_defs                  # noqa: E402
 
 STAGE = "RM_Stage_quicktest"
 
@@ -31,6 +32,9 @@ def refused(name, fn, *a, **kw):
 
 def world(kind="settlement", size=(60, 60)):
     scene.LAUNCH.update(mode="script", commit=None, script=None, plant=None)
+    # The cut check still reads the SHIP cut list and the def index; our mod source it reads only for a defName that is not
+    # cut, and any answer but CUT stages, so a fake world's accessor has no source tree (waste read 287).
+    game_defs._DEFAULT[:] = [game_defs.GameDefs(src=os.path.join(HERE, "no_source_for_a_fake_world"))]
     g = F.FakeGame(run_until=True)
     g.saves.append(STAGE)
     g.map_size = size
@@ -38,6 +42,23 @@ def world(kind="settlement", size=(60, 60)):
     W.stage_made(STAGE, ST.Stage(STAGE, kind, size).to_json())
     scene.WORLD = W
     return W
+
+
+def a_world_reads_no_mod_source_for_its_cut_checks():
+    """s.stage asks game_defs.in_game of each cast kind and thing; only a CUT answer refuses, and ask() decides CUT from the
+    cut list before it reads our source. A fake world reads no mod XML: the real read walked every Defs and Patches file
+    under src/ (2,944 files, about 2.5 s; waste read 287), an input this test does not declare."""
+    del game_defs._DEFAULT[:]
+    real, calls = game_defs.read_ours, []
+    game_defs.read_ours = lambda src: calls.append(src) or real(src)
+    try:
+        world()
+        with scene.open("ArchSmall", needs={"map": "fresh:quicktest"}) as s:
+            s.stage(cast={"d": dict(kind="Colonist", at=(1, 1))}, things={"l": dict(thing="WallLamp", at=(2, 2))},
+                    station=(5, 5, 8, 8))
+    finally:
+        game_defs.read_ours = real
+    must(calls == [], "the fake world read our mod source: %s" % calls)
 
 
 def live(W):
@@ -152,7 +173,7 @@ def a_station_loses_its_roof_before_anything_is_staged():
             raise AssertionError("a roof that stayed on the station staged silently")
 
 
-CHECKS = (a_station_loses_its_roof_before_anything_is_staged,
+CHECKS = (a_world_reads_no_mod_source_for_its_cut_checks, a_station_loses_its_roof_before_anything_is_staged,
           a_pawn_on_a_station_is_vanished_and_a_pawn_not_cast_is_a_breach, a_station_request_draws_a_clean_station_and_positions_are_relative,
           a_station_whose_clean_leaves_a_thing_is_retired_and_another_is_given,
           a_pocket_stage_refuses_a_raid_scene_before_any_change, a_colony_station_says_shared_map_on_its_receipt,

@@ -1,0 +1,2 @@
+A scene-library selftest that stages through a fake world still asks game_defs.in_game for each cast kind and thing, and a defName the cut list does not cut makes the accessor read every Defs and Patches XML under src/ (2,944 files, about 1 to 3.5 s on the Mac; the docstring says about 25 s from Windows python.exe). The answer cannot change a fake-world test, because only CUT refuses and CUT comes from the cut list. Give the fake world an accessor with no source tree: game_defs._DEFAULT[:] = [game_defs.GameDefs(src=<a path that does not exist>)] (waste read 287).
+home: NONE
