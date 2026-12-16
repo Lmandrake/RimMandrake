@@ -75,6 +75,9 @@ A call dated before the run's `at` is skipped before this count starts (a resume
 - **live-says-the-tick-runs-it.** `run_peek.py live` exits 0 only when the tick's reading holds a peek block younger
   than `FRESH_S` with no `peek_error`; 1 when it does not; 2 when the reading could not be read.
 - **it-changes-no-run.** It stops no run, launches nothing, and writes no rimflow note.
+- **a-transcript-is-read-line-by-line.** The peek reads a transcript one line at a time and keeps only its tool calls;
+  it never holds the whole file. The tick reads each live run's transcript each minute, and a 49 MB transcript held
+  whole peaked at 443 MB (tracemalloc, 2026-12-16).
 
 ## LIMITS
 

@@ -359,11 +359,31 @@ def t_it_changes_no_run():
     check("it-changes-no-run", not re.search(r"\bsubprocess\b|systemctl|cli\.py\"|\.launch\(|kill\(", me))
 
 
+def t_a_transcript_is_read_line_by_line():
+    """The tick reads each live run's transcript each minute; one 49 MB transcript held whole peaked at 443 MB."""
+    import tracemalloc
+    p = os.path.join(TMP, "big.jsonl")
+    with open(p, "w") as fh:
+        pad = json.dumps({"type": "user", "message": {"content": "x" * 4000}})
+        for i in range(1500):
+            fh.write(pad + "\n")
+            if i % 500 == 0:
+                fh.write(json.dumps(call(T0 + i, "run sc_gas")) + "\n")
+    size = os.path.getsize(p)
+    tracemalloc.start()
+    evs, undated = RP.calls(p)
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    check("a-transcript-is-read-line-by-line", len(evs) == 3 and undated == 0 and peak < size // 4,
+          "calls %d, peak %d bytes against a %d-byte file" % (len(evs), peak, size))
+
+
 def main():
     tests = (t_a_long_check_is_named, t_the_conductor_is_asked_once, t_the_focus_lapses, t_a_check_time_is_never_longer_than_the_run,
              t_bookkeeping_is_not_focus, t_a_check_ends_at_its_row, t_a_wait_is_not_a_long_check,
              t_a_blind_run_says_so, t_the_tick_reads_its_own_runs, t_one_run_never_stops_the_others,
-             t_the_peek_fails_quiet_in_the_tick, t_live_says_the_tick_runs_it, t_it_changes_no_run)
+             t_the_peek_fails_quiet_in_the_tick, t_live_says_the_tick_runs_it, t_it_changes_no_run,
+             t_a_transcript_is_read_line_by_line)
     try:
         for fn in tests:
             try:

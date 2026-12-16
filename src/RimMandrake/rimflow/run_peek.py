@@ -79,13 +79,15 @@ def calls(path):
     """-> ([(epoch, input text)] of the run's own tool calls, oldest first, the count of calls with no readable time).
     CouldNotLook when the file cannot be read."""
     import monitor_read as MR
+
+    def _scan():                            # line by line: a transcript held whole peaked at 443 MB for 49 MB
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            return MR.value([ln for ln in fh if '"tool_use"' in ln])
     out, undated = [], 0
-    ans = MR.read_text(path, retries=1, missing="could_not_look", encoding="utf-8", errors="replace")
+    ans = MR.read_with_retry(_scan, retries=1, label=str(path))
     if not ans.ok:
         raise CouldNotLook("transcript: %s" % ans)
-    for ln in ans.value.splitlines():
-        if '"tool_use"' not in ln:
-            continue
+    for ln in ans.value:
         try:
             r = json.loads(ln)
         except ValueError:
