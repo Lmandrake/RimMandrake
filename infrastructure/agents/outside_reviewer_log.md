@@ -15933,3 +15933,11 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_work_bundle.py` (2106 lines) whole beside `design/specs/2026-11-24-work-bundles/boundary.md`, `work_bundle.py`, and `left_open_continue.py`. `boundary_check.py` covers 64 of 64 promises, and `style_door.py` reads GREEN across 6 lint rows. `selftest_work_bundle.py` passes (0 failed) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat with isolated temporary state. Verified game-only bundle restart waiting, joining member needs, and `read_members` filed-needs coverage. Marked clean at `f3782820c7` (`RESULT: 1 left of 2774 matched` after upstream arrival).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE live-look-input-reuse and judge-investigation (4 files)   Tue Dec 15 21:33:31 PST 2026
+- files: design/specs/2026-12-12-live-look-input-reuse/boundary.md, design/specs/2026-12-15-judge-investigation/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-15-judge-investigation.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_judge_investigation.py.json
+- result: CLEAN
+- what: Read `design/specs/2026-12-12-live-look-input-reuse/boundary.md` whole beside `look_input_identity.py` and `selftest_live_look_input_reuse.py`. All 11 cited paths exist, `boundary_check.py` covers 8 of 8 promises, `style_door.py` reads GREEN, and `guiding_prose.py` reports 0 faults. `selftest_live_look_input_reuse.py` passes (22 cases) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Read the `judge-investigation` boundary page and its two manifest files whole beside `judge_beside.py` and `selftest_judge_investigation.py`. `boundary_check.py` covers 6 of 6 promises, `style_door.py` reads GREEN, `tests_name_their_part.py check` refuses 0 of 594 files, and `selftest_shared_lists.py` passes. `selftest_judge_investigation.py` passes (6 of 6) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked all four files clean at `6a84281355` (`RESULT: 0 left of 2777 matched`).
+- landed: main (4 clean records and this log entry)
+- machine: nothing
