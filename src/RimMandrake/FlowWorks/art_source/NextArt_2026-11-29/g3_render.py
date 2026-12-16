@@ -72,8 +72,19 @@ def lay_edge(img: Image.Image, st: Image.Image, x0, y0, length_cells, side):
         img.alpha_composite(r, (int(x0 * PPC - hw), int(y0 * PPC - hw)))
 
 
-def pit_panel(kind: str, tell: str | None) -> Image.Image:
+def pit_panel(kind: str, tell: str | None, cover: Path | None = None) -> Image.Image:
+    """One 5x6 ground patch; the compared covered region is 3x4 cells.
+
+    A kept one-cell cover is repeated at its own cell size, never stretched to
+    the region. This gives the existing art and proposed edge tells the same
+    footprint and human comparison. The default scene remains uncovered.
+    """
     img = ground(kind, 5, 6)
+    if cover is not None:
+        tile = Image.open(cover).convert("RGBA").resize((PPC, PPC), Image.LANCZOS)
+        for x in range(1, 4):
+            for y in range(1, 5):
+                img.alpha_composite(tile, (x * PPC, y * PPC))
     if tell:
         st = strip(tell)
         x0, y0, x1, y1 = 1, 1, 4, 5                 # the covered region, cells [1,4) x [1,5)
