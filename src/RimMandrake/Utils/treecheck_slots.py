@@ -188,11 +188,18 @@ def load_cap(read=None, idle=None, mem=None):
     loads) or when idle or memory cannot be read, else the smaller of int((idle - IDLE_FLOOR) x cores) and
     int((GiB available - MEM_RESERVE_GIB) / MEM_PER_CHECK_GIB), at least 1. read, idle, mem: stand-ins for
     machine_line.read_local, read_cpu_idle and read_mem_available."""
-    over, why = load_over(read=read)
+    got = []
+
+    def once():                             # one load reading serves the launch line and the alarm line
+        if not got:
+            import machine_line as ML       # load_over put it on the path before it reads
+            got.append((read or ML.read_local)())
+        return got[0]
+    over, why = load_over(read=once)
     if over is not True:
         return over, why
-    import machine_line as ML               # load_over put it on the path
-    r = (read or ML.read_local)()
+    import machine_line as ML
+    r = once()
     if "could_not_look" in r:
         return None, r["could_not_look"]
     alarm, _per, why_a = ML.alarm_line_of(r["cores"], _LANE_CFG[0])

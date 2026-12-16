@@ -1091,6 +1091,28 @@ def t_the_door_slots_read_idle_and_memory(tmp):
         os.environ["RM_PUBLISH_LOAD_GATE"] = saved if saved is not None else "0"
 
 
+def t_load_cap_reads_the_load_once(tmp):
+    """One load_cap call takes one machine load reading: the launch line and the alarm line are judged on the same
+    reading (waste read 43: the code before read it twice per call, on every 0.2 s poll of every waiting check)."""
+    saved = os.environ.pop("RM_PUBLISH_LOAD_GATE", None)
+    saved_cfg = list(TS._LANE_CFG)
+    TS._LANE_CFG[:] = [{"machine_load_per_core": 1.0, "alarm_load_per_core": 2.0}]
+    try:
+        for l1, want in ((20.0, 6), (10.0, False), (28.0, 1)):
+            n = [0]
+
+            def rd(l1=l1):
+                n[0] += 1
+                return {"load1": l1, "load5": l1, "load15": l1, "cores": 14}
+            got = TS.load_cap(read=rd, idle=lambda: (0.9, None), mem=lambda: (20.0, None))[0]
+            check(n[0] == 1 and got == want and type(got) is type(want),
+                  "load-cap-reads-the-load-once: load %g took %d readings (want 1), cap %r (want %r)"
+                  % (l1, n[0], got, want))
+    finally:
+        TS._LANE_CFG[:] = saved_cfg
+        os.environ["RM_PUBLISH_LOAD_GATE"] = saved if saved is not None else "0"
+
+
 def t_live_idle_and_memory_reads_are_refused(tmp):
     """A publish-door check raises before touching either live /proc input."""
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))
@@ -1694,7 +1716,7 @@ def main():
               t_under_the_line_the_count_bound_alone_holds, t_a_load_that_cannot_be_read_is_said_and_the_checks_go_on,
               t_the_checks_read_the_machine_line, t_the_door_keeps_slots_of_its_own_while_the_processors_idle,
               t_at_the_alarm_line_the_door_takes_one_slot, t_busy_processors_leave_the_door_one_slot,
-              t_the_door_slots_read_idle_and_memory, t_live_idle_and_memory_reads_are_refused,
+              t_the_door_slots_read_idle_and_memory, t_load_cap_reads_the_load_once, t_live_idle_and_memory_reads_are_refused,
               t_a_waiter_reads_the_machine_count_at_each_report, t_a_waiting_publish_whose_work_is_on_main_ends_clean,
               t_a_slot_holder_looks_before_each_check_batch,
               t_a_recovery_publish_takes_reserved_slots_past_full_ordinary_gates,
