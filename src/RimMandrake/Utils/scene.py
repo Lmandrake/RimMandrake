@@ -656,6 +656,22 @@ class Session(object):
         if r.get("success") is not True or r.get("verdict") != "CALM":
             raise Fault("NOT_CALM", done=list(p["did"]), detail="%s: %s" % (r.get("verdict") or r.get("message") or r, [
                 (c.get("name"), c.get("detail"), c.get("things")) for c in r.get("controls") or [] if c.get("status") in ("NOT_CALM", "COULD_NOT_READ")]))
+        self._advance_site_since()
+
+    def _advance_site_since(self):
+        """Start the session's site_watch journal window after calm establishes the quiet site, past any pre-calm
+        _load/_settle readings already journalled (where DebugSettings.enableStoryteller is still on before
+        jawa/quiet_site calm runs)."""
+        import math
+        import site_watch
+        since = time.time()
+        try:
+            pre = site_watch.window(site_watch.port_of(self.game), self._site_since)
+            if pre:
+                since = max(since, math.nextafter(max(float(r["at"]) for r in pre), math.inf))
+        except Exception:  # noqa: BLE001 - unreadable journal or fake game falls back to wall clock
+            pass
+        self._site_since = since
 
     def _arm(self, p, contract, rec, overlay=None):
         d = self._get_state()

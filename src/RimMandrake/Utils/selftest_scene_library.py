@@ -1876,6 +1876,75 @@ def t_scene_open_accepts_declared_interferers():
     refused("BAD_ARGS", scene.open, "ArchSmall", needs={"declared": "not-a-list"})
 
 
+def t_calm_open_excludes_pre_calm_load_reading():
+    """When scene.open applies a calm profile, site_watch's journal window starts after calm establishes the quiet site:
+    a pre-calm rimworld/load_game_ready reading (where DebugSettings.enableStoryteller is still on before jawa/quiet_site
+    calm runs) must not turn a quiet calmed session into BREACH (Steve1 Ignition walk rebuild Run 10, 2026-12-16).
+    Guards: a post-calm breach, a breach in the verdict census, and a breach on a session opened without calm still read
+    BREACH."""
+    import site_watch as SW
+
+    def wire_journal(W, port, skew=0.0):
+        """Mirror RimBridge.call -> site_watch.after_call for load/pause/clock calls into this test's journal."""
+        real_call = W.game.call
+
+        def wrapped(tool, args):
+            out = real_call(tool, args)
+            if tool in SW.LOAD_TOOLS or tool in SW.REALTIME_TOOLS or tool in SW.CLOCK_TOOLS:
+                rd = SW.census(lambda t, p: real_call(t, p), trigger=tool)
+                if skew:
+                    rd["at"] = rd["at"] + skew
+                SW.append(port, rd)
+            return out
+        W.game.call = wrapped
+
+    port = SW.port_of("ArchSmall")
+    def reset_journal():
+        jp = SW.journal_path(port)
+        if os.path.exists(jp):
+            os.remove(jp)
+
+    # 1. Calmed open with a pre-calm load reading (storyteller=True before _calm, even with +0.5s clock skew) -> QUIET,
+    #    and a subsequent post-calm reading on the same skewed clock is still included.
+    W = world()
+    reset_journal()
+    save_name = W.game.saves[0]
+    wire_journal(W, port, skew=0.5)
+    s = scene.open("ArchSmall", needs={"map": save_name, "calm": "standard"})
+    post = SW.census(lambda t, p: W.game.call(t, p), trigger="jawa/run_until")
+    post["at"] = post["at"] + 0.5
+    SW.append(port, post)
+    s.close()
+    must(s.site_reading and s.site_reading["state"] == SW.QUIET and not s.site_reading["breaches"]
+         and s.site_reading["readings"] >= 2 and post["at"] >= s._site_since,
+         "pre-calm load reading spoiled a quiet calmed session or dropped post-calm reading: %r" % (s.site_reading,))
+
+    # 2. Stays green: a post-calm breach (storyteller turning back on during a run) still reads BREACH.
+    W2 = world()
+    reset_journal()
+    wire_journal(W2, port)
+    s2 = scene.open("ArchSmall", needs={"map": save_name, "calm": "standard"})
+    W2.game.calm_on = False
+    SW.append(port, SW.census(lambda t, p: W2.game.call(t, p), trigger="jawa/run_until"))
+    W2.game.calm_on = True
+    s2.close()
+    must(s2.site_reading and s2.site_reading["state"] == SW.BREACH
+         and any(b.get("kind") == "storyteller" and b.get("trigger") == "jawa/run_until"
+                 for b in s2.site_reading["breaches"]),
+         "post-calm storyteller breach was missed: %r" % (s2.site_reading,))
+
+    # 3. Stays green: an uncalmed session (calm=None) still breaches on storyteller=True from its _load reading.
+    W3 = world()
+    reset_journal()
+    wire_journal(W3, port)
+    s3 = scene.open("ArchSmall", needs={"map": save_name})
+    s3.close()
+    must(s3.site_reading and s3.site_reading["state"] == SW.BREACH
+         and any(b.get("kind") == "storyteller" and b.get("trigger") == "rimworld/load_game_ready"
+                 for b in s3.site_reading["breaches"]),
+         "uncalmed session missed storyteller breach at load: %r" % (s3.site_reading,))
+
+
 def main():
     ticket = [test_open_refuses_unknown_game, test_open_refuses_game_held, test_open_refuses_owner_hold, test_open_refuses_session_open,
               test_open_refuses_mod_not_loaded, test_open_refuses_wrong_build, test_open_refuses_canonical_save, test_open_refuses_fixture_missing,
@@ -1913,7 +1982,7 @@ def main():
             t_act_explode_sends_explosion_at, t_act_tune_writes_settings_and_extensions,
             t_act_draft_fire_excavate_vent_gas_and_counts, t_act_damage_allows_explicit_player_target,
             t_a_humanlike_cast_is_the_fixed_cast,
-            t_focus_and_screen_shot_capture_without_explored, t_screen_shot_saves_its_crop_from_wsl, t_screen_shot_reads_a_raw_file_still_being_written, t_a_short_run_is_read_soon, t_a_run_reads_the_paused_game_once_before_it_starts, t_scene_open_accepts_declared_interferers]
+            t_focus_and_screen_shot_capture_without_explored, t_screen_shot_saves_its_crop_from_wsl, t_screen_shot_reads_a_raw_file_still_being_written, t_a_short_run_is_read_soon, t_a_run_reads_the_paused_game_once_before_it_starts, t_scene_open_accepts_declared_interferers, t_calm_open_excludes_pre_calm_load_reading]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

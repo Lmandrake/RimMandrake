@@ -130,6 +130,11 @@ has a test of its name in `src/RimMandrake/Utils/selftest_scene_library.py`, aga
   gives no `map_kind`. The open and run receipts report the read failure in `could_not_look`. The session can still run.
   This check covers the live record read after the load. Errors that prevent the fixture from loading or its stage record
   from being installed can still stop the open.
+- **calm-open-excludes-pre-calm-load-reading.** When `scene.open` applies a `calm` profile, the session's `site_watch`
+  journal window starts after `calm` establishes the quiet site, so pre-calm `_load` or `_settle` readings (where
+  `DebugSettings.enableStoryteller` is still on before `jawa/quiet_site action=calm`) do not turn a quiet calmed
+  session into `BREACH`. Post-calm journal readings, the verdict census, and sessions opened without `calm` still catch
+  any breach (`t_calm_open_excludes_pre_calm_load_reading`).
 
 **LIVE PROOF** (2026-11-23, ArchSmall, companion `6ac9a7490885`, so every run was played by `jawa/scene_slice`):
 - `scene.py accept src/RimMandrake/bridgetools/scene_smoke_run.py` at commit 67e5c46ec0f4: 11 of 11 rows PASS, exit 0.
