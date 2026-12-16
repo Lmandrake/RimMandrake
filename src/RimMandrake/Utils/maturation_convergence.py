@@ -114,10 +114,16 @@ def _is_version(v):
     return isinstance(v, str) and bool(v.strip()) and v.strip().upper() != UNM
 
 
-def _version_cutoff(d):
+def _stage_record(d):
+    """-> version/stage_record.json's data, or None when it is missing or unreadable."""
+    return _json(os.path.join(d, "version", "stage_record.json"))[0]
+
+
+def _version_cutoff(d, rec=None):
     """-> (version, opened_at) when version/stage_record.json records a version opened from a previous version,
-    else (version or None, None)."""
-    rec, _ = _json(os.path.join(d, "version", "stage_record.json"))
+    else (version or None, None). rec is that record already read (read_all reads it once per mod)."""
+    if rec is None:
+        rec = _stage_record(d)
     if not isinstance(rec, dict):
         return None, None
     ver = rec.get("version") if _is_version(rec.get("version")) else None
@@ -150,7 +156,7 @@ def _from_past_version(at_val, round_ver, cur_ver, opened_at):
 
 # Stage 3: coverage judge rounds
 
-def stage3(d):
+def stage3(d, rec=None):
     st, why = _json(os.path.join(d, "stage.json"))
     if why:
         return [], why
@@ -159,7 +165,7 @@ def stage3(d):
     recorded = st.get("coverage_rounds") or []
     if not isinstance(recorded, list):
         return [], "coverage_rounds is not a list"
-    cur_ver, opened_at = _version_cutoff(d)
+    cur_ver, opened_at = _version_cutoff(d, rec)
     current_recorded = [r for r in recorded if not (
         isinstance(r, dict) and _from_past_version(r.get("at"), r.get("version"), cur_ver, opened_at))]
     known = {r.get("judge") for r in current_recorded if isinstance(r, dict)}
@@ -261,8 +267,8 @@ def stage6(d):
     have = _numbered(vd, r"visit_(\d+)$")
     if not have:
         return [], "no in-game visit on disk"
-    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
-    import maturation as M     # noqa: E402  (lazy: maturation imports maturation_now, which imports this)
+    import maturation as M     # noqa: E402  (lazy: maturation imports maturation_now, which imports this); its folder
+    #                            is _SETTINGS_MODULE, put on sys.path once at import (waste read 81: was once per call)
     rows, prev = [], None
     for n in range(1, max(have) + 1):
         if n not in have:
@@ -323,9 +329,10 @@ def verdict(rows):
     return FLAT, "open unchanged"
 
 
-def read_mod(d):
+def read_mod(d, rec=None):
+    """rec: the mod's version/stage_record.json already read, or None to read it here."""
     out = {}
-    for key, fn in (("3", stage3), ("4+5", stage45), ("6", stage6)):
+    for key, fn in (("3", lambda d: stage3(d, rec)), ("4+5", stage45), ("6", stage6)):
         try:
             rows, why = fn(d)
         except Exception as e:      # noqa: BLE001  a record that breaks a reader reads UNMEASURED, never a crash
@@ -339,17 +346,18 @@ def read_mod(d):
 def read_all(root=None):
     root = root or REPO
     cd = os.path.join(root, CONCEPTS)
-    mods = {}
+    mods, recs = {}, {}
     for name in sorted(os.listdir(cd)) if os.path.isdir(cd) else []:
         if name.startswith((".", "_")) or not os.path.isdir(os.path.join(cd, name)):
             continue
-        mods[name] = read_mod(os.path.join(cd, name))
+        recs[name] = _stage_record(os.path.join(cd, name))      # once per mod: stage 3 and quiet_mods share it
+        mods[name] = read_mod(os.path.join(cd, name), recs[name])
     return {"source": SOURCE, "rule": "CONVERGING open falling or 0; FLAT open unchanged; DIVERGING open rising or new "
             "not falling over the last three rounds; UNMEASURED fewer than two measured rounds", "mods": mods,
-            "quiet": quiet_mods(root, mods)}
+            "quiet": quiet_mods(root, mods, recs)}
 
 
-def quiet_mods(root, mods):
+def quiet_mods(root, mods, recs=None):
     """-> {mod: why} for the mods whose DIVERGING stage asks the Conductor nothing: a passed version
     (stage_record.json stage "passed") or an owner hold (control store owner layer). A record that cannot be read
     quiets nothing, so an unreadable stage never hides an ask (RIMMANDRAKE_HUSH_DIVERGING_ASKS_ON_PASSED_AND_HELD_MODS)."""
@@ -366,7 +374,7 @@ def quiet_mods(root, mods):
     except MOH.Unreadable:
         pass
     for name in mods:
-        rec, _ = _json(os.path.join(root, CONCEPTS, name, "version", "stage_record.json"))
+        rec = (recs or {}).get(name) if name in (recs or {}) else _stage_record(os.path.join(root, CONCEPTS, name))
         if name not in out and isinstance(rec, dict) and rec.get("stage") == "passed":
             out[name] = "version %s passed" % rec.get("version", "?")
     return out

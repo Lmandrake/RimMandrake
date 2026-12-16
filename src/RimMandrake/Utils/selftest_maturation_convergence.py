@@ -18,6 +18,8 @@ or written. Points:
  9 the Dispatch tick's reading carries the line and the convergence JSON (maturation_dispatch.tick, a dry pass)
 10 MATURATION_NOW --print shows the Convergence table with the words
 11 the --json CLI prints the reading and exits 0
+12 a repeated reading (the Dispatch tick, every 60 s) leaves sys.path the same length
+13 one reading opens each mod's version/stage_record.json once
 """
 
 import json
@@ -256,6 +258,27 @@ def main():
         except ValueError:
             j = {}
         check("11 --json prints the reading", p.returncode == 0 and "Rising" in (j.get("mods") or {}), p.stderr[-600:])
+
+        # 12, 13: waste read 81 (RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT)
+        MC.read_all(root)
+        n = len(sys.path)
+        MC.read_all(root)
+        check("12 a second reading adds nothing to sys.path", len(sys.path) == n, len(sys.path) - n)
+        import builtins
+        opened, real = [], builtins.open
+
+        def counting(f, *a, **k):
+            opened.append(os.path.abspath(str(f)))
+            return real(f, *a, **k)
+        for mod in ("Rising", "Falling"):
+            w(root, "%s/version/stage_record.json" % mod, {"mod": mod, "version": "0.1.0", "stage": "offline_build"})
+        builtins.open = counting
+        try:
+            MC.read_all(root)
+        finally:
+            builtins.open = real
+        reads = [f for f in opened if f.endswith(os.path.join("version", "stage_record.json"))]
+        check("13 each stage_record.json is opened once per reading", len(reads) == len(set(reads)) == 2, reads)
     finally:
         shutil.rmtree(root, ignore_errors=True)
         shutil.rmtree(sd, ignore_errors=True)
