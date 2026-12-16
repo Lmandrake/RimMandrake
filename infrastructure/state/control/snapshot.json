@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797381637.508178,
+ "last_act_at": 1797388357.9324005,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -137,10 +137,10 @@
    "store": true
   }
  },
- "rev": 1190,
+ "rev": 1191,
  "schema": 1,
- "sent_at": 1797381685.879759,
- "sent_at_utc": "2026-12-16T00:41:25Z",
+ "sent_at": 1797388888.8787565,
+ "sent_at_utc": "2026-12-16T02:41:28Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -842,9 +842,9 @@
   "ticket_lane.bundle_hold_h": 4.0,
   "ticket_lane.chain_take": true,
   "ticket_lane.claude_for_mod_builds_only": false,
-  "ticket_lane.claude_pause.on": false,
-  "ticket_lane.claude_pause.reason": "its stated end: the system account reset, Wed 2026-12-09 12:00 PM PST (system reads 100% left, MEASURED 20:06Z); the user's 12-08 order bounded the pause there",
-  "ticket_lane.claude_pause.since": "",
+  "ticket_lane.claude_pause.on": true,
+  "ticket_lane.claude_pause.reason": "his order 2026-12-15 6:28 PM PST: ultra low token usage, no Claude account models; Codex and Gemini carry the work. Lift when he says or after the Claude resets (system 12:00 PM PST Wed)",
+  "ticket_lane.claude_pause.since": "2026-12-15T18:32:37-08:00",
   "ticket_lane.claude_pause.until": "the pace that lasts to the resets holds (Operations reads it each slot), at latest the system account reset, Wed 2026-12-09 12:00 PM PST",
   "ticket_lane.code_review_pause.on": false,
   "ticket_lane.code_review_pause.reason": "his ruling of 9:28 AM PST 2026-12-02 (only Ignition advances; all pipeline work runs); RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES: the code review pause ends at the reset (his card of 6:22 AM PST 2026-11-29)",
