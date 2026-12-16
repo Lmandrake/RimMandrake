@@ -32,6 +32,7 @@ import time
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIMFLOW = os.path.dirname(HERE)
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(RIMFLOW)))
 PASS_WORDS = "GSS walk full pass. Looks great!"
 UNRECORDED = "Run the FlowWorks look on Steve1 next, not on ArchBig, and tell me when it is staged."
 RECORDED = "Thin outline please, the black one reads best on ember grass."
@@ -107,10 +108,25 @@ def run_wake(sch, full=False):
     if hasattr(SR, "_live_jobs"):
         SR._live_jobs = lambda: []
     doorbell.claude_ancestor = lambda *a, **k: None
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-        SR.cmd_wake(argparse.Namespace(seat="BENCH", lines=5, gen=None, full=full))
-    return out.getvalue()
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+    import handoff                  # the full wake ends in handoff.wake: its handoffs and git are the throwaway clone's
+    clone = sch["seats"]["BENCH"]["clone"]
+    handoff.ROOT, handoff.HANDOFFS = clone, os.path.join(clone, "infrastructure", "state", "handoffs")
+    out, live = io.StringIO(), []
+    real_run = subprocess.run
+
+    def counted(args, *a, **k):     # a git walk of this repo's own history: the live clone, not the throwaway one
+        argv = [str(x) for x in (args if isinstance(args, (list, tuple)) else [args])]
+        if argv[:1] == ["git"] and "log" in argv and (k.get("cwd") or "").startswith(REPO):
+            live.append(" ".join(argv[:4]))
+        return real_run(args, *a, **k)
+    subprocess.run = counted
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            SR.cmd_wake(argparse.Namespace(seat="BENCH", lines=5, gen=None, full=full))
+    finally:
+        subprocess.run = real_run
+    return out.getvalue(), live
 
 
 def section(text, head):
@@ -127,7 +143,9 @@ def child(code, mutant, case):
     os.environ.update({"RM_DISPATCHER_STATE": os.path.join(tmp, "state"),
                        "CLAUDE_PROJECT_DIR": os.path.join(tmp, "clone"),
                        "CLAUDE_CONFIG_DIR": os.path.join(tmp, "claude"),
-                       "RM_SEAT_LOG_DIR": os.path.join(tmp, "seat_log")})
+                       "RM_SEAT_LOG_DIR": os.path.join(tmp, "seat_log"),
+                       "RM_SAID_REPO": os.path.join(tmp, "clone"),      # his-words record: the throwaway clone's
+                       "RM_SAID_SPOOL": os.path.join(tmp, "said_spool.jsonl")})
     sys.path.insert(0, code)
     import seat_restart as SR
     if os.path.dirname(os.path.abspath(SR.__file__)) != os.path.abspath(code):
@@ -147,13 +165,14 @@ def child(code, mutant, case):
             fails.append(what)
     if case == "unreadable":
         os.chmod(tx, 0)
-        out = run_wake(sch)
+        out, _ = run_wake(sch)
         os.chmod(tx, 0o600)
         s = section(out, "== HIS TYPED MESSAGES")
         check(bool(s) and "UNMEASURED" in s and "looked: none" not in s,
               "an unreadable old transcript reads UNMEASURED for his typed messages, never none")
     else:
-        out = run_wake(sch, full=case == "full")
+        out, live = run_wake(sch, full=case == "full")
+        check(not live, "the wake walks no git history of the live clone (%s)" % ("; ".join(live) or "none"))
         top = out.find(PASS_WORDS)
         if case == "full":
             check(0 <= top < out.find("== seat log tail"), "his pass words are above the full wake's seat log")
