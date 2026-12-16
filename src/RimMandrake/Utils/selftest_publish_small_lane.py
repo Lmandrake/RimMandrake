@@ -66,16 +66,37 @@ def publish_past_held_slots(work, paths):
 
 
 def t_small_publish_passes_held_slots():
-    """A publish with one pipeline test lands while every tree-check slot is held, and its test still runs."""
-    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, QUIET):
+    """A publish with one pipeline test lands while every tree-check slot is held; each selected check runs, waits for a
+    check slot, and a red pipeline check still refuses."""
+    env = dict(QUIET, **{slots.CHECK_HELD_ENV: "", slots.LOAD_GATE_ENV: "0"})
+    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, env):
         work, marker, paths = pipeline_repo(tmp, "small")
-        plant, asked = asked_wide()
-        with plant:
+        real_take = slots.Gate.take
+        asked_wide_slots, check_slots = [], []
+
+        def watch_take(gate, *a, **k):
+            if gate.root.endswith(P.TREECHECK_GATE):
+                asked_wide_slots.append(gate.root)
+                raise AssertionError("the publish asked for a held tree-check slot")
+            if gate.root.endswith(P.CHECK_GATE):
+                check_slots.append(gate.root)
+            return real_take(gate, *a, **k)
+
+        with patch.object(slots.Gate, "take", watch_take):
             error, log = fixtures.publish_call(work, paths)
-        assert not asked, "a small publish asked for a tree-check slot: %s" % log
+        assert not asked_wide_slots, "a small publish asked for a tree-check slot: %s" % log
         assert not error and "PUBLISHED " in log, (error, log)
         assert marker.exists() and "pipeline checks: 1 green" in log, "the selected pipeline test did not run: " + log
+        assert len(check_slots) >= 2, "small-lane checks did not wait for check slots: %s" % check_slots
         assert "independent tree lane" in log, log
+
+        red_work, _red_marker, red_paths = pipeline_repo(tmp, "small_red")
+        fixtures.script(red_work, "pipeline_probe.py", "raise SystemExit('FAIL small lane pipeline red')\n")
+        plant, red_asked = asked_wide()
+        with plant:
+            red_error, red_log = fixtures.publish_call(red_work, red_paths)
+        assert not red_asked, "a red small publish asked for a tree-check slot: %s" % red_log
+        assert red_error and "small lane pipeline red" in red_error, (red_error, red_log)
 
 
 def t_many_tests_take_the_wide_slot():
@@ -348,20 +369,46 @@ def t_refresh_makes_stale_records_fresh():
 
 
 def t_refresh_red_raises_the_alarm_with_its_range():
-    """A test that origin/main turned red raises the door's alarm, with the test and the commit range, and keeps no
-    record (the next door still runs it)."""
+    """A test red twice in the refresh (once in its batch, once alone) raises the door's alarm, with the test and the
+    commit range, and keeps no record (the next door still runs it). A test red in its batch but green alone is flaky:
+    no alarm is raised and its fresh record is kept."""
     with tempfile.TemporaryDirectory() as tmp:
         _bare, seed, work = refresh_origin(tmp)
         run_refresh(tmp, work)
         before = fixtures.head_of(seed)
-        after = push_change(seed, "lib_a.py", "raise SystemExit('FAIL lib_a is broken')\n", "break lib_a")
+        counter = Path(tmp) / "red_runs.txt"
+        after = push_change(
+            seed, "lib_a.py",
+            f"from pathlib import Path\np = Path({str(counter)!r})\n"
+            "n = int(p.read_text()) + 1 if p.exists() else 1\np.write_text(str(n))\n"
+            "raise SystemExit('FAIL lib_a is broken')\n",
+            "break lib_a",
+        )
         reading, alarms = run_refresh(tmp, work)
+        assert int(counter.read_text()) == 2, "a real red must run twice (batch + alone), got %s" % counter.read_text()
         assert [a[0] for a in alarms] == ["t_a.py"], alarms
         assert before[:12] in alarms[0][1] and after[:12] in alarms[0][1], alarms
         assert reading["red"] == ["t_a.py"] and reading["made_fresh"] == 0, reading
         fixtures.g("fetch", "-q", "origin", cwd=work)
         states, _ = fresh_states(tmp, work)
         assert states["t_a.py"] == "stale", states
+
+        flaky_counter = Path(tmp) / "flaky_runs.txt"
+        push_change(
+            seed, "lib_a.py",
+            f"from pathlib import Path\np = Path({str(flaky_counter)!r})\n"
+            "n = int(p.read_text()) + 1 if p.exists() else 1\np.write_text(str(n))\n"
+            "if n == 1: raise SystemExit('FAIL transient batch flake')\n",
+            "flaky once in batch, green alone",
+        )
+        flaky_reading, flaky_alarms = run_refresh(tmp, work)
+        assert int(flaky_counter.read_text()) == 2, "a flaky test must run twice (batch + alone)"
+        assert flaky_reading["flaky"] == ["t_a.py"] and not flaky_reading["red"] and not flaky_alarms, (
+            flaky_reading, flaky_alarms)
+        assert flaky_reading["made_fresh"] == 1, flaky_reading
+        fixtures.g("fetch", "-q", "origin", cwd=work)
+        flaky_states, _ = fresh_states(tmp, work)
+        assert flaky_states["t_a.py"] == "fresh", flaky_states
 
 
 def t_refresh_red_is_not_a_failed_unit():
