@@ -335,23 +335,25 @@ def file_normal(job):
     import model
     world = model.replay(model.read())
     cmd = [sys.executable,str(HERE/'cli.py')]
+    env = dict(os.environ,RIMFLOW_SEAT='BENCH')
     if job['item'] not in world.items:
         subprocess.run(cmd+['file',job['item'],'--for','BENCH','--needs','offline','--provider',job['provider'],
             '--title',job['title'],'--independent','one expendable source revision; no user review',
-            '--why','Burn Mode reserve generator '+job['entry']],check=True,cwd=REPO,timeout=TB.PUBLISH_S)
+            '--why','Burn Mode reserve generator '+job['entry']],check=True,cwd=REPO,timeout=TB.PUBLISH_S,env=env)
     subprocess.run(cmd+['home',job['item'],'--home','pipeline:reserve-'+job['item'][-16:].lower(),
-        '--group','reserve-work','--flag','LOOKS CURRENT','--reason','one selected reserve source revision'],check=True,cwd=REPO,timeout=TB.PUBLISH_S)
+        '--group','reserve-work','--flag','LOOKS CURRENT','--reason','one selected reserve source revision'],check=True,cwd=REPO,timeout=TB.PUBLISH_S,env=env)
     subprocess.run(cmd+['shape',job['item'],'--enter','--publish',
-        '--why','name this small reserve source for its ordinary Work intake'],check=True,cwd=REPO,timeout=TB.PUBLISH_S)
+        '--why','name this small reserve source for its ordinary Work intake'],check=True,cwd=REPO,timeout=TB.PUBLISH_S,env=env)
 
 
 def retire_normal(job):
     import model
     item = model.replay(model.read()).items.get(job['item'])
     if item and item.state in ('proposed','ready') and not item.lease:
+        env = dict(os.environ,RIMFLOW_SEAT='BENCH')
         subprocess.run([sys.executable,str(HERE/'cli.py'),'drop',job['item'],'--reason',
             'The reserve allowance window expired before a claim; this expendable source revision is retired.',
-            '--why','reserve work cannot start after its allowance window','--publish'],check=True,cwd=REPO,timeout=TB.PUBLISH_S)
+            '--why','reserve work cannot start after its allowance window','--publish'],check=True,cwd=REPO,timeout=TB.PUBLISH_S,env=env)
 
 
 def alarm_key(account, row):

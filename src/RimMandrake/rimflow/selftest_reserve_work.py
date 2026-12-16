@@ -413,6 +413,29 @@ def t_list_home_offer_and_unreadable_reserve_state():
                 assert rc==2 and 'COULD NOT LOOK' in err.getvalue(), (rc, err.getvalue())
 
 
+def t_timer_filing_and_retirement_have_an_explicit_ledger_seat():
+    # A systemd timer has no interactive session role or ambient RIMFLOW_SEAT.
+    # Exercise the real CLI authority resolver against each subprocess env.
+    import cli
+    import model
+    job=dict(item=RW.PREFIX+'DOCS_0123456789ABCDEF',title='Read one selected source',provider='codex',entry='docs')
+    seen=[]
+    def command(argv,**kwargs):
+        with patch.dict(os.environ,kwargs.get('env',{}),clear=True):
+            assert cli.resolve_seat(None,required=False)=='BENCH',argv
+        seen.append(argv[2])
+        return SimpleNamespace(returncode=0)
+    with patch.dict(os.environ,{},clear=True),patch.object(model,'read',return_value=[]), \
+         patch.object(model,'replay',return_value=SimpleNamespace(items={})),patch.object(RW.subprocess,'run',side_effect=command):
+        RW.file_normal(job)
+    assert seen==['file','home','shape'],seen
+    item=SimpleNamespace(state='proposed',lease=None)
+    with patch.dict(os.environ,{},clear=True),patch.object(model,'read',return_value=[]), \
+         patch.object(model,'replay',return_value=SimpleNamespace(items={job['item']:item})),patch.object(RW.subprocess,'run',side_effect=command):
+        RW.retire_normal(job)
+    assert seen[-1]=='drop'
+
+
 def main():
     t_standing_list_generates_small_deduplicated_jobs()
     print("PASS t_standing_list_generates_small_deduplicated_jobs")
@@ -440,6 +463,8 @@ def main():
     print("PASS t_global_queue_bound_and_stale_off_alarm_guard")
     t_list_home_offer_and_unreadable_reserve_state()
     print("PASS t_list_home_offer_and_unreadable_reserve_state")
+    t_timer_filing_and_retirement_have_an_explicit_ledger_seat()
+    print("PASS t_timer_filing_and_retirement_have_an_explicit_ledger_seat")
     print("PASS reserve work promises")
 
 if __name__=="__main__": main()
