@@ -155,9 +155,9 @@
     "offline_build": {
       "card": "offline_build",
       "by": "program",
-      "commit": "37b202dabf911b135183cb6eb598e8d3d9bf0619",
-      "at": "2026-12-11T20:50:59Z",
-      "why": "its exit reads met on the mod now",
+      "commit": "8c1b77b226b5cb99be68fb668a6f3e674dc9914e",
+      "at": "2026-12-16T09:27:46Z",
+      "why": "the certificate reads green",
       "version": "0.2.0"
     },
     "in_game": {
