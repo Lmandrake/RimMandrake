@@ -355,3 +355,4 @@
 {"at": "2026-12-16T06:15:44Z", "eid": "S20261216T061544Z-855a", "ev": "said", "host": "Archmagi", "key": "S20261216T061544Z-855a", "session": "7490ddae-d0b1-4c23-bd93-005ca39f9825", "source": "typed", "words": "question card at high effort and binding language"}
 {"at": "2026-12-16T06:19:02Z", "by": "BENCH", "eid": "S20261216T061544Z-855a-b-00a1c4", "ev": "bind", "key": "S20261216T061544Z-855a", "to": ["item:RIMMANDRAKE_DEFER_EIGHT_CRYSTALLIZE_LESSON_MOVES_TO_FABLE_AFTER_RESET"]}
 {"at": "2026-12-16T07:57:55Z", "eid": "S20261216T075755Z-a008", "ev": "said", "host": "Archmagi", "key": "S20261216T075755Z-a008", "session": "dc6b4e40-0ec9-46ad-9cc8-7238d32fd461", "source": "typed", "words": "Keep the machines full."}
+{"at": "2026-12-16T08:07:12Z", "by": "BENCH", "eid": "S20261216T075755Z-a008-b-33b3c5", "ev": "bind", "key": "S20261216T075755Z-a008", "to": ["item:RIMMANDRAKE_KEEP_THE_MACHINES_FULL_EACH_TURN_READ_THE_FREE"]}
