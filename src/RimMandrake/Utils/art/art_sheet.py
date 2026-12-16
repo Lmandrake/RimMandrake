@@ -2822,12 +2822,18 @@ def _reference_dupes(row: dict, col_faces: list[dict]) -> list:
     row as that column (gate req 15 keeps installed bytes shown as installed), so listing it as a reference too would put
     a reference in a pickable column. Those entries are the duplicates the build drops. An OLD reference (shadow.py
     kept_references' `kept_*.png`, the owner's kept picture a redraw replaced) is never dropped: the swap sheet promises
-    him that OLD panel beside the NEW IN GAME column, and the panel is read-only whatever column shares its bytes."""
+    him that OLD panel beside the NEW IN GAME column, and the panel is read-only whatever column shares its bytes.
+    An explicitly labelled reference with its own size is also retained: other slots and facing thumbnails have no
+    equivalent human-scale panel. Plain duplicate references still drop; columns retain their installed roles."""
     shas = {s for f in col_faces for s in (f or {}).values()}
     out = []
     for ent in row.get("reference_textures") or []:
         p = L.REPO_ROOT / (ent["path"] if isinstance(ent, dict) else ent)
         if p.name.startswith("kept_"):
+            continue
+        # A named comparison at its own measured size is intentional: a column's thumbnail (or its one
+        # primary-facing panel) does not replace every facing of a swimming, variant or corpse comparison.
+        if isinstance(ent, dict) and ent.get("label") and ent.get("size"):
             continue
         if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() in shas:
             out.append(ent)

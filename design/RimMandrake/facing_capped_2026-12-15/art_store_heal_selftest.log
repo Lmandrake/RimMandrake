@@ -1,0 +1,25 @@
+[artledger] store had no bytes for live f6279be7e8e9; put them back from src/RimMandrake/FlowWorks/Textures/Things/Item/Heal_A.png
+[artledger] store had no bytes for live e3ed716c97c0; put them back from src/RimMandrake/FlowWorks/Textures/Things/Item/Heal_Banned.png
+[artledger] store had no bytes for live 58eb34bee0b7; put them back from src/RimMandrake/FlowWorks/Textures/Things/Item/Heal_C.png
+[artledger] store had no bytes for live d29ef2e65094; put them back from src/RimMandrake/FlowWorks/Textures/Things/Item/Heal_P.png
+[artledger] store had no bytes for live e4228853f69d; put them back from src/RimMandrake/FlowWorks/Textures/Things/Item/Heal_Purged.png
+PASS setup: this store lacks the live picture's bytes
+PASS ensure_stored puts a live picture's bytes in from its Textures file
+PASS the store's bytes hash to the sha
+PASS ensure_stored is True for a sha the store holds
+PASS a file on disk that is not the sha is never stored under it
+PASS a sha that no live slot names is not put in
+PASS a purged sha is never put in
+PASS a banned sha is never put in
+PASS the dry run reports all missing pictures with their statuses ({'31685e9246479798c2a11c5b2fb94d15850e3f2acf0c27e63f10e40fc3160f7e': 'disk differs', 'e3ed716c97c0a4519da1f26c82a0afce54a2b415507a718f74861425456d4376': 'banned', '58eb34bee0b77c5bde33e0f9e61933899f694b0a39b4b17c6105dce56d781a7b': 'would heal', 'd29ef2e65094c1681c20df721c99c9b2c82ecfe3867fbbf01e90413d3a8088cd': 'would heal', 'e4228853f69d270ef56312f4738f3fde09301bc60eefce16b9f6632fbde8cd78': 'purged'})
+PASS the dry run leaves every missing sha absent ([])
+PASS apply puts the bytes in
+PASS plain doctor reports the missing bytes and writes nothing ('e puts each back from its Textures file when the file is that sha)\n  disk differs src/RimMandrake/FlowWorks/Textures/Things/Item/Heal_B.png  ledger=31685e924647')
+PASS doctor --heal-store puts them in ('ve picture(s) have no bytes in the store: disk differs 1, healed 1\n  disk differs src/RimMandrake/FlowWorks/Textures/Things/Item/Heal_B.png  ledger=31685e924647')
+PASS an OLD (kept_*) reference whose bytes are a column stays on the row
+PASS a plain reference whose bytes are a column is still dropped as a duplicate
+PASS the sheet receives the OLD reference and no deleted candidate ({'RM_X': ['Transient/st_shadow_old_40e3emu_/kept_RM_X_ca71a901c48b.png']})
+PASS the dropped file is named on stderr
+PASS a vanilla ground texture is found in scale_panel.VANILLA_TEX (RM_VANILLA_TEX) (/tmp/st_selftest_art_store_heal_moa20k56/art-store-heal-iwp9hol2/vanilla_tex/RM_TestOnlySoil.png)
+
+OK

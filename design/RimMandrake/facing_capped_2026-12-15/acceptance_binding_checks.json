@@ -1,0 +1,23 @@
+[
+  {
+    "case": "retained full production accepts",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "whole sets verified 13 of 13\n\n",
+    "external_batch_state_written": false
+  },
+  {
+    "case": "view-only state rejected",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "whole sets verified 12 of 13\nRSW_Blarth__Blarth_Swimming_n: not a whole-set ACCEPT\n",
+    "external_batch_state_written": false
+  },
+  {
+    "case": "unjudged hash rejected",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "whole sets verified 12 of 13\nRSW_Blarth__Blarth_Swimming_n: installed pictures lack production hash binding\n",
+    "external_batch_state_written": false
+  }
+]
