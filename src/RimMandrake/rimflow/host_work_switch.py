@@ -13,14 +13,17 @@ sent to the machine. A scripted in-game test job (no model call) of a LIVE mod r
 A live mod is in the Maturation Pipeline's advancing list, is not on the owner's hold and is not switched off (`pipe show`
 reads it ON). A test job of any other mod stays refused (testq/pipeline_admit.live_mod is the one reader).
 
-This switch is a tracked file (host_work_switch.json), so a set or a lift is a commit with its authority, on every
-clone of both machines. It has no expiry: it stays until he or the Conductor lifts it.
+The switch lives in the control store (`host_work_switch.switches`, item
+RIMMANDRAKE_MOVE_HOLDS_AND_PAUSES_INTO_STORE_ONE_HOME): a set or a lift is a store act with its authority and binds at
+once; SteveDesktop reads Archmagi's pushed store snapshot. host_work_switch.json keeps only the lifted history from
+before the move. It has no expiry: it stays until he or the Conductor lifts it. RM_HOST_SWITCH_FILE (or an explicit path)
+names a switch file instead of the store, for tests; only then does --publish land that file.
 
   python3 src/RimMandrake/rimflow/host_work_switch.py show
-  python3 src/RimMandrake/rimflow/host_work_switch.py set SteveDesktop --said "<his words>" [--publish]
-  python3 src/RimMandrake/rimflow/host_work_switch.py lift SteveDesktop --said "<his words>" [--publish]
+  python3 src/RimMandrake/rimflow/host_work_switch.py set SteveDesktop --said "<his words>"
+  python3 src/RimMandrake/rimflow/host_work_switch.py lift SteveDesktop --said "<his words>"
   python3 src/RimMandrake/rimflow/host_work_switch.py lift SteveDesktop --per-ruling \
-      RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "<act and reason>" [--publish]   (Conductor window only)
+      RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "<act and reason>"   (Conductor window only)
 
 Readers (each refuses mod work for a switched host, and names the lift):
   testq pipeline_admit.switch_refusal(job)   submit, the fault-window rerun: a test job (chains, rows, --full, a
@@ -29,9 +32,11 @@ Readers (each refuses mod work for a switched host, and names the lift):
   testq fill_plan                             verdict "switched": the idle filler queues nothing for a mod that is not live
   testq steward                               SWITCHED is intentional and settled, never a fault
   work_bundle                                 a mod bundle is not sent to, or launched on, a switched host
+  list_dispatch.switch_refuses                a ticket of a mod gets no room on a switched host (whole_jobs, codex_host,
+                                              stage_host and work_router reach it)
   maturation_now                              the status page shows the switch
 
-An unreadable switch file reads as SWITCHED for every host (could not look): nothing is admitted that cannot be shown
+An unreadable switch (store or file) reads as SWITCHED for every host (could not look): nothing is admitted that cannot be shown
 allowed.
 """
 import argparse
