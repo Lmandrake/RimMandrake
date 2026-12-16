@@ -246,6 +246,17 @@ def readers_main(tmp):
     ok(R.detect([r3], now=NOW)[0] == [] and r3["errors"], "reader: a missing mod tree fires nothing and says why",
        r3["errors"])
     # C4 through the reader: a ceiling with a certificate
+    # waste read 33: one tick reads each mod's stage_record.json once (it read it three times: read_records,
+    # read_blind and read_ingame), and the readings are unchanged
+    import maturation as M
+    real_load, loads = M.load, []
+    M.load = lambda *a, **k: loads.append(a) or real_load(*a, **k)
+    try:
+        once = R.read_records(root, "Fake", runner=lambda *a, **k: Fake(""))
+    finally:
+        M.load = real_load
+    ok(len(loads) == 1 and once["checks"] == r["checks"] and once["rounds"] == r["rounds"],
+       "reader: read_records loads the stage record once and reads the same runs and rounds", len(loads))
     r4 = R.read_records(root, "Fake", ceiling={"at": NOW, "why": "over", "stage": "in_game"},
                         certificate={"ok": False, "to": "pre_human", "refused": 1}, runner=lambda *a, **k: Fake(""))
     ok("C4" in crits(R.detect([r4], now=NOW)[0], "Fake"), "reader C4: at the ceiling, certificate not green", "")

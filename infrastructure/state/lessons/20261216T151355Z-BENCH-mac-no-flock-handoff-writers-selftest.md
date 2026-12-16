@@ -1,0 +1,2 @@
+On the Work Desktop (macOS) selftest_handoff_record_writers.py fails two cases (small_table1_writers_shadow_and_match_census, a_live_writer_writes_no_old_line_off_the_conductor_live) with 'work_desktop_door.sh: line 46: flock: command not found' / COULD NOT LOOK, on unchanged origin/main too (measured 2026-12-16 at 8db6ce42e2). A Mac worker that touches any hand-off writer must not read that red as its own regression; compare against the base file before blaming the change.
+home: NONE

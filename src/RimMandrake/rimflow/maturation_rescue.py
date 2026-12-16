@@ -184,10 +184,11 @@ def _exit_reds(text):
     return [b for b, v in (got.get("offline_bars") or {}).items() if v == "red"]
 
 
-def read_blind(root, mod, until, errors):
-    """-> (check runs [{test, result, build, at, path, file}], rounds [{kind, n, refused {bar: [why]}, at, path}])."""
+def read_blind(root, mod, until, errors, rec=None):
+    """-> (check runs [{test, result, build, at, path, file}], rounds [{kind, n, refused {bar: [why]}, at, path}]).
+    rec: the stage record read_records already loaded (else it is loaded here)."""
     import maturation as M
-    rec = M.load(root, mod) or {}
+    rec = (M.load(root, mod) if rec is None else rec) or {}
     opened = {k: ts(v) for k, v in M.cycle_openings(rec).items()}
     base = os.path.join(root, "design", "concepts", mod, "version", "blind_challenge")
     runs, rounds = [], []
@@ -228,10 +229,10 @@ def read_blind(root, mod, until, errors):
     return runs, rounds
 
 
-def read_ingame(root, mod, tt, until, errors):
-    """-> (check runs, rounds)."""
+def read_ingame(root, mod, tt, until, errors, rec=None):
+    """-> (check runs, rounds). rec: as for read_blind."""
     import maturation as M
-    rec = M.load(root, mod) or {}
+    rec = (M.load(root, mod) if rec is None else rec) or {}
     opened = {k: ts(v) for k, v in M.ingame_openings(rec).items()}
     decides = {}
     for b in (tt or {}).get("bars") or []:
@@ -347,8 +348,8 @@ def read_records(root, mod, until=None, ceiling=None, certificate=None, runner=s
     tt, err = JC.read_table(root, mod)
     if tt is None:
         errors.append(err)
-    b_runs, b_rounds = read_blind(root, mod, until, errors)
-    i_runs, i_rounds = read_ingame(root, mod, tt, until, errors)
+    b_runs, b_rounds = read_blind(root, mod, until, errors, rec)     # one load of the stage record per mod per tick
+    i_runs, i_rounds = read_ingame(root, mod, tt, until, errors, rec)
     seed = ts((rec.get("seeded") or {}).get("at"))
     now = until if until is not None else time.time()
     since = max(x for x in (seed, now - SETTINGS["nudge_window_days"] * 86400) if x is not None)
