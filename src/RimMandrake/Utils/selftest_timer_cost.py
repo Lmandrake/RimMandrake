@@ -68,7 +68,8 @@ class TimerCostTests(unittest.TestCase):
         self.record()
         self.assertEqual(len(TC.pending(self.root / "state")), 2)
         import ops_watch as OW
-        with patch.object(TC, "state_dir", return_value=self.root / "state"):
+        with patch.object(TC, "state_dir", return_value=self.root / "state"), \
+                patch.object(OW, "live_store", return_value=False):
             point = OW.timer_cost_point()
         self.assertEqual(point["v"], 2)
         rules = json.loads(OW.rules_path().read_text())
@@ -83,9 +84,37 @@ class TimerCostTests(unittest.TestCase):
                               "run", "--family", "timers"], env=env, capture_output=True, text=True, timeout=60)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         alarms = json.loads((self.root / "ops/alarms.json").read_text())
-        self.assertTrue(any("timers.cost_over_line" in key for key in alarms), alarms)
+        alarm = next((a for key, a in alarms.items() if "timers.cost_over_line" in key), None)
+        self.assertIsNotNone(alarm, alarms)
+        self.assertIn("rm-example.service", alarm["title"])
+        self.assertIn("123456", alarm["title"])
         TC.acknowledge("rm-example.service", self.root / "state")
         self.assertEqual([r["unit"] for r in TC.pending(self.root / "state")], ["rm-other.service"])
+
+    def test_fleet_breaches_reach_operations(self):
+        import ops_watch as OW
+        self.props["MemoryMax"] = "100000"
+        remote = self.record()
+        remote["host"] = "OtherHost"
+        with patch.object(TC, "state_dir", return_value=self.root / "state"), \
+                patch.object(OW, "live_store", return_value=True), \
+                patch.object(OW, "timer_cost_remote", return_value=[remote]) as ask, \
+                patch.object(OW, "load_hosts", return_value=[("here", "local", None), ("other", "OtherHost", "other-wsl")]):
+            point = OW.timer_cost_point()
+        self.assertEqual(point["v"], 2)
+        ask.assert_called_once_with("other-wsl")
+        self.assertIn("OtherHost", point["x"]["why"])
+        with patch.object(TC, "state_dir", return_value=self.root / "state"), \
+                patch.object(OW, "live_store", return_value=False), \
+                patch.object(OW, "timer_cost_remote") as ask:
+            OW.timer_cost_point()
+        ask.assert_not_called()
+        TC.acknowledge("rm-example.service", self.root / "state")
+        with patch.object(TC, "state_dir", return_value=self.root / "state"), \
+                patch.object(OW, "live_store", return_value=True), \
+                patch.object(OW, "timer_cost_remote", side_effect=OSError("host unavailable")), \
+                patch.object(OW, "load_hosts", return_value=[("other", "OtherHost", "other-wsl")]):
+            self.assertEqual(OW.timer_cost_point()["m"], "UNMEASURED")
 
     def test_missing_is_not_zero(self):
         (self.cg / "cpu.stat").unlink()
@@ -131,6 +160,10 @@ def t_breaches_reach_operations():
     run_case("test_breaches_reach_operations")
 
 
+def t_fleet_breaches_reach_operations():
+    run_case("test_fleet_breaches_reach_operations")
+
+
 def t_missing_is_not_zero():
     run_case("test_missing_is_not_zero")
 
@@ -143,6 +176,7 @@ def main():
     t_records_each_run()
     t_own_line_decides()
     t_breaches_reach_operations()
+    t_fleet_breaches_reach_operations()
     t_missing_is_not_zero()
     t_hooks_cover_timer_jobs()
 

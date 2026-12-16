@@ -3089,16 +3089,49 @@ def deploy_update_age(now, root=None):
         return None, "stamp unreadable: %s" % str(e)
 
 
+def timer_cost_remote(target):
+    """Read a remote host through the load watch's existing SSH door and deadline."""
+    deadline = beat_deadline()
+    budget = LOAD_SSH_MAX_S if deadline is None else min(LOAD_SSH_MAX_S, deadline - time.time() - LOAD_SSH_RESERVE_S)
+    if budget < LOAD_SSH_MIN_S:
+        raise OSError("the beat left too little time for the timer cost host reading")
+    r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", target,
+                        "python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/timer_cost.py pending"],
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=budget)
+    if r.returncode:
+        raise OSError("timer costs on %s: %s" % (target, r.stderr or r.stdout))
+    rows = json.loads(r.stdout)
+    if not isinstance(rows, list):
+        raise ValueError("timer costs on %s are not a list" % target)
+    return rows
+
+
 def timer_cost_point():
     """Unacknowledged per-job breaches; a later good run cannot erase an unseen overrun."""
     import timer_cost
+    rows, unread, read = [], [], 0
     try:
-        rows = timer_cost.pending()
-        return M(len(rows), "timer jobs over their stated cost line", jobs=rows,
-                 why="; ".join("%s: %s; inspect timer_cost.py report, then timer_cost.py acknowledge %s" %
-                               (r["unit"], json.dumps(r["over"], sort_keys=True), r["unit"]) for r in rows))
+        rows.extend(timer_cost.pending())
+        read += 1
     except (OSError, ValueError, timer_cost.sqlite3.Error) as e:
-        return U("timer cost records: " + str(e))
+        unread.append("local timer cost records: " + str(e))
+    if live_store():
+        for key, name, target in load_hosts():
+            if target:
+                try:
+                    rows.extend(timer_cost_remote(target))
+                    read += 1
+                except (OSError, ValueError, subprocess.SubprocessError) as e:
+                    unread.append("%s: %s" % (name, e))
+            elif key != "here":
+                unread.append("no timer cost SSH door for " + name)
+    if not read or (unread and not rows):
+        return U("; ".join(unread))
+    why = "; ".join("%s/%s: %s; inspect timer_cost.py report, then timer_cost.py acknowledge %s on %s" %
+                    (r["host"], r["unit"], json.dumps(r["over"], sort_keys=True), r["unit"], r["host"]) for r in rows)
+    return M(len(rows), "timer jobs over their stated cost line", jobs=rows, unread=unread,
+             units=[r["host"] + "/" + r["unit"] for r in rows],
+             why=why + ("; NOT READ: " + "; ".join(unread) if unread else ""))
 
 
 def c_timers(now, rules, ctx):

@@ -2,6 +2,7 @@
 """Per-invocation timer costs; exit hooks record, Operations reads pending breaches.
 
     timer_cost.py record SERVICE       called by the shipped ExecStopPost drop-ins
+    timer_cost.py pending               pending breaches for the central Operations reader
     timer_cost.py report [--limit N]   newest recorded runs (JSON)
     timer_cost.py acknowledge SERVICE  clear that service's pending cost alarms after inspection
 
@@ -147,6 +148,7 @@ def acknowledge(unit, directory=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("pending")
     sub.add_parser("record").add_argument("unit")
     sub.add_parser("acknowledge").add_argument("unit")
     sub.add_parser("report").add_argument("--limit", type=int, default=20)
@@ -160,6 +162,8 @@ def main(argv=None):
             row = record(args.unit, props, cg)
             if row is not None:
                 print("TIMER COST: " + json.dumps(row, sort_keys=True))
+        elif args.command == "pending":
+            print(json.dumps(pending()))
         elif args.command == "report":
             print(json.dumps(history(limit=args.limit), indent=2))
         else:

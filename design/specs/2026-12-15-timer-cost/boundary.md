@@ -18,7 +18,8 @@ Enforced by: `src/RimMandrake/Utils/timer_cost.py`.
 Records live in ~/.local/state/rimmandrake/timer_cost/runs.sqlite3 (RM_TIMER_COST_DIR overrides for tests).
 The indexed SQLite store preserves each invocation, without reading the entire history at each exit or sense pass.
 A breach stays pending through later good runs until `timer_cost.py acknowledge SERVICE` acknowledges it.
-Operations reads pending breaches as timers.cost_over_line and raises OPS_TIMER_COST_OVER_LINE.
+Operations reads local pending breaches and the configured remote hosts through the existing load-watch host doors
+as timers.cost_over_line and raises OPS_TIMER_COST_OVER_LINE. Scratch Operations passes never contact a remote host.
 The alarm names the service, observed values, stated lines, and the acknowledgement command.
 Installation uses `ops_clocks.py install` for the four shipped cost drop-ins. Prefix drop-ins cover rm-* and
 testq-* services; account-plan and timer-guard have exact drop-ins. Non-timer services are ignored.
@@ -51,6 +52,9 @@ systemctl output is stood in. A temporary systemd service can decide the real ex
 - **missing-is-not-zero.** Missing counters fail the reading, while genuine zero CPU is recorded as zero.
 - **hooks-cover-timer-jobs.** The shipped drop-ins enable CPU and memory accounting and call the exit recorder;
   their prefixes cover every shipped timer's service, including an explicit Unit= target.
+
+- **fleet-breaches-reach-operations.** A live Operations reading includes each configured remote host's pending
+  breaches and host name; a scratch reading sends no ssh. An unreadable host is named rather than counted as clear.
 
 ## LIFE CYCLES
 
