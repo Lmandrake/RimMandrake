@@ -1,0 +1,57 @@
+{
+  "result": "PASS",
+  "good": 6,
+  "counted": 6,
+  "excluded": 1,
+  "needed": [
+    5,
+    6
+  ],
+  "kind_b_count": "pass",
+  "kind_b_why": [],
+  "mod_hash": "sha256:e056541aeb0f498ab339dbc57e60f8effffb91a4417ad166c3c3e972f19486d8",
+  "opportunities": [
+    {
+      "attempt": 1,
+      "outcome": "ENVIRONMENT FAULT",
+      "site": "BREACH",
+      "evidence": "design/concepts/Ignition/version/in_game/foam_six_20261216/run_01/reading.json"
+    },
+    {
+      "attempt": 2,
+      "outcome": "SUCCESS",
+      "site": "QUIET",
+      "evidence": "design/concepts/Ignition/version/in_game/foam_six_20261216/run_02/reading.json"
+    },
+    {
+      "attempt": 3,
+      "outcome": "SUCCESS",
+      "site": "QUIET",
+      "evidence": "design/concepts/Ignition/version/in_game/foam_six_20261216/run_03/reading.json"
+    },
+    {
+      "attempt": 4,
+      "outcome": "SUCCESS",
+      "site": "QUIET",
+      "evidence": "design/concepts/Ignition/version/in_game/foam_six_20261216/run_04/reading.json"
+    },
+    {
+      "attempt": 5,
+      "outcome": "SUCCESS",
+      "site": "QUIET",
+      "evidence": "design/concepts/Ignition/version/in_game/foam_six_20261216/run_05/reading.json"
+    },
+    {
+      "attempt": 6,
+      "outcome": "SUCCESS",
+      "site": "QUIET",
+      "evidence": "design/concepts/Ignition/version/in_game/foam_six_20261216/run_06/reading.json"
+    },
+    {
+      "attempt": 7,
+      "outcome": "SUCCESS",
+      "site": "QUIET",
+      "evidence": "design/concepts/Ignition/version/in_game/foam_six_20261216/run_07/reading.json"
+    }
+  ]
+}

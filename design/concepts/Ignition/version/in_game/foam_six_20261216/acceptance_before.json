@@ -1,0 +1,30 @@
+{
+  "result": "NOT YET PASS",
+  "good": 1,
+  "counted": 1,
+  "excluded": 1,
+  "needed": [
+    5,
+    6
+  ],
+  "kind_b_count": "unresolved",
+  "kind_b_why": [
+    "kind B, 1 success(es) in 1 valid opportunity(ies), 5 in 6 needed: run that scene again (5 of 6 budgeted run(s) left)",
+    "a run of visit 2 reads UNRESOLVED (ENVIRONMENT FAULT with no `spoiled_by` (what spoiled the run, and the record that shows it)): it holds the pass until someone classes it (`classed`)"
+  ],
+  "mod_hash": "sha256:e056541aeb0f498ab339dbc57e60f8effffb91a4417ad166c3c3e972f19486d8",
+  "opportunities": [
+    {
+      "attempt": 1,
+      "outcome": "ENVIRONMENT FAULT",
+      "site": "BREACH",
+      "evidence": "design/concepts/Ignition/version/in_game/foam_six_20261216/run_01/reading.json"
+    },
+    {
+      "attempt": 2,
+      "outcome": "SUCCESS",
+      "site": "QUIET",
+      "evidence": "design/concepts/Ignition/version/in_game/foam_six_20261216/run_02/reading.json"
+    }
+  ]
+}

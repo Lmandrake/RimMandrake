@@ -1,0 +1,96 @@
+{
+  "value": "PASS",
+  "evidence": {
+    "rows": [
+      {
+        "id": "staged_equipped",
+        "verdict": "PASS",
+        "text": "carrier equipped RM_IgnitionFirefoamSprayer -- read [\"RM_IgnitionFirefoamSprayer\"]"
+      },
+      {
+        "id": "foamed_path",
+        "verdict": "PASS",
+        "text": "automatic foam fired and Filth_FireFoam landed along the fire line (S1) -- read [0.0, 2.0, [\"thing:Filth_FireFoam117703\", \"thing:Filth_FireFoam117697\", \"thing:Filth_FireFoam117693\", \"thing:Filth_FireFoam117698\", \"thing:Filth_FireFoam117705\"..."
+      },
+      {
+        "id": "reached_and_returned",
+        "verdict": "PASS",
+        "text": "carrier crossed past the fire line to GOAL (S1) and returned to START (S2) -- read [[15, 8], [3, 8]]"
+      },
+      {
+        "id": "unburned",
+        "verdict": "PASS",
+        "text": "carrier returned unburned with full summary health (S2) -- read [1.0]"
+      }
+    ],
+    "observations": {
+      "t0.gun": {
+        "state": "ok",
+        "v": "RM_IgnitionFirefoamSprayer",
+        "detail": ""
+      },
+      "t0.casts": {
+        "state": "ok",
+        "v": 0.0,
+        "detail": ""
+      },
+      "S1.pos": {
+        "state": "ok",
+        "v": [
+          15,
+          8
+        ],
+        "detail": ""
+      },
+      "S1.casts": {
+        "state": "ok",
+        "v": 2.0,
+        "detail": ""
+      },
+      "S1.foam": {
+        "state": "ok",
+        "v": [
+          "thing:Filth_FireFoam117703",
+          "thing:Filth_FireFoam117697",
+          "thing:Filth_FireFoam117693",
+          "thing:Filth_FireFoam117698",
+          "thing:Filth_FireFoam117705",
+          "thing:Filth_FireFoam117701",
+          "thing:Filth_FireFoam117694",
+          "thing:Filth_FireFoam117690",
+          "thing:Filth_FireFoam117691",
+          "thing:Filth_FireFoam117700",
+          "thing:Filth_FireFoam117702",
+          "thing:Filth_FireFoam117696",
+          "thing:Filth_FireFoam117692",
+          "thing:Filth_FireFoam117699",
+          "thing:Filth_FireFoam117704"
+        ],
+        "detail": ""
+      },
+      "shot.S1": {
+        "state": "ok",
+        "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261216T014157_script_ArchBig_1904656\\foam_path_through_fire_foam_path_S1_crossed.png",
+        "detail": ""
+      },
+      "S2.pos": {
+        "state": "ok",
+        "v": [
+          3,
+          8
+        ],
+        "detail": ""
+      },
+      "S2.health": {
+        "state": "ok",
+        "v": 1.0,
+        "detail": ""
+      },
+      "shot.S2": {
+        "state": "ok",
+        "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261216T014157_script_ArchBig_1904656\\foam_path_through_fire_foam_path_S2_returned.png",
+        "detail": ""
+      }
+    }
+  }
+}

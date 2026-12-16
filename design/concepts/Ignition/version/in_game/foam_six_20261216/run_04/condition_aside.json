@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "action": "set_aside",
+  "condition": "RM_SheenExposureLock",
+  "setAside": 1,
+  "conditions": [
+    {
+      "mapId": 0,
+      "def": "RM_SheenExposureLock",
+      "uniqueID": 1,
+      "startTick": 0,
+      "permanent": true
+    }
+  ],
+  "stillActive": 0,
+  "ticksGame": 21510,
+  "operation": {
+    "OperationId": "op_daf35bf80f464e6da5d77fe4783e1233",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 5
+  },
+  "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 21510
+  }
+}

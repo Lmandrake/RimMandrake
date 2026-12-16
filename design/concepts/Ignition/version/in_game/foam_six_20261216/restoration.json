@@ -1,0 +1,50 @@
+{
+  "game": "ArchBig",
+  "game_down_verified": true,
+  "pause_verified_ticks": [
+    21510,
+    21510
+  ],
+  "default_restore": "matching job swap restored its initial 18-mod before-copy first",
+  "recovered_prior_restore": "original Ignition clone marker is absent; recovered the earlier verified before-copy through the documented restore fallback",
+  "source": "/mnt/d/ClaudeWork/rimmandrake/modset_swaps/embers_look/ModsConfig.before-tier-mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor.xml",
+  "source_marker": "/mnt/d/ClaudeWork/rimmandrake/modset_swaps/embers_look/ModsConfig.swap-active.json",
+  "prior_journal": {
+    "act": "launch",
+    "at": 1797372286.1825655,
+    "config": "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Config/ModsConfig.xml",
+    "drift": true,
+    "last_at": 1797350910.0600286,
+    "md5": "e15841b4f0ebb4b8b1e62a3cee4bda4a",
+    "mtime": 1797372132.4864438,
+    "n": 22,
+    "pid": 2169052,
+    "size": 1091
+  },
+  "md5": "e15841b4f0ebb4b8b1e62a3cee4bda4a",
+  "active_mods": [
+    "brrainz.harmony",
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "ludeon.rimworld.odyssey",
+    "brrainz.rimbridgeserver",
+    "dubwise.dubsbadhygiene.lite",
+    "owlchemist.cherrypicker",
+    "oskarpotocki.vanillafactionsexpanded.core",
+    "ray1203.simplecamerasetting",
+    "toastyman.moreritualseats",
+    "vanillaexpanded.vchemfuele",
+    "void.charactereditor",
+    "mandrake.rm.gimmesomeslack",
+    "mandrake.rm.flowworks",
+    "mandrake.rm.hugethings",
+    "mandrake.rm.ignition",
+    "mandrake.rm.luminouspigment",
+    "mandrake.rm.biomes",
+    "mandrake.rm.patches"
+  ],
+  "count": 22
+}

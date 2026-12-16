@@ -1,0 +1,59 @@
+{
+  "pause": {
+    "success": true,
+    "speedBefore": "Paused",
+    "speedAfter": "Paused",
+    "ticksGame": 21510,
+    "operation": {
+      "OperationId": "op_8a7d36a4a36348ea92c13573c8813d4a",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 7
+    },
+    "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": true,
+      "timeSpeed": "Paused",
+      "tick": 21510
+    }
+  },
+  "first": {
+    "status": "game_loaded",
+    "ticksGame": 21510,
+    "mapCount": 2,
+    "selectedPawns": [],
+    "operation": {
+      "OperationId": "op_4d05a4eb46f14e4b9059f0ca7f258019",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 13
+    },
+    "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": true,
+      "timeSpeed": "Paused",
+      "tick": 21510
+    }
+  },
+  "second": {
+    "status": "game_loaded",
+    "ticksGame": 21510,
+    "mapCount": 2,
+    "selectedPawns": [],
+    "operation": {
+      "OperationId": "op_861d299e87994550a1eb73e7b8b47370",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 14
+    },
+    "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": true,
+      "timeSpeed": "Paused",
+      "tick": 21510
+    }
+  }
+}

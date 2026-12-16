@@ -1,0 +1,359 @@
+{
+  "scenes": {
+    "dn_fire_rules": {
+      "readings": {
+        "foam_path_through_fire": {
+          "value": "PASS",
+          "evidence": {
+            "rows": [
+              {
+                "id": "staged_equipped",
+                "verdict": "PASS",
+                "text": "carrier equipped RM_IgnitionFirefoamSprayer -- read [\"RM_IgnitionFirefoamSprayer\"]"
+              },
+              {
+                "id": "foamed_path",
+                "verdict": "PASS",
+                "text": "automatic foam fired and Filth_FireFoam landed along the fire line (S1) -- read [0.0, 1.0, [\"thing:Filth_FireFoam117956\", \"thing:Filth_FireFoam117957\", \"thing:Filth_FireFoam117962\", \"thing:Filth_FireFoam117958\", \"thing:Filth_FireFoam117960\"..."
+              },
+              {
+                "id": "reached_and_returned",
+                "verdict": "PASS",
+                "text": "carrier crossed past the fire line to GOAL (S1) and returned to START (S2) -- read [[15, 8], [3, 8]]"
+              },
+              {
+                "id": "unburned",
+                "verdict": "PASS",
+                "text": "carrier returned unburned with full summary health (S2) -- read [1.0]"
+              }
+            ],
+            "observations": {
+              "t0.gun": {
+                "state": "ok",
+                "v": "RM_IgnitionFirefoamSprayer",
+                "detail": ""
+              },
+              "t0.casts": {
+                "state": "ok",
+                "v": 0.0,
+                "detail": ""
+              },
+              "S1.pos": {
+                "state": "ok",
+                "v": [
+                  15,
+                  8
+                ],
+                "detail": ""
+              },
+              "S1.casts": {
+                "state": "ok",
+                "v": 1.0,
+                "detail": ""
+              },
+              "S1.foam": {
+                "state": "ok",
+                "v": [
+                  "thing:Filth_FireFoam117956",
+                  "thing:Filth_FireFoam117957",
+                  "thing:Filth_FireFoam117962",
+                  "thing:Filth_FireFoam117958",
+                  "thing:Filth_FireFoam117960",
+                  "thing:Filth_FireFoam117968",
+                  "thing:Filth_FireFoam117964",
+                  "thing:Filth_FireFoam117965"
+                ],
+                "detail": ""
+              },
+              "shot.S1": {
+                "state": "ok",
+                "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261216T063819_script_ArchBig_901832\\foam_path_through_fire_foam_path_S1_crossed.png",
+                "detail": ""
+              },
+              "S2.pos": {
+                "state": "ok",
+                "v": [
+                  3,
+                  8
+                ],
+                "detail": ""
+              },
+              "S2.health": {
+                "state": "ok",
+                "v": 1.0,
+                "detail": ""
+              },
+              "shot.S2": {
+                "state": "ok",
+                "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261216T063819_script_ArchBig_901832\\foam_path_through_fire_foam_path_S2_returned.png",
+                "detail": ""
+              }
+            }
+          }
+        },
+        "fire_sense": {
+          "value": "PASS",
+          "evidence": {
+            "rows": [
+              {
+                "id": "staged_hungry",
+                "verdict": "PASS",
+                "text": "hungry colonist started urgently hungry (food < 0.2) -- read [0.07999999821186066]"
+              },
+              {
+                "id": "stepped_off_fire",
+                "verdict": "PASS",
+                "text": "stepper moved clear of the fire beside them without burn injury (S1) -- read [0.0, 2.0, [19, 9], 1.0]"
+              },
+              {
+                "id": "wall_shields",
+                "verdict": "PASS",
+                "text": "walled colonist behind a stone wall stayed put (control, S1) -- read [[16, 13]]"
+              },
+              {
+                "id": "ate_before_fire_duty",
+                "verdict": "PASS",
+                "text": "urgently hungry colonist ate before fighting the home-area fire (S1) -- read [true, 0.07999999821186066, 0.9739999771118164]"
+              }
+            ],
+            "observations": {
+              "t0.steps": {
+                "state": "ok",
+                "v": 0.0,
+                "detail": ""
+              },
+              "t0.food": {
+                "state": "ok",
+                "v": 0.07999999821186066,
+                "detail": ""
+              },
+              "diag.hungry.job": {
+                "state": "ok",
+                "v": "GotoWander",
+                "detail": ""
+              },
+              "S1.food": {
+                "state": "ok",
+                "v": 0.9739999771118164,
+                "detail": ""
+              },
+              "diag.hungry.home_fire": {
+                "state": "ok",
+                "v": true,
+                "detail": ""
+              },
+              "hungry.ate_before_duty": {
+                "state": "ok",
+                "v": true,
+                "detail": ""
+              },
+              "S1.steps": {
+                "state": "ok",
+                "v": 2.0,
+                "detail": ""
+              },
+              "S1.stepper.pos": {
+                "state": "ok",
+                "v": [
+                  19,
+                  9
+                ],
+                "detail": ""
+              },
+              "S1.stepper.health": {
+                "state": "ok",
+                "v": 1.0,
+                "detail": ""
+              },
+              "S1.walled.pos": {
+                "state": "ok",
+                "v": [
+                  16,
+                  13
+                ],
+                "detail": ""
+              },
+              "shot.S1": {
+                "state": "ok",
+                "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261216T063819_script_ArchBig_901832\\fire_sense_fire_sense_S1.png",
+                "detail": ""
+              }
+            }
+          }
+        },
+        "fire_start_mark": {
+          "value": "PASS",
+          "evidence": {
+            "rows": [
+              {
+                "id": "marks_placed",
+                "verdict": "PASS",
+                "text": "at least three fire-start marks placed after three large fires (S1) -- read [0.0, 3.0]"
+              },
+              {
+                "id": "mark_lightning",
+                "verdict": "PASS",
+                "text": "Patch L holds a mark whose inspect text names lightning (S1) -- read [[\"thing:RM_FireStartMark117952\"], \"Fire started here. Lit by lightning. Spread across 7 cells.\"]"
+              },
+              {
+                "id": "mark_blast",
+                "verdict": "PASS",
+                "text": "Patch B holds a mark whose inspect text names a blast (S1) -- read [[\"thing:RM_FireStartMark117926\"], \"Fire started here. Lit by a hot blast. Spread across 15 cells.\"]"
+              },
+              {
+                "id": "mark_device",
+                "verdict": "PASS",
+                "text": "Patch D holds a mark whose inspect text names a device (S1) -- read [[\"thing:RM_FireStartMark117997\"], \"Fire started here. Lit by device: Ignition fixture: DeclaredIgniter. Spread across 7 cells.\"]"
+              },
+              {
+                "id": "three_distinct_texts",
+                "verdict": "PASS",
+                "text": "the three fire-start marks carry three distinct inspect texts (S1) -- read [\"Fire started here. Lit by lightning. Spread across 7 cells.\", \"Fire started here. Lit by a hot blast. Spread across 15 cells.\", \"Fire started here. Lit by dev..."
+              },
+              {
+                "id": "fires_out",
+                "verdict": "PASS",
+                "text": "no fire burns in the station when the marks are looked at after the fires (S2) -- read [0]"
+              },
+              {
+                "id": "mark_on_top_L",
+                "verdict": "PASS",
+                "text": "after the lightning fire the mark at its start cell draws above everything left there, the ash included (S2) -- read [[[\"RM_IgnitionFixture_LightningFire\", \"FloorEmplacement\"], [\"RM_FireStartMark\", \"Zone\"], [\"Filth_Ash\", \"Filth\"]]]"
+              },
+              {
+                "id": "mark_on_top_B",
+                "verdict": "PASS",
+                "text": "after the blast fire the mark at its start cell draws above everything left there, the ash included (S2) -- read [[[\"RM_IgnitionFixture_HotBlast\", \"FloorEmplacement\"], [\"Filth_Ash\", \"Filth\"], [\"RM_FireStartMark\", \"Zone\"]]]"
+              },
+              {
+                "id": "mark_on_top_D",
+                "verdict": "PASS",
+                "text": "after the device fire the mark at its start cell draws above everything left there, the ash included (S2) -- read [[[\"RM_FireStartMark\", \"Zone\"], [\"Filth_Ash\", \"Filth\"]]]"
+              }
+            ],
+            "observations": {
+              "t0.marks": {
+                "state": "ok",
+                "v": 0.0,
+                "detail": ""
+              },
+              "S1.marks": {
+                "state": "ok",
+                "v": 3.0,
+                "detail": ""
+              },
+              "S1.marks_L": {
+                "state": "ok",
+                "v": [
+                  "thing:RM_FireStartMark117952"
+                ],
+                "detail": ""
+              },
+              "S1.inspect_L": {
+                "state": "ok",
+                "v": "Fire started here. Lit by lightning. Spread across 7 cells.",
+                "detail": ""
+              },
+              "S1.marks_B": {
+                "state": "ok",
+                "v": [
+                  "thing:RM_FireStartMark117926"
+                ],
+                "detail": ""
+              },
+              "S1.inspect_B": {
+                "state": "ok",
+                "v": "Fire started here. Lit by a hot blast. Spread across 15 cells.",
+                "detail": ""
+              },
+              "S1.marks_D": {
+                "state": "ok",
+                "v": [
+                  "thing:RM_FireStartMark117997"
+                ],
+                "detail": ""
+              },
+              "S1.inspect_D": {
+                "state": "ok",
+                "v": "Fire started here. Lit by device: Ignition fixture: DeclaredIgniter. Spread across 7 cells.",
+                "detail": ""
+              },
+              "shot.S1": {
+                "state": "ok",
+                "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261216T063819_script_ArchBig_901832\\fire_start_mark_fire_start_mark_S1_three_causes.png",
+                "detail": ""
+              },
+              "S2.fires": {
+                "state": "ok",
+                "v": 0,
+                "detail": ""
+              },
+              "S2.waited": {
+                "state": "ok",
+                "v": 1800,
+                "detail": ""
+              },
+              "S2.top_L": {
+                "state": "ok",
+                "v": [
+                  [
+                    "RM_IgnitionFixture_LightningFire",
+                    "FloorEmplacement"
+                  ],
+                  [
+                    "RM_FireStartMark",
+                    "Zone"
+                  ],
+                  [
+                    "Filth_Ash",
+                    "Filth"
+                  ]
+                ],
+                "detail": ""
+              },
+              "S2.top_B": {
+                "state": "ok",
+                "v": [
+                  [
+                    "RM_IgnitionFixture_HotBlast",
+                    "FloorEmplacement"
+                  ],
+                  [
+                    "Filth_Ash",
+                    "Filth"
+                  ],
+                  [
+                    "RM_FireStartMark",
+                    "Zone"
+                  ]
+                ],
+                "detail": ""
+              },
+              "S2.top_D": {
+                "state": "ok",
+                "v": [
+                  [
+                    "RM_FireStartMark",
+                    "Zone"
+                  ],
+                  [
+                    "Filth_Ash",
+                    "Filth"
+                  ]
+                ],
+                "detail": ""
+              },
+              "shot.S2": {
+                "state": "ok",
+                "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261216T063819_script_ArchBig_901832\\fire_start_mark_fire_start_mark_S2_burned_out.png",
+                "detail": ""
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "run_started": 1797431912.9051025,
+  "recorded_before_range_restore": true
+}
