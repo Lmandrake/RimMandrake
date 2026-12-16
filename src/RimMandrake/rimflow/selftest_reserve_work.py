@@ -50,7 +50,19 @@ def t_standing_list_generates_small_deduplicated_jobs():
         assert len(filed)==1, filed
         items[job["item"]].state="done"
         RW.step(config(), burn(), snapshot(), state, items, NOW+20, **kwargs)
-        assert len(filed)==2 and filed[0]["item"]!=filed[1]["item"]
+        assert len(filed)==2 and filed[1]["source"]=="design/b.md" and filed[0]["item"]!=filed[1]["item"], filed
+        # Completed sources are not re-filed across reset windows; unchanged sources keep one stable ID across windows,
+        # while a revised source produces a new job ID.
+        items[filed[1]["item"]].state="done"
+        RW.step(config(), burn(NOW+30, ends=NOW+10000), snapshot(), state, items, NOW+30, **kwargs)
+        assert len(filed)==2, filed
+        fresh_state={}; fresh_filed=[]
+        RW.step(config(), burn(NOW+40, ends=NOW+14000), snapshot(), fresh_state, {}, NOW+40,
+                root=root, file_job=fresh_filed.append, route=route)
+        assert len(fresh_filed)==1 and fresh_filed[0]["item"]==filed[0]["item"], (fresh_filed, filed[0])
+        (root/"design/a.md").write_text("One small useful source, revised")
+        RW.step(config(), burn(NOW+50, ends=NOW+10000), snapshot(), state, items, NOW+50, **kwargs)
+        assert len(filed)==3 and filed[2]["source"]=="design/a.md" and filed[2]["item"]!=filed[0]["item"], filed
         # A recorded intent survives a failed filing and retries the same ID.
         state2={}; ids=[]
         def crash(job): ids.append(job["item"]); raise OSError("filing unavailable")
@@ -105,17 +117,20 @@ def t_stalled_reserve_work_rings_operations():
         def blocked(offer,snap): return dict(item=offer["item"],provider=None,why="disk floor on Archmagi")
         kw=dict(root=root,file_job=lambda j:None,route=blocked,signal=lambda *args:signals.append(args))
         RW.step(cfg,burn(),snapshot(),state,items,NOW,**kw)
-        r=RW.step(cfg,burn(NOW+1300),snapshot(),state,items,NOW+1300,**kw)
-        assert signals and "disk floor" in signals[-1][1] and "codex" in signals[-1][1], r
+        RW.step(cfg,burn(NOW+600,risk=11),snapshot(),state,items,NOW+600,**kw)
+        assert not signals, signals
+        r=RW.step(cfg,burn(NOW+1300,risk=11),snapshot(),state,items,NOW+1300,**kw)
+        assert len(signals)==1 and "disk floor" in signals[-1][1] and "codex" in signals[-1][1], r
         key=signals[-1][0]
         RW.step(cfg,burn(NOW+1400,risk=10),snapshot(),state,items,NOW+1400,**kw)
-        assert signals[-1][0]==key, "outside consumption is no reserve progress"
+        assert len(signals)==2 and signals[-1][0]==key and state["windows"]["codex"]["alarm"] is True, (
+            "outside consumption is no reserve progress", signals, state)
         # The real incident route and fold deduplicate signals and send Operations.
         import incident as I
         table=I.load_table()
         assert I.route_of(table,key)["reader"]=="Operations"
         journal=root/"told.jsonl"
-        for key,why,at in signals: I.signal(dict(incident={"enabled":True}),key,why,at,path=str(journal))
+        for sig_key,why,at in signals: I.signal(dict(incident={"enabled":True}),sig_key,why,at,path=str(journal))
         rows=I.read_rows(str(journal))
         status=dict(t=NOW+1400,points={},alarms={})
         answer=I.step(table,rows,status,NOW+1400)
@@ -139,6 +154,15 @@ def t_preview_and_unmeasured_inputs_do_not_mutate():
         state={}
         result=RW.step(cfg,burn(),snapshot(),state,{},NOW,root=root,file_job=filed.append,route=route,apply=False)
         assert not state and not filed and result["would_admit"], result
+        stalled_state=dict(jobs={}, windows={"codex": dict(
+            ends=burn()["accounts"]["codex"]["ends"], since=NOW-1300, progress={}, incident=0, alarm=False)})
+        before_stalled=copy.deepcopy(stalled_state)
+        sig=[]
+        def blocked(o,s): return dict(item=o["item"], provider=None, why="disk floor")
+        dry_stalled=RW.step(cfg, burn(), snapshot(), stalled_state, {}, NOW, root=root, file_job=filed.append,
+                            route=blocked, signal=lambda *a: sig.append(a), apply=False)
+        assert not sig and stalled_state==before_stalled and dry_stalled["accounts"]["codex"]["stalled"], (
+            sig, stalled_state, dry_stalled)
         normal=dict(item="ORDINARY",kind="build",needs="offline",test_proven=True)
         with patch.object(WR,"_route_offer_core",side_effect=lambda o,s,*a: route(o,s)):
             assert WR._route_offer(normal,snapshot())["account"]=="codex"
@@ -220,6 +244,31 @@ def t_incident_standing_holds_on_unknown_and_clears_on_progress():
             assert I.standing_of(st['standing'],key,NOW+1300,2700)=='stale'
             (root/'burn_mode.json').write_text(json.dumps(burn(NOW+1300,state='off')))
             assert RW.standing(NOW+1300)==[]
+            # While Burn Mode remains on, recovery by admission or recorded job progress clears the alarm and standing.
+            items={}; admitted=[]
+            def file_job(job):
+                admitted.append(job); items[job['item']]=SimpleNamespace(state='proposed', history=[])
+            sig_before=len(signals)
+            RW.step(config(), burn(NOW+1400), snapshot(), state, items, NOW+1400,
+                    root=root, file_job=file_job, route=route, signal=lambda *a: signals.append(a))
+            assert len(admitted)==1 and len(signals)==sig_before and state['windows']['codex']['alarm'] is False, (signals, state)
+            state['at']=NOW+1400
+            (root/'reserve.json').write_text(json.dumps(state)); (root/'burn_mode.json').write_text(json.dumps(burn(NOW+1400)))
+            assert RW.standing(NOW+1400)==[], RW.standing(NOW+1400)
+            # Stall again with the unstarted job in queue, then recover via recorded job progress while still on.
+            RW.step(config(), burn(NOW+2700), snapshot(), state, items, NOW+2700,
+                    root=root, file_job=file_job, route=blocked, signal=lambda *a: signals.append(a))
+            assert len(signals)==sig_before+1 and state['windows']['codex']['alarm'] is True, (signals, state)
+            key2=signals[-1][0]; state['at']=NOW+2700
+            (root/'reserve.json').write_text(json.dumps(state)); (root/'burn_mode.json').write_text(json.dumps(burn(NOW+2700)))
+            assert RW.standing(NOW+2700)==[key2], RW.standing(NOW+2700)
+            items[admitted[0]['item']].state='doing'
+            RW.step(config(), burn(NOW+2800), snapshot(), state, items, NOW+2800,
+                    root=root, file_job=file_job, route=blocked, signal=lambda *a: signals.append(a))
+            assert len(signals)==sig_before+1 and state['windows']['codex']['alarm'] is False, (signals, state)
+            state['at']=NOW+2800
+            (root/'reserve.json').write_text(json.dumps(state)); (root/'burn_mode.json').write_text(json.dumps(burn(NOW+2800)))
+            assert RW.standing(NOW+2800)==[], RW.standing(NOW+2800)
         table=I.load_table()
         signal=dict(kind=key,metric=key,why='load line',told_at=I.iso(NOW+1300))
         status=dict(t=NOW+1300,points={},alarms={})
