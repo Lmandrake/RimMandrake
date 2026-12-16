@@ -211,9 +211,11 @@ def t_a_resumed_session_stays_here():
         return argparse.Namespace(returncode=0, stdout="DETACHED rm-detached-bench-r\n", stderr="")
     AUT.launch_brief("RIMMANDRAKE_X_ITEM", "brief", "opus", 5, runner=runner, session="sess-1", host="SteveDesktop")
     AUT.launch_brief("RIMMANDRAKE_X_ITEM", "brief", "opus", 5, runner=runner, host="SteveDesktop")
+    AUT.launch_brief("RIMMANDRAKE_X_ITEM", "brief", "opus", 5, runner=runner, host=KEPT)
     pure = SH.where(CFG, MOD, session="sess-1", fx={"stage_host": reading(AT_LINE)})
     return ("--host" not in seen[0] and seen[1][seen[1].index("--host") + 1] == "SteveDesktop"
             and seen[1][seen[1].index("--by-program") + 1] == "maturation"
+            and "--host" in seen[2] and seen[2][seen[2].index("--host") + 1] == "local"
             and pure[0] is None and "session" in pure[1]), (seen, pure)
 
 
@@ -624,7 +626,8 @@ def t_a_hand_route_names_the_steve_game_of_its_host():
     """The launcher's router read a bare game letter as Archmagi's game: a run given --host stevedesktop and
     RM_GAME_INSTANCE=b was refused "pinned game ArchBig runs on Archmagi, not pinned machine SteveDesktop" (the item's
     IN_GAME_VISIT name also pins game a). With a host and an explicit game, the letter is that host's game; with no host
-    the letter stays as it was."""
+    the letter stays as it was. With --host local on a plain item and empty env (Archmagi-kept game fixer, 0.2.1),
+    the router request pins machine Archmagi."""
     seen = []
     out = {}
     for host, letter, want in (("stevedesktop", "b", "Steve2"), ("stevedesktop", "a", "Steve1"), (None, "b", "b")):
@@ -634,6 +637,13 @@ def t_a_hand_route_names_the_steve_game_of_its_host():
         DH.route_hand_launch(args, {"RM_GAME_INSTANCE": letter}, model_stated=True,
                              router_fx={"router_binds": True, "router_route": lambda req: (seen.append(req), {"provider": "Claude"})[1]})
         out[(host, letter)] = (seen[0]["pins"].get("game") if seen else "no request", want)
+    seen.clear()
+    local_args = argparse.Namespace(host=KEPT, item="RIMMANDRAKE_REBUILD_DIRECTSUN_WALK_SAVE_AND_VERIFY_LOOK_READY",
+                                    resume=None, model="opus", effort=None, despite_off=None,
+                                    ordered_fix=None, despite_load=None, by_program="maturation")
+    DH.route_hand_launch(local_args, {}, model_stated=True,
+                         router_fx={"router_binds": True, "router_route": lambda req: (seen.append(req), {"provider": "Claude"})[1]})
+    out[(KEPT, None)] = (seen[0]["pins"].get("machine") if seen else "no request", "Archmagi")
     return all(a == b for a, b in out.values()), out
 
 
