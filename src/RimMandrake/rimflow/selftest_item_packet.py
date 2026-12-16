@@ -508,7 +508,55 @@ def t_a_launch_never_fails_on_the_packet():
             and "You are a DETACHED helper" in m, "a-launch-never-fails-on-the-packet: %s raised" % name)
 
 
+LIVE_EVENTS = os.path.join(REPO, "infrastructure", "state", "ledger", "events")
+
+
+def live_ledger_opens():
+    """-> (a context that counts each open of a file of this repo's live ledger, its counter). The test is offline: its
+    ledgers are throwaway clones, and its test item is in no live shard, so a read of the live ledger is waste (a
+    landing paid 23 whole scans of every shard and one whole replay before 2026-12-16; waste read 205)."""
+    import builtins
+    seen = []
+    real = builtins.open
+
+    def counted(f, *a, **k):
+        try:
+            if os.path.abspath(os.fspath(f)).startswith(LIVE_EVENTS + os.sep):
+                seen.append(f)
+        except TypeError:
+            pass
+        return real(f, *a, **k)
+    return patch.object(builtins, "open", counted), seen
+
+
+def offline():
+    """-> a context that keeps the launch code off the live ledger: the card scan reads an empty shard folder, and the
+    launch's order and park holds read no items (the test item is in no live ledger, so each answer is the same)."""
+    import contextlib
+    import card_capture
+    import detached_helper as DH
+    empty = tempfile.mkdtemp(prefix="item_packet_no_cards_")
+    real = card_capture.item_cards
+
+    def item_cards(item, evs=None, events_dir=None):
+        return real(item, evs, events_dir=empty if events_dir in (None, LIVE_EVENTS) else events_dir)
+    stack = contextlib.ExitStack()
+    stack.enter_context(patch.object(card_capture, "item_cards", item_cards))
+    stack.enter_context(patch.object(DH, "PARK_READER", lambda: {}))
+    stack.callback(os.rmdir, empty)
+    return stack
+
+
 def main():
+    guard, seen = live_ledger_opens()
+    with guard, offline():
+        run_all()
+    chk(lambda: not seen, "offline: the run opened no file of the live ledger (%d opens)" % len(seen))
+    print("%s: %d failed" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+def run_all():
     for t in (t_holds_the_item, t_decisive_notes_are_kept, t_oldest_routine_notes_go_first, t_a_note_is_whole_or_left_out,
               t_left_out_is_counted, t_could_not_look_is_said, t_an_unknown_item_is_said,
               t_a_stale_ledger_is_said, t_no_spend_in_the_text, t_blind_roles_get_none,
@@ -517,8 +565,6 @@ def main():
             t()
         except Exception as e:  # noqa: BLE001
             chk(lambda: False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
-    print("%s: %d failed" % ("FAIL" if FAILS else "PASS", len(FAILS)))
-    return 1 if FAILS else 0
 
 
 if __name__ == "__main__":
