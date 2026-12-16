@@ -16143,3 +16143,12 @@ Outcome: CLEAN
 - what: Read all seven unread files whole beside `work_bundle.py`, `selftest_work_bundle_member_reads.py`, `coverage_judge.py`, `selftest_coverage_judge.py`, and `selftest_walk_look.py`. `style_door.py` reads GREEN, `selftest_shared_lists.py` passes, and `tests_name_their_part.py` refuses 0 of 597 declarations. `2026-11-24-work-bundles/boundary.md` covers 65 of 65 promises, and `2026-12-13-walk-needs-a-judged-look/boundary.md` covers 33 of 33. `2026-12-16-coverage-waste/boundary.md` covers 3 of 3 promises, and `reserve_work_boundary.md` covers 4 of 4. All cited paths exist, and every `t_*` test in the selftest files runs in `main()`. Verified `selftest_reserve_work.py`, `selftest_work_bundle.py`, `selftest_work_bundle_member_reads.py`, `selftest_coverage_judge.py`, and `selftest_walk_look.py` pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked all seven files clean at `982c171982`.
 - landed: main (7 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE modledger-static-metadata and selftest_work_bundle (4 files)   Wed Dec 16 01:16:57 PST 2026
+- files: src/RimMandrake/rimflow/selftest_work_bundle.py, design/specs/2026-12-16-modledger-static-metadata/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-16-modledger-static-metadata.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_modledger_static_metadata.py.json
+- result: CLEAN
+- what: Read all four unread files whole beside `modledger.py` and `selftest_modledger_static_metadata.py`. `style_door.py` reads GREEN, `selftest_shared_lists.py` passes, and `tests_name_their_part.py` refuses 0 of 598 declarations. `2026-12-16-modledger-static-metadata/boundary.md` covers 4 of 4 promises, and `2026-11-24-work-bundles/boundary.md` covers 65 of 65. Verified `selftest_work_bundle.py` now invokes `W.close_member` directly with a patched `subprocess.run` to check `--no-code` and `--evidence` arguments. Verified `selftest_modledger_static_metadata.py` and `selftest_work_bundle.py` pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked all four files clean at `be99e6cad0`.
+- landed: main (4 clean records and this log entry)
+- machine: nothing
