@@ -5,6 +5,7 @@ Reads a sheet's `<sheet>.question.json` and `<sheet>.references.json` and writes
 `<sheet>_pick_1.png`, `_2`, ... when the image would be taller than about 3000 px; one decision is never split).
 The image holds a title, and one row for each decision. Nothing else: no old render that is not an option, no
 grader comment, no file name, no defName. The judge's lean goes on a result page, never on the image.
+With --grid, all decisions share one picture, two across, with each decision's picture size preserved.
 
 Marks come from the picture file names (`_A`, `_B`, ...; `_now` and `_kept` are what ships now), or from the
 labels file where a file name carries no mark. A mark that the question's options do not offer is refused.
@@ -15,7 +16,7 @@ Plain words come from the labels file (one JSON per batch, keyed by sheet):
 
 A keep-only row displays its current pictures when show_now is true. Notes are optional measured context.
 
-Usage: pick_image.py --dir <art dir> --labels <labels.json> --out <dir> [--root <repo>] [sheet ...]
+Usage: pick_image.py --dir <art dir> --labels <labels.json> --out <dir> [--root <repo>] [--grid] [sheet ...]
 """
 import argparse
 import json
@@ -203,7 +204,7 @@ def _render_row(row, heading):
     return img
 
 
-def build(question_path, references_path, out_dir, sheet, labels=None, root=None, max_height=MAX_HEIGHT):
+def build(question_path, references_path, out_dir, sheet, labels=None, root=None, max_height=MAX_HEIGHT, grid=False):
     """Write the pick image(s) of one sheet. Returns [{path, rows: [{key, text, tiles: [...]}]}]."""
     question = json.loads(Path(question_path).read_text())
     refs = json.loads(Path(references_path).read_text())
@@ -219,22 +220,26 @@ def build(question_path, references_path, out_dir, sheet, labels=None, root=None
                      "notes": rowlab.get("notes", "")})
     blocks = [(r, _render_row(r, r["heading"])) for r in rows]
     title = labels.get("title") or question.get("label", sheet)
+    columns = 2 if grid else 1
+    width = columns * WIDTH + (columns - 1) * GAP
+    bands = [blocks[i:i + columns] for i in range(0, len(blocks), columns)]
 
     def title_lines(n, total):
         text = title if total == 1 else f"{title} (part {n} of {total})"
-        return _wrap(text, F_TITLE, WIDTH - 2 * MARGIN)
+        return _wrap(text, F_TITLE, width - 2 * MARGIN)
 
     def title_height(lines):
         return MARGIN + len(lines) * _line_h(F_TITLE) + 24
 
     pack_title_h = title_height(title_lines(9, 9))     # the tallest title any part can have
     parts, cur, cur_h = [], [], pack_title_h
-    for r, b in blocks:
-        if cur and cur_h + b.height + MARGIN > max_height:   # the part as written: rows, gaps, bottom margin
+    for band in bands:
+        height = max(b.height for _, b in band)
+        if not grid and cur and cur_h + height + MARGIN > max_height:
             parts.append(cur)
             cur, cur_h = [], pack_title_h
-        cur.append((r, b))
-        cur_h += b.height + 30
+        cur.append(band)
+        cur_h += height + 30
     if cur:
         parts.append(cur)
     out_dir = Path(out_dir)
@@ -243,24 +248,26 @@ def build(question_path, references_path, out_dir, sheet, labels=None, root=None
     for n, part in enumerate(parts, 1):
         tl = title_lines(n, len(parts))
         title_h = title_height(tl)
-        h = title_h + sum(b.height + 30 for _, b in part) + MARGIN - 30
-        img = Image.new("RGB", (WIDTH, h), GROUND)
+        h = title_h + sum(max(b.height for _, b in band) + 30 for band in part) + MARGIN - 30
+        img = Image.new("RGB", (width, h), GROUND)
         d = ImageDraw.Draw(img)
         title_bottom = 0
         for i, ln in enumerate(tl):
             d.text((MARGIN, MARGIN + i * _line_h(F_TITLE)), ln, font=F_TITLE, fill=CREAM)
             title_bottom = max(title_bottom, d.textbbox((MARGIN, MARGIN + i * _line_h(F_TITLE)), ln, font=F_TITLE)[3])
         y = title_h
-        for r, b in part:
-            img.paste(b, (0, y))
-            for t in [r, *r["tiles"]]:
-                for k in ("box", "small_box", "notes_box"):
-                    if t.get(k):
-                        t[k] = [t[k][0], t[k][1] + y, t[k][2], t[k][3] + y]
-            y += b.height + 30
+        for band in part:
+            for col, (r, b) in enumerate(band):
+                x = col * (WIDTH + GAP)
+                img.paste(b, (x, y))
+                for t in [r, *r["tiles"]]:
+                    for k in ("box", "small_box", "notes_box"):
+                        if t.get(k):
+                            t[k] = [t[k][0] + x, t[k][1] + y, t[k][2] + x, t[k][3] + y]
+            y += max(b.height for _, b in band) + 30
         name = f"{sheet}_pick.png" if len(parts) == 1 else f"{sheet}_pick_{n}.png"
         img.save(out_dir / name)
-        result.append({"path": str(out_dir / name), "rows": [r for r, _ in part], "size": img.size,
+        result.append({"path": str(out_dir / name), "rows": [r for band in part for r, _ in band], "size": img.size,
                        "title_bottom": title_bottom, "rows_top": title_h})
     return result
 
@@ -271,6 +278,7 @@ def main(argv=None):
     ap.add_argument("--labels", required=True, help="the labels JSON, keyed by sheet")
     ap.add_argument("--out", required=True)
     ap.add_argument("--root", default=".", help="the repo root that reference paths are relative to")
+    ap.add_argument("--grid", action="store_true", help="one scrollable picture, two decisions across, at the original picture size")
     ap.add_argument("sheets", nargs="*", help="default: every sheet in the labels file")
     a = ap.parse_args(argv)
     labels = json.loads(Path(a.labels).read_text())
@@ -278,7 +286,7 @@ def main(argv=None):
     for sheet in a.sheets or list(labels):
         try:
             parts = build(Path(a.dir) / f"{sheet}.question.json", Path(a.dir) / f"{sheet}.references.json",
-                          a.out, sheet, labels=labels.get(sheet), root=a.root)
+                          a.out, sheet, labels=labels.get(sheet), root=a.root, grid=a.grid)
         except PickImageError as e:
             print(f"REFUSED {sheet}: {e}")
             rc = 1
