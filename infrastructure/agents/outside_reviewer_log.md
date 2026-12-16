@@ -16484,3 +16484,12 @@ Outcome: CLEAN
 - what: Read all four files whole beside `early_look.py` and `run_peek.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 11/11 early-look and 14/14 run-peek promises. Found a Reason 2 test gap in `selftest_early_look.py::t_a_ready_row_reads_its_time_by_the_one_decider`: the promise `a-ready-row-reads-its-time-by-the-one-decider` states that an unreadable save time reads as 0, but no test passed an unreadable `at`. Added the unreadable-time check in `fed48b2cf7e6`, confirmed the planted fault fails (1 failed) and real code passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Noted the stale `conductor.md` §Start of turn pointer on `design/specs/2026-11-25-run-peek/polish.md` and confirmed `selftest_run_peek.py` passes across all three seats. Marked all four files clean (`RESULT: 5 left of 2803 matched`).
 - landed: main fed48b2cf7e6 (test gap fix); main (4 clean records, polish line, and this log entry)
 - machine: Archmagi (no tool errors)
+
+
+
+## SCAN_UNREAD_PIPELINE fresh-reader-gemini, list-pipeline, declaration-check, effort-ladder, and stray-cx-return (5 files)   Wed Dec 16 08:31:28 PST 2026
+- files: src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py, src/RimMandrake/rimflow/list_pipeline.py, src/RimMandrake/rimflow/selftest_declaration_check.py, src/RimMandrake/rimflow/selftest_effort_ladder.py, src/RimMandrake/rimflow/selftest_stray_cx_return.py
+- result: CLEAN
+- what: Read all five files whole beside their boundary pages and code (`fresh_read_gemini.py`, `selftest_list_pipeline.py`, `declaration_check.py`, `effort.py`, `job_clone_return.py`). `style_door.py` reads GREEN and `boundary_check.py` covers 14/14 list-stage-view, 7/7 declaration-check, and 15/15 effort-ladder promises. All five selftests pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat (`selftest_fresh_reader_gemini_route.py` 46/46, `selftest_list_pipeline.py` 14/14 plus `step3b_stage_view_accept.py` 17/17, `selftest_declaration_check.py` 0 failed plus all 3 `--mutate` checks red, `selftest_effort_ladder.py` 0 failed, `selftest_stray_cx_return.py` 0 failed). Found no broken promise, test gap, wrong claim, or significant waste. Marked all five files clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (5 clean records and this log entry)
+- machine: nothing
