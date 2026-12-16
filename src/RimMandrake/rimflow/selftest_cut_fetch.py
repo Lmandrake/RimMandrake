@@ -26,6 +26,7 @@ import role_launch as RL  # noqa: E402
 import seat_sync as S  # noqa: E402
 
 FAILS = []
+JUDGE_SCENE = []   # (asked, repo) of the one staged timed-out judge fetch
 
 
 def check(name, ok, got=""):
@@ -95,11 +96,13 @@ def t_a_cut_judge_fetch_kills_its_group(tmp):
     check("judge fetch: judge_sync returns near its timeout", took < 30, took)
     check("judge fetch: the cut is said, with the catch-up's line",
           notes and "process group killed" in notes[0] and notes[0].endswith("fake unit"), notes)
+    JUDGE_SCENE[:] = [asked, repo]
     return asked, repo
 
 
 def t_a_cut_judge_fetch_catches_up_outside_the_beat(tmp):
-    asked, repo = t_a_cut_judge_fetch_kills_its_group(tmp)
+    """Reads the scene that t_a_cut_judge_fetch_kills_its_group staged: a second timed-out fetch decides nothing new."""
+    asked, repo = JUDGE_SCENE or t_a_cut_judge_fetch_kills_its_group(tmp)
     check("judge fetch: the catch-up is handed the clone that fell behind", asked == [repo], asked)
 
 
