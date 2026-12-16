@@ -1495,6 +1495,10 @@ def t_a_dated_walk_is_loaded_without_rebuilding():
         for name, mods in ((older, LIST), (newest, LIST), (wrong, ["wrong.mod"])):
             save(other, name, mods)
             W.write_rebuild_stamp(os.path.join(other, "Saves"), name, digest)
+        stale = "WALK_20261215_013000"
+        save(other, stale, LIST)
+        stale_digest = W.rebuild_digest(dict(cfg, rebuild=dict(cfg["rebuild"], steps=[{"ticks": 2}])))
+        W.write_rebuild_stamp(os.path.join(other, "Saves"), stale, stale_digest)
         os.makedirs(os.path.join(other, "JawaBenchReviewSigns"))
         labels = os.path.join(other, "JawaBenchReviewSigns", newest + ".txt")
         with open(labels, "w") as f:
