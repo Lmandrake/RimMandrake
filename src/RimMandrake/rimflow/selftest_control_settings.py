@@ -2601,12 +2601,12 @@ def t_legacy_readers_releases_sources_and_avoids_per_file_decl_scans(tmp):
         encoding="utf-8",
     )
     tracked.add("reader.py")
-    refs = []
+    refs = {}
     real_read_text = Path.read_text
     def tracked_read_text(self, *a, **kw):
         text = TrackedText(real_read_text(self, *a, **kw))
-        if self.name == "unrelated.py":
-            refs.append(weakref.ref(text))
+        if self.parent == tmp and self.name in tracked:
+            refs[self.name] = weakref.ref(text)
         return text
     real_path = S.Path
     decl_source_path_calls = 0
@@ -2621,7 +2621,9 @@ def t_legacy_readers_releases_sources_and_avoids_per_file_decl_scans(tmp):
         gen = S._legacy_readers(tmp, tracked, decls)
         first = next(gen)
         gc.collect()
-        assert refs and refs[0]() is None, "candidates source text was still retained after AST parsing"
+        assert refs.keys() == tracked, (sorted(refs), sorted(tracked))
+        retained = sorted(name for name, ref in refs.items() if ref() is not None)
+        assert not retained, f"candidates source text was still retained after AST parsing: {retained}"
         rest = list(gen)
     lines = [first, *rest]
     assert len(lines) == 2 and lines == sorted(lines), lines
