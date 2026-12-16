@@ -100,7 +100,7 @@ class FakeJudge:
         if self.outside:
             tiles.append(self.outside)
         for i, p in enumerate(tiles):
-            lines.append({"type": "assistant", "timestamp": "2026-12-13T23:00:00Z",
+            lines.append({"type": "assistant", "timestamp": "2999-01-01T00:00:00Z",   # after any real file: an outside file is never "made here" (WSL rewrites /etc/hostname at each boot)
                           "message": {"id": "m%d" % i, "content": [
                               {"type": "tool_use", "id": "u%d" % i, "name": "Read", "input": {"file_path": p}}]}})
         tr = os.path.join(spec["cwd"] + ".transcript.jsonl")
