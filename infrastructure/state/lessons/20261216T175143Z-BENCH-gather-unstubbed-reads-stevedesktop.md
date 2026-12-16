@@ -1,0 +1,3 @@
+A selftest that calls list_dispatch.gather() unstubbed reads SteveDesktop over ssh five times (live_units, pool_room, read_account, host_load, host_gate) and runs git log on the live repo's readiness lists, on every call. selftest_list_shape.py did this 5 times per run: 25 ssh starts, 5 git logs, about 8 s of a 17 s run (waste read 196, 2026-12-16). Stub host_facts with host_facts_unread and readiness_texts with {} in any offline test that reads gather() item rows, and count ssh/git-log starts so the stub cannot silently fall off.
+item: RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT
+home: NONE

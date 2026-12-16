@@ -58,6 +58,34 @@ def LD():
     return list_dispatch
 
 
+OUTSIDE = []     # starts in this process that read another machine (ssh) or the live repo's history (git log)
+
+
+def count_outside_starts():
+    real = subprocess.run
+
+    def run(cmd, *a, **k):
+        words = [str(c) for c in cmd] if isinstance(cmd, (list, tuple)) else str(cmd).split()
+        if words and (os.path.basename(words[0]) == "ssh" or (os.path.basename(words[0]) == "git" and "log" in words)):
+            OUTSIDE.append(" ".join(words)[:120])
+        return real(cmd, *a, **k)
+    subprocess.run = run
+
+
+def gather(st):
+    """-> list_dispatch.gather(st) with no host read and no readiness list read: these tests read the item rows, never
+    a host's room or a mod's readiness list. Each gather read SteveDesktop five times over ssh and the live repo's
+    git log once (waste read 196, 2026-12-16: 25 ssh starts and 5 git logs in one run)."""
+    ld = LD()
+    keep = ld.host_facts, ld.readiness_texts
+    ld.host_facts = lambda cfg, live, runner=None: ld.host_facts_unread(cfg, live, "not read by this test")
+    ld.readiness_texts = lambda root=None: {}
+    try:
+        return ld.gather(st)
+    finally:
+        ld.host_facts, ld.readiness_texts = keep
+
+
 def page(name, text):
     p = os.path.join(X["root"], name)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -318,7 +346,7 @@ def t_a_new_ticket_is_due_at_the_first_tick():
     cli("home", iid, "--home", "pipeline:shape-selftest", "--group", "intake", "--flag", "LOOKS CURRENT")
     import control as C
     C.init(os.environ["RM_CONTROL_DB"])     # an empty store of this test: no pause, nothing off (read, never "blind")
-    g = LD().gather({"items": {}})
+    g = gather({"items": {}})
     g["pool"] = None    # this machine's clone pool (its disk floor) is not this test's: it read pool_full on SteveDesktop
     d = (g["items"] or {}).get(iid) or {}
     chk(lambda: d.get("shape_due") is True, "the lane's tick facts: the new ticket is due for Shape (%s)"
@@ -347,7 +375,7 @@ def t_an_owed_ticket_is_never_due():
         % (LS().facts(x) if x else None))
     import work_bundle as WB
     chk(lambda: x is not None and not WB.is_old(x), "an owed ticket is never an old ticket of an onboarding run")
-    g = LD().gather({"items": {}})
+    g = gather({"items": {}})
     d = (g["items"] or {}).get(iid) or {}
     chk(lambda: not d.get("shape_due"), "gather: the owed ticket is not due (%s)" % d.get("shape_why"))
     ob = g.get("onboard") or {}
@@ -552,7 +580,7 @@ def t_a_due_item_enters_shape_when_its_adoption_cannot_happen():
     keep = ld.timed_accept
     ld.timed_accept = lambda *a, **k: None
     try:
-        g = ld.gather({"items": {}})
+        g = gather({"items": {}})
     finally:
         ld.timed_accept = keep
     it = (g["items"] or {}).get(iid) or {}
@@ -606,13 +634,13 @@ def t_a_reshape_by_another_party_starts_the_run_count_again():
     cli("shape", iid, "--parts", json.dumps([part("a")]), "--why", "selftest", unit="rm-detached-x")
     f = LS().facts(world().items.get(iid))
     chk(lambda: f.get("shape_unit") == "rm-detached-x", "a re-shape by a run replays its unit (%s)" % f)
-    g = LD().gather({"items": {}})
+    g = gather({"items": {}})
     d = (g["items"] or {}).get(iid) or {}
     chk(lambda: d.get("shape_at") and "shape_unit" in d, "gather hands both to decide (%s)" % d)
     chk(lambda: d.get("second_look") is True, "gather: an item filed since shape_from may have a second look (%s)" % d)
     chk(lambda: "raised" in d and d["raised"] is None, "gather: an item never raised has no raise order (%s)" % d.get("raised"))
     cli("raise", iid, "--reason", "selftest", "--why", "selftest")
-    d = (LD().gather({"items": {}})["items"] or {}).get(iid) or {}
+    d = (gather({"items": {}})["items"] or {}).get(iid) or {}
     chk(lambda: d.get("raised") and d["raised"][0] == 0, "gather: a raised item carries its raise order (%s)" % (d.get("raised"),))
     chk(lambda: isinstance(g.get("load"), float), "gather hands the load average to decide (%s)" % g.get("load"))
 
@@ -720,7 +748,12 @@ def t_a_named_item_of_an_onboard_home_joins_its_onboarding_run():
         "a named item of a home with a live bundle waits for it (%s)" % rows["D"])
 
 
+def t_the_test_reads_no_other_machine():
+    chk(lambda: not OUTSIDE, "the run started no ssh and no git log of the live repo (%d: %s)" % (len(OUTSIDE), OUTSIDE[:2]))
+
+
 def main():
+    count_outside_starts()
     top = tempfile.mkdtemp(prefix="selftest_list_shape_")
     X.update(root=os.path.join(top, "root"))
     os.makedirs(X["root"])
@@ -766,7 +799,8 @@ def main():
                   t_the_shape_brief_asks_for_the_need,
                   t_a_helper_shape_of_a_homeless_item_needs_its_home_while_game_work_is_paused,
                   t_a_named_item_of_an_onboard_home_joins_its_onboarding_run,
-                  t_each_limit_names_its_danger):
+                  t_each_limit_names_its_danger,
+                  t_the_test_reads_no_other_machine):
             try:
                 t()
             except Exception as e:  # noqa: BLE001
