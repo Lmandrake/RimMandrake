@@ -1,0 +1,2 @@
+A selftest run in-process under another argv (python3 -c, a harness with argv x) reads the LIVE settings JSON, not the frozen fixture: settings_source.py routes to rimflow/fixtures/settings only when test_process.is_test_process(). The two differ (maturation_dispatch.json host_games has stevedesktop.c since 2026-12-13, the fixture does not), so a fixture-shaped stand-in can raise KeyError outside ./publish. Measure a selftest with its own script name as argv[0] (copy the harness to selftest_*.py).
+home: NONE
