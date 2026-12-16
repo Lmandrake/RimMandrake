@@ -48,7 +48,8 @@ def main():
     import whole_jobs as WJ
     calls = []
 
-    def facts(iid, now, families=None):
+    def facts(iid, now, families=None, *, provider="codex", model=None):
+        assert provider == "codex" and model is None, (provider, model)
         calls.append(families)
         off = None if families == ("detached",) else "OFF (family:%s, act ct_1 at now): test" % LD.FAMILY
         return {"items": {iid: {"off": off, "effect": "test-effect"}}, "runs": {}}
