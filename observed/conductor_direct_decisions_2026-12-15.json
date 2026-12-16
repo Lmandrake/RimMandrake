@@ -1,0 +1,2264 @@
+{
+  "ticket": "RIMMANDRAKE_DECIDE_EACH_OPEN_DIRECT_LINE_OF_THE_CONDUCTOR",
+  "source_ticket": "RIMMANDRAKE_LIST_EVERY_OPEN_DIRECT_LINE_OF_THE_CONDUCTOR_AT",
+  "source_evidence": [
+    "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/triage-session.jsonl",
+    "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/snapshot-provenance.txt",
+    "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/snapshot-candidates.json"
+  ],
+  "exact_original_membership_verified": false,
+  "at": "2026-12-16T06:27:02.195462+00:00",
+  "basis": "545c2f4c7ee44d4cf0fba4317d446dc366011a12",
+  "source": "Original worker transcript, published ledger at triage, and original detached run start times. Reconstructed 96 no-run lines; original untracked triage file is absent. Historical published ledger had 111 open lines versus 112 in the worker own clone; no-run count matches 96. Exact original-file identity cannot be checked.",
+  "counts": {
+    "WORKER_STARTED": 17,
+    "LEFT_OPEN": 21,
+    "TERMINAL": 58
+  },
+  "lines": [
+    {
+      "index": 0,
+      "id": "RIMMANDRAKE_CONDUCTOR_DECIDE_EACH_WORKSHOP_TICKET_THAT_WAITS",
+      "ask": "Conductor: decide each Workshop ticket that waits on the Conductor (about 20) and cut the two paper loops (OPS_RIMWORLD_VERSION_OFF close refused; OPS_MATURATION_MOD_PAUSED reconcile)",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_CONDUCTOR_DECIDE_EACH_WORKSHOP_TICKET_THAT_WAITS --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_CONDUCTOR_DECIDE_EACH_WORKSHOP_TICKET_THAT_WAITS.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-81685e61654449e496d14ba5215f8d1a.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/81685e61654449e496d14ba5215f8d1a",
+        "index": 0,
+        "id": "RIMMANDRAKE_CONDUCTOR_DECIDE_EACH_WORKSHOP_TICKET_THAT_WAITS",
+        "unit": "rm-codex-job-81685e61654449e496d14ba5215f8d1a",
+        "at": 1797400786.9213839,
+        "host": "SteveDesktop",
+        "events_bytes": 1610283,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-81685e61654449e496d14ba5215f8d1a.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 1,
+      "id": "RIMMANDRAKE_CONDUCTOR_SHOW_HIM_THE_IGNITION_SMOKE_SAVE_THE",
+      "ask": "Conductor: show him the Ignition smoke save, the Oddu pictures, the Oovanam and Sand Stalker facings, and the three kept mixed-facing sets with canon beside them (phone: single images)",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_CONDUCTOR_SHOW_HIM_THE_IGNITION_SMOKE_SAVE_THE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "An authorized sitting presents the named Ignition, Oddu, Oovanam, Sand Stalker and kept mixed-facing sets.",
+      "blocker": "USER LOOK",
+      "disposition": "LEFT_OPEN",
+      "reason": "The ask requires presenting already judged art and saves to the user."
+    },
+    {
+      "index": 2,
+      "id": "RIMMANDRAKE_CONDUCTOR_OWED_LIVE_LOOKS_ODDU_OPEN_AND_CLOSED",
+      "ask": "Conductor: owed live looks: Oddu open and closed, scorch fruit on a foreign map, smoky-sky sign, FlowWorks red error gone; check the FlowWorks DLL holds 8c74c497b50e and c2442e6e596f",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_CONDUCTOR_OWED_LIVE_LOOKS_ODDU_OPEN_AND_CLOSED",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "A live-authorized run records each named look and loaded DLL evidence.",
+      "blocker": "LIVE GAME",
+      "disposition": "LEFT_OPEN",
+      "reason": "The ask requires live looks and a reading of the loaded FlowWorks DLL."
+    },
+    {
+      "index": 3,
+      "id": "RIMMANDRAKE_READ_THE_2026W50_CRYSTALLIZE_REPORT_D_CLAUDEWORK",
+      "ask": "Read the 2026W50 Crystallize report (D:\\ClaudeWork\\rimmandrake\\conductor\\crystallize_2026W50\\CYCLE_REPORT.md): decide its section 4 sheet rows (first the walk-brief clash: a program writes it since 2026-12-01, his ruling of 2026-11-17 says a fresh reader does), and bring its section 5, eight proposals to move lessons into user-level skills, to him as one card",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_READ_THE_2026W50_CRYSTALLIZE_REPORT_D_CLAUDEWORK",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/fleet-runs.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "item": "RIMMANDRAKE_READ_THE_2026W50_CRYSTALLIZE_REPORT_D_CLAUDEWORK",
+        "provider": "Codex",
+        "unit": "rm-codex-job-63cff47316394f2399d01f41a337dc2b",
+        "at": 1797399945.0,
+        "ended": null,
+        "status": "running",
+        "host": "SteveDesktop",
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-63cff47316394f2399d01f41a337dc2b.json",
+        "events_bytes": 1113157,
+        "job": "/home/mandrake/rm/runs/conductor_jobs/63cff47316394f2399d01f41a337dc2b"
+      },
+      "reason": "An existing whole-job worker was already running at the fleet reading; no duplicate worker launched."
+    },
+    {
+      "index": 4,
+      "id": "RIMMANDRAKE_KEEP_A_STANDING_LIST_OF_USEFUL_WORK_FOR_ALLOWANCE",
+      "ask": "Keep a standing list of useful work for allowance that is about to expire, have the decider start it when an account's Burn Mode reads on, and ring Operations when points at risk are not falling",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_KEEP_A_STANDING_LIST_OF_USEFUL_WORK_FOR_ALLOWANCE --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_KEEP_A_STANDING_LIST_OF_USEFUL_WORK_FOR_ALLOWANCE.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-da108906e0ea484a86531c51f3d4491a.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/da108906e0ea484a86531c51f3d4491a",
+        "index": 4,
+        "id": "RIMMANDRAKE_KEEP_A_STANDING_LIST_OF_USEFUL_WORK_FOR_ALLOWANCE",
+        "unit": "rm-codex-job-da108906e0ea484a86531c51f3d4491a",
+        "at": 1797400821.6597016,
+        "host": "SteveDesktop",
+        "events_bytes": 931466,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-da108906e0ea484a86531c51f3d4491a.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 5,
+      "id": "RIMMANDRAKE_READ_WHY_THE_CALIBRATION_STARTS_OF_THE_JUDGE",
+      "ask": "Read why the calibration starts of the judge briefs operations_alarm_stop and rm_judge_stop did not finish (incident refusals-20261208062743), and why the Work Desktop Gemini worker lands 7 of 113 claims (slot sync failed, publish timeouts)",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_READ_WHY_THE_CALIBRATION_STARTS_OF_THE_JUDGE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_READ_WHY_THE_CALIBRATION_STARTS_OF_THE_JUDGE",
+        "sha": "4c0c48b48aa78942b8f5208852e1f698fe6d9609",
+        "reason": "Read complete: original setup failures identified, historical counts reproduced, existing repairs verified on origin/main; no production code changed.",
+        "noRemainder": "The requested diagnosis and current-code proof are complete; no model launch, worker restart, live game or bridge is needed.",
+        "role_unit": "rm-codex-job-647c231687e04a59879b9d24115c8631",
+        "ts": "2026-12-16T04:44:45Z",
+        "tsn": 1797396285542704468
+      },
+      "reason": "Read complete: original setup failures identified, historical counts reproduced, existing repairs verified on origin/main; no production code changed."
+    },
+    {
+      "index": 6,
+      "id": "RIMMANDRAKE_AT_THE_RESET_OF_STEVEN_WED_DEC_09_1",
+      "ask": "At the reset of steven (Wed Dec 09 1:59 PM PST) or when Archmagi moves to another account: list_dispatch.py pause claude off, publish list_dispatch.json, and ./pipe on role:Operations",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_AT_THE_RESET_OF_STEVEN_WED_DEC_09_1",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_AT_THE_RESET_OF_STEVEN_WED_DEC_09_1",
+        "sha": "76dae43b30",
+        "why": "stale-ticket sweep: both named actions (claude_pause off + pipe on role:Operations) are verified done on current main",
+        "ts": "2026-12-16T05:11:04Z",
+        "tsn": 1797397864855436000
+      },
+      "reason": "Existing terminal event retained; no duplicate work."
+    },
+    {
+      "index": 7,
+      "id": "RIMMANDRAKE_RENEW_THE_SIGN_IN_OF_THE_SYSTEM_ACCOUNT_ON",
+      "ask": "Renew the sign-in of the system account on Archmagi before its login dies 2026-12-12 2:34 PM PST (claude-account enroll and code, through his Chrome); do it at a point with no live run, because a new sign-in of the live account may end its windows and runs",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_RENEW_THE_SIGN_IN_OF_THE_SYSTEM_ACCOUNT_ON",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_RENEW_THE_SIGN_IN_OF_THE_SYSTEM_ACCOUNT_ON",
+        "sha": "9f75ea1a42",
+        "noCode": "The old 2026-12-12 login deadline is gone. Read-only claude-account cred_meta on Archmagi reports system refresh_expires_utc=2027-01-08T21:49:28.714000+00:00 and access_expires_utc=2026-12-16T06:58:53.484000+00:00 at 2026-12-16T06:13:01Z. No sign-in, account switch, capture or refresh was performed. Evidence /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/signin-reading.json.",
+        "reason": "direct line",
+        "role_unit": "rm-codex-job-9d9d926c0632493db3b4ebc432b9373d",
+        "ts": "2026-12-16T06:13:33Z",
+        "tsn": 1797401613250866046
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 8,
+      "id": "RIMMANDRAKE_RENEW_THE_SYSTEM_ACCOUNT_S_SIGN_IN_ON_ARCHMAGI",
+      "ask": "Renew the system account's sign-in on Archmagi before it dies 2026-12-12 2:34 PM PST (a new sign-in through his Chrome; a refresh does not move the deadline)",
+      "state": "superseded",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_RENEW_THE_SYSTEM_ACCOUNT_S_SIGN_IN_ON_ARCHMAGI",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "supersede",
+        "id": "RIMMANDRAKE_RENEW_THE_SYSTEM_ACCOUNT_S_SIGN_IN_ON_ARCHMAGI",
+        "by": "RIMMANDRAKE_RENEW_THE_SIGN_IN_OF_THE_SYSTEM_ACCOUNT_ON",
+        "reason": "duplicate: same renewal (system account sign-in on Archmagi, deadline 2026-12-12 2:34 PM PST), filed 2026-12-10T04:38:18Z after the earlier-filed RENEW_THE_SIGN_IN_OF_THE_SYSTEM_ACCOUNT_ON (2026-12-09T22:36:43Z); surviving item is NOT closed, whether the renewal happened is unverified",
+        "why": "stale-ticket sweep: dedup two identical direct tickets, later-filed superseded by earlier per brief rule",
+        "ts": "2026-12-16T05:11:34Z",
+        "tsn": 1797397894983080000
+      },
+      "reason": "duplicate: same renewal (system account sign-in on Archmagi, deadline 2026-12-12 2:34 PM PST), filed 2026-12-10T04:38:18Z after the earlier-filed RENEW_THE_SIGN_IN_OF_THE_SYSTEM_ACCOUNT_ON (2026-12-09T22:36:43Z); surviving item is NOT closed, whether the renewal happened is unverified"
+    },
+    {
+      "index": 9,
+      "id": "RIMMANDRAKE_SWITCH_ON_THE_STATUS_PAGE_MIRROR_TIMER_ON",
+      "ask": "Switch on the status-page mirror timer on Archmagi when the mirror worker's code lands, and read the first Drive copy",
+      "state": "superseded",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_SWITCH_ON_THE_STATUS_PAGE_MIRROR_TIMER_ON",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "supersede",
+        "id": "RIMMANDRAKE_SWITCH_ON_THE_STATUS_PAGE_MIRROR_TIMER_ON",
+        "by": "LIVE_RESTORE_RM_STATUS_MIRROR",
+        "reason": "LIVE_RESTORE_RM_STATUS_MIRROR did exactly this: enabled rm-status-mirror.timer on Archmagi once the mirror worker's code (status_mirror.py) landed past verified_pointer, and its 2026-12-10T06:36:36Z note records reading the first Drive copy ('After-activation reading, 2026-12-09 22:31-22:34 PST: the first pass copied all three pages'; G:\\My Drive\\Sync\\RimMandrake_status holds FLEET_NOW.md, MATURATION_NOW.md, MATURATION_NOW.html). Live sweep at 58955308f3 (2026-12-10T06:33:27Z) shows the timer kept. No extra part of this ticket's ask remains unmet.",
+        "why": "stale-ticket sweep: verified both this ticket's parts (timer on, Drive copy read) are satisfied by LIVE_RESTORE_RM_STATUS_MIRROR's completed work",
+        "ts": "2026-12-16T05:12:39Z",
+        "tsn": 1797397959144178000
+      },
+      "reason": "LIVE_RESTORE_RM_STATUS_MIRROR did exactly this: enabled rm-status-mirror.timer on Archmagi once the mirror worker's code (status_mirror.py) landed past verified_pointer, and its 2026-12-10T06:36:36Z note records reading the first Drive copy ('After-activation reading, 2026-12-09 22:31-22:34 PST: the first pass copied all three pages'; G:\\My Drive\\Sync\\RimMandrake_status holds FLEET_NOW.md, MATURATION_NOW.md, MATURATION_NOW.html). Live sweep at 58955308f3 (2026-12-10T06:33:27Z) shows the timer kept. No extra part of this ticket's ask remains unmet."
+    },
+    {
+      "index": 10,
+      "id": "RIMMANDRAKE_RAISE_THE_ELEVATION_PROMPT_ON_ARCHMAGI_AGAIN_WHEN",
+      "ask": "Raise the elevation prompt on Archmagi again when he is at its screen, so SteveDesktop's key is accepted; then read the route check open",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_RAISE_THE_ELEVATION_PROMPT_ON_ARCHMAGI_AGAIN_WHEN",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ssh-route-reading.log"
+      ],
+      "next": "The user accepts the Windows elevation/key installation at Archmagi; then rerun the Windows route check.",
+      "blocker": "USER ELEVATION",
+      "disposition": "LEFT_OPEN",
+      "reason": "Windows SSH from SteveDesktop still exits 255 with Permission denied; the WSL door works."
+    },
+    {
+      "index": 11,
+      "id": "RIMMANDRAKE_ADD_EACH_REMAINING_BIOME_MOD_CAULDRON_CONTAGION",
+      "ask": "Add each remaining biome mod (Cauldron, Contagion, FeverWood, GelatinousSlime, Stillsand) to mod_pipeline.advancing when its Designer pass is complete; Cauldron's Stage 3 read DIVERGING (open 12 to 14), so its Designer re-scopes it first",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_ADD_EACH_REMAINING_BIOME_MOD_CAULDRON_CONTAGION",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/control-readings.log"
+      ],
+      "next": "Read every named Designer outcome and current hold before any advancing-list change; held mods stay held.",
+      "blocker": "OWNER HOLD AND DESIGN",
+      "disposition": "LEFT_OPEN",
+      "reason": "Cauldron currently reads BLOCKED OFF ct_001008; the ask also requires each named Designer pass to complete before advancement."
+    },
+    {
+      "index": 12,
+      "id": "RIMMANDRAKE_READ_THE_ENDS_OF_TONIGHT_S_DIRECT_WORKERS_AND",
+      "ask": "Read the ends of tonight's direct workers and take a reading for each: tip-check rescue launch routed (verified pointer moves past f7d82ebe3e), stuck-pointer form fix, Conductor subagent directives and hook, status-page mirror, Ignition and ExplosiveKnockback looks restarted, game claim and false long-check",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_READ_THE_ENDS_OF_TONIGHT_S_DIRECT_WORKERS_AND --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_READ_THE_ENDS_OF_TONIGHT_S_DIRECT_WORKERS_AND.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-276f6e52af4245998763746d660efd80.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/276f6e52af4245998763746d660efd80",
+        "index": 12,
+        "id": "RIMMANDRAKE_READ_THE_ENDS_OF_TONIGHT_S_DIRECT_WORKERS_AND",
+        "unit": "rm-codex-job-276f6e52af4245998763746d660efd80",
+        "at": 1797400858.8198333,
+        "host": "SteveDesktop",
+        "events_bytes": 3177380,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-276f6e52af4245998763746d660efd80.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 13,
+      "id": "RIMMANDRAKE_CONSOLIDATE_THE_CONDUCTOR_S_MEMORY_NOTES_IN_ONE",
+      "ask": "Consolidate the Conductor's memory notes in one pass so each points at the repo rule text and none restates or widens it (his words 2026-12-09: 'Clearly we need to consolidate memory soon, the crystallization was not complete at all')",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_CONSOLIDATE_THE_CONDUCTOR_S_MEMORY_NOTES_IN_ONE --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_CONSOLIDATE_THE_CONDUCTOR_S_MEMORY_NOTES_IN_ONE.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-2f6496d0e8ff469b948143e52a87c712.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/2f6496d0e8ff469b948143e52a87c712",
+        "index": 13,
+        "id": "RIMMANDRAKE_CONSOLIDATE_THE_CONDUCTOR_S_MEMORY_NOTES_IN_ONE",
+        "unit": "rm-codex-job-2f6496d0e8ff469b948143e52a87c712",
+        "at": 1797400894.6295881,
+        "host": "SteveDesktop",
+        "events_bytes": 1341679,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-2f6496d0e8ff469b948143e52a87c712.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 14,
+      "id": "RIMMANDRAKE_LIFT_THE_SPENT_PER_FILE_DEPLOY_HOLDS_IN_SRC",
+      "ask": "Lift the spent per-file deploy holds in src/DEPLOY_HOLD.txt (three vent buildings, two recipe patches, the Foundry tower entrance and the four files held with it) after one game load on a small list proves no load error; the Armoury and gravship lines are the user's and stay",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_LIFT_THE_SPENT_PER_FILE_DEPLOY_HOLDS_IN_SRC",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/prior-results"
+      ],
+      "next": "Obtain the clean completed Player.log on the required small list before removing exactly the ten deploy holds.",
+      "blocker": "LIVE COLD LOAD",
+      "disposition": "LEFT_OPEN",
+      "reason": "Prior worker proved XML parses but did not run the required small-list load with all ten held inputs."
+    },
+    {
+      "index": 15,
+      "id": "RIMMANDRAKE_PREREVIEW_REBUILT_NARROW_VIEW_SHEET_ALL_ROWS_RESET",
+      "ask": "The rebuilt kept narrow-view sheet has a true pre-review verdict on every row and prereview.py check passes",
+      "state": "superseded",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_PREREVIEW_REBUILT_NARROW_VIEW_SHEET_ALL_ROWS_RESET",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "supersede",
+        "id": "RIMMANDRAKE_PREREVIEW_REBUILT_NARROW_VIEW_SHEET_ALL_ROWS_RESET",
+        "by": "RIMMANDRAKE_PRE_REVIEW_THE_34_NARROW_BACK_PICK_PAGES_115",
+        "reason": "Obsolete HTML-sheet review: current origin/main README at Transient/nsw_kept_candidates/_record/README.md and parent ledger note 1797012832803559261 say the 34 numbered pick pages replace the HTML sheet; a35fb1b7732 is an ancestor of origin/main and pick_map.json covers exactly all 115 snapshot row IDs. Evidence: /home/mandrake/rm/runs/conductor_jobs/b88f6f4b05a74ceb83393913fc2dd957/evidence.log. HTML prereview still returns 4 with 115 TODO rows; no passing review is claimed. Replacement prereview remains on the named open successor; no code, art, or decisions changed.",
+        "role_unit": "rm-codex-job-b88f6f4b05a74ceb83393913fc2dd957",
+        "why": "Retire stale direct work after checking current origin/main and the actual Archmagi sheet.",
+        "ts": "2026-12-16T05:50:46Z",
+        "tsn": 1797400246112526191
+      },
+      "reason": "Obsolete HTML-sheet review: current origin/main README at Transient/nsw_kept_candidates/_record/README.md and parent ledger note 1797012832803559261 say the 34 numbered pick pages replace the HTML sheet; a35fb1b7732 is an ancestor of origin/main and pick_map.json covers exactly all 115 snapshot row IDs. Evidence: /home/mandrake/rm/runs/conductor_jobs/b88f6f4b05a74ceb83393913fc2dd957/evidence.log. HTML prereview still returns 4 with 115 TODO rows; no passing review is claimed. Replacement prereview remains on the named open successor; no code, art, or decisions changed."
+    },
+    {
+      "index": 16,
+      "id": "RIMMANDRAKE_READ_THE_END_OF_THE_COLD_STORAGE_DESIGNER_RUN",
+      "ask": "Read the end of the Cold Storage Designer run rm-role-designer-1796926662 and the two Codex jobs on Cold Storage tickets; confirm no new Cold Storage run or ticket job starts after his pause of 10:27 AM PST 2026-12-10",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_READ_THE_END_OF_THE_COLD_STORAGE_DESIGNER_RUN",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_READ_THE_END_OF_THE_COLD_STORAGE_DESIGNER_RUN",
+        "sha": "fd16743992",
+        "noCode": "Read all recorded Cold Storage job endings and Designer result; historical zero-starts disproved by the 2026-12-10 11:56:57 PST scenes repair; existing dispatcher fix 1ea25c6b45ba reproduces red before and green now; both hosts hold new work under ct_001172. Full commands/output: /home/mandrake/rm/runs/conductor_jobs/17098f267d9d4acd832373201238094e/history-check.txt (FAIL 1 historical exception), /home/mandrake/rm/runs/conductor_jobs/17098f267d9d4acd832373201238094e/guard-check.txt (PASS current enforcement). Audit complete; no code change or hold release.",
+        "reason": "direct line",
+        "role_unit": "rm-codex-job-17098f267d9d4acd832373201238094e",
+        "ts": "2026-12-16T06:12:04Z",
+        "tsn": 1797401524039778958
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 17,
+      "id": "RIMMANDRAKE_OWN_THE_EIGHT_BUILD_ITEMS_OF_DESIGN_SPECS_2026",
+      "ask": "Own the eight build items of design/specs/2026-12-10-lean-live-visits/design.md to live, switched-on code: read each run's end, confirm the to-his-eye and fix-reads-beside jobs started (their send timed out at 11:55 AM PST 2026-12-10), switch the five design-stage mods on again when the jobs have landed",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_OWN_THE_EIGHT_BUILD_ITEMS_OF_DESIGN_SPECS_2026",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/prior-results"
+      ],
+      "next": "Complete the owed per-mod range ports and rehearsals under the current holds; do not repeat the seven closed build items.",
+      "blocker": "LIVE RANGE PORTS",
+      "disposition": "LEFT_OPEN",
+      "reason": "The prior eight-part audit left Part G incomplete or stale and recorded later standing holds."
+    },
+    {
+      "index": 18,
+      "id": "RIMMANDRAKE_FIX_DIRECTSUN_BAR_SOURCE_NAMES_NO_FILE",
+      "ask": "DirectSun blind look stops on bar source 'record' with no .json: fix the table maker, repair the reader's form fault, give one more try",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_FIX_DIRECTSUN_BAR_SOURCE_NAMES_NO_FILE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_FIX_DIRECTSUN_BAR_SOURCE_NAMES_NO_FILE",
+        "sha": "2fb829201549fb433b0c475fc21d2b8431a4eb96",
+        "reason": "Source maker/table/reader already repaired at ea48c7c5a0c8; historical maker reproduces record failure, all 38 current bar sources resolve, focused regressions pass, sealed December 11 blind PASS records prove the retry completed. Fresh reads now complete for all three earlier repair commits; reader test gap repaired at 2fb829201549fb433b0c475fc21d2b8431a4eb96, both plants red and real maker green. No production change or new retry needed.",
+        "noRemainder": "The source-name work and completed retry are verified. Separate DirectSun walk-save work remains on RIMMANDRAKE_REBUILD_DIRECTSUN_WALK_SAVE_AND_VERIFY_LOOK_READY.",
+        "role_unit": "rm-codex-job-865eb94de2964361b2f90276f7b09b94",
+        "ts": "2026-12-16T04:12:22Z",
+        "tsn": 1797394342013859757
+      },
+      "reason": "Source maker/table/reader already repaired at ea48c7c5a0c8; historical maker reproduces record failure, all 38 current bar sources resolve, focused regressions pass, sealed December 11 blind PASS records prove the retry completed. Fresh reads now complete for all three earlier repair commits; reader test gap repaired at 2fb829201549fb433b0c475fc21d2b8431a4eb96, both plants red and real maker green. No production change or new retry needed."
+    },
+    {
+      "index": 19,
+      "id": "RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST",
+      "ask": "Let the art judge settle the art rows that do not need him, and build one big picture grid of the rest for his quick scroll",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-fd7719dd39ac429bb9a362611c30a858.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858",
+        "index": 19,
+        "id": "RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST",
+        "unit": "rm-codex-job-fd7719dd39ac429bb9a362611c30a858",
+        "at": 1797400970.4895127,
+        "host": "SteveDesktop",
+        "events_bytes": 2399039,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-fd7719dd39ac429bb9a362611c30a858.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 20,
+      "id": "RIMMANDRAKE_LAUNCH_THE_ART_PICK_GRID_WORKER_BRIEF_HOME",
+      "ask": "Launch the art pick grid worker (brief: /home/mandrake/.seat-tmp/BENCH/claude-1000/-home-mandrake-rm-bench/4f21552e-c6c7-4d80-86ad-fa23fa517de0/scratchpad/b_art.md, item RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST, opus, Archmagi) as soon as Archmagi accepts a launch; refused twice at 7:40 and 7:44 PM PST 2026-12-10 behind the waiter mod:Pyrelands:0.1.0",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_LAUNCH_THE_ART_PICK_GRID_WORKER_BRIEF_HOME",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_LAUNCH_THE_ART_PICK_GRID_WORKER_BRIEF_HOME",
+        "sha": "a11d54c263",
+        "noCode": "Art pick grid worker actually started through work_router.py send with provider codex, per the current user order to use Codex and never launch Claude: rm-codex-job-fd7719dd39ac429bb9a362611c30a858 on SteveDesktop. Its run.json names RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST and its events.jsonl has positive output. Evidence /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/worker-starts.json and /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl. The build item remains owned by that worker.",
+        "reason": "direct line",
+        "role_unit": "rm-codex-job-9d9d926c0632493db3b4ebc432b9373d",
+        "ts": "2026-12-16T06:09:35Z",
+        "tsn": 1797401375583578840
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 21,
+      "id": "RIMMANDRAKE_CENSUS_WHICH_PIPELINE_COMPONENTS_HAVE_A_PYTHON",
+      "ask": "Census which pipeline components have a Python check of the form of their inputs and outputs at the joint, and which do not (tonight: a judge verdict of None found only after the run, zero-look launches counted as looks, a launcher default game written to a run record)",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_CENSUS_WHICH_PIPELINE_COMPONENTS_HAVE_A_PYTHON",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "close",
+        "id": "RIMMANDRAKE_CENSUS_WHICH_PIPELINE_COMPONENTS_HAVE_A_PYTHON",
+        "sha": "60174be71d",
+        "uncheckedLifted": true,
+        "reason": "direct line: Pipeline joint checks census: repair two door form faults",
+        "role_unit": "rm-detached-bench-rimmandrake-census-which-pipeline-compon-1797351947",
+        "perRuling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+        "why": "Conductor: his order to confirm Python checks before and after each pipeline module",
+        "ranBy": "BENCH",
+        "ts": "2026-12-15T17:05:57Z",
+        "tsn": 1797354357765957109
+      },
+      "reason": "direct line: Pipeline joint checks census: repair two door form faults"
+    },
+    {
+      "index": 22,
+      "id": "RIMMANDRAKE_WHEN_CODEX_JOB_RM_CODEX_JOB_9565ED28_ENDS_ON",
+      "ask": "When Codex job rm-codex-job-9565ed28 ends on its stop order: confirm Steve1 is free, read what RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL left open, and unblock its two blocked child tickets (port every mod scene; upgrade live-test skills), each with an acceptance test and an end condition",
+      "state": "superseded",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_WHEN_CODEX_JOB_RM_CODEX_JOB_9565ED28_ENDS_ON",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "supersede",
+        "id": "RIMMANDRAKE_WHEN_CODEX_JOB_RM_CODEX_JOB_9565ED28_ENDS_ON",
+        "by": "RIMMANDRAKE_PORT_EVERY_MOD_SCENE_TO_LIBRARY_AND_RANGE",
+        "reason": "All three asks are overtaken: RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL (what it says to read) closed 4669ed04b4; its two named blocked children were unblocked by list_dispatch on 2026-12-12T03:39:44Z (ledger: 'Unblocked RIMMANDRAKE_PORT_EVERY_MOD_SCENE_TO_LIBRARY_AND_RANGE by program'), and RIMMANDRAKE_UPGRADE_LIVE_TEST_SKILLS_FOR_QUIET_RANGE (the real child; the brief's exact name UPGRADE_LIVE_TEST_SKILLS was never filed) closed at 1a8224ebc4. Steve1-free was a point-in-time 2026-12-11 condition, now moot. The only remaining live work under this ticket's ask is RIMMANDRAKE_PORT_EVERY_MOD_SCENE_TO_LIBRARY_AND_RANGE itself, which carries on (doing/BLOCKED on its 9 per-mod port children, each with its own acceptance test range_live.py check <Mod>).",
+        "why": "stale-ticket sweep: dispatch tick already did the only actionable part (unblock); remainder is the one item it names",
+        "ts": "2026-12-16T05:14:27Z",
+        "tsn": 1797398067902631000
+      },
+      "reason": "All three asks are overtaken: RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL (what it says to read) closed 4669ed04b4; its two named blocked children were unblocked by list_dispatch on 2026-12-12T03:39:44Z (ledger: 'Unblocked RIMMANDRAKE_PORT_EVERY_MOD_SCENE_TO_LIBRARY_AND_RANGE by program'), and RIMMANDRAKE_UPGRADE_LIVE_TEST_SKILLS_FOR_QUIET_RANGE (the real child; the brief's exact name UPGRADE_LIVE_TEST_SKILLS was never filed) closed at 1a8224ebc4. Steve1-free was a point-in-time 2026-12-11 condition, now moot. The only remaining live work under this ticket's ask is RIMMANDRAKE_PORT_EVERY_MOD_SCENE_TO_LIBRARY_AND_RANGE itself, which carries on (doing/BLOCKED on its 9 per-mod port children, each with its own acceptance test range_live.py check <Mod>)."
+    },
+    {
+      "index": 23,
+      "id": "RIMMANDRAKE_WHEN_THE_IGNITION_CERTIFICATE_FIX_RIMMANDRAKE_FIX",
+      "ask": "When the Ignition certificate fix (RIMMANDRAKE_FIX_CERTIFICATE_RERUN_LOOPS_ON_OWN_COMMIT_IGNITION) lands: check that the eleven stale coverage:Lanterns waiting entries are gone from Archmagi's waiting list, and that Ignition gets a real judge look",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_WHEN_THE_IGNITION_CERTIFICATE_FIX_RIMMANDRAKE_FIX --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_WHEN_THE_IGNITION_CERTIFICATE_FIX_RIMMANDRAKE_FIX.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-a605f899f44646adba70d946081097ec.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/a605f899f44646adba70d946081097ec",
+        "index": 23,
+        "id": "RIMMANDRAKE_WHEN_THE_IGNITION_CERTIFICATE_FIX_RIMMANDRAKE_FIX",
+        "unit": "rm-codex-job-a605f899f44646adba70d946081097ec",
+        "at": 1797401002.9260178,
+        "host": "SteveDesktop",
+        "events_bytes": 2380292,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-a605f899f44646adba70d946081097ec.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 24,
+      "id": "RIMMANDRAKE_BLIND_JUDGE_REPAIR_BY_HAND_AFTER_THE_ROOM_WORKER",
+      "ask": "Blind judge repair, by hand, after the room worker lands (same file judge_beside.py): one planted-fault pass for each check with no re-hunt of a repaired check; no blind hunt of the offline check of a bar that a live scene decides (it reads LATER STAGE); the full round stays for pure logic",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_BLIND_JUDGE_REPAIR_BY_HAND_AFTER_THE_ROOM_WORKER --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_BLIND_JUDGE_REPAIR_BY_HAND_AFTER_THE_ROOM_WORKER.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-4fdc8143ced34c0d83f3becaaa12f92d.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/4fdc8143ced34c0d83f3becaaa12f92d",
+        "index": 24,
+        "id": "RIMMANDRAKE_BLIND_JUDGE_REPAIR_BY_HAND_AFTER_THE_ROOM_WORKER",
+        "unit": "rm-codex-job-4fdc8143ced34c0d83f3becaaa12f92d",
+        "at": 1797401042.6264658,
+        "host": "SteveDesktop",
+        "events_bytes": 1213404,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-4fdc8143ced34c0d83f3becaaa12f92d.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 25,
+      "id": "RIMMANDRAKE_AFTER_THE_ROOM_WORKER_RIMMANDRAKE_BLIND_JUDGE",
+      "ask": "After the room worker (RIMMANDRAKE_BLIND_JUDGE_ROOM_HOLD_THE_SOURCE_TREE_THE_SCOPE) lands: clear DirectSun's stop and see a fresh blind look run its checks in the room",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_AFTER_THE_ROOM_WORKER_RIMMANDRAKE_BLIND_JUDGE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_AFTER_THE_ROOM_WORKER_RIMMANDRAKE_BLIND_JUDGE",
+        "sha": "2b4a622803282d9b66b68ae8d89881c799781822",
+        "reason": "Already complete: the December 11 independent blind judge ran all twelve offline checks in the repaired room. Sealed PASS records cover all original missing-file clauses. Published evidence only; no production code or control switch changed.",
+        "noRemainder": "The requested room stop-clear and blind room check completed. The separate later walk-save item RIMMANDRAKE_REBUILD_DIRECTSUN_WALK_SAVE_AND_VERIFY_LOOK_READY retains its own scope.",
+        "role_unit": "rm-codex-job-df05a8717b16457daaf565f158c63818",
+        "why": "Current-main audit verified the original sealed results and actual judge tool output; close this completed historical outcome.",
+        "ts": "2026-12-16T06:20:24Z",
+        "tsn": 1797402024252476661
+      },
+      "reason": "Already complete: the December 11 independent blind judge ran all twelve offline checks in the repaired room. Sealed PASS records cover all original missing-file clauses. Published evidence only; no production code or control switch changed."
+    },
+    {
+      "index": 26,
+      "id": "RIMMANDRAKE_AFTER_THE_DISPATCHER_WORKER_REPORTS_POINT_THE",
+      "ask": "After the dispatcher worker reports: point the ticket scheduler and the other heavy timer jobs at its current-state index, one worker, using the two waste-read pages",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_AFTER_THE_DISPATCHER_WORKER_REPORTS_POINT_THE --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_AFTER_THE_DISPATCHER_WORKER_REPORTS_POINT_THE.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-ed9f46766fcc4aec9b23419bb7338337.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/ed9f46766fcc4aec9b23419bb7338337",
+        "index": 26,
+        "id": "RIMMANDRAKE_AFTER_THE_DISPATCHER_WORKER_REPORTS_POINT_THE",
+        "unit": "rm-codex-job-ed9f46766fcc4aec9b23419bb7338337",
+        "at": 1797401093.7797787,
+        "host": "SteveDesktop",
+        "events_bytes": 551737,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-ed9f46766fcc4aec9b23419bb7338337.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 27,
+      "id": "RIMMANDRAKE_BUILD_THE_COST_LINE_FOR_EACH_TIMER_JOB_RECORD",
+      "ask": "Build the cost line for each timer job: record wall time, CPU and peak memory of each run, and alarm when a job passes its own stated line",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_BUILD_THE_COST_LINE_FOR_EACH_TIMER_JOB_RECORD",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_BUILD_THE_COST_LINE_FOR_EACH_TIMER_JOB_RECORD",
+        "sha": "a88b6d99eac2e9394ef5266bfefd406641415f38",
+        "uncheckedLifted": true,
+        "reason": "Eight timer cost acceptance cases pass and all six promises are covered. Production records on Archmagi and SteveDesktop retain wall, CPU, peak bytes, invocation, result and own line; Operations fleet reading is MEASURED with no unread sources. Sealed reader repair a88b6d99eac2; evidence: /home/mandrake/rm/runs/conductor_jobs/6b8fc20d18934b979826de879d897333/RESULT.md.",
+        "live": "unit=rm-publish-watchdog.timer reading=/home/mandrake/.local/state/rimmandrake/timer_cost/runs.sqlite3 max_age=180s",
+        "role_unit": "rm-codex-job-6b8fc20d18934b979826de879d897333",
+        "ts": "2026-12-16T04:26:34Z",
+        "tsn": 1797395194684839421
+      },
+      "reason": "Eight timer cost acceptance cases pass and all six promises are covered. Production records on Archmagi and SteveDesktop retain wall, CPU, peak bytes, invocation, result and own line; Operations fleet reading is MEASURED with no unread sources. Sealed reader repair a88b6d99eac2; evidence: /home/mandrake/rm/runs/conductor_jobs/6b8fc20d18934b979826de879d897333/RESULT.md."
+    },
+    {
+      "index": 28,
+      "id": "RIMMANDRAKE_BUILD_THE_QUEUE_OF_OWED_WASTE_READS_FOR_PIPELINE",
+      "ask": "Build the queue of owed waste reads for pipeline files read before 2026-12-11 (timer-run and largest first; a FLAG does not close a file to it); maturation.py's whole read goes first once the dispatcher worker frees the file",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_BUILD_THE_QUEUE_OF_OWED_WASTE_READS_FOR_PIPELINE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_BUILD_THE_QUEUE_OF_OWED_WASTE_READS_FOR_PIPELINE",
+        "sha": "4f651f82d4d539c9ba3fdbd8558effb2c22805b9",
+        "reason": "The ordered waste-read queue and its evidence are landed; runtime code did not change.",
+        "noRemainder": "Queue construction is complete. The separately requested future whole-file reads remain on RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT.",
+        "role_unit": "rm-codex-job-7867a940a2704e30bd131eeb51ebb03e",
+        "why": "Close the queue-building line with the tested and published records.",
+        "ts": "2026-12-16T04:13:17Z",
+        "tsn": 1797394397329350581
+      },
+      "reason": "The ordered waste-read queue and its evidence are landed; runtime code did not change."
+    },
+    {
+      "index": 29,
+      "id": "RIMMANDRAKE_FIX_STOP_3_OF_THE_JUDGE_LOOP_FILES_THAT",
+      "ask": "Fix stop 3 of the judge loop: files that other runs landed between two fixes must not count as files the two bars share (DirectSun 2026-12-11)",
+      "state": "ready",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_FIX_STOP_3_OF_THE_JUDGE_LOOP_FILES_THAT --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_FIX_STOP_3_OF_THE_JUDGE_LOOP_FILES_THAT.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-654fd377223641589ba66856430f8ef6.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/654fd377223641589ba66856430f8ef6",
+        "index": 29,
+        "id": "RIMMANDRAKE_FIX_STOP_3_OF_THE_JUDGE_LOOP_FILES_THAT",
+        "unit": "rm-codex-job-654fd377223641589ba66856430f8ef6",
+        "at": 1797401130.951142,
+        "host": "SteveDesktop",
+        "events_bytes": 1452155,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-654fd377223641589ba66856430f8ef6.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 30,
+      "id": "RIMMANDRAKE_TRACE_HOW_THE_LINT_BREAKING_COMMITS_REACHED_MAIN",
+      "ask": "Trace how the lint-breaking commits reached main past the publish door (left open by the window before, 6:24 AM PST 2026-12-11)",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_TRACE_HOW_THE_LINT_BREAKING_COMMITS_REACHED_MAIN",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_TRACE_HOW_THE_LINT_BREAKING_COMMITS_REACHED_MAIN",
+        "sha": "be7925d5499161bacf800f4a6df5831c122e7f1c",
+        "reason": "Traced introducing commits to recorded PUBLISHED doors with deferred lints. The existing style-gate repair dc9787f4b75c is on origin/main. The existing gate-order check is red against the repair parent and green on current code; changed-file faults are refused and valid cases stay green. Published evidence only; production code unchanged.",
+        "noRemainder": "The historical trace and current regression evidence complete the direct line.",
+        "role_unit": "rm-codex-job-ff3268b111fc45bd917a6d1dcd3cefd0",
+        "ts": "2026-12-16T03:46:55Z",
+        "tsn": 1797392815989440820
+      },
+      "reason": "Traced introducing commits to recorded PUBLISHED doors with deferred lints. The existing style-gate repair dc9787f4b75c is on origin/main. The existing gate-order check is red against the repair parent and green on current code; changed-file faults are refused and valid cases stay green. Published evidence only; production code unchanged."
+    },
+    {
+      "index": 31,
+      "id": "RIMMANDRAKE_JUDGE_LOOP_AFTER_A_FIX_THAT_REBUILDS_THE_MOD",
+      "ask": "Judge loop: after a fix that rebuilds the mod and restarts the game, restage and go on; today the loop ends real_stop on the cut bridge (FlowWorks looks 8cb80e and 805b2d, 2026-12-11, both ended this way after their fix landed). By hand after the room worker frees judge_beside.py",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_JUDGE_LOOP_AFTER_A_FIX_THAT_REBUILDS_THE_MOD",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_JUDGE_LOOP_AFTER_A_FIX_THAT_REBUILDS_THE_MOD",
+        "sha": "c62f6d746a7c6a2a26b2eba0f35688d2262845dc",
+        "reason": "Stale direct line: the December 11 fix already repairs the exact FlowWorks cut bridge and rereads the restarted game token. Current origin/main also deploys, reloads and restages through the checked preflight path. No code changed in this job. model=Codex",
+        "noRemainder": "The offline item is satisfied by the current code and checks; no live game is needed to verify the transport recovery defect.",
+        "role_unit": "rm-codex-job-d754cd914e6e4e13b0bfc2c5a87ffe1d",
+        "ts": "2026-12-16T03:56:17Z",
+        "tsn": 1797393377470627439
+      },
+      "reason": "Stale direct line: the December 11 fix already repairs the exact FlowWorks cut bridge and rereads the restarted game token. Current origin/main also deploys, reloads and restages through the checked preflight path. No code changed in this job. model=Codex"
+    },
+    {
+      "index": 32,
+      "id": "RIMMANDRAKE_LIST_DISPATCH_PY_MAKE_THE_TEN_FIXES_OF_ITS",
+      "ask": "list_dispatch.py: make the ten fixes of its waste read, one landing each (shared ledger scan)",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_LIST_DISPATCH_PY_MAKE_THE_TEN_FIXES_OF_ITS",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "close",
+        "id": "RIMMANDRAKE_LIST_DISPATCH_PY_MAKE_THE_TEN_FIXES_OF_ITS",
+        "sha": "98b4f2a742",
+        "reason": "All ten fixes are already implemented and current checks pass. Fix 8 retains explicit-path pause readers used by current fixture tests; obsolete writers are gone. The completed sibling line records the fresh read and both historical tick timings. No remaining code work. model=Codex",
+        "noCode": "Verified stale duplicate: all ten list_dispatch waste fixes already stand on origin/main, completed under RIMMANDRAKE_LAUNCH_THE_LIST_DISPATCH_PY_WASTE_FIXES_WHEN on 2026-12-11; no code changes are needed.; evidence: /home/mandrake/rm/runs/conductor_jobs/ecd193d873be415ebc7b92cad30e34eb/verification.log: all 12 original fix and wiring commits are ancestors of origin/main 98b4f2a742; selftest_list_dispatch PASS (0 fail), selftest_list_dispatch_one_gate PASS (0 fail), selftest_pipe_off_end ALL PASS (12), overlay PASS (0 fail).",
+        "role_unit": "rm-codex-job-ecd193d873be415ebc7b92cad30e34eb",
+        "perRuling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+        "why": "list_dispatch.py: make the ten fixes of its waste read, one landing each (shared ledger scan)",
+        "ts": "2026-12-16T03:47:43Z",
+        "tsn": 1797392863415519384
+      },
+      "reason": "All ten fixes are already implemented and current checks pass. Fix 8 retains explicit-path pause readers used by current fixture tests; obsolete writers are gone. The completed sibling line records the fresh read and both historical tick timings. No remaining code work. model=Codex"
+    },
+    {
+      "index": 33,
+      "id": "RIMMANDRAKE_DESIGN_THE_CURRENT_STATE_INDEX_FOR_EACH_LEDGER",
+      "ask": "Design the current-state index for each ledger item, one for the ticket scheduler and ops_watch (both waste-read pages name what it must keep); after the dispatcher worker frees model.py",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_DESIGN_THE_CURRENT_STATE_INDEX_FOR_EACH_LEDGER",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_DESIGN_THE_CURRENT_STATE_INDEX_FOR_EACH_LEDGER",
+        "sha": "3a6cc68794",
+        "reason": "Need already satisfied on origin/main by RIMMANDRAKE_SHARED_CURRENT_STATE_INDEX_OF_THE_LEDGER_GET_IT (design/specs/2026-12-12-ledger-current-state/boundary.md, commits 06a30a8b54, 1703310745, d137fcfec5, 3a6cc68794); stale duplicate ticket noted in design/RimMandrake/rulings_audit_2026-12-14.tables.md line 128.",
+        "noRemainder": "Already designed, built, verified, and adopted in list_dispatch.py and ops_watch.py via RIMMANDRAKE_SHARED_CURRENT_STATE_INDEX_OF_THE_LEDGER_GET_IT (commits 06a30a8b54, 1703310745, d137fcfec5, 3a6cc68794); no code change needed.",
+        "role_unit": "rm-gemini-job-fcf716e60882466d8b5cfd06541886f2",
+        "why": "Stale duplicate line closed with command evidence: shared current-state index designed, tested (15/15 promises PASS), marked CLEAN, and running live in list_dispatch.py and ops_watch.py.",
+        "ts": "2026-12-16T03:51:01Z",
+        "tsn": 1797393061063494690
+      },
+      "reason": "Need already satisfied on origin/main by RIMMANDRAKE_SHARED_CURRENT_STATE_INDEX_OF_THE_LEDGER_GET_IT (design/specs/2026-12-12-ledger-current-state/boundary.md, commits 06a30a8b54, 1703310745, d137fcfec5, 3a6cc68794); stale duplicate ticket noted in design/RimMandrake/rulings_audit_2026-12-14.tables.md line 128."
+    },
+    {
+      "index": 34,
+      "id": "RIMMANDRAKE_MOVE_THE_TIP_CHECK_TO_STEVEDESKTOP_AND_MAKE",
+      "ask": "Move the tip check to SteveDesktop and make Archmagi copy the pointer from it (the reverse of pointer_pull.py today); start it when the door worker RIMMANDRAKE_DOOR_AND_TEST_SELECTION_STYLE_FAULTS_STOP_AT_THE ends, since both touch the tip check; readings of 9:12 AM PST 2026-12-11: Archmagi load 2.2 per CPU, SteveDesktop 0.14 per CPU, last tip check 54 min",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_MOVE_THE_TIP_CHECK_TO_STEVEDESKTOP_AND_MAKE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "close",
+        "id": "RIMMANDRAKE_MOVE_THE_TIP_CHECK_TO_STEVEDESKTOP_AND_MAKE",
+        "sha": "17b017adf8d951a0e3ad1e609a0bb2fd6e19bf32",
+        "uncheckedLifted": true,
+        "reason": "direct line: Tip check stays on Archmagi: side-by-side trial on SteveDesktop reads DO NOT MOVE",
+        "role_unit": "rm-detached-bench-rimmandrake-move-the-tip-check-to-steved-1797347929",
+        "perRuling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+        "why": "Conductor: his order to determine by evidence whether the tip check moves",
+        "ranBy": "BENCH",
+        "ts": "2026-12-15T19:23:01Z",
+        "tsn": 1797362581131571736
+      },
+      "reason": "direct line: Tip check stays on Archmagi: side-by-side trial on SteveDesktop reads DO NOT MOVE"
+    },
+    {
+      "index": 35,
+      "id": "RIMMANDRAKE_INSTALL_HIS_THREE_APPROVED_DIAGONAL_VIEWS_CRIMSON",
+      "ask": "Install his three approved diagonal views (Crimson Opee back, swimming Blarth, young Klorslug) and queue the Iliss redraw (his picks of 2026-12-11)",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_INSTALL_HIS_THREE_APPROVED_DIAGONAL_VIEWS_CRIMSON --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_INSTALL_HIS_THREE_APPROVED_DIAGONAL_VIEWS_CRIMSON.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-2072b0b15cbb43e393a0a1882dfb9153.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/2072b0b15cbb43e393a0a1882dfb9153",
+        "index": 35,
+        "id": "RIMMANDRAKE_INSTALL_HIS_THREE_APPROVED_DIAGONAL_VIEWS_CRIMSON",
+        "unit": "rm-codex-job-2072b0b15cbb43e393a0a1882dfb9153",
+        "at": 1797401199.9012706,
+        "host": "SteveDesktop",
+        "events_bytes": 1617776,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-2072b0b15cbb43e393a0a1882dfb9153.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 36,
+      "id": "RIMMANDRAKE_QUEUE_THE_ILISS_SOUTH_AND_NORTH_REDRAW_IN_THE",
+      "ask": "Queue the Iliss south and north redraw in the art pipeline with his words of 2026-12-11 (turn both views further toward south and north; they are mostly horizontal now), and deploy the five installed diagonal views of dfe9272ce87d to the games when no visit holds them",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_QUEUE_THE_ILISS_SOUTH_AND_NORTH_REDRAW_IN_THE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "Read installed and redraw state, then deploy only when an authorized live run can take the games; preserve later art picks.",
+      "blocker": "LIVE DEPLOY",
+      "disposition": "LEFT_OPEN",
+      "reason": "The whole ask includes deployment of the five installed views to games and a later Blixus redraw addition."
+    },
+    {
+      "index": 37,
+      "id": "RIMMANDRAKE_WRITE_AND_STAGE_UTILITYCREATURES_WALK_STAGE_JSON",
+      "ask": "Write and stage UtilityCreatures walk_stage.json so its pre_human stage unblocks (tick of 9:52 AM PST 2026-12-11 reads BLOCKED)",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_WRITE_AND_STAGE_UTILITYCREATURES_WALK_STAGE_JSON",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "Read the standing seven-station walk and record any still-owed staging on an authorized game.",
+      "blocker": "LIVE STAGING",
+      "disposition": "LEFT_OPEN",
+      "reason": "The whole ask includes staging UtilityCreatures walk_stage.json in a game."
+    },
+    {
+      "index": 38,
+      "id": "RIMMANDRAKE_PRE_REVIEW_THE_34_NARROW_BACK_PICK_PAGES_115",
+      "ask": "Pre-review the 34 narrow-back pick pages (115 rows, D:\\ClaudeWork\\rimmandrake\\showings\\owner_looks_20261211\\narrow_back_views) with gpt_consult.py and my own look, drop rows his picks of 2026-12-11 already answer (Klorslug_j, Blarth swimming, CrimsonOpee), then show him; and get his keep or redraw on the Blixus swimming side view and keep or revert on the Murrin catch (both pages opened for him 10:24 AM PST 2026-12-11)",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_PRE_REVIEW_THE_34_NARROW_BACK_PICK_PAGES_115",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/fleet-runs.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "item": "RIMMANDRAKE_PRE_REVIEW_THE_34_NARROW_BACK_PICK_PAGES_115",
+        "provider": "Codex",
+        "unit": "rm-codex-job-939a0828412847e388623cfcaf29b569",
+        "at": 1797399876.0,
+        "ended": null,
+        "status": "running",
+        "host": "SteveDesktop",
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-939a0828412847e388623cfcaf29b569.json",
+        "events_bytes": 1222069,
+        "job": "/home/mandrake/rm/runs/conductor_jobs/939a0828412847e388623cfcaf29b569"
+      },
+      "reason": "An existing whole-job worker was already running at the fleet reading; no duplicate worker launched."
+    },
+    {
+      "index": 39,
+      "id": "RIMMANDRAKE_DIG_DEEP_INTO_WRECKEDMACHINES_TWO_BLIND_LOOKS",
+      "ask": "Dig deep into WreckedMachines: two blind looks ended 'Cannot allocate memory' with no record (8:40 AM and 9:57 AM PST 2026-12-11, the second after 8 s at 74 MB with 17 GB available); find the cause with the traceback that c84297a94c96 now keeps, fix it, and see a look reach a verdict",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_DIG_DEEP_INTO_WRECKEDMACHINES_TWO_BLIND_LOOKS",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_DIG_DEEP_INTO_WRECKEDMACHINES_TWO_BLIND_LOOKS",
+        "sha": "3c48de8138",
+        "noCode": "its end is met: WreckedMachines judge looks reach verdicts (47 records in design/concepts/WreckedMachines/version/judge_looks/verdicts.jsonl, last PASS 2026-12-13T18:56Z, commit d1d45c75ed) and the mod stands at passed; the cause of the two 'Cannot allocate memory' ends of 2026-12-11 was not found",
+        "reason": "direct line",
+        "why": "delegated: close a stale line with proof, on his order to check its relevance",
+        "ts": "2026-12-15T03:13:11Z",
+        "tsn": 1797304391285587170
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 40,
+      "id": "RIMMANDRAKE_CUT_MATURATION_DISPATCH_SYNC_CLONE_S_COST_6_TO",
+      "ask": "Cut maturation_dispatch.sync_clone's cost (6 to 43 s of each dispatch tick, measured by the dispatcher worker 2026-12-11, journal line 'tick seconds:'); start after the SteveDesktop two-disk work ends",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_CUT_MATURATION_DISPATCH_SYNC_CLONE_S_COST_6_TO",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_CUT_MATURATION_DISPATCH_SYNC_CLONE_S_COST_6_TO",
+        "sha": "dad75cd6e6171ac9efdfa213754a0c4225af7917",
+        "reason": "Removed repeated whole-tree dirty probes and irrelevant overlay searches. Red-first tests: unrelated reads 3 to 0, expression child walks 1008 to 0; real Archmagi A/B preserved decisions, scoped grep from 35110 to 1720 tracked paths and saved 0.15 to 0.71 seconds in overlay verification. Full sync suites pass; sealed test-gap repairs 5eefdcfefb45 and e64499c98528; prior production-file flags honored. Implementation commits 7eb98f63befa and 9d3a09a04faa, wiring dad75cd6e617. Full-tick savings after overlay deployment are unverified.",
+        "role_unit": "rm-codex-job-f33e9965f70f4c0e8678356b76d7f622",
+        "ts": "2026-12-16T04:33:47Z",
+        "tsn": 1797395627219279263
+      },
+      "reason": "Removed repeated whole-tree dirty probes and irrelevant overlay searches. Red-first tests: unrelated reads 3 to 0, expression child walks 1008 to 0; real Archmagi A/B preserved decisions, scoped grep from 35110 to 1720 tracked paths and saved 0.15 to 0.71 seconds in overlay verification. Full sync suites pass; sealed test-gap repairs 5eefdcfefb45 and e64499c98528; prior production-file flags honored. Implementation commits 7eb98f63befa and 9d3a09a04faa, wiring dad75cd6e617. Full-tick savings after overlay deployment are unverified."
+    },
+    {
+      "index": 41,
+      "id": "RIMMANDRAKE_TURN_WRECKEDMACHINES_BACK_ON_PIPE_ON",
+      "ask": "Turn WreckedMachines back on (./pipe on WreckedMachines) when the verified pointer passes a4c5c3c5844b, void its looks e1e35519ac9e and fd5b2dd63e44, and watch one look reach lane 2",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_TURN_WRECKEDMACHINES_BACK_ON_PIPE_ON",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_TURN_WRECKEDMACHINES_BACK_ON_PIPE_ON",
+        "sha": "a11d54c263",
+        "noCode": "Historical activation/look follow-up is complete: WreckedMachines 0.1.0 passed 2026-12-13T15:23:14-08:00 at 092ab5896f15adb0e58952adbcadab5b0e820a3b, with owner Pass now and three lane2 planted-result rows on origin/main. No current switch changed. python3 /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/prove_resolved.py -> PASS 5 resolved direct-line promises; output /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/resolved-proof.log",
+        "reason": "direct line",
+        "role_unit": "rm-codex-job-9d9d926c0632493db3b4ebc432b9373d",
+        "ts": "2026-12-16T06:09:02Z",
+        "tsn": 1797401342972769218
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 42,
+      "id": "RIMMANDRAKE_OFFER_HIM_THE_UTILITYCREATURES_WALK_AND_STAGE",
+      "ask": "Offer him the UtilityCreatures walk and stage UtilityCreatures_0.1.0_walk_v6 on a free game when he says to (two fresh judges read the stations, sealed looks e6a6a6 and baf033)",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_OFFER_HIM_THE_UTILITYCREATURES_WALK_AND_STAGE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_OFFER_HIM_THE_UTILITYCREATURES_WALK_AND_STAGE",
+        "sha": "a11d54c263",
+        "noCode": "UtilityCreatures 0.1.0 walk already completed: published passes/0.1.0.json records full pass 2026-12-11T14:04:12-08:00 at a14daada14a491a5497f7f019165bde57d3d3a1a; seven stations present. python3 /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/prove_resolved.py -> PASS 3 resolved direct-line promises; output /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/resolved-proof.log",
+        "reason": "direct line",
+        "role_unit": "rm-codex-job-9d9d926c0632493db3b4ebc432b9373d",
+        "ts": "2026-12-16T06:05:52Z",
+        "tsn": 1797401152137381260
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 43,
+      "id": "RIMMANDRAKE_DECIDE_WHETHER_THE_MATURATION_TICK_S_SYNC_CLONE",
+      "ask": "Decide whether the Maturation tick's sync_clone step (6 to 43 s of each live tick) gets its own job; read 'tick seconds:' in the dispatch journal first",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_DECIDE_WHETHER_THE_MATURATION_TICK_S_SYNC_CLONE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_DECIDE_WHETHER_THE_MATURATION_TICK_S_SYNC_CLONE",
+        "sha": "d713ef4ac956467ce9ff5a9cb4a1faceb2e1eedf",
+        "reason": "Decision: no separate sync job. After dad75cd6e617 deployed, 17 completed ticks match the dispatch journal: sync_clone 4.8-8.2 seconds, median 6.3; measured tick phases 26.3-39.4 seconds on the installed 60-second timer. Excluded 64 ticks running older verified code. Keeping sync before gather preserves ordered clone and ledger writes; the sample shows no cadence pressure for a split. No production code changed. Heavy landing load was not sampled.",
+        "noRemainder": "The ticket asks for a decision; the decision and its evidence are recorded.",
+        "role_unit": "rm-codex-job-4134a2df538640959b9498453ac22392",
+        "ts": "2026-12-16T05:51:20Z",
+        "tsn": 1797400280102041482
+      },
+      "reason": "Decision: no separate sync job. After dad75cd6e617 deployed, 17 completed ticks match the dispatch journal: sync_clone 4.8-8.2 seconds, median 6.3; measured tick phases 26.3-39.4 seconds on the installed 60-second timer. Excluded 64 ticks running older verified code. Keeping sync before gather preserves ordered clone and ledger writes; the sample shows no cadence pressure for a split. No production code changed. Heavy landing load was not sampled."
+    },
+    {
+      "index": 44,
+      "id": "RIMMANDRAKE_LAUNCH_THE_WASTE_READ_OF_MATURATION_PY_AND_BUILD",
+      "ask": "Launch the waste read of maturation.py (and build the queue of owed waste reads) when a Claude slot or load room opens; also relaunch the list_dispatch.py waste fixes (brief D:\\ClaudeWork\\rimmandrake\\conductor\\list_dispatch_waste_fix_brief_20261211b.md), refused for load at 12:31 PM PST",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_LAUNCH_THE_WASTE_READ_OF_MATURATION_PY_AND_BUILD",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_LAUNCH_THE_WASTE_READ_OF_MATURATION_PY_AND_BUILD",
+        "sha": "5e96b7234c",
+        "reason": "Current evidence proves every requested launch and queue-building need is already served. Queue reconstruction passes; list_dispatch and one_gate suites PASS with zero failures; pipe_off_end ALL PASS (12). Original b brief recovered from Archmagi and its shared-index addendum is implemented. model=Codex",
+        "noCode": "Stale launch request: maturation.py received a whole waste-and-rot read on December 12, the ordered owed-read queue landed at 4f651f82d4, and all ten list_dispatch waste fixes plus both fresh-reader repairs are on origin/main. No source change or provider launch is needed.; evidence: /home/mandrake/rm/runs/conductor_jobs/40ac68f2a886438cb5929db1a672c18c/verification.log",
+        "noRemainder": "This launch request owes no further work. The 365 future whole-file reads remain on RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT.",
+        "role_unit": "rm-codex-job-40ac68f2a886438cb5929db1a672c18c",
+        "why": "Close the stale launch request with current origin/main evidence; preserve the separate owed-read backlog.",
+        "ts": "2026-12-16T04:42:55Z",
+        "tsn": 1797396175972292659
+      },
+      "reason": "Current evidence proves every requested launch and queue-building need is already served. Queue reconstruction passes; list_dispatch and one_gate suites PASS with zero failures; pipe_off_end ALL PASS (12). Original b brief recovered from Archmagi and its shared-index addendum is implemented. model=Codex"
+    },
+    {
+      "index": 45,
+      "id": "RIMMANDRAKE_READ_WHY_SRC_RIMMANDRAKE_RIMFLOW_SELFTEST",
+      "ask": "Read why src/RimMandrake/rimflow/selftest_delegated_digest.py runs to a 600 s timeout (reported by the ops_watch worker 2026-12-11; seen at 50 percent CPU for 142 s at 12:18 PM PST) and fix or drop it",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_READ_WHY_SRC_RIMMANDRAKE_RIMFLOW_SELFTEST",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_READ_WHY_SRC_RIMMANDRAKE_RIMFLOW_SELFTEST",
+        "sha": "98b4f2a742",
+        "reason": "Stale timeout report: /usr/bin/time -p python3 src/RimMandrake/rimflow/selftest_delegated_digest.py completed with 0 failure(s), EXIT: 0, real 47.08, user 38.73, sys 7.20. An independent diagnostic invocation passed in 55.424 s, baseline.log beside acceptance.log. Both exercised test_real and all fixture cases. No code changed. Historical cause not established; no remaining reproducible fault. model=Codex",
+        "noCode": "The reported timeout is absent on current origin/main 98b4f2a7420ee116d78c63974f7d2d271b3397b3; retain the passing selftest without code edits.; evidence: /home/mandrake/rm/runs/conductor_jobs/e5dbfaa7191e4c399283a41c7560aa53/acceptance.log",
+        "noRemainder": "Current full selftest passes; no live game, bridge, or owner decision is needed.",
+        "role_unit": "rm-codex-job-e5dbfaa7191e4c399283a41c7560aa53",
+        "ts": "2026-12-16T03:46:07Z",
+        "tsn": 1797392767828862542
+      },
+      "reason": "Stale timeout report: /usr/bin/time -p python3 src/RimMandrake/rimflow/selftest_delegated_digest.py completed with 0 failure(s), EXIT: 0, real 47.08, user 38.73, sys 7.20. An independent diagnostic invocation passed in 55.424 s, baseline.log beside acceptance.log. Both exercised test_real and all fixture cases. No code changed. Historical cause not established; no remaining reproducible fault. model=Codex"
+    },
+    {
+      "index": 46,
+      "id": "RIMMANDRAKE_COMPARE_THE_SENSE_UNIT_S_CPU_OVER_2026_12",
+      "ask": "Compare the sense unit's CPU over 2026-12-12 with 10,276 CPU seconds on 2026-12-10 (journalctl --user -u rm-metronome-sense.service --since yesterday | grep Consumed): the result of the eight ops_watch waste fixes",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_COMPARE_THE_SENSE_UNIT_S_CPU_OVER_2026_12",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_COMPARE_THE_SENSE_UNIT_S_CPU_OVER_2026_12",
+        "sha": "956da73940a1bf4c27432b2d5974c18d68473ec6",
+        "reason": "Historical comparison complete: sense 3795.660192 CPU seconds, 63.0629% below ticket baseline 10276; sense plus census 6369.680026, 38.0140% lower. Measurement record only; no code change needed.",
+        "noRemainder": "Requested historical comparison completed and archived; individual causal attribution was not requested.",
+        "role_unit": "rm-codex-job-f2b5cdab67784e6fbce0f3f0a1c942f9",
+        "ts": "2026-12-16T03:59:42Z",
+        "tsn": 1797393582044059884
+      },
+      "reason": "Historical comparison complete: sense 3795.660192 CPU seconds, 63.0629% below ticket baseline 10276; sense plus census 6369.680026, 38.0140% lower. Measurement record only; no code change needed."
+    },
+    {
+      "index": 47,
+      "id": "RIMMANDRAKE_DECIDE_WHETHER_THE_RUNNER_CLONE_ON_STEVEDESKTOP",
+      "ask": "Decide whether the runner clone on SteveDesktop follows the verified pointer (launches read testcentre_env.sh from it; the two-disks worker synced it by hand after each landing), and read the first real helper clone in SteveDesktop's large-volume pool, then close RIMMANDRAKE_STEVEDESKTOP_TWO_DISKS_MEASURE_THEN_PLACE with 1a9417702939",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_DECIDE_WHETHER_THE_RUNNER_CLONE_ON_STEVEDESKTOP --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_DECIDE_WHETHER_THE_RUNNER_CLONE_ON_STEVEDESKTOP.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-e0a131c996744cabadbf46c9116172dc.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/e0a131c996744cabadbf46c9116172dc",
+        "index": 47,
+        "id": "RIMMANDRAKE_DECIDE_WHETHER_THE_RUNNER_CLONE_ON_STEVEDESKTOP",
+        "unit": "rm-codex-job-e0a131c996744cabadbf46c9116172dc",
+        "at": 1797401237.4431539,
+        "host": "SteveDesktop",
+        "events_bytes": 837408,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-e0a131c996744cabadbf46c9116172dc.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 48,
+      "id": "RIMMANDRAKE_SEE_WHETHER_THE_WORK_ROUTER_REACTS_TO_GEMINI_S",
+      "ask": "See whether the work router reacts to Gemini's reset on 2026-12-12: read the router's launches before and after the reset and tell him",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_SEE_WHETHER_THE_WORK_ROUTER_REACTS_TO_GEMINI_S",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_SEE_WHETHER_THE_WORK_ROUTER_REACTS_TO_GEMINI_S",
+        "sha": "347ee51d51871be5c2eb29f441e59300124fbb8f",
+        "reason": "Gemini reset at 2026-12-12 17:23:04 PST; fresh quota measured at 17:25:08; equal six-hour journal windows show Gemini starts 0 before and 10 after, all ten joined to job records. First post-reset start 19:32:01. Historical ticket-lane pause and sparse plan log are documented. No production change needed. model=Codex",
+        "noRemainder": "The historical observation is answered; exact first-tick causality is unavailable from retained plan logs and was not promised.",
+        "role_unit": "rm-codex-job-04e85cebba7241b2859906c480627446",
+        "ts": "2026-12-16T04:44:09Z",
+        "tsn": 1797396249801465213
+      },
+      "reason": "Gemini reset at 2026-12-12 17:23:04 PST; fresh quota measured at 17:25:08; equal six-hour journal windows show Gemini starts 0 before and 10 after, all ten joined to job records. First post-reset start 19:32:01. Historical ticket-lane pause and sparse plan log are documented. No production change needed. model=Codex"
+    },
+    {
+      "index": 49,
+      "id": "RIMMANDRAKE_TROUBLESHOOTER_ROLE_STANDS_WAKE_EVERY_15_MINUTES",
+      "ask": "Troubleshooter role stands: wake every 15 minutes, assume something is wrong, get evidence that each part works; measure with him over days whether the pipeline needs less tending",
+      "state": "dropped",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_TROUBLESHOOTER_ROLE_STANDS_WAKE_EVERY_15_MINUTES",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "drop",
+        "id": "RIMMANDRAKE_TROUBLESHOOTER_ROLE_STANDS_WAKE_EVERY_15_MINUTES",
+        "reason": "Superseded by the user order at 2026-12-14T19:46:19Z: Switch to normal conductor mode. You are no longer the troubleshooter. Current origin/main infrastructure/agents/CONDUCTOR.md says troubleshooter.md off. python3 /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/prove_resolved.py -> PASS 3 resolved direct-line promises; output /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/resolved-proof.log",
+        "role_unit": "rm-codex-job-9d9d926c0632493db3b4ebc432b9373d",
+        "ts": "2026-12-16T06:06:28Z",
+        "tsn": 1797401188325669665
+      },
+      "reason": "Superseded by the user order at 2026-12-14T19:46:19Z: Switch to normal conductor mode. You are no longer the troubleshooter. Current origin/main infrastructure/agents/CONDUCTOR.md says troubleshooter.md off. python3 /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/prove_resolved.py -> PASS 3 resolved direct-line promises; output /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/resolved-proof.log"
+    },
+    {
+      "index": 50,
+      "id": "RIMMANDRAKE_READ_WITH_EVIDENCE_WHETHER_THE_TIP_CHECK_CAN",
+      "ask": "Read with evidence whether the tip check can verify a range in pieces, so one red commit does not hold later fixes an hour or more behind the pointer (seen 2026-12-11: ec019320462c waited behind 747db742635a)",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_READ_WITH_EVIDENCE_WHETHER_THE_TIP_CHECK_CAN",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "close",
+        "id": "RIMMANDRAKE_READ_WITH_EVIDENCE_WHETHER_THE_TIP_CHECK_CAN",
+        "sha": "31d72c2f21",
+        "reason": "The question is answered with evidence from the code, the 2026-12-11 incident, and git apply --check of both reverts. selftest_test_budgets.py (rc 0) pins the STAYS behaviour. The design follow-up is RIMMANDRAKE_DESIGN_TIP_CHECK_VERIFY_PAST_UNEJECTABLE_BREAK.",
+        "noCode": "read with evidence: the verdict is no; the design follow-up is filed; evidence: VERDICT: no. The tip check cannot verify a range in pieces. The verified pointer is one sha on origin/main's first-parent line, and every write moves it to a prefix of that line. src/RimMandrake/Utils/tip_check.py has only these write paths:\n- (1) _pass, line 1218: VP.write(tip) when every selected check of base..tip is green or red-on-main-before.\n- (2) _fallback, line 614: VP.write(target), where the target is the parent of the earliest break (_plan_fallback, line 641, orders the suspects by rev-list --first-parent --reverse base..tip).\n- (3) Ejection: _eject_new_reds/_revert_is_green, lines 736-875. This reverts the breaking commit only when the revert applies cleanly at the tip and tests green.\nWhen the break is the first commit after the pointer, _fallback sets target == base and the why reads \"the break is the first commit after the pointer\" (line 537). The pointer then stays where it is, so every later commit waits, however independent it is, until the red clears or the break can be reverted.\n2026-12-11 incident:\n- Pointer 55c637c1e3. The next first-parent commit, 295d63744b, broke selftest_enomem_read_retried.\n- 747db74263 broke store_keys_have_readers and gemini_lane.\n- Neither revert applies at ec01932046: git apply --check of each revert at ec01932046 conflicts. So there was no ejection.\n- ec01932046 touches only maturation*.py and applies cleanly on the pointer. It waited about 80 min, until b85e76511b (21:41 PST) cleared the reds.\nselftest_test_budgets.py passes (rc 0, 154 s), and its \"STAYS: the break is the first commit after the pointer\" case already pins this behaviour, so no new fixture is needed. This is the design, not a defect with a known fix. Follow-up design: RIMMANDRAKE_DESIGN_TIP_CHECK_VERIFY_PAST_UNEJECTABLE_BREAK.",
+        "perRuling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+        "ranBy": "AGENT",
+        "ts": "2026-12-16T04:18:32Z",
+        "tsn": 1797394712035785000
+      },
+      "reason": "The question is answered with evidence from the code, the 2026-12-11 incident, and git apply --check of both reverts. selftest_test_budgets.py (rc 0) pins the STAYS behaviour. The design follow-up is RIMMANDRAKE_DESIGN_TIP_CHECK_VERIFY_PAST_UNEJECTABLE_BREAK."
+    },
+    {
+      "index": 51,
+      "id": "RIMMANDRAKE_READ_WHETHER_THE_SCENE_RANGE_GATE_LIVE_GATE",
+      "ask": "Read whether the scene range gate (live-gate REFUSED: no range.json) stops in-game drivers; if it does and no word of his orders the port before each live pass, narrow the gate to versions whose live plan was written after the range landed",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_READ_WHETHER_THE_SCENE_RANGE_GATE_LIVE_GATE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_READ_WHETHER_THE_SCENE_RANGE_GATE_LIVE_GATE",
+        "sha": "5e96b7234c",
+        "reason": "Original no range.json refusal reproduced at 18aad1e348f786d37d57c74b6b9ed63bb1874489; identical prerequisites OPEN at origin/main 5e96b7234ced758219cf478cecee45b2d4ca0e0d. Existing fix ef43cb9734 grants preparation before saved-range acceptance. Existing regression: 8 tests PASS. Owner words recorded 2026-12-10 19:15Z explicitly support porting mature tests to shared scenes; no date exemption introduced. Evidence and owner words are in /home/mandrake/rm/runs/conductor_jobs/7fd590233e0f41c684021b7170549ead/.",
+        "noCode": "Current origin/main already separates live authorization from saved-range acceptance in ef43cb97347528447669975b9f6077e5cbfa2845; no source change needed.; evidence: /home/mandrake/rm/runs/conductor_jobs/7fd590233e0f41c684021b7170549ead/evidence.txt",
+        "noRemainder": "The original authorization fault is gone; acceptance and the later standing-save rule are intentional separate checks.",
+        "role_unit": "rm-codex-job-7fd590233e0f41c684021b7170549ead",
+        "ts": "2026-12-16T04:38:13Z",
+        "tsn": 1797395893486207414
+      },
+      "reason": "Original no range.json refusal reproduced at 18aad1e348f786d37d57c74b6b9ed63bb1874489; identical prerequisites OPEN at origin/main 5e96b7234ced758219cf478cecee45b2d4ca0e0d. Existing fix ef43cb9734 grants preparation before saved-range acceptance. Existing regression: 8 tests PASS. Owner words recorded 2026-12-10 19:15Z explicitly support porting mature tests to shared scenes; no date exemption introduced. Evidence and owner words are in /home/mandrake/rm/runs/conductor_jobs/7fd590233e0f41c684021b7170549ead/."
+    },
+    {
+      "index": 52,
+      "id": "RIMMANDRAKE_REMAKE_ARCHSMALL_S_DENSE_STAGE_MAP_RM_STAGE",
+      "ask": "Remake ArchSmall's dense stage map RM_Stage_ArchSmall_dense on a small list: each walk save rebuilt from it throws DrugPolicy PostLoadInit errors (found by the Ignition Fire sense run, 2026-12-11); ArchSmall is held by the WreckedMachines range rehearsal now",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_REMAKE_ARCHSMALL_S_DENSE_STAGE_MAP_RM_STAGE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "An authorized ArchSmall run rebuilds the standing map on the small list and reads the completed load log.",
+      "blocker": "LIVE MAP",
+      "disposition": "LEFT_OPEN",
+      "reason": "The ask explicitly remakes ArchSmall dense save and verifies the DrugPolicy load failure."
+    },
+    {
+      "index": 53,
+      "id": "RIMMANDRAKE_CODE_REVIEW_STANDARD_WRITE_IT_CODEX_DEEP_REVIEW",
+      "ask": "Code review standard: write it, Codex deep review and improvement, Gemini scans of both pipelines by it, gather the results, write the fix plan; shepherd to the end",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_CODE_REVIEW_STANDARD_WRITE_IT_CODEX_DEEP_REVIEW",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "close",
+        "id": "RIMMANDRAKE_CODE_REVIEW_STANDARD_WRITE_IT_CODEX_DEEP_REVIEW",
+        "sha": "3c48de8138",
+        "noCode": "closed on his word at 7:11 PM PST 2026-12-14; not carried out further",
+        "reason": "direct line",
+        "ownerSaid": "Close the Chornicle phone pics, I have seen them all now. I believe the tip check is already on SteveDesktop. Don't do the second Codex and Gemini review of both pipelines right now, we have enough to deal with. Close that. Close the review of 1500 pipeline scripts. Close the blind second waste scan by Codex. Drop the cap on Codex job spend, FlowWorks stations. Check if Wrecked Machines deep dig or art pick grid are still relevant.",
+        "ranBy": "BENCH",
+        "ts": "2026-12-15T03:12:23Z",
+        "tsn": 1797304343094928580
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 54,
+      "id": "RIMMANDRAKE_JUDGE_BESIDE_PY_LOOK_ON_A_GAME_HELD_BY",
+      "ask": "judge_beside.py look on a game held by pipe off game:<g> for the user's walk: the judge loop ends STOPPED cause=wait although --despite-hold is given (3 tries 2026-12-11 11:57 PM to 12:00 AM: no scene named; lock not held by the run; then the pipe hold). Pass --despite-hold through the judge loop, and make walk_stage.py start the look itself while it holds the lock",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_JUDGE_BESIDE_PY_LOOK_ON_A_GAME_HELD_BY",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_JUDGE_BESIDE_PY_LOOK_ON_A_GAME_HELD_BY",
+        "sha": "ada7ab92c7fbda6bfd8a12b31e8483d451e98240",
+        "reason": "Hold reason now reaches preparation, routing, model admission and every live validation callback. Red-first regression passes 31/31 on origin/main with post-fix test coverage added by independent reader at a9019f8e7f3080cfcdc1358fcebc30a9f9235b65. Walk staging already starts walk_look.py under its lock (03ac7b4609), confirmed by existing walk tests. Fresh read sealed at /mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/ada7ab92c7fbda6bfd8a12b31e8483d451e98240; fresh_reader holds exits 0, with prior production-file flags retained by policy.",
+        "noRemainder": "Walk staging already starts its look while holding the lock; the judge loop now preserves the reason on initial and repaired looks.",
+        "role_unit": "rm-codex-job-e7635299ca5a4223a35884a20f21fd76",
+        "ts": "2026-12-16T05:37:35Z",
+        "tsn": 1797399455391601328
+      },
+      "reason": "Hold reason now reaches preparation, routing, model admission and every live validation callback. Red-first regression passes 31/31 on origin/main with post-fix test coverage added by independent reader at a9019f8e7f3080cfcdc1358fcebc30a9f9235b65. Walk staging already starts walk_look.py under its lock (03ac7b4609), confirmed by existing walk tests. Fresh read sealed at /mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/ada7ab92c7fbda6bfd8a12b31e8483d451e98240; fresh_reader holds exits 0, with prior production-file flags retained by policy."
+    },
+    {
+      "index": 55,
+      "id": "RIMMANDRAKE_FLOWWORKS_WALK_FAULTS_OF_LOOK_BURIED_PIPE_AT_A",
+      "ask": "FlowWorks walk faults of look: buried pipe at a pit, network monitor art and style selector, fountain water; Codex reviews and draws, one pick sheet",
+      "state": "superseded",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_FLOWWORKS_WALK_FAULTS_OF_LOOK_BURIED_PIPE_AT_A",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "supersede",
+        "id": "RIMMANDRAKE_FLOWWORKS_WALK_FAULTS_OF_LOOK_BURIED_PIPE_AT_A",
+        "by": "RIMMANDRAKE_FLOWWORKS_WALK_FAULTS_OF_LOOK_BURIED_PIPE_AT_A_2",
+        "reason": "The expanded line explicitly includes all three original topics (buried pipe, network monitor, fountain water) plus four works, reel feed and bridges. One Codex worker now owns the full combined job: rm-codex-job-f6b8e1529b2f446eba0252f914a386d0 on Archmagi; metadata and positive events confirmed in /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/worker-starts.json. No parallel art job on the same files.",
+        "role_unit": "rm-codex-job-9d9d926c0632493db3b4ebc432b9373d",
+        "ts": "2026-12-16T06:11:35Z",
+        "tsn": 1797401495781006982
+      },
+      "reason": "The expanded line explicitly includes all three original topics (buried pipe, network monitor, fountain water) plus four works, reel feed and bridges. One Codex worker now owns the full combined job: rm-codex-job-f6b8e1529b2f446eba0252f914a386d0 on Archmagi; metadata and positive events confirmed in /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/worker-starts.json. No parallel art job on the same files."
+    },
+    {
+      "index": 56,
+      "id": "RIMMANDRAKE_FLOWWORKS_WALK_FAULTS_OF_LOOK_BURIED_PIPE_AT_A_2",
+      "ask": "FlowWorks walk faults of look: buried pipe at a pit, network monitor, fountain water, the four works, reel feed pipe, bridges; Codex reviews and draws, one pick sheet",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_FLOWWORKS_WALK_FAULTS_OF_LOOK_BURIED_PIPE_AT_A_2",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "close",
+        "id": "RIMMANDRAKE_FLOWWORKS_WALK_FAULTS_OF_LOOK_BURIED_PIPE_AT_A_2",
+        "sha": "dd40e18768899a660bfe82ba56867f012054aa0b",
+        "reason": "Offline disposition: the same full brief was completed on RIMMANDRAKE_SHOW_FLOWWORKS_WALK_LOOK_FAULTS_AS_ONE_PICK_SHEET. Current original HTML equals tracked sheet.page(); all ten sections and 25 media files decode; independent review and all eleven card questions are recorded; three scoped checks pass. Existing completion commits are on origin/main. No code or art changed. model=Codex",
+        "noRemainder": "The original commissioned options sheet is complete. Later card-directed redraws and installation have separate existing lines; this close repeats none of that work.",
+        "role_unit": "rm-codex-job-f6b8e1529b2f446eba0252f914a386d0",
+        "perRuling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+        "why": "User ordered offline disposition of this original triage line with command and output proof.",
+        "ts": "2026-12-16T06:15:22Z",
+        "tsn": 1797401722557358294
+      },
+      "reason": "Offline disposition: the same full brief was completed on RIMMANDRAKE_SHOW_FLOWWORKS_WALK_LOOK_FAULTS_AS_ONE_PICK_SHEET. Current original HTML equals tracked sheet.page(); all ten sections and 25 media files decode; independent review and all eleven card questions are recorded; three scoped checks pass. Existing completion commits are on origin/main. No code or art changed. model=Codex"
+    },
+    {
+      "index": 57,
+      "id": "RIMMANDRAKE_BOUND_THE_SCRATCH_REAPER_S_SEARCH_SCRATCH_REAP_PY",
+      "ask": "Bound the scratch reaper's search: scratch_reap.py runs find over all of /home/mandrake and /tmp for borrowed clones; measured 2026-12-12 each hourly run takes 16 to 37 min and about 10 CPU-min on Archmagi while the machine is over its load line",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_BOUND_THE_SCRATCH_REAPER_S_SEARCH_SCRATCH_REAP_PY",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_BOUND_THE_SCRATCH_REAPER_S_SEARCH_SCRATCH_REAP_PY",
+        "sha": "98b4f2a742",
+        "reason": "Current origin/main behavior proves the reported fault is already repaired; Archmagi timing was not accessible.",
+        "noCode": "Stale line: origin/main already replaces the broad borrower find with a pruned scandir walk in f6de8abe5fe823127c47e4fca37b8b07193aa61d. No code changed.; evidence: /home/mandrake/rm/runs/conductor_jobs/f0df0d9478fa48f688fef3dc74fec491/evidence.md",
+        "noRemainder": "No code work remains for this stale search-bound line.",
+        "role_unit": "rm-codex-job-f0df0d9478fa48f688fef3dc74fec491",
+        "ts": "2026-12-16T03:47:51Z",
+        "tsn": 1797392871530588413
+      },
+      "reason": "Current origin/main behavior proves the reported fault is already repaired; Archmagi timing was not accessible."
+    },
+    {
+      "index": 58,
+      "id": "RIMMANDRAKE_FILE_FOR_UTILITY_CREATURES_NEXT_VERSION_HIS_WORDS",
+      "ask": "File for Utility Creatures next version, his words of 2026-12-12: the digging animal makes the same spoil as a FlowWorks dig (through FlowWorks's own rule) and the tree cutter makes wood; first read what each animal does today",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_FILE_FOR_UTILITY_CREATURES_NEXT_VERSION_HIS_WORDS",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_FILE_FOR_UTILITY_CREATURES_NEXT_VERSION_HIS_WORDS",
+        "sha": "a11d54c263",
+        "noCode": "Already recorded in design/concepts/UtilityCreatures/version/next_version/scope_proposal_0.2.0.md Block 8: user request, FlowWorks ownership, current DigDiscovery.OnCut spoil and vanilla harvestedThingDef wood paths. Current RM_JobDrivers.cs confirms both. python3 /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/prove_resolved.py -> PASS 3 resolved direct-line promises; output /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/resolved-proof.log",
+        "reason": "direct line",
+        "role_unit": "rm-codex-job-9d9d926c0632493db3b4ebc432b9373d",
+        "ts": "2026-12-16T06:06:49Z",
+        "tsn": 1797401209078954828
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 59,
+      "id": "RIMMANDRAKE_FLOWWORKS_WALK_MAP_STATION_86_FILL_A_HOLE",
+      "ask": "FlowWorks walk map station 86 (Fill a hole yourself): put a shovel beside the colonist; do it with the station text repair when the Dig / Fill button worker ends",
+      "state": "dropped",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_FLOWWORKS_WALK_MAP_STATION_86_FILL_A_HOLE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "drop",
+        "id": "RIMMANDRAKE_FLOWWORKS_WALK_MAP_STATION_86_FILL_A_HOLE",
+        "reason": "dropped on his word at 7:11 PM PST 2026-12-14",
+        "ownerSaid": "Close the Chornicle phone pics, I have seen them all now. I believe the tip check is already on SteveDesktop. Don't do the second Codex and Gemini review of both pipelines right now, we have enough to deal with. Close that. Close the review of 1500 pipeline scripts. Close the blind second waste scan by Codex. Drop the cap on Codex job spend, FlowWorks stations. Check if Wrecked Machines deep dig or art pick grid are still relevant.",
+        "ranBy": "BENCH",
+        "ts": "2026-12-15T03:13:02Z",
+        "tsn": 1797304382507262240
+      },
+      "reason": "dropped on his word at 7:11 PM PST 2026-12-14"
+    },
+    {
+      "index": 60,
+      "id": "RIMMANDRAKE_FLOWWORKS_WALK_2026_12_12_STATIONS_83_AND_88",
+      "ask": "FlowWorks walk 2026-12-12, stations 83 and 88: when the Codex install job of his picked looks ends, check in a game that the new pipe is in and that the reel's feed pipe ends at the centre beneath the reel (bar deployed_reel_hides_feed), and bring him the round-two monitor pick sheet after a fresh judge reads it",
+      "state": "dropped",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_FLOWWORKS_WALK_2026_12_12_STATIONS_83_AND_88",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "drop",
+        "id": "RIMMANDRAKE_FLOWWORKS_WALK_2026_12_12_STATIONS_83_AND_88",
+        "reason": "dropped on his word at 7:11 PM PST 2026-12-14",
+        "ownerSaid": "Close the Chornicle phone pics, I have seen them all now. I believe the tip check is already on SteveDesktop. Don't do the second Codex and Gemini review of both pipelines right now, we have enough to deal with. Close that. Close the review of 1500 pipeline scripts. Close the blind second waste scan by Codex. Drop the cap on Codex job spend, FlowWorks stations. Check if Wrecked Machines deep dig or art pick grid are still relevant.",
+        "ranBy": "BENCH",
+        "ts": "2026-12-15T03:12:53Z",
+        "tsn": 1797304373561716131
+      },
+      "reason": "dropped on his word at 7:11 PM PST 2026-12-14"
+    },
+    {
+      "index": 61,
+      "id": "RIMMANDRAKE_TICKET_LANE_TICK_STARTS_JOBS_INLINE_AND_PUBLISHES",
+      "ask": "Ticket lane tick starts jobs inline and publishes its room reading late (21.5 min on 2026-12-12): move the launches out of the tick or publish the reading before them; the router fix b129e1da29 only keeps hand launches from going blind",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_TICKET_LANE_TICK_STARTS_JOBS_INLINE_AND_PUBLISHES",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_TICKET_LANE_TICK_STARTS_JOBS_INLINE_AND_PUBLISHES",
+        "sha": "a597c1c3b5dbfb816ec6d9c2168a5b0a6a48fb47",
+        "reason": "Published gathered room before router planning and all provider starts. Independent room timestamp preserves dated ticket results. Lane/router checks failed first and pass after the fix; page and binding checks pass. Two sealed test gaps repaired at 25b4865b264c and ee7145fc1806. No fresh read owed for this fix. model=codex",
+        "noRemainder": "Offline acceptance complete; no live game or bridge needed.",
+        "role_unit": "rm-codex-job-59a4a6d0d0dd4ca692f0f23267aa2c01",
+        "ts": "2026-12-16T05:45:59Z",
+        "tsn": 1797399959215783780
+      },
+      "reason": "Published gathered room before router planning and all provider starts. Independent room timestamp preserves dated ticket results. Lane/router checks failed first and pass after the fix; page and binding checks pass. Two sealed test gaps repaired at 25b4865b264c and ee7145fc1806. No fresh read owed for this fix. model=codex"
+    },
+    {
+      "index": 62,
+      "id": "RIMMANDRAKE_FRESH_READ_OWED_FOR_THE_ROUTER_FIX_B129E1DA29_THE",
+      "ask": "Fresh read owed for the router fix b129e1da29 (the reader could not look at 10:53 AM PST 2026-12-12: no Codex slot, Archmagi over its load line): python3 src/RimMandrake/rimflow/fresh_reader.py read --fix b129e1da29 src/RimMandrake/rimflow/work_router.py src/RimMandrake/rimflow/selftest_work_router.py",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_FRESH_READ_OWED_FOR_THE_ROUTER_FIX_B129E1DA29_THE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_FRESH_READ_OWED_FOR_THE_ROUTER_FIX_B129E1DA29_THE",
+        "sha": "2d5c01fff12c7ba45e25a472ae20ed1a643be4dc",
+        "reason": "Exact requested fresh-reader command exits 0; read_owed returns []; sealed test-gap finding has a sealed repair receipt for 2d5c01fff12c. The added check-loads case fails on a planted snapshot-only reachability fault and all 61 router promises pass on the real code. work_router.py carries an older review flag and is excluded by the no-third-read rule.",
+        "role_unit": "rm-codex-job-55b493d1d8bb4a419f440f20d3cd27a6",
+        "ts": "2026-12-16T04:42:57Z",
+        "tsn": 1797396177370721163
+      },
+      "reason": "Exact requested fresh-reader command exits 0; read_owed returns []; sealed test-gap finding has a sealed repair receipt for 2d5c01fff12c. The added check-loads case fails on a planted snapshot-only reachability fault and all 61 router promises pass on the real code. work_router.py carries an older review flag and is excluded by the no-third-read rule."
+    },
+    {
+      "index": 63,
+      "id": "RIMMANDRAKE_GIVE_COMMIT_5FE1F7E8555_FAST_ADD_PY_THE_SEAL",
+      "ask": "Give commit 5fe1f7e8555 (fast_add.py: the seal check asks fresh_reader.read_owed) its one fresh read when a reader can start: python3 src/RimMandrake/rimflow/fresh_reader.py read --fix 5fe1f7e8555 src/RimMandrake/rimflow/fast_add.py; no reader could take it at 1:40 PM PST 2026-12-12 (Archmagi over its load line, no Gemini sign-in on SteveDesktop)",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_GIVE_COMMIT_5FE1F7E8555_FAST_ADD_PY_THE_SEAL",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_GIVE_COMMIT_5FE1F7E8555_FAST_ADD_PY_THE_SEAL",
+        "sha": "7a92fe7f11f697bfc633e7cd784def67e5cb7289",
+        "uncheckedLifted": true,
+        "reason": "direct line: Record stale fast-add fresh-read request evidence",
+        "role_unit": "rm-codex-job-3345b116186044b38d26388db4231890",
+        "ts": "2026-12-16T04:40:02Z",
+        "tsn": 1797396002458161220
+      },
+      "reason": "direct line: Record stale fast-add fresh-read request evidence"
+    },
+    {
+      "index": 64,
+      "id": "RIMMANDRAKE_GIVE_THESE_COMMITS_THEIR_ONE_FRESH_READ_WHEN_A",
+      "ask": "Give these commits their one fresh read when a reader can start (both refused 2026-12-12 for Archmagi's load and Codex under its leave line): 8529a25b47 (publish.py, selftest_treecheck_kept.py) and 7bbff6bf62 (WreckedMachines/validation.py, WreckedMachines/selftest_wm_range.py, Utils/scene_modcheck.py): python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <paths>",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_GIVE_THESE_COMMITS_THEIR_ONE_FRESH_READ_WHEN_A",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_GIVE_THESE_COMMITS_THEIR_ONE_FRESH_READ_WHEN_A",
+        "sha": "46772920b5a3c12dccc8b87c2177a68e851381c7",
+        "reason": "Both requested read commands report no paths needing a fresh read. Both sealed Codex test-gap repairs are published; the current kept-tree suite is 17/17 green and the WreckedMachines range suite is 18/18 green.",
+        "role_unit": "rm-codex-job-41be7b93c99d406ca329a52df6e998ea",
+        "ts": "2026-12-16T05:29:28Z",
+        "tsn": 1797398968244349255
+      },
+      "reason": "Both requested read commands report no paths needing a fresh read. Both sealed Codex test-gap repairs are published; the current kept-tree suite is 17/17 green and the WreckedMachines range suite is 18/18 green."
+    },
+    {
+      "index": 65,
+      "id": "RIMMANDRAKE_RUN_SC_BRIDGES_WALKED_AGAIN_ON_AN_ARCHMAGI_GAME",
+      "ask": "Run sc_bridges_walked again on an Archmagi game at build f382d8d5f2 or newer (the steel jetty now holds three colonists), then judge_beside.py on the captures; the Steve2 job J20261212T215339Z-4e7615 was cancelled on the old 120 kg build",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_RUN_SC_BRIDGES_WALKED_AGAIN_ON_AN_ARCHMAGI_GAME",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "Run the named scene on an authorized Archmagi game and seal the fresh look.",
+      "blocker": "LIVE BRIDGE SCENE",
+      "disposition": "LEFT_OPEN",
+      "reason": "The requested outcome is sc_bridges_walked on a current Archmagi game and a fresh capture judge."
+    },
+    {
+      "index": 66,
+      "id": "RIMMANDRAKE_START_THE_WRECKEDMACHINES_RANGE_REHEARSAL_RUN",
+      "ask": "Start the WreckedMachines range rehearsal run again (item RIMMANDRAKE_PORT_WRECKEDMACHINES_SCENES_ONTO_QUIET_RANGE, NEXT line of its RESULT and LEFT OPEN note cf302acff4) when ArchBig or ArchSmall reads FREE; I stopped its automatic restart at 4:17 PM PST 2026-12-12 because nothing offline is left and both games are held",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_START_THE_WRECKEDMACHINES_RANGE_REHEARSAL_RUN",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "Read the current range state and run only the still-owed rehearsal on an authorized game.",
+      "blocker": "LIVE REHEARSAL",
+      "disposition": "LEFT_OPEN",
+      "reason": "The line asks to restart the WreckedMachines range rehearsal on ArchBig or ArchSmall."
+    },
+    {
+      "index": 67,
+      "id": "RIMMANDRAKE_LAUNCH_ONE_DETACHED_WORKER_TO_MAKE_A_WORK_BUNDLE",
+      "ask": "Launch one detached worker to make a work-bundle restart (left_open_continue.py, work_bundle.loc_plan) wait for a free game when everything left in the bundle needs a game; evidence: the WreckedMachines range run restarted twice within an hour on 2026-12-12 with ArchBig and ArchSmall both held. Launch when Archmagi is under its load line",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_LAUNCH_ONE_DETACHED_WORKER_TO_MAKE_A_WORK_BUNDLE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_LAUNCH_ONE_DETACHED_WORKER_TO_MAKE_A_WORK_BUNDLE",
+        "sha": "2d9ae6cee872ceb994567351bd4710334c6366b5",
+        "reason": "The game gate formerly ignored work-bundle restarts. Regression was red before the fix and green after; held games start no worker, freeing ArchSmall permits one restart, mixed bundles stay runnable. Fresh read sealed; reader timeout-record test landed in f0e4fd7692f305953e9f363d60af4fe88a25b708 and detects a planted record-deletion fault. model=Codex",
+        "noRemainder": "The offline restart gate and its timed wake-up are proven; no task work remains.",
+        "role_unit": "rm-codex-job-68094c68df204994a22caf8a784a4d27",
+        "ts": "2026-12-16T05:28:26Z",
+        "tsn": 1797398906787778073
+      },
+      "reason": "The game gate formerly ignored work-bundle restarts. Regression was red before the fix and green after; held games start no worker, freeing ArchSmall permits one restart, mixed bundles stay runnable. Fresh read sealed; reader timeout-record test landed in f0e4fd7692f305953e9f363d60af4fe88a25b708 and detects a planted record-deletion fault. model=Codex"
+    },
+    {
+      "index": 68,
+      "id": "RIMMANDRAKE_RUN_DIRECTSUN_REHEARSAL_9_ON_A_FREE_ARCHMAGI_GAME",
+      "ask": "Run DirectSun rehearsal 9 on a free Archmagi game (command in LEFT OPEN note 9982c75eccb7 of RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO), then visit 2; I stopped the automatic restart at 4:23 PM PST 2026-12-12 while both games were held",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_RUN_DIRECTSUN_REHEARSAL_9_ON_A_FREE_ARCHMAGI_GAME",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_RUN_DIRECTSUN_REHEARSAL_9_ON_A_FREE_ARCHMAGI_GAME",
+        "sha": "a11d54c263",
+        "noCode": "DirectSun has a COMPLETE range rehearsal and visit_2 newest row per test is PASS for all 19 tests. Later successful rehearsals and visit 2 discharge the old rehearsal-9 launch request; remaining walk faults are outside this launch line. python3 /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/prove_resolved.py -> PASS 5 resolved direct-line promises; output /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/resolved-proof.log",
+        "reason": "direct line",
+        "role_unit": "rm-codex-job-9d9d926c0632493db3b4ebc432b9373d",
+        "ts": "2026-12-16T06:09:18Z",
+        "tsn": 1797401358363046564
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 69,
+      "id": "RIMMANDRAKE_FLOWWORKS_PIT_EDGE_BAR_REPAIR_THE_CRITERIA_OF_BAR",
+      "ask": "FlowWorks pit-edge bar: repair the criteria of bar pit_depth_reads_beside_pawn so the pale lip beside the black edge line that he accepted at the rewalk is allowed (judge look LOOK-FlowWorks-live_game-1-b8fbc1 refused it; verify his words first with owner_rulings.py), then one fresh judge look at the pit stations on a free game",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_FLOWWORKS_PIT_EDGE_BAR_REPAIR_THE_CRITERIA_OF_BAR",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "Verify the cited user words, preserve the accepted pale lip, and obtain the requested authorized live look.",
+      "blocker": "LIVE FRESH LOOK",
+      "disposition": "LEFT_OPEN",
+      "reason": "The whole ask combines a bar wording repair with a fresh judge of live pit-station captures."
+    },
+    {
+      "index": 70,
+      "id": "RIMMANDRAKE_LAUNCH_THE_SONNET_WORKER_THAT_REPAIRS_THE_REMOTE",
+      "ask": "Launch the Sonnet worker that repairs the remote-run end reader (a remote run recorded dead while its host says running is never read again; GimmeSomeSlack stopped at a false 150M ceiling 2026-12-12). Refused 9:17 PM PST: no free Claude slot on Archmagi. Brief: /mnt/d/ClaudeWork/rimmandrake/conductor/briefs/brief_remote_dead_reread.md. Launch: detached_helper.py launch --seat CONDUCTOR --direct ... --model sonnet --budget-usd 0 --host Archmagi",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_LAUNCH_THE_SONNET_WORKER_THAT_REPAIRS_THE_REMOTE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_LAUNCH_THE_SONNET_WORKER_THAT_REPAIRS_THE_REMOTE",
+        "sha": "af161e0c8fdcd7e4934725a68a940e523d29b3d0",
+        "reason": "Codex repaired the remote end reader under the no-Claude order in 4ab0f9970f479af015d799dd4afd24e92f47618e. Tests failed before the fix and pass on origin/main. Five stale records now retain host measurements. The sealed reader repaired four coverage gaps in af161e0c8fdcd7e4934725a68a940e523d29b3d0, and fresh_reader holds exits 0 with existing production-file flags retained by policy.",
+        "noRemainder": "End rereads, measured-token recovery, placed-reservation diagnostics and sealed coverage fixes are complete.",
+        "role_unit": "rm-codex-job-20ef3f9c245542bf872d12018d50278a",
+        "why": "The closing commit strengthens the acceptance checks of functional repair 4ab0f9970f479af015d799dd4afd24e92f47618e.",
+        "ts": "2026-12-16T05:53:46Z",
+        "tsn": 1797400426413967259
+      },
+      "reason": "Codex repaired the remote end reader under the no-Claude order in 4ab0f9970f479af015d799dd4afd24e92f47618e. Tests failed before the fix and pass on origin/main. Five stale records now retain host measurements. The sealed reader repaired four coverage gaps in af161e0c8fdcd7e4934725a68a940e523d29b3d0, and fresh_reader holds exits 0 with existing production-file flags retained by policy."
+    },
+    {
+      "index": 71,
+      "id": "RIMMANDRAKE_RUN_THE_ONE_FRESH_READ_OF_THE_CALIBRATION_WATCH",
+      "ask": "Run the one fresh read of the calibration watch fix when Archmagi is under its load line: python3 src/RimMandrake/rimflow/fresh_reader.py read --fix f5350b5f95bd src/RimMandrake/rimflow/judge_calibration_watch.py src/RimMandrake/rimflow/selftest_judge_authority.py (refused 10:01 PM PST 2026-12-12: load 1.66 per CPU, line 1.25). Then: judge_calibration_watch.py refund blind_round once the verified pointer has passed f5350b5f95bd.",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_RUN_THE_ONE_FRESH_READ_OF_THE_CALIBRATION_WATCH",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_RUN_THE_ONE_FRESH_READ_OF_THE_CALIBRATION_WATCH",
+        "sha": "b2191ab75d031dbeab244e0726ef611dc941a6f3",
+        "reason": "Both original fresh_reader.py commands completed with sealed repair receipts; the older-flagged implementation files were skipped under the no-reread rule. Reads owe no paths. Test gaps landed as 38c4e6dab067 and b2191ab75d03. Archmagi was below the stored 1.25 per CPU line; its verified pointer passed both fixes. The refund command printed refunded: blind_round and the current brief has zero tries with no unit. Acceptance PASS; full selftests 2/2 PASS; three planted faults were detected. Evidence: `/home/mandrake/rm/runs/conductor_jobs/1a6153231c604d7c97d8d3acee1f0759/RESULT.md`, `/home/mandrake/rm/runs/conductor_jobs/1a6153231c604d7c97d8d3acee1f0759/acceptance-green.log`, `/home/mandrake/rm/runs/conductor_jobs/1a6153231c604d7c97d8d3acee1f0759/refund.log`, `/home/mandrake/rm/runs/conductor_jobs/1a6153231c604d7c97d8d3acee1f0759/selftests.log`, `/home/mandrake/rm/runs/conductor_jobs/1a6153231c604d7c97d8d3acee1f0759/mutant-checks.log`.",
+        "noRemainder": "Both requested reads, their test-gap repairs, the verified pointer check and the one-time blind_round refund are complete.",
+        "role_unit": "rm-codex-job-1a6153231c604d7c97d8d3acee1f0759",
+        "why": "The owner note adds f74d90dcc1 to this line; b2191ab75d03 lands that reader test repair and inherits the watch test repair 38c4e6dab067.",
+        "ts": "2026-12-16T05:42:11Z",
+        "tsn": 1797399731373930865
+      },
+      "reason": "Both original fresh_reader.py commands completed with sealed repair receipts; the older-flagged implementation files were skipped under the no-reread rule. Reads owe no paths. Test gaps landed as 38c4e6dab067 and b2191ab75d03. Archmagi was below the stored 1.25 per CPU line; its verified pointer passed both fixes. The refund command printed refunded: blind_round and the current brief has zero tries with no unit. Acceptance PASS; full selftests 2/2 PASS; three planted faults were detected. Evidence: `/home/mandrake/rm/runs/conductor_jobs/1a6153231c604d7c97d8d3acee1f0759/RESULT.md`, `/home/mandrake/rm/runs/conductor_jobs/1a6153231c604d7c97d8d3acee1f0759/acceptance-green.log`, `/home/mandrake/rm/runs/conductor_jobs/1a6153231c604d7c97d8d3acee1f0759/refund.log`, `/home/mandrake/rm/runs/conductor_jobs/1a6153231c604d7c97d8d3acee1f0759/selftests.log`, `/home/mandrake/rm/runs/conductor_jobs/1a6153231c604d7c97d8d3acee1f0759/mutant-checks.log`."
+    },
+    {
+      "index": 72,
+      "id": "RIMMANDRAKE_READ_LIVE_THAT_A_DEPLOYED_GAME_STAYS_KEPT_FOR",
+      "ask": "Read live that a deployed game stays kept for its mod: after the next deploy on ArchBig or ArchSmall, game_lock.py query all and the tick line 'game reservation:' show the same mod's driver took that game (fix 741f1ec707)",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_READ_LIVE_THAT_A_DEPLOYED_GAME_STAYS_KEPT_FOR",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "At the next authorized deploy, record game_lock query and the tick game-reservation line for the same mod.",
+      "blocker": "LIVE RESERVATION PROOF",
+      "disposition": "LEFT_OPEN",
+      "reason": "An offline unit test cannot prove that the next deployed Archmagi game is kept for the same mod driver."
+    },
+    {
+      "index": 73,
+      "id": "RIMMANDRAKE_MAKE_A_GAME_S_SPEED_INDEPENDENT_OF_THE_WINDOWS",
+      "ask": "Make a game's speed independent of the Windows display: both Archmagi games ran at 3.8 frames a second for 109 min on 2026-12-13 after the display went off; the timer is set to never by hand (undo: powercfg /change monitor-timeout-ac 60). Find out by a test (switch the display off by program, read fps in the tps record) whether a game setting or a held display request removes the fault with the display allowed to sleep; read SteveDesktop for the same fault; make tps_record's verdict line refuse OK at a ratio far under 1; add a standing check that alarms when a driven game's fps reads about 3.8.",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_MAKE_A_GAME_S_SPEED_INDEPENDENT_OF_THE_WINDOWS",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "A live-authorized run performs the paired FPS/TPS comparison, then tests the fix and standing alarm.",
+      "blocker": "LIVE DISPLAY TEST",
+      "disposition": "LEFT_OPEN",
+      "reason": "The requested comparison switches the Windows display off and measures a running game on both machines."
+    },
+    {
+      "index": 74,
+      "id": "RIMMANDRAKE_READ_THE_FIRST_10_MINUTES_OF_THE_FIRST_LIVE",
+      "ask": "Read the first 10 minutes of the first live fixer that the tick starts on SteveDesktop (first run of 9001b7802a: game-repair, deploy, bridge, publish from a Steve clone are untested there)",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_READ_THE_FIRST_10_MINUTES_OF_THE_FIRST_LIVE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_READ_THE_FIRST_10_MINUTES_OF_THE_FIRST_LIVE",
+        "sha": "1b34d80c28b24fd5ace73b8dbd4bdaf4c880cda1",
+        "reason": "Read the existing first tick-started SteveDesktop live fixer, 2026-12-13 09:04:33-09:14:33 PST. All 47 tool calls and results preserved; evidence acceptance doctest passes 22 checks on published record. Historical ledger publish and offline red/green/build output are recorded; no claim of game-repair, deploy or bridge success in the window. No game started or bridge taken by this audit. model=Codex.",
+        "noRemainder": "The requested historical reading is complete; validating later live operations is outside the ten-minute reading scope.",
+        "role_unit": "rm-codex-job-f82df5c7fd4840af87a0ac3546aea6eb",
+        "ts": "2026-12-16T06:21:07Z",
+        "tsn": 1797402067871840034
+      },
+      "reason": "Read the existing first tick-started SteveDesktop live fixer, 2026-12-13 09:04:33-09:14:33 PST. All 47 tool calls and results preserved; evidence acceptance doctest passes 22 checks on published record. Historical ledger publish and offline red/green/build output are recorded; no claim of game-repair, deploy or bridge success in the window. No game started or bridge taken by this audit. model=Codex."
+    },
+    {
+      "index": 75,
+      "id": "RIMMANDRAKE_CAP_A_CODEX_WHOLE_JOB_S_SPEND_THE_BOOKS",
+      "ask": "Cap a Codex whole job's spend: the books read its spend UNMEASURED (maturation_dispatch status: whole-job:RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT), so no run cap or stage ceiling stopped a 13 h job of 171M weighted tokens with 3 subagents; measure whole-job Codex spend live and stop it at the run cap",
+      "state": "dropped",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_CAP_A_CODEX_WHOLE_JOB_S_SPEND_THE_BOOKS",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "drop",
+        "id": "RIMMANDRAKE_CAP_A_CODEX_WHOLE_JOB_S_SPEND_THE_BOOKS",
+        "reason": "dropped on his word at 7:11 PM PST 2026-12-14",
+        "ownerSaid": "Close the Chornicle phone pics, I have seen them all now. I believe the tip check is already on SteveDesktop. Don't do the second Codex and Gemini review of both pipelines right now, we have enough to deal with. Close that. Close the review of 1500 pipeline scripts. Close the blind second waste scan by Codex. Drop the cap on Codex job spend, FlowWorks stations. Check if Wrecked Machines deep dig or art pick grid are still relevant.",
+        "ranBy": "BENCH",
+        "ts": "2026-12-15T03:12:44Z",
+        "tsn": 1797304364238751885
+      },
+      "reason": "dropped on his word at 7:11 PM PST 2026-12-14"
+    },
+    {
+      "index": 76,
+      "id": "RIMMANDRAKE_BRING_HIM_A_READING_FOR_THE_CHOICE_COUNT_A",
+      "ask": "Bring him a reading for the choice: count a run that waits on the model or a game as a fraction of a Claude slot on SteveDesktop (steve_slots is 6; 6.9 runs at 0.18 load per CPU, 2026-12-13)",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_BRING_HIM_A_READING_FOR_THE_CHOICE_COUNT_A",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/0748cf5dc1184fcba96fd0a22b60fa37/run.json",
+        "/home/mandrake/rm/runs/conductor_jobs/0748cf5dc1184fcba96fd0a22b60fa37/events.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "unit": "rm-codex-job-0748cf5dc1184fcba96fd0a22b60fa37",
+        "at": 1797400714.1662965,
+        "job": "/home/mandrake/rm/runs/conductor_jobs/0748cf5dc1184fcba96fd0a22b60fa37"
+      },
+      "reason": "The coordinator already held this line; existing local run metadata and model output prove it started."
+    },
+    {
+      "index": 77,
+      "id": "RIMMANDRAKE_SEND_A_JOB_THAT_NEEDS_NO_SSH_GAME_OR",
+      "ask": "Send a job that needs no ssh, game or ledger as a whole job to Gemini or Codex (work_router.py send), not as a Claude hand launch: his rule on hand launches",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_SEND_A_JOB_THAT_NEEDS_NO_SSH_GAME_OR --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_SEND_A_JOB_THAT_NEEDS_NO_SSH_GAME_OR.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-01077848edb6498784066c650367f145.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "job": "/home/mandrake/rm/runs/conductor_jobs/01077848edb6498784066c650367f145",
+        "index": 77,
+        "id": "RIMMANDRAKE_SEND_A_JOB_THAT_NEEDS_NO_SSH_GAME_OR",
+        "unit": "rm-codex-job-01077848edb6498784066c650367f145",
+        "at": 1797401437.0310915,
+        "host": "SteveDesktop",
+        "events_bytes": 1537201,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-01077848edb6498784066c650367f145.json"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 78,
+      "id": "RIMMANDRAKE_CHRONICLE_PICTURES_HAND_CODEX_PASS_1_FOR_EACH_TWO",
+      "ask": "Chronicle pictures: hand Codex pass 1 for each two-week span as soon as that span's records are all rated, not after the whole 35 h scan",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/work_router.py send RIMMANDRAKE_CHRONICLE_PICTURES_HAND_CODEX_PASS_1_FOR_EACH_TWO --provider codex --brief /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/briefs/RIMMANDRAKE_CHRONICLE_PICTURES_HAND_CODEX_PASS_1_FOR_EACH_TWO.md",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/launch-receipts.jsonl",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-e9e4f76d127e41f3aaee601fc1fd5ba0.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "index": 78,
+        "id": "RIMMANDRAKE_CHRONICLE_PICTURES_HAND_CODEX_PASS_1_FOR_EACH_TWO",
+        "unit": "rm-codex-job-e9e4f76d127e41f3aaee601fc1fd5ba0",
+        "at": 1797401946.946848,
+        "host": "SteveDesktop",
+        "events_bytes": 501366,
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-e9e4f76d127e41f3aaee601fc1fd5ba0.json",
+        "job": "/home/mandrake/rm/runs/conductor_jobs/e9e4f76d127e41f3aaee601fc1fd5ba0"
+      },
+      "reason": "Codex worker has a run.json and positive model event output."
+    },
+    {
+      "index": 79,
+      "id": "RIMMANDRAKE_REMAKE_STALE_SCENE_FIXTURES_ON_THE_CURRENT_BUILD",
+      "ask": "Remake on the current build the scene fixtures that name a removed class: RM_Stage_<Game>_settlement (ArchBig, ArchSmall, Steve1, Steve2: stage_map.py make <game> --kind settlement --save RM_Stage_<Game>_settlement), RM_Stage_ExplosiveKnockback (ArchBig, ArchSmall: stage_map.py make <game> --kind settlement --save RM_Stage_ExplosiveKnockback, on EK's list), RM_TestSite_river_v3 (tier fw_gss_sitting) and RM_TestSite_leaningscrub_v3 (test_site_saves.py build <site>, then copy to every game). Census: design/specs/2026-11-26-one-call-walk-stage/stale_saves_2026-12-13.md; check each with save_classes.py check",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_REMAKE_STALE_SCENE_FIXTURES_ON_THE_CURRENT_BUILD",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "An authorized game run rebuilds each named standing fixture and runs save_classes.py check.",
+      "blocker": "LIVE SAVE REBUILD",
+      "disposition": "LEFT_OPEN",
+      "reason": "The ask requires rebuilding named saves on five games and checking removed classes after each load."
+    },
+    {
+      "index": 80,
+      "id": "RIMMANDRAKE_SKILL_CURATION_AFTER_THE_BRIDGE_REVIEW_THE_TOOL",
+      "ask": "Skill curation after the Bridge review: the [Tool] example of skills/rimbridge-companion/SKILL.md:131-142 and references/traps.md:10 still shows MainThread.InvokeAsync (a tool copied from it fails selftest_main_queue.py); drop jawa/bill_add_legacy and jawa/canal_dig from skills/rimbridge/references/tool_census.txt",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_SKILL_CURATION_AFTER_THE_BRIDGE_REVIEW_THE_TOOL",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_SKILL_CURATION_AFTER_THE_BRIDGE_REVIEW_THE_TOOL",
+        "sha": "87ba7a4136",
+        "uncheckedLifted": true,
+        "reason": "Verified both claims against current repo: skills/rimbridge-companion/SKILL.md:138-141 and references/traps.md:10 both now only say 'never call ctx.MainThread.InvokeAsync directly' (no InvokeAsync example left); skills/rimbridge/references/tool_census.txt:3 confirms jawa/bill_add_legacy and jawa/canal_dig were removed in 87ba7a4136, with provenance note in place of the stale rows. No supersede/drop events, no newer tickets on the subject.",
+        "ts": "2026-12-16T04:00:19Z",
+        "tsn": 1797393619453239000
+      },
+      "reason": "Verified both claims against current repo: skills/rimbridge-companion/SKILL.md:138-141 and references/traps.md:10 both now only say 'never call ctx.MainThread.InvokeAsync directly' (no InvokeAsync example left); skills/rimbridge/references/tool_census.txt:3 confirms jawa/bill_add_legacy and jawa/canal_dig were removed in 87ba7a4136, with provenance note in place of the stale rows. No supersede/drop events, no newer tickets on the subject."
+    },
+    {
+      "index": 81,
+      "id": "RIMMANDRAKE_STEVEDESKTOP_WSL_MEMORY_BOUND_C_USERS_SJLEWIS",
+      "ask": "SteveDesktop WSL memory bound: C:\\Users\\sjlewis\\.wslconfig written 2026-12-14 (memory=28GB, autoMemoryReclaim=gradual); owed: restart WSL on SteveDesktop when no run is on it, read Windows free memory again with design/RimMandrake/stevedesktop_fourth_game_2026-12-14/sample.py, then decide Steve4",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_STEVEDESKTOP_WSL_MEMORY_BOUND_C_USERS_SJLEWIS",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/control-readings.log",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/prior-results"
+      ],
+      "next": "From outside WSL, restart only when no SteveDesktop run remains, then sample effective memory and decide Steve4 by the existing study.",
+      "blocker": "WSL RESTART",
+      "disposition": "LEFT_OPEN",
+      "reason": "This job and the started workers are live in SteveDesktop WSL; restarting WSL would terminate them."
+    },
+    {
+      "index": 82,
+      "id": "RIMMANDRAKE_LIVE_PROOF_OF_THE_RANGE_GATE_SPLIT_BY_SCENE",
+      "ask": "Live proof of the range gate split by scene (a44ed666ff): one --scene rehearsal of a LeaningScrub scene with its wall time beside the 136 min of r50, and the first visit rows of a scene whose own nulls are clean; then attribution by bay rect for WreckedMachines' one shared map",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_LIVE_PROOF_OF_THE_RANGE_GATE_SPLIT_BY_SCENE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "Obtain the authorized real-game rows and wall readings; offline simulation cannot replace the requested evidence.",
+      "blocker": "LIVE RANGE EVIDENCE",
+      "disposition": "LEFT_OPEN",
+      "reason": "The requested outcome is a real LeaningScrub scene rehearsal and visit rows plus WreckedMachines bay attribution."
+    },
+    {
+      "index": 83,
+      "id": "RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE",
+      "ask": "Build the three fast-diagnosis rules into the test range code (scene_range.py, range_live.py): each fault printed with its reason as it happens; a refusal carries its cause reading; a fix probed on the game before the next full pass. Start when LeaningScrub's rehearsal 55 ends, so its rehearsal does not go out of date.",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "close",
+        "id": "RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE",
+        "sha": "42179b99ee1afd128ad9ba7549f7da990f766689",
+        "uncheckedLifted": true,
+        "reason": "direct line: Scene telemetry: the Player.log path is searched once per process, not once per scene run",
+        "role_unit": "rm-detached-bench-rimmandrake-build-the-three-fast-diagnos-1797350566",
+        "perRuling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+        "why": "Conductor: his question on telemetry for testers and the judge",
+        "ranBy": "BENCH",
+        "ts": "2026-12-15T16:56:46Z",
+        "tsn": 1797353806529597240
+      },
+      "reason": "direct line: Scene telemetry: the Player.log path is searched once per process, not once per scene run"
+    },
+    {
+      "index": 84,
+      "id": "RIMMANDRAKE_DESIGN_TALK_WITH_HIM_ON_LIVE_TESTING_TIME_TO",
+      "ask": "Design talk with him on live testing: time to diagnosis, and the walk look whose defect count rises while its judge does not repeat itself",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_DESIGN_TALK_WITH_HIM_ON_LIVE_TESTING_TIME_TO",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "At the next user sitting, reconcile the remaining diagnosis-time and repeated walk-look questions against the recorded sitting outcomes.",
+      "blocker": "USER DESIGN TALK",
+      "disposition": "LEFT_OPEN",
+      "reason": "The whole ledger line asks for a design talk with the user and records later sitting orders."
+    },
+    {
+      "index": 85,
+      "id": "RIMMANDRAKE_WHEN_LEANINGSCRUB_S_REHEARSAL_55_ENDS_REAL_ROWS",
+      "ask": "When LeaningScrub's rehearsal 55 ends: real rows, or switch LeaningScrub off and give Steve1 to the mods at the walk stage; no third move of the bar given to him 2026-12-14",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_WHEN_LEANINGSCRUB_S_REHEARSAL_55_ENDS_REAL_ROWS",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_WHEN_LEANINGSCRUB_S_REHEARSAL_55_ENDS_REAL_ROWS",
+        "sha": "a11d54c263",
+        "noCode": "The alternative of the historical rehearsal-55 order holds: ./pipe why LeaningScrub reads BLOCKED OFF ct_001169 and game_lock.py query all reads Steve1: FREE. Its former driver no longer holds Steve1, which is available to walk-stage work; no third bar change or game operation was made. Commands and output: /home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/control-readings.log",
+        "reason": "direct line",
+        "role_unit": "rm-codex-job-9d9d926c0632493db3b4ebc432b9373d",
+        "ts": "2026-12-16T06:12:05Z",
+        "tsn": 1797401525363085457
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 86,
+      "id": "RIMMANDRAKE_TONIGHT_WITH_HIM_BRING_THE_UTILITYCREATURES",
+      "ask": "Tonight with him: bring the UtilityCreatures control rerun (design/RimMandrake/control_rerun_utilitycreatures_2026-12-14.md): the 12-13 live gate refused staging code that passed on 12-11; run sc_left_to_nature once more to decide luck or mod fault",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_TONIGHT_WITH_HIM_BRING_THE_UTILITYCREATURES",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "Read the later scene-speed comparison first; present its control evidence at the user sitting and run only a still-owed authorized control.",
+      "blocker": "LIVE CONTROL OR USER SITTING",
+      "disposition": "LEFT_OPEN",
+      "reason": "The ask requires bringing the UtilityCreatures control rerun to the user and a real sc_left_to_nature rerun."
+    },
+    {
+      "index": 87,
+      "id": "RIMMANDRAKE_BEFORE_TONIGHT_S_SITTING_ONE_COSTLY_PAST_LIVE",
+      "ask": "Before tonight's sitting: one costly past live visit as a timeline of what the agent did between game calls, with tokens per step, made on Codex or Gemini",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_BEFORE_TONIGHT_S_SITTING_ONE_COSTLY_PAST_LIVE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/fleet-runs.json"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "WORKER_STARTED",
+      "worker": {
+        "item": "RIMMANDRAKE_BEFORE_TONIGHT_S_SITTING_ONE_COSTLY_PAST_LIVE",
+        "provider": "Codex",
+        "unit": "rm-codex-job-e5228e3132524293acdeea2b27316734",
+        "at": 1797400018.0,
+        "ended": null,
+        "status": "running",
+        "host": "SteveDesktop",
+        "evidence": "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/start-records/rm-codex-job-e5228e3132524293acdeea2b27316734.json",
+        "events_bytes": 669121,
+        "job": "/home/mandrake/rm/runs/conductor_jobs/e5228e3132524293acdeea2b27316734"
+      },
+      "reason": "An existing whole-job worker was already running at the fleet reading; no duplicate worker launched."
+    },
+    {
+      "index": 88,
+      "id": "RIMMANDRAKE_THE_OFF_SWITCH_FOR_CLAUDE_STARTS_ALSO_REFUSES_A",
+      "ask": "The off switch for Claude starts also refuses a Codex send (codex_lane.py send, family:list_dispatch): scope the switch by provider, then send the two Codex tickets of 2026-12-14",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_THE_OFF_SWITCH_FOR_CLAUDE_STARTS_ALSO_REFUSES_A",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_THE_OFF_SWITCH_FOR_CLAUDE_STARTS_ALSO_REFUSES_A",
+        "sha": "aaad36faa7cb63096997c23300f91f7848d27d03",
+        "reason": "Provider-qualified stops and provider-aware send, queue, pickup and run checks are published. Red-first regressions pass, including the independent reader's active-stop admission and mixed-queue additions. The Slack timeline was completed by Codex; the user canceled the blind waste scan, so neither needs a new send. The original family stops are already lifted. Sealed fresh read and repair receipt: /mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/ebf7b1e835156006b800e7549344997b8af7f60a. Four production paths retain older flags and were skipped by the repo's no-reread rule.",
+        "noRemainder": "Both historical sends are already resolved; provider scoping and its regressions are complete. model=Codex",
+        "role_unit": "rm-codex-job-30543cd662e54b74980bcf2d3b0d434f",
+        "why": "The final commit adds the independent reader's tests; provider scoping and send facts landed in its ancestors 812777b1a4 and f9838c2004. All commits are on origin/main, and acceptance passes on the final tree.",
+        "ts": "2026-12-16T04:23:42Z",
+        "tsn": 1797395022694700091
+      },
+      "reason": "Provider-qualified stops and provider-aware send, queue, pickup and run checks are published. Red-first regressions pass, including the independent reader's active-stop admission and mixed-queue additions. The Slack timeline was completed by Codex; the user canceled the blind waste scan, so neither needs a new send. The original family stops are already lifted. Sealed fresh read and repair receipt: /mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/ebf7b1e835156006b800e7549344997b8af7f60a. Four production paths retain older flags and were skipped by the repo's no-reread rule."
+    },
+    {
+      "index": 89,
+      "id": "RIMMANDRAKE_WHEN_A_READER_HAS_ROOM_THE_FRESH_READS_OF",
+      "ask": "When a reader has room: the fresh reads of 6167797060 (owner-row) and d36ec7324a (rerun_relation test), then close RIMMANDRAKE_RECORD_THE_USER_S_VERDICT_ON_A_CHECK_BY and RIMMANDRAKE_RENAME_THE_PYRELANDS_BAR_TO_GRASS_CARPETS_AND",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_WHEN_A_READER_HAS_ROOM_THE_FRESH_READS_OF",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_WHEN_A_READER_HAS_ROOM_THE_FRESH_READS_OF",
+        "sha": "85ecfeabf9d4e64176f519c28cf7efd8d66e241b",
+        "uncheckedLifted": true,
+        "reason": "direct line: Verify touched checks keep table order across 20 builds",
+        "role_unit": "rm-codex-job-beef29370e54454ba7f29f898acf1cc2",
+        "why": "Fresh reads of 6167797060 and d36ec7324a now owe no paths. Owner-row was already closed at ea84a25a558d272d66a12428a1a001b6f1330003. The sealed reader found a test gap in touched-list ordering; a planted alphabetical-sort fault failed, and the real implementation passed. The repair landed at 85ecfeabf9d4e64176f519c28cf7efd8d66e241b. Owner-row: 0 of 9 failed; live-plan gate: 0 of 16 failed; rerun relation: 0 of 266 failed before repair and the full changed selftest passed at publish after repair. Pyrelands retains its renamed locked grass bar and both OWNER PASS rows. Evidence: /home/mandrake/rm/runs/conductor_jobs/beef29370e54454ba7f29f898acf1cc2/evidence.log",
+        "ts": "2026-12-16T04:55:06Z",
+        "tsn": 1797396906405904797
+      },
+      "reason": "direct line: Verify touched checks keep table order across 20 builds"
+    },
+    {
+      "index": 90,
+      "id": "RIMMANDRAKE_PYRELANDS_BARS_BURN_LINE_WALKS_AND_INV_EMBERGRASS",
+      "ask": "Pyrelands bars burn_line_walks and inv_embergrass_regrow still say regreens: strike the colour word there too, by his ruling of 2026-12-14",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_PYRELANDS_BARS_BURN_LINE_WALKS_AND_INV_EMBERGRASS",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_PYRELANDS_BARS_BURN_LINE_WALKS_AND_INV_EMBERGRASS",
+        "sha": "eefbd2f0d3d9b35151dfb5bcd6395248d8e679ca",
+        "reason": "The December 14 ruling now applies to burn_line_walks in tree.json and sheet.md and inv_embergrass_regrow in record.json: regrows and grown back replace the colour requirements. The offline acceptance failed on ae98742c84da and passes on origin/main; fire behaviour, timing, heat and all other file content are retained. Only text/data changed; direct_record.py confirms no fresh read is owed. Existing Pyrelands live-test gaps are outside this wording item.",
+        "role_unit": "rm-codex-job-feafd64c9bf74e76ab79ecddb9f191fb",
+        "ts": "2026-12-16T06:18:54Z",
+        "tsn": 1797401934000021870
+      },
+      "reason": "The December 14 ruling now applies to burn_line_walks in tree.json and sheet.md and inv_embergrass_regrow in record.json: regrows and grown back replace the colour requirements. The offline acceptance failed on ae98742c84da and passes on origin/main; fire behaviour, timing, heat and all other file content are retained. Only text/data changed; direct_record.py confirms no fresh read is owed. Existing Pyrelands live-test gaps are outside this wording item."
+    },
+    {
+      "index": 91,
+      "id": "RIMMANDRAKE_FINISH_THE_STANDING_SAVES_ADOPT_SITTING_FOR",
+      "ask": "Finish the standing saves: adopt-sitting for FlowWorks, Pyrelands, DirectSun, LeaningScrub, Ignition when their stagers end; rehearse Ignition and LeaningScrub for a passed null run; find why 35 ExplosiveKnockback saves carry a dormant mechanoid cluster and stage them again; a non-quiet map refuses only its own scenes",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_FINISH_THE_STANDING_SAVES_ADOPT_SITTING_FOR",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt"
+      ],
+      "next": "A live-authorized run checks each standing save and completes the owed adopt-sitting and quiet-null evidence.",
+      "blocker": "LIVE STANDING SAVES",
+      "disposition": "LEFT_OPEN",
+      "reason": "The whole ask needs adopt-sitting, null rehearsals and replacement of saves containing a dormant mechanoid cluster."
+    },
+    {
+      "index": 92,
+      "id": "RIMMANDRAKE_REVIEW_AND_CONSOLIDATE_THE_PIPELINE_S_1500_SCRIPTS",
+      "ask": "Review and consolidate the pipeline's ~1500 scripts, then discuss with him what to do with them (his order of 9:41 AM PST 2026-12-12, lost at the 10:56 AM window restart)",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_REVIEW_AND_CONSOLIDATE_THE_PIPELINE_S_1500_SCRIPTS",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "OWNER",
+        "event": "close",
+        "id": "RIMMANDRAKE_REVIEW_AND_CONSOLIDATE_THE_PIPELINE_S_1500_SCRIPTS",
+        "sha": "3c48de8138",
+        "noCode": "closed on his word at 7:11 PM PST 2026-12-14; not carried out further",
+        "reason": "direct line",
+        "ownerSaid": "Close the Chornicle phone pics, I have seen them all now. I believe the tip check is already on SteveDesktop. Don't do the second Codex and Gemini review of both pipelines right now, we have enough to deal with. Close that. Close the review of 1500 pipeline scripts. Close the blind second waste scan by Codex. Drop the cap on Codex job spend, FlowWorks stations. Check if Wrecked Machines deep dig or art pick grid are still relevant.",
+        "ranBy": "BENCH",
+        "ts": "2026-12-15T03:12:28Z",
+        "tsn": 1797304348893327400
+      },
+      "reason": "direct line"
+    },
+    {
+      "index": 93,
+      "id": "RIMMANDRAKE_BUILDER_RUNS_HAND_THE_JUDGE_THE_SCENE_BUILDING",
+      "ask": "Builder runs hand the judge the scene-building command (--restage), so the wrong-build reload takes effect: confirm it landed from the malformed-judge worker's result, else launch it alone",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_BUILDER_RUNS_HAND_THE_JUDGE_THE_SCENE_BUILDING",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_BUILDER_RUNS_HAND_THE_JUDGE_THE_SCENE_BUILDING",
+        "sha": "06b60df20149fa65f3d33fb73d6b3fa413fde7f3",
+        "reason": "Already landed in the malformed-judge worker commit 06b60df20149; its result at /mnt/d/ClaudeWork/rimmandrake/fulltext/bd420d631ce29a3a730a.txt explicitly confirms builder.md passes --restage. Current origin/main e821caf506 passes the historical command check and four focused reload/caller checks. No source changes needed.",
+        "noRemainder": "This line asks only to confirm or add the builder restage command. The builder command and reload behavior are proven offline; the separate malformed-judge line retains its own review remainder.",
+        "role_unit": "rm-codex-job-07ef81eb65284e559f185f738444b390",
+        "ts": "2026-12-16T04:35:39Z",
+        "tsn": 1797395739242259423
+      },
+      "reason": "Already landed in the malformed-judge worker commit 06b60df20149; its result at /mnt/d/ClaudeWork/rimmandrake/fulltext/bd420d631ce29a3a730a.txt explicitly confirms builder.md passes --restage. Current origin/main e821caf506 passes the historical command check and four focused reload/caller checks. No source changes needed."
+    },
+    {
+      "index": 94,
+      "id": "RIMMANDRAKE_HARNESS_FIXES_FROM_THE_TIME_SCAN_GIMME_SOME_SLACK",
+      "ask": "Harness fixes from the time scan: Gimme Some Slack's proof route keeps its offline gate result per commit and runs it before taking a game; profile DirectSun's driver loss of 1.17 s per scene step",
+      "state": "proposed",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_HARNESS_FIXES_FROM_THE_TIME_SCAN_GIMME_SOME_SLACK",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/prior-results"
+      ],
+      "next": "Obtain an admitted fresh read of b9e8b1482b and the requested authorized live DirectSun profile; preserve the same line.",
+      "blocker": "HELD FRESH READ AND LIVE PROFILE",
+      "disposition": "LEFT_OPEN",
+      "reason": "The prior worker landed the Slack cache; its fresh read was refused by ct_001167, and full DirectSun step attribution needs a live game."
+    },
+    {
+      "index": 95,
+      "id": "RIMMANDRAKE_LAUNCH_THE_RULE_ENFORCEMENT_CENSUS_WHEN_A_MACHINE",
+      "ask": "Launch the rule-enforcement census when a machine has room (refused 6:25 PM PST for load and slots): detached_helper.py launch --seat CONDUCTOR --direct ... --brief-file design/specs/2026-12-14-rule-enforcement/brief.md --model opus --budget-usd 150",
+      "state": "done",
+      "command": "python3 src/RimMandrake/rimflow/cli.py show RIMMANDRAKE_LAUNCH_THE_RULE_ENFORCEMENT_CENSUS_WHEN_A_MACHINE",
+      "evidence": [
+        "/home/mandrake/rm/runs/conductor_jobs/9d9d926c0632493db3b4ebc432b9373d/ledger-shows.txt",
+        "infrastructure/state/ledger/events/BENCH.jsonl"
+      ],
+      "next": null,
+      "blocker": null,
+      "disposition": "TERMINAL",
+      "terminal_event": {
+        "seat": "BENCH",
+        "event": "close",
+        "id": "RIMMANDRAKE_LAUNCH_THE_RULE_ENFORCEMENT_CENSUS_WHEN_A_MACHINE",
+        "sha": "fd400759a6",
+        "noCode": "launched: rm-detached-bench-rimmandrake-census-every-prose-rule-agai-1797299676",
+        "reason": "direct line",
+        "ts": "2026-12-15T01:55:09Z",
+        "tsn": 1797299709112680107
+      },
+      "reason": "direct line"
+    }
+  ]
+}
