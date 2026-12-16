@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_refusal_store_reads.py",
+  "reads": [
+    "src/RimMandrake/rimflow/refusal_contract.py",
+    "src/RimMandrake/rimflow/fixtures/refusal_store_rows.json",
+    "design/specs/2026-12-16-refusal-store-reading/boundary.md"
+  ],
+  "seconds": 0.1
+}

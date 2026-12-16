@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-16-refusal-store-reading/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_refusal_store_reads.py"
+}

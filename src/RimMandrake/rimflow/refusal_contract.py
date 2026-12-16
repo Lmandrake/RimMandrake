@@ -574,11 +574,11 @@ def repeat_key(item, rec, given, sha):
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:20]
 
 
-def _store(row):
+def _store(row, after=None):
     """Append one whole row to refusals.jsonl. -> its pointer 'refusals.jsonl:<line>'."""
     path = records_path()
-    n = 0
-    if os.path.exists(path):
+    n = 0 if after is None else after
+    if after is None and os.path.exists(path):
         with open(path, "rb") as f:
             n = sum(1 for _ in f)
     with open(path, "a", encoding="utf-8") as f:
@@ -650,13 +650,23 @@ def submit(verdict, given=None, now=None):
     res["calibration"] = status(fam)
     res["advisory"] = adv = res["calibration"] != "CALIBRATED"
     with _locked():
+        # The lock excludes other appenders. Count the record file on the first append only; each later
+        # record in this submission follows the pointer we just wrote. A new submission counts afresh.
+        last_line = None
+
+        def store(row):
+            nonlocal last_line
+            pointer = _store(row, after=last_line)
+            last_line = int(pointer.rsplit(":", 1)[1])
+            return pointer
+
         c = counters()
         it = _item(c, item) if item else {"refused": 0}
         res["errors"] = check(verdict, given, prior=it["refused"])
         stored = {"at": iso(now), "item": item, "family": fam, "sha": (verdict or {}).get("sha")}
         if res["errors"]:
             stored.update(kind="malformed", errors=res["errors"], verdict=verdict)
-            res["pointer"] = _store(stored)
+            res["pointer"] = store(stored)
             if item and fam:
                 it["malformed"][fam] = it["malformed"].get(fam, 0) + 1
                 if it["malformed"][fam] >= CS.setting("judge.malformed_limit"):
@@ -675,7 +685,7 @@ def submit(verdict, given=None, now=None):
             if key in c["cache"]:
                 res["cached"].append(rec["clause"])
                 continue
-            ptr = _store(dict(stored, kind="refusal", key=key, record=rec))
+            ptr = store(dict(stored, kind="refusal", key=key, record=rec))
             c["cache"][key] = {"item": item, "clause": rec["clause"], "sha": sha, "pointer": ptr, "at": iso(now)}
             fresh.append(rec)
         if adv and fresh:
@@ -685,7 +695,7 @@ def submit(verdict, given=None, now=None):
             res["may_judge"] = may_judge(item)
             return res
         if not verdict["refusals"]:
-            res["pointer"] = _store(dict(stored, kind="pass", verdict=verdict, given=given))   # an all-pass, kept whole
+            res["pointer"] = store(dict(stored, kind="pass", verdict=verdict, given=given))   # an all-pass, kept whole
         if fresh or not verdict["refusals"]:
             res["counted"] = True
             it["verdicts"] += 1
