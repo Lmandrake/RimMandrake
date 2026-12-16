@@ -66,10 +66,11 @@ def scene_reach(tabs, seeds):
     """{(file, symbol)} that a scene reaches, narrower than rerun_relation.py_reach (which errs towards a rerun): from the
     symbols that a seed names, or else that hold one as a string, by the names the code uses. A seed in another scene's
     list (a run order, a message) is not that scene."""
-    def key(y):
+    def split(y):
         m = re.match(r"^(.*)\[(.*)\]$", y)
         return m.groups() if m else (None, None)
     syms = [(p, y, v) for p, t in tabs.items() for y, v in t.items() if y != "<module>" and v[0] != "dict"]
+    key = {y: split(y) for _, y, _ in syms}.__getitem__    # once each: the fixed point passes over every symbol many times
     got = {(p, y): v for p, y, v in syms if y in seeds or key(y)[1] in seeds}
     if not got:
         got = {(p, y): v for p, y, v in syms if v[2] & seeds}

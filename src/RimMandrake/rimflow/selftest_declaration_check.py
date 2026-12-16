@@ -114,6 +114,29 @@ def t_named_module_reads_top_level_statements():
                          for (f, _), why in res.items()), res)
 
 
+def t_scene_reach_splits_each_symbol_once():
+    """Waste read 77: scene_reach split each symbol's name with a regex on every pass of its fixed point (Pyrelands at
+    HEAD 2026-12-16: 188,392 splits in one reading). Each symbol is split once per call, and the reach is unchanged."""
+    name = "left-out-csharp-is-named"
+    n = 40      # a chain f0 -> f1 -> ... -> f39, listed backwards so that each pass adds one symbol
+    tabs = {"s.py": {"f%d" % i: ("FunctionDef", {"f%d" % (i + 1)} if i + 1 < n else set(), set())
+                     for i in reversed(range(n))}}
+    tabs["s.py"]["sc_x"] = ("FunctionDef", {"f0"}, set())
+    real, seen = DC.re.match, [0]
+
+    def counting(pat, s, *a):
+        if pat == r"^(.*)\[(.*)\]$":      # a symbol key, "name[key]"
+            seen[0] += 1
+        return real(pat, s, *a)
+    DC.re.match = counting
+    try:
+        got = DC.scene_reach(tabs, {"sc_x"})
+    finally:
+        DC.re.match = real
+    ok(name + ": the scene reaches the whole chain", got == {("s.py", y) for y in tabs["s.py"]}, sorted(got))
+    ok(name + ": scene_reach splits each of %d symbols once, not once per pass" % (n + 1), seen[0] <= n + 1, seen[0])
+
+
 def t_true_declaration_is_not_named():
     name = "true-declaration-is-not-named"
     for sha in (TODAY, FIX):
@@ -288,6 +311,7 @@ def main():
         _mutate(sys.argv[sys.argv.index("--mutate") + 1])
     t_left_out_csharp_is_named()
     t_named_module_reads_top_level_statements()
+    t_scene_reach_splits_each_symbol_once()
     t_true_declaration_is_not_named()
     t_staging_names_nothing()
     t_left_out_with_a_reason_is_not_named()
