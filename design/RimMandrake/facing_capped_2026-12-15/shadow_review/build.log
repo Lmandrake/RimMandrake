@@ -1,0 +1,30 @@
+{
+ "biome": "SUBJECTS_capped_whole_20261215",
+ "html": "Transient/biome_ffar/capped_whole_20261215_sheet_2026-12-15.html",
+ "decisions": "Transient/biome_ffar/capped_whole_20261215_sheet_2026-12-15.decisions.json",
+ "wrote_decisions": true,
+ "gate": "PASS v1",
+ "snapshot": "infrastructure/state/art/sheets/capped_whole_20261215_sheet_2026-12-15.snapshot.json",
+ "snapshotId": "75219a4a76546a0c",
+ "census_rows": 10,
+ "rows": 10,
+ "ruled_rows_gone_kept_in_snapshot": [],
+ "collapsed_ruled_elsewhere": 0,
+ "dropped_all_ruled": [],
+ "canon_rows": 6,
+ "canon_rows_with_images": 6,
+ "canon_rows_with_must_show": 6,
+ "linked_rows": 0,
+ "prefilled_sit1": 0,
+ "no_art": [],
+ "sets": 39,
+ "images": 3533
+}
+
+art_sheet: RSW_Blarth: census texPaths ['swanimals/Blarth/Blarth'] are STALE; our defs draw ['swanimals/Blarth/Blarth', 'swanimals/Blarth/Blarth_Swimming'] (src XML at build)
+art_sheet: RSW_Bursa: census texPaths ['swanimals/Bursa/Bursa'] are STALE; our defs draw ['swanimals/Bursa/Bursa', 'swanimals/Bursa/Bursa_Swimming'] (src XML at build)
+art_sheet: RSW_Dragonsnake: census texPaths ['RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A'] are STALE; our defs draw ['RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A', 'RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_Swim'] (src XML at build)
+art_sheet: RSW_Falumpaset: census texPaths ['swanimals/Falumpaset/Falumpaset'] are STALE; our defs draw ['swanimals/Falumpaset/Falumpaset', 'swanimals/Falumpaset/FalumpasetYoung'] (src XML at build)
+art_sheet: RSW_Gullipud: census texPaths ['swanimals/Gullipud/Gullipud'] are STALE; our defs draw ['swanimals/Gullipud/Gullipud', 'swanimals/Gullipud/Gullipud_Swimming', 'swanimals/Gullipud/Gullipud_j', 'swanimals/Gullipud/Gullipud_j_Swimming'] (src XML at build)
+/home/mandrake/rm/bench/src/RimMandrake/Utils/art/art_sheet.py:2659: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = [q for q in Image.open(f).convert("RGBA").getdata() if q[3] > 8]

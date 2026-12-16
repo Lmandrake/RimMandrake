@@ -1,62 +1,1207 @@
 {
   "RM_CrimsonOpee": [
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_CrimsonOpee_ns_east_19a9eb4d0cbd.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_CrimsonOpee_ns_south_9c34a6c8223c.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_CrimsonOpee_ns_north_9a5eab7070c5.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_CrimsonOpee_ns_west_0e2b9f9f5afc.png"
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_CrimsonOpee_ns_east_19a9eb4d0cbd.png",
+      "size": {
+        "drawSize": [
+          9.0,
+          9.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RM_CrimsonOpee_ns east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_CrimsonOpee_ns_south_9c34a6c8223c.png",
+      "size": {
+        "drawSize": [
+          9.0,
+          9.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RM_CrimsonOpee_ns south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_CrimsonOpee_ns_north_9a5eab7070c5.png",
+      "size": {
+        "drawSize": [
+          9.0,
+          9.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RM_CrimsonOpee_ns north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_CrimsonOpee_ns_west_0e2b9f9f5afc.png",
+      "size": {
+        "drawSize": [
+          9.0,
+          9.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RM_CrimsonOpee_ns west"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/review_new/east.png",
+      "size": {
+        "drawSize": [
+          9.0,
+          9.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RM_CrimsonOpee_ns east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/review_new/south.png",
+      "size": {
+        "drawSize": [
+          9.0,
+          9.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RM_CrimsonOpee_ns south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/review_new/north.png",
+      "size": {
+        "drawSize": [
+          9.0,
+          9.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RM_CrimsonOpee_ns north"
+    }
   ],
   "RM_Huldu": [
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Huldu_n_east_308e8e9a7ddc.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Huldu_n_south_ff4ac1991c93.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Huldu_n_north_8b4148d6053d.png"
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Huldu_n_east_308e8e9a7ddc.png",
+      "size": {
+        "drawSize": [
+          0.8,
+          0.8
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+      },
+      "label": "ORIGINAL RM_Huldu_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Huldu_n_south_ff4ac1991c93.png",
+      "size": {
+        "drawSize": [
+          0.8,
+          0.8
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+      },
+      "label": "ORIGINAL RM_Huldu_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Huldu_n_north_8b4148d6053d.png",
+      "size": {
+        "drawSize": [
+          0.8,
+          0.8
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+      },
+      "label": "ORIGINAL RM_Huldu_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          0.8,
+          0.8
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+      },
+      "label": "NEW ACCEPTED RM_Huldu_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          0.8,
+          0.8
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+      },
+      "label": "NEW ACCEPTED RM_Huldu_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          0.8,
+          0.8
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+      },
+      "label": "NEW ACCEPTED RM_Huldu_n north"
+    }
   ],
   "RM_Irqit": [
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Irqit__RM_Irqit_RM_Irqit_n_east_e97263be3a84.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Irqit__RM_Irqit_RM_Irqit_n_south_46595a23de13.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Irqit__RM_Irqit_RM_Irqit_n_north_c11057daea27.png"
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Irqit__RM_Irqit_RM_Irqit_n_east_e97263be3a84.png",
+      "size": {
+        "drawSize": [
+          0.5,
+          0.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RM_Irqit__RM_Irqit_RM_Irqit_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Irqit__RM_Irqit_RM_Irqit_n_south_46595a23de13.png",
+      "size": {
+        "drawSize": [
+          0.5,
+          0.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RM_Irqit__RM_Irqit_RM_Irqit_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Irqit__RM_Irqit_RM_Irqit_n_north_c11057daea27.png",
+      "size": {
+        "drawSize": [
+          0.5,
+          0.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RM_Irqit__RM_Irqit_RM_Irqit_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          0.5,
+          0.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RM_Irqit__RM_Irqit_RM_Irqit_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          0.5,
+          0.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RM_Irqit__RM_Irqit_RM_Irqit_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          0.5,
+          0.5
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RM_Irqit__RM_Irqit_RM_Irqit_n north"
+    }
   ],
   "RM_Siezer": [
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Siezer_n_east_adf385a061a2.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Siezer_n_south_d98bdf9cac12.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Siezer_n_north_6db703f78187.png"
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Siezer_n_east_adf385a061a2.png",
+      "size": {
+        "drawSize": [
+          3.75,
+          3.75
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RM_Siezer_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Siezer_n_south_d98bdf9cac12.png",
+      "size": {
+        "drawSize": [
+          3.75,
+          3.75
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RM_Siezer_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Siezer_n_north_6db703f78187.png",
+      "size": {
+        "drawSize": [
+          3.75,
+          3.75
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RM_Siezer_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          3.75,
+          3.75
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RM_Siezer_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          3.75,
+          3.75
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RM_Siezer_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          3.75,
+          3.75
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RM_Siezer_n north"
+    }
   ],
   "RM_Sytheclaw": [
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Sytheclaw__dessicated_n_east_4d90f3f0d2d3.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Sytheclaw__dessicated_n_south_cfe6ef6c3530.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Sytheclaw__dessicated_n_north_ce746c51e85b.png"
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Sytheclaw__dessicated_n_east_4d90f3f0d2d3.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+      },
+      "label": "ORIGINAL RM_Sytheclaw__dessicated_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Sytheclaw__dessicated_n_south_cfe6ef6c3530.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+      },
+      "label": "ORIGINAL RM_Sytheclaw__dessicated_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Sytheclaw__dessicated_n_north_ce746c51e85b.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+      },
+      "label": "ORIGINAL RM_Sytheclaw__dessicated_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+      },
+      "label": "NEW ACCEPTED RM_Sytheclaw__dessicated_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+      },
+      "label": "NEW ACCEPTED RM_Sytheclaw__dessicated_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+      },
+      "label": "NEW ACCEPTED RM_Sytheclaw__dessicated_n north"
+    }
   ],
   "RSW_Blarth": [
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Blarth__Blarth_Swimming_n_east_4b940928fc40.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Blarth__Blarth_Swimming_n_south_1652d4e82c82.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Blarth__Blarth_Swimming_n_north_446b422f5471.png"
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Blarth__Blarth_Swimming_n_east_4b940928fc40.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RSW_Blarth__Blarth_Swimming_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Blarth__Blarth_Swimming_n_south_1652d4e82c82.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RSW_Blarth__Blarth_Swimming_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Blarth__Blarth_Swimming_n_north_446b422f5471.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RSW_Blarth__Blarth_Swimming_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RSW_Blarth__Blarth_Swimming_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RSW_Blarth__Blarth_Swimming_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RSW_Blarth__Blarth_Swimming_n north"
+    }
   ],
   "RSW_Bursa": [
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Bursa__Bursa_Swimming_n_east_9cce356ec1fa.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Bursa__Bursa_Swimming_n_south_21037ac074be.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Bursa__Bursa_Swimming_n_north_fcf6c54fec22.png"
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Bursa__Bursa_Swimming_n_east_9cce356ec1fa.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+      },
+      "label": "ORIGINAL RSW_Bursa__Bursa_Swimming_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Bursa__Bursa_Swimming_n_south_21037ac074be.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+      },
+      "label": "ORIGINAL RSW_Bursa__Bursa_Swimming_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Bursa__Bursa_Swimming_n_north_fcf6c54fec22.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+      },
+      "label": "ORIGINAL RSW_Bursa__Bursa_Swimming_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+      },
+      "label": "NEW ACCEPTED RSW_Bursa__Bursa_Swimming_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+      },
+      "label": "NEW ACCEPTED RSW_Bursa__Bursa_Swimming_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          3.0,
+          3.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+      },
+      "label": "NEW ACCEPTED RSW_Bursa__Bursa_Swimming_n north"
+    }
   ],
   "RSW_Dragonsnake": [
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_A_n_east_271697684f52.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_A_n_south_1daf96a996f0.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_A_n_north_d100d57e7917.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_B_n_east_ed7f44d52dcd.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_B_n_south_0759554a9756.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_B_n_north_61ad55ece0a9.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_C_n_east_e8857198d596.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_C_n_south_8698de287707.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_C_n_north_86a24a184c5b.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_D_n_east_e04d3c7b178b.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_D_n_south_b2b37e765331.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_D_n_north_583d864b78fd.png"
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_A_n_east_271697684f52.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_A_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_A_n_south_1daf96a996f0.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_A_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_A_n_north_d100d57e7917.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_A_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_A_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_A_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_A_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_B_n_east_ed7f44d52dcd.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_B_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_B_n_south_0759554a9756.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_B_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_B_n_north_61ad55ece0a9.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_B_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_B_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_B_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_B_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_C_n_east_e8857198d596.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_C_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_C_n_south_8698de287707.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_C_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_C_n_north_86a24a184c5b.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_C_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_C_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_C_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_C_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_D_n_east_e04d3c7b178b.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_D_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_D_n_south_b2b37e765331.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_D_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_D_n_north_583d864b78fd.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_D_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_D_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_D_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_D_n north"
+    }
   ],
   "RSW_Falumpaset": [
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Falumpaset__FalumpasetE_east_7bfb635d52cb.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Falumpaset__FalumpasetE_south_ce2f3f473c3a.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Falumpaset__FalumpasetE_north_09a688f4caf0.png"
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Falumpaset__FalumpasetE_east_7bfb635d52cb.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Falumpaset__FalumpasetE east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Falumpaset__FalumpasetE_south_ce2f3f473c3a.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Falumpaset__FalumpasetE south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Falumpaset__FalumpasetE_north_09a688f4caf0.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+      },
+      "label": "ORIGINAL RSW_Falumpaset__FalumpasetE north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/review_new/east.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Falumpaset__FalumpasetE east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/review_new/south.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Falumpaset__FalumpasetE south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/review_new/north.png",
+      "size": {
+        "drawSize": [
+          4.0,
+          4.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+      },
+      "label": "NEW ACCEPTED RSW_Falumpaset__FalumpasetE north"
+    }
   ],
   "RSW_Gullipud": [
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Gullipud__Gullipud_Swimming_n_east_b6b6e702d705.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Gullipud__Gullipud_Swimming_n_south_a0ad04620a36.png",
-    "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Gullipud__Gullipud_Swimming_n_north_6bf2a3ef3f12.png"
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Gullipud__Gullipud_Swimming_n_east_b6b6e702d705.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RSW_Gullipud__Gullipud_Swimming_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Gullipud__Gullipud_Swimming_n_south_a0ad04620a36.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RSW_Gullipud__Gullipud_Swimming_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Gullipud__Gullipud_Swimming_n_north_6bf2a3ef3f12.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+      },
+      "label": "ORIGINAL RSW_Gullipud__Gullipud_Swimming_n north"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/review_new/east.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RSW_Gullipud__Gullipud_Swimming_n east"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/review_new/south.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RSW_Gullipud__Gullipud_Swimming_n south"
+    },
+    {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/review_new/north.png",
+      "size": {
+        "drawSize": [
+          1.0,
+          1.0
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+      },
+      "label": "NEW ACCEPTED RSW_Gullipud__Gullipud_Swimming_n north"
+    }
   ]
 }

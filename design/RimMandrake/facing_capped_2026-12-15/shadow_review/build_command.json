@@ -1,6 +1,6 @@
 [
   "/usr/bin/python3",
-  "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art_sheet.py",
+  "/home/mandrake/rm/bench/src/RimMandrake/Utils/art/art_sheet.py",
   "--subjects",
   "RM_CrimsonOpee",
   "RM_Huldu",
@@ -17,11 +17,11 @@
   "--label",
   "Commissioned whole facing sets \u2014 installed replacements",
   "--lead",
-  "<p><b>Thirteen commissioned whole-set redraws are accepted and installed.</b> The IN GAME columns contain the new art. Read-only original panels below each row show every replaced facing at the same true scale; canon is beside each creature. The question applies only to the named commissioned slots: dried irqit and sytheclaw, siezer, crimson opee, huldu, swimming blarth/bursa/gullipud, alternate falumpaset E, and walking Dragonsnake A/B/C/D. Other installed life stages are context. Nothing awaits this look. KEEP leaves the new set installed; REVERT restores all original facings together. The separate young fambaa decision is not on this sheet.</p>",
+  "<p><b>Thirteen commissioned whole-set redraws are accepted and installed.</b> The NEW ACCEPTED panels below each row show each commissioned facing at its exact slot size; the IN GAME columns show installed context. ORIGINAL panels show every replaced facing at the same slot size. Canon is beside each creature; crimson opee uses base opee sea-killer anatomy with its commissioned crimson colour departure. The question applies only to the named commissioned slots: dried irqit and sytheclaw, siezer, crimson opee, huldu, swimming blarth/bursa/gullipud, alternate falumpaset E, and walking Dragonsnake A/B/C/D. Other installed life stages are context. Nothing awaits this look. KEEP leaves the new set installed; REVERT restores all original facings together. The separate young fambaa decision is not on this sheet.</p>",
   "--question",
-  "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/shadow_review/question.json",
+  "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/question.json",
   "--references",
-  "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/shadow_review/references.json",
+  "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/references.json",
   "--reopen",
   "RM_CrimsonOpee",
   "RM_Huldu",
@@ -34,5 +34,6 @@
   "RSW_Falumpaset",
   "RSW_Gullipud",
   "--hide-sets",
-  "render "
+  "render ",
+  "history "
 ]

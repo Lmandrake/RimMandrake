@@ -1,0 +1,68 @@
+{
+  "rows": [
+    {
+      "row": "RSW_Blarth",
+      "path": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/browser/RSW_Blarth.png",
+      "width": 1600,
+      "height": 2283.09375
+    },
+    {
+      "row": "RSW_Bursa",
+      "path": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/browser/RSW_Bursa.png",
+      "width": 1600,
+      "height": 2762.9375
+    },
+    {
+      "row": "RM_CrimsonOpee",
+      "path": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/browser/RM_CrimsonOpee.png",
+      "width": 1600,
+      "height": 2975.4375
+    },
+    {
+      "row": "RSW_Dragonsnake",
+      "path": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/browser/RSW_Dragonsnake.png",
+      "width": 1600,
+      "height": 8434.140625
+    },
+    {
+      "row": "RSW_Falumpaset",
+      "path": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/browser/RSW_Falumpaset.png",
+      "width": 1600,
+      "height": 3192.875
+    },
+    {
+      "row": "RSW_Gullipud",
+      "path": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/browser/RSW_Gullipud.png",
+      "width": 1600,
+      "height": 3234.875
+    },
+    {
+      "row": "RM_Huldu",
+      "path": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/browser/RM_Huldu.png",
+      "width": 1600,
+      "height": 2046.859375
+    },
+    {
+      "row": "RM_Irqit",
+      "path": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/browser/RM_Irqit.png",
+      "width": 1600,
+      "height": 3464.03125
+    },
+    {
+      "row": "RM_Siezer",
+      "path": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/browser/RM_Siezer.png",
+      "width": 1600,
+      "height": 2301.59375
+    },
+    {
+      "row": "RM_Sytheclaw",
+      "path": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/browser/RM_Sytheclaw.png",
+      "width": 1600,
+      "height": 3719.984375
+    }
+  ],
+  "page_errors": [],
+  "broken_images": [],
+  "owner_picks_written": false,
+  "mode": "headless file preview; only the visual non-server overlay is hidden for captures, body remains inert; no picks or HTML changed. Server validation is separate"
+}

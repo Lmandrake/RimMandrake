@@ -1,0 +1,525 @@
+{
+ "biome": "SUBJECTS_capped_whole_20261215",
+ "built": "2026-12-15T20:36:01-0800",
+ "census": "Transient/biome_ffar/capped_whole_20261215.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "ground": {
+  "rgb": [
+   94,
+   77,
+   62
+  ],
+  "source": "Soil -> Terrain/Surfaces/Soil (Soil.png, mean of 1048576 opaque px)"
+ },
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 17 mods \u2014 a test list): 312 active",
+ "noncanonOptions": {
+  "RSW_Blarth": {
+   "brief": "a small round-bellied household predator that croaks when content",
+   "kind": "drafted",
+   "name": "urbo",
+   "source": "design/RimMandrake/noncanon_alternatives.json"
+  },
+  "RSW_Dragonsnake": {
+   "brief": "a long finned mud-water serpent that drags prey under from the shallows",
+   "kind": "drafted",
+   "name": "sliskarr",
+   "source": "design/RimMandrake/noncanon_alternatives.json"
+  },
+  "RSW_Falumpaset": {
+   "brief": "a huge long-legged draught grazer that wades the marsh hauling loads",
+   "kind": "drafted",
+   "name": "borrumba",
+   "source": "design/RimMandrake/noncanon_alternatives.json"
+  }
+ },
+ "rows": {
+  "RM_CrimsonOpee": {
+   "columns": {
+    "A": {
+     "east": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+     "north": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6",
+     "south": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d",
+     "west": "4506e391236ada2f10d91fbfa98ff56922c0e7be33d0c5d2fba764a5f3672efe"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 TerminalBiomes"
+   },
+   "pools": [
+    "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee"
+   ],
+   "res": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "crimsonopee"
+  },
+  "RM_Huldu": {
+   "columns": {
+    "A": {
+     "east": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96",
+     "north": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946",
+     "south": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Pawn/Animal/RM_Huldu/RM_Huldu"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 WeepingStones"
+   },
+   "pools": [
+    "Things/Pawn/Animal/RM_Huldu/RM_Huldu"
+   ],
+   "res": "Things/Pawn/Animal/RM_Huldu/RM_Huldu",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "huldu"
+  },
+  "RM_Irqit": {
+   "columns": {
+    "A": {
+     "east": "653e02474f0af209e47ee1056e16a1ff6e7b962422f0f3c7003030107b3984ef",
+     "north": "c9a58c80483eec8c6de738e55f9a29afc20f79d51f51b571cc5edc04daa120b7",
+     "south": "a19a0052ef449a198678b550e9a2ec9ea0eb6f410ae58aa5088f1f0c8bf782a1"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Pawn/Animal/RM_Irqit/RM_Irqit"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 CrackedLands"
+   },
+   "pools": [
+    "Things/Pawn/Animal/RM_Irqit/RM_Irqit"
+   ],
+   "res": "Things/Pawn/Animal/RM_Irqit/RM_Irqit",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "irqit"
+  },
+  "RM_Siezer": {
+   "columns": {
+    "A": {
+     "east": "597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f",
+     "north": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf",
+     "south": "68aa5b53d122f45a9439a9678de45838e735464cdff0fbb71c6aea07cf91a27c"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Pawn/Animal/RM_Siezer/RM_Siezer"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 Miasma"
+   },
+   "pools": [
+    "Things/Pawn/Animal/RM_Siezer/RM_Siezer"
+   ],
+   "res": "Things/Pawn/Animal/RM_Siezer/RM_Siezer",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "siezer"
+  },
+  "RM_Sytheclaw": {
+   "columns": {
+    "A": {
+     "east": "9d762e5c385723775b3c6770b3888ba78eb5fab396e390cbce6459e56499fbc9",
+     "north": "f2b460e177b05a6d1f9649d5e970068771a68a07c492010f2275ae25e4044561",
+     "south": "bee45bac4116968dc7009ea59a7227cf167924c6d11115ff8c1f51cd287c78ab"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Sytheclaw"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 Pyrelands"
+   },
+   "pools": [
+    "Things/Pawn/Animal/Pyrelands/Sytheclaw/Sytheclaw"
+   ],
+   "res": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Sytheclaw",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "sytheclaw"
+  },
+  "RSW_Blarth": {
+   "columns": {
+    "A": {
+     "east": "37904cf020e51f60fb038e2d0c532d6d7ea0e3c847d786d7b6a43a302f38dee8",
+     "north": "3d64b7f2ff1715ff6b967b4488e25bdb32b108d1c3405ffecf8f9dcda9c81bd7",
+     "south": "b69a5693ea47246eac9aed746570841b20c1a9666c4c36f76e17a18f7dcef80a"
+    },
+    "B": {
+     "east": "4a4c1a0c904ad3754687c35ca4c67f89036e83cebf69ec27339107f9c0b5ab01",
+     "north": "363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97",
+     "south": "f8ca533a609e1aad4e7b611c09a11eaa64c53f4373cbf45185f006fb74d48782"
+    },
+    "C": {
+     "east": "567196f3446321c0069a25adf4a855cdda7ed20722bc288cc26df07ed1097ad4",
+     "north": "30891f7b57568887b6633c0020d8fc7de965cd78db25356a5119748a4fcc4aac",
+     "south": "0eb4500d28aec84035010eb2e663b9ba10d109108c0638b3fb674f5024a61887"
+    }
+   },
+   "graphic_of": {
+    "A": "swanimals/Blarth/Blarth",
+    "B": "swanimals/Blarth/Blarth_Swimming",
+    "C": "swanimals/Blarth/BlarthV_C"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 SWBestiary",
+    "B": "IN GAME \u2014 SWBestiary",
+    "C": "IN GAME \u2014 SWBestiary"
+   },
+   "pools": [
+    "swanimals/Blarth/Blarth",
+    "swanimals/Blarth/BlarthV_C"
+   ],
+   "res": "swanimals/Blarth/Blarth",
+   "reserved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "shownBase": [],
+   "subject_key": "blarth"
+  },
+  "RSW_Bursa": {
+   "columns": {
+    "A": {
+     "east": "8a9f12123ac8297cae2771a18cf2211ddc7b40bc51aabe812685f77e53311ec5",
+     "north": "b34aae1e9493c68356926349a8b282df474a5fe0da588be997d3fb783d96ab2d",
+     "south": "364f4de7fa8f7655f28d3cd94c92ce2643e8a269c0772a23058de511b599116b"
+    },
+    "B": {
+     "east": "58925885953132a423c265050b3387a4eaed3a00d407051f3419c20b81e82d6c",
+     "north": "4443a7d3c46746f2e548dd9e9f789a7dca545e1138479f5691b3433a57eca276",
+     "south": "5e2f8c1a82f688878bdd4c1b5f259da7f63725ae950bfddf29ef06e09d4b7d0d"
+    }
+   },
+   "graphic_of": {
+    "A": "swanimals/Bursa/Bursa",
+    "B": "swanimals/Bursa/Bursa_Swimming"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 SWBestiary",
+    "B": "IN GAME \u2014 SWBestiary"
+   },
+   "pools": [
+    "swanimals/Bursa/Bursa"
+   ],
+   "res": "swanimals/Bursa/Bursa",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "bursa"
+  },
+  "RSW_Dragonsnake": {
+   "columns": {
+    "A": {
+     "east": "c643cb5ff724f0f285e1f9e095c8456e9d5766b06d853bfa4ec25aab65141ce2",
+     "north": "9c28db3a03946d3656892bebcf531974a5d9e278c8a0ca4ef9c5e911a32eedb3",
+     "south": "c7c3ddb68fb7ff2c300bbcbffff0a73664b99f7c10c337d472ba3ec00bf51e41"
+    },
+    "B": {
+     "east": "a21f59d2d8bfcfc26f2829ad2e26949026fe7843b75bcad914b242c5292fa7e7",
+     "north": "e659ed7f91fc277ee356394aa99505065fc5f7ab5e736d1dc4ea3d841bdd0492",
+     "south": "854efd3484e11b1d0c173a8e26e85fbb8bb5d70989c14bd6e1ab928e460681c3"
+    },
+    "C": {
+     "east": "5b600df2b9fb95086a5ccc49deb4b6a7144673dffd021a9d65ab6df97d4d295c",
+     "north": "a40bb58978fb35620f31e447ca19aaf56f5ce0cd62e38326c94bcf9037227ef3",
+     "south": "c9d38599a0e4d86c30c27c0b6ffcb0fd3600eb4cd1c2bdae73e1ad30b78af915"
+    },
+    "D": {
+     "east": "3388725cfa93031219d8c3a53d76b9a35abda28ea49194d81af10084e678bd04",
+     "north": "4ee8a3c6455c6372253704271dd0d4e92d874c16da73c8362a2119d7d5f1570b",
+     "south": "d6518abb8c1319e9df2aa81a291e8fc996361e2df82439393047c9c40c973843"
+    },
+    "E": {
+     "east": "f6043d75d3e214aa334eefd818156992b7a3476182de16329d60f196beb85c15",
+     "north": "1703e742666b14ac818396f1478bf56a6a0b9948113ef80fe7226344d8f200b2",
+     "south": "b9e0c884461fcdf39f6d9c5cdcf23c8499535733042c73882ea16f6a5af68075"
+    },
+    "F": {
+     "east": "271697684f52f81e8dda9bb9b26973af6489f7d25815e7ef3339628023cc5dd3",
+     "north": "05a5176a24835b601428dc8aed12a3ab52e119deeee4f6dcc8439cff504fafb0",
+     "south": "1daf96a996f02175fce615e9db722410db84739fd00801efe3b707d384044ced"
+    },
+    "G": {
+     "east": "271697684f52f81e8dda9bb9b26973af6489f7d25815e7ef3339628023cc5dd3",
+     "north": "9fd7dc76bdf881f82a99385fca94371dab07a19ebe5a5715071fe07cc491f9a7",
+     "south": "1daf96a996f02175fce615e9db722410db84739fd00801efe3b707d384044ced"
+    },
+    "H": {
+     "east": "ed7f44d52dcd00a4c026814549cfd62869d8e7506b7ba3cf310c774550b78afb",
+     "north": "3eab2c0c82b6968156dee018ffc59d57e51be82cca3b058e10be494bff02c943",
+     "south": "0759554a9756138f442e7057fc5f31f163793e80ac20badceab7998d25c40856"
+    }
+   },
+   "graphic_of": {
+    "A": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A",
+    "B": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_Swim",
+    "C": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_B",
+    "D": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_C",
+    "E": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D",
+    "F": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_AV_B",
+    "G": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_AV_C",
+    "H": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_BV_I"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 SWBestiary",
+    "B": "IN GAME \u2014 SWBestiary",
+    "C": "IN GAME \u2014 SWBestiary",
+    "D": "IN GAME \u2014 SWBestiary",
+    "E": "IN GAME \u2014 SWBestiary",
+    "F": "IN GAME \u2014 SWBestiary",
+    "G": "IN GAME \u2014 SWBestiary",
+    "H": "IN GAME \u2014 SWBestiary"
+   },
+   "pools": [
+    "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A",
+    "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_AV_B",
+    "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_AV_C",
+    "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_B",
+    "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_BV_I",
+    "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_C",
+    "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D"
+   ],
+   "res": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "shownBase": [],
+   "subject_key": "dragonsnake"
+  },
+  "RSW_Falumpaset": {
+   "columns": {
+    "A": {
+     "east": "005cc2e9131f6f4c52cd030dee215172dcbcd58f0b0db86980b8ba6153fd8785",
+     "north": "9bc74ceec01155c7d055f6948b4f450d5d2dcdefdf2734e8555117aa0e764abb",
+     "south": "1810c23a9b7a0e2a9fc1ed4fffd8d5421d68f3d748d9bfe1c81ae5a5de07f3ff"
+    },
+    "B": {
+     "east": "77ce3d8efa14b3f81c8f1495ff21e0293fbd07def35a99b8da10221026d3e430",
+     "north": "f4369995ddd523b1dba7688356a3ed0d49f86446c3be2c79faa8722de17ebaad",
+     "south": "369bd58c1cc629f01cad7236370e5619caa368418407902993e5cb8897911574"
+    },
+    "C": {
+     "east": "83604f0a360530439752cbdd7b7e78fc67f162572623c6a13d2e7b5669533b22",
+     "north": "de082d9053c24d57540c12a2a88f29f895b2ca40cbe9f293fdf85074d34b8402",
+     "south": "0a3927449503735d288e98895d39ca3303f71d51d5c52252fdd09757e9ce7d58"
+    },
+    "D": {
+     "east": "0bf411261d1176cf5ac32e90c0d084c6eb30c611961f8d4fcbab3ea2e0a8e1f9",
+     "north": "f030612c986ab5babcd54e8ff053a81d11d5d43bdbf08b1b8b736056a460f92a",
+     "south": "675e1fc8f2f33ae4a258c9c0b5e276a8ff46f690a7bf7992ed9972ff8ee7e862"
+    },
+    "E": {
+     "east": "f1a15832635bbbdf9ac1d24f20bbed2ff5aa1f8876e2f51325a9f95f664e0237",
+     "north": "53de1ff59fd015a4290e16ebb64150ef10d700e94a6362d7567e3fb334f51cdc",
+     "south": "939ec8d9464ba50d66adddf7b04cba94e1d8da0f8703e7fad03de8630111ac9d"
+    },
+    "F": {
+     "east": "81d0bc828063993039bfdea5eb138893fd5fff8046adb94a844d75e661958cc7",
+     "north": "05c1fcfca0b55f23f1530b4ecb5cf66fc421599f29757265dc352d3794369b88",
+     "south": "b03602f1e47696969bb0c69aa837bf77a10befb69dc43ffb5ea689aeb9f89584"
+    },
+    "G": {
+     "east": "0ec1014bd068f44800c4dfcfac48c6bc0ef61f676f8201117a464c0722df1d74",
+     "north": "e2369dcc9e7625ba40d18940b9be47ae5c424bbc32531ef7a908c6cab165a3e8",
+     "south": "f49351e23f42b67103b7d869753803e3c695e8dd81d372d16de99bb8e3547043"
+    },
+    "H": {
+     "east": "96aa60f426921bac361ebd68111de82148daee38d3642f2db14e3c7093669d29",
+     "north": "1a30a9333095bf2b03f26ed457a61b1987782e04d664068d94abba63c9c7261a",
+     "south": "6c541916d0c8a3de11a66aab84b3762d1080f8431bb30c5b828bbf8c33dc749a"
+    },
+    "I": {
+     "east": "5d9cc53318c3b89c5bd9a5d7090c39cbf360df0727da86025401260d3014ccc8",
+     "north": "1de305972f2fff458ed1c2dbab25bc29107ec5e6b5aae02cb73140576c94e99d",
+     "south": "6318bd3bfe294a409ebd20f948af482eeb6f3350f1c62c55cd6f26de7a1cf84a"
+    },
+    "J": {
+     "east": "e484676290827c01a40578489a756279e1048c8b30e3a3dc491fea8bdf1a4c1a",
+     "north": "ef89993d3ef89a9ac33d3c64e9b794c3999fe0d67e79e3c11d6a1b32444662d2",
+     "south": "b93fcaa7d4b13a9dccc97d682f4d34b8c9e1a0f06321039ea83ba027276e86df"
+    },
+    "K": {
+     "east": "29329f7d7614e23637210f06766b14b096e9f228cb6002882f104530db40ee20",
+     "north": "730f4d167df912b9dd0dc07a608046bd68ac376f9c301a017914c819db44a3d9",
+     "south": "962f653d2f99a70fcb2ab387ca7639d8a3af0d2c6c867cc25e935aec12c2bd9f"
+    },
+    "L": {
+     "east": "6b9cdd6f8ab3384f61fa70c21ae1a0df35a7374efde904433e3d4768c5c41400",
+     "north": "d6da0d6d05d109053097c5eb07659f7562b3a4b3713fefb09412f56584a83eaf",
+     "south": "a8cb76ef7c0f7079bea112c444b36e162f2c0d76d2e460d6db07a1aa2feda515"
+    },
+    "M": {
+     "east": "4cb193144f137660be4aa370e7ac647a59a2a3e88781e66a39205425abcd1ba8",
+     "north": "3827318bbff20ee4cf5e319e91347017550c8100dca847cc410c65f51168bf5a",
+     "south": "1b0dcefdfc07ae52fc2e983ce694f8141935779a2aef4e5acbaa515c33048935"
+    }
+   },
+   "graphic_of": {
+    "A": "swanimals/Falumpaset/Falumpaset",
+    "B": "swanimals/Falumpaset/Falumpaset",
+    "C": "swanimals/Falumpaset/FalumpasetYoung",
+    "D": "swanimals/Falumpaset/FalumpasetA",
+    "E": "swanimals/Falumpaset/FalumpasetA",
+    "F": "swanimals/Falumpaset/FalumpasetB",
+    "G": "swanimals/Falumpaset/FalumpasetB",
+    "H": "swanimals/Falumpaset/FalumpasetC",
+    "I": "swanimals/Falumpaset/FalumpasetC",
+    "J": "swanimals/Falumpaset/FalumpasetD",
+    "K": "swanimals/Falumpaset/FalumpasetD",
+    "L": "swanimals/Falumpaset/FalumpasetE",
+    "M": "swanimals/Falumpaset/FalumpasetE"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 SWBestiary",
+    "B": "donor original \u2014 mlie.starwarsanimalcollection",
+    "C": "IN GAME \u2014 SWBestiary",
+    "D": "IN GAME \u2014 SWBestiary",
+    "E": "donor original \u2014 mlie.starwarsanimalcollection",
+    "F": "IN GAME \u2014 SWBestiary",
+    "G": "donor original \u2014 mlie.starwarsanimalcollection",
+    "H": "IN GAME \u2014 SWBestiary",
+    "I": "donor original \u2014 mlie.starwarsanimalcollection",
+    "J": "IN GAME \u2014 SWBestiary",
+    "K": "donor original \u2014 mlie.starwarsanimalcollection",
+    "L": "IN GAME \u2014 SWBestiary",
+    "M": "donor original \u2014 mlie.starwarsanimalcollection"
+   },
+   "pools": [
+    "swanimals/Falumpaset/Falumpaset",
+    "swanimals/Falumpaset/FalumpasetA",
+    "swanimals/Falumpaset/FalumpasetB",
+    "swanimals/Falumpaset/FalumpasetC",
+    "swanimals/Falumpaset/FalumpasetD",
+    "swanimals/Falumpaset/FalumpasetE"
+   ],
+   "res": "swanimals/Falumpaset/Falumpaset",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M"
+   ],
+   "shownBase": [],
+   "subject_key": "falumpaset"
+  },
+  "RSW_Gullipud": {
+   "columns": {
+    "A": {
+     "east": "222cdf31ac0fa9e230c30c0706f104a55adf80f42c6c9b2a49b0ede9743c23c8",
+     "north": "ba35b816a6bfd977b5a33d48c190e20d449f0cdf7a19157507e8cd500dedfa7f",
+     "south": "5dd1c275a83fcaf1664759553fba755528009a16d0f3352f14f39abb412c3808"
+    },
+    "B": {
+     "east": "25a15a3418a60d61b2e183c7cde3cc80518b67b0ed4166752a97a2cd32b27d26",
+     "north": "ff1bcacb7ec9de7178c7f09914a9323c8374c15a1397c6cdfbf6ff1dbdc46e6f",
+     "south": "c6334a89501228b0f9e2d26d1375fc3419d2ae3c483b0d9c01fe072b58111629"
+    },
+    "C": {
+     "east": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8",
+     "north": "ae4df914547572e1e5a7599b4dc0e950576be658e3717c7d5bfa5fd7e7ef9ac9",
+     "south": "6cbb472bc0e9881573dfa74650eeb45c1592af6b5dfd97660237197b69d7fdfb"
+    },
+    "D": {
+     "east": "81810034f1618892e188a002755b7c7a20abfb5f565b6bb195b814d4540576c9",
+     "north": "d00883677fd3d23518a919fe541285e7f749296b01f74c44bafcd489ec470e02",
+     "south": "2ff5dec315fb7493fdddd43d5327a8619ca5b36031d878db54ee0537ef3d0304"
+    },
+    "E": {
+     "east": "0f2c83462c9492f1f7e91700bdb8ad15a605939d1c9776f4cbd201275938ced6",
+     "north": "3e4231c749bc9c05735bebd89b864815e00d2a00f50e3adc581b17b552234988",
+     "south": "274e7986f6f9c22b38246cf3e3520c6fac370c899baea0d1c27ca5a7e509d341"
+    },
+    "F": {
+     "east": "42fe9b53d69d57d2b0af50b10bbed1dafc56b2d21a9d30aea0268345ea997bb6",
+     "north": "a52bfdb10a904c268886b80ac15865b27b5cbf3e9e8d3646517c86e0346f1b4a",
+     "south": "49fc563b0e082118e42253cde579d968c45cbd2a889f02dde258b269d4976a86"
+    },
+    "G": {
+     "east": "abaff33736490422fec2ae299a9988db3c5479ff8c72a7ddaf691e88699bd679",
+     "north": "c4de7cdd1aae7ddebc1a4c0186871ddd92d161537572ee4c2213c837a5a9668c",
+     "south": "b6ead9d66ba6d003eb715e88423da49990213321d9484ca64af846da9c8dc70d"
+    },
+    "H": {
+     "east": "b934f1e003b35c23f5e0ab00800a69a96c60189ccbb0900340f5e1743eadf1b7",
+     "north": "fcde4353b75809daceb99c7a4b7de238c9fc74bfabfd3c8e658c1b8eae2f7850",
+     "south": "40a65faf16f9d2c048c7e5d2d0569ffc94eb52d04d0bfb03db4e99a0e64c551b"
+    }
+   },
+   "graphic_of": {
+    "A": "swanimals/Gullipud/Gullipud",
+    "B": "swanimals/Gullipud/Gullipud",
+    "C": "swanimals/Gullipud/Gullipud_Swimming",
+    "D": "swanimals/Gullipud/Gullipud_Swimming",
+    "E": "swanimals/Gullipud/Gullipud_j",
+    "F": "swanimals/Gullipud/Gullipud_j",
+    "G": "swanimals/Gullipud/Gullipud_j_Swimming",
+    "H": "swanimals/Gullipud/Gullipud_j_Swimming"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 SWBestiary",
+    "B": "donor original \u2014 ?",
+    "C": "IN GAME \u2014 SWBestiary",
+    "D": "donor original \u2014 ?",
+    "E": "IN GAME \u2014 SWBestiary",
+    "F": "donor original \u2014 ?",
+    "G": "IN GAME \u2014 SWBestiary",
+    "H": "donor original \u2014 ?"
+   },
+   "pools": [
+    "swanimals/Gullipud/Gullipud"
+   ],
+   "res": "swanimals/Gullipud/Gullipud",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "shownBase": [],
+   "subject_key": "gullipud"
+  }
+ },
+ "sheetId": "capped_whole_20261215_sheet_2026-12-15",
+ "snapshotId": "75219a4a76546a0c"
+}

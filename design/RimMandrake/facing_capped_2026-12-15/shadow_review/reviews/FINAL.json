@@ -1,0 +1,76 @@
+{
+  "overall": "SERVE",
+  "all_thirteen_comparisons_verified": true,
+  "rows": [
+    {
+      "id": "RM_CrimsonOpee_ns",
+      "verdict": "OK",
+      "evidence": "All six panels are visible and clearly labelled: original and NEW ACCEPTED, each with east/south/north and human scale. NEW ACCEPTED enlarged views are cropped, as labelled; complete creatures are visible in their normal-play insets. No blank, obscured or missing panel."
+    },
+    {
+      "id": "RM_Huldu_n",
+      "verdict": "OK",
+      "evidence": "All six panels are visible and clearly labelled: original and NEW ACCEPTED, each with east/south/north and human scale. No blank, obscured or missing panel."
+    },
+    {
+      "id": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+      "verdict": "OK",
+      "evidence": "Three labelled original/new pairs show human scale references. Context distinguishes the living adult from the commissioned dried variant; KEEP is marked as a guess, and REPLACED YOUR KEPT ART describes displaced art."
+    },
+    {
+      "id": "RM_Siezer_n",
+      "verdict": "OK",
+      "evidence": "All three original/new pairs are labelled and measured, with complete normal-play views beside the human."
+    },
+    {
+      "id": "RM_Sytheclaw__dessicated_n",
+      "verdict": "OK",
+      "evidence": "Variant and all three facing pairs are readable at labelled scale. Context separates the living adult from the dried commission and does not attribute the newly installed set to an owner keep."
+    },
+    {
+      "id": "RSW_Blarth__Blarth_Swimming_n",
+      "verdict": "OK",
+      "evidence": "Swimming variant, three-facing scope, original/new labels, and human scale comparisons are visible."
+    },
+    {
+      "id": "RSW_Bursa__Bursa_Swimming_n",
+      "verdict": "OK",
+      "evidence": "All facing pairs are distinguished and shown beside the human at labelled scale; variant name is readable."
+    },
+    {
+      "id": "RSW_Dragonsnake__Dragonsnake_A_n",
+      "verdict": "OK",
+      "evidence": "Variant A and all three original/new facing pairs are readable with human scale references."
+    },
+    {
+      "id": "RSW_Dragonsnake__Dragonsnake_B_n",
+      "verdict": "OK",
+      "evidence": "Variant B and all three facing pairs are clearly labelled and shown at measured scale beside the human."
+    },
+    {
+      "id": "RSW_Dragonsnake__Dragonsnake_C_n",
+      "verdict": "OK",
+      "evidence": "Variant C, original/new separation, and complete three-facing scope are visible with human scale references."
+    },
+    {
+      "id": "RSW_Dragonsnake__Dragonsnake_D_n",
+      "verdict": "OK",
+      "evidence": "Variant D and all original/new facing pairs are readable at labelled scale beside the human."
+    },
+    {
+      "id": "RSW_Falumpaset__FalumpasetE",
+      "verdict": "OK",
+      "evidence": "All three facing pairs and variant name are readable. Different enlarged-view scales are explicitly labelled; normal-play views provide matching scale comparisons."
+    },
+    {
+      "id": "RSW_Gullipud__Gullipud_Swimming_n",
+      "verdict": "OK",
+      "evidence": "Swimming variant and all three original/new facing pairs are visible beside the human at labelled scale."
+    }
+  ],
+  "sources": [
+    "sheet_repair_review.md",
+    "sheet_east_review.md"
+  ],
+  "browser": "13 comparison captures contain all 78 ENS panels; original west is separately present on Crimson Opee. No page errors or missing images."
+}

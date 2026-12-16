@@ -1,0 +1,86 @@
+{
+  "records": [
+    {
+      "subject": "RM_CrimsonOpee_ns",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RM_CrimsonOpee_ns.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RM_Huldu_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RM_Huldu_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RM_Irqit__RM_Irqit_RM_Irqit_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RM_Siezer_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RM_Siezer_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RM_Sytheclaw__dessicated_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RM_Sytheclaw__dessicated_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RSW_Blarth__Blarth_Swimming_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RSW_Blarth__Blarth_Swimming_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RSW_Bursa__Bursa_Swimming_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RSW_Bursa__Bursa_Swimming_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RSW_Dragonsnake__Dragonsnake_A_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RSW_Dragonsnake__Dragonsnake_A_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RSW_Dragonsnake__Dragonsnake_B_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RSW_Dragonsnake__Dragonsnake_B_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RSW_Dragonsnake__Dragonsnake_C_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RSW_Dragonsnake__Dragonsnake_C_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RSW_Dragonsnake__Dragonsnake_D_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RSW_Dragonsnake__Dragonsnake_D_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RSW_Falumpaset__FalumpasetE",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RSW_Falumpaset__FalumpasetE.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    },
+    {
+      "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+      "file": "/home/mandrake/rm/bench/design/RimMandrake/facing_capped_2026-12-15/shadow_review/repair_previews/RSW_Gullipud__Gullipud_Swimming_n.png",
+      "old_new_panel_pairs": 3,
+      "panel_capture_pixels_preserved": true
+    }
+  ],
+  "page_errors": [],
+  "broken_images": [],
+  "owner_picks_written": false,
+  "capture_only_styles": "Non-server cover hidden visually and sticky headers static and all rows painted for uninterrupted capture. The page body stayed inert, and no HTML or decisions changed."
+}

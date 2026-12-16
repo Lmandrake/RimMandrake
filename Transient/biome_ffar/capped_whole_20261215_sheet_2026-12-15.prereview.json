@@ -1,0 +1,65 @@
+{
+  "sheet": "capped_whole_20261215_sheet_2026-12-15.html",
+  "looked_by": "judge:gpt-6.1-sol",
+  "when": "2026-12-16T04:41:28.145091+00:00",
+  "caught": "Restored all 39 named new-facing scale panels; corrected 31 replacement-permission keep claims; preserved every original keep. All 13 comparisons checked after repair; no art dropped.",
+  "criteria": [
+    "renders, and is recognisable as the named thing",
+    "every candidate in a question depicts the same object",
+    "coupled states are offered as sets",
+    "does not repeat a ruling he already made"
+  ],
+  "rows": {
+    "RSW_Blarth": {
+      "fp": "95578b5a844e5b9b",
+      "verdict": "FIXED",
+      "note": "Swimming variant, three-facing scope, original/new labels, and human scale comparisons are visible."
+    },
+    "RSW_Bursa": {
+      "fp": "06d2d3fa632d84ec",
+      "verdict": "FIXED",
+      "note": "All facing pairs are distinguished and shown beside the human at labelled scale; variant name is readable."
+    },
+    "RM_CrimsonOpee": {
+      "fp": "f47c56fd44b62245",
+      "verdict": "FIXED",
+      "note": "All six panels are visible and clearly labelled: original and NEW ACCEPTED, each with east/south/north and human scale. NEW ACCEPTED enlarged views are cropped, as labelled; complete creatures are visible in their normal-play insets. No blank, obscured or missing panel."
+    },
+    "RSW_Dragonsnake": {
+      "fp": "5a4418b0a02af680",
+      "verdict": "FIXED",
+      "note": "Variant A and all three original/new facing pairs are readable with human scale references. Variant B and all three facing pairs are clearly labelled and shown at measured scale beside the human. Variant C, original/new separation, and complete three-facing scope are visible with human scale references. Variant D and all original/new facing pairs are readable at labelled scale beside the human."
+    },
+    "RSW_Falumpaset": {
+      "fp": "652493dff10bc002",
+      "verdict": "FIXED",
+      "note": "All three facing pairs and variant name are readable. Different enlarged-view scales are explicitly labelled; normal-play views provide matching scale comparisons."
+    },
+    "RSW_Gullipud": {
+      "fp": "60b47e50b8b67fc1",
+      "verdict": "FIXED",
+      "note": "Swimming variant and all three original/new facing pairs are visible beside the human at labelled scale."
+    },
+    "RM_Huldu": {
+      "fp": "8bbdea3977c9c116",
+      "verdict": "FIXED",
+      "note": "All six panels are visible and clearly labelled: original and NEW ACCEPTED, each with east/south/north and human scale. No blank, obscured or missing panel."
+    },
+    "RM_Irqit": {
+      "fp": "0aa741add7ca6027",
+      "verdict": "FIXED",
+      "note": "Three labelled original/new pairs show human scale references. Context distinguishes the living adult from the commissioned dried variant; KEEP is marked as a guess, and REPLACED YOUR KEPT ART describes displaced art."
+    },
+    "RM_Siezer": {
+      "fp": "1daf6e51a9ab2e57",
+      "verdict": "FIXED",
+      "note": "All three original/new pairs are labelled and measured, with complete normal-play views beside the human."
+    },
+    "RM_Sytheclaw": {
+      "fp": "c12b4db26e6f86be",
+      "verdict": "FIXED",
+      "note": "Variant and all three facing pairs are readable at labelled scale. Context separates the living adult from the dried commission and does not attribute the newly installed set to an owner keep."
+    }
+  },
+  "dropped": []
+}

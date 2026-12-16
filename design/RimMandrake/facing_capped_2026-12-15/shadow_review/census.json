@@ -1,0 +1,1676 @@
+{
+  "schema": 1,
+  "generated": "2026-12-15T20:33:56-0800",
+  "git_head": null,
+  "biome_order": [
+    "SUBJECTS_capped_whole_20261215"
+  ],
+  "biomes": {
+    "SUBJECTS_capped_whole_20261215": {
+      "label": "Commissioned whole facing sets \u2014 installed replacements",
+      "slug": "capped_whole_20261215",
+      "subjects": true,
+      "ground_terrain": "Soil",
+      "title": "Commissioned whole facing sets \u2014 installed replacements \u2014 game art",
+      "lead_html": "<p><b>Thirteen commissioned whole-set redraws are accepted and installed.</b> The NEW ACCEPTED panels below each row show each commissioned facing at its exact slot size; the IN GAME columns show installed context. ORIGINAL panels show every replaced facing at the same slot size. Canon is beside each creature; crimson opee uses base opee sea-killer anatomy with its commissioned crimson colour departure. The question applies only to the named commissioned slots: dried irqit and sytheclaw, siezer, crimson opee, huldu, swimming blarth/bursa/gullipud, alternate falumpaset E, and walking Dragonsnake A/B/C/D. Other installed life stages are context. Nothing awaits this look. KEEP leaves the new set installed; REVERT restores all original facings together. The separate young fambaa decision is not on this sheet.</p>",
+      "rows": [
+        {
+          "key": "RM_CrimsonOpee",
+          "kind": "fauna",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "crimson opee",
+          "defNames": [
+            "RM_CrimsonOpee"
+          ],
+          "commonality_max": null,
+          "twins": [],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": "design/RimStarWars/canon_references/opeeseakiller",
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_CrimsonOpee"
+                ]
+              }
+            ],
+            "searched": "live def dump: RM_CrimsonOpee found"
+          },
+          "reference_textures": [
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_CrimsonOpee_ns_east_19a9eb4d0cbd.png",
+              "size": {
+                "drawSize": [
+                  9.0,
+                  9.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RM_CrimsonOpee_ns east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_CrimsonOpee_ns_south_9c34a6c8223c.png",
+              "size": {
+                "drawSize": [
+                  9.0,
+                  9.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RM_CrimsonOpee_ns south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_CrimsonOpee_ns_north_9a5eab7070c5.png",
+              "size": {
+                "drawSize": [
+                  9.0,
+                  9.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RM_CrimsonOpee_ns north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_CrimsonOpee_ns_west_0e2b9f9f5afc.png",
+              "size": {
+                "drawSize": [
+                  9.0,
+                  9.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RM_CrimsonOpee_ns west"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  9.0,
+                  9.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RM_CrimsonOpee_ns east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  9.0,
+                  9.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RM_CrimsonOpee_ns south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_CrimsonOpee_ns/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  9.0,
+                  9.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RM_CrimsonOpee_ns north"
+            }
+          ],
+          "reopen": true
+        },
+        {
+          "key": "RM_Huldu",
+          "kind": "fauna",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "huldu",
+          "defNames": [
+            "RM_Huldu"
+          ],
+          "commonality_max": null,
+          "twins": [],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "Things/Pawn/Animal/RM_Huldu/RM_Huldu",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_Huldu"
+                ]
+              }
+            ],
+            "searched": "live def dump: RM_Huldu found"
+          },
+          "reference_textures": [
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Huldu_n_east_308e8e9a7ddc.png",
+              "size": {
+                "drawSize": [
+                  0.8,
+                  0.8
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+              },
+              "label": "ORIGINAL RM_Huldu_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Huldu_n_south_ff4ac1991c93.png",
+              "size": {
+                "drawSize": [
+                  0.8,
+                  0.8
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+              },
+              "label": "ORIGINAL RM_Huldu_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Huldu_n_north_8b4148d6053d.png",
+              "size": {
+                "drawSize": [
+                  0.8,
+                  0.8
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+              },
+              "label": "ORIGINAL RM_Huldu_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  0.8,
+                  0.8
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+              },
+              "label": "NEW ACCEPTED RM_Huldu_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  0.8,
+                  0.8
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+              },
+              "label": "NEW ACCEPTED RM_Huldu_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  0.8,
+                  0.8
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief"
+              },
+              "label": "NEW ACCEPTED RM_Huldu_n north"
+            }
+          ],
+          "reopen": true
+        },
+        {
+          "key": "RM_Irqit",
+          "kind": "fauna",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "irqit",
+          "defNames": [
+            "RM_Irqit"
+          ],
+          "commonality_max": null,
+          "twins": [],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "Things/Pawn/Animal/RM_Irqit/RM_Irqit",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_Irqit"
+                ]
+              }
+            ],
+            "searched": "live def dump: RM_Irqit found"
+          },
+          "reference_textures": [
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Irqit__RM_Irqit_RM_Irqit_n_east_e97263be3a84.png",
+              "size": {
+                "drawSize": [
+                  0.5,
+                  0.5
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RM_Irqit__RM_Irqit_RM_Irqit_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RM_Irqit__RM_Irqit_RM_Irqit_n_south_46595a23de13.png",
+              "size": {
+                "drawSize": [
+                  0.5,
+                  0.5
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RM_Irqit__RM_Irqit_RM_Irqit_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Irqit__RM_Irqit_RM_Irqit_n_north_c11057daea27.png",
+              "size": {
+                "drawSize": [
+                  0.5,
+                  0.5
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RM_Irqit__RM_Irqit_RM_Irqit_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  0.5,
+                  0.5
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RM_Irqit__RM_Irqit_RM_Irqit_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  0.5,
+                  0.5
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RM_Irqit__RM_Irqit_RM_Irqit_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  0.5,
+                  0.5
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RM_Irqit__RM_Irqit_RM_Irqit_n north"
+            }
+          ],
+          "reopen": true
+        },
+        {
+          "key": "RM_Siezer",
+          "kind": "fauna",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "siezer",
+          "defNames": [
+            "RM_Siezer"
+          ],
+          "commonality_max": null,
+          "twins": [],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "Things/Pawn/Animal/RM_Siezer/RM_Siezer",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_Siezer"
+                ]
+              }
+            ],
+            "searched": "live def dump: RM_Siezer found"
+          },
+          "reference_textures": [
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Siezer_n_east_adf385a061a2.png",
+              "size": {
+                "drawSize": [
+                  3.75,
+                  3.75
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RM_Siezer_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Siezer_n_south_d98bdf9cac12.png",
+              "size": {
+                "drawSize": [
+                  3.75,
+                  3.75
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RM_Siezer_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Siezer_n_north_6db703f78187.png",
+              "size": {
+                "drawSize": [
+                  3.75,
+                  3.75
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RM_Siezer_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  3.75,
+                  3.75
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RM_Siezer_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  3.75,
+                  3.75
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RM_Siezer_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Siezer_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  3.75,
+                  3.75
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RM_Siezer_n north"
+            }
+          ],
+          "reopen": true
+        },
+        {
+          "key": "RM_Sytheclaw",
+          "kind": "fauna",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "sytheclaw",
+          "defNames": [
+            "RM_Sytheclaw"
+          ],
+          "commonality_max": null,
+          "twins": [],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": null,
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Sytheclaw",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RM_Sytheclaw"
+                ]
+              }
+            ],
+            "searched": "live def dump: RM_Sytheclaw found"
+          },
+          "reference_textures": [
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Sytheclaw__dessicated_n_east_4d90f3f0d2d3.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+              },
+              "label": "ORIGINAL RM_Sytheclaw__dessicated_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Sytheclaw__dessicated_n_south_cfe6ef6c3530.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+              },
+              "label": "ORIGINAL RM_Sytheclaw__dessicated_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RM_Sytheclaw__dessicated_n_north_ce746c51e85b.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+              },
+              "label": "ORIGINAL RM_Sytheclaw__dessicated_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+              },
+              "label": "NEW ACCEPTED RM_Sytheclaw__dessicated_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+              },
+              "label": "NEW ACCEPTED RM_Sytheclaw__dessicated_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated"
+              },
+              "label": "NEW ACCEPTED RM_Sytheclaw__dessicated_n north"
+            }
+          ],
+          "reopen": true
+        },
+        {
+          "key": "RSW_Blarth",
+          "kind": "fauna",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "blarth",
+          "defNames": [
+            "RSW_Blarth"
+          ],
+          "commonality_max": null,
+          "twins": [],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": "design/RimStarWars/canon_references/blarth",
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "swanimals/Blarth/Blarth",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RSW_Blarth"
+                ]
+              }
+            ],
+            "searched": "live def dump: RSW_Blarth found"
+          },
+          "reference_textures": [
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Blarth__Blarth_Swimming_n_east_4b940928fc40.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RSW_Blarth__Blarth_Swimming_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Blarth__Blarth_Swimming_n_south_1652d4e82c82.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RSW_Blarth__Blarth_Swimming_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Blarth__Blarth_Swimming_n_north_446b422f5471.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RSW_Blarth__Blarth_Swimming_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RSW_Blarth__Blarth_Swimming_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RSW_Blarth__Blarth_Swimming_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RSW_Blarth__Blarth_Swimming_n north"
+            }
+          ],
+          "reopen": true
+        },
+        {
+          "key": "RSW_Bursa",
+          "kind": "fauna",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "bursa",
+          "defNames": [
+            "RSW_Bursa"
+          ],
+          "commonality_max": null,
+          "twins": [],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": "design/RimStarWars/canon_references/bursa",
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "swanimals/Bursa/Bursa",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RSW_Bursa"
+                ]
+              }
+            ],
+            "searched": "live def dump: RSW_Bursa found"
+          },
+          "reference_textures": [
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Bursa__Bursa_Swimming_n_east_9cce356ec1fa.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+              },
+              "label": "ORIGINAL RSW_Bursa__Bursa_Swimming_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Bursa__Bursa_Swimming_n_south_21037ac074be.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+              },
+              "label": "ORIGINAL RSW_Bursa__Bursa_Swimming_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Bursa__Bursa_Swimming_n_north_fcf6c54fec22.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+              },
+              "label": "ORIGINAL RSW_Bursa__Bursa_Swimming_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+              },
+              "label": "NEW ACCEPTED RSW_Bursa__Bursa_Swimming_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+              },
+              "label": "NEW ACCEPTED RSW_Bursa__Bursa_Swimming_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Bursa__Bursa_Swimming_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  3.0,
+                  3.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed"
+              },
+              "label": "NEW ACCEPTED RSW_Bursa__Bursa_Swimming_n north"
+            }
+          ],
+          "reopen": true
+        },
+        {
+          "key": "RSW_Dragonsnake",
+          "kind": "fauna",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "dragonsnake",
+          "defNames": [
+            "RSW_Dragonsnake"
+          ],
+          "commonality_max": null,
+          "twins": [],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": "design/RimStarWars/canon_references/dragonsnake",
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RSW_Dragonsnake"
+                ]
+              }
+            ],
+            "searched": "live def dump: RSW_Dragonsnake found"
+          },
+          "reference_textures": [
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_A_n_east_271697684f52.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_A_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_A_n_south_1daf96a996f0.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_A_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_A_n_north_d100d57e7917.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_A_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_A_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_A_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_A_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_B_n_east_ed7f44d52dcd.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_B_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_B_n_south_0759554a9756.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_B_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_B_n_north_61ad55ece0a9.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_B_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_B_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_B_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_B_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_C_n_east_e8857198d596.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_C_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_C_n_south_8698de287707.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_C_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_C_n_north_86a24a184c5b.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_C_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_C_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_C_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_C_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_C_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_D_n_east_e04d3c7b178b.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_D_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_D_n_south_b2b37e765331.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_D_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/kept_RSW_Dragonsnake__Dragonsnake_D_n_north_583d864b78fd.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Dragonsnake__Dragonsnake_D_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_D_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_D_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_D_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Dragonsnake__Dragonsnake_D_n north"
+            }
+          ],
+          "reopen": true
+        },
+        {
+          "key": "RSW_Falumpaset",
+          "kind": "fauna",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "falumpaset",
+          "defNames": [
+            "RSW_Falumpaset"
+          ],
+          "commonality_max": null,
+          "twins": [],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": "design/RimStarWars/canon_references/falumpaset",
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "swanimals/Falumpaset/Falumpaset",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RSW_Falumpaset"
+                ]
+              }
+            ],
+            "searched": "live def dump: RSW_Falumpaset found"
+          },
+          "reference_textures": [
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Falumpaset__FalumpasetE_east_7bfb635d52cb.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Falumpaset__FalumpasetE east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Falumpaset__FalumpasetE_south_ce2f3f473c3a.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Falumpaset__FalumpasetE south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Falumpaset__FalumpasetE_north_09a688f4caf0.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+              },
+              "label": "ORIGINAL RSW_Falumpaset__FalumpasetE north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Falumpaset__FalumpasetE east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Falumpaset__FalumpasetE south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  4.0,
+                  4.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1"
+              },
+              "label": "NEW ACCEPTED RSW_Falumpaset__FalumpasetE north"
+            }
+          ],
+          "reopen": true
+        },
+        {
+          "key": "RSW_Gullipud",
+          "kind": "fauna",
+          "port": null,
+          "donors": [],
+          "pairing": {},
+          "placements": [],
+          "label": "gullipud",
+          "defNames": [
+            "RSW_Gullipud"
+          ],
+          "commonality_max": null,
+          "twins": [],
+          "artpipe_state_jobs": [],
+          "canon": {
+            "entry": "design/RimStarWars/canon_references/gullipud",
+            "match": null,
+            "images": [],
+            "has_must_show": false,
+            "ruled": false,
+            "wookieepedia": null,
+            "canon_missing_entry": false
+          },
+          "art": {
+            "resources": [
+              {
+                "res": "swanimals/Gullipud/Gullipud",
+                "role": "body",
+                "joined_by": "def",
+                "subjects": [
+                  "RSW_Gullipud"
+                ]
+              }
+            ],
+            "searched": "live def dump: RSW_Gullipud found"
+          },
+          "reference_textures": [
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Gullipud__Gullipud_Swimming_n_east_b6b6e702d705.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RSW_Gullipud__Gullipud_Swimming_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Gullipud__Gullipud_Swimming_n_south_a0ad04620a36.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RSW_Gullipud__Gullipud_Swimming_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/shadow_review/originals/original_RSW_Gullipud__Gullipud_Swimming_n_north_6bf2a3ef3f12.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+              },
+              "label": "ORIGINAL RSW_Gullipud__Gullipud_Swimming_n north"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/review_new/east.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RSW_Gullipud__Gullipud_Swimming_n east"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/review_new/south.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RSW_Gullipud__Gullipud_Swimming_n south"
+            },
+            {
+              "path": "design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/review_new/north.png",
+              "size": {
+                "drawSize": [
+                  1.0,
+                  1.0
+                ],
+                "footprint": [
+                  1,
+                  1
+                ],
+                "source": "Current XML, exact commissioned texture slot; production decision fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2"
+              },
+              "label": "NEW ACCEPTED RSW_Gullipud__Gullipud_Swimming_n north"
+            }
+          ],
+          "reopen": true
+        }
+      ],
+      "question": {
+        "key": "pipeline_check",
+        "label": "Keep the new whole sets, or restore the originals?",
+        "explain": "All thirteen commissioned whole sets already passed art review and were installed. This comparison is the promised show-after look. KEEP changes nothing. REVERT requests restoration of every original facing in the named set; name a particular Dragonsnake variant in the note if only that variant should revert.",
+        "options": [
+          [
+            "keep",
+            "KEEP the accepted whole sets"
+          ],
+          [
+            "revert",
+            "REVERT all original facings in this row"
+          ]
+        ],
+        "rows": {
+          "RM_CrimsonOpee": {
+            "prefill": "keep",
+            "why": "[view ns] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD",
+            "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+          },
+          "RM_Huldu": {
+            "prefill": "keep",
+            "why": "[view n] PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary WEAK: F_INCONSISTENT \u00b7 GPT strong_accept",
+            "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+          },
+          "RM_Irqit": {
+            "prefill": "keep",
+            "why": "[RM_Irqit_RM_Irqit_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary WEAK: F_INCONSISTENT \u00b7 GPT strong_accept",
+            "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+          },
+          "RM_Siezer": {
+            "prefill": "keep",
+            "why": "[view n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 2) \u00b7 Gemini primary GOOD",
+            "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+          },
+          "RM_Sytheclaw": {
+            "prefill": "keep",
+            "why": "[dessicated_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary WEAK: F_INCONSISTENT \u00b7 GPT strong_accept",
+            "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+          },
+          "RSW_Blarth": {
+            "prefill": "keep",
+            "why": "[Blarth_Swimming_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 2) \u00b7 Gemini primary GOOD",
+            "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+          },
+          "RSW_Bursa": {
+            "prefill": "keep",
+            "why": "[Bursa_Swimming_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD",
+            "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+          },
+          "RSW_Dragonsnake": {
+            "prefill": "keep",
+            "why": "[Dragonsnake_A_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD || [Dragonsnake_B_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD || [Dragonsnake_C_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD || [Dragonsnake_D_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD",
+            "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+          },
+          "RSW_Falumpaset": {
+            "prefill": "keep",
+            "why": "[FalumpasetE] PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD",
+            "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+          },
+          "RSW_Gullipud": {
+            "prefill": "keep",
+            "why": "[Gullipud_Swimming_n] PIPELINE: ACCEPT (regen round 2) \u00b7 Gemini primary GOOD",
+            "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+          }
+        }
+      },
+      "hide_sets": [
+        "render ",
+        "history "
+      ]
+    }
+  }
+}

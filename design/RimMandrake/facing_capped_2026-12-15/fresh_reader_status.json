@@ -1,0 +1,7 @@
+{
+  "production_sheet_file": "src/RimMandrake/Utils/art/art_sheet.py",
+  "flag_kind": "older",
+  "fresh_reader_command_result": "No paths need a fresh read.",
+  "rule": "code_review_status.py: a file FLAGGED by a prior significant reread is never reviewed again, even after a later change; the weekly examination ends the flag. No flag was changed by this job.",
+  "test_file_current_completed": true
+}
