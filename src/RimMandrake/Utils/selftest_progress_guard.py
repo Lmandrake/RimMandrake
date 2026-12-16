@@ -122,12 +122,25 @@ def t_a_writing_descendant_does_not_hold_the_result():
         G.kill_session(p)
 
 
+def t_a_writing_child_costs_no_cpu_reading():
+    calls = []
+
+    def cpu(pid):
+        calls.append(pid)
+        return G._tree_cpu(pid)
+    p = subprocess.Popen([PY, "-u", "-c", "import time\nfor i in range(40): print(i); time.sleep(0.1)"],
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    out, _err = G.communicate(p, silence_s=30, poll_s=0.5, cpu=cpu)  # budget: fixture
+    check(p.returncode == 0 and out.split()[-1] == "39" and len(calls) <= 1,
+          "a-writing-child-costs-no-cpu-reading: output proves life; %d CPU readings in 4 s of output" % len(calls))
+
+
 def main():
     G.communicate.__defaults__ = tuple(0.2 if d == G.POLL_S else d for d in G.communicate.__defaults__)
     for t in (t_ended_child_keeps_its_result, t_silent_child_ends, t_slow_writer_lives, t_silent_worker_lives,
               t_spinning_child_ends_at_the_backstop, t_run_kills_the_session, t_could_not_look_is_not_a_hang,
               t_a_left_behind_process_does_not_hold_the_result,
-              t_a_writing_descendant_does_not_hold_the_result):
+              t_a_writing_descendant_does_not_hold_the_result, t_a_writing_child_costs_no_cpu_reading):
         t()
     print("RESULT: %s" % ("FAIL %d" % len(BAD) if BAD else "PASS"))
     return 1 if BAD else 0

@@ -24,6 +24,7 @@ Item: `RIMMANDRAKE_MEASURE_TIME_BUDGETS_AGAINST_REAL_RUNS_HE_SEES_TEN_PERCENT`. 
 - **run-kills-the-session.** A child that the guard ends leaves no grandchild.
 - **could-not-look-is-not-a-hang.** A process tree that cannot be read ends nothing.
 - **a-left-behind-process-does-not-hold-the-result.** A process that a finished child left does not hold its result.
+- **a-writing-child-costs-no-cpu-reading.** On a poll where the child's output grew, the guard does not read the CPU time of its process tree.
 
 ## LIMITS
 

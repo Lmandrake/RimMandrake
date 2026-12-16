@@ -121,7 +121,7 @@ def communicate(p, silence_s=SILENCE_S, cap_s=None, poll_s=POLL_S, cpu=_tree_cpu
                 continue
             grew = pipe_grew
             now = clock()
-            if now >= next_cpu:
+            if not grew and now >= next_cpu:     # output already proves life: the tree's CPU reading is not needed
                 next_cpu = now + poll_s
                 try:
                     c = cpu(p.pid)
