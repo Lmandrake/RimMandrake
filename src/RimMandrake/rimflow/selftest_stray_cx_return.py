@@ -78,6 +78,21 @@ def main():
     check("default stranded lookup imports scratch_clone without Utils on sys.path",
           default_lines == ["stray cx-good-default: freed"], default_lines)
 
+    # Waste read 102: return_clone put Utils/ on sys.path again on every call (the hourly sweep calls it once per clone).
+    import tempfile
+    job = tempfile.mkdtemp(prefix="w102-")
+    try:
+        J.return_clone("/nonexistent/cx-w102", __import__("pathlib").Path(job))
+        before = len(sys.path)
+        for _ in range(5):
+            J.return_clone("/nonexistent/cx-w102", __import__("pathlib").Path(job))
+        J.return_strays(["/nonexistent/cx-w102"])
+    finally:
+        os.rmdir(job)
+    utils_entries = [p for p in sys.path if os.path.realpath(p) == utils_real]
+    check("repeated returns add no sys.path entry", len(sys.path) == before and len(utils_entries) == 1,
+          (len(sys.path) - before, len(utils_entries)))
+
     print("selftest_stray_cx_return: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 

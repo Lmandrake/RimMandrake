@@ -21,6 +21,13 @@ READ_TIMEOUT_S = 120  # budget: class=call
 # A wedged provider holds a clone and a slot. The Gemini report_cards job ran
 # 5 h 55 min on 2026-12-01. See the Conductor jobs boundary.
 WHOLE_JOB_HANG_S = 60 * 60 * 60
+UTILS = str(Path(__file__).resolve().parent.parent / "Utils")
+
+
+def _utils_on_path():
+    """Put src/RimMandrake/Utils on sys.path once: the hourly sweep calls return_clone once per clone."""
+    if UTILS not in sys.path:
+        sys.path.insert(0, UTILS)
 
 
 def working_directory(job):
@@ -140,7 +147,7 @@ def return_clone(clone, job, item=None):
     try:
         path = Path(clone)
         clone = path.resolve()
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+        _utils_on_path()
         import work_disk     # the scratch folder on either disk (design/specs/2026-12-11-stevedesktop-two-disks/)
         roots = [r.resolve() for r in work_disk.scratch_roots()]
         if (path.is_symlink() or clone.parent.parent not in roots or not clone.name.startswith("cx-")
@@ -172,9 +179,7 @@ def return_clone(clone, job, item=None):
             raise RuntimeError(why)
         # A replay/check clone can still need this clone's objects after the job's own processes exit.
         # Use the reaper's map: an unreadable map keeps the lender, just as an unreadable live-use check does.
-        utils = str(Path(__file__).resolve().parent.parent / "Utils")
-        if utils not in sys.path:
-            sys.path.insert(0, utils)
+        _utils_on_path()
         import scratch_reap
         borrowers = scratch_reap.Borrows()
         if reasons := borrowers.hold + borrowers.of(clone):
@@ -241,9 +246,7 @@ def retry_gate(clone, job, borrows):
     someone has open) waits (scratch_reap.dirty_files, the reaper's own reading; a 0-byte lock file holds nothing); a
     commit whose patch is not on origin/main after a fetch waits; a live process, a job unit, a Git operation or a
     borrower (the reaper's map) waits."""
-    utils = str(Path(__file__).resolve().parent.parent / "Utils")
-    if utils not in sys.path:
-        sys.path.insert(0, utils)
+    _utils_on_path()
     import scratch_reap
     clone = Path(clone).resolve()
     if why := keep_reason(clone, Path(job).resolve()):
@@ -278,9 +281,7 @@ def return_ended(jobs=None, returner=None, gate=None, borrows=None):
             return out
         if gate is None:
             if borrows is None:
-                utils = str(Path(__file__).resolve().parent.parent / "Utils")
-                if utils not in sys.path:
-                    sys.path.insert(0, utils)
+                _utils_on_path()
                 import scratch_reap
                 borrows = scratch_reap.Borrows()
             gate = lambda c, j: retry_gate(c, j, borrows)  # noqa: E731
@@ -315,9 +316,7 @@ def return_strays(stranded=None, returner=None):
     out = []
     try:
         if stranded is None:
-            utils = str(Path(__file__).resolve().parent.parent / "Utils")
-            if utils not in sys.path:
-                sys.path.insert(0, utils)
+            _utils_on_path()
             import scratch_clone
             stranded = scratch_clone.scratch_stranded().get("stranded") or []
         for path in stranded:
