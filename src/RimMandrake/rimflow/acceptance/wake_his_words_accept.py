@@ -114,11 +114,28 @@ def run_wake(sch, full=False):
     handoff.ROOT, handoff.HANDOFFS = clone, os.path.join(clone, "infrastructure", "state", "handoffs")
     out, live = io.StringIO(), []
     real_run = subprocess.run
+    repo_real = os.path.realpath(REPO)
+
+    def git_dir(argv, cwd):
+        eff = os.path.abspath(os.fspath(cwd)) if cwd else os.getcwd()
+        i, end = 1, argv.index("log")
+        while i < end:
+            if argv[i] == "-C" and i + 1 < end:
+                eff = os.path.join(eff, argv[i + 1])
+                i += 2
+            elif argv[i].startswith("-C") and len(argv[i]) > 2:
+                eff = os.path.join(eff, argv[i][2:])
+                i += 1
+            else:
+                i += 1
+        return os.path.realpath(eff)
 
     def counted(args, *a, **k):     # a git walk of this repo's own history: the live clone, not the throwaway one
         argv = [str(x) for x in (args if isinstance(args, (list, tuple)) else [args])]
-        if argv[:1] == ["git"] and "log" in argv and (k.get("cwd") or "").startswith(REPO):
-            live.append(" ".join(argv[:4]))
+        if argv[:1] == ["git"] and "log" in argv:
+            eff = git_dir(argv, k.get("cwd"))
+            if eff == repo_real or eff.startswith(repo_real + os.sep):
+                live.append(" ".join(argv[:4]))
         return real_run(args, *a, **k)
     subprocess.run = counted
     try:
