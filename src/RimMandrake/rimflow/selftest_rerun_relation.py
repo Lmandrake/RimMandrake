@@ -2138,7 +2138,7 @@ def _held_per_content(builds, fillers=30, trace=True, churn=False):
         for t in (rows if churn else ()):   # the oracle: each row in its own relation, which holds one old commit only
             alone.update(relate(tr, {t: rows[t]}, {t: tests[t]})["rows"])
             RR._SHARED.clear()
-        return parses[0], peak, sorted(res["touched"]), res["rows"], alone
+        return parses[0], peak, res["touched"], res["rows"], alone
     finally:
         tr.close()
 
@@ -2156,8 +2156,8 @@ def t_csharp_held_once_per_file_content():
     # budget: the margin is the 18 checks and rows more at 20 commits, and one Deep.cs per commit; once per commit is 8x
     ok("csharp-held-once-per-file-content: ten times the commits raise the relation's peak by under half (case 2)",
        m20 < 1.5 * m2, {"peak MB at 2": round(m2 / 1e6, 2), "at 20": round(m20 / 1e6, 2)})
-    ok("csharp-held-once-per-file-content: the relation answers the same (case 3)",
-       t20 == sorted("sc_alpha_%d" % i for i in range(19)) and t2 == ["sc_alpha_0"], (t2, t20))
+    ok("csharp-held-once-per-file-content: the relation lists touched checks in table order (case 3)",
+       t20 == ["sc_alpha_%d" % i for i in range(19)] and t2 == ["sc_alpha_0"], (t2, t20))
 
 
 
