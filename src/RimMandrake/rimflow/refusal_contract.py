@@ -103,7 +103,20 @@ def _read(path):
     return data
 
 
+def _guard_live_write(path):
+    """A test process never writes the live refusal store (test_process.py): point RM_REFUSAL_DIR at a temp folder."""
+    real = os.path.realpath(REAL_DIR)
+    resolved = os.path.realpath(path)
+    if resolved == real or resolved.startswith(real + os.sep):
+        try:
+            from test_process import refuse
+        except ImportError:
+            return
+        refuse("write the live refusal store (%s)" % path, "point RM_REFUSAL_DIR at a temp folder")
+
+
 def _write(path, obj):
+    _guard_live_write(path)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = "%s.tmp.%d" % (path, os.getpid())
     with open(tmp, "w", encoding="utf-8") as f:
@@ -546,8 +559,10 @@ def counters_path():
 
 @contextmanager
 def _locked():
+    lock_path = os.path.join(state_dir(), ".lock")
+    _guard_live_write(lock_path)
     os.makedirs(state_dir(), exist_ok=True)
-    with open(os.path.join(state_dir(), ".lock"), "w") as fh:
+    with open(lock_path, "w") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
         try:
             yield
@@ -577,6 +592,7 @@ def repeat_key(item, rec, given, sha):
 def _store(row, after=None):
     """Append one whole row to refusals.jsonl. -> its pointer 'refusals.jsonl:<line>'."""
     path = records_path()
+    _guard_live_write(path)
     n = 0 if after is None else after
     if after is None and os.path.exists(path):
         with open(path, "rb") as f:

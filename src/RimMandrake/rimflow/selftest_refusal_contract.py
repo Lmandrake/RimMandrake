@@ -385,6 +385,76 @@ def clear_of_closed_row_writes_nothing(root):
     check("a release of a subject with no row returns None", RC.clear("calibration:no_such", "x") is None)
 
 
+def test_process_refused_live_store(root):
+    """A test process must be refused any write to the live refusal store (REAL_DIR), whether RM_REFUSAL_DIR is unset
+    or pointed at REAL_DIR (directly or via symlink). Non-test processes and temp RM_REFUSAL_DIR stay green."""
+    import builtins
+    import test_process as TP
+    saved_dir = os.environ.get("RM_REFUSAL_DIR")
+    saved_mark = os.environ.get(TP.MARK)
+    os.environ[TP.MARK] = "1"
+    opened = []
+    real_open = builtins.open
+
+    def guarded_open(path, mode="r", *a, **k):
+        if any(m in mode for m in ("w", "a", "x", "+")) and os.path.realpath(str(path)).startswith(
+                os.path.realpath(RC.REAL_DIR) + os.sep):
+            opened.append(str(path))
+            raise AssertionError("attempted real store open: %s" % path)
+        return real_open(path, mode, *a, **k)
+
+    try:
+        sym = os.path.join(root, "sym_real_refusal")
+        os.symlink(RC.REAL_DIR, sym)
+        for label, val in (("unset", None), ("REAL_DIR", RC.REAL_DIR), ("symlink", sym)):
+            if val is None:
+                os.environ.pop("RM_REFUSAL_DIR", None)
+            else:
+                os.environ["RM_REFUSAL_DIR"] = val
+            with patch("builtins.open", guarded_open):
+                try:
+                    RC._store({"kind": "pass"})
+                    store_refused = False
+                except TP.TestLiveEffect:
+                    store_refused = True
+                except AssertionError:
+                    store_refused = False
+                try:
+                    RC._write(RC.counters_path(), {})
+                    write_refused = False
+                except TP.TestLiveEffect:
+                    write_refused = True
+                except AssertionError:
+                    write_refused = False
+                try:
+                    RC.submit(good(), given(root))
+                    submit_refused = False
+                except TP.TestLiveEffect:
+                    submit_refused = True
+                except AssertionError:
+                    submit_refused = False
+            check("a test process is refused live refusal store writes (%s)" % label,
+                  store_refused and write_refused and submit_refused and not opened,
+                  (store_refused, write_refused, submit_refused, opened))
+        # STAYS GREEN: non-test process is not refused by _guard_live_write
+        guard = getattr(RC, "_guard_live_write", None)
+        if guard is None:
+            check("refusal_contract._guard_live_write exists", False, "missing _guard_live_write")
+        else:
+            with patch.object(TP, "under_test", return_value=False):
+                guard(os.path.join(RC.REAL_DIR, "refusals.jsonl"))
+            check("non-test process stays green on _guard_live_write", True)
+    finally:
+        if saved_dir is None:
+            os.environ.pop("RM_REFUSAL_DIR", None)
+        else:
+            os.environ["RM_REFUSAL_DIR"] = saved_dir
+        if saved_mark is None:
+            os.environ.pop(TP.MARK, None)
+        else:
+            os.environ[TP.MARK] = saved_mark
+
+
 def main():
     env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE",
                                           "RM_JUDGE_CALIBRATION", "RM_CALIBRATION_ROOT")}
@@ -412,6 +482,7 @@ def main():
             advance_tuning(root)
             told_stays_in_test_dir(root)
             clear_of_closed_row_writes_nothing(root)
+            test_process_refused_live_store(root)
     finally:
         for k, v in env.items():
             if v is None:

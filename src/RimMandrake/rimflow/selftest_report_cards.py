@@ -24,6 +24,9 @@ os.environ["RM_CONTROL_DB"] = os.path.join(_TMP, "control.sqlite")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(_TMP, "dispatcher_state")
 os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(_TMP, "maturation_dispatch")
 os.environ["RM_RUN_VOIDS_FILE"] = os.path.join(_TMP, "run_voids.jsonl")
+os.environ["RM_REFUSAL_DIR"] = os.path.join(_TMP, "refusal_contract")
+os.environ["RM_OPS_WATCH_DIR"] = os.path.join(_TMP, "ops_watch")
+os.makedirs(os.environ["RM_OPS_WATCH_DIR"], exist_ok=True)
 
 import control as _CONTROL           # noqa: E402
 _CONTROL.init(os.environ["RM_CONTROL_DB"])   # decide reads the stage spend and its limit from this store
@@ -6157,6 +6160,21 @@ def t_a_wait_for_a_game_is_the_games_own_queue():
     ok(code == 2, "a wait for a game by report_cards is refused: the one wait for a held game is game_lock.py wait (exit %s)" % code)
 
 
+def t_selftest_isolates_refusal_store():
+    """selftest_report_cards writes refusal_contract rows only under its own temp root, never the live store."""
+    real = os.path.realpath(RCON.REAL_DIR)
+    got = os.path.realpath(RCON.state_dir())
+    tmp = os.path.realpath(_TMP)
+    env_dir = os.environ.get("RM_REFUSAL_DIR") or ""
+    ops_dir = os.environ.get("RM_OPS_WATCH_DIR") or ""
+    isolated = (bool(env_dir) and bool(ops_dir)
+                and got.startswith(tmp + os.sep) and got != real and not got.startswith(real + os.sep)
+                and os.path.realpath(ops_dir).startswith(tmp + os.sep))
+    return ok(isolated,
+              "selftest-isolates-refusal-store: RM_REFUSAL_DIR and RM_OPS_WATCH_DIR stay under temp root "
+              "(state_dir=%s, real=%s, env=%r, ops=%r)" % (got, real, env_dir, ops_dir))
+
+
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
@@ -6315,7 +6333,8 @@ def main(argv=None):
              t_a_look_taken_again_for_our_fault_counts_and_stops_at_two,
              t_a_look_with_an_untouched_passed_line_item_is_over,
              t_his_walk_pass_counts_as_the_earlier_pass,
-             t_a_check_run_again_only_for_a_new_session_is_over]   # named here: boundary_check reads which tests main() runs
+             t_a_check_run_again_only_for_a_new_session_is_over,
+             t_selftest_isolates_refusal_store]   # named here: boundary_check reads which tests main() runs
     argv = sys.argv[1:] if argv is None else argv
     only = None
     try:
