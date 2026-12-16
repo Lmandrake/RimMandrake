@@ -3104,11 +3104,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 9.67,
+    "seconds": 13.08,
     "last": "ALL OK",
-    "at": "2026-12-16T20:09:23Z",
+    "at": "2026-12-16T22:53:10Z",
     "result": "PASS",
-    "build": "2b03e11e096022dbaa2b",
+    "build": "a45460faf06e42ab32a7",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_fw_offline_art.py",
     "margins": []
    },
