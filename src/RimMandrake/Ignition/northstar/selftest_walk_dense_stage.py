@@ -260,6 +260,7 @@ def check_despawn_undestroyables():
     scalls = [a for t, a in fb.calls if t == "jawa/static_call"]
     saves = [a for t, a in fb.calls if t == "rimworld/save_game"]
     pauses = [a for t, a in fb.calls if t == "rimworld/pause_game"]
+    order = [t for t, _ in fb.calls if t in ("jawa/static_call", "rimworld/pause_game", "rimworld/save_game")]
     check("despawns_undestroyables_and_resaves_when_removed",
           rc == 0
           and len(scalls) == 1
@@ -267,8 +268,9 @@ def check_despawn_undestroyables():
           and scalls[0].get("method") == "DespawnUndestroyablesForStage"
           and scalls[0].get("args") == "current"
           and len(pauses) == 1 and pauses[0].get("pause") is True
-          and saves == [{"saveName": "RM_Stage_ArchSmall_dense"}],
-          (rc, scalls, pauses, saves))
+          and saves == [{"saveName": "RM_Stage_ArchSmall_dense"}]
+          and order == ["jawa/static_call", "rimworld/pause_game", "rimworld/save_game"],
+          (rc, scalls, pauses, saves, order))
 
     # 2. When 0 undestroyables remain, static_call still runs and no redundant re-save occurs.
     fb0 = FakeBridge([{"success": True, "state": {"programState": "Entry", "longEventPending": False}}])
@@ -305,16 +307,18 @@ using System.Collections.Generic;
 using RimMandrake.Ignition;
 
 int fails = 0;
-var geyser = new Thing { Spawned = true, def = new ThingDef { destroyable = false } };
-var unspawned = new Thing { Spawned = false, def = new ThingDef { destroyable = false } };
-var wall = new Thing { Spawned = true, def = new ThingDef { destroyable = true } };
-var pawn = new Pawn { Spawned = true, def = new ThingDef { destroyable = false } };
 var map = new Map();
-map.listerThings.AllThings.AddRange(new Thing[] { geyser, unspawned, wall, pawn });
+var geyser = new Thing { Map = map, Spawned = true, def = new ThingDef { destroyable = false } };
+var geyser2 = new Thing { Map = map, Spawned = true, def = new ThingDef { destroyable = false } };
+var unspawned = new Thing { Map = map, Spawned = false, def = new ThingDef { destroyable = false } };
+var wall = new Thing { Map = map, Spawned = true, def = new ThingDef { destroyable = true } };
+var pawn = new Pawn { Map = map, Spawned = true, def = new ThingDef { destroyable = false } };
+map.listerThings.AllThings.AddRange(new Thing[] { geyser, geyser2, unspawned, wall, pawn });
 
 int removed = FixtureHost.DespawnUndestroyablesForStage(map);
-if (removed != 1) { Console.WriteLine("FAIL removed=" + removed); fails++; }
+if (removed != 2) { Console.WriteLine("FAIL removed=" + removed); fails++; }
 if (geyser.Spawned || geyser.LastDeSpawnMode != DestroyMode.Vanish) { Console.WriteLine("FAIL geyser not vanished"); fails++; }
+if (geyser2.Spawned || geyser2.LastDeSpawnMode != DestroyMode.Vanish) { Console.WriteLine("FAIL geyser2 not vanished"); fails++; }
 if (!wall.Spawned) { Console.WriteLine("FAIL destroyable wall despawned"); fails++; }
 if (!pawn.Spawned) { Console.WriteLine("FAIL pawn despawned"); fails++; }
 if (unspawned.DeSpawnCalls != 0) { Console.WriteLine("FAIL unspawned touched"); fails++; }
@@ -327,11 +331,18 @@ namespace RimMandrake.Ignition
     public class ThingDef { public bool destroyable; }
     public class Thing
     {
+        public Map Map;
         public bool Spawned;
         public ThingDef def;
         public int DeSpawnCalls;
         public DestroyMode LastDeSpawnMode;
-        public void DeSpawn(DestroyMode mode = DestroyMode.Vanish) { Spawned = false; DeSpawnCalls++; LastDeSpawnMode = mode; }
+        public void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+        {
+            Spawned = false;
+            DeSpawnCalls++;
+            LastDeSpawnMode = mode;
+            if (Map != null) Map.listerThings.AllThings.Remove(this);
+        }
     }
     public class Pawn : Thing { }
     public class ListerThings { public List<Thing> AllThings = new List<Thing>(); }
@@ -363,6 +374,8 @@ def check_walk_stage_declares_fires_and_smoky_sky_and_rebuilds_past_dec12():
           SW.check_declared(decl) == []
           and any(d.get("kind") == "fire" for d in decl)
           and any(d.get("kind") == "condition" and d.get("def") == "RM_SmokySky" for d in decl)
+          and all(d.get("kind") == "fire" or (d.get("kind") == "condition" and d.get("def") == "RM_SmokySky")
+                  for d in decl)
           and not any(d.get("def") == "WeatherController" for d in decl)
           and not any(d.get("kind") in SW.HOSTILE_KINDS or d.get("kind") in ("lord", "threat") for d in decl),
           repr(decl))
