@@ -78,7 +78,8 @@ def hook(path, tool_name="Bash", session="s1", env_extra=None, drop=("RM_ROLE_UN
 
 
 def t_tool_before_first_line_is_held_once():
-    p = transcript("held.jsonl", [text("2026-12-05T10:00:00Z", "earlier"), typed("2026-12-05T10:01:00Z")])
+    p = transcript("held.jsonl", [text("2026-12-05T10:00:00Z", "earlier"), typed("2026-12-05T10:01:00Z"),
+                                  text("2026-12-05T10:01:02Z", "   \n"), tool("2026-12-05T10:01:05Z")])
     rc, err = hook(p, session="held")
     check("tool-before-first-line-is-held-once", rc == 2 and "first line" in err, "rc=%s %s" % (rc, err))
     rc2, _ = hook(p, session="held")
@@ -87,13 +88,13 @@ def t_tool_before_first_line_is_held_once():
 
 def t_second_call_for_the_same_message_passes():
     p = transcript("held2.jsonl", [typed("2026-12-05T10:01:00Z", uuid="a"), tool("2026-12-05T10:01:05Z")])
-    hook(p, session="held2")
+    rc0, _ = hook(p, session="held2")
     rc, _ = hook(p, session="held2")
     p2 = transcript("held3.jsonl", [typed("2026-12-05T10:01:00Z", uuid="a"), tool("2026-12-05T10:01:05Z"),
                                     result("2026-12-05T10:01:06Z"), typed("2026-12-05T10:02:00Z", "next", uuid="b")])
     rc2, _ = hook(p2, session="held2")
-    check("second-call-for-the-same-message-passes", rc == 0 and rc2 == 2,
-          "the same message passes the second time (rc=%s); his next message is held again (rc2=%s)" % (rc, rc2))
+    check("second-call-for-the-same-message-passes", rc0 == 2 and rc == 0 and rc2 == 2,
+          "first call holds (rc0=%s); the same message passes the second time (rc=%s); his next message is held again (rc2=%s)" % (rc0, rc, rc2))
 
 
 def t_parallel_calls_hold_once():
@@ -199,15 +200,17 @@ def t_peer_list_loaded_only_for_a_peer_message():
 
 
 def main():
-    for fn in (t_tool_before_first_line_is_held_once, t_second_call_for_the_same_message_passes,
-               t_parallel_calls_hold_once, t_text_after_his_message_passes, t_queued_message_is_his_message, t_machine_input_is_not_his,
-               t_card_passes, t_only_the_conductor_window, t_could_not_look_passes,
-               t_old_message_beyond_the_tail_passes, t_peer_list_loaded_only_for_a_peer_message):
-        try:
-            fn()
-        except Exception as e:  # noqa: BLE001 - a crash is a failure with its cause
-            check(fn.__name__, False, "raised %s: %s" % (type(e).__name__, e))
-    shutil.rmtree(TMP, ignore_errors=True)
+    try:
+        for fn in (t_tool_before_first_line_is_held_once, t_second_call_for_the_same_message_passes,
+                   t_parallel_calls_hold_once, t_text_after_his_message_passes, t_queued_message_is_his_message, t_machine_input_is_not_his,
+                   t_card_passes, t_only_the_conductor_window, t_could_not_look_passes,
+                   t_old_message_beyond_the_tail_passes, t_peer_list_loaded_only_for_a_peer_message):
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001 - a crash is a failure with its cause
+                check(fn.__name__, False, "raised %s: %s" % (type(e).__name__, e))
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
     print("\n%d FAIL" % len(FAILS) if FAILS else "\nALL PASS")
     return 1 if FAILS else 0
 
