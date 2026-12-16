@@ -16466,3 +16466,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-30-outside-review-lander/boundary.md` whole beside `outside_review_lander.py` and `selftest_outside_review_lander.py`. All cited paths exist, `boundary_check.py` covers 15 of 15 promises, and `style_door.py` reads GREEN. Found a Reason 2 test defect and gap in `selftest_outside_review_lander.py::t_file_reads_take_one_git_call_per_branch`. It asserted fixed branch order across same-second commits and skipped `change_on_main` and `receipts` batching. Extended it in `8494762eb17d` to check classes by name and cover multi-file `change_on_main` and multi-receipt batches. Confirmed planted unbatched faults fail (26 and 13 calls vs limit 8), and real code passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked `design/specs/2026-11-30-outside-review-lander/boundary.md` clean (`RESULT: 5 left of 2803 matched`).
 - landed: main 8494762eb17d (test gap fix); main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE time-budgets, scene-verdicts, and filing-gate (5 files)   Wed Dec 16 08:11:20 PST 2026
+- files: src/RimMandrake/Utils/selftest_time_budget_lint.py, src/RimMandrake/rimflow/selftest_filing_gate.py, src/RimMandrake/rimflow/selftest_scene_verdicts.py, design/specs/2026-11-23-scene-verdicts/boundary.md, design/specs/2026-11-24-filing-gate/boundary.md
+- result: CLEAN
+- what: Read all five files whole beside `time_budget_lint.py`, `scene_verdicts.py`, and `filing_gate.py`. All cited paths exist, and `style_door.py` reads GREEN. `boundary_check.py` covers 16/16 time-budgets, 27/27 scene-verdicts, and 52/52 filing-gate promises. `selftest_time_budget_lint.py` (PASS), `selftest_scene_verdicts.py` (27 checks, 21 planted faults caught), and `selftest_filing_gate.py` (ALL PASS) pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Found no broken promise, test gap, wrong claim, or significant waste. Marked all five files clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (5 clean records and this log entry)
+- machine: nothing
