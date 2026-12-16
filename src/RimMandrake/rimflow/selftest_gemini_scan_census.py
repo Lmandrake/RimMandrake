@@ -5,6 +5,7 @@ Each test builds a throwaway git tree (its pipeline_files rows, files, review re
 gemini_scan_census.py on it as a subprocess, with CODE_REVIEW_STATUS_ROOT on that tree. Exit 0 when every check passes."""
 import atexit
 import contextlib
+import fnmatch
 import hashlib
 import json
 import os
@@ -228,17 +229,32 @@ def t_glob_matching_is_one_pass_per_file():
     calls and took ~9 of the census's ~9.4 s (waste read 311, 2026-12-16)."""
     files = {"pipe%d/f%d.py" % (g, i): b"x\n" for g in range(20) for i in range(5)}
     files.update({"other/o%d.py" % i: b"o\n" for i in range(50)})
-    root = tree(files, globs=["pipe%d/*" % g for g in range(20)])
-    code = ("import fnmatch,os,sys;sys.path[:0]=[%r];n=[0];o=fnmatch.fnmatch\n"
+    files.update({
+        "other/pipe0/f0.py": b"unanchored\n",   # must not match pipe0/* (catches .search() on fnmatch.translate)
+        "exact/a.py": b"exact\n",               # matches exact/a.py
+        "exact/axpy": b"dot\n",                 # must not match exact/a.py (catches unescaped regex '.')
+        "wild/f0a.py": b"wild\n",               # matches wild/f[0-1]?.py
+        "wild/f2a.py": b"nowild\n",             # must not match wild/f[0-1]?.py
+    })
+    globs = ["pipe%d/*" % g for g in range(20)] + ["exact/a.py", "wild/f[0-1]?.py"]
+    root = tree(files, globs=globs)
+    want = sorted(p for p in files if any(fnmatch.fnmatch(p, g) for g in globs))
+    code = ("import fnmatch,json,os,sys;sys.path[:0]=[%r];n=[0];o=fnmatch.fnmatchcase\n"
             "def c(*a):\n n[0]+=1;return o(*a)\n"
-            "fnmatch.fnmatch=c;import gemini_scan_census as G;r=G.census(%r);print(n[0],len(r['matched']))" % (HERE, root))
+            "fnmatch.fnmatchcase=c;import gemini_scan_census as G;r=G.census(%r)\n"
+            "print(json.dumps([n[0], sorted(r['matched'])]))" % (HERE, root))
     p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=CALL_S,
                        env=dict(os.environ, CODE_REVIEW_STATUS_ROOT=root))
-    got = p.stdout.split()
-    tracked_n = len(files) + 20
-    check(p.returncode == 0 and len(got) == 2 and got[1] == "100" and int(got[0]) <= 2 * tracked_n,
-          "glob-matching-is-one-pass-per-file: 100 matched with at most two fnmatch calls per tracked file (one is the Tweak receipt glob)",
-          (p.returncode, p.stdout, p.stderr[-400:]))
+    try:
+        got = json.loads(p.stdout) if p.returncode == 0 else None
+    except ValueError:
+        got = None
+    tracked_n = len(files) + len(globs)
+    check(got is not None and got[1] == want and got[0] <= 2 * tracked_n,
+          "glob-matching-is-one-pass-per-file: exact fnmatch parity (%d matched) with at most two fnmatchcase calls per tracked file (one is the Tweak receipt glob)"
+          % len(want),
+          (p.returncode, got[0] if got else p.stdout, sorted(set(got[1]) ^ set(want)) if got else None,
+           p.stderr[-400:]))
 
 
 def main():
