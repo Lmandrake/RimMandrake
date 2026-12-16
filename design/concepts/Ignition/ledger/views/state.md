@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":57138,"DISPATCH":43737,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"HOLDER.run-1797244683":1553,"HOLDER.run-1797250928":1575,"HOLDER.run-1797259660":1649,"HOLDER.run-1797265538":1523,"HOLDER.run-1797269943":805,"HOLDER.run-1797273155":1482,"HOLDER.run-1797408124":1211,"HOLDER.run-1797451593":1513,"HOLDER.run-1797453707":1341,"STEWARD":1256} body_sha256=9b497b210fd2fadfbe6213018da9451faae5b4ecad99d72542f8de57f4ff7ca7 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":57138,"DISPATCH":43737,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"HOLDER.run-1797244683":1553,"HOLDER.run-1797250928":1575,"HOLDER.run-1797259660":1649,"HOLDER.run-1797265538":1523,"HOLDER.run-1797269943":805,"HOLDER.run-1797273155":1482,"HOLDER.run-1797408124":1211,"HOLDER.run-1797451593":1513,"HOLDER.run-1797453707":1341,"HOLDER.run-1797456279":1264,"STEWARD":1256} body_sha256=f76b8339c98a74ea5c455f95fe8953afebb744551dc3d72d83c4ed0d808856bc -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage his_walk · 341 events in 31 shards · reducer 1
-holder lease run-1797456279, token 34, last active 2026-12-16T21:25:12Z
+version 0.2.0 · stage his_walk · 343 events in 32 shards · reducer 1
+holder lease run-1797456279, token 34, last active 2026-12-16T21:51:02Z
 holder session 5b5c6db0-a4ea-4907-bc12-258cbf973759, context 418621 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1797453707, 2026-12-16T21:06:31Z)
-- done: Fixed walk_look Run 9 rebuild refusal at 05e294865f8e (stage_map.clear_conditions ticks 2 ticks + re-pauses to expire map-0/1/world conditions; walk_stage._rebuild_tail surfaces REFUSED above telemetry; walk_stage.json bumped to R10, build 20f096aa0fe5); fresh read sealed 54e51c38feb8 (repair 7af3835b1384).
-- next: Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R10 on build 20f096aa0fe5 and re-judges Ignition walk while Ignition stays at his_walk
-- ruled out: 0 visual defects in walk_look_arrival_1 (rm-walk-look-ignition-1797453564): walk_dense_stage stopped on Odyssey WindyGameCondition on map 0 because stage_map ended it paused with 0 ticks; walk_stage raw [-3:] tail hid that REFUSED line behind [scene-telemetry] set_current_map -987654
+## Last checkpoint (HOLDER.run-1797456279, 2026-12-16T21:51:02Z)
+- done: Fixed walk_look Run 10 rebuild ENVIRONMENT FAULT at 323fd77f7147 (scene.Session._calm advances _site_since past pre-calm load readings; walk_stage.json bumped to R11, build a12c8eaee146); fresh read sealed dd32b4ae034c (repair 1e57edd1ab81).
+- next: Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R11 on build a12c8eaee146 and re-judges Ignition walk while Ignition stays at his_walk
+- ruled out: 0 visual defects in walk_look_arrival_1 (rm-walk-look-ignition-1797455575): walk_turn_north passed 23/23 checks, IGNITION_0.1.0_WALK.rws had 0 WeatherController/WindyGameCondition; only pre-calm rimworld/load_game_ready (tick 753, storyteller=True) caused site_watch BREACH.
 
 ## Open findings (12)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -113,6 +113,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 341 events (views/history.md; never read whole)
+- the full history: 343 events (views/history.md; never read whole)
 
-cursor: t=2026-12-16T21:25:12Z.1797456312539571874 (modledger.py since --mod Ignition t=2026-12-16T21:25:12Z.1797456312539571874 prints what changed after this packet)
+cursor: t=2026-12-16T21:51:02Z.1797457862681394630 (modledger.py since --mod Ignition t=2026-12-16T21:51:02Z.1797457862681394630 prints what changed after this packet)

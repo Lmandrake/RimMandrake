@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "5ee1dd35db3102d83f97bb7c91f0186129ad39a3d0e1ed0b7e0e4abc74f6d1ac",
+  "body_sha256": "257cfbd27b3230f478448af8b8fd28e1266ddb31b79a96623db1036cce5f9191",
   "reducer": 1,
   "shards": {
    "BACKFILL": 57138,
@@ -33,6 +33,7 @@
    "HOLDER.run-1797408124": 1211,
    "HOLDER.run-1797451593": 1513,
    "HOLDER.run-1797453707": 1341,
+   "HOLDER.run-1797456279": 1264,
    "STEWARD": 1256
   }
  },
@@ -299,11 +300,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797453707",
-   "done": "Fixed walk_look Run 9 rebuild refusal at 05e294865f8e (stage_map.clear_conditions ticks 2 ticks + re-pauses to expire map-0/1/world conditions; walk_stage._rebuild_tail surfaces REFUSED above telemetry; walk_stage.json bumped to R10, build 20f096aa0fe5); fresh read sealed 54e51c38feb8 (repair 7af3835b1384).",
-   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R10 on build 20f096aa0fe5 and re-judges Ignition walk while Ignition stays at his_walk",
-   "ruled_out": "0 visual defects in walk_look_arrival_1 (rm-walk-look-ignition-1797453564): walk_dense_stage stopped on Odyssey WindyGameCondition on map 0 because stage_map ended it paused with 0 ticks; walk_stage raw [-3:] tail hid that REFUSED line behind [scene-telemetry] set_current_map -987654",
-   "ts": "2026-12-16T21:06:31Z"
+   "by": "HOLDER.run-1797456279",
+   "done": "Fixed walk_look Run 10 rebuild ENVIRONMENT FAULT at 323fd77f7147 (scene.Session._calm advances _site_since past pre-calm load readings; walk_stage.json bumped to R11, build a12c8eaee146); fresh read sealed dd32b4ae034c (repair 1e57edd1ab81).",
+   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R11 on build a12c8eaee146 and re-judges Ignition walk while Ignition stays at his_walk",
+   "ruled_out": "0 visual defects in walk_look_arrival_1 (rm-walk-look-ignition-1797455575): walk_turn_north passed 23/23 checks, IGNITION_0.1.0_WALK.rws had 0 WeatherController/WindyGameCondition; only pre-calm rimworld/load_game_ready (tick 753, storyteller=True) caused site_watch BREACH.",
+   "ts": "2026-12-16T21:51:02Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -395,7 +396,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 341,
+  "events": 343,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -753,7 +754,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-16T21:25:12Z",
+   "last": "2026-12-16T21:51:02Z",
    "lease": "run-1797456279",
    "released": false,
    "token": 34
@@ -806,6 +807,7 @@
    "HOLDER.run-1797408124",
    "HOLDER.run-1797451593",
    "HOLDER.run-1797453707",
+   "HOLDER.run-1797456279",
    "STEWARD"
   ],
   "spend_tokens": 0,
