@@ -16062,3 +16062,12 @@ Outcome: CLEAN
 - what: Read all six files whole beside `2026-11-23-old-tickets-by-home/boundary.md`, `2026-11-29-one-control-store/boundary.md`, `2026-12-01-publish-door-delta/boundary.md`, and live `alarm_routes.json`. `style_door.py` reads GREEN, `selftest_shared_lists.py` passes, and `tests_name_their_part.py check` refuses 0 of 596 files. `list_home.py` covers 11 of 11 promises, and `selftest_list_home.py` passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. `selftest_control_settings.py` covers 35 of 35 promises and passes all 46 tests across all three seats. `selftest_door_record_files.py` passes across all three seats. `selftest_scene_size.py`, `selftest_stage6_checks.py`, and `selftest_incident.py` all pass. Marked all six files clean at `b1a0db120c` (`RESULT: 0 left of 2788 matched`).
 - landed: main (6 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_door_record_files (1 file)   Tue Dec 15 23:20:44 PST 2026
+- files: src/RimMandrake/Utils/selftest_door_record_files.py
+- result: CLEAN
+- what: Read `src/RimMandrake/Utils/selftest_door_record_files.py` whole (201 lines) beside `design/specs/2026-12-01-publish-door-delta/boundary.md`. Verified `t_a_mod_table_or_verdict_line_selects_no_hermetic_test` checks exact selection sets, `observed_input(..., records=True)`, and non-record `VERSION.json` selection. `style_door.py` reads GREEN across 6 lint rows. `selftest_door_record_files.py` passes (`ALL PASS`) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked clean at `1bbf216e34` (`RESULT: 0 left of 2788 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
