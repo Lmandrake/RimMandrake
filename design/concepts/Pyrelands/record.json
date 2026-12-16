@@ -539,7 +539,7 @@
     },
     {
       "id": "inv_embergrass_regrow",
-      "what": "Burned ember grass re-greens within days and is largely green within about a week at the biome's heat",
+      "what": "Burned ember grass regrows within days and is largely grown back within about a week at the biome's heat",
       "impl": "present",
       "impl_evidence": [
         "src/RimMandrake/Pyrelands/Source/PlantGrowthStages.cs",
