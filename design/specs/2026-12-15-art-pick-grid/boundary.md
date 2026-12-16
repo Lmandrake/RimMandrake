@@ -23,7 +23,7 @@ with two decisions across. The Python entry is `build(..., grid=True)`.
   `src/RimMandrake/Utils/art/selftest_pick_image_grid.py::t_one_scroll_grid_keeps_each_decision_and_picture`.
 - **ordinary-pick-images-still-split-by-decision.** Without grid mode, the existing width,
   labels, picture tiles and splitting by complete decisions remain. Test:
-  `src/RimMandrake/Utils/art/selftest_pick_image.py::main`.
+  `src/RimMandrake/Utils/art/selftest_pick_image_grid.py::t_ordinary_pick_images_still_split_by_decision`.
 
 ## DOES NOT SURVIVE
 

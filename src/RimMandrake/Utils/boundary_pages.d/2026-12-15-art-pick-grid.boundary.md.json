@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-15-art-pick-grid/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_pick_image_grid.py"
+}

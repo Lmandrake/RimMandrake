@@ -60,5 +60,18 @@ def t_one_scroll_grid_keeps_each_decision_and_picture():
         print('PASS one scroll grid keeps each decision and picture')
 
 
-if __name__ == '__main__':
+def t_ordinary_pick_images_still_split_by_decision():
+    result = subprocess.run([sys.executable, str(Path(__file__).with_name('selftest_pick_image.py'))],
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    print('PASS ordinary pick images still split by decision')
+
+
+def main():
     t_one_scroll_grid_keeps_each_decision_and_picture()
+    t_ordinary_pick_images_still_split_by_decision()
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
