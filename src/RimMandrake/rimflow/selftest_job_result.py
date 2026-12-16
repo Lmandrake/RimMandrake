@@ -199,6 +199,8 @@ def t_end_step_never_refuses_on_template():
         good.write_text("\n".join(BASE_LINES) + "\n", encoding="utf-8")
 
         with patch.multiple(LM, EVENTS=str(ledger), ITEMS=str(root / "items"), CLOSED=str(root / "items/closed")), \
+                patch.object(WJ, "local_host", return_value=WJ.ARCH), \
+                patch.object(WJ, "request", side_effect=AssertionError("local template fixture used SSH")), \
                 patch.dict(os.environ, RIMFLOW_LEDGER=str(ledger), RIMFLOW_ITEMS=str(root / "items"),
                            RM_HANDOFF_JOURNAL=str(journal), RM_HANDOFF_WRITERS=str(writers),
                            RM_CONDUCTOR_LOG=str(log), RM_DISPATCHER_STATE=str(root), RM_UNDER_SELFTEST="1"):

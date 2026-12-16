@@ -45,6 +45,14 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 - **routed_load_wait_survives_until_another_host_has_room.** Send takes a durable claim and says queued while pickup is pending. The applied Workshop tick tries queued tickets again without a second send. It tries any allowed machine with room unless the caller pinned one.
 - **routed_load_rise_at_pickup_stays_queued.** The unit reads the load brake again before starting the provider. A load rise waits without spending a job or requiring a second send.
 - **routed_ends_wake_the_conductor_once.** For an open ticket, the coordinator tells the Conductor once per ended attempt, for jobs on either machine. The line carries the item, machine, outcome, result location and unit. An unread unit or unwritten log keeps reconciliation pending. The [hand-off boundary](../2026-12-06-pipeline-integration/settled-handoffs/boundary.md) covers closed tickets, and `a_done_mod_build_end_is_quiet` covers done tick-sent mod builds.
+- **an_end_reads_the_result_on_the_jobs_host.** `record_end` reads a WSL job's result template on the recorded host,
+  through the existing SSH read transport when remote. A file at the same path on the coordinator cannot replace it.
+  The hand-off fields, form reading, wake text and Conductor log's `STATUS` and `SUMMARY` come from that host's template.
+  `selftest_whole_jobs.py::t_an_end_reads_the_result_on_the_jobs_host` exercises a remote result beside a conflicting
+  local file and the `read-result` command. Offline simulation: yes; separate directories stand for the hosts.
+- **a_local_or_unread_end_keeps_its_reading.** A local job reads its template without SSH. A missing template or
+  failed remote read still records the end, with unread fields and the host and cause for a failed transport.
+  The tests `t_a_local_end_reads_without_ssh` and `t_an_unread_remote_end_never_uses_a_local_result` decide these cases.
 - **routed_showings_name_the_source_and_return_home.** Outside paths cited in the result carry their source machine. Existing files under showings are copied back to Archmagi and the receipt records the home copy or the transfer failure.
 - **outside_citations_name_a_confirmed_machine.** A citation's machine is confirmed by a path read. An unconfirmed path keeps the machine that cited it. Archmagi can confirm its own paths when it settles the route.
 - **work_desktop_whole_job_needs_its_own_ready_receipt.** Work Desktop is a Gemini destination. The coordinator publishes a job folder only when the worker advertises fresh load and the ability to recheck admission and report a keyed outcome. A missing worker receipt never frees the claim.

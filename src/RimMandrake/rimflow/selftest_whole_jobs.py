@@ -1200,6 +1200,92 @@ def t_a_mod_build_offline_fixer_takes_non_live_needs():
         assert not receipt.get("refused") and receipt.get("unit") == "rm-gemini-job-host01", receipt
 
 
+def t_an_end_reads_the_result_on_the_jobs_host():
+    """Guard against reporting NOT READ or another host's result when RESULT.md is remote."""
+    import job_result as JR
+    import run_end_wake as RW
+    import whole_jobs as WJ
+    from selftest_job_result import BASE_LINES
+
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        remote = root / "remote"
+        remote.mkdir()
+        raw = "\n".join(BASE_LINES).replace("SUMMARY: Jobs check their result template and end steps read fields without refusing.",
+                                             "SUMMARY: SteveDesktop result reached the Conductor.")
+        (remote / "RESULT.md").write_text(raw)
+        packet = {"result_path": str(remote / "done.json"), "job_dir": str(remote)}
+        reply = {"fields": JR.read_for_end(**packet), "form": JR.end_reading(**packet), "text": raw}
+        assert reply["form"].startswith("RESULT FORM: OK"), reply
+
+        # The exact same path on the coordinator exists, but is the wrong host's file.
+        local = root / "RESULT.md"
+        local.write_text(raw.replace("STATUS: DONE", "STATUS: BLOCKED").replace(
+            "SteveDesktop result reached the Conductor.", "WRONG HOST RESULT"))
+        rec = dict(unit="rm-codex-job-host-result", host=WJ.STEVE, job=str(root),
+                   request={"provider": "codex", "wake_on_end": True})
+        result = dict(outcome="done", result_path=str(root / "done.json"))
+        with patch.object(WJ, "local_host", return_value=WJ.ARCH), \
+                patch.object(WJ, "request", return_value=reply) as transport, \
+                patch.object(WJ, "ticket_kind", return_value="direct"), \
+                patch.object(RW, "post") as wake:
+            ended = WJ.record_end(ITEM, rec, result, {}, NOW, path=root / "conductor.log")
+        text = (root / "conductor.log").read_text()
+        assert "STATUS: DONE" in text and "SUMMARY: SteveDesktop result reached the Conductor." in text, text
+        assert "WRONG HOST RESULT" not in text and "RESULT FORM: NOT READ" not in text, text
+        transport.assert_called_once_with(WJ.STEVE, "read-result", {"result_path": result["result_path"],
+                                                                  "job_dir": rec["job"]})
+        assert ended["handoff"]["result_fields"] == reply["fields"], ended
+        assert JR.parse_evidence(ended["handoff"]["evidence"]) == reply["fields"], ended
+        assert wake.call_args.kwargs["report"]["text"] == raw, wake.call_args
+        # Exercise the actual remote command handler, without network or live state.
+        command = subprocess.run([sys.executable, str(Path(WJ.__file__)), "read-result"],
+                                 input=json.dumps(packet), capture_output=True, text=True, check=True)
+        assert json.loads(command.stdout) == reply, command.stdout
+
+
+def t_a_local_end_reads_without_ssh():
+    import whole_jobs as WJ
+
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "RESULT.md").write_text("STATUS: LEFT OPEN\nSUMMARY: A local result was read.\n")
+        rec = dict(unit="rm-codex-job-local-result", host=WJ.ARCH, job=directory,
+                   request={"provider": "codex"})
+        with patch.object(WJ, "local_host", return_value=WJ.ARCH), \
+                patch.object(WJ, "request", side_effect=AssertionError("local read used SSH")), \
+                patch.object(WJ, "ticket_kind", return_value="direct"):
+            ended = WJ.record_end(ITEM, rec, {}, {}, NOW, path=root / "conductor.log")
+        text = (root / "conductor.log").read_text()
+        assert "STATUS: LEFT OPEN" in text and "SUMMARY: A local result was read." in text, text
+        assert "faults" in ended["handoff"]["result_form"], ended
+        (root / "RESULT.md").unlink()
+        with patch.object(WJ, "local_host", return_value=WJ.ARCH), \
+                patch.object(WJ, "request", side_effect=AssertionError("local read used SSH")):
+            missing = WJ.result_reading(WJ.ARCH, job_dir=directory)
+        assert "RESULT FORM: NOT READ" in missing["form"] and missing["text"] == "", missing
+        assert missing["fields"]["STATUS"] == "COULD NOT LOOK", missing
+
+
+def t_an_unread_remote_end_never_uses_a_local_result():
+    import whole_jobs as WJ
+
+    for failure in (OSError("SSH unavailable"), subprocess.TimeoutExpired("ssh", 30)):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "RESULT.md").write_text("STATUS: DONE\nSUMMARY: WRONG HOST RESULT\n")
+            rec = dict(unit="rm-codex-job-unread-result", host=WJ.STEVE, job=directory,
+                       request={"provider": "codex"})
+            with patch.object(WJ, "local_host", return_value=WJ.ARCH), \
+                    patch.object(WJ, "request", side_effect=failure), \
+                    patch.object(WJ, "ticket_kind", return_value="direct"):
+                ended = WJ.record_end(ITEM, rec, {}, {}, NOW, path=root / "conductor.log")
+            text = (root / "conductor.log").read_text()
+            assert "WRONG HOST RESULT" not in text and "RESULT FORM: NOT READ" in text, text
+            assert "SteveDesktop" in text and str(failure) in text, text
+            assert ended["handoff"]["result_fields"]["STATUS"] == "COULD NOT LOOK", ended
+
+
 def main():
     import control
     import control_settings as CS
@@ -1221,7 +1307,9 @@ def main():
                  t_agy_claude_whole_job_takes_bridge_on_archmagi_only,
                  t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started,
                  t_a_done_mod_build_end_is_quiet, t_a_direct_ticket_job_end_reaches_the_conductor,
-                 t_a_mod_build_offline_fixer_takes_non_live_needs)
+                 t_a_mod_build_offline_fixer_takes_non_live_needs,
+                 t_an_end_reads_the_result_on_the_jobs_host, t_a_local_end_reads_without_ssh,
+                 t_an_unread_remote_end_never_uses_a_local_result)
     # Isolate offline tests from the host's live ledger, dispatcher state, control DB and code-review flags:
     # otherwise reconcile_routed -> end_check -> hand_facts replays the full live ledger on every routed end.
     with tempfile.TemporaryDirectory() as test_dir:
@@ -1242,6 +1330,8 @@ def main():
             "CODE_REVIEW_STATUS_ROOT": review_root,
         }
         with contextlib.ExitStack() as stack:
+            import whole_jobs as WJ
+            stack.enter_context(patch.object(WJ, "request", side_effect=OSError("offline host fixture")))
             stack.enter_context(patch.object(HR, "ledger_state", return_value="open"))
             stack.enter_context(patch.dict(os.environ, env))
             for name in ("model", "rimflow.model"):

@@ -518,6 +518,34 @@ def ticket_kind(iid):
     return getattr(it, "kind", None) if it is not None else None
 
 
+def local_result_reading(result_path=None, job_dir=None):
+    """Read the template where the job ran, using job_result's result-file selection."""
+    import job_result as JR
+
+    _, raw = JR._end_source(result_path=result_path, job_dir=job_dir)
+    text = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw or ""
+    return {"fields": JR.read_text(text),
+            "form": JR.end_reading(result_path=result_path, job_dir=job_dir), "text": text}
+
+
+def result_reading(host, result_path=None, job_dir=None):
+    """A remote WSL path belongs to that host, even if a local file has the same name. Never blocks the end on error."""
+    import job_result as JR
+
+    try:
+        if host in (ARCH, STEVE) and host != local_host():
+            reading = request(host, "read-result", {"result_path": result_path, "job_dir": job_dir})
+            if (not isinstance(reading.get("fields"), dict) or not isinstance(reading.get("form"), str)
+                    or not isinstance(reading.get("text"), str)):
+                raise ValueError("the result reader returned no fields, form or text")
+            return reading
+        # Work Desktop's returned files are on the coordinator, as before.
+        return local_result_reading(result_path, job_dir)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        return {"fields": JR.read_text(None), "text": "",
+                "form": f"RESULT FORM: NOT READ: {host}: {JR.plain_cause(str(exc))}"}
+
+
 def record_end(iid, rec, result, end, now, path=None, check=None):
     """check: (verdict, detail) of the item's outcome check read after the run (holds | fails | unmeasured | a wrong
     check), or None when the caller did not read it. The route, the check and the climb's other facts go into the
@@ -565,16 +593,19 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     refused, finding = end_facts_of(unit, rec, now) if isinstance(rec, dict) else ([], [])
     evidence = LOC.end_evidence(unit, status, request.get("provider") or "", request.get("model"), request.get("effort"),
                                 check=check_text, refused=refused, finding=finding)
-    result_fields = JR.read_for_end(result_path=(result or {}).get("result_path"),
-                                    job_dir=rec.get("job") if isinstance(rec, dict) else None)
+    reading = result_reading(host, result_path=(result or {}).get("result_path"),
+                             job_dir=rec.get("job") if isinstance(rec, dict) else None)
+    result_fields = reading["fields"]
     evidence = f"{evidence}; {JR.format_evidence(result_fields)}"
     # the launcher's check of the result form at the joint (job_result.end_reading): one line, refuses nothing
-    result_form = JR.end_reading(result_path=(result or {}).get("result_path"),
-                                 job_dir=rec.get("job") if isinstance(rec, dict) else None)
+    result_form = reading["form"]
     handoff = {"evidence": evidence, "about": f"run:{unit}", "ticket": iid, "result_fields": result_fields,
                "result_form": result_form}
+    template_status = " ".join(str(result_fields.get("STATUS", JR.COULD_NOT_LOOK)).split())
+    summary = " ".join(str(result_fields.get("SUMMARY", JR.COULD_NOT_LOOK)).split())
     text = (f"NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
-            f"Result on {host}: {LD._one(location, 300)}.{copy_note} {result_form}.")
+            f"Result on {host}: {LD._one(location, 300)}.{copy_note} {result_form}. "
+            f"STATUS: {template_status}; SUMMARY: {summary}")
     job_rec = rec if isinstance(rec, dict) else {}
     ticket_state_for_journal = None
     with open(path, "a+", encoding="utf-8") as log:
@@ -624,15 +655,7 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     if request.get("wake_on_end") or request.get("game"):
         try:
             import run_end_wake as REW
-            rep_text = ""
-            jdir = job_rec.get("job")
-            if jdir:
-                for fname in ("DONE.md", "RESULT.md"):
-                    fpath = Path(jdir) / fname
-                    if fpath.is_file():
-                        rep_text = fpath.read_text(encoding="utf-8", errors="replace").strip()
-                        if rep_text:
-                            break
+            rep_text = reading["text"]
             if not rep_text:
                 rep_text = why or status
             rep_status = "value" if status == "done" and rep_text else ("failed" if status != "done" else "empty")
@@ -1029,7 +1052,7 @@ def fleet_runs(since=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("room", "send", "withdraw", "runs", "end", "pickup", "held"))
+    parser.add_argument("command", choices=("room", "send", "withdraw", "runs", "end", "pickup", "held", "read-result"))
     command = parser.parse_args().command
     packet = json.load(sys.stdin)
     if command == "room":
@@ -1038,6 +1061,8 @@ def main():
         result = local_runs(local_host(), since=packet["since"])
     elif command == "end":
         result = CL.receive_routed_end(packet)
+    elif command == "read-result":
+        result = local_result_reading(result_path=packet.get("result_path"), job_dir=packet.get("job_dir"))
     elif command == "pickup":
         result = pickup(packet)
     elif command == "held":
