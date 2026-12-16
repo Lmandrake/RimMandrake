@@ -332,8 +332,19 @@ def _exists_at(rev, path, repo):
     return r.returncode == 0
 
 
+# A stamp's verdict reads only the stamp, its csproj, the .cs files it compiles and the DLL's
+# own bytes (recompute_stamp). A range that touches none of these suffixes leaves every stamp's
+# verdict at `b` equal to its verdict at `a`, so check_range has nothing to report. Every
+# recorded @(Compile) item in the repo is a .cs file (2026-12-16: 2,962 recorded lines, all .cs).
+STAMP_INPUT_SUFFIXES = (".cs", ".csproj", ".props", ".targets", ".dll", ".srchash")
+
+
 def check_range(cat, a, b, repo):
     changed = diff_paths(a, b, repo)
+    # tail_profile REPORT.md 2026-12-16: computing all 121 stamps cost 0.64-0.90 s per push on
+    # Archmagi, and 97% of pushes touch no C# or DLL file.
+    if not any(p.endswith(STAMP_INPUT_SUFFIXES) for p in changed):
+        return 0
     # A DELETED dll (present at `a`, gone at `b`) can never disagree with its
     # source -- nothing ships. Flagging it as STAMP_MISSING is a false
     # positive that blocks a legitimate mod rename/removal (measured

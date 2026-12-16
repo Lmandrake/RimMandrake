@@ -123,6 +123,32 @@ def main():
     check("matching stamp -> allow", ALLOW)
     g("push", "-q")  # advance origin/main for real, keep it as the new base
 
+    # 1b. A range that touches no C#, csproj, DLL or stamp cannot change any stamp's
+    #     verdict, so check_range computes no stamp at all (tail_profile REPORT.md
+    #     2026-12-16: all 121 stamps cost 0.64-0.90 s per push on Archmagi).
+    sys.path.insert(0, os.path.dirname(REAL_CHECKER))
+    import dll_source_stamp as D
+    computed = []
+    real_recompute = D.recompute_stamp
+    D.recompute_stamp = lambda *a: (computed.append(a[2]), real_recompute(*a))[1]
+    cat = D.BatchCat(work)
+    try:
+        rc = D.check_range(cat, "HEAD~1", "HEAD", work)
+        results.append(("no C#/DLL path in the range -> no stamp computed", "0 0",
+                        "%d %d" % (rc, len(computed)), "check_range HEAD~1..HEAD (README only)"))
+        computed.clear()
+        write(p["foo"], FOO_V2)
+        g("add", "src")
+        g("commit", "-q", "-m", "edit without rebuild (1b)")
+        tip = g("rev-parse", "HEAD").stdout.decode().strip()
+        rc = D.check_range(cat, tip + "~1", tip, work)   # shas: BatchCat caches by "<rev>:<path>"
+        results.append(("a range editing a .cs still computes the stamp and refuses", "1 True",
+                        "%d %s" % (rc, bool(computed)), "check_range HEAD~1..HEAD (Foo.cs)"))
+    finally:
+        cat.close()
+        D.recompute_stamp = real_recompute
+        g("reset", "-q", "--hard", "origin/main")
+
     # 2. Source edited, DLL/stamp NOT rebuilt -> deny.
     write(p["foo"], FOO_V2)
     g("add", "src")
