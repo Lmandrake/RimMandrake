@@ -1,0 +1,186 @@
+{
+  "ticket": "RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST",
+  "artifact_outcome": "PASS",
+  "closure": "LEFT OPEN",
+  "counts": {
+    "pending": 239,
+    "settled": 234,
+    "owner_look": 5,
+    "needs_input": 0
+  },
+  "grid": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/grid/grid_pick.png",
+  "grid_size": [
+    3028,
+    7849
+  ],
+  "owner_look": [
+    "RSW_Dactillion",
+    "RM_BloodropMoth",
+    "RM_TheUnfinished",
+    "RM_ThrummelWarden",
+    "RM_PitCover_PlankLattice"
+  ],
+  "scope": "Art-pick dispositions only. Three protected facing concerns are optional looks; two cases offer completed replacement choices. Seven prototype design selections are recorded, not installed composites. Only unprotected SpanShadow B was installed into source, never deployed.",
+  "independent_delivery": {
+    "provider": "Gemini",
+    "model": "gemini-4-neon-high",
+    "conversation_id": "f24c0e2b-1752-468b-b669-7e11a58af761",
+    "verdict": "all five DELIVERABLE"
+  },
+  "fresh_code_read": {
+    "grid": "SEALED a28e590e8bec036a9269fea48142e0743fcee931; reader repair 4b9618249e9602807a0998acbed749798176be30 flagged per policy",
+    "pit": "NOT READ: FlowWorks stop ct_001166 blocks required read of c3e10b3aed467652d298b7465b7f59df67aadaaf; helper cannot grant ordered authorization"
+  },
+  "evidence": [
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/queue.json",
+      "sha256": "063a0a6592c5e741e0c4279eeba8d0d939a48dc3465b317d5fdabb9c4dc25218",
+      "bytes": 180556
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/settlement.json",
+      "sha256": "4eeeac58ed5fb8a530552cf8aa85290a632eaeef1993cc72e7a3f45d14aec4af",
+      "bytes": 341900
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/grid.json",
+      "sha256": "c3680c4a591db0556d5ff218e90b9ff7d204a5a696b0fa4513eded8fd328f0e9",
+      "bytes": 32388
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/grid/grid_pick.png",
+      "sha256": "14b80882a87dfe7216c8ba449540c1393d0340e1cc30aa3c8edf745823000ef9",
+      "bytes": 7541335
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/grid_inputs/labels.json",
+      "sha256": "b40fb4ab999e21f4c33165aac546ea05acf00a3f15e1bac7089a924a3deb411e",
+      "bytes": 4834
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/grid_prefix_verification.json",
+      "sha256": "f48e799599749775c73733aaabe18bc778028f70ab52a7f044310fde6862dcd1",
+      "bytes": 251
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/red.txt",
+      "sha256": "bd5b0640191ef73920f2a6530ce2d4b8fb54d5729618358205b3e95922fb6f60",
+      "bytes": 154
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/green.txt",
+      "sha256": "52c5506724953b8e247a5e77f14b0fffdb6d231268a9caaffc37e613a3af07ea",
+      "bytes": 96
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/grid_red.txt",
+      "sha256": "8698ca9e498df03ee29d6e0574cc638763ae03f19db766f29018fb45fe9d3c5f",
+      "bytes": 742
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/grid_green.txt",
+      "sha256": "20f02f0aaa9211de56205cad651f44777b0fbd6bb392819426cacc6142f97e66",
+      "bytes": 103
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/grid_existing_green.txt",
+      "sha256": "18ddc3dff8cbd12b82e74ce7c6208fcebe6726e6bf114a7a64a5816569c53bde",
+      "bytes": 1170
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/grid_selftests.txt",
+      "sha256": "c78181bcac52a44bdf951ccbae8e2caebdbc94bf57b7e04eb04937e088825072",
+      "bytes": 1117
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/span_red.txt",
+      "sha256": "51daa3202fa9ad98bd9bcd6b1bc77c0291a1e6c7df3eed61935452f33c7bc115",
+      "bytes": 124
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/span_green.txt",
+      "sha256": "d3d48c67b87ab756d9509e261d54d90a089adbf2d021da01b153b24c1a0d496e",
+      "bytes": 124
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/span_install_dry.txt",
+      "sha256": "40ee4be08e7a06e7cfbf1eec4207721c68759bf1b85eaff1bcacf0bee01b8089",
+      "bytes": 385
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/span_install.txt",
+      "sha256": "1b7c8d037cbde77766652c6000469a6a6067b85b5f6de860560baf4a8bbf23e5",
+      "bytes": 557
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/pit_context_red.txt",
+      "sha256": "eaa7dd79e20525f2d162e195bac2ed61a972b8f3164a49e380520b7cba55c0bb",
+      "bytes": 648
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/pit_context_green.txt",
+      "sha256": "4b44b1bd4abe2951aba31901c55d3e9961e0f51b83227768dd21c82992c045d5",
+      "bytes": 90
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/pit_context_selftests.txt",
+      "sha256": "a60345f5b23542d5db2db0dfd3bfeec5e55019177483d358e499d92686930881",
+      "bytes": 890
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/fresh_grid.txt",
+      "sha256": "d48ce7e91a0a40d46ea7adc1bb0056f08ec190d43d252da52f91df399c52330f",
+      "bytes": 112
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/fresh_holds.txt",
+      "sha256": "2c6f6f0adc2375c518617a70e9e4f3d652240fdcbc1e7f7f1fce2d728b98312b",
+      "bytes": 152
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/fresh_pit.txt",
+      "sha256": "bbc5ece5b961692885a3c2c112dbb016c787cdec0d8f079edb0f54651e1ea891",
+      "bytes": 553
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/gemini_delivery/review.md",
+      "sha256": "6337904443b3f711eb539bbf62d238b57bb7dd7bf07491b7546ff37f301fafd0",
+      "bytes": 6387
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/gemini_delivery/repair_review.md",
+      "sha256": "ee2523d34e206b38db44db6048002cfa3a97ebfae84536e7518a62cbc222b951",
+      "bytes": 2355
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/gemini_delivery/response.json",
+      "sha256": "ae942d2f1e713c1c1b96c44e19c95008f45f1fb0e9baedf6f0643c6c17a33600",
+      "bytes": 6701
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/gemini_delivery/repair_response.json",
+      "sha256": "85d4dfcae506318c648eda51a6e03038c3291515fcb2e1c7c28d601af0275fb4",
+      "bytes": 2636
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/panels/verification.json",
+      "sha256": "6e1229a7efbf5fd4fade9e8ca6c189ca7d4ba3b2c4fc3197f7fb457822059a69",
+      "bytes": 777
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/all_picture_verification.json",
+      "sha256": "1fe95709e9d3164b83905dad3569ebe29737fbc6cf8979dc6635fe20fdec1b04",
+      "bytes": 597
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/fauna_refusal_submit.json",
+      "sha256": "090d81e21113e66ce5f63ed5eddb676e508fecc626c86d453aad6c59f5c7c1ab",
+      "bytes": 168
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/fd7719dd39ac429bb9a362611c30a858/building_refusal_submit.json",
+      "sha256": "090d81e21113e66ce5f63ed5eddb676e508fecc626c86d453aad6c59f5c7c1ab",
+      "bytes": 168
+    }
+  ]
+}
