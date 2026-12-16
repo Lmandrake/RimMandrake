@@ -123,13 +123,10 @@ def _read_auto_enabled_opt():
         return PR.could_not_look("%s: %s" % (type(exc).__name__, exc))
 
 
-def _read_maturation_reading(mat_dir: Path | None = None):
+def _read_maturation_reading():
     """Read maturation_dispatch reading.json without touching live host state under selftest.
     Returns probe_result.Answer (value(dict) | empty() | could_not_look(cause))."""
     import probe_result as PR
-    if mat_dir is not None:
-        raw = AP.read_json(Path(mat_dir) / "reading.json")
-        return PR.value(raw) if isinstance(raw, dict) else PR.empty()
     env_dir = os.environ.get("RM_MATURATION_DISPATCH_DIR")
     if env_dir:
         raw = AP.read_json(Path(env_dir) / "reading.json")
@@ -673,7 +670,6 @@ def demand_summary(
     demand_reading: dict | None = None,
     *,
     now: float,
-    reading_stale_s: float = READING_STALE_S,
 ) -> dict:
     """Summarize active and waiting Claude Maturation Pipeline work.
 
@@ -705,7 +701,7 @@ def demand_summary(
             "why": "maturation_dispatch reading.json has no timestamp",
         }
     age_s = now - float(at)
-    if age_s > reading_stale_s or age_s < -FUTURE_SKEW_S:
+    if age_s > READING_STALE_S or age_s < -FUTURE_SKEW_S:
         return {
             "status": CNL,
             "maturation_live": None,
@@ -714,7 +710,7 @@ def demand_summary(
             "demand_slots": None,
             "reading_age_s": round(age_s, 1),
             "why": "maturation_dispatch reading.json is %s min old (stale limit %s min)" % (
-                _fmt_num(age_s / 60.0), _fmt_num(reading_stale_s / 60.0),
+                _fmt_num(age_s / 60.0), _fmt_num(READING_STALE_S / 60.0),
             ),
         }
 
@@ -860,7 +856,6 @@ def effective_max_live(
     auto_enabled: bool,
     reading: dict | None,
     now: float,
-    fresh_s: float = LIVE_COUNT_FRESH_S,
 ) -> dict:
     """Resolve the effective max_live for maturation_dispatch.tick.
 
@@ -906,7 +901,7 @@ def effective_max_live(
             "why": "%s has no valid epoch; using static mod_pipeline.max_live=%d" % (LIVE_COUNT_FILE, static_n),
         }
     age_s = float(now) - float(ep)
-    if age_s > fresh_s or age_s < -FUTURE_SKEW_S:
+    if age_s > LIVE_COUNT_FRESH_S or age_s < -FUTURE_SKEW_S:
         return {
             "max_live": static_n,
             "source": "fallback_stale",
@@ -914,7 +909,7 @@ def effective_max_live(
             "auto_enabled": True,
             "reading_age_s": round(age_s, 1),
             "why": "%s is %s min old (fresh limit %s min); using static mod_pipeline.max_live=%d" % (
-                LIVE_COUNT_FILE, _fmt_num(age_s / 60.0), _fmt_num(fresh_s / 60.0), static_n,
+                LIVE_COUNT_FILE, _fmt_num(age_s / 60.0), _fmt_num(LIVE_COUNT_FRESH_S / 60.0), static_n,
             ),
         }
     val = reading.get("max_live")
