@@ -183,6 +183,8 @@ def _run_unmatched_open_probe(tmp, plain, env):
     probe = (
         "import os, sys\n"
         "from pathlib import Path\n"
+        "leaked = [k for k in ('RM_DOOR_READS', 'RM_DOOR_READS_ROOT', 'RM_TEST_LIVE_SETTINGS_REPORT', 'RM_DOOR_CACHE_TRACE') if k in os.environ]\n"
+        "assert not leaked, f'outer hook env leaked: {leaked}'\n"
         "assert 'live_settings_guard' not in sys.modules, 'outer live_settings_guard shadowed checked tree'\n"
         "sys.path.insert(0, sys.argv[1])\n"
         "import live_settings_guard\n"
@@ -221,7 +223,7 @@ def unmatched_open_cost_problems(tmp):
     # hook env var (as tip_check and publish do), the probe must still isolate and load only this checkout's guard.
     foreign = tmp / "foreign" / "door_reads_hook"
     foreign.mkdir(parents=True, exist_ok=True)
-    (foreign / "sitecustomize.py").write_text("raise RuntimeError('foreign sitecustomize leaked')\n", encoding="utf-8")
+    (foreign / "sitecustomize.py").write_text("raise SystemExit('foreign sitecustomize leaked')\n", encoding="utf-8")
     poisoned = dict(
         os.environ,
         PYTHONPATH=os.pathsep.join([str(foreign)] + ([os.environ["PYTHONPATH"]] if os.environ.get("PYTHONPATH") else [])),
