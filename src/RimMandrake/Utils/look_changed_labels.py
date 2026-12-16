@@ -186,7 +186,7 @@ def show(mod, save=None, root=REPO):
 
 
 def selftest():
-    """The item's acceptance test: the five promises of the page, in selftest_look_changed_labels.py. -> its exit code."""
+    """The item's acceptance test: the six promises of the page, in selftest_look_changed_labels.py. -> its exit code."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import selftest_look_changed_labels
     return selftest_look_changed_labels.main()
