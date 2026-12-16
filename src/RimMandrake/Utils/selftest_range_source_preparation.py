@@ -112,8 +112,10 @@ class Preparation(unittest.TestCase):
         with self.transport(visit_driver):
             with self.assertRaisesRegex(L.R.RangeFault,'missing staged preparation proof'):
                 L.R.visit(visit_driver,visit_driver.spec,'fp1',missing_proof)
-            with self.assertRaisesRegex(L.R.RangeFault,'stale'):
-                L.R.visit(visit_driver,visit_driver.spec,'fp2',prior)
+            changed = L.R.visit(visit_driver,visit_driver.spec,'fp2',prior)
+            self.assertEqual(changed['state'],'COMPLETE')
+            self.assertEqual(changed['scenes']['one']['readings']['bar']['evidence'],{'native':'original proof'})
+            self.assertEqual(prior,before)
         stale_driver,_=self.driver(proof={'native':'fresh proof'})
         # A changed fingerprint never rebuilds the standing save: it is loaded and each bay is staged again in place, with a fresh preparation.
         with self.transport(stale_driver),patch.object(L._SingleMapDriver,'clear_bay'):

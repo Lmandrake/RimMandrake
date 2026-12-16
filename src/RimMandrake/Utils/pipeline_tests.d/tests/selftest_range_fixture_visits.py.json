@@ -10,6 +10,7 @@
     "src/RimMandrake/Utils/selftest_range_check_acceptance.py",
     "src/RimMandrake/Utils/selftest_range_fixture_visits.py",
     "src/RimMandrake/rimflow/report_cards.py",
-    "src/RimMandrake/rimflow/live_plan.py"
+    "src/RimMandrake/rimflow/live_plan.py",
+    "src/RimMandrake/Utils/scene_speed.py"
   ]
 }
