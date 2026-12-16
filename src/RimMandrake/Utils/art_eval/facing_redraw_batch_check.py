@@ -48,7 +48,7 @@ def mirror_equal(east_png, west_png):
     from PIL import Image, ImageChops
     a = Image.open(east_png).convert('RGBA').transpose(Image.FLIP_LEFT_RIGHT)
     b = Image.open(west_png).convert('RGBA')
-    return a.size == b.size and ImageChops.difference(a, b).getbbox() is None
+    return a.size == b.size and ImageChops.difference(a, b).getbbox(alpha_only=False) is None
 
 
 def live_chains(repo):
