@@ -57,6 +57,20 @@ def t_standing_list_generates_small_deduplicated_jobs():
         RW.step(config(), burn(), snapshot(), state2, {}, NOW, root=root, file_job=crash, route=route)
         RW.step(config(), burn(), snapshot(), state2, {}, NOW+10, root=root, file_job=crash, route=route)
         assert len(ids)==2 and ids[0]==ids[1], ids
+        # A closed job from an inactive pool must not consume another pool's queue bound.
+        snap_multi=snapshot(); snap_multi["accounts"]["agy"]=dict(snap_multi["accounts"]["steven"],provider="Gemini",left=80,line=20)
+        state3={}; items3={}; filed3=[]
+        def file3(job):
+            filed3.append(job); items3[job["item"]]=SimpleNamespace(state="proposed", history=[])
+        RW.step(config(), burn(), snap_multi, state3, items3, NOW, root=root, file_job=file3, route=route)
+        assert len(filed3)==1 and filed3[0]["account"]=="codex"
+        done_id=filed3[0]["item"]; items3[done_id].state="done"
+        bm_agy=dict(at=RW.AP.iso(NOW+30), accounts={
+            "codex": dict(state="off", at_risk_pts=0, ends=RW.AP.iso(NOW+7200)),
+            "agy": dict(state="on", at_risk_pts=12, ends=RW.AP.iso(NOW+7200)),
+        })
+        res_agy=RW.step(config(), bm_agy, snap_multi, state3, items3, NOW+30, root=root, file_job=file3)
+        assert done_id not in state3["jobs"] and len(filed3)==2 and filed3[1]["account"]=="agy", (res_agy, state3)
 
 
 def t_burn_mode_starts_only_on_its_pool_after_ready_work():
@@ -232,6 +246,39 @@ def t_expired_unclaimed_jobs_are_retired_without_touching_running_work():
         RW.step(config(),burn(NOW+7400,state='off'),snapshot(),state,items,NOW+7400,
                 root=root,file_job=jobs.append,route=route,retire_job=lambda j:retired.append(j['item']))
         assert not retired and iid in state['jobs']
+        # Production pass_once(apply=True) when Burn Mode turns off must still retire expired
+        # unclaimed jobs and refresh reserve_work.json so standing() stays fresh through sustain_min.
+        import control_settings as CS
+        import model
+        plan=root/'plan'; plan.mkdir()
+        stalled_state=dict(
+            at=NOW,
+            jobs={iid: dict(jobs[0], ends=RW.AP.iso(NOW+7200))},
+            windows={'codex': dict(ends=RW.AP.iso(NOW+7200), since=NOW-1300, progress={}, incident=1, alarm=True)},
+        )
+        (plan/'reserve_work.json').write_text(json.dumps(stalled_state))
+        after_window=NOW+7400
+        (plan/'burn_mode.json').write_text(json.dumps(burn(after_window, state='off')))
+        off_items={iid: SimpleNamespace(state='proposed', lease=None)}
+        retired_live=[]
+        with patch.object(RW.AP,'plan_dir',return_value=plan), patch.object(RW.time,'time',return_value=after_window), \
+             patch.object(RW,'policy',return_value=config()), patch.object(CS,'setting',return_value=True), \
+             patch.object(model,'read',return_value=[]), patch.object(model,'replay',return_value=SimpleNamespace(items=off_items)), \
+             patch.object(WR,'collect',return_value=snapshot()), \
+             patch.object(RW,'retire_normal',side_effect=lambda j:retired_live.append(j['item'])):
+            RW.pass_once(apply=True)
+            assert retired_live==[iid], retired_live
+            assert RW.standing(after_window)==[], RW.standing(after_window)
+            persisted=json.loads((plan/'reserve_work.json').read_text())
+            assert persisted['at']==after_window and iid not in persisted['jobs'] and not persisted['windows']['codex']['alarm'], persisted
+        later=after_window+1500
+        (plan/'burn_mode.json').write_text(json.dumps(burn(later, state='off')))
+        with patch.object(RW.AP,'plan_dir',return_value=plan), patch.object(RW.time,'time',return_value=later), \
+             patch.object(RW,'policy',return_value=config()), patch.object(CS,'setting',return_value=True), \
+             patch.object(model,'read',side_effect=AssertionError('no ledger read when jobs are empty')), \
+             patch.object(WR,'collect',side_effect=AssertionError('no router collect when jobs are empty')):
+            RW.pass_once(apply=True)
+            assert RW.standing(later)==[], RW.standing(later)
 
 
 def t_ordinary_plan_reads_current_burn_mode_for_reserve_offers():

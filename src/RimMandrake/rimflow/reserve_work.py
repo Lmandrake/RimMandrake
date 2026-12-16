@@ -164,19 +164,13 @@ def step(cfg, burn, snap, state, items, now, *, root=REPO, file_job=None, route=
     # Keep only unresolved intents and open jobs; completed IDs live in the
     # ledger, which supplies cross-reset deduplication without an endless cache.
     on = {a:r for a in (burn or {}).get('accounts', {}) if (r:=window(burn,a,now))}
+    advanced_by = {}
     for account, row in on.items():
         reset = row['ends']
         old = windows.get(account)
         if not old or old['ends'] != reset:
             old = dict(ends=reset, since=now, progress={}, incident=0, alarm=False)
             windows[account] = old
-        prov = provider(account, snap)
-        pool_model = None
-        from gemini_lane import CLAUDE_POOL, bridge_claude_model
-        if account == CLAUDE_POOL:
-            pool_model = bridge_claude_model()
-        eligible = [e for e in cfg['entries'] if prov in e['providers'] and e['sources']]
-        block = normal_blocker(snap, account, route)
         advanced = False
         for iid, job in jobs.items():
             if job['account'] != account:
@@ -187,9 +181,21 @@ def step(cfg, burn, snap, state, items, now, *, root=REPO, file_job=None, route=
                 if old['progress'].get(iid) is not None or getattr(items.get(iid), 'state', None) not in ('proposed','ready'):
                     advanced = True
                 old['progress'][iid] = stamp
-        for iid in list(jobs):
-            if jobs[iid]['account'] == account and iid in items and items[iid].state in CLOSED:
-                del jobs[iid]
+        advanced_by[account] = advanced
+    for iid in list(jobs):
+        if iid in items and items[iid].state in CLOSED:
+            del jobs[iid]
+    for account, row in on.items():
+        reset = row['ends']
+        old = windows[account]
+        prov = provider(account, snap)
+        pool_model = None
+        from gemini_lane import CLAUDE_POOL, bridge_claude_model
+        if account == CLAUDE_POOL:
+            pool_model = bridge_claude_model()
+        eligible = [e for e in cfg['entries'] if prov in e['providers'] and e['sources']]
+        block = normal_blocker(snap, account, route)
+        advanced = advanced_by[account]
         available = any(j['account'] == account for j in jobs.values())
         for entry in eligible:
             pending = [j for j in jobs.values() if j['entry']==entry['key']]
@@ -255,9 +261,11 @@ def step(cfg, burn, snap, state, items, now, *, root=REPO, file_job=None, route=
                 signal(key,why,now)
         old['progress'] = {i:s for i,s in old['progress'].items() if i in jobs}
         out['accounts'][account] = dict(ends=reset, blocker=block, stalled=bool(stalled), progress=advanced)
-    # An off reading stops signals; unknown readings retain the prior incident.
+    # A fresh off reading stops signals; unknown or stale readings retain the prior incident.
+    burn_at = AP.stamp((burn or {}).get('at'))
+    burn_fresh = burn_at is not None and 0 <= now - burn_at <= AP.NOTICE_FRESH_S
     for account, old in windows.items():
-        if account not in on and ((burn or {}).get('accounts', {}).get(account) or {}).get('state') == 'off':
+        if burn_fresh and account not in on and ((burn or {}).get('accounts', {}).get(account) or {}).get('state') == 'off':
             old.update(since=now, alarm=False)
     return out
 
@@ -385,11 +393,15 @@ def pass_once(*, apply=False):
     now = time.time()
     cfg = policy()
     burn = load_json(AP.plan_dir()/'burn_mode.json',{})
-    if not cfg['enabled'] or not any(window(burn,a,now) for a in burn.get('accounts',{})):
+    if not cfg['enabled']:
+        return dict(at=now, admitted=[], why='reserve work is off')
+    has_on = any(window(burn,a,now) for a in burn.get('accounts',{}))
+    path = state_path()
+    peek = load_json(path,{})
+    if not has_on and not peek.get('jobs') and not peek.get('windows'):
         return dict(at=now, admitted=[], why='no fresh measured Burn Mode window')
     if CS.setting('router.binds') is not True:
         return dict(at=now, admitted=[], why='reserve work waits for the binding router')
-    path = state_path()
     lock = None
     try:
         if apply:
@@ -397,8 +409,17 @@ def pass_once(*, apply=False):
             lock = open(str(path)+'.lock','a')
             fcntl.flock(lock,fcntl.LOCK_EX)
         state = load_json(path,{})
-        items = model.replay(model.read()).items
-        snap = WR.collect(scope='plan',reserve=True)
+        if not has_on and not state.get('jobs') and not state.get('windows'):
+            return dict(at=now, admitted=[], why='no fresh measured Burn Mode window')
+        if has_on:
+            items = model.replay(model.read()).items
+            snap = WR.collect(scope='plan',reserve=True)
+        elif state.get('jobs'):
+            items = model.replay(model.read()).items
+            expired = any((AP.stamp(j.get('ends')) or float('inf')) <= now for j in state['jobs'].values())
+            snap = WR.collect(scope='plan',reserve=True) if expired else dict(runs=[], offers=[])
+        else:
+            items, snap = {}, dict(runs=[], offers=[])
         # Save the intent first. A crash after a successful file leaves the same
         # stable ID to repair, never a second job.
         def file_job(job):
