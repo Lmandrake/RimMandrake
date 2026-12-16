@@ -216,11 +216,9 @@ def ready_rows(root, mods):
             continue
         if not r or r.get("skipped") or r.get("looked") or not r.get("save"):
             continue
-        try:
-            at = dt.datetime.fromisoformat(str(r.get("at")).replace("Z", "+00:00")).timestamp()
-        except ValueError:
-            at = 0
-        out.append({"at": at, "what": "%s %s: early look ready" % (mod, ver), "id": "early look %s %s" % (mod, ver),
+        # the row's time: _instant is the one reader of a record time (waste read 89)
+        out.append({"at": _instant(r.get("at")) or 0,
+                    "what": "%s %s: early look ready" % (mod, ver), "id": "early look %s %s" % (mod, ver),
                     "title": "early look ready", "when": pac(r.get("at")),
                     "note": "about ten minutes on the unfinished build; skip it when you have no time",
                     "where": "%s, save %s, grid key %s" % (r.get("game") or "game unrecorded", r.get("save"),

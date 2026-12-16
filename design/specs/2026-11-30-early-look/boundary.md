@@ -42,6 +42,8 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_early_l
   reads it. The brief of an unmarked version, or of a version whose record exists, has no such section.
 - **a-recorded-look-shows-one-ready-line.** A marked version with its record, not skipped and not looked, before his
   walk, gives one "early look ready" row under "Ready for his review", with the game and the save.
+- **a-ready-row-reads-its-time-by-the-one-decider.** The row's `at` is the epoch that `_instant` gives for the
+  record's `at` (a time with no zone is UTC), the same reading that the fault ages use; an unreadable time is 0.
 - **an-unmarked-version-shows-no-line.** An unmarked version gives no row, even with a record.
 - **a-skip-or-a-look-removes-the-line.** `skip <Mod> --why` records the skip and `looked <Mod> --findings` records
   his words. After either, the version gives no row. A record of another version gives no row.

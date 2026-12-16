@@ -105,6 +105,23 @@ def t_a_recorded_look_shows_one_ready_line(root):
     check(not EL.ready_rows(root, [MOD]), "at his walk the early look is moot: no row")
 
 
+def t_a_ready_row_reads_its_time_by_the_one_decider(root):
+    """The row's `at` is the epoch that `_instant` gives (a time with no zone is UTC, as the brief asks), never a second
+    parse that reads a zoneless time as the machine's local time. Waste read 89."""
+    make(root, plan=MARKED, record=dict(SAVED, at="2026-11-30T09:00:00"))
+    was = os.environ.get("TZ")
+    os.environ["TZ"] = "America/Los_Angeles"
+    getattr(__import__("time"), "tzset", lambda: None)()
+    try:
+        rows = EL.ready_rows(root, [MOD])
+    finally:
+        os.environ.pop("TZ", None) if was is None else os.environ.update(TZ=was)
+        getattr(__import__("time"), "tzset", lambda: None)()
+    want = EL._instant("2026-11-30T09:00:00Z")
+    check(len(rows) == 1 and rows[0]["at"] == want, "a zoneless save time reads as UTC, as _instant reads it (%s, want %s)"
+          % ([r["at"] for r in rows], want))
+
+
 def t_an_unmarked_version_shows_no_line(root):
     make(root, plan="# plan\n", record=SAVED)
     check(not EL.ready_rows(root, [MOD]), "an unmarked version with a record gives no row")
@@ -266,7 +283,8 @@ def main():
     os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(root, "_mdispatch")
     try:
         for t in (t_a_marked_version_is_read_from_plan_md, t_a_marked_first_visit_brief_asks_for_the_save,
-                  t_a_recorded_look_shows_one_ready_line, t_an_unmarked_version_shows_no_line,
+                  t_a_recorded_look_shows_one_ready_line,
+                  t_a_ready_row_reads_its_time_by_the_one_decider, t_an_unmarked_version_shows_no_line,
                   t_a_skip_or_a_look_removes_the_line, t_his_words_reach_the_fixer, t_no_stage_exit_reads_the_look,
                   t_each_fault_is_its_own_finding, t_a_second_look_keeps_the_first_faults,
                   t_each_open_fault_shows_its_hours):
