@@ -1499,6 +1499,19 @@ def t_the_brief_names_base_game_pebbles_and_shirt_hems():
           "vanilla art guidance must retain the rules for stray mod paint and placeholder textures")
 
 
+def t_the_brief_names_pebbles_under_smoke_or_haze():
+    """Smoke-softened vanilla Soil scatter must not be mistaken for mod ghost marks."""
+    part = dict(STATIONS[0], part=1, parts=1, crops=[], overview_room=None)
+    brief = " ".join(WL.prompt(part, "/judge_room").lower().split())
+    check("the_brief_names_pebbles_under_smoke_or_haze",
+          re.search(r"vanilla terrain scatter pebbles under smoke or haze[^.]*softer[^.]*washed out"
+                    r"[^.]*ordinary rimworld art[^.]*never ghost marks", brief) is not None,
+          "delivered prompt must identify vanilla pebbles softened and washed out by smoke, not ghost marks")
+    check("the_brief_keeps_cut_off_smoke_a_fault",
+          re.search(r"a haze, smoke, ash or soot[^.]*stops in a straight line[^.]*is a fault", brief) is not None,
+          "the pebble exception must retain the fault rule for cut-off smoke overlays")
+
+
 def t_flowworks_station_lines_identify_intentional_draws():
     """The real station plan carries narrow exceptions and fixture positions to the delivered judge prompt."""
     with open(os.path.join(WL.REPO, "design/concepts/FlowWorks/version/walk_stage.json"), encoding="utf-8") as f:
@@ -1583,7 +1596,8 @@ def main():
              t_the_brief_names_base_game_wall_sun_shadows, t_the_brief_names_base_game_upright_draws_and_low_sun,
              t_the_brief_names_run_three_base_game_looks, t_the_brief_names_run_four_base_game_looks,
              t_the_brief_names_base_game_roofed_room_darkness, t_the_brief_names_eastward_dusk_wall_shadows,
-             t_the_brief_names_base_game_pebbles_and_shirt_hems, t_flowworks_station_lines_identify_intentional_draws,
+             t_the_brief_names_base_game_pebbles_and_shirt_hems, t_the_brief_names_pebbles_under_smoke_or_haze,
+             t_flowworks_station_lines_identify_intentional_draws,
              t_the_brief_names_a_grey_shirt_hem_slit_on_every_body, t_flowworks_run_five_judge_errors_reach_their_stations)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
         check(name, False, "no such case in selftest_walk_look")

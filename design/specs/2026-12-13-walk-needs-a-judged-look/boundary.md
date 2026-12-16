@@ -184,6 +184,13 @@ and the READY decision with a fake judge process and real small capture pictures
   (`RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_UNDER_GRASS`): station 5 faulted a "faint stray dark ring outline"
   at (75,68), where the save holds only `Plant_TallGrass` on vanilla `Soil` and the crop shows a scatter pebble's rim
   through the tuft.
+- **the-brief-names-pebbles-under-smoke-or-haze.** The delivered prompt identifies vanilla terrain scatter pebbles
+  under smoke or haze as naturally softer and washed out because translucent smoke draws over the ground: ordinary
+  RimWorld art, never ghost marks. The fault rule for haze, smoke, ash or soot that stops in a straight line stays.
+  Evidence: Ignition arrival 1 run seven, station 6 Blast, cells (13,72): the save holds vanilla `Soil` scatter
+  beneath lingering blast smoke, but pass 1 called three softened pebbles ghost marks
+  (`RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_UNDER_SMOKE`).
+  Enforced by: `src/RimMandrake/rimflow/selftest_walk_look.py::t_the_brief_names_pebbles_under_smoke_or_haze`.
 - **flowworks-station-lines-identify-intentional-draws.** The delivered FlowWorks station LOOK lines locate the dug
   ridge separately from the undug pillar at station 1. Station 88 distinguishes the grey central monitor at (148,71)
   from the brass sprinkler at (150,71) on continuous pipe. Station 62 describes the near cable in front of a pawn.

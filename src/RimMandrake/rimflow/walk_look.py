@@ -279,7 +279,9 @@ a picture whose building is out of the picture: a straight upright or slanting s
 lighter, with the ground's grain and specks running on unchanged across it, is that shadow and never a fault. The
 base game's terrain scatter pebbles are small rounded beige stones, alone or clustered on bare soil, a pit floor,
 partly under a pipe, or partly under grass, where the blades cover the stone's middle so only a faint dark rounded rim
-shows among the tuft: that is ordinary RimWorld art, never a stray blob, ring outline or broken pipe fitting. The
+shows among the tuft: that is ordinary RimWorld art, never a stray blob, ring outline or broken pipe fitting. The same
+vanilla terrain scatter pebbles under smoke or haze naturally look softer and washed out because translucent smoke
+draws over the ground: that is ordinary RimWorld art, never ghost marks. The
 ground's own texture repeats across the map, and where the texture repeats a faint straight line can show, the same
 grain on both sides: that is ordinary terrain. A haze, smoke, ash or soot of the station that stops in a straight line,
 so that it is there on one side and gone on the other, is a fault. A low sun's shadow edge, and a bright beam of sun
