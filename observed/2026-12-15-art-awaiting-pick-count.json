@@ -23,7 +23,7 @@
     }
   },
   "scope": "The existing awaiting-pick queue with art-ledger settlement and graphics deduplication. This count is not an art-quality judgment or a count of decisions reserved to the user.",
-  "decision": "239 rows is not a small set. The conditional direct-delivery and grid-drop branch does not apply. No grid is built by this counting job. RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST remains open for art-judge curation and the resulting grid.",
+  "decision": "The standard queue has 239 subjects; including its five intentionally skipped texture-manifest sheets gives 257 unique subjects. Neither count is a small set, so the conditional direct-delivery and grid-drop branch does not apply. This counting job builds no grid. RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST remains open for art-judge curation and the resulting grid; these counts do not reserve every decision to the user.",
   "code_sha256": {
     "src/RimMandrake/Utils/art/review_queue.py": "44db08ef8767eb1c6db43ce0175117b136c8b600443ec4f6d858a96ed689cffc",
     "src/RimMandrake/Utils/art/artledger.py": "486fb66c034437d121fb4346f0ecde1ba1b450f8d838d424186eb2c655f18dc1",
@@ -2775,5 +2775,2476 @@
     "compatibility": "319 decisions files; 8779 rows; 0 problems",
     "red_first": "Not applicable: no code fault found or code changed; this job records the existing queue reading.",
     "repeat_output": "239 rows awaiting pick; 19 participating sheets; 38 open sheets; 5 texture-manifest sheets skipped; 239 unique subjects."
+  },
+  "including_texture_manifest_sheets": {
+    "rows": [
+      {
+        "subject": "RSW_Borcatu",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Borcatu"
+      },
+      {
+        "subject": "RM_CathedralRoach",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Cathedral roach"
+      },
+      {
+        "subject": "RM_Chellow",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Chellow"
+      },
+      {
+        "subject": "RM_Chikka",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Chikka"
+      },
+      {
+        "subject": "RSW_Corinathoth",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Corinathoth"
+      },
+      {
+        "subject": "RSW_CrestedDragon",
+        "jobs": [],
+        "sheets": [
+          "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26"
+        ],
+        "kind": "fauna",
+        "label": "Crested dragon"
+      },
+      {
+        "subject": "RM_CrimsonOpee",
+        "jobs": [],
+        "sheets": [
+          "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26",
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Crimson opee"
+      },
+      {
+        "subject": "RSW_Dactillion",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Dactillion"
+      },
+      {
+        "subject": "RM_Dakkra",
+        "jobs": [],
+        "sheets": [
+          "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26",
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Dakkra"
+      },
+      {
+        "subject": "RM_Dhokkur",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Dhokkur"
+      },
+      {
+        "subject": "RM_Doss",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Doss"
+      },
+      {
+        "subject": "RM_BloodropMoth",
+        "jobs": [],
+        "sheets": [
+          "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26"
+        ],
+        "kind": "fauna",
+        "label": "Drinker"
+      },
+      {
+        "subject": "RM_Dwommo",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Dwommo"
+      },
+      {
+        "subject": "RM_Essarn",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Essarn"
+      },
+      {
+        "subject": "RSW_FeralNerf",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Feral nerf"
+      },
+      {
+        "subject": "RM_FeverSwarm",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Fever swarm"
+      },
+      {
+        "subject": "RM_Gnashling",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Gnashling"
+      },
+      {
+        "subject": "RSW_GraniteSlug",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Granite slug"
+      },
+      {
+        "subject": "RSW_FungalWeevil",
+        "jobs": [],
+        "sheets": [
+          "art_eval_shadow_audit_20261026_c4r1_sheet_2026-10-26"
+        ],
+        "kind": "fauna",
+        "label": "Grellik"
+      },
+      {
+        "subject": "RM_Grusk",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Grusk"
+      },
+      {
+        "subject": "RSW_Gualaar",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Gualaar"
+      },
+      {
+        "subject": "RM_Gulveth",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Gulveth"
+      },
+      {
+        "subject": "RM_Ikee",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Ikee"
+      },
+      {
+        "subject": "RM_Illisk",
+        "jobs": [],
+        "sheets": [
+          "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26",
+          "art_eval_shadow_audit_20261026_d2r2_sheet_2026-10-26"
+        ],
+        "kind": "fauna",
+        "label": "Illisk"
+      },
+      {
+        "subject": "RM_IllothLarvae",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Illoth larva"
+      },
+      {
+        "subject": "RM_Immu",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Immu"
+      },
+      {
+        "subject": "RSW_Iriaz",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Iriaz"
+      },
+      {
+        "subject": "RM_Irqit",
+        "jobs": [],
+        "sheets": [
+          "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26"
+        ],
+        "kind": "fauna",
+        "label": "Irqit"
+      },
+      {
+        "subject": "RSW_Jamel",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Jamel"
+      },
+      {
+        "subject": "RM_Kasselith",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Kasselith"
+      },
+      {
+        "subject": "RM_Krannock",
+        "jobs": [],
+        "sheets": [
+          "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26",
+          "art_eval_shadow_audit_20261026_d2r2_sheet_2026-10-26"
+        ],
+        "kind": "fauna",
+        "label": "Krannock"
+      },
+      {
+        "subject": "RM_Lirrith",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Lirrith"
+      },
+      {
+        "subject": "RSW_Maguana",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Maguana"
+      },
+      {
+        "subject": "RSW_MegaphoridLarva",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Megaphorid maggot"
+      },
+      {
+        "subject": "RM_Megapleura",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Megapleura"
+      },
+      {
+        "subject": "RSW_MossBeetle",
+        "jobs": [],
+        "sheets": [
+          "desert_art_verdict_sheet_2026-11-05"
+        ],
+        "kind": "fauna",
+        "label": "Moss beetle"
+      },
+      {
+        "subject": "RSW_MossBeetlePupa",
+        "jobs": [],
+        "sheets": [
+          "desert_art_verdict_sheet_2026-11-05"
+        ],
+        "kind": "fauna",
+        "label": "Moss pupa"
+      },
+      {
+        "subject": "RM_Murrek",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Murrek"
+      },
+      {
+        "subject": "RM_Murrol",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Murrol"
+      },
+      {
+        "subject": "RM_Nevarithia",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Nevarithia"
+      },
+      {
+        "subject": "RM_Drokattak",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Ombrathia"
+      },
+      {
+        "subject": "RM_Oomal",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Oomal"
+      },
+      {
+        "subject": "RSW_OpeeSeaKiller",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Opee sea killer"
+      },
+      {
+        "subject": "RSW_SandLeaper",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Qetta"
+      },
+      {
+        "subject": "RSW_Raxshir",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Raxshir"
+      },
+      {
+        "subject": "RM_Ribbonwhip",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Ribbonwhip"
+      },
+      {
+        "subject": "RM_Sallik",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Sallik"
+      },
+      {
+        "subject": "RM_Thuum",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Shimmer eel"
+      },
+      {
+        "subject": "RM_Shivven",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Shivven"
+      },
+      {
+        "subject": "RM_SumpMouse",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Sump-mouse"
+      },
+      {
+        "subject": "RSW_Tach",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Tach"
+      },
+      {
+        "subject": "RSW_TeeMuss",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Tee muss"
+      },
+      {
+        "subject": "RM_TheUnfinished",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "The unfinished"
+      },
+      {
+        "subject": "RM_Thornbug",
+        "jobs": [],
+        "sheets": [
+          "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26",
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Thornbug"
+      },
+      {
+        "subject": "RM_ThrummelWarden",
+        "jobs": [],
+        "sheets": [
+          "sluice_panning_warden_sheet_2026-10-11"
+        ],
+        "kind": "fauna",
+        "label": "Thrummel warden"
+      },
+      {
+        "subject": "RSW_Tooke",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Tooke"
+      },
+      {
+        "subject": "RM_Ulgga",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Ulgga"
+      },
+      {
+        "subject": "RM_Vaulm",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Vaulm"
+      },
+      {
+        "subject": "RM_Vennick",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Vennick"
+      },
+      {
+        "subject": "RM_Vurra",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Vurra"
+      },
+      {
+        "subject": "RM_Ysvaltha",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Ysvaltha"
+      },
+      {
+        "subject": "RM_Zhiil",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "fauna",
+        "label": "Zhiil"
+      },
+      {
+        "subject": "RM_AgariluxPrime",
+        "jobs": [],
+        "sheets": [
+          "flora_legibility_sheet_2026-11-05"
+        ],
+        "kind": "flora",
+        "label": "Grath elder"
+      },
+      {
+        "subject": "RM_FE_Plant_ScorchFruit",
+        "jobs": [],
+        "sheets": [
+          "flora_legibility_sheet_2026-11-05"
+        ],
+        "kind": "flora",
+        "label": "Scorch-fruit pod"
+      },
+      {
+        "subject": "Fire",
+        "jobs": [],
+        "sheets": [
+          "flowworks_tossed_flame_sheet_2026-11-29"
+        ],
+        "kind": "attachment",
+        "label": "Fire"
+      },
+      {
+        "subject": "DB_Industrial_Gate_Closed",
+        "jobs": [
+          "RM_DrawbridgeGate_Closed_Industrial_east",
+          "RM_DrawbridgeGate_Closed_Industrial_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Bank gate closed \u2014 industrial"
+      },
+      {
+        "subject": "DB_Scrapper_Gate_Closed",
+        "jobs": [
+          "RM_DrawbridgeGate_Closed_Scrapper_east",
+          "RM_DrawbridgeGate_Closed_Scrapper_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Bank gate closed \u2014 scrapper"
+      },
+      {
+        "subject": "F08_DB_Gate_Timber_Closed",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bank gate closed \u2014 timber (one lane) \u26a0 east view is three-quarter, not edge-on"
+      },
+      {
+        "subject": "DB_Modern_Gate_Open",
+        "jobs": [
+          "RM_DrawbridgeGate_Open_Modern_east",
+          "RM_DrawbridgeGate_Open_Modern_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21"
+        ],
+        "kind": "building",
+        "label": "Bank gate open \u2014 modern"
+      },
+      {
+        "subject": "DB_Gate_Timber_Open",
+        "jobs": [
+          "RM_DrawbridgeGate_Timber_Open_east",
+          "RM_DrawbridgeGate_Timber_Open_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Bank gate open \u2014 timber (one lane)"
+      },
+      {
+        "subject": "F07_RM_BankStake",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bank stake (rm_bankstake)"
+      },
+      {
+        "subject": "F07_RM_BankWeir_old",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bank weir old texture (unreferenced?)"
+      },
+      {
+        "subject": "F09_RM_Barrel_old",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Barrel old texture (unreferenced?)"
+      },
+      {
+        "subject": "F09_RM_Barrel_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Barrel, futuristic: hexagonal canteen / hex pail / hex tank  (columns: base, fresh water, "
+      },
+      {
+        "subject": "F09_RM_Barrel_Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Barrel, junker: odd-shaped scavenged  (columns: base, fresh water, toxic water, tar)"
+      },
+      {
+        "subject": "F09_RM_Barrel_Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Barrel, modern: multicoloured soda bottle / plastic pail / plastic drum  (columns: base, f"
+      },
+      {
+        "subject": "F09_RM_Barrel_FreshWater",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Barreled fresh water (rm_barrel_freshwater +19 defs)"
+      },
+      {
+        "subject": "F09_RM_Bottle_old",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bottle old texture (unreferenced?)"
+      },
+      {
+        "subject": "F09_RM_Bottle_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bottle, futuristic: hexagonal canteen / hex pail / hex tank  (columns: base, fresh water, "
+      },
+      {
+        "subject": "F09_RM_Bottle_Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bottle, junker: odd-shaped scavenged  (columns: base, fresh water, toxic water, tar)"
+      },
+      {
+        "subject": "F09_RM_Bottle_Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bottle, modern: multicoloured soda bottle / plastic pail / plastic drum  (columns: base, f"
+      },
+      {
+        "subject": "F09_RM_Bottle_FreshWater",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bottled fresh water (rm_bottle_freshwater +19 defs)"
+      },
+      {
+        "subject": "F09_RM_BucketSnow",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bucket of snow (rm_bucketsnow +20 defs)"
+      },
+      {
+        "subject": "F09_RM_Bucket_old",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bucket old texture (unreferenced?)"
+      },
+      {
+        "subject": "F09_RM_Bucket_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bucket, futuristic: hexagonal canteen / hex pail / hex tank  (columns: base, fresh water, "
+      },
+      {
+        "subject": "F09_RM_Bucket_Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bucket, junker: odd-shaped scavenged  (columns: base, fresh water, toxic water, tar)"
+      },
+      {
+        "subject": "F09_RM_Bucket_Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Bucket, modern: multicoloured soda bottle / plastic pail / plastic drum  (columns: base, f"
+      },
+      {
+        "subject": "RM_PitCover_PlankLattice",
+        "jobs": [],
+        "sheets": [
+          "flowworks_concealed_pit_tell_sheet_2026-11-29",
+          "all_bridge_art_sheet_2026-10-21"
+        ],
+        "kind": "building",
+        "label": "Concealed pit (planks)"
+      },
+      {
+        "subject": "MS_Coupler",
+        "jobs": [],
+        "sheets": [
+          "modern_style_redraw_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Coupler (machine-tank edge) \u2014 pvc socket coupling"
+      },
+      {
+        "subject": "F08_RD_DBPlanks_Steel",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Drawbridge lowered deck \u2014 steel (rank 2: flat parallel-sided tread)"
+      },
+      {
+        "subject": "F05_RM_DripFilter",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Drip filter (rm_dripfilter)"
+      },
+      {
+        "subject": "F07_RM_FerryPost",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ferry post (rm_ferrypost)"
+      },
+      {
+        "subject": "F07_RM_FerryRope",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ferry rope strip"
+      },
+      {
+        "subject": "MS_Flange",
+        "jobs": [],
+        "sheets": [
+          "modern_style_redraw_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Flange (pipe meets tank/machine) \u2014 pvc flange"
+      },
+      {
+        "subject": "F07_RM_FordStones",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ford stones (rm_fordstones)"
+      },
+      {
+        "subject": "F05_RM_FueledStill",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Fueled still (rm_fueledstill)"
+      },
+      {
+        "subject": "F08_RD_Gate_Industrial_Closed",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Gate closed \u2014 industrial (rank 12: clear operation and passage) \u00b7 never rendered before"
+      },
+      {
+        "subject": "F08_RD_Gate_Modern_Closed",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Gate closed \u2014 modern (rank 12: clear operation and passage) \u00b7 never rendered before"
+      },
+      {
+        "subject": "F08_RD_Gate_Modern_Open",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Gate open \u2014 modern (rank 12: clear operation and passage) \u00b7 never rendered before"
+      },
+      {
+        "subject": "F10_GSS_11_StrandShadow_8shared",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ground cord shadow \u2014 all looks"
+      },
+      {
+        "subject": "F10_GSS_10_Strand_3Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ground cord \u2014 futuristic"
+      },
+      {
+        "subject": "F10_GSS_10_Strand_1Industrial_BlackRubber",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ground cord \u2014 industrial (blackrubber)"
+      },
+      {
+        "subject": "F10_GSS_10_Strand_1Industrial_CoiledBlack",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ground cord \u2014 industrial (coiledblack)"
+      },
+      {
+        "subject": "F10_GSS_10_Strand_1Industrial_CorrugatedSteel",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ground cord \u2014 industrial (corrugatedsteel)"
+      },
+      {
+        "subject": "F10_GSS_10_Strand_2Modern_Blue",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ground cord \u2014 modern (blue)"
+      },
+      {
+        "subject": "F10_GSS_10_Strand_2Modern_Brown",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ground cord \u2014 modern (brown)"
+      },
+      {
+        "subject": "F10_GSS_10_Strand_2Modern_Green",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ground cord \u2014 modern (green)"
+      },
+      {
+        "subject": "F10_GSS_10_Strand_2Modern_Orange",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ground cord \u2014 modern (orange)"
+      },
+      {
+        "subject": "F10_GSS_10_Strand_2Modern_Yellow",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Ground cord \u2014 modern (yellow)"
+      },
+      {
+        "subject": "MS_HoseCoupling",
+        "jobs": [],
+        "sheets": [
+          "modern_style_redraw_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose coupling \u2014 satin aluminium storz, flat side-on end"
+      },
+      {
+        "subject": "F06_RM_HoseReel",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose reel (rm_hosereel)"
+      },
+      {
+        "subject": "F06_RM_HoseReel_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose reel - futuristic (rm_hosereel_futuristic)"
+      },
+      {
+        "subject": "F06_RM_HoseReel_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose reel - industrial (rm_hosereel_industrial)"
+      },
+      {
+        "subject": "F06_RM_HoseReel_Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose reel - modern (rm_hosereel_modern)"
+      },
+      {
+        "subject": "F06_HoseReel_Futuristic_Deployed",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose reel, futuristic look, laid (hose out)"
+      },
+      {
+        "subject": "F06_HoseReel_Industrial_Deployed",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose reel, industrial look, laid (hose out)"
+      },
+      {
+        "subject": "F06_HoseReel_Modern_Deployed",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose reel, modern look, laid (hose out)"
+      },
+      {
+        "subject": "F06_HoseReel_Scrapper_Deployed",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose reel, scrapper look, laid (hose out)"
+      },
+      {
+        "subject": "F02_JoinFit_Saddle_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose saddle on the pipe cell a hose end couples onto, futuristic look"
+      },
+      {
+        "subject": "F02_JoinFit_Saddle_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose saddle on the pipe cell a hose end couples onto, industrial look"
+      },
+      {
+        "subject": "F02_JoinFit_Saddle_Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose saddle on the pipe cell a hose end couples onto, modern look"
+      },
+      {
+        "subject": "F02_JoinFit_Saddle_Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Hose saddle on the pipe cell a hose end couples onto, scrapper look"
+      },
+      {
+        "subject": "F10_GSS_06_Insulator_8shared",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Insulator \u2014 all looks"
+      },
+      {
+        "subject": "F05_RM_DesalPlant_Kludged",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Kludged desal plant (rm_desalplant_kludged)"
+      },
+      {
+        "subject": "F05_RM_DetoxWorks_Kludged",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Kludged detox works (rm_detoxworks_kludged)"
+      },
+      {
+        "subject": "RM_PumpingStation_Kludged",
+        "jobs": [],
+        "sheets": [
+          "art_eval_shadow_br1e_ports_bore_20261023_r2_sheet_2026-10-23",
+          "art_eval_shadow_br1e_ports_bore_20261023_r3_sheet_2026-10-23",
+          "art_eval_shadow_br1e_ports_bore_20261023_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Kludged pumping station"
+      },
+      {
+        "subject": "F05_RM_TarRefinery_Kludged",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Kludged tar refinery (rm_tarrefinery_kludged)"
+      },
+      {
+        "subject": "F05_RM_LiquidPump",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Liquid pump (rm_liquidpump)"
+      },
+      {
+        "subject": "F05_PumpLook_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Liquid pump, futuristic look"
+      },
+      {
+        "subject": "F05_PumpLook_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Liquid pump, industrial look"
+      },
+      {
+        "subject": "F05_PumpLook_Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Liquid pump, modern look"
+      },
+      {
+        "subject": "F04_RM_LiquidTank",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Liquid tank (rm_liquidtank)"
+      },
+      {
+        "subject": "F04_RM_LiquidTank_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Liquid tank - futuristic (rm_liquidtank_futuristic)"
+      },
+      {
+        "subject": "F04_RM_LiquidTank_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Liquid tank - industrial (rm_liquidtank_industrial)"
+      },
+      {
+        "subject": "F04_RM_LiquidTank_Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Liquid tank - modern (rm_liquidtank_modern)"
+      },
+      {
+        "subject": "F06_ZFW_12_Binding_3Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose binding \u2014 futuristic"
+      },
+      {
+        "subject": "F06_ZFW_12_Binding_1Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose binding \u2014 industrial"
+      },
+      {
+        "subject": "F06_ZFW_12_Binding_2Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose binding \u2014 modern"
+      },
+      {
+        "subject": "F06_ZFW_12_Binding_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose binding \u2014 scrapper"
+      },
+      {
+        "subject": "F06_ZFW_06_Coupling_Bare_3Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose coupling bare \u2014 futuristic"
+      },
+      {
+        "subject": "F06_ZFW_06_Coupling_Bare_1Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose coupling bare \u2014 industrial"
+      },
+      {
+        "subject": "F06_ZFW_06_Coupling_Bare_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose coupling bare \u2014 scrapper"
+      },
+      {
+        "subject": "F06_ZFW_05_Coupling_Brass_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose coupling brass \u2014 scrapper"
+      },
+      {
+        "subject": "F06_ZFW_09_EndCap_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose endcap \u2014 scrapper"
+      },
+      {
+        "subject": "F06_ZFW_07_Nozzle_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose nozzle \u2014 scrapper"
+      },
+      {
+        "subject": "F06_ZFW_02_Strand_Shadow_8shared",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose shadow \u2014 all looks"
+      },
+      {
+        "subject": "F06_ZFW_00_Strand_Flat_3Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose, flat \u2014 futuristic"
+      },
+      {
+        "subject": "F06_ZFW_00_Strand_Flat_1Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose, flat \u2014 industrial"
+      },
+      {
+        "subject": "F06_ZFW_00_Strand_Flat_2Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose, flat \u2014 modern"
+      },
+      {
+        "subject": "F06_ZFW_00_Strand_Flat_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose, flat \u2014 scrapper"
+      },
+      {
+        "subject": "F06_ZFW_01_Strand_Plump_3Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose, full \u2014 futuristic"
+      },
+      {
+        "subject": "F06_ZFW_01_Strand_Plump_1Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose, full \u2014 industrial"
+      },
+      {
+        "subject": "F06_ZFW_01_Strand_Plump_2Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose, full \u2014 modern"
+      },
+      {
+        "subject": "F06_ZFW_01_Strand_Plump_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Moved to flowworks \u2014 hose, full \u2014 scrapper"
+      },
+      {
+        "subject": "F02_JoinFit_Flange_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Pipe flange where a pipe meets a tank or machine, futuristic look"
+      },
+      {
+        "subject": "F02_JoinFit_Flange_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Pipe flange where a pipe meets a tank or machine, industrial look"
+      },
+      {
+        "subject": "F02_JoinFit_Flange_Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Pipe flange where a pipe meets a tank or machine, scrapper look"
+      },
+      {
+        "subject": "F01_RM_PipeAdapter_Chemfuel",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Pipe-net adapter (chemfuel)"
+      },
+      {
+        "subject": "F01_RM_PipeAdapter_Propane",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Pipe-net adapter (propane)"
+      },
+      {
+        "subject": "DB_Modern_Planks",
+        "jobs": [
+          "RM_DrawbridgePlanks_Modern"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21"
+        ],
+        "kind": "building",
+        "label": "Planks beside the bridge \u2014 modern"
+      },
+      {
+        "subject": "F10_GSS_14_Plug_3Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Plug \u2014 futuristic"
+      },
+      {
+        "subject": "F10_GSS_14_Plug_1Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Plug \u2014 industrial"
+      },
+      {
+        "subject": "F10_GSS_14_Plug_2Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Plug \u2014 modern"
+      },
+      {
+        "subject": "F10_GSS_14_Plug_2Modern_Blue",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Plug \u2014 modern (blue)"
+      },
+      {
+        "subject": "F10_GSS_14_Plug_2Modern_Brown",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Plug \u2014 modern (brown)"
+      },
+      {
+        "subject": "F10_GSS_14_Plug_2Modern_Green",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Plug \u2014 modern (green)"
+      },
+      {
+        "subject": "F10_GSS_14_Plug_2Modern_Yellow",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Plug \u2014 modern (yellow)"
+      },
+      {
+        "subject": "F10_GSS_14_Plug_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Plug \u2014 scrapper"
+      },
+      {
+        "subject": "F10_GSS_00_TapClamp_3Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Power-tap clamp \u2014 futuristic"
+      },
+      {
+        "subject": "F10_GSS_00_TapClamp_1Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Power-tap clamp \u2014 industrial"
+      },
+      {
+        "subject": "F10_GSS_00_TapClamp_2Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Power-tap clamp \u2014 modern"
+      },
+      {
+        "subject": "F10_GSS_00_TapClamp_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Power-tap clamp \u2014 scrapper"
+      },
+      {
+        "subject": "DB_RaidPlank_Laid",
+        "jobs": [
+          "RM_RaidPlank_Laid"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Raid plank laid across the pit \u2014 one cell segment"
+      },
+      {
+        "subject": "DB_RaidPlank_LaidEnd",
+        "jobs": [
+          "RM_RaidPlank_LaidEnd"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Raid plank laid \u2014 bank end with hooks"
+      },
+      {
+        "subject": "F08_RD_RaidPlank_Item",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Raid plank, carried item (rank 3: a plank, not a log)"
+      },
+      {
+        "subject": "DB_Scrapper_LeafUp_Edge",
+        "jobs": [
+          "RM_DrawbridgeLeafUp_Edge_Scrapper"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Raised leaf edge \u2014 scrapper (1 lane x 4 cells)"
+      },
+      {
+        "subject": "F08_RD_Leaf_Scrapper_Edge",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Raised leaf edge \u2014 scrapper (rank 6: one span, one hinge)"
+      },
+      {
+        "subject": "F08_RD_Leaf_Steel_Edge",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Raised leaf edge \u2014 steel (rank 6: one span, one hinge)"
+      },
+      {
+        "subject": "F08_RD_Leaf_Timber_Edge",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Raised leaf edge \u2014 timber (rank 6: one span, one hinge)"
+      },
+      {
+        "subject": "DB_Scrapper_LeafUp_Face",
+        "jobs": [
+          "RM_DrawbridgeLeafUp_Face_Scrapper"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Raised leaf face \u2014 scrapper (1 lane x 4 cells)"
+      },
+      {
+        "subject": "F08_RD_Leaf_Scrapper_Face",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Raised leaf face \u2014 scrapper (rank 6: one span, one hinge)"
+      },
+      {
+        "subject": "F08_RD_Leaf_Steel_Face",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Raised leaf face \u2014 steel (rank 6: one span, one hinge)"
+      },
+      {
+        "subject": "F08_RD_Leaf_Timber_Face",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Raised leaf face \u2014 timber (rank 6: one span, one hinge)"
+      },
+      {
+        "subject": "DB_Scrapper_LeafUp_Underside",
+        "jobs": [
+          "RM_DrawbridgeLeafUp_Underside_Scrapper"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Raised leaf underside \u2014 scrapper (1 lane x 4 cells)"
+      },
+      {
+        "subject": "F08_RD_Leaf_Scrapper_Underside",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Raised leaf underside \u2014 scrapper (rank 6: one span, one hinge)"
+      },
+      {
+        "subject": "F08_RD_Leaf_Timber_Underside",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Raised leaf underside \u2014 timber (rank 6: one span, one hinge)"
+      },
+      {
+        "subject": "RM_DesalPlant_Repaired",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gravship_turned_works_sheet_2026-11-29"
+        ],
+        "kind": "building",
+        "label": "Repaired desal plant"
+      },
+      {
+        "subject": "RM_DetoxWorks_Repaired",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gravship_turned_works_sheet_2026-11-29"
+        ],
+        "kind": "building",
+        "label": "Repaired detox works"
+      },
+      {
+        "subject": "RM_PumpingStation_Repaired",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gravship_turned_works_sheet_2026-11-29"
+        ],
+        "kind": "building",
+        "label": "Repaired pumping station"
+      },
+      {
+        "subject": "RM_TarRefinery_Repaired",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gravship_turned_works_sheet_2026-11-29"
+        ],
+        "kind": "building",
+        "label": "Repaired tar refinery"
+      },
+      {
+        "subject": "F10_GSS_16_StubRock_3Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Rock hole (cord enters rock) \u2014 futuristic"
+      },
+      {
+        "subject": "F10_GSS_16_StubRock_1Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Rock hole (cord enters rock) \u2014 industrial"
+      },
+      {
+        "subject": "F10_GSS_16_StubRock_2Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Rock hole (cord enters rock) \u2014 modern"
+      },
+      {
+        "subject": "F10_GSS_16_StubRock_2Modern_Blue",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Rock hole (cord enters rock) \u2014 modern (blue)"
+      },
+      {
+        "subject": "F10_GSS_16_StubRock_2Modern_Brown",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Rock hole (cord enters rock) \u2014 modern (brown)"
+      },
+      {
+        "subject": "F10_GSS_16_StubRock_2Modern_Green",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Rock hole (cord enters rock) \u2014 modern (green)"
+      },
+      {
+        "subject": "F10_GSS_16_StubRock_2Modern_Yellow",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Rock hole (cord enters rock) \u2014 modern (yellow)"
+      },
+      {
+        "subject": "F10_GSS_16_StubRock_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Rock hole (cord enters rock) \u2014 scrapper"
+      },
+      {
+        "subject": "F07_RM_SiltTrap",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Silt-trap (rm_silttrap)"
+      },
+      {
+        "subject": "MS_Pipe",
+        "jobs": [],
+        "sheets": [
+          "modern_style_redraw_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Solid pipe atlas \u2014 white sch40 pvc (was red enamel; owner-kept, redrawn under the 06:42 ruling)"
+      },
+      {
+        "subject": "F10_GSS_09_SpanShadow_8shared",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Span wire shadow \u2014 all looks"
+      },
+      {
+        "subject": "F10_GSS_24_SparkGlow_8shared",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Spark glow \u2014 all looks"
+      },
+      {
+        "subject": "RM_SprinklerHead_Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_look_options_sheet_2026-11-22"
+        ],
+        "kind": "building",
+        "label": "Sprinkler head (1x1, seen from above), modern look: a touch-up patches, b field-worn"
+      },
+      {
+        "subject": "F03_RM_SprinklerHead",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Sprinkler head (rm_sprinklerhead)"
+      },
+      {
+        "subject": "F03_RM_SprinklerHead_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Sprinkler head - futuristic (rm_sprinklerhead_futuristic)"
+      },
+      {
+        "subject": "F03_RM_SprinklerHead_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Sprinkler head - industrial (rm_sprinklerhead_industrial)"
+      },
+      {
+        "subject": "F05_RM_SunPanStill",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Sun-pan still (rm_sunpanstill)"
+      },
+      {
+        "subject": "RM_SuspensionTower",
+        "jobs": [],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21"
+        ],
+        "kind": "building",
+        "label": "Suspension bridge tower"
+      },
+      {
+        "subject": "F08_RM_SuspensionTower_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Suspension bridge tower - futuristic (rm_suspensiontower_futuristic)"
+      },
+      {
+        "subject": "F08_RM_SuspensionTower_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Suspension bridge tower - industrial (rm_suspensiontower_industrial)"
+      },
+      {
+        "subject": "F08_RM_SuspensionTower_Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Suspension bridge tower - scrapper (rm_suspensiontower_scrapper)"
+      },
+      {
+        "subject": "RM_Swale",
+        "jobs": [],
+        "sheets": [
+          "flowworks_swale_floor_sheet_2026-11-29"
+        ],
+        "kind": "building",
+        "label": "Swale"
+      },
+      {
+        "subject": "F02_JoinFit_Coupler_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Union coupler where a pump or reel shares an edge with a tank, futuristic look"
+      },
+      {
+        "subject": "F02_JoinFit_Coupler_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Union coupler where a pump or reel shares an edge with a tank, industrial look"
+      },
+      {
+        "subject": "F02_JoinFit_Coupler_Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Union coupler where a pump or reel shares an edge with a tank, scrapper look"
+      },
+      {
+        "subject": "F04_RM_UniversalCargoTank",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Universal cargo tank (rm_universalcargotank)"
+      },
+      {
+        "subject": "F04_RM_UniversalCargoTank_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Universal cargo tank - futuristic (rm_universalcargotank_futuristic)"
+      },
+      {
+        "subject": "F04_RM_UniversalCargoTank_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Universal cargo tank - industrial (rm_universalcargotank_industrial)"
+      },
+      {
+        "subject": "F04_RM_UniversalCargoTank_Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Universal cargo tank - modern (rm_universalcargotank_modern)"
+      },
+      {
+        "subject": "RM_UniversalPipe",
+        "jobs": [],
+        "sheets": [
+          "flowworks_placeholder_arts_sheet_2026-11-29"
+        ],
+        "kind": "building",
+        "label": "Universal pipe"
+      },
+      {
+        "subject": "F01_RM_UniversalPipe_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Universal pipe - futuristic (rm_universalpipe_futuristic)"
+      },
+      {
+        "subject": "F01_RM_UniversalPipe_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Universal pipe - industrial (rm_universalpipe_industrial)"
+      },
+      {
+        "subject": "F10_GSS_15_StubWall_3Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wall hole (cord enters a wall) \u2014 futuristic"
+      },
+      {
+        "subject": "F10_GSS_15_StubWall_1Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wall hole (cord enters a wall) \u2014 industrial"
+      },
+      {
+        "subject": "F10_GSS_15_StubWall_2Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wall hole (cord enters a wall) \u2014 modern"
+      },
+      {
+        "subject": "F10_GSS_15_StubWall_2Modern_Blue",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wall hole (cord enters a wall) \u2014 modern (blue)"
+      },
+      {
+        "subject": "F10_GSS_15_StubWall_2Modern_Brown",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wall hole (cord enters a wall) \u2014 modern (brown)"
+      },
+      {
+        "subject": "F10_GSS_15_StubWall_2Modern_Green",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wall hole (cord enters a wall) \u2014 modern (green)"
+      },
+      {
+        "subject": "F10_GSS_15_StubWall_2Modern_Yellow",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wall hole (cord enters a wall) \u2014 modern (yellow)"
+      },
+      {
+        "subject": "F10_GSS_15_StubWall_0Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wall hole (cord enters a wall) \u2014 scrapper"
+      },
+      {
+        "subject": "DB_Winch_Steel",
+        "jobs": [
+          "RM_DrawbridgeWinch_Steel_east",
+          "RM_DrawbridgeWinch_Steel_north",
+          "RM_DrawbridgeWinch_Steel_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Winch house \u2014 steel (powered motor house)"
+      },
+      {
+        "subject": "DB_Winch_Timber",
+        "jobs": [
+          "RM_DrawbridgeWinch_Timber_east",
+          "RM_DrawbridgeWinch_Timber_north",
+          "RM_DrawbridgeWinch_Timber_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Winch house \u2014 timber (hand-cranked) \u26a0 east view is three-quarter, not a side profile"
+      },
+      {
+        "subject": "DB_Futuristic_Winch_Steel",
+        "jobs": [
+          "RM_DrawbridgeWinch_Steel_Futuristic_east",
+          "RM_DrawbridgeWinch_Steel_Futuristic_north",
+          "RM_DrawbridgeWinch_Steel_Futuristic_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Winch house, steel \u2014 futuristic"
+      },
+      {
+        "subject": "DB_Industrial_Winch_Steel",
+        "jobs": [
+          "RM_DrawbridgeWinch_Steel_Industrial_east",
+          "RM_DrawbridgeWinch_Steel_Industrial_north",
+          "RM_DrawbridgeWinch_Steel_Industrial_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Winch house, steel \u2014 industrial"
+      },
+      {
+        "subject": "DB_Modern_Winch_Steel",
+        "jobs": [
+          "RM_DrawbridgeWinch_Steel_Modern_east",
+          "RM_DrawbridgeWinch_Steel_Modern_north",
+          "RM_DrawbridgeWinch_Steel_Modern_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21"
+        ],
+        "kind": "building",
+        "label": "Winch house, steel \u2014 modern"
+      },
+      {
+        "subject": "DB_Scrapper_Winch_Steel",
+        "jobs": [
+          "RM_DrawbridgeWinch_Steel_Scrapper_east",
+          "RM_DrawbridgeWinch_Steel_Scrapper_north",
+          "RM_DrawbridgeWinch_Steel_Scrapper_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Winch house, steel \u2014 scrapper"
+      },
+      {
+        "subject": "DB_Industrial_Winch_Timber",
+        "jobs": [
+          "RM_DrawbridgeWinch_Timber_Industrial_east",
+          "RM_DrawbridgeWinch_Timber_Industrial_north",
+          "RM_DrawbridgeWinch_Timber_Industrial_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Winch house, timber \u2014 industrial"
+      },
+      {
+        "subject": "DB_Scrapper_Winch_Timber",
+        "jobs": [
+          "RM_DrawbridgeWinch_Timber_Scrapper_east",
+          "RM_DrawbridgeWinch_Timber_Scrapper_north",
+          "RM_DrawbridgeWinch_Timber_Scrapper_south"
+        ],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21",
+          "drawbridge_art_sheet_2026-10-20"
+        ],
+        "kind": "building",
+        "label": "Winch house, timber \u2014 scrapper"
+      },
+      {
+        "subject": "F08_RD_WinchSteel_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Winch, steel tier \u2014 futuristic (rank 12: top surfaces, big drum, fewer bits) \u00b7 never rende"
+      },
+      {
+        "subject": "F08_RD_WinchSteel_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Winch, steel tier \u2014 industrial (rank 12: top surfaces, big drum, fewer bits) \u00b7 never rende"
+      },
+      {
+        "subject": "F08_RD_WinchSteel_Modern",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Winch, steel tier \u2014 modern (rank 12: top surfaces, big drum, fewer bits) \u00b7 never rendered "
+      },
+      {
+        "subject": "F08_RD_WinchTimber_Futuristic",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Winch, timber tier \u2014 futuristic (rank 9: exposed spool, no shed roof) \u00b7 never rendered bef"
+      },
+      {
+        "subject": "F08_RD_WinchTimber_Industrial",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Winch, timber tier \u2014 industrial (rank 9: exposed spool, no shed roof) \u00b7 never rendered bef"
+      },
+      {
+        "subject": "F08_RD_WinchTimber_Scrapper",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Winch, timber tier \u2014 scrapper (rank 9: exposed spool, no shed roof) \u00b7 never rendered befor"
+      },
+      {
+        "subject": "F05_RM_DesalPlant_Wrecked",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wrecked desal plant (rm_desalplant_wrecked)"
+      },
+      {
+        "subject": "F05_RM_DetoxWorks_Wrecked",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wrecked detox works (rm_detoxworks_wrecked)"
+      },
+      {
+        "subject": "F05_RM_PumpingStation_Wrecked",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wrecked pumping station (rm_pumpingstation_wrecked)"
+      },
+      {
+        "subject": "F05_RM_TarRefinery_Wrecked",
+        "jobs": [],
+        "sheets": [
+          "flowworks_gpt_art_review_sheet_2026-10-23"
+        ],
+        "kind": "building",
+        "label": "Wrecked tar refinery (rm_tarrefinery_wrecked)"
+      },
+      {
+        "subject": "RM_Gravel",
+        "jobs": [],
+        "sheets": [
+          "flowworks_placeholder_arts_sheet_2026-11-29"
+        ],
+        "kind": "item",
+        "label": "Gravel"
+      },
+      {
+        "subject": "RM_DrawbridgeGate",
+        "jobs": [],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21"
+        ],
+        "kind": "other",
+        "label": "Rm_drawbridgegate"
+      },
+      {
+        "subject": "RM_DrawbridgeWinch_Steel",
+        "jobs": [],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21"
+        ],
+        "kind": "other",
+        "label": "Rm_drawbridgewinch_steel"
+      },
+      {
+        "subject": "RM_DrawbridgeWinch_Timber",
+        "jobs": [],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21"
+        ],
+        "kind": "other",
+        "label": "Rm_drawbridgewinch_timber"
+      },
+      {
+        "subject": "RM_GreentideAnt",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "other",
+        "label": "Rm_greentideant"
+      },
+      {
+        "subject": "RM_RaidPlank",
+        "jobs": [],
+        "sheets": [
+          "all_bridge_art_sheet_2026-10-21"
+        ],
+        "kind": "other",
+        "label": "Rm_raidplank"
+      },
+      {
+        "subject": "RSW_Rycrit",
+        "jobs": [],
+        "sheets": [
+          "dessicated_corpses_sheet_2026-11-05"
+        ],
+        "kind": "other",
+        "label": "Rsw_rycrit"
+      },
+      {
+        "subject": "SWPotF_ysalamir",
+        "jobs": [],
+        "sheets": [
+          "narrow_back_views_kept_sheet_2026-12-04"
+        ],
+        "kind": "other",
+        "label": "Swpotf_ysalamir"
+      },
+      {
+        "subject": "Spark",
+        "jobs": [],
+        "sheets": [
+          "flowworks_tossed_flame_sheet_2026-11-29"
+        ],
+        "kind": "projectile",
+        "label": "Spark"
+      }
+    ],
+    "count": 257,
+    "open_sheets": 43,
+    "participating_sheets": 24,
+    "per_sheet": {
+      "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26": 8,
+      "art_eval_shadow_audit_20261026_c4r1_sheet_2026-10-26": 1,
+      "art_eval_shadow_audit_20261026_d2r2_sheet_2026-10-26": 2,
+      "art_eval_shadow_br1e_ports_bore_20261023_r2_sheet_2026-10-23": 1,
+      "art_eval_shadow_br1e_ports_bore_20261023_r3_sheet_2026-10-23": 1,
+      "art_eval_shadow_br1e_ports_bore_20261023_sheet_2026-10-23": 1,
+      "art_eval_shadow_modern_style_20261023_r4_ingame_sheet_2026-10-23": 2,
+      "desert_art_verdict_sheet_2026-11-05": 2,
+      "dessicated_corpses_sheet_2026-11-05": 1,
+      "flora_legibility_sheet_2026-11-05": 2,
+      "flowworks_concealed_pit_tell_sheet_2026-11-29": 1,
+      "flowworks_gpt_art_review_sheet_2026-10-23": 167,
+      "flowworks_gravship_turned_works_sheet_2026-11-29": 4,
+      "flowworks_placeholder_arts_sheet_2026-11-29": 3,
+      "flowworks_swale_floor_sheet_2026-11-29": 1,
+      "flowworks_tank_fill_gauge_sheet_2026-11-29": 4,
+      "flowworks_tossed_flame_sheet_2026-11-29": 2,
+      "narrow_back_views_kept_sheet_2026-12-04": 55,
+      "sluice_panning_warden_sheet_2026-10-11": 1,
+      "all_bridge_art_sheet_2026-10-21": 36,
+      "drawbridge_art_sheet_2026-10-20": 22,
+      "flowworks_look_options_sheet_2026-11-22": 5,
+      "modern_pump_sprinkler_sheet_2026-10-23": 2,
+      "modern_style_redraw_sheet_2026-10-23": 7
+    },
+    "additional_subjects": [
+      "DB_Futuristic_Winch_Steel",
+      "DB_Gate_Timber_Open",
+      "DB_Industrial_Gate_Closed",
+      "DB_Industrial_Winch_Steel",
+      "DB_Industrial_Winch_Timber",
+      "DB_Modern_Gate_Open",
+      "DB_Modern_Planks",
+      "DB_Modern_Winch_Steel",
+      "DB_RaidPlank_Laid",
+      "DB_RaidPlank_LaidEnd",
+      "DB_Scrapper_Gate_Closed",
+      "DB_Scrapper_LeafUp_Edge",
+      "DB_Scrapper_LeafUp_Face",
+      "DB_Scrapper_LeafUp_Underside",
+      "DB_Scrapper_Winch_Steel",
+      "DB_Scrapper_Winch_Timber",
+      "DB_Winch_Steel",
+      "DB_Winch_Timber",
+      "MS_Coupler",
+      "MS_Flange",
+      "MS_HoseCoupling",
+      "MS_Pipe",
+      "RM_DrawbridgeGate",
+      "RM_DrawbridgeWinch_Steel",
+      "RM_DrawbridgeWinch_Timber",
+      "RM_RaidPlank",
+      "RM_SprinklerHead_Modern",
+      "RM_SuspensionTower"
+    ],
+    "replaced_by_graphics_twins": [
+      "F01_RM_UniversalPipe_Modern",
+      "F02_JoinFit_Coupler_Modern",
+      "F02_JoinFit_Flange_Modern",
+      "F03_RM_SprinklerHead_Modern",
+      "F06_ZFW_06_Coupling_Bare_2Modern",
+      "F08_RD_Gate_Timber_Open",
+      "F08_RD_RaidPlank_Laid",
+      "F08_RD_RaidPlank_LaidEnd",
+      "F08_RD_WinchSteel_Steel",
+      "F08_RD_WinchTimber_Timber"
+    ],
+    "output": "257 unique subjects including texture-manifest sheets; 43 open sheets; 24 participating sheets",
+    "scope": "Same awaiting-pick collector and art-ledger settlement, with its intentional texture-manifest build exclusion lifted only inside this measurement process. No repo code or sheet changes.",
+    "repeat": "257 unique subjects in two reads; 28 subjects added and 10 standard-queue subjects represented by the same graphics under a different subject name.",
+    "command": "python3 -c 'import json,os,sys\nfrom pathlib import Path\nsys.path.insert(0,'\"'\"'src/RimMandrake/Utils/art'\"'\"')\nos.environ['\"'\"'ART_LEDGER_DIR'\"'\"']='\"'\"'/home/mandrake/rm/bench/infrastructure/state/art'\"'\"'\nimport review_queue as Q,artledger as L\nout=Path('\"'\"'/home/mandrake/rm/bench/Transient/biome_ffar'\"'\"')\noriginal=Q.open_sheets\ndef including_textures(out=out):\n sheets,skipped=original(out)\n for line in skipped:\n  base=line.split('\"'\"':'\"'\"')[0]; doc=json.loads((out/(base+'\"'\"'.decisions.json'\"'\"')).read_text()); key=doc.get('\"'\"'biome'\"'\"') or '\"'\"''\"'\"'; census=None\n  if key.startswith('\"'\"'SUBJECTS_'\"'\"'):\n   census=json.loads((out/(key[len('\"'\"'SUBJECTS_'\"'\"'):]+'\"'\"'.subjects.json'\"'\"')).read_text())['\"'\"'biomes'\"'\"'].get(key) or {}\n  sheets.append({'\"'\"'base'\"'\"':base,'\"'\"'html'\"'\"':out/(base+'\"'\"'.html'\"'\"'),'\"'\"'dpath'\"'\"':out/(base+'\"'\"'.decisions.json'\"'\"'),'\"'\"'doc'\"'\"':doc,'\"'\"'census'\"'\"':census,'\"'\"'key'\"'\"':key})\n return sheets,[]\nQ.open_sheets=including_textures\nwith L.memoize_subject_aliases(): q=Q.awaiting(out=out,ledger=True)\nprint(len(q['\"'\"'rows'\"'\"']), '\"'\"'unique subjects including texture-manifest sheets;'\"'\"', q['\"'\"'sheets'\"'\"'], '\"'\"'open sheets;'\"'\"', len(q['\"'\"'per_sheet'\"'\"']), '\"'\"'participating sheets'\"'\"')\n'"
   }
 }
