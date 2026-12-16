@@ -1,0 +1,44 @@
+{
+  "east": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/refs/corpse_east.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/east.png",
+      "--drawsize",
+      "0.5"
+    ],
+    "exit_code": 1,
+    "log": "validate_east.txt"
+  },
+  "south": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/refs/corpse_south.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/south.png",
+      "--drawsize",
+      "0.5"
+    ],
+    "exit_code": 1,
+    "log": "validate_south.txt"
+  },
+  "north": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/refs/corpse_north.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/north.png",
+      "--drawsize",
+      "0.5"
+    ],
+    "exit_code": 1,
+    "log": "validate_north.txt"
+  }
+}

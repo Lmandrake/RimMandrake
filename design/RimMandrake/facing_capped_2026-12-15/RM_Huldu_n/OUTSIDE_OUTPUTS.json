@@ -1,0 +1,67 @@
+{
+  "subject": "RM_Huldu_n",
+  "generator": "built-in image_gen.imagegen",
+  "outputs": [
+    {
+      "facing": "east",
+      "tool": "built-in image_gen.imagegen",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-396eaea5-736a-4270-b6d2-991d2637c79d.png",
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/east.png",
+      "sha256": "bb598087fc41483e39a1fca4b48c7cb0cade13b3d3084629f39b4ebe82aecc51",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/east.prompt.txt",
+      "reference_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_east.png"
+      ],
+      "transparent_background": true,
+      "selected_for_final": true
+    },
+    {
+      "facing": "south",
+      "tool": "built-in image_gen.imagegen",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-99f316bf-9f34-4db5-b7c8-21461660bfd9.png",
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/south.png",
+      "sha256": "46f3e4089e32f9d8b6ca174b5433aef94041e520d98f541e015ce8d6fcc184be",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/south.prompt.txt",
+      "reference_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/east.png"
+      ],
+      "transparent_background": true,
+      "selected_for_final": true
+    },
+    {
+      "facing": "north_attempt1",
+      "tool": "built-in image_gen.imagegen",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-7800e937-f55b-45cf-bff9-d3715191fff9.png",
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/north_attempt1.png",
+      "sha256": "229420390fa63d4e093712db2ecf4b03171324da6296040d79dec2d5fe20b816",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north.prompt.txt",
+      "reference_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/east.png"
+      ],
+      "transparent_background": true,
+      "selected_for_final": false
+    },
+    {
+      "facing": "north",
+      "tool": "built-in image_gen.imagegen",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-0c9ec625-dfef-4baa-a2fb-3ee4c8ed1a5d.png",
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/north.png",
+      "sha256": "43ac6c48e2955cf4f3ca9059e267684aea496479142b63d5b377825ae5871039",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north_correction.prompt.txt",
+      "reference_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/east.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/south.png"
+      ],
+      "transparent_background": true,
+      "selected_for_final": true
+    }
+  ],
+  "outside_output_paths": [
+    "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-396eaea5-736a-4270-b6d2-991d2637c79d.png",
+    "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-99f316bf-9f34-4db5-b7c8-21461660bfd9.png",
+    "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-7800e937-f55b-45cf-bff9-d3715191fff9.png",
+    "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-0c9ec625-dfef-4baa-a2fb-3ee4c8ed1a5d.png"
+  ],
+  "other_outside_outputs": [],
+  "policy": "Generator originals left in place; all local work confined to assigned subject folder."
+}

@@ -1,0 +1,56 @@
+{
+  "east": {
+    "input_bbox_alpha_gt_16": [
+      44,
+      163,
+      1230,
+      1077
+    ],
+    "resized": [
+      480,
+      370
+    ],
+    "paste": [
+      16,
+      80
+    ],
+    "ground_row_exclusive": 450,
+    "method": "uniform scale; premultiplied-alpha BOX; clear alpha <=16"
+  },
+  "south": {
+    "input_bbox_alpha_gt_16": [
+      284,
+      63,
+      968,
+      1201
+    ],
+    "resized": [
+      222,
+      370
+    ],
+    "paste": [
+      145,
+      80
+    ],
+    "ground_row_exclusive": 450,
+    "method": "uniform scale; premultiplied-alpha BOX; clear alpha <=16"
+  },
+  "north": {
+    "input_bbox_alpha_gt_16": [
+      286,
+      60,
+      965,
+      1199
+    ],
+    "resized": [
+      221,
+      370
+    ],
+    "paste": [
+      145,
+      80
+    ],
+    "ground_row_exclusive": 450,
+    "method": "uniform scale; premultiplied-alpha BOX; clear alpha <=16"
+  }
+}

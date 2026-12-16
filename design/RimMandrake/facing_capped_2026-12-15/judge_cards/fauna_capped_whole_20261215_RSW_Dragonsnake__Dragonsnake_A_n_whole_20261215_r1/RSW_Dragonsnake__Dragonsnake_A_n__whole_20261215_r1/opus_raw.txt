@@ -1,0 +1,76 @@
+{
+  "schema": "rm-art-eval/opus@v1",
+  "subject": "RSW_Dragonsnake__Dragonsnake_A_n",
+  "observed": {
+    "facings.png": "Side-by-side sheet on a checkerboard showing south, east, and north views of a dark olive-slate quadrupedal reptile with a mossy green back, tiny yellow-green speckles, short brown dorsal spines, ribbed flank ridges behind the shoulders, pale ridged underside, four short splayed clawed legs, and a long tapering tail ending in a leaf-shaped paddle fin. All three facings sit at a consistent vertical height and body proportion on clean transparency with no backdrop or shadows.",
+    "south.png": "Front view of the low-slung scaly reptile facing directly toward the camera on transparent alpha. A narrow crocodilian snout projects forward with sharp pale fangs visible outside the jaws and small amber eyes set on either side. Both clawed forelegs are splayed symmetrically toward the viewer with hind feet tucked behind, pale ridged belly visible under the chest, mossy spiny hump along the back, ribbed ridges along both upper flanks, and the long tapering paddle-tipped tail curving out to the left.",
+    "east.png": "Right-facing side profile of the reptile standing on all four short splayed clawed limbs on transparent alpha. Shows a long low crocodilian torso, narrow toothy snout held low and forward with projecting fangs, amber eye, short brown dorsal spines along the arched upper back and nape, mossy olive-green mottling with tiny yellow-green flecks, diagonal ribbed flank ridges behind the shoulder, a pale ridged belly underneath, and a long tapering tail extending left to a broad leaf-shaped paddle fin.",
+    "north.png": "Rear view of the reptile facing away from the camera on transparent alpha, showing no face or eyes. Displays the arched mossy-green back with short brown dorsal spines receding forward, symmetrical ribbed flank ridges along the upper torso, two forefeet splayed slightly outward ahead of two clawed hind legs, a patch of pale ridged underside beneath the rump, and the long tapering mossy-backed tail sweeping left across the left hind leg to a leaf-shaped paddle fin.",
+    "scale.png": "At 128 px/cell max zoom beside a vanilla human, the east-facing reptile spans roughly 3.5 cells in length and sits low-slung at a bit over half the human's height. At 32 px/cell normal play beside the human and a rat on brown dirt, its dark olive-slate body, pale belly strip, mossy dorsal highlight, splayed limbs, narrow snout, and long paddle-tipped tail remain distinct from the ground.",
+    "siblings.png": "Reference sheet showing previously kept Dragonsnake_A north, south, and east views of the same mossy olive-slate quadrupedal reptile design with ribbed flanks, dorsal spines, yellow-green dorsal speckles, and a paddle-tipped tail, though with north and south drawn noticeably taller than east.",
+    "canon_pictures.png": "Star Wars Jedi: Fallen Order concept art sheet showing four dark olive-slate elongated aquatic/semi-aquatic reptiles beside a tiny Stormtrooper for scale, featuring narrow fanged snouts, ribbed flank ridges, mossy backs, short dorsal spines, pale ridged bellies, long tapering tails (several ending in paddle/fin tips), and one variant with glowing yellow-green spots."
+  },
+  "nearest_earth_animal": null,
+  "checklist": {
+    "SOUTH_FRONT": {
+      "status": "ok",
+      "seen": "south.png shows the full front of the reptile facing directly toward the camera with snout, projecting fangs, both eyes, chest, and splayed forelegs aimed forward while the long tail sweeps to the left."
+    },
+    "NORTH_REAR": {
+      "status": "ok",
+      "seen": "north.png shows the rear of the reptile walking away from the camera—hind legs, rump, pale underside at the tail base, arched mossy back, and sweeping tail—with no face or eyes visible."
+    },
+    "NO_OVERHEAD": {
+      "status": "ok",
+      "seen": "south.png, east.png, and north.png all use the angled orthographic game camera rather than a straight top-down view, showing standing leg elevation, side flanks, and the pale underside."
+    },
+    "SAME_SIZE": {
+      "status": "ok",
+      "seen": "facings.png shows consistent body height, limb bulk, and tail proportions across south, east, and north, matching the code-measured 11% height spread (110/99/110 px, within 15%)."
+    },
+    "SAME_ANIMAL": {
+      "status": "ok",
+      "seen": "All three facings share the same dark olive-slate scaly hide, mossy dorsal patches with yellow-green flecks, pale ridged belly, short brown dorsal spines, diagonal ribbed flank ridges behind the shoulders, four clawed splayed legs, and long tapering paddle-tipped tail, all turning coherently with the body."
+    },
+    "SIGNATURE": {
+      "status": "ok",
+      "seen": "The large predatory serpentlike/crocodilian reptile body, sharp fangs projecting from the narrow jaws (south.png and east.png), and small bioluminescent yellow-green spots along the back and tail (all three facings) are all present and legible."
+    },
+    "ALIEN": {
+      "status": "ok",
+      "seen": "Canon RSW_ creature with earth_body_named: yes; in addition, the ribbed gill-like flank ridges, arched mossy spiny hump, yellow-green dorsal speckles, and long eel-like paddle-tipped tail distinguish it clearly from an ordinary Earth crocodilian."
+    },
+    "CANON": {
+      "status": "ok",
+      "seen": "Matches every Canon Must show line and canon_pictures.png: low crocodilian quadruped with short splayed clawed limbs and very long tapering paddle-tipped tail, narrow toothy snout with projecting fangs, dark olive-slate scaly hide with pale ridged belly and subtle yellow-green spots, dorsal row of short spines, realistic wet painterly reptile rendering with no outlines, and neither pale/limbless nor tan/khaki."
+    },
+    "STYLE": {
+      "status": "ok",
+      "seen": "Painterly realistic scaly reptile hide with natural top lighting, subtle damp sheen, predatory amber eyes, and no black keylines or cel-shaded cartoon styling."
+    },
+    "OURS": {
+      "status": "ok",
+      "seen": "Bespoke commissioned art matching the canon Star Wars dragonsnake design and siblings.png, not vanilla or donor art."
+    },
+    "ALPHA": {
+      "status": "ok",
+      "seen": "Clean real alpha cut-out across south.png, east.png, north.png, and facings.png with crisp edges and no halo, ground patch, water, or baked shadow."
+    },
+    "OWNER_NOTES": {
+      "status": "ok",
+      "seen": "All three facings depict the creature walking/standing on land on all four splayed clawed feet with no swimming pose or water."
+    },
+    "SCALE": {
+      "status": "ok",
+      "seen": "In scale.png at 128 px/cell and 32 px/cell beside a human and rat, the ~3.5-cell long, low-slung reptile reads accurately as a large predatory beast."
+    },
+    "LEGIBLE": {
+      "status": "ok",
+      "seen": "In scale.png at 32 px/cell, the dark olive-slate silhouette, lighter pale belly, mossy arched dorsal ridge, narrow snout, splayed legs, and long paddle-tipped tail separate clearly from the brown ground."
+    }
+  },
+  "findings": [],
+  "overall": "good",
+  "needs_call_why": null,
+  "proposals": []
+}

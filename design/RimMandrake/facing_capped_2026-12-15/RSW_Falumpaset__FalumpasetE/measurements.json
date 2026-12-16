@@ -1,0 +1,62 @@
+{
+  "east": {
+    "sha256": "6b9cdd6f8ab3384f61fa70c21ae1a0df35a7374efde904433e3d4768c5c41400",
+    "pixel_sha256": "b33e0ae942b8562bd723bae59dfec30257008f0a137372a4f38e00cf9dd79867",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGBA",
+    "visible_bbox_alpha_gt_16": [
+      16,
+      80,
+      496,
+      450
+    ],
+    "clear_corners": true,
+    "touches_canvas": false,
+    "fully_transparent_fraction": 0.6927909851074219,
+    "fringe_fraction_alpha_1_31": 0.001003265380859375,
+    "midalpha_fraction_32_223": 0.006977081298828125
+  },
+  "south": {
+    "sha256": "a8cb76ef7c0f7079bea112c444b36e162f2c0d76d2e460d6db07a1aa2feda515",
+    "pixel_sha256": "4a41d6e94c431918d4d35b53a3b9fa02226fbfe6039a34ee604ce0218e9ea236",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGBA",
+    "visible_bbox_alpha_gt_16": [
+      145,
+      80,
+      367,
+      450
+    ],
+    "clear_corners": true,
+    "touches_canvas": false,
+    "fully_transparent_fraction": 0.7880058288574219,
+    "fringe_fraction_alpha_1_31": 0.000469207763671875,
+    "midalpha_fraction_32_223": 0.004436492919921875
+  },
+  "north": {
+    "sha256": "d6da0d6d05d109053097c5eb07659f7562b3a4b3713fefb09412f56584a83eaf",
+    "pixel_sha256": "fcd4287a86d23c449104961d77e07ba76993554ea2604d98b6901310bd7a1d8b",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGBA",
+    "visible_bbox_alpha_gt_16": [
+      145,
+      80,
+      366,
+      450
+    ],
+    "clear_corners": true,
+    "touches_canvas": false,
+    "fully_transparent_fraction": 0.7879981994628906,
+    "fringe_fraction_alpha_1_31": 0.000606536865234375,
+    "midalpha_fraction_32_223": 0.0045166015625
+  }
+}

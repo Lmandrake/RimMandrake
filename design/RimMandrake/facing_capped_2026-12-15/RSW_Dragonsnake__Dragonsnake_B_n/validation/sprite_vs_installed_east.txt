@@ -1,0 +1,22 @@
+Dragonsnake_B_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  9.5%   solid px 24,962
+  subject   503x117 at (4,207)  aspect 4.299
+  centroid  (269,273)
+  alpha mix clear 89.18% | fringe 1.29% | mid 1.13% | solid 0.35%
+  corners   [0, 0, 0, 0]
+  sha256    a2c94258e29cf59c
+
+east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  9.9%   solid px 26,078
+  subject   487x117 at (12,207)  aspect 4.162
+  centroid  (267,270)
+  alpha mix clear 88.51% | fringe 1.54% | mid 0.98% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    65e7df1e382c2fe3
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.54% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

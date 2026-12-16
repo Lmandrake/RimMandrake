@@ -1,0 +1,82 @@
+{
+  "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+  "run": "fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2",
+  "decision": "ACCEPT",
+  "revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/CrackedLands",
+      "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_north.png",
+      "c11057daea27f96d2a2df7c7defbd8fd0e0fe062c5ae88fab08a58d54476427c",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "installs": [
+    {
+      "facing": "east",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/CrackedLands",
+        "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_east.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/whole_20261215_r2/east.png",
+        "--why",
+        "delegated: whole-set art-eval ACCEPT fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_east.png\", \"old\": \"e97263be3a8420326246e371ea31e232ba58baf7147b28d008c916ffbca04e7e\", \"new\": \"290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc\", \"old_protected\": false}\n",
+      "stderr": "",
+      "previous_sha256": "e97263be3a8420326246e371ea31e232ba58baf7147b28d008c916ffbca04e7e",
+      "installed_sha256": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc"
+    },
+    {
+      "facing": "south",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/CrackedLands",
+        "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_south.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/whole_20261215_r2/south.png",
+        "--why",
+        "delegated: whole-set art-eval ACCEPT fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_south.png\", \"old\": \"46595a23de138c32abd2a8b19ef25b7a2f7a8ab976a41f126d76c3884e373cb0\", \"new\": \"9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae\", \"old_protected\": false}\n",
+      "stderr": "",
+      "previous_sha256": "46595a23de138c32abd2a8b19ef25b7a2f7a8ab976a41f126d76c3884e373cb0",
+      "installed_sha256": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae"
+    },
+    {
+      "facing": "north",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/CrackedLands",
+        "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_north.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/whole_20261215_r2/north.png",
+        "--why",
+        "delegated: whole-set art-eval ACCEPT fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_north.png\", \"old\": \"c11057daea27f96d2a2df7c7defbd8fd0e0fe062c5ae88fab08a58d54476427c\", \"new\": \"b29e3d83d6377f8223503ce83b851c6a549663b974cbe1406b9d65ea101e8c86\", \"old_protected\": true}\n",
+      "stderr": "",
+      "previous_sha256": "c11057daea27f96d2a2df7c7defbd8fd0e0fe062c5ae88fab08a58d54476427c",
+      "installed_sha256": "b29e3d83d6377f8223503ce83b851c6a549663b974cbe1406b9d65ea101e8c86"
+    }
+  ]
+}

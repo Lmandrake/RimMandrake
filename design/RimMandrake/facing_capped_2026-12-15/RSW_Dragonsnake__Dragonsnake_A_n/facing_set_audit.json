@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+    "--no-llm",
+    "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/east.png",
+    "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/south.png",
+    "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/north.png"
+  ],
+  "exit_code": 1,
+  "major_extents_px": {
+    "east": 480,
+    "south": 362,
+    "north": 302
+  },
+  "size_spread_percent": 46.7,
+  "bottom_anchor_drift_percent": 0.2,
+  "flags": [
+    "size spread 46.7% > 15.0%"
+  ],
+  "viewpoint_check": "SKIPPED --no-llm; no judge launched",
+  "interpretation": "A real flag, retained for independent parent assessment. This long animal is foreshortened in front/rear; no automatic waiver or acceptance claimed."
+}

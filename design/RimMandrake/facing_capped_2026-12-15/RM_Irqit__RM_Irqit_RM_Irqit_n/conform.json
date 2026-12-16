@@ -1,0 +1,89 @@
+{
+  "east": {
+    "raw_size": [
+      1254,
+      1254
+    ],
+    "raw_visible_bbox": [
+      83,
+      388,
+      1137,
+      840
+    ],
+    "uniform_scale": 0.2323008849557522,
+    "placed_at": [
+      5,
+      73
+    ],
+    "placed_size": [
+      245,
+      105
+    ],
+    "canvas": [
+      256,
+      256
+    ],
+    "bottom": 178,
+    "resampling": "pnglib.resize_rgba premultiplied-alpha area averaging",
+    "rotation": 0,
+    "stretch": false
+  },
+  "south": {
+    "raw_size": [
+      1254,
+      1254
+    ],
+    "raw_visible_bbox": [
+      238,
+      255,
+      1016,
+      878
+    ],
+    "uniform_scale": 0.16853932584269662,
+    "placed_at": [
+      62,
+      73
+    ],
+    "placed_size": [
+      131,
+      105
+    ],
+    "canvas": [
+      256,
+      256
+    ],
+    "bottom": 178,
+    "resampling": "pnglib.resize_rgba premultiplied-alpha area averaging",
+    "rotation": 0,
+    "stretch": false
+  },
+  "north": {
+    "raw_size": [
+      1254,
+      1254
+    ],
+    "raw_visible_bbox": [
+      230,
+      266,
+      1023,
+      955
+    ],
+    "uniform_scale": 0.15239477503628446,
+    "placed_at": [
+      67,
+      73
+    ],
+    "placed_size": [
+      121,
+      105
+    ],
+    "canvas": [
+      256,
+      256
+    ],
+    "bottom": 178,
+    "resampling": "pnglib.resize_rgba premultiplied-alpha area averaging",
+    "rotation": 0,
+    "stretch": false
+  }
+}

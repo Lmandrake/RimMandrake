@@ -1,0 +1,29 @@
+installed_north.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  24.8%   solid px 16,242
+  subject   167x183 at (44,24)  aspect 0.913
+  centroid  (109,130)
+  alpha mix clear 75.01% | fringe 0.20% | mid 1.08% | solid 0.56%
+  corners   [0, 0, 0, 0]
+  sha256    246add0474901836
+
+north.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  5.2%   solid px 3,383
+  subject   76x75 at (90,113)  aspect 1.013
+  centroid  (128,155)
+  alpha mix clear 94.66% | fringe 0.18% | mid 0.40% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    b294dec7e72d2933
+
+REJECT subject width is 76px against the reference's 167px (-54%). A damaged variant may lose area but must still span its footprint.
+REJECT subject height is 75px against the reference's 183px (-59%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 1.013 against the reference's 0.913 - the art was squashed, not redrawn.
+REJECT subject origin x=90 against the reference's 44 - the subject sits in a different place on the canvas.
+REJECT subject origin y=113 against the reference's 24 - the subject sits in a different place on the canvas.
+REJECT covers 21% of the reference's area - too much of the subject was removed or keyed away.
+WARN   0.18% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+6 blocking problem(s) - do not deploy this.

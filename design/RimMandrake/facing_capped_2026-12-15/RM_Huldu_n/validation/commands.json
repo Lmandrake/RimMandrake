@@ -1,0 +1,56 @@
+{
+  "east": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_east.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/east.png",
+      "--drawsize",
+      "0.8"
+    ],
+    "exit_code": 1,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/validation/validate_east.txt"
+  },
+  "south": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_south.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/south.png",
+      "--drawsize",
+      "0.8"
+    ],
+    "exit_code": 1,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/validation/validate_south.txt"
+  },
+  "north": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_north.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north.png",
+      "--drawsize",
+      "0.8"
+    ],
+    "exit_code": 1,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/validation/validate_north.txt"
+  },
+  "facing_set_audit": {
+    "command": [
+      "python3",
+      "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+      "--no-llm",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/east.png",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/south.png",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north.png"
+    ],
+    "exit_code": 1,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/validation/facing_set_audit.txt"
+  }
+}

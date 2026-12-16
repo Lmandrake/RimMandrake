@@ -1,0 +1,22 @@
+{
+  "view": "elevation",
+  "plan": "lowslung",
+  "plan_reason": "Desiccated belly-down carcass with collapsed paddles, not standing quadruped feet",
+  "result": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.537,
+      "e_south": 1.0,
+      "d_south": 1.0,
+      "w_north": 0.496,
+      "e_north": 1.0,
+      "d_north": 1.0,
+      "ns": 1.0,
+      "nsw": 0.924
+    }
+  }
+}

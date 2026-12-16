@@ -1,0 +1,44 @@
+{
+  "east": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/refs/Dragonsnake_B_east.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/east.png",
+      "--drawsize",
+      "4"
+    ],
+    "exit_code": 0,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/validation/sprite_vs_installed_east.txt"
+  },
+  "south": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/refs/Dragonsnake_B_south.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/south.png",
+      "--drawsize",
+      "4"
+    ],
+    "exit_code": 1,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/validation/sprite_vs_installed_south.txt"
+  },
+  "north": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/refs/Dragonsnake_B_north.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/north.png",
+      "--drawsize",
+      "4"
+    ],
+    "exit_code": 1,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/validation/sprite_vs_installed_north.txt"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "east": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/refs/FalumpasetE_east.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/east.png",
+      "--drawsize",
+      "4.0"
+    ],
+    "output": "FalumpasetE_east.png\n  canvas    256x256   aspect 1.000\n  alpha     yes\n  coverage  29.2%   solid px 19,148\n  subject   245x188 at (8,37)  aspect 1.303\n  centroid  (102,113)\n  alpha mix clear 70.13% | fringe 0.66% | mid 1.42% | solid 1.44%\n  corners   [0, 0, 0, 0]\n  sha256    eddfaf788dfc2f5b\n\neast.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  30.6%   solid px 80,270\n  subject   479x370 at (17,80)  aspect 1.295\n  centroid  (197,240)\n  alpha mix clear 69.28% | fringe 0.10% | mid 0.70% | solid 0.00%\n  corners   [0, 0, 0, 0]\n  sha256    b33e0ae942b8562b\n\nPASS  shippable against this reference (1 warning(s) - look at it)\nWARN   0.10% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.\nINFO   canvas 512x512 is the def's rule canvas and exactly 2x the reference's 256x256 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)\n"
+  },
+  "south": {
+    "exit_code": 1,
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/refs/FalumpasetE_south.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/south.png",
+      "--drawsize",
+      "4.0"
+    ],
+    "output": "FalumpasetE_south.png\n  canvas    256x256   aspect 1.000\n  alpha     yes\n  coverage  28.1%   solid px 18,388\n  subject   129x211 at (64,14)  aspect 0.611\n  centroid  (129,114)\n  alpha mix clear 70.44% | fringe 1.51% | mid 1.14% | solid 0.84%\n  corners   [0, 0, 0, 0]\n  sha256    b875fdbff1877ad9\n\nsouth.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  21.2%   solid px 55,450\n  subject   222x370 at (145,80)  aspect 0.600\n  centroid  (256,251)\n  alpha mix clear 78.80% | fringe 0.05% | mid 0.45% | solid 0.00%\n  corners   [0, 0, 0, 0]\n  sha256    4a41d6e94c431918\n\nREJECT subject width is 222px against the reference's 258px (-14%). A damaged variant may lose area but must still span its footprint.\nREJECT subject height is 370px against the reference's 422px (-12%). A damaged variant may lose area but must still span its footprint.\nREJECT subject origin y=80 against the reference's 28 - the subject sits in a different place on the canvas.\nINFO   canvas 512x512 is the def's rule canvas and exactly 2x the reference's 256x256 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)\n\n3 blocking problem(s) - do not deploy this.\n"
+  },
+  "north": {
+    "exit_code": 1,
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/refs/FalumpasetE_north.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/north.png",
+      "--drawsize",
+      "4.0"
+    ],
+    "output": "FalumpasetE_north.png\n  canvas    256x256   aspect 1.000\n  alpha     yes\n  coverage  22.8%   solid px 14,916\n  subject   110x226 at (73,0)  aspect 0.487\n  centroid  (129,114)\n  alpha mix clear 74.86% | fringe 2.38% | mid 1.50% | solid 0.79%\n  corners   [0, 0, 0, 0]\n  touches   canvas edge: top\n  sha256    d0115052922670d6\n\nnorth.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  21.1%   solid px 55,416\n  subject   221x370 at (145,80)  aspect 0.597\n  centroid  (255,253)\n  alpha mix clear 78.80% | fringe 0.06% | mid 0.45% | solid 0.00%\n  corners   [0, 0, 0, 0]\n  sha256    fcd4287a86d23c44\n\nREJECT subject height is 370px against the reference's 452px (-18%). A damaged variant may lose area but must still span its footprint.\nREJECT subject aspect 0.597 against the reference's 0.487 - the art was squashed, not redrawn.\nREJECT subject origin y=80 against the reference's 0 - the subject sits in a different place on the canvas.\nWARN   0.06% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.\nINFO   canvas 512x512 is the def's rule canvas and exactly 2x the reference's 256x256 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)\n\n3 blocking problem(s) - do not deploy this.\n"
+  },
+  "facing_audit": {
+    "exit_code": 1,
+    "command": [
+      "python3",
+      "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+      "--no-llm",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/north.png",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/south.png",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/east.png"
+    ],
+    "output": "viewpoint check SKIPPED (--no-llm) \u2014 south camera elevation not judged\nfile                                            canvas  major   cov%  fringe%       meanRGB\nnorth.png                                    (512, 512)    370   20.7     0.06    149,120,92\nsouth.png                                    (512, 512)    370   20.7     0.05    133,105,81\neast.png                                     (512, 512)    478   29.9     0.10    139,110,82\nsize spread 26.6%  |  anchor drift 0.2%\n\nFLAGS:\n  FLAG size spread 26.6% > 15.0%\n/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/artpipe/facing_set_audit.py:136: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.\n  for pr, pg, pb, pa in small.getdata():\n"
+  },
+  "facing_scale_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.464,
+      "e_south": 1.005,
+      "d_south": 1.005,
+      "w_north": 0.462,
+      "e_north": 1.005,
+      "d_north": 1.005,
+      "ns": 1.0,
+      "nsw": 0.996
+    }
+  }
+}

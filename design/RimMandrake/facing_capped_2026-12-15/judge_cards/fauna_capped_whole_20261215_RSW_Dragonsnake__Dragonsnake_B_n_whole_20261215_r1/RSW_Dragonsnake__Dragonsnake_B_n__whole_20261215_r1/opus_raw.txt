@@ -1,0 +1,76 @@
+{
+  "schema": "rm-art-eval/opus@v1",
+  "subject": "RSW_Dragonsnake__Dragonsnake_B_n",
+  "observed": {
+    "facings.png": "Three sprites on a checkerboard at one shared scale showing south, east, and north views of the same long, low, dark olive-slate scaly four-legged reptile with pale speckles, a pale ridged belly, a pinkish throat pouch, a row of pinkish-coral bone-tipped dorsal spines, and a long tapering tail ending in a wide pinkish-coral spiny fan. South and east sit at nearly identical vertical height, while north spans taller vertically because the angled rear view shows the length of the back and the long tail sweeps downward toward the viewer before curving left; the body width, feet-to-crest height, and tail fan scale match closely across all three.",
+    "south.png": "Full-resolution front view of the reptile facing straight toward the camera on a clean transparent background. It stands low on four splayed clawed feet, with a toothy crocodilian snout and projecting fangs pointed forward, small amber eyes, a rounded pinkish-pale throat beneath the jaw, dark speckled wet scales, pinkish-coral dorsal spines running back along the spine ridge, and a long tail curving out to the viewer's left ending in a spiny coral fan. Painterly realistic shading with no outlines or baked shadow.",
+    "east.png": "Full-resolution right-facing side profile on a clean transparent background. A long, low crocodilian quadruped standing on four short splayed clawed limbs, with a narrow toothy snout pointing right, fangs projecting outside the closed jaw, a small amber eye, a fleshy pinkish throat sac under the jaw, a pale ridged belly, dark olive-slate speckled scaly hide, an arched crest of pinkish-coral pale-tipped spines along the back, and a very long tapering tail extending left into a vertical spiny coral fan. Realistic painterly rendering without outlines.",
+    "north.png": "Full-resolution rear view on a clean transparent background, seen from behind at a moderately raised angle. Shows the dark speckled scaly back, rounded haunches, four planted clawed limbs (hind legs in foreground, forelegs smaller ahead), pale belly peeking between the legs and under the tail, and the pinkish-coral dorsal spine ridge running away from the camera. No face or eyes are visible. The long tapering tail curves downward toward the camera and sweeps to the left, ending in a broad pinkish-coral spiny fan. Clean alpha, painterly and realistic with no outlines.",
+    "scale.png": "Comparison on a brown tile grid beside a vanilla human at 128 px/cell and beside a human and rat at 32 px/cell. At max zoom the east sprite stretches roughly 3.5 cells long and just under 1 cell tall, reading as a large low-slung predator much longer than a human. At 32 px/cell the dark elongated body, pale belly, coral dorsal crest, and coral tail fan remain bold and clearly separated from the brown ground.",
+    "siblings.png": "Reference sheet showing three prior sprites labeled Dragonsnake_B_east, Dragonsnake_B_north, and Dragonsnake_B_south on a checkerboard. Dragonsnake_B_east matches the candidate's east design and scale, while the reference south is dramatically oversized relative to east and the reference north is a flat straight-down overhead view with a straight vertical tail.",
+    "canon_pictures.png": "Concept art sheet from Jedi: Fallen Order showing four dark semi-aquatic crocodilian dragonsnake variants in side profile, with a tiny stormtrooper for scale beside the top one. The second variant from the top displays dark speckled slate-olive hide, a pale ridged belly, a fleshy throat pouch, pinkish-coral pale-tipped dorsal spines along the back, and a matching spiny coral fan around the tip of the long tail."
+  },
+  "nearest_earth_animal": null,
+  "checklist": {
+    "SOUTH_FRONT": {
+      "status": "ok",
+      "seen": "south.png shows the reptile head-on facing the camera with its toothy snout, projecting fangs, both amber eyes, throat pouch, and planted front legs clearly toward the viewer."
+    },
+    "NORTH_REAR": {
+      "status": "ok",
+      "seen": "north.png shows the rear haunches, back, dorsal spine ridge receding forward, and long tail sweeping away from the torso with no face or eyes visible."
+    },
+    "NO_OVERHEAD": {
+      "status": "ok",
+      "seen": "None of the facings is a straight overhead view: south is a low front view, east is a true side profile, and north is an angled rear view with vertical legs, visible haunches and pale underside, foreshortened torso depth, and the head occluded behind the back."
+    },
+    "SAME_SIZE": {
+      "status": "ok",
+      "seen": "The flagged 70% height spread (south 130 px, east 117 px, north 199 px) is pose and perspective rather than a true size jump: in facings.png, north's feet-to-crest height (~7.5-8 checkerboard squares), torso width (~4.5-4.8 squares), and tail fan (~5 squares) match south (~7.5 squares tall, ~4.5 wide, ~4.5 fan) and east (~7 squares tall, ~4.5 fan); the extra ~69 px of vertical span on north comes from the long tail curving downward toward the camera below the hind feet."
+    },
+    "SAME_ANIMAL": {
+      "status": "ok",
+      "seen": "All three facings share the exact dark olive-slate speckled hide, pale ridged belly, pinkish throat pouch (visible on east and south), four short splayed clawed limbs, pinkish-coral bone-tipped dorsal spine row along the back, and spiny coral tail fan that turns consistently with the body."
+    },
+    "SIGNATURE": {
+      "status": "ok",
+      "seen": "The long serpentlike semi-aquatic crocodilian body, sharp projecting fangs, and pale spots along the dark back and flanks are clearly visible and legible across the facings."
+    },
+    "ALIEN": {
+      "status": "ok",
+      "seen": "Canon RSW_ subject (earth_body_named: yes) that also reads clearly as an alien Star Wars reptile due to its prominent coral-pink dorsal spine crest, spiny tail fan, fleshy throat pouch, and speckled hide."
+    },
+    "CANON": {
+      "status": "ok",
+      "seen": "Every Canon Must show requirement is met and matches the second variant in canon_pictures.png: long low crocodilian quadruped with four short splayed clawed limbs and very long tapering tail, low narrow toothy snout with projecting fangs, dark olive-slate speckled scaly hide with pale ridged belly, dorsal row of spines, realistic wet scaly rendering with no outlines, and neither pale/limbless nor tan/khaki."
+    },
+    "STYLE": {
+      "status": "ok",
+      "seen": "Realistic painterly wet scaly hide and natural lighting throughout, with no black outlines, no cartoon or cute features, and no photo or 3D-render look."
+    },
+    "OURS": {
+      "status": "ok",
+      "seen": "Custom painterly art faithful to the Jedi: Fallen Order Variant B concept and consistent with the owner's Dragonsnake_B_east master, not a vanilla creature or tan/khaki donor alligator."
+    },
+    "ALPHA": {
+      "status": "ok",
+      "seen": "All three facings have clean transparent alpha cutouts on facings.png and their individual files, with no backdrop, halo, ground patch, water, or painted shadow even around the fine spines."
+    },
+    "OWNER_NOTES": {
+      "status": "ok",
+      "seen": "All three facings show the dragonsnake walking/standing on all four planted clawed limbs on dry ground with no swimming waterline or aquatic pose."
+    },
+    "SCALE": {
+      "status": "ok",
+      "seen": "In scale.png at drawSize [4.0, 4.0], the creature spans ~3.5 cells in length beside a 1-cell human, fitting the description of a large, low-slung serpentlike predatory reptile."
+    },
+    "LEGIBLE": {
+      "status": "ok",
+      "seen": "At 32 px/cell in scale.png, the dark elongated body, pale belly, coral dorsal crest, and coral tail fan read clearly as distinct shapes against the brown terrain."
+    }
+  },
+  "findings": [],
+  "overall": "good",
+  "needs_call_why": null,
+  "proposals": []
+}

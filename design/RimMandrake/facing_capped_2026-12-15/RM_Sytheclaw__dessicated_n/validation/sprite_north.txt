@@ -1,0 +1,29 @@
+Dessicated_Sytheclaw_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  6.5%   solid px 16,924
+  subject   173x172 at (170,205)  aspect 1.006
+  centroid  (256,296)
+  alpha mix clear 93.47% | fringe 0.07% | mid 0.38% | solid 0.26%
+  corners   [0, 0, 0, 0]
+  sha256    80b195ae2bae169f
+
+north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  8.2%   solid px 21,389
+  subject   307x176 at (102,240)  aspect 1.744
+  centroid  (259,331)
+  alpha mix clear 91.29% | fringe 0.55% | mid 0.44% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    12ce496567dd2c1e
+
+REJECT subject width is 307px against the reference's 173px (+77%). A damaged variant may lose area but must still span its footprint.
+REJECT subject width exceeds the reference by 26.2% of canvas - art outside the footprint overlaps neighbouring buildings in game.
+REJECT subject aspect 1.744 against the reference's 1.006 - the art was squashed, not redrawn.
+REJECT subject origin x=102 against the reference's 170 - the subject sits in a different place on the canvas.
+REJECT subject origin y=240 against the reference's 205 - the subject sits in a different place on the canvas.
+WARN   0.55% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   covers 126% of the reference's area - the subject gained material.
+
+5 blocking problem(s) - do not deploy this.

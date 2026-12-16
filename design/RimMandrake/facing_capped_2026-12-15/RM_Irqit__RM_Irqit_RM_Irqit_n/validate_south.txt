@@ -1,0 +1,28 @@
+corpse_south.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  25.6%   solid px 16,770
+  subject   246x125 at (5,54)  aspect 1.968
+  centroid  (137,126)
+  alpha mix clear 73.93% | fringe 0.48% | mid 1.31% | solid 1.32%
+  corners   [0, 0, 0, 0]
+  sha256    5d22a12a9f62f56c
+
+south.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  11.3%   solid px 7,422
+  subject   131x105 at (62,73)  aspect 1.248
+  centroid  (126,136)
+  alpha mix clear 88.35% | fringe 0.33% | mid 0.61% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    8121a4cee11e1997
+
+REJECT subject width is 131px against the reference's 246px (-47%). A damaged variant may lose area but must still span its footprint.
+REJECT subject height is 105px against the reference's 125px (-16%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 1.248 against the reference's 1.968 - the art was squashed, not redrawn.
+REJECT subject origin x=62 against the reference's 5 - the subject sits in a different place on the canvas.
+REJECT subject origin y=73 against the reference's 54 - the subject sits in a different place on the canvas.
+WARN   0.33% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+5 blocking problem(s) - do not deploy this.

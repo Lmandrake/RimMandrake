@@ -1,0 +1,31 @@
+{
+  "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+  "drawsize": 0.5,
+  "candidate": "whole_20261215_r2",
+  "fix": "The rear fin tips sweep right in screen coordinates, opposite to the front view; east and south retained from the same freshly drawn set.",
+  "source_run": "wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n",
+  "generator": "gpt_door image, built-in imagegen",
+  "outside_outputs": [
+    "/home/mandrake/.codex/generated_images/01a27cd2-c9db-7562-9aeb-829f67ba55fb/exec-94d8aa03-82a8-431c-a3c2-423077d123a5.png"
+  ],
+  "conform": {
+    "bbox_alpha_threshold": 16,
+    "height": 105,
+    "bottom": 178,
+    "filter": "premultiplied BOX"
+  },
+  "files": {
+    "east": {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/whole_20261215_r2/east.png",
+      "sha256": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc"
+    },
+    "south": {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/whole_20261215_r2/south.png",
+      "sha256": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae"
+    },
+    "north": {
+      "path": "design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/whole_20261215_r2/north.png",
+      "sha256": "b29e3d83d6377f8223503ce83b851c6a549663b974cbe1406b9d65ea101e8c86"
+    }
+  }
+}

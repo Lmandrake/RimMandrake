@@ -1,0 +1,25 @@
+Dessicated_Sytheclaw_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  14.3%   solid px 37,421
+  subject   492x160 at (11,218)  aspect 3.075
+  centroid  (302,293)
+  alpha mix clear 85.73% | fringe 0.00% | mid 0.65% | solid 0.44%
+  corners   [0, 0, 0, 0]
+  sha256    8d5adf1f46f396c1
+
+east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  14.2%   solid px 37,355
+  subject   494x150 at (9,228)  aspect 3.293
+  centroid  (305,302)
+  alpha mix clear 84.38% | fringe 1.37% | mid 0.81% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    464c04902f45b24b
+
+REJECT subject height is 150px against the reference's 160px (-6%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 3.293 against the reference's 3.075 - the art was squashed, not redrawn.
+WARN   1.37% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+2 blocking problem(s) - do not deploy this.

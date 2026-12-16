@@ -1,0 +1,76 @@
+{
+  "schema": "rm-art-eval/opus@v1",
+  "subject": "RSW_Falumpaset__FalumpasetE",
+  "observed": {
+    "facings.png": "Three views (south, east, north) of the same massive, heavy-bodied tan-brown quadruped with irregular dark brown spots across its high domed back, flanks, and rump, shown at a shared scale on a checkerboard background. All three views match in height, proportions, wrinkled skin texture, and palette, with clean transparent cutouts and no outlines.",
+    "south.png": "Front view of the large spotted quadruped standing squarely on four thick, long, wrinkled legs with knobby mid-leg joints and broad splayed stumpy feet with blunt toe tips. The high domed spotted back rises behind the shoulders while a smallish head sits low between the upper forelegs, facing directly forward with small rounded ears, heavy-lidded eyes, prominent nostrils, and a downturned fleshy upper lip.",
+    "east.png": "Side profile facing right. The animal has a tall arched barrel back, a heavy rounded rump with a short thin tail ending in a small tuft, four long thick wrinkled legs darkening slightly toward the broad splayed blunt-toed feet, and a long thick neck sloping downward and extending forward so the smallish droopy-lipped head is held low near mid-torso height. The hide is finely wrinkled greyish-tan to mid-brown with a paler belly and scattered dark brown spots across the back, upper flank, shoulder, rump, and upper neck.",
+    "north.png": "Rear view showing the high domed spotted back, heavy rounded hindquarters, and a short thin tufted tail hanging straight down the center between the hind legs. Four thick wrinkled legs with knobby joints and splayed feet are visible (hind legs in front, forefeet peeking slightly behind). No face, eyes, or head are visible.",
+    "scale.png": "At max zoom (128 px/cell, cropped at bottom) and normal play (32 px/cell) on brown dirt tiles, the east sprite stands beside a vanilla human and a rat. The animal towers over the human at roughly three cells tall and four cells wide, with its barrel torso deeper than the human is tall. At 32 px/cell its high domed spotted back, long pillar legs, and outstretched low neck separate cleanly from the brown ground.",
+    "siblings.png": "Reference sheet showing four owner-kept sprites (FalumpasetE_east, FalumpasetE_south, Falumpaset_east, FalumpasetE_north) of the same large spotted pachyderm-like quadruped in the same painterly realistic style and tan-brown spotted palette. Unlike the candidate north view, the sibling FalumpasetE_north shows the head protruding awkwardly above the high back.",
+    "canon_pictures.png": "Two reference images: wookieepedia_canon_1 shows a side-profile illustration of a tall-backed, long-legged, spotted tan-brown quadruped with a low outstretched neck, droopy-lipped small head, small round ear, splayed blunt-toed feet, and a short tufted tail; wookieepedia_canon_2 shows the same creature rigged in harness with a rider pulling a wheeled generator cart, illustrating its massive scale and wrinkled spotted grey-tan hide."
+  },
+  "nearest_earth_animal": null,
+  "checklist": {
+    "SOUTH_FRONT": {
+      "status": "ok",
+      "seen": "south.png shows a true front view with the face, nostrils, heavy-lidded eyes, and downturned muzzle aimed directly toward the camera."
+    },
+    "NORTH_REAR": {
+      "status": "ok",
+      "seen": "north.png shows only the rear—domed spotted back, heavy rounded rump, hind legs, and hanging tufted tail—with no face or eyes visible."
+    },
+    "NO_OVERHEAD": {
+      "status": "ok",
+      "seen": "All three facings (south, east, north) use the game's slightly elevated orthographic eye-level camera; none is a straight overhead top-down view."
+    },
+    "SAME_SIZE": {
+      "status": "ok",
+      "seen": "Code measures 370 px visible-alpha height on south, east, and north (0% spread), and facings.png confirms matching ground line, top-of-back height, and body mass across all three views."
+    },
+    "SAME_ANIMAL": {
+      "status": "ok",
+      "seen": "All three facings share the exact same wrinkled greyish-tan to mid-brown hide, dark brown spot pattern, high arched back, heavy rump, long knobby-jointed legs, splayed blunt-toed feet, low head placement (occluded naturally behind the high back in north), and short tufted tail."
+    },
+    "SIGNATURE": {
+      "status": "ok",
+      "seen": "The defining traits—huge long-legged build, heavy rump, finely wrinkled spotted hide, and low-hung head on a downward-sloping neck—are prominent and clear across facings."
+    },
+    "ALIEN": {
+      "status": "ok",
+      "seen": "Its unusual combination of high domed spotted barrel back, long columnar legs, horizontal low-slung thick neck, and small droopy-lipped head reads distinctly as an alien Naboo mega-herbivore rather than any familiar Earth species."
+    },
+    "DEPARTURES": {
+      "status": "ok",
+      "seen": "1. long legs: present on south, east, and north; 2. heavy rump: present on east and north; 3. wrinkled hide with spots: present across the back, flanks, and rump on all three facings; 4. head held low: present on east (low outstretched neck) and south (head positioned low between the shoulders)."
+    },
+    "CANON": {
+      "status": "ok",
+      "seen": "BODY PLAN: huge barrel-bodied heavy-rumped quadruped on long thick legs with high domed back, low downward-sloping thick neck, smallish low head, and short thin tufted tail (matches wookieepedia_canon_1). COLOUR LAYOUT: greyish-tan to mid-brown hide with dark brown spots on flanks/back/rump, lighter belly, and legs gradually darkening toward joints and feet. Hide: finely wrinkled and near-hairless. Head: small with droopy pendulous upper lip, small round ears, heavy-lidded eyes, flattened muzzle, no horns/tusks. Feet: heavy, broad, splayed stumpy feet with blunt toe tips. Size: huge in scale.png, body deeper than the human is tall. Realistic rendering: painterly wrinkled elephant-like hide, no outlines, no cartoon shading. NEGATIVE: does not read as a hippo, camel, or reptile, and has no sharp chocolate lower-leg stockings."
+    },
+    "STYLE": {
+      "status": "ok",
+      "seen": "Painterly realistic rendering with finely wrinkled hide and natural value modeling, no drawn keylines or outlines, not cartoonish or toy-like, and closely matches the owner-kept siblings.png."
+    },
+    "OURS": {
+      "status": "ok",
+      "seen": "Original commissioned art matching the RSW falumpaset sibling series, not vanilla or donor art."
+    },
+    "ALPHA": {
+      "status": "ok",
+      "seen": "Clean real-alpha cutout on south, east, and north in facings.png with no halo, backdrop, ground patch, or painted shadow."
+    },
+    "SCALE": {
+      "status": "ok",
+      "seen": "In scale.png the creature is massive next to the vanilla human and rat, with its torso deeper than a person is tall, fitting a huge 3 m Naboo draft herbivore."
+    },
+    "LEGIBLE": {
+      "status": "ok",
+      "seen": "In the 32 px/cell panel of scale.png, the high arched spotted back, paler sunlit flank, dark underbelly/leg shading, long legs, and low outstretched neck read cleanly against the brown terrain."
+    }
+  },
+  "findings": [],
+  "overall": "good",
+  "needs_call_why": null,
+  "proposals": []
+}

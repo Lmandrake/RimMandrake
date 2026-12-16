@@ -1,0 +1,134 @@
+{
+  "facings": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/east.png",
+      "sha256": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96",
+      "pixel_sha256": "2af4d8fb18018e6178d601640a66875d7f665ba6853f3d3b2e73e346afabd0b2",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "raw_crop": [
+        11,
+        407,
+        1241,
+        767
+      ],
+      "resized": [
+        240,
+        70
+      ],
+      "offset": [
+        8,
+        118
+      ],
+      "canvas": [
+        256,
+        256
+      ],
+      "visible_bbox_alpha_gt16": [
+        8,
+        118,
+        248,
+        188
+      ],
+      "clear_fraction": 0.8816375732421875,
+      "faint_fraction_1_31": 0.0045928955078125,
+      "mid_fraction_32_223": 0.0085906982421875,
+      "alpha_findings": []
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/south.png",
+      "sha256": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18",
+      "pixel_sha256": "1c8e6d16f14acf61be1ee83f0d98b36df0e8a3408d96339d6295ad44e644c166",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "raw_crop": [
+        334,
+        419,
+        901,
+        925
+      ],
+      "resized": [
+        84,
+        75
+      ],
+      "offset": [
+        86,
+        113
+      ],
+      "canvas": [
+        256,
+        256
+      ],
+      "visible_bbox_alpha_gt16": [
+        86,
+        113,
+        170,
+        188
+      ],
+      "clear_fraction": 0.9422607421875,
+      "faint_fraction_1_31": 0.00201416015625,
+      "mid_fraction_32_223": 0.0051116943359375,
+      "alpha_findings": []
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north.png",
+      "sha256": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946",
+      "pixel_sha256": "b294dec7e72d29330915d4cee5de961d56759ddd22ce9a2e742c4cac59f706f2",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "raw_crop": [
+        275,
+        241,
+        979,
+        939
+      ],
+      "resized": [
+        76,
+        75
+      ],
+      "offset": [
+        90,
+        113
+      ],
+      "canvas": [
+        256,
+        256
+      ],
+      "visible_bbox_alpha_gt16": [
+        90,
+        113,
+        166,
+        188
+      ],
+      "clear_fraction": 0.946563720703125,
+      "faint_fraction_1_31": 0.0018157958984375,
+      "mid_fraction_32_223": 0.0039825439453125,
+      "alpha_findings": []
+    }
+  },
+  "unique_pixel_hashes": true,
+  "conformity": "256x256 rule canvas for actual adult drawSize 0.8; uniform premultiplied area averaging, no rotations or stretching",
+  "facing_scale_lint": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.347,
+      "e_south": 1.073,
+      "d_south": 1.073,
+      "w_north": 0.318,
+      "e_north": 1.088,
+      "d_north": 1.088,
+      "ns": 1.014,
+      "nsw": 0.916
+    }
+  }
+}

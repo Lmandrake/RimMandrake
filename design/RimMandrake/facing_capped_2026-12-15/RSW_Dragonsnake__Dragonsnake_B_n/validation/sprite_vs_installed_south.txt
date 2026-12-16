@@ -1,0 +1,29 @@
+Dragonsnake_B_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  24.6%   solid px 64,550
+  subject   499x301 at (6,134)  aspect 1.658
+  centroid  (276,294)
+  alpha mix clear 73.73% | fringe 1.65% | mid 1.34% | solid 0.74%
+  corners   [0, 0, 0, 0]
+  sha256    d5b9cab53f1dee2e
+
+south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  5.7%   solid px 14,879
+  subject   243x130 at (134,195)  aspect 1.869
+  centroid  (265,260)
+  alpha mix clear 93.81% | fringe 0.52% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    077cd49176cc3783
+
+REJECT subject width is 243px against the reference's 499px (-51%). A damaged variant may lose area but must still span its footprint.
+REJECT subject height is 130px against the reference's 301px (-57%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 1.869 against the reference's 1.658 - the art was squashed, not redrawn.
+REJECT subject origin x=134 against the reference's 6 - the subject sits in a different place on the canvas.
+REJECT subject origin y=195 against the reference's 134 - the subject sits in a different place on the canvas.
+REJECT covers 23% of the reference's area - too much of the subject was removed or keyed away.
+WARN   0.52% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+6 blocking problem(s) - do not deploy this.

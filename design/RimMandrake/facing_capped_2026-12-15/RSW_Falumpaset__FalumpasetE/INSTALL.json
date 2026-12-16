@@ -1,0 +1,65 @@
+{
+  "subject": "RSW_Falumpaset__FalumpasetE",
+  "run": "fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1",
+  "decision": "ACCEPT",
+  "revert": [],
+  "installs": [
+    {
+      "facing": "east",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "swanimals/Falumpaset/FalumpasetE_east.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/east.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Falumpaset/FalumpasetE_east.png\", \"old\": \"7bfb635d52cb35d0410d5c658e6b3d850b6d8682d3d7ab5b66083f54cb0b493a\", \"new\": \"6b9cdd6f8ab3384f61fa70c21ae1a0df35a7374efde904433e3d4768c5c41400\", \"old_protected\": false}\n",
+      "stderr": "",
+      "previous_sha256": "7bfb635d52cb35d0410d5c658e6b3d850b6d8682d3d7ab5b66083f54cb0b493a",
+      "installed_sha256": "6b9cdd6f8ab3384f61fa70c21ae1a0df35a7374efde904433e3d4768c5c41400"
+    },
+    {
+      "facing": "south",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "swanimals/Falumpaset/FalumpasetE_south.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/south.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Falumpaset/FalumpasetE_south.png\", \"old\": \"ce2f3f473c3aa0eb82a247154a3ae07b309cbefb3cd651d73012eae308187a3e\", \"new\": \"a8cb76ef7c0f7079bea112c444b36e162f2c0d76d2e460d6db07a1aa2feda515\", \"old_protected\": false}\n",
+      "stderr": "",
+      "previous_sha256": "ce2f3f473c3aa0eb82a247154a3ae07b309cbefb3cd651d73012eae308187a3e",
+      "installed_sha256": "a8cb76ef7c0f7079bea112c444b36e162f2c0d76d2e460d6db07a1aa2feda515"
+    },
+    {
+      "facing": "north",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "swanimals/Falumpaset/FalumpasetE_north.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Falumpaset__FalumpasetE/north.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Falumpaset/FalumpasetE_north.png\", \"old\": \"09a688f4caf07d3306bed0b283064a4b88b33e7e89d0ee3d4664567c89c85613\", \"new\": \"d6da0d6d05d109053097c5eb07659f7562b3a4b3713fefb09412f56584a83eaf\", \"old_protected\": false}\n",
+      "stderr": "",
+      "previous_sha256": "09a688f4caf07d3306bed0b283064a4b88b33e7e89d0ee3d4664567c89c85613",
+      "installed_sha256": "d6da0d6d05d109053097c5eb07659f7562b3a4b3713fefb09412f56584a83eaf"
+    }
+  ]
+}

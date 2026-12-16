@@ -1,0 +1,245 @@
+{
+  "subject": "RSW_Dragonsnake__Dragonsnake_B_n",
+  "target_def": "RSW_Dragonsnake",
+  "target_texpath": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_B",
+  "request": "one whole-set candidate; east master then south/north derived from it",
+  "candidate_status": "generated_with_validation_flags; pending independent parent review",
+  "tool": "built-in image_gen",
+  "drawsize_cells": 4.0,
+  "rule_canvas": [
+    512,
+    512
+  ],
+  "source_round_preserved": 3,
+  "regen_rounds_before_escalate_read_value": 3,
+  "generations": 3,
+  "generation_retries": 0,
+  "facings": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/east.png",
+      "sha256": "5b600df2b9fb95086a5ccc49deb4b6a7144673dffd021a9d65ab6df97d4d295c",
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/east_raw.png",
+      "raw_sha256": "1c6123f3f2ac6487f05d45cf8b1da5035f140c2c7e24d4d4477770d29a8b9841",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e/exec-cc38be3c-ffc6-4113-8dc1-07bc77a731ee.png",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "canvas": [
+        512,
+        512
+      ],
+      "visible_bbox_alpha_gt_16": [
+        12,
+        207,
+        499,
+        324
+      ],
+      "structural_checks": {
+        "rule_canvas_512": true,
+        "rgba": true,
+        "true_transparency": true,
+        "corners_clear": true,
+        "fringe_under_2_percent": true,
+        "mid_alpha_under_10_percent": true
+      },
+      "fringe_percent": 1.54,
+      "mid_alpha_percent": 0.966,
+      "alpha_extrema": [
+        0,
+        254
+      ]
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/south.png",
+      "sha256": "c9d38599a0e4d86c30c27c0b6ffcb0fd3600eb4cd1c2bdae73e1ad30b78af915",
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/south_raw.png",
+      "raw_sha256": "c1dc7ce4da1077172ec73a02280f408890241ca9092993ea70d9ab18ff747ca9",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e/exec-626f3681-ea00-4195-9023-8d67eba1c4ea.png",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "canvas": [
+        512,
+        512
+      ],
+      "visible_bbox_alpha_gt_16": [
+        134,
+        195,
+        377,
+        325
+      ],
+      "structural_checks": {
+        "rule_canvas_512": true,
+        "rgba": true,
+        "true_transparency": true,
+        "corners_clear": true,
+        "fringe_under_2_percent": true,
+        "mid_alpha_under_10_percent": true
+      },
+      "fringe_percent": 0.517,
+      "mid_alpha_percent": 0.48,
+      "alpha_extrema": [
+        0,
+        254
+      ]
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/north.png",
+      "sha256": "a40bb58978fb35620f31e447ca19aaf56f5ce0cd62e38326c94bcf9037227ef3",
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/north_raw.png",
+      "raw_sha256": "1c22e09234adee4cfeb3318eec8a07dabf0d81ac022809cc63729ed7c449e4ef",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e/exec-85fbe4bd-144a-41c5-86c0-eda3fbe5cafe.png",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "canvas": [
+        512,
+        512
+      ],
+      "visible_bbox_alpha_gt_16": [
+        134,
+        126,
+        377,
+        325
+      ],
+      "structural_checks": {
+        "rule_canvas_512": true,
+        "rgba": true,
+        "true_transparency": true,
+        "corners_clear": true,
+        "fringe_under_2_percent": true,
+        "mid_alpha_under_10_percent": true
+      },
+      "fringe_percent": 0.557,
+      "mid_alpha_percent": 0.532,
+      "alpha_extrema": [
+        0,
+        254
+      ]
+    }
+  },
+  "unique_final_hashes": true,
+  "prompts": "generation_prompts.json",
+  "references_commit": "0beb90739124c83d0fff9a68fea8c1bf5e587e1f",
+  "validation": {
+    "all_per_file_structural_checks_pass": true,
+    "installed_comparison": {
+      "east": {
+        "command": [
+          "python3",
+          "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+          "--reference",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/refs/Dragonsnake_B_east.png",
+          "--candidate",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/east.png",
+          "--drawsize",
+          "4"
+        ],
+        "exit_code": 0,
+        "log": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/validation/sprite_vs_installed_east.txt"
+      },
+      "south": {
+        "command": [
+          "python3",
+          "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+          "--reference",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/refs/Dragonsnake_B_south.png",
+          "--candidate",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/south.png",
+          "--drawsize",
+          "4"
+        ],
+        "exit_code": 1,
+        "log": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/validation/sprite_vs_installed_south.txt"
+      },
+      "north": {
+        "command": [
+          "python3",
+          "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+          "--reference",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/refs/Dragonsnake_B_north.png",
+          "--candidate",
+          "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/north.png",
+          "--drawsize",
+          "4"
+        ],
+        "exit_code": 1,
+        "log": "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/validation/sprite_vs_installed_north.txt"
+      }
+    },
+    "facing_set_audit": {
+      "exit_code": 1,
+      "log": "validation/facing_set_audit.txt",
+      "size_spread_percent": 75.0,
+      "anchor_drift_percent": 0.2,
+      "flags": [
+        "major-axis size spread > 15 percent"
+      ],
+      "viewpoint_llm": "skipped with --no-llm"
+    },
+    "facing_scale_lint": {
+      "verdict": "FLAG",
+      "flags": [
+        {
+          "facing": "north",
+          "key": "d_north",
+          "value": 1.716,
+          "band": [
+            0.531618224666143,
+            1.3951296150824823
+          ]
+        }
+      ],
+      "fixes": {
+        "north": {
+          "action": "rescale",
+          "scale": 0.65,
+          "target": 1.1151,
+          "width_after": 0.324,
+          "why": "common S+N factor (keeps N:S width)"
+        },
+        "south": {
+          "action": "rescale",
+          "scale": 0.65,
+          "target": 0.7228,
+          "width_after": 0.325,
+          "why": "common S+N factor (keeps N:S width)"
+        }
+      },
+      "severity": 0.23,
+      "feet_off": {},
+      "ratios": {
+        "w_south": 0.5,
+        "e_south": 1.112,
+        "d_south": 1.112,
+        "w_north": 0.498,
+        "e_north": 1.716,
+        "d_north": 1.716,
+        "ns": 1.543,
+        "nsw": 0.996
+      }
+    },
+    "visual_inspection": {
+      "preview": "validation/facings_preview.png",
+      "scales_px_per_cell": [
+        128,
+        32
+      ],
+      "maker_observations": [
+        "East is a right-facing profile. South has two eyes and face toward viewer. North hides eyes, snout and teeth.",
+        "Palette, pink rays, slate scales, cream underside remain consistent.",
+        "North shows substantially more dorsal length and vertical extent than south; elevated rear camera may remain too high. Independent judgement required."
+      ],
+      "judge_verdict": null
+    },
+    "alpha_note": "Final alpha maxima are 254. Near-opaque bodies are predominantly alpha 252\u2013253; real alpha is checked by clear pixels plus solid alpha >=224, consistent with facing_set_audit. Exact alpha 255 is not required. Initial exact-255 custom assertion was corrected; pixels were unchanged."
+  },
+  "installed": false,
+  "published": false,
+  "art_eval_judge_launched": false,
+  "round_counter_changed": false,
+  "outside_outputs": "OUTSIDE_OUTPUTS.json"
+}

@@ -1,0 +1,26 @@
+corpse_north.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  14.7%   solid px 9,635
+  subject   206x102 at (25,76)  aspect 2.020
+  centroid  (128,136)
+  alpha mix clear 85.12% | fringe 0.18% | mid 0.78% | solid 0.69%
+  corners   [0, 0, 0, 0]
+  sha256    d9345110d0c2e05f
+
+north.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  9.8%   solid px 6,446
+  subject   121x105 at (67,73)  aspect 1.152
+  centroid  (126,133)
+  alpha mix clear 89.88% | fringe 0.28% | mid 0.61% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    d1fd5c26dab3ed6c
+
+REJECT subject width is 121px against the reference's 206px (-41%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 1.152 against the reference's 2.020 - the art was squashed, not redrawn.
+REJECT subject origin x=67 against the reference's 25 - the subject sits in a different place on the canvas.
+WARN   0.28% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+3 blocking problem(s) - do not deploy this.

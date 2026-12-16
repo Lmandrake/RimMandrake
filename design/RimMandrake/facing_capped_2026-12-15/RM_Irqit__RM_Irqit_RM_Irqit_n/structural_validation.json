@@ -1,0 +1,83 @@
+{
+  "east": {
+    "sha256": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc",
+    "raw_sha256": "fbb01f18ef01c82c7636009387022f86c70ffc74ade9dbe1b6ec3ce22733213d",
+    "size": [
+      256,
+      256
+    ],
+    "opaque_bbox": [
+      5,
+      73,
+      250,
+      178
+    ],
+    "opaque_coverage_pct": 20.25604248046875,
+    "faint_alpha_pct": 0.823974609375,
+    "mid_alpha_pct": 0.91552734375,
+    "checks": {
+      "rule_canvas_256": true,
+      "has_real_alpha": true,
+      "corners_clear": true,
+      "not_clipped": true,
+      "faint_fringe_under_2pct": true,
+      "midalpha_under_10pct": true,
+      "substantial_opaque_body": true
+    },
+    "all_structural_checks_pass": true
+  },
+  "south": {
+    "sha256": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae",
+    "raw_sha256": "c3b36b152eaafb9f19df922842b643b46b5e3eae82caf7f0ce9668d5ed75e453",
+    "size": [
+      256,
+      256
+    ],
+    "opaque_bbox": [
+      62,
+      73,
+      193,
+      178
+    ],
+    "opaque_coverage_pct": 10.72540283203125,
+    "faint_alpha_pct": 0.32958984375,
+    "mid_alpha_pct": 0.59967041015625,
+    "checks": {
+      "rule_canvas_256": true,
+      "has_real_alpha": true,
+      "corners_clear": true,
+      "not_clipped": true,
+      "faint_fringe_under_2pct": true,
+      "midalpha_under_10pct": true,
+      "substantial_opaque_body": true
+    },
+    "all_structural_checks_pass": true
+  },
+  "north": {
+    "sha256": "ee7e3c7adabf846878dfa9d219afd21fadafce23f6419d9006aa8d62d1891432",
+    "raw_sha256": "5d64ee7fa6a946ddb8fbd0b02b72f72397db104209e48186fe752b0e991fac03",
+    "size": [
+      256,
+      256
+    ],
+    "opaque_bbox": [
+      67,
+      73,
+      188,
+      178
+    ],
+    "opaque_coverage_pct": 9.23309326171875,
+    "faint_alpha_pct": 0.28076171875,
+    "mid_alpha_pct": 0.60272216796875,
+    "checks": {
+      "rule_canvas_256": true,
+      "has_real_alpha": true,
+      "corners_clear": true,
+      "not_clipped": true,
+      "faint_fringe_under_2pct": true,
+      "midalpha_under_10pct": true,
+      "substantial_opaque_body": true
+    },
+    "all_structural_checks_pass": true
+  }
+}

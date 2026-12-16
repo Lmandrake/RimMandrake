@@ -1,0 +1,20 @@
+{
+  "generator": "built-in image_gen.imagegen",
+  "outside_outputs": [
+    {
+      "facing": "east",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-644a-7ed1-a439-02a60caea6c9/exec-0da8bbd9-4565-40b1-ad96-73b90f53e4cd.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/east_raw.png"
+    },
+    {
+      "facing": "south",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-644a-7ed1-a439-02a60caea6c9/exec-34336651-e3ab-4484-863e-e934b9f15a26.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/south_raw.png"
+    },
+    {
+      "facing": "north",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-644a-7ed1-a439-02a60caea6c9/exec-e7a3eca9-3657-49a9-8c47-43377ab56241.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/north_raw.png"
+    }
+  ]
+}

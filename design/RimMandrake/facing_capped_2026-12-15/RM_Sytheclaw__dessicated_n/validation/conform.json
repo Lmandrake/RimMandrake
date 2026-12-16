@@ -1,0 +1,86 @@
+{
+  "east": {
+    "raw_canvas": [
+      1254,
+      1254
+    ],
+    "raw_alpha32_box": [
+      32,
+      484,
+      1221,
+      845
+    ],
+    "uniform_scale": 0.4155124653739612,
+    "resampling": "premultiplied-alpha BOX",
+    "fitted_subject_size": [
+      494,
+      150
+    ],
+    "origin": [
+      9,
+      228
+    ],
+    "final_canvas": [
+      512,
+      512
+    ],
+    "visual_ground_row": 377,
+    "ground_note": "Lowest resting front blade/foot contact at row ~377."
+  },
+  "south": {
+    "raw_canvas": [
+      1254,
+      1254
+    ],
+    "raw_alpha32_box": [
+      145,
+      444,
+      1179,
+      996
+    ],
+    "uniform_scale": 0.2898550724637681,
+    "resampling": "premultiplied-alpha BOX",
+    "fitted_subject_size": [
+      300,
+      160
+    ],
+    "origin": [
+      106,
+      218
+    ],
+    "final_canvas": [
+      512,
+      512
+    ],
+    "visual_ground_row": 377,
+    "ground_note": "Lowest resting front blade/foot contact at row ~377."
+  },
+  "north": {
+    "raw_canvas": [
+      1254,
+      1254
+    ],
+    "raw_alpha32_box": [
+      166,
+      448,
+      1139,
+      1005
+    ],
+    "uniform_scale": 0.31597845601436264,
+    "resampling": "premultiplied-alpha BOX",
+    "fitted_subject_size": [
+      307,
+      176
+    ],
+    "origin": [
+      102,
+      240
+    ],
+    "final_canvas": [
+      512,
+      512
+    ],
+    "visual_ground_row": 377,
+    "ground_note": "North hind-foot contacts align with east/south at row ~377; foreshortened tail projects into foreground to row ~415."
+  }
+}

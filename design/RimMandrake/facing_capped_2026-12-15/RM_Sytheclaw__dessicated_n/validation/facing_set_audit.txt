@@ -1,0 +1,11 @@
+viewpoint check SKIPPED (--no-llm) — south camera elevation not judged
+file                                            canvas  major   cov%  fringe%       meanRGB
+north.png                                    (512, 512)    305    7.7     0.55    126,100,78
+south.png                                    (512, 512)    299    7.2     0.56     124,97,76
+east.png                                     (512, 512)    493   13.5     1.37     112,88,69
+size spread 53.1%  |  anchor drift 7.6%
+
+FLAGS:
+  FLAG size spread 53.1% > 15.0%
+/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/artpipe/facing_set_audit.py:136: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for pr, pg, pb, pa in small.getdata():

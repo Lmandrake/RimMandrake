@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3",
+    "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+    "--no-llm",
+    "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/north.png",
+    "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/south.png",
+    "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/east.png"
+  ],
+  "exit_code": 1
+}

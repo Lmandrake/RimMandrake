@@ -1,0 +1,28 @@
+FalumpasetE_north.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  22.8%   solid px 14,916
+  subject   110x226 at (73,0)  aspect 0.487
+  centroid  (129,114)
+  alpha mix clear 74.86% | fringe 2.38% | mid 1.50% | solid 0.79%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: top
+  sha256    d0115052922670d6
+
+north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  21.1%   solid px 55,416
+  subject   221x370 at (145,80)  aspect 0.597
+  centroid  (255,253)
+  alpha mix clear 78.80% | fringe 0.06% | mid 0.45% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    fcd4287a86d23c44
+
+REJECT subject height is 370px against the reference's 452px (-18%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 0.597 against the reference's 0.487 - the art was squashed, not redrawn.
+REJECT subject origin y=80 against the reference's 0 - the subject sits in a different place on the canvas.
+WARN   0.06% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+INFO   canvas 512x512 is the def's rule canvas and exactly 2x the reference's 256x256 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)
+
+3 blocking problem(s) - do not deploy this.

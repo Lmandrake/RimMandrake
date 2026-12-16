@@ -1,0 +1,26 @@
+corpse_east.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  21.5%   solid px 14,066
+  subject   250x98 at (3,81)  aspect 2.551
+  centroid  (130,130)
+  alpha mix clear 78.17% | fringe 0.37% | mid 1.14% | solid 1.19%
+  corners   [0, 0, 0, 0]
+  sha256    08aa5d316e666bbd
+
+east.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  21.2%   solid px 13,875
+  subject   245x105 at (5,73)  aspect 2.333
+  centroid  (134,131)
+  alpha mix clear 78.00% | fringe 0.82% | mid 0.92% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    bff272ab0b0eb7df
+
+REJECT subject height is 105px against the reference's 98px (+7%). A damaged variant may lose area but must still span its footprint.
+REJECT subject height exceeds the reference by 2.7% of canvas - art outside the footprint overlaps neighbouring buildings in game.
+REJECT subject aspect 2.333 against the reference's 2.551 - the art was squashed, not redrawn.
+WARN   0.82% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+3 blocking problem(s) - do not deploy this.

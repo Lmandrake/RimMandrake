@@ -1,0 +1,36 @@
+{
+  "generator": "built-in image_gen",
+  "generator_outputs": [
+    {
+      "facing": "east",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e/exec-cc38be3c-ffc6-4113-8dc1-07bc77a731ee.png",
+      "output_hint_directory": "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e",
+      "copied_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/east_raw.png",
+      "generator_sha256": "1c6123f3f2ac6487f05d45cf8b1da5035f140c2c7e24d4d4477770d29a8b9841",
+      "exists": true
+    },
+    {
+      "facing": "south",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e/exec-626f3681-ea00-4195-9023-8d67eba1c4ea.png",
+      "output_hint_directory": "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e",
+      "copied_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/south_raw.png",
+      "generator_sha256": "c1dc7ce4da1077172ec73a02280f408890241ca9092993ea70d9ab18ff747ca9",
+      "exists": true
+    },
+    {
+      "facing": "north",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e/exec-85fbe4bd-144a-41c5-86c0-eda3fbe5cafe.png",
+      "output_hint_directory": "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e",
+      "copied_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_B_n/north_raw.png",
+      "generator_sha256": "1c22e09234adee4cfeb3318eec8a07dabf0d81ac022809cc63729ed7c449e4ef",
+      "exists": true
+    }
+  ],
+  "outside_output_paths": [
+    "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e/exec-cc38be3c-ffc6-4113-8dc1-07bc77a731ee.png",
+    "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e/exec-626f3681-ea00-4195-9023-8d67eba1c4ea.png",
+    "/home/mandrake/.codex/generated_images/01a27cdc-f87e-7231-8698-b9370b30ee7e/exec-85fbe4bd-144a-41c5-86c0-eda3fbe5cafe.png"
+  ],
+  "other_outside_outputs": [],
+  "notes": "Generator-created files retained in default location; all project candidates and copied raws are inside this subject folder."
+}

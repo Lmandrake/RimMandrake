@@ -1,0 +1,76 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "gemini",
+    "model_requested": "gemini-4-neon-high",
+    "transport": "agy --print",
+    "seconds": 117.2,
+    "exit_code": 0,
+    "models_reported": []
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 49.9
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Sytheclaw__dessicated_n",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_INCONSISTENT']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []",
+  "REPLACES YOUR KEPT ART (owner card 2026-10-23 06:42) \u2014 on the next shadow sheet with a revert"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "45f0dad88845007092c3aa48ae5dfb1d19b8f01df4c307e9dc3057c48119119b",
+  "east.png": "d1afda3f17803e83afba6e614baff600e0af25249e931fce3f8dad92b21d19bc",
+  "north.png": "bb817a09c3b8a85e4c5f9c61f14a62f0174a3e67c7c4aaa8285794c9217095c4",
+  "scale.png": "4affb0d533af2108f2a631671cdf5161bdca9c840258a690c8c224165cd07453",
+  "siblings.png": "0024f880de1abdcd37d10596c8e8b16fa4ffe5b92dbc343c7646bda5b616aa53",
+  "facings.png": "05023358abcb11642cd769e758ff0a52809d53c5ae09eafea1524c440fdfe509"
+ },
+ "source_sha256": {
+  "south": "45f0dad88845007092c3aa48ae5dfb1d19b8f01df4c307e9dc3057c48119119b",
+  "east": "d1afda3f17803e83afba6e614baff600e0af25249e931fce3f8dad92b21d19bc",
+  "north": "bb817a09c3b8a85e4c5f9c61f14a62f0174a3e67c7c4aaa8285794c9217095c4",
+  "scale": "bc9f88becc004f9eda3e744753a568a4ec884018f951a753b1f1961358d9d39e",
+  "siblings_Dessicated_Sytheclaw_south": "cfe6ef6c35300167db09d51fc0486a5dbf8ee30ccee8bc6102d60a4497b0be9d",
+  "siblings_Dessicated_Sytheclaw_north": "ce746c51e85b3613e0631a2b6837229cfd0c6bf3c6e00eaa82695beadffc121c",
+  "siblings_Sytheclaw_east": "9d762e5c385723775b3c6770b3888ba78eb5fab396e390cbce6459e56499fbc9",
+  "siblings_Dessicated_Sytheclaw_east": "4d90f3f0d2d3f4e592a9decd3f27ba461baad88624807f594d03303c6a5eb569"
+ }
+}

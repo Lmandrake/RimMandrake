@@ -1,0 +1,135 @@
+{
+  "per_facing": {
+    "east": {
+      "file": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/east.png",
+      "sha256": "d1afda3f17803e83afba6e614baff600e0af25249e931fce3f8dad92b21d19bc",
+      "pixel_sha256": "464c04902f45b24ba8137236a1207f22bda12cf5ff87efe8df8d4c12bc977caa",
+      "raw_file": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/east_raw.png",
+      "raw_sha256": "4078ae4ecea9dd178d55494108bb39991a161a1a1c29c2215039b5129236d30d",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bbox_alpha32": [
+        9,
+        228,
+        503,
+        378
+      ],
+      "bbox_alpha8": [
+        9,
+        228,
+        503,
+        378
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "touches_canvas": false,
+      "fringe_percent": 1.3690948486328125,
+      "midalpha_percent": 0.79803466796875,
+      "solid_percent": 13.451766967773438,
+      "fringe_reach_fraction": 0.0,
+      "checks": {
+        "rule_canvas": true,
+        "real_alpha": true,
+        "clear_corners": true,
+        "no_canvas_contact": true,
+        "fringe_reach_within_validator_tolerance": true,
+        "midalpha_within_validator_tolerance": true
+      }
+    },
+    "south": {
+      "file": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/south.png",
+      "sha256": "45f0dad88845007092c3aa48ae5dfb1d19b8f01df4c307e9dc3057c48119119b",
+      "pixel_sha256": "0f8eb881b206f3134a1489bb3aedbff5085641122c950f389a13319c7896bc47",
+      "raw_file": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/south_raw.png",
+      "raw_sha256": "9ca116e79cbac7735ea872aee59574850467d2f9ca0b9d8fb2f4384d91d3c493",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bbox_alpha32": [
+        106,
+        218,
+        406,
+        378
+      ],
+      "bbox_alpha8": [
+        106,
+        218,
+        406,
+        378
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "touches_canvas": false,
+      "fringe_percent": 0.5573272705078125,
+      "midalpha_percent": 0.382232666015625,
+      "solid_percent": 7.175445556640625,
+      "fringe_reach_fraction": 0.0,
+      "checks": {
+        "rule_canvas": true,
+        "real_alpha": true,
+        "clear_corners": true,
+        "no_canvas_contact": true,
+        "fringe_reach_within_validator_tolerance": true,
+        "midalpha_within_validator_tolerance": true
+      }
+    },
+    "north": {
+      "file": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/north.png",
+      "sha256": "8e11cb1e368810cab249233d217303fbae5d3cd0ddad4d6b1d4cf55505901b6a",
+      "pixel_sha256": "12ce496567dd2c1e9914cf95231f57a8197bfbde2000dc898385a1eeb29d7cae",
+      "raw_file": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/north_raw.png",
+      "raw_sha256": "5fb58b26c3d8927b227e1263e9a6aab0a542d2574a2678e9c3067aba5a02df16",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bbox_alpha32": [
+        102,
+        240,
+        409,
+        416
+      ],
+      "bbox_alpha8": [
+        102,
+        240,
+        409,
+        416
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "touches_canvas": false,
+      "fringe_percent": 0.54931640625,
+      "midalpha_percent": 0.4383087158203125,
+      "solid_percent": 7.720947265625,
+      "fringe_reach_fraction": 0.0,
+      "checks": {
+        "rule_canvas": true,
+        "real_alpha": true,
+        "clear_corners": true,
+        "no_canvas_contact": true,
+        "fringe_reach_within_validator_tolerance": true,
+        "midalpha_within_validator_tolerance": true
+      }
+    }
+  },
+  "distinct_pixel_hashes": true,
+  "limits": "File health proves packaging only. It cannot prove camera elevation, corpse pose, anatomical consistency or final art quality."
+}

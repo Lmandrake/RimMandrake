@@ -1,0 +1,316 @@
+{
+  "subject": "RM_Huldu_n",
+  "target_def": "RM_Huldu",
+  "target_texpath": "Things/Pawn/Animal/RM_Huldu/RM_Huldu",
+  "status": "CANDIDATE_PENDING_PARENT_REVIEW",
+  "scope": "one whole-set redraw candidate; no installation or state changes",
+  "source_round_unchanged": 3,
+  "regen_rounds_before_escalate_read": 3,
+  "retry_counters_modified": false,
+  "reference_git_revision": "175ee425ad76aa926bb7e0287ecaf0e1300afa20",
+  "xml_path": "src/RimMandrake/WeepingStones/Defs/ThingDefs_Races/RM_StockedPoolFauna.xml",
+  "design_authority": "Current XML description overrides stale hairless/velvet skin departure brief; installed warm brown and cream palette retained. Two forearms, no rear legs, broad horizontal fluke, swimming posture.",
+  "canon": {
+    "star_wars_canon_entry": null,
+    "local_older_entry": "design/Jawa/worldbuilding/biomes/weeping_stones_stocked_pool_2026-09-24.md#2f",
+    "conflict": "Older velvet-skinned FORM conflicts with current fur-bearing XML description; current description preferred as directed."
+  },
+  "drawsize": {
+    "adult": 0.8,
+    "juvenile": 0.7,
+    "baby": 0.6
+  },
+  "canvas_rule_px": 256,
+  "generator_calls": [
+    {
+      "facing": "east",
+      "tool": "built-in image_gen.imagegen",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-396eaea5-736a-4270-b6d2-991d2637c79d.png",
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/east.png",
+      "sha256": "bb598087fc41483e39a1fca4b48c7cb0cade13b3d3084629f39b4ebe82aecc51",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/east.prompt.txt",
+      "reference_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_east.png"
+      ],
+      "transparent_background": true,
+      "selected_for_final": true
+    },
+    {
+      "facing": "south",
+      "tool": "built-in image_gen.imagegen",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-99f316bf-9f34-4db5-b7c8-21461660bfd9.png",
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/south.png",
+      "sha256": "46f3e4089e32f9d8b6ca174b5433aef94041e520d98f541e015ce8d6fcc184be",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/south.prompt.txt",
+      "reference_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/east.png"
+      ],
+      "transparent_background": true,
+      "selected_for_final": true
+    },
+    {
+      "facing": "north_attempt1",
+      "tool": "built-in image_gen.imagegen",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-7800e937-f55b-45cf-bff9-d3715191fff9.png",
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/north_attempt1.png",
+      "sha256": "229420390fa63d4e093712db2ecf4b03171324da6296040d79dec2d5fe20b816",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north.prompt.txt",
+      "reference_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/east.png"
+      ],
+      "transparent_background": true,
+      "selected_for_final": false
+    },
+    {
+      "facing": "north",
+      "tool": "built-in image_gen.imagegen",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cd5-7d84-7c22-8669-f4c4d16f26a2/exec-0c9ec625-dfef-4baa-a2fb-3ee4c8ed1a5d.png",
+      "local_raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/north.png",
+      "sha256": "43ac6c48e2955cf4f3ca9059e267684aea496479142b63d5b377825ae5871039",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north_correction.prompt.txt",
+      "reference_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/east.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/raw/south.png"
+      ],
+      "transparent_background": true,
+      "selected_for_final": true
+    }
+  ],
+  "installed_references": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_east.png",
+      "git_path": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Huldu/RM_Huldu_east.png",
+      "sha256": "308e8e9a7ddc6e5bd8b4a771ca6c07a60176e3e025e0f634df8b51ff5708cb8b"
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_south.png",
+      "git_path": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Huldu/RM_Huldu_south.png",
+      "sha256": "ff4ac1991c9362fc108a39f299a6213fe6483d38602b53830e817dd84c48e425"
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_north.png",
+      "git_path": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Huldu/RM_Huldu_north.png",
+      "sha256": "8b4148d6053d21af9f426d388cc0f5fd869f214c12286490a36648e9e3c01d99"
+    }
+  },
+  "facings": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/east.png",
+      "sha256": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96",
+      "pixel_sha256": "2af4d8fb18018e6178d601640a66875d7f665ba6853f3d3b2e73e346afabd0b2",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "raw_crop": [
+        11,
+        407,
+        1241,
+        767
+      ],
+      "resized": [
+        240,
+        70
+      ],
+      "offset": [
+        8,
+        118
+      ],
+      "canvas": [
+        256,
+        256
+      ],
+      "visible_bbox_alpha_gt16": [
+        8,
+        118,
+        248,
+        188
+      ],
+      "clear_fraction": 0.8816375732421875,
+      "faint_fraction_1_31": 0.0045928955078125,
+      "mid_fraction_32_223": 0.0085906982421875,
+      "alpha_findings": []
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/south.png",
+      "sha256": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18",
+      "pixel_sha256": "1c8e6d16f14acf61be1ee83f0d98b36df0e8a3408d96339d6295ad44e644c166",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "raw_crop": [
+        334,
+        419,
+        901,
+        925
+      ],
+      "resized": [
+        84,
+        75
+      ],
+      "offset": [
+        86,
+        113
+      ],
+      "canvas": [
+        256,
+        256
+      ],
+      "visible_bbox_alpha_gt16": [
+        86,
+        113,
+        170,
+        188
+      ],
+      "clear_fraction": 0.9422607421875,
+      "faint_fraction_1_31": 0.00201416015625,
+      "mid_fraction_32_223": 0.0051116943359375,
+      "alpha_findings": []
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north.png",
+      "sha256": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946",
+      "pixel_sha256": "b294dec7e72d29330915d4cee5de961d56759ddd22ce9a2e742c4cac59f706f2",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "raw_crop": [
+        275,
+        241,
+        979,
+        939
+      ],
+      "resized": [
+        76,
+        75
+      ],
+      "offset": [
+        90,
+        113
+      ],
+      "canvas": [
+        256,
+        256
+      ],
+      "visible_bbox_alpha_gt16": [
+        90,
+        113,
+        166,
+        188
+      ],
+      "clear_fraction": 0.946563720703125,
+      "faint_fraction_1_31": 0.0018157958984375,
+      "mid_fraction_32_223": 0.0039825439453125,
+      "alpha_findings": []
+    }
+  },
+  "conformity": "256x256 rule canvas for actual adult drawSize 0.8; uniform premultiplied area averaging, no rotations or stretching",
+  "validation": {
+    "alpha_reference_independent": {
+      "result": "no findings",
+      "tool": "art_checks.transparency_real",
+      "details": "Real RGBA, transparent corners/borders, visible silhouette contained; soft alpha antialiasing retained."
+    },
+    "distinct_pixel_hashes": true,
+    "facing_scale_lint": {
+      "verdict": "ok",
+      "flags": [],
+      "fixes": {},
+      "severity": 0.0,
+      "feet_off": {},
+      "ratios": {
+        "w_south": 0.347,
+        "e_south": 1.073,
+        "d_south": 1.073,
+        "w_north": 0.318,
+        "e_north": 1.088,
+        "d_north": 1.088,
+        "ns": 1.014,
+        "nsw": 0.916
+      }
+    },
+    "facing_set_audit": {
+      "result": "FLAG",
+      "exit_code": 1,
+      "size_spread_percent": 122.6,
+      "anchor_drift_percent": 0.0,
+      "notes": "Major-axis comparison flags natural foreshortening of a long horizontal swimmer; this flag is preserved, not waived. Palette/alpha/canvas/duplicate gates did not flag. No LLM invoked.",
+      "log": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/validation/facing_set_audit.txt"
+    },
+    "reference_sprite_validator": {
+      "result": "REJECT for each facing",
+      "commands": {
+        "east": {
+          "command": [
+            "python3",
+            "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+            "--reference",
+            "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_east.png",
+            "--candidate",
+            "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/east.png",
+            "--drawsize",
+            "0.8"
+          ],
+          "exit_code": 1,
+          "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/validation/validate_east.txt"
+        },
+        "south": {
+          "command": [
+            "python3",
+            "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+            "--reference",
+            "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_south.png",
+            "--candidate",
+            "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/south.png",
+            "--drawsize",
+            "0.8"
+          ],
+          "exit_code": 1,
+          "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/validation/validate_south.txt"
+        },
+        "north": {
+          "command": [
+            "python3",
+            "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+            "--reference",
+            "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/refs/installed_north.png",
+            "--candidate",
+            "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north.png",
+            "--drawsize",
+            "0.8"
+          ],
+          "exit_code": 1,
+          "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/validation/validate_north.txt"
+        },
+        "facing_set_audit": {
+          "command": [
+            "python3",
+            "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+            "--no-llm",
+            "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/east.png",
+            "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/south.png",
+            "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north.png"
+          ],
+          "exit_code": 1,
+          "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/validation/facing_set_audit.txt"
+        }
+      },
+      "notes": "Old reference geometry is upright. Whole-set swimming redesign changes silhouette height, aspect and origin. Logs preserve all REJECT findings and soft-fringe WARNs. These were not treated as passes."
+    },
+    "inspection": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/validation/inspection.png",
+      "performed": true,
+      "kind": "maker inspection only, not independent art_eval",
+      "observed": "East profile; south face/eyes toward viewer; north closed rear head with no face/eyes. All three use brown/cream oiled fur, two forearms, a fluke and no rear legs. Rear camera and perceived scale remain for independent review."
+    }
+  },
+  "limitations": [
+    "No independent art_eval performed; parent owns judging.",
+    "Major-axis audit FLAG and old-reference geometry REJECTs remain open; no acceptance verdict claimed.",
+    "First north was too elongated/dorsal and its fluke oversized; preserved as unselected attempt. Corrected north still merits independent camera/scale review.",
+    "RimWorld XML colour multiplier (170,110,70) will tint the texture; not changed or tested live."
+  ],
+  "outside_outputs_record": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/OUTSIDE_OUTPUTS.json"
+}

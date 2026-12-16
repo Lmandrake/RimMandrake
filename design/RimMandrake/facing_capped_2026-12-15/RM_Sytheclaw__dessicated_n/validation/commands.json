@@ -1,0 +1,63 @@
+[
+  {
+    "check": "reference sprite validator",
+    "facing": "east",
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/refs/Dessicated_Sytheclaw_east.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/east.png",
+      "--drawsize",
+      "3"
+    ],
+    "exit_code": 1,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/validation/sprite_east.txt"
+  },
+  {
+    "check": "reference sprite validator",
+    "facing": "south",
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/refs/Dessicated_Sytheclaw_south.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/south.png",
+      "--drawsize",
+      "3"
+    ],
+    "exit_code": 1,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/validation/sprite_south.txt"
+  },
+  {
+    "check": "reference sprite validator",
+    "facing": "north",
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/refs/Dessicated_Sytheclaw_north.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/north.png",
+      "--drawsize",
+      "3"
+    ],
+    "exit_code": 1,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/validation/sprite_north.txt"
+  },
+  {
+    "check": "offline facing set audit",
+    "command": [
+      "python3",
+      "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+      "--no-llm",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/north.png",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/south.png",
+      "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/east.png"
+    ],
+    "exit_code": 1,
+    "log": "design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/validation/facing_set_audit.txt"
+  }
+]

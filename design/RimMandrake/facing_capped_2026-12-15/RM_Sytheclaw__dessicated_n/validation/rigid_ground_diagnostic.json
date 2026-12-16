@@ -1,0 +1,25 @@
+{
+  "basis": "Visual inspection: north hind feet rest near row 377; the tail continues to 415. This candidate-local annotation is not installed, shared or automatically accepted.",
+  "manual_ground_rows": {
+    "north": 377
+  },
+  "result": {
+    "ratios": {
+      "w_south": 0.6045,
+      "e_south": 1.0743,
+      "d_south": 1.0743,
+      "w_north": 0.6166,
+      "e_north": 0.9257,
+      "d_north": 0.9257,
+      "ns": 0.8616,
+      "nsw": 1.0201
+    },
+    "flags": [],
+    "views": {
+      "south": "elevation",
+      "north": "elevation"
+    },
+    "severity": 0.0,
+    "fixes": {}
+  }
+}

@@ -1,0 +1,23 @@
+FalumpasetE_east.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  29.2%   solid px 19,148
+  subject   245x188 at (8,37)  aspect 1.303
+  centroid  (102,113)
+  alpha mix clear 70.13% | fringe 0.66% | mid 1.42% | solid 1.44%
+  corners   [0, 0, 0, 0]
+  sha256    eddfaf788dfc2f5b
+
+east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  30.6%   solid px 80,270
+  subject   479x370 at (17,80)  aspect 1.295
+  centroid  (197,240)
+  alpha mix clear 69.28% | fringe 0.10% | mid 0.70% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    b33e0ae942b8562b
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.10% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+INFO   canvas 512x512 is the def's rule canvas and exactly 2x the reference's 256x256 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)

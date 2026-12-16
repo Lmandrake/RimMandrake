@@ -1,0 +1,42 @@
+{
+  "canvas": [
+    512,
+    512
+  ],
+  "drawsize": 4.0,
+  "method": "Isotropic crop/resample and transparent repad; no rotation, mirroring, or drawn geometry changes. East used conform_sprite.py; south/north premultiplied-alpha BOX.",
+  "east": {
+    "script": "conform_sprite.py --no-register",
+    "reference": "refs/Dragonsnake_B_east.png"
+  },
+  "south": {
+    "visible_alpha_threshold": 16,
+    "subject_size": [
+      243,
+      130
+    ],
+    "position": [
+      134,
+      195
+    ]
+  },
+  "north": {
+    "visible_alpha_threshold": 16,
+    "raw_visible_bbox": [
+      106,
+      240,
+      1050,
+      1013
+    ],
+    "subject_size": [
+      243,
+      199
+    ],
+    "position": [
+      134,
+      126
+    ],
+    "scale": 0.2574152542372881,
+    "reason": "Front and rear total widths matched while preserving drawn aspect; flags from the greater rear height must remain visible in validation."
+  }
+}

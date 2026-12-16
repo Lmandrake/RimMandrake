@@ -1,0 +1,102 @@
+{
+  "subject": "RM_Sytheclaw__dessicated_n",
+  "run": "fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated",
+  "decision": "ACCEPT",
+  "revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Pyrelands",
+      "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_south.png",
+      "cfe6ef6c35300167db09d51fc0486a5dbf8ee30ccee8bc6102d60a4497b0be9d",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Pyrelands",
+      "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_east.png",
+      "4d90f3f0d2d3f4e592a9decd3f27ba461baad88624807f594d03303c6a5eb569",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Pyrelands",
+      "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_north.png",
+      "ce746c51e85b3613e0631a2b6837229cfd0c6bf3c6e00eaa82695beadffc121c",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "installs": [
+    {
+      "facing": "east",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/Pyrelands",
+        "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_east.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/whole_20261215_r1_reseated/east.png",
+        "--why",
+        "delegated: whole-set art-eval ACCEPT fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_east.png\", \"old\": \"4d90f3f0d2d3f4e592a9decd3f27ba461baad88624807f594d03303c6a5eb569\", \"new\": \"d1afda3f17803e83afba6e614baff600e0af25249e931fce3f8dad92b21d19bc\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_d4r2_sheet_2026-10-26.html \u2014 3 row(s)\n",
+      "previous_sha256": "4d90f3f0d2d3f4e592a9decd3f27ba461baad88624807f594d03303c6a5eb569",
+      "installed_sha256": "d1afda3f17803e83afba6e614baff600e0af25249e931fce3f8dad92b21d19bc"
+    },
+    {
+      "facing": "south",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/Pyrelands",
+        "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_south.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/whole_20261215_r1_reseated/south.png",
+        "--why",
+        "delegated: whole-set art-eval ACCEPT fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_south.png\", \"old\": \"cfe6ef6c35300167db09d51fc0486a5dbf8ee30ccee8bc6102d60a4497b0be9d\", \"new\": \"45f0dad88845007092c3aa48ae5dfb1d19b8f01df4c307e9dc3057c48119119b\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_d4r2_sheet_2026-10-26.html \u2014 3 row(s)\n",
+      "previous_sha256": "cfe6ef6c35300167db09d51fc0486a5dbf8ee30ccee8bc6102d60a4497b0be9d",
+      "installed_sha256": "45f0dad88845007092c3aa48ae5dfb1d19b8f01df4c307e9dc3057c48119119b"
+    },
+    {
+      "facing": "north",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/Pyrelands",
+        "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_north.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/whole_20261215_r1_reseated/north.png",
+        "--why",
+        "delegated: whole-set art-eval ACCEPT fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_north.png\", \"old\": \"ce746c51e85b3613e0631a2b6837229cfd0c6bf3c6e00eaa82695beadffc121c\", \"new\": \"bb817a09c3b8a85e4c5f9c61f14a62f0174a3e67c7c4aaa8285794c9217095c4\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_d4r2_sheet_2026-10-26.html \u2014 3 row(s)\n",
+      "previous_sha256": "ce746c51e85b3613e0631a2b6837229cfd0c6bf3c6e00eaa82695beadffc121c",
+      "installed_sha256": "bb817a09c3b8a85e4c5f9c61f14a62f0174a3e67c7c4aaa8285794c9217095c4"
+    }
+  ]
+}

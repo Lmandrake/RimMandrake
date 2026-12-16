@@ -1,0 +1,269 @@
+{
+  "subject": "RSW_Dragonsnake__Dragonsnake_A_n",
+  "parent_item": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS",
+  "status": "CANDIDATE_PENDING_PARENT_REVIEW",
+  "target_def": "RSW_Dragonsnake",
+  "target_texpath": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A",
+  "exact_slot_class": "living bodyGraphicData; NOT the distinct Dragonsnake_A_Swim or dessicatedBodyGraphicData slot",
+  "source_row_module": "swimmer",
+  "slot_resolution_note": "Source row module label conflicts with exact texpath; XML exact slot controls. Prepared grounded living body art, not swimming art.",
+  "drawsize_adult_cells": 4.0,
+  "shared_lifestage_drawsizes_cells": [
+    1.0,
+    2.0,
+    4.0
+  ],
+  "rule_canvas_px": 512,
+  "achieved_adult_px_per_cell": 128,
+  "generator": "built-in image_gen.imagegen, three individual calls, no sheet source",
+  "generation_count": 3,
+  "candidate_sets_generated": 1,
+  "source_round_unchanged": 3,
+  "configured_regen_rounds_before_escalate": 3,
+  "configured_retry_value_applied": false,
+  "retry_note": "Read via ./pipe settings testing.art_eval.regen_rounds_before_escalate; no additional retry rounds or state mutation.",
+  "reference_git_head": "175ee425ad76aa926bb7e0287ecaf0e1300afa20",
+  "reference_paths": [
+    "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/refs/Dragonsnake_A_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/refs/Dragonsnake_A_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/refs/Dragonsnake_A_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/refs/wookieepedia_concept_jfo.jpg"
+  ],
+  "facings": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/east.png",
+      "sha256": "c643cb5ff724f0f285e1f9e095c8456e9d5766b06d853bfa4ec25aab65141ce2",
+      "pixel_sha256": "15341973561fdc5b6483768f16ea8dd64f850d93265a6e2b0962ad20819b9a21",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        12,
+        251,
+        492,
+        350
+      ],
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/east.raw.png",
+      "raw_sha256": "6c2bffda1468244889dcf81489007d0a1a5844584ca2564ddb03bde10e7eaedd",
+      "generator_output_path": "/home/mandrake/.codex/generated_images/01a27cd1-67c6-7310-ac1f-a4ef812a3a0e/exec-f003eb48-78d5-401e-9f6e-a4d823d706d6.png",
+      "derived_from": "refs/Dragonsnake_A_east.png + refs/wookieepedia_concept_jfo.jpg",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/east.prompt.txt",
+      "conform": {
+        "raw_size": [
+          1254,
+          1254
+        ],
+        "visible_crop_alpha_gt16": [
+          14,
+          608,
+          1241,
+          860
+        ],
+        "uniform_scale": 0.39119804400978,
+        "resized_size": [
+          480,
+          99
+        ],
+        "offset": [
+          12,
+          251
+        ],
+        "target_torso_x": 344,
+        "target_foot_row_exclusive": 350,
+        "alpha_le16_pixels_cleared": 3156,
+        "resampler": "premultiplied RGBA BOX; no rotation, flip, nonuniform stretch or painted edits"
+      },
+      "old_reference_comparison_exit_code": 0
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/south.png",
+      "sha256": "c7c3ddb68fb7ff2c300bbcbffff0a73664b99f7c10c337d472ba3ec00bf51e41",
+      "pixel_sha256": "913572cac2a22272e535ce5877d01dc1b991c97ef1094cfda8f1a8c63762a351",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        61,
+        240,
+        423,
+        350
+      ],
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/south.raw.png",
+      "raw_sha256": "42cd96db7f58da37e1d785b96aef7a314f9c9e89b0d1b3e7bfd2f4dc14b19121",
+      "generator_output_path": "/home/mandrake/.codex/generated_images/01a27cd1-67c6-7310-ac1f-a4ef812a3a0e/exec-520459f6-b5b4-4fbe-af76-01c512f10cb4.png",
+      "derived_from": "east.raw.png",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/south.prompt.txt",
+      "conform": {
+        "raw_size": [
+          1388,
+          1133
+        ],
+        "visible_crop_alpha_gt16": [
+          48,
+          406,
+          1317,
+          792
+        ],
+        "uniform_scale": 0.2849740932642487,
+        "resized_size": [
+          362,
+          110
+        ],
+        "offset": [
+          61,
+          240
+        ],
+        "target_torso_x": 344,
+        "target_foot_row_exclusive": 350,
+        "alpha_le16_pixels_cleared": 1465,
+        "resampler": "premultiplied RGBA BOX; no rotation, flip, nonuniform stretch or painted edits"
+      },
+      "old_reference_comparison_exit_code": 1
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/north.png",
+      "sha256": "9c28db3a03946d3656892bebcf531974a5d9e278c8a0ca4ef9c5e911a32eedb3",
+      "pixel_sha256": "11e896e7e5ac5bebb2f9021d889fa1ddf1168c3ed4e82086fd2991ed7251c8b8",
+      "canvas": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        103,
+        240,
+        405,
+        350
+      ],
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/north.raw.png",
+      "raw_sha256": "16fc5b682f8eea23e01e32afcc0b67dcaae6c0e4e6a22f79561f3796cf6bf074",
+      "generator_output_path": "/home/mandrake/.codex/generated_images/01a27cd1-67c6-7310-ac1f-a4ef812a3a0e/exec-37df7a00-2b3d-479e-b48e-fb247a1fb131.png",
+      "derived_from": "east.raw.png",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/north.prompt.txt",
+      "conform": {
+        "raw_size": [
+          1388,
+          1133
+        ],
+        "visible_crop_alpha_gt16": [
+          107,
+          465,
+          1215,
+          868
+        ],
+        "uniform_scale": 0.2729528535980149,
+        "resized_size": [
+          302,
+          110
+        ],
+        "offset": [
+          103,
+          240
+        ],
+        "target_torso_x": 344,
+        "target_foot_row_exclusive": 350,
+        "alpha_le16_pixels_cleared": 1009,
+        "resampler": "premultiplied RGBA BOX; no rotation, flip, nonuniform stretch or painted edits"
+      },
+      "old_reference_comparison_exit_code": 1
+    }
+  },
+  "validation": {
+    "facing_scale_truth": {
+      "verdict": "ok",
+      "flags": [],
+      "fixes": {},
+      "severity": 0.0,
+      "feet_off": {},
+      "ratios": {
+        "w_south": 0.752,
+        "e_south": 1.113,
+        "d_south": 1.113,
+        "w_north": 0.629,
+        "e_north": 1.124,
+        "d_north": 1.124,
+        "ns": 1.009,
+        "nsw": 0.837
+      }
+    },
+    "alpha_boundary_findings": {
+      "east": [],
+      "south": [],
+      "north": [],
+      "duplicates": []
+    }
+  },
+  "cross_facing_bbox_audit": {
+    "command": [
+      "python3",
+      "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+      "--no-llm",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/east.png",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/south.png",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/north.png"
+    ],
+    "exit_code": 1,
+    "major_extents_px": {
+      "east": 480,
+      "south": 362,
+      "north": 302
+    },
+    "size_spread_percent": 46.7,
+    "bottom_anchor_drift_percent": 0.2,
+    "flags": [
+      "size spread 46.7% > 15.0%"
+    ],
+    "viewpoint_check": "SKIPPED --no-llm; no judge launched",
+    "interpretation": "A real flag, retained for independent parent assessment. This long animal is foreshortened in front/rear; no automatic waiver or acceptance claimed."
+  },
+  "reference_comparison_evidence": "sprite_comparison.json",
+  "reference_comparison_note": "East passed with faint-edge warning. South/north fail legacy silhouette dimensions, origin, aspect. Whole-set redraw intentionally changes old inconsistent perspectives; failures retained, not silently overridden.",
+  "visual_inspection": {
+    "performed_by": "maker only, no independent judge",
+    "images_inspected": [
+      "all four extracted references",
+      "all three raw generated views",
+      "validation_preview.png at full canvas and 32 px/cell"
+    ],
+    "observations": [
+      "East profile retains long low crocodilian design and paddle tail.",
+      "South shows both eyes and foreshortened snout toward camera.",
+      "North has no eyes, teeth or mouth; tail is swept left and head recedes away.",
+      "Same restrained olive moss, slate scales, pale underside and leaf paddle.",
+      "Front/rear shorter bbox extents remain a review concern; north camera must be independently judged."
+    ],
+    "independent_art_eval": "NOT RUN, parent responsibility",
+    "in_game_validation": "NOT RUN"
+  },
+  "outside_outputs": [
+    {
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27cd1-67c6-7310-ac1f-a4ef812a3a0e/exec-f003eb48-78d5-401e-9f6e-a4d823d706d6.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/east.raw.png"
+    },
+    {
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27cd1-67c6-7310-ac1f-a4ef812a3a0e/exec-520459f6-b5b4-4fbe-af76-01c512f10cb4.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/south.raw.png"
+    },
+    {
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27cd1-67c6-7310-ac1f-a4ef812a3a0e/exec-37df7a00-2b3d-479e-b48e-fb247a1fb131.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/north.raw.png"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "action": "initial prior-output lookup",
+      "reason": "stale documented path src/RimMandrake/Utils/artpipe_state.py absent",
+      "resolution": "Located src/RimMandrake/Utils/artpipe/artpipe_state.py via rg and successfully ran requested find flags; 27 matching raw entries."
+    }
+  ],
+  "installation": "NOT PERFORMED",
+  "publish": "NOT PERFORMED",
+  "shared_state_mutations": "NONE"
+}

@@ -1,0 +1,315 @@
+{
+  "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+  "item": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS",
+  "status": "GENERATED_WITH_VALIDATION_FLAGS_PENDING_PARENT_REVIEW",
+  "target_def": "RM_Irqit",
+  "target_texpath": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit",
+  "graphic_slot": "dessicatedBodyGraphicData",
+  "drawsize": 0.5,
+  "rule_canvas": [
+    256,
+    256
+  ],
+  "generator": "built-in image_gen.imagegen",
+  "generation_calls": 3,
+  "complete_candidate_sets": 1,
+  "derivation": {
+    "east": {
+      "references": [
+        "refs/corpse_east.png",
+        "refs/living_east.png"
+      ],
+      "role": "new master"
+    },
+    "south": {
+      "references": [
+        "east_raw.png"
+      ],
+      "role": "individually rendered front derivative"
+    },
+    "north": {
+      "references": [
+        "east_raw.png"
+      ],
+      "role": "individually rendered rear derivative"
+    }
+  },
+  "prompts": "prompts.json",
+  "references": [
+    {
+      "file": "refs/living_east.png",
+      "source": "HEAD:src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/RM_Irqit/RM_Irqit_east.png",
+      "sha256": "653e02474f0af209e47ee1056e16a1ff6e7b962422f0f3c7003030107b3984ef"
+    },
+    {
+      "file": "refs/living_south.png",
+      "source": "HEAD:src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/RM_Irqit/RM_Irqit_south.png",
+      "sha256": "a19a0052ef449a198678b550e9a2ec9ea0eb6f410ae58aa5088f1f0c8bf782a1"
+    },
+    {
+      "file": "refs/living_north.png",
+      "source": "HEAD:src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/RM_Irqit/RM_Irqit_north.png",
+      "sha256": "c9a58c80483eec8c6de738e55f9a29afc20f79d51f51b571cc5edc04daa120b7"
+    },
+    {
+      "file": "refs/corpse_east.png",
+      "source": "HEAD:src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_east.png",
+      "sha256": "e97263be3a8420326246e371ea31e232ba58baf7147b28d008c916ffbca04e7e"
+    },
+    {
+      "file": "refs/corpse_south.png",
+      "source": "HEAD:src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_south.png",
+      "sha256": "46595a23de138c32abd2a8b19ef25b7a2f7a8ab976a41f126d76c3884e373cb0"
+    },
+    {
+      "file": "refs/corpse_north.png",
+      "source": "HEAD:src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_north.png",
+      "sha256": "c11057daea27f96d2a2df7c7defbd8fd0e0fe062c5ae88fab08a58d54476427c"
+    }
+  ],
+  "canon": "No subject-specific canon folder found; RM_Irqit appears in census_no_entry.json. Invented creature; race description and installed corpse/living art used.",
+  "candidates": {
+    "east": {
+      "path": "east.png",
+      "raw_path": "east_raw.png",
+      "sha256": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc",
+      "raw_sha256": "fbb01f18ef01c82c7636009387022f86c70ffc74ade9dbe1b6ec3ce22733213d",
+      "size": [
+        256,
+        256
+      ],
+      "opaque_bbox": [
+        5,
+        73,
+        250,
+        178
+      ],
+      "opaque_coverage_pct": 20.25604248046875,
+      "faint_alpha_pct": 0.823974609375,
+      "mid_alpha_pct": 0.91552734375,
+      "checks": {
+        "rule_canvas_256": true,
+        "has_real_alpha": true,
+        "corners_clear": true,
+        "not_clipped": true,
+        "faint_fringe_under_2pct": true,
+        "midalpha_under_10pct": true,
+        "substantial_opaque_body": true
+      },
+      "all_structural_checks_pass": true,
+      "conform": {
+        "raw_size": [
+          1254,
+          1254
+        ],
+        "raw_visible_bbox": [
+          83,
+          388,
+          1137,
+          840
+        ],
+        "uniform_scale": 0.2323008849557522,
+        "placed_at": [
+          5,
+          73
+        ],
+        "placed_size": [
+          245,
+          105
+        ],
+        "canvas": [
+          256,
+          256
+        ],
+        "bottom": 178,
+        "resampling": "pnglib.resize_rgba premultiplied-alpha area averaging",
+        "rotation": 0,
+        "stretch": false
+      },
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-644a-7ed1-a439-02a60caea6c9/exec-0da8bbd9-4565-40b1-ad96-73b90f53e4cd.png"
+    },
+    "south": {
+      "path": "south.png",
+      "raw_path": "south_raw.png",
+      "sha256": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae",
+      "raw_sha256": "c3b36b152eaafb9f19df922842b643b46b5e3eae82caf7f0ce9668d5ed75e453",
+      "size": [
+        256,
+        256
+      ],
+      "opaque_bbox": [
+        62,
+        73,
+        193,
+        178
+      ],
+      "opaque_coverage_pct": 10.72540283203125,
+      "faint_alpha_pct": 0.32958984375,
+      "mid_alpha_pct": 0.59967041015625,
+      "checks": {
+        "rule_canvas_256": true,
+        "has_real_alpha": true,
+        "corners_clear": true,
+        "not_clipped": true,
+        "faint_fringe_under_2pct": true,
+        "midalpha_under_10pct": true,
+        "substantial_opaque_body": true
+      },
+      "all_structural_checks_pass": true,
+      "conform": {
+        "raw_size": [
+          1254,
+          1254
+        ],
+        "raw_visible_bbox": [
+          238,
+          255,
+          1016,
+          878
+        ],
+        "uniform_scale": 0.16853932584269662,
+        "placed_at": [
+          62,
+          73
+        ],
+        "placed_size": [
+          131,
+          105
+        ],
+        "canvas": [
+          256,
+          256
+        ],
+        "bottom": 178,
+        "resampling": "pnglib.resize_rgba premultiplied-alpha area averaging",
+        "rotation": 0,
+        "stretch": false
+      },
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-644a-7ed1-a439-02a60caea6c9/exec-34336651-e3ab-4484-863e-e934b9f15a26.png"
+    },
+    "north": {
+      "path": "north.png",
+      "raw_path": "north_raw.png",
+      "sha256": "ee7e3c7adabf846878dfa9d219afd21fadafce23f6419d9006aa8d62d1891432",
+      "raw_sha256": "5d64ee7fa6a946ddb8fbd0b02b72f72397db104209e48186fe752b0e991fac03",
+      "size": [
+        256,
+        256
+      ],
+      "opaque_bbox": [
+        67,
+        73,
+        188,
+        178
+      ],
+      "opaque_coverage_pct": 9.23309326171875,
+      "faint_alpha_pct": 0.28076171875,
+      "mid_alpha_pct": 0.60272216796875,
+      "checks": {
+        "rule_canvas_256": true,
+        "has_real_alpha": true,
+        "corners_clear": true,
+        "not_clipped": true,
+        "faint_fringe_under_2pct": true,
+        "midalpha_under_10pct": true,
+        "substantial_opaque_body": true
+      },
+      "all_structural_checks_pass": true,
+      "conform": {
+        "raw_size": [
+          1254,
+          1254
+        ],
+        "raw_visible_bbox": [
+          230,
+          266,
+          1023,
+          955
+        ],
+        "uniform_scale": 0.15239477503628446,
+        "placed_at": [
+          67,
+          73
+        ],
+        "placed_size": [
+          121,
+          105
+        ],
+        "canvas": [
+          256,
+          256
+        ],
+        "bottom": 178,
+        "resampling": "pnglib.resize_rgba premultiplied-alpha area averaging",
+        "rotation": 0,
+        "stretch": false
+      },
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cc7-644a-7ed1-a439-02a60caea6c9/exec-e7a3eca9-3657-49a9-8c47-43377ab56241.png"
+    }
+  },
+  "validation": {
+    "structural": {
+      "result": "PASS",
+      "details": "structural_validation.json"
+    },
+    "facing_scale_lint": {
+      "view": "elevation",
+      "plan": "lowslung",
+      "plan_reason": "Desiccated belly-down carcass with collapsed paddles, not standing quadruped feet",
+      "result": {
+        "verdict": "ok",
+        "flags": [],
+        "fixes": {},
+        "severity": 0.0,
+        "feet_off": {},
+        "ratios": {
+          "w_south": 0.537,
+          "e_south": 1.0,
+          "d_south": 1.0,
+          "w_north": 0.496,
+          "e_north": 1.0,
+          "d_north": 1.0,
+          "ns": 1.0,
+          "nsw": 0.924
+        }
+      }
+    },
+    "facing_set_audit": {
+      "exit_code": 1,
+      "llm": false,
+      "log": "facing_set_audit.txt",
+      "flags": [
+        "major-axis size spread 74.8% > 15%",
+        "south/east mean RGB distance 41 > 40"
+      ],
+      "interpretation": "Major-axis compares projected body length against frontal width; height and baseline match. Palette flag is a real review concern; neither flag waived."
+    },
+    "reference_sprite_validator": {
+      "result": "REJECT on each facing",
+      "details": "sprite_validation.json",
+      "logs": [
+        "validate_east.txt",
+        "validate_south.txt",
+        "validate_north.txt"
+      ],
+      "issues": "Reference geometry differs: east height +7% and aspect; south/north materially narrower with changed origin/aspect; soft alpha fringe warnings on all. Whole-set redraw is intentionally not pixel-geometry-preserving; results retained without claiming a pass."
+    },
+    "visual_self_inspection": {
+      "performed": true,
+      "preview": "validation_preview.png",
+      "observations": "East profile, south empty sockets toward viewer, north rear with face/eyes hidden. All dry, ribbed, finned corpses. Front/back fins overlap asymmetrically and palette is lighter than east; independent judgement pending."
+    },
+    "independent_art_eval": "NOT RUN per assignment",
+    "in_game": "NOT RUN; no install"
+  },
+  "retry_setting": {
+    "testing.art_eval.regen_rounds_before_escalate": 3,
+    "read_revision": 1191,
+    "applied_retries": 0,
+    "shared_round_counters_modified": false
+  },
+  "outside_outputs": "OUTSIDE_OUTPUTS.json",
+  "installed": false,
+  "source_code_modified": false,
+  "shared_state_modified": false
+}

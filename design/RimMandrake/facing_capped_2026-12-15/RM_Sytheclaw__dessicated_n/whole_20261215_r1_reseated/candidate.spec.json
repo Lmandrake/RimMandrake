@@ -1,0 +1,66 @@
+{
+  "subject": "RM_Sytheclaw__dessicated_n",
+  "label": "sytheclaw",
+  "template": "creature",
+  "module": "walker",
+  "candidate": "whole_20261215_r1_reseated",
+  "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+  "description": "Desiccated skeletal corpse of the sytheclaw, using dessicatedBodyGraphicData. Weathered grey-brown overlapping plates, exposed ribs, long plated tail, dried rust-red tissue, and serrated forelimb blades. This slot is a dried corpse, not a living predator.",
+  "tier": "RM_",
+  "invented": true,
+  "size": {
+    "drawSize": [
+      3.0,
+      3.0
+    ]
+  },
+  "source": "RimMandrake/Pyrelands/Defs/ThingDefs_Races/RM_PyrelandsPortedFauna.xml",
+  "owner_kept": true,
+  "images": {
+    "east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/whole_20261215_r1_reseated/east.png",
+    "south": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/whole_20261215_r1_reseated/south.png",
+    "north": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/whole_20261215_r1_reseated/north.png",
+    "siblings": {
+      "Dessicated_Sytheclaw_south": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/refs/Dessicated_Sytheclaw_south.png",
+      "Dessicated_Sytheclaw_north": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/refs/Dessicated_Sytheclaw_north.png",
+      "Sytheclaw_east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/refs/Sytheclaw_east.png",
+      "Dessicated_Sytheclaw_east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/refs/Dessicated_Sytheclaw_east.png"
+    },
+    "scale": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/whole_20261215_r1_reseated/scale.png"
+  },
+  "graphic_class": "Graphic_Multi",
+  "kept_install": [
+    {
+      "mod": "src/RimMandrake/Pyrelands",
+      "rel": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_south.png",
+      "sha": "cfe6ef6c35300167db09d51fc0486a5dbf8ee30ccee8bc6102d60a4497b0be9d"
+    },
+    {
+      "mod": "src/RimMandrake/Pyrelands",
+      "rel": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_east.png",
+      "sha": "4d90f3f0d2d3f4e592a9decd3f27ba461baad88624807f594d03303c6a5eb569"
+    },
+    {
+      "mod": "src/RimMandrake/Pyrelands",
+      "rel": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_north.png",
+      "sha": "ce746c51e85b3613e0631a2b6837229cfd0c6bf3c6e00eaa82695beadffc121c"
+    }
+  ],
+  "departures": [
+    "back covered in overlapping dry yellow-gold armour plates, no fur or mane",
+    "forelimbs end in long serrated blades instead of paws with claws",
+    "underside a raw furnace red that contrasts sharply with the gold plated upper body",
+    "very low-slung body held close to the ground, lower than any big cat's stance"
+  ],
+  "earth_body_named": false,
+  "body_plan": "walker",
+  "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the sytheclaw. A low-slung pack predator with dry gold plates, a furnace-red underside and serrated forelimb blades. It follows fire fronts through tall, dry grass, taking animals driven from cover by smoke. FIX from review: art_eval regen round 1; fixes: F_INCONSISTENT, DEPARTURE_MISSING, OWNER_NOTE_IGNORED, F_INCONSISTENT, F_INCONSISTENT, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted east side view): same desiccated skeletal anatomy, same proportions, same weathered colours and markings, same plate shapes, same size on the canvas, now seen in rear view, from behind. A creature sprite for RimWorld: the dessicated sytheclaw, a low-slung pack predator that has dried out to a skeleton. Rear view, seen from behind: a wide, flat rear with the hindquarters held close to the ground, hind legs bent and splayed out to the sides, and the long spiked, plated tail lying low behind, head and eyes hidden from the viewer. The back shows rusty-grey, weathered, overlapping armour plates over exposed vertebrae and rib edges, no fur or mane. Thin bone-white leg bones carry sparse dried rust-red tissue. The forelimbs, visible at the sides of the body, are bone limbs with articulated skeletal feet ending in the same dark, curved, hooked black talons as the east view. The body is held very close to the ground, lower than any big cat's stance, matching the long crouched pose of the east view. Realistic painterly vanilla RimWorld sprite style, clean dark outline, soft painted edges in a deeper shade of the local colour. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: FOOTPRINT, DEPARTURE_MISSING, F_TOPDOWN, FOOTPRINT, DEPARTURE_MISSING. A creature sprite for RimWorld: the dessicated sytheclaw, a low-slung pack predator that has dried out to a skeleton. Anatomy: the back is covered in overlapping, rusty-grey, weathered armour plates over exposed vertebrae and rib edges, with no fur or mane. Thin bone-white leg bones carry sparse dried rust-red tissue. The body is held very close to the ground, lower than any big cat's stance. Each forelimb is a bone limb that ends in a long, straight, serrated bone blade with saw-tooth notches along its edge, in place of a paw or hooked claw. The long tail is spiked and plated. View: rear view, seen from behind, from a low camera at ground height, slightly to one side. The wide hindquarters and the bent, splayed hind legs fill the foreground. The plated back is foreshortened and recedes away from the viewer along the spine. The spiked, plated tail lies low in the foreground, pointing toward the viewer. The head is turned away, with the eyes hidden. The two serrated forelimb blades show past the flanks of the body, pointing forward and outward. Composition: exactly ONE creature, centred on the canvas, the whole body visible with nothing cut off. The hind feet and tail tip rest on a single ground line, at the same vertical anchor as the front view. Style: realistic painterly vanilla RimWorld sprite, clean dark outline, soft painted edges in a deeper shade of the local colour. Fully transparent background: no ground, no water, no shadow, no text, no border.",
+  "owner_notes": [
+    "Judge the exact desiccated corpse slot against its installed corpse siblings. A dry, bony appearance is correct here."
+  ],
+  "source_artpipe_job": "arteval_RM_Sytheclaw__dessicated_s1r3_n",
+  "artpipe_job": "direct_facing_capped_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated",
+  "target_texpath": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw",
+  "description_source": "src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/RM_PyrelandsPortedFauna.xml",
+  "drawsize_source": "Current PawnKindDef graphic with exact target_texpath; largest matching life stage"
+}

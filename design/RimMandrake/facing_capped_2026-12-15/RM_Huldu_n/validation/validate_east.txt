@@ -1,0 +1,26 @@
+installed_east.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  20.7%   solid px 13,548
+  subject   251x151 at (4,56)  aspect 1.662
+  centroid  (147,140)
+  alpha mix clear 78.89% | fringe 0.43% | mid 1.13% | solid 1.05%
+  corners   [0, 0, 0, 0]
+  sha256    a460e802699112aa
+
+east.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  11.4%   solid px 7,456
+  subject   240x70 at (8,118)  aspect 3.429
+  centroid  (140,155)
+  alpha mix clear 88.16% | fringe 0.46% | mid 0.86% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    2af4d8fb18018e61
+
+REJECT subject height is 70px against the reference's 151px (-54%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 3.429 against the reference's 1.662 - the art was squashed, not redrawn.
+REJECT subject origin y=118 against the reference's 56 - the subject sits in a different place on the canvas.
+WARN   0.46% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+3 blocking problem(s) - do not deploy this.

@@ -1,0 +1,47 @@
+{
+  "east": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/refs/Dragonsnake_A_east.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/east.png",
+      "--drawsize",
+      "4"
+    ],
+    "returncode": 0,
+    "stdout": "Dragonsnake_A_east.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  7.7%   solid px 20,161\n  subject   501x99 at (5,250)  aspect 5.061\n  centroid  (291,299)\n  alpha mix clear 91.54% | fringe 0.77% | mid 0.52% | solid 0.37%\n  corners   [0, 0, 0, 0]\n  sha256    82414c23d18b7f1c\n\neast.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  7.7%   solid px 20,142\n  subject   480x99 at (12,251)  aspect 4.848\n  centroid  (283,300)\n  alpha mix clear 92.24% | fringe 0.07% | mid 0.50% | solid 0.00%\n  corners   [0, 0, 0, 0]\n  sha256    15341973561fdc5b\n\nPASS  shippable against this reference (1 warning(s) - look at it)\n",
+    "stderr": "WARN   0.07% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.\n"
+  },
+  "south": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/refs/Dragonsnake_A_south.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/south.png",
+      "--drawsize",
+      "4"
+    ],
+    "returncode": 1,
+    "stdout": "Dragonsnake_A_south.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  18.0%   solid px 47,174\n  subject   397x242 at (98,155)  aspect 1.640\n  centroid  (278,273)\n  alpha mix clear 81.47% | fringe 0.54% | mid 0.58% | solid 0.39%\n  corners   [0, 0, 0, 0]\n  sha256    8349c5c73eaf05f0\n\nsouth.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  6.3%   solid px 16,610\n  subject   362x110 at (61,240)  aspect 3.291\n  centroid  (290,297)\n  alpha mix clear 93.62% | fringe 0.04% | mid 0.37% | solid 0.00%\n  corners   [0, 0, 0, 0]\n  sha256    913572cac2a22272\n\n",
+    "stderr": "REJECT subject width is 362px against the reference's 397px (-9%). A damaged variant may lose area but must still span its footprint.\nREJECT subject height is 110px against the reference's 242px (-55%). A damaged variant may lose area but must still span its footprint.\nREJECT subject aspect 3.291 against the reference's 1.640 - the art was squashed, not redrawn.\nREJECT subject origin x=61 against the reference's 98 - the subject sits in a different place on the canvas.\nREJECT subject origin y=240 against the reference's 155 - the subject sits in a different place on the canvas.\n\n5 blocking problem(s) - do not deploy this.\n"
+  },
+  "north": {
+    "command": [
+      "python3",
+      "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+      "--reference",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/refs/Dragonsnake_A_north.png",
+      "--candidate",
+      "design/RimMandrake/facing_capped_2026-12-15/RSW_Dragonsnake__Dragonsnake_A_n/north.png",
+      "--drawsize",
+      "4"
+    ],
+    "returncode": 1,
+    "stdout": "Dragonsnake_A_north.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  16.4%   solid px 43,114\n  subject   303x358 at (111,92)  aspect 0.846\n  centroid  (260,256)\n  alpha mix clear 82.77% | fringe 0.78% | mid 0.62% | solid 0.44%\n  corners   [0, 0, 0, 0]\n  sha256    eec1f43c249097c3\n\nnorth.png\n  canvas    512x512   aspect 1.000\n  alpha     yes\n  coverage  4.5%   solid px 11,894\n  subject   302x110 at (103,240)  aspect 2.745\n  centroid  (293,311)\n  alpha mix clear 95.43% | fringe 0.03% | mid 0.28% | solid 0.00%\n  corners   [0, 0, 0, 0]\n  sha256    11e896e7e5ac5beb\n\n",
+    "stderr": "REJECT subject height is 110px against the reference's 358px (-69%). A damaged variant may lose area but must still span its footprint.\nREJECT subject aspect 2.745 against the reference's 0.846 - the art was squashed, not redrawn.\nREJECT subject origin y=240 against the reference's 92 - the subject sits in a different place on the canvas.\n\n3 blocking problem(s) - do not deploy this.\n"
+  }
+}

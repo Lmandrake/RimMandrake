@@ -1,0 +1,21 @@
+[
+  {
+    "facing": "east",
+    "argv": [
+      "/usr/bin/python3",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/WeepingStones",
+      "Things/Pawn/Animal/RM_Huldu/RM_Huldu_east.png",
+      "--file",
+      "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/east.png",
+      "--why",
+      "delegated: whole-set art-eval ACCEPT fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief; the decision record preserves revert commands."
+    ],
+    "exit_code": 2,
+    "stdout": "REFUSED: a --why alone passes the push guard only as 'delegated: art <verdict file>' (the committed verdict file's repo path as the first word, then your words; the file must exist in this clone: write it first), got 'delegated: whole-set art-eval ACCEPT fauna_capped_whole_2026'. A mechanical copy takes --reason script:<repo path of the writer> beside the --why\n",
+    "stderr": "",
+    "previous_sha256": "308e8e9a7ddc6e5bd8b4a771ca6c07a60176e3e025e0f634df8b51ff5708cb8b",
+    "installed_sha256": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96"
+  }
+]

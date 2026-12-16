@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "gemini",
+    "model_requested": "gemini-4-neon-high",
+    "transport": "agy --print",
+    "seconds": 77.5,
+    "exit_code": 0,
+    "models_reported": []
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Falumpaset__FalumpasetE",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "a8cb76ef7c0f7079bea112c444b36e162f2c0d76d2e460d6db07a1aa2feda515",
+  "east.png": "6b9cdd6f8ab3384f61fa70c21ae1a0df35a7374efde904433e3d4768c5c41400",
+  "north.png": "d6da0d6d05d109053097c5eb07659f7562b3a4b3713fefb09412f56584a83eaf",
+  "scale.png": "0c16b94fc7beb08c12185408ae5f772aac3ea78c3aaa977440521feee50068b0",
+  "siblings.png": "af10b3da99573bdf03c02753a58f71909fb4ad310d34a854cb67333d5982a402",
+  "canon_pictures.png": "f060d01dd2de713b68acaea59a68ffbf314aaa8ee44c5a7e20f6df306216fff5",
+  "facings.png": "0911ec1dae200ceeecde41269035e462827313b720dab14f757ab237cf558e91"
+ },
+ "source_sha256": {
+  "south": "a8cb76ef7c0f7079bea112c444b36e162f2c0d76d2e460d6db07a1aa2feda515",
+  "east": "6b9cdd6f8ab3384f61fa70c21ae1a0df35a7374efde904433e3d4768c5c41400",
+  "north": "d6da0d6d05d109053097c5eb07659f7562b3a4b3713fefb09412f56584a83eaf",
+  "scale": "8fcecc1488889b621eb1c559fa1902f6c147aaf71435fdf4db51129b734b06d6",
+  "siblings_FalumpasetE_east": "7bfb635d52cb35d0410d5c658e6b3d850b6d8682d3d7ab5b66083f54cb0b493a",
+  "siblings_FalumpasetE_south": "ce2f3f473c3aa0eb82a247154a3ae07b309cbefb3cd651d73012eae308187a3e",
+  "siblings_Falumpaset_east": "005cc2e9131f6f4c52cd030dee215172dcbcd58f0b0db86980b8ba6153fd8785",
+  "siblings_FalumpasetE_north": "09a688f4caf07d3306bed0b283064a4b88b33e7e89d0ee3d4664567c89c85613",
+  "canon_pictures_wookieepedia_canon_1": "e957a2591b4e6b05c150c607f623343e6759087d5247f1f0114a957d227f8842",
+  "canon_pictures_wookieepedia_canon_2": "e421b7f20a3b9668cbeb23d045f95120b91e5988dedf1bdc92216deaeb708dfe"
+ }
+}

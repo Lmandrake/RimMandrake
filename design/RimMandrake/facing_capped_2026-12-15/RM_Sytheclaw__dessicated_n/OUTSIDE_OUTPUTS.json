@@ -1,0 +1,25 @@
+{
+  "generator": "built-in image_gen.imagegen",
+  "outside_outputs": [
+    {
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27cce-1271-7e23-971a-cd25d25365ea/exec-73c4266b-3c63-4c7d-a961-86e5314957b2.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/east_raw.png",
+      "sha256": "4078ae4ecea9dd178d55494108bb39991a161a1a1c29c2215039b5129236d30d"
+    },
+    {
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27cce-1271-7e23-971a-cd25d25365ea/exec-4155671e-2256-4c9c-bf84-845d15d87e55.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/south_raw.png",
+      "sha256": "9ca116e79cbac7735ea872aee59574850467d2f9ca0b9d8fb2f4384d91d3c493"
+    },
+    {
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27cce-1271-7e23-971a-cd25d25365ea/exec-f975f409-3104-4b87-849b-6b21dd81a831.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/north_raw.png",
+      "sha256": "5fb58b26c3d8927b227e1263e9a6aab0a542d2574a2678e9c3067aba5a02df16"
+    }
+  ],
+  "other_outside_output_files": [],
+  "originals_retained": true
+}

@@ -1,0 +1,65 @@
+{
+  "subject": "RM_Huldu_n",
+  "run": "fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief",
+  "decision": "ACCEPT",
+  "revert": [],
+  "installs": [
+    {
+      "facing": "east",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/WeepingStones",
+        "Things/Pawn/Animal/RM_Huldu/RM_Huldu_east.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/east.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Huldu/RM_Huldu_east.png\", \"old\": \"308e8e9a7ddc6e5bd8b4a771ca6c07a60176e3e025e0f634df8b51ff5708cb8b\", \"new\": \"aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96\", \"old_protected\": false}\n",
+      "stderr": "",
+      "previous_sha256": "308e8e9a7ddc6e5bd8b4a771ca6c07a60176e3e025e0f634df8b51ff5708cb8b",
+      "installed_sha256": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96"
+    },
+    {
+      "facing": "south",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/WeepingStones",
+        "Things/Pawn/Animal/RM_Huldu/RM_Huldu_south.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/south.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Huldu/RM_Huldu_south.png\", \"old\": \"ff4ac1991c9362fc108a39f299a6213fe6483d38602b53830e817dd84c48e425\", \"new\": \"d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18\", \"old_protected\": false}\n",
+      "stderr": "",
+      "previous_sha256": "ff4ac1991c9362fc108a39f299a6213fe6483d38602b53830e817dd84c48e425",
+      "installed_sha256": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18"
+    },
+    {
+      "facing": "north",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimMandrake/WeepingStones",
+        "Things/Pawn/Animal/RM_Huldu/RM_Huldu_north.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Huldu_n/north.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Huldu/RM_Huldu_north.png\", \"old\": \"8b4148d6053d21af9f426d388cc0f5fd869f214c12286490a36648e9e3c01d99\", \"new\": \"fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946\", \"old_protected\": false}\n",
+      "stderr": "",
+      "previous_sha256": "8b4148d6053d21af9f426d388cc0f5fd869f214c12286490a36648e9e3c01d99",
+      "installed_sha256": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946"
+    }
+  ]
+}

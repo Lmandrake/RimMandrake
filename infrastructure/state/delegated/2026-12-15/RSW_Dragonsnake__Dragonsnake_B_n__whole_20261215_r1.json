@@ -1,0 +1,70 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "gemini",
+    "model_requested": "gemini-4-neon-high",
+    "transport": "agy --print",
+    "seconds": 127.1,
+    "exit_code": 0,
+    "models_reported": []
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Dragonsnake__Dragonsnake_B_n",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []",
+  "REPLACES YOUR KEPT ART (owner card 2026-10-23 06:42) \u2014 on the next shadow sheet with a revert"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c9d38599a0e4d86c30c27c0b6ffcb0fd3600eb4cd1c2bdae73e1ad30b78af915",
+  "east.png": "23a8949e239ed4de9491e10de4bb4b67746dab231be1c5053e8bbf99d3817b5e",
+  "north.png": "a40bb58978fb35620f31e447ca19aaf56f5ce0cd62e38326c94bcf9037227ef3",
+  "scale.png": "16e967724bf07d7566b4bc7f8b043b4f54ba3aa3a306a2e182cc3bdf7860e72b",
+  "siblings.png": "f7179c7643595ba77c410b30abfbe835ee0b3dc569b9c2b090320a780f528717",
+  "canon_pictures.png": "cce7c5a820b5aeadc50c3010969602f6f81f5f6eefc0448a5d1e608a7effc613",
+  "facings.png": "37bde5e3500007a9ea273db40d17278ee7b687121c7eb4e6dfece7f2fb2989d3"
+ },
+ "source_sha256": {
+  "south": "c9d38599a0e4d86c30c27c0b6ffcb0fd3600eb4cd1c2bdae73e1ad30b78af915",
+  "east": "5b600df2b9fb95086a5ccc49deb4b6a7144673dffd021a9d65ab6df97d4d295c",
+  "north": "a40bb58978fb35620f31e447ca19aaf56f5ce0cd62e38326c94bcf9037227ef3",
+  "scale": "235568e598cda3953675f471361c92044b240a4c17096e4002e80357ddfc268a",
+  "siblings_Dragonsnake_B_east": "ed7f44d52dcd00a4c026814549cfd62869d8e7506b7ba3cf310c774550b78afb",
+  "siblings_Dragonsnake_B_north": "61ad55ece0a92adf2c446081f22d845a446ff5eefc220b0021cbd793377ba8d8",
+  "siblings_Dragonsnake_B_south": "0759554a9756138f442e7057fc5f31f163793e80ac20badceab7998d25c40856",
+  "canon_pictures_wookieepedia_concept_jfo": "64210e06a826c0a0f58a75cc89a383cc5dd69ca1042fb24da64f8b165ee64cd7"
+ }
+}

@@ -1,0 +1,77 @@
+{
+  "east": {
+    "raw_size": [
+      1254,
+      1254
+    ],
+    "visible_crop_alpha_gt16": [
+      14,
+      608,
+      1241,
+      860
+    ],
+    "uniform_scale": 0.39119804400978,
+    "resized_size": [
+      480,
+      99
+    ],
+    "offset": [
+      12,
+      251
+    ],
+    "target_torso_x": 344,
+    "target_foot_row_exclusive": 350,
+    "alpha_le16_pixels_cleared": 3156,
+    "resampler": "premultiplied RGBA BOX; no rotation, flip, nonuniform stretch or painted edits"
+  },
+  "south": {
+    "raw_size": [
+      1388,
+      1133
+    ],
+    "visible_crop_alpha_gt16": [
+      48,
+      406,
+      1317,
+      792
+    ],
+    "uniform_scale": 0.2849740932642487,
+    "resized_size": [
+      362,
+      110
+    ],
+    "offset": [
+      61,
+      240
+    ],
+    "target_torso_x": 344,
+    "target_foot_row_exclusive": 350,
+    "alpha_le16_pixels_cleared": 1465,
+    "resampler": "premultiplied RGBA BOX; no rotation, flip, nonuniform stretch or painted edits"
+  },
+  "north": {
+    "raw_size": [
+      1388,
+      1133
+    ],
+    "visible_crop_alpha_gt16": [
+      107,
+      465,
+      1215,
+      868
+    ],
+    "uniform_scale": 0.2729528535980149,
+    "resized_size": [
+      302,
+      110
+    ],
+    "offset": [
+      103,
+      240
+    ],
+    "target_torso_x": 344,
+    "target_foot_row_exclusive": 350,
+    "alpha_le16_pixels_cleared": 1009,
+    "resampler": "premultiplied RGBA BOX; no rotation, flip, nonuniform stretch or painted edits"
+  }
+}

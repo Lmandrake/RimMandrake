@@ -1,0 +1,77 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "gemini",
+    "reused_read": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/judge_cards/wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_r2/RM_Irqit__RM_Irqit_RM_Irqit_n__whole_20261215_r2/gemini_primary_1.stdout.json",
+    "same_normalized_prompt": true,
+    "same_source_image_sha256": true,
+    "models_reported": []
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 19.5
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_INCONSISTENT']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []",
+  "REPLACES YOUR KEPT ART (owner card 2026-10-23 06:42) \u2014 on the next shadow sheet with a revert"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae",
+  "east.png": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc",
+  "north.png": "b29e3d83d6377f8223503ce83b851c6a549663b974cbe1406b9d65ea101e8c86",
+  "scale.png": "932519c1d66c31005cc5b06cba1d5c70ab109f5f2f6743adde1d8f90cba2c75c",
+  "siblings.png": "cfa4a2b10000549301dad240d0abcd84a7d79edadfc8a75c513b310652476777",
+  "facings.png": "64c34fb24c31d25f69d22bce1a8d5d833c04edb89d3e754feec09d0034fea8f2"
+ },
+ "source_sha256": {
+  "south": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae",
+  "east": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc",
+  "north": "b29e3d83d6377f8223503ce83b851c6a549663b974cbe1406b9d65ea101e8c86",
+  "scale": "2185c8290ecf90069df188ec16c852dd783ed9cbad8f5a65be3b238e34867e47",
+  "siblings_corpse_north": "c11057daea27f96d2a2df7c7defbd8fd0e0fe062c5ae88fab08a58d54476427c",
+  "siblings_living_north": "c9a58c80483eec8c6de738e55f9a29afc20f79d51f51b571cc5edc04daa120b7",
+  "siblings_corpse_east": "e97263be3a8420326246e371ea31e232ba58baf7147b28d008c916ffbca04e7e",
+  "siblings_living_east": "653e02474f0af209e47ee1056e16a1ff6e7b962422f0f3c7003030107b3984ef",
+  "siblings_living_south": "a19a0052ef449a198678b550e9a2ec9ea0eb6f410ae58aa5088f1f0c8bf782a1",
+  "siblings_corpse_south": "46595a23de138c32abd2a8b19ef25b7a2f7a8ab976a41f126d76c3884e373cb0"
+ }
+}

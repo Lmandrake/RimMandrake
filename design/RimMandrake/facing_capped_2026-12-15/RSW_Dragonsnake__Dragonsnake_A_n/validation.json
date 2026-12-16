@@ -1,0 +1,25 @@
+{
+  "facing_scale_truth": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.752,
+      "e_south": 1.113,
+      "d_south": 1.113,
+      "w_north": 0.629,
+      "e_north": 1.124,
+      "d_north": 1.124,
+      "ns": 1.009,
+      "nsw": 0.837
+    }
+  },
+  "alpha_boundary_findings": {
+    "east": [],
+    "south": [],
+    "north": [],
+    "duplicates": []
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "before": {
+    "verdict": "FLAG",
+    "flags": [
+      {
+        "facing": "north",
+        "key": "feet",
+        "value": 0.0762,
+        "band": [
+          -0.03,
+          0.03
+        ]
+      }
+    ],
+    "fixes": {
+      "north": {
+        "action": "reseat",
+        "why": "feet row +0.076 of canvas height from east's"
+      }
+    },
+    "severity": 0.076,
+    "feet_off": {
+      "north": 0.0762
+    },
+    "ratios": {
+      "w_south": 0.605,
+      "e_south": 1.074,
+      "d_south": 1.074,
+      "w_north": 0.617,
+      "e_north": 1.182,
+      "d_north": 1.182,
+      "ns": 1.101,
+      "nsw": 1.02
+    },
+    "plan": "quadruped",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw",
+    "texpath_from": "target_texpath"
+  },
+  "after": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.605,
+      "e_south": 1.074,
+      "d_south": 1.074,
+      "w_north": 0.617,
+      "e_north": 1.182,
+      "d_north": 1.182,
+      "ns": 1.101,
+      "nsw": 1.02
+    },
+    "plan": "quadruped",
+    "view": "elevation",
+    "texpath": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw",
+    "texpath_from": "target_texpath"
+  },
+  "method": "runner.facing_candidate -> facing_scale_lint.reseat; pixels translated only",
+  "intermediate_spec": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Sytheclaw__dessicated_n/.reseat-facings-ceh2ysba/candidate.spec.json"
+}

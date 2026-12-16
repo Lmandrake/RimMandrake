@@ -1,0 +1,89 @@
+{
+ "subject": "RM_Huldu_n",
+ "label": "huldu",
+ "template": "creature",
+ "module": "swimmer",
+ "candidate": "whole_20261215_r1_current_brief",
+ "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+ "description": "A long, sleek water-hunter built like an otter that took a strange turn: two short gripping arms set high on the chest, with clever hands that can pin a struggling fish or hold fast to a pen rail, and a broad horizontal fluke of a tail like a small whale's. It hunts underwater, driving prey against the rock with sweeps of that tail. When it must, it drags itself out onto land on its arms and crosses open stone in startling bounding hops off the fluke. Its coat is dense, oiled and luxurious, shedding water in sheets and drying to a deep, shifting sheen; huldu fur is beautiful enough that traders ask for it by name.",
+ "tier": "RM_",
+ "invented": true,
+ "size": {
+  "drawSize": [
+   0.8,
+   0.8
+  ]
+ },
+ "source": "RimMandrake/WeepingStones/Defs/ThingDefs_Races/RM_StockedPoolFauna.xml",
+ "owner_kept": false,
+ "graphic_class": "Graphic_Multi",
+ "departures": [
+  "two short gripping arms with hands set high on the chest",
+  "broad horizontal fluke tail like a small whale's"
+ ],
+ "earth_body_named": true,
+ "body_plan": "swimmer",
+ "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the huldu. A long, sleek water-hunter built like an otter that took a strange turn: two short gripping arms set high on the chest, with clever hands that can pin a struggling fish or hold fast to a pen rail, and a broad horizontal fluke of a tail like a small whale's. It hunts underwater, driving prey against the rock with sweeps of that tail. When it must, it drags itself out onto land on its arms and crosses open stone in startling bounding hops off the fluke. Its coat is dense, oiled and luxurious, shedding water in sheets and drying to a deep, shifting sheen; huldu fur is beautiful enough that traders ask for it by name. FIX from review: art_eval regen round 1; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING. A creature sprite for RimWorld: the huldu, shown in rear view, seen from behind, so the back, the folded comb, the haunches and the horizontal fluke face the viewer and the eyes and face are hidden. A small, compact, sleek water-hunter, forearm-length, sized to press flat along a human arm. Its whole body is covered in smooth hairless velvet skin in a deep slate-teal tone, matte and slightly damp. A distinct dorsal comb runs along the spine from the nape to the base of the tail, made of wet-looking strands folded flat against the body in a paler glossy shade. This comb is the only fur-like texture on the animal. Two short arms sit high on the chest, each ending in a long-fingered, flexible gripping hand with sucker-like pads whose fingers curl all the way round, made to cling to and wrap around a human forearm. Behind the short, rounded body, a broad horizontal whale-like fluke is spread flat as the tail. It hunts underwater, drives prey against rock with sweeps of the fluke, and can drag itself onto land on its arms and hop off the fluke. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 3; fixes: F_INCONSISTENT, OWNER_NOTE_IGNORED, F_SIZE_JUMP. Draw the SAME individual animal as the attached reference image (its accepted east view): same anatomy, same proportions, same warm brown fur colour and sheen, same cream flank markings, same tail fin shape, same size on the canvas, now seen in rear view, from behind. A creature sprite for RimWorld: the huldu, a small, sleek, forearm-length water-hunter built like an otter, with a dense, oiled, luxurious brown coat that dries to a deep, shifting sheen. In this rear view the back, the folded dorsal comb, the haunches and the tail fin face the viewer, and the eyes and face are hidden. The warm brown fur-textured back has exactly the tone and sheen of the east view, with cream showing only along the flanks at the edges of the body. A dorsal comb of wet-looking strands, in the same brown family as the coat, lies folded flat along the spine from the nape to the base of the tail. Two short arms sit high on the chest; their long-fingered, flexible gripping hands, made to cling to and wrap around a human forearm, show at the sides of the shoulders. The torso is full and rounded, filling the canvas at the same height and the same shoulder width as the south view. Behind the haunches, the tail fin is the same warm brown and the same shape as the tail in the east view, spread low behind the body and seen from behind. It hunts underwater, drives prey against rock with sweeps of the tail, and can drag itself onto land on its arms and hop off the tail. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.",
+ "kept_install": [],
+ "owner_notes": [],
+ "source_artpipe_job": "arteval_RM_Huldu_r3_n",
+ "artpipe_job": "direct_facing_capped_20261215_RM_Huldu_n_whole_20261215_r1_current_brief_r1_n",
+ "target_texpath": "Things/Pawn/Animal/RM_Huldu/RM_Huldu",
+ "description_source": "src/RimMandrake/WeepingStones/Defs/ThingDefs_Races/RM_StockedPoolFauna.xml",
+ "drawsize_source": "Current PawnKindDef graphic with exact target_texpath; largest matching life stage",
+ "canvas_px": {
+  "south": [
+   256,
+   256
+  ],
+  "east": [
+   256,
+   256
+  ],
+  "north": [
+   256,
+   256
+  ]
+ },
+ "panels": {
+  "south": "south.png",
+  "east": "east.png",
+  "north": "north.png",
+  "scale": "scale.png",
+  "siblings": "siblings.png",
+  "facings": "facings.png"
+ },
+ "image_sha256": {
+  "south.png": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18",
+  "east.png": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96",
+  "north.png": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946",
+  "scale.png": "21fcab3c3f46cd447e7fa7062efb8b76cf3ce10bd45c027be2782bc5d31a228a",
+  "siblings.png": "20fab2b526ec5543fe16818d4692bf172b603146539959daf2afbb1124d960e8",
+  "facings.png": "d302dcf1404f08812dbaa614845e5913b6e023df6f41472aa679c509218dd4e5"
+ },
+ "source_sha256": {
+  "south": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18",
+  "east": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96",
+  "north": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946",
+  "scale": "ec1441fa5ff567c96f9dea8b636b9963763245b1b39a537a35d8c614e8a29bab",
+  "siblings_installed_north": "8b4148d6053d21af9f426d388cc0f5fd869f214c12286490a36648e9e3c01d99",
+  "siblings_installed_east": "308e8e9a7ddc6e5bd8b4a771ca6c07a60176e3e025e0f634df8b51ff5708cb8b",
+  "siblings_installed_south": "ff4ac1991c9362fc108a39f299a6213fe6483d38602b53830e817dd84c48e425"
+ },
+ "gates": {
+  "alpha": {
+   "south": true,
+   "east": true,
+   "north": true
+  },
+  "visible_height_px": {
+   "south": 75,
+   "east": 70,
+   "north": 75
+  },
+  "duplicates": [],
+  "height_spread": 0.071,
+  "height_spread_flag": false
+ },
+ "card_sha": "72a9768fb16ae458"
+}

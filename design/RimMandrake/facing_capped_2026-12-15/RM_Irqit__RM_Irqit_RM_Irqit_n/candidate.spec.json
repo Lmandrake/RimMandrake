@@ -1,0 +1,47 @@
+{
+  "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+  "label": "irqit",
+  "template": "creature",
+  "module": "walker",
+  "candidate": "whole_20261215_r1",
+  "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+  "description": "The desiccated corpse of the irqit. The exact XML slot is dessicatedBodyGraphicData, Rat/RM_Irqit, drawSize 0.5. Dried tan skin and fins, exposed ribs, collapsed short paddling limbs and hollow sockets, matching the installed corpse references. The corpse is dry and bony rather than glossy and wet.",
+  "tier": "RM_",
+  "invented": true,
+  "size": {
+    "drawSize": [
+      0.5,
+      0.5
+    ]
+  },
+  "source": "RimMandrake/CrackedLands/Defs/ThingDefs_Races/RM_IrqitTarruq.xml",
+  "owner_kept": true,
+  "images": {
+    "east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/east.png",
+    "south": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/south.png",
+    "north": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/north.png",
+    "scale": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RM_Irqit__RM_Irqit_RM_Irqit_n/scale.png"
+  },
+  "graphic_class": "Graphic_Multi",
+  "departures": [
+    "palm-sized soft body with glossy wet skin",
+    "short paddling limbs for a quick scramble",
+    "no visible ears, fur or scales",
+    "clay-wet colouring of a flood-pan creature"
+  ],
+  "earth_body_named": false,
+  "body_plan": "lowslung",
+  "artpipe_job": "arteval_RM_Irqit__RM_Irqit_RM_Irqit_r3_n",
+  "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the irqit. Palm-sized and soft-bodied, glossy wet skin over a quick paddling scramble \u2014 the irqit exists as eggs in the dry clay for years, waiting. When the flood recedes, every soaked cell turns into a nursery: a sudden carpet of small frantic life between the roar and the dry. Each one breeds exactly once, lays into the wet clay, and dies as the mud stiffens. It is a living calendar of the flood, gone as completely as it arrived. FIX from review: art_eval regen round 1; fixes: F_SIZE_JUMP, DEPARTURE_MISSING, F_SIZE_JUMP, DEPARTURE_MISSING. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same silhouette, same clay-wet palette and markings, now seen in rear view, from behind, with the eyes hidden and the back, haunches and hind paddles toward the viewer. A creature sprite for RimWorld: the irqit. A palm-sized, soft-bodied flood-pan creature with a broad, flat, rounded body. Its skin is smooth, supple, clay-coloured flesh, glossy and wet, with broad bright highlights along the spine, shoulders and haunches, and soft damp folds where the limbs meet the body. Short paddling limbs splay wide on both sides. The rear view is as broad as the front view: the body spans the full canvas width, about 490 px across the paddles at this scale, with the same visible height as the side view. The torso is full and rounded, with large haunches and a wide paddle spread, the same size as the individual in the side and front views. Smooth, soft skin with a wet gloss and clay-wet colouring; no visible ears, fur or scales. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_SIZE_JUMP, DEPARTURE_MISSING, F_SIZE_JUMP, DEPARTURE_MISSING. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same silhouette, same proportions, same clay-wet tan palette and markings, same size on the canvas, now seen in rear view, from behind, with the eyes hidden and the back, haunches and hind paddles toward the viewer. A creature sprite for RimWorld: the irqit. A palm-sized, soft-bodied flood-pan creature with a broad, flat, rounded body. Its skin is smooth, supple, glossy and wet clay-coloured flesh, with soft damp folds where the limbs meet the body and a moist sheen across the whole surface. Several soft specular wet highlights, bright and slightly bluish-white, run along the spine, across the shoulders and haunches, and over the top of each hind paddle. Short paddling limbs splay wide on both sides. The rear view fills the canvas as fully as the front and side views do: the splayed hind paddles span nearly the full canvas width, about 490 px across, the same spread as the front view, and the body stands as tall as in the side view. The torso is full and rounded, with thick, bulky haunches and hind paddles of the same volume as in the accepted side view, foreshortened only by the turn of the body. No visible ears, fur or scales. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.",
+  "kept_install": [
+    {
+      "mod": "src/RimMandrake/CrackedLands",
+      "rel": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_north.png",
+      "sha": "c11057daea27f96d2a2df7c7defbd8fd0e0fe062c5ae88fab08a58d54476427c"
+    }
+  ],
+  "owner_notes": [
+    "This is the dried corpse slot, not the living irqit. Compare with the installed corpse and living references provided on the card."
+  ],
+  "target_texpath": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit"
+}

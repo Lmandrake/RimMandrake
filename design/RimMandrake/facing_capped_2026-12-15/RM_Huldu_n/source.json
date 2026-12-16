@@ -1,0 +1,36 @@
+{
+  "group": "1c_WeepingStones",
+  "row": {
+    "id": "arteval_RM_Huldu_r3_n",
+    "rimflow_item_id": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+    "target_def": "RM_Huldu",
+    "target_texpath": "Things/Pawn/Animal/RM_Huldu/RM_Huldu",
+    "facings": [
+      "north"
+    ],
+    "priority": 7,
+    "biome_neutral": true,
+    "module": "swimmer",
+    "owner_ruling": {
+      "by": "question card",
+      "item": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+      "card": "2026-10-26 card \u2192 Art audit across all creatures",
+      "row": "RM_Huldu"
+    },
+    "canvas_w": 256,
+    "canvas_h": 256,
+    "canon_reference": "/home/mandrake/rm/bench/src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Huldu/RM_Huldu_east.png",
+    "prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the huldu. A long, sleek water-hunter built like an otter that took a strange turn: two short gripping arms set high on the chest, with clever hands that can pin a struggling fish or hold fast to a pen rail, and a broad horizontal fluke of a tail like a small whale's. It hunts underwater, driving prey against the rock with sweeps of that tail. When it must, it drags itself out onto land on its arms and crosses open stone in startling bounding hops off the fluke. Its coat is dense, oiled and luxurious, shedding water in sheets and drying to a deep, shifting sheen; huldu fur is beautiful enough that traders ask for it by name. FIX from review: art_eval regen round 1; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING. A creature sprite for RimWorld: the huldu, shown in rear view, seen from behind, so the back, the folded comb, the haunches and the horizontal fluke face the viewer and the eyes and face are hidden. A small, compact, sleek water-hunter, forearm-length, sized to press flat along a human arm. Its whole body is covered in smooth hairless velvet skin in a deep slate-teal tone, matte and slightly damp. A distinct dorsal comb runs along the spine from the nape to the base of the tail, made of wet-looking strands folded flat against the body in a paler glossy shade. This comb is the only fur-like texture on the animal. Two short arms sit high on the chest, each ending in a long-fingered, flexible gripping hand with sucker-like pads whose fingers curl all the way round, made to cling to and wrap around a human forearm. Behind the short, rounded body, a broad horizontal whale-like fluke is spread flat as the tail. It hunts underwater, drives prey against rock with sweeps of the fluke, and can drag itself onto land on its arms and hop off the fluke. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 3; fixes: F_INCONSISTENT, OWNER_NOTE_IGNORED, F_SIZE_JUMP. Draw the SAME individual animal as the attached reference image (its accepted east view): same anatomy, same proportions, same warm brown fur colour and sheen, same cream flank markings, same tail fin shape, same size on the canvas, now seen in rear view, from behind. A creature sprite for RimWorld: the huldu, a small, sleek, forearm-length water-hunter built like an otter, with a dense, oiled, luxurious brown coat that dries to a deep, shifting sheen. In this rear view the back, the folded dorsal comb, the haunches and the tail fin face the viewer, and the eyes and face are hidden. The warm brown fur-textured back has exactly the tone and sheen of the east view, with cream showing only along the flanks at the edges of the body. A dorsal comb of wet-looking strands, in the same brown family as the coat, lies folded flat along the spine from the nape to the base of the tail. Two short arms sit high on the chest; their long-fingered, flexible gripping hands, made to cling to and wrap around a human forearm, show at the sides of the shoulders. The torso is full and rounded, filling the canvas at the same height and the same shoulder width as the south view. Behind the haunches, the tail fin is the same warm brown and the same shape as the tail in the east view, spread low behind the body and seen from behind. It hunts underwater, drives prey against rock with sweeps of the tail, and can drag itself onto land on its arms and hop off the tail. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border."
+  },
+  "round": 3,
+  "kind": "view",
+  "decisions": [],
+  "installed": null,
+  "reason": "N is a dorsal top-down otter (whole back, legs splayed, fluke tail down, h0.89) vs an upright S",
+  "judged": {
+    "north": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/norm/r3/RM_Huldu_n/north.png"
+  },
+  "spec": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/specs/r3/RM_Huldu_n.spec.json",
+  "done": "ESCALATE",
+  "escalated_to": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS"
+}

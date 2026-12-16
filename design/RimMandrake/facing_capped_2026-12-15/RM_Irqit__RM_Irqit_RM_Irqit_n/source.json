@@ -1,0 +1,37 @@
+{
+  "group": "1c_CrackedLands",
+  "row": {
+    "id": "arteval_RM_Irqit__RM_Irqit_RM_Irqit_r3_n",
+    "rimflow_item_id": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+    "target_def": "RM_Irqit",
+    "target_texpath": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit",
+    "facings": [
+      "north"
+    ],
+    "priority": 7,
+    "biome_neutral": true,
+    "module": "walker",
+    "owner_ruling": {
+      "by": "question card",
+      "item": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+      "card": "2026-10-26 card \u2192 Art audit across all creatures",
+      "row": "RM_Irqit"
+    },
+    "slot": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit",
+    "canvas_w": 256,
+    "canvas_h": 256,
+    "canon_reference": "/home/mandrake/rm/bench/src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_east.png",
+    "prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the irqit. Palm-sized and soft-bodied, glossy wet skin over a quick paddling scramble \u2014 the irqit exists as eggs in the dry clay for years, waiting. When the flood recedes, every soaked cell turns into a nursery: a sudden carpet of small frantic life between the roar and the dry. Each one breeds exactly once, lays into the wet clay, and dies as the mud stiffens. It is a living calendar of the flood, gone as completely as it arrived. FIX from review: art_eval regen round 1; fixes: F_SIZE_JUMP, DEPARTURE_MISSING, F_SIZE_JUMP, DEPARTURE_MISSING. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same silhouette, same clay-wet palette and markings, now seen in rear view, from behind, with the eyes hidden and the back, haunches and hind paddles toward the viewer. A creature sprite for RimWorld: the irqit. A palm-sized, soft-bodied flood-pan creature with a broad, flat, rounded body. Its skin is smooth, supple, clay-coloured flesh, glossy and wet, with broad bright highlights along the spine, shoulders and haunches, and soft damp folds where the limbs meet the body. Short paddling limbs splay wide on both sides. The rear view is as broad as the front view: the body spans the full canvas width, about 490 px across the paddles at this scale, with the same visible height as the side view. The torso is full and rounded, with large haunches and a wide paddle spread, the same size as the individual in the side and front views. Smooth, soft skin with a wet gloss and clay-wet colouring; no visible ears, fur or scales. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_SIZE_JUMP, DEPARTURE_MISSING, F_SIZE_JUMP, DEPARTURE_MISSING. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same silhouette, same proportions, same clay-wet tan palette and markings, same size on the canvas, now seen in rear view, from behind, with the eyes hidden and the back, haunches and hind paddles toward the viewer. A creature sprite for RimWorld: the irqit. A palm-sized, soft-bodied flood-pan creature with a broad, flat, rounded body. Its skin is smooth, supple, glossy and wet clay-coloured flesh, with soft damp folds where the limbs meet the body and a moist sheen across the whole surface. Several soft specular wet highlights, bright and slightly bluish-white, run along the spine, across the shoulders and haunches, and over the top of each hind paddle. Short paddling limbs splay wide on both sides. The rear view fills the canvas as fully as the front and side views do: the splayed hind paddles span nearly the full canvas width, about 490 px across, the same spread as the front view, and the body stands as tall as in the side view. The torso is full and rounded, with thick, bulky haunches and hind paddles of the same volume as in the accepted side view, foreshortened only by the turn of the body. No visible ears, fur or scales. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border."
+  },
+  "round": 3,
+  "kind": "view",
+  "decisions": [],
+  "installed": null,
+  "reason": "N is a full dorsal top-down layout (spine, four splayed flippers); S/E are low ground-level views",
+  "judged": {
+    "north": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/norm/r3/RM_Irqit__RM_Irqit_RM_Irqit_n/north.png"
+  },
+  "spec": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/specs/r3/RM_Irqit__RM_Irqit_RM_Irqit_n.spec.json",
+  "done": "ESCALATE",
+  "escalated_to": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS"
+}

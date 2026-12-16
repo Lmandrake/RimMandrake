@@ -1,0 +1,12 @@
+{
+  "verdict": "ok",
+  "flags": [],
+  "fixes": {},
+  "severity": 0.0,
+  "feet_off": {},
+  "ratios": {
+    "w_south": 0.5,
+    "e_south": 1.112,
+    "d_south": 1.112
+  }
+}

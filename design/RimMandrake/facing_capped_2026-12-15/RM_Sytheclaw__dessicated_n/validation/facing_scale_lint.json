@@ -1,0 +1,34 @@
+{
+  "verdict": "FLAG",
+  "flags": [
+    {
+      "facing": "north",
+      "key": "feet",
+      "value": 0.0762,
+      "band": [
+        -0.03,
+        0.03
+      ]
+    }
+  ],
+  "fixes": {
+    "north": {
+      "action": "reseat",
+      "why": "feet row +0.076 of canvas height from east's"
+    }
+  },
+  "severity": 0.076,
+  "feet_off": {
+    "north": 0.0762
+  },
+  "ratios": {
+    "w_south": 0.605,
+    "e_south": 1.074,
+    "d_south": 1.074,
+    "w_north": 0.617,
+    "e_north": 1.182,
+    "d_north": 1.182,
+    "ns": 1.101,
+    "nsw": 1.02
+  }
+}
