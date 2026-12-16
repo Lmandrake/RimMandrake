@@ -1,0 +1,425 @@
+{
+  "flags": [
+    {
+      "id": "F01",
+      "verdict": "false_alarm",
+      "reason": "Router is glossary-defined, and this section names `work_router.py plan --admit` and the enforcing work_router.py path. The standard exempts both definitions and pointers."
+    },
+    {
+      "id": "F02",
+      "verdict": "true_fault",
+      "reason": "The glossary defines Dispatcher, but neither it nor this section identifies Dispatch. Scheduled-role filings and another dispatch lane's filings would select different tickets for field retention."
+    },
+    {
+      "id": "F03",
+      "verdict": "false_alarm",
+      "reason": "The glossary defines Leave line, and the rule supplies its full-text path and section heading. Requiring the threshold's account/provider distinction exceeds the pointer exemption."
+    },
+    {
+      "id": "F04",
+      "verdict": "false_alarm",
+      "reason": "The section introduces Steve3 among the live games and supplies the full rule's pointer. The glossary's older machine roster does not make this introduced game name undefined."
+    },
+    {
+      "id": "F05",
+      "verdict": "false_alarm",
+      "reason": "The same numbered step explicitly says 'fresh reads of range or scene code.' That identifies the reader's subject; naming its executable is not required."
+    },
+    {
+      "id": "F06",
+      "verdict": "false_alarm",
+      "reason": "The enclosing step identifies build verification through `build_match.py loaded`, alongside the loaded-list check. The flag demands another command despite that supplied build-check pointer."
+    },
+    {
+      "id": "F07",
+      "verdict": "false_alarm",
+      "reason": "The sentence expressly forbids a reader committing in the run clone while HEAD is depended on. That git action identifies the prohibited conduct without a specialized reader definition."
+    },
+    {
+      "id": "F08",
+      "verdict": "false_alarm",
+      "reason": "The opening describes the mod's hazards being held between scenes. 'Missing hold' refers to that restraint in pass design; it need not denote the glossary's mod-launch Hold."
+    },
+    {
+      "id": "F09",
+      "verdict": "false_alarm",
+      "reason": "The section names `report_cards.py live-gate` and explains which scene gates null interferers refuse. The flag disregards those pointers and the per-scene explanation."
+    },
+    {
+      "id": "F10",
+      "verdict": "false_alarm",
+      "reason": "The following sentences explain that scene-module/import changes stale that scene, while shared-code changes stale every scene. Fingerprint is also ordinary programming terminology."
+    },
+    {
+      "id": "F11",
+      "verdict": "true_fault",
+      "reason": "Neither the section nor glossary identifies waitalive or supplies its command. The basename `out` alone cannot identify which job output contains the required interferer readings."
+    },
+    {
+      "id": "F12",
+      "verdict": "false_alarm",
+      "reason": "The repaired batch supplies the publication's object, and the section discusses its commit and git history. Nothing identifies publication outside the private repositories."
+    },
+    {
+      "id": "F13",
+      "verdict": "false_alarm",
+      "reason": "This section expressly introduces Assembly identity and names `build_match.py loaded` before the instruction. Requiring the identity-recording command adds a requirement absent from reader_brief."
+    },
+    {
+      "id": "F14",
+      "verdict": "false_alarm",
+      "reason": "The section introduces the visit as a judged run whose source payload is compared with its clone's HEAD, then describes scene refusals. That supplies the relevant operational meaning."
+    },
+    {
+      "id": "F15",
+      "verdict": "false_alarm",
+      "reason": "'Notes' is ordinary English with an explicit writing location. The section never establishes it as a replacement name for 'the run's own publishes,' so the claimed synonym is unsupported."
+    },
+    {
+      "id": "F16",
+      "verdict": "false_alarm",
+      "reason": "Git origin is exempt terminology, and the sentence supplies WRONG_BUILD detection and `maturation.py game-repair` as the response. No different action requires resolving the proposed alternative actors."
+    },
+    {
+      "id": "F17",
+      "verdict": "true_fault",
+      "reason": "This section never identifies what the fresh reads read. Code-review runs and new live-state readings require different processes, and the live-gate command identifies neither."
+    },
+    {
+      "id": "F18",
+      "verdict": "false_alarm",
+      "reason": "Quiet range carries the adjacent `range_live.py` tool pointer. The section also supplies the quiet-range boundary page and Standing saves heading; following those pointers is unnecessary."
+    },
+    {
+      "id": "F19",
+      "verdict": "false_alarm",
+      "reason": "The allowed reasons carry `range_saves.REASONS`; the section names recorded last-null results and the Standing saves boundary pointer. It requires a named interferer result, not an independently designed null test."
+    },
+    {
+      "id": "F20",
+      "verdict": "false_alarm",
+      "reason": "'Trial' has its ordinary sense of a test attempt, with 'the refused look' as its explicit antecedent. The sentence introduces no separately named Trial counter."
+    },
+    {
+      "id": "F21",
+      "verdict": "false_alarm",
+      "reason": "Binding carries the explicit `said switch` commands, and the section lists the switch's ON/OFF effects and feature boundary path. The standard accepts those pointers without further relational detail."
+    },
+    {
+      "id": "F22",
+      "verdict": "true_fault",
+      "reason": "The section defines switch effects but never identifies 'the wake.' Session-start text and a later reply hook are different places to look for the OPEN list."
+    },
+    {
+      "id": "F23",
+      "verdict": "false_alarm",
+      "reason": "The same bullet supplies the whole rule's path, heading and step in live-acceptance-design. It also states the condition directly: the running test depends on that clone's HEAD."
+    },
+    {
+      "id": "F24",
+      "verdict": "false_alarm",
+      "reason": "The next sentence explicitly routes range mechanics, configuration and execution to `references/quiet-range.md`. Requiring the library's destination directory despite that operational pointer violates the exemption."
+    },
+    {
+      "id": "F25",
+      "verdict": "false_alarm",
+      "reason": "The instruction supplies `skills/telemetry/SKILL.md` and the exact exception-query command. The armed-tier qualification belongs to that pointed-to telemetry facility; its setup need not be repeated."
+    }
+  ],
+  "unflagged": [
+    {
+      "id": "U01",
+      "verdict": "good",
+      "term": null,
+      "reason": "The enclosing step identifies held hazard switches and their declaration. This sentence additionally defines a settings scene as one whose bar writes a setting."
+    },
+    {
+      "id": "U02",
+      "verdict": "good",
+      "term": null,
+      "reason": "The opening defines counted verdict rows, the section supplies the visit command, and `SUMMARY.md` names the destination. Roots, classes and families describe ordinary fault categorization."
+    },
+    {
+      "id": "U03",
+      "verdict": "good",
+      "term": null,
+      "reason": "The selected glossary and section define Temporary Stop and its default one-day age-out. 'He' is expressly exempt."
+    },
+    {
+      "id": "U04",
+      "verdict": "good",
+      "term": null,
+      "reason": "The preceding paragraph explains that scenes share the range, save and maps; the Words paragraph identifies the visit that produces verdict rows."
+    },
+    {
+      "id": "U05",
+      "verdict": "good",
+      "term": null,
+      "reason": "'Those' refers to the immediately preceding session-close setting reversal and PauseOnLoad tick. Pronouns with that supplied antecedent are not prohibited."
+    },
+    {
+      "id": "U06",
+      "verdict": "good",
+      "term": null,
+      "reason": "Records, hashes and stamps use ordinary programming meanings; Live is glossary-defined. The following sentence directs comparison with what the game returned."
+    },
+    {
+      "id": "U07",
+      "verdict": "good",
+      "term": null,
+      "reason": "The preceding sentence identifies the decompiled source by full path and says it exists only on Archmagi. That explains both 'it' and the machine gap."
+    },
+    {
+      "id": "U08",
+      "verdict": "good",
+      "term": null,
+      "reason": "The following sentence explains random staging through generated cast, wildlife and maps, with concrete examples of the resulting faults."
+    },
+    {
+      "id": "U09",
+      "verdict": "good",
+      "term": null,
+      "reason": "Clone and HEAD are exempt git terms, and the condition explicitly identifies the dependency that prohibits publication. The opening supplies the live-scene mechanics pointer."
+    },
+    {
+      "id": "U10",
+      "verdict": "good",
+      "term": null,
+      "reason": "The following sentence names `scene_cast.py` and describes its fixed backstories, age and traits, explaining what makes the cast fixed."
+    },
+    {
+      "id": "U11",
+      "verdict": "good",
+      "term": null,
+      "reason": "The opening defines a pass as a whole-range rehearsal or visit and supplies both commands. Loading and the stated duration need no project-specific definition."
+    },
+    {
+      "id": "U12",
+      "verdict": "good",
+      "term": null,
+      "reason": "The preceding sentence defines a live acceptance pass as the live scenes deciding a mod version's locked bars. 'Whole pass' directly refers to that set."
+    },
+    {
+      "id": "U13",
+      "verdict": "good",
+      "term": null,
+      "reason": "The section defines code stamps as hashes of scene modules and imports, explains null checks, and supplies the visit command with `--scene`."
+    },
+    {
+      "id": "U14",
+      "verdict": "good",
+      "term": null,
+      "reason": "Class and instance use ordinary programming meanings, and the sentence supplies generated-cast and reload-state examples of recurring fault families."
+    },
+    {
+      "id": "U15",
+      "verdict": "good",
+      "term": null,
+      "reason": "'It' refers to the immediately preceding `skills/live-debugging-proof-harness/references/quiet-range.md` entry, which lists the rehearsal and visit mechanics."
+    },
+    {
+      "id": "U16",
+      "verdict": "good",
+      "term": null,
+      "reason": "The enforcement program is identified by its full path, and the enclosing bullet states the Temporary Stop rule it enforces."
+    },
+    {
+      "id": "U17",
+      "verdict": "missed_fault",
+      "term": "the isolated quiet-site profile",
+      "reason": "The trap def names identify the traps, but no definition or pointer identifies this profile. A saved-site configuration and a runtime hazard-isolation profile would require different setup actions."
+    },
+    {
+      "id": "U18",
+      "verdict": "good",
+      "term": null,
+      "reason": "The section introduces the pawn's job through building, operating, hauling and planting examples, then gives the concrete sowing-next-to-a-tree rule."
+    },
+    {
+      "id": "U19",
+      "verdict": "good",
+      "term": null,
+      "reason": "The parenthesis explains the lost hold through settings reversal and the named `PauseOnLoad` behavior. This supplies the hold's settings context."
+    },
+    {
+      "id": "U20",
+      "verdict": "good",
+      "term": null,
+      "reason": "The opening identifies rehearsal as staging, reading and saving the shared range. Rehearsal 50 is introduced as a measured example of loading that save."
+    },
+    {
+      "id": "U21",
+      "verdict": "good",
+      "term": null,
+      "reason": "Fault and blocking use ordinary meanings; the opening defines cost in game hours and run tokens, and the following example shows one pawn blocking 80 checks."
+    },
+    {
+      "id": "U22",
+      "verdict": "good",
+      "term": null,
+      "reason": "The glossary identifies Gimme Some Slack and FlowWorks as mods. The sentence reports a dated fault tally without introducing an actionable process name."
+    },
+    {
+      "id": "U23",
+      "verdict": "good",
+      "term": null,
+      "reason": "Module, imports and stale are programming terms. The section identifies the shared range driver and explains scene-specific versus shared-code invalidation in this sentence."
+    },
+    {
+      "id": "U24",
+      "verdict": "good",
+      "term": null,
+      "reason": "The section defines the Stage 6 visit and payload comparison. HEAD, clone and `.pytest_cache` are programming/git terms, and the sentence identifies both measured causes."
+    },
+    {
+      "id": "U25",
+      "verdict": "good",
+      "term": null,
+      "reason": "Both machines are glossary-defined, the executable has its full path, and the parenthesis explains SteveDesktop's remote-store access."
+    },
+    {
+      "id": "U26",
+      "verdict": "good",
+      "term": null,
+      "reason": "The sentence supplies `range_saves.py saves`, and the section supplies the complete standing-save rule's path and heading. The closed list need not be reproduced."
+    },
+    {
+      "id": "U27",
+      "verdict": "good",
+      "term": null,
+      "reason": "'Them' refers to the cheap checks introduced immediately before the sentence and enumerated in the section's command table."
+    },
+    {
+      "id": "U28",
+      "verdict": "good",
+      "term": null,
+      "reason": "The sentence names the telemetry skill, gives the exact deploy-event query and explains its returned fields. Deployed is also glossary-defined."
+    },
+    {
+      "id": "U29",
+      "verdict": "good",
+      "term": null,
+      "reason": "The section identifies the batch as repairs and defines passes in its opening. The sentence explicitly places publication after one pass and before the next."
+    },
+    {
+      "id": "U30",
+      "verdict": "good",
+      "term": null,
+      "reason": "The surrounding step explains scene independence, and the same section identifies the fixed-cast tool and range configuration. Maps, rectangles and reads use ordinary technical meanings."
+    },
+    {
+      "id": "U31",
+      "verdict": "good",
+      "term": null,
+      "reason": "The opening defines pass and the glossary defines Bridge. The sentence supplies the exact telemetry command for the stated timing question."
+    },
+    {
+      "id": "U32",
+      "verdict": "good",
+      "term": null,
+      "reason": "The preceding sentence introduces the 60 rehearsal attempts. The root-fault tally then supplies concrete mod faults and ordinary script, staging and environment categories."
+    },
+    {
+      "id": "U33",
+      "verdict": "good",
+      "term": null,
+      "reason": "The sentence explains session closure and settings restoration, names `guard_load_tick`, and the section supplies the lifecycle-reference path for that behavior."
+    },
+    {
+      "id": "U34",
+      "verdict": "missed_fault",
+      "term": "a null census",
+      "reason": "This section neither defines null census nor identifies its tool. A pre-staging baseline census and a later quiet-interval census could count different apparel and require different locks."
+    },
+    {
+      "id": "U35",
+      "verdict": "good",
+      "term": null,
+      "reason": "The sentence introduces LeaningScrub's visit as a historical live-test episode, while the preceding passage points to live-acceptance-design and the following text supplies the evidence path."
+    },
+    {
+      "id": "U36",
+      "verdict": "good",
+      "term": null,
+      "reason": "The opening defines attempt, and the immediately preceding instruction is 'Read a finished attempt at once.' The prohibited delay has an explicit object."
+    },
+    {
+      "id": "U37",
+      "verdict": "good",
+      "term": null,
+      "reason": "The sentence identifies derived-record examples through `build_state.md` and producer hashes. Staleness, hashes and gates use ordinary programming meanings in this historical failure example."
+    },
+    {
+      "id": "U38",
+      "verdict": "good",
+      "term": null,
+      "reason": "The sentence carries the telemetry skill path and exact limitation heading. Chunk and phase describe ordinary portions of the pass already discussed in the time ledger."
+    },
+    {
+      "id": "U39",
+      "verdict": "good",
+      "term": null,
+      "reason": "The selected glossary defines Temporary Stop and Standing hold; this section explains their parts and rules. `./pipe show` identifies the displaying command."
+    },
+    {
+      "id": "U40",
+      "verdict": "good",
+      "term": null,
+      "reason": "The following text specifies the loaded-list and build checks with commands. The opening defines the counted verdict row being written."
+    },
+    {
+      "id": "U41",
+      "verdict": "good",
+      "term": null,
+      "reason": "The preceding sentences explain session-written mod settings being restored at loads. The vine-hazard example then explains why holding those settings over the load tick matters."
+    },
+    {
+      "id": "U42",
+      "verdict": "good",
+      "term": null,
+      "reason": "'It' refers directly to the storyteller in the preceding sentence. Settings transaction and advancing game time use ordinary programming and RimWorld meanings."
+    },
+    {
+      "id": "U43",
+      "verdict": "good",
+      "term": null,
+      "reason": "The section identifies the question, its item-note command and the Conductor's answer route. The opening defines attempt, so both the answer and reporting location are supplied."
+    },
+    {
+      "id": "U44",
+      "verdict": "missed_fault",
+      "term": "settings scenes",
+      "reason": "This supplied section defines pass but not settings scenes. Scenes testing settings and scenes that write settings are different sets, so readers could order different scenes last."
+    },
+    {
+      "id": "U45",
+      "verdict": "good",
+      "term": null,
+      "reason": "The section explains chains sharing maps and leftovers, and the sentence supplies both fresh-map tool names. Its alternative uses the section's introduced bay-isolation arrangement."
+    }
+  ],
+  "summary": {
+    "flags": {
+      "true_fault": 4,
+      "false_alarm": 21,
+      "uncertain": 0,
+      "total": 25
+    },
+    "unflagged": {
+      "good": 42,
+      "missed_fault": 3,
+      "uncertain": 0,
+      "total": 45
+    },
+    "sample_false_alarms_divided_by_all_model_flags": {
+      "numerator": 21,
+      "denominator": 25,
+      "fraction": 0.84
+    }
+  },
+  "limitations": [
+    "Verdicts use only each supplied sentence, its captured opening and section, and its selected glossary. Pointer destinations were not inspected or required.",
+    "The 45 unflagged sentences sample a population of 517; faults in the remaining unflagged sentences were not audited.",
+    "The false-alarm fraction describes the 25 supplied model flags from the selected records, not all production records."
+  ]
+}
