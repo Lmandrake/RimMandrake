@@ -645,3 +645,11 @@ Later lists beside this page: `polish.md`.
 - **scan-a-full-cfg-reads-no-shipped-settings.** A setting that the cfg holds is read from the cfg; the shipped settings (`load_cfg`) are read only for a key the cfg leaves out. Tested by `selftest_list_dispatch.py::t_scan_a_full_cfg_reads_no_shipped_settings`.
 
 - **scan-gather-reads-each-mod-reading-once.** One gather reads each ticket's mod reading (`mod_work.reading`) once, whichever route asks: the ticket loop, a block's age, a parent, the join candidates, `old_facts` and `onboard_facts`. Tested by `selftest_list_dispatch.py::t_scan_gather_reads_each_mod_reading_once`.
+
+- **room-is-published-before-launches.** An applied tick writes its gathered machine figures to `reading.json`
+  before the router plan, Codex/Gemini step, router sends or Claude execution can start work. `machines_at` dates
+  those figures; existing ticket rows, counts and their `at` stay until the final reading replaces them. With no
+  previous reading the room-only reading is `partial`, with no ticket rows. A dry tick writes nothing. A run-now
+  tick refreshes room without replacing the full lane's ticket date. The completed tick keeps the original room
+  measurement date. Danger: the 2026-12-12 inline starts delayed room publication 21.5 minutes.
+  Enforced by: `selftest_list_dispatch.py::t_room_is_published_before_launches`.

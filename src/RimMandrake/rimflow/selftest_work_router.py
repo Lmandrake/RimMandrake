@@ -1422,6 +1422,20 @@ def t_a_long_tick_does_not_close_a_host_to_a_hand_launch():
     check.assertEqual(machines[R.STEVE]["slots_at"], old, machines[R.STEVE])
 
 
+    # The tick has published fresh room while its prior ticket rows retain their older date.
+    dispatch["machines_at"] = NOW
+    machines, errors, reads = run(OSError("fresh published room needs no remote read"))
+    check.assertEqual(reads, [], reads)
+    for name in (R.ARCH, R.STEVE):
+        check.assertIs(machines[name]["slots_stale"], False, machines[name])
+        check.assertEqual(machines[name]["slots_at"], NOW, machines[name])
+    # A newer ticket date must not make older machine facts fresh.
+    dispatch.update(at=NOW, machines_at=old)
+    machines, errors, reads = run(fresh)
+    check.assertEqual(len(reads), 1, reads)
+    check.assertIs(machines[R.ARCH]["slots_stale"], True, machines[R.ARCH])
+
+
 def t_lane_off_does_not_close_a_host_to_a_hand_launch():
     """2026-12-11: with the ticket lane switched off, the tick stopped reading each host's launch room
     (list_dispatch.host_facts_unread, a waste fix of that day) and published gate None with "launch room is not read".

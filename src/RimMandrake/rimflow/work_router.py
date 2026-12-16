@@ -507,8 +507,9 @@ def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False, 
         # publishes it unread. A route still needs the room: a hand launch pinned to the host was refused "gate not
         # read" and the host stood idle (2026-12-11). Such a row is read from the host here; a row that is unread for
         # another cause stays unread.
-        recent = number((dispatch or {}).get("at")) and now - dispatch["at"] <= AP.NOTICE_FRESH_S
-        slots_at = (dispatch or {}).get("at")
+        # Room is published before inline starts; the older ticket rows retain their own date until tick end.
+        slots_at = (dispatch or {}).get("machines_at", (dispatch or {}).get("at"))
+        recent = number(slots_at) and now - slots_at <= AP.NOTICE_FRESH_S
         lane_off = row.get("gate") is None and LD.ROOM_NOT_READ in str(row.get("gate_why") or "")
         # A tick that starts many runs ends long after it read each host's room, so its reading lands stale and the
         # next one too: on 2026-12-12 a tick of 21.5 min refused every hand launch "Claude slot reading is stale" for

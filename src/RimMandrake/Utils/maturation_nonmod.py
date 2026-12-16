@@ -656,7 +656,8 @@ def machines(s, now, ready_line=None):
     made reads "could not look" with its cause, never 0 or idle. No token or spend figure. Pure."""
     lane = s.get("lane") if isinstance(s.get("lane"), dict) else None
     room = (lane or {}).get("machines") if isinstance((lane or {}).get("machines"), dict) else None
-    at = " (the tick of %s)" % pac(float(lane["at"])) if lane and isinstance(lane.get("at"), (int, float)) else ""
+    room_at = (lane or {}).get("machines_at", (lane or {}).get("at"))
+    at = " (the tick of %s)" % pac(float(room_at)) if isinstance(room_at, (int, float)) else ""
     no_room = "room: could not look (the Workshop Pipeline tick's reading has no machine figures%s)" % (
         "" if lane else ": its reading could not be read")
     recs = s.get("records")

@@ -108,3 +108,9 @@ Workshop's ready rows, which apply the same rule. Tested by
 It uses the shared starter verdict for each recorded start and counts available
 points in proved reset windows with eligible waiting work. Historical gaps remain
 visible. Offline simulation uses no host, meter, provider or control writes.
+
+- **room-freshness-uses-machine-time.** `machines_of` dates slot freshness by the lane's `machines_at`, falling
+  back to `at` for older readings. Fresh room published during a tick remains usable beside older ticket rows;
+  stale room still takes the existing remote refresh path. The machine page labels room by the same date.
+  Enforced by: `selftest_work_router.py::t_a_long_tick_does_not_close_a_host_to_a_hand_launch` and
+  `selftest_list_dispatch.py::t_room_is_published_before_launches`.

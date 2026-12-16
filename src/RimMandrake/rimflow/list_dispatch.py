@@ -6158,6 +6158,16 @@ def _tick(cfg, apply, fx=None, now=None, only=None):
         off_all = None if only else lane_off(fx)    # a run-now is the Conductor's act and reads every gate
         facts = (fx["facts"](st) if "facts" in fx else
                  gather(st, now, load_lag_s=cfg.get("load_lag_s"), keep=apply, lane_off=off_all))
+        # Starts below can wait on remote launches for minutes. Publish room before any of them, keeping the
+        # previous ticket rows and their date until the completed tick replaces them. Room has its own date.
+        # Boundary: room-is-published-before-launches; selftest_list_dispatch.t_room_is_published_before_launches.
+        machines = machine_reading(cfg, facts)
+        if apply:
+            previous = _read(os.path.join(d, "reading.json"), None)
+            if not isinstance(previous, dict):
+                previous = {"schema": 1, "apply": True, "partial": True, "at": now, "at_pac": pac(now),
+                            "items": {}, "counts": {}, "launched": []}
+            _write(os.path.join(d, "reading.json"), dict(previous, machines=machines, machines_at=now))
         if "bundle_handoffs" not in facts:
             facts = dict(facts, bundle_handoffs=safe_bundle_inbox(now))
         if "close_handoffs" not in facts:
@@ -6325,7 +6335,7 @@ def _tick(cfg, apply, fx=None, now=None, only=None):
               "game_pause": _held_by(facts.get("game_pause"), rows, GAME_PAUSE_PREFIX),
               "checks": facts.get("checks"),       # the outcome checks' batch (check_once.run_many)
               "reap": reaped,                      # the dead-run chore's lines (reap_dead_lane_runs); None: it did not run
-              "machines": machine_reading(cfg, facts),
+              "machines": machines, "machines_at": now,
               "launched": [{"item": r["item"], "unit": r.get("unit"), "model": r.get("model")} for r in rows
                            if r.get("decision") == "launched"],
               "items": {r["item"]: dict({k: r.get(k) for k in ("decision", "why", "model", "unit", "need", "hold_until")

@@ -4193,13 +4193,85 @@ def t_scan_gather_reads_each_mod_reading_once():
 
 
 
+def t_room_is_published_before_launches():
+    """A launch must see this tick's room even while ticket results are still from the prior tick."""
+    import copy
+    import codex_lane as CL
+    import maturation_nonmod as MN
+    ld = LD()
+    prior = {"schema": 1, "apply": True, "at": NOW - 3600, "at_pac": ld.pac(NOW - 3600),
+             "items": {"OLD": {"decision": "live"}}, "counts": {"live": 1},
+             "machines": {"Archmagi": {"live": 99}}, "launched": []}
+    facts = {"items": {}, "runs": {}, "other_live": 0, "load": 1.0, "cores": 4,
+             "bundle_handoffs": {}, "close_handoffs": {}}
+    fx = {"facts": lambda st: copy.deepcopy(facts), "account": lambda: (True, ""),
+          "launch_providers": [], "reap_chore": lambda *a: []}
+    for only, previous in ((None, prior), (["MISSING"], prior), (None, None)):
+        with tempfile.TemporaryDirectory(prefix="ld_early_room_") as d, \
+                patch.object(ld, "sdir", return_value=d):
+            path = os.path.join(d, "reading.json")
+            if previous:
+                ld._write(path, previous)
+            seen = []
+
+            def observe(name):
+                rd = ld._read(path, {})
+                seen.append(name)
+                chk(lambda: rd.get("machines_at") == NOW and rd.get("machines") == ld.machine_reading(CFG, facts),
+                    "room is published before %s (only=%s)" % (name, only))
+                chk(lambda: rd.get("at") == (prior["at"] if previous else NOW)
+                    and rd.get("items") == (prior["items"] if previous else {})
+                    and (previous is not None or rd.get("partial") is True),
+                    "early room preserves dated ticket rows or marks missing rows partial")
+                page = MN.machines({"lane": rd, "records": []}, NOW)
+                chk(lambda: any(MN.pac(NOW) in line for m in page for line in m["lines"]),
+                    "the machine page dates room by machines_at")
+
+            def route(*a, **kw):
+                observe("router plan")
+                return {}, {}
+
+            def step(cfg, st, facts, *a):
+                observe("Codex/Gemini starts")
+                return facts, []
+
+            def sends(cfg, st, rows, *a, **kw):
+                observe("router sends")
+                return rows
+
+            def execute(*a):
+                observe("Claude execution")
+
+            with patch.object(ld, "router_reading", side_effect=route), \
+                    patch.object(ld, "router_binds_on", return_value=(False, "off")), \
+                    patch.object(CL, "step", side_effect=step), \
+                    patch.object(ld, "router_sends", side_effect=sends), \
+                    patch.object(ld, "execute", side_effect=execute):
+                final = ld.tick(dict(CFG), apply=True, fx=fx, now=NOW, only=only)
+            saved = ld._read(path, {})
+            chk(lambda: seen == (["router plan", "router sends", "Claude execution"] if only else
+                                 ["router plan", "Codex/Gemini starts", "router sends", "Claude execution"]),
+                "all start paths observed")
+            chk(lambda: saved.get("machines_at") == NOW and final.get("machines_at") == NOW,
+                "the final reading keeps the room measurement date")
+            chk(lambda: (saved["at"] == prior["at"] and "OLD" in saved["items"]) if only else
+                         (saved["at"] == NOW and saved["items"] == {} and not saved.get("partial")),
+                "run-now keeps full ticket rows; a full tick replaces preliminary rows")
+            before_dry = Path(path).read_bytes()
+            with patch.object(ld, "router_reading", return_value=(None, {})), \
+                    patch.object(CL, "step", side_effect=lambda cfg, st, facts, *a: (facts, [])):
+                ld.tick(dict(CFG), apply=False, fx=fx, now=NOW + 60, only=only)
+            chk(lambda: Path(path).read_bytes() == before_dry, "a dry tick does not publish room")
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     import run_host                      # and no host over ssh: gather() read SteveDesktop's live facts on each tick
     for _h in list(run_host.HOSTS):      # (180 ssh calls, 90 s); the doors stay, at a name that never resolves, and a
         run_host.HOSTS[_h] = "rm-selftest-no-host.invalid"     # case that needs a host's facts hands in its runner
-    for t in (t_scan_gather_reads_each_mod_reading_once,
+    for t in (t_room_is_published_before_launches,
+              t_scan_gather_reads_each_mod_reading_once,
               t_scan_a_full_cfg_reads_no_shipped_settings,
               t_scan_gather_scans_the_ledger_once_per_question,
               t_scan_game_pause_has_one_decider,
