@@ -157,6 +157,11 @@ def t_a_spent_holder_on_the_same_set_launches_nothing():
     row, launches, _ = tick(facts(), st)
     check(row.get("decision") == "holder_spent" and MOD not in launches,
           "a holder that ended with the same open set still open launches no second run", row)
+    st = {"mods": {MOD: {"holder_road_back": [{"at": NOW - 1800, "ids": [RENAME, WAITED], "item": RENAME,
+                                               "unit": "rm-holder-2", "stage": "offline_build"}]}}}
+    row, launches, _ = tick(facts(), st)
+    check(row.get("decision") == "launch" and MOD in launches,
+          "a holder run whose open set shrunk since it ran does not spend the smaller set", row)
     st = {"mods": {MOD: {"holder_road_back": [{"at": M._ts(MOVE_AT) - 60, "ids": [RENAME], "item": RENAME,
                                                "unit": "rm-holder-0", "stage": "in_game"}]}}}
     row, launches, _ = tick(facts(), st)
@@ -175,9 +180,11 @@ def t_an_item_on_a_dated_wait_is_left_out():
     check(row.get("decision") == "launch" and ids_of(row) == [RENAME],
           "an open item on a dated wait is left out of the holder's items", row)
     row, launches, _ = tick(facts(hold=hold_of(open_ids=(WAITED,), waits=w)))
-    check(row.get("decision") == "road_back_wait" and MOD not in launches and WAITED in str(row.get("waits_on"))
-          and "2026-12-02" in str(row.get("waits_on")),
-          "an item on a dated wait alone launches no run, and the line names what the mod waits on", row)
+    wo = str(row.get("waits_on"))
+    check(row.get("decision") == "road_back_wait" and MOD not in launches
+          and all(tok in wo for tok in (WAITED, "2026-12-02", "the next visit", LIVE, HUNT)),
+          "an item on a dated wait alone launches no run, and waits_on names the item, date, reason, and Stage 6 items",
+          row)
     check("road_back_wait" in AUT.WAIT, "road_back_wait is a named wait (its class is wait, never a pause)")
     check("not build work" not in str(row.get("why")), "the wait's line is not the old 'not build work'", row)
 
