@@ -16547,3 +16547,12 @@ Outcome: CLEAN
 - what: Read `selftest_filing_gate.py` whole beside `design/specs/2026-11-24-filing-gate/boundary.md` and `filing_gate.py`. `style_door.py` reads GREEN, `boundary_check.py` covers 52 of 52 promises (with `t_each_promise_of_the_page_has_its_test` confirming no orphan tests and all 52 run in `main()`), and `selftest_filing_gate.py` passes (`ALL PASS`) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat with temp-dir ledger and dispatcher state isolation. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE seat-model (1 file)   Wed Dec 16 09:12:21 PST 2026
+- files: src/RimMandrake/rimflow/seat_model.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/seat_model.py` whole beside `design/specs/2026-12-09-seat-model-in-store/boundary.md`, `src/RimMandrake/Utils/selftest_seat_model_from_store.py`, and its callers (`control.py`, `role_models.py`, `control_settings.py`, `effort.py`, `seat_restart.py`, `dispatcher.py`, `install_wt_seat_profiles.py`, `seat_loop.sh`, `messenger_loop.sh`). `style_door.py` reads GREEN, `boundary_check.py` covers 6 of 6 promises, and `selftest_seat_model_from_store.py` passes (7 tests, 0 failures) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified `set_seat` idempotency replay and `main()` exit codes (`0` / `REFUSED`). Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: Archmagi (nothing)
