@@ -1,3 +1,4 @@
 # Polish beside design/specs/2026-11-29-deploy-small-list-mods/boundary.md
 
 - `src/RimMandrake/rimflow/build_match.py` `list_repo_mods`: a small list whose `also` is not a dict reads as no `also`, not could-not-look; a Biomes member packageId that the closure reaches before `mandrake.rm.biomes` would be listed without `dest`. No current small list produces any of these (all 6 checked, 2026-11-29).
+- `src/RimMandrake/rimflow/build_match.py` `stale_list_mates_read` (L1344-L1355): if a check declares a directory that is a parent of both the mod under test and a stale list-mate (e.g. `src/RimMandrake/` or `src/`), `rerun_relation.declared` folds it into `whole=True` and omits it from `paths`, so `hit` is empty and the row still counts; no current `test_table.json` or `exercises.json` declares `src/` or `src/RimMandrake/` (checked 2026-12-16).
