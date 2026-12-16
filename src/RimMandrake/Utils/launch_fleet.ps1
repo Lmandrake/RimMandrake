@@ -117,8 +117,6 @@ public class Fleet {
     [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int t, bool repaint);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
-    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
-    [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
     [DllImport("user32.dll")] public static extern bool SystemParametersInfoW(uint a, uint b, ref RECT r, uint d);
     [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int attr, out RECT r, int size);
@@ -199,7 +197,6 @@ function Get-TermState([IntPtr]$h) {
 $work = New-Object Fleet+RECT
 [void][Fleet]::SystemParametersInfoW(0x0030, 0, [ref]$work, 0)
 $X = $work.L; $Y = $work.T
-$W = $work.R - $work.L; $H = $work.B - $work.T
 
 # Every rect below is literal — the exact DWM extended-frame-bounds
 # measured on 2026-09-05 on the 3840x2160 @200% display, per the owner's

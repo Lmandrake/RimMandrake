@@ -5,6 +5,9 @@ The promise: each tile of install_wt_seat_profiles.SEATS (one Windows Terminal p
 default -Seats list, in its $titleFor map under the profile's own name (tile_name_for: the window title the launcher
 waits for), and in its $place table. A tile missing from any of the three is a window the boot launch never opens.
 
+Second promise (waste read 95, 2026-12-16): every P/Invoke the Fleet class declares is called, and every variable the
+script assigns at its top level is read again. An unread declaration is dead code on the fleet launch path.
+
 Item RIMMANDRAKE_ADD_MESSENGER_TO_FLEET_LAUNCH_BOOT_LEFT_IT_OUT: MESSENGER joined the profiles on 2026-12-03 and not the
 launcher, so the fleet launch after the WSL power-off of 2026-12-04 started no MESSENGER window (ps, measured).
 
@@ -48,6 +51,25 @@ def parse(text):
     return seats, titles, place
 
 
+# PowerShell automatic variables set for their effect, never read back by the script.
+AUTOMATIC = {"erroractionpreference"}
+
+
+def unused(text):
+    """-> (externs declared but never called, top-level variables assigned but never read again)."""
+    externs = re.findall(r"\bextern\s+\w+\s+(\w+)\s*\(", text)
+    dead_externs = [n for n in externs if len(re.findall(r"\b" + n + r"\s*\(", text)) < 2]
+    assigned = set(re.findall(r"^\$(\w+)\s*=", text, re.M)) | set(re.findall(r";\s*\$(\w+)\s*=", text))
+    dead_vars = []
+    for v in sorted(assigned):
+        if v.lower() in AUTOMATIC:
+            continue
+        uses = re.findall(r"\$" + v + r"\b(?!\s*=[^=])", text, re.I)   # a read, not an assignment
+        if not uses:
+            dead_vars.append(v)
+    return dead_externs, dead_vars
+
+
 def main():
     try:
         text = open(PS1, encoding="utf-8").read()
@@ -67,6 +89,11 @@ def main():
         check(titles.get(t) == prof.tile_name_for(t),
               "%s's titleFor is the profile name %r (launcher has %r)" % (t, prof.tile_name_for(t), titles.get(t)))
         check(t in place, "%s has a placement rect in $place" % t)
+    dead_externs, dead_vars = unused(text)
+    check(not dead_externs, "every Fleet P/Invoke is called (unused: %s)" % dead_externs)
+    check(not dead_vars, "every top-level variable is read (unread: %s)" % dead_vars)
+    planted = text.replace("$wt = ", "$wtUnread = 1\n$wt = ", 1)
+    check(planted != text and "wtUnread" in unused(planted)[1], "a planted unread variable is seen")
     commented = text.replace("'MESSENGER', 'BENCH'", "# 'MESSENGER',\n        'BENCH'")
     commented_seats, _, _ = parse(commented)
     check(commented != text and commented_seats is not None
