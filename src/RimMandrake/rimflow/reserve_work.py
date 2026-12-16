@@ -21,6 +21,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'Utils'))
 import account_plan as AP
+import time_budget as TB
 
 PREFIX = 'RIMMANDRAKE_RESERVE_'
 SETTING = 'router.reserve_work'
@@ -313,11 +314,11 @@ def file_normal(job):
     if job['item'] not in world.items:
         subprocess.run(cmd+['file',job['item'],'--for','BENCH','--needs','offline','--provider',job['provider'],
             '--title',job['title'],'--independent','one expendable source revision; no user review',
-            '--why','Burn Mode reserve generator '+job['entry']],check=True,cwd=REPO)
+            '--why','Burn Mode reserve generator '+job['entry']],check=True,cwd=REPO,timeout=TB.PUBLISH_S)
     subprocess.run(cmd+['home',job['item'],'--home','pipeline:reserve-'+job['item'][-16:].lower(),
-        '--group','reserve-work','--flag','LOOKS CURRENT','--reason','one selected reserve source revision'],check=True,cwd=REPO)
+        '--group','reserve-work','--flag','LOOKS CURRENT','--reason','one selected reserve source revision'],check=True,cwd=REPO,timeout=TB.PUBLISH_S)
     subprocess.run(cmd+['shape',job['item'],'--enter','--publish',
-        '--why','name this small reserve source for its ordinary Work intake'],check=True,cwd=REPO)
+        '--why','name this small reserve source for its ordinary Work intake'],check=True,cwd=REPO,timeout=TB.PUBLISH_S)
 
 
 def retire_normal(job):
@@ -326,7 +327,7 @@ def retire_normal(job):
     if item and item.state in ('proposed','ready') and not item.lease:
         subprocess.run([sys.executable,str(HERE/'cli.py'),'drop',job['item'],'--reason',
             'The reserve allowance window expired before a claim; this expendable source revision is retired.',
-            '--why','reserve work cannot start after its allowance window','--publish'],check=True,cwd=REPO)
+            '--why','reserve work cannot start after its allowance window','--publish'],check=True,cwd=REPO,timeout=TB.PUBLISH_S)
 
 
 def alarm_key(account, row):
