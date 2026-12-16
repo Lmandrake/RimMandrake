@@ -65,7 +65,7 @@ class Program
         catch (Exception e) { Console.WriteLine("FAIL " + name + ": " + e.Message); failures++; }
     }
     static int failures;
-    static Pressure Claim(int age)
+    static Pressure Claim(int age, int markCount = 1)
     {
         RM_GraffitiSettings.raiderPressureEnabled = true;
         RM_GraffitiSettings.raiderPressurePush = RM_GraffitiKernel.PushDefault;
@@ -73,26 +73,29 @@ class Program
         var p = new Pressure();
         var f = new Faction();
         var map = new Map();
-        p.walls[f] = new List<Filth_Mark> { new Filth_Mark { Map = map } };
+        p.walls[f] = new List<Filth_Mark>();
+        for (int i = 0; i < markCount; i++)
+            p.walls[f].Add(new Filth_Mark { Map = map });
         p.entries.Add(new RM_PressureEntry { faction = f, map = map, since = Find.TickManager.TicksGame - age });
         p.Refresh();
         Check(p.entries[0].returnTick == -1 && p.returnsFired == 0, "Larger scheduled a return");
         return p;
     }
-    static int Delay() { return RM_GraffitiKernel.PressureReturnTicks(60000, true, RM_PressureMode.Sooner, 1, RM_GraffitiSettings.raiderPressurePush); }
+    static int Delay(int markCount = 1) { return RM_GraffitiKernel.PressureReturnTicks(60000, true, RM_PressureMode.Sooner, markCount, RM_GraffitiSettings.raiderPressurePush); }
     static void Main()
     {
         Case("sooner_flip_old_claim_waits_full_delay", () => {
+            foreach (int markCount in new[] { 1, 2 })
             foreach (float push in new[] { RM_GraffitiKernel.PushMin, RM_GraffitiKernel.PushDefault, RM_GraffitiKernel.PushMax }) {
-                var p = Claim(1200000); // older than 15/push days throughout the slider
+                var p = Claim(1200000, markCount); // older than 15/push days throughout the slider
                 RM_GraffitiSettings.raiderPressurePush = push;
-                int now = Find.TickManager.TicksGame, delay = Delay();
+                int now = Find.TickManager.TicksGame, delay = Delay(markCount);
                 p.Mode = RM_PressureMode.Sooner;
                 p.Refresh();
                 int remaining = p.entries[0].returnTick - now;
                 Check(remaining == delay && !p.entries[0].returned && p.returnsFired == 0,
-                    $"push={push} claimAge=1200000 returnIn={remaining} delay={delay} returns={p.returnsFired}");
-                Console.WriteLine($"READ old claim push={push} returnIn={remaining} delay={delay} returns={p.returnsFired}");
+                    $"marks={markCount} push={push} claimAge=1200000 returnIn={remaining} delay={delay} returns={p.returnsFired}");
+                Console.WriteLine($"READ old claim marks={markCount} push={push} returnIn={remaining} delay={delay} returns={p.returnsFired}");
             }
         });
         Case("new_sooner_claim_waits_full_delay", () => {

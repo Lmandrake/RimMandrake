@@ -464,12 +464,13 @@ def _pressure_points_read(t):
         if mode == "larger":
             with t.component("sooner_flip_mid_claim_returns_after_the_delay"):
                 if t._guard():
-                    # Age the claim past its entire return delay on the paused clock. Simulating days lets the exit marks
-                    # weather away, so it cannot decide the old-claim bug. No ticks run during this declared clock exception.
+                    # Advance halfway on the paused clock so the marks cannot weather away. Even a scheduler
+                    # counting from claim creation will show a short delay before it can dispatch a raid.
+                    # The offline harness covers expired claims with a fake FireReturn.
                     _, before = _static(t, PRESSURE_PROOF, "Read", faction)
                     if before is None:
                         raise ExpectationFailed("no clock reading before aging the pressure claim")
-                    claim_age = round(_kernel_const("SoonerBaseDays") * 60000 / float(ra.get("factor") or 1)) + 250
+                    claim_age = round(_kernel_const("SoonerBaseDays") * 60000 / float(ra.get("factor") or 1)) // 2
 
                     def clock(at):
                         r = t.bridge_call("jawa/time_set_ticks", ticks=at, timeException=True,

@@ -30,7 +30,7 @@ class SceneReadings(unittest.TestCase):
             self.assertEqual(earlier.verdict, "PASS", earlier.detail)
         return context.components[-1]
 
-    def test_sooner_flip_uses_an_expired_claim_without_simulating_away_the_marks(self):
+    def test_sooner_flip_stays_before_the_original_deadline_without_running_ticks(self):
         staged = False
 
         def held(*args, **kwargs):
@@ -41,18 +41,34 @@ class SceneReadings(unittest.TestCase):
         def static(t, typ, method, args):
             return ("OTHER faction B" if method == "Other" else "READ standing 2", 1000)
 
+        mode = "Larger"
+        scheduled = False
+
         def settings(t, args):
-            return {"on": "True", "mode": "Larger", "push": "1.5"}
+            nonlocal mode
+            if args:
+                mode = args.split(";")[1].capitalize()
+            return {"on": "True", "mode": mode, "push": "1.5"}
+
+        def refresh(t):
+            nonlocal scheduled
+            scheduled = staged and mode == "Sooner"
+            return {"letters": str(int(staged)), "letter": "Marked by A"}
+
+        def read(t, faction):
+            return {"standing": "2", "factor": "1.5", "pressured": str(faction == "A"),
+                    "returnIn": "600000" if scheduled and faction == "A" else "-"}
 
         row = self.run_to("scene_pressure_points_read", "sooner_flip_mid_claim_returns_after_the_delay",
                           _need_pressure=Mock(), _pset=settings, _held_exit=held, _static=static,
-                          _prefresh=lambda t: {"letters": str(int(staged)), "letter": "Marked by A"},
-                          _pread=lambda t, f: {"standing": "2", "factor": "1.5", "pressured": str(f == "A"), "returnIn": "600000"},
+                          _prefresh=refresh, _pread=read,
                           _ppoints=lambda t, f: (1500 if f == "A" else 1000, 1000))
         self.assertEqual(row.verdict, "PASS", row.detail)
         jumps = [c.kwargs for c in self.last_context.bridge_call.call_args_list if c.args == ("jawa/time_set_ticks",)]
         self.assertEqual(len(jumps), 2, "age and restore the paused clock")
-        self.assertGreater(jumps[0]["ticks"] - 1000, 600000, "claim must be older than its return delay")
+        self.assertEqual(jumps[0]["ticks"] - 1000, 300000, "stay halfway to the original raid deadline")
+        self.assertEqual(mode, "Larger")
+        self.assertFalse(scheduled)
         self.assertTrue(jumps[0]["timeException"])
         self.assertEqual(jumps[1]["ticks"], 1000)
         self.last_context.wait_ticks.assert_not_called()
