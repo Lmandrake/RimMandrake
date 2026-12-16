@@ -26,11 +26,10 @@ MUTANTS = {
     # a folder reads as narrow: a row that reads Source/ lands
     "blind_folders": lambda: setattr(T, "_dir_kind", lambda p: None),
     # the list is read by check, not by entry: a new whole entry on a listed check lands
-    "list_by_check": lambda: setattr(T, "refusals", lambda root, rels, listed: [
-        e for rel in rels for e in T.wholes(root, rel)
-        if not e["why"] and (e["place"], e["check"]) not in {(a, b) for a, b, _ in listed}]),
+    "list_by_check": lambda: setattr(T, "refusals", lambda found, listed: [
+        e for e in found if not e["why"] and (e["place"], e["check"]) not in {(a, b) for a, b, _ in listed}]),
     # the list's growth is never read
-    "growth_unread": lambda: setattr(T, "_base_has_list", lambda root, base: False),
+    "growth_unread": lambda: setattr(T, "base_list", lambda root, base: None),
 }
 
 fails = []
@@ -407,6 +406,24 @@ def t_a_ticket_names_one_test_or_is_marked():
            "a-ticket-names-one-test-or-is-marked: spawn records the suite fault", (r.stderr, r.stdout, events))
 
 
+def t_the_check_reads_each_file_once():
+    """The publish check parses each declaration file once and asks git two questions of the base (it resolves, and
+    what list it holds); the waste read of 2026-12-16 measured two parses of each of 601 files and three git calls."""
+    def go(root, base):
+        loads, gits = [], []
+        load, g = T._load, T._git
+        T._load = lambda r, rel: (loads.append(rel), load(r, rel))[1]
+        T._git = lambda r, *a: (gits.append(a[0]), g(r, *a))[1]
+        try:
+            lines, rc = T.check(root, base)
+        finally:
+            T._load, T._git = load, g
+        ok(rc == 0 and len(loads) == len(set(loads)) == len(T.declaration_files(root)),
+           "the-check-reads-each-file-once: one parse of each declaration file", (lines, sorted(loads)))
+        ok(len(gits) == 2, "the-check-reads-each-file-once: two git calls of the base", gits)
+    _fx(go)
+
+
 def t_the_guard_sees_its_planted_faults():
     for name in MUTANTS:
         r = subprocess.run([sys.executable, os.path.abspath(__file__), "--mutate", name], capture_output=True,
@@ -425,7 +442,7 @@ def main(argv):
              t_a_new_whole_entry_on_a_listed_check_is_refused, t_a_whole_why_is_accepted, t_exercises_and_chains_are_read,
              t_door_inputs_are_read, t_the_list_only_gets_shorter, t_a_base_with_no_list_is_the_commit_that_makes_it,
              t_could_not_look_is_exit_two, t_the_tools_that_add_rows_refuse, t_the_edit_hook_returns_the_fault_to_the_run,
-             t_the_census_counts_each_place, t_a_ticket_names_one_test_or_is_marked)
+             t_the_census_counts_each_place, t_a_ticket_names_one_test_or_is_marked, t_the_check_reads_each_file_once)
     if "--mutate" in argv:
         MUTANTS[argv[argv.index("--mutate") + 1]]()
     for t in cases:

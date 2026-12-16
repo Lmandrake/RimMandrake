@@ -274,13 +274,13 @@ def _git(root, *a):
 
 
 def base_list(root, base):
-    """-> the list's entries on the base commit; an empty set when the base has no list (the commit that makes it).
+    """-> the list's entries on the base commit; None when the base has no list (the commit that makes it).
     Raises CouldNotLook when git cannot resolve the base."""
     rc, _ = _git(root, "rev-parse", "--verify", "--quiet", base + "^{commit}")
     if rc != 0:
         raise CouldNotLook("git cannot resolve the base %s, so the list's growth was not read" % base)
     rc, out = _git(root, "show", "%s:%s" % (base, LIST))
-    return read_list(out) if rc == 0 else set()
+    return read_list(out) if rc == 0 else None
 
 
 # ---- the refusal ----------------------------------------------------------------------------------------------------
@@ -304,15 +304,9 @@ def path_to_pass(e):
             "%s (%s)" % (narrow, why_where, PAGE))
 
 
-def refusals(root, rels, listed):
-    """-> the entries of these files that name a whole unit, carry no whole_why and are not on the list."""
-    out = []
-    for rel in rels:
-        for e in wholes(root, rel):
-            if e["why"] or (e["place"], e["check"], e["entry"]) in listed:
-                continue
-            out.append(e)
-    return out
+def refusals(found, listed):
+    """-> the whole-unit entries (`wholes` of each file read) that carry no whole_why and are not on the list."""
+    return [e for e in found if not e["why"] and (e["place"], e["check"], e["entry"]) not in listed]
 
 
 def say(e):
@@ -335,18 +329,19 @@ def check(root, base="origin/main", rels=None):
     """-> (lines, rc): the publish check, or one file's check (rels given, base None)."""
     listed = current_list(root)
     rels = declaration_files(root) if rels is None else rels
-    bad = refusals(root, rels, listed)
+    found = [e for rel in rels for e in wholes(root, rel)]     # each file parsed once
+    bad = refusals(found, listed)
     lines = [say(e) for e in bad]
     grown = set()
     if base:
         was = base_list(root, base)                 # raises CouldNotLook when git cannot resolve the base
-        if _base_has_list(root, base):              # a base with no list: this commit makes the list
+        if was is not None:                         # a base with no list: this commit makes the list
             grown = listed - was
         for pl, ch, en in sorted(grown):
             lines.append("REFUSED  %s: (%s, %s, %r) is new on the list, and the list may only get shorter. Path to "
                          "pass: take the line off the list and narrow the entry, or write its reason in %s (%s)"
                          % (LIST, pl, ch, en, WHY, PAGE))
-    held = {(e["place"], e["check"], e["entry"]) for rel in rels for e in wholes(root, rel)}
+    held = {(e["place"], e["check"], e["entry"]) for e in found}
     stale = len([k for k in listed if k[0] in rels and k not in held])
     if stale:
         lines.append("NOTE  %d list entr%s no longer declared: `python3 src/RimMandrake/rimflow/tests_name_their_part.py "
@@ -354,11 +349,6 @@ def check(root, base="origin/main", rels=None):
     n = len(bad) + len(grown)
     lines.append("tests name their part: %d declaration file(s) read, %d refused" % (len(rels), n))
     return lines, (1 if n else 0)
-
-
-def _base_has_list(root, base):
-    rc, _ = _git(root, "cat-file", "-e", "%s:%s" % (base, LIST))
-    return rc == 0
 
 
 def refuse_rows(rows, place, root=REPO):
