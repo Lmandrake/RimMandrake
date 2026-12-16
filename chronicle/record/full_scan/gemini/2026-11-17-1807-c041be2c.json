@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1807-c041be2c",
+ "record_path": "conversations/2026-11-17-1807-c041be2c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:08:28-0800",
+   "seconds": 106.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5d7b1095f2ef362755c47288ad2c3eed1f40a0946e6f9d961e6c3c5be9f3cedd",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"GPT answered with three ways to move testing offline, and the doc is published at `a2e5479d0d`: `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\specs\\\\2026-11-17-offline-testing-with-real-game-code-gpt-brainstorm.md`.\",\n      \"line\": 928\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"**A bug the helper introduced and fixed:** removing the limit broke the queue's repeat guard. That is fixed and tested at `cf7351004c`, and all nine deliberately broken copies are caught.\",\n      \"line\": 991\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Drop 11-14 limits, old rule. Clear its limitations. We are remeasuring it for a brand new pipeline. Don't keep telling me we can't do things when it's from pre-maturation pipeline decisions. Those old decisions are unlikely to be relevant anymore. At least suspect it and ask before refusing.\",\n      \"line\": 601\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The 11-14 limit on SteveDesktop is gone, and token-free game tests are running on it now.\",\n      \"line\": 983\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 75,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Account burn and switching rules\",\n    \"Offline testing with real game code\",\n    \"SteveDesktop CPU soak and test queue\",\n    \"Pipeline automation and standing rulings\",\n    \"Codex code reviews and urgent fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Please pause to only one mod at a time to slow the burn\",\n    \"line\": 263\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"This is dumb. It's not even an item at all. Just save the test in a file and reload... We shouldn't be judging Test Reset as a mod deliverable.\",\n      \"line\": 326\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Why do we want to keep it free of game CODE? Wouldn't it be even better if it links into the actual game code, so long as it's still offline?\",\n      \"line\": 782\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The mistake was mine twice over: the earlier helper refused on the old card, and I relayed that as a fact instead of questioning it. Nothing is queued yet; I will report the job list when it lands.\",\n      \"line\": 622\n    }\n  ],\n  \"project_state\": \"The RimWorld mod project's Maturation Pipeline is actively rescuing Explosive Knockback and advancing Pyrelands and Graffiti while throttling to one run at a time for tight weekly Claude and Codex quotas, opening SteveDesktop for token-free live tests alongside a CPU soak, fixing newly surfaced pipeline bugs, and exploring offline testing against decompiled game code.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7991b97708a376836b5f60e90ad1bc25cd3f26dfe9a6414e44bf8c2e513f1cd5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "GPT answered with three ways to move testing offline, and the doc is published at `a2e5479d0d`: `D:\\Luke\\dev\\RimMandrake\\design\\specs\\2026-11-17-offline-testing-with-real-game-code-gpt-brainstorm.md`.",
+    "line": 928
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**A bug the helper introduced and fixed:** removing the limit broke the queue's repeat guard. That is fixed and tested at `cf7351004c`, and all nine deliberately broken copies are caught.",
+    "line": 991
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Drop 11-14 limits, old rule. Clear its limitations. We are remeasuring it for a brand new pipeline. Don't keep telling me we can't do things when it's from pre-maturation pipeline decisions. Those old decisions are unlikely to be relevant anymore. At least suspect it and ask before refusing.",
+    "line": 601
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The 11-14 limit on SteveDesktop is gone, and token-free game tests are running on it now.",
+    "line": 983
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 75,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Account burn and switching rules",
+   "Offline testing with real game code",
+   "SteveDesktop CPU soak and test queue",
+   "Pipeline automation and standing rulings",
+   "Codex code reviews and urgent fix"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please pause to only one mod at a time to slow the burn",
+   "line": 263
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "This is dumb. It's not even an item at all. Just save the test in a file and reload... We shouldn't be judging Test Reset as a mod deliverable.",
+    "line": 326
+   },
+   {
+    "who": "user",
+    "text": "Why do we want to keep it free of game CODE? Wouldn't it be even better if it links into the actual game code, so long as it's still offline?",
+    "line": 782
+   },
+   {
+    "who": "agent",
+    "text": "The mistake was mine twice over: the earlier helper refused on the old card, and I relayed that as a fact instead of questioning it. Nothing is queued yet; I will report the job list when it lands.",
+    "line": 622
+   }
+  ],
+  "project_state": "The RimWorld mod project's Maturation Pipeline is actively rescuing Explosive Knockback and advancing Pyrelands and Graffiti while throttling to one run at a time for tight weekly Claude and Codex quotas, opening SteveDesktop for token-free live tests alongside a CPU soak, fixing newly surfaced pipeline bugs, and exploring offline testing against decompiled game code."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:08:28-0800",
+ "seconds": 106.2,
+ "state": "good"
+}

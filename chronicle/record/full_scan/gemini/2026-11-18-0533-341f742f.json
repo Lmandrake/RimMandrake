@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-0533-341f742f",
+ "record_path": "conversations/2026-11-18-0533-341f742f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:28:06-0800",
+   "seconds": 45.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4840dbfaa2bd4d1451f8e73128f26cbb86c584f73a5edb2d7c0ced28ae29568b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The four judge rules do not bind yet: round 4 of the judge-prompt ticket ended with no commit.\", \"line\": 66},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"**Mandrake, the switch worked: the fleet is on steven as of 9:33 PM PST, and both Codex workers came through it untouched.** `[measured: claude-account reads live=steven, no interrupted switch; 2 Codex lanes before, 2 after]`\", \"line\": 47}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor wake after account switch\",\n  \"Codex worker survival verification\",\n  \"Account quota and reset status\",\n  \"Ledger closure and handoff report\",\n  \"Open pipeline queue and decisions\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"wake. Fresh CONDUCTOR window, session name CONDUCTOR, seat key BENCH, from a fleet launch, boot or account switch: nobody typed this.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Mandrake, the switch worked: the fleet is on steven as of 9:33 PM PST, and both Codex workers came through it untouched.** `[measured: claude-account reads live=steven, no interrupted switch; 2 Codex lanes before, 2 after]`\",\n   \"line\": 47\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **The automatic switch is still unproven.** Tonight's was by hand, so the plan switching at 1% has never been seen live. I closed the watch item saying so (published `3944fb4d1262`).\",\n   \"line\": 50\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Game down, bridge free, no Claude helper running.** Every pipeline mod is still paused on your \\\"slow down burn\\\" order.\",\n   \"line\": 56\n  }\n ],\n \"project_state\": \"The agent fleet has just switched cleanly to the steven account with two Codex workers still running on cleanse and biome proposals, while Claude mod builds remain paused to conserve near-empty weekly quotas ahead of Wednesday resets and three pending owner decisions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "88eea1944114596642e9354050518c59fa053f3c58a83bfeb90e889cae46d4d1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The four judge rules do not bind yet: round 4 of the judge-prompt ticket ended with no commit.",
+    "line": 66
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**Mandrake, the switch worked: the fleet is on steven as of 9:33 PM PST, and both Codex workers came through it untouched.** `[measured: claude-account reads live=steven, no interrupted switch; 2 Codex lanes before, 2 after]`",
+    "line": 47
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor wake after account switch",
+   "Codex worker survival verification",
+   "Account quota and reset status",
+   "Ledger closure and handoff report",
+   "Open pipeline queue and decisions"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "wake. Fresh CONDUCTOR window, session name CONDUCTOR, seat key BENCH, from a fleet launch, boot or account switch: nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**Mandrake, the switch worked: the fleet is on steven as of 9:33 PM PST, and both Codex workers came through it untouched.** `[measured: claude-account reads live=steven, no interrupted switch; 2 Codex lanes before, 2 after]`",
+    "line": 47
+   },
+   {
+    "who": "agent",
+    "text": "- **The automatic switch is still unproven.** Tonight's was by hand, so the plan switching at 1% has never been seen live. I closed the watch item saying so (published `3944fb4d1262`).",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "- **Game down, bridge free, no Claude helper running.** Every pipeline mod is still paused on your \"slow down burn\" order.",
+    "line": 56
+   }
+  ],
+  "project_state": "The agent fleet has just switched cleanly to the steven account with two Codex workers still running on cleanse and biome proposals, while Claude mod builds remain paused to conserve near-empty weekly quotas ahead of Wednesday resets and three pending owner decisions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:28:06-0800",
+ "seconds": 45.4,
+ "state": "good"
+}

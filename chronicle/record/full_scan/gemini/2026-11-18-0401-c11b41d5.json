@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-0401-c11b41d5",
+ "record_path": "conversations/2026-11-18-0401-c11b41d5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:27:20-0800",
+   "seconds": 51.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c17692521a1c9dbce54d57f0fe38420d92e0879db0872ce3a4e6add6b321c899",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"The doc is rebuilt; the item stays open because telling the owner is still owed. Adding a note, then checking the steven switch and today's digest.\",\n      \"line\": 49\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"All 11 biomes converged with 0 open. Rebuilding the owner's cleanse document now (the owed item).\",\n      \"line\": 38\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Scheduled RimFlow Conductor check\",\n    \"Cleanse fleet biome convergence\",\n    \"Rebuilding owner cleanse document\",\n    \"Claude account quota monitoring\",\n    \"Open incidents and lane status\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794974492]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794974492]\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 11 biomes converged with 0 open. Rebuilding the owner's cleanse document now (the owed item).\",\n      \"line\": 38\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Skipped:** I didn't run the canon-check or the sweep of your rulings still to be carried out, to keep spend low while the accounts are nearly empty. Nothing new was filed.\",\n      \"line\": 65\n    }\n  ],\n  \"project_state\": \"The 11-biome cleanse fleet has converged with zero open issues and the owner's cleanse document has been rebuilt, while the pipeline operates under a floor throttle with nearly exhausted primary Claude accounts, an ongoing Codex judge-prompt run, six open incidents with recovery plans, and a pending owner decision on the Pyrelands spend-ceiling release.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6120bbcc0b34e156a79afb9b073b3cff8521f514a18a352f461518fa2bd1b451",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The doc is rebuilt; the item stays open because telling the owner is still owed. Adding a note, then checking the steven switch and today's digest.",
+    "line": 49
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "All 11 biomes converged with 0 open. Rebuilding the owner's cleanse document now (the owed item).",
+    "line": 38
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Scheduled RimFlow Conductor check",
+   "Cleanse fleet biome convergence",
+   "Rebuilding owner cleanse document",
+   "Claude account quota monitoring",
+   "Open incidents and lane status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794974492]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794974492]",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "All 11 biomes converged with 0 open. Rebuilding the owner's cleanse document now (the owed item).",
+    "line": 38
+   },
+   {
+    "who": "agent",
+    "text": "- **Skipped:** I didn't run the canon-check or the sweep of your rulings still to be carried out, to keep spend low while the accounts are nearly empty. Nothing new was filed.",
+    "line": 65
+   }
+  ],
+  "project_state": "The 11-biome cleanse fleet has converged with zero open issues and the owner's cleanse document has been rebuilt, while the pipeline operates under a floor throttle with nearly exhausted primary Claude accounts, an ongoing Codex judge-prompt run, six open incidents with recovery plans, and a pending owner decision on the Pyrelands spend-ceiling release."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:27:20-0800",
+ "seconds": 51.9,
+ "state": "good"
+}

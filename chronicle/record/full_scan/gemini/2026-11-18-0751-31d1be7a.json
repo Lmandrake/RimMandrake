@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-0751-31d1be7a",
+ "record_path": "conversations/2026-11-18-0751-31d1be7a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:29:29-0800",
+   "seconds": 46.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d84eba53884e3529abfc800ca79561fd8f937ddea0e6f0cd93a90bb7da87eb91",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"My background search of `D:\\\\ClaudeWork` for a saved copy of what that deleted Codex clone held hit its 10-minute limit and was stopped with no result. That drive is too slow to search whole from WSL.\",\n      \"line\": 92\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the disk.pool_breach alarm from 11:16 PM was a false scare and needs nothing from you. I've acknowledged the incident and written your line.\",\n      \"line\": 70\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"disk.pool_breach incident triage\",\n    \"stranded Codex worker clone\",\n    \"ops_watch alarm investigation\",\n    \"scratch cleaner and reaper records\",\n    \"RimFlow Conductor automated run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794988290]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Working the disk.pool_breach incident: the live pool reads breach 0 right now (13/16 clones, 30.9 of 70 GB). Next I check what tripped it at 11:17 PM.\",\n      \"line\": 29\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the disk.pool_breach alarm from 11:16 PM was a false scare and needs nothing from you. I've acknowledged the incident and written your line.\",\n      \"line\": 70\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My background search of `D:\\\\ClaudeWork` for a saved copy of what that deleted Codex clone held hit its 10-minute limit and was stopped with no result. That drive is too slow to search whole from WSL.\",\n      \"line\": 92\n    }\n  ],\n  \"project_state\": \"The project is running an automated multi-agent RimFlow pipeline with monitoring and incident triage, where a transient scratch-clone alarm proved to be a false scare though Codex worker cleanup and local ledger publishing still have minor gaps.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "35ad966f64fc4b1d4fe3ecf30ce7d67a0a7bcaf324bc7dadd07d3a0711e053ae",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My background search of `D:\\ClaudeWork` for a saved copy of what that deleted Codex clone held hit its 10-minute limit and was stopped with no result. That drive is too slow to search whole from WSL.",
+    "line": 92
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the disk.pool_breach alarm from 11:16 PM was a false scare and needs nothing from you. I've acknowledged the incident and written your line.",
+    "line": 70
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "disk.pool_breach incident triage",
+   "stranded Codex worker clone",
+   "ops_watch alarm investigation",
+   "scratch cleaner and reaper records",
+   "RimFlow Conductor automated run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794988290]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Working the disk.pool_breach incident: the live pool reads breach 0 right now (13/16 clones, 30.9 of 70 GB). Next I check what tripped it at 11:17 PM.",
+    "line": 29
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the disk.pool_breach alarm from 11:16 PM was a false scare and needs nothing from you. I've acknowledged the incident and written your line.",
+    "line": 70
+   },
+   {
+    "who": "agent",
+    "text": "My background search of `D:\\ClaudeWork` for a saved copy of what that deleted Codex clone held hit its 10-minute limit and was stopped with no result. That drive is too slow to search whole from WSL.",
+    "line": 92
+   }
+  ],
+  "project_state": "The project is running an automated multi-agent RimFlow pipeline with monitoring and incident triage, where a transient scratch-clone alarm proved to be a false scare though Codex worker cleanup and local ledger publishing still have minor gaps."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:29:29-0800",
+ "seconds": 46.5,
+ "state": "good"
+}

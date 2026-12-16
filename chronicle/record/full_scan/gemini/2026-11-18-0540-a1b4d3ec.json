@@ -1,0 +1,96 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-0540-a1b4d3ec",
+ "record_path": "conversations/2026-11-18-0540-a1b4d3ec.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:28:42-0800",
+   "seconds": 36.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "236ef0ad3ba68421229ed22d847896320a30dde604cd2446e86453a92a701a8d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations alarm triage\",\n  \"Steven's loan runway alarm\",\n  \"closed loan window account switch\",\n  \"ops_watch account runway monitoring\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794980442]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the `RUNWAY_LOW` alarm on Steven's loan runway is accurate, and I found nothing to fix. It reads 0 `[measured]`.\",\n   \"line\": 31\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Your hand switch to Steven's account at 9:33 PM PST happened while the loan window is closed. By the watch's rule, a machine on a closed loan reads 0. Steven's weekly runway is fine at 4.32× `[measured]`, with 46% of the week left.\",\n   \"line\": 33\n  }\n ],\n \"project_state\": \"The RimFlow operations pipeline is running headlessly in the GREEN throttle band with 4.32× weekly account runway and 46% of the week left, and an account loan runway alarm triggered by a manual switch outside the loan window required no fix.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6332dfe552db78c08b511287991796086d4c8e811d3d64845ddb8aa1ddeb4f99",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations alarm triage",
+   "Steven's loan runway alarm",
+   "closed loan window account switch",
+   "ops_watch account runway monitoring"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794980442]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the `RUNWAY_LOW` alarm on Steven's loan runway is accurate, and I found nothing to fix. It reads 0 `[measured]`.",
+    "line": 31
+   },
+   {
+    "who": "agent",
+    "text": "Your hand switch to Steven's account at 9:33 PM PST happened while the loan window is closed. By the watch's rule, a machine on a closed loan reads 0. Steven's weekly runway is fine at 4.32× `[measured]`, with 46% of the week left.",
+    "line": 33
+   }
+  ],
+  "project_state": "The RimFlow operations pipeline is running headlessly in the GREEN throttle band with 4.32× weekly account runway and 46% of the week left, and an account loan runway alarm triggered by a manual switch outside the loan window required no fix."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:28:42-0800",
+ "seconds": 36.6,
+ "state": "good"
+}

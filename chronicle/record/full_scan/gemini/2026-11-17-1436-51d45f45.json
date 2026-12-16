@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1436-51d45f45",
+ "record_path": "conversations/2026-11-17-1436-51d45f45.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:49:12-0800",
+   "seconds": 59.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ece556451766be201016ed825f2e32ac3dbf0cbca1d2f0ed5a49aebb843f8fcb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"\\\"regressions\\\": [{\\\"entry\\\": \\\"bars.json bars/B_PRESERVE\\\", \\\"evidence\\\": \\\"range.varies now contains the tuning number itself: \\\\\\\"The existing BodySize >= 3 threshold is tracked in C_LAYOUT\\\\\\\".\", \"line\": 485},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"{\\\"verdicts\\\": [{\\\"id\\\": \\\"R1\\\", \\\"verdict\\\": \\\"fixed\\\", \\\"evidence\\\": \\\"Every place R1 named now uses reading (a), the same gate the code uses (RM_PreciousCaves.cs:432: `!p.Dead && p.Faction == null && p.RaceProps.Animal && p.BodySize >= 3f && caveCells.Contains(p.Position)`; RM_CavePlace.cs:29).\", \"line\": 484}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 70,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Stillsand cleanse proposal verification\",\n  \"cave preservation mechanic rules\",\n  \"den occupancy and refuge security\",\n  \"tuning number regression in bar\",\n  \"spec alignment with C# code\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"VERIFY THE FIX, converge round 1, of the cleansing proposal of Stillsand. You did not write it. You read and judge;\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"VERIFY THE FIX, converge round 1, of the cleansing proposal of Stillsand. You did not write it. You read and judge;\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"{\\\"verdicts\\\": [{\\\"id\\\": \\\"R1\\\", \\\"verdict\\\": \\\"fixed\\\", \\\"evidence\\\": \\\"Every place R1 named now uses reading (a), the same gate the code uses (RM_PreciousCaves.cs:432: `!p.Dead && p.Faction == null && p.RaceProps.Animal && p.BodySize >= 3f && caveCells.Contains(p.Position)`; RM_CavePlace.cs:29).\",\n   \"line\": 484\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"regressions\\\": [{\\\"entry\\\": \\\"bars.json bars/B_PRESERVE\\\", \\\"evidence\\\": \\\"range.varies now contains the tuning number itself: \\\\\\\"The existing BodySize >= 3 threshold is tracked in C_LAYOUT\\\\\\\".\",\n   \"line\": 485\n  }\n ],\n \"project_state\": \"The Stillsand mod's cleansing design proposal was undergoing automated converge-round verification after revising cave-preservation rules to match existing code, with the main contradiction fixed but a new tuning-number regression blocking final sign-off.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e6e608ca0b833c4503a81fce1d0ba0a7cf6ba522a2d0f426be601a31de24831f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "\"regressions\": [{\"entry\": \"bars.json bars/B_PRESERVE\", \"evidence\": \"range.varies now contains the tuning number itself: \\\"The existing BodySize >= 3 threshold is tracked in C_LAYOUT\\\".",
+    "line": 485
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "{\"verdicts\": [{\"id\": \"R1\", \"verdict\": \"fixed\", \"evidence\": \"Every place R1 named now uses reading (a), the same gate the code uses (RM_PreciousCaves.cs:432: `!p.Dead && p.Faction == null && p.RaceProps.Animal && p.BodySize >= 3f && caveCells.Contains(p.Position)`; RM_CavePlace.cs:29).",
+    "line": 484
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 70,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stillsand cleanse proposal verification",
+   "cave preservation mechanic rules",
+   "den occupancy and refuge security",
+   "tuning number regression in bar",
+   "spec alignment with C# code"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "VERIFY THE FIX, converge round 1, of the cleansing proposal of Stillsand. You did not write it. You read and judge;",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "VERIFY THE FIX, converge round 1, of the cleansing proposal of Stillsand. You did not write it. You read and judge;",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "{\"verdicts\": [{\"id\": \"R1\", \"verdict\": \"fixed\", \"evidence\": \"Every place R1 named now uses reading (a), the same gate the code uses (RM_PreciousCaves.cs:432: `!p.Dead && p.Faction == null && p.RaceProps.Animal && p.BodySize >= 3f && caveCells.Contains(p.Position)`; RM_CavePlace.cs:29).",
+    "line": 484
+   },
+   {
+    "who": "agent",
+    "text": "\"regressions\": [{\"entry\": \"bars.json bars/B_PRESERVE\", \"evidence\": \"range.varies now contains the tuning number itself: \\\"The existing BodySize >= 3 threshold is tracked in C_LAYOUT\\\".",
+    "line": 485
+   }
+  ],
+  "project_state": "The Stillsand mod's cleansing design proposal was undergoing automated converge-round verification after revising cave-preservation rules to match existing code, with the main contradiction fixed but a new tuning-number regression blocking final sign-off."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:49:12-0800",
+ "seconds": 59.3,
+ "state": "good"
+}

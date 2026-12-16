@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-2013-8a151049",
+ "record_path": "conversations/2026-11-17-2013-8a151049.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:16:08-0800",
+   "seconds": 47.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e6da122b4cef94f70c353a9e35a0a894fdd1a97618bffe3b0896ed5d32123881",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"It came back \\\"not covered\\\" on the same three gaps as the 9:58 AM look. Four fix items were closed in between, but the judge now marks all three gaps as still unfixed, so those fixes didn't change what the judge was asking about.\",\n      \"line\": 44\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Operations incident triage\",\n    \"Pyrelands repeated coverage verdict failures\",\n    \"Wind and three-day burn test gaps\",\n    \"Stage 5 token budget overrun\",\n    \"Escalation line with Conductor down\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794946415]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Working the `refusals-20261117174153` incident (a \\\"nothing could ever pass\\\" refusal trip). The earlier ack has expired, so I'm checking which concepts tripped it since then.\",\n      \"line\": 28\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"It came back \\\"not covered\\\" on the same three gaps as the 9:58 AM look. Four fix items were closed in between, but the judge now marks all three gaps as still unfixed, so those fixes didn't change what the judge was asking about.\",\n      \"line\": 44\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The evidence against it is that two looks in a row failed on the same three gaps. The Conductor window is down, so nobody else is there to make this call. My ack holds until 1:15 PM PST; after that the incident moves on to you automatically.\",\n      \"line\": 55\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is operating at its FLOOR throttle band (8% week left, 0.11 runway) with the Conductor window down, while Pyrelands is stalled in Stage 5 (19.2M of 4.0M advisory tokens spent) after failing two consecutive coverage looks on the same three gaps and awaiting a human decision.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ebede23aabfcdb1d3b3325221bbde56a8bedd1fa6d683bf10761e3866a7e77a2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "It came back \"not covered\" on the same three gaps as the 9:58 AM look. Four fix items were closed in between, but the judge now marks all three gaps as still unfixed, so those fixes didn't change what the judge was asking about.",
+    "line": 44
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations incident triage",
+   "Pyrelands repeated coverage verdict failures",
+   "Wind and three-day burn test gaps",
+   "Stage 5 token budget overrun",
+   "Escalation line with Conductor down"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794946415]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Working the `refusals-20261117174153` incident (a \"nothing could ever pass\" refusal trip). The earlier ack has expired, so I'm checking which concepts tripped it since then.",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "It came back \"not covered\" on the same three gaps as the 9:58 AM look. Four fix items were closed in between, but the judge now marks all three gaps as still unfixed, so those fixes didn't change what the judge was asking about.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "The evidence against it is that two looks in a row failed on the same three gaps. The Conductor window is down, so nobody else is there to make this call. My ack holds until 1:15 PM PST; after that the incident moves on to you automatically.",
+    "line": 55
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is operating at its FLOOR throttle band (8% week left, 0.11 runway) with the Conductor window down, while Pyrelands is stalled in Stage 5 (19.2M of 4.0M advisory tokens spent) after failing two consecutive coverage looks on the same three gaps and awaiting a human decision."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:16:08-0800",
+ "seconds": 47.9,
+ "state": "good"
+}

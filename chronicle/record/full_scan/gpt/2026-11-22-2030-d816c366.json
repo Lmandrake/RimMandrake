@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-22-2030-d816c366",
+ "record_path": "conversations/2026-11-22-2030-d816c366.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:04:55-0800",
+   "seconds": 896.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "7603ca59e12d19d7f2ce94dab5180e600ad5342f458d8c95b9662e95db7cdb6e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"   - The sprayer row now fails unless a fruit is taken while the ring still burns. In visit 5 it passed on a fruit taken with 0 fires left.\",\n      \"line\": 275\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Status: staging and sampling are rewritten; now wiring the chain rows (pin the skill, read the staging verdict, add the sprayer row's \\\"taken while burning\\\" check).\",\n      \"line\": 207\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Status: four of five related suites pass; `round6_gaps` reads 5 of 18 failed. Checking whether my change caused that.\",\n      \"line\": 245\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"It passes 1,788 generated and recorded cases. It is red on the parent code and on three planted faults.\",\n      \"line\": 277\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 90,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands firefoam sprayer validation\",\n    \"Harvest speed diagnosis\",\n    \"Fire ring scene repair\",\n    \"Offline regression and planted faults\",\n    \"Deferred live game verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a generated launch brief identifying the agent as a detached helper.\",\n    \"line\": 57\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Status: a new theory to test: the 1500-tick stand may be slow harvest work (`PlantWorkSpeed` with low Plants skill), not the fire. Reading the stat def.\",\n      \"line\": 174\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"4. **Why the earlier fixes did not hold:** they widened the ring (bottom strip, then four edges, then 2 cells, then 3 cells) and cleared foam, but never checked that the ring actually lit. This fix checks it.\",\n      \"line\": 276\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Stage 6 must run sc_firefoam_sprayer on the live game before the fix is proven.\",\n      \"line\": 264\n    }\n  ],\n  \"project_state\": \"The Pyrelands scene and validation repairs were published and the item closed after offline tests passed, while live verification remained pending and two unrelated suites retained existing failures.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "03b8371a5e2f5a79c3bfab6d6ed5096d9b892b65c5df13c97d56441b3c4c6cbd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "   - The sprayer row now fails unless a fruit is taken while the ring still burns. In visit 5 it passed on a fruit taken with 0 fires left.",
+    "line": 275
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Status: staging and sampling are rewritten; now wiring the chain rows (pin the skill, read the staging verdict, add the sprayer row's \"taken while burning\" check).",
+    "line": 207
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Status: four of five related suites pass; `round6_gaps` reads 5 of 18 failed. Checking whether my change caused that.",
+    "line": 245
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "It passes 1,788 generated and recorded cases. It is red on the parent code and on three planted faults.",
+    "line": 277
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands firefoam sprayer validation",
+   "Harvest speed diagnosis",
+   "Fire ring scene repair",
+   "Offline regression and planted faults",
+   "Deferred live game verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a generated launch brief identifying the agent as a detached helper.",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: a new theory to test: the 1500-tick stand may be slow harvest work (`PlantWorkSpeed` with low Plants skill), not the fire. Reading the stat def.",
+    "line": 174
+   },
+   {
+    "who": "agent",
+    "text": "4. **Why the earlier fixes did not hold:** they widened the ring (bottom strip, then four edges, then 2 cells, then 3 cells) and cleared foam, but never checked that the ring actually lit. This fix checks it.",
+    "line": 276
+   },
+   {
+    "who": "agent",
+    "text": "Stage 6 must run sc_firefoam_sprayer on the live game before the fix is proven.",
+    "line": 264
+   }
+  ],
+  "project_state": "The Pyrelands scene and validation repairs were published and the item closed after offline tests passed, while live verification remained pending and two unrelated suites retained existing failures."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:04:55-0800",
+ "seconds": 896.4,
+ "state": "good"
+}

@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1827-996c43d6",
+ "record_path": "conversations/2026-11-17-1827-996c43d6.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:10:05-0800",
+   "seconds": 58.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a90806eac865182853cc0afe670a158781dd9fc0c1b224e990d6207689e4b28f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 54},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti concept coverage re-judge\",\n  \"proof-scene check for marks_various\",\n  \"lived-in soak mood cap check\",\n  \"refusal contract evidence path error\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are automated prompts from the coverage-judge harness, beginning with 'You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti, on a re-judge: round 4.'\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti, on a re-judge: round 4. A previous judge listed every gap; the Designer says it fixed some of them.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking the two fixed scenes: the variety fix holds. Now looking at the mood cap that the soak's new threshold depends on.\",\n   \"line\": 46\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"- evidence 'design/concepts/Graffiti/exam.json' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)\",\n   \"line\": 58\n  }\n ],\n \"project_state\": \"The Graffiti mod concept is in round 4 of automated coverage re-judging after the Designer revised the variety and soak proof scenes and passed a retaken 122-scenario exam, with the judge checking the fixes and resubmitting its verdict after a refusal-contract evidence path rejection.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c114ed406e49344d0e19ef52dbed83b38e8c2c835a56b264f19fb5ce01875a5f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 54
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti concept coverage re-judge",
+   "proof-scene check for marks_various",
+   "lived-in soak mood cap check",
+   "refusal contract evidence path error"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated prompts from the coverage-judge harness, beginning with 'You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti, on a re-judge: round 4.'",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti, on a re-judge: round 4. A previous judge listed every gap; the Designer says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Checking the two fixed scenes: the variety fix holds. Now looking at the mood cap that the soak's new threshold depends on.",
+    "line": 46
+   },
+   {
+    "who": "user",
+    "text": "- evidence 'design/concepts/Graffiti/exam.json' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+    "line": 58
+   }
+  ],
+  "project_state": "The Graffiti mod concept is in round 4 of automated coverage re-judging after the Designer revised the variety and soak proof scenes and passed a retaken 122-scenario exam, with the judge checking the fixes and resubmitting its verdict after a refusal-contract evidence path rejection."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:10:05-0800",
+ "seconds": 58.8,
+ "state": "good"
+}

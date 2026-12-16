@@ -1,0 +1,96 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-2227-4b373f02",
+ "record_path": "conversations/2026-11-17-2227-4b373f02.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:19:05-0800",
+   "seconds": 45.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5b6c7d16478c84817ec9fcb8bd5788d17df2565ee425cc77a48755f03ac03ba1",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Landed:** one leftover conversation record, published as `4d9bff0736`.\", \"line\": 31},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the seat-clone dirt alarm (`work_belt-20261117215433`) is handled. There was nothing to fix by hand, and nothing is waiting on you.\", \"line\": 28}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Conductor incident response\",\n  \"seat-clone dirt alarm\",\n  \"landing leftover conversation record\",\n  \"incident acknowledgement and owner note\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794954440]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the seat-clone dirt alarm (`work_belt-20261117215433`) is handled. There was nothing to fix by hand, and nothing is waiting on you.\",\n   \"line\": 28\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Recorded:** I acknowledged the incident with that plan; it must recover by 3:28 PM PST. Your line reads: \\\"Seat clone dirt cleared on its own by 2:28 PM PST; one leftover chat record landed. Nothing for you to do.\\\"\",\n   \"line\": 33\n  }\n ],\n \"project_state\": \"Automated RimFlow operations were running at the FLOOR throttle band (7% weekly runway left) with a live run active on seat BENCH, and a brief seat-clone dirt incident resolved cleanly after landing one leftover conversation record.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "32cd20ecb65d7f4b3d1091654caa10d4a8ba98f270645035f9636f0089a44695",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Landed:** one leftover conversation record, published as `4d9bff0736`.",
+    "line": 31
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the seat-clone dirt alarm (`work_belt-20261117215433`) is handled. There was nothing to fix by hand, and nothing is waiting on you.",
+    "line": 28
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident response",
+   "seat-clone dirt alarm",
+   "landing leftover conversation record",
+   "incident acknowledgement and owner note"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794954440]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the seat-clone dirt alarm (`work_belt-20261117215433`) is handled. There was nothing to fix by hand, and nothing is waiting on you.",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "- **Recorded:** I acknowledged the incident with that plan; it must recover by 3:28 PM PST. Your line reads: \"Seat clone dirt cleared on its own by 2:28 PM PST; one leftover chat record landed. Nothing for you to do.\"",
+    "line": 33
+   }
+  ],
+  "project_state": "Automated RimFlow operations were running at the FLOOR throttle band (7% weekly runway left) with a live run active on seat BENCH, and a brief seat-clone dirt incident resolved cleanly after landing one leftover conversation record."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:19:05-0800",
+ "seconds": 45.1,
+ "state": "good"
+}

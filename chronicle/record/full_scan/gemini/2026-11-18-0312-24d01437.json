@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-0312-24d01437",
+ "record_path": "conversations/2026-11-18-0312-24d01437.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:24:21-0800",
+   "seconds": 63.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4b4fe85a7241661080aaee49f9eb9b5622bdd7fed0ccda09b69a2ef21f86611a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Sharing one picture between the two entries meets would_pass, because it departs from both.\\\"}], \\\"regressions\\\": [], \\\"advisory_late\\\": []}\", \"line\": 498}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 75,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"SleepingIce cleansing proposal fix verification\",\n  \"thermal breach pressure and insulation\",\n  \"visitor hunting and food scarcity\",\n  \"Lantern Deeps surface glow rules\",\n  \"tellurox hosted dependency classification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"VERIFY THE FIX, converge round 1, of the cleansing proposal of SleepingIce. You did not write it. You read and judge;\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"VERIFY THE FIX, converge round 1, of the cleansing proposal of SleepingIce. You did not write it. You read and judge;\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The scene now loads the required neighbour, and the pictures separate the allowed leak from a native glow.\",\n   \"line\": 498\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Sharing one picture between the two entries meets would_pass, because it departs from both.\\\"}], \\\"regressions\\\": [], \\\"advisory_late\\\": []}\",\n   \"line\": 498\n  }\n ],\n \"project_state\": \"The SleepingIce biome cleansing proposal had just completed its first convergence fix round, with all five prior reviewer refusals verified as fixed and no regressions found.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ec05cade18c26b12edeb7153e01c0b7fd47fd332c27a71f05e415cfd08beba98",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Sharing one picture between the two entries meets would_pass, because it departs from both.\"}], \"regressions\": [], \"advisory_late\": []}",
+    "line": 498
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 75,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "SleepingIce cleansing proposal fix verification",
+   "thermal breach pressure and insulation",
+   "visitor hunting and food scarcity",
+   "Lantern Deeps surface glow rules",
+   "tellurox hosted dependency classification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "VERIFY THE FIX, converge round 1, of the cleansing proposal of SleepingIce. You did not write it. You read and judge;",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "VERIFY THE FIX, converge round 1, of the cleansing proposal of SleepingIce. You did not write it. You read and judge;",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "The scene now loads the required neighbour, and the pictures separate the allowed leak from a native glow.",
+    "line": 498
+   },
+   {
+    "who": "agent",
+    "text": "Sharing one picture between the two entries meets would_pass, because it departs from both.\"}], \"regressions\": [], \"advisory_late\": []}",
+    "line": 498
+   }
+  ],
+  "project_state": "The SleepingIce biome cleansing proposal had just completed its first convergence fix round, with all five prior reviewer refusals verified as fixed and no regressions found."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:24:21-0800",
+ "seconds": 63.9,
+ "state": "good"
+}

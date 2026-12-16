@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1443-13bc4a17",
+ "record_path": "conversations/2026-11-17-1443-13bc4a17.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:52:04-0800",
+   "seconds": 51.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "04087ed06748a499c6d7328b74297b27d0a65480e18b204b3a1276403c11e88b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"{\\\"verdicts\\\": [{\\\"id\\\": \\\"G1.1\\\", \\\"verdict\\\": \\\"fixed\\\", \\\"evidence\\\": \\\"The vanilla rule checks out [measured, RimSage Verse/HediffGiver_Heat.OnIntervalPassed].\", \"line\": 521}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 70,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"LongShade cleansing proposal verification\",\n  \"colonist overheating response contract\",\n  \"vanilla Heatstroke recovery temperature bands\",\n  \"frozen-band refuge target exclusion\",\n  \"converge round 2 fix review\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"VERIFY THE FIX, converge round 2, of the cleansing proposal of LongShade. You did not write it. You read and judge;\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"VERIFY THE FIX, converge round 2, of the cleansing proposal of LongShade. You did not write it. You read and judge;\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The vanilla rule checks out [measured, RimSage Verse/HediffGiver_Heat.OnIntervalPassed]. Severity rises only when 'ambientTemperature > floatRange2.max' (the safe maximum). It falls only when 'ambientTemperature < floatRange.max' (the comfortable maximum).\",\n   \"line\": 521\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fix did not touch these entries, so they cannot count as regressions. They now disagree with the corrected T44 and definition.md, where the comfort-to-safe band is frozen and excluded.\",\n   \"line\": 521\n  }\n ],\n \"project_state\": \"The LongShade biome cleansing proposal is in round 2 of automated convergence review with no mod changes applied yet; all three colonist overheating-recovery fixes passed verification against vanilla Heatstroke rules, leaving only two non-blocking advisory discrepancies in untouched design documents.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "37daa2f34a7ab3edc5a36d3472f986fefc1ee97cfbe64ec95fbf6d070186dcc3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "{\"verdicts\": [{\"id\": \"G1.1\", \"verdict\": \"fixed\", \"evidence\": \"The vanilla rule checks out [measured, RimSage Verse/HediffGiver_Heat.OnIntervalPassed].",
+    "line": 521
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 70,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LongShade cleansing proposal verification",
+   "colonist overheating response contract",
+   "vanilla Heatstroke recovery temperature bands",
+   "frozen-band refuge target exclusion",
+   "converge round 2 fix review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "VERIFY THE FIX, converge round 2, of the cleansing proposal of LongShade. You did not write it. You read and judge;",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "VERIFY THE FIX, converge round 2, of the cleansing proposal of LongShade. You did not write it. You read and judge;",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "The vanilla rule checks out [measured, RimSage Verse/HediffGiver_Heat.OnIntervalPassed]. Severity rises only when 'ambientTemperature > floatRange2.max' (the safe maximum). It falls only when 'ambientTemperature < floatRange.max' (the comfortable maximum).",
+    "line": 521
+   },
+   {
+    "who": "agent",
+    "text": "The fix did not touch these entries, so they cannot count as regressions. They now disagree with the corrected T44 and definition.md, where the comfort-to-safe band is frozen and excluded.",
+    "line": 521
+   }
+  ],
+  "project_state": "The LongShade biome cleansing proposal is in round 2 of automated convergence review with no mod changes applied yet; all three colonist overheating-recovery fixes passed verification against vanilla Heatstroke rules, leaving only two non-blocking advisory discrepancies in untouched design documents."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:52:04-0800",
+ "seconds": 51.7,
+ "state": "good"
+}

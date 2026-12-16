@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-22-2253-fb8d9ce2",
+ "record_path": "conversations/2026-11-22-2253-fb8d9ce2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:19:56-0800",
+   "seconds": 900.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "b47479ce6d3f2410c446fae5765556f543cb85932df388c2f902dd32e5a2b095",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"each jetty becomes one continuous strip cut into root, middle, tip and solo pieces. Rails and girders run unbroken across the pieces, and no plate seam falls near a cell edge.\",\n      \"line\": 246\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Design page and owed-prompts file written. Publishing the design page, previews, generator and stage-script change.\",\n      \"line\": 229\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Your examples of bridges are uninspired and boring. 61-64 need art reworks that emphasize the different art styles much better. Please redo and design.\",\n      \"line\": 17\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the jetty and bridge options are ready for your pick, published as `3199bfea7f`. All of them are drawn procedurally in Python, because the Codex sign-in is still revoked. No art is installed in the mod.\",\n      \"line\": 242\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 40,\n    \"coding_and_implementation\": 40,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 5,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Jetty and bridge art redesign\",\n    \"Continuous decks and support cables\",\n    \"Distinct materials and visual styles\",\n    \"Procedural option sheets\",\n    \"Review map orientation coverage\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launch brief for a detached helper running outside any window.\",\n    \"line\": 42\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"It reads very much as \\\"two squares next to each other\\\" rather than a single jetty as it should.\",\n      \"line\": 17\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Codex sign-in is still revoked (tested once: refresh token revoked). Going procedural, as the brief allows.\",\n      \"line\": 116\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The new stations have only run offline: 45 of 45 checks pass, and each of four deliberately broken layouts was caught.\",\n      \"line\": 265\n    }\n  ],\n  \"project_state\": \"Procedural redesign options, a design document and expanded review-map staging were published with offline checks passing, while owner selection, generated artwork and in-game validation remained pending.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0c8e5e04cef2f251a4cfe1ccc7d699f0377a38f8cec1eb406db17fa16912918c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "each jetty becomes one continuous strip cut into root, middle, tip and solo pieces. Rails and girders run unbroken across the pieces, and no plate seam falls near a cell edge.",
+    "line": 246
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Design page and owed-prompts file written. Publishing the design page, previews, generator and stage-script change.",
+    "line": 229
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Your examples of bridges are uninspired and boring. 61-64 need art reworks that emphasize the different art styles much better. Please redo and design.",
+    "line": 17
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the jetty and bridge options are ready for your pick, published as `3199bfea7f`. All of them are drawn procedurally in Python, because the Codex sign-in is still revoked. No art is installed in the mod.",
+    "line": 242
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 15,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Jetty and bridge art redesign",
+   "Continuous decks and support cables",
+   "Distinct materials and visual styles",
+   "Procedural option sheets",
+   "Review map orientation coverage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launch brief for a detached helper running outside any window.",
+   "line": 42
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "It reads very much as \"two squares next to each other\" rather than a single jetty as it should.",
+    "line": 17
+   },
+   {
+    "who": "agent",
+    "text": "Codex sign-in is still revoked (tested once: refresh token revoked). Going procedural, as the brief allows.",
+    "line": 116
+   },
+   {
+    "who": "agent",
+    "text": "The new stations have only run offline: 45 of 45 checks pass, and each of four deliberately broken layouts was caught.",
+    "line": 265
+   }
+  ],
+  "project_state": "Procedural redesign options, a design document and expanded review-map staging were published with offline checks passing, while owner selection, generated artwork and in-game validation remained pending."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:19:56-0800",
+ "seconds": 900.9,
+ "state": "good"
+}

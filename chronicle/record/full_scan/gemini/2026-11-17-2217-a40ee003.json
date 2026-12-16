@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-2217-a40ee003",
+ "record_path": "conversations/2026-11-17-2217-a40ee003.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:18:43-0800",
+   "seconds": 51.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "68cbf5f46f66462d25b509d0cff9fe58589696d5b91c9f98257e2fd11c651ad8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Pyrelands has used all 8 of today's automatic relaunches, and going back to stage 3 counts as repeating a stage. So the daily limit is doing its job of stopping a retry loop.\", \"line\": 56},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Designer queue stall incident triage\",\n  \"Pyrelands concept tree root hash\",\n  \"Daily automatic relaunch cap\",\n  \"Throttle band and token runway\",\n  \"RimFlow Conductor incident acknowledgement\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794953872]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Throttle bands don't block launches (they were neutralised), so the stall is only the daily chain cap. I'm acknowledging the incident and writing its line for Mandrake.\",\n   \"line\": 43\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, I've acknowledged the Designer-stall incident (queues-20261117214434). It will clear without you at about 4 PM PST.\",\n   \"line\": 53\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I wrote the incident's line for you (\\\"Nothing needed from you\\\") and added a report to `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`. No code changed; the incident entries went to the local ledger and are not pushed yet.\",\n   \"line\": 59\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is operating under a FLOOR token-runway band with a single Designer-queue stall on Pyrelands—blocked by an outdated north-star root hash and the 8-relaunch daily cap—expected to self-clear after the 4:00 PM PST cap reset without user intervention.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "892bfbf02661e471d42258e055e51587bbe443c456c11ebaee9566ea3bd0cda5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Pyrelands has used all 8 of today's automatic relaunches, and going back to stage 3 counts as repeating a stage. So the daily limit is doing its job of stopping a retry loop.",
+    "line": 56
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Designer queue stall incident triage",
+   "Pyrelands concept tree root hash",
+   "Daily automatic relaunch cap",
+   "Throttle band and token runway",
+   "RimFlow Conductor incident acknowledgement"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794953872]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Throttle bands don't block launches (they were neutralised), so the stall is only the daily chain cap. I'm acknowledging the incident and writing its line for Mandrake.",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I've acknowledged the Designer-stall incident (queues-20261117214434). It will clear without you at about 4 PM PST.",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "I wrote the incident's line for you (\"Nothing needed from you\") and added a report to `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`. No code changed; the incident entries went to the local ledger and are not pushed yet.",
+    "line": 59
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is operating under a FLOOR token-runway band with a single Designer-queue stall on Pyrelands—blocked by an outdated north-star root hash and the 8-relaunch daily cap—expected to self-clear after the 4:00 PM PST cap reset without user intervention."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:18:43-0800",
+ "seconds": 51.0,
+ "state": "good"
+}

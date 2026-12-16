@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1744-68b6ee82",
+ "record_path": "conversations/2026-11-17-1744-68b6ee82.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:04:18-0800",
+   "seconds": 40.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1828e52cf96abcf2b091c832865ed833fdb9f33cba99189ba259abf1adcd7599",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- The coverage judge has refused 20 of its last 20 verdicts.\", \"line\": 66},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor refusal alarm triage\",\n    \"Graffiti coverage judge refusal\",\n    \"Graffiti test scene gaps\",\n    \"Filing follow-up release act\",\n    \"Daily spend cap warning\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794937474]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Two sound, edit-sized gaps came back on Graffiti's one released coverage look. Checking whether the retake steward is still running before I route them.\",\n      \"line\": 39\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I acked the refusal incident; it's due to recover by 10:47 AM PST.\",\n      \"line\": 55\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- The coverage judge has refused 20 of its last 20 verdicts.\",\n      \"line\": 66\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is running a Designer session to fix two test-scene gaps on the Graffiti mod after a coverage-judge refusal tripped an incident alarm, amid a streak of 20 consecutive coverage-judge refusals and an exceeded advisory daily Conductor spend cap.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "28403657fb510f9125035fef0cd60341427339bd840d23f2349a664ea74a1e27",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The coverage judge has refused 20 of its last 20 verdicts.",
+    "line": 66
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor refusal alarm triage",
+   "Graffiti coverage judge refusal",
+   "Graffiti test scene gaps",
+   "Filing follow-up release act",
+   "Daily spend cap warning"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794937474]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Two sound, edit-sized gaps came back on Graffiti's one released coverage look. Checking whether the retake steward is still running before I route them.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "I acked the refusal incident; it's due to recover by 10:47 AM PST.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "- The coverage judge has refused 20 of its last 20 verdicts.",
+    "line": 66
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running a Designer session to fix two test-scene gaps on the Graffiti mod after a coverage-judge refusal tripped an incident alarm, amid a streak of 20 consecutive coverage-judge refusals and an exceeded advisory daily Conductor spend cap."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:04:18-0800",
+ "seconds": 40.1,
+ "state": "good"
+}

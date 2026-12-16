@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-2010-c11a3ceb",
+ "record_path": "conversations/2026-11-17-2010-c11a3ceb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:15:23-0800",
+   "seconds": 43.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e732b2fc84577ce85e13b6debe73833d265e1d6e7941dd4a5d79326e81081ff1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\",\n      \"line\": 62\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 30,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands coverage judge round 11\",\n    \"Burn line and wind fire scenes\",\n    \"Pyrelands concept exam hash check\",\n    \"Furnace-beast coverage refusal records\",\n    \"Refusal contract evidence formatting\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both Lukas turns are automated harness prompts, opening with a coverage-judge brief and ending with a refusal-contract validation rejection.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 11. A previous judge listed every gap; the Designer says it fixed some of them. You judge ONLY what is below.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking whether the exam's frozen tree hash still matches the current tree, then writing the verdict.\",\n      \"line\": 49\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n      \"line\": 62\n    }\n  ],\n  \"project_state\": \"The Pyrelands mod concept is in round 11 of automated coverage re-judging after recent burn-line and wind-fire bar updates and a 40/40 concept exam, with three open coverage gaps carried on file and its updated proof scenes still unrun in-game.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "507fe07a6fd4a7b19aefa786509fb744d3329b4353800d8c54a8ac36b76f0389",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 62
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands coverage judge round 11",
+   "Burn line and wind fire scenes",
+   "Pyrelands concept exam hash check",
+   "Furnace-beast coverage refusal records",
+   "Refusal contract evidence formatting"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated harness prompts, opening with a coverage-judge brief and ending with a refusal-contract validation rejection.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 11. A previous judge listed every gap; the Designer says it fixed some of them. You judge ONLY what is below.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Checking whether the exam's frozen tree hash still matches the current tree, then writing the verdict.",
+    "line": 49
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 62
+   }
+  ],
+  "project_state": "The Pyrelands mod concept is in round 11 of automated coverage re-judging after recent burn-line and wind-fire bar updates and a 40/40 concept exam, with three open coverage gaps carried on file and its updated proof scenes still unrun in-game."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:15:23-0800",
+ "seconds": 43.4,
+ "state": "good"
+}

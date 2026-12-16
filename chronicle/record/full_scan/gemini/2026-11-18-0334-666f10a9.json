@@ -1,0 +1,96 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-0334-666f10a9",
+ "record_path": "conversations/2026-11-18-0334-666f10a9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:26:51-0800",
+   "seconds": 40.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "465107873eeec7c88c0b58c1bde6cf7e69b40ccad00aa7b23975d0dbfa8d42ff",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"If it ends without a `PUBLISHED` line, as attempts 1–3 did, the Conductor lands or bundles `615917b612` before the clone is reused.\",\n      \"line\": 33\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ops_watch unlanded seat alarm\",\n    \"RimFlow Operations headless triage\",\n    \"active Codex lane status\",\n    \"FLOOR throttle runway alarms\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794972859]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Alarm `seats-20261118033037` (the BENCH clone reading \\\"unlanded\\\") is not stranded work. I took no action, because the incident was already acknowledged with a plan.\",\n      \"line\": 30\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Not done:** nothing was filed, loosened or proposed. The runway alarms (system 0.22, codex 0.41) are outside this alarm's scope and were not worked.\",\n      \"line\": 34\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline was operating at the FLOOR throttle band with low account runway while a live Codex lane on seat BENCH actively worked on coverage_judge.py and two selftests, carrying one unlanded commit after three prior attempts ended without publishing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "548e9d3aff6bfa502fd206d22b0642f3416b4a91f7582628c5ff13f4b53842ed",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "If it ends without a `PUBLISHED` line, as attempts 1–3 did, the Conductor lands or bundles `615917b612` before the clone is reused.",
+    "line": 33
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ops_watch unlanded seat alarm",
+   "RimFlow Operations headless triage",
+   "active Codex lane status",
+   "FLOOR throttle runway alarms"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794972859]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Alarm `seats-20261118033037` (the BENCH clone reading \"unlanded\") is not stranded work. I took no action, because the incident was already acknowledged with a plan.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "- **Not done:** nothing was filed, loosened or proposed. The runway alarms (system 0.22, codex 0.41) are outside this alarm's scope and were not worked.",
+    "line": 34
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline was operating at the FLOOR throttle band with low account runway while a live Codex lane on seat BENCH actively worked on coverage_judge.py and two selftests, carrying one unlanded commit after three prior attempts ended without publishing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:26:51-0800",
+ "seconds": 40.5,
+ "state": "good"
+}

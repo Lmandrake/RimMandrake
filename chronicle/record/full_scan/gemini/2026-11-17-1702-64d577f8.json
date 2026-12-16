@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1702-64d577f8",
+ "record_path": "conversations/2026-11-17-1702-64d577f8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:00:41-0800",
+   "seconds": 84.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9465c61c64861354fdaf7253ae82ed4dd17b1182f69eca68d07f36d41caf6672",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"2. **A small one-off sweep mode added to the retest script.** This is a short build for a Sonnet helper, costs tokens once, and then runs free whenever we want.\",\n      \"line\": 174\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Slack's visit 2 can no longer run the old walk checks: the companion is rebuilt and deployed, and the pipeline now refuses an in-game visit when the companion is out of date.\",\n      \"line\": 562\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**One fault of mine:** my log watcher was blind for its first 30 minutes and missed both run endings. I found them by checking directly, and have replaced the watcher with one that polls.\",\n      \"line\": 365\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Your bars card is applied and Pyrelands and Graffiti are both released; the patch run ended at 9:32 AM PST, and I confirmed neither mod reads \\\"held\\\".\",\n      \"line\": 354\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 50,\n    \"hardware\": 25,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor pipeline orchestration and holds\",\n    \"SteveDesktop CPU voltage sweep tool\",\n    \"Slack walk audit and companion deploy\",\n    \"Explosive Knockback rescue monitoring\",\n    \"Account token pace and pipeline fixes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"I am now at work on a browser, not at the keyboard.\",\n    \"line\": 87\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Please tell me how the Explosive Knockback rescue is going. It is critical we maintain awareness. Is it being told about money/tokens anymore? Is it being creative? How is it going overall?\",\n      \"line\": 373\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I don't know yet, and I should have asked that before ruling \\\"no defect open\\\".\",\n      \"line\": 284\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The SteveDesktop sweep tool is built and ran once: all 18 logical CPUs passed, but it could not confirm that your voltage raise took effect.\",\n      \"line\": 493\n    }\n  ],\n  \"project_state\": \"Multiple RimWorld mods (Gimme Some Slack, Pyrelands, Graffiti, and Explosive Knockback) were advancing through an automated multi-agent pipeline with holds being released and an Explosive Knockback rescue underway, while SteveDesktop's post-BIOS-voltage stability remained unconfirmed under load and Claude account token headroom was tightening ahead of Wednesday's resets.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c9fb64b477efbac0803000de54b3f1482e11a10f5a02ac2d9cc019492950cb13",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "2. **A small one-off sweep mode added to the retest script.** This is a short build for a Sonnet helper, costs tokens once, and then runs free whenever we want.",
+    "line": 174
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Slack's visit 2 can no longer run the old walk checks: the companion is rebuilt and deployed, and the pipeline now refuses an in-game visit when the companion is out of date.",
+    "line": 562
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**One fault of mine:** my log watcher was blind for its first 30 minutes and missed both run endings. I found them by checking directly, and have replaced the watcher with one that polls.",
+    "line": 365
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Your bars card is applied and Pyrelands and Graffiti are both released; the patch run ended at 9:32 AM PST, and I confirmed neither mod reads \"held\".",
+    "line": 354
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 50,
+   "hardware": 25,
+   "other": 0
+  },
+  "topics": [
+   "Conductor pipeline orchestration and holds",
+   "SteveDesktop CPU voltage sweep tool",
+   "Slack walk audit and companion deploy",
+   "Explosive Knockback rescue monitoring",
+   "Account token pace and pipeline fixes"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I am now at work on a browser, not at the keyboard.",
+   "line": 87
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please tell me how the Explosive Knockback rescue is going. It is critical we maintain awareness. Is it being told about money/tokens anymore? Is it being creative? How is it going overall?",
+    "line": 373
+   },
+   {
+    "who": "agent",
+    "text": "I don't know yet, and I should have asked that before ruling \"no defect open\".",
+    "line": 284
+   },
+   {
+    "who": "agent",
+    "text": "The SteveDesktop sweep tool is built and ran once: all 18 logical CPUs passed, but it could not confirm that your voltage raise took effect.",
+    "line": 493
+   }
+  ],
+  "project_state": "Multiple RimWorld mods (Gimme Some Slack, Pyrelands, Graffiti, and Explosive Knockback) were advancing through an automated multi-agent pipeline with holds being released and an Explosive Knockback rescue underway, while SteveDesktop's post-BIOS-voltage stability remained unconfirmed under load and Claude account token headroom was tightening ahead of Wednesday's resets."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:00:41-0800",
+ "seconds": 84.2,
+ "state": "good"
+}

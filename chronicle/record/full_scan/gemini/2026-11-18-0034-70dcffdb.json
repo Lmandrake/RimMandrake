@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-0034-70dcffdb",
+ "record_path": "conversations/2026-11-18-0034-70dcffdb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:22:30-0800",
+   "seconds": 85.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "465a902689af420f4421b9850385528e80855b4a21efadd289a4b53d471e9e68",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Show it what your original ideas were, then GPT's updates, but ask it to remain independent, make up its own mind, and lean towards fewer, clearer Judgement rules that can be tuned rather than a complex expert system that cannot.\",\n   \"line\": 113\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Done, Mandrake (`9ae57150a3`): the live plan now keeps Steven's account at 25% or above overnight, and has no line on it tomorrow during the day. I confirmed the running service reads the new plan.\",\n   \"line\": 441\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"please help me understand the four rules. I find them both Oracular and Obtuse. I can't make heads or tails of them. Can they be said plainer, and therefore perhaps likely should?\",\n   \"line\": 234\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"The judge ruling is on record and its build tickets are filed, Mandrake; the judge itself is still unchanged, because none of the builds has started.\",\n   \"line\": 572\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Fable review and four judge rules\",\n  \"Account switching plan adjustments\",\n  \"SteveDesktop CPU soak test restart\",\n  \"Offline tickets for external model\",\n  \"Graffiti judge re-pin approval\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Lukas typed multiple turns directly while review files were opened in Typora on his desktop, with nothing indicating phone or Remote Control use.\",\n  \"line\": 113\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"please help me understand the four rules. I find them both Oracular and Obtuse. I can't make heads or tails of them. Can they be said plainer, and therefore perhaps likely should?\",\n   \"line\": 234\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**The biggest risk it names is outside every rule set.** Pyrelands reads covered, but its wind and burned-share tests have never been run live. Nine looks argued over tests nobody has executed.\",\n   \"line\": 218\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I have access to another model that could implement some of the remaining ticket work items but not run the game (similar to GPT). If there are tickets you'd like built to incorporate in that way, please specify them in remote_work.md at this time and push to repo. If not, let me know.\",\n   \"line\": 465\n  }\n ],\n \"project_state\": \"All five active pipeline mods are paused under a token-burn slowdown ahead of Wednesday account resets while the project adopts a simplified four-rule coverage judge ruling, files its build tickets and an offline remote-work queue, adjusts account-switching floors, and restarts a detached SteveDesktop CPU soak test, with the judge itself still unchanged and uncalibrated.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e9412294393baacea4d21c2ceea4bd9355dbbb18fb7bf4935d5be2f773f387d3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Show it what your original ideas were, then GPT's updates, but ask it to remain independent, make up its own mind, and lean towards fewer, clearer Judgement rules that can be tuned rather than a complex expert system that cannot.",
+    "line": 113
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Done, Mandrake (`9ae57150a3`): the live plan now keeps Steven's account at 25% or above overnight, and has no line on it tomorrow during the day. I confirmed the running service reads the new plan.",
+    "line": 441
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "please help me understand the four rules. I find them both Oracular and Obtuse. I can't make heads or tails of them. Can they be said plainer, and therefore perhaps likely should?",
+    "line": 234
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The judge ruling is on record and its build tickets are filed, Mandrake; the judge itself is still unchanged, because none of the builds has started.",
+    "line": 572
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Fable review and four judge rules",
+   "Account switching plan adjustments",
+   "SteveDesktop CPU soak test restart",
+   "Offline tickets for external model",
+   "Graffiti judge re-pin approval"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Lukas typed multiple turns directly while review files were opened in Typora on his desktop, with nothing indicating phone or Remote Control use.",
+   "line": 113
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "please help me understand the four rules. I find them both Oracular and Obtuse. I can't make heads or tails of them. Can they be said plainer, and therefore perhaps likely should?",
+    "line": 234
+   },
+   {
+    "who": "agent",
+    "text": "**The biggest risk it names is outside every rule set.** Pyrelands reads covered, but its wind and burned-share tests have never been run live. Nine looks argued over tests nobody has executed.",
+    "line": 218
+   },
+   {
+    "who": "user",
+    "text": "I have access to another model that could implement some of the remaining ticket work items but not run the game (similar to GPT). If there are tickets you'd like built to incorporate in that way, please specify them in remote_work.md at this time and push to repo. If not, let me know.",
+    "line": 465
+   }
+  ],
+  "project_state": "All five active pipeline mods are paused under a token-burn slowdown ahead of Wednesday account resets while the project adopts a simplified four-rule coverage judge ruling, files its build tickets and an offline remote-work queue, adjusts account-switching floors, and restarts a detached SteveDesktop CPU soak test, with the judge itself still unchanged and uncalibrated."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:22:30-0800",
+ "seconds": 85.2,
+ "state": "good"
+}

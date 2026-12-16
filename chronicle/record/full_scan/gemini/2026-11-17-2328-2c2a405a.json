@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-2328-2c2a405a",
+ "record_path": "conversations/2026-11-17-2328-2c2a405a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:21:04-0800",
+   "seconds": 80.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ab14a99e4ee343ae28775214dfde0cc26bfa6ea5582036f74b327c48acb1da2f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"1. **The judge refuses only for three things:** a bar's experience has no scene at all, the test cannot see (no control), or a player would plainly reject the result. Everything else is advice, recorded but never blocking.\",\n   \"line\": 226\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"- **The fix.** A low runway now brakes only once a measured reading shows at least half the week's quota used. If the usage reading is missing or only an estimate, the brake behaves as before, and a spent quota still refuses everything.\",\n   \"line\": 310\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Why are we demanding these extremely ornate fire tests? Sounds like the bar is too specific. Two wind directions, under half grass guarantee, almost nothing burns with the feature switched off (that won't be true!). Three game days. What is all of this?\",\n   \"line\": 187\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"Calibrated, Mandrake: Codex is no longer held. The gate now reads \\\"OK: only 6% of the week is used\\\" and ordinary Codex calls run again (`4e768ddf76ad`, published).\",\n   \"line\": 306\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor seat restart and handoff\",\n  \"Three Codex pipeline design drafts\",\n  \"Coverage judge strictness rethink\",\n  \"Two-round GPT judge process review\",\n  \"Codex quota runway brake calibration\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Draft the designs. What are the three edits, bullet points, very simple language?\",\n  \"line\": 92\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I feel the need to rethink deeply here please. DON'T just believe me, push back, argue with me. We need judges that turn away incomplete work, but not work that isn't tuned just-so or, worse, forever needing more tuning because we keep asking a judge \\\"how could it be better?\\\"\",\n   \"line\": 187\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"So the judge is not peevish about tuning. The Designer writes more prohibitions than you asked for, and the judge demands proof of each one.\",\n   \"line\": 209\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Calibrated, Mandrake: Codex is no longer held. The gate now reads \\\"OK: only 6% of the week is used\\\" and ordinary Codex calls run again (`4e768ddf76ad`, published).\",\n   \"line\": 306\n  }\n ],\n \"project_state\": \"Mod pipeline runs are paused under a slow-burn spend hold while Pyrelands awaits a mechanical coverage restamp, the Codex quota brake has been calibrated and unblocked, and three pipeline design drafts plus nine GPT-reviewed judge-process rulings are published and awaiting Lukas's approval.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "aa3768b1785af71ce4c7e6183bae9f78451fbde8147f4db4c132a82a403ea660",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "1. **The judge refuses only for three things:** a bar's experience has no scene at all, the test cannot see (no control), or a player would plainly reject the result. Everything else is advice, recorded but never blocking.",
+    "line": 226
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **The fix.** A low runway now brakes only once a measured reading shows at least half the week's quota used. If the usage reading is missing or only an estimate, the brake behaves as before, and a spent quota still refuses everything.",
+    "line": 310
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Why are we demanding these extremely ornate fire tests? Sounds like the bar is too specific. Two wind directions, under half grass guarantee, almost nothing burns with the feature switched off (that won't be true!). Three game days. What is all of this?",
+    "line": 187
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Calibrated, Mandrake: Codex is no longer held. The gate now reads \"OK: only 6% of the week is used\" and ordinary Codex calls run again (`4e768ddf76ad`, published).",
+    "line": 306
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor seat restart and handoff",
+   "Three Codex pipeline design drafts",
+   "Coverage judge strictness rethink",
+   "Two-round GPT judge process review",
+   "Codex quota runway brake calibration"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Draft the designs. What are the three edits, bullet points, very simple language?",
+   "line": 92
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I feel the need to rethink deeply here please. DON'T just believe me, push back, argue with me. We need judges that turn away incomplete work, but not work that isn't tuned just-so or, worse, forever needing more tuning because we keep asking a judge \"how could it be better?\"",
+    "line": 187
+   },
+   {
+    "who": "agent",
+    "text": "So the judge is not peevish about tuning. The Designer writes more prohibitions than you asked for, and the judge demands proof of each one.",
+    "line": 209
+   },
+   {
+    "who": "agent",
+    "text": "Calibrated, Mandrake: Codex is no longer held. The gate now reads \"OK: only 6% of the week is used\" and ordinary Codex calls run again (`4e768ddf76ad`, published).",
+    "line": 306
+   }
+  ],
+  "project_state": "Mod pipeline runs are paused under a slow-burn spend hold while Pyrelands awaits a mechanical coverage restamp, the Codex quota brake has been calibrated and unblocked, and three pipeline design drafts plus nine GPT-reviewed judge-process rulings are published and awaiting Lukas's approval."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:21:04-0800",
+ "seconds": 80.8,
+ "state": "good"
+}

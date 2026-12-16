@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-0330-f37e8666",
+ "record_path": "conversations/2026-11-18-0330-f37e8666.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:26:28-0800",
+   "seconds": 70.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fc204ef2bc3b18431807184be53e922891490245dd1365e30dc5e37f1c9f5a3e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Fish in 0.1.0, it's not that big of a deal to make some creepy dark critters to fish for. And I take it back. Leave heat_observation in 0.2.0. We'll make that determination later.\",\n   \"line\": 245\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"I also fixed a trap on the way: rebuilding the document used to blank your mark column. The builder now carries your marks across a rebuild and refuses to run if one would be lost. I rebuilt once and all five survived `[measured]`; the refusal path is untested.\",\n   \"line\": 239\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Yes, the order is worked out and I am not waiting on you, Mandrake. But your question caught a failure: the two Codex jobs I told you were running had died 23 seconds after launch.\",\n   \"line\": 407\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"ok, I changed like one more thing in the cleanse_marks file. You did a FANTASTIC job dropping a few needless items and separating 0.1.0 and 0.2.0. Really well done. Please take these now as THE PLAN going forward.\",\n   \"line\": 332\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 30,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Biome cleanse review and plan approval\",\n  \"Abyss and TerminalBiomes design scope\",\n  \"Codex lane queue and launch failure\",\n  \"Designer prompt and judge ticket\",\n  \"Account quotas and Codex runway\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Always quote codex along with the three anthropic accounts please. I don't know what counts ticket is\",\n  \"line\": 61\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Wow... I just walked the Abyss. This is exhausting. I saw how much you put into 0.2.0 Impressive, and the right call. It's still a daunting mod even with that you chose to keep in 0.1.0. I approve. I changed two items only to move them into 0.1.0, small impact.\",\n   \"line\": 207\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"ok, I changed like one more thing in the cleanse_marks file. You did a FANTASTIC job dropping a few needless items and separating 0.1.0 and 0.2.0. Really well done. Please take these now as THE PLAN going forward.\",\n   \"line\": 332\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Yes, the order is worked out and I am not waiting on you, Mandrake. But your question caught a failure: the two Codex jobs I told you were running had died 23 seconds after launch.\",\n   \"line\": 407\n  }\n ],\n \"project_state\": \"All 23 non-Pyrelands biome cleanse proposals have converged and been approved by Lukas as the 0.1.0/0.2.0 plan with minor Abyss and TheRot edits, while mod builds remain on hold and Codex runs jobs to fold those marks and build the apply tool as the failed judge-prompt change moves to a design-first ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6ebf93bc083e9e72215dda664275ff2129b63c91e1402b480841cb9b630a6cb8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Fish in 0.1.0, it's not that big of a deal to make some creepy dark critters to fish for. And I take it back. Leave heat_observation in 0.2.0. We'll make that determination later.",
+    "line": 245
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I also fixed a trap on the way: rebuilding the document used to blank your mark column. The builder now carries your marks across a rebuild and refuses to run if one would be lost. I rebuilt once and all five survived `[measured]`; the refusal path is untested.",
+    "line": 239
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Yes, the order is worked out and I am not waiting on you, Mandrake. But your question caught a failure: the two Codex jobs I told you were running had died 23 seconds after launch.",
+    "line": 407
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "ok, I changed like one more thing in the cleanse_marks file. You did a FANTASTIC job dropping a few needless items and separating 0.1.0 and 0.2.0. Really well done. Please take these now as THE PLAN going forward.",
+    "line": 332
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome cleanse review and plan approval",
+   "Abyss and TerminalBiomes design scope",
+   "Codex lane queue and launch failure",
+   "Designer prompt and judge ticket",
+   "Account quotas and Codex runway"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Always quote codex along with the three anthropic accounts please. I don't know what counts ticket is",
+   "line": 61
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Wow... I just walked the Abyss. This is exhausting. I saw how much you put into 0.2.0 Impressive, and the right call. It's still a daunting mod even with that you chose to keep in 0.1.0. I approve. I changed two items only to move them into 0.1.0, small impact.",
+    "line": 207
+   },
+   {
+    "who": "user",
+    "text": "ok, I changed like one more thing in the cleanse_marks file. You did a FANTASTIC job dropping a few needless items and separating 0.1.0 and 0.2.0. Really well done. Please take these now as THE PLAN going forward.",
+    "line": 332
+   },
+   {
+    "who": "agent",
+    "text": "Yes, the order is worked out and I am not waiting on you, Mandrake. But your question caught a failure: the two Codex jobs I told you were running had died 23 seconds after launch.",
+    "line": 407
+   }
+  ],
+  "project_state": "All 23 non-Pyrelands biome cleanse proposals have converged and been approved by Lukas as the 0.1.0/0.2.0 plan with minor Abyss and TheRot edits, while mod builds remain on hold and Codex runs jobs to fold those marks and build the apply tool as the failed judge-prompt change moves to a design-first ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:26:28-0800",
+ "seconds": 70.6,
+ "state": "good"
+}

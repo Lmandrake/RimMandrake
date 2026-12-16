@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1700-c44c679e",
+ "record_path": "conversations/2026-11-17-1700-c44c679e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T17:59:20-0800",
+   "seconds": 62.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ce1982b051720b2871471692a68cd596e35fe095f5946c3dd1c3c328c18f3086",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**One doubt:** core voltage at idle still reads 1.032 V, the same as before he raised it by +0.100 V. That probably means the offset only shows under load, or the sensor reports a requested value rather than the real one [guess ~60%]. It could also mean the setting didn't take.\",\n      \"line\": 54\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The fault checker has run 17 clean cycles since that boot. All 18 CPUs passed, the injected control check passed, and no fault window is open [measured]. The previous boot had 40 fault windows.\",\n      \"line\": 50\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 60,\n    \"hardware\": 40,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"SteveDesktop CPU fault incident revisit\",\n    \"Post-BIOS voltage raise health check\",\n    \"RimFlow Operations headless incident triage\",\n    \"Idle test lane and invalid streak\",\n    \"Incident acknowledgment and forecast notes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794934800]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I re-read the SteveDesktop incident (`steve-20261115005132`), took ownership of it with a new plan, and rewrote the line the owner sees. It is not fixed yet, but nothing is owed by him.\",\n      \"line\": 46\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fault checker has run 17 clean cycles since that boot. All 18 CPUs passed, the injected control check passed, and no fault window is open [measured]. The previous boot had 40 fault windows.\",\n      \"line\": 50\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**One doubt:** core voltage at idle still reads 1.032 V, the same as before he raised it by +0.100 V. That probably means the offset only shows under load, or the sensor reports a requested value rather than the real one [guess ~60%]. It could also mean the setting didn't take.\",\n      \"line\": 54\n    }\n  ],\n  \"project_state\": \"The automated RimFlow operations pipeline is running in the GREEN throttle band while monitoring SteveDesktop's post-BIOS recovery, where early CPU fault checks are clean but the test lane remains idle and its invalid streak unclosed because no mod (including FlowWorks, paused at its spend ceiling) has reached pipeline testing yet.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "200f48f579add0cba880dff8e4a350331223ae7c3f5c35f08b1059a57e2c8343",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**One doubt:** core voltage at idle still reads 1.032 V, the same as before he raised it by +0.100 V. That probably means the offset only shows under load, or the sensor reports a requested value rather than the real one [guess ~60%]. It could also mean the setting didn't take.",
+    "line": 54
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The fault checker has run 17 clean cycles since that boot. All 18 CPUs passed, the injected control check passed, and no fault window is open [measured]. The previous boot had 40 fault windows.",
+    "line": 50
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 60,
+   "hardware": 40,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop CPU fault incident revisit",
+   "Post-BIOS voltage raise health check",
+   "RimFlow Operations headless incident triage",
+   "Idle test lane and invalid streak",
+   "Incident acknowledgment and forecast notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794934800]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I re-read the SteveDesktop incident (`steve-20261115005132`), took ownership of it with a new plan, and rewrote the line the owner sees. It is not fixed yet, but nothing is owed by him.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "The fault checker has run 17 clean cycles since that boot. All 18 CPUs passed, the injected control check passed, and no fault window is open [measured]. The previous boot had 40 fault windows.",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "**One doubt:** core voltage at idle still reads 1.032 V, the same as before he raised it by +0.100 V. That probably means the offset only shows under load, or the sensor reports a requested value rather than the real one [guess ~60%]. It could also mean the setting didn't take.",
+    "line": 54
+   }
+  ],
+  "project_state": "The automated RimFlow operations pipeline is running in the GREEN throttle band while monitoring SteveDesktop's post-BIOS recovery, where early CPU fault checks are clean but the test lane remains idle and its invalid streak unclosed because no mod (including FlowWorks, paused at its spend ceiling) has reached pipeline testing yet."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T17:59:20-0800",
+ "seconds": 62.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1727-b74b7f2e",
+ "record_path": "conversations/2026-11-17-1727-b74b7f2e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:01:49-0800",
+   "seconds": 59.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3b8855355cec5ac5c2dd4799ff0d3016fba81cf1fec524c202edd3fb1efdd42e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"While judging is stopped, the dispatch tick looked for fix tickets but never read the ones this kind of run files, so those two fixes would have had no fixer. The selftest failed before the fix and passes after, both locally and at publish. The item is closed.\", \"line\": 177},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The single coverage-judge look then came back **not covered** with 2 gaps, so judging on Graffiti is stopped and nothing moves until you decide on another look.\", \"line\": 170},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Exam retaken: PASS 46/46, control discriminates. Now checking `coverage_judge.py status` and running the single coverage-judge look.\", \"line\": 137}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti Cold Reader exam retake\",\n  \"Graffiti coverage judge review\",\n  \"filing Graffiti scene coverage gaps\",\n  \"fixing dispatch tick pipeline bug\",\n  \"owner decision card for next look\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are automated: a detached helper launch brief (line 69) and a <task-notification> (line 185).\",\n  \"line\": 69\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Exam retaken: PASS 46/46, control discriminates. Now checking `coverage_judge.py status` and running the single coverage-judge look.\",\n   \"line\": 137\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I retook Graffiti's Cold Reader exam on the re-pinned tree and it passed 46/46. The single coverage-judge look then came back **not covered** with 2 gaps, so judging on Graffiti is stopped and nothing moves until you decide on another look.\",\n   \"line\": 170\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"While judging is stopped, the dispatch tick looked for fix tickets but never read the ones this kind of run files, so those two fixes would have had no fixer. The selftest failed before the fix and passes after, both locally and at publish. The item is closed.\",\n   \"line\": 177\n  }\n ],\n \"project_state\": \"Graffiti passed its re-pinned Cold Reader exam (46/46) but failed its single coverage-judge look with two filed scene gaps—leaving judging stopped pending Lukas's decision on a final look and blind cycle 2's L1_TRIBUTE_RIVAL_BAND failure still open—while a dispatch-tick pipeline defect was fixed and published.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d87bdb441135866da57c5f46844a97a7ed61ead4ef4a9907d1f729e6e6f1a2a4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "While judging is stopped, the dispatch tick looked for fix tickets but never read the ones this kind of run files, so those two fixes would have had no fixer. The selftest failed before the fix and passes after, both locally and at publish. The item is closed.",
+    "line": 177
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The single coverage-judge look then came back **not covered** with 2 gaps, so judging on Graffiti is stopped and nothing moves until you decide on another look.",
+    "line": 170
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Exam retaken: PASS 46/46, control discriminates. Now checking `coverage_judge.py status` and running the single coverage-judge look.",
+    "line": 137
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti Cold Reader exam retake",
+   "Graffiti coverage judge review",
+   "filing Graffiti scene coverage gaps",
+   "fixing dispatch tick pipeline bug",
+   "owner decision card for next look"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated: a detached helper launch brief (line 69) and a <task-notification> (line 185).",
+   "line": 69
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Exam retaken: PASS 46/46, control discriminates. Now checking `coverage_judge.py status` and running the single coverage-judge look.",
+    "line": 137
+   },
+   {
+    "who": "agent",
+    "text": "I retook Graffiti's Cold Reader exam on the re-pinned tree and it passed 46/46. The single coverage-judge look then came back **not covered** with 2 gaps, so judging on Graffiti is stopped and nothing moves until you decide on another look.",
+    "line": 170
+   },
+   {
+    "who": "agent",
+    "text": "While judging is stopped, the dispatch tick looked for fix tickets but never read the ones this kind of run files, so those two fixes would have had no fixer. The selftest failed before the fix and passes after, both locally and at publish. The item is closed.",
+    "line": 177
+   }
+  ],
+  "project_state": "Graffiti passed its re-pinned Cold Reader exam (46/46) but failed its single coverage-judge look with two filed scene gaps—leaving judging stopped pending Lukas's decision on a final look and blind cycle 2's L1_TRIBUTE_RIVAL_BAND failure still open—while a dispatch-tick pipeline defect was fixed and published."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:01:49-0800",
+ "seconds": 59.7,
+ "state": "good"
+}

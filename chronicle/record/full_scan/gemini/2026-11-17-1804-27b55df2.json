@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-1804-27b55df2",
+ "record_path": "conversations/2026-11-17-1804-27b55df2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:05:54-0800",
+   "seconds": 45.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c620399753bcd0c10107dd688a4c395e43d10ecb3fbd8d2992aa3c91bc6cb820",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"coverage judge refusal audit\",\n  \"Pyrelands burn line test coverage\",\n  \"wind-driven fire acceptance scene\",\n  \"player-noticeable bar rule\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Automated second-reader prompt with JSON refusals: \\\"You are a second reader of a RimMandrake coverage judge's refusals.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"The bar rule: A passing bar states an experience a player would notice. It never pins a yield rate, a stat value or any other tuning number a renormalization pass changes, and never an asset-variant count.\",\n   \"line\": 14\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"burn_line_walks now promises a fire that is never a flood over the map ('never most of the map inside a few days'). The live scene measures nothing that could tell the burn line apart from a flood.\",\n   \"line\": 27\n  }\n ],\n \"project_state\": \"Pyrelands burn-line and wind-fire mechanics are implemented with stale proof, and an automated second-reader check is auditing two coverage-judge refusals against the project's player-experience bar rule.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "64bd385d36b3397564e56500776bad063411cd01c8307439b0911c3e09df8fab",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "coverage judge refusal audit",
+   "Pyrelands burn line test coverage",
+   "wind-driven fire acceptance scene",
+   "player-noticeable bar rule"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated second-reader prompt with JSON refusals: \"You are a second reader of a RimMandrake coverage judge's refusals.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "The bar rule: A passing bar states an experience a player would notice. It never pins a yield rate, a stat value or any other tuning number a renormalization pass changes, and never an asset-variant count.",
+    "line": 14
+   },
+   {
+    "who": "user",
+    "text": "burn_line_walks now promises a fire that is never a flood over the map ('never most of the map inside a few days'). The live scene measures nothing that could tell the burn line apart from a flood.",
+    "line": 27
+   }
+  ],
+  "project_state": "Pyrelands burn-line and wind-fire mechanics are implemented with stale proof, and an automated second-reader check is auditing two coverage-judge refusals against the project's player-experience bar rule."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:05:54-0800",
+ "seconds": 45.6,
+ "state": "good"
+}

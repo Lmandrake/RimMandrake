@@ -1,0 +1,97 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-17-2033-093777f9",
+ "record_path": "conversations/2026-11-17-2033-093777f9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:16:50-0800",
+   "seconds": 35.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7224bf4f86aae2c14e8b99e5e432aa70fb9ad74eee81e113637026ec19b0495e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Checked all three claimed fixes and ran their tests; they pass. Writing the verdict now.\", \"line\": 44}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands concept coverage re-judge\",\n  \"fire and wind proof scenes\",\n  \"burn line map-wide burned share\",\n  \"offline selftests and acceptance checks\",\n  \"rimflow coverage judge verdict\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 12.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 12. A previous judge listed every gap; the Designer says it fixed some of them.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checked all three claimed fixes and ran their tests; they pass. Writing the verdict now.\",\n   \"line\": 44\n  }\n ],\n \"project_state\": \"The RimMandrake Pyrelands concept was in round 12 of automated coverage re-judging, where all three previously flagged wind-fire and burn-line coverage gaps passed their offline selftests and acceptance checks while live reads remained unrun.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0b7fa371b356af7b1cd81f1e6a0cfa7a271444a9709661a4de1b12d9df695079",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Checked all three claimed fixes and ran their tests; they pass. Writing the verdict now.",
+    "line": 44
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands concept coverage re-judge",
+   "fire and wind proof scenes",
+   "burn line map-wide burned share",
+   "offline selftests and acceptance checks",
+   "rimflow coverage judge verdict"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 12.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 12. A previous judge listed every gap; the Designer says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Checked all three claimed fixes and ran their tests; they pass. Writing the verdict now.",
+    "line": 44
+   }
+  ],
+  "project_state": "The RimMandrake Pyrelands concept was in round 12 of automated coverage re-judging, where all three previously flagged wind-fire and burn-line coverage gaps passed their offline selftests and acceptance checks while live reads remained unrun."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:16:50-0800",
+ "seconds": 35.0,
+ "state": "good"
+}
