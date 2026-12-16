@@ -16781,3 +16781,12 @@ Outcome: CLEAN
 - what: Read `selftest_gemini_scan_census.py` whole beside `design/specs/2026-12-03-gemini-scan-census/boundary.md` and `src/RimMandrake/rimflow/gemini_scan_census.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 7 of 7 promises. `selftest_gemini_scan_census.py` passes (`RESULT: PASS (0 failed)`, 1.46 s) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified one-pass glob-matching check, unmerged index deduplication, Tweak unread C# coverage, `COULD NOT LOOK` exit 2 checks, and `own_dirs` temp cleanup. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE gemini-scan-census (updated bytes, 1 file)   Wed Dec 16 12:46:10 PST 2026
+- files: src/RimMandrake/rimflow/selftest_gemini_scan_census.py
+- result: CLEAN
+- what: Read `selftest_gemini_scan_census.py` whole at its new bytes (`76179a0a92`) beside `design/specs/2026-12-03-gemini-scan-census/boundary.md` and `gemini_scan_census.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 7 of 7 promises. `selftest_gemini_scan_census.py` passes (`RESULT: PASS (0 failed)`) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified exact `fnmatch` parity (102 matched, including unanchored, dot, and wildcard negatives) and `fnmatchcase` call-count bound. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
