@@ -25,8 +25,40 @@ class Cases(unittest.TestCase):
         for current in (self.stamp(actor='original-B'),I.identity('scene-A',{'bars':['bar'],'captures':{'original':[2,1,3,3]}},self.context(),criteria={'bar':'locked words'}),I.identity('scene-A',{'bars':['bar'],'captures':{'original':[1,1,3,3]}},self.context(),criteria={'bar':'changed locked words'})):
             scope=J.compute_scope(['bar'],last_passes={'bar':prior},kind='live_game',current_build='same-build',mod_list_hash='same-list',scene_input=current)
             self.assertEqual(scope['owed'],['bar'])
-        self.assertFalse(J.picture_look_valid(prior,'different-build','same-list',scene_input=a))
-        self.assertFalse(J.picture_look_valid(prior,'same-build','different-list',scene_input=a))
+        self.assertTrue(J.picture_look_valid(prior,'different-build','same-list',scene_input=a))
+        self.assertTrue(J.picture_look_valid(prior,'same-build','different-list',scene_input=a))
+    def test_build_and_list_are_provenance(self):
+        prior={'verdict':'PASS','loaded_build':'old','mod_list_hash':'old-list','scene_input':self.stamp()}
+        current={'kind':'live_game','loaded_build':'new','mod_list_hash':'new-list','scene_input':self.stamp()}
+        scope=J.compute_scope(['bar'],last_passes={'bar':prior},kind='live_game',current_build='new',mod_list_hash='new-list',scene_input=self.stamp())
+        self.assertEqual(scope['skipped'],['bar'])
+        self.assertEqual(O._picture_look_owed(current)({'bar':prior}),{})
+        sealed=dict(prior,sealed=True,kind='live_game',passed=[{'clause':'bar'}])
+        self.assertEqual(J.card_looks_complete(['bar'],[sealed],'now',kind='live_game',current_build='new'),(True,[]))
+
+    def test_named_change_sets_aside_only_named_bars(self):
+        with tempfile.TemporaryDirectory() as root:
+            original=self.row(Path(root),self.stamp(),'original',bars=('bar','kept'))
+            for change,why in (('', 'moves the subject'), ('Kernel.cs: renderer', '')):
+                with self.assertRaises(J.Refused):
+                    J.set_aside_look(root,'InputFixture','original',['bar'],change,why)
+            with self.assertRaises(J.Refused):
+                J.set_aside_look(root,'InputFixture','original',['absent'],'Kernel.cs: renderer','moves the subject')
+            self.assertEqual(J.main(['set-aside','InputFixture','--look-id','original','--bar','bar','--change','Kernel.cs: renderer','--why','moves the subject'],root=root),0)
+            records=J.read_sealed_verdicts(root,'InputFixture')
+            self.assertEqual(records[0],original)
+            self.assertTrue(J.valid_seal(records[-1]))
+            self.assertEqual(records[-1]['set_aside']['change'],'Kernel.cs: renderer')
+            prior=J._prior_look_passes(root,'InputFixture','live_game','0.1.0',scene_input=self.stamp())
+            self.assertEqual(set(prior),{'kept'})
+            self.assertEqual(J.card_looks_complete(['bar','kept'],records,'now',kind='live_game',current_build='new'),(False,['bar']))
+            state={}
+            for record in records: O._apply_verdict_to_prior(state,record)
+            self.assertEqual(set(state),{'kept'})
+            with patch.object(O,'table',return_value=({'bars':[],'tests':{}},[])),patch.object(O,'_look_relate',return_value=lambda rows:{k:'untouched' for k in rows}):
+                looks=O.disk_looks(root,'InputFixture','0.1.0')
+            self.assertEqual([r['look_id'] for r in looks],['original'])
+
     def test_same_inputs_keep_their_pass(self):
         a=self.stamp();prior={'verdict':'PASS','build':'same-build','mod_list_hash':'same-list','scene_input':a}
         self.assertTrue(J.picture_look_valid(prior,'same-build','same-list',scene_input=a))
@@ -95,7 +127,7 @@ class Cases(unittest.TestCase):
                 self.assertEqual(found,original);self.assertTrue(J.valid_seal(found))
                 self.assertEqual(J.read_sealed_verdicts(t,'InputFixture'),before)
                 for key,value in (('current_build','changed-build'),('mod_list_hash','changed-list')):
-                    self.assertIsNone(J.reusable_live_look(t,'InputFixture','a'*40,**dict(kwargs,**{key:value})))
+                    self.assertEqual(J.reusable_live_look(t,'InputFixture','a'*40,**dict(kwargs,**{key:value})),original)
                 with self.assertRaises(J.CouldNotLook):
                     J.reusable_live_look(t,'InputFixture','a'*40,**dict(kwargs,mod_list_hash=None))
                 with patch.object(J,'_bar_words',return_value={'bar':'changed locked words'}):
@@ -177,7 +209,7 @@ class Cases(unittest.TestCase):
         for key,value in (('loaded_build','different-build'),('mod_list_hash','different-list')):
             current={'kind':'live_game','loaded_build':'same-build','mod_list_hash':'same-list','scene_input':a}
             current[key]=value
-            self.assertEqual(O.judge_look(['bar'],prior,lambda rows:{'bar':'untouched'},owed=O._picture_look_owed(current))['over'],[])
+            self.assertEqual(O.judge_look(['bar'],prior,lambda rows:{'bar':'untouched'},owed=O._picture_look_owed(current))['over'],['bar'])
         walk={'bar':{'verdict':'PASS','commit':'a'*40}}
         current={'kind':'live_game','loaded_build':'different-build','mod_list_hash':'different-list','scene_input':b}
         self.assertEqual(O.judge_look(['bar'],{},lambda rows:{'bar':'untouched'},walk_passes=walk,owed=O._picture_look_owed(current))['over'],['bar'])
@@ -293,15 +325,20 @@ class Cases(unittest.TestCase):
             def runner(**kw):return {'verdict_obj':{'verdict':'PASS','passed':[{'clause':c,'evidence':list(kw['packet']['files'])} for c in kw['packet']['scope']]},'usage':{'input_tokens':1,'output_tokens':1,'cache_creation_input_tokens':0,'cache_read_input_tokens':0}}
             result=J.run_look(root,{'mod':T.MOD,'kind':'live_game','sha':sha,'game':'ArchBig'},room,['B1'],'roles/live_look.md',{'B1':'works'},runner,test_table=table,bridge=bridge,game_lock=lock,scene_contract={'captures':['original']},deployed_build='fixture-build',scene_input=stamp)
             self.assertTrue(J.valid_seal(result))
+            import refusal_contract as RCON
+            self.assertEqual(result["criterion_hashes"], {"B1": RCON.criterion_hash("works")})
             self.assertEqual(result['scene_input'],stamp)
 
 
 def t_changed_subject_or_bar_owes_a_look():return unittest.TestSuite([Cases('test_changed_subject_or_bar_owes_a_look')])
+def t_criterion_hashes_are_provenance():return unittest.TestSuite([Cases('test_native_context_is_preserved_in_the_official_seal'),Cases('test_same_inputs_keep_their_pass')])
+def t_build_and_list_are_provenance():return unittest.TestSuite([Cases('test_build_and_list_are_provenance')])
+def t_named_change_sets_aside_only_named_bars():return unittest.TestSuite([Cases('test_named_change_sets_aside_only_named_bars')])
 def t_readings_decide_nothing():return unittest.TestSuite([Cases('test_readings_decide_nothing'),Cases('test_reuse_returns_the_original_seal_and_rejects_another_scene_or_bar'),Cases('test_ordinary_producer_reads_no_game_for_its_identity'),Cases('test_moved_readings_between_scope_and_judge_reach_the_judge')])
 def t_same_inputs_keep_their_pass():return unittest.TestSuite([Cases('test_same_inputs_keep_their_pass'),Cases('test_scene_alias_alone_does_not_owe_another_look'),Cases('test_prior_pass_is_kept_per_native_scene'),Cases('test_reuse_retains_the_original_archived_seal'),Cases('test_reuse_rejects_distinct_partial_seals_and_writes_no_verdict'),Cases('test_a_stamp_from_before_the_ruling_stands_by_its_own_commit'),Cases('test_unrecomputable_old_stamp_keeps_its_stamp')])
 def t_scope_and_overmeasure_agree():return unittest.TestSuite([Cases('test_scope_and_overmeasure_agree'),Cases('test_an_archived_old_stamp_pass_stands_for_overmeasure'),Cases('test_disk_overmeasure_keeps_intervening_scene_histories_separate')])
 def t_producer_context_is_checked():return unittest.TestSuite([Cases('test_producer_context_is_checked_by_actual_look'),Cases('test_absent_or_caller_supplied_context_cannot_make_a_digest'),Cases('test_native_context_is_preserved_in_the_official_seal')])
 def main():
-    r=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite([t_changed_subject_or_bar_owes_a_look(),t_readings_decide_nothing(),t_same_inputs_keep_their_pass(),t_scope_and_overmeasure_agree(),t_producer_context_is_checked()]))
+    r=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite([t_build_and_list_are_provenance(),t_named_change_sets_aside_only_named_bars(),t_criterion_hashes_are_provenance(),t_changed_subject_or_bar_owes_a_look(),t_readings_decide_nothing(),t_same_inputs_keep_their_pass(),t_scope_and_overmeasure_agree(),t_producer_context_is_checked()]))
     print('live look inputs worst=%d limit=0 cases=%d'%(len(r.failures)+len(r.errors),r.testsRun));return int(not r.wasSuccessful())
 if __name__=='__main__':raise SystemExit(main())

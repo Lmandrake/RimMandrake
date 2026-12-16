@@ -63,10 +63,10 @@
   "retained_guards": [
     "unchanged scene remains OVER if rerun",
     "A then B then A reuses the actual A record",
-    "build/list changes invalidate",
     "later refusal of the same scene and bar invalidates",
     "caller digest is refused",
     "another contract, staging or bar words is owed",
-    "original sealed record is returned unchanged"
+    "original sealed record is returned unchanged",
+    "build/list stamps alone preserve a pass; a named change and reason set aside only named bars"
   ]
 }

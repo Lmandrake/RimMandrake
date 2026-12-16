@@ -591,8 +591,8 @@ def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=No
     - it is new or changed in the version (`round_scope` contains it, or `round_scope` is None for a first version), OR
     - it has no earlier pass (neither in `last_passes` nor in `walk_passes`), OR
     - `touched(item, earlier_pass)` is not False (True or unreadable).
-    For picture/live looks on an in-scope item (an item not skipped by his walk pass): an earlier look on build A does
-    NOT count on build B when current_build != earlier_pass.build (any deployed file or mod list changed).
+    For picture/live looks, build and mod-list stamps are provenance only. Changed scene inputs or a recorded
+    contrary reading / named change with its reason set a pass aside.
     A bar that his walk of the last version passed and that is NOT in round_scope and NOT touched is in NO scope.
     A blind_round look owes only the bars of round_scope: the version's one round challenges the checks of the bars that
     are new or changed, and a change in code alone leaves a bar out (ExplosiveKnockback 0.3.0, 2026-12-06: 63 bars
@@ -622,12 +622,10 @@ def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=No
             if kind in PICTURE_KINDS:
                 if picture_look_valid(lpass, current_build, mod_list_hash, scene_input=scene_input):
                     out["skipped"].append(item)
-                    out["why"][item] = "earlier picture look passed on the same deployed build %s" % current_build
+                    out["why"][item] = "earlier picture look passed; no evidence sets it aside"
                 else:
-                    lbuild = lpass.get("build") or lpass.get("loaded_build")
                     out["owed"].append(item)
-                    out["why"][item] = ("deployed build or mod list changed (%s -> %s): picture look counts on the "
-                                        "build it saw" % (lbuild or "unknown", current_build or "unknown"))
+                    out["why"][item] = "the picture look does not cover this scene contract, staging or bar words"
                 continue
             t = touched(item, lpass) if touched else None
             if t is False:
@@ -643,14 +641,12 @@ def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=No
 
 
 def picture_look_valid(verdict, current_build, mod_list_hash=None, *, scene_input=None):
-    """-> True iff a picture/live-game look verdict still counts on `current_build` (and `mod_list_hash` when given).
-    Any change to a deployed file of the mod or a mod of its list invalidates it for an in-scope line item."""
-    if not isinstance(verdict, dict) or verdict.get("verdict") != "PASS" or verdict.get("phase_only") or verdict.get("kind") == "phase_observation":
-        return False
-    vbuild = verdict.get("loaded_build") or verdict.get("build")
-    if not current_build or not vbuild or vbuild != current_build:
-        return False
-    if mod_list_hash is not None and verdict.get("mod_list_hash") != mod_list_hash:
+    """A passed picture look stands until evidence says it does not apply.
+
+    Build/list stamps are provenance only. Scene-input changes name a different
+    measured subject. Recorded set-asides and later refusals remove prior passes.
+    """
+    if not isinstance(verdict, dict) or verdict.get("verdict") != "PASS" or verdict.get("void") or verdict.get("phase_only") or verdict.get("kind") == "phase_observation":
         return False
     if scene_input is not None and verdict.get("scene_input") != scene_input:
         return False
@@ -669,6 +665,10 @@ def card_looks_complete(owed_items, sealed_verdicts, commit, touched=None, curre
             continue
         if kind and v.get("kind") and v.get("kind") != kind:
             continue
+        for refusal in v.get("refusals") or ():
+            item = refusal.get("clause") if isinstance(refusal, dict) else str(refusal)
+            if item:
+                by_item[item] = []
         vword = normalize_verdict_word(v.get("verdict"))
         settled = set()
         if vword in ("PASS", "POLISH"):
@@ -2098,6 +2098,33 @@ def seal_verdict(root, mod, record, mod_ledger_seal=None):
     return rec
 
 
+def set_aside_look(root, mod, look_id, bars, change, why):
+    """Append evidence that named bars of a passed look no longer apply; preserve the original seal."""
+    if not str(change or "").strip() or not str(why or "").strip():
+        raise Refused("a named change and why it alters the reading are required")
+    # Include archived passes, just as reuse does.
+    import overmeasure as OM
+    vd = os.path.join(root, "design", "concepts", mod, "version")
+    records = []
+    for version in OM._previous_versions(vd, None):
+        records.extend(OM._jsonl(os.path.join(vd, "previous", version, OM.SEALED_LOOKS_REL)))
+    records.extend(read_sealed_verdicts(root, mod))
+    original = next((r for r in reversed(records) if isinstance(r, dict) and r.get("look_id") == look_id
+                     and r.get("kind") in PICTURE_KINDS and r.get("verdict") == "PASS"
+                     and not r.get("void") and valid_seal(r)), None)
+    if original is None:
+        raise Refused("no valid sealed picture PASS named %s" % look_id)
+    passed = {p.get("clause") if isinstance(p, dict) else str(p) for p in original.get("passed") or ()}
+    if not bars or not set(bars) <= passed:
+        raise Refused("set-aside bars must name passed bars of %s" % look_id)
+    record = {k: original[k] for k in ("mod", "kind", "version", "commit", "scene", "scene_input",
+                                      "loaded_build", "mod_list_hash") if k in original}
+    record.update(look_id="SET-ASIDE-" + uuid.uuid4().hex, verdict="SET ASIDE", scope=list(bars), passed=[],
+                  refusals=[{"clause": b, "change": change, "why": why} for b in bars],
+                  set_aside={"look_id": look_id, "change": change, "why": why}, source="applicability")
+    return seal_verdict(root, mod, record)
+
+
 def _seal_digest(record):
     body = {key: value for key, value in record.items() if key != "seal_sha256"}
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
@@ -2387,6 +2414,7 @@ def run_look(
     9. Apply calibration gate: an UNTESTED/FAILED brief's REFUSE is stored and shown, starts_fix=False, holds_card=False.
     -> sealed verdict dict (or void/could-not-look dict)."""
     import report_cards as RC
+    import refusal_contract as RCON
     validate_request(req, computed_scope)
     mod, kind, commit = req["mod"], req["kind"], req["sha"]
     refuse_if_malformed_stopped(mod, kind, scene=req.get("scene"), checks=computed_scope)    # before any spend
@@ -2664,6 +2692,7 @@ def run_look(
                 "commit": commit,
                 "version": (test_table or {}).get("version"),
                 "scope": list(computed_scope),
+                "criterion_hashes": {item: RCON.criterion_hash(bars[item]) for item in computed_scope},
                 "files": list(manifest["files"]),
                 "paths": list(req.get("paths") or ()),
                 "mode": launch["mode"],
@@ -6357,6 +6386,12 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                                       "(judge_malformed_stop.py), so its judge kind may look again")
     lf.add_argument("id")
     lf.add_argument("--why", required=True, help="why the judge's form is right now")
+    sa = sub.add_parser("set-aside", help="record a named change and why a picture pass no longer applies")
+    sa.add_argument("mod")
+    sa.add_argument("--look-id", required=True)
+    sa.add_argument("--bar", action="append", required=True)
+    sa.add_argument("--change", required=True)
+    sa.add_argument("--why", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "lift":
         import judge_malformed_stop as JMS
@@ -6369,6 +6404,14 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
         return 0
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", a.mod):
         ap.error("expected a mod name")
+    if a.cmd == "set-aside":
+        try:
+            record = set_aside_look(root, a.mod, a.look_id, a.bar, a.change, a.why)
+        except (Refused, OSError, ValueError) as exc:
+            print("Set-aside refused: %s" % exc, file=sys.stderr)
+            return 2
+        print("SET ASIDE %s: %s; %s" % (a.look_id, ", ".join(a.bar), record["set_aside"]["why"]))
+        return 0
     if a.cmd == "capture":
         try:
             rec = capture_state(root, a.mod, published_commit(root, a.sha), a.game, a.scene, a.state, despite=a.despite)

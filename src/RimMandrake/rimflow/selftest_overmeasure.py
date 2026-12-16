@@ -422,7 +422,7 @@ def t_disk_sealed_looks_judged_on_tick():
         ok_pass_rec = (len(got_pass_rec) == 1 and got_pass_rec[0][0] == "look" and "BAR_PASS_REC" in got_pass_rec[0][1])
 
         # 7) Look of a DIFFERENT kind (live_game after blind_round on same commit) is NOT OVER, and a picture look
-        #    whose loaded_build changed (shared GUI def) is owed, NOT OVER.
+        #    whose loaded_build changed without applicability evidence is OVER.
         l8 = {"look_id": "LOOK-8", "mod": MOD, "kind": "live_game", "commit": c3, "loaded_build": "buildA",
               "scope": ["BAR_A"], "verdict": "PASS", "passed": ["BAR_A"],
               "refusals": [], "void": False, "sealed": True}
@@ -431,7 +431,7 @@ def t_disk_sealed_looks_judged_on_tick():
               "refusals": [], "void": False, "sealed": True}
         rows(r.root, verdicts_rel, [l1, l2, l3, l4, l5, l6, l7, l8, l9])
         _, got_kinds, _ = tick(r.root, st, {MOD: {"stage": "in_game", "live_units": []}})
-        ok_kinds = not got_kinds
+        ok_kinds = (len(got_kinds) == 1 and "LOOK-9" in got_kinds[0][1])
 
         # 8) Corrupt verdicts.jsonl -> UNMEASURED, raises nothing and never crashes tick
         write(r.root, verdicts_rel, "{not valid json\n")

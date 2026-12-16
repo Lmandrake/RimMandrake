@@ -544,21 +544,12 @@ def _picture_look_owed(rec):
     kind = str(rec.get("kind") or "")
     if kind not in PICTURE_LOOK_KINDS:
         return None
-    cur_build = rec.get("loaded_build") or rec.get("build")
-    cur_ml = rec.get("mod_list_hash")
-
     def owed(passed):
         why = {}
         for li, prec in passed.items():
             if (prec or {}).get("source") == "his_walk":
                 continue
-            p_build = (prec or {}).get("loaded_build") or (prec or {}).get("build")
-            p_ml = (prec or {}).get("mod_list_hash")
-            if cur_build and p_build and cur_build != p_build:
-                why[li] = "picture look build changed (%s -> %s)" % (p_build, cur_build)
-            elif cur_ml is not None and p_ml is not None and cur_ml != p_ml:
-                why[li] = "picture look mod list changed (%s -> %s)" % (p_ml, cur_ml)
-            elif rec.get("scene_input") is not None and rec["scene_input"] != (prec or {}).get("scene_input"):
+            if rec.get("scene_input") is not None and rec["scene_input"] != (prec or {}).get("scene_input"):
                 why[li] = "picture look of another scene contract, staging or bar words"
         return why
     return owed
@@ -622,6 +613,9 @@ def disk_looks(root, mod, version):
             if rvk and cur_k and rvk < cur_k and kind_key != "blind_round":
                 _apply_verdict_to_prior(k_prior, rec)
             continue
+        if rec.get("set_aside"):
+            _apply_verdict_to_prior(k_prior, rec)
+            continue  # applicability evidence is not another paid look
         commit = rec.get("commit") or rec.get("sha")
         out.append({
             "look_id": str(rec.get("look_id") or ("look_%d" % (idx + 1))),

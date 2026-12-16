@@ -3041,7 +3041,8 @@ def t_a_verdict_names_what_it_judged():
         test_table=tt, bridge=br, game_lock=gl, scene_contract={"captures": ["c1"]}, deployed_build="build42",
     )
     return ok(res["commit"] == sha and res["game"] == "ArchBig" and res["loaded_build"] == "build42"
-              and res["tick_start"] == 777 and res["tick_end"] == 777,
+              and res["tick_start"] == 777 and res["tick_end"] == 777
+              and res.get("criterion_hashes") == {"B1": RCON.criterion_hash("works")},
               "a-verdict-names-what-it-judged: records commit, game, loaded_build, tick_start and tick_end (%s)"
               % {k: res.get(k) for k in ("commit", "game", "loaded_build", "tick_start", "tick_end")})
 
@@ -3057,10 +3058,10 @@ def t_a_picture_look_counts_on_the_build_that_it_saw():
                                        mod_list_hash="ml1")
     card_on_b = JB.card_looks_complete(["B1"], [v], "b" * 40, touched=lambda i, x: False,
                                        current_build="buildB", kind="live_game", mod_list_hash="ml1")
-    return ok(same is True and diff_build is False and diff_list is False
-              and card_on_a == (True, []) and card_on_b == (False, ["B1"]),
-              "a-picture-look-counts-on-the-build-that-it-saw: build or mod-list change invalidates in-scope "
-              "picture look even when check reads untouched (same=%s; diff_build=%s; diff_list=%s; A=%s; B=%s)"
+    return ok(same is True and diff_build is True and diff_list is True
+              and card_on_a == (True, []) and card_on_b == (True, []),
+              "a-picture-look-counts-on-the-build-that-it-saw: build and mod-list stamps are provenance for an in-scope "
+              "picture look until concrete evidence sets the pass aside (same=%s; diff_build=%s; diff_list=%s; A=%s; B=%s)"
               % (same, diff_build, diff_list, card_on_a, card_on_b))
 
 
