@@ -89,3 +89,51 @@ each with its enforcement line.
 - The per-scene wall split of WreckedMachines, UtilityCreatures, LeaningScrub, Ignition, Pyrelands, FlowWorks,
   ExplosiveKnockback, Graffiti and GimmeSomeSlack (no per-call log of their latest visits is on this machine).
 - The scene library's speed-1 clock (59% of its wall, `live_test_time_2026-12-14.md`), already ordered for measurement.
+
+## Follow-through decision, 2026-12-15
+
+Line `RIMMANDRAKE_DEEP_WASTE_CHECK_ENDED_BF5460F8F63F_3B139490F5`. Current-code read:
+`origin/main a644a8f8dad7522fd8fc03951599035339ea4a1b`. The findings above remain the original measurements;
+the table below gives their current disposition. No scene code changed in this follow-through.
+
+| finding | current evidence | disposition |
+|---|---|---|
+| Positive herd watch continues after a dash | `watch_herd` still passes its whole window to `recorded_run` with no stopping condition. `selftest_live_direct_sun_scenes.the_herd_watch_is_one_recorded_run` passes with a dash at tick 900 and an executed window of 5,000 ticks. | Still open; handoff for the DirectSun repair line `RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF_3`, with the acceptance below. |
+| Fixed weather advances in `scene_sun_by_height` | `ac96963bf1ab`; `scene_walk_DirectSun_2026-12-15.md` records 10/10 PASS, open Heatstroke 0.014, roofed 0.000. The Cold Snap lerp is preparation of the standing map; loaded visits reuse it. Heatstroke is read every 250 ticks, ending over 0.01, capped at 3,000. | Already repaired; no duplicate change or live rerun for this line. |
+| Fixed half-day wreck install | `7cf305bb66`; `scene_carry_wreck_home` now uses `_until(t, 30000, _gone(carried["id"]), probes=job)`, then checks for a Wrecked machine at the destination. No `_wait_days` remains in this scene. `selftest_wm_scenes.until_paths` passes for first-hit, full-window no-hit and interrupted runs on both range and direct paths. | The fixed-wait fault is gone. Existing WreckedMachines repair line `RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF_4` retains its live-validation remainder; its Ultrafast rehearsal does not establish bar acceptance. |
+
+### Handoff: positive herd watch
+
+The proposed repair and proving reading remain those of proposal 2 above: stop only a positive watch at the first
+`RM_ShadeDash`; keep switched-off, gentle-sun and other negative watches for the whole window. Before a code change,
+a failing offline case must distinguish the first-dash tick from the full window, and a no-dash case must retain the
+whole window. On the same saved scene and build, compare the full-window and shortened readings: the same positive
+verdict, evidence up to the first dash, no-dash controls still observed for their entire window, and executed ticks
+and wall seconds recorded separately. No live saving is claimed here.
+
+The follow-through stops before taking a game, as the job's instruction 6 requires. The parent line stays open for
+this live comparison. No new worker or game session was started.
+
+### Part 3 item 2: decision
+
+Defer the automatic WASTEFUL mark and automatic repair-worker start. The proposed inputs (wall seconds, paused
+share `rm_game_paused_frac`, seconds in bridge calls, ticks, and ratio to a scene's best run) are useful measurements,
+but no calibrated ratio or comparison rule was supplied. A best run can omit standing-map preparation, use a different
+speed, or stop on an earlier random opportunity. The DirectSun walk page explicitly distinguishes these cases;
+the WreckedMachines page records that an Ultrafast rehearsal counts for no bar. A slower run alone therefore does
+not establish waste, and automatically starting a worker from that ratio has no deciding evidence.
+
+This decision adds no runtime gate, mark or worker. The existing bridge split record and static wait lint remain
+the instruments. Reconsider automatic classification when matched runs label both avoidable waiting and necessary
+observation, including cold preparation versus saved-map reuse and positive versus negative watches. A classifier
+would then need a behaviour test for each distinction before automatic repair starts. Part 3 item 2 remains a deferred proposal. No automatic WASTEFUL reader was built.
+
+### End of the LeaningScrub read
+
+The original fresh-read command including `LeaningScrub/saved_family_look.py` and its selftest repeatedly printed
+`COULD NOT LOOK: OFF by pipe` and ended without a LeaningScrub verdict. The next command, with `--ordered`, exited 2:
+`COULD NOT LOOK: an ordered fix is the Conductor window's or the owner's` and said that the order travels with the
+launch. The successful third command omitted both LeaningScrub paths. Its sealed directory for `bf5460f8f63f`
+therefore does not prove a LeaningScrub read. Those command endings were read directly, not inferred from the earlier
+job's summary. The mod's current stop remains in place; this follow-through neither clears it nor starts a reader.
+A run with the recorded order, or a run after the stop lifts, still owes the read of these two files.
