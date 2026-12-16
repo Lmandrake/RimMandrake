@@ -70,9 +70,19 @@ def t_a_stop_with_no_age_out_gets_one_day():
 def t_a_missing_part_is_filled_and_marked():
     C, p = fresh()
     ts = TS()
-    o = NS(target=["mod:Graffiti"], why="account pacing", owner_said=None, per_ruling=None, idem=None, end=None,
+    targets = ["mod:Graffiti", "family:look_cal"]
+    o = NS(target=targets.copy(), why="account pacing", owner_said=None, per_ruling=None, idem=None, end=None,
            design_ok=False, what=None, until=None, ages_out=None, standing=None)
     lines = C.cmd_switch(o, True, p=p, now=NOW)
+    records = []
+    for scope in targets:
+        saved = row(C, p, scope)
+        assert saved is not None, scope
+        rec = json.loads(saved["extra"])["temporary_stop"]
+        assert rec["targets"] == targets, rec
+        assert saved["until"] == rec["ages_out_at"] == NOW + DAY, saved
+        records.append(rec)
+    assert records[0] == records[1], records
     text = "\n".join(lines)
     for part in ("WHAT:", "WHY:", "EXPECTED END:", "AGES OUT:"):
         assert part in text, (part, text)
