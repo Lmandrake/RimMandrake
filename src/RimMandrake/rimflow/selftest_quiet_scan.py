@@ -745,6 +745,30 @@ def t_the_code_review_and_game_work_pauses_hold_the_scan():
     assert f["blind"] and "code review pause" in f["blind"], "an unreadable review pause is blind: %r" % f
 
 
+def t_gather_hashes_only_files_it_may_pick():
+    """A file that changed in the window or is flagged is never picked, so gather reads no bytes of it, and one gather
+    reads ends.jsonl once. The candidates are the same as before."""
+    root, t = repo()
+    p = "src/RimMandrake/M/"
+    recs = dict((p + n, {"hash": "0" * 64}) for n in ("old.cs", "new.cs", "edge6.cs", "edge8.cs"))
+    hashed, books = [], []
+    real_sha, real_rows = QS.sha256, QS._rows
+
+    def sha(path):
+        hashed.append(os.path.relpath(path, root))
+        return real_sha(path)
+
+    def rows(name):
+        books.append(name)
+        return real_rows(name)
+    with own_state(), mock.patch.object(QS, "sha256", sha), mock.patch.object(QS, "_rows", rows):
+        f = QS.gather_files(root, 7, t, readers={"flags": lambda: {p + "edge8.cs": {}}, "records": lambda: recs,
+                                                 "holds": dict})
+    eq(sorted(hashed), [p + "old.cs"], "files hashed: new.cs and edge6.cs changed, edge8.cs is flagged")
+    eq(books.count("ends.jsonl"), 1, "reads of ends.jsonl in one gather")
+    eq(QS.candidates(f), [p + "old.cs", p + "About/About.xml"], "the candidates")
+
+
 def main():
     tests = [t_a_file_changed_in_the_last_seven_days_is_never_picked,
              t_mod_content_first,
@@ -759,7 +783,8 @@ def main():
              t_a_scan_run_does_not_wake_the_conductor,
              t_a_dry_tick_writes_nothing,
              t_each_limit_names_its_danger,
-             t_the_code_review_and_game_work_pauses_hold_the_scan]
+             t_the_code_review_and_game_work_pauses_hold_the_scan,
+             t_gather_hashes_only_files_it_may_pick]
     for fn in tests:
         name = fn.__name__[2:]
         try:

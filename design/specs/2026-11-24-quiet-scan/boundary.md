@@ -67,6 +67,9 @@ name in `src/RimMandrake/rimflow/selftest_quiet_scan.py`. `acceptance/quiet_scan
   (`list_dispatch._pause_setting`, `_game_pause_setting`, `game_work`). A pause that cannot be read is blind, never off.
   The case: on 2026-11-29 the scan read and fixed GimmeSomeSlack C# during both pauses until the Conductor stopped its timer
   by hand (`RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT`).
+- **gather-hashes-only-files-it-may-pick.** `gather_files` reads no bytes of a file that changed in the window or is
+  flagged, because such a file is never picked, and reads `ends.jsonl` once. The candidates and their order are
+  unchanged. The waste read of 2026-12-16 measured 1,125 of 7,118 hashed files (45.35 MB of 119.7 MB) in that case.
 - **each-limit-names-its-danger.** Each number in `quiet_scan.json` has a `_<name>_doc`.
 
 Later lists beside this page: `polish.md` (none yet).

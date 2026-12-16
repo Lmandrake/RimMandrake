@@ -233,10 +233,12 @@ def gather_files(root, days, now, readers=None):
         except Exception as e:  # noqa: BLE001 - unreadable flags, records or holds are never "none"
             raise Blind("%s: %s: %s" % (k, type(e).__name__, e))
     tracked = [p for p in git(root, "ls-files", "-z", "--", "src").split("\0") if p.endswith(EXTS)]
-    ended = {}
+    changed = changed_since(root, days, now)
+    never = changed | set(got["flags"])     # never picked whatever their bytes say, so their bytes are not read
+    ended, over = {}, set()
     for e in ends():
         ended.setdefault(e["path"], set()).add(e.get("sha256"))
-    over = set((e["run"], e["path"]) for e in ends())
+        over.add((e["run"], e["path"]))
     tries = {}
     for p in picks():
         if (p["run"], p["path"]) not in over:       # picked and released: only a system death leaves that
@@ -244,14 +246,14 @@ def gather_files(root, days, now, readers=None):
     clean, done = set(), set()
     for p in tracked:
         ent = got["records"].get(p)
-        if not (ent and ent.get("hash")) and p not in ended:
+        if p in never or (not (ent and ent.get("hash")) and p not in ended):
             continue
         h = sha256(os.path.join(root, p))
         if ent and ent.get("hash") == h and ent.get("status") != "dirty":
             clean.add(p)
         if h in ended.get(p, ()):
             done.add(p)
-    return {"tracked": tracked, "mods": mod_dirs(root, tracked), "changed": changed_since(root, days, now), "clean": clean,
+    return {"tracked": tracked, "mods": mod_dirs(root, tracked), "changed": changed, "clean": clean,
             "recorded": set(got["records"]), "flagged": set(got["flags"]), "ended": done, "held": got["holds"],
             "picked": tries}
 
