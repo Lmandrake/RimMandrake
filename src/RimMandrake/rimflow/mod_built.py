@@ -70,6 +70,7 @@ class Tree:
         self._cat = None
         self._chk = None        # the one `git cat-file --batch-check` that answers every exists()
         self._there = {}
+        self._commits = {}      # name -> full commit sha or None, asked once of the batch reader
 
     def _git(self, *args, ok=(0,)):
         try:
@@ -85,8 +86,16 @@ class Tree:
         return p.stdout.decode("utf-8", "replace") if p.returncode == 0 else None
 
     def files(self, prefix):
-        """-> the tracked file paths under prefix (a folder) at the commit."""
+        """-> the tracked file paths under prefix (a folder) at the commit. A folder under one already listed is answered
+        from that listing (DirectSun's `<home>/Source` asked 7 more ls-tree processes, measured 2026-12-16)."""
         if prefix not in self._files:
+            q = prefix.rstrip("/")
+            if q and not any(c in q for c in "*?[\\:\n\r\0"):
+                for k, listed in list(self._files.items()):
+                    k = k.rstrip("/")
+                    if k and q.startswith(k + "/"):
+                        self._files[prefix] = [f for f in listed if f == q or f.startswith(q + "/")]
+                        return self._files[prefix]
             out = self._git("ls-tree", "-r", "--name-only", self.sha, "--", prefix)
             self._files[prefix] = [ln for ln in out.splitlines() if ln]
         return self._files[prefix]
@@ -106,6 +115,20 @@ class Tree:
 
     def _batch_exists(self, spec):
         """-> True when git names an object at `spec` (`<commit>:<path>`): one line asked, one line read."""
+        line = self._batch_check(spec)
+        return len(line) == 3 and line[1] in ("blob", "tree", "commit", "tag") and line[2].isdigit()
+
+    def commit_of(self, name):
+        """-> the full lower-case sha of the commit `name` names (a sha, full or short), or None: the answer of
+        `git rev-parse --verify --quiet <name>^{commit}`, asked once of the view's `git cat-file --batch-check` in place
+        of one rev-parse process for each judge-loop record (17 processes for one DirectSun read, measured 2026-12-16)."""
+        if name not in self._commits:
+            line = self._batch_check("%s^{commit}" % name)
+            self._commits[name] = line[0].lower() if len(line) == 3 and line[1] == "commit" else None
+        return self._commits[name]
+
+    def _batch_check(self, spec):
+        """-> the words of the one line `git cat-file --batch-check` answers for `spec`."""
         try:
             if self._chk is None:
                 self._chk = subprocess.Popen(["git", "-C", self.root, "cat-file", "--batch-check"], stdin=subprocess.PIPE,
@@ -117,7 +140,7 @@ class Tree:
             raise Blind("git cat-file --batch-check failed: %s" % e)
         if not line:
             raise Blind("git cat-file --batch-check gave no answer for %s" % spec)
-        return len(line) == 3 and line[1] in ("blob", "tree", "commit", "tag") and line[2].isdigit()
+        return line
 
     def cat(self):
         """-> the one `git cat-file --batch` reader of this view (dll_source_stamp.BatchCat)."""
@@ -464,8 +487,7 @@ def page_not_older_than_code(root, mod, rev):
 def _resolve_commit(tree, sha):
     if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-fA-F]{7,40}", sha):
         return None
-    full = tree._git("rev-parse", "--verify", "--quiet", "%s^{commit}" % sha)
-    return full.strip().lower() if full else None
+    return tree.commit_of(sha)
 
 
 def _sealed_judge_validation(tree, mod, page_ch, src_ch, pathspecs):

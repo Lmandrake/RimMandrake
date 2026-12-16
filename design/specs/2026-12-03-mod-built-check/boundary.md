@@ -168,3 +168,11 @@ Later lists beside this page: `polish.md`.
   `git cat-file -e` process for each path: the same answer for a file, a folder (a trailing slash cut), an absent path and
   a name git cannot resolve; a name that carries a line break is asked alone. (Measured 2026-12-07: 1,333 of the 1,451 git
   processes that one Dispatch tick started, RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS.)
+- **a-commit-is-resolved-in-the-batch-reader.** `_resolve_commit` (the commit of each judge-loop repair and verdict
+  record) asks the view's one `git cat-file --batch-check` for `<sha>^{commit}`, once for each name, not one `git rev-parse`
+  process for each record: the same full lower-case sha for a full, short or upper-case commit sha, and None for a tree,
+  an absent sha or a string that is not a sha. (Measured 2026-12-16, waste read 34: 17 rev-parse processes for one
+  DirectSun read, 4 for ExplosiveKnockback on each Dispatch tick at pre_human.)
+- **a-listed-folder-is-not-listed-again.** `Tree.files(folder)` answers a folder under a folder that the view already
+  listed from that listing, with the paths and order of its own `git ls-tree -r --name-only`. (Measured 2026-12-16: 7 of
+  DirectSun's 14 ls-tree processes, 1 of ExplosiveKnockback's 2.)

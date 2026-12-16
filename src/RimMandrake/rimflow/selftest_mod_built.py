@@ -737,6 +737,59 @@ def t_a_path_check_starts_one_git_process():
         got, want, spawned)
 
 
+def t_a_commit_is_resolved_in_the_batch_reader():
+    """The page's promise of that name. `_resolve_commit` started one `git rev-parse` for each judge-loop repair and
+    verdict record it read: 4 processes on each 60 s Dispatch tick that read ExplosiveKnockback at pre_human, 17 for one
+    DirectSun read (measured 2026-12-16, waste read 34). It answers from the view's one `git cat-file --batch-check`,
+    asks each name once, and gives the answer `git rev-parse --verify --quiet <sha>^{commit}` gives for a full, short and
+    upper-case commit sha, a tree sha, an absent sha and a string that is not a sha."""
+    R = repo()
+    tree_sha = git(R.root, "rev-parse", R.built + "^{tree}")
+    specs = [R.built, R.built[:7], R.built.upper(), R.code, tree_sha, "deadbeefdeadbeef", "HEAD", "", None, R.built]
+    want = {}
+    for s in specs:
+        r = subprocess.run(["git", "-C", R.root, "rev-parse", "--verify", "--quiet", "%s^{commit}" % s],
+                           capture_output=True, text=True)
+        ok_form = isinstance(s, str) and len(s) >= 7 and all(c in "0123456789abcdefABCDEF" for c in s)
+        want[s] = r.stdout.strip().lower() if (ok_form and r.returncode == 0) else None
+    t = MB.Tree(R.root, R.built)
+    spawned = []
+    real_run, real_popen = subprocess.run, subprocess.Popen
+    subprocess.run = lambda *a, **k: (spawned.append(a[0][3:5] if a and len(a[0]) > 4 else a), real_run(*a, **k))[1]
+    subprocess.Popen = lambda *a, **k: (spawned.append(a[0][3:5] if a and len(a[0]) > 4 else a), real_popen(*a, **k))[1]
+    try:
+        got = {s: MB._resolve_commit(t, s) for s in specs}
+        again = {s: MB._resolve_commit(t, s) for s in specs}
+    finally:
+        subprocess.run, subprocess.Popen = real_run, real_popen
+        t.close()
+    return (got == want and again == want and len(spawned) <= 1 and want[R.built] == R.built
+            and want[tree_sha] is None and want["deadbeefdeadbeef"] is None), (got, want, spawned)
+
+
+def t_a_listed_folder_is_not_listed_again():
+    """The page's promise of that name. `Tree.files(<home>/Source)` started a `git ls-tree` of its own after
+    `Tree.files(<home>)` had listed the whole home: 7 of DirectSun's 14 ls-tree processes, 1 of ExplosiveKnockback's 2
+    on each Dispatch tick at pre_human (measured 2026-12-16, waste read 34). A folder under a listed folder is answered
+    from that listing, with the same paths in the same order as its own `git ls-tree -r --name-only`."""
+    R = repo()
+    sub = [SRC + "/Source", SRC + "/Source/", SRC + "/Source/Game", SRC + "/About/About.xml", SRC + "/Sour", SRC + "/no"]
+    want = {}
+    for q in sub:
+        want[q] = [ln for ln in git(R.root, "ls-tree", "-r", "--name-only", R.built, "--", q).splitlines() if ln]
+    t = MB.Tree(R.root, R.built)
+    spawned = []
+    real_run = subprocess.run
+    subprocess.run = lambda *a, **k: (spawned.append(a[0][3:5]), real_run(*a, **k))[1]
+    try:
+        whole = t.files(SRC)
+        got = {q: t.files(q) for q in sub}
+    finally:
+        subprocess.run = real_run
+        t.close()
+    return got == want and len(spawned) == 1 and bool(whole) and bool(want[SRC + "/Source"]), (got, want, spawned)
+
+
 def _planted_table(source=None, reads=None):
     """FixMod's table with one planted input fault: bar `fire` names `source`, check T_K reads `reads`."""
     tt = json.loads(BASE[CON + "/version/test_table.json"])
@@ -822,6 +875,7 @@ def main():
              t_the_live_gate_refuses_an_unbuilt_mod, t_a_look_starts_only_on_a_built_mod,
              t_a_code_home_names_the_folders, t_a_judge_loop_fix_keeps_the_page_fresh,
              t_remediation_refuses_stale_census_before_validation, t_a_path_check_starts_one_git_process,
+             t_a_commit_is_resolved_in_the_batch_reader, t_a_listed_folder_is_not_listed_again,
              t_a_look_room_is_built_dry_before_a_look_launches)
     failed = 0
     for t in tests:
