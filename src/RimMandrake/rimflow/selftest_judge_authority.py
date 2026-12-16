@@ -423,7 +423,8 @@ def t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work():
     import selftest_look_judge_calibration as SLJ
     import work_router as WR
 
-    keys = ("RM_CONTROL_DB", "RM_CONTROL_SNAPSHOT_NO_AUTO", "RM_OWNER_HOLD_FILE", RC.RESULTS_ENV)
+    keys = ("RM_CONTROL_DB", "RM_CONTROL_SNAPSHOT_NO_AUTO", "RM_OWNER_HOLD_FILE", RC.RESULTS_ENV,
+            "RM_MATURATION_DISPATCH_DIR")
     saved = {k: os.environ.get(k) for k in keys}
     tmp = tempfile.mkdtemp(prefix="judge_authority_adv_")
     try:
@@ -439,6 +440,12 @@ def t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work():
         os.environ["RM_CONTROL_DB"] = db
         os.environ["RM_CONTROL_SNAPSHOT_NO_AUTO"] = "1"
         os.environ["RM_OWNER_HOLD_FILE"] = hold_path
+        # step 4 below calls maturation_dispatch.look_cal_unit, which reaches sdir(); with
+        # RM_MATURATION_DISPATCH_DIR unset, sdir() falls back to the live doorbell.state_dir()
+        # (/mnt/d/ClaudeWork/rimmandrake/dispatcher) and os.makedirs() on that live path can
+        # raise (a read-only /mnt on a Mac) or, worse, write real state on a Linux box.
+        dispatch_dir = os.path.join(tmp, "dispatch")
+        os.environ["RM_MATURATION_DISPATCH_DIR"] = dispatch_dir
 
         def meter(left=80.0):
             return {"state": "MEASURED", "left": left, "stale": False, "periods": [], "session": {}}
@@ -508,6 +515,13 @@ def t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work():
             )
             check("watch look_cal_unit passes pipe off stage:blind_challenge as pipeline work",
                   rc_w == 0 and unit_w == "rm-judge-cal-%d" % NOW, (rc_w, text_w, unit_w))
+            # Hermeticity guard: look_cal_unit (and everything it calls, including sdir()) must stay
+            # inside this test's own temp dir, never the live dispatcher state under doorbell.DEFAULT_STATE.
+            # A real sdir() fallback would write there and crash on a read-only host, or quietly leave a
+            # live trace on one that is writable.
+            real_sdir = os.path.realpath(MD.sdir())
+            check("look_cal_unit wrote its state under this test's own temp dir, not the live dispatcher state",
+                  real_sdir.startswith(os.path.realpath(tmp) + os.sep), real_sdir)
 
             # 5. Global stop (`pipe off all`) refuses pipeline calibration BEFORE JB.prepare launches any model call
             C.switch("all", True, "selftest global stop", p=db)
