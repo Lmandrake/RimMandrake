@@ -1,0 +1,1 @@
+On the Work Desktop Mac, fresh_reader.py read stops with COULD NOT LOOK: control.db does not exist. Run it like macpublish.sh does: build a temp replica with control_settings.restore(acts.jsonl, DB), then RM_CONTROL_DB=DB python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <paths>. The bash guard refuses the timeout binary; use the tool's timeout.
