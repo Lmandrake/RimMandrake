@@ -123,6 +123,12 @@ def t_github_main_past_a_lagging_mirror_is_landed(work: Path, scr: Path, plant) 
     sh("git", "-C", str(scr / "lagnot"), "update-ref", "refs/remotes/origin/main", "HEAD")
     check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "lagnot")[0],
           f"the clone's own tracking ref at its tip still proves nothing: {sc.clone_unlanded(scr / 'lagnot')}")
+    lagged = scr / "lagged"
+    sh("git", "-C", str(lagged), "fetch", "-q", str(scr / "lagnot"), "HEAD:refs/heads/unpublished")
+    holds, _ = sc.clone_unlanded(lagged)
+    check(holds == ["1 commit(s) on no remote"],
+          f"GitHub covers main while the unpublished side branch stays held: {holds}")
+    sh("git", "-C", str(lagged), "branch", "-D", "unpublished")
     # Main advances mid-process, but only a new process may ask GitHub for the new tip.
     lagnot = scr / "lagnot"
     sh("git", "-C", str(lagnot), "fetch", "-q", str(gh), "refs/heads/main")
