@@ -82,7 +82,7 @@ def _cfg():
 
 
 def _snapshot(offers=(), *, bundles=None, claude_room=True, gemini_room=True, codex_room=True,
-              reservations=None, work_desktop=False):
+              reservations=None):
     def meter(left=80.0, state="MEASURED"):
         return dict(state=state, left=left, stale=False, periods=[], session={})
 
@@ -104,15 +104,6 @@ def _snapshot(offers=(), *, bundles=None, claude_room=True, gemini_room=True, co
         gemini_why="Gemini CLI or sign-in marker is missing",
     )
     machines = {ARCH: arch, STEVE: steve}
-    if work_desktop:
-        machines[GL.WORK_DESKTOP] = dict(
-            live_account=None,
-            free_slots=0,
-            gate=False,
-            load_open=True,
-            gemini_account=GL.POOL,
-            gemini_why=None,
-        )
     snap = dict(
         schema=1,
         at=NOW,
@@ -144,14 +135,13 @@ class _Harness:
     """Fake clock, fake launchers, fake machines and real work_router.plan (or custom plan rows)."""
 
     def __init__(self, *, binds=True, claude_room=True, gemini_room=True, codex_room=True,
-                 reservations=None, custom_plan=None, work_desktop=False):
+                 reservations=None, custom_plan=None):
         self.binds = binds
         self.claude_room = claude_room
         self.gemini_room = gemini_room
         self.codex_room = codex_room
         self.reservations = reservations
         self.custom_plan = custom_plan
-        self.work_desktop = work_desktop
         self.claude_starts = []
         self.whole_packets = []
         self.remote_packets = []
@@ -169,7 +159,6 @@ class _Harness:
                     gemini_room=self.gemini_room,
                     codex_room=self.codex_room,
                     reservations=self.reservations,
-                    work_desktop=self.work_desktop,
                 )
                 rows = R.plan(snap)
             self.plan_rows.extend(rows)
