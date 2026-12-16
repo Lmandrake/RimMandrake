@@ -42,7 +42,7 @@ The narrow boundary page is `design/specs/2026-12-16-modledger-static-metadata/b
 `0 failures` after the static-metadata repair. The offset test then also read green.
 
 ```json
-{"id":"static-metadata-controls","class":"problem","reason":"wasteful","page_entry":"publish_tree_checks.json modledger-tree check -> modledger.lint -> _lint_views -> render_views; appends and launches also render views","why":"the recorded fifteen-event view input caused nineteen operational snapshots because static metadata access called config repeatedly; reusing the existing file cache reduced snapshots to three with the exact rendered mapping preserved","fix":null}
+{"id":"static-metadata-controls","class":"problem","reason":"wasteful","page_entry":"publish_tree_checks.json modledger-tree check -> modledger.lint -> _lint_views -> render_views; appends and launches also render views","why":"the recorded fifteen-event view input caused nineteen operational snapshots because static metadata access called config repeatedly; reusing the existing file cache reduced snapshots to three with the exact rendered mapping preserved","fix":"ef76f7a2632cecd4a38ab3511cff1c21700e4442; selftest_modledger_static_metadata.py RED then GREEN"}
 ```
 
 Refusal record, family `code_review`: evidence `modledger.py:93`, `std`, `tokens`, `kind_allowed`, `_one`, and
@@ -50,7 +50,7 @@ Refusal record, family `code_review`: evidence `modledger.py:93`, `std`, `tokens
 observed: nineteen operational snapshots for one recorded view rendering;
 would_pass: exact original views with three required snapshots and fresh controls on each public config call;
 smallest_fix: route static-only metadata reads through the existing file cache.
-The JSON fix remains null until the parent publishes the repair and records its SHA.
+The repair landed as `ef76f7a2632cecd4a38ab3511cff1c21700e4442`; the source flag remains debt.
 
 ## Other categories and unknowns
 
@@ -67,4 +67,4 @@ the source count was one whole read per shard per metadata request. The test obs
 original two-file fixture and zero after the repair; the final fixture also covers an unexpected shard name.
 Refusal, family `code_review`: evidence `modledger._offsets`; observed whole content reads for size metadata;
 would_pass identical byte lengths with no whole content read; smallest_fix use file size metadata.
-Live elapsed savings remain unmeasured; publication SHA is supplied by the parent.
+Live elapsed savings remain unmeasured; the offset repair landed in `ef76f7a2632cecd4a38ab3511cff1c21700e4442`.

@@ -15,7 +15,7 @@ source matched origin/main. Review-shard search found no clean read on or after 
 `RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_UNDER_SMOKE`; their scopes did not name this file.
 The clone was clean before the read. No flag or clean-review record was written by this audit.
 
-## Finding: repeated whole-ledger view preparation (local fix, awaiting publication)
+## Finding: repeated whole-ledger view preparation (local fix, published fe5c087abc6770bcf491b2088d3b24adb80a9cee)
 
 Timer path: `maturation_dispatch.py:8410` calls `work_bundle.mod_members` while preparing a road-back holder.
 The old `mod_members` called `ready_split([i], items, ...)` once per candidate; each call made `_item_view(items)`.
@@ -35,7 +35,7 @@ then GREEN (2 tests). The membership test was GREEN on both versions.
 `python3 src/RimMandrake/rimflow/selftest_work_bundle.py` also read `PASS (0 failed)`.
 
 ```json
-{"id":"mod-members-ledger-view","class":"problem","reason":"wasteful","page_entry":"maturation_dispatch.py:8410 road_back_holder calls work_bundle.mod_members","why":"mod_members prepared the same 488-entry ledger view 85 times for 85 candidates, measured by wrapping _item_view on a mixed membership fixture; one ready_split preserves the sorted answer while reducing preparations to one","fix":null}
+{"id":"mod-members-ledger-view","class":"problem","reason":"wasteful","page_entry":"maturation_dispatch.py:8410 road_back_holder calls work_bundle.mod_members","why":"mod_members prepared the same 488-entry ledger view 85 times for 85 candidates, measured by wrapping _item_view on a mixed membership fixture; one ready_split preserves the sorted answer while reducing preparations to one","fix":"fe5c087abc6770bcf491b2088d3b24adb80a9cee; selftest_work_bundle_member_reads.py RED then GREEN"}
 ```
 
 Refusal record, family `code_review`: evidence `work_bundle.py:2136` and
@@ -43,7 +43,7 @@ Refusal record, family `code_review`: evidence `work_bundle.py:2136` and
 observed: 85 preparations for 85 candidates, with the correct membership already returned;
 would_pass: identical membership and one preparation;
 smallest_fix: collect candidates, then call the existing `ready_split` once.
-The `fix` field above remains null until the parent publishes the repair and attaches its SHA.
+The repair landed as `fe5c087abc6770bcf491b2088d3b24adb80a9cee`; the independent reader strengthened two test gaps in `c3119e871a0b650b37f170aecdd4cc9cbc46ab7b` and sealed the result. The source flags remain debt.
 
 ## Other categories and limits of the read
 
@@ -56,6 +56,6 @@ Daily growth and live wall-time cost were not measured; unknown is not zero.
 The legacy `reader_step` remains reachable from `left_open_continue.py:1682` and a compatibility test;
 its no-op is not reported as dead merely because its old task is gone. No demonstrated differing answers between
 two deciders or documented retired requirement was found in this whole read.
-The existing polish list is unchanged: its remote-placeholder collision carries a concrete risk; its old
-`reader_step` hardening note is stale because the step now returns None; its `sort_closed` observation concerns
-presentation, and the read-compatible shape is exercised by `selftest_work_bundle.py:439`.
+The remote-placeholder collision on the polish list carries a concrete risk. The obsolete `reader_step` hardening
+note was removed because the step now returns None. The `sort_closed` observation concerns presentation, and the
+read-compatible shape is exercised by `selftest_work_bundle.py:439`.

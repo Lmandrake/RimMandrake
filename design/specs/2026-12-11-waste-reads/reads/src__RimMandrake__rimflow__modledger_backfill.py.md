@@ -42,5 +42,5 @@ measured; unknown is not zero.
 ## Checks
 
 `python3 src/RimMandrake/rimflow/selftest_modledger_backfill.py`: `0 failures` on the unchanged source.
-The version-bars test was also started; its output was not retained, so no verdict is credited here.
+`selftest_modledger_version_bars.py` later read `0 failures` during validation of the adjacent modledger repair.
 Source unchanged; this report is a historical whole-read record, not a new clean-code verdict.

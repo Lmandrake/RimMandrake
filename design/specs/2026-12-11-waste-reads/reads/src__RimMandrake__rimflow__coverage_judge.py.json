@@ -1,12 +1,24 @@
-[
-  {
-    "id": "entry-parsing",
-    "class": "problem",
-    "reason": "wasteful",
-    "page_entry": "role_launch.py::coverage_pre/stage5_judge, Designer timer launch at stage 5",
-    "why": "A delta plan read six inputs twice, 12 reads; the judge separately rendered entries twice for hashes and texts. Share the existing local entry dictionary with hash and text formatting; retain no cache.",
-    "fix": "34b0fd98bfc87d34b48c8c24a066c096fd4b8ea1; selftest_coverage_judge.py::t_delta_plan_reads_each_input_once and t_judge_shares_entry_renderings; RED first, GREEN after the repair.",
-    "refusal": {
+{
+  "findings": [
+    {
+      "id": "entry-parsing",
+      "class": "problem",
+      "reason": "wasteful",
+      "page_entry": "role_launch.py::coverage_pre/stage5_judge, Designer timer launch at stage 5",
+      "why": "A delta plan read six inputs twice, 12 reads; the judge separately rendered entries twice for hashes and texts. Share the existing local entry dictionary with hash and text formatting; retain no cache.",
+      "fix": "34b0fd98bfc87d34b48c8c24a066c096fd4b8ea1; selftest_coverage_judge.py::t_delta_plan_reads_each_input_once and t_judge_shares_entry_renderings; RED first, GREEN after the repair."
+    },
+    {
+      "id": "final-freshness",
+      "class": "problem",
+      "reason": "wasteful",
+      "page_entry": "role_launch.py::coverage_pre/stage5_judge, Designer timer launch at stage 5",
+      "why": "A covered answer after a changed sheet took eight fresh_key readings, including five repeated reads inside the moved-file loop. Reuse the final freshness reading while listing moved inputs.",
+      "fix": "34b0fd98bfc87d34b48c8c24a066c096fd4b8ea1; selftest_coverage_judge.py::t_changed_covered_inputs_are_read_once; RED first, GREEN after the repair."
+    }
+  ],
+  "refusals": [
+    {
       "family": "code_review",
       "evidence": [
         "coverage_judge.py:479-486 and :1996-2003"
@@ -20,16 +32,8 @@
       },
       "criterion_verdict": "sound",
       "criterion_why": "The counted repeated reads do not contribute a distinct observation or result."
-    }
-  },
-  {
-    "id": "final-freshness",
-    "class": "problem",
-    "reason": "wasteful",
-    "page_entry": "role_launch.py::coverage_pre/stage5_judge, Designer timer launch at stage 5",
-    "why": "A covered answer after a changed sheet took eight fresh_key readings, including five repeated reads inside the moved-file loop. Reuse the final freshness reading while listing moved inputs.",
-    "fix": "34b0fd98bfc87d34b48c8c24a066c096fd4b8ea1; selftest_coverage_judge.py::t_changed_covered_inputs_are_read_once; RED first, GREEN after the repair.",
-    "refusal": {
+    },
+    {
       "family": "code_review",
       "evidence": [
         "coverage_judge.py:2323-2333"
@@ -44,5 +48,5 @@
       "criterion_verdict": "sound",
       "criterion_why": "The counted repeated reads do not contribute a distinct observation or result."
     }
-  }
-]
+  ]
+}
