@@ -17143,3 +17143,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-16T17:48:23Z","tsn":1797443303808066403}
 {"seat":"RUNNER","event":"live","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-16T17:48:30Z","tsn":1797443310908164471}
 {"seat":"RUNNER","event":"live","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_4C81A81B","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-16T17:48:37Z","tsn":1797443317907209968}
+{"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_4C81A81B","text":"ops_watch: cleared at 2026-12-16T17:50:48+00:00: src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py read green on the tip check at origin/main 42cb67c1305d","ts":"2026-12-16T17:50:51Z","tsn":1797443451107842491}
