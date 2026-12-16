@@ -200,11 +200,12 @@ def step(cfg, burn, snap, state, items, now, *, root=REPO, file_job=None, route=
         for entry in eligible:
             pending = [j for j in jobs.values() if j['entry']==entry['key']]
             # Existing jobs from a previous reset are never refiled onto a new pool.
-            if len(pending) >= entry['max_queued'] and all(j['item'] in items for j in pending):
+            if len(pending) >= entry['max_queued'] and all(j['item'] in items and not j.get('pending_file') for j in pending):
                 continue
             for target in candidates(entry, root):
                 iid = target['item']
-                if iid in items:
+                retrying = iid in jobs and bool(jobs[iid].get('pending_file'))
+                if iid in items and not retrying:
                     if items[iid].state not in CLOSED:
                         available = True
                     continue
@@ -232,16 +233,20 @@ def step(cfg, burn, snap, state, items, now, *, root=REPO, file_job=None, route=
                 if not apply:
                     out['would_admit'].append(iid)
                     jobs[iid] = job
-                    pending.append(job)
+                    if job not in pending:
+                        pending.append(job)
                     continue
+                job['pending_file'] = True
                 jobs[iid] = job       # pass_once persists the intent before each filing
                 try:
                     file_job(job)
                 except (OSError, ValueError, subprocess.SubprocessError) as exc:
                     block = 'filing failed: '+str(exc)
                     break
+                job.pop('pending_file', None)
                 out['admitted'].append(iid)
-                pending.append(job)
+                if job not in pending:
+                    pending.append(job)
                 advanced = True
         if advanced:
             old.update(since=now, alarm=False)

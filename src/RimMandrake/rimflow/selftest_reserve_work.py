@@ -322,6 +322,97 @@ def t_claude_reserve_selects_its_account_host_and_gemini_still_runs():
         assert len(more)==1 and more[0]['provider']=='gemini' and more[0]['account']=='agy',result
 
 
+def t_partial_filing_retries_home_and_shape_on_next_pass():
+    import subprocess
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp); state={}; items={}; attempts=[]
+        def flaky_file(job):
+            attempts.append(job['item'])
+            # First attempt creates the ledger item ('cli.py file' succeeded) then fails before home/shape.
+            items[job['item']]=SimpleNamespace(state='proposed', home=None, shape_named=None)
+            if len(attempts)==1:
+                raise subprocess.SubprocessError('shape publish failed')
+        first=RW.step(config(), burn(), snapshot(), state, items, NOW, root=root, file_job=flaky_file, route=route)
+        assert not first['admitted'] and 'filing failed' in first['accounts']['codex']['blocker'], first
+        second=RW.step(config(), burn(NOW+10), snapshot(), state, items, NOW+10, root=root, file_job=flaky_file, route=route)
+        assert len(attempts)==2 and attempts[0]==attempts[1] and second['admitted']==[attempts[0]], (attempts, second)
+        third=RW.step(config(), burn(NOW+20), snapshot(), state, items, NOW+20, root=root, file_job=flaky_file, route=route)
+        assert len(attempts)==2 and not third['admitted'], (attempts, third)
+
+
+def t_global_queue_bound_and_stale_off_alarm_guard():
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp)
+        (root/'design/c.md').write_text('Third source')
+        (root/'tests').mkdir(); (root/'tests/t1.md').write_text('Test source 1')
+        cfg=config()
+        cfg['entries'].append(dict(key='tests', task='Check test doc.',
+                                   sources=['tests/*.md'], providers=['codex', 'gemini', 'claude'], max_queued=1))
+        state={}; items={}; filed=[]
+        def file_job(job):
+            filed.append(job); items[job['item']]=SimpleNamespace(state='proposed', history=[])
+        RW.step(cfg, burn(), snapshot(), state, items, NOW, root=root, file_job=file_job, route=route)
+        assert len(filed)==2 and len(state['jobs'])==2, filed
+        extra_cfg=copy.deepcopy(cfg)
+        extra_cfg['entries'][0]['max_queued']=2
+        r_bound=RW.step(extra_cfg, burn(NOW+5), snapshot(), state, items, NOW+5, root=root, file_job=file_job, route=route)
+        assert len(filed)==2 and 'queue bound' in r_bound['accounts']['codex']['blocker'], r_bound
+        # A stale 'off' burn_mode reading must never clear an open alarm in step().
+        state2={}; sig=[]
+        def blocked(o,s): return dict(item=o['item'], provider=None, why='disk floor')
+        kw=dict(root=root, file_job=lambda j:None, route=blocked, signal=lambda *a:sig.append(a))
+        RW.step(config(), burn(), snapshot(), state2, {}, NOW, **kw)
+        RW.step(config(), burn(NOW+1300), snapshot(), state2, {}, NOW+1300, **kw)
+        assert state2['windows']['codex']['alarm'] is True
+        RW.step(config(), burn(NOW+100, state='off'), snapshot(), state2, {}, NOW+3000, **kw)
+        assert state2['windows']['codex']['alarm'] is True, state2['windows']['codex']
+
+
+def t_list_home_offer_and_unreadable_reserve_state():
+    import io
+    from contextlib import redirect_stderr
+    import control_settings as CS
+    import list_home as LH
+    with tempfile.TemporaryDirectory() as tmp:
+        plan=Path(tmp)/'plan'; plan.mkdir()
+        iid=RW.PREFIX+'DOCS_0123456789ABCDEF'
+        job=dict(item=iid, provider='codex', account='codex', ends=burn()['accounts']['codex']['ends'])
+        (plan/'reserve_work.json').write_text(json.dumps(dict(at=NOW, jobs={iid: job}, windows={})))
+        (plan/'burn_mode.json').write_text(json.dumps(burn()))
+        it=SimpleNamespace(id=iid, state='ready', provider='codex', kind='review', title='Reserve read',
+                           home=dict(home='pipeline:reserve-'+iid[-16:].lower(), group='reserve-work',
+                                     flag='LOOKS CURRENT', reason='reserve'),
+                           effect=None, live=None, live_broken=None, blocked=None, wait_until=None,
+                           waits_on=[], history=[], direct=None, owner=None, seat=None)
+        items={iid: it}
+        read_fn=lambda x: dict(mod=None, home=x.home['home'])
+        with patch.object(RW.AP,'plan_dir',return_value=plan), patch.object(RW,'policy',return_value=config()):
+            with patch.object(CS,'setting',return_value=True):
+                o_on=LH.offer(items, [iid], set(), reading=read_fn, now=NOW, any_provider=True, game_pause={'on': False})
+                assert iid in o_on['offer'] and iid not in o_on['parked'], o_on
+                (plan/'burn_mode.json').write_text(json.dumps(burn(state='off')))
+                o_off=LH.offer(items, [iid], set(), reading=read_fn, now=NOW, any_provider=True, game_pause={'on': False})
+                assert iid not in o_off['offer'] and iid in o_off['parked'], o_off
+                (plan/'burn_mode.json').write_text(json.dumps(burn()))
+                with patch.object(RW,'policy',return_value=dict(config(), enabled=False)):
+                    o_dis=LH.offer(items, [iid], set(), reading=read_fn, now=NOW, any_provider=True, game_pause={'on': False})
+                    assert iid not in o_dis['offer'] and 'off' in o_dis['parked'].get(iid, ''), o_dis
+            with patch.object(CS,'setting',return_value=False):
+                o_unbind=LH.offer(items, [iid], set(), reading=read_fn, now=NOW, any_provider=True, game_pause={'on': False})
+                assert iid not in o_unbind['offer'] and 'binding router' in o_unbind['parked'].get(iid, ''), o_unbind
+            # Corrupt reserve_work.json reports COULD NOT LOOK and refuses in offer, route_guard, and main('pass').
+            (plan/'reserve_work.json').write_text('{not json')
+            with patch.object(CS,'setting',return_value=True), patch.object(RW.time,'time',return_value=NOW):
+                o_bad=LH.offer(items, [iid], set(), reading=read_fn, now=NOW, any_provider=True, game_pause={'on': False})
+                assert iid not in o_bad['offer'] and 'COULD NOT LOOK' in o_bad['parked'].get(iid, ''), o_bad
+                why, acct=RW.route_guard(dict(item=iid), dict(at=NOW, burn_mode=burn(), offers=[]), route)
+                assert acct is None and 'COULD NOT LOOK' in (why or ''), (why, acct)
+                err=io.StringIO()
+                with redirect_stderr(err):
+                    rc=RW.main(['pass'])
+                assert rc==2 and 'COULD NOT LOOK' in err.getvalue(), (rc, err.getvalue())
+
+
 def main():
     t_standing_list_generates_small_deduplicated_jobs()
     print("PASS t_standing_list_generates_small_deduplicated_jobs")
@@ -343,6 +434,12 @@ def main():
     print("PASS t_ordinary_plan_reads_current_burn_mode_for_reserve_offers")
     t_claude_reserve_selects_its_account_host_and_gemini_still_runs()
     print("PASS t_claude_reserve_selects_its_account_host_and_gemini_still_runs")
+    t_partial_filing_retries_home_and_shape_on_next_pass()
+    print("PASS t_partial_filing_retries_home_and_shape_on_next_pass")
+    t_global_queue_bound_and_stale_off_alarm_guard()
+    print("PASS t_global_queue_bound_and_stale_off_alarm_guard")
+    t_list_home_offer_and_unreadable_reserve_state()
+    print("PASS t_list_home_offer_and_unreadable_reserve_state")
     print("PASS reserve work promises")
 
 if __name__=="__main__": main()
