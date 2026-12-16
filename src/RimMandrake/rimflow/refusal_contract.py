@@ -875,13 +875,14 @@ def status(family):
     return row["status"]
 
 
-def stale(family, row=None):
+def stale(family, row=None, key=None):
     """-> True when a recorded row's brief has changed since the run that earned its status (a calibration is due), False
-    when it has not, None for a generated row (its status is made where it is read) or a family with no row."""
+    when it has not, None for a generated row (its status is made where it is read) or a family with no row. `key` is
+    the row's brief_hash when the caller already took it (judge_calibration_watch.readings, each tick)."""
     row = row if row is not None else load_calibration()["families"].get(family)
     if not isinstance(row, dict) or generated(row):
         return None
-    return row.get("hash") != brief_hash(row.get("brief") or [], calibration_root())
+    return row.get("hash") != (key if key is not None else brief_hash(row.get("brief") or [], calibration_root()))
 
 
 def advisory(family):

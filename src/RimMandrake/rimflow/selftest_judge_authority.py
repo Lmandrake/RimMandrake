@@ -751,6 +751,31 @@ def t_the_set_down_row_names_judge_roots_not_door_plumbing():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def t_readings_hash_each_distinct_brief_once():
+    """Waste read 113: readings() runs on every dispatch tick (maturation_dispatch -> tick). It hashed each family's
+    brief twice (stale, then key): 34 brief_hash calls for 17 families, about 0.1 s each on the live registry. One
+    hash per distinct brief gives the same rows."""
+    with Reg(brief=("j.md",)) as F:
+        row = F.row()
+        with open(os.path.join(F.cal, "twin.json"), "w") as f:
+            json.dump(dict(row, hash="old"), f, indent=1, sort_keys=True)     # same brief, a stale twin
+        want = [(fam, RC.status(fam), RC.stale(fam), RC.brief_hash(["j.md"], F.root)) for fam in ("fam", "twin")]
+        calls = []
+        real = RC.brief_hash
+
+        def counted(*a, **k):
+            calls.append(a)
+            return real(*a, **k)
+        RC.brief_hash = counted
+        try:
+            got = W.readings()
+        finally:
+            RC.brief_hash = real
+        check("readings() gives the same family, status, stale and key as the one-family readers",
+              [(r["family"], r["status"], r["stale"], r["key"]) for r in got] == want, (got, want))
+        check("readings() hashes a brief that two families share once", len(calls) == 1, len(calls))
+
+
 def main():
     tests = (t_a_code_edit_near_the_brief_keeps_the_status,
              t_an_edit_of_the_judges_words_queues_a_calibration_and_keeps_the_status,
@@ -762,7 +787,8 @@ def main():
              t_the_watch_unit_calibrates_one_family_and_publishes_its_row,
              t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work,
              t_watch_units_serialize_on_the_shared_clone_and_setup_faults_spend_no_try,
-             t_the_set_down_row_names_judge_roots_not_door_plumbing)
+             t_the_set_down_row_names_judge_roots_not_door_plumbing,
+             t_readings_hash_each_distinct_brief_once)
     for fn in tests:
         print("== " + fn.__name__)
         fn()

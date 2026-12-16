@@ -93,6 +93,11 @@ registry, a temp brief file and a fake launcher.
   parse code changes the brief hash and marks the row stale. Danger guarded: `set_down_judge` hitting `key_mismatch`
   when `verified_pointer` overlays a non-judge edit (`4aed93d7de1`, 2026-12-09) in `/home/mandrake/rm/dispatch`.
 
+- **readings-hash-each-distinct-brief-once.** `judge_calibration_watch.readings` takes one `brief_hash` for each distinct
+  brief and gives the same family, status, stale and key as `RC.status`, `RC.stale` and `RC.brief_hash` read one family at
+  a time. Danger guarded: every dispatch tick paid 34 brief hashes for 17 families, about 3.1 s, where 13 distinct briefs
+  need about 0.95 s (waste read 113, 2026-12-16).
+
 ## BRIEFS NARROWED (2026-12-07; the danger each choice guards: a recalibration paid for an edit no model reads)
 
 - The six look rows: `judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec`. The lane-2 words moved

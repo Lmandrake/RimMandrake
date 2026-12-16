@@ -29,7 +29,6 @@ import refusal_contract as RC  # noqa: E402
 TRIES = 2               # calibration units at one brief hash. Danger: a calibration that cannot end, paid every tick
 RETRY_S = 6 * 3600      # the gap between two units at one brief hash. Evidence: LOOK_CAL_TRIES 2 (2026-12-06)
 ALARM_AFTER_S = 86400   # the Conductor's line (2026-12-07): FAILED, or UNTESTED for more than a day
-MODEL_ROWS = "model"
 
 
 def book_path():
@@ -50,11 +49,14 @@ def key_of(family):
 
 def readings():
     """-> [{family, status, stale, key, free}] for every row. A free family's status is made where it is read."""
-    out = []
+    out, keys, root = [], {}, RC.calibration_root()
     for fam, row in sorted(RC.load_calibration()["families"].items()):
         free = RC.generated(row)
-        out.append({"family": fam, "free": free, "status": RC.status(fam), "stale": RC.stale(fam, row),
-                    "key": RC.brief_hash(row.get("brief") or [], RC.calibration_root()), "row": row})
+        brief = tuple(row.get("brief") or [])
+        if brief not in keys:       # one hash per distinct brief: families share briefs, and each hash reads its files
+            keys[brief] = RC.brief_hash(list(brief), root)
+        out.append({"family": fam, "free": free, "status": RC.status(fam), "stale": RC.stale(fam, row, key=keys[brief]),
+                    "key": keys[brief], "row": row})
     return out
 
 
