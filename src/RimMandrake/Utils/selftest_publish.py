@@ -871,11 +871,21 @@ def t_nothing_to_publish_on_a_stale_tracking_ref(a, b):
     write(a, "x.txt", "x\n")
     sh(a, "add", "x.txt")
     sh(a, "commit", "-q", "-m", "x", "--", "x.txt")
-    sh(a, "push", "-q", "origin", "HEAD:main")
-    sh(a, "update-ref", "refs/remotes/origin/main", old)            # the tracking ref as the door's fetch left it
-    peer_push(b, "g.txt", "peer\n")
-    why = refused(P.publish, a, [], None)
+    real_land = P.land
+
+    def remote_moves_after_door(*k, **kw):
+        sh(a, "push", "-q", "origin", "HEAD:main")
+        sh(a, "update-ref", "refs/remotes/origin/main", old)        # the tracking ref as the door's fetch left it
+        peer_push(b, "g.txt", "peer\n")
+        return real_land(*k, **kw)
+
+    P.land = remote_moves_after_door
+    try:
+        why, ev = _git_events(refused, P.publish, a, [], None)
+    finally:
+        P.land = real_land
     assert why and "nothing to publish" in why, why
+    assert "land" in ev and ev[ev.index("land"):] == ["land", "fetch"], ev
 
 
 def t_nothing_to_publish(a, b):
