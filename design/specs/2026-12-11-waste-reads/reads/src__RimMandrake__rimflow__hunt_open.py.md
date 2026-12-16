@@ -53,8 +53,10 @@ No finding is significant: the file is on no timer, landing, launch or loop path
 
 Before (no change made, so before = after): `t_hunt_open_tells_both` PASS (0.02 s);
 `t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census` PASS;
-`accept_exit_reader_kinds.py` PASS (0 failed). The whole `selftest_live_kinds.py` file ran past 120 s in this
-clone and its tail showed PASS lines; its full exit status was not captured: COULD NOT LOOK for the whole file.
+`accept_exit_reader_kinds.py` PASS (0 failed). Whole-file runs: `selftest_live_kinds.py` exit 0;
+`selftest_handoff_record_writers.py` exit 1 with `FAILED: small_table1_writers_shadow_and_match_census,
+a_live_writer_writes_no_old_line_off_the_conductor_live`. Neither failing test runs hunt_open.py, and this
+clone held unchanged origin/main source, so both failures are pre-existing; not attributed here.
 
 ## NOT READ
 
