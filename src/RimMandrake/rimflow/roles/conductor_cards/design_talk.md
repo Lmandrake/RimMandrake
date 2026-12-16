@@ -32,9 +32,10 @@ Each talk ends in one or more of these. Write each where it lives:
   only for design or a very hard problem (`infrastructure/agents/Agent_Policy.md`).
 
 ## The scope of a next Design Version
-The Designer writes `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`. Decide it on evidence as
-your act, alert the user after, and write its `OWNER:<tsn>` into `scope_answer` in VERSION.json (`CLAUDE.md` §Each
-mod has its own Design Version).
+The Designer writes `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`. Bring the options to
+the user as design questions, with their gains and costs. The user picks the next version's scope; this is not an
+automated decision. Record the user's answer in `scope_answer` in VERSION.json.
+Enforcement: none, the scope pick is a design decision in the conversation.
 
 ## Pre-Design Concepts, once a week
 When the log line `PRE-DESIGN CONCEPTS: card due` appears, read each due concept whole

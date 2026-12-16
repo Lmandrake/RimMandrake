@@ -236,8 +236,8 @@ constraint never goes back to the artist.
 - Judge-KEEP pictures reach the user, with these verdict lines beside them.
 - Rows flagged *split*, *stuck* or *kept-but-flagged* also reach the user (`delegation_policy.md` §6). Nothing else
   reaches the user.
-- Pages shown to the user use the warm dark-brown palette that the user chose (memory `owner-likes-70s-brown-palette`,
-  2026-09-08). This palette is a page convention, never a constraint on game art.
+- Pages shown to the user use the warm dark-brown palette that the user chose
+  (`infrastructure/state/facts/conductor_memory_context.md` §Page palette). This palette is a page convention, never a constraint on game art.
 - Every sheet is truly new (The user 2026-10-21) and is gated by `art_sheet.py`.
 - Every sheet is read before the user sees it. The seat or a naive judge looks at every row. Broken rows are fixed or
   dropped. The look is recorded in `<stem>.prereview.json` (The user 2026-10-05 and 2026-10-22, `standing_rulings.md`
