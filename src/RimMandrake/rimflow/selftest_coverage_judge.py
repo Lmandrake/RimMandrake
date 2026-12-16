@@ -235,8 +235,14 @@ def t_judge_shares_entry_renderings(root, runner_of):
     d = concept(os.path.join(root, "shared-entry-read"))
     with patch.object(CJ, "entries", wraps=CJ.entries) as reads:
         rec, _ = CJ.run(d, root, runner_of(answer("covered")), charge=False)
-    check("judge-shares-entry-renderings", reads.call_count == 1 and rec["signed"],
-          {"entry_reads": reads.call_count, "signed": rec["signed"]})
+    saved = json.loads((Path(d) / CJ.VERDICT_FILE).read_text(encoding="utf-8"))
+    expected_text = "sheet"
+    expected_hash = hashlib.sha256(json.dumps(expected_text).encode()).hexdigest()[:16]
+    sheet_text = saved.get("entry_text", {}).get("sheet:")
+    sheet_hash = saved.get("hashes", {}).get("sheet:")
+    check("judge-shares-entry-renderings", reads.call_count == 1 and rec["signed"]
+          and sheet_text == expected_text and sheet_hash == expected_hash,
+          {"entry_reads": reads.call_count, "signed": rec["signed"], "text": sheet_text, "hash": sheet_hash})
 
 
 def t_delta_plan_reads_each_input_once(root):
