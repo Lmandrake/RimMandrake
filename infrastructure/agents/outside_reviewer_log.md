@@ -16745,3 +16745,12 @@ Outcome: CLEAN
 - what: Read `selftest_codex_host_outcome_hold.py` whole beside `design/specs/2026-12-04-codex-host-outcome-hold/boundary.md`, `list_effect.py`, and `codex_lane.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 3 of 3 promises. All four checks pass (0.97 s, 0 live ledger replays) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified live host hold across both `publish` flags, host re-read releasing hold after end, unmeasured attempt reading `blind`, and temp-dir cleanup. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE publish-door, walk-stage, and noon-holds-off boundary pages (3 files)   Wed Dec 16 12:33:16 PST 2026
+- files: design/specs/2026-11-22-publish-door-judges-landing-tree/boundary.md, design/specs/2026-11-26-one-call-walk-stage/boundary.md, design/specs/2026-12-02-noon-holds-off/boundary.md
+- result: CLEAN
+- what: Read all three boundary pages whole against their code and tests. `style_door.py` reads GREEN across all three paths. `boundary_check.py` covers 8/8 publish-door, 35/35 walk-stage, and 14/14 noon-holds-off promises. Verified every cited path and code symbol exists and matches the current code (`publish.red_signature`, `walk_stage` `declared` forwarding, `mod_work.heading_head`). All four selftests pass under `RM_LIVE_SETTINGS_GUARD=1`: `selftest_publish_tree_checks.py` PASS, `selftest_publish_red_case_names.py` 0 failure(s), `selftest_walk_stage.py` PASS, and `selftest_one_mod_rule.py` 0 failure(s). Found no false claim, missing test, or form fault. Marked all three pages clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
