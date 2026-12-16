@@ -282,7 +282,7 @@ def matching_files(root, sha, needles, scope):
     return [entry.partition(":")[2] for entry in result.stdout.split("\0") if entry]
 
 
-def page_inputs(root, sha, paths):
+def page_inputs(root, sha, paths, *, page_texts=None):
     """Resolve pages and tests in the same commit as the requested files."""
     import boundary_check
     from code_review_status import code_files_from_lines
@@ -309,13 +309,17 @@ def page_inputs(root, sha, paths):
 
     for page in sorted(set(pages) | {p for p, t in registered.items() if t in inputs}):
         tests = registered.get(page)
+        content = source_text(root, sha, page)
         try:
-            named = code_files_from_lines(source_text(root, sha, page).splitlines(), page, exists)
+            named = code_files_from_lines(content.splitlines(), page, exists)
         except boundary_check.Unreadable:
             named = set()
         if tests in inputs:
             named.add(tests)
-        for path in named & inputs.keys():
+        related = named & inputs.keys()
+        if related and page_texts is not None:
+            page_texts[page] = content  # the packet uses these same committed bytes; no second Git read
+        for path in related:
             inputs[path].append(page)
             if tests and tests != path:
                 inputs[path].append(tests)
@@ -351,11 +355,12 @@ def cut_bars(table):
 
 
 def build_packet(root, sha, paths):
-    inputs = page_inputs(root, sha, paths)
-    files = {path: source_text(root, sha, path) for path in paths}
+    page_texts = {}
+    inputs = page_inputs(root, sha, paths, page_texts=page_texts)
+    files = {path: page_texts[path] if path in page_texts else source_text(root, sha, path) for path in paths}
     supporting = {p for rows in inputs.values() for p in rows}
     for path in sorted(supporting - files.keys()):
-        content = source_text(root, sha, path)
+        content = page_texts[path] if path in page_texts else source_text(root, sha, path)
         if path.endswith("/version/locked_bars.json"):
             content = json.dumps({"ids": json.loads(content)["ids"]})
         elif path.endswith("/version/test_table.json"):

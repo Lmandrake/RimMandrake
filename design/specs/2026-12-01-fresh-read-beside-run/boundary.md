@@ -17,6 +17,11 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 
 - **a-sealed-snapshot-covers-unchanged-file-bytes.** A completed sealed read covers each requested path's accepted git blob, including a file unchanged in the reviewed snapshot. PASS and withdrawn findings cover their reviewed bytes; a repaired finding covers its published repair and a reviewed file left unchanged by that repair. Refused bytes replaced by a repair gain no coverage from the index. Current-read and Stop checks credit those bytes without another reader. A derived path/blob index points back to the intact original decision or completion receipt; a different path, changed or dirty bytes, or a broken original seal clears no debt. Known completed snapshots backfill the index without a new inspection. Lookup reads one path/blob entry and its original record, with no whole-store scan. The Stop backfill reads only this session's published code commits.
 
+- **packet-reuses-its-page-reads.** Pages read while resolving a packet's inputs supply those same committed bytes
+  when the packet includes them, including a requested page. Each contributing page is read once; the packet's
+  requested paths, input mapping and file contents stay identical. A two-file production packet at41d71a36d72d
+  previously read five of its contributing pages twice (39 source reads total).
+
 - **the-packet-contains-only-review-inputs.** The judgment receives the fixed bytes at the requested commit, their named pages and tests, and the reader rules. The preparation contains only the reader brief and rules. Tools and session search are disabled while the reader decides. The packet carries no git history, fixer reasoning or previous verdict.
 - **a-packet-over-the-input-cap-leaves-out-supporting-tests-largest-first.** The packet stays under
   `PACKET_MAX_CHARS`, below Codex's input cap of 1,048,576 characters (the read of `maturation_autonomy.py` at

@@ -120,6 +120,37 @@ class ReaderTests(unittest.TestCase):
         self.assertIn("The committed promise", packet["files"][page])
         self.assertNotIn("THE PRIOR VERDICT", json.dumps(packet))
 
+    def test_packet_reuses_its_page_reads(self):
+        page = "design/specs/fixture/boundary.md"
+        row = "src/RimMandrake/Utils/boundary_pages.d/fixture.json"
+        text = "Code: `code.py`. The committed promise."
+        for rel, value in ((page, text), (row, json.dumps({"page": page, "tests": "selftest_example.py"}))):
+            path = self.root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(value)
+        self.git("add", page, row)
+        self.git("commit", "-qm", "Name the page and test")
+        sha = self.git("rev-parse", "HEAD")
+        (self.root / page).write_text("unpublished page edit")
+        self.inputs.stop()
+        actual = self.module.source_text
+        counts = {}
+
+        def read(*args):
+            counts[args[2]] = counts.get(args[2], 0) + 1
+            return actual(*args)
+
+        for requested in (["code.py"], ["code.py", page]):
+            counts.clear()
+            with patch.object(self.module, "source_text", side_effect=read):
+                packet = self.module.build_packet(self.root, sha, requested)
+            expected_inputs = {"code.py": [page, "selftest_example.py"]}
+            if page in requested:
+                expected_inputs[page] = []
+            self.assertEqual(packet, {"requested": requested, "inputs": expected_inputs, "files": {
+                "code.py": "print('fixed')", page: text, "selftest_example.py": "assert True"}})
+            self.assertLessEqual(counts[page], 1, counts)
+
     def test_the_packet_contains_only_review_inputs(self):
         (self.root / self.paths[0]).write_text("unpublished edit")
 
@@ -1641,6 +1672,10 @@ def t_an_ordered_read_carries_its_order_into_the_repair_session():
     return ReaderTests("test_an_ordered_read_carries_its_order_into_the_repair_session")
 
 
+def t_packet_reuses_its_page_reads():
+    return ReaderTests("test_packet_reuses_its_page_reads")
+
+
 def main():
     suite = unittest.TestSuite((
         t_a_sealed_snapshot_covers_unchanged_file_bytes(),
@@ -1692,6 +1727,7 @@ def main():
         ReaderTests("test_a_homed_mods_files_read_as_that_mod"),
         ReaderTests("test_an_ordered_fix_passes_broad_stops_and_none_does_not"),
         t_an_ordered_read_carries_its_order_into_the_repair_session(),
+        t_packet_reuses_its_page_reads(),
         ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),
         ReaderTests("test_flag_kind_respects_supplied_root"),
         t_a_case_and_repair_given_as_lists_are_read_as_one_text(),
