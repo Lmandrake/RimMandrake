@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """def_index_build.py - build the def index that game_defs.py reads: every def that a mod of the full list defines,
-before Cherry Picker. Stdlib only, one file, so it runs where the sources are (Archmagi) by `ssh ... python3 - < it`.
+before Cherry Picker. Stdlib only; run it from a clone on the machine that holds the sources (Archmagi). It is not one
+file: it imports game_version.py and reads src/Directory.Build.props, so `ssh ... python3 - < it` fails on that import.
 
     python3 def_index_build.py --frozen <capture dir> --full-capture <capture dir> --full-list <ModsConfig.xml>
                                --root <mods root>... --out <file.tsv.gz>
