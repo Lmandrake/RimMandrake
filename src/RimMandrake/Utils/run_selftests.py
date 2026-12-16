@@ -131,7 +131,7 @@ def select_tier(tests, tier: str):
 
 def per_test_timeout(path: Path) -> int:
     try:
-        head = "".join(path.open(encoding="utf-8", errors="replace").readlines()[:40])
+        head = _head(path)
     except OSError:
         return PER_TEST_TIMEOUT_S
     m = _TIMEOUT_TAG.search(head)

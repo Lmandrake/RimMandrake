@@ -18,6 +18,9 @@ Code: `src/RimMandrake/Utils/run_selftests.py` (`PER_TEST_TIMEOUT_S`, `per_test_
 - **one-hang-guard.** A test with no tag gets the deadline `PER_TEST_TIMEOUT_S`, 6000 s.
 - **a-tag-only-raises.** A tag above 6000 s is that test's deadline. A tag at or below 6000 s has no effect: the deadline
   is a hang guard, never a speed bar, so no tag makes it tighter.
+- **a-deadline-reads-only-the-header.** The deadline parser consumes at most the first 40 lines. A tag on line40
+  counts and one on line41 does not. Reading the tail cannot alter the deadline: the current 2,938 discovered source
+  files total41,390,317bytes, of which35,956,160bytes lie after line40 (2026-12-16 read-only measurement).
 - **out-of-time-is-unmeasured.** A test that a guard ended reads UNMEASURED, and its reason names the bound. It never
   reads FAIL or CRASH.
 

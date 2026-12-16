@@ -49,6 +49,36 @@ def t_a_tag_only_raises():
     return bad
 
 
+def t_a_deadline_reads_only_the_header():
+    import io
+    bad = []
+
+    class Counted(io.StringIO):
+        lines_read = 0
+        def __next__(self):
+            line = super().__next__()
+            self.lines_read += 1
+            return line
+        def readlines(self, hint=-1):
+            return list(self)
+
+    class Source:
+        def __init__(self, text):
+            self.stream = Counted(text)
+        def open(self, **kw):
+            return self.stream
+
+    for lineno, want in ((40, 9000), (41, DEFAULT)):
+        lines = ["# filler\n"] * 20000
+        lines[lineno - 1] = "# selftest-timeout: 9000\n"
+        src = Source("".join(lines))
+        got = RS.per_test_timeout(src)
+        if got != want or src.stream.lines_read > 40:
+            bad.append("tag line%d: deadline=%s expected%s, consumed%d lines (at most40)" %
+                       (lineno, got, want, src.stream.lines_read))
+    return bad
+
+
 def t_out_of_time_is_unmeasured():
     """A test ended by the guard reads UNMEASURED and names the bound: never FAIL, and never the CRASH that turns a run red."""
     import progress_guard as G
@@ -74,7 +104,7 @@ def t_out_of_time_is_unmeasured():
 
 
 def main():
-    tests = (t_one_hang_guard, t_a_tag_only_raises, t_out_of_time_is_unmeasured)
+    tests = (t_one_hang_guard, t_a_tag_only_raises, t_a_deadline_reads_only_the_header, t_out_of_time_is_unmeasured)
     fails = 0
     for t in tests:
         bad = t()
