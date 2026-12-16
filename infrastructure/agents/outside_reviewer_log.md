@@ -16511,3 +16511,12 @@ Outcome: CLEAN
 - what: Read both files whole beside `design/specs/2026-11-26-pipe-off-end/boundary.md`, `pipe_off_end.py`, `visit_fix_reads.py`, and `selftest_visit_fix_reads.py`. All cited paths exist, `style_door.py` reads GREEN, and `boundary_check.py` covers 9/9 pipe-off-end and 7/7 visit-fix-reads promises. Both selftests pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat (`selftest_pipe_off_end.py` ALL PASS 13, `selftest_visit_fix_reads.py` 7/7 OK), including `t_the_tick_reads_the_ledger_only_for_a_closed_end` and `test_no_owed_job_reads_no_ledger`. Found no broken promise, test gap, wrong claim, or significant waste. Marked both files clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE door-cgroup (1 file)   Wed Dec 16 08:38:28 PST 2026
+- files: src/RimMandrake/Utils/selftest_door_cgroup.py
+- result: CLEAN
+- what: Read `selftest_door_cgroup.py` whole beside `design/specs/2026-12-09-door-checks-cgroup/boundary.md` and `door_cgroup.py`. `style_door.py` reads GREEN, `boundary_check.py` covers 7 of 7 promises, and `selftest_door_cgroup.py` passes (`GREEN: 0 red`) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, exercising real `systemd-run --user --scope` containment, throwaway slice cleanup (`systemctl --user stop` before unlink), OOM isolation, hang reaping, `door_reads` cleanliness, and verifier slice fallback. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
