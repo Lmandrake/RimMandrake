@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0656-408afeea",
+ "record_path": "conversations/2026-11-21-0656-408afeea.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:54:11-0800",
+   "seconds": 48.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0e9f1ddd99b95855beb4b08b9b47b0406bb9026836b1ddd6955d55270cba0721",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"at 10:58 PM PST, game a's bridge was held by the FlowWorks judge run `rm-detached-bench-rimmandrake-judge-flowworks-drowned-body-1795239712`. Its unit is active and the hold was idle 0 min [measured], so the bridge is not free or stale, and I did not take it.\",\n   \"line\": 848\n  },\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack Stage 6 acceptance testing\",\n  \"Full-list sc_walk check pending\",\n  \"Game a bridge contention\",\n  \"FlowWorks judge holding bridge\",\n  \"Ledger wait and continuation deferral\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-20 10:55 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_TWO.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, this run did nothing new: `sc_walk` still has not run, and the item stays open with a `LEFT OPEN:` note.\",\n   \"line\": 844\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"at 10:58 PM PST, game a's bridge was held by the FlowWorks judge run `rm-detached-bench-rimmandrake-judge-flowworks-drowned-body-1795239712`. Its unit is active and the hold was idle 0 min [measured], so the bridge is not free or stale, and I did not take it.\",\n   \"line\": 848\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **What I recorded:** a note on the item and a wait until 2026-11-21 01:00 AM PST, so the item is not relaunched before game a is likely free. Published at `4a7f8caf2b`.\",\n   \"line\": 849\n  }\n ],\n \"project_state\": \"GimmeSomeSlack 0.1.1 was in Stage 6 in-game acceptance testing (visit 1) with 201 of 202 checks passing and 0 failing, waiting for game a's bridge to be released by an active FlowWorks judge run so the final full-list check (sc_walk) could execute.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cde85a803b939c70e94199b7f49c829dc7f6d853eb796756d9af4cabc947c6e8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "at 10:58 PM PST, game a's bridge was held by the FlowWorks judge run `rm-detached-bench-rimmandrake-judge-flowworks-drowned-body-1795239712`. Its unit is active and the hold was idle 0 min [measured], so the bridge is not free or stale, and I did not take it.",
+    "line": 848
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack Stage 6 acceptance testing",
+   "Full-list sc_walk check pending",
+   "Game a bridge contention",
+   "FlowWorks judge holding bridge",
+   "Ledger wait and continuation deferral"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-20 10:55 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_TWO.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, this run did nothing new: `sc_walk` still has not run, and the item stays open with a `LEFT OPEN:` note.",
+    "line": 844
+   },
+   {
+    "who": "agent",
+    "text": "at 10:58 PM PST, game a's bridge was held by the FlowWorks judge run `rm-detached-bench-rimmandrake-judge-flowworks-drowned-body-1795239712`. Its unit is active and the hold was idle 0 min [measured], so the bridge is not free or stale, and I did not take it.",
+    "line": 848
+   },
+   {
+    "who": "agent",
+    "text": "- **What I recorded:** a note on the item and a wait until 2026-11-21 01:00 AM PST, so the item is not relaunched before game a is likely free. Published at `4a7f8caf2b`.",
+    "line": 849
+   }
+  ],
+  "project_state": "GimmeSomeSlack 0.1.1 was in Stage 6 in-game acceptance testing (visit 1) with 201 of 202 checks passing and 0 failing, waiting for game a's bridge to be released by an active FlowWorks judge run so the final full-list check (sc_walk) could execute."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:54:11-0800",
+ "seconds": 48.2,
+ "state": "good"
+}

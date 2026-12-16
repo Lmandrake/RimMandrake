@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-1329-aab6064a",
+ "record_path": "conversations/2026-11-20-1329-aab6064a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:20:46-0800",
+   "seconds": 100.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1aee035c9f21750a0f938eba31eda3f65c9aa62080dfc2b550c1795b4e9ddafe",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Actually having underocean rivers should be commonplace in all the oceans, so this isn't even special for Twilight. EACH of them should get an actual special. Perhaps the Twilight should be the falling shards of the ocean's colorful cover\",\n   \"line\": 242\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The lane refused its jobs for two stacked reasons, and I fixed both. A real job now runs to DONE on SteveDesktop.\",\n   \"line\": 1700\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"You should not have been waiting for the game. there are two games\",\n   \"line\": 1855\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 3,\n   \"quote\": \"Mandrake, Gimme Some Slack 0.1.0 is officially passed. The pass is recorded on your card answer and published at `e1d9c3c042`. It is the first mod through the whole pipeline. Nothing more is needed from you to make it official.\",\n   \"line\": 1784\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 35,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"Gimme Some Slack 0.1.0 pass\",\n  \"FlowWorks in-game walk and defects\",\n  \"SteveDesktop AVX register fault diagnosis\",\n  \"Biome signature picks and ocean designs\",\n  \"RimFridge removal and pipeline fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Agreed. Remove it now. Now I will do the live walk.\",\n  \"line\": 687\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Clearly you have not implemented the pit visuals as relative terrain representation, just \\\"pit or no pit\\\" floor. That won't do. Need more generalization.\",\n   \"line\": 972\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, this one matters even mid-walk: the new probe is built, and within eight minutes of the lane restarting it caught the SteveDesktop fault live.\",\n   \"line\": 1611\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Otherwise, this mod looks EXCELLENT. I know I gave some comments to change things, but overall it's superb and quite playable now.\",\n   \"line\": 1748\n  }\n ],\n \"project_state\": \"Gimme Some Slack 0.1.0 became the first mod to pass the full pipeline and RimFridge was cleanly removed, while FlowWorks remains stalled behind visual defects and an offline stage gate, biome signatures are mostly settled, and SteveDesktop's AVX register fault has returned live under the resumed game lane.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f5315a978fb81f985409af10bdf0cabf8879d279f123cbd6adcd479e77c89a76",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Actually having underocean rivers should be commonplace in all the oceans, so this isn't even special for Twilight. EACH of them should get an actual special. Perhaps the Twilight should be the falling shards of the ocean's colorful cover",
+    "line": 242
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The lane refused its jobs for two stacked reasons, and I fixed both. A real job now runs to DONE on SteveDesktop.",
+    "line": 1700
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "You should not have been waiting for the game. there are two games",
+    "line": 1855
+   },
+   "triumph_and_overcoming": {
+    "level": 3,
+    "quote": "Mandrake, Gimme Some Slack 0.1.0 is officially passed. The pass is recorded on your card answer and published at `e1d9c3c042`. It is the first mod through the whole pipeline. Nothing more is needed from you to make it official.",
+    "line": 1784
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 30,
+   "pipeline": 35,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack 0.1.0 pass",
+   "FlowWorks in-game walk and defects",
+   "SteveDesktop AVX register fault diagnosis",
+   "Biome signature picks and ocean designs",
+   "RimFridge removal and pipeline fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Agreed. Remove it now. Now I will do the live walk.",
+   "line": 687
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Clearly you have not implemented the pit visuals as relative terrain representation, just \"pit or no pit\" floor. That won't do. Need more generalization.",
+    "line": 972
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, this one matters even mid-walk: the new probe is built, and within eight minutes of the lane restarting it caught the SteveDesktop fault live.",
+    "line": 1611
+   },
+   {
+    "who": "user",
+    "text": "Otherwise, this mod looks EXCELLENT. I know I gave some comments to change things, but overall it's superb and quite playable now.",
+    "line": 1748
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.1.0 became the first mod to pass the full pipeline and RimFridge was cleanly removed, while FlowWorks remains stalled behind visual defects and an offline stage gate, biome signatures are mostly settled, and SteveDesktop's AVX register fault has returned live under the resumed game lane."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:20:46-0800",
+ "seconds": 100.6,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0240-8c581a3a",
+ "record_path": "conversations/2026-11-21-0240-8c581a3a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:43:30-0800",
+   "seconds": 94.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6953cf54035850cb1625e73b648ced70a9efb65f39b2147d7aad9cae5dc59cc9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"You know with respect to the switch issue with gss showing disconnection the switch should have some illuminated indicator on it showing whether it is open or closed but always powered (green Vs red) vs unpowered (no glow). That would help with the user awareness part. Please make that so.\",\n   \"line\": 353\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- **Names:** one rule now builds every name the tick makes. The new test failed 5 of 7 checks on the old code and passes 7 of 7. It checked 199,680 names across the mods with run numbers up to 20 and found none invalid and no two the same.\",\n   \"line\": 1019\n  },\n  \"despair_and_frustration\": {\n   \"level\": 3,\n   \"quote\": \"No all 203 checks should NOT have to be rerun it should only be the ones pertaining to the switch. This is so stupid! We've already agreed that when you change code only the tests that relate get run. Extend that logic everywhere! Please get efficient! No more ceremony and over completeness!\",\n   \"line\": 1206\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, your three card answers are recorded and acted on. All three mods reached the in-game stage while the card was open, and five runs are live now `[measured, 11:06 PM PST]`.\",\n   \"line\": 877\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 6,\n  \"testing_and_debugging\": 16,\n  \"pipeline\": 70,\n  \"hardware\": 3,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline refusal and generalization overhaul\",\n  \"Two live game instances routing\",\n  \"SteveDesktop skip-permissions audit and relaunch\",\n  \"Codex art worker sign-in troubleshooting\",\n  \"Mod testing, switch light, water look\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"Anything I can help with on the phone?\",\n  \"line\": 413\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Confusing \\\"errors\\\" and \\\"refusals\\\" of naming conventions with mod errors is stupendously unacceptable. The ultimate pedantry. \\\"We are here to judge whether you killed someone or not, but since your shoes aren't properly tied, I'm forced to render a mistrial and say inconclusive.\\\"\",\n   \"line\": 1065\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I don't want this pipeline turning into a complex expert system or tree of descriptions and specific rules. Fix the principles. Generalize.\",\n   \"line\": 1255\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"3. **There is one failure channel.** A wrong name and a dead machine both count as a \\\"system fault\\\". Three faults of any kind pause the mod. That is your mistrial: paperwork is being read as evidence about the mod.\",\n   \"line\": 1098\n  }\n ],\n \"project_state\": \"All three RimWorld mods (Pyrelands 0.1.0, Gimme Some Slack 0.1.1, and FlowWorks 0.1.0) had reached in-game testing with new visual features landing, while the autonomous agent pipeline was undergoing an urgent overhaul to eliminate brittle refusals, redundant test reruns, single-game bottlenecks, and broken art-worker logins.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a51736d9e94d7a19c3d286caf8c4a76650905196b142bd4255c42d43cbec428d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "You know with respect to the switch issue with gss showing disconnection the switch should have some illuminated indicator on it showing whether it is open or closed but always powered (green Vs red) vs unpowered (no glow). That would help with the user awareness part. Please make that so.",
+    "line": 353
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Names:** one rule now builds every name the tick makes. The new test failed 5 of 7 checks on the old code and passes 7 of 7. It checked 199,680 names across the mods with run numbers up to 20 and found none invalid and no two the same.",
+    "line": 1019
+   },
+   "despair_and_frustration": {
+    "level": 3,
+    "quote": "No all 203 checks should NOT have to be rerun it should only be the ones pertaining to the switch. This is so stupid! We've already agreed that when you change code only the tests that relate get run. Extend that logic everywhere! Please get efficient! No more ceremony and over completeness!",
+    "line": 1206
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, your three card answers are recorded and acted on. All three mods reached the in-game stage while the card was open, and five runs are live now `[measured, 11:06 PM PST]`.",
+    "line": 877
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 6,
+   "testing_and_debugging": 16,
+   "pipeline": 70,
+   "hardware": 3,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline refusal and generalization overhaul",
+   "Two live game instances routing",
+   "SteveDesktop skip-permissions audit and relaunch",
+   "Codex art worker sign-in troubleshooting",
+   "Mod testing, switch light, water look"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Anything I can help with on the phone?",
+   "line": 413
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Confusing \"errors\" and \"refusals\" of naming conventions with mod errors is stupendously unacceptable. The ultimate pedantry. \"We are here to judge whether you killed someone or not, but since your shoes aren't properly tied, I'm forced to render a mistrial and say inconclusive.\"",
+    "line": 1065
+   },
+   {
+    "who": "user",
+    "text": "I don't want this pipeline turning into a complex expert system or tree of descriptions and specific rules. Fix the principles. Generalize.",
+    "line": 1255
+   },
+   {
+    "who": "agent",
+    "text": "3. **There is one failure channel.** A wrong name and a dead machine both count as a \"system fault\". Three faults of any kind pause the mod. That is your mistrial: paperwork is being read as evidence about the mod.",
+    "line": 1098
+   }
+  ],
+  "project_state": "All three RimWorld mods (Pyrelands 0.1.0, Gimme Some Slack 0.1.1, and FlowWorks 0.1.0) had reached in-game testing with new visual features landing, while the autonomous agent pipeline was undergoing an urgent overhaul to eliminate brittle refusals, redundant test reruns, single-game bottlenecks, and broken art-worker logins."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:43:30-0800",
+ "seconds": 94.5,
+ "state": "good"
+}

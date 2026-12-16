@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-2212-55661841",
+ "record_path": "conversations/2026-11-20-2212-55661841.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:29:28-0800",
+   "seconds": 49.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b2a3e59f87c47fd05f831d6ad780352efec2d1a7a0685f8b0ad0c1f904072a7d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"- **Repair**: I removed the lock after confirming it was older than the boot and no git process was running, then ran `testq.py resume` at 14:13:50 PST.\",\n      \"line\": 88\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **The fault monitor rebooted SteveDesktop four times today** (11:55, 12:25, 12:55 and 13:25 PST). The last three boots hit the fault at 0.2–0.3 h uptime, against the roughly 3 h onset that `fault_monitor.py` assumes. I did not act on this; it is noted on the item and no ticket was filed.\",\n      \"line\": 93\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The SteveDesktop lane is running again and `STEVE_LANE_UNSTICK_PAUSED_UNOWNED_372D` is closed, published at `aa93bff442`.\",\n      \"line\": 85\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 85,\n    \"hardware\": 15,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Unsticking paused SteveDesktop test lane\",\n    \"Stale git index lock removal\",\n    \"Automated bench steward escalation\",\n    \"Frequent SteveDesktop fault monitor reboots\",\n    \"Verifying testq job admission\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The SteveDesktop lane is running again and `STEVE_LANE_UNSTICK_PAUSED_UNOWNED_372D` is closed, published at `aa93bff442`.\",\n      \"line\": 85\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Repair**: I removed the lock after confirming it was older than the boot and no git process was running, then ran `testq.py resume` at 14:13:50 PST.\",\n      \"line\": 88\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **The fault monitor rebooted SteveDesktop four times today** (11:55, 12:25, 12:55 and 13:25 PST). The last three boots hit the fault at 0.2–0.3 h uptime, against the roughly 3 h onset that `fault_monitor.py` assumes. I did not act on this; it is noted on the item and no ticket was filed.\",\n      \"line\": 93\n    }\n  ],\n  \"project_state\": \"The project runs an automated test queue and steward escalation system on SteveDesktop, which was restored after a stale git lock paused the lane, though frequent fault-monitor reboots and an unlanded permanent lock-cleanup fix leave the lane vulnerable to recurring pauses.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "83acebf757266932fef6a024ec45b6aa943e2d7d10b05209396f6a9f4976d87f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Repair**: I removed the lock after confirming it was older than the boot and no git process was running, then ran `testq.py resume` at 14:13:50 PST.",
+    "line": 88
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **The fault monitor rebooted SteveDesktop four times today** (11:55, 12:25, 12:55 and 13:25 PST). The last three boots hit the fault at 0.2–0.3 h uptime, against the roughly 3 h onset that `fault_monitor.py` assumes. I did not act on this; it is noted on the item and no ticket was filed.",
+    "line": 93
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The SteveDesktop lane is running again and `STEVE_LANE_UNSTICK_PAUSED_UNOWNED_372D` is closed, published at `aa93bff442`.",
+    "line": 85
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Unsticking paused SteveDesktop test lane",
+   "Stale git index lock removal",
+   "Automated bench steward escalation",
+   "Frequent SteveDesktop fault monitor reboots",
+   "Verifying testq job admission"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The SteveDesktop lane is running again and `STEVE_LANE_UNSTICK_PAUSED_UNOWNED_372D` is closed, published at `aa93bff442`.",
+    "line": 85
+   },
+   {
+    "who": "agent",
+    "text": "- **Repair**: I removed the lock after confirming it was older than the boot and no git process was running, then ran `testq.py resume` at 14:13:50 PST.",
+    "line": 88
+   },
+   {
+    "who": "agent",
+    "text": "- **The fault monitor rebooted SteveDesktop four times today** (11:55, 12:25, 12:55 and 13:25 PST). The last three boots hit the fault at 0.2–0.3 h uptime, against the roughly 3 h onset that `fault_monitor.py` assumes. I did not act on this; it is noted on the item and no ticket was filed.",
+    "line": 93
+   }
+  ],
+  "project_state": "The project runs an automated test queue and steward escalation system on SteveDesktop, which was restored after a stale git lock paused the lane, though frequent fault-monitor reboots and an unlanded permanent lock-cleanup fix leave the lane vulnerable to recurring pauses."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:29:28-0800",
+ "seconds": 49.0,
+ "state": "good"
+}

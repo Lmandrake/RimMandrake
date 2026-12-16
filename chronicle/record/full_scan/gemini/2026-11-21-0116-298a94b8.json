@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0116-298a94b8",
+ "record_path": "conversations/2026-11-21-0116-298a94b8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:40:18-0800",
+   "seconds": 74.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f671590d4e1c05a6068469aed01ad280c3d527e5ed2799640b32b76c0bc9f994",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Fault 2 fixed with its census (plants red, real source green). Now fault 3: poles drawing in front when south — reading the SouthDrawsFront rule and the mast def.\",\n      \"line\": 223\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The maker was killed by the background time limit before writing the table; and `T_SETTINGS_SWEEP_OFFLINE` read FAIL. Checking that failure first.\",\n      \"line\": 396\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"`every_bar_has_a_check_that_runs` now passes: 0 of 53 bars not runnable (was 4). Writing the journal line and landing the table.\",\n      \"line\": 444\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 35,\n    \"testing_and_debugging\": 55,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"GimmeSomeSlack Stage 3 offline build\",\n    \"Off-switch power cord graph nodes\",\n    \"Pole draw order and roof blocking\",\n    \"Main-thread pole icon loading\",\n    \"Offline sweeps and red-seen verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief GimmeSomeSlack` at 2026-11-20 5:16 PM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Refining the instrument: the mast body is read from its art's opaque pixels (every look), not its 2x4 bounding box.\",\n      \"line\": 237\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Real finding by an existing check: my two Harmony patches have no settings gate. Reading how the sweep recognises a gate.\",\n      \"line\": 402\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`every_bar_has_a_check_that_runs` now passes: 0 of 53 bars not runnable (was 4). Writing the journal line and landing the table.\",\n      \"line\": 444\n    }\n  ],\n  \"project_state\": \"GimmeSomeSlack 0.1.1 has finished its Stage 3 offline build with all four walk faults fixed and all 53 bars backed by passing offline checks or UNRUN live-scene commands, awaiting a Conductor decision on two pole draw-order edge cases, a stage certificate run, and Stage 6 in-game testing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "24804035c49657038c80070fa17135c72aa6699bb0eddf3854468cb4459c93d5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Fault 2 fixed with its census (plants red, real source green). Now fault 3: poles drawing in front when south — reading the SouthDrawsFront rule and the mast def.",
+    "line": 223
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The maker was killed by the background time limit before writing the table; and `T_SETTINGS_SWEEP_OFFLINE` read FAIL. Checking that failure first.",
+    "line": 396
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "`every_bar_has_a_check_that_runs` now passes: 0 of 53 bars not runnable (was 4). Writing the journal line and landing the table.",
+    "line": 444
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 55,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack Stage 3 offline build",
+   "Off-switch power cord graph nodes",
+   "Pole draw order and roof blocking",
+   "Main-thread pole icon loading",
+   "Offline sweeps and red-seen verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief GimmeSomeSlack` at 2026-11-20 5:16 PM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Refining the instrument: the mast body is read from its art's opaque pixels (every look), not its 2x4 bounding box.",
+    "line": 237
+   },
+   {
+    "who": "agent",
+    "text": "Real finding by an existing check: my two Harmony patches have no settings gate. Reading how the sweep recognises a gate.",
+    "line": 402
+   },
+   {
+    "who": "agent",
+    "text": "`every_bar_has_a_check_that_runs` now passes: 0 of 53 bars not runnable (was 4). Writing the journal line and landing the table.",
+    "line": 444
+   }
+  ],
+  "project_state": "GimmeSomeSlack 0.1.1 has finished its Stage 3 offline build with all four walk faults fixed and all 53 bars backed by passing offline checks or UNRUN live-scene commands, awaiting a Conductor decision on two pole draw-order edge cases, a stage certificate run, and Stage 6 in-game testing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:40:18-0800",
+ "seconds": 74.3,
+ "state": "good"
+}

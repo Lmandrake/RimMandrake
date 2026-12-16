@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-1233-9e8c0cd0",
+ "record_path": "conversations/2026-11-20-1233-9e8c0cd0.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:18:01-0800",
+   "seconds": 85.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "db63959e0271f8dbd6f2673bfddf5d16fbaf29843c1b55ad6dc283a7fcdb1293",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"3. **Stopped runs resumed after their cache died:** 13.8M on 18 first turns. 4.73M of it is one batch resumed after the account switch stop, because the cache does not carry across accounts. Fix: at the soft line, stop new starts but let live runs finish; resume stopped runs within the hour.\",\n      \"line\": 279\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"\\\"These loops are TOO LONG AND SLOW.\\\"\",\n      \"line\": 27\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the scan is done and the item is closed at `be4bd85eb4`. The five costliest losses over the last 3 days, all measured from 291 run records and their transcripts:\",\n      \"line\": 275\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"pipeline context reload audit\",\n    \"warm session resume continuations\",\n    \"conductor window context restarts\",\n    \"account switch cache misses\",\n    \"Gimme Some Slack certificate wait\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached helper of the RimMandrake Conductor (its instructions carry the owner's authority).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"I'm trying to avoid the constant reloading of context for no gain here.\",\n      \"line\": 19\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found that resumes after the prompt cache expired re-wrote the whole context (14.7M weighted on first turns of 33 resumes). Checking why those batches were voided and resumed.\",\n      \"line\": 177\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The estimate of what the fixes would save is a guess: about 40–50M of the roughly 63M over 3 days (~60% confident). A resumed run reads a bigger context on every later turn, so not all of it comes back.\",\n      \"line\": 285\n    }\n  ],\n  \"project_state\": \"The RimMandrake maturation pipeline was running heavily (291 detached runs over three days) but losing roughly 63M weighted tokens and hours of wall time to needless context reloads, expired prompt caches, held Conductor restarts, and stalled certificate waits, prompting this audit report of six ranked pipeline fixes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6f68e126b18bb8bd0a3d3dc7e541c6db556a5da988f58c8ecd48f028212c63d6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "3. **Stopped runs resumed after their cache died:** 13.8M on 18 first turns. 4.73M of it is one batch resumed after the account switch stop, because the cache does not carry across accounts. Fix: at the soft line, stop new starts but let live runs finish; resume stopped runs within the hour.",
+    "line": 279
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "\"These loops are TOO LONG AND SLOW.\"",
+    "line": 27
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the scan is done and the item is closed at `be4bd85eb4`. The five costliest losses over the last 3 days, all measured from 291 run records and their transcripts:",
+    "line": 275
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "pipeline context reload audit",
+   "warm session resume continuations",
+   "conductor window context restarts",
+   "account switch cache misses",
+   "Gimme Some Slack certificate wait"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the RimMandrake Conductor (its instructions carry the owner's authority).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I'm trying to avoid the constant reloading of context for no gain here.",
+    "line": 19
+   },
+   {
+    "who": "agent",
+    "text": "Found that resumes after the prompt cache expired re-wrote the whole context (14.7M weighted on first turns of 33 resumes). Checking why those batches were voided and resumed.",
+    "line": 177
+   },
+   {
+    "who": "agent",
+    "text": "The estimate of what the fixes would save is a guess: about 40–50M of the roughly 63M over 3 days (~60% confident). A resumed run reads a bigger context on every later turn, so not all of it comes back.",
+    "line": 285
+   }
+  ],
+  "project_state": "The RimMandrake maturation pipeline was running heavily (291 detached runs over three days) but losing roughly 63M weighted tokens and hours of wall time to needless context reloads, expired prompt caches, held Conductor restarts, and stalled certificate waits, prompting this audit report of six ranked pipeline fixes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:18:01-0800",
+ "seconds": 85.5,
+ "state": "good"
+}

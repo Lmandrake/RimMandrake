@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0242-895c54dd",
+ "record_path": "conversations/2026-11-21-0242-895c54dd.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:43:24-0800",
+   "seconds": 61.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "82bbce1b443073f0f34918dd125db15de18ea09b114ce47d22aaa403e28d34fb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"5. **Tests** [measured]: the new selftest failed on the base (10 failures; the drain case counted 3 faults) and now passes all 30 checks. Four planted faults were each caught. The related selftests (`selftest_maturation`, `selftest_maturation_dispatch`, autonomy, the void counters) all pass.\",\n   \"line\": 280\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The dispatch clone now runs both fixes. The three 7:12–7:14 faults were real (the naming defect, before `f34e6e7228` landed), so a second clear is justified; clearing and watching again.\",\n   \"line\": 220\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Both items are fixed, published and closed. The Dispatch tick launched Pyrelands visit 2 by itself at 7:22 PM PST.\",\n   \"line\": 274\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"dispatch tick fault loop fixes\",\n  \"account drain refusal handling\",\n  \"pre-visit deploy drift check\",\n  \"extra ash textures audit\",\n  \"Pyrelands visit two live proof\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached helper of the RimMandrake Conductor in your named clone.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The dispatch clone now runs both fixes. The three 7:12–7:14 faults were real (the naming defect, before `f34e6e7228` landed), so a second clear is justified; clearing and watching again.\",\n   \"line\": 220\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The tick is now running the deploy plan, but its cgroup sits at the 1 GB memory cap. Watching whether it survives.\",\n   \"line\": 245\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both items are fixed, published and closed. The Dispatch tick launched Pyrelands visit 2 by itself at 7:22 PM PST.\",\n   \"line\": 274\n  }\n ],\n \"project_state\": \"With the owner away after an account switch, the autonomous RimWorld mod pipeline was running multiple mods while detached helpers repaired dispatch fault-loop defects, successfully auto-launching Pyrelands in-game visit 2 while surfacing a 1 GB dispatch tick memory-cap risk.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7add11695898ec775a6e951a92fb231412385a1b417e4aa77955ab0687743445",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "5. **Tests** [measured]: the new selftest failed on the base (10 failures; the drain case counted 3 faults) and now passes all 30 checks. Four planted faults were each caught. The related selftests (`selftest_maturation`, `selftest_maturation_dispatch`, autonomy, the void counters) all pass.",
+    "line": 280
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The dispatch clone now runs both fixes. The three 7:12–7:14 faults were real (the naming defect, before `f34e6e7228` landed), so a second clear is justified; clearing and watching again.",
+    "line": 220
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Both items are fixed, published and closed. The Dispatch tick launched Pyrelands visit 2 by itself at 7:22 PM PST.",
+    "line": 274
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "dispatch tick fault loop fixes",
+   "account drain refusal handling",
+   "pre-visit deploy drift check",
+   "extra ash textures audit",
+   "Pyrelands visit two live proof"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the RimMandrake Conductor in your named clone.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The dispatch clone now runs both fixes. The three 7:12–7:14 faults were real (the naming defect, before `f34e6e7228` landed), so a second clear is justified; clearing and watching again.",
+    "line": 220
+   },
+   {
+    "who": "agent",
+    "text": "The tick is now running the deploy plan, but its cgroup sits at the 1 GB memory cap. Watching whether it survives.",
+    "line": 245
+   },
+   {
+    "who": "agent",
+    "text": "Both items are fixed, published and closed. The Dispatch tick launched Pyrelands visit 2 by itself at 7:22 PM PST.",
+    "line": 274
+   }
+  ],
+  "project_state": "With the owner away after an account switch, the autonomous RimWorld mod pipeline was running multiple mods while detached helpers repaired dispatch fault-loop defects, successfully auto-launching Pyrelands in-game visit 2 while surfacing a 1 GB dispatch tick memory-cap risk."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:43:24-0800",
+ "seconds": 61.6,
+ "state": "good"
+}

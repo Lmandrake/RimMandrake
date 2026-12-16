@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0154-4cfac3ae",
+ "record_path": "conversations/2026-11-21-0154-4cfac3ae.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:42:23-0800",
+   "seconds": 66.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2d20f323e78df85f35867227cf8d6cd1a56d337836bc7ac022692e8c7f2e555d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **3 hand acts are overdue.** They are three FlowWorks blind judges (cycles 2, 3 and 4) that someone launched by hand; the oldest is 109 h. Folding them is the Conductor's job, and they are already on its Needs Conductor list. The promise on that alarm item shows NEEDS FOLD (3 outages).\", \"line\": 97},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations incident triage\",\n  \"Account burn rate and runway\",\n  \"Codex usage surplus check\",\n  \"Scheduled 19:30 pipeline digest check\",\n  \"Overdue FlowWorks hand acts\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795226052]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I handled the accounts incident and the 19:30 check. Nothing in either needs the owner, and both are landed as PUBLISHED eb0497798d.\",\n   \"line\": 72\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fast burn is a 2.5 h burst: the system account fell from 10% to 4% between 3:23 and 5:48 PM. Across the whole day the pace was 0.95%/h. This is not a fault.\",\n   \"line\": 76\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The promise on that alarm item shows NEEDS FOLD (3 outages). By the role file that fold is mine, but each outage was a newly overdue act, not a failed fix. So I passed it to the Conductor and did not change any code.\",\n   \"line\": 97\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is running three mods concurrently (FlowWorks, GimmeSomeSlack, and Pyrelands) at a FLOOR throttle band with tight runway across its three accounts, a large Codex surplus, multiple tracked operational incidents, and three overdue FlowWorks blind-judge hand acts waiting on the Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0986b0b50dc44c3ecec2d640dc672affd09e90a7d02217c6eedd6da75d03b823",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **3 hand acts are overdue.** They are three FlowWorks blind judges (cycles 2, 3 and 4) that someone launched by hand; the oldest is 109 h. Folding them is the Conductor's job, and they are already on its Needs Conductor list. The promise on that alarm item shows NEEDS FOLD (3 outages).",
+    "line": 97
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations incident triage",
+   "Account burn rate and runway",
+   "Codex usage surplus check",
+   "Scheduled 19:30 pipeline digest check",
+   "Overdue FlowWorks hand acts"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795226052]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I handled the accounts incident and the 19:30 check. Nothing in either needs the owner, and both are landed as PUBLISHED eb0497798d.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "The fast burn is a 2.5 h burst: the system account fell from 10% to 4% between 3:23 and 5:48 PM. Across the whole day the pace was 0.95%/h. This is not a fault.",
+    "line": 76
+   },
+   {
+    "who": "agent",
+    "text": "The promise on that alarm item shows NEEDS FOLD (3 outages). By the role file that fold is mine, but each outage was a newly overdue act, not a failed fix. So I passed it to the Conductor and did not change any code.",
+    "line": 97
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running three mods concurrently (FlowWorks, GimmeSomeSlack, and Pyrelands) at a FLOOR throttle band with tight runway across its three accounts, a large Codex surplus, multiple tracked operational incidents, and three overdue FlowWorks blind-judge hand acts waiting on the Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:42:23-0800",
+ "seconds": 66.3,
+ "state": "good"
+}

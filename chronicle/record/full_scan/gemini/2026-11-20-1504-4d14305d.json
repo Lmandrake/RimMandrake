@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-1504-4d14305d",
+ "record_path": "conversations/2026-11-20-1504-4d14305d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:22:43-0800",
+   "seconds": 54.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f139c0cae82a8832143fa58370f20fb160e22c06a9377108da9f780f983cf654",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I filed `RIMMANDRAKE_CLAIM_FLOWWORKS_MUST_SHOWS_FOUR_LEFT_BARE` for the Conductor. This is the third time this kind of fault has happened. Until the lines are claimed, the sweep fails again every night at 1:30 AM.\", \"line\": 351},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 95,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"daily deep read of open incidents\",\n  \"account spend pace and runway\",\n  \"scratch cleaner refusal limit\",\n  \"failed testq-sweep timer unit\",\n  \"incident re-acks and forecast notes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795187076]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I finished the daily deep read of all five incidents at his rung. None is fixed, so I re-acked each with a current plan, a trigger line the incident clerk can check, and a 24 h recover window. I rewrote the line he sees for each one, and every line ends \\\"Nothing for you.\\\"\",\n   \"line\": 343\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Each ack got the default one-hour recover_by, so a needless revisit would come at 16:09Z. I'm re-acking with a day's window, as earlier runs did.\",\n   \"line\": 320\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I filed `RIMMANDRAKE_CLAIM_FLOWWORKS_MUST_SHOWS_FOUR_LEFT_BARE` for the Conductor. This is the third time this kind of fault has happened. Until the lines are claimed, the sweep fails again every night at 1:30 AM.\",\n   \"line\": 351\n  }\n ],\n \"project_state\": \"The project's automated operations pipeline is in a RED account throttle band with five unresolved owner-level incidents—fast account burn with a broken replan route, an 18.9-day plan stall, a paused 72-hour soak, a scratch cleaner hitting its refusal limit, and a recurring nightly testq-sweep failure—all currently handled without needing Lukas's direct action.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2fedc2aba127076504488d44946e09b8fb8e3d9ab64452ef50f72d46b8a3a1c2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I filed `RIMMANDRAKE_CLAIM_FLOWWORKS_MUST_SHOWS_FOUR_LEFT_BARE` for the Conductor. This is the third time this kind of fault has happened. Until the lines are claimed, the sweep fails again every night at 1:30 AM.",
+    "line": 351
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "daily deep read of open incidents",
+   "account spend pace and runway",
+   "scratch cleaner refusal limit",
+   "failed testq-sweep timer unit",
+   "incident re-acks and forecast notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795187076]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I finished the daily deep read of all five incidents at his rung. None is fixed, so I re-acked each with a current plan, a trigger line the incident clerk can check, and a 24 h recover window. I rewrote the line he sees for each one, and every line ends \"Nothing for you.\"",
+    "line": 343
+   },
+   {
+    "who": "agent",
+    "text": "Each ack got the default one-hour recover_by, so a needless revisit would come at 16:09Z. I'm re-acking with a day's window, as earlier runs did.",
+    "line": 320
+   },
+   {
+    "who": "agent",
+    "text": "I filed `RIMMANDRAKE_CLAIM_FLOWWORKS_MUST_SHOWS_FOUR_LEFT_BARE` for the Conductor. This is the third time this kind of fault has happened. Until the lines are claimed, the sweep fails again every night at 1:30 AM.",
+    "line": 351
+   }
+  ],
+  "project_state": "The project's automated operations pipeline is in a RED account throttle band with five unresolved owner-level incidents—fast account burn with a broken replan route, an 18.9-day plan stall, a paused 72-hour soak, a scratch cleaner hitting its refusal limit, and a recurring nightly testq-sweep failure—all currently handled without needing Lukas's direct action."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:22:43-0800",
+ "seconds": 54.9,
+ "state": "good"
+}

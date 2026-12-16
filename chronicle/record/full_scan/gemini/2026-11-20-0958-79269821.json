@@ -1,0 +1,96 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0958-79269821",
+ "record_path": "conversations/2026-11-20-0958-79269821.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:14:38-0800",
+   "seconds": 31.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d22918fb1a64587daa7f9ae59e1317fd09f4268e3d637bc8900301c631c24535",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Operations alarm triage\",\n    \"Maturation paused alarm check\",\n    \"FlowWorks game-only lane pause\",\n    \"Headless RimFlow dispatcher run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795168706]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Alarm `OPS_MATURATION_MOD_PAUSED_FYEB` is real, but it is the designed \\\"paused\\\" state and needs no fix. I made no changes and did not touch the game or the bridge.\",\n      \"line\": 186\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"4. **Fix:** none. It fails test 1 (not worth the touching): this is the intended \\\"paused animation\\\" state, with no failure and no run at risk of being voided.\",\n      \"line\": 191\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is operating in a RED throttle band with low account runway, while FlowWorks is intentionally paused on the game-only lane awaiting live-game runs for 10 Stage 6 items and several other mods remain held or switched off.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ca04c2bf0775af12d071394d5d2fed999d7f2443f7442af0b363c697df4fc69b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Operations alarm triage",
+   "Maturation paused alarm check",
+   "FlowWorks game-only lane pause",
+   "Headless RimFlow dispatcher run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795168706]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Alarm `OPS_MATURATION_MOD_PAUSED_FYEB` is real, but it is the designed \"paused\" state and needs no fix. I made no changes and did not touch the game or the bridge.",
+    "line": 186
+   },
+   {
+    "who": "agent",
+    "text": "4. **Fix:** none. It fails test 1 (not worth the touching): this is the intended \"paused animation\" state, with no failure and no run at risk of being voided.",
+    "line": 191
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is operating in a RED throttle band with low account runway, while FlowWorks is intentionally paused on the game-only lane awaiting live-game runs for 10 Stage 6 items and several other mods remain held or switched off."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:14:38-0800",
+ "seconds": 31.3,
+ "state": "good"
+}

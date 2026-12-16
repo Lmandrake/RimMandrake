@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0722-6ad7e58d",
+ "record_path": "conversations/2026-11-21-0722-6ad7e58d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:57:22-0800",
+   "seconds": 44.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f9519f8772bcd7949e49c65c31bcaa9399528ae6d1380d133c7664ad3daa16f3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Run one of the Pyrelands visit helper ended at 9:38 PM PST with uncommitted work, and nobody used the clone for 1.5 h. Its relaunch now holds it. Writing the ack and his line.\",\n      \"line\": 50\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I acked the `disk.pool_breach` incident `work_belt-20261121064656` and wrote Mandrake's line for it. The alarm was correct, and it has now cleared on its own.\",\n      \"line\": 56\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 80,\n    \"hardware\": 20,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"disk.pool_breach incident triage\",\n    \"stranded Pyrelands helper scratch clone\",\n    \"RimFlow Conductor incident ack\",\n    \"ops_watch pool breach investigation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795245710]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Live pool reads clean (breach 0); finding what tripped it at 06:46Z.\",\n      \"line\": 39\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I acked the `disk.pool_breach` incident `work_belt-20261121064656` and wrote Mandrake's line for it. The alarm was correct, and it has now cleared on its own.\",\n      \"line\": 56\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **His line:** \\\"A Pyrelands test helper left unsaved work in its clone for 1.5 h between runs (9:38 to 11:06 PM PST). Its relaunch picked the work up, and the pool now reads clean (0 stranded, 6 of 16 clones, 35 of 80 GB). Nothing lost; nothing for you to do.\\\"\",\n      \"line\": 62\n    }\n  ],\n  \"project_state\": \"The project is running an automated RimFlow agent pipeline under a RED account-runway throttle band (0.33 runway, 45% of week left), with a Pyrelands in-game visit helper actively continuing work in a healthy scratch-clone pool (6 of 16 clones, 34.9 of 80 GB) after a transient disk.pool_breach alarm cleared on its own.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "10f0fdde703b3d9d8dac966fd578375d1024da1739b81ac8d29d3e5578d763f8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Run one of the Pyrelands visit helper ended at 9:38 PM PST with uncommitted work, and nobody used the clone for 1.5 h. Its relaunch now holds it. Writing the ack and his line.",
+    "line": 50
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I acked the `disk.pool_breach` incident `work_belt-20261121064656` and wrote Mandrake's line for it. The alarm was correct, and it has now cleared on its own.",
+    "line": 56
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "disk.pool_breach incident triage",
+   "stranded Pyrelands helper scratch clone",
+   "RimFlow Conductor incident ack",
+   "ops_watch pool breach investigation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795245710]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Live pool reads clean (breach 0); finding what tripped it at 06:46Z.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "I acked the `disk.pool_breach` incident `work_belt-20261121064656` and wrote Mandrake's line for it. The alarm was correct, and it has now cleared on its own.",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "- **His line:** \"A Pyrelands test helper left unsaved work in its clone for 1.5 h between runs (9:38 to 11:06 PM PST). Its relaunch picked the work up, and the pool now reads clean (0 stranded, 6 of 16 clones, 35 of 80 GB). Nothing lost; nothing for you to do.\"",
+    "line": 62
+   }
+  ],
+  "project_state": "The project is running an automated RimFlow agent pipeline under a RED account-runway throttle band (0.33 runway, 45% of week left), with a Pyrelands in-game visit helper actively continuing work in a healthy scratch-clone pool (6 of 16 clones, 34.9 of 80 GB) after a transient disk.pool_breach alarm cleared on its own."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:57:22-0800",
+ "seconds": 44.1,
+ "state": "good"
+}

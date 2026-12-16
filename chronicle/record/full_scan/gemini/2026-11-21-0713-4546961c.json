@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0713-4546961c",
+ "record_path": "conversations/2026-11-21-0713-4546961c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:56:38-0800",
+   "seconds": 65.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5c491b49aad6780c91a4fc7e4260cd07bdd7c8784127209bdd0a545b9cfa30e4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Fix green, base red (5 cases). Renewing the lease and bridge, then the live pit-trap run on game b.\", \"line\": 1063},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"⚠️ **I touched another run's game.** Windows Python does not see `RM_GAME_INSTANCE=b` on its own, so my first test run went to game a, which the Pyrelands visit run was driving. Most calls were reads. One wrote a tile floor on cell 189,188 of its map, and two save loads were refused.\", \"line\": 1144},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"19/19 PASS, rc 0, on game b with the sitting save. Now fixing the false \\\"RM_GAME_INSTANCE=b for a tool\\\" instruction wherever it is written.\", \"line\": 886}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks road-back live testing\",\n  \"PIT_LOOK_1114_LIVE check repair\",\n  \"Raid scene staging and selftests\",\n  \"WSLENV game-b instance tooling fix\",\n  \"Maturation red-seen and certificate runs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-20 11:13 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_JUDGE_FLOWWORKS_DROWNED_BODY_COVER_BY_EYE.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The load reply names game a's save folder and mod list: my Windows Python calls went to game a (port 5174), not b. Checking how the instance reaches python.exe.\",\n   \"line\": 852\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fix green, base red (5 cases). Renewing the lease and bridge, then the live pit-trap run on game b.\",\n   \"line\": 1063\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed 2 of the 7 items. The other 4 open ones have LEFT OPEN notes, each with its next experiment (the seventh was already closed). Everything is pushed (last landing `14abb674ef`), the clone has no changes, and game b is released at a clean map.\",\n   \"line\": 1136\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in its in-game verification stage with 178 open ledger findings and 57 locked bars, while autonomous detached runs share two live RimWorld instances to repair checks, fix test scenes, and close road-back items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d7d043706e98c2562c07c4456f57f39e966ac8d240e6074c3cb4cdef91c29438",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Fix green, base red (5 cases). Renewing the lease and bridge, then the live pit-trap run on game b.",
+    "line": 1063
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "⚠️ **I touched another run's game.** Windows Python does not see `RM_GAME_INSTANCE=b` on its own, so my first test run went to game a, which the Pyrelands visit run was driving. Most calls were reads. One wrote a tile floor on cell 189,188 of its map, and two save loads were refused.",
+    "line": 1144
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "19/19 PASS, rc 0, on game b with the sitting save. Now fixing the false \"RM_GAME_INSTANCE=b for a tool\" instruction wherever it is written.",
+    "line": 886
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks road-back live testing",
+   "PIT_LOOK_1114_LIVE check repair",
+   "Raid scene staging and selftests",
+   "WSLENV game-b instance tooling fix",
+   "Maturation red-seen and certificate runs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-20 11:13 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_JUDGE_FLOWWORKS_DROWNED_BODY_COVER_BY_EYE.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The load reply names game a's save folder and mod list: my Windows Python calls went to game a (port 5174), not b. Checking how the instance reaches python.exe.",
+    "line": 852
+   },
+   {
+    "who": "agent",
+    "text": "Fix green, base red (5 cases). Renewing the lease and bridge, then the live pit-trap run on game b.",
+    "line": 1063
+   },
+   {
+    "who": "agent",
+    "text": "I closed 2 of the 7 items. The other 4 open ones have LEFT OPEN notes, each with its next experiment (the seventh was already closed). Everything is pushed (last landing `14abb674ef`), the clone has no changes, and game b is released at a clean map.",
+    "line": 1136
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in its in-game verification stage with 178 open ledger findings and 57 locked bars, while autonomous detached runs share two live RimWorld instances to repair checks, fix test scenes, and close road-back items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:56:38-0800",
+ "seconds": 65.8,
+ "state": "good"
+}

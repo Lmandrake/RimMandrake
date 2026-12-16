@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0714-d3780ece",
+ "record_path": "conversations/2026-11-21-0714-d3780ece.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:57:29-0800",
+   "seconds": 77.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8ca1049c85059553a21725f4e2429243bebe62e2cb7f3e16abb5f0775c594312",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The gate repair is red on the parent and green on the fix. Next a live gate B on the full-list site, then `walk_season`.\", \"line\": 458},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"5. **Lost work:** 23 minutes of one chain, when I stopped its runner; the lesson is filed.\", \"line\": 656},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Live gate B on the full-list site reads CLEAN, and `walk_season` has started. I'm publishing the gate repair.\", \"line\": 465}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 45,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands visit 2 in-game testing\",\n  \"herd_thirst validation check repairs\",\n  \"full-list walk savegame staging\",\n  \"Gate B and launch timeout fixes\",\n  \"build_match and vitals monitor issues\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-20 11:14 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_TWO_RUN_TWO.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The \\\"dialog\\\" is Dubs Mint Minimap's main tab window, an ordinary panel on his full list. That makes it a gate fault, not a site fault. I'm checking how gate B lists the windows it expects.\",\n   \"line\": 439\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Confirmed [measured]: the monitor was auto-armed by `safe_advance`, row null, with 2903 s left. It would expire about 02:50, in the middle of the walk. I'm renewing it to 240 minutes.\",\n   \"line\": 503\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've finished visit 2 for Pyrelands and closed the item (`2c7579fdf2`), but the visit's exit is **not met**. All 46 checks now have a row: 28 PASS, 7 FAIL, 11 UNMEASURED, and all 46 rows count against the walk build [measured].\",\n   \"line\": 640\n  }\n ],\n \"project_state\": \"Pyrelands in-game visit 2 is finished and closed with all 46 validation rows recorded and counting (28 pass, 7 fail, 11 unmeasured) plus a 315-mod walk savegame, leaving exit_met false and handing off to automated steward and fixer runs after landing several test and pipeline repairs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ea72bd7efec7a9a63e7893911ef7092ec8d8b35e0ad9ed2820917d76cfd92c90",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The gate repair is red on the parent and green on the fix. Next a live gate B on the full-list site, then `walk_season`.",
+    "line": 458
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "5. **Lost work:** 23 minutes of one chain, when I stopped its runner; the lesson is filed.",
+    "line": 656
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Live gate B on the full-list site reads CLEAN, and `walk_season` has started. I'm publishing the gate repair.",
+    "line": 465
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 55,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands visit 2 in-game testing",
+   "herd_thirst validation check repairs",
+   "full-list walk savegame staging",
+   "Gate B and launch timeout fixes",
+   "build_match and vitals monitor issues"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-20 11:14 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_TWO_RUN_TWO.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The \"dialog\" is Dubs Mint Minimap's main tab window, an ordinary panel on his full list. That makes it a gate fault, not a site fault. I'm checking how gate B lists the windows it expects.",
+    "line": 439
+   },
+   {
+    "who": "agent",
+    "text": "Confirmed [measured]: the monitor was auto-armed by `safe_advance`, row null, with 2903 s left. It would expire about 02:50, in the middle of the walk. I'm renewing it to 240 minutes.",
+    "line": 503
+   },
+   {
+    "who": "agent",
+    "text": "I've finished visit 2 for Pyrelands and closed the item (`2c7579fdf2`), but the visit's exit is **not met**. All 46 checks now have a row: 28 PASS, 7 FAIL, 11 UNMEASURED, and all 46 rows count against the walk build [measured].",
+    "line": 640
+   }
+  ],
+  "project_state": "Pyrelands in-game visit 2 is finished and closed with all 46 validation rows recorded and counting (28 pass, 7 fail, 11 unmeasured) plus a 315-mod walk savegame, leaving exit_met false and handing off to automated steward and fixer runs after landing several test and pipeline repairs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:57:29-0800",
+ "seconds": 77.6,
+ "state": "good"
+}

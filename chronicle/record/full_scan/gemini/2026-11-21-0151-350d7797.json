@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0151-350d7797",
+ "record_path": "conversations/2026-11-21-0151-350d7797.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:41:16-0800",
+   "seconds": 58.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a494f4a720637514590e1719427a54cab4e8e2d7f130a3187703b2320c7fed8c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Writing the fix: drop the disk row from the live chain, add the Orders-tab patch check (with a mutant) to the offline defs selftest, which already checks the dig yield.\",\n      \"line\": 161\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"2. **One thing stopped the advance, and I fixed it here.** The live `sand_shovel` chain read the mod's XML from disk, so its row `sand_carries_the_dig_yield` passed on an empty game. That made the certificate refuse 2 bars (`inv_sand_shovel` and `sand_shovel_yields_glass_sand`).\",\n      \"line\": 237\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Pyrelands 0.1.0 is now in Stage 6 (in-game acceptance), published at `7a6a833965`. This item is closed and the ledger shard is published at `6962469e3c`.\",\n      \"line\": 234\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands blind challenge cycle 4\",\n    \"Maturation steward stage 6 advance\",\n    \"Sand shovel empty-game certificate refusal\",\n    \"Offline defs selftest mutant fix\",\n    \"Modcheck manifest staleness check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CONFIRM_PYRELANDS_CYCLE_FOUR_EXIT_MET.det (your cwd).\",\n    \"line\": 94\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fix plan forming: the live `sand_shovel` chain reads XML on disk; I'll move that disk check out of the live chain into an offline place. Checking where offline checks live in this suite.\",\n      \"line\": 150\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Certificate now reads OK. Checking the modcheck manifest isn't stale from the removed row, then landing.\",\n      \"line\": 187\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands 0.1.0 is now in Stage 6 (in-game acceptance), published at `7a6a833965`. This item is closed and the ledger shard is published at `6962469e3c`.\",\n      \"line\": 234\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 cleared its blind challenge cycle 4 exit and advanced to Stage 6 (in-game acceptance) after an autonomous maturation steward fixed a sand-shovel validation test that falsely passed on an empty game.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "85a199423540d4e58445b236de95c2c0c5296045a6cb3da3410fd2730befdc31",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing the fix: drop the disk row from the live chain, add the Orders-tab patch check (with a mutant) to the offline defs selftest, which already checks the dig yield.",
+    "line": 161
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "2. **One thing stopped the advance, and I fixed it here.** The live `sand_shovel` chain read the mod's XML from disk, so its row `sand_carries_the_dig_yield` passed on an empty game. That made the certificate refuse 2 bars (`inv_sand_shovel` and `sand_shovel_yields_glass_sand`).",
+    "line": 237
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands 0.1.0 is now in Stage 6 (in-game acceptance), published at `7a6a833965`. This item is closed and the ledger shard is published at `6962469e3c`.",
+    "line": 234
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands blind challenge cycle 4",
+   "Maturation steward stage 6 advance",
+   "Sand shovel empty-game certificate refusal",
+   "Offline defs selftest mutant fix",
+   "Modcheck manifest staleness check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CONFIRM_PYRELANDS_CYCLE_FOUR_EXIT_MET.det (your cwd).",
+   "line": 94
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fix plan forming: the live `sand_shovel` chain reads XML on disk; I'll move that disk check out of the live chain into an offline place. Checking where offline checks live in this suite.",
+    "line": 150
+   },
+   {
+    "who": "agent",
+    "text": "Certificate now reads OK. Checking the modcheck manifest isn't stale from the removed row, then landing.",
+    "line": 187
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands 0.1.0 is now in Stage 6 (in-game acceptance), published at `7a6a833965`. This item is closed and the ledger shard is published at `6962469e3c`.",
+    "line": 234
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 cleared its blind challenge cycle 4 exit and advanced to Stage 6 (in-game acceptance) after an autonomous maturation steward fixed a sand-shovel validation test that falsely passed on an empty game."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:41:16-0800",
+ "seconds": 58.2,
+ "state": "good"
+}

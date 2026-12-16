@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-1405-e371c411",
+ "record_path": "conversations/2026-11-23-1405-e371c411.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:20:00-0800",
+   "seconds": 903.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "02b9adbf074b5de58778b7a941f5185d5815e40462619f74a617f4dbcdb0a759",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Cause is pinned for both faults; now checking the locked bar text before designing the fix (capture from the lip without touching, and no melee across a pit-room lip, each behind a settings switch).\",\n      \"line\": 178\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Building the fix now: capture from the rim at talking range (no touch needed), a message when a capture is abandoned, and a switchable rule that a pawn held in a pit room cannot melee across the lip.\",\n      \"line\": 190\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"6. **Not met**: only one of the six runs passed every row.\",\n      \"line\": 344\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"5. **After the fix** `[measured]`: the raider out of touch became a prisoner at 180 ticks, and wardens on the rim took 0 hits in 600 ticks. With the switch off the stab returns.\",\n      \"line\": 343\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pit prisoner capture stalls\",\n    \"Melee across pit edges\",\n    \"Moat swimming failures\",\n    \"Live game experiments\",\n    \"Capture trace instrumentation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole incoming turn is a detached launch brief from the Conductor.\",\n    \"line\": 57\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Staggered captures both completed, so that theory is refuted too. Recording progress, then collecting real traces from full scene runs, since the failure needs the live raid's conditions.\",\n      \"line\": 164\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, two of the three capture faults are explained, fixed and published; the third is untraced and the moat scene did not pass three counted runs in a row, so the item stays open with a `LEFT OPEN:` note.\",\n      \"line\": 337\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Question for you: should the flagship moat be wider than 2 squares? At 2, raiders cross before they tire and before the sluice opens, which is what keeps the scene from passing reliably.\",\n      \"line\": 350\n    }\n  ],\n  \"project_state\": \"Two capture faults were fixed and published with live verification, but the item remained open because a third fault was untraced and swimming failures prevented three consecutive passing moat scenes.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "90cff1f3b80453afded7fe949da38965906aea9159a923ad7e07c219f8fe9975",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Cause is pinned for both faults; now checking the locked bar text before designing the fix (capture from the lip without touching, and no melee across a pit-room lip, each behind a settings switch).",
+    "line": 178
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Building the fix now: capture from the rim at talking range (no touch needed), a message when a capture is abandoned, and a switchable rule that a pawn held in a pit room cannot melee across the lip.",
+    "line": 190
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "6. **Not met**: only one of the six runs passed every row.",
+    "line": 344
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "5. **After the fix** `[measured]`: the raider out of touch became a prisoner at 180 ticks, and wardens on the rim took 0 hits in 600 ticks. With the switch off the stab returns.",
+    "line": 343
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 60,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pit prisoner capture stalls",
+   "Melee across pit edges",
+   "Moat swimming failures",
+   "Live game experiments",
+   "Capture trace instrumentation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole incoming turn is a detached launch brief from the Conductor.",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Staggered captures both completed, so that theory is refuted too. Recording progress, then collecting real traces from full scene runs, since the failure needs the live raid's conditions.",
+    "line": 164
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, two of the three capture faults are explained, fixed and published; the third is untraced and the moat scene did not pass three counted runs in a row, so the item stays open with a `LEFT OPEN:` note.",
+    "line": 337
+   },
+   {
+    "who": "agent",
+    "text": "Question for you: should the flagship moat be wider than 2 squares? At 2, raiders cross before they tire and before the sluice opens, which is what keeps the scene from passing reliably.",
+    "line": 350
+   }
+  ],
+  "project_state": "Two capture faults were fixed and published with live verification, but the item remained open because a third fault was untraced and swimming failures prevented three consecutive passing moat scenes."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:20:00-0800",
+ "seconds": 903.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0810-951770a7",
+ "record_path": "conversations/2026-11-21-0810-951770a7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:59:39-0800",
+   "seconds": 51.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f0dd306546522c40d2b6ce0959c3262cc4b3393820416a3b8cdb5fb154a43619",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"I've taken incident `steve-20261115005132` again, sent one test job to restart the SteveDesktop lane, and set the next look for 3 AM PST Sat. The test job's result is not in yet.\", \"line\": 309},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"At the rig's current failure rate, the brake will probably stop the lane again within a day. Each time needs this same hand restart until the hardware is fixed, and the drivers test is the Conductor's decision.\", \"line\": 327},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 80,\n  \"hardware\": 20,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop braked test lane incident\",\n  \"Manual canary job submission\",\n  \"Rig CPU register hardware fault\",\n  \"Operations incident ack and trigger\",\n  \"Ledger commit and graded notes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795248644]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Working the Steve incident: the lane is BRAKED on two INVALIDs in a row (the known rig hardware fault); checking how a brake is released and who may release it.\",\n   \"line\": 265\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've taken incident `steve-20261115005132` again, sent one test job to restart the SteveDesktop lane, and set the next look for 3 AM PST Sat. The test job's result is not in yet.\",\n   \"line\": 309\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"At the rig's current failure rate, the brake will probably stop the lane again within a day. Each time needs this same hand restart until the hardware is fixed, and the drivers test is the Conductor's decision.\",\n   \"line\": 327\n  }\n ],\n \"project_state\": \"The automated RimFlow operations pipeline is running under a RED throttle band (0.24 account runway) while the SteveDesktop test lane is repeatedly braked by a known CPU register hardware fault, awaiting a manual canary result and a Conductor decision on a lighting-drivers boot test.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c9370b179861e417dddac1a7c6145214b463972b56ad092438a50e89452393f5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I've taken incident `steve-20261115005132` again, sent one test job to restart the SteveDesktop lane, and set the next look for 3 AM PST Sat. The test job's result is not in yet.",
+    "line": 309
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "At the rig's current failure rate, the brake will probably stop the lane again within a day. Each time needs this same hand restart until the hardware is fixed, and the drivers test is the Conductor's decision.",
+    "line": 327
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop braked test lane incident",
+   "Manual canary job submission",
+   "Rig CPU register hardware fault",
+   "Operations incident ack and trigger",
+   "Ledger commit and graded notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795248644]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Working the Steve incident: the lane is BRAKED on two INVALIDs in a row (the known rig hardware fault); checking how a brake is released and who may release it.",
+    "line": 265
+   },
+   {
+    "who": "agent",
+    "text": "I've taken incident `steve-20261115005132` again, sent one test job to restart the SteveDesktop lane, and set the next look for 3 AM PST Sat. The test job's result is not in yet.",
+    "line": 309
+   },
+   {
+    "who": "agent",
+    "text": "At the rig's current failure rate, the brake will probably stop the lane again within a day. Each time needs this same hand restart until the hardware is fixed, and the drivers test is the Conductor's decision.",
+    "line": 327
+   }
+  ],
+  "project_state": "The automated RimFlow operations pipeline is running under a RED throttle band (0.24 account runway) while the SteveDesktop test lane is repeatedly braked by a known CPU register hardware fault, awaiting a manual canary result and a Conductor decision on a lighting-drivers boot test."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:59:39-0800",
+ "seconds": 51.1,
+ "state": "good"
+}

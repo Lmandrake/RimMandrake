@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0532-6cb309c9",
+ "record_path": "conversations/2026-11-21-0532-6cb309c9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:52:25-0800",
+   "seconds": 56.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bde449536a28be56ab40e4471031b8801a4bc42c67965fc09575c6c621560817",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Because the teardown step decides no bar, it gets no fix: there is a one-line entry `PYRE_TEARDOWN_FAILS_ON_LOST_MAP` in `/home/mandrake/rm/roles/Conductor/design/concepts/Pyrelands/version/polish.md`.\",\n      \"line\": 37\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"On SteveDesktop, the Pyrelands burn_line teardown step tried to put out fires after the game had lost its map, so that step was marked FAIL.\",\n      \"line\": 34\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I've triaged incident flow-20261120221724, and it is published as `48050b3cb5`.\",\n      \"line\": 32\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor incident triage\",\n    \"Pyrelands burn_line teardown failure\",\n    \"Untriaged findings routing and acknowledgment\",\n    \"SteveDesktop lost map hardware fault\",\n    \"Stale findings fold standing table\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795239135]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've triaged incident flow-20261120221724, and it is published as `48050b3cb5`.\",\n      \"line\": 32\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"This is a fault in the check or the rig, not in Pyrelands [measured: evidence text and `_tear_down` in `/home/mandrake/rm/roles/Conductor/src/RimMandrake/Pyrelands/validation.py`]. Why the map was lost was not checked; it fits the open SteveDesktop hardware fault [guess ~70%].\",\n      \"line\": 34\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Nothing is owed by the owner.\",\n      \"line\": 42\n    }\n  ],\n  \"project_state\": \"The RimMandrake project is running automated headless RimFlow Conductor triage under a RED throttle band (0.45 account runway, 46% week left) while managing Pyrelands in-game test findings, an open SteveDesktop hardware fault, and a stale findings table from 2026-10-29.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "170999fe0ae4fd433aa82419b4cc81b695b9d9069280b197503cf51069cc67e4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Because the teardown step decides no bar, it gets no fix: there is a one-line entry `PYRE_TEARDOWN_FAILS_ON_LOST_MAP` in `/home/mandrake/rm/roles/Conductor/design/concepts/Pyrelands/version/polish.md`.",
+    "line": 37
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "On SteveDesktop, the Pyrelands burn_line teardown step tried to put out fires after the game had lost its map, so that step was marked FAIL.",
+    "line": 34
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've triaged incident flow-20261120221724, and it is published as `48050b3cb5`.",
+    "line": 32
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "Pyrelands burn_line teardown failure",
+   "Untriaged findings routing and acknowledgment",
+   "SteveDesktop lost map hardware fault",
+   "Stale findings fold standing table"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795239135]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I've triaged incident flow-20261120221724, and it is published as `48050b3cb5`.",
+    "line": 32
+   },
+   {
+    "who": "agent",
+    "text": "This is a fault in the check or the rig, not in Pyrelands [measured: evidence text and `_tear_down` in `/home/mandrake/rm/roles/Conductor/src/RimMandrake/Pyrelands/validation.py`]. Why the map was lost was not checked; it fits the open SteveDesktop hardware fault [guess ~70%].",
+    "line": 34
+   },
+   {
+    "who": "agent",
+    "text": "Nothing is owed by the owner.",
+    "line": 42
+   }
+  ],
+  "project_state": "The RimMandrake project is running automated headless RimFlow Conductor triage under a RED throttle band (0.45 account runway, 46% week left) while managing Pyrelands in-game test findings, an open SteveDesktop hardware fault, and a stale findings table from 2026-10-29."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:52:25-0800",
+ "seconds": 56.6,
+ "state": "good"
+}

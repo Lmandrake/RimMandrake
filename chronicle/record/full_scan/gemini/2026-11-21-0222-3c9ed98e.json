@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0222-3c9ed98e",
+ "record_path": "conversations/2026-11-21-0222-3c9ed98e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:41:55-0800",
+   "seconds": 38.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b0a52c4f84ca17e921b44fdbe6a07bf5fe31c25f53b549e608cf765cbe454c0c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"2. **Cause.** The system account's weekly quota fell 26 points in 24 h and 56 points over 7 days. The runway fell 8 readings in a row, from 0.25 to 0.02. The fleet burn is 2.64%/h of the weekly quota. The throttle band is already FLOOR.\", \"line\": 185},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"system account low runway alarm\",\n  \"headless RimFlow Operations triage\",\n  \"weekly quota and fleet burn\",\n  \"Conductor account order delegation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795227757]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**RUNWAY_LOW on `accounts.system.runway`: real, no fix this run.**\",\n   \"line\": 182\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"2. **Cause.** The system account's weekly quota fell 26 points in 24 h and 56 points over 7 days. The runway fell 8 readings in a row, from 0.25 to 0.02. The fleet burn is 2.64%/h of the weekly quota. The throttle band is already FLOOR.\",\n   \"line\": 185\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I filed no item and wrote no note on an item. The alarm stays open in `alarms.json` for Operations. It should clear after the weekly reset, in about 114 h, or sooner if the Conductor moves load to the lukas account.\",\n   \"line\": 191\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline's system account was nearly out of weekly quota (3% left with 114 hours to reset, runway 0.02) and throttled to the FLOOR band, while spare capacity remained on the lukas (100%) and steven (51%) accounts awaiting Conductor reordering or the weekly reset.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "55ac3170ffa0b831adc385b811aa9a25e2f60b722b78ba8d4f2ab3af9e2f5854",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "2. **Cause.** The system account's weekly quota fell 26 points in 24 h and 56 points over 7 days. The runway fell 8 readings in a row, from 0.25 to 0.02. The fleet burn is 2.64%/h of the weekly quota. The throttle band is already FLOOR.",
+    "line": 185
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "system account low runway alarm",
+   "headless RimFlow Operations triage",
+   "weekly quota and fleet burn",
+   "Conductor account order delegation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795227757]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**RUNWAY_LOW on `accounts.system.runway`: real, no fix this run.**",
+    "line": 182
+   },
+   {
+    "who": "agent",
+    "text": "2. **Cause.** The system account's weekly quota fell 26 points in 24 h and 56 points over 7 days. The runway fell 8 readings in a row, from 0.25 to 0.02. The fleet burn is 2.64%/h of the weekly quota. The throttle band is already FLOOR.",
+    "line": 185
+   },
+   {
+    "who": "agent",
+    "text": "I filed no item and wrote no note on an item. The alarm stays open in `alarms.json` for Operations. It should clear after the weekly reset, in about 114 h, or sooner if the Conductor moves load to the lukas account.",
+    "line": 191
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline's system account was nearly out of weekly quota (3% left with 114 hours to reset, runway 0.02) and throttled to the FLOOR band, while spare capacity remained on the lukas (100%) and steven (51%) accounts awaiting Conductor reordering or the weekly reset."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:41:55-0800",
+ "seconds": 38.7,
+ "state": "good"
+}

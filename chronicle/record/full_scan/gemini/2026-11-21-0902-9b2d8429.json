@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0902-9b2d8429",
+ "record_path": "conversations/2026-11-21-0902-9b2d8429.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:02:40-0800",
+   "seconds": 82.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "02edd1cdfdb8f83de25af008d83a7870f9c8b7223c8dd259fbe76444f918ec94",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"each check's last row is compared with the change from that row's commit to now, and the check runs again only if the change touches a file it reads or exercises. Python files are compared by top-level name, JSON files by the check's own entry, and C# by source file; the DLL never counts by itself.\",\n   \"line\": 312\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Mutations go red (relation ignored: 1 red; all-untouched: 10 red); real code 17/17 green. Registering the page and tests.\",\n   \"line\": 181\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"No all 203 checks should NOT have to be rerun it should only be the ones pertaining to the switch. This is so stupid! We've already agreed that when you change code only the tests that relate get run. Extend that logic everywhere! Please get efficient! No more ceremony and over completeness!\",\n   \"line\": 14\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake: Gimme Some Slack visit 2 now needs to run only 6 of its 203 in-game checks, down from all 203. The fix is landed and the item is closed. Last publish `0817931375`, 2:31 AM PST.\",\n   \"line\": 310\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"selective test reruns after changes\",\n  \"change-to-check dependency relation\",\n  \"in-game build match narrowing\",\n  \"offline certificate default rerun\",\n  \"standing rulings and pipeline selftests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RERUN_ONLY_CHECKS_THE_CHANGE_TOUCHES_NOT_ALL_203.det (your cwd).\",\n  \"line\": 40\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"No all 203 checks should NOT have to be rerun it should only be the ones pertaining to the switch. This is so stupid! We've already agreed that when you change code only the tests that relate get run. Extend that logic everywhere! Please get efficient! No more ceremony and over completeness!\",\n   \"line\": 14\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mutations go red (relation ignored: 1 red; all-untouched: 10 red); real code 17/17 green. Registering the page and tests.\",\n   \"line\": 181\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake: Gimme Some Slack visit 2 now needs to run only 6 of its 203 in-game checks, down from all 203. The fix is landed and the item is closed. Last publish `0817931375`, 2:31 AM PST.\",\n   \"line\": 310\n  }\n ],\n \"project_state\": \"The RimMandrake pipeline is running multiple mods concurrently (including Gimme Some Slack 0.1.1 awaiting in-game visit 2 and Pyrelands) and has just landed a cross-stage change-relation fix that cuts Gimme Some Slack's required in-game reruns from 203 checks to 6, with all selftests passing and no live visit yet run under the new rule.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b26f844cbdb92278f06fc5db7dc0b90c584329a11c287759c55508c4b27ccc29",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "each check's last row is compared with the change from that row's commit to now, and the check runs again only if the change touches a file it reads or exercises. Python files are compared by top-level name, JSON files by the check's own entry, and C# by source file; the DLL never counts by itself.",
+    "line": 312
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Mutations go red (relation ignored: 1 red; all-untouched: 10 red); real code 17/17 green. Registering the page and tests.",
+    "line": 181
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "No all 203 checks should NOT have to be rerun it should only be the ones pertaining to the switch. This is so stupid! We've already agreed that when you change code only the tests that relate get run. Extend that logic everywhere! Please get efficient! No more ceremony and over completeness!",
+    "line": 14
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake: Gimme Some Slack visit 2 now needs to run only 6 of its 203 in-game checks, down from all 203. The fix is landed and the item is closed. Last publish `0817931375`, 2:31 AM PST.",
+    "line": 310
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "selective test reruns after changes",
+   "change-to-check dependency relation",
+   "in-game build match narrowing",
+   "offline certificate default rerun",
+   "standing rulings and pipeline selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RERUN_ONLY_CHECKS_THE_CHANGE_TOUCHES_NOT_ALL_203.det (your cwd).",
+   "line": 40
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "No all 203 checks should NOT have to be rerun it should only be the ones pertaining to the switch. This is so stupid! We've already agreed that when you change code only the tests that relate get run. Extend that logic everywhere! Please get efficient! No more ceremony and over completeness!",
+    "line": 14
+   },
+   {
+    "who": "agent",
+    "text": "Mutations go red (relation ignored: 1 red; all-untouched: 10 red); real code 17/17 green. Registering the page and tests.",
+    "line": 181
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake: Gimme Some Slack visit 2 now needs to run only 6 of its 203 in-game checks, down from all 203. The fix is landed and the item is closed. Last publish `0817931375`, 2:31 AM PST.",
+    "line": 310
+   }
+  ],
+  "project_state": "The RimMandrake pipeline is running multiple mods concurrently (including Gimme Some Slack 0.1.1 awaiting in-game visit 2 and Pyrelands) and has just landed a cross-stage change-relation fix that cuts Gimme Some Slack's required in-game reruns from 203 checks to 6, with all selftests passing and no live visit yet run under the new rule."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:02:40-0800",
+ "seconds": 82.5,
+ "state": "good"
+}

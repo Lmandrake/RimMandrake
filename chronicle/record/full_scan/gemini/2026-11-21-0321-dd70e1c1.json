@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0321-dd70e1c1",
+ "record_path": "conversations/2026-11-21-0321-dd70e1c1.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:45:45-0800",
+   "seconds": 89.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "384abaa9b6209e70861ced6431c7a09a2fc4c0fabb064f8dccd4aaf1c3f838f1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"3. **Repaired and shown both ways, now PASS:** the far fire-hawk sampler, the firefoam fire ring, the letter's ember test (case and native hawks). Other repairs: the save-load race (no reading needed) and the shore ring (its selftest failed on the old code and passes on the fix).\",\n      \"line\": 1161\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"My repair did not take: the walk still read no fire and no save. So the reseeded smoulder dies before the walk's first hourly read. Reading this run's hourly fire counts.\",\n      \"line\": 1043\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Both repaired hawk chains PASS on the real build [measured]: `firehawk` 3 of 3 (the far hawk's seek is now seen) and `firehawk_first_sighting_letter` 3 of 3. Drafting the SUMMARY while the rest runs.\",\n      \"line\": 980\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands Stage 6 acceptance testing\",\n    \"Test harness and scene repairs\",\n    \"Ashwallow and firehawk mod bugs\",\n    \"Pipeline command defect and WSLENV\",\n    \"Spend watchdog stop and handoff\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"All three Lukas turns are automated prompts: a maturation.py launch brief (line 14), a background task notification (line 1075), and a spend-watchdog resume prompt (line 1085).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The repaired loader holds: no deaths, the map stays current. Two real FAILs now need diagnosis: light under ash fall equals clear light (1.0 against 1.0), and 8 shore-ring cells are not mud.\",\n      \"line\": 491\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both repaired hawk chains PASS on the real build [measured]: `firehawk` 3 of 3 (the far hawk's seek is now seen) and `firehawk_first_sighting_letter` 3 of 3. Drafting the SUMMARY while the rest runs.\",\n      \"line\": 980\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The visit 2 record is complete and published (`02f79abc73`), but the exit is **not met**: the Exit block says `exit_met: false`, the item stays LEFT OPEN, and no labelled walk savegame was made.\",\n      \"line\": 1157\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 is in Stage 6 in-game acceptance (visit 2) with 25 of 46 checks passing, 7 failing, 14 unmeasured (including 7 unrun), 13 filed defect items, and no labelled walk savegame yet, leaving exit_met false and the visit open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "85108bfeb3c64ad404b919abaffb21d7b30458fa95bbc73ca2573f4240195209",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "3. **Repaired and shown both ways, now PASS:** the far fire-hawk sampler, the firefoam fire ring, the letter's ember test (case and native hawks). Other repairs: the save-load race (no reading needed) and the shore ring (its selftest failed on the old code and passes on the fix).",
+    "line": 1161
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My repair did not take: the walk still read no fire and no save. So the reseeded smoulder dies before the walk's first hourly read. Reading this run's hourly fire counts.",
+    "line": 1043
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both repaired hawk chains PASS on the real build [measured]: `firehawk` 3 of 3 (the far hawk's seek is now seen) and `firehawk_first_sighting_letter` 3 of 3. Drafting the SUMMARY while the rest runs.",
+    "line": 980
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 6 acceptance testing",
+   "Test harness and scene repairs",
+   "Ashwallow and firehawk mod bugs",
+   "Pipeline command defect and WSLENV",
+   "Spend watchdog stop and handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All three Lukas turns are automated prompts: a maturation.py launch brief (line 14), a background task notification (line 1075), and a spend-watchdog resume prompt (line 1085).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The repaired loader holds: no deaths, the map stays current. Two real FAILs now need diagnosis: light under ash fall equals clear light (1.0 against 1.0), and 8 shore-ring cells are not mud.",
+    "line": 491
+   },
+   {
+    "who": "agent",
+    "text": "Both repaired hawk chains PASS on the real build [measured]: `firehawk` 3 of 3 (the far hawk's seek is now seen) and `firehawk_first_sighting_letter` 3 of 3. Drafting the SUMMARY while the rest runs.",
+    "line": 980
+   },
+   {
+    "who": "agent",
+    "text": "The visit 2 record is complete and published (`02f79abc73`), but the exit is **not met**: the Exit block says `exit_met: false`, the item stays LEFT OPEN, and no labelled walk savegame was made.",
+    "line": 1157
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 is in Stage 6 in-game acceptance (visit 2) with 25 of 46 checks passing, 7 failing, 14 unmeasured (including 7 unrun), 13 filed defect items, and no labelled walk savegame yet, leaving exit_met false and the visit open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:45:45-0800",
+ "seconds": 89.4,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0425-25264d71",
+ "record_path": "conversations/2026-11-21-0425-25264d71.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:48:57-0800",
+   "seconds": 58.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9e995dae1117e3cc95bc723f6869016bc26549059e7b0e83a94dff4e801fbb1a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Routing fix is green (13/13, was 3 red on base). Now fixing the wording sites (brief text, status board, `pipe why` cut) so each names a game.\", \"line\": 126},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"There are two live games. Clearly some basic document needs to be changed. You keep getting that wrong. Find that top document and define both games as options. Ensure the bridge holder is well defined and the policies for using them. My god. Please stop saying waiting for the live game.\", \"line\": 14},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the item is closed at `b6edc94b0c`, all pushed. Every top document now defines the games as options. When two games ran tonight, the pipeline put work on both at once.\", \"line\": 303}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"multi-game bridge routing fix\",\n  \"pipeline documentation and skill updates\",\n  \"offline road-back game dispatch\",\n  \"gitignored stage lock commit bug\",\n  \"live dispatcher tick verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 36\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"There are two live games. Clearly some basic document needs to be changed. You keep getting that wrong. Find that top document and define both games as options. Ensure the bridge holder is well defined and the policies for using them. My god. Please stop saying waiting for the live game.\",\n   \"line\": 14\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the item is closed at `b6edc94b0c`, all pushed. Every top document now defines the games as options. When two games ran tonight, the pipeline put work on both at once.\",\n   \"line\": 303\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"6. **What is not proven live**: the new route from item 2 did not fire. FlowWorks took the normal route to in-game testing because its last offline item closed first. I ran that route by hand on the live state, without launching anything, and it chose game b. [measured, simulation only]\",\n   \"line\": 310\n  }\n ],\n \"project_state\": \"Multiple mods (FlowWorks, Pyrelands, GimmeSomeSlack) are actively moving through the automated multi-agent RimMandrake pipeline, whose multi-game documentation, routing, and stage-transition lock-file commit defects were just fixed so work runs across both live games concurrently.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1a410426acc2dcbbebdfc30c79159c504e397b870a20fcd9f02b0bf196588f41",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Routing fix is green (13/13, was 3 red on base). Now fixing the wording sites (brief text, status board, `pipe why` cut) so each names a game.",
+    "line": 126
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "There are two live games. Clearly some basic document needs to be changed. You keep getting that wrong. Find that top document and define both games as options. Ensure the bridge holder is well defined and the policies for using them. My god. Please stop saying waiting for the live game.",
+    "line": 14
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the item is closed at `b6edc94b0c`, all pushed. Every top document now defines the games as options. When two games ran tonight, the pipeline put work on both at once.",
+    "line": 303
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "multi-game bridge routing fix",
+   "pipeline documentation and skill updates",
+   "offline road-back game dispatch",
+   "gitignored stage lock commit bug",
+   "live dispatcher tick verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 36
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "There are two live games. Clearly some basic document needs to be changed. You keep getting that wrong. Find that top document and define both games as options. Ensure the bridge holder is well defined and the policies for using them. My god. Please stop saying waiting for the live game.",
+    "line": 14
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the item is closed at `b6edc94b0c`, all pushed. Every top document now defines the games as options. When two games ran tonight, the pipeline put work on both at once.",
+    "line": 303
+   },
+   {
+    "who": "agent",
+    "text": "6. **What is not proven live**: the new route from item 2 did not fire. FlowWorks took the normal route to in-game testing because its last offline item closed first. I ran that route by hand on the live state, without launching anything, and it chose game b. [measured, simulation only]",
+    "line": 310
+   }
+  ],
+  "project_state": "Multiple mods (FlowWorks, Pyrelands, GimmeSomeSlack) are actively moving through the automated multi-agent RimMandrake pipeline, whose multi-game documentation, routing, and stage-transition lock-file commit defects were just fixed so work runs across both live games concurrently."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:48:57-0800",
+ "seconds": 58.8,
+ "state": "good"
+}

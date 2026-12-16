@@ -1,0 +1,125 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0002-60bc0baa",
+ "record_path": "conversations/2026-11-21-0002-60bc0baa.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 2,
+ "reasks": 1,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:34:23-0800",
+   "seconds": 57.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ecd7b1da5f8e1988a37ea3530101c7b7fc58516e584dfa77f972739370f13455",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"I fixed four of the open pipeline faults, and one ticket stays open because its specified fix would block the mods. All four fixes are published, and three of the four tickets are closed.\", \"line\": 484},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The real tables disagree with the acceptance test's expectation: GSS (which passed 0.1.0) names many bars. Inspecting one to see whether the check or the expectation is wrong.\", \"line\": 452},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Sweep now queues chains (rc 0; it was rc 2 on base). Checking the `--live` promise forms for the close.\", \"line\": 256}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 0, \"testing_and_debugging\": 0, \"pipeline\": 100, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"Maturation Pipeline bug repairs\",\n  \"testq-sweep targeted modcheck refusal\",\n  \"LEFT OPEN parser and report recovery\",\n  \"publish carrying closed item moves\",\n  \"Stage 3 exit check reversion\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_FILED_PIPELINE_TICKETS_AFTER_WEDNESDAY_RESET.det (your cwd).\",\n  \"line\": 34\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red on base (the new test fails), green on the fix (71/71). Now the real input: moving the six drifted files the way `close` does and letting publish carry them with the shard.\", \"line\": 350},\n  {\"who\": \"agent\", \"text\": \"The real tables disagree with the acceptance test's expectation: GSS (which passed 0.1.0) names many bars. Inspecting one to see whether the check or the expectation is wrong.\", \"line\": 452},\n  {\"who\": \"agent\", \"text\": \"I fixed four of the open pipeline faults, and one ticket stays open because its specified fix would block the mods. All four fixes are published, and three of the four tickets are closed.\", \"line\": 484}\n ],\n \"project_state\": \"The Maturation Pipeline was under priority repair ahead of runs for FlowWorks and GimmeSomeSlack 0.1.1, with four pipeline faults fixed and published, the nightly testq-sweep fix awaiting its live run to close, and a Stage 3 exit check left open for redesign because its specified rule would block GimmeSomeSlack.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 1,
+    "empty": 0
+   },
+   "not_found": [
+    {
+     "field": "mood triumph_and_overcoming",
+     "text": "Sweep now queues chains (rc 0; it was rc 2 on base). Checking the `--live` promise forms for the close.",
+     "line": 256
+    }
+   ]
+  },
+  {
+   "attempt": 2,
+   "at": "2026-12-15T21:35:10-0800",
+   "seconds": 46.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ef8e28ebbee3d445c34425c7be1fbea8fcaf2f9d8d7aed6d7c861db80bf27586",
+   "reask": true,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"I fixed four of the open pipeline faults, and one ticket stays open because its specified fix would block the mods. All four fixes are published, and three of the four tickets are closed.\",\n   \"line\": 484\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The real tables disagree with the acceptance test's expectation: GSS (which passed 0.1.0) names many bars. Inspecting one to see whether the check or the expectation is wrong.\",\n   \"line\": 452\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Sweep now queues chains (rc 0; it failed with rc 2 on base). Checking the `--live` promise forms for the close.\",\n   \"line\": 256\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Maturation Pipeline bug repairs\",\n  \"testq-sweep FlowWorks modcheck refusal fix\",\n  \"detached helper report and left-open parsing\",\n  \"publish script closed-item file moves\",\n  \"Stage 3 bar-reading check evaluation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached helper of the RimMandrake Conductor in your named clone. The Conductor speaks with the owner's authority.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"While publish runs: fixing the testq-sweep cause. Every targeted modcheck run of FlowWorks is refused since the 2026-11-19 north-star re-validation added four lines for bars still being built.\",\n   \"line\": 164\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Real report recovered (3,972 chars, where the result had kept only the late line). Running the detached-run selftests, then publishing.\",\n   \"line\": 416\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I fixed four of the open pipeline faults, and one ticket stays open because its specified fix would block the mods. All four fixes are published, and three of the four tickets are closed.\",\n   \"line\": 484\n  }\n ],\n \"project_state\": \"The project's Maturation Pipeline is supporting active runs of FlowWorks and GimmeSomeSlack 0.1.1 while autonomous detached helper agents repair blocking pipeline faults, here landing four fixes across modcheck, publish, and detached-helper reporting and deferring one flawed Stage 3 check back to the Designer.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a2aedb940af15ea96c6465bf240493d8f0f1246b84e7f35e7c142754e79e80f3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I fixed four of the open pipeline faults, and one ticket stays open because its specified fix would block the mods. All four fixes are published, and three of the four tickets are closed.",
+    "line": 484
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The real tables disagree with the acceptance test's expectation: GSS (which passed 0.1.0) names many bars. Inspecting one to see whether the check or the expectation is wrong.",
+    "line": 452
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Sweep now queues chains (rc 0; it failed with rc 2 on base). Checking the `--live` promise forms for the close.",
+    "line": 256
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Maturation Pipeline bug repairs",
+   "testq-sweep FlowWorks modcheck refusal fix",
+   "detached helper report and left-open parsing",
+   "publish script closed-item file moves",
+   "Stage 3 bar-reading check evaluation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the RimMandrake Conductor in your named clone. The Conductor speaks with the owner's authority.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "While publish runs: fixing the testq-sweep cause. Every targeted modcheck run of FlowWorks is refused since the 2026-11-19 north-star re-validation added four lines for bars still being built.",
+    "line": 164
+   },
+   {
+    "who": "agent",
+    "text": "Real report recovered (3,972 chars, where the result had kept only the late line). Running the detached-run selftests, then publishing.",
+    "line": 416
+   },
+   {
+    "who": "agent",
+    "text": "I fixed four of the open pipeline faults, and one ticket stays open because its specified fix would block the mods. All four fixes are published, and three of the four tickets are closed.",
+    "line": 484
+   }
+  ],
+  "project_state": "The project's Maturation Pipeline is supporting active runs of FlowWorks and GimmeSomeSlack 0.1.1 while autonomous detached helper agents repair blocking pipeline faults, here landing four fixes across modcheck, publish, and detached-helper reporting and deferring one flawed Stage 3 check back to the Designer."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:35:10-0800",
+ "seconds": 46.5,
+ "state": "good"
+}

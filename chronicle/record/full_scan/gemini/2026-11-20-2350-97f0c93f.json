@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-2350-97f0c93f",
+ "record_path": "conversations/2026-11-20-2350-97f0c93f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:34:11-0800",
+   "seconds": 85.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3dd6024fab0c757670a36b4c6983b741b5973443b46245cd43611d459e9b911c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Make sure we TAG each finished version of a mod so we can easily come precisely back to it, please. This should become policy.\",\n      \"line\": 213\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The pipeline's pass step now creates and pushes `mod/<Mod>/v<version>` itself. If tagging fails, the pass still stands and it says so loudly, with a one-command retry.\",\n      \"line\": 514\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Of course you should raise it to 3% to give them room to finish towards 1%. Otherwise you're ensuring lost work.\",\n      \"line\": 450\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**Account plan: the 3% leave lines are live.** They are on origin now, so the earlier refusal is resolved. System runs to 3%, then Steven to 3%, then lukas.\",\n      \"line\": 510\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 70,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Night shift orchestration for three mods\",\n    \"Account switching safety and leave lines\",\n    \"Automated mod version tagging policy\",\n    \"SteveDesktop hypervisor boot fault test\",\n    \"Pipeline repairs and stalled mods\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Ok... I am about to go AFK for the rest of the night. I'd like you to be very productive without my presence, so what can we decide on RIGHT NOW to do that?\",\n    \"line\": 116\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You're using a LOT of subagents rather than detached processes. Be careful of your context, ok? You're going to need to be a mindful orchestrator tonight. Don't lose any work, just change how you go forward.\",\n      \"line\": 258\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Of course you should raise it to 3% to give them room to finish towards 1%. Otherwise you're ensuring lost work.\",\n      \"line\": 450\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I am handing this window off now. The account-switch notice came up at 4:50 PM PST, so a fresh window carries the night from the written handoff rather than being cut off mid-task.\",\n      \"line\": 591\n    }\n  ],\n  \"project_state\": \"The project was setting up an overnight three-mod push with safer account switching, automated version tagging, and pipeline repairs while ruling out the hypervisor as SteveDesktop's fault, handing off cleanly with Pyrelands actively running and FlowWorks and Gimme Some Slack 0.1.1 stalled under a repair run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b8459d3922f44d4c2c60496aead2338c41bb8b7c0de76390712d6707b52b0260",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Make sure we TAG each finished version of a mod so we can easily come precisely back to it, please. This should become policy.",
+    "line": 213
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The pipeline's pass step now creates and pushes `mod/<Mod>/v<version>` itself. If tagging fails, the pass still stands and it says so loudly, with a one-command retry.",
+    "line": 514
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Of course you should raise it to 3% to give them room to finish towards 1%. Otherwise you're ensuring lost work.",
+    "line": 450
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Account plan: the 3% leave lines are live.** They are on origin now, so the earlier refusal is resolved. System runs to 3%, then Steven to 3%, then lukas.",
+    "line": 510
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 10,
+   "pipeline": 70,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Night shift orchestration for three mods",
+   "Account switching safety and leave lines",
+   "Automated mod version tagging policy",
+   "SteveDesktop hypervisor boot fault test",
+   "Pipeline repairs and stalled mods"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Ok... I am about to go AFK for the rest of the night. I'd like you to be very productive without my presence, so what can we decide on RIGHT NOW to do that?",
+   "line": 116
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You're using a LOT of subagents rather than detached processes. Be careful of your context, ok? You're going to need to be a mindful orchestrator tonight. Don't lose any work, just change how you go forward.",
+    "line": 258
+   },
+   {
+    "who": "user",
+    "text": "Of course you should raise it to 3% to give them room to finish towards 1%. Otherwise you're ensuring lost work.",
+    "line": 450
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I am handing this window off now. The account-switch notice came up at 4:50 PM PST, so a fresh window carries the night from the written handoff rather than being cut off mid-task.",
+    "line": 591
+   }
+  ],
+  "project_state": "The project was setting up an overnight three-mod push with safer account switching, automated version tagging, and pipeline repairs while ruling out the hypervisor as SteveDesktop's fault, handing off cleanly with Pyrelands actively running and FlowWorks and Gimme Some Slack 0.1.1 stalled under a repair run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:34:11-0800",
+ "seconds": 85.7,
+ "state": "good"
+}

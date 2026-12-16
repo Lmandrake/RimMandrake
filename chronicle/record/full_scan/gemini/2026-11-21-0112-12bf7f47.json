@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0112-12bf7f47",
+ "record_path": "conversations/2026-11-21-0112-12bf7f47.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:39:03-0800",
+   "seconds": 63.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "17583f40984ab748c371ca28b2df9fce787761150bae574df3e3231c53114ec9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Red on the planted fault, green on the real code. Final DLL build and full C# SelfTest in the background; meanwhile filing the MapMeshDirty trap as a lesson and renewing the lease.\",\n   \"line\": 866\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The clone shows no changed files and HEAD has moved. Checking whether my work was landed or lost.\",\n   \"line\": 953\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Done. The rebuild is landed as `e2288f4c84e8` and the item is closed. The two items it absorbed (walls showing through a concealed cover, the pale frame in water) are closed on the same sha.\",\n   \"line\": 1053\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks relative-terrain pit drawing rebuild\",\n  \"Offline pit geometry planner and sweep\",\n  \"C# relief math and wall redraws\",\n  \"Cross-section mesh redraw live proof\",\n  \"Bundle recovery after spend stop\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"All three Lukas turns are program-generated (detached-helper launch brief, task-notification, and spend-stop resume prompt); the helper runs in its own systemd unit outside any window.\",\n  \"line\": 577\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Sweep green. Now mutating it: planting faults in the planner to watch each check go red, and adding a corner-piece check and covers to the locality test, which I found missing.\",\n   \"line\": 663\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The clone shows no changed files and HEAD has moved. Checking whether my work was landed or lost.\",\n   \"line\": 953\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Done. The rebuild is landed as `e2288f4c84e8` and the item is closed. The two items it absorbed (walls showing through a concealed cover, the pale frame in water) are closed on the same sha.\",\n   \"line\": 1053\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in offline_build with 178 open findings and many unmeasured bars, and this detached run landed and closed the relative-terrain pit-drawing rebuild (plus two absorbed visual fixes) offline with 1369/1369 C# SelfTests passing while leaving the in-game check and owner's look queued for Stage 6.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "36b260a04f894f1874d44b3c27b9be2b4f1045d631057819af5c27f036022292",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red on the planted fault, green on the real code. Final DLL build and full C# SelfTest in the background; meanwhile filing the MapMeshDirty trap as a lesson and renewing the lease.",
+    "line": 866
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The clone shows no changed files and HEAD has moved. Checking whether my work was landed or lost.",
+    "line": 953
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Done. The rebuild is landed as `e2288f4c84e8` and the item is closed. The two items it absorbed (walls showing through a concealed cover, the pale frame in water) are closed on the same sha.",
+    "line": 1053
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 45,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks relative-terrain pit drawing rebuild",
+   "Offline pit geometry planner and sweep",
+   "C# relief math and wall redraws",
+   "Cross-section mesh redraw live proof",
+   "Bundle recovery after spend stop"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All three Lukas turns are program-generated (detached-helper launch brief, task-notification, and spend-stop resume prompt); the helper runs in its own systemd unit outside any window.",
+   "line": 577
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Sweep green. Now mutating it: planting faults in the planner to watch each check go red, and adding a corner-piece check and covers to the locality test, which I found missing.",
+    "line": 663
+   },
+   {
+    "who": "agent",
+    "text": "The clone shows no changed files and HEAD has moved. Checking whether my work was landed or lost.",
+    "line": 953
+   },
+   {
+    "who": "agent",
+    "text": "Done. The rebuild is landed as `e2288f4c84e8` and the item is closed. The two items it absorbed (walls showing through a concealed cover, the pale frame in water) are closed on the same sha.",
+    "line": 1053
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in offline_build with 178 open findings and many unmeasured bars, and this detached run landed and closed the relative-terrain pit-drawing rebuild (plus two absorbed visual fixes) offline with 1369/1369 C# SelfTests passing while leaving the in-game check and owner's look queued for Stage 6."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:39:03-0800",
+ "seconds": 63.2,
+ "state": "good"
+}

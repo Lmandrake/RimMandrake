@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0122-61d3d2c4",
+ "record_path": "conversations/2026-11-21-0122-61d3d2c4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:39:51-0800",
+   "seconds": 41.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cf2a66deb29acc47957ca1ff4d02a560db8e801a51823770d5d7497dcb2ece3c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations alarm triage\",\n  \"Designer daily chain cap\",\n  \"Maturation pipeline paused status\",\n  \"Acknowledging non-fault role incident\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795224121]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Still on the `roles-20261121003834` incident. It's a \\\"distressed\\\" incident with cause `roles`, and I haven't yet found what raised it. Next I'm looking for how `ops_watch` defines the `roles` cause.\",\n   \"line\": 186\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The `roles-20261121003834` incident is acked and I'm stopping here. It isn't a fault, so I filed no item and changed no code.\",\n   \"line\": 203\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Cause:** The Designer reached its daily chain cap, so a stage was refused. The Maturation Pipeline is also paused (alarm `MATURATION_PAUSED`, item `OPS_MATURATION_MOD_PAUSED_FYEB`). The incident read sane at 00:55Z, 01:00Z and 01:01Z.\",\n   \"line\": 206\n  }\n ],\n \"project_state\": \"The project's automated RimFlow operations pipeline is running headless under a FLOOR throttle band with low account runway (5% of the week left), while the Maturation Pipeline is paused and the Designer role hit its expected daily chain cap.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "371170d7fbf0b0be932b4b1a2459ac19e37c3056d546f840250677e18a770a1d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations alarm triage",
+   "Designer daily chain cap",
+   "Maturation pipeline paused status",
+   "Acknowledging non-fault role incident"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795224121]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Still on the `roles-20261121003834` incident. It's a \"distressed\" incident with cause `roles`, and I haven't yet found what raised it. Next I'm looking for how `ops_watch` defines the `roles` cause.",
+    "line": 186
+   },
+   {
+    "who": "agent",
+    "text": "The `roles-20261121003834` incident is acked and I'm stopping here. It isn't a fault, so I filed no item and changed no code.",
+    "line": 203
+   },
+   {
+    "who": "agent",
+    "text": "- **Cause:** The Designer reached its daily chain cap, so a stage was refused. The Maturation Pipeline is also paused (alarm `MATURATION_PAUSED`, item `OPS_MATURATION_MOD_PAUSED_FYEB`). The incident read sane at 00:55Z, 01:00Z and 01:01Z.",
+    "line": 206
+   }
+  ],
+  "project_state": "The project's automated RimFlow operations pipeline is running headless under a FLOOR throttle band with low account runway (5% of the week left), while the Maturation Pipeline is paused and the Designer role hit its expected daily chain cap."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:39:51-0800",
+ "seconds": 41.4,
+ "state": "good"
+}

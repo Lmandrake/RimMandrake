@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0902-11dd44df",
+ "record_path": "conversations/2026-11-21-0902-11dd44df.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T22:01:49-0800",
+   "seconds": 51.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e7ceceea8c336884194a2773e1465b0d3b42b9421a0a80987bf181083a05645f",
+   "reask": false,
+   "raw": "```json\n{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Prototyping a new staging live — a walled passage with the covered pit running along the raiders' path — to make two-on-the-deck certain rather than chance.\",\n   \"line\": 677\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Staging rewritten as a passage in the scene file; now rewriting the capture step (clear the free raiders, per-60-tick trace) and then running the real scene live.\",\n   \"line\": 696\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"A new intermittent case appeared (second captive died 45 ticks after the capture order, no attacker recorded); reading its damage log before I conclude anything.\",\n   \"line\": 765\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Scene now passes all three rows live, twice. Writing the note, doing a look, and checking the fetch scene that shares this staging.\",\n   \"line\": 730\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 85,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks pit trap raid test\",\n  \"Live game staging and capture\",\n  \"Diagnosing vanished second raid captive\",\n  \"Shared offline scene selftest fake\",\n  \"Intermittent captive death damage log\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Item: RIMMANDRAKE_STAGE_FLOWWORKS_PIT_TRAP_RAID_NONE_FELL. Seat BENCH. Launched by the Maturation tick's Test Pilot step.\",\n  \"line\": 533\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Cause of the miss found (lids only give way with two raiders on the deck at once); reading the cover defs and scene spec to make the fall certain by staging.\",\n   \"line\": 670\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Scene now passes all three rows live, twice. Writing the note, doing a look, and checking the fetch scene that shares this staging.\",\n   \"line\": 730\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A new intermittent case appeared (second captive died 45 ticks after the capture order, no attacker recorded); reading its damage log before I conclude anything.\",\n   \"line\": 765\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in live in-game verification with 178 open findings and many unmeasured or failing bars, while a detached Test Pilot agent on game b repairs the pit-trap raid test scene and its offline selftests before investigating a newly observed intermittent captive death prior to committing.\"\n}\n```\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fa745493e86be1494f8271f06385edef25088613ae1b5143c6d993d0400d96c7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Prototyping a new staging live — a walled passage with the covered pit running along the raiders' path — to make two-on-the-deck certain rather than chance.",
+    "line": 677
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Staging rewritten as a passage in the scene file; now rewriting the capture step (clear the free raiders, per-60-tick trace) and then running the real scene live.",
+    "line": 696
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A new intermittent case appeared (second captive died 45 ticks after the capture order, no attacker recorded); reading its damage log before I conclude anything.",
+    "line": 765
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Scene now passes all three rows live, twice. Writing the note, doing a look, and checking the fetch scene that shares this staging.",
+    "line": 730
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks pit trap raid test",
+   "Live game staging and capture",
+   "Diagnosing vanished second raid captive",
+   "Shared offline scene selftest fake",
+   "Intermittent captive death damage log"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Item: RIMMANDRAKE_STAGE_FLOWWORKS_PIT_TRAP_RAID_NONE_FELL. Seat BENCH. Launched by the Maturation tick's Test Pilot step.",
+   "line": 533
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Cause of the miss found (lids only give way with two raiders on the deck at once); reading the cover defs and scene spec to make the fall certain by staging.",
+    "line": 670
+   },
+   {
+    "who": "agent",
+    "text": "Scene now passes all three rows live, twice. Writing the note, doing a look, and checking the fetch scene that shares this staging.",
+    "line": 730
+   },
+   {
+    "who": "agent",
+    "text": "A new intermittent case appeared (second captive died 45 ticks after the capture order, no attacker recorded); reading its damage log before I conclude anything.",
+    "line": 765
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in live in-game verification with 178 open findings and many unmeasured or failing bars, while a detached Test Pilot agent on game b repairs the pit-trap raid test scene and its offline selftests before investigating a newly observed intermittent captive death prior to committing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T22:01:49-0800",
+ "seconds": 51.8,
+ "state": "good"
+}

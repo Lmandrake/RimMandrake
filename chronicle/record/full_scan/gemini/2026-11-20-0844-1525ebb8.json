@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0844-1525ebb8",
+ "record_path": "conversations/2026-11-20-0844-1525ebb8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:13:27-0800",
+   "seconds": 56.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e5f83150efd1e098ead51feda979a60737100de83f67c5d7a50841f161b56f54",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Status: both faults reproduced; also found the reset sends `x,z,w,h` but the C# parses `x;z;w;h`. Extending the acceptance test with those cases (watch red), then fixing.\", \"line\": 617},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The mod ledger refused to let my run open a finding, so I filed it as a ticket instead: `RIMMANDRAKE_DIG_OL_SPARE_PIT_ONLY_IN_OLD_SAVE`, published at `57a5947c4c55`.\", \"line\": 693},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the big-pit item is fixed and closed. The code landed at `16d4894f4893` and the ledger at `58aff9de255f`. The live check is recorded as not yet run, for Stage 6 to do in game.\", \"line\": 687}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks big pit reset fix\",\n  \"Absent goods look reader fix\",\n  \"Offline selftests and fault planting\",\n  \"Ledger closure and unrun checks\",\n  \"Filing spare pit pour check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 565\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Second fault in the same line: `ProofResetRect` parses `x;z;w;h` (semicolons), and the stage sends commas, so the right class would still refuse. Checking how the stage handles a refusal.\",\n   \"line\": 606\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Green. Adding a small enumerated sweep (read class × presence × kind) to the selftest, then planting faults in the new reader to confirm it goes red.\",\n   \"line\": 636\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the big-pit item is fixed and closed. The code landed at `16d4894f4893` and the ledger at `58aff9de255f`. The live check is recorded as not yet run, for Stage 6 to do in game.\",\n   \"line\": 687\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in its offline build stage with 178 open findings and 57 locked bars, while autonomous detached helpers land offline fixes and selftests for failed Stage 6 lines before returning the mod to in-game testing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e304e3c62f16f40f27a06b1c2faeb76d7361859436ff973075bac84b1770015d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Status: both faults reproduced; also found the reset sends `x,z,w,h` but the C# parses `x;z;w;h`. Extending the acceptance test with those cases (watch red), then fixing.",
+    "line": 617
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The mod ledger refused to let my run open a finding, so I filed it as a ticket instead: `RIMMANDRAKE_DIG_OL_SPARE_PIT_ONLY_IN_OLD_SAVE`, published at `57a5947c4c55`.",
+    "line": 693
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the big-pit item is fixed and closed. The code landed at `16d4894f4893` and the ledger at `58aff9de255f`. The live check is recorded as not yet run, for Stage 6 to do in game.",
+    "line": 687
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks big pit reset fix",
+   "Absent goods look reader fix",
+   "Offline selftests and fault planting",
+   "Ledger closure and unrun checks",
+   "Filing spare pit pour check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 565
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Second fault in the same line: `ProofResetRect` parses `x;z;w;h` (semicolons), and the stage sends commas, so the right class would still refuse. Checking how the stage handles a refusal.",
+    "line": 606
+   },
+   {
+    "who": "agent",
+    "text": "Green. Adding a small enumerated sweep (read class × presence × kind) to the selftest, then planting faults in the new reader to confirm it goes red.",
+    "line": 636
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the big-pit item is fixed and closed. The code landed at `16d4894f4893` and the ledger at `58aff9de255f`. The live check is recorded as not yet run, for Stage 6 to do in game.",
+    "line": 687
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in its offline build stage with 178 open findings and 57 locked bars, while autonomous detached helpers land offline fixes and selftests for failed Stage 6 lines before returning the mod to in-game testing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:13:27-0800",
+ "seconds": 56.0,
+ "state": "good"
+}

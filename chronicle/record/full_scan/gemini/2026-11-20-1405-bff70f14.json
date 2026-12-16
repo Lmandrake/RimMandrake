@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-1405-bff70f14",
+ "record_path": "conversations/2026-11-20-1405-bff70f14.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:21:48-0800",
+   "seconds": 61.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2580309d14aad32bcdb72e470afd5ce00d43fcc3ca7a3500058e8398cb2e292b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- Slime: frozen raw slime as a cure for any poison. Also inside scope; I haven't checked whether another biome has as strong a cure.\", \"line\": 291},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Seven designs edited; now the Weeping Stones (truce at the water; pen, netting and vhorrin to 0.2.0).\", \"line\": 219},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, both of your 2026-11-20 cards are now written into the designs. Published as `7a624e4c800c`, the ledger note as `d77ca16b7e2f`, and the item is closed. [measured]\", \"line\": 274}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 90,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"enacting biome signature card picks\",\n  \"updating nine biome design documents\",\n  \"shared underocean rivers across four seas\",\n  \"Twilight signature and 0.1.0 biome draws\",\n  \"Scald water heat and Contagion screen\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 103\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Seven designs edited; now the Weeping Stones (truce at the water; pen, netting and vhorrin to 0.2.0).\",\n   \"line\": 219\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, both of your 2026-11-20 cards are now written into the designs. Published as `7a624e4c800c`, the ledger note as `d77ca16b7e2f`, and the item is closed. [measured]\",\n   \"line\": 274\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **Twilight signature.** I recommend the falling sky, your shards: it is built and already in 0.1.0 as the Twilight's hull wear. The strongest case against it is that same overlap — the Twilight gains nothing new, and a short stop may see flakes but no whole pane. [guess ~65%]\",\n   \"line\": 286\n  }\n ],\n \"project_state\": \"The held biome mods are in design-scoping refinement for 0.1.0 versus 0.2.0, with nine biome designs and standing rulings updated from the owner's 2026-11-20 signature picks and four follow-up design questions queued for his decision.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d9245bab4627b363e0a2408dc435213dd3fe03f309d862000e80180275953f2d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- Slime: frozen raw slime as a cure for any poison. Also inside scope; I haven't checked whether another biome has as strong a cure.",
+    "line": 291
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Seven designs edited; now the Weeping Stones (truce at the water; pen, netting and vhorrin to 0.2.0).",
+    "line": 219
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, both of your 2026-11-20 cards are now written into the designs. Published as `7a624e4c800c`, the ledger note as `d77ca16b7e2f`, and the item is closed. [measured]",
+    "line": 274
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 90,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "enacting biome signature card picks",
+   "updating nine biome design documents",
+   "shared underocean rivers across four seas",
+   "Twilight signature and 0.1.0 biome draws",
+   "Scald water heat and Contagion screen"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 103
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Seven designs edited; now the Weeping Stones (truce at the water; pen, netting and vhorrin to 0.2.0).",
+    "line": 219
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, both of your 2026-11-20 cards are now written into the designs. Published as `7a624e4c800c`, the ledger note as `d77ca16b7e2f`, and the item is closed. [measured]",
+    "line": 274
+   },
+   {
+    "who": "agent",
+    "text": "1. **Twilight signature.** I recommend the falling sky, your shards: it is built and already in 0.1.0 as the Twilight's hull wear. The strongest case against it is that same overlap — the Twilight gains nothing new, and a short stop may see flakes but no whole pane. [guess ~65%]",
+    "line": 286
+   }
+  ],
+  "project_state": "The held biome mods are in design-scoping refinement for 0.1.0 versus 0.2.0, with nine biome designs and standing rulings updated from the owner's 2026-11-20 signature picks and four follow-up design questions queued for his decision."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:21:48-0800",
+ "seconds": 61.9,
+ "state": "good"
+}

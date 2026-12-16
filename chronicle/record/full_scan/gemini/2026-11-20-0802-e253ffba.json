@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-0802-e253ffba",
+ "record_path": "conversations/2026-11-20-0802-e253ffba.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:12:31-0800",
+   "seconds": 53.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8197f4dcc404906b11164499b0571e47d24f6e160108d2da8fa7a70078372b87",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Status: rewriting `_geyser_tub` now. After that I'll write an offline fake-bridge selftest that shows the draft red and the fix green.\", \"line\": 603},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the failing visit-2 check `sc_geyser_tub` offline and closed RIMMANDRAKE_POINT_FLOWWORKS_GEYSER_CHECK_AT_VISIT_ONE_RUNNER at `f2c6a84eee53`. The live check has not run on the new code; it waits for Stage 6.\", \"line\": 676}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks geyser tub scene fix\",\n  \"Offline fake-bridge selftest\",\n  \"Empty-game and neighbouring scene checks\",\n  \"FlowWorks visit-2 failure triage\",\n  \"Detached ledger checkpoint and closure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_POINT_FLOWWORKS_GEYSER_CHECK_AT_VISIT_ONE_RUNNER.det (your cwd).\",\n  \"line\": 564\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Status: rewriting `_geyser_tub` now. After that I'll write an offline fake-bridge selftest that shows the draft red and the fix green.\", \"line\": 603},\n  {\"who\": \"agent\", \"text\": \"Empty-game check: 18 scenes read, scene_geyser_tub included, none PASS on an empty game. Publishing.\", \"line\": 658},\n  {\"who\": \"agent\", \"text\": \"I fixed the failing visit-2 check `sc_geyser_tub` offline and closed RIMMANDRAKE_POINT_FLOWWORKS_GEYSER_CHECK_AT_VISIT_ONE_RUNNER at `f2c6a84eee53`. The live check has not run on the new code; it waits for Stage 6.\", \"line\": 676}\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in offline_build fixing visit-2 road-back failures alongside a large backlog of open findings and unmeasured bars, with the sc_geyser_tub scene check now repaired and verified offline while awaiting Stage 6 live verification.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "91ae0d24eef85d6810fb34476e84dba65c4399e2d111667baabe82325cb92cd0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Status: rewriting `_geyser_tub` now. After that I'll write an offline fake-bridge selftest that shows the draft red and the fix green.",
+    "line": 603
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the failing visit-2 check `sc_geyser_tub` offline and closed RIMMANDRAKE_POINT_FLOWWORKS_GEYSER_CHECK_AT_VISIT_ONE_RUNNER at `f2c6a84eee53`. The live check has not run on the new code; it waits for Stage 6.",
+    "line": 676
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks geyser tub scene fix",
+   "Offline fake-bridge selftest",
+   "Empty-game and neighbouring scene checks",
+   "FlowWorks visit-2 failure triage",
+   "Detached ledger checkpoint and closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_POINT_FLOWWORKS_GEYSER_CHECK_AT_VISIT_ONE_RUNNER.det (your cwd).",
+   "line": 564
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: rewriting `_geyser_tub` now. After that I'll write an offline fake-bridge selftest that shows the draft red and the fix green.",
+    "line": 603
+   },
+   {
+    "who": "agent",
+    "text": "Empty-game check: 18 scenes read, scene_geyser_tub included, none PASS on an empty game. Publishing.",
+    "line": 658
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the failing visit-2 check `sc_geyser_tub` offline and closed RIMMANDRAKE_POINT_FLOWWORKS_GEYSER_CHECK_AT_VISIT_ONE_RUNNER at `f2c6a84eee53`. The live check has not run on the new code; it waits for Stage 6.",
+    "line": 676
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in offline_build fixing visit-2 road-back failures alongside a large backlog of open findings and unmeasured bars, with the sc_geyser_tub scene check now repaired and verified offline while awaiting Stage 6 live verification."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:12:31-0800",
+ "seconds": 53.5,
+ "state": "good"
+}

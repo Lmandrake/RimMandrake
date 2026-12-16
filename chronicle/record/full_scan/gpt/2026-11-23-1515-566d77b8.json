@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-1515-566d77b8",
+ "record_path": "conversations/2026-11-23-1515-566d77b8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:49:53-0800",
+   "seconds": 899.2,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "47d1e43f5bfa9ebd0804b248d372859413dd0d362167d12f766424dac61bec0a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Planted-loss checks go red as they should; the real rewrites pass. Now running the tests that read these files.\", \"line\": 165},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The examples and cleanse files still miss the 2.5 target.\", \"line\": 222},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the item is done and closed. The rewrite landed at `ea995310da`, the close at `7198fb8ac8`, and the outcome check reads `HOLDS` on origin/main [measured].\", \"line\": 216}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Plain-English agent instruction rewrites\",\n    \"Meaning preservation reviews\",\n    \"No-loss checks and regression tests\",\n    \"Shared instruction block synchronization\",\n    \"Pipeline publication and closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only incoming turn is an automated work-list brief for a detached helper.\",\n    \"line\": 39\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Examples reader found 2 lines; both repaired. Now the cleanse reader (which also covers the shared block copied into `designer.md`).\",\n      \"line\": 187\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the item is done and closed. The rewrite landed at `ea995310da`, the close at `7198fb8ac8`, and the outcome check reads `HOLDS` on origin/main [measured].\",\n      \"line\": 216\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The examples and cleanse files still miss the 2.5 target.\",\n      \"line\": 222\n    }\n  ],\n  \"project_state\": \"The designer instruction rewrites were published and the item closed with passing checks and 18 tests, although readability targets and some wording ambiguities remained unresolved.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0e1a34369b1f2b7759e059d63617dc5a44127a5e528289467900bb1c5870183b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Planted-loss checks go red as they should; the real rewrites pass. Now running the tests that read these files.",
+    "line": 165
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The examples and cleanse files still miss the 2.5 target.",
+    "line": 222
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the item is done and closed. The rewrite landed at `ea995310da`, the close at `7198fb8ac8`, and the outcome check reads `HOLDS` on origin/main [measured].",
+    "line": 216
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Plain-English agent instruction rewrites",
+   "Meaning preservation reviews",
+   "No-loss checks and regression tests",
+   "Shared instruction block synchronization",
+   "Pipeline publication and closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only incoming turn is an automated work-list brief for a detached helper.",
+   "line": 39
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Examples reader found 2 lines; both repaired. Now the cleanse reader (which also covers the shared block copied into `designer.md`).",
+    "line": 187
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the item is done and closed. The rewrite landed at `ea995310da`, the close at `7198fb8ac8`, and the outcome check reads `HOLDS` on origin/main [measured].",
+    "line": 216
+   },
+   {
+    "who": "agent",
+    "text": "The examples and cleanse files still miss the 2.5 target.",
+    "line": 222
+   }
+  ],
+  "project_state": "The designer instruction rewrites were published and the item closed with passing checks and 18 tests, although readability targets and some wording ambiguities remained unresolved."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:49:53-0800",
+ "seconds": 899.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0343-4e165c26",
+ "record_path": "conversations/2026-11-21-0343-4e165c26.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:47:58-0800",
+   "seconds": 40.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fcbc1d7aff8687b687e9c6a0a8cc66b1c4856fe2872b345a8bc622bedbb9006a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Polish (one line):** `fold` is a manual step for acts recorded before a fix. A one-time backfill could re-check open acts against `tick_units`.\",\n   \"line\": 124\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Fix:** `tick_units` in `maturation_hands.py` now reads `cleared[*].released` for `blind_auto`, `ingame_auto`, `steward` and `fixers`. It takes list and dict books alike, and an empty or malformed `cleared` adds nothing.\",\n   \"line\": 117\n  },\n  \"despair_and_frustration\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"Item closed at `864fc98a51a6`, with the ledger close published as `00cb24962c90`. The acceptance test passes, but I didn't watch a live tick re-read the acts.\",\n   \"line\": 115\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation_hands tick_units bug fix\",\n  \"selftest red-green verification\",\n  \"cleared released book lookup\",\n  \"folding overdue hand acts\",\n  \"detached helper ledger item closure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_OWN_CLEARED_TICK_RUNS_ALARM_CRIED_FIVE.det (your cwd).\",\n  \"line\": 45\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red on parent, green on fix. Now the two no-book units.\",\n   \"line\": 90\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both \\\"no-book\\\" units are actually in `cleared[*].released.blind_auto` (the item's census missed them), so the same fix covers them. Verify live.\",\n   \"line\": 97\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Item closed at `864fc98a51a6`, with the ledger close published as `00cb24962c90`. The acceptance test passes, but I didn't watch a live tick re-read the acts.\",\n   \"line\": 115\n  }\n ],\n \"project_state\": \"The project's automated RimFlow maturation pipeline is actively operating with detached helper agents fixing and closing ledger items via red-green selftests, with the false-alarm bug in maturation_hands.py resolved and 11 unrelated open hand acts remaining.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "819434bf0d187a280a88ff291ee45f6b477eebe98af8f4f2ae1ce530c48243a8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Polish (one line):** `fold` is a manual step for acts recorded before a fix. A one-time backfill could re-check open acts against `tick_units`.",
+    "line": 124
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fix:** `tick_units` in `maturation_hands.py` now reads `cleared[*].released` for `blind_auto`, `ingame_auto`, `steward` and `fixers`. It takes list and dict books alike, and an empty or malformed `cleared` adds nothing.",
+    "line": 117
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Item closed at `864fc98a51a6`, with the ledger close published as `00cb24962c90`. The acceptance test passes, but I didn't watch a live tick re-read the acts.",
+    "line": 115
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation_hands tick_units bug fix",
+   "selftest red-green verification",
+   "cleared released book lookup",
+   "folding overdue hand acts",
+   "detached helper ledger item closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_OWN_CLEARED_TICK_RUNS_ALARM_CRIED_FIVE.det (your cwd).",
+   "line": 45
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on parent, green on fix. Now the two no-book units.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "Both \"no-book\" units are actually in `cleared[*].released.blind_auto` (the item's census missed them), so the same fix covers them. Verify live.",
+    "line": 97
+   },
+   {
+    "who": "agent",
+    "text": "Item closed at `864fc98a51a6`, with the ledger close published as `00cb24962c90`. The acceptance test passes, but I didn't watch a live tick re-read the acts.",
+    "line": 115
+   }
+  ],
+  "project_state": "The project's automated RimFlow maturation pipeline is actively operating with detached helper agents fixing and closing ledger items via red-green selftests, with the false-alarm bug in maturation_hands.py resolved and 11 unrelated open hand acts remaining."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:47:58-0800",
+ "seconds": 40.3,
+ "state": "good"
+}

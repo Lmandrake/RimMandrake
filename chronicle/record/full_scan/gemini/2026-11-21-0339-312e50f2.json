@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-21-0339-312e50f2",
+ "record_path": "conversations/2026-11-21-0339-312e50f2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:47:25-0800",
+   "seconds": 49.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7cd52b95ee90caed4033e955bbd678bf68dcf101fd3480a0b6488b0fc17cb18c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Oracle fails on base as intended. Committing the ticket, then launching a Sonnet helper to fix it.\", \"line\": 66},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Paused (`maturation.paused`):** FlowWorks has used up its fixer runs. It can only leave the offline build once `RIMMANDRAKE_MOCK_FLOWWORKS_WATER_BY_DEPTH_ON_REAL_GROUND` closes. The mockups for that ticket are made (landed as `e986f0275a`), and a pick among them is still owed.\", \"line\": 91},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I've acknowledged incident `maturation-20261120030922` and written your line for it. Of its three alarms, one has cleared by itself, one was a counting bug that a helper is now fixing, and one is a real pause: FlowWorks waits on a pick of how its water looks.\", \"line\": 83}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation incident triage\",\n  \"false hand-act overdue alarm\",\n  \"dispatch cleared list bug\",\n  \"FlowWorks water mockup pause\",\n  \"automated Conductor role response\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795232363]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found a likely false alarm: the 5 \\\"overdue hand acts\\\" are blind judges the Dispatch tick itself launched, misread as hand launches. Checking the tick's books to confirm.\",\n   \"line\": 39\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Oracle fails on base as intended. Committing the ticket, then launching a Sonnet helper to fix it.\",\n   \"line\": 66\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've acknowledged incident `maturation-20261120030922` and written your line for it. Of its three alarms, one has cleared by itself, one was a counting bug that a helper is now fixing, and one is a real pause: FlowWorks waits on a pick of how its water looks.\",\n   \"line\": 83\n  }\n ],\n \"project_state\": \"The automated RimFlow maturation pipeline is running under GREEN throttle with a false overdue-hand-act alarm being fixed by a launched helper, while FlowWorks has exhausted its fixer runs and is paused awaiting a selection among completed water-depth mockups.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "581e7aeb8b4eddca9c638cc5cee01b82857943e3fafbeb238dfc745dab575960",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Oracle fails on base as intended. Committing the ticket, then launching a Sonnet helper to fix it.",
+    "line": 66
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Paused (`maturation.paused`):** FlowWorks has used up its fixer runs. It can only leave the offline build once `RIMMANDRAKE_MOCK_FLOWWORKS_WATER_BY_DEPTH_ON_REAL_GROUND` closes. The mockups for that ticket are made (landed as `e986f0275a`), and a pick among them is still owed.",
+    "line": 91
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've acknowledged incident `maturation-20261120030922` and written your line for it. Of its three alarms, one has cleared by itself, one was a counting bug that a helper is now fixing, and one is a real pause: FlowWorks waits on a pick of how its water looks.",
+    "line": 83
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation incident triage",
+   "false hand-act overdue alarm",
+   "dispatch cleared list bug",
+   "FlowWorks water mockup pause",
+   "automated Conductor role response"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795232363]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found a likely false alarm: the 5 \"overdue hand acts\" are blind judges the Dispatch tick itself launched, misread as hand launches. Checking the tick's books to confirm.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "Oracle fails on base as intended. Committing the ticket, then launching a Sonnet helper to fix it.",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "I've acknowledged incident `maturation-20261120030922` and written your line for it. Of its three alarms, one has cleared by itself, one was a counting bug that a helper is now fixing, and one is a real pause: FlowWorks waits on a pick of how its water looks.",
+    "line": 83
+   }
+  ],
+  "project_state": "The automated RimFlow maturation pipeline is running under GREEN throttle with a false overdue-hand-act alarm being fixed by a launched helper, while FlowWorks has exhausted its fixer runs and is paused awaiting a selection among completed water-depth mockups."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:47:25-0800",
+ "seconds": 49.6,
+ "state": "good"
+}

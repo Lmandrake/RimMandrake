@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-20-1600-118fd4d6",
+ "record_path": "conversations/2026-11-20-1600-118fd4d6.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T21:24:37-0800",
+   "seconds": 48.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "50cad84edc8090274e2622d4f1878589a0fda932a7490c72eb345c3c3b3730ab",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Operations went over budget again:** 447,509 weighted tokens against a budget of 320,000. That is its third time over in 36 hours.\",\n      \"line\": 62\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"08:00 Conductor quick check\",\n    \"RED throttle band account runway\",\n    \"Operations recurring token overbudget\",\n    \"Daily digest and queue status\",\n    \"Overnight testq-sweep failure report\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795190412]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I ran the 08:00 quick check. Nothing needs you; the report is in `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`. The ledger note is published as `2a033383a8ae`.\",\n      \"line\": 56\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Operations went over budget again:** 447,509 weighted tokens against a budget of 320,000. That is its third time over in 36 hours.\",\n      \"line\": 62\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The system account has 13% of its week left, and at this pace it runs out before Wednesday's reset. The fleet then moves to the lukas account. [measured]\",\n      \"line\": 64\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline was operating under a RED throttle band with 13% of the system account's weekly quota left, recurring Operations token overbudgets, seven planned incidents, five older unresolved user asks, and a nightly testq-sweep failure awaiting a fix for four unclaimed FlowWorks lines.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0e702acd364b95c669acdb5433688760fcdcf597cbc477bae003e1471aa28173",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Operations went over budget again:** 447,509 weighted tokens against a budget of 320,000. That is its third time over in 36 hours.",
+    "line": 62
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "08:00 Conductor quick check",
+   "RED throttle band account runway",
+   "Operations recurring token overbudget",
+   "Daily digest and queue status",
+   "Overnight testq-sweep failure report"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795190412]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I ran the 08:00 quick check. Nothing needs you; the report is in `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`. The ledger note is published as `2a033383a8ae`.",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "- **Operations went over budget again:** 447,509 weighted tokens against a budget of 320,000. That is its third time over in 36 hours.",
+    "line": 62
+   },
+   {
+    "who": "agent",
+    "text": "The system account has 13% of its week left, and at this pace it runs out before Wednesday's reset. The fleet then moves to the lukas account. [measured]",
+    "line": 64
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline was operating under a RED throttle band with 13% of the system account's weekly quota left, recurring Operations token overbudgets, seven planned incidents, five older unresolved user asks, and a nightly testq-sweep failure awaiting a fix for four unclaimed FlowWorks lines."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T21:24:37-0800",
+ "seconds": 48.9,
+ "state": "good"
+}
