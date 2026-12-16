@@ -1286,6 +1286,11 @@ def t_an_unread_remote_end_never_uses_a_local_result():
             assert ended["handoff"]["result_fields"]["STATUS"] == "COULD NOT LOOK", ended
 
 
+def t_a_local_or_unread_end_keeps_its_reading():
+    t_a_local_end_reads_without_ssh()
+    t_an_unread_remote_end_never_uses_a_local_result()
+
+
 def main():
     import control
     import control_settings as CS
@@ -1308,8 +1313,7 @@ def main():
                  t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started,
                  t_a_done_mod_build_end_is_quiet, t_a_direct_ticket_job_end_reaches_the_conductor,
                  t_a_mod_build_offline_fixer_takes_non_live_needs,
-                 t_an_end_reads_the_result_on_the_jobs_host, t_a_local_end_reads_without_ssh,
-                 t_an_unread_remote_end_never_uses_a_local_result)
+                 t_an_end_reads_the_result_on_the_jobs_host, t_a_local_or_unread_end_keeps_its_reading)
     # Isolate offline tests from the host's live ledger, dispatcher state, control DB and code-review flags:
     # otherwise reconcile_routed -> end_check -> hand_facts replays the full live ledger on every routed end.
     with tempfile.TemporaryDirectory() as test_dir:
