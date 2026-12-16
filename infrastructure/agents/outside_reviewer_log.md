@@ -16979,3 +16979,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced at `025d53b734`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2803 matched`: `infrastructure/state/judge_calibration/repaired_check.json`, `infrastructure/state/judge_calibration/set_down_judge.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE repaired-check-and-set-down-cal (2 files)   Wed Dec 16 15:41:28 PST 2026
+- files: infrastructure/state/judge_calibration/repaired_check.json, infrastructure/state/judge_calibration/set_down_judge.json
+- result: CLEAN
+- what: Read both JSON rows whole beside `look_judge_calibration.py`, `set_down_calibration.py`, and their boundary pages. `style_door.py` reads GREEN on both files. In `repaired_check.json`, hash `02cf3cc1f8e68738` matches `brief_hash`, `stale` is False, and `timeout_s` is `10800`. Its planted cases match `look_judge_calibration.planted('repaired_check')` and `judge_cases` returns CALIBRATED. Its stale `note` line is already listed in `2026-12-02-look-judge-calibration/polish.md`. In `set_down_judge.json`, hash `964e4fb1139d9b80` matches `brief_hash`, `stale` is False, and `brief` lists the judge roots. All 26 planted cases match `set_down_cases.json` (23 refuse, 3 pass), and `n11` sits within `tolerate` 3. `selftest_look_judge_calibration.py`, `selftest_judge_authority.py`, `selftest_judge_calibration.py`, and `selftest_filing_gate.py` all pass under `RM_LIVE_SETTINGS_GUARD=1`. Found no broken promise, test gap, wrong claim, or significant waste. Marked both files clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
