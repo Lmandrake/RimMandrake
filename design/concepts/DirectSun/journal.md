@@ -13,8 +13,8 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 10:37 PM PST).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 10:37 PM PST (`version/stage_record.json`).
+- **Waiting on:** RIMMANDRAKE_REBUILD_DIRECTSUN_WALK_SAVE_AND_VERIFY_LOOK_READY (game-only: deploy f6dedce024, re-run touched Stage 6 checks, rebuild walk save and confirm walk_look READY once the 2026-12-14 game-work pause lifts)
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-15 5:21 PM PST (`version/stage_record.json`).
 - **Mod:** no shipping folder of its own. The code is in `src/RimMandrake/CreatureBehaviors` (a member of
   `mandrake.rm.biomes`, namespace `RimMandrake.CreatureBehaviors`); the shade-gear defs in
   `src/RimMandrake/EnvironmentalHazards`; the air-heat defs in TheForge, TerminalBiomes and Greentide.
@@ -135,4 +135,13 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 - Steward confirms: Read visit_1 SUMMARY.md, rows.jsonl (94 rows) and evidence: 25 UNRESOLVED rows classed APPARATUS FAULT on evidence; 5 counted repairs completed (class, commit, plant; planted logs read FAIL); 11 open lines classed HARNESS/SITE and repaired at 96466010b1 and 2d946b01bd, 2 of them needless and removed (c5bd94d172); mod fix b85e76511b with fresh reads sealed (reader fixes cb63f38e6d, f5de2254ef, 367fe9c160). Verdict: game-only, next visit.
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 4:15 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 4:15 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-15 5:21 PM PST, stage change: In-game acceptance (Stage 6) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: delegated: steward of visit 2. All 19 Stage 6 checks read PASS on 1a7f384038 (strange_open 0, fix_readers_owed 0, undecided_bars 0), and exit_met stayed false only because walk_stage.py --rebuild read NOT READY (19 defects) before account-end stop ct_001189 ended the driver. Every offline-fixable mod layering, drawn-shade, staging, and certificate fault is fixed test-first at 4c022e535617 + fresh-reader repair f6dedce024 (sealed at /mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/4c022e535617a0ea214023bb06d46f2587308c41; all 24 offline bars certified OK). Only game-only Stage 6 work remains (deploy, re-run touched checks, walk_stage.py --rebuild + walk_look READY), filed as RIMMANDRAKE_REBUILD_DIRECTSUN_WALK_SAVE_AND_VERIFY_LOOK_READY (--needs game-up).
+- Checks passed: order, by, version, hold.
+- Steward confirms: Read visit_2/SUMMARY.md, rows.jsonl (38 rows: pass 1 17 PASS + 2 HARNESS repaired test-first at 99dd359e57 and 1e93353205; pass 2 19/19 PASS on 1a7f384038), walk_look.md (/mnt/d/ClaudeWork/rimmandrake/showings/walk_stage_DirectSun_20261215_162223/walk_look.md, NOT READY 19 defects), and captures D1/D2/D4/D5. Fixed offline-testable faults at 4c022e535617 + fresh-reader repair f6dedce024 (all 24 offline bars certified OK). Verdict: game-only, advance to in_game visit 3 on RIMMANDRAKE_REBUILD_DIRECTSUN_WALK_SAVE_AND_VERIFY_LOOK_READY.
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 10:37 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 10:37 PM PST).
 - Record: `version/stage_record.json`.
