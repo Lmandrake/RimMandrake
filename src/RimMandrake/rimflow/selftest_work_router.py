@@ -1872,6 +1872,13 @@ def t_load_only_collection_keeps_published_core_counts():
         check.assertEqual(loads[name]["load_line"], full[name]["load_line"], name)
         check.assertEqual(loads[name]["load_line"], expected_line, name)
 
+    # Without published cores or a line, check-loads still needs a local line.
+    del dispatch["machines"][R.ARCH]["cores"]
+    with fixture_collection(), patch.object(R.os, "cpu_count", return_value=64):
+        for loads_only in (False, True):
+            machines = R.machines_of(dispatch, cfg, {}, None, NOW, {}, loads_only=loads_only)
+            check.assertEqual(machines[R.ARCH]["load_line"], 64, loads_only)
+
 
 def main():
     tests = (
