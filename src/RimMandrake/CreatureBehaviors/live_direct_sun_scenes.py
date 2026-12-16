@@ -1679,6 +1679,29 @@ if Suite is not None:
             return None
         return [str(x) for x in things[0]["inspect"]]
 
+    def foil_cause_reading(s, st):
+        """The cause reading of an empty foil read (rehearsals 2026-12-15 and 2026-12-16 read the open panel's inspect
+        lines empty after mountainShadeEnabled went off): the raw inspect reply of each staged thing (its `error` when a
+        comp threw) and every SolarGenerator and Plant_Rice on the current map with its id and place, so the line says
+        whether the thing is gone, moved to a new id, or unreadable."""
+        out = {}
+        for k in ("crop_in", "crop_out", "gen_in", "gen_out"):
+            try:
+                r = call(s, "jawa/inspect_string", thingIds=st.get(k), limit=1)
+                th = (r.get("things") or [None])[0]
+                out[k] = {"id": st.get(k), "found": th is not None,
+                          "error": (th or {}).get("error"), "inspect": (th or {}).get("inspect")}
+            except Exception as e:  # noqa: BLE001  a cause reading never hides the fault it explains
+                out[k] = {"id": st.get(k), "read": "%s: %s" % (type(e).__name__, e)}
+        for d in ("SolarGenerator", "Plant_Rice"):
+            try:
+                out[d] = [(th.get("id"), th.get("x"), th.get("z"), th.get("hitPoints") or th.get("hp"))
+                          for th in (call(s, "jawa/list_things", defName=d, limit=20).get("things") or [])]
+            except Exception as e:  # noqa: BLE001
+                out[d] = "%s: %s" % (type(e).__name__, e)
+        out["p_out_c"] = st.get("p_out_c")
+        return "cause reading %s" % out
+
     def power_output(s, thing_id):
         """Parses the solar panel's current W output from inspect_string ('Power output: N W')."""
         lines = inspect_lines(s, thing_id)
@@ -2990,7 +3013,8 @@ if Suite is not None:
             _, out_cells = sun(s, panel_cells(st["p_out_c"]))
             set_rows(t, mountainShadeEnabled=True)
             need(all(v is not None for v in (ri, ro, pi, po)), "foil reads empty: rice in/out %s/%s, panel in/out %s/%s; "
-                 "lines %s" % (ri, ro, pi, po, [(k, (inspect_lines(s, st[k]) or [])[:6]) for k in ("crop_in", "crop_out", "gen_in", "gen_out")]))
+                 "lines %s; %s" % (ri, ro, pi, po, [(k, (inspect_lines(s, st[k]) or [])[:6]) for k in ("crop_in", "crop_out", "gen_in", "gen_out")],
+                                   foil_cause_reading(s, st)))
             # the band's direction only: the in-band half is no darker than the open half. The open half's panel may keep a
             # shaded cell of its own (1636 W of 1700, the same with the row on and off: DirectSun rehearsals 2026-12-12);
             # its cells' shade and cause are recorded beside the reading
