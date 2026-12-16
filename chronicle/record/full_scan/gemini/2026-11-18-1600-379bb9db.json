@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-1600-379bb9db",
+ "record_path": "conversations/2026-11-18-1600-379bb9db.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:33:59-0800",
+   "seconds": 51.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bdb0e5208725eb2e2b1b08aea391dadff76e35a946e31fdab55543dd91381b5e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**The SteveDesktop CPU problem is still there after the voltage raise.** I read the 24-hour fault count. Since the +0.100 V boot there has been exactly one fault window: it opened 4.1 hours in, on CPUs 7 and 8 [measured].\",\n      \"line\": 62\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 80,\n    \"hardware\": 20,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"scheduled 08:00 Conductor quick check\",\n    \"SteveDesktop CPU fault monitor check\",\n    \"RimFlow pipeline status and incidents\",\n    \"spend-limit releases and account runway\",\n    \"ledger update and overdue owed items\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795017652]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the 08:00 check is finished and its report is in the Conductor log (`D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`). The ledger note is published as `6e760264e5`.\",\n      \"line\": 60\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"One window means the raise didn't cure it, so the next step is a replacement CPU, which is your call because it's a purchase.\",\n      \"line\": 62\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Eight of the items I owe you are past due; the oldest is 25 hours old.\",\n      \"line\": 82\n    }\n  ],\n  \"project_state\": \"The RimFlow pipeline is operating in a green throttle band with healthy account runway, clean canon, and six open incidents that all have plans, while several mod spend-limit releases, failed cleanse runs, eight overdue owed items, and a still-faulting SteveDesktop CPU await Lukas's decisions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0d106e7182ee5286844b98e52eaf658dc7c5d327fc760970af46e4b588b8332b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**The SteveDesktop CPU problem is still there after the voltage raise.** I read the 24-hour fault count. Since the +0.100 V boot there has been exactly one fault window: it opened 4.1 hours in, on CPUs 7 and 8 [measured].",
+    "line": 62
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "scheduled 08:00 Conductor quick check",
+   "SteveDesktop CPU fault monitor check",
+   "RimFlow pipeline status and incidents",
+   "spend-limit releases and account runway",
+   "ledger update and overdue owed items"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795017652]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the 08:00 check is finished and its report is in the Conductor log (`D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`). The ledger note is published as `6e760264e5`.",
+    "line": 60
+   },
+   {
+    "who": "agent",
+    "text": "One window means the raise didn't cure it, so the next step is a replacement CPU, which is your call because it's a purchase.",
+    "line": 62
+   },
+   {
+    "who": "agent",
+    "text": "Eight of the items I owe you are past due; the oldest is 25 hours old.",
+    "line": 82
+   }
+  ],
+  "project_state": "The RimFlow pipeline is operating in a green throttle band with healthy account runway, clean canon, and six open incidents that all have plans, while several mod spend-limit releases, failed cleanse runs, eight overdue owed items, and a still-faulting SteveDesktop CPU await Lukas's decisions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:33:59-0800",
+ "seconds": 51.9,
+ "state": "good"
+}

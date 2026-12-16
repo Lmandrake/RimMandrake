@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0344-572cea1f",
+ "record_path": "conversations/2026-11-19-0344-572cea1f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:24:34-0800",
+   "seconds": 80.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "eda7568521901209c9142af308b5faeef3a9878f0d5fd24ccc96862563a4b1d3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"2. **TheRot** (`5da7d5c5e21e`): 93 rows added, `DELETE-READY: yes`. Best recovery: the first design's \\\"richer fuel\\\" cannot grow there. The built blastpod's growth floor is 50 °C and the biome's maximum is +24 °C. Fuel is now the emergency route only;\",\n      \"line\": 101\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- Use a private scratch folder (`mktemp -d`), never a fixed /tmp path: a parallel run overwrote another run's counting script today.\",\n      \"line\": 33\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All four biomes are now second-read and landed; the item is closed at `5da7d5c5e21e` and its ledger events are published at `65c88a45bc99`. The row-and-source check passes on all four pages with the probe seen; it checks row shape and source names, not that every idea has a row.\",\n      \"line\": 97\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 80,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Biome design second-reader audit\",\n    \"TheForge and TheRot design repair\",\n    \"Hull wear and fuel mechanics\",\n    \"Deletion readiness and choice tracking\",\n    \"Detached ledger continuation run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-18 07:43 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_RECHECK_SLEEPINGICE_TO_THEROT_CHOICES.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"All four biomes are now second-read and landed; the item is closed at `5da7d5c5e21e` and its ledger events are published at `65c88a45bc99`. The row-and-source check passes on all four pages with the probe seen; it checks row shape and source names, not that every idea has a row.\",\n      \"line\": 97\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"2. **TheRot** (`5da7d5c5e21e`): 93 rows added, `DELETE-READY: yes`. Best recovery: the first design's \\\"richer fuel\\\" cannot grow there. The built blastpod's growth floor is 50 °C and the biome's maximum is +24 °C. Fuel is now the emergency route only;\",\n      \"line\": 101\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"4. **Limit of the reading:** every delete-slated file was read to the end except the Forge and Rot roster files and the Rot bars draft, whose long entries were cut. Pipeline files that stay were read in part or not opened; each page lists them.\",\n      \"line\": 111\n    }\n  ],\n  \"project_state\": \"The project was running autonomous second-reader audits to repair and verify rewritten biome designs (SleepingIce, Stillsand, TheForge, and TheRot) before deleting legacy design files, while surfacing remaining owner decisions and underlying mod faults.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4fb89698d6c02826954db1fe93420c4a1310f4566615ca1582399fd17019d397",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. **TheRot** (`5da7d5c5e21e`): 93 rows added, `DELETE-READY: yes`. Best recovery: the first design's \"richer fuel\" cannot grow there. The built blastpod's growth floor is 50 °C and the biome's maximum is +24 °C. Fuel is now the emergency route only;",
+    "line": 101
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Use a private scratch folder (`mktemp -d`), never a fixed /tmp path: a parallel run overwrote another run's counting script today.",
+    "line": 33
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All four biomes are now second-read and landed; the item is closed at `5da7d5c5e21e` and its ledger events are published at `65c88a45bc99`. The row-and-source check passes on all four pages with the probe seen; it checks row shape and source names, not that every idea has a row.",
+    "line": 97
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 80,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome design second-reader audit",
+   "TheForge and TheRot design repair",
+   "Hull wear and fuel mechanics",
+   "Deletion readiness and choice tracking",
+   "Detached ledger continuation run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-18 07:43 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_RECHECK_SLEEPINGICE_TO_THEROT_CHOICES.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All four biomes are now second-read and landed; the item is closed at `5da7d5c5e21e` and its ledger events are published at `65c88a45bc99`. The row-and-source check passes on all four pages with the probe seen; it checks row shape and source names, not that every idea has a row.",
+    "line": 97
+   },
+   {
+    "who": "agent",
+    "text": "2. **TheRot** (`5da7d5c5e21e`): 93 rows added, `DELETE-READY: yes`. Best recovery: the first design's \"richer fuel\" cannot grow there. The built blastpod's growth floor is 50 °C and the biome's maximum is +24 °C. Fuel is now the emergency route only;",
+    "line": 101
+   },
+   {
+    "who": "agent",
+    "text": "4. **Limit of the reading:** every delete-slated file was read to the end except the Forge and Rot roster files and the Rot bars draft, whose long entries were cut. Pipeline files that stay were read in part or not opened; each page lists them.",
+    "line": 111
+   }
+  ],
+  "project_state": "The project was running autonomous second-reader audits to repair and verify rewritten biome designs (SleepingIce, Stillsand, TheForge, and TheRot) before deleting legacy design files, while surfacing remaining owner decisions and underlying mod faults."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:24:34-0800",
+ "seconds": 80.3,
+ "state": "good"
+}

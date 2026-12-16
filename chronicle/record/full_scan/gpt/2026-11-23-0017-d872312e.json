@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-0017-d872312e",
+ "record_path": "conversations/2026-11-23-0017-d872312e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:34:50-0800",
+   "seconds": 893.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "9b99597975310b23617eb00d135deaf917241603b69225f9f4774271ca1b3800",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Red for the reported reason: the parent's start-up overwrote w0–w3 with w4's sign-in, and the mid-run guard overwrote w1–w4. Now the fix, starting with `codex_image.py`.\", \"line\": 113},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Both background calls hit the 10-minute background limit and were killed. Checking what landed.\", \"line\": 194},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Daemon restarted on the fix: no sign-in warnings, all five auth.json files untouched, 0 of 5 bad. Now waiting for a real ops_watch pass to carry the new alarm point.\", \"line\": 228}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Art worker sign-in isolation\",\n    \"Dead sign-in alarm\",\n    \"Regression testing\",\n    \"Daemon deployment\",\n    \"Publishing and task closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a detached-helper launch brief specifying a systemd unit and ledger workflow.\",\n    \"line\": 19\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Now updating MandrakeWorkflows' own tests, which encoded the copy as a feature.\", \"line\": 120},\n    {\"who\": \"agent\", \"text\": \"Both background calls hit the 10-minute background limit and were killed. Checking what landed.\", \"line\": 194},\n    {\"who\": \"agent\", \"text\": \"Live point recorded at 5:04 PM PST: `queues.artpipe.signins_bad` MEASURED 0, 5 homes. Closing the item.\", \"line\": 235}\n  ],\n  \"project_state\": \"The art pipeline fix was published and deployed with five distinct sign-ins preserved and a live healthy alarm reading, while real-job sign-in recording remained untested.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "13f43f39ace24cb76c51f06feadee3d1018cb2ef32b17521763b685471b01185",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red for the reported reason: the parent's start-up overwrote w0–w3 with w4's sign-in, and the mid-run guard overwrote w1–w4. Now the fix, starting with `codex_image.py`.",
+    "line": 113
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both background calls hit the 10-minute background limit and were killed. Checking what landed.",
+    "line": 194
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Daemon restarted on the fix: no sign-in warnings, all five auth.json files untouched, 0 of 5 bad. Now waiting for a real ops_watch pass to carry the new alarm point.",
+    "line": 228
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Art worker sign-in isolation",
+   "Dead sign-in alarm",
+   "Regression testing",
+   "Daemon deployment",
+   "Publishing and task closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a detached-helper launch brief specifying a systemd unit and ledger workflow.",
+   "line": 19
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Now updating MandrakeWorkflows' own tests, which encoded the copy as a feature.",
+    "line": 120
+   },
+   {
+    "who": "agent",
+    "text": "Both background calls hit the 10-minute background limit and were killed. Checking what landed.",
+    "line": 194
+   },
+   {
+    "who": "agent",
+    "text": "Live point recorded at 5:04 PM PST: `queues.artpipe.signins_bad` MEASURED 0, 5 homes. Closing the item.",
+    "line": 235
+   }
+  ],
+  "project_state": "The art pipeline fix was published and deployed with five distinct sign-ins preserved and a live healthy alarm reading, while real-job sign-in recording remained untested."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:34:50-0800",
+ "seconds": 893.8,
+ "state": "good"
+}

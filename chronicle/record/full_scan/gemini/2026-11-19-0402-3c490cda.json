@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0402-3c490cda",
+ "record_path": "conversations/2026-11-19-0402-3c490cda.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:25:37-0800",
+   "seconds": 37.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2dd04fe8c4d2cad458e03fc2eaddf5194e0c89d7c4f1b88c53c6eff315d8fcd0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Forecast:** the plan shows a hard stop from Tue 2026-11-24 18:33 PST until the 12:00 PST reset on Wed 11-25. I put about 60% on that, since the slope may ease after the burst [guess ~60%].\", \"line\": 48},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"system account runway low alarm\",\n  \"RED throttle band assessment\",\n  \"account switching plan forecast\",\n  \"headless RimFlow Operations check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795060950]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Mandrake, the system-account `RUNWAY_LOW` alarm needs no action from me, and I've noted it on `OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE`.\", \"line\": 44},\n  {\"who\": \"agent\", \"text\": \"- **Cause:** the system week refilled to 100% about 20:44Z, then dropped to 85% left within roughly an hour. The meter slope is 1.117 %/h, which projects past the 85% left over the 160 h to reset [measured]. The 0.48 runway comes from extrapolating that burst.\", \"line\": 46},\n  {\"who\": \"agent\", \"text\": \"- **Forecast:** the plan shows a hard stop from Tue 2026-11-24 18:33 PST until the 12:00 PST reset on Wed 11-25. I put about 60% on that, since the slope may ease after the burst [guess ~60%].\", \"line\": 48}\n ],\n \"project_state\": \"The automated RimFlow pipeline is in a RED throttle band after a rapid usage burst dropped the system account to 85% weekly quota and 0.48 projected runway, with work already routed through the switching plan and a possible hard stop forecast before the Wednesday reset.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5e2b59d3786cfeeb79e086bccb605846540e09d12865bd97ddf170ea57631362",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Forecast:** the plan shows a hard stop from Tue 2026-11-24 18:33 PST until the 12:00 PST reset on Wed 11-25. I put about 60% on that, since the slope may ease after the burst [guess ~60%].",
+    "line": 48
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "system account runway low alarm",
+   "RED throttle band assessment",
+   "account switching plan forecast",
+   "headless RimFlow Operations check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795060950]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the system-account `RUNWAY_LOW` alarm needs no action from me, and I've noted it on `OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE`.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "- **Cause:** the system week refilled to 100% about 20:44Z, then dropped to 85% left within roughly an hour. The meter slope is 1.117 %/h, which projects past the 85% left over the 160 h to reset [measured]. The 0.48 runway comes from extrapolating that burst.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "- **Forecast:** the plan shows a hard stop from Tue 2026-11-24 18:33 PST until the 12:00 PST reset on Wed 11-25. I put about 60% on that, since the slope may ease after the burst [guess ~60%].",
+    "line": 48
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is in a RED throttle band after a rapid usage burst dropped the system account to 85% weekly quota and 0.48 projected runway, with work already routed through the switching plan and a possible hard stop forecast before the Wednesday reset."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:25:37-0800",
+ "seconds": 37.9,
+ "state": "good"
+}

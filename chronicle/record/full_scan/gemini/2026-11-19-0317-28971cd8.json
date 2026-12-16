@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0317-28971cd8",
+ "record_path": "conversations/2026-11-19-0317-28971cd8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:20:10-0800",
+   "seconds": 80.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ec9e5bcb4e7565f07845e7473bf8fca0ef537bf64aedd4415ac00a5fd0ca21d0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Designing the map now (per-leaf hashes recorded when the exam passes); next I check the existing selftests for a passing-exam fixture to reuse.\",\n      \"line\": 116\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"**Tests.** The new test failed 0 of 6 on `58397614d5` and passes 6 of 6 now. The item's verify line, the nine related selftests and the publish checks are all green. Codex reviewed every touched file: 11 of its 13 findings are fixed, and the other two became the tickets below.\",\n      \"line\": 266\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Fixing an operator-precedence bug I just introduced in the steward brief (`+` and `%` mixed), and adding the map files to what the steward lands.\",\n      \"line\": 165\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Published `453e648953` (16 tree checks and 60 pipeline checks green). Writing the LEFT OPEN note, since the Designer's packet edit remains.\",\n      \"line\": 243\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"partial exam retake after repair\",\n    \"per-leaf exam read map\",\n    \"pipeline selftests and Codex review\",\n    \"steward brief and gate wiring\",\n    \"detached builder ledger workflow\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RETAKE_ONLY_TOUCHED_EXAM_SCENARIOS_CARD_ASKED_TWICE.det (your cwd).\",\n    \"line\": 66\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Designing the map now (per-leaf hashes recorded when the exam passes); next I check the existing selftests for a passing-exam fixture to reuse.\",\n      \"line\": 116\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Works on a copy of the real Contagion exam: map of 20 scenarios; repairing one leaf re-runs 2 and carries 18 [measured]. Now registering the test and wiring the steward briefs.\",\n      \"line\": 156\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I built and published the partial retake (`453e648953`), but the item stays open: the Designer's own Stage 4 path doesn't use it yet. Of the three retake paths, only the two stewards follow the plan so far.\",\n      \"line\": 249\n    }\n  ],\n  \"project_state\": \"The RimMandrake automated mod-design pipeline has a newly built, tested, and published partial exam-retake mechanism (`exam_retake.py`, wired into the exam gate and steward briefs), while wiring the Designer's Stage 4 exam packet and running a live partial retake remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a0f2244a8259d786d14674fb9fcb9ff0d08adb60b11d7fd6f9a3e11913c8ec4b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Designing the map now (per-leaf hashes recorded when the exam passes); next I check the existing selftests for a passing-exam fixture to reuse.",
+    "line": 116
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**Tests.** The new test failed 0 of 6 on `58397614d5` and passes 6 of 6 now. The item's verify line, the nine related selftests and the publish checks are all green. Codex reviewed every touched file: 11 of its 13 findings are fixed, and the other two became the tickets below.",
+    "line": 266
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Fixing an operator-precedence bug I just introduced in the steward brief (`+` and `%` mixed), and adding the map files to what the steward lands.",
+    "line": 165
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Published `453e648953` (16 tree checks and 60 pipeline checks green). Writing the LEFT OPEN note, since the Designer's packet edit remains.",
+    "line": 243
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "partial exam retake after repair",
+   "per-leaf exam read map",
+   "pipeline selftests and Codex review",
+   "steward brief and gate wiring",
+   "detached builder ledger workflow"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RETAKE_ONLY_TOUCHED_EXAM_SCENARIOS_CARD_ASKED_TWICE.det (your cwd).",
+   "line": 66
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Designing the map now (per-leaf hashes recorded when the exam passes); next I check the existing selftests for a passing-exam fixture to reuse.",
+    "line": 116
+   },
+   {
+    "who": "agent",
+    "text": "Works on a copy of the real Contagion exam: map of 20 scenarios; repairing one leaf re-runs 2 and carries 18 [measured]. Now registering the test and wiring the steward briefs.",
+    "line": 156
+   },
+   {
+    "who": "agent",
+    "text": "I built and published the partial retake (`453e648953`), but the item stays open: the Designer's own Stage 4 path doesn't use it yet. Of the three retake paths, only the two stewards follow the plan so far.",
+    "line": 249
+   }
+  ],
+  "project_state": "The RimMandrake automated mod-design pipeline has a newly built, tested, and published partial exam-retake mechanism (`exam_retake.py`, wired into the exam gate and steward briefs), while wiring the Designer's Stage 4 exam packet and running a live partial retake remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:20:10-0800",
+ "seconds": 80.5,
+ "state": "good"
+}

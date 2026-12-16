@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0319-05b87051",
+ "record_path": "conversations/2026-11-19-0319-05b87051.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:20:49-0800",
+   "seconds": 66.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9ce45ff10aacb729c470c2040ac9456ba7a87f066918ceac78b6e9fe6616f82b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **LongShade:** the gnomon line and horizon farm were his cuts (*\\\"No on 6 7.\\\"*); the ultracactus moved to the Stillsand on 2026-10-05; pavecrust is a built fuel plant where the design said none existed.\", \"line\": 96},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Two more biomes are done and landed; Miasma and RustCathedral are untouched, so the item stays open with a `LEFT OPEN:` note (shard published at `ec91cf2dc3`).\", \"line\": 90}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 80,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Biome design second-reader audit\",\n  \"LeaningScrub design repairs and verification\",\n  \"LongShade design repairs and verification\",\n  \"Declined ship ideas and owner rulings\",\n  \"Detached continuation run and ledger handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-18 07:19 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_RECHECK_LANTERNDEEPS_TO_RUSTCATHEDRAL_CHOICES.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Two more biomes are done and landed; Miasma and RustCathedral are untouched, so the item stays open with a `LEFT OPEN:` note (shard published at `ec91cf2dc3`).\",\n   \"line\": 90\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Best recovered: the first read revived two ship ideas as \\\"never ruled\\\", but he cut both on 2026-09-28 (*\\\"No, we dont need a downwind lee around the ship.\\\"*; *\\\"Yes in 1. 2) not needed.\\\"*). They are now listed as declined.\",\n   \"line\": 92\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **LongShade:** the gnomon line and horizon farm were his cuts (*\\\"No on 6 7.\\\"*); the ultracactus moved to the Stillsand on 2026-10-05; pavecrust is a built fuel plant where the design said none existed.\",\n   \"line\": 96\n  }\n ],\n \"project_state\": \"The project is partway through an automated multi-run second-reader audit of five rewritten biome designs prior to deleting older source files, with LanternDeeps, LeaningScrub, and LongShade now repaired, verified delete-ready, and landed while Miasma and RustCathedral remain open for the next run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1deb2fabdbd1d38e42af3c42ccfef1f3d04678aa71c60ed06315352ee4ccf901",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **LongShade:** the gnomon line and horizon farm were his cuts (*\"No on 6 7.\"*); the ultracactus moved to the Stillsand on 2026-10-05; pavecrust is a built fuel plant where the design said none existed.",
+    "line": 96
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Two more biomes are done and landed; Miasma and RustCathedral are untouched, so the item stays open with a `LEFT OPEN:` note (shard published at `ec91cf2dc3`).",
+    "line": 90
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 80,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome design second-reader audit",
+   "LeaningScrub design repairs and verification",
+   "LongShade design repairs and verification",
+   "Declined ship ideas and owner rulings",
+   "Detached continuation run and ledger handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-18 07:19 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_RECHECK_LANTERNDEEPS_TO_RUSTCATHEDRAL_CHOICES.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Two more biomes are done and landed; Miasma and RustCathedral are untouched, so the item stays open with a `LEFT OPEN:` note (shard published at `ec91cf2dc3`).",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "Best recovered: the first read revived two ship ideas as \"never ruled\", but he cut both on 2026-09-28 (*\"No, we dont need a downwind lee around the ship.\"*; *\"Yes in 1. 2) not needed.\"*). They are now listed as declined.",
+    "line": 92
+   },
+   {
+    "who": "agent",
+    "text": "- **LongShade:** the gnomon line and horizon farm were his cuts (*\"No on 6 7.\"*); the ultracactus moved to the Stillsand on 2026-10-05; pavecrust is a built fuel plant where the design said none existed.",
+    "line": 96
+   }
+  ],
+  "project_state": "The project is partway through an automated multi-run second-reader audit of five rewritten biome designs prior to deleting older source files, with LanternDeeps, LeaningScrub, and LongShade now repaired, verified delete-ready, and landed while Miasma and RustCathedral remain open for the next run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:20:49-0800",
+ "seconds": 66.1,
+ "state": "good"
+}

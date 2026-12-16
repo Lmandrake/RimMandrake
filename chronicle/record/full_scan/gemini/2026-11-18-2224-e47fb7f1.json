@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-2224-e47fb7f1",
+ "record_path": "conversations/2026-11-18-2224-e47fb7f1.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:50:05-0800",
+   "seconds": 99.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "040e823c827901779ffd975593c7fadc60369b6b6bb23ee99f7886c270d60d54",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"the \\\"OMG did you see that?\\\" moments: Jawa adapted only to desert roads meeting THIS biome's creatures and hazards\",\n      \"line\": 95\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The three biome designs are rewritten and published, the item is closed at `2a1b374678e1`, and the clone is clean (last publish `94f956b55c88`, 2:54 PM PST).\",\n      \"line\": 211\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"One thing first: **the Abyss is a dark highland, not a sea as the brief said**, so no sea biome has been piloted.\",\n      \"line\": 211\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The three biome designs are rewritten and published, the item is closed at `2a1b374678e1`, and the clone is clean (last publish `94f956b55c88`, 2:54 PM PST).\",\n      \"line\": 211\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 90,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Utinni lens biome design pilot\",\n    \"FeverWood, Greentide, and Abyss rewrites\",\n    \"Rewrite choices and scope moves\",\n    \"Cross-biome shared machinery draft\",\n    \"Refining the 23-biome rewrite brief\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REWRITE_BIOME_DESIGNS_UTINNI_LENS_SHIP_LEAVES_SOON.det (your cwd).\",\n    \"line\": 153\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Everything else should be part of the almost slapstick-level \\\"OMG did you see that?\\\"\",\n      \"line\": 24\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The three biome designs are rewritten and published, the item is closed at `2a1b374678e1`, and the clone is clean (last publish `94f956b55c88`, 2:54 PM PST). One thing first: **the Abyss is a dark highland, not a sea as the brief said**, so no sea biome has been piloted.\",\n      \"line\": 211\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Counts are `[measured]` by a script that also confirmed every named source has at least one row. Whether every idea in each source has a row rests on my reading alone `[guess ~80%]`: several large files were read in part, and no second reader has checked.\",\n      \"line\": 219\n    }\n  ],\n  \"project_state\": \"The project is refactoring its 23 RimWorld biome designs around the short-visit, Empire-pursued Utinni scenario, with a three-biome pilot (FeverWood, Greentide, and Abyss) and a cross-biome shared-machinery draft now rewritten and published while the six-mod owner hold stays in place and Pyrelands remains in the pipeline.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a5c02f75850b92d1e9fbc14946df6f5e1335d331e34f3ab27e678010e5aa099f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "the \"OMG did you see that?\" moments: Jawa adapted only to desert roads meeting THIS biome's creatures and hazards",
+    "line": 95
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The three biome designs are rewritten and published, the item is closed at `2a1b374678e1`, and the clone is clean (last publish `94f956b55c88`, 2:54 PM PST).",
+    "line": 211
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "One thing first: **the Abyss is a dark highland, not a sea as the brief said**, so no sea biome has been piloted.",
+    "line": 211
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The three biome designs are rewritten and published, the item is closed at `2a1b374678e1`, and the clone is clean (last publish `94f956b55c88`, 2:54 PM PST).",
+    "line": 211
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 90,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Utinni lens biome design pilot",
+   "FeverWood, Greentide, and Abyss rewrites",
+   "Rewrite choices and scope moves",
+   "Cross-biome shared machinery draft",
+   "Refining the 23-biome rewrite brief"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REWRITE_BIOME_DESIGNS_UTINNI_LENS_SHIP_LEAVES_SOON.det (your cwd).",
+   "line": 153
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Everything else should be part of the almost slapstick-level \"OMG did you see that?\"",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "The three biome designs are rewritten and published, the item is closed at `2a1b374678e1`, and the clone is clean (last publish `94f956b55c88`, 2:54 PM PST). One thing first: **the Abyss is a dark highland, not a sea as the brief said**, so no sea biome has been piloted.",
+    "line": 211
+   },
+   {
+    "who": "agent",
+    "text": "Counts are `[measured]` by a script that also confirmed every named source has at least one row. Whether every idea in each source has a row rests on my reading alone `[guess ~80%]`: several large files were read in part, and no second reader has checked.",
+    "line": 219
+   }
+  ],
+  "project_state": "The project is refactoring its 23 RimWorld biome designs around the short-visit, Empire-pursued Utinni scenario, with a three-biome pilot (FeverWood, Greentide, and Abyss) and a cross-biome shared-machinery draft now rewritten and published while the six-mod owner hold stays in place and Pyrelands remains in the pipeline."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:50:05-0800",
+ "seconds": 99.3,
+ "state": "good"
+}

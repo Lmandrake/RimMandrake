@@ -1,0 +1,94 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-2251-6e8ad58b",
+ "record_path": "conversations/2026-11-18-2251-6e8ad58b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:52:46-0800",
+   "seconds": 29.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d9f0658c4a729383d0a8b95ba78660eadbf8c40f4eb8c58858d10c9049e4dcc0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"agent skill availability check\",\n    \"pipeline skill verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Single scripted probe requesting a comma-separated name=yes|no response without using tools.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Without using any tools, look at the list of skills available to you via the Skill tool. For each of these names, say whether it is in that list: artisan, artisan-head, artisan-judge, relentless-pipeline, whittle, handoff. Reply with one line: name=yes|no, comma separated.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"artisan=no, artisan-head=no, artisan-judge=no, relentless-pipeline=no, whittle=no, handoff=yes\",\n      \"line\": 16\n    }\n  ],\n  \"project_state\": \"On branch main, only the handoff skill was available to the agent via the Skill tool, while artisan, artisan-head, artisan-judge, relentless-pipeline, and whittle were absent.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6731818ef61e61eb45e1f8621013c92861e5520b1ca0a5c1223b7e04655fe86d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "agent skill availability check",
+   "pipeline skill verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single scripted probe requesting a comma-separated name=yes|no response without using tools.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Without using any tools, look at the list of skills available to you via the Skill tool. For each of these names, say whether it is in that list: artisan, artisan-head, artisan-judge, relentless-pipeline, whittle, handoff. Reply with one line: name=yes|no, comma separated.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "artisan=no, artisan-head=no, artisan-judge=no, relentless-pipeline=no, whittle=no, handoff=yes",
+    "line": 16
+   }
+  ],
+  "project_state": "On branch main, only the handoff skill was available to the agent via the Skill tool, while artisan, artisan-head, artisan-judge, relentless-pipeline, and whittle were absent."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:52:46-0800",
+ "seconds": 29.9,
+ "state": "good"
+}

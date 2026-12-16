@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0202-9ed4cf30",
+ "record_path": "conversations/2026-11-19-0202-9ed4cf30.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:13:40-0800",
+   "seconds": 52.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6f364e71f84263b017f74fe31e88b5f29cb684a9bf6a22bbf61581eb1110c591",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The lane stopped on the Conductor's write-now order (8:24 PM PST). Five of six tickets are closed and the sixth is two-eighths done; everything finished is published, and the last landing is 36a5962e94.\", \"line\": 840},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Origin moved eight times during the push window; retrying.\", \"line\": 327},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Settling law** (8fe7940f1f): it now goes red under its own planted break, 13 of 10,000. All five FlowWorks law families PROVEN [measured]. It needs 10,000 scenes, because only 58 in 10,000 qualify for the check [measured].\", \"line\": 847}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"coverage judge defect fixes\",\n  \"scene-look judge calibration\",\n  \"north-star refusal contract records\",\n  \"FlowWorks fuzz law verification\",\n  \"detached pipeline repair lane\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_COVERAGE_JUDGE_TEN_FINDINGS_FIFTH_COUNT_CLEAN.det (your cwd).\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Origin moved eight times during the push window; retrying.\", \"line\": 327},\n  {\"who\": \"agent\", \"text\": \"10,000 unplanted scenes (648,889 pulses): 0 failures [measured]. Checking whether `SelfTest/` compiles into the shipped FlowWorks DLL, which would make the committed DLL's `.srchash` stale.\", \"line\": 682},\n  {\"who\": \"agent\", \"text\": \"The lane stopped on the Conductor's write-now order (8:24 PM PST). Five of six tickets are closed and the sixth is two-eighths done; everything finished is published, and the last landing is 36a5962e94.\", \"line\": 840}\n ],\n \"project_state\": \"Multiple detached worker lanes were concurrently repairing the agent pipeline and offline FlowWorks fuzz machinery while a 72-hour soak ran and live mod runs were paused, with this lane closing five of six judge and fuzz-law tickets and leaving six fuzz families and live model calibrations still to run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ba2d6c42728b62b182558ced10f2fe2c00816969febcb8317b4ba0efe41fbc6e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The lane stopped on the Conductor's write-now order (8:24 PM PST). Five of six tickets are closed and the sixth is two-eighths done; everything finished is published, and the last landing is 36a5962e94.",
+    "line": 840
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Origin moved eight times during the push window; retrying.",
+    "line": 327
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Settling law** (8fe7940f1f): it now goes red under its own planted break, 13 of 10,000. All five FlowWorks law families PROVEN [measured]. It needs 10,000 scenes, because only 58 in 10,000 qualify for the check [measured].",
+    "line": 847
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "coverage judge defect fixes",
+   "scene-look judge calibration",
+   "north-star refusal contract records",
+   "FlowWorks fuzz law verification",
+   "detached pipeline repair lane"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_COVERAGE_JUDGE_TEN_FINDINGS_FIFTH_COUNT_CLEAN.det (your cwd).",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Origin moved eight times during the push window; retrying.",
+    "line": 327
+   },
+   {
+    "who": "agent",
+    "text": "10,000 unplanted scenes (648,889 pulses): 0 failures [measured]. Checking whether `SelfTest/` compiles into the shipped FlowWorks DLL, which would make the committed DLL's `.srchash` stale.",
+    "line": 682
+   },
+   {
+    "who": "agent",
+    "text": "The lane stopped on the Conductor's write-now order (8:24 PM PST). Five of six tickets are closed and the sixth is two-eighths done; everything finished is published, and the last landing is 36a5962e94.",
+    "line": 840
+   }
+  ],
+  "project_state": "Multiple detached worker lanes were concurrently repairing the agent pipeline and offline FlowWorks fuzz machinery while a 72-hour soak ran and live mod runs were paused, with this lane closing five of six judge and fuzz-law tickets and leaving six fuzz families and live model calibrations still to run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:13:40-0800",
+ "seconds": 52.8,
+ "state": "good"
+}

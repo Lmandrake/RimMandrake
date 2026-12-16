@@ -1,0 +1,95 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-0328-29b6ebec",
+ "record_path": "conversations/2026-11-23-0328-29b6ebec.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:04:51-0800",
+   "seconds": 895.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "20fa1f9cda2874f85da082de76fa2ab2e063becc5316a9a92cac234fdf5262f1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The newest full-list session (2026-11-22T19:49Z, 434 min, 315 mods) recorded `tps.stall_max_s` = 38.55 s against a limit of 30 s.\",\n      \"line\": 182\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 90,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Game performance alarm triage\",\n    \"Map loading stalls\",\n    \"Automated operations\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795404515]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Alarm `GAME_HEALTH:tps.health_breaches`: no fix, no item filed.**\",\n      \"line\": 180\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The 38.55 s figure is probably a load or map-gen stall. I did not confirm that against the stall's timestamp.\",\n      \"line\": 183\n    }\n  ],\n  \"project_state\": \"An automated review found a game performance threshold breach, tentatively attributed it to map loading, and left the alarm pending without a fix or new work item.\"\n}",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6be982a50ce45f5e2ab1ae429dbd51c19b9215a1abe4dff24559fb34aae34d32",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The newest full-list session (2026-11-22T19:49Z, 434 min, 315 mods) recorded `tps.stall_max_s` = 38.55 s against a limit of 30 s.",
+    "line": 182
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Game performance alarm triage",
+   "Map loading stalls",
+   "Automated operations"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795404515]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**Alarm `GAME_HEALTH:tps.health_breaches`: no fix, no item filed.**",
+    "line": 180
+   },
+   {
+    "who": "agent",
+    "text": "The 38.55 s figure is probably a load or map-gen stall. I did not confirm that against the stall's timestamp.",
+    "line": 183
+   }
+  ],
+  "project_state": "An automated review found a game performance threshold breach, tentatively attributed it to map loading, and left the alarm pending without a fix or new work item."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:04:51-0800",
+ "seconds": 895.3,
+ "state": "good"
+}

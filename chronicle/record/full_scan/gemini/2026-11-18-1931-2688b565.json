@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-1931-2688b565",
+ "record_path": "conversations/2026-11-18-1931-2688b565.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:41:13-0800",
+   "seconds": 74.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "98c13dbbb0014821a7c4d63403fdefd37acde734af7c48bff94341b7f7ba4ed4",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- **Advice: delete, do not archive in place.** A moved-aside folder still turns up in every search and keeps confusing agents. Git is the archive.\",\n      \"line\": 268\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Launched 12:54–12:57 PM:** nine lanes covering 54 of the 83, plus the resumed judge \\\"same problem\\\" design run, which blocks your four judge rules.\",\n      \"line\": 176\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"That is upsetting. At this time, I want you to immediately dispatch a subagent worker who MOVES OUT OF THE WAY, ARCHIVES, RETIRES anything from the previous pipelines and their ticket/queue items that are specific to them, period. Nothing of that era should remain. No more collisions or confusion.\",\n      \"line\": 234\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Landed:** the control store and `pipe` core (`17975d8be3`), with `--kill` measured dead in 2–3 ms and a `pipe` call at 52 ms (95th percentile).\",\n      \"line\": 164\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 95,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline control system upgrade\",\n    \"Unlocking pipeline improvement ticket lanes\",\n    \"Retiring legacy pipeline artifacts\",\n    \"Account token budgets and resets\",\n    \"Machine load and builder capacity\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"What is Steve's account at, and when does it refresh? How about the other accounts?\",\n    \"line\": 108\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Please unlock ALL pipeline upgrade work at this time. Get it done! All remaining improvement tickets of the pipeline itself. But ensure. that each is sensible and needed first please. Independent work can be done in subagents. Monitor and assist as needed.\",\n      \"line\": 134\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"That is upsetting. At this time, I want you to immediately dispatch a subagent worker who MOVES OUT OF THE WAY, ARCHIVES, RETIRES anything from the previous pipelines and their ticket/queue items that are specific to them, period. Nothing of that era should remain. No more collisions or confusion.\",\n      \"line\": 234\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The machine is close to full: 12 builders are running, and I would not add more than one or two. Tokens are not the limit; cores, the clone pool and collisions on the main branch are. Readings are [measured] at about 1:21–1:25 PM PST.\",\n      \"line\": 254\n    }\n  ],\n  \"project_state\": \"Mod advancement on the Maturation Pipeline is paused at stage ceilings and user holds while 13 parallel builder agents saturate the machine to finish the pipeline control-system upgrade, clear vetted pipeline improvement tickets, and delete remnants of retired earlier pipelines.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "57278e8c9e535f57f6fb40ee324e334d42683a1486439b68a8a433e6abe1e2eb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Advice: delete, do not archive in place.** A moved-aside folder still turns up in every search and keeps confusing agents. Git is the archive.",
+    "line": 268
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Launched 12:54–12:57 PM:** nine lanes covering 54 of the 83, plus the resumed judge \"same problem\" design run, which blocks your four judge rules.",
+    "line": 176
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "That is upsetting. At this time, I want you to immediately dispatch a subagent worker who MOVES OUT OF THE WAY, ARCHIVES, RETIRES anything from the previous pipelines and their ticket/queue items that are specific to them, period. Nothing of that era should remain. No more collisions or confusion.",
+    "line": 234
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Landed:** the control store and `pipe` core (`17975d8be3`), with `--kill` measured dead in 2–3 ms and a `pipe` call at 52 ms (95th percentile).",
+    "line": 164
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline control system upgrade",
+   "Unlocking pipeline improvement ticket lanes",
+   "Retiring legacy pipeline artifacts",
+   "Account token budgets and resets",
+   "Machine load and builder capacity"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "What is Steve's account at, and when does it refresh? How about the other accounts?",
+   "line": 108
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please unlock ALL pipeline upgrade work at this time. Get it done! All remaining improvement tickets of the pipeline itself. But ensure. that each is sensible and needed first please. Independent work can be done in subagents. Monitor and assist as needed.",
+    "line": 134
+   },
+   {
+    "who": "user",
+    "text": "That is upsetting. At this time, I want you to immediately dispatch a subagent worker who MOVES OUT OF THE WAY, ARCHIVES, RETIRES anything from the previous pipelines and their ticket/queue items that are specific to them, period. Nothing of that era should remain. No more collisions or confusion.",
+    "line": 234
+   },
+   {
+    "who": "agent",
+    "text": "The machine is close to full: 12 builders are running, and I would not add more than one or two. Tokens are not the limit; cores, the clone pool and collisions on the main branch are. Readings are [measured] at about 1:21–1:25 PM PST.",
+    "line": 254
+   }
+  ],
+  "project_state": "Mod advancement on the Maturation Pipeline is paused at stage ceilings and user holds while 13 parallel builder agents saturate the machine to finish the pipeline control-system upgrade, clear vetted pipeline improvement tickets, and delete remnants of retired earlier pipelines."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:41:13-0800",
+ "seconds": 74.0,
+ "state": "good"
+}

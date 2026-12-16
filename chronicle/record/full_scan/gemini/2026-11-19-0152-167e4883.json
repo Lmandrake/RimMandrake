@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0152-167e4883",
+ "record_path": "conversations/2026-11-19-0152-167e4883.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:12:12-0800",
+   "seconds": 99.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f65cc39edc0404148a6a40f709a00dc0991f4bd120bcfa58e1060bfb6c902f0c",
+   "reask": false,
+   "raw": "```json\n{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Stuck clones:** 209 refused clones hold 38 GB. Six of them, about 25 GB, have unreadable refs or HEAD (missing git objects), so the cleaner won't delete them.\", \"line\": 40},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, I diagnosed both alarms and changed no code. The note on the scratch item is published as `b9e59bdc73`.\", \"line\": 36}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow operations alarm triage\",\n  \"scratch clone pool cleaner timeout\",\n  \"corrupt git refs blocking cleanup\",\n  \"account loan runway alarm check\",\n  \"RED throttle band status\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795053107]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, I diagnosed both alarms and changed no code. The note on the scratch item is published as `b9e59bdc73`.\",\n   \"line\": 36\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Stuck clones:** 209 refused clones hold 38 GB. Six of them, about 25 GB, have unreadable refs or HEAD (missing git objects), so the cleaner won't delete them.\",\n   \"line\": 40\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **What it reads:** the digest defines 0 as \\\"this machine on a closed loan\\\". The 0.01 is the measured loan runway for this machine, not an account failure.\",\n   \"line\": 45\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is in a RED throttle band with active operations alarms for leftover scratch clones from a timed-out cleaner run and a low local loan-runway reading, though disk space is ample (503 GB free) and account quotas remain healthy.\"\n}\n```\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5c66839ec2d328f0076667d0fe4a053ed846f3f5dc61306f30a374f0118215ab",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Stuck clones:** 209 refused clones hold 38 GB. Six of them, about 25 GB, have unreadable refs or HEAD (missing git objects), so the cleaner won't delete them.",
+    "line": 40
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, I diagnosed both alarms and changed no code. The note on the scratch item is published as `b9e59bdc73`.",
+    "line": 36
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow operations alarm triage",
+   "scratch clone pool cleaner timeout",
+   "corrupt git refs blocking cleanup",
+   "account loan runway alarm check",
+   "RED throttle band status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795053107]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, I diagnosed both alarms and changed no code. The note on the scratch item is published as `b9e59bdc73`.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "- **Stuck clones:** 209 refused clones hold 38 GB. Six of them, about 25 GB, have unreadable refs or HEAD (missing git objects), so the cleaner won't delete them.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "- **What it reads:** the digest defines 0 as \"this machine on a closed loan\". The 0.01 is the measured loan runway for this machine, not an account failure.",
+    "line": 45
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is in a RED throttle band with active operations alarms for leftover scratch clones from a timed-out cleaner run and a low local loan-runway reading, though disk space is ample (503 GB free) and account quotas remain healthy."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:12:12-0800",
+ "seconds": 99.2,
+ "state": "good"
+}

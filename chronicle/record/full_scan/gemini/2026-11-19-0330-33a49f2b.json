@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0330-33a49f2b",
+ "record_path": "conversations/2026-11-19-0330-33a49f2b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:22:31-0800",
+   "seconds": 43.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9f929403f324667b70a30ade62b4279cedebf44486d759aee96d5f355264841f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Filing a ticket for the deliberate-stop-logged-as-failure defect. Dispatcher code is not mine to edit, so I'm writing its acceptance test alongside it.\",\n      \"line\": 51\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**One mistake of mine:** my first Codex forecast compared the wrong quantity, because the trend store grades usage as a burn rate, not a level. I marked it void, replaced it, and filed a lesson so the next run doesn't repeat it.\",\n      \"line\": 127\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The 19:30 Operations check is done and published as `7717969a9d`.\",\n      \"line\": 112\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 90,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Scheduled RimFlow operations check\",\n    \"Dispatcher control-off false alarm bug\",\n    \"Acceptance test and ticket filing\",\n    \"Blind incident-SLI pipeline metrics\",\n    \"Codex account burn-rate forecast correction\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795059007]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found the cause of the roles incident: the pipeline was switched OFF at 6:43 PM PST on purpose, and the Dispatcher logged those refusals as launch failures. Now checking the Designer half of it.\",\n      \"line\": 39\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Filing a ticket for the deliberate-stop-logged-as-failure defect. Dispatcher code is not mine to edit, so I'm writing its acceptance test alongside it.\",\n      \"line\": 51\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**One mistake of mine:** my first Codex forecast compared the wrong quantity, because the trend store grades usage as a burn rate, not a level. I marked it void, replaced it, and filed a lesson so the next run doesn't repeat it.\",\n      \"line\": 127\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is running again in the GREEN throttle band at a deliberately slowed pace with nightly tests, the Steve lane, and Pyrelands/Graffiti design work paused or parked, while operations tracks monitoring defects and a fast Codex burn rate.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2dcd51ed1eb539f9bf644f4aa7010fb8ce64960b986a4286cc8dc7fdba0df914",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Filing a ticket for the deliberate-stop-logged-as-failure defect. Dispatcher code is not mine to edit, so I'm writing its acceptance test alongside it.",
+    "line": 51
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**One mistake of mine:** my first Codex forecast compared the wrong quantity, because the trend store grades usage as a burn rate, not a level. I marked it void, replaced it, and filed a lesson so the next run doesn't repeat it.",
+    "line": 127
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The 19:30 Operations check is done and published as `7717969a9d`.",
+    "line": 112
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Scheduled RimFlow operations check",
+   "Dispatcher control-off false alarm bug",
+   "Acceptance test and ticket filing",
+   "Blind incident-SLI pipeline metrics",
+   "Codex account burn-rate forecast correction"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795059007]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found the cause of the roles incident: the pipeline was switched OFF at 6:43 PM PST on purpose, and the Dispatcher logged those refusals as launch failures. Now checking the Designer half of it.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "Filing a ticket for the deliberate-stop-logged-as-failure defect. Dispatcher code is not mine to edit, so I'm writing its acceptance test alongside it.",
+    "line": 51
+   },
+   {
+    "who": "agent",
+    "text": "**One mistake of mine:** my first Codex forecast compared the wrong quantity, because the trend store grades usage as a burn rate, not a level. I marked it void, replaced it, and filed a lesson so the next run doesn't repeat it.",
+    "line": 127
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running again in the GREEN throttle band at a deliberately slowed pace with nightly tests, the Steve lane, and Pyrelands/Graffiti design work paused or parked, while operations tracks monitoring defects and a fast Codex burn rate."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:22:31-0800",
+ "seconds": 43.1,
+ "state": "good"
+}

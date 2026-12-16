@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-2121-dbaee923",
+ "record_path": "conversations/2026-11-18-2121-dbaee923.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:44:17-0800",
+   "seconds": 68.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "983b62acd6e1384032a009816badcd7913ba78eb60a055375cab86076383a03a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Guard now passes its 16 probes and the tree. Next, strengthening the decode test's negative case (finding 12), then checking that an `errors=\\\"replace\\\"` mutant fails it.\",\n      \"line\": 340\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"That is upsetting. At this time, I want you to immediately dispatch a subagent worker who MOVES OUT OF THE WAY, ARCHIVES, RETIRES anything from the previous pipelines and their ticket/queue items that are specific to them, period. Nothing of that era should remain. No more collisions or confusion.\",\n      \"line\": 15\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Everything from the old pipelines that nothing current runs or reads is now deleted, and a guard at `./publish` refuses anything new named for them. The item is closed at `02d5ef936e`, and nothing is left uncommitted.\",\n      \"line\": 363\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"retiring old pipeline remnants\",\n    \"retired era publish guard selftest\",\n    \"retired eras index and lessons\",\n    \"publish UTF-8 patch decode fix\",\n    \"dropping old-era ledger tickets\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RETIRE_OLD_PIPELINE_REMNANTS_TEN_SLIPPED_INTO_LANES.det (your cwd).\",\n    \"line\": 56\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"That is upsetting. At this time, I want you to immediately dispatch a subagent worker who MOVES OUT OF THE WAY, ARCHIVES, RETIRES anything from the previous pipelines and their ticket/queue items that are specific to them, period. Nothing of that era should remain. No more collisions or confusion.\",\n      \"line\": 15\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Guard watched red on base: rc 1, 15,749 remnants, all 10 probes pass. Next I list the non-`whittle/` remnants by area.\",\n      \"line\": 124\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Everything from the old pipelines that nothing current runs or reads is now deleted, and a guard at `./publish` refuses anything new named for them. The item is closed at `02d5ef936e`, and nothing is left uncommitted.\",\n      \"line\": 363\n    }\n  ],\n  \"project_state\": \"The project was actively running the Maturation Pipeline with about ten builders and a 72-hour soak underway while a detached agent purged dead code, docs, skills, and tickets from earlier retired pipelines, added a publish guard against future remnants, and indexed live old-named modules for Phase 2 renames.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c20ab8221974ee2606321186ae88d2b7002d516c441fba70589e5afe59d0a6b3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Guard now passes its 16 probes and the tree. Next, strengthening the decode test's negative case (finding 12), then checking that an `errors=\"replace\"` mutant fails it.",
+    "line": 340
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "That is upsetting. At this time, I want you to immediately dispatch a subagent worker who MOVES OUT OF THE WAY, ARCHIVES, RETIRES anything from the previous pipelines and their ticket/queue items that are specific to them, period. Nothing of that era should remain. No more collisions or confusion.",
+    "line": 15
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Everything from the old pipelines that nothing current runs or reads is now deleted, and a guard at `./publish` refuses anything new named for them. The item is closed at `02d5ef936e`, and nothing is left uncommitted.",
+    "line": 363
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "retiring old pipeline remnants",
+   "retired era publish guard selftest",
+   "retired eras index and lessons",
+   "publish UTF-8 patch decode fix",
+   "dropping old-era ledger tickets"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RETIRE_OLD_PIPELINE_REMNANTS_TEN_SLIPPED_INTO_LANES.det (your cwd).",
+   "line": 56
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "That is upsetting. At this time, I want you to immediately dispatch a subagent worker who MOVES OUT OF THE WAY, ARCHIVES, RETIRES anything from the previous pipelines and their ticket/queue items that are specific to them, period. Nothing of that era should remain. No more collisions or confusion.",
+    "line": 15
+   },
+   {
+    "who": "agent",
+    "text": "Guard watched red on base: rc 1, 15,749 remnants, all 10 probes pass. Next I list the non-`whittle/` remnants by area.",
+    "line": 124
+   },
+   {
+    "who": "agent",
+    "text": "Everything from the old pipelines that nothing current runs or reads is now deleted, and a guard at `./publish` refuses anything new named for them. The item is closed at `02d5ef936e`, and nothing is left uncommitted.",
+    "line": 363
+   }
+  ],
+  "project_state": "The project was actively running the Maturation Pipeline with about ten builders and a 72-hour soak underway while a detached agent purged dead code, docs, skills, and tickets from earlier retired pipelines, added a publish guard against future remnants, and indexed live old-named modules for Phase 2 renames."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:44:17-0800",
+ "seconds": 68.6,
+ "state": "good"
+}

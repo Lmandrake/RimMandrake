@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0013-77aebf57",
+ "record_path": "conversations/2026-11-19-0013-77aebf57.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:08:11-0800",
+   "seconds": 92.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "99405ee72b83698ad724fae3a0fafc1e0d0bdc2b9fbcc6d702aed0201da1ee70",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"**My recommendation:** apply your judge rule to code review too. That rule is one full inspection, then one check of the repairs, and a refusal only for a promise not kept. Findings outside the fix would then go on a list for the pipeline's next version and stop blocking the current ticket.\", \"line\": 1532},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Codex reviewed all three and found 18, 10 and 8 real flaws; all were fixed, each with a test watched failing first. Five further issues from Codex's repair check of the judge fold were fixed but not sent back for another look.\", \"line\": 663},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"How the hell did we get 100 pipeline tickets?!\", \"line\": 1288},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The retired Relentless pipeline's code is deleted, Mandrake. The code split landed the deletion at 6:15 PM PST (`b28e0d6975`) and the launcher has already relaunched it for the remaining steps. Ten runs are live `[measured 6:29 PM PST]`.\", \"line\": 1340}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 75,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline repair lanes and ticket census\",\n  \"Account quota burn and system switch\",\n  \"Biome and sea design rewrites\",\n  \"Deleting retired Relentless pipeline code\",\n  \"SteveDesktop CPU soak and drive errors\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"You set the GB limit, so yes do as you think. Wait, is that memory or disk? The memory was changed recently while using two live game at the same time. Is that what you're seeing?\",\n  \"line\": 236\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Ok, please slow down the work again. We're burning CRAZY fast now. Don't lose any work, just bring the # of workers down naturally please.\", \"line\": 246},\n  {\"who\": \"user\", \"text\": \"How the hell did we get 100 pipeline tickets?!\", \"line\": 1288},\n  {\"who\": \"agent\", \"text\": \"All repair lanes have ended cleanly, Mandrake, and the switch to the system account is scheduled for 6:59 PM PST. Everything is published (`52afce67f4`), no run is live and no clone holds unpushed work `[measured 6:56 PM PST]`.\", \"line\": 1710}\n ],\n \"project_state\": \"Mod runs and biome design passes are paused after completing all four sea rewrites so parallel repair lanes can upgrade the agent pipeline—deleting the retired Relentless code and closing dozens of tickets—while roughly a hundred machinery tickets remain open, SteveDesktop's CPU soak and the Archmagi D: drive show hardware faults, and the fleet is cleanly parked for a scheduled switch to the system account.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "91437b1e8ed76a6795f1dbe45c04316620426101787985a556d8701d3dae422f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "**My recommendation:** apply your judge rule to code review too. That rule is one full inspection, then one check of the repairs, and a refusal only for a promise not kept. Findings outside the fix would then go on a list for the pipeline's next version and stop blocking the current ticket.",
+    "line": 1532
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Codex reviewed all three and found 18, 10 and 8 real flaws; all were fixed, each with a test watched failing first. Five further issues from Codex's repair check of the judge fold were fixed but not sent back for another look.",
+    "line": 663
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "How the hell did we get 100 pipeline tickets?!",
+    "line": 1288
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The retired Relentless pipeline's code is deleted, Mandrake. The code split landed the deletion at 6:15 PM PST (`b28e0d6975`) and the launcher has already relaunched it for the remaining steps. Ten runs are live `[measured 6:29 PM PST]`.",
+    "line": 1340
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 75,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline repair lanes and ticket census",
+   "Account quota burn and system switch",
+   "Biome and sea design rewrites",
+   "Deleting retired Relentless pipeline code",
+   "SteveDesktop CPU soak and drive errors"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "You set the GB limit, so yes do as you think. Wait, is that memory or disk? The memory was changed recently while using two live game at the same time. Is that what you're seeing?",
+   "line": 236
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Ok, please slow down the work again. We're burning CRAZY fast now. Don't lose any work, just bring the # of workers down naturally please.",
+    "line": 246
+   },
+   {
+    "who": "user",
+    "text": "How the hell did we get 100 pipeline tickets?!",
+    "line": 1288
+   },
+   {
+    "who": "agent",
+    "text": "All repair lanes have ended cleanly, Mandrake, and the switch to the system account is scheduled for 6:59 PM PST. Everything is published (`52afce67f4`), no run is live and no clone holds unpushed work `[measured 6:56 PM PST]`.",
+    "line": 1710
+   }
+  ],
+  "project_state": "Mod runs and biome design passes are paused after completing all four sea rewrites so parallel repair lanes can upgrade the agent pipeline—deleting the retired Relentless code and closing dozens of tickets—while roughly a hundred machinery tickets remain open, SteveDesktop's CPU soak and the Archmagi D: drive show hardware faults, and the fleet is cleanly parked for a scheduled switch to the system account."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:08:11-0800",
+ "seconds": 92.9,
+ "state": "good"
+}

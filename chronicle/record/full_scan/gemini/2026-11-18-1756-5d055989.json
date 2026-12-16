@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-1756-5d055989",
+ "record_path": "conversations/2026-11-18-1756-5d055989.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:36:49-0800",
+   "seconds": 71.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fe82fe818c082728f85aa30682655e29aa8da7315a2a13a338ed451460df0da9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"The program no longer matches wording between looks. Each first-look gap gets a number, and on the second look the judge answers each number: repaired or not. A gap closes only when that answer, its checklist rows and every finding agree; if unsure, it stays open and blocks as first written.\",\n   \"line\": 654\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"All four fixed findings fail on the reviewed version and pass now [measured]. Re-running the full verification before publishing.\",\n   \"line\": 361\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The first run read FAILED because of two flaws in my calibration code: a staging leak, and no re-ask of broken refusal records, which production does. I fixed both; the second run passed all 12.\",\n   \"line\": 663\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"All four steps are done except the Pyrelands half you kept for yourself, and the coverage judge brief now reads **CALIBRATED** (12 of 12 planted cases) [measured, 1:37 PM PST]. Its refusals now bind and its covered verdicts now sign.\",\n   \"line\": 651\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"judge same-problem matching design\",\n  \"four rules two-look judge build\",\n  \"coverage close judge counts\",\n  \"coverage judge calibration run\",\n  \"detached helper pipeline execution\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both turns under Lukas are Conductor detached-helper briefs (initial run and 1:00 PM RESUME), with no user typing.\",\n  \"line\": 35\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Restoring the ticket-3 work from the bundle onto the current HEAD (two other commits touched `coverage_judge.py` since).\",\n   \"line\": 474\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"It finished in 2.5 minutes, too fast for 12 real judges. Reading what it recorded.\",\n   \"line\": 615\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All four steps are done except the Pyrelands half you kept for yourself, and the coverage judge brief now reads **CALIBRATED** (12 of 12 planted cases) [measured, 1:37 PM PST]. Its refusals now bind and its covered verdicts now sign.\",\n   \"line\": 651\n  }\n ],\n \"project_state\": \"The pipeline's coverage judge now has its numbered same-problem rule, four-rules two-look limit, and close counts landed and calibrated across 12 planted cases (with Pyrelands look 8 unstable across two runs), while a 72-hour soak runs on SteveDesktop and the owner-held Pyrelands restamp and paperwork await Lukas.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5abaad16179e30d1e1cbb8d0d10b6b0faaa1bc1aa1c8b48dc5ac7320a9e3ed46",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "The program no longer matches wording between looks. Each first-look gap gets a number, and on the second look the judge answers each number: repaired or not. A gap closes only when that answer, its checklist rows and every finding agree; if unsure, it stays open and blocks as first written.",
+    "line": 654
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All four fixed findings fail on the reviewed version and pass now [measured]. Re-running the full verification before publishing.",
+    "line": 361
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The first run read FAILED because of two flaws in my calibration code: a staging leak, and no re-ask of broken refusal records, which production does. I fixed both; the second run passed all 12.",
+    "line": 663
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All four steps are done except the Pyrelands half you kept for yourself, and the coverage judge brief now reads **CALIBRATED** (12 of 12 planted cases) [measured, 1:37 PM PST]. Its refusals now bind and its covered verdicts now sign.",
+    "line": 651
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "judge same-problem matching design",
+   "four rules two-look judge build",
+   "coverage close judge counts",
+   "coverage judge calibration run",
+   "detached helper pipeline execution"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both turns under Lukas are Conductor detached-helper briefs (initial run and 1:00 PM RESUME), with no user typing.",
+   "line": 35
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Restoring the ticket-3 work from the bundle onto the current HEAD (two other commits touched `coverage_judge.py` since).",
+    "line": 474
+   },
+   {
+    "who": "agent",
+    "text": "It finished in 2.5 minutes, too fast for 12 real judges. Reading what it recorded.",
+    "line": 615
+   },
+   {
+    "who": "agent",
+    "text": "All four steps are done except the Pyrelands half you kept for yourself, and the coverage judge brief now reads **CALIBRATED** (12 of 12 planted cases) [measured, 1:37 PM PST]. Its refusals now bind and its covered verdicts now sign.",
+    "line": 651
+   }
+  ],
+  "project_state": "The pipeline's coverage judge now has its numbered same-problem rule, four-rules two-look limit, and close counts landed and calibrated across 12 planted cases (with Pyrelands look 8 unstable across two runs), while a 72-hour soak runs on SteveDesktop and the owner-held Pyrelands restamp and paperwork await Lukas."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:36:49-0800",
+ "seconds": 71.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0213-c8c2df5d",
+ "record_path": "conversations/2026-11-19-0213-c8c2df5d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:15:08-0800",
+   "seconds": 62.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c5c5faccde21327c9118c5ae6e0b95f140e3baa59d693e10dc5ac403a93b9295",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All review-fix checks green. Running the affected selftest group, then the base check in scratch.\", \"line\": 543},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Publish refused on a conflict: another lane edited the same reject-routes selftest. Merging both sides.\", \"line\": 225},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All seven lane tickets are now settled: four closed by this lane, one already closed by another helper, one not needed, and one waiting on a Conductor decision. Everything is published (last ledger publish `8d88a8e512`) and the clone is clean.\", \"line\": 1007}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation pipeline repair lane\",\n  \"voiding failed pipeline runs\",\n  \"version-scoped spend reporting\",\n  \"dispatcher cut-tick act carry\",\n  \"advance refusal alarm tuning\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Every ## Lukas turn is a program-generated detached-helper launch brief (\\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\") or a task notification.\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Publish refused on a conflict: another lane edited the same reject-routes selftest. Merging both sides.\",\n   \"line\": 225\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Codex found real flaws. Triage: seven are in my own changes and get fixed now. The rest predate this ticket and will be filed. Checking whether r2 has landed.\",\n   \"line\": 496\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All seven lane tickets are now settled: four closed by this lane, one already closed by another helper, one not needed, and one waiting on a Conductor decision. Everything is published (last ledger publish `8d88a8e512`) and the clone is clean.\",\n   \"line\": 1007\n  }\n ],\n \"project_state\": \"Multiple parallel detached agent lanes are repairing and hardening the maturation pipeline offline while a 72-hour soak runs on SteveDesktop, and the owner has just halted the Codex review cycle to finish landing the remaining pipeline fixes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6d4d838f93ccc28e71f457123c82d29d47f5724f90518d8c1367f87f4408794a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All review-fix checks green. Running the affected selftest group, then the base check in scratch.",
+    "line": 543
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused on a conflict: another lane edited the same reject-routes selftest. Merging both sides.",
+    "line": 225
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All seven lane tickets are now settled: four closed by this lane, one already closed by another helper, one not needed, and one waiting on a Conductor decision. Everything is published (last ledger publish `8d88a8e512`) and the clone is clean.",
+    "line": 1007
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation pipeline repair lane",
+   "voiding failed pipeline runs",
+   "version-scoped spend reporting",
+   "dispatcher cut-tick act carry",
+   "advance refusal alarm tuning"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every ## Lukas turn is a program-generated detached-helper launch brief (\"You are a DETACHED helper: you run in your own systemd unit, outside any window\") or a task notification.",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Publish refused on a conflict: another lane edited the same reject-routes selftest. Merging both sides.",
+    "line": 225
+   },
+   {
+    "who": "agent",
+    "text": "Codex found real flaws. Triage: seven are in my own changes and get fixed now. The rest predate this ticket and will be filed. Checking whether r2 has landed.",
+    "line": 496
+   },
+   {
+    "who": "agent",
+    "text": "All seven lane tickets are now settled: four closed by this lane, one already closed by another helper, one not needed, and one waiting on a Conductor decision. Everything is published (last ledger publish `8d88a8e512`) and the clone is clean.",
+    "line": 1007
+   }
+  ],
+  "project_state": "Multiple parallel detached agent lanes are repairing and hardening the maturation pipeline offline while a 72-hour soak runs on SteveDesktop, and the owner has just halted the Codex review cycle to finish landing the remaining pipeline fixes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:15:08-0800",
+ "seconds": 62.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-1531-0fcae7e2",
+ "record_path": "conversations/2026-11-18-1531-0fcae7e2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:34:02-0800",
+   "seconds": 54.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dd95db6fd1f98abe8c40a802c9abababa7dfb5ebff22c6025090f1854c1ffdf4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"3. Move judging and review work onto Codex now. Candidates are the Graffiti judging criterion (judging stopped on Graffiti at the refusal limit) and the 1,845 files still awaiting code review.\",\n   \"line\": 72\n  },\n  \"repair_and_implementation\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **Mod pipeline:** all five active mods are paused (four at spend limits, Graffiti because judging stopped).\",\n   \"line\": 80\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 95,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations economy pass\",\n  \"account quota runway and refills\",\n  \"paused mod pipeline incidents\",\n  \"Codex workload reallocation proposals\",\n  \"Conductor replan request filing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795015882]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the 07:30 economy pass is done and published as `4409605f19`.\",\n   \"line\": 55\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Forecast.** At last week's pace, every account hits its floor on Sat 11-21 at 7:30 PM. Nothing could run again until system refills on Wed 11-25 at noon, about 3.7 days dark. That forecast comes from the switching plan's projection. [ESTIMATE]\",\n   \"line\": 67\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Replan request.** I filed a replan request to the Producer, but the Producer role is switched off, so nothing will act on it. The Conductor has to read it and decide.\",\n   \"line\": 76\n  }\n ],\n \"project_state\": \"All five active mods are paused under spend limits or halted judging while the main accounts await quota refills, the Producer role is switched off, SteveDesktop is intentionally paused for a 72-hour soak, and Operations is proposing paced spending and shifting review work to Codex to avoid a projected 3.7-day outage.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7c9b55feef95bf48c9b215c36e8f96f61bb16a8c276e4855fe3ef06a5d8e26d5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "3. Move judging and review work onto Codex now. Candidates are the Graffiti judging criterion (judging stopped on Graffiti at the refusal limit) and the 1,845 files still awaiting code review.",
+    "line": 72
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Mod pipeline:** all five active mods are paused (four at spend limits, Graffiti because judging stopped).",
+    "line": 80
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations economy pass",
+   "account quota runway and refills",
+   "paused mod pipeline incidents",
+   "Codex workload reallocation proposals",
+   "Conductor replan request filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795015882]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the 07:30 economy pass is done and published as `4409605f19`.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "**Forecast.** At last week's pace, every account hits its floor on Sat 11-21 at 7:30 PM. Nothing could run again until system refills on Wed 11-25 at noon, about 3.7 days dark. That forecast comes from the switching plan's projection. [ESTIMATE]",
+    "line": 67
+   },
+   {
+    "who": "agent",
+    "text": "**Replan request.** I filed a replan request to the Producer, but the Producer role is switched off, so nothing will act on it. The Conductor has to read it and decide.",
+    "line": 76
+   }
+  ],
+  "project_state": "All five active mods are paused under spend limits or halted judging while the main accounts await quota refills, the Producer role is switched off, SteveDesktop is intentionally paused for a 72-hour soak, and Operations is proposing paced spending and shifting review work to Codex to avoid a projected 3.7-day outage."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:34:02-0800",
+ "seconds": 54.5,
+ "state": "good"
+}

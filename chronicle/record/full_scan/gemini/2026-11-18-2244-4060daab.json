@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-2244-4060daab",
+ "record_path": "conversations/2026-11-18-2244-4060daab.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:51:29-0800",
+   "seconds": 83.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0ab5abac79708e2058737133121be1e51a7a43ec55dc37097e134f9ed9761096",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- Filed and fixed `RIMMANDRAKE_SCOPE_SELFTEST_LEDGER_READS_PREFLIGHT_LOG_TRIPS` at `1fe595f83e`. Since today's preflight change, `selftest_reconcile` and `selftest_built` read the preflight's run log as ledger events. 5 cases were red on HEAD; all pass now.\", \"line\": 283},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"# Resume: you were stopped by the spend cap, not by a fault\", \"line\": 199},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I worked through all 376 open system tickets filed before 2026-11-13, and the sweep item is closed at `087f5d91e6`. 140 tickets left the ledger; the other 236 stay open, each with a note on what it still needs.\", \"line\": 265}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"old-era pipeline ticket sweep\",\n  \"rimflow ledger census and triage\",\n  \"pipeline selftest fixes\",\n  \"role header state cleanup\",\n  \"detached helper spend-cap resume\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"All three Lukas turns are automated detached-helper briefs or a task notification ('You are a DETACHED helper: you run in your own systemd unit, outside any window').\",\n  \"line\": 52\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I worked through all 376 open system tickets filed before 2026-11-13, and the sweep item is closed at `087f5d91e6`. 140 tickets left the ledger; the other 236 stay open, each with a note on what it still needs.\",\n   \"line\": 265\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Each was closed once and its live promise has broken since, so rimflow wants a guard test before closing again. Most of those breaks weren't the fix failing: they were shared alarms, the 11-07 timer stop, or hook checks read from a clone with no hooks.\",\n   \"line\": 289\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- That the 29 DONE tickets meet every clause of their old titles is [guess ~85%]: I checked that the work landed and its tests pass, not each clause.\",\n   \"line\": 300\n  }\n ],\n \"project_state\": \"The project is sweeping a large backlog of pre-Maturation-Pipeline system tickets after retiring old eras, with detached helpers running while several roles are switched off, SteveDesktop is in a soak, and 236 system tickets (including 69 guard-blocked fixes) plus a few red or slow selftests remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0f8df604fe69269db078d7103bd2da7c325a14dc3d4853aa2fd08e2f95d4a0f1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- Filed and fixed `RIMMANDRAKE_SCOPE_SELFTEST_LEDGER_READS_PREFLIGHT_LOG_TRIPS` at `1fe595f83e`. Since today's preflight change, `selftest_reconcile` and `selftest_built` read the preflight's run log as ledger events. 5 cases were red on HEAD; all pass now.",
+    "line": 283
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "# Resume: you were stopped by the spend cap, not by a fault",
+    "line": 199
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I worked through all 376 open system tickets filed before 2026-11-13, and the sweep item is closed at `087f5d91e6`. 140 tickets left the ledger; the other 236 stay open, each with a note on what it still needs.",
+    "line": 265
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "old-era pipeline ticket sweep",
+   "rimflow ledger census and triage",
+   "pipeline selftest fixes",
+   "role header state cleanup",
+   "detached helper spend-cap resume"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All three Lukas turns are automated detached-helper briefs or a task notification ('You are a DETACHED helper: you run in your own systemd unit, outside any window').",
+   "line": 52
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I worked through all 376 open system tickets filed before 2026-11-13, and the sweep item is closed at `087f5d91e6`. 140 tickets left the ledger; the other 236 stay open, each with a note on what it still needs.",
+    "line": 265
+   },
+   {
+    "who": "agent",
+    "text": "Each was closed once and its live promise has broken since, so rimflow wants a guard test before closing again. Most of those breaks weren't the fix failing: they were shared alarms, the 11-07 timer stop, or hook checks read from a clone with no hooks.",
+    "line": 289
+   },
+   {
+    "who": "agent",
+    "text": "- That the 29 DONE tickets meet every clause of their old titles is [guess ~85%]: I checked that the work landed and its tests pass, not each clause.",
+    "line": 300
+   }
+  ],
+  "project_state": "The project is sweeping a large backlog of pre-Maturation-Pipeline system tickets after retiring old eras, with detached helpers running while several roles are switched off, SteveDesktop is in a soak, and 236 system tickets (including 69 guard-blocked fixes) plus a few red or slow selftests remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:51:29-0800",
+ "seconds": 83.2,
+ "state": "good"
+}

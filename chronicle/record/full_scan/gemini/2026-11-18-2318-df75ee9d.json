@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-18-2318-df75ee9d",
+ "record_path": "conversations/2026-11-18-2318-df75ee9d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T18:58:25-0800",
+   "seconds": 81.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "43b1827916e7850c70efe34eb8f5d45e481aa679fd9c794437a5de000ffc0239",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"**\\\"Very Jawa\\\" is a test for every solution**: scavenging, haggling, trading constantly, improvising with junk\", \"line\": 44},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Each biome has `design.md` and `rewrite_choices.md` under `design/concepts/<Biome>/`; the item note lists the older files ready to delete on his word.\", \"line\": 257},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- Give each run a private scratch folder; a parallel run overwrote my counting script in a shared `/tmp` path.\", \"line\": 275},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All five biomes are rewritten and published, the item is closed at `3eeeb118bf8c`, and nothing was deleted.\", \"line\": 257}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 90,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Utinni lens biome design rewrites\",\n  \"LanternDeeps through RustCathedral biomes\",\n  \"Rewrite choices and scope moves\",\n  \"Short-stay ship pursuit mechanics\",\n  \"Detached batch run process feedback\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 199\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Everything else should be part of the almost slapstick-level \\\"OMG did you see that?\\\"\", \"line\": 70},\n  {\"who\": \"agent\", \"text\": \"All five biomes are rewritten and published, the item is closed at `3eeeb118bf8c`, and nothing was deleted.\", \"line\": 257},\n  {\"who\": \"agent\", \"text\": \"- **Miasma cleanse.** The 2026-11-17 cleanse kept a mother-centred signature he had rejected on 2026-11-10. The design uses his answer, and that cleanse should not be applied.\", \"line\": 270}\n ],\n \"project_state\": \"The project is in the middle of batch-rewriting its 23 RimWorld biome designs through the short-stay Utinni lens under an owner hold on code and pipeline runs, with five more biomes (LanternDeeps through RustCathedral) rewritten, published, and awaiting Lukas's review before older design files are deleted.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "962575e0196d95dbb7d2c2e31cf5e2af839ffa82a6c903e45e562883653d64b9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "**\"Very Jawa\" is a test for every solution**: scavenging, haggling, trading constantly, improvising with junk",
+    "line": 44
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Each biome has `design.md` and `rewrite_choices.md` under `design/concepts/<Biome>/`; the item note lists the older files ready to delete on his word.",
+    "line": 257
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Give each run a private scratch folder; a parallel run overwrote my counting script in a shared `/tmp` path.",
+    "line": 275
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All five biomes are rewritten and published, the item is closed at `3eeeb118bf8c`, and nothing was deleted.",
+    "line": 257
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 90,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Utinni lens biome design rewrites",
+   "LanternDeeps through RustCathedral biomes",
+   "Rewrite choices and scope moves",
+   "Short-stay ship pursuit mechanics",
+   "Detached batch run process feedback"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 199
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Everything else should be part of the almost slapstick-level \"OMG did you see that?\"",
+    "line": 70
+   },
+   {
+    "who": "agent",
+    "text": "All five biomes are rewritten and published, the item is closed at `3eeeb118bf8c`, and nothing was deleted.",
+    "line": 257
+   },
+   {
+    "who": "agent",
+    "text": "- **Miasma cleanse.** The 2026-11-17 cleanse kept a mother-centred signature he had rejected on 2026-11-10. The design uses his answer, and that cleanse should not be applied.",
+    "line": 270
+   }
+  ],
+  "project_state": "The project is in the middle of batch-rewriting its 23 RimWorld biome designs through the short-stay Utinni lens under an owner hold on code and pipeline runs, with five more biomes (LanternDeeps through RustCathedral) rewritten, published, and awaiting Lukas's review before older design files are deleted."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T18:58:25-0800",
+ "seconds": 81.8,
+ "state": "good"
+}

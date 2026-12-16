@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0333-43ed71fc",
+ "record_path": "conversations/2026-11-19-0333-43ed71fc.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:23:13-0800",
+   "seconds": 55.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c15920f87ceeba07f6e5d76baa9db57121ccb4339d83f40f6598022ededbcd66",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Fixes applied and checked (stale-row and missing-row reds now differ between two edits, so the door cannot wave them through). Rewrapping long lines, then the one Codex re-check.\",\n   \"line\": 141\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Another builder's `maturation.py` change (f6422036dc, landed minutes before mine, before the door test existed) staled the row again. That shows exactly the defect; recalibrating and landing again.\",\n   \"line\": 174\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"The item is closed, and the `maturation_advance` row reads CALIBRATED again. The publish door now refuses any `maturation.py` change that leaves that row missing or stale.\",\n   \"line\": 196\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation_advance judge calibration\",\n  \"publish door calibration selftest\",\n  \"acceptance test runner fix\",\n  \"Codex review and follow-up ticket\",\n  \"recalibration after concurrent edit\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RECHECK_ADVANCE_CALIBRATION_TEST_PASSES_WITHOUT_ROW.det (your cwd).\",\n  \"line\": 44\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing the door test now: it reads the production registry and refuses when any free-check row (`maturation_advance`, `evidence_gate`) is missing or not CALIBRATED at today's brief hash.\",\n   \"line\": 75\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Another builder's `maturation.py` change (f6422036dc, landed minutes before mine, before the door test existed) staled the row again. That shows exactly the defect; recalibrating and landing again.\",\n   \"line\": 174\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The item is closed, and the `maturation_advance` row reads CALIBRATED again. The publish door now refuses any `maturation.py` change that leaves that row missing or stale.\",\n   \"line\": 196\n  }\n ],\n \"project_state\": \"The RimMandrake rimflow pipeline was running autonomous detached builders concurrently, and this run restored a stale judge calibration row and added a publish-door selftest to prevent future edits from leaving it uncalibrated.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9623dbc5dde01ce59317e08181142c5c988eb1b31367181c7d538a0068b2dd2a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Fixes applied and checked (stale-row and missing-row reds now differ between two edits, so the door cannot wave them through). Rewrapping long lines, then the one Codex re-check.",
+    "line": 141
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Another builder's `maturation.py` change (f6422036dc, landed minutes before mine, before the door test existed) staled the row again. That shows exactly the defect; recalibrating and landing again.",
+    "line": 174
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The item is closed, and the `maturation_advance` row reads CALIBRATED again. The publish door now refuses any `maturation.py` change that leaves that row missing or stale.",
+    "line": 196
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation_advance judge calibration",
+   "publish door calibration selftest",
+   "acceptance test runner fix",
+   "Codex review and follow-up ticket",
+   "recalibration after concurrent edit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RECHECK_ADVANCE_CALIBRATION_TEST_PASSES_WITHOUT_ROW.det (your cwd).",
+   "line": 44
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the door test now: it reads the production registry and refuses when any free-check row (`maturation_advance`, `evidence_gate`) is missing or not CALIBRATED at today's brief hash.",
+    "line": 75
+   },
+   {
+    "who": "agent",
+    "text": "Another builder's `maturation.py` change (f6422036dc, landed minutes before mine, before the door test existed) staled the row again. That shows exactly the defect; recalibrating and landing again.",
+    "line": 174
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed, and the `maturation_advance` row reads CALIBRATED again. The publish door now refuses any `maturation.py` change that leaves that row missing or stale.",
+    "line": 196
+   }
+  ],
+  "project_state": "The RimMandrake rimflow pipeline was running autonomous detached builders concurrently, and this run restored a stale judge calibration row and added a publish-door selftest to prevent future edits from leaving it uncalibrated."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:23:13-0800",
+ "seconds": 55.5,
+ "state": "good"
+}

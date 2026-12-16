@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-19-0201-e6915d64",
+ "record_path": "conversations/2026-11-19-0201-e6915d64.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T19:12:48-0800",
+   "seconds": 82.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ba1b839b26a1ffcc9f921518db6b7c892c8820eeaa0b2696de88aa824ad7a4ad",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"64/64 [measured]. Filing Codex's two pre-existing publish flaws, then repair checks in parallel.\", \"line\": 354},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- It can't land yet: it runs each mod's test chains for real, with only the game connection faked. Pyrelands' setup code copies the real Saves folder into a backup before saving, so the adapter needs a sandbox that blocks writes and subprocesses first.\", \"line\": 873},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"EK certificate is OK: 44 bars' deciders registered, run on this build, green and seen red [measured]. Codex review of the registration in the background, and meanwhile reading ticket 9's checker.\", \"line\": 676}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Publish and land.sh race fixes\",\n  \"Door-skip trailers and digest detector\",\n  \"C# stager stale binary fix\",\n  \"Unlisted mod selftest registration\",\n  \"Empty-game suite adapter prototype\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both ## Lukas turns are automated detached-helper launch briefs (\\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\").\",\n  \"line\": 58\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Two Codex reviews are running (door-skip trailer, digest detector). Meanwhile I'm working out how to build and run the three C# SelfTests for the NaN ticket.\",\n   \"line\": 327\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Confirmed [measured]: with fresh-mtime staging the map suite passes, 30/30 planted faults seen. Checking whether the sibling suites with the same staging pattern share the bug.\",\n   \"line\": 576\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, lane 4 stopped on the write-now order at 8:24 PM. Everything finished is published (ledger and notes ca21f8d003), and the clone is clean.\",\n   \"line\": 863\n  }\n ],\n \"project_state\": \"The project is in an intensive parallel pipeline-hardening phase—with detached workers fixing publishing, landing, test-staging, and mod certificate coverage while a 72-hour soak runs on SteveDesktop—leaving only a sandboxed empty-game test adapter and a final Codex-findings audit unfinished on Lane 4.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9a3076a4fe6b63893e6806597bea4785166f0e38b93643ef706102297099bebf",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "64/64 [measured]. Filing Codex's two pre-existing publish flaws, then repair checks in parallel.",
+    "line": 354
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- It can't land yet: it runs each mod's test chains for real, with only the game connection faked. Pyrelands' setup code copies the real Saves folder into a backup before saving, so the adapter needs a sandbox that blocks writes and subprocesses first.",
+    "line": 873
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "EK certificate is OK: 44 bars' deciders registered, run on this build, green and seen red [measured]. Codex review of the registration in the background, and meanwhile reading ticket 9's checker.",
+    "line": 676
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Publish and land.sh race fixes",
+   "Door-skip trailers and digest detector",
+   "C# stager stale binary fix",
+   "Unlisted mod selftest registration",
+   "Empty-game suite adapter prototype"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both ## Lukas turns are automated detached-helper launch briefs (\"You are a DETACHED helper: you run in your own systemd unit, outside any window\").",
+   "line": 58
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Two Codex reviews are running (door-skip trailer, digest detector). Meanwhile I'm working out how to build and run the three C# SelfTests for the NaN ticket.",
+    "line": 327
+   },
+   {
+    "who": "agent",
+    "text": "Confirmed [measured]: with fresh-mtime staging the map suite passes, 30/30 planted faults seen. Checking whether the sibling suites with the same staging pattern share the bug.",
+    "line": 576
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, lane 4 stopped on the write-now order at 8:24 PM. Everything finished is published (ledger and notes ca21f8d003), and the clone is clean.",
+    "line": 863
+   }
+  ],
+  "project_state": "The project is in an intensive parallel pipeline-hardening phase—with detached workers fixing publishing, landing, test-staging, and mod certificate coverage while a 72-hour soak runs on SteveDesktop—leaving only a sandboxed empty-game test adapter and a final Codex-findings audit unfinished on Lane 4."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T19:12:48-0800",
+ "seconds": 82.4,
+ "state": "good"
+}
