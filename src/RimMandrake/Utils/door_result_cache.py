@@ -813,12 +813,23 @@ class DoorResultCache:
                 os.close(fd)
             plock.release()
 
-    def _validate_manifest(self, manifest, test, args, tree, env, interpreter, platform_id):
+    def _validate_manifest(self, manifest, test, args, tree, env, interpreter, platform_id, memo=None):
         """Validate every field of a stored complete manifest against the live candidate.
 
-        -> (True, '') or (False, reason).
+        memo: None, or a dict that one lookup shares across the records of its bucket, so that each input path is
+        fingerprinted once per lookup, not once per record. -> (True, '') or (False, reason).
         """
         repo = os.path.realpath(tree)
+        memo = {} if memo is None else memo
+
+        def seen(kind, path, fn, *extra):
+            mk = (kind, path) + extra
+            if mk not in memo:
+                memo[mk] = fn(path, *extra)
+            return memo[mk]
+
+        def exists(path):
+            return os.path.lexists(path)
         if manifest.get("format") != FORMAT_VERSION:
             return False, "format_mismatch"
         if manifest.get("runner") != self.rver:
@@ -843,31 +854,31 @@ class DoorResultCache:
                 return False, "env_mismatch:" + k
 
         for k, want in manifest.get("files", {}).items():
-            if file_fingerprint(_abs_path(k, repo)) != want:
+            if seen("file", _abs_path(k, repo), file_fingerprint) != want:
                 return False, "file_mismatch:" + k
 
         for k in manifest.get("absent", ()):
-            if os.path.lexists(_abs_path(k, repo)):
+            if seen("exists", _abs_path(k, repo), exists):
                 return False, "absent_appeared:" + k
 
         for k, want in manifest.get("probes", {}).items():
-            if probe_fingerprint(_abs_path(k, repo)) != want:
+            if seen("probe", _abs_path(k, repo), probe_fingerprint) != want:
                 return False, "probe_mismatch:" + k
 
         for k, want in manifest.get("dirs", {}).items():
-            if listing_fingerprint(_abs_path(k, repo)) != want:
+            if seen("list", _abs_path(k, repo), listing_fingerprint) != want:
                 return False, "dir_listing_changed:" + k
 
-        keep_imports = set(manifest.get("imports", ()))
+        keep_imports = frozenset(manifest.get("imports", ()))
         for k, want in manifest.get("import_dirs", {}).items():
-            if listing_fingerprint(_abs_path(k, repo), names_filter=keep_imports) != want:
+            if seen("ilist", _abs_path(k, repo), listing_fingerprint, keep_imports) != want:
                 return False, "import_dir_changed:" + k
 
         # Validate every produced artifact is present on disk or available & verified in CAS store
         for k, art in manifest.get("artifacts", {}).items():
             want_fp = art.get("fingerprint")
             target = _abs_path(k, repo)
-            if file_fingerprint(target) == want_fp:
+            if seen("file", target, file_fingerprint) == want_fp:
                 continue
             if not self.restore_artifacts:
                 return False, "missing_artifact_restore_off:" + k
@@ -992,10 +1003,11 @@ class DoorResultCache:
         if not recs:
             return "miss", None, "no_record"
         first_why = "no_matching_record"
+        memo = {}                       # one reading of each input path serves every record of the bucket
         for rec in recs:
             if rec.get("rc") != 0:
                 continue
-            ok, why = self._validate_manifest(rec["manifest"], test, args, tree, env, interp, plat)
+            ok, why = self._validate_manifest(rec["manifest"], test, args, tree, env, interp, plat, memo)
             if ok:
                 return "hit", rec, ""
             if first_why == "no_matching_record":

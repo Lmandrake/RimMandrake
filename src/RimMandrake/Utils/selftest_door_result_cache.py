@@ -14,6 +14,7 @@ Acceptance test (fixture, shadow mode first):
   7. dead_lease_worker_reads_miss_not_green
   8. artifact_producing_check_not_reused_without_artifact
   9. publish_retries_isolated_whole_tree_checks
+ 10. lookup_fingerprints_each_input_once
 
 Offline: temporary trees and real Python subprocesses only. Exit 0 = all pass, 1 = a case failed.
 """
@@ -776,6 +777,64 @@ print("ok selftest iso")
               f"two door_reads_hook dirs on PYTHONPATH do not ping-pong recurse (rc={r_two.returncode}, dt={dt_two:.2f}s)")
 
 
+def t_lookup_fingerprints_each_input_once():
+    """One lookup over a bucket of records that share inputs fingerprints each input path once, not once per record
+    (waste read 31: Archmagi's live store took 10,943 fingerprints of 1,406 paths, 501 MB hashed for 63.6 MB)."""
+    with tempfile.TemporaryDirectory(prefix="drc_memo_") as tmp:
+        tree = os.path.join(tmp, "tree")
+        store = os.path.join(tmp, "store")
+        for i in range(5):
+            _write(os.path.join(tree, f"in{i}.txt"), f"v{i}\n")
+        _write(os.path.join(tree, "chk.py"), """import os
+for i in range(5):
+    with open(f"in{i}.txt") as f:
+        f.read()
+os.listdir(".")
+print("ok")
+""")
+        cache = C.DoorResultCache(store, mode="shadow")
+        env = _clean_env()
+        out = cache.run_with_cache("chk.py", (), tree, env, _make_runner(tree, "chk.py"))
+        check(out.status == "recorded", f"memo setup recorded ({out.status}, {out.reason})")
+        bpath = cache._bucket_path("chk.py", (), C.platform_fingerprint())
+        base = cache._load_bucket(bpath)[0]
+        n_files = len(base["manifest"]["files"])
+        bucket = []
+        for i in range(C.MAX_RECORDS_PER_BUCKET):     # older versions of the last input: each record misses on it
+            rec = json.loads(json.dumps(base))
+            rec["id"] = f"old{i}"
+            last = sorted(rec["manifest"]["files"])[-1]
+            rec["manifest"]["files"][last] = dict(rec["manifest"]["files"][last], sha256=f"{i:064d}")
+            bucket.append(rec)
+        C._atomic_write_json(bpath, bucket)
+        calls = {"file": 0, "list": 0}
+        real_ff, real_lf = C.file_fingerprint, C.listing_fingerprint
+
+        def ff(path):
+            calls["file"] += 1
+            return real_ff(path)
+
+        def lf(path, names_filter=None):
+            calls["list"] += 1
+            return real_lf(path, names_filter)
+
+        C.file_fingerprint, C.listing_fingerprint = ff, lf
+        try:
+            st, rec, why = cache.lookup("chk.py", (), tree, env)
+        finally:
+            C.file_fingerprint, C.listing_fingerprint = real_ff, real_lf
+        check(st == "miss" and why.startswith("file_mismatch:"), f"memo bucket misses on the changed input ({st}, {why})")
+        check(calls["file"] == n_files, f"lookup fingerprints each of {n_files} inputs once (took {calls['file']})")
+        check(calls["list"] <= 1, f"lookup lists the tree's directory at most once (took {calls['list']})")
+        bucket[3] = base                                # one matching record still hits, with the shared readings
+        C._atomic_write_json(bpath, bucket)
+        st2, rec2, _w = cache.lookup("chk.py", (), tree, env)
+        check(st2 == "hit" and rec2["id"] == base["id"], f"memo lookup still finds the matching record ({st2})")
+        _write(os.path.join(tree, "in0.txt"), "changed\n")
+        st3, _r3, why3 = cache.lookup("chk.py", (), tree, env)
+        check(st3 == "miss", f"a later lookup sees an input changed since the last one ({st3}, {why3})")
+
+
 def main():
     t_shadow_mode_verifies_and_evicts_disagreement()
     t_missing_probed_file_appearing_invalidates()
@@ -786,6 +845,7 @@ def main():
     t_dead_lease_worker_reads_miss_not_green()
     t_artifact_producing_check_not_reused_without_artifact()
     t_publish_retries_isolated_whole_tree_checks()
+    t_lookup_fingerprints_each_input_once()
     print(f"{'FAIL' if FAILS else 'ok'}: selftest_door_result_cache - {len(FAILS)} failed")
     return 1 if FAILS else 0
 
