@@ -16814,3 +16814,12 @@ Outcome: CLEAN
 - what: Read all three files whole beside `stage_host.py`, `maturation_autonomy.py`, `run_host.py`, `detached_helper.py`, `walk_stage.py`, and `selftest_walk_stage.py`. `style_door.py` reads GREEN across all three paths. `boundary_check.py` covers 17/17 stage-host and 35/35 walk-stage promises. `selftest_stage_host.py` passes (`ALL PASS`) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat, and `--mutants` catches 8/8 planted faults. `selftest_walk_stage.py` passes (`0 fail`) under `RM_LIVE_SETTINGS_GUARD=1`. Verified every cited path, symbol, timeout, and the new rebuild-tail promise against current code. Found no broken promise, test gap, wrong claim, or form fault. Marked all three files clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec 16 13:08:39 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `7af3835b1 -> c0e3fa57c`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2803 matched`: `src/RimMandrake/rimflow/selftest_stage_host.py`), Kind 4 `rulings.csv` (336 BARE rows, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
