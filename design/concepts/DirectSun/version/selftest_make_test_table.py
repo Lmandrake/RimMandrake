@@ -61,7 +61,11 @@ def cover_scene_entry_is_detected():
         return real_open(file, *args, **kwargs)
 
     with patch("builtins.open", open_without_cover_entry):
-        assert maker()["out"]["tests"][row]["entry_written"] is False, row
+        ns = maker()
+        assert ns["out"]["tests"][row]["entry_written"] is False, row
+        bars = {b["id"]: b for b in ns["finish"](passed)["bars"]}
+        for bar_id in ("inv_cover", "cover_takes_sun"):
+            assert bars[bar_id]["every_decider_runnable_today"] is False, bar_id
 
 
 def bar_sources_name_files():
