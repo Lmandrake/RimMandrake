@@ -1,0 +1,427 @@
+{
+  "ticket": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS",
+  "checked_at": "2026-12-15T21:12:38.181684-08:00",
+  "checked_head": "541e67669cd49a6930d4c7d2ee34d4bb980bf2d9",
+  "scope": "Existing thirteen commissioned whole sets; no new drawing or source-code changes.",
+  "clone_repair": "Materialized tracked ticket PNG files excluded by scratch-clone sparse checkout.",
+  "external_state": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/state.json",
+  "external_state_sha256": "3cbb06fb460ee0b9d8ad43be8e2bac36b29299b322c22522fe60d91da51131a0",
+  "external_state_written": false,
+  "sets": [
+    {
+      "subject": "RM_CrimsonOpee_ns",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2/decisions.jsonl",
+      "decision_log_sha256": "14477c1d37c462b7d232fdb2ec39cfe7dfdac293f612e978ad541ff053330f1a",
+      "facings": {
+        "east": {
+          "installed": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_east.png",
+          "sha256": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+          "judged_sha256": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f",
+          "production_sha256": "b610b937b7c2361bc7f22f559d62b10ff22efa7ee2f976e6475abe5463dc441f"
+        },
+        "south": {
+          "installed": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_south.png",
+          "sha256": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d",
+          "judged_sha256": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d",
+          "production_sha256": "f322392bd1f857efdc15635daf8d737021aedf040abaf7e0c5df3e3a2252360d"
+        },
+        "north": {
+          "installed": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee_north.png",
+          "sha256": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6",
+          "judged_sha256": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6",
+          "production_sha256": "c177a886ade867cbbfac1f56db9875a4a4a2eafa2b70d9301e5ede77351136c6"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RM_Huldu_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief/decisions.jsonl",
+      "decision_log_sha256": "0d91609fa05075a0068eae3aa9fe8185b0b0dfc1993923a7aebdbfe0afcdd3b6",
+      "facings": {
+        "east": {
+          "installed": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Huldu/RM_Huldu_east.png",
+          "sha256": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96",
+          "judged_sha256": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96",
+          "production_sha256": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96"
+        },
+        "south": {
+          "installed": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Huldu/RM_Huldu_south.png",
+          "sha256": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18",
+          "judged_sha256": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18",
+          "production_sha256": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18"
+        },
+        "north": {
+          "installed": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Huldu/RM_Huldu_north.png",
+          "sha256": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946",
+          "judged_sha256": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946",
+          "production_sha256": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2/decisions.jsonl",
+      "decision_log_sha256": "c7fb2b3156bbe7f3fc8b625f59c73951841cdf916c07ed8855fbfbcf35404b7d",
+      "facings": {
+        "east": {
+          "installed": "src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_east.png",
+          "sha256": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc",
+          "judged_sha256": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc",
+          "production_sha256": "290d5c510eb15ac3439db61a1e5d1ac6abed1e1fb7fae38a051301605f2eb3dc"
+        },
+        "south": {
+          "installed": "src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_south.png",
+          "sha256": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae",
+          "judged_sha256": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae",
+          "production_sha256": "9944a5b2eccca5529146c2f4f70697b7bb56c390a9c4b900788b7b500adcc1ae"
+        },
+        "north": {
+          "installed": "src/RimMandrake/CrackedLands/Textures/Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_north.png",
+          "sha256": "b29e3d83d6377f8223503ce83b851c6a549663b974cbe1406b9d65ea101e8c86",
+          "judged_sha256": "b29e3d83d6377f8223503ce83b851c6a549663b974cbe1406b9d65ea101e8c86",
+          "production_sha256": "b29e3d83d6377f8223503ce83b851c6a549663b974cbe1406b9d65ea101e8c86"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RM_Siezer_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2/decisions.jsonl",
+      "decision_log_sha256": "00bd59f2ded419e00662d6e1cf7bd224ae1ed126c057711af1f5a70decf64f9c",
+      "facings": {
+        "east": {
+          "installed": "src/RimMandrake/Miasma/Textures/Things/Pawn/Animal/RM_Siezer/RM_Siezer_east.png",
+          "sha256": "597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f",
+          "judged_sha256": "597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f",
+          "production_sha256": "597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f"
+        },
+        "south": {
+          "installed": "src/RimMandrake/Miasma/Textures/Things/Pawn/Animal/RM_Siezer/RM_Siezer_south.png",
+          "sha256": "68aa5b53d122f45a9439a9678de45838e735464cdff0fbb71c6aea07cf91a27c",
+          "judged_sha256": "68aa5b53d122f45a9439a9678de45838e735464cdff0fbb71c6aea07cf91a27c",
+          "production_sha256": "68aa5b53d122f45a9439a9678de45838e735464cdff0fbb71c6aea07cf91a27c"
+        },
+        "north": {
+          "installed": "src/RimMandrake/Miasma/Textures/Things/Pawn/Animal/RM_Siezer/RM_Siezer_north.png",
+          "sha256": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf",
+          "judged_sha256": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf",
+          "production_sha256": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RM_Sytheclaw__dessicated_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated/decisions.jsonl",
+      "decision_log_sha256": "e16926e81712f1b21811d76e388ad9927a31176eb66dbb1dc97d713ae9c36520",
+      "facings": {
+        "east": {
+          "installed": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_east.png",
+          "sha256": "d1afda3f17803e83afba6e614baff600e0af25249e931fce3f8dad92b21d19bc",
+          "judged_sha256": "d1afda3f17803e83afba6e614baff600e0af25249e931fce3f8dad92b21d19bc",
+          "production_sha256": "d1afda3f17803e83afba6e614baff600e0af25249e931fce3f8dad92b21d19bc"
+        },
+        "south": {
+          "installed": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_south.png",
+          "sha256": "45f0dad88845007092c3aa48ae5dfb1d19b8f01df4c307e9dc3057c48119119b",
+          "judged_sha256": "45f0dad88845007092c3aa48ae5dfb1d19b8f01df4c307e9dc3057c48119119b",
+          "production_sha256": "45f0dad88845007092c3aa48ae5dfb1d19b8f01df4c307e9dc3057c48119119b"
+        },
+        "north": {
+          "installed": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_north.png",
+          "sha256": "bb817a09c3b8a85e4c5f9c61f14a62f0174a3e67c7c4aaa8285794c9217095c4",
+          "judged_sha256": "bb817a09c3b8a85e4c5f9c61f14a62f0174a3e67c7c4aaa8285794c9217095c4",
+          "production_sha256": "bb817a09c3b8a85e4c5f9c61f14a62f0174a3e67c7c4aaa8285794c9217095c4"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RSW_Blarth__Blarth_Swimming_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2/decisions.jsonl",
+      "decision_log_sha256": "52d03d097f5b22f4a56c70819bc69e3e4e3aa5bf43b5fcb806244c4003859424",
+      "facings": {
+        "east": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Blarth/Blarth_Swimming_east.png",
+          "sha256": "4a4c1a0c904ad3754687c35ca4c67f89036e83cebf69ec27339107f9c0b5ab01",
+          "judged_sha256": "4a4c1a0c904ad3754687c35ca4c67f89036e83cebf69ec27339107f9c0b5ab01",
+          "production_sha256": "4a4c1a0c904ad3754687c35ca4c67f89036e83cebf69ec27339107f9c0b5ab01"
+        },
+        "south": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Blarth/Blarth_Swimming_south.png",
+          "sha256": "f8ca533a609e1aad4e7b611c09a11eaa64c53f4373cbf45185f006fb74d48782",
+          "judged_sha256": "f8ca533a609e1aad4e7b611c09a11eaa64c53f4373cbf45185f006fb74d48782",
+          "production_sha256": "f8ca533a609e1aad4e7b611c09a11eaa64c53f4373cbf45185f006fb74d48782"
+        },
+        "north": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Blarth/Blarth_Swimming_north.png",
+          "sha256": "363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97",
+          "judged_sha256": "363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97",
+          "production_sha256": "363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RSW_Bursa__Bursa_Swimming_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed/decisions.jsonl",
+      "decision_log_sha256": "51d381cab18b367385e03dd1776dda6fa05d6765798a8ecc2a09ef81071e446e",
+      "facings": {
+        "east": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Bursa/Bursa_Swimming_east.png",
+          "sha256": "58925885953132a423c265050b3387a4eaed3a00d407051f3419c20b81e82d6c",
+          "judged_sha256": "58925885953132a423c265050b3387a4eaed3a00d407051f3419c20b81e82d6c",
+          "production_sha256": "58925885953132a423c265050b3387a4eaed3a00d407051f3419c20b81e82d6c"
+        },
+        "south": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Bursa/Bursa_Swimming_south.png",
+          "sha256": "5e2f8c1a82f688878bdd4c1b5f259da7f63725ae950bfddf29ef06e09d4b7d0d",
+          "judged_sha256": "5e2f8c1a82f688878bdd4c1b5f259da7f63725ae950bfddf29ef06e09d4b7d0d",
+          "production_sha256": "5e2f8c1a82f688878bdd4c1b5f259da7f63725ae950bfddf29ef06e09d4b7d0d"
+        },
+        "north": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Bursa/Bursa_Swimming_north.png",
+          "sha256": "4443a7d3c46746f2e548dd9e9f789a7dca545e1138479f5691b3433a57eca276",
+          "judged_sha256": "4443a7d3c46746f2e548dd9e9f789a7dca545e1138479f5691b3433a57eca276",
+          "production_sha256": "4443a7d3c46746f2e548dd9e9f789a7dca545e1138479f5691b3433a57eca276"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RSW_Dragonsnake__Dragonsnake_A_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1/decisions.jsonl",
+      "decision_log_sha256": "f872b7cfedf662977d56a50c74726c85fe805db1d708211a4b4fac752007131f",
+      "facings": {
+        "east": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_east.png",
+          "sha256": "c643cb5ff724f0f285e1f9e095c8456e9d5766b06d853bfa4ec25aab65141ce2",
+          "judged_sha256": "c643cb5ff724f0f285e1f9e095c8456e9d5766b06d853bfa4ec25aab65141ce2",
+          "production_sha256": "c643cb5ff724f0f285e1f9e095c8456e9d5766b06d853bfa4ec25aab65141ce2"
+        },
+        "south": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_south.png",
+          "sha256": "c7c3ddb68fb7ff2c300bbcbffff0a73664b99f7c10c337d472ba3ec00bf51e41",
+          "judged_sha256": "c7c3ddb68fb7ff2c300bbcbffff0a73664b99f7c10c337d472ba3ec00bf51e41",
+          "production_sha256": "c7c3ddb68fb7ff2c300bbcbffff0a73664b99f7c10c337d472ba3ec00bf51e41"
+        },
+        "north": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_north.png",
+          "sha256": "9c28db3a03946d3656892bebcf531974a5d9e278c8a0ca4ef9c5e911a32eedb3",
+          "judged_sha256": "9c28db3a03946d3656892bebcf531974a5d9e278c8a0ca4ef9c5e911a32eedb3",
+          "production_sha256": "9c28db3a03946d3656892bebcf531974a5d9e278c8a0ca4ef9c5e911a32eedb3"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RSW_Dragonsnake__Dragonsnake_B_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_B_n_whole_20261215_r1/decisions.jsonl",
+      "decision_log_sha256": "f3020d12e3071487b50cbe49bcc3ecd0c09a4d35148f2a8542fe836de11012a9",
+      "facings": {
+        "east": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_B_east.png",
+          "sha256": "5b600df2b9fb95086a5ccc49deb4b6a7144673dffd021a9d65ab6df97d4d295c",
+          "judged_sha256": "5b600df2b9fb95086a5ccc49deb4b6a7144673dffd021a9d65ab6df97d4d295c",
+          "production_sha256": "5b600df2b9fb95086a5ccc49deb4b6a7144673dffd021a9d65ab6df97d4d295c"
+        },
+        "south": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_B_south.png",
+          "sha256": "c9d38599a0e4d86c30c27c0b6ffcb0fd3600eb4cd1c2bdae73e1ad30b78af915",
+          "judged_sha256": "c9d38599a0e4d86c30c27c0b6ffcb0fd3600eb4cd1c2bdae73e1ad30b78af915",
+          "production_sha256": "c9d38599a0e4d86c30c27c0b6ffcb0fd3600eb4cd1c2bdae73e1ad30b78af915"
+        },
+        "north": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_B_north.png",
+          "sha256": "a40bb58978fb35620f31e447ca19aaf56f5ce0cd62e38326c94bcf9037227ef3",
+          "judged_sha256": "a40bb58978fb35620f31e447ca19aaf56f5ce0cd62e38326c94bcf9037227ef3",
+          "production_sha256": "a40bb58978fb35620f31e447ca19aaf56f5ce0cd62e38326c94bcf9037227ef3"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RSW_Dragonsnake__Dragonsnake_C_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_C_n_whole_20261215_r1/decisions.jsonl",
+      "decision_log_sha256": "a5e1cd86aabada345050706e27d1ea4dce739eac07260caefc4f4140a4b3a6ec",
+      "facings": {
+        "east": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_C_east.png",
+          "sha256": "3388725cfa93031219d8c3a53d76b9a35abda28ea49194d81af10084e678bd04",
+          "judged_sha256": "3388725cfa93031219d8c3a53d76b9a35abda28ea49194d81af10084e678bd04",
+          "production_sha256": "3388725cfa93031219d8c3a53d76b9a35abda28ea49194d81af10084e678bd04"
+        },
+        "south": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_C_south.png",
+          "sha256": "d6518abb8c1319e9df2aa81a291e8fc996361e2df82439393047c9c40c973843",
+          "judged_sha256": "d6518abb8c1319e9df2aa81a291e8fc996361e2df82439393047c9c40c973843",
+          "production_sha256": "d6518abb8c1319e9df2aa81a291e8fc996361e2df82439393047c9c40c973843"
+        },
+        "north": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_C_north.png",
+          "sha256": "4ee8a3c6455c6372253704271dd0d4e92d874c16da73c8362a2119d7d5f1570b",
+          "judged_sha256": "4ee8a3c6455c6372253704271dd0d4e92d874c16da73c8362a2119d7d5f1570b",
+          "production_sha256": "4ee8a3c6455c6372253704271dd0d4e92d874c16da73c8362a2119d7d5f1570b"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RSW_Dragonsnake__Dragonsnake_D_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_D_n_whole_20261215_r1/decisions.jsonl",
+      "decision_log_sha256": "0a70783d461b162c4be2db1a1eba0b6580f54ec0b5f28c08c654ec1eb7d6cf08",
+      "facings": {
+        "east": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_east.png",
+          "sha256": "f6043d75d3e214aa334eefd818156992b7a3476182de16329d60f196beb85c15",
+          "judged_sha256": "f6043d75d3e214aa334eefd818156992b7a3476182de16329d60f196beb85c15",
+          "production_sha256": "f6043d75d3e214aa334eefd818156992b7a3476182de16329d60f196beb85c15"
+        },
+        "south": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_south.png",
+          "sha256": "b9e0c884461fcdf39f6d9c5cdcf23c8499535733042c73882ea16f6a5af68075",
+          "judged_sha256": "b9e0c884461fcdf39f6d9c5cdcf23c8499535733042c73882ea16f6a5af68075",
+          "production_sha256": "b9e0c884461fcdf39f6d9c5cdcf23c8499535733042c73882ea16f6a5af68075"
+        },
+        "north": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_D_north.png",
+          "sha256": "1703e742666b14ac818396f1478bf56a6a0b9948113ef80fe7226344d8f200b2",
+          "judged_sha256": "1703e742666b14ac818396f1478bf56a6a0b9948113ef80fe7226344d8f200b2",
+          "production_sha256": "1703e742666b14ac818396f1478bf56a6a0b9948113ef80fe7226344d8f200b2"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RSW_Falumpaset__FalumpasetE",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1/decisions.jsonl",
+      "decision_log_sha256": "0004438945255cd6041cba29a1e71e4bbdb6bebe43bef3d51ac12cbfa7f0304e",
+      "facings": {
+        "east": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Falumpaset/FalumpasetE_east.png",
+          "sha256": "6b9cdd6f8ab3384f61fa70c21ae1a0df35a7374efde904433e3d4768c5c41400",
+          "judged_sha256": "6b9cdd6f8ab3384f61fa70c21ae1a0df35a7374efde904433e3d4768c5c41400",
+          "production_sha256": "6b9cdd6f8ab3384f61fa70c21ae1a0df35a7374efde904433e3d4768c5c41400"
+        },
+        "south": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Falumpaset/FalumpasetE_south.png",
+          "sha256": "a8cb76ef7c0f7079bea112c444b36e162f2c0d76d2e460d6db07a1aa2feda515",
+          "judged_sha256": "a8cb76ef7c0f7079bea112c444b36e162f2c0d76d2e460d6db07a1aa2feda515",
+          "production_sha256": "a8cb76ef7c0f7079bea112c444b36e162f2c0d76d2e460d6db07a1aa2feda515"
+        },
+        "north": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Falumpaset/FalumpasetE_north.png",
+          "sha256": "d6da0d6d05d109053097c5eb07659f7562b3a4b3713fefb09412f56584a83eaf",
+          "judged_sha256": "d6da0d6d05d109053097c5eb07659f7562b3a4b3713fefb09412f56584a83eaf",
+          "production_sha256": "d6da0d6d05d109053097c5eb07659f7562b3a4b3713fefb09412f56584a83eaf"
+        }
+      },
+      "check_row": "ACCEPT"
+    },
+    {
+      "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+      "kind": "whole",
+      "done": "ACCEPT",
+      "decision_log": "infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2/decisions.jsonl",
+      "decision_log_sha256": "ec98a80f0afd8653f60a26757f997e638edb5575d519c0abb2a7c4b2a1a5e7ae",
+      "facings": {
+        "east": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Gullipud/Gullipud_Swimming_east.png",
+          "sha256": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8",
+          "judged_sha256": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8",
+          "production_sha256": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8"
+        },
+        "south": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Gullipud/Gullipud_Swimming_south.png",
+          "sha256": "6cbb472bc0e9881573dfa74650eeb45c1592af6b5dfd97660237197b69d7fdfb",
+          "judged_sha256": "6cbb472bc0e9881573dfa74650eeb45c1592af6b5dfd97660237197b69d7fdfb",
+          "production_sha256": "6cbb472bc0e9881573dfa74650eeb45c1592af6b5dfd97660237197b69d7fdfb"
+        },
+        "north": {
+          "installed": "src/RimStarWars/SWBestiary/Textures/swanimals/Gullipud/Gullipud_Swimming_north.png",
+          "sha256": "ae4df914547572e1e5a7599b4dc0e950576be658e3717c7d5bfa5fd7e7ef9ac9",
+          "judged_sha256": "ae4df914547572e1e5a7599b4dc0e950576be658e3717c7d5bfa5fd7e7ef9ac9",
+          "production_sha256": "ae4df914547572e1e5a7599b4dc0e950576be658e3717c7d5bfa5fd7e7ef9ac9"
+        }
+      },
+      "check_row": "ACCEPT"
+    }
+  ],
+  "binding_checks": [
+    {
+      "case": "whole production sets",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "output": "whole sets verified 13 of 13\n\n",
+      "external_state_written": false
+    },
+    {
+      "case": "view-only state",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "output": "whole sets verified 12 of 13\nRSW_Blarth__Blarth_Swimming_n: not a whole-set ACCEPT\n",
+      "external_state_written": false
+    },
+    {
+      "case": "unjudged picture hash",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "output": "whole sets verified 12 of 13\nRSW_Blarth__Blarth_Swimming_n: installed pictures lack production hash binding\n",
+      "external_state_written": false
+    }
+  ],
+  "regression": {
+    "command": "python3 src/RimMandrake/Utils/art_eval/selftest_facing_redraw_batch_check.py",
+    "exit_code": 0,
+    "stdout": "PASS mirror_compares_visible_colour: exact mirror passes, changed colour and alpha fail\n",
+    "stderr": ""
+  },
+  "outcome": {
+    "command": "python3 src/RimMandrake/rimflow/list_shape.py holds FACING_CAPPED_REDRAW_STUBBORN_NORTHS",
+    "exit_code": 1,
+    "stdout": "the young fambaa replacement has the owner decision: routed to owner (Choose the young fambaa set on the canon comparison sheet documented in design/RimMandrake/facing_capped_last_card_2026-12-12.md. Replacement of the three kept pictures is the owner act 2.); resumes on his choice on the young fambaa sheet, then art install of the chosen pictures\nthe thirteen commissioned slots are whole sets with production accepts and their judged images installed: holds (cmd:python3 -c 'import json,sys\nfrom pathlib import Path\nsys.path.insert(0,'\"'\"'src/RimMandrake/Utils/art_eval'\"'\"')\nimport facing_redraw_batch_check as F\nrepo=Path.cwd();state=json.load(open('\"'\"'/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/state.json'\"'\"'));chains=F.live_chains(repo);bad=[]\nkeys=['\"'\"'RM_CrimsonOpee_ns'\"'\"', '\"'\"'RM_Huldu_n'\"'\"', '\"'\"'RM_Irqit__RM_Irqit_RM_Irqit_n'\"'\"', '\"'\"'RM_Siezer_n'\"'\"', '\"'\"'RM_Sytheclaw__dessicated_n'\"'\"', '\"'\"'RSW_Blarth__Blarth_Swimming_n'\"'\"', '\"'\"'RSW_Bursa__Bursa_Swimming_n'\"'\"', '\"'\"'RSW_Dragonsnake__Dragonsnake_A_n'\"'\"', '\"'\"'RSW_Dragonsnake__Dragonsnake_B_n'\"'\"', '\"'\"'RSW_Dragonsnake__Dragonsnake_C_n'\"'\"', '\"'\"'RSW_Dragonsnake__Dragonsnake_D_n'\"'\"', '\"'\"'RSW_Falumpaset__FalumpasetE'\"'\"', '\"'\"'RSW_Gullipud__Gullipud_Swimming_n'\"'\"']\nfor k in keys:\n v=state[k]\n if v.get('\"'\"'done'\"'\"')!='\"'\"'ACCEPT'\"'\"' or v.get('\"'\"'kind'\"'\"')!='\"'\"'whole'\"'\"':bad.append(k+'\"'\"': not a whole-set ACCEPT'\"'\"');continue\n meta=v.get('\"'\"'whole_set_acceptance'\"'\"') or {};rid=meta.get('\"'\"'run'\"'\"');log=repo/'\"'\"'infrastructure/state/art_eval/runs'\"'\"'/str(rid)/'\"'\"'decisions.jsonl'\"'\"'\n if not log.is_file():bad.append(k+'\"'\"': missing production verdict'\"'\"');continue\n records=[json.loads(l) for l in log.read_text().splitlines() if l.strip()];r=records[-1]\n if r.get('\"'\"'decision'\"'\"')!='\"'\"'ACCEPT'\"'\"' or r.get('\"'\"'subject'\"'\"')!=k or r.get('\"'\"'target_texpath'\"'\"')!=v['\"'\"'row'\"'\"']['\"'\"'target_texpath'\"'\"'] or not {'\"'\"'east'\"'\"','\"'\"'south'\"'\"','\"'\"'north'\"'\"'}<=set(r.get('\"'\"'source_files'\"'\"',{})):bad.append(k+'\"'\"': verdict does not bind the full slot'\"'\"');continue\n if json.loads((log.parent/'\"'\"'run.json'\"'\"').read_text()).get('\"'\"'test'\"'\"') is not False or any(F.sha(v['\"'\"'judged'\"'\"'][f])!=r['\"'\"'source_sha256'\"'\"'].get(f) or F.sha(v['\"'\"'judged'\"'\"'][f])!=meta.get('\"'\"'source_sha256'\"'\"',{}).get(f) for f in ('\"'\"'east'\"'\"','\"'\"'south'\"'\"','\"'\"'north'\"'\"')):bad.append(k+'\"'\"': installed pictures lack production hash binding'\"'\"');continue\n status,detail=F.check_row(repo,v,'\"'\"'west'\"'\"' in v.get('\"'\"'judged'\"'\"',{}),chains)\n if status!='\"'\"'ACCEPT'\"'\"':bad.append(k+'\"'\"': '\"'\"'+status+'\"'\"' '\"'\"'+str(detail))\nprint('\"'\"'whole sets verified'\"'\"',len(keys)-len(bad),'\"'\"'of'\"'\"',len(keys));print('\"'\"'\\n'\"'\"'.join(bad));sys.exit(1 if bad else 0)\n') whole sets verified 13 of 13\nFAILS: FACING_CAPPED_REDRAW_STUBBORN_NORTHS\n",
+    "stderr": ""
+  },
+  "remaining_route": {
+    "name": "the young fambaa replacement has the owner decision",
+    "effect": null,
+    "fooled_by": null,
+    "route": {
+      "who": "owner",
+      "ask": "Choose the young fambaa set on the canon comparison sheet documented in design/RimMandrake/facing_capped_last_card_2026-12-12.md. Replacement of the three kept pictures is the owner act 2.",
+      "resumes": "his choice on the young fambaa sheet, then art install of the chosen pictures"
+    }
+  },
+  "owner_choice": "Requested in the current chat; no answer recorded.",
+  "art_landings": [
+    "62d2fdb9092720b6c70ed335c620b7bee2755dfb",
+    "c0ef3747aeda2a051edce692d0d8dcc7b01318fb",
+    "a644a8f8dad7522fd8fc03951599035339ea4a1b"
+  ]
+}
