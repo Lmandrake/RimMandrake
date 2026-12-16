@@ -426,14 +426,21 @@ def entry_texts(d, read=None):
     """-> {key: the entry as the program renders it to a judge (a sheet section's text, else json.dumps with
     ensure_ascii False, as delta_prompt shows it), whitespace collapsed}. Stored on every verdict as `entry_text`, so the
     next look can tell a passage a repair changed from one that only sits in a changed entry."""
-    return {k: flat(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))
-            for k, v in entries(d, read).items()}
+    return _entry_texts(entries(d, read))
+
+
+def _entry_texts(ent):
+    return {k: flat(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)) for k, v in ent.items()}
 
 
 def entry_hashes(d, read=None):
+    return _entry_hashes(entries(d, read))
+
+
+def _entry_hashes(ent):
     import hashlib
     return {k: hashlib.sha256(json.dumps(v, sort_keys=True).encode()).hexdigest()[:16]
-            for k, v in entries(d, read).items()}
+            for k, v in ent.items()}
 
 
 def number_gaps(gaps):
@@ -476,7 +483,7 @@ def delta_plan(d, prior, read=None):
             and all(isinstance(g, dict) and g.get("gid") for g in prior.get("gaps") or [])):
         return None
     now_ents = entries(d, read)
-    now_h = entry_hashes(d, read)
+    now_h = _entry_hashes(now_ents)
     old_h = prior["hashes"]
     changed = sorted(k for k in set(old_h) | set(now_h) if old_h.get(k) != now_h.get(k))
     claims, refused = fix_claims(d, prior)
@@ -1989,8 +1996,10 @@ def _judge(d, repo, runner, timeout, now, charge, reader, unit):
     prior = prior_verdict(d)
     dp = delta_plan(d, prior)
     ids = dp["ids"] if dp is not None else required_ids(d, tree)
-    hashes = entry_hashes(d)
-    texts = entry_texts(d)
+    ent = entries(d)
+    hashes = _entry_hashes(ent)
+    texts = _entry_texts(ent)
+    del ent
     # the repair check (7_same_problem_rule.md): every look on a refusing prior verdict whose gaps carry their numbers
     slotted = bool(prior and prior.get("verdict") == "not_covered" and all(
         isinstance(g, dict) and g.get("gid") for g in prior.get("gaps") or []))
@@ -2312,12 +2321,13 @@ def _judge(d, repo, runner, timeout, now, charge, reader, unit):
             tree2, tree_err = CT.load(d), None
         except (OSError, ValueError) as e:
             tree2, tree_err = None, e
+        after = fresh_key(d, tree2) if tree_err is None and not missing else None
         if tree_err is not None:
             rec["error"] = "tree.json could not be read when the judge answered (%s): not signed" % tree_err
         elif missing:
             rec["error"] = "a covered verdict with no row for %s is not a covered verdict: not signed" % ", ".join(missing)
-        elif fresh_key(d, tree2) != before:
-            moved = [fn for fn, h in before[2].items() if fresh_key(d, tree2)[2].get(fn) != h]
+        elif after != before:
+            moved = [fn for fn, h in before[2].items() if after[2].get(fn) != h]
             rec["error"] = "the %s changed while the judge read it: not signed" % (
                 ", ".join(moved) if moved else "tree or sheet")
         elif rec.get("gaps"):

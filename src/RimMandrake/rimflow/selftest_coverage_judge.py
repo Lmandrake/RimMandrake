@@ -11,6 +11,8 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
+from collections import Counter
 
 FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
@@ -229,9 +231,52 @@ def bare(gaps):
     return [{k: v for k, v in g.items() if k not in ("new_since", "judge_said", "since", "gid")} for g in gaps]
 
 
+def t_judge_shares_entry_renderings(root, runner_of):
+    d = concept(os.path.join(root, "shared-entry-read"))
+    with patch.object(CJ, "entries", wraps=CJ.entries) as reads:
+        rec, _ = CJ.run(d, root, runner_of(answer("covered")), charge=False)
+    check("judge-shares-entry-renderings", reads.call_count == 1 and rec["signed"],
+          {"entry_reads": reads.call_count, "signed": rec["signed"]})
+
+
+def t_delta_plan_reads_each_input_once(root):
+    d = concept(os.path.join(root, "single-read"))
+    prior = {"judge": "rm-coverage-judge-fixture", "verdict": "not_covered",
+             "hashes": CJ.entry_hashes(d), "gaps": [], "checklist": []}
+    with open(os.path.join(d, "sheet.md"), "w") as f:
+        f.write("changed sheet\n")
+    expected = {"claims": [], "refused": [], "changed": ["sheet:"], "against": prior["judge"],
+                "prior_checklist": [], "entries": {"sheet:": "changed sheet"}, "ids": [],
+                "claimed_gaps": [], "carried": [], "loose": True}
+    reads = Counter()
+
+    def read(name):
+        reads[name] += 1
+        return CJ._read_text(d, name)
+
+    got = CJ.delta_plan(d, prior, read=read)
+    check("delta-plan-reads-each-input-once", got == expected and got["changed"] == ["sheet:"]
+          and reads == Counter({name: 1 for name in CJ.INPUT_FILES}), dict(reads))
+
+
+def t_changed_covered_inputs_are_read_once(root, runner_of):
+    d = concept(os.path.join(root, "changed-covered-read"))
+
+    def edit_sheet():
+        with open(os.path.join(d, "sheet.md"), "a") as f:
+            f.write("more\n")
+
+    with patch.object(CJ, "fresh_key", wraps=CJ.fresh_key) as reads:
+        rec, _ = CJ.run(d, root, runner_of(answer("covered"), edit_sheet), charge=False)
+    # Start, answer-time movement check, and final signing check are different observations.
+    # Listing the moved files uses that final observation, with no further reads.
+    check("changed-covered-inputs-are-read-once", reads.call_count == 3 and not rec["signed"]
+          and rec.get("error") == "the sheet.md changed while the judge read it: not signed",
+          {"fresh_reads": reads.call_count, "error": rec.get("error"), "signed": rec["signed"]})
+
+
 def main():
     CJ.CONTRACT = False   # bare gaps test another rule; the refusal record is selftest_coverage_refusal_record
-    CJ.delta_plan = lambda d, prior, read=None: None   # the full judge's loop; the delta re-judge is selftest_coverage_delta
     DS.owner_away = lambda: (False, "selftest: attended")   # the real presence must not move this test
     saved = (CT.coverage_problem, CT.sign, DS.exam_errors)
     signed, seen = [], {}
@@ -251,6 +296,8 @@ def main():
     env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE")}
     try:
         with tempfile.TemporaryDirectory() as root:
+            t_delta_plan_reads_each_input_once(root)
+            CJ.delta_plan = lambda d, prior, read=None: None   # the full judge's loop; the delta re-judge is selftest_coverage_delta
             prompt_transport(root)
             ops = os.path.join(root, "ops")
             os.makedirs(ops)
@@ -297,6 +344,9 @@ def main():
             def edit_sheet():
                 with open(os.path.join(d, "sheet.md"), "a") as f:
                     f.write("more\n")
+            t_judge_shares_entry_renderings(root, runner_of)
+            t_changed_covered_inputs_are_read_once(root, runner_of)
+            del signed[:]
             rec, _ = CJ.run(d, root, runner_of(answer("covered"), edit_sheet))
             check("covered but the sheet changed meanwhile -> not signed", not rec["signed"] and not signed, rec)
             one_pass(root, calls, runner_of, signed)

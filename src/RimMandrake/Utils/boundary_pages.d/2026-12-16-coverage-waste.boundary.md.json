@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-16-coverage-waste/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_coverage_judge.py"
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "entry-parsing",
+    "class": "problem",
+    "reason": "wasteful",
+    "page_entry": "role_launch.py::coverage_pre/stage5_judge, Designer timer launch at stage 5",
+    "why": "A delta plan read six inputs twice, 12 reads; the judge separately rendered entries twice for hashes and texts. Share the existing local entry dictionary with hash and text formatting; retain no cache.",
+    "fix": "Local repair tested red then green; publication is named in the ledger note.",
+    "refusal": {
+      "family": "code_review",
+      "evidence": [
+        "coverage_judge.py:479-486 and :1996-2003"
+      ],
+      "observed": "A delta plan read six inputs twice, 12 reads; the judge separately rendered entries twice for hashes and texts.",
+      "would_pass": "Return the same plan, hashes, text and signature with six delta input reads and one judge rendering.",
+      "smallest_fix": {
+        "what": "Share the existing local entry dictionary with hash and text formatting; retain no cache.",
+        "attainable": "yes",
+        "cost": "edit"
+      },
+      "criterion_verdict": "sound",
+      "criterion_why": "The counted repeated reads do not contribute a distinct observation or result."
+    }
+  },
+  {
+    "id": "final-freshness",
+    "class": "problem",
+    "reason": "wasteful",
+    "page_entry": "role_launch.py::coverage_pre/stage5_judge, Designer timer launch at stage 5",
+    "why": "A covered answer after a changed sheet took eight fresh_key readings, including five repeated reads inside the moved-file loop. Reuse the final freshness reading while listing moved inputs.",
+    "fix": "Local repair tested red then green; publication is named in the ledger note.",
+    "refusal": {
+      "family": "code_review",
+      "evidence": [
+        "coverage_judge.py:2323-2333"
+      ],
+      "observed": "A covered answer after a changed sheet took eight fresh_key readings, including five repeated reads inside the moved-file loop.",
+      "would_pass": "Keep the changed-sheet refusal and take three distinct freshness readings: start, answer-time, final signing.",
+      "smallest_fix": {
+        "what": "Reuse the final freshness reading while listing moved inputs.",
+        "attainable": "yes",
+        "cost": "edit"
+      },
+      "criterion_verdict": "sound",
+      "criterion_why": "The counted repeated reads do not contribute a distinct observation or result."
+    }
+  }
+]
