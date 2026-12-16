@@ -16583,3 +16583,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/Utils/door_reads_hook/live_settings_guard.py` whole beside `src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py`, `src/RimMandrake/Utils/door_reads_hook/sitecustomize.py`, `src/RimMandrake/rimflow/settings_source.py`, `src/RimMandrake/rimflow/test_process.py`, and `design/specs/2026-11-29-one-control-store/boundary.md` (`a-test-never-reads-a-live-value`). `style_door.py` reads GREEN, `selftest_tests_read_no_live_settings.py` passes (`PASS`) across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat (including symlink alias, `sqlite3.connect` URI, caught `RuntimeError`, runner-module cleanup, and 0 `os.getcwd()` calls on 200 unmatched opens), and `selftest_door_result_cache.py` passes (`0 failed`, confirming startup probes do not leak into cache manifests). Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: Archmagi (nothing)
+
+
+
+## SCAN_UNREAD_PIPELINE publish-small-lane (1 file)   Wed Dec 16 10:02:59 PST 2026
+- files: src/RimMandrake/Utils/selftest_publish_small_lane.py
+- result: TEST GAP
+- what: Read `src/RimMandrake/Utils/selftest_publish_small_lane.py` whole beside `design/specs/2026-12-01-publish-door-delta/boundary.md`, `selftest_publish_delta.py`, `door_timing.py`, `door_reads_refresh.py`, and `publish.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 28 of 28 promises. Found two Reason 2 test gaps: (1) under `small_publish_passes_held_slots`, `t_small_publish_passes_held_slots` never verified that small-lane checks wait for `treecheck_slots.check_slot` (`P.CHECK_GATE`, isolated from `RM_PUBLISH_CHECK_SLOT_HELD`) or that a red pipeline check on the small lane refuses the publish; (2) under `refresh_red_raises_the_door_alarm`, `t_refresh_red_raises_the_alarm_with_its_range` never verified that a real red runs twice (batch + alone) or that a batch-red/solo-green flaky test raises no alarm and keeps its fresh record. Added coverage for all three clauses in `f47c3f487750`, confirmed 3 of 3 planted faults fail (`no_check_slot`, `swallow_red`, `skip_solo_rerun`), and verified `selftest_publish_small_lane.py --mutants` (29 PASS, 16 mutants RED) and `selftest_publish_delta.py` pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Marked clean (`RESULT: 5 left of 2803 matched`).
+- landed: main f47c3f487750 (test gap fix); main (1 clean record and this log entry)
+- machine: Archmagi (nothing)
