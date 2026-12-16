@@ -133,7 +133,7 @@ def ls_tree(rev, path, repo):
 def diff_paths(a, b, repo):
     """Every path touched anywhere across a..b (added, modified, deleted or renamed)."""
     # --no-renames: git diff --name-only prints only the destination on a rename,
-    # hiding e.g. `git mv Foo.cs Foo.cs.bak` from STAMP_INPUT_SUFFIXES.
+    # hiding e.g. `git mv Foo.cs Foo.cs.bak` from the stamp inputs.
     r = subprocess.run(["git", "diff", "--no-renames", "--name-only", "%s..%s" % (a, b)],
                         cwd=repo, capture_output=True, text=True)
     if r.returncode != 0:
@@ -334,18 +334,68 @@ def _exists_at(rev, path, repo):
     return r.returncode == 0
 
 
-# A stamp's verdict reads only the stamp, its csproj, the .cs files it compiles and the DLL's
-# own bytes (recompute_stamp). A range that touches none of these suffixes leaves every stamp's
-# verdict at `b` equal to its verdict at `a`, so check_range has nothing to report. Every
-# recorded @(Compile) item in the repo is a .cs file (2026-12-16: 2,962 recorded lines, all .cs).
-STAMP_INPUT_SUFFIXES = (".cs", ".csproj", ".props", ".targets", ".dll", ".srchash")
+# A stamp's verdict reads only its own inputs (recompute_stamp): the .srchash, the DLL beside it, its
+# "# project:" csproj, every file that csproj resolves for @(Compile) and, through MSBuild, every
+# Directory.Build.* file on the csproj's path. A range that touches none of them leaves every stamp's
+# verdict at `b` equal to its verdict at `a`, so check_range has nothing to report.
+# RIMMANDRAKE_SKIP_DLL_STAMPS_ONLY_OFF_THEIR_REAL_INPUTS: the skip of 41c0bf4684 read a suffix list (.cs,
+# .csproj, ...), a proxy that missed a compiled non-.cs file. It now reads the inputs themselves: each
+# stamp's recorded compile paths are the resolved @(Compile) set it was built from, so the union of the
+# stamps at `a` and `b` names every file a verdict can read, except a file a csproj edit newly adds;
+# so a range that touches a .csproj or a Directory.Build.* file always runs the full check.
+_BUILD_FILE_RE = re.compile(r"(^|/)(Directory\.Build\.[^/]+|[^/]+\.csproj)$", re.IGNORECASE)
+
+
+def stamp_inputs(cat, rev, repo):
+    """-> (paths, glob_dirs) a stamp's verdict at `rev` reads, from the stamps' own text (one BatchCat).
+    glob_dirs: the folders of default-glob projects, whose every .cs is compiled, a new one included."""
+    paths, glob_dirs = set(), set()
+    for stamp in find_stamps(rev, repo):
+        paths.add(stamp)
+        paths.add(stamp[: -len(".srchash")])
+        raw = cat.get("%s:%s" % (rev, stamp))
+        if raw is None:
+            continue
+        lines = raw.decode("utf-8", "replace").splitlines()
+        if not lines or not lines[0].startswith("# project:"):
+            continue                       # MALFORMED: the stamp path itself is in the set
+        csproj = SRC + "/" + _norm(lines[0][len("# project:"):].strip())
+        paths.add(csproj)
+        project_dir = os.path.dirname(csproj)
+        proj = cat.get("%s:%s" % (rev, csproj))
+        m = _ENABLE_DEFAULT_RE.search(proj.decode("utf-8", "replace")) if proj is not None else None
+        if m is None or m.group(1).lower() == "true":
+            glob_dirs.add(project_dir + "/")
+        for ln in lines[1:]:
+            ln = ln.strip()
+            if not ln or ln.startswith("#"):
+                continue
+            _, _, rel = ln.partition(" ")
+            paths.add(__import__("posixpath").normpath(project_dir + "/" + _norm(rel)))
+    return paths, glob_dirs
+
+
+def range_touches_stamp_inputs(cat, a, b, changed, repo):
+    """True when `changed` (a..b, renames split) holds a path some stamp's verdict reads."""
+    changed = {p for p in changed if p.startswith(SRC + "/")}
+    if not changed:
+        return False                       # every stamp input lies under src/ (selftest case 8 reads the repo)
+    if any(_BUILD_FILE_RE.search(p) or p.endswith(".srchash") or (p.endswith(".dll") and "/Assemblies/" in p)
+           for p in changed):
+        return True                        # a csproj, Directory.Build.* or stamp edit can change the input set; an
+        #                                    Assemblies/ DLL is read by the full check even with no stamp (STAMP_MISSING)
+    # no stamp and no csproj changed, so the stamps (and their sets) at `a` are those at `b`: read one side
+    paths, glob_dirs = stamp_inputs(cat, b, repo)
+    if changed & paths:
+        return True
+    return any(p.endswith(".cs") and p.startswith(d) for p in changed for d in glob_dirs)
 
 
 def check_range(cat, a, b, repo):
     changed = diff_paths(a, b, repo)
     # tail_profile REPORT.md 2026-12-16: computing all 121 stamps cost 0.64-0.90 s per push on
     # Archmagi, and 97% of pushes touch no C# or DLL file.
-    if not any(p.endswith(STAMP_INPUT_SUFFIXES) for p in changed):
+    if not range_touches_stamp_inputs(cat, a, b, changed, repo):
         return 0
     # A DELETED dll (present at `a`, gone at `b`) can never disagree with its
     # source -- nothing ships. Flagging it as STAMP_MISSING is a false

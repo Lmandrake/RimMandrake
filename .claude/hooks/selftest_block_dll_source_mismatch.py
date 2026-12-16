@@ -158,7 +158,7 @@ def main():
 
     # 2b. Compiled .cs renamed away to a non-.cs suffix without rebuilding -> deny.
     #     Without --no-renames, `git diff --name-only` emits only the destination
-    #     (.cs.bak), which misses STAMP_INPUT_SUFFIXES and short-circuits to 0.
+    #     (.cs.bak), which no stamp reads, and the range skipped the check.
     g("mv", "src/TestMod/Source/Foo.cs", "src/TestMod/Source/Foo.cs.bak")
     g("commit", "-q", "-m", "rename compiled .cs to .cs.bak without rebuild")
     check("compiled .cs renamed to .cs.bak without rebuild -> deny", DENY)
@@ -225,13 +225,95 @@ def main():
     g("push", "-q")
 
     # 4d. Pre-existing mismatch on origin/main must also allow a later push that
-    #     touches an unrelated .cs file (passes STAMP_INPUT_SUFFIXES and enters
-    #     the stamp loop, exercising result_a.status == result_b.status == MISMATCH).
-    write(os.path.join(work, "src", "Other", "Other.cs"), "// unrelated mod source\n")
-    g("add", "src/Other/Other.cs")
-    g("commit", "-q", "-m", "unrelated .cs on top of the pre-existing mismatch")
-    check("pre-existing mismatch + unrelated .cs change -> allow", ALLOW)
+    #     touches the mismatched project's csproj harmlessly (a csproj edit always runs the
+    #     full check), exercising result_a.status == result_b.status == MISMATCH.
+    write(p["csproj"], CSPROJ + "<!-- a comment -->\n")
+    g("add", "src")
+    g("commit", "-q", "-m", "harmless csproj edit on top of the pre-existing mismatch")
+    check("pre-existing mismatch + harmless csproj edit (full check) -> allow", ALLOW)
     g("push", "-q")
+
+    # 6. RIMMANDRAKE_SKIP_DLL_STAMPS_ONLY_OFF_THEIR_REAL_INPUTS: the skip reads each stamp's real inputs (its
+    #    recorded compile paths, the stamp, the DLL, the csproj, Directory.Build.*), not a suffix list. A project
+    #    that compiles a non-.cs file it names (here Gen.txt), edited without a rebuild, must run the full check.
+    import time as _time
+    g("reset", "-q", "--hard", "origin/main")
+    gen_v1 = "// generated input v1\n"
+    write(p["csproj"], CSPROJ.replace('<Compile Include="Foo.cs" />',
+                                      '<Compile Include="Foo.cs" />\n    <Compile Include="Gen.txt" />'))
+    write(os.path.join(work, "src", "TestMod", "Source", "Gen.txt"), gen_v1)
+    write(p["foo"], FOO_V1)
+    dll6 = b"FAKE-DLL-BYTES-V6"
+    write_bytes(p["dll"], dll6)
+    hs = lambda t: hashlib.sha256(t.encode("utf-8")).hexdigest()  # noqa: E731
+    write(p["stamp"], "# project: TestMod/Source/TestMod.csproj\n# dll: %s\n%s Foo.cs\n%s Gen.txt\n"
+          % (hashlib.sha256(dll6).hexdigest(), hs(FOO_V1), hs(gen_v1)))
+    g("add", "-A", "src/TestMod")
+    g("commit", "-q", "-m", "TestMod compiles Gen.txt; stamp matches")
+    g("push", "-q")
+    write(os.path.join(work, "src", "TestMod", "Source", "Gen.txt"), "// generated input v2, NOT rebuilt\n")
+    g("add", "src/TestMod/Source/Gen.txt")
+    g("commit", "-q", "-m", "edit a non-.cs compiled file without rebuild")
+    check("a non-.cs file the csproj compiles, edited without rebuild -> deny", DENY)
+    g("reset", "-q", "--hard", "origin/main")
+    write(os.path.join(work, "src", "TestMod", "Source", "notes.txt"), "not compiled\n")
+    write(os.path.join(work, "docs.md"), "unrelated\n")
+    g("add", "src/TestMod/Source/notes.txt", "docs.md")
+    g("commit", "-q", "-m", "files no stamp reads")
+    computed.clear()
+    D.recompute_stamp = lambda *a: (computed.append(a[2]), real_recompute(*a))[1]
+    cat = D.BatchCat(work)
+    try:
+        t0 = _time.monotonic()
+        rc = D.check_range(cat, "HEAD~1", "HEAD", work)
+        dt = _time.monotonic() - t0
+    finally:
+        cat.close()
+        D.recompute_stamp = real_recompute
+    print("MEASURE skip path on the fixture: %.3f s" % dt)
+    results.append(("files no stamp reads (even in the project dir) -> no stamp computed", "0 0",
+                    "%d %d" % (rc, len(computed)), "check_range HEAD~1..HEAD (notes.txt, docs.md)"))
+    check("files no stamp reads -> allow", ALLOW)
+    g("reset", "-q", "--hard", "origin/main")
+
+    # 7. A default-glob project (no EnableDefaultCompileItems=false) compiles every .cs in its folder, so a NEW .cs
+    #    added there without a rebuild is a stamp input though no stamp lists it yet -> deny.
+    glob_src = os.path.join(work, "src", "GlobMod", "Source")
+    write(os.path.join(glob_src, "GlobMod.csproj"), CSPROJ.replace(
+        "    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>\n", "").replace(
+        '    <Compile Include="Foo.cs" />\n', ""))
+    write(os.path.join(glob_src, "A.cs"), "// GlobMod A\n")
+    gdll = b"FAKE-GLOBMOD-DLL"
+    write_bytes(os.path.join(work, "src", "GlobMod", "Assemblies", "GlobMod.dll"), gdll)
+    write(os.path.join(work, "src", "GlobMod", "Assemblies", "GlobMod.dll.srchash"),
+          "# project: GlobMod/Source/GlobMod.csproj\n# dll: %s\n%s A.cs\n"
+          % (hashlib.sha256(gdll).hexdigest(), hashlib.sha256(b"// GlobMod A\n").hexdigest()))
+    g("add", "src/GlobMod")
+    g("commit", "-q", "-m", "GlobMod: default-glob project, stamp matches")
+    g("push", "-q")
+    write(os.path.join(glob_src, "B.cs"), "// GlobMod B, NOT rebuilt\n")
+    g("add", "src/GlobMod/Source/B.cs")
+    g("commit", "-q", "-m", "new .cs in a default-glob project without rebuild")
+    check("a new .cs in a default-glob project, without rebuild -> deny", DENY)
+    g("reset", "-q", "--hard", "origin/main")
+
+    # 7b. A NEW DLL under Assemblies/ with no stamp is no stamp's input, yet the full check reads it (STAMP_MISSING).
+    write_bytes(os.path.join(work, "src", "NewMod", "Assemblies", "NewMod.dll"), b"FAKE-NEWMOD-DLL")
+    g("add", "src/NewMod")
+    g("commit", "-q", "-m", "a new DLL with no stamp")
+    check("a new DLL with no stamp -> deny", DENY)
+    g("reset", "-q", "--hard", "origin/main")
+
+    # 8. The skip returns at once for a range outside src/; that holds only while every stamp input of the REAL
+    #    repo lies under src/ (a compile path that climbs out of src/ would be skipped). Read the repo's stamps.
+    real_cat = D.BatchCat(REPO)
+    try:
+        real_paths, _ = D.stamp_inputs(real_cat, "HEAD", REPO)
+    finally:
+        real_cat.close()
+    outside = sorted(x for x in real_paths if not x.startswith("src/"))
+    results.append(("every stamp input of the real repo lies under src/", "[]", str(outside[:5]),
+                    "stamp_inputs(HEAD) over %d paths" % len(real_paths)))
 
     # 5. A non-push git command is never touched by this hook.
     check("non-push command -> allow", ALLOW, cmd="git status")
