@@ -78,7 +78,9 @@ def guard_problems(tmp):
     alias.symlink_to(live)
     for target, program, red, catches in (
         (live, "open(sys.argv[1]).read()", True, False),
+        (live, "open('src/RimMandrake/rimflow/list_dispatch.json').read()", True, False),
         (alias, "Path(sys.argv[1]).read_text()", True, False),
+        (alias, "Path('settings-alias').read_text()", True, False),
         (database, "sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True)", True, False),
         (fixture, "Path(sys.argv[1]).read_text()", False, False),
         (live, "try:\\n    open(sys.argv[1])\\nexcept RuntimeError:\\n    pass", True, True),
@@ -164,6 +166,74 @@ def late_binding_problems():
     return [f"{name} failed under_test/is_test_process routing check" for name in run.stdout.strip().split(",") if name.strip()]
 
 
+def _unhooked_env(base_env=None):
+    """Drop outer door hooks and hook paths so a child measures only the module this test loads."""
+    env = dict(os.environ if base_env is None else base_env)
+    for key in ("RM_DOOR_READS", "RM_DOOR_READS_ROOT", "RM_TEST_LIVE_SETTINGS_REPORT", "RM_DOOR_CACHE_TRACE"):
+        env.pop(key, None)
+    pp = [p for p in (env.get("PYTHONPATH") or "").split(os.pathsep) if p and not door_reads._is_door_reads_hook(p)]
+    if pp:
+        env["PYTHONPATH"] = os.pathsep.join(pp)
+    else:
+        env.pop("PYTHONPATH", None)
+    return env
+
+
+def _run_unmatched_open_probe(tmp, plain, env):
+    probe = (
+        "import os, sys\n"
+        "from pathlib import Path\n"
+        "assert 'live_settings_guard' not in sys.modules, 'outer live_settings_guard shadowed checked tree'\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "import live_settings_guard\n"
+        "expected = (Path(sys.argv[1]) / 'live_settings_guard.py').resolve()\n"
+        "actual = Path(live_settings_guard.__file__).resolve()\n"
+        "assert actual == expected, f'loaded {actual} instead of {expected}'\n"
+        "live_settings_guard.install(sys.argv[2], sys.argv[3])\n"
+        "calls = []\n"
+        "real = os.getcwd\n"
+        "os.getcwd = lambda: calls.append(1) or real()\n"
+        "for _ in range(100):\n"
+        "    open(sys.argv[4]).close()\n"
+        "    open('plain.txt').close()\n"
+        "os.getcwd = real\n"
+        "print(len(calls))\n")
+    hook = ROOT / "src/RimMandrake/Utils/door_reads_hook"
+    run = subprocess.run([sys.executable, "-c", probe, str(hook), str(tmp), str(tmp / "reads"), str(plain)], cwd=tmp,
+                         env=env, capture_output=True, text=True, timeout=TB.CALL_S)  # hang guard: 200 opens of one small file
+    if run.returncode:
+        return [f"unmatched-open probe could not run: {(run.stderr.strip().splitlines() or ['?'])[-1]}"]
+    if run.stdout.strip() != "0":
+        return [f"the guard called os.getcwd() {run.stdout.strip()} times for 200 opens of an unmatched file"]
+    return []
+
+
+def unmatched_open_cost_problems(tmp):
+    """An open of a file whose name is no live setting and that is no link costs the guard no os.getcwd() call: the
+    filter reads the name first (waste read 179 measured 30 us of the guard's 43 us per open in getcwd on the Work
+    Desktop, and a selftest_control_settings run makes 13,466 opens). The probe clears outer door hooks so tip_check's
+    runner-side sitecustomize, older live_settings_guard, and door_cache_tracer neither shadow the checked tree nor add
+    their own os.getcwd() calls."""
+    plain = tmp / "plain.txt"
+    plain.write_text("x", encoding="utf-8")
+    problems = _run_unmatched_open_probe(tmp, plain, _unhooked_env())
+    # Guard the isolation itself: even when the parent carries a foreign door_reads_hook on PYTHONPATH and every outer
+    # hook env var (as tip_check and publish do), the probe must still isolate and load only this checkout's guard.
+    foreign = tmp / "foreign" / "door_reads_hook"
+    foreign.mkdir(parents=True, exist_ok=True)
+    (foreign / "sitecustomize.py").write_text("raise RuntimeError('foreign sitecustomize leaked')\n", encoding="utf-8")
+    poisoned = dict(
+        os.environ,
+        PYTHONPATH=os.pathsep.join([str(foreign)] + ([os.environ["PYTHONPATH"]] if os.environ.get("PYTHONPATH") else [])),
+        RM_DOOR_READS=str(tmp / "outer_door_reads"),
+        RM_DOOR_READS_ROOT=str(tmp),
+        RM_TEST_LIVE_SETTINGS_REPORT=str(tmp / "outer_live_reads"),
+        RM_DOOR_CACHE_TRACE=str(tmp / "outer_trace"),
+    )
+    problems.extend(_run_unmatched_open_probe(tmp, plain, _unhooked_env(poisoned)))
+    return problems
+
+
 def main():
     probes = (
         ('open(HERE / "list_dispatch.json")', [(1, "list_dispatch.json")]),
@@ -186,6 +256,7 @@ def main():
             problems.append(f"could not read settings fixture {relative}: {exc}")
     with tempfile.TemporaryDirectory(prefix="selftest_settings_reads_") as td:
         problems.extend(guard_problems(Path(td)))
+        problems.extend(unmatched_open_cost_problems(Path(td)))
     problems.extend(probe_guard_problems())
     problems.extend(late_binding_problems())
     for directory in ("src", "infrastructure", "design"):
