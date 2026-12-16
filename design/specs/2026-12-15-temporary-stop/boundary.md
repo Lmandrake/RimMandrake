@@ -17,7 +17,7 @@ Tests: `src/RimMandrake/rimflow/selftest_temporary_stop.py`.
 
 OFFLINE SIMULATION: yes. Every promise below runs on a temporary control store and a fixed clock
 (`selftest_temporary_stop.py`). The age-out is a comparison of two times, and the count is a pure function of the
-order, the count and the set of stopped mods; nothing on the page needs a game or a model.
+  order, the count, the mod stages and the set of stopped mods; nothing on the page needs a game or a model.
 
 ## ACCEPTS
 
@@ -69,7 +69,15 @@ order, the count and the set of stopped mods; nothing on the page needs a game o
   `WAITING (place k in line; the count of mods at once is N)` (where `k` is its place in the waiting line) in
   `pipe show` and in the tick's row. No such line holds the words OFF, stopped, paused or switched off.
 - **the-count-admits-the-first-mods-in-order.** `count_order` admits the first N mods of the advancing order that are
-  neither stopped nor held, and `count_gate` removes every launch of a waiting mod from the tick.
+  neither stopped, held nor passed, and `count_gate` removes every launch of a waiting mod from the tick.
+- **a-passed-mod-takes-no-place.** `count_order` excludes mods at stage `passed` from both worked and waiting places.
+  An unfinished mod retains its relative order; an unknown stage still takes a place. A new unfinished version
+  takes a place again.
+- **the-count-gate-skips-passed-mods.** The dispatcher's current rows supply stages to `count_order`, so a passed mod
+  before an unfinished mod cannot withhold the unfinished mod's launch. Existing rows and live runs stay intact.
+- **pipe-show-excludes-passed-mods-from-the-count.** `pipe show` reads the current stage records, so the worked and
+  waiting lists exclude passed mods even before the next tick. A passed mod reads `PASSED (takes no count place)`;
+  an unfinished mod outside the advancing order retains its existing label.
 - **the-copy-carries-the-class.** The SteveDesktop copy (`control_snapshot.build`, `control._switches_of_copy`) carries
   `temporary_stop` and `standing`, so the two lists read the same on both machines.
 - **each-limit-names-its-danger.** `DEFAULT_AGE_OUT_S` names its danger and evidence.
@@ -80,7 +88,8 @@ order, the count and the set of stopped mods; nothing on the page needs a game o
   once → reads DUE when its dated expected end passes → lifted by `pipe on` or, at `ages_out_at`, by the admission
   reading of `until` at once and by `sweep` in the next Maturation tick (rm-maturation-dispatch.timer), which records
   the act and the log line.
-- **the count:** read by every tick; a mod's place changes when a stop or hold on a mod before it is written or lifted.
+- **the count:** read by every tick; a mod's place changes when a stop or hold on a mod before it is written or lifted,
+  or when a mod passes or starts an unfinished version.
   A mod that moves from worked to WAITING keeps its live run; only new launches wait.
 
 Later lists beside this page: `polish.md`.
