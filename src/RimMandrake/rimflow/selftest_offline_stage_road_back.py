@@ -138,6 +138,19 @@ for stage, want in (("offline_build", False), ("blind_challenge", False), ("in_g
     check("dispatcher fixer on a game-up item at %s: %s brief" % (stage, "live" if want else "offline"),
           seen and ((TAKE in seen[-1] and FORBID not in seen[-1]) if want else (FORBID in seen[-1] and
                                                                                  TAKE not in seen[-1])), seen[-1:])
+# RIMMANDRAKE_FIX_LAUNCHER_SENDS_GAME_UP_ITEM_TO_OFFLINE_BRIEF: on 2026-12-16 at 20:34Z the tick gave DirectSun's walk-save
+# rebuild (filed needs game-up, Stage 6) a fixer with the offline brief, which bars live tests: the live brief was read
+# for a pilot-ledger mod only, and DirectSun has none. The run could only set the item down (LEFT OPEN after 311 s).
+NO_PILOT = "NoPilotLedgerMod"
+for stage, want in (("blind_challenge", False), ("in_game", True)):
+    row = {"mod": NO_PILOT, "aut": "fixer", "fix_item": LIVE_A, "cap": 15, "stage": stage}
+    A._execute_one(root, {"seat": "BENCH"}, {"mods": {NO_PILOT: {}}}, row, 8100 + len(seen), None,
+                   lambda it, text, model, cap, seat, env=None: seen.append(text) or (0, "DETACHED v", "v"), set())
+    check("dispatcher fixer on a game-up item of a mod with no pilot ledger at %s: %s brief" % (
+          stage, "live" if want else "offline"),
+          not D.pilot_ledger(root, NO_PILOT) and seen and (
+              (TAKE in seen[-1] and FORBID not in seen[-1]) if want else (FORBID in seen[-1] and TAKE not in seen[-1])),
+          seen[-1:])
 
 # ---- 3. a game-only fault is Stage 6 work ------------------------------------------------------------------------------
 def road_back(items, stage):

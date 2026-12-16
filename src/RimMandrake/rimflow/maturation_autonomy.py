@@ -3946,11 +3946,12 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
     if row["aut"] == "fixer":
         item, ok, text = row["fix_item"], True, "road-back item filed by the steward"
         # one fixer takes every item of an in-game road back (fix_items; owner, 2026-12-05): it is given the game when
-        # any of them needs it, as a pilot's fixer on an item that needs the game is
-        # (RIMMANDRAKE_LET_HOLDER_TAKE_BRIDGE_ALL_ITEMS_NEED_GAME)
+        # any of them needs it (RIMMANDRAKE_LET_HOLDER_TAKE_BRIDGE_ALL_ITEMS_NEED_GAME), for every mod, pilot or not:
+        # the offline brief bars live tests, so on a game-up item it can only set the item down
+        # (RIMMANDRAKE_FIX_LAUNCHER_SENDS_GAME_UP_ITEM_TO_OFFLINE_BRIEF: DirectSun, no pilot ledger, 2026-12-16 20:34Z)
         grp = [i for i in row.get("fix_items") or [] if i] or [item]
-        needs = M.ledger_needs(root, grp) if (row.get("fix_for") != "blocked" and M.game_takeable(row.get("stage"))
-                                              and MD.pilot_ledger(root, mod)) else {}
+        needs = M.ledger_needs(root, grp) if (row.get("fix_for") != "blocked"
+                                              and M.game_takeable(row.get("stage"))) else {}
         live = any(live_only([{"needs": needs.get(i)}]) for i in grp) if needs else False
         brief = fixer_brief(item, mod, row["cap"], row.get("fix_for"), live=live, walk_result=row.get("walk_result"),
                             group=row.get("walk_group") or row.get("fix_items"))
@@ -3990,11 +3991,11 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
     # the game the launcher pins from the item's name (detached_helper.run_game) places the run with that game: placed
     # elsewhere, the router refused it, "pinned game ArchBig runs on Archmagi, not pinned machine SteveDesktop"
     # (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_ELEVEN)
-    # one answer to "this fixer runs on a game": `live` above holds only for a pilot-ledger mod, while `_gate`
-    # (fixer_needs_game) and the launcher's pin from the item's name treat every fixer on a game-up item as a run on a
-    # game. Pyrelands (no pilot ledger) read "Archmagi keeps it: it drives a" and was never offered a SteveDesktop game,
-    # and a non-IN_GAME_VISIT game-up fixer on a non-pilot mod at Archmagi's load line went through offline placed_kw
-    # without RM_GAME_INSTANCE, steve_fixer_brief, or game-lock/router checks.
+    # one answer to "this fixer runs on a game": `_gate` (fixer_needs_game) and the launcher's pin from the item's name
+    # treat every fixer on a game-up item as a run on a game. Pyrelands (no pilot ledger) read "Archmagi keeps it: it
+    # drives a" and was never offered a SteveDesktop game, and a non-IN_GAME_VISIT game-up fixer on a non-pilot mod at
+    # Archmagi's load line went through offline placed_kw without RM_GAME_INSTANCE, steve_fixer_brief, or
+    # game-lock/router checks.
     on_game = row.get("pilot") or live or (row.get("aut") == "fixer" and fixer_needs_game(root, row, fx))
     hkw = MD.placed_kw(cfg, mod, {}, row, fx or {}, do_launch, game=MD.DH.run_game(item, {})) if ok and not on_game else {}
     steve_env = {}
@@ -4020,8 +4021,14 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
         if row.get("pilot") and row["aut"] == "fixer":
             cenv = pilot_env(cenv)
         cenv = dict(cenv, **steve_env)
+        lkw = dict(hkw)
+        if on_game and not hkw and MD._takes(do_launch, "host"):
+            # Archmagi keeps a run on a game: it starts here, where its game is. With no pin, the work router read it
+            # as offline work (no game in its item name or env) and started it on SteveDesktop with no game
+            # (RIMMANDRAKE_FIX_LAUNCHER_SENDS_GAME_UP_ITEM_TO_OFFLINE_BRIEF)
+            lkw["host"] = "local"
         rc, text2, unit = MD.booked_host(hkw, do_launch(item, brief, model, row["cap"], cfg.get("seat", "BENCH"),
-                                                       env=cenv, **hkw))
+                                                       env=cenv, **lkw))
         ok = rc == 0 and bool(unit)
         # the failure record and the transient test read the whole output; the row's why shows its first line
         # (RIMMANDRAKE_READ_WHOLE_LAUNCH_OUTPUT_FOR_TRANSIENT_FAULTS)

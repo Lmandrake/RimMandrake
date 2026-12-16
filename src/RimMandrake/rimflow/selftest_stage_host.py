@@ -225,7 +225,7 @@ def t_a_steward_run_goes_to_a_host_too():
         return 0, "DETACHED rm-detached-bench-s", "rm-detached-bench-s"
     out = []
     for aut, pilot, want in (("steward", False, "SteveDesktop"), ("fixer", False, "SteveDesktop"),
-                             ("fixer", True, None)):
+                             ("fixer", True, KEPT)):
         got.clear()
         SH._placed.clear()
         st = {"mods": {MOD: {}}}
@@ -240,7 +240,7 @@ def t_a_steward_run_goes_to_a_host_too():
             AUT._execute_one(TMP, CFG, st, row, NOW, lambda *a, **k: (True, "filed"), launch_brief, set(),
                              lambda item: (True, "pushed"), fx={"stage_host": reading(AT_LINE)})
         out.append((aut, pilot, got[0]["host"] if got else "no launch", row.get("decision"), row.get("host_why")))
-    return [x[2] for x in out] == ["SteveDesktop", "SteveDesktop", None], out
+    return [x[2] for x in out] == ["SteveDesktop", "SteveDesktop", KEPT], out
 
 
 def t_a_fixer_on_an_in_game_item_stays_with_its_game():
@@ -495,6 +495,10 @@ def live_fixer(arch_route, bridge, steve_route=None, pilot=False, cfg=STEVE_CFG,
 
 
 FREE, HELD = (True, "TAKEABLE"), (False, "NOT TAKEABLE  held")
+# a run on a game that Archmagi keeps starts pinned to Archmagi (`--host local`): with no pin the work router read it as
+# offline work and started DirectSun's game-up fixer on SteveDesktop with no game, 2026-12-16 20:34Z
+# (RIMMANDRAKE_FIX_LAUNCHER_SENDS_GAME_UP_ITEM_TO_OFFLINE_BRIEF)
+KEPT = "local"
 ARCH_OK, ARCH_CLOSED, STEVE_OK = {"ok": True, "route": {"machine": "Archmagi"}}, {"ok": False, "why": CLOSED}, {"ok": True, "route": {"machine": "SteveDesktop"}}
 
 
@@ -524,7 +528,7 @@ def t_a_live_fixer_stays_on_archmagi_while_it_has_a_slot_and_a_game():
     got, row = live_fixer(ARCH_OK, {"a": FREE, "b": HELD, "stevedesktop": FREE, "stevedesktop.b": FREE}, STEVE_OK)
     got2, row2 = live_fixer(None, {"a": HELD, "b": HELD, "stevedesktop": FREE, "stevedesktop.b": FREE}, None)
     got3, row3 = live_fixer(ARCH_CLOSED, {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}, None)
-    return (got.get("host") is None and got2.get("host") is None and got3.get("host") is None
+    return (got.get("host") == KEPT and got2.get("host") == KEPT and got3.get("host") == KEPT
             and not got.get("remote") and not got2.get("remote") and not got3.get("remote")
             and "RM_GAME_INSTANCE" not in got["env"] and "RM_GAME_INSTANCE" not in got2["env"]
             and "RM_GAME_INSTANCE" not in got3["env"]
@@ -549,7 +553,7 @@ def t_a_live_fixer_waits_when_no_steve_game_or_route_is_open():
     for name, (arch, bridge, steve, cfg) in cases.items():
         got, row = live_fixer(arch, bridge, steve, cfg=cfg)
         out[name] = (got.get("item"), got.get("host"), "RM_GAME_INSTANCE" in got.get("env", {}), row.get("host_why"))
-    return all(v[:3] == (LIVE_ITEMS[0], None, False) for v in out.values()), out
+    return all(v[:3] == (LIVE_ITEMS[0], KEPT, False) for v in out.values()), out
 
 
 def t_a_live_fixer_of_a_mod_with_no_pilot_ledger_goes_too():
@@ -568,11 +572,11 @@ def t_a_live_fixer_of_a_mod_with_no_pilot_ledger_goes_too():
     got4, row4 = live_fixer(ARCH_OK, free, STEVE_OK, ledger=False, load=AT_LINE, items=plain)
     got5, row5 = live_fixer(ARCH_CLOSED, held, STEVE_OK, ledger=False, load=AT_LINE, items=plain)
     return ((got.get("host"), got.get("env", {}).get("RM_GAME_INSTANCE")) == ("stevedesktop", "a")
-            and got2.get("host") is None and "RM_GAME_INSTANCE" not in got2.get("env", {})
+            and got2.get("host") == KEPT and "RM_GAME_INSTANCE" not in got2.get("env", {})
             and (got3.get("host"), got3.get("env", {}).get("RM_GAME_INSTANCE")) == ("stevedesktop", "a")
             and "## Your game: Steve1" in got3.get("text", "").splitlines()
-            and got4.get("host") is None and "RM_GAME_INSTANCE" not in got4.get("env", {})
-            and got5.get("host") is None and "RM_GAME_INSTANCE" not in got5.get("env", {})), (
+            and got4.get("host") == KEPT and "RM_GAME_INSTANCE" not in got4.get("env", {})
+            and got5.get("host") == KEPT and "RM_GAME_INSTANCE" not in got5.get("env", {})), (
         got.get("host"), got.get("env"), row.get("host_why"),
         got2.get("host"), row2.get("host_why"),
         got3.get("host"), got3.get("env"), row3.get("host_why"),
@@ -613,7 +617,7 @@ def t_a_test_pilot_sitting_stays_on_archmagi():
     routes = []
     got, row = live_fixer(ARCH_CLOSED, {"a": FREE, "b": FREE, "stevedesktop": FREE, "stevedesktop.b": FREE}, STEVE_OK,
                           pilot=True, routes=routes)
-    return got.get("host") is None and "RM_GAME_INSTANCE" not in got["env"] and not routes, (got, routes)
+    return got.get("host") == KEPT and "RM_GAME_INSTANCE" not in got["env"] and not routes, (got, routes)
 
 
 def t_a_hand_route_names_the_steve_game_of_its_host():

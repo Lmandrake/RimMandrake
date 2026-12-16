@@ -1,6 +1,6 @@
 # Stage host: a Maturation run that needs no game starts on SteveDesktop while Archmagi is at its load line, boundary page
 
-Version 0.2.0.
+Version 0.2.1.
 
 Code: `src/RimMandrake/rimflow/stage_host.py` (the rule), with its seams in
 `src/RimMandrake/rimflow/maturation_dispatch.py` (`placed_kw`, `booked_host`, `execute`, `launch_stage`, `ledger_open`
@@ -71,23 +71,36 @@ against stood-in readings of the load, the cores and the host's facts, and the r
   fixer on Archmagi, with its cause in the row's `host_why`.
 - Offline simulation: yes (`selftest_stage_host.py`; `--mutants` plants eight faults and each must go red).
 
+- **Measured 2026-12-16, 20:34Z (0.2.1).** The tick gave DirectSun's road-back item
+  `RIMMANDRAKE_REBUILD_DIRECTSUN_WALK_SAVE_AND_VERIFY_LOOK_READY` (filed needs `game-up`, Stage 6) one fixer run. DirectSun
+  has no pilot ledger, so `_execute_one` wrote the offline brief, which bars live tests. Archmagi kept the run, but
+  `_execute_one` gave it no host and its item name pins no game, so the work router read it as offline work and started
+  it on SteveDesktop (unit `rm-detached-bench-rimmandrake-rebuild-directsun-walk-save-1797453220`). It could only set the
+  item down: LEFT OPEN after 311 s. From 0.2.1 a fixer whose items need the game gets the live brief for every mod, and
+  a run on a game that Archmagi keeps starts with `--host local`, which pins the router to Archmagi. Item
+  `RIMMANDRAKE_FIX_LAUNCHER_SENDS_GAME_UP_ITEM_TO_OFFLINE_BRIEF`.
+
 ## PROMISES (0.2.0)
 
 - **a-live-fixer-goes-to-a-free-steve-game-when-archmagi-cannot-take-it.** With the router's wait for Archmagi (no Claude
   slot), or no free Archmagi game, and a free Steve game, the fixer launches with `host` stevedesktop,
   `RM_GAME_INSTANCE` that game's letter, and a brief that names its game and its `game-repair`.
 - **a-live-fixer-stays-on-archmagi-while-it-has-a-slot-and-a-game.** With a slot and a free game on Archmagi, or with no
-  router reading, the fixer starts there with no host and no game variable.
+  router reading, the fixer starts there with no game variable, pinned to Archmagi (`host` `local`). Without that pin the
+  work router read the run as offline work and started it on SteveDesktop with no game (0.2.1, below).
 - **a-live-fixer-waits-when-no-steve-game-or-route-is-open.** With both Steve games held, SteveDesktop's route refused, the
   rule off, the mod in `stage_hosts_not_for`, no Steve game named, or a refusal that is no wait for room (a hold on the
-  mod), the fixer is launched as before and the refusal stands.
+  mod), the fixer is launched pinned to Archmagi (`host` `local`) and the refusal stands.
 - **a-live-fixer-of-a-mod-with-no-pilot-ledger-goes-too.** A fixer whose items need the game (`fixer_needs_game`) is
   placed by the live rule whether or not its mod has a pilot ledger: with the router's wait for Archmagi it launches with
   `host` SteveDesktop and the game's letter, and with a slot and a free game on Archmagi it stays. (Pyrelands, no pilot
-  ledger, read "Archmagi keeps it: it drives a, a game of Archmagi" and was never offered a SteveDesktop game.)
+  ledger, read "Archmagi keeps it: it drives a, a game of Archmagi" and was never offered a SteveDesktop game.) From
+  0.2.1 its brief is the live brief too (`fixer_brief` `live`), with a pilot ledger or without
+  (`selftest_offline_stage_road_back.py`, "dispatcher fixer on a game-up item of a mod with no pilot ledger").
 - **a-waiting-live-fixer-says-why-it-was-not-placed.** A fixer launch that waits prints the placement's reason at the
   end of its line (`; placement: ...`), and the refusal's own text stays in the line.
-- **a-test-pilot-sitting-stays-on-archmagi.** A Test Pilot sitting is never placed and asks no router.
+- **a-test-pilot-sitting-stays-on-archmagi.** A Test Pilot sitting is never placed and asks no router; it starts pinned
+  to Archmagi (`host` `local`).
 - **a-hand-route-names-the-steve-game-of-its-host.** `route_hand_launch` with `--host stevedesktop` and
   `RM_GAME_INSTANCE=b` pins Steve2 (letter `a`: Steve1); with no host the letter is unchanged.
 
