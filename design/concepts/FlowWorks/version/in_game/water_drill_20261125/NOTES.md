@@ -77,16 +77,18 @@ Verdicts:
 
 `src/RimMandrake/FlowWorks/model/water_surface.py` (sweep: 7 pit shapes of the walk map and stepped ones, every quarter-notch
 level, 1920 wet squares; a depth oracle inverts the face curves independently of the clipping). Rule: draw a wet square as the
-DRY pit (plan at level 0), then ONE sheet, one alpha per square, over the dry pit cut by the waterline on each face; a shut
+DRY pit (plan at level 0), then ONE sheet over the dry pit cut by the waterline on each face; a shut
 sluice with one dry side carries the sheet on its wet half; a dry dug square beside liquid terrain reprints its own floor.
 Planted faults all go red (no waterline cut 1198 failures, the old rectangles 567, floor only 1267, a sluice that never
 halves 8); the rule is green (0).
+The sheet's alpha is not one value per square: since 9e1f95e899 (2026-12-14) the drowned wall pieces grade it by depth
+(`RM_ExcavationWalls.WallSheetColors`), and he passed that look at the live sitting of 2026-12-15 ("Looks right.").
 
 ### The fix, offline, 8:30 PM PST (published d72a515be5)
 
 - `RM_ExcavationWalls`: a square under a clear liquid passes level 0 to every face (`float lv = sheet ? 0f : lvTrue`), so it
   draws the dry pit (faces, floor shade, lip bands, cast shadow); `WaterSurface` prints the dry floor opaque and lays ONE sheet
-  (one colour, one alpha: the liquid's Seen with the wet-ground darkening composed in) over the dry pit cut by the waterline on
+  (one colour: the liquid's Seen with the wet-ground darkening composed in) over the dry pit cut by the waterline on
   each face, then the damp band inside each dry face. `SeeThrough`, `SideUnder` and the drowned rectangles are deleted.
 - A shut sluice: the sheet covers only the half toward the wet side (`RM_PitReliefMath.SluiceHalf`); a face-on gate whose
   south side is drained draws its face dry (`GateFaceDry`).
