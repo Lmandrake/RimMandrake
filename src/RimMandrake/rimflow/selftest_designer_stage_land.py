@@ -170,6 +170,31 @@ def main():
               (on_origin(clone, REL + "/exam.json"), on_origin(clone, REL + "/exam_evidence/reader_one.verdicts.json")))
         check("a concept file this clone left unchanged is not reverted over a peer's newer copy",
               on_origin(clone, REL + "/plan.md") == "newer plan from a peer", on_origin(clone, REL + "/plan.md"))
+        # 4c. RIMMANDRAKE_GUARD_DESIGNER_STAGE_ADVANCE_LOST_TO_A_STALE_OPEN: a harvest on a stale stage.json (its history
+        # lacks a row origin/main's copy has: Pyrelands 5 -> 4 by 0a3974a3de, 2026-11-21) is refused, origin keeps its
+        # copy; a local history that extends origin's lands
+        git(peer, "pull", "-q", "--ff-only", "origin", "main")
+        pst = DS.load_state(os.path.join(peer, REL))
+        DS.hist(pst, "advance", "a peer's harvest advanced the stage")
+        pst["stage"] = 9
+        DS.write_json(os.path.join(peer, REL, "stage.json"), pst)
+        git(peer, "commit", "-q", "-am", "a peer's newer stage")
+        git(peer, "push", "-q", "origin", "HEAD:main")
+        newer = on_origin(clone, REL + "/stage.json")
+        DS.charge(d, 5, "helper", "selftest stale")      # the stale clone changes its copy, without the peer's row
+        try:
+            got, raised = DS.land_state(d, "rm-role-designer-15"), ""
+        except RuntimeError as e:
+            got, raised = None, str(e)
+        check("stale: a harvest whose history lacks origin's row is refused, naming the row",
+              "advance" in raised and "stale" in raised, got or raised)
+        check("stale: origin/main keeps the peer's stage.json", on_origin(clone, REL + "/stage.json") == newer,
+              (json.loads(on_origin(clone, REL + "/stage.json") or "{}").get("stage"),))
+        ost = json.loads(newer)
+        DS.hist(ost, "extend", "this clone pulled origin's copy and went on")
+        DS.write_json(os.path.join(d, "stage.json"), ost)
+        got = DS.land_state(d, "rm-role-designer-16")
+        check("extending: a history that extends origin's lands", got.startswith("PUBLISHED"), got)
         # 5. a folder that is not design/concepts/<Mod> of a clone never pushes (selftest fixtures elsewhere)
         loose = os.path.join(tmp, "design/concepts/Loose")
         DS.init(loose, "Loose", "X", cap=1000, reserve=10)

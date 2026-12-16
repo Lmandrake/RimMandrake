@@ -3249,6 +3249,29 @@ def state_paths(d, repo):
     return out
 
 
+def stale_rows(repo, rel, st):
+    """RIMMANDRAKE_GUARD_DESIGNER_STAGE_ADVANCE_LOST_TO_A_STALE_OPEN: origin/main's stage.json history rows (by `at`
+    and `what`; later harvests add or drop keys on a row, never these) that the local copy lacks -> ["<at> <what>"].
+    A run that opened on a stale copy (2026-11-21: Pyrelands stage 5 written back to 4 by 0a3974a3de) lacks them.
+    [] when origin has no copy; a fetch that fails raises (the landing would fail the same way)."""
+    import subprocess
+    r = subprocess.run(["git", "-C", repo, "fetch", "-q", "origin", "main"], capture_output=True, text=True,
+                       timeout=300)
+    if r.returncode != 0:
+        raise RuntimeError("git fetch origin main failed before landing: %s" % r.stderr.strip())
+    r = subprocess.run(["git", "-C", repo, "show", "origin/main:%s/stage.json" % rel], capture_output=True, text=True,
+                       timeout=120)
+    if r.returncode != 0:
+        return []
+    try:
+        theirs = json.loads(r.stdout).get("history") or []
+    except (ValueError, AttributeError):
+        return []
+    key = lambda h: (h.get("at"), h.get("what")) if isinstance(h, dict) else None  # noqa: E731
+    mine = {key(h) for h in st.get("history") or []}
+    return ["%s %s" % key(h) for h in theirs if isinstance(h, dict) and key(h) not in mine]
+
+
 def land_state(d, run, timeout=21600):  # budget: class=publish
     """DESIGNER_STAGE_FIX_COMMIT_ITS_OWN_STATE: close_run advances stage.json and renames result.json in the Designer's
     clone; nothing committed them, so origin/main kept reading the old stage (3906e2b306 landed three by hand). This
@@ -3271,6 +3294,10 @@ def land_state(d, run, timeout=21600):  # budget: class=publish
     if not paths:
         return "skipped: no stage files in %s" % d
     st = read_json(os.path.join(d, "stage.json"), {}) or {}
+    stale = stale_rows(repo, rel, st)
+    if stale:
+        raise RuntimeError("stale stage.json in %s: origin/main's copy has %d history row(s) this clone's lacks (%s); "
+                           "not landed, origin keeps its copy" % (d, len(stale), "; ".join(stale[:5])))
     last = (st.get("results") or [{}])[-1]
     mod = st.get("mod") or os.path.basename(os.path.abspath(d))
     msg = ("Designer: %s stage %s %s (run %s), harvest lands its own state\n\n"
