@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-2041-f6f3356a",
+ "record_path": "conversations/2026-11-16-2041-f6f3356a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:36:18-0800",
+   "seconds": 59.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4427c17d718d82f7ed51691816ceeed5ec790df9062b2492b96ba0dac1c49339",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"PIT_LOOK: 19/20 PASS, 0 FAIL, 1 UNMEASURED by design, but the script exits 1 on an UNMEASURED row, so the runner wrote FAIL. Fixing that exit code (tested first) and re-deriving the row.\", \"line\": 1561},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"FlowWorks in-game visit 2 on game a: 18 of 31 checks PASS, 8 FAIL, 5 UNMEASURED [measured]. The exit is not met. The item is closed at `900dcd8bb4`.\", \"line\": 1699},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"FlowWorks blind cycle 3 is sorted and the mod is now in blind cycle 4, so a new judge can check the fixes. The item is closed at `a05f0a3b6e`, and everything is on origin/main.\", \"line\": 657}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks blind cycle 3 stewarding\",\n  \"FlowWorks stage 6 in-game acceptance\",\n  \"Pit census test re-pinning\",\n  \"Live failure diagnosis and filing\",\n  \"Maturation pipeline and reader fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both turns are automated detached-helper briefs written by the maturation pipeline, with no user typing ('You are a DETACHED helper: you run in your own systemd unit, outside any window').\",\n  \"line\": 562\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"FlowWorks blind cycle 3 is sorted and the mod is now in blind cycle 4, so a new judge can check the fixes. The item is closed at `a05f0a3b6e`, and everything is on origin/main.\",\n   \"line\": 657\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"PIT_LOOK: 19/20 PASS, 0 FAIL, 1 UNMEASURED by design, but the script exits 1 on an UNMEASURED row, so the runner wrote FAIL. Fixing that exit code (tested first) and re-deriving the row.\",\n   \"line\": 1561\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"FlowWorks in-game visit 2 on game a: 18 of 31 checks PASS, 8 FAIL, 5 UNMEASURED [measured]. The exit is not met. The item is closed at `900dcd8bb4`.\",\n   \"line\": 1699\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 cleared its blind-challenge certificate gate and progressed into Stage 6 in-game acceptance visit 2, where 18 of 31 live checks passed (including the full 316-mod walk) while 8 failures and 5 unmeasured checks kept the exit unmet and queued items for repair.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ae2ac8a0e8f9f1726a819992c9d632e125bcf694234c4b44a9daf11bd7f73b8e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "PIT_LOOK: 19/20 PASS, 0 FAIL, 1 UNMEASURED by design, but the script exits 1 on an UNMEASURED row, so the runner wrote FAIL. Fixing that exit code (tested first) and re-deriving the row.",
+    "line": 1561
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "FlowWorks in-game visit 2 on game a: 18 of 31 checks PASS, 8 FAIL, 5 UNMEASURED [measured]. The exit is not met. The item is closed at `900dcd8bb4`.",
+    "line": 1699
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "FlowWorks blind cycle 3 is sorted and the mod is now in blind cycle 4, so a new judge can check the fixes. The item is closed at `a05f0a3b6e`, and everything is on origin/main.",
+    "line": 657
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks blind cycle 3 stewarding",
+   "FlowWorks stage 6 in-game acceptance",
+   "Pit census test re-pinning",
+   "Live failure diagnosis and filing",
+   "Maturation pipeline and reader fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both turns are automated detached-helper briefs written by the maturation pipeline, with no user typing ('You are a DETACHED helper: you run in your own systemd unit, outside any window').",
+   "line": 562
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "FlowWorks blind cycle 3 is sorted and the mod is now in blind cycle 4, so a new judge can check the fixes. The item is closed at `a05f0a3b6e`, and everything is on origin/main.",
+    "line": 657
+   },
+   {
+    "who": "agent",
+    "text": "PIT_LOOK: 19/20 PASS, 0 FAIL, 1 UNMEASURED by design, but the script exits 1 on an UNMEASURED row, so the runner wrote FAIL. Fixing that exit code (tested first) and re-deriving the row.",
+    "line": 1561
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks in-game visit 2 on game a: 18 of 31 checks PASS, 8 FAIL, 5 UNMEASURED [measured]. The exit is not met. The item is closed at `900dcd8bb4`.",
+    "line": 1699
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 cleared its blind-challenge certificate gate and progressed into Stage 6 in-game acceptance visit 2, where 18 of 31 live checks passed (including the full 316-mod walk) while 8 failures and 5 unmeasured checks kept the exit unmet and queued items for repair."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:36:18-0800",
+ "seconds": 59.9,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1328-fcf6f108",
+ "record_path": "conversations/2026-11-16-1328-fcf6f108.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:00:42-0800",
+   "seconds": 48.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "321928d4c46e22b2ca9f81b0c057207b84e1c8b3f85ac56106bd8e673d63bb3c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"a helper built the script reads owed by `RIMMANDRAKE_BUILD_PYRELANDS_GAP_SCENE_PARTS_TEN_SCENES_OWED` (12 scenes) in `validation.py` (code `d6ab2b6632`) and closed that item (`a3075e62f8`).\", \"line\": 107},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Item one done (`d6ab2b6632`) but it cost ~$11; $3 remains, not enough for item two's 15 rows. Remaking the table and recording what's left.\", \"line\": 84},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Its new selftest failed 25 of 35 checks before the build and 0 of 35 after, and all 14 Pyrelands selftests pass.\", \"line\": 107}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands offline validation build\",\n  \"Ten-scenes owed script parts\",\n  \"Detached worker spend limit\",\n  \"Test table maker pipeline defect\",\n  \"Pyrelands selftest suite\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief Pyrelands` at 2026-11-16 5:28 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Item one done (`d6ab2b6632`) but it cost ~$11; $3 remains, not enough for item two's 15 rows. Remaking the table and recording what's left.\",\n   \"line\": 84\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, this run got Pyrelands from 28 of 42 bars not runnable down to 16. It did not finish the job, and the item is left open with a `LEFT OPEN:` note.\",\n   \"line\": 105\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"the test-table maker (`D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\Pyrelands\\\\version\\\\pilot_throwaway\\\\make_test_table.py`) refuses, so `test_table.json` was not remade.\",\n   \"line\": 110\n  }\n ],\n \"project_state\": \"Pyrelands 0.1.0 is in Stage 3 offline build with 16 of 42 previously tracked bars still blocked by one open 15-row validation item, several bridge reads still unmeasured, touched files still awaiting code review, and a test-table maker broken by two newly added bars.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0d7110dbbabf30f000e7f7875f7f21cda27a4294af88d2600f46ec8609b469f2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "a helper built the script reads owed by `RIMMANDRAKE_BUILD_PYRELANDS_GAP_SCENE_PARTS_TEN_SCENES_OWED` (12 scenes) in `validation.py` (code `d6ab2b6632`) and closed that item (`a3075e62f8`).",
+    "line": 107
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Item one done (`d6ab2b6632`) but it cost ~$11; $3 remains, not enough for item two's 15 rows. Remaking the table and recording what's left.",
+    "line": 84
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Its new selftest failed 25 of 35 checks before the build and 0 of 35 after, and all 14 Pyrelands selftests pass.",
+    "line": 107
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands offline validation build",
+   "Ten-scenes owed script parts",
+   "Detached worker spend limit",
+   "Test table maker pipeline defect",
+   "Pyrelands selftest suite"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief Pyrelands` at 2026-11-16 5:28 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Item one done (`d6ab2b6632`) but it cost ~$11; $3 remains, not enough for item two's 15 rows. Remaking the table and recording what's left.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, this run got Pyrelands from 28 of 42 bars not runnable down to 16. It did not finish the job, and the item is left open with a `LEFT OPEN:` note.",
+    "line": 105
+   },
+   {
+    "who": "agent",
+    "text": "the test-table maker (`D:\\Luke\\dev\\RimMandrake\\design\\concepts\\Pyrelands\\version\\pilot_throwaway\\make_test_table.py`) refuses, so `test_table.json` was not remade.",
+    "line": 110
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 is in Stage 3 offline build with 16 of 42 previously tracked bars still blocked by one open 15-row validation item, several bridge reads still unmeasured, touched files still awaiting code review, and a test-table maker broken by two newly added bars."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:00:42-0800",
+ "seconds": 48.7,
+ "state": "good"
+}

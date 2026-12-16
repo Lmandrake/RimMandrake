@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1451-ef1b961f",
+ "record_path": "conversations/2026-11-16-1451-ef1b961f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:10:24-0800",
+   "seconds": 56.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "21e30351f48e9a7afeda2836047315a11136aa30f1b1029168f2090726d1999b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Writing the planted-case runner `coverage_calibration.py` (a tiny fixture concept, one good and two bad variants).\",\n      \"line\": 124\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The close wants a recorded L0 pass first. Rerunning the acceptance tests and recording it.\",\n      \"line\": 201\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, this is fixed and the item is closed. The coverage judge now earns its say both ways, and Cauldron's Designer is unblocked.\",\n      \"line\": 213\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"coverage judge two-way calibration\",\n    \"planted coverage calibration cases\",\n    \"evidence gate calibration results\",\n    \"unblocking Cauldron Designer stage\",\n    \"pipeline selftests and documentation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_EARN_CALIBRATION_BOTH_WAYS.det (your cwd).\",\n    \"line\": 20\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Free calibrate works: `evidence_gate` re-earns CALIBRATED from 822 case rows; four existing signatures are flagged, none voided. Logging a note before the paid run.\",\n      \"line\": 137\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The judge cost $1.32 across the three cases, and its refusals name exactly the planted faults. Publishing the calibrated registry and the lesson.\",\n      \"line\": 194\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, this is fixed and the item is closed. The coverage judge now earns its say both ways, and Cauldron's Designer is unblocked.\",\n      \"line\": 213\n    }\n  ],\n  \"project_state\": \"The RimMandrake pipeline's coverage judge and evidence gate are calibrated and enforcing two-way calibration rules, unblocking the Cauldron mod's Designer back to ready at stage 5 while three unrelated pre-existing selftest failures remain.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ac6f6d81fd8fc4f8763fe2adb54c93e5d2f69a9f4d52ad577d277a710ff1f8a4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the planted-case runner `coverage_calibration.py` (a tiny fixture concept, one good and two bad variants).",
+    "line": 124
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The close wants a recorded L0 pass first. Rerunning the acceptance tests and recording it.",
+    "line": 201
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, this is fixed and the item is closed. The coverage judge now earns its say both ways, and Cauldron's Designer is unblocked.",
+    "line": 213
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "coverage judge two-way calibration",
+   "planted coverage calibration cases",
+   "evidence gate calibration results",
+   "unblocking Cauldron Designer stage",
+   "pipeline selftests and documentation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_EARN_CALIBRATION_BOTH_WAYS.det (your cwd).",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Free calibrate works: `evidence_gate` re-earns CALIBRATED from 822 case rows; four existing signatures are flagged, none voided. Logging a note before the paid run.",
+    "line": 137
+   },
+   {
+    "who": "agent",
+    "text": "The judge cost $1.32 across the three cases, and its refusals name exactly the planted faults. Publishing the calibrated registry and the lesson.",
+    "line": 194
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, this is fixed and the item is closed. The coverage judge now earns its say both ways, and Cauldron's Designer is unblocked.",
+    "line": 213
+   }
+  ],
+  "project_state": "The RimMandrake pipeline's coverage judge and evidence gate are calibrated and enforcing two-way calibration rules, unblocking the Cauldron mod's Designer back to ready at stage 5 while three unrelated pre-existing selftest failures remain."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:10:24-0800",
+ "seconds": 56.3,
+ "state": "good"
+}

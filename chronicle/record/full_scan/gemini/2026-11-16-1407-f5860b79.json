@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1407-f5860b79",
+ "record_path": "conversations/2026-11-16-1407-f5860b79.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:04:33-0800",
+   "seconds": 54.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a5b209f031fad9211b5f6cc51334bdcb2ea0a9dcb162f0d2b76d40dfcbd081d2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"complaint: refusal 18 (biome_identity): observed quotes too little of its evidence (1 distinct words shared, 2 needed)\", \"line\": 57},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Cauldron concept coverage audit\",\n  \"proof-scene contract verification\",\n  \"biome capability checklist review\",\n  \"refusal record contract fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Cauldron. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Cauldron. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reading the Cauldron inventory and scenes now to build the coverage checklist.\",\n   \"line\": 29\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"complaint: refusal 18 (biome_identity): observed quotes too little of its evidence (1 distinct words shared, 2 needed)\",\n   \"line\": 57\n  }\n ],\n \"project_state\": \"The RimMandrake Cauldron concept had its design sheet, capability inventory, and proof scenes ready for its first automated rimflow coverage-judge round, which found at least 18 coverage gaps including untested biome_identity properties.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "238354077157b6b729f7b0596c74e2d691e77a96571a4a50db8718d487386c56",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "complaint: refusal 18 (biome_identity): observed quotes too little of its evidence (1 distinct words shared, 2 needed)",
+    "line": 57
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Cauldron concept coverage audit",
+   "proof-scene contract verification",
+   "biome capability checklist review",
+   "refusal record contract fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/Cauldron. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Cauldron. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Reading the Cauldron inventory and scenes now to build the coverage checklist.",
+    "line": 29
+   },
+   {
+    "who": "user",
+    "text": "complaint: refusal 18 (biome_identity): observed quotes too little of its evidence (1 distinct words shared, 2 needed)",
+    "line": 57
+   }
+  ],
+  "project_state": "The RimMandrake Cauldron concept had its design sheet, capability inventory, and proof scenes ready for its first automated rimflow coverage-judge round, which found at least 18 coverage gaps including untested biome_identity properties."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:04:33-0800",
+ "seconds": 54.0,
+ "state": "good"
+}

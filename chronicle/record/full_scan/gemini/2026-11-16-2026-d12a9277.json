@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-2026-d12a9277",
+ "record_path": "conversations/2026-11-16-2026-d12a9277.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:35:18-0800",
+   "seconds": 58.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "73989b99ef64ea5fb93966e98452fb1f9b89b94e4b27050febce220476b3baa2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"I wrote the five missing in-game checks for this batch. Bars without a runnable check went from 78 before to 70 after. All five are written but not yet run in the game; that happens at Stage 6. I closed the item at `3387bc2292fd`.\",\n      \"line\": 124\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"3. **Will not pass in game until something is built:** four rows will read UNMEASURED, each with its reason. Two raid-weight rows need a bridge tool that reads the raid chance, which doesn't exist. The hearing/talking row needs `jawa/pawn_health` to report those levels, which it doesn't.\",\n      \"line\": 128\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"2. **Offline test:** the selftest passes all 307 checks on a healthy fake game, and each of its 220 deliberate breaks turns only its own check red. The test table was remade with its own script and `maturation.py next` was run; it now reports 70 of 123 bars not runnable.\",\n      \"line\": 127\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"LeaningScrub Stage 3 offline build\",\n    \"writing in-game validation check scenes\",\n    \"offline selftest and code review\",\n    \"unmeasured rows and missing bridge readers\",\n    \"maturation test table regeneration\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief LeaningScrub` at 2026-11-16 12:25 PM PST\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Review found and fixed three defects; publishing the fixes.\",\n      \"line\": 117\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I wrote the five missing in-game checks for this batch. Bars without a runnable check went from 78 before to 70 after. All five are written but not yet run in the game; that happens at Stage 6. I closed the item at `3387bc2292fd`.\",\n      \"line\": 124\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"3. **Will not pass in game until something is built:** four rows will read UNMEASURED, each with its reason. Two raid-weight rows need a bridge tool that reads the raid chance, which doesn't exist. The hearing/talking row needs `jawa/pawn_health` to report those levels, which it doesn't.\",\n      \"line\": 128\n    }\n  ],\n  \"project_state\": \"LeaningScrub 0.1.0 is in Stage 3 offline maturation build with automated detached batches writing missing in-game validation checks, now down from 78 to 70 unrunnable bars out of 123, while four rows remain blocked on missing bridge readers and a crawl job and await Stage 6 in-game runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "06593af4539264741d014ccb0c0dc957472dd4bd708217a308b35cac205c495e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I wrote the five missing in-game checks for this batch. Bars without a runnable check went from 78 before to 70 after. All five are written but not yet run in the game; that happens at Stage 6. I closed the item at `3387bc2292fd`.",
+    "line": 124
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "3. **Will not pass in game until something is built:** four rows will read UNMEASURED, each with its reason. Two raid-weight rows need a bridge tool that reads the raid chance, which doesn't exist. The hearing/talking row needs `jawa/pawn_health` to report those levels, which it doesn't.",
+    "line": 128
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "2. **Offline test:** the selftest passes all 307 checks on a healthy fake game, and each of its 220 deliberate breaks turns only its own check red. The test table was remade with its own script and `maturation.py next` was run; it now reports 70 of 123 bars not runnable.",
+    "line": 127
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LeaningScrub Stage 3 offline build",
+   "writing in-game validation check scenes",
+   "offline selftest and code review",
+   "unmeasured rows and missing bridge readers",
+   "maturation test table regeneration"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief LeaningScrub` at 2026-11-16 12:25 PM PST",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Review found and fixed three defects; publishing the fixes.",
+    "line": 117
+   },
+   {
+    "who": "agent",
+    "text": "I wrote the five missing in-game checks for this batch. Bars without a runnable check went from 78 before to 70 after. All five are written but not yet run in the game; that happens at Stage 6. I closed the item at `3387bc2292fd`.",
+    "line": 124
+   },
+   {
+    "who": "agent",
+    "text": "3. **Will not pass in game until something is built:** four rows will read UNMEASURED, each with its reason. Two raid-weight rows need a bridge tool that reads the raid chance, which doesn't exist. The hearing/talking row needs `jawa/pawn_health` to report those levels, which it doesn't.",
+    "line": 128
+   }
+  ],
+  "project_state": "LeaningScrub 0.1.0 is in Stage 3 offline maturation build with automated detached batches writing missing in-game validation checks, now down from 78 to 70 unrunnable bars out of 123, while four rows remain blocked on missing bridge readers and a crawl job and await Stage 6 in-game runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:35:18-0800",
+ "seconds": 58.4,
+ "state": "good"
+}

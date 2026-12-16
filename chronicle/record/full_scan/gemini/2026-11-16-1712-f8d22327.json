@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1712-f8d22327",
+ "record_path": "conversations/2026-11-16-1712-f8d22327.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:26:48-0800",
+   "seconds": 49.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b2baa3f3a889ce76b27a1e27fa38407cbea042f8cfe69da7fe8fcc4395962c1f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FeverWood biome contract exam\",\n    \"cold-reader test scenario generation\",\n    \"branch routes and marsh construction\",\n    \"pool hazards and shore rescue\",\n    \"captive economy and native wildlife\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Single turn is a program-written Examiner prompt embedding sheet.md and requiring JSON-only output.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the independent Examiner for a cold-reader contract exam. Your entire evidence is the supplied contract. Write concrete play situations testing whether a stranger can apply it.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"- The north star was separately validated under CONDUCTOR:1794838259873987749 at c568d46eacf7. This stage restamps that hash. Fresh exam, coverage review and owner first-touch remain pending.\",\n      \"line\": 65\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"A colonist hauling along the shore is seized by a real water strike from a pool limb. The colonist dies on the same tick as the seizure; no rescue deadline is ever shown and no companion has any chance to intervene.\",\n      \"line\": 115\n    }\n  ],\n  \"project_state\": \"The FeverWood biome has settled core intent and a validated north star, and is undergoing an automated cold-reader contract exam while delivery, coverage review, and live owner acceptance remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "406d433bef1385c9baf158a9c681f8955b4a7e01d0a69e4ddc1685b674acb119",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood biome contract exam",
+   "cold-reader test scenario generation",
+   "branch routes and marsh construction",
+   "pool hazards and shore rescue",
+   "captive economy and native wildlife"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single turn is a program-written Examiner prompt embedding sheet.md and requiring JSON-only output.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the independent Examiner for a cold-reader contract exam. Your entire evidence is the supplied contract. Write concrete play situations testing whether a stranger can apply it.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "- The north star was separately validated under CONDUCTOR:1794838259873987749 at c568d46eacf7. This stage restamps that hash. Fresh exam, coverage review and owner first-touch remain pending.",
+    "line": 65
+   },
+   {
+    "who": "agent",
+    "text": "A colonist hauling along the shore is seized by a real water strike from a pool limb. The colonist dies on the same tick as the seizure; no rescue deadline is ever shown and no companion has any chance to intervene.",
+    "line": 115
+   }
+  ],
+  "project_state": "The FeverWood biome has settled core intent and a validated north star, and is undergoing an automated cold-reader contract exam while delivery, coverage review, and live owner acceptance remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:26:48-0800",
+ "seconds": 49.2,
+ "state": "good"
+}

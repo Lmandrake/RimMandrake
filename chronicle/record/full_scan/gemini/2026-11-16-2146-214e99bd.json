@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-2146-214e99bd",
+ "record_path": "conversations/2026-11-16-2146-214e99bd.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:41:51-0800",
+   "seconds": 59.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bf98b91b21b7433a75cbbd712387f766839c4ace3e6d69fe4ceeebf6b52ac2d2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Writing the lane-1 test file (C#, own tests from the bars) and its runner.\", \"line\": 193},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Finding: raider pressure (a locked 0.1.0 bar) has no code at all, yet Stage 3's exit let it through. Checking whether that's a pipeline gate gap I should fix.\", \"line\": 266},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Lane 1: 40 PASS, 20 UNSETTLED, 3 INFO, 0 FAIL. Recording and committing lane 1 before opening anything else.\", \"line\": 202}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti mod blind challenge cycle 1\",\n  \"Offline kernel and mutation testing\",\n  \"Missing raider pressure implementation\",\n  \"Painted mark beauty bar discrepancy\",\n  \"Stage 3 pipeline gate defect\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief Graffiti` at 2026-11-16 1:45 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Lane 1: 40 PASS, 20 UNSETTLED, 3 INFO, 0 FAIL. Recording and committing lane 1 before opening anything else.\",\n   \"line\": 202\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Finding: raider pressure (a locked 0.1.0 bar) has no code at all, yet Stage 3's exit let it through. Checking whether that's a pipeline gate gap I should fix.\",\n   \"line\": 266\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Graffiti 0.1.0 blind cycle 1 is recorded and published (record `67b0c4cacd`, ledger close `25438736fb`), and the exit is not met: two Problems are still open.\",\n   \"line\": 306\n  }\n ],\n \"project_state\": \"The Graffiti 0.1.0 mod completed its first automated blind-challenge audit with exit unmet due to an unbuilt raider-pressure feature and a mismatched beauty bar, while also exposing a Stage 3 pipeline gate defect handed off to the Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4af8435aacd57f49a7f4da5c6ead398742836f27568e97d0fdf2461c6dd3e6f6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing the lane-1 test file (C#, own tests from the bars) and its runner.",
+    "line": 193
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Finding: raider pressure (a locked 0.1.0 bar) has no code at all, yet Stage 3's exit let it through. Checking whether that's a pipeline gate gap I should fix.",
+    "line": 266
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Lane 1: 40 PASS, 20 UNSETTLED, 3 INFO, 0 FAIL. Recording and committing lane 1 before opening anything else.",
+    "line": 202
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti mod blind challenge cycle 1",
+   "Offline kernel and mutation testing",
+   "Missing raider pressure implementation",
+   "Painted mark beauty bar discrepancy",
+   "Stage 3 pipeline gate defect"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief Graffiti` at 2026-11-16 1:45 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Lane 1: 40 PASS, 20 UNSETTLED, 3 INFO, 0 FAIL. Recording and committing lane 1 before opening anything else.",
+    "line": 202
+   },
+   {
+    "who": "agent",
+    "text": "Finding: raider pressure (a locked 0.1.0 bar) has no code at all, yet Stage 3's exit let it through. Checking whether that's a pipeline gate gap I should fix.",
+    "line": 266
+   },
+   {
+    "who": "agent",
+    "text": "Graffiti 0.1.0 blind cycle 1 is recorded and published (record `67b0c4cacd`, ledger close `25438736fb`), and the exit is not met: two Problems are still open.",
+    "line": 306
+   }
+  ],
+  "project_state": "The Graffiti 0.1.0 mod completed its first automated blind-challenge audit with exit unmet due to an unbuilt raider-pressure feature and a mismatched beauty bar, while also exposing a Stage 3 pipeline gate defect handed off to the Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:41:51-0800",
+ "seconds": 59.1,
+ "state": "good"
+}

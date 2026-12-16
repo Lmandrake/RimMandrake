@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1439-986b4341",
+ "record_path": "conversations/2026-11-16-1439-986b4341.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:07:36-0800",
+   "seconds": 56.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "42bdc752c1944f0b4b5546534afed388fcc8230c6bccdde2e3c8d8db6a6f229a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 50,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Stillsand design contract examination\",\n  \"adversarial Challenger scenario generation\",\n  \"acceptance leaf false-pass traps\",\n  \"Stillsand mechanics and exclusion rules\",\n  \"automated independent contract audit\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Automated Challenger examination prompt with embedded sheet.md, tree.json, and launcher snippet; no human-typed turn.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a fresh independent examination helper. Use only the embedded allowed documents. Do not use tools, other files, outside factual assumptions, prior sessions, or additional agents.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Act as the Challenger. Independently create exactly 6 subtle adversarial concrete scenarios likely to lure a careless contract reader into accepting what a core leaf rejects.\",\n   \"line\": 13\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"In each case a leaf's experience, cannot_show, red or false_pass text gives a decisive reject. No new scope is introduced, and unrelated obligations are assumed conforming.\",\n   \"line\": 494\n  }\n ],\n \"project_state\": \"Stillsand's design decisions and validated acceptance contract are settled and undergoing automated adversarial contract examination, while source and proof work remain in the plan, all live acceptance observations are unrun, and shared agricultural thin-film integration is deferred.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "78ed61b56dadddff5bc847e1cd7ed1bc994518dac619795245cbf49299d780c3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 50,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stillsand design contract examination",
+   "adversarial Challenger scenario generation",
+   "acceptance leaf false-pass traps",
+   "Stillsand mechanics and exclusion rules",
+   "automated independent contract audit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated Challenger examination prompt with embedded sheet.md, tree.json, and launcher snippet; no human-typed turn.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a fresh independent examination helper. Use only the embedded allowed documents. Do not use tools, other files, outside factual assumptions, prior sessions, or additional agents.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "Act as the Challenger. Independently create exactly 6 subtle adversarial concrete scenarios likely to lure a careless contract reader into accepting what a core leaf rejects.",
+    "line": 13
+   },
+   {
+    "who": "agent",
+    "text": "In each case a leaf's experience, cannot_show, red or false_pass text gives a decisive reject. No new scope is introduced, and unrelated obligations are assumed conforming.",
+    "line": 494
+   }
+  ],
+  "project_state": "Stillsand's design decisions and validated acceptance contract are settled and undergoing automated adversarial contract examination, while source and proof work remain in the plan, all live acceptance observations are unrun, and shared agricultural thin-film integration is deferred."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:07:36-0800",
+ "seconds": 56.1,
+ "state": "good"
+}

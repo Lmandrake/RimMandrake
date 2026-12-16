@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1514-7247aa39",
+ "record_path": "conversations/2026-11-16-1514-7247aa39.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:12:14-0800",
+   "seconds": 54.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a51cf729e09f3cc0ed2e4a5d57d7a3e44360e245da1b431d17efac1c3a6e4c20",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Self-review while it runs: fixing a roof-check heuristic, a None crash in the draw-size check, and confirming `build_batch`'s readback key.\", \"line\": 199},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The test-table maker itself refuses (`bar set differs from bars.md`). Checking whether that is my change or a stale maker.\", \"line\": 206},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Every exit test passes now: 0 of 42 bars not runnable, and the judge certificate is OK. One offline test ran red in the certificate run (`T_BURN_COST`), so checking whether that's mine.\", \"line\": 255}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands Stage 3 offline build\",\n  \"Round-6 validation script parts\",\n  \"Offline selftests and judge certificate\",\n  \"Test-table maker bar-set mismatch\",\n  \"Pre-existing burn cost test failure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief Pyrelands` at 2026-11-16 7:14 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Building the round-6 script parts Pyrelands' 16 blocked bars wait on. First I'm reading the earlier parts commit so the new parts follow its pattern.\",\n   \"line\": 77\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Every exit test passes now: 0 of 42 bars not runnable, and the judge certificate is OK. One offline test ran red in the certificate run (`T_BURN_COST`), so checking whether that's mine.\",\n   \"line\": 255\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, all 42 Pyrelands bars now have a check that runs (16 didn't before). My item stays open because the test table could not be remade.\",\n   \"line\": 295\n  }\n ],\n \"project_state\": \"Pyrelands 0.1.0 is in Stage 3 (offline build) with all 42 bars now having runnable checks and every exit test and the judge certificate passing, while test-table regeneration awaits a Conductor ruling on two unmapped leaves and in-game checks remain unrun until Stage 6.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9a8c989a62f7fea4918e236e58d47997f9b781ced9b0cf5bfdb6b43714c37426",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Self-review while it runs: fixing a roof-check heuristic, a None crash in the draw-size check, and confirming `build_batch`'s readback key.",
+    "line": 199
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The test-table maker itself refuses (`bar set differs from bars.md`). Checking whether that is my change or a stale maker.",
+    "line": 206
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Every exit test passes now: 0 of 42 bars not runnable, and the judge certificate is OK. One offline test ran red in the certificate run (`T_BURN_COST`), so checking whether that's mine.",
+    "line": 255
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 3 offline build",
+   "Round-6 validation script parts",
+   "Offline selftests and judge certificate",
+   "Test-table maker bar-set mismatch",
+   "Pre-existing burn cost test failure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief Pyrelands` at 2026-11-16 7:14 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Building the round-6 script parts Pyrelands' 16 blocked bars wait on. First I'm reading the earlier parts commit so the new parts follow its pattern.",
+    "line": 77
+   },
+   {
+    "who": "agent",
+    "text": "Every exit test passes now: 0 of 42 bars not runnable, and the judge certificate is OK. One offline test ran red in the certificate run (`T_BURN_COST`), so checking whether that's mine.",
+    "line": 255
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, all 42 Pyrelands bars now have a check that runs (16 didn't before). My item stays open because the test table could not be remade.",
+    "line": 295
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 is in Stage 3 (offline build) with all 42 bars now having runnable checks and every exit test and the judge certificate passing, while test-table regeneration awaits a Conductor ruling on two unmapped leaves and in-game checks remain unrun until Stage 6."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:12:14-0800",
+ "seconds": 54.6,
+ "state": "good"
+}

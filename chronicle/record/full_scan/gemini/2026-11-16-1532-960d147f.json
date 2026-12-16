@@ -1,0 +1,96 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1532-960d147f",
+ "record_path": "conversations/2026-11-16-1532-960d147f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:14:00-0800",
+   "seconds": 50.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4a7ec9d11304490ba31c69d2c607de56bad6f7dce020121af4154fe5d12fd364",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Leaning Scrub acceptance contract\",\n  \"adversarial Challenger play scenarios\",\n  \"contract false-pass verification\",\n  \"Leaning Scrub mod mechanics\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single turn is a programmatic Challenger evaluator prompt with embedded <SHEET> and <TREE> payloads.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Act as the fresh Challenger. Independently write exactly 6 concrete adversarial play situations likely to trick a cold reader into accepting behavior that a core contract rejects.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"expect\\\":\\\"reject: raid_weight requires enemy raid weight multiplied only in enabled Gale with other weights unchanged; a non-raid worker receiving the Gale multiplier violates 'other weights unchanged' even though on/off, weather gating and the no-incident requirement all hold.\\\"\",\n   \"line\": 193\n  }\n ],\n \"project_state\": \"The Leaning Scrub mod has a validated revised six-family acceptance-contract tree undergoing a fresh automated Challenger exam, while product gaps, coverage signature, live acceptance, and owner first-touch certification remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "84e61238f496108fec6613df5819c23f82b7879f4f64e08080f297cca2f5ce50",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Leaning Scrub acceptance contract",
+   "adversarial Challenger play scenarios",
+   "contract false-pass verification",
+   "Leaning Scrub mod mechanics"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single turn is a programmatic Challenger evaluator prompt with embedded <SHEET> and <TREE> payloads.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Act as the fresh Challenger. Independently write exactly 6 concrete adversarial play situations likely to trick a cold reader into accepting behavior that a core contract rejects.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "\"expect\":\"reject: raid_weight requires enemy raid weight multiplied only in enabled Gale with other weights unchanged; a non-raid worker receiving the Gale multiplier violates 'other weights unchanged' even though on/off, weather gating and the no-incident requirement all hold.\"",
+    "line": 193
+   }
+  ],
+  "project_state": "The Leaning Scrub mod has a validated revised six-family acceptance-contract tree undergoing a fresh automated Challenger exam, while product gaps, coverage signature, live acceptance, and owner first-touch certification remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:14:00-0800",
+ "seconds": 50.1,
+ "state": "good"
+}

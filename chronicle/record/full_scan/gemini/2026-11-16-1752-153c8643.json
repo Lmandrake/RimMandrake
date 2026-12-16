@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1752-153c8643",
+ "record_path": "conversations/2026-11-16-1752-153c8643.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:30:15-0800",
+   "seconds": 78.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "205703f9749ead94a72c55f7c6a922d6679abd772bb955668d7a83e5b8fcdbf3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Scenes are in and red against the fake game (it doesn't model these behaviours yet) — that's the \\\"watched failing\\\" half. Now extending the fake.\",\n      \"line\": 194\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Reviewer found real issues; verifying the map-drop index claim, then fixing the cheap, clear ones.\",\n      \"line\": 259\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Bars not runnable: 115 → 104; all six of this batch's bars now runnable (plus `settings` and `premium_dead_cane`). Writing the journal line.\",\n      \"line\": 232\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"LeaningScrub offline validation test scenes\",\n    \"offline fake game selftest\",\n    \"bridge tool API mapping\",\n    \"scene review and map-drop fix\",\n    \"maturation pipeline and ledger close\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief LeaningScrub` at 2026-11-16 9:52 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Scenes are in and red against the fake game (it doesn't model these behaviours yet) — that's the \\\"watched failing\\\" half. Now extending the fake.\",\n      \"line\": 194\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Bars not runnable: 115 → 104; all six of this batch's bars now runnable (plus `settings` and `premium_dead_cane`). Writing the journal line.\",\n      \"line\": 232\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Confirmed: `map_drop` takes the map's Index, not the uniqueID the generator returns. Applying fixes.\",\n      \"line\": 265\n    }\n  ],\n  \"project_state\": \"LeaningScrub 0.1.0 is in Stage 3 offline build with 104 of 123 test bars still unrunnable (down from 115 after this detached batch added 10 UNRUN validation scenes), awaiting further batches, a fresh Stage 4 exam, missing dead-cane C# behaviour, and Stage 6 live-game runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e94a525ff81314e824f7de744fd52dbdcb8152cf39adfaa818fd5d9ff7d24e59",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Scenes are in and red against the fake game (it doesn't model these behaviours yet) — that's the \"watched failing\" half. Now extending the fake.",
+    "line": 194
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Reviewer found real issues; verifying the map-drop index claim, then fixing the cheap, clear ones.",
+    "line": 259
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Bars not runnable: 115 → 104; all six of this batch's bars now runnable (plus `settings` and `premium_dead_cane`). Writing the journal line.",
+    "line": 232
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LeaningScrub offline validation test scenes",
+   "offline fake game selftest",
+   "bridge tool API mapping",
+   "scene review and map-drop fix",
+   "maturation pipeline and ledger close"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief LeaningScrub` at 2026-11-16 9:52 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Scenes are in and red against the fake game (it doesn't model these behaviours yet) — that's the \"watched failing\" half. Now extending the fake.",
+    "line": 194
+   },
+   {
+    "who": "agent",
+    "text": "Bars not runnable: 115 → 104; all six of this batch's bars now runnable (plus `settings` and `premium_dead_cane`). Writing the journal line.",
+    "line": 232
+   },
+   {
+    "who": "agent",
+    "text": "Confirmed: `map_drop` takes the map's Index, not the uniqueID the generator returns. Applying fixes.",
+    "line": 265
+   }
+  ],
+  "project_state": "LeaningScrub 0.1.0 is in Stage 3 offline build with 104 of 123 test bars still unrunnable (down from 115 after this detached batch added 10 UNRUN validation scenes), awaiting further batches, a fresh Stage 4 exam, missing dead-cane C# behaviour, and Stage 6 live-game runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:30:15-0800",
+ "seconds": 78.3,
+ "state": "good"
+}

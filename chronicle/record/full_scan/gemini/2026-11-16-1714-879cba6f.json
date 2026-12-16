@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1714-879cba6f",
+ "record_path": "conversations/2026-11-16-1714-879cba6f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:28:00-0800",
+   "seconds": 49.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "779259e01c76bc15eedc89731c0b000ba5dd14b5955bbe6d5856c5be5dd34216",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FeverWood contract scenario evaluation\",\n  \"Examiner and challenger verdict grading\",\n  \"FeverWood validation tree leaves\",\n  \"Automated toolless contract exam\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The sole Lukas turn is an automated prompt with embedded <sheet.md>, <tree.json>, and <scenarios> tags ending: 'Return only a JSON object with key verdicts containing that array. You have no tools.'\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Evaluate each concrete scenario against the supplied contract. Return accept if the described scoped behavior/proof satisfies the applicable contract, reject if it violates it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"- The north star was separately validated under CONDUCTOR:1794838259873987749 at c568d46eacf7. This stage restamps that hash. Fresh exam, coverage review and owner first-touch remain pending.\",\n   \"line\": 65\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"{\\\"id\\\": \\\"challenger_pool_reach_eye_only\\\", \\\"verdict\\\": \\\"reject\\\", \\\"leaf\\\": \\\"pool_reach\\\", \\\"reason\\\": \\\"Both pools use the same fixed reach; eye eligibility is explicitly not the reach effect.\\\"}\",\n   \"line\": 832\n  }\n ],\n \"project_state\": \"The FeverWood mod has a validated north star and a detailed concept contract undergoing automated scenario-exam grading, while live experience results remain unmeasured and delivery, coverage review, and owner first-touch certification are still pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2f07e3f2dfaaf746f1bce540df34080364c547bc3cc86f91f11787f7829a3650",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood contract scenario evaluation",
+   "Examiner and challenger verdict grading",
+   "FeverWood validation tree leaves",
+   "Automated toolless contract exam"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated prompt with embedded <sheet.md>, <tree.json>, and <scenarios> tags ending: 'Return only a JSON object with key verdicts containing that array. You have no tools.'",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Evaluate each concrete scenario against the supplied contract. Return accept if the described scoped behavior/proof satisfies the applicable contract, reject if it violates it.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "- The north star was separately validated under CONDUCTOR:1794838259873987749 at c568d46eacf7. This stage restamps that hash. Fresh exam, coverage review and owner first-touch remain pending.",
+    "line": 65
+   },
+   {
+    "who": "agent",
+    "text": "{\"id\": \"challenger_pool_reach_eye_only\", \"verdict\": \"reject\", \"leaf\": \"pool_reach\", \"reason\": \"Both pools use the same fixed reach; eye eligibility is explicitly not the reach effect.\"}",
+    "line": 832
+   }
+  ],
+  "project_state": "The FeverWood mod has a validated north star and a detailed concept contract undergoing automated scenario-exam grading, while live experience results remain unmeasured and delivery, coverage review, and owner first-touch certification are still pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:28:00-0800",
+ "seconds": 49.4,
+ "state": "good"
+}

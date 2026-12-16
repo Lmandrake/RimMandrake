@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1352-15d8ee53",
+ "record_path": "conversations/2026-11-16-1352-15d8ee53.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:02:57-0800",
+   "seconds": 78.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7e32f571795e0ab8ee31de16c19ca1fd6904aeb3d8bc25209d90f93f55f60978",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Fix (`7c6cb7412a`, tested first):** a pawn the mod throws now lands without that job search. A landing now costs 0.8 ms (median of 25). The mod's extra frame time per blast fell from +32 ms to +14 ms.\",\n      \"line\": 603\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Its first three launches failed before giving a usable reading. Two crashed before any measurement, and one ran the whole game at about 10 fps and read UNMEASURED.\",\n      \"line\": 605\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, Explosive Knockback now passes the walk, and the item is closed at `773b9baea3`. The acceptance exits 0 with all 18 rows passing.\",\n      \"line\": 600\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 55,\n    \"pipeline\": 25,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Explosive Knockback frame-time benchmarking\",\n    \"Thrown pawn landing job-search fix\",\n    \"Small mod-list walk harness update\",\n    \"SteveDesktop bridge crashes and force-stop bug\",\n    \"Full 316-mod walk acceptance verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_WALK_RAID_SIX_FAILED_ROWS_AFTER_CRASHES.det (your cwd).\",\n    \"line\": 41\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The full-list walk save cannot load on the 34-mod list (\\\"Error while loading a map\\\"), so I'll rebuild the same storeroom on a fresh small-list colony. Closing the dialog first.\",\n      \"line\": 184\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"With the landing fix the 9 cold pairs still read **FAIL +18.8%** (on 53.6 vs off 45.1 ms; on higher in 7 of 9 pairs). So the landing was only part of it. Reading the timers at the hot frames.\",\n      \"line\": 378\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, Explosive Knockback now passes the walk, and the item is closed at `773b9baea3`. The acceptance exits 0 with all 18 rows passing.\",\n      \"line\": 600\n    }\n  ],\n  \"project_state\": \"Explosive Knockback now passes all 18 walk acceptance rows (with its frame cost reduced to +3.1% over mod-off on a 34-mod list via a pawn-landing fix) and its ledger item is closed, while separate items remain open for general game freezes, SteveDesktop bridge startup crashes, and a force-stop failure.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "808157d998e5bba132c335d8aeb8dda38192aa2df0514d562a2ad1c5a2dddbd8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Fix (`7c6cb7412a`, tested first):** a pawn the mod throws now lands without that job search. A landing now costs 0.8 ms (median of 25). The mod's extra frame time per blast fell from +32 ms to +14 ms.",
+    "line": 603
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Its first three launches failed before giving a usable reading. Two crashed before any measurement, and one ran the whole game at about 10 fps and read UNMEASURED.",
+    "line": 605
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, Explosive Knockback now passes the walk, and the item is closed at `773b9baea3`. The acceptance exits 0 with all 18 rows passing.",
+    "line": 600
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 55,
+   "pipeline": 25,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback frame-time benchmarking",
+   "Thrown pawn landing job-search fix",
+   "Small mod-list walk harness update",
+   "SteveDesktop bridge crashes and force-stop bug",
+   "Full 316-mod walk acceptance verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_WALK_RAID_SIX_FAILED_ROWS_AFTER_CRASHES.det (your cwd).",
+   "line": 41
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The full-list walk save cannot load on the 34-mod list (\"Error while loading a map\"), so I'll rebuild the same storeroom on a fresh small-list colony. Closing the dialog first.",
+    "line": 184
+   },
+   {
+    "who": "agent",
+    "text": "With the landing fix the 9 cold pairs still read **FAIL +18.8%** (on 53.6 vs off 45.1 ms; on higher in 7 of 9 pairs). So the landing was only part of it. Reading the timers at the hot frames.",
+    "line": 378
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, Explosive Knockback now passes the walk, and the item is closed at `773b9baea3`. The acceptance exits 0 with all 18 rows passing.",
+    "line": 600
+   }
+  ],
+  "project_state": "Explosive Knockback now passes all 18 walk acceptance rows (with its frame cost reduced to +3.1% over mod-off on a 34-mod list via a pawn-landing fix) and its ledger item is closed, while separate items remain open for general game freezes, SteveDesktop bridge startup crashes, and a force-stop failure."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:02:57-0800",
+ "seconds": 78.8,
+ "state": "good"
+}

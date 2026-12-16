@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1907-bdf701ef",
+ "record_path": "conversations/2026-11-16-1907-bdf701ef.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:32:41-0800",
+   "seconds": 60.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c4e60ff3096a66c318f63730f52f5eddc93651ebdb6d42ea355800b5fdb94b48",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"All 12 review findings folded; selftest still 239/239 healthy and 176/176 breaks exact. Remaking the table, then journal, review status and publish:\",\n      \"line\": 223\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Three healthy-run misfires, all in my new code (fake stamps before spread is seen; RemoveApparel looked up a worn item on the map; route jobs went to colonists outside the crew). Fixing:\",\n      \"line\": 168\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I built all six checks this batch asked for, plus three more, and closed the item: bars with no runnable check went from **95 to 86 of 123**. The six live scenes have not been run in the game yet; they run at Stage 6.\",\n      \"line\": 250\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 85,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"LeaningScrub Stage 3 validation scenes\",\n    \"Offline selftest fake game support\",\n    \"Fire bias and route checks\",\n    \"Opus code review defect fixes\",\n    \"Maturation pipeline test table update\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief LeaningScrub` at 2026-11-16 11:06 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Three healthy-run misfires, all in my new code (fake stamps before spread is seen; RemoveApparel looked up a worn item on the map; route jobs went to colonists outside the crew). Fixing:\",\n      \"line\": 168\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 12 review findings folded; selftest still 239/239 healthy and 176/176 breaks exact. Remaking the table, then journal, review status and publish:\",\n      \"line\": 223\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I built all six checks this batch asked for, plus three more, and closed the item: bars with no runnable check went from **95 to 86 of 123**. The six live scenes have not been run in the game yet; they run at Stage 6.\",\n      \"line\": 250\n    }\n  ],\n  \"project_state\": \"LeaningScrub 0.1.0 is in Stage 3 offline build under the automated maturation pipeline, with seven new validation scenes added and selftest-verified to reduce unrunnable bars from 95 to 86 of 123 while awaiting a Stage 4 exam, Stage 6 in-game runs, and further build batches.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ed91ed1c475dc9d4a5332895de5a0971af0ed3527cac61f7e33a754e68ff57e4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All 12 review findings folded; selftest still 239/239 healthy and 176/176 breaks exact. Remaking the table, then journal, review status and publish:",
+    "line": 223
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Three healthy-run misfires, all in my new code (fake stamps before spread is seen; RemoveApparel looked up a worn item on the map; route jobs went to colonists outside the crew). Fixing:",
+    "line": 168
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I built all six checks this batch asked for, plus three more, and closed the item: bars with no runnable check went from **95 to 86 of 123**. The six live scenes have not been run in the game yet; they run at Stage 6.",
+    "line": 250
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LeaningScrub Stage 3 validation scenes",
+   "Offline selftest fake game support",
+   "Fire bias and route checks",
+   "Opus code review defect fixes",
+   "Maturation pipeline test table update"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief LeaningScrub` at 2026-11-16 11:06 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Three healthy-run misfires, all in my new code (fake stamps before spread is seen; RemoveApparel looked up a worn item on the map; route jobs went to colonists outside the crew). Fixing:",
+    "line": 168
+   },
+   {
+    "who": "agent",
+    "text": "All 12 review findings folded; selftest still 239/239 healthy and 176/176 breaks exact. Remaking the table, then journal, review status and publish:",
+    "line": 223
+   },
+   {
+    "who": "agent",
+    "text": "I built all six checks this batch asked for, plus three more, and closed the item: bars with no runnable check went from **95 to 86 of 123**. The six live scenes have not been run in the game yet; they run at Stage 6.",
+    "line": 250
+   }
+  ],
+  "project_state": "LeaningScrub 0.1.0 is in Stage 3 offline build under the automated maturation pipeline, with seven new validation scenes added and selftest-verified to reduce unrunnable bars from 95 to 86 of 123 while awaiting a Stage 4 exam, Stage 6 in-game runs, and further build batches."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:32:41-0800",
+ "seconds": 60.6,
+ "state": "good"
+}

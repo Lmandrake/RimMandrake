@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1602-b3a5a6b9",
+ "record_path": "conversations/2026-11-16-1602-b3a5a6b9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:20:59-0800",
+   "seconds": 44.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "34dd2ffc90112d1e5193a81a9bfb0bbffa07cc719e1a518a4334bd930c0bb724",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Cauldron coverage judge refusal grading\",\n    \"owner bar rule reconciliation\",\n    \"acceptance scene criterion review\",\n    \"RimMandrake Cauldron test coverage\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Program-generated prompt from coverage_judge.llm_reader: \\\"You are a second reader of a RimMandrake coverage judge's refusals.\\\"\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"The bar rule: A passing bar states an experience a player would notice. It never pins a yield rate, a stat value or any other tuning number a renormalization pass changes, and never an asset-variant count.\",\n      \"line\": 14\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"print('Independent criterion reader grading',len(v['gaps']),'remaining records',flush=True)\",\n      \"line\": 268\n    }\n  ],\n  \"project_state\": \"The RimMandrake Cauldron biome has most features implemented with stale or missing live proofs, and the pipeline is reconciling its coverage-judge refusals against the 2026-11-16 owner bar rule via an automated second-reader check.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8751ddec10ed405d96617c0963be0290405c11561890ff77186dbc682341b0b8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Cauldron coverage judge refusal grading",
+   "owner bar rule reconciliation",
+   "acceptance scene criterion review",
+   "RimMandrake Cauldron test coverage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Program-generated prompt from coverage_judge.llm_reader: \"You are a second reader of a RimMandrake coverage judge's refusals.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "The bar rule: A passing bar states an experience a player would notice. It never pins a yield rate, a stat value or any other tuning number a renormalization pass changes, and never an asset-variant count.",
+    "line": 14
+   },
+   {
+    "who": "user",
+    "text": "print('Independent criterion reader grading',len(v['gaps']),'remaining records',flush=True)",
+    "line": 268
+   }
+  ],
+  "project_state": "The RimMandrake Cauldron biome has most features implemented with stale or missing live proofs, and the pipeline is reconciling its coverage-judge refusals against the 2026-11-16 owner bar rule via an automated second-reader check."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:20:59-0800",
+ "seconds": 44.2,
+ "state": "good"
+}

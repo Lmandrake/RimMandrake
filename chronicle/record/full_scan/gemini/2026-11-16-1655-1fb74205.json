@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1655-1fb74205",
+ "record_path": "conversations/2026-11-16-1655-1fb74205.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:23:49-0800",
+   "seconds": 54.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7b443db8dc53ace6736bbdb7d80cb2d82e86afb9aade8820a695d61534043090",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 100,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"LeaningScrub coverage re-judge round 4\",\n    \"gale exposure proof scene verification\",\n    \"cuts scene drying scar control\",\n    \"proof-scene contract compliance check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/LeaningScrub, on a re-judge: round 4.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/LeaningScrub, on a re-judge: round 4. A previous judge listed every gap; the Designer says it fixed some of them.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Write `checklist` with one row for each of these ids, none skipped: gale_exposure, cuts, bark_wardens_removed, farmer_camps_removed.\",\n      \"line\": 29\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- `Bash — Check cited source lines for both gaps`\",\n      \"line\": 38\n    }\n  ],\n  \"project_state\": \"The LeaningScrub concept in RimMandrake is in round 4 of automated coverage re-judging to verify Designer fixes to two proof-scene gaps (gale exposure and cuts) while complete acceptance entries remain planned and unimplemented.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e4a413300e30866d3e43b7d1416af66c7d915509588c11154d02c6e0964428f4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LeaningScrub coverage re-judge round 4",
+   "gale exposure proof scene verification",
+   "cuts scene drying scar control",
+   "proof-scene contract compliance check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/LeaningScrub, on a re-judge: round 4.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/LeaningScrub, on a re-judge: round 4. A previous judge listed every gap; the Designer says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "Write `checklist` with one row for each of these ids, none skipped: gale_exposure, cuts, bark_wardens_removed, farmer_camps_removed.",
+    "line": 29
+   },
+   {
+    "who": "agent",
+    "text": "- `Bash — Check cited source lines for both gaps`",
+    "line": 38
+   }
+  ],
+  "project_state": "The LeaningScrub concept in RimMandrake is in round 4 of automated coverage re-judging to verify Designer fixes to two proof-scene gaps (gale exposure and cuts) while complete acceptance entries remain planned and unimplemented."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:23:49-0800",
+ "seconds": 54.4,
+ "state": "good"
+}

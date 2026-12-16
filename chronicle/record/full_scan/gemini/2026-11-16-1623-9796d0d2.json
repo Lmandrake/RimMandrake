@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1623-9796d0d2",
+ "record_path": "conversations/2026-11-16-1623-9796d0d2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:21:50-0800",
+   "seconds": 51.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "874ba8fe41e2b5becd689fa90c3a900c1161639dad252b775cd6abff3b904a96",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 67},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"LeaningScrub coverage judge round 2\",\n  \"proof-scene contract and gap audit\",\n  \"refusal contract evidence validation retry\",\n  \"bar rule for player-noticeable experience\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/LeaningScrub. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/LeaningScrub. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I found three gaps; now writing up the verdict.\",\n   \"line\": 57\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n   \"line\": 67\n  }\n ],\n \"project_state\": \"The RimMandrake LeaningScrub concept is in round 2 of automated proof-scene coverage judging under a new player-experience bar rule, with the judge finding three gaps and resubmitting its verdict after a refusal-contract format rejection.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e213e13520e7d98a53080ee8d2372655a032b0f4a7b494a321154687cc2dd3f8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 67
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LeaningScrub coverage judge round 2",
+   "proof-scene contract and gap audit",
+   "refusal contract evidence validation retry",
+   "bar rule for player-noticeable experience"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/LeaningScrub. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/LeaningScrub. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I found three gaps; now writing up the verdict.",
+    "line": 57
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 67
+   }
+  ],
+  "project_state": "The RimMandrake LeaningScrub concept is in round 2 of automated proof-scene coverage judging under a new player-experience bar rule, with the judge finding three gaps and resubmitting its verdict after a refusal-contract format rejection."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:21:50-0800",
+ "seconds": 51.4,
+ "state": "good"
+}

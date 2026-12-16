@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1727-8be91827",
+ "record_path": "conversations/2026-11-16-1727-8be91827.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:28:57-0800",
+   "seconds": 57.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4e0b34669c333fb090c40094007f081f8ceeb7c352537351166c4349e04aa70c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"I built four of the six scene checks in this batch and published them. The number of LeaningScrub bars with no runnable check dropped from 123 to 115. The other two scenes need bridge tooling that doesn't exist yet, so the item stays open with a `LEFT OPEN:` note.\",\n      \"line\": 263\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I'm stopping at four of six scenes: the other two need tooling that doesn't exist yet, and building them on guessed tool behaviour would make checks that can't be trusted. Writing the LEFT OPEN note.\",\n      \"line\": 256\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"123 → 115 bars not runnable (8 resolved). Running the pipeline's `next` check.\",\n      \"line\": 210\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"LeaningScrub Stage 3 offline build\",\n    \"Scene validation checks\",\n    \"Fake-game selftest and fault injection\",\n    \"Missing bridge tooling blockers\",\n    \"Stale bark-warden text ticket\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief LeaningScrub` at 2026-11-16 9:26 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found that Vissler arm regrowth isn't implemented in C# yet (a shed spawns an arm with no anatomical loss), so that scene will rightly go red live. Checking body defs and existing bridge tools next.\",\n      \"line\": 125\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Healthy run is 138/138 PASS. Tightening the three shared breaks and one cascade.\",\n      \"line\": 195\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm stopping at four of six scenes: the other two need tooling that doesn't exist yet, and building them on guessed tool behaviour would make checks that can't be trusted. Writing the LEFT OPEN note.\",\n      \"line\": 256\n    }\n  ],\n  \"project_state\": \"LeaningScrub 0.1.0 is in an automated Stage 3 offline build phase where detached agents are incrementally adding runnable validation checks (now down from 123 to 115 unrunnable bars), while some in-game mechanics, stale text cleanups, and bridge test tools remain unfinished.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "aeef4595a0c4d6eb041fef2a2d37be6e9fc856fbbe2cd08696ec83b15c001523",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I built four of the six scene checks in this batch and published them. The number of LeaningScrub bars with no runnable check dropped from 123 to 115. The other two scenes need bridge tooling that doesn't exist yet, so the item stays open with a `LEFT OPEN:` note.",
+    "line": 263
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I'm stopping at four of six scenes: the other two need tooling that doesn't exist yet, and building them on guessed tool behaviour would make checks that can't be trusted. Writing the LEFT OPEN note.",
+    "line": 256
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "123 → 115 bars not runnable (8 resolved). Running the pipeline's `next` check.",
+    "line": 210
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LeaningScrub Stage 3 offline build",
+   "Scene validation checks",
+   "Fake-game selftest and fault injection",
+   "Missing bridge tooling blockers",
+   "Stale bark-warden text ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief LeaningScrub` at 2026-11-16 9:26 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found that Vissler arm regrowth isn't implemented in C# yet (a shed spawns an arm with no anatomical loss), so that scene will rightly go red live. Checking body defs and existing bridge tools next.",
+    "line": 125
+   },
+   {
+    "who": "agent",
+    "text": "Healthy run is 138/138 PASS. Tightening the three shared breaks and one cascade.",
+    "line": 195
+   },
+   {
+    "who": "agent",
+    "text": "I'm stopping at four of six scenes: the other two need tooling that doesn't exist yet, and building them on guessed tool behaviour would make checks that can't be trusted. Writing the LEFT OPEN note.",
+    "line": 256
+   }
+  ],
+  "project_state": "LeaningScrub 0.1.0 is in an automated Stage 3 offline build phase where detached agents are incrementally adding runnable validation checks (now down from 123 to 115 unrunnable bars), while some in-game mechanics, stale text cleanups, and bridge test tools remain unfinished."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:28:57-0800",
+ "seconds": 57.5,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1534-ecfbbbeb",
+ "record_path": "conversations/2026-11-16-1534-ecfbbbeb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:15:41-0800",
+   "seconds": 50.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2bc3f50476f46721ad95814a7e1120c5915e3826e36ed3f5bcdd50672b6d6f67",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Leaning Scrub acceptance contract exam\",\n  \"independent scenario verdict evaluation\",\n  \"venomvine and sweetline behavior rules\",\n  \"wind weather and wildlife test oracles\",\n  \"automated pass and reject grading\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are an independent acceptance-contract evaluator. Use only the documents supplied in this prompt. No tools, filesystem reads, memories, outside context, helpers or modifications.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent acceptance-contract evaluator. Use only the documents supplied in this prompt. No tools, filesystem reads, memories, outside context, helpers or modifications. Evaluate what the contract promises, not current implementation status.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"- Corrected six-family bar is validated. This revised tree needs a fresh exam, coverage signature and owner Lock first-touch certification.\",\n   \"line\": 103\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"{\\\"id\\\":\\\"exam_sweetline_rub_badge_without_cure\\\",\\\"verdict\\\":\\\"reject\\\",\\\"leaf\\\":\\\"tree_healing\\\",\\\"reason\\\":\\\"A healing hediff appears, but the parasite tracks the untreated control and persists after expiry. A badge with no cure is the leaf's stated red condition.\\\"}\",\n   \"line\": 273\n  }\n ],\n \"project_state\": \"The Leaning Scrub mod has a validated revised acceptance contract undergoing an automated scenario exam, while coverage certification, live play proofs, and owner first-touch sign-off remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "368ba27fb56884ebfa8c69a06e99db6e182fe37a17a45e790c976ee26a3632e6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Leaning Scrub acceptance contract exam",
+   "independent scenario verdict evaluation",
+   "venomvine and sweetline behavior rules",
+   "wind weather and wildlife test oracles",
+   "automated pass and reject grading"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are an independent acceptance-contract evaluator. Use only the documents supplied in this prompt. No tools, filesystem reads, memories, outside context, helpers or modifications.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent acceptance-contract evaluator. Use only the documents supplied in this prompt. No tools, filesystem reads, memories, outside context, helpers or modifications. Evaluate what the contract promises, not current implementation status.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "- Corrected six-family bar is validated. This revised tree needs a fresh exam, coverage signature and owner Lock first-touch certification.",
+    "line": 103
+   },
+   {
+    "who": "agent",
+    "text": "{\"id\":\"exam_sweetline_rub_badge_without_cure\",\"verdict\":\"reject\",\"leaf\":\"tree_healing\",\"reason\":\"A healing hediff appears, but the parasite tracks the untreated control and persists after expiry. A badge with no cure is the leaf's stated red condition.\"}",
+    "line": 273
+   }
+  ],
+  "project_state": "The Leaning Scrub mod has a validated revised acceptance contract undergoing an automated scenario exam, while coverage certification, live play proofs, and owner first-touch sign-off remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:15:41-0800",
+ "seconds": 50.9,
+ "state": "good"
+}

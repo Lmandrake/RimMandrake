@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-2106-095c8245",
+ "record_path": "conversations/2026-11-16-2106-095c8245.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:37:00-0800",
+   "seconds": 57.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4afb981c4205997d2dee633f741b41d3c15c09c296878b589e9824362820a0e0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"All 17 pass. Now updating the old control check (stale-alone used to be asserted as a wait) and running the neighbouring suites.\", \"line\": 96},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Explosive Knockback is moving: certificate OK, and the live tick has launched the fixer on its open road-back item. Closing out.\", \"line\": 140}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Maturation Pipeline stale certificate reruns\",\n  \"zero-token detached systemd rerun unit\",\n  \"maturation dispatch selftest coverage\",\n  \"unblocking Explosive Knockback pipeline status\",\n  \"detached builder ledger workflow\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RERUN_STALE_CERTIFICATE_STAMPS_NOBODY_OWNS_IT.det (your cwd).\",\n  \"line\": 15\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Design settled (zero-token detached rerun, once per build key); checking how the autonomy layer treats the row, then the test.\",\n   \"line\": 52\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Real run: 16 deciders rerun in 128 s, all green, certificate OK, table published as `3dd30133`. Checking what the pipeline reads now.\",\n   \"line\": 134\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fixed and closed: Explosive Knockback is moving again.\",\n   \"line\": 148\n  }\n ],\n \"project_state\": \"The project is operating an automated Maturation Pipeline that manages RimWorld mods like Explosive Knockback via detached systemd workers and a rimflow ledger, and is actively self-repairing pipeline defects such as stale-certificate stalls while the running game remains paused for the owner.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "19cd69640778519c46ac424dd0c06a7199332212e9b35e6e6aad74d8bc10e0c7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All 17 pass. Now updating the old control check (stale-alone used to be asserted as a wait) and running the neighbouring suites.",
+    "line": 96
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Explosive Knockback is moving: certificate OK, and the live tick has launched the fixer on its open road-back item. Closing out.",
+    "line": 140
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Maturation Pipeline stale certificate reruns",
+   "zero-token detached systemd rerun unit",
+   "maturation dispatch selftest coverage",
+   "unblocking Explosive Knockback pipeline status",
+   "detached builder ledger workflow"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RERUN_STALE_CERTIFICATE_STAMPS_NOBODY_OWNS_IT.det (your cwd).",
+   "line": 15
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Design settled (zero-token detached rerun, once per build key); checking how the autonomy layer treats the row, then the test.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "Real run: 16 deciders rerun in 128 s, all green, certificate OK, table published as `3dd30133`. Checking what the pipeline reads now.",
+    "line": 134
+   },
+   {
+    "who": "agent",
+    "text": "Fixed and closed: Explosive Knockback is moving again.",
+    "line": 148
+   }
+  ],
+  "project_state": "The project is operating an automated Maturation Pipeline that manages RimWorld mods like Explosive Knockback via detached systemd workers and a rimflow ledger, and is actively self-repairing pipeline defects such as stale-certificate stalls while the running game remains paused for the owner."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:37:00-0800",
+ "seconds": 57.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1325-d91f047c",
+ "record_path": "conversations/2026-11-16-1325-d91f047c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:58:59-0800",
+   "seconds": 44.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7e2ae3dfa9844afd061fc4dcac8fbb80a3c6dfefc2801107848e9b72716c0da6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 90,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GelatinousSlime mod acceptance exam\",\n  \"Cold-reader test scenario generation\",\n  \"Slime ecology and absorption mechanics\",\n  \"Gene extraction and archive return\",\n  \"Titanoslime lifecycle and vault breach\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are an independent cold-reader exam scenario writer. Evaluate only the supplied design contract.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent cold-reader exam scenario writer. Evaluate only the supplied design contract. Do not use tools, read any files, change anything, run other agents, or provide implementation.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the Examiner. Write 18 distinct play situations, ids e01 etc, by examiner. Cover every leaf, balancing realistic accept and reject cases. Include subtle boundary cases, not merely quoted false_pass examples. Supply all facts needed to judge each case.\",\n   \"line\": 13\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"expect\\\":\\\"accept: every result ties to the real scene identity, the missing read stays visible as UNMEASURED, and the interrupted recovery restores the exact entry snapshot with independent readback\\\",\\\"expect_source\\\":\\\"leaf:scene_observer\\\",\\\"by\\\":\\\"examiner\\\"}\",\n   \"line\": 454\n  }\n ],\n \"project_state\": \"The GelatinousSlime mod has a validated design contract and is having automated acceptance exam scenarios generated from it, while runtime delivery, live proof, and pending owner art and archive reviews remain unverified.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b0a12e10786b7331d212911f57a1a501ec21c79c6be0586d187f277baf340b99",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GelatinousSlime mod acceptance exam",
+   "Cold-reader test scenario generation",
+   "Slime ecology and absorption mechanics",
+   "Gene extraction and archive return",
+   "Titanoslime lifecycle and vault breach"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are an independent cold-reader exam scenario writer. Evaluate only the supplied design contract.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent cold-reader exam scenario writer. Evaluate only the supplied design contract. Do not use tools, read any files, change anything, run other agents, or provide implementation.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "You are the Examiner. Write 18 distinct play situations, ids e01 etc, by examiner. Cover every leaf, balancing realistic accept and reject cases. Include subtle boundary cases, not merely quoted false_pass examples. Supply all facts needed to judge each case.",
+    "line": 13
+   },
+   {
+    "who": "agent",
+    "text": "\"expect\":\"accept: every result ties to the real scene identity, the missing read stays visible as UNMEASURED, and the interrupted recovery restores the exact entry snapshot with independent readback\",\"expect_source\":\"leaf:scene_observer\",\"by\":\"examiner\"}",
+    "line": 454
+   }
+  ],
+  "project_state": "The GelatinousSlime mod has a validated design contract and is having automated acceptance exam scenarios generated from it, while runtime delivery, live proof, and pending owner art and archive reviews remain unverified."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:58:59-0800",
+ "seconds": 44.9,
+ "state": "good"
+}

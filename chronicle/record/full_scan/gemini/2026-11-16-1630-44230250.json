@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1630-44230250",
+ "record_path": "conversations/2026-11-16-1630-44230250.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:22:01-0800",
+   "seconds": 43.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f5816b587e36b49f1b90ed0fb9a111b160eac94a8cde15b5f37b9b1d93216407",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Second-reader audit of judge refusals\",\n  \"Coverage judge bar rule enforcement\",\n  \"LeaningScrub gale exposure test controls\",\n  \"LeaningScrub cuts drying scar check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"The bar rule: A passing bar states an experience a player would notice. It never pins a yield rate, a stat value or any other tuning number a renormalization pass changes, and never an asset-variant count.\",\n   \"line\": 14\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Answer `grades`, exactly one per refusal, in order.\",\n   \"line\": 52\n  }\n ],\n \"project_state\": \"The RimMandrake project is running an automated second-reader pipeline check to audit two coverage-judge refusals concerning LeaningScrub test-scene controls (gale_exposure and cuts) against a newly established player-experience bar rule.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "480d1cf8dd190bf75017915d57b0612c5f98c9ccd336f6a983321f8534e5d497",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Second-reader audit of judge refusals",
+   "Coverage judge bar rule enforcement",
+   "LeaningScrub gale exposure test controls",
+   "LeaningScrub cuts drying scar check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "The bar rule: A passing bar states an experience a player would notice. It never pins a yield rate, a stat value or any other tuning number a renormalization pass changes, and never an asset-variant count.",
+    "line": 14
+   },
+   {
+    "who": "user",
+    "text": "Answer `grades`, exactly one per refusal, in order.",
+    "line": 52
+   }
+  ],
+  "project_state": "The RimMandrake project is running an automated second-reader pipeline check to audit two coverage-judge refusals concerning LeaningScrub test-scene controls (gale_exposure and cuts) against a newly established player-experience bar rule."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:22:01-0800",
+ "seconds": 43.6,
+ "state": "good"
+}

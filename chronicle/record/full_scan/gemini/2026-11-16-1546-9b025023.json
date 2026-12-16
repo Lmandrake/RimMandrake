@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1546-9b025023",
+ "record_path": "conversations/2026-11-16-1546-9b025023.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:18:26-0800",
+   "seconds": 71.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a40e955c969102a6d5cd95ba8faae9e575458ae3d96eb0db4a46a117875b7a4f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **A pipeline bug I fixed in this run:** remaking the table erased things other tools had added to it (two tests, scheduling blocks on 35 live tests, a rerun command). The maker now keeps them, and it refuses to write if anything would be lost.\", \"line\": 169},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The maker is stale against the table: other tools have since added `testq` blocks, two tests and build stamps, and a plain remake drops them. Checking how the bars reference them.\", \"line\": 109},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All green: 43 bars, 0 not runnable, certificate OK. Logging the decision, then publishing.\", \"line\": 139}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands 0.1.0 bar locking\",\n  \"T_BURN_COST test fix\",\n  \"test table maker data-loss bug\",\n  \"maturation certificate and ledger closing\",\n  \"hardcoded crestfeather drop-chance ticket\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 29\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Green, every mutant still red. Now locking the ullai bar.\", \"line\": 90},\n  {\"who\": \"agent\", \"text\": \"The maker is stale against the table: other tools have since added `testq` blocks, two tests and build stamps, and a plain remake drops them. Checking how the bars reference them.\", \"line\": 109},\n  {\"who\": \"agent\", \"text\": \"Mandrake, both Pyrelands problems are fixed, published (f951af41a3) and closed.\", \"line\": 163}\n ],\n \"project_state\": \"The Pyrelands mod's 0.1.0 release has all 43 maturation bars locked, runnable, and passing its offline certificate with T_BURN_COST and a test-table-maker data-loss bug fixed and published, awaiting the automated stage tick with a follow-up ticket filed for a hardcoded crestfeather drop-chance test.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "65a92a4faa9b9f79a243db00c2537df97543cfedc660087082d738a1c49d9548",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **A pipeline bug I fixed in this run:** remaking the table erased things other tools had added to it (two tests, scheduling blocks on 35 live tests, a rerun command). The maker now keeps them, and it refuses to write if anything would be lost.",
+    "line": 169
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The maker is stale against the table: other tools have since added `testq` blocks, two tests and build stamps, and a plain remake drops them. Checking how the bars reference them.",
+    "line": 109
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All green: 43 bars, 0 not runnable, certificate OK. Logging the decision, then publishing.",
+    "line": 139
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.1.0 bar locking",
+   "T_BURN_COST test fix",
+   "test table maker data-loss bug",
+   "maturation certificate and ledger closing",
+   "hardcoded crestfeather drop-chance ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Green, every mutant still red. Now locking the ullai bar.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "The maker is stale against the table: other tools have since added `testq` blocks, two tests and build stamps, and a plain remake drops them. Checking how the bars reference them.",
+    "line": 109
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, both Pyrelands problems are fixed, published (f951af41a3) and closed.",
+    "line": 163
+   }
+  ],
+  "project_state": "The Pyrelands mod's 0.1.0 release has all 43 maturation bars locked, runnable, and passing its offline certificate with T_BURN_COST and a test-table-maker data-loss bug fixed and published, awaiting the automated stage tick with a follow-up ticket filed for a hardcoded crestfeather drop-chance test."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:18:26-0800",
+ "seconds": 71.5,
+ "state": "good"
+}

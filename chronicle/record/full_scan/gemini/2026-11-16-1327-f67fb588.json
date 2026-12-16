@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1327-f67fb588",
+ "record_path": "conversations/2026-11-16-1327-f67fb588.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:59:54-0800",
+   "seconds": 53.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "164e18b00f427b30d66f89c1084ef263c9a3b989604bf0a7fd2bb9bb0744e5c9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 50,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GelatinousSlime design contract assessment\",\n  \"fictional play scenario verdicts\",\n  \"acceptance tree and false-pass rules\",\n  \"chosen gene journey and friend rescue\",\n  \"Titanoslime lifecycle and vault breach\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single automated evaluation prompt written by a program: \\\"Assess each fictional play situation against only the supplied design contract.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Assess each fictional play situation against only the supplied design contract. Accept the described behaviour if it meets its relevant promise; reject it if it violates a supplied rule.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"{\\\"id\\\":\\\"e01\\\",\\\"verdict\\\":\\\"accept\\\",\\\"leaf\\\":\\\"scene_observer\\\",\\\"reason\\\":\\\"Results are identity-stamped, the missing read is shown as UNMEASURED, and recovery is restored and independently read back.\\\"}\",\n   \"line\": 535\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"{\\\"id\\\":\\\"e16\\\",\\\"verdict\\\":\\\"accept\\\",\\\"leaf\\\":null,\\\"reason\\\":\\\"The supplied contract does not specify the archive's restoration-fidelity rules.\\\"}\",\n   \"line\": 535\n  }\n ],\n \"project_state\": \"The GelatinousSlime mod has a validated design contract and planned acceptance tree undergoing automated scenario evaluation, while runtime delivery, live proof, and the owner's in-game Titanoslime art review remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4016c2157bc4876b03cee263efe3707a9855b7d181f7badaed91b2adff00b253",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 50,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GelatinousSlime design contract assessment",
+   "fictional play scenario verdicts",
+   "acceptance tree and false-pass rules",
+   "chosen gene journey and friend rescue",
+   "Titanoslime lifecycle and vault breach"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single automated evaluation prompt written by a program: \"Assess each fictional play situation against only the supplied design contract.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Assess each fictional play situation against only the supplied design contract. Accept the described behaviour if it meets its relevant promise; reject it if it violates a supplied rule.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "{\"id\":\"e01\",\"verdict\":\"accept\",\"leaf\":\"scene_observer\",\"reason\":\"Results are identity-stamped, the missing read is shown as UNMEASURED, and recovery is restored and independently read back.\"}",
+    "line": 535
+   },
+   {
+    "who": "agent",
+    "text": "{\"id\":\"e16\",\"verdict\":\"accept\",\"leaf\":null,\"reason\":\"The supplied contract does not specify the archive's restoration-fidelity rules.\"}",
+    "line": 535
+   }
+  ],
+  "project_state": "The GelatinousSlime mod has a validated design contract and planned acceptance tree undergoing automated scenario evaluation, while runtime delivery, live proof, and the owner's in-game Titanoslime art review remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:59:54-0800",
+ "seconds": 53.2,
+ "state": "good"
+}

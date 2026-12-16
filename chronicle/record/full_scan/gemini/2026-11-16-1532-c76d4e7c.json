@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1532-c76d4e7c",
+ "record_path": "conversations/2026-11-16-1532-c76d4e7c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:14:10-0800",
+   "seconds": 45.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fb48be61c52de824f4e4d1c4db3511107ac820883f30591673a40590bb13fa9e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Leaning Scrub acceptance exam\",\n  \"contract verification test scenarios\",\n  \"raid weight ablation test case\",\n  \"sweetline healing and venomvine rules\",\n  \"current versus deferred mod scope\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are an independent acceptance-contract evaluator. Use only the documents supplied in this prompt.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent acceptance-contract evaluator. Use only the documents supplied in this prompt. No tools, filesystem reads, memories, outside context, helpers or modifications. Evaluate what the contract promises, not current implementation status.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"expect\\\":\\\"accept: The multiplier applies only to enemy raids in enabled Gale. Other weights and all controls are unchanged, the reading comes from the bound loaded hook, and no incident is manufactured.\\\",\\\"expect_source\\\":\\\"leaf:raid_weight\\\",\\\"by\\\":\\\"examiner\\\"}\",\n   \"line\": 194\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"expect\\\":\\\"reject: A coat or felt payout plus a hediff label cannot pass while the parasite remains. No accelerated removal is attributable to the rub.\\\",\\\"expect_source\\\":\\\"leaf:tree_healing\\\",\\\"by\\\":\\\"examiner\\\"}\",\n   \"line\": 196\n  }\n ],\n \"project_state\": \"Leaning Scrub's revised six-family acceptance contract tree is validated with no unresolved owner choices, and this automated Examiner run generated a fresh 12-scenario acceptance exam while coverage signature, live acceptance testing, and owner first-touch certification remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9f876e204e0add63b7f3216c734b6f9342e10c634998674020892e298475a0bd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Leaning Scrub acceptance exam",
+   "contract verification test scenarios",
+   "raid weight ablation test case",
+   "sweetline healing and venomvine rules",
+   "current versus deferred mod scope"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are an independent acceptance-contract evaluator. Use only the documents supplied in this prompt.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent acceptance-contract evaluator. Use only the documents supplied in this prompt. No tools, filesystem reads, memories, outside context, helpers or modifications. Evaluate what the contract promises, not current implementation status.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "\"expect\":\"accept: The multiplier applies only to enemy raids in enabled Gale. Other weights and all controls are unchanged, the reading comes from the bound loaded hook, and no incident is manufactured.\",\"expect_source\":\"leaf:raid_weight\",\"by\":\"examiner\"}",
+    "line": 194
+   },
+   {
+    "who": "agent",
+    "text": "\"expect\":\"reject: A coat or felt payout plus a hediff label cannot pass while the parasite remains. No accelerated removal is attributable to the rub.\",\"expect_source\":\"leaf:tree_healing\",\"by\":\"examiner\"}",
+    "line": 196
+   }
+  ],
+  "project_state": "Leaning Scrub's revised six-family acceptance contract tree is validated with no unresolved owner choices, and this automated Examiner run generated a fresh 12-scenario acceptance exam while coverage signature, live acceptance testing, and owner first-touch certification remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:14:10-0800",
+ "seconds": 45.7,
+ "state": "good"
+}

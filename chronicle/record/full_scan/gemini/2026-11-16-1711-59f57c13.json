@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1711-59f57c13",
+ "record_path": "conversations/2026-11-16-1711-59f57c13.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:25:59-0800",
+   "seconds": 65.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e56aeeb95999680e592efde794eed39cb1ed6377864c73d39b8598d3b1dd02a6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FeverWood cold-reader contract exam\",\n  \"adversarial false-pass test scenarios\",\n  \"FeverWood water and pool mechanics\",\n  \"contract leaf rejection cases\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Program-generated Challenger prompt embedding sheet.md and tree.json; no turn was typed by Lukas.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the independent Challenger for a cold-reader contract exam. Your entire evidence is the supplied contract. Write concrete play situations testing whether a stranger can apply it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"expect\\\": \\\"reject: real danger reach must grow with pool size separately from large-pool encounter eligibility; identical exposure and limb reach at every distance fails even though eye eligibility differs\\\"\",\n   \"line\": 700\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"expect\\\": \\\"reject: adult defeat must agree with shared strikes; a defeated adult that still strikes through the shared Tenant fails even though limbs are suppressed\\\"\",\n   \"line\": 728\n  }\n ],\n \"project_state\": \"The FeverWood mod has a validated north star and drafted acceptance contract undergoing an automated cold-reader exam, while delivery proof, coverage review, and owner first-touch certification remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "df7ff0910b277ca6b26ec5cf36d1faf375eca6c43917664324d8ad31d3967f11",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood cold-reader contract exam",
+   "adversarial false-pass test scenarios",
+   "FeverWood water and pool mechanics",
+   "contract leaf rejection cases"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Program-generated Challenger prompt embedding sheet.md and tree.json; no turn was typed by Lukas.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the independent Challenger for a cold-reader contract exam. Your entire evidence is the supplied contract. Write concrete play situations testing whether a stranger can apply it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "\"expect\": \"reject: real danger reach must grow with pool size separately from large-pool encounter eligibility; identical exposure and limb reach at every distance fails even though eye eligibility differs\"",
+    "line": 700
+   },
+   {
+    "who": "agent",
+    "text": "\"expect\": \"reject: adult defeat must agree with shared strikes; a defeated adult that still strikes through the shared Tenant fails even though limbs are suppressed\"",
+    "line": 728
+   }
+  ],
+  "project_state": "The FeverWood mod has a validated north star and drafted acceptance contract undergoing an automated cold-reader exam, while delivery proof, coverage review, and owner first-touch certification remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:25:59-0800",
+ "seconds": 65.9,
+ "state": "good"
+}

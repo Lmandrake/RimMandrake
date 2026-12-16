@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1511-ca6dce35",
+ "record_path": "conversations/2026-11-16-1511-ca6dce35.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:11:19-0800",
+   "seconds": 48.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "22e7b7d7673eb7cb9d518a99023aa43ca5688d1e6f01f27791d708d98c7714e7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Stillsand concept coverage audit\",\n    \"proof-scene contract verification\",\n    \"capability and leaf checklist\",\n    \"scene restore step checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Stillsand. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Stillsand. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading Stillsand's scenes next, then I'll write the coverage checklist.\",\n      \"line\": 29\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Still judging: checking restore steps and a few capability names against the scenes before writing the verdict.\",\n      \"line\": 40\n    }\n  ],\n  \"project_state\": \"The RimMandrake project's Stillsand concept has completed its design and proof-scene artifacts and is undergoing its first automated rimflow coverage-judge audit against the proof-scene contract.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2aaaa5e1dddbd0e818b113ae3e738a2c1f33ecdd2aca4cbac2fca2f8a6e2ee51",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stillsand concept coverage audit",
+   "proof-scene contract verification",
+   "capability and leaf checklist",
+   "scene restore step checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/Stillsand. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Stillsand. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Reading Stillsand's scenes next, then I'll write the coverage checklist.",
+    "line": 29
+   },
+   {
+    "who": "agent",
+    "text": "Still judging: checking restore steps and a few capability names against the scenes before writing the verdict.",
+    "line": 40
+   }
+  ],
+  "project_state": "The RimMandrake project's Stillsand concept has completed its design and proof-scene artifacts and is undergoing its first automated rimflow coverage-judge audit against the proof-scene contract."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:11:19-0800",
+ "seconds": 48.7,
+ "state": "good"
+}

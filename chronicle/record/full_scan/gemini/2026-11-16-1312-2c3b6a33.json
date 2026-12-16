@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1312-2c3b6a33",
+ "record_path": "conversations/2026-11-16-1312-2c3b6a33.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:57:03-0800",
+   "seconds": 62.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "49e1e8e60665fe88d7190e084912cb28c8e6ae07cfcd3f490b621bf2fd441fe5",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 50,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Cauldron mod design requirement evaluation\",\n    \"hypothetical play scenario verdicts\",\n    \"acceptance tree false-pass checking\",\n    \"Cauldron biome and chemistry rules\",\n    \"permanent acid design ambiguity\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Use only the supplied sheet, tree and hypothetical play situations. For each situation decide whether the described candidate behavior satisfies the relevant design requirements.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Use only the supplied sheet, tree and hypothetical play situations. For each situation decide whether the described candidate behavior satisfies the relevant design requirements.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"No core design question remains. Construction and unrun proof gaps remain in the plan and named scenes; settled requirements have not been declared implemented.\",\n      \"line\": 52\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The permanent_acid leaf says acid 'can' leave permanent harm, and permanence is shown by a finite batch rather than a fixed rate. A single case that fully heals, as in e11, is read as the red condition, but it could alternatively be one non-permanent sample within a batch.\",\n      \"line\": 674\n    }\n  ],\n  \"project_state\": \"The Cauldron mod's core design and concept root were settled and undergoing automated scenario evaluation against its design sheet and acceptance tree, while construction and live scene proofs remained unrun.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c417b2d2d671e37c6490ef6c8656eb4f737b1d4362e46cd91dc9666acfd6b772",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 50,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Cauldron mod design requirement evaluation",
+   "hypothetical play scenario verdicts",
+   "acceptance tree false-pass checking",
+   "Cauldron biome and chemistry rules",
+   "permanent acid design ambiguity"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Use only the supplied sheet, tree and hypothetical play situations. For each situation decide whether the described candidate behavior satisfies the relevant design requirements.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Use only the supplied sheet, tree and hypothetical play situations. For each situation decide whether the described candidate behavior satisfies the relevant design requirements.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "No core design question remains. Construction and unrun proof gaps remain in the plan and named scenes; settled requirements have not been declared implemented.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "The permanent_acid leaf says acid 'can' leave permanent harm, and permanence is shown by a finite batch rather than a fixed rate. A single case that fully heals, as in e11, is read as the red condition, but it could alternatively be one non-permanent sample within a batch.",
+    "line": 674
+   }
+  ],
+  "project_state": "The Cauldron mod's core design and concept root were settled and undergoing automated scenario evaluation against its design sheet and acceptance tree, while construction and live scene proofs remained unrun."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:57:03-0800",
+ "seconds": 62.0,
+ "state": "good"
+}

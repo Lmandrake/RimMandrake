@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-2142-25001256",
+ "record_path": "conversations/2026-11-16-2142-25001256.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:40:52-0800",
+   "seconds": 45.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1d1f57cd1ab184383788a948d85fe894e59fc61c45ff0b7ab63be0a1d832f157",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"ExplosiveKnockback has moved from the offline build stage to the blind challenge stage. The move is published as `040f55f95e`, the item is closed on that commit, and the close is published as `77b7e3fca2`.\",\n      \"line\": 432\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback maturation steward run\",\n    \"Advancing from offline build stage\",\n    \"Blind challenge stage promotion\",\n    \"Verifying pit cover break fix\",\n    \"Ledger checkpoint and item closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_EXPLOSIVEKNOCKBACK_PAST_OFFLINE_RUN_TWO.det (your cwd).\",\n    \"line\": 396\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"ExplosiveKnockback has moved from the offline build stage to the blind challenge stage. The move is published as `040f55f95e`, the item is closed on that commit, and the close is published as `77b7e3fca2`.\",\n      \"line\": 432\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **What I checked:** `maturation.py next` showed all 7 offline-build exit tests passing, with no \\\"not met\\\" reasons to sort.\",\n      \"line\": 434\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **NEXT:** the Dispatch tick launches blind cycle 1 on the files changed since the last cycle, including the cover fix.\",\n      \"line\": 438\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback 0.1.0 had fixed its visit-3 covered-pit stack-landing problem with all seven offline-build exit tests passing, and a detached steward agent advanced the mod from Stage 3 (offline build) into the blind challenge stage pending an in-game Stage 6 recheck.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3dc5716bb47f825cce4c7163410d4a27355435dab7808916a1d3601477bb9de5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "ExplosiveKnockback has moved from the offline build stage to the blind challenge stage. The move is published as `040f55f95e`, the item is closed on that commit, and the close is published as `77b7e3fca2`.",
+    "line": 432
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback maturation steward run",
+   "Advancing from offline build stage",
+   "Blind challenge stage promotion",
+   "Verifying pit cover break fix",
+   "Ledger checkpoint and item closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_EXPLOSIVEKNOCKBACK_PAST_OFFLINE_RUN_TWO.det (your cwd).",
+   "line": 396
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "ExplosiveKnockback has moved from the offline build stage to the blind challenge stage. The move is published as `040f55f95e`, the item is closed on that commit, and the close is published as `77b7e3fca2`.",
+    "line": 432
+   },
+   {
+    "who": "agent",
+    "text": "- **What I checked:** `maturation.py next` showed all 7 offline-build exit tests passing, with no \"not met\" reasons to sort.",
+    "line": 434
+   },
+   {
+    "who": "agent",
+    "text": "- **NEXT:** the Dispatch tick launches blind cycle 1 on the files changed since the last cycle, including the cover fix.",
+    "line": 438
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 had fixed its visit-3 covered-pit stack-landing problem with all seven offline-build exit tests passing, and a detached steward agent advanced the mod from Stage 3 (offline build) into the blind challenge stage pending an in-game Stage 6 recheck."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:40:52-0800",
+ "seconds": 45.9,
+ "state": "good"
+}

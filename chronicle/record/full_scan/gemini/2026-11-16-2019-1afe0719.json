@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-2019-1afe0719",
+ "record_path": "conversations/2026-11-16-2019-1afe0719.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:34:20-0800",
+   "seconds": 50.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5cd25af7d458f5b811f3daaa582b3bb82098569ea1eb636e3e968d53ac9db653",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Mandrake, I found the cause for all five. Four were faults in the pipeline itself: each got a failing test first, then the fix, and all six code commits are published. Status was read at 12:46 PM PST [measured].\",\n      \"line\": 421\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The publish gate refused on `selftest_coverage_refusal_record`, which is red on origin too (it blocks every landing that touches the judge). Looking at whether it's a quick known fix.\",\n      \"line\": 212\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"2. Four pipeline faults fixed with tests first; Explosive Knockback and Pyrelands advanced a stage.\",\n      \"line\": 433\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"unsticking five stalled maturation mods\",\n    \"debugging pipeline dispatch and refusal logic\",\n    \"fixing coverage judge parking bug\",\n    \"re-arming spent maturation steward runs\",\n    \"filing missing pipeline stage transitions\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_UNSTICK_FIVE_STILL_MODS_TWO_OF_TWELVE_MOVING.det (your cwd).\",\n    \"line\": 29\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"GimmeSomeSlack solved: the Conductor stopped that visit on the owner's word at 5:59 AM, with orders not to relaunch until his review-map walk is done. Checking those two gating items' state.\",\n      \"line\": 88\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The publish gate refused on `selftest_coverage_refusal_record`, which is red on origin too (it blocks every landing that touches the judge). Looking at whether it's a quick known fix.\",\n      \"line\": 212\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I found the cause for all five. Four were faults in the pipeline itself: each got a failing test first, then the fix, and all six code commits are published. Status was read at 12:46 PM PST [measured].\",\n      \"line\": 421\n    }\n  ],\n  \"project_state\": \"The project's automated Maturation Pipeline had five of its mods stalled until four pipeline defects were fixed—advancing Explosive Knockback and Pyrelands—leaving remaining stalls waiting on owner sign-off for Gimme Some Slack and Pyrelands' spend ceiling, Contagion's daily cap, and two newly filed pipeline gaps.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "163f8b68070fd3beb98e1f2d73bfb61c4949b1530d3e64695f4412aa3f42b728",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Mandrake, I found the cause for all five. Four were faults in the pipeline itself: each got a failing test first, then the fix, and all six code commits are published. Status was read at 12:46 PM PST [measured].",
+    "line": 421
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish gate refused on `selftest_coverage_refusal_record`, which is red on origin too (it blocks every landing that touches the judge). Looking at whether it's a quick known fix.",
+    "line": 212
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "2. Four pipeline faults fixed with tests first; Explosive Knockback and Pyrelands advanced a stage.",
+    "line": 433
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "unsticking five stalled maturation mods",
+   "debugging pipeline dispatch and refusal logic",
+   "fixing coverage judge parking bug",
+   "re-arming spent maturation steward runs",
+   "filing missing pipeline stage transitions"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_UNSTICK_FIVE_STILL_MODS_TWO_OF_TWELVE_MOVING.det (your cwd).",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "GimmeSomeSlack solved: the Conductor stopped that visit on the owner's word at 5:59 AM, with orders not to relaunch until his review-map walk is done. Checking those two gating items' state.",
+    "line": 88
+   },
+   {
+    "who": "agent",
+    "text": "The publish gate refused on `selftest_coverage_refusal_record`, which is red on origin too (it blocks every landing that touches the judge). Looking at whether it's a quick known fix.",
+    "line": 212
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I found the cause for all five. Four were faults in the pipeline itself: each got a failing test first, then the fix, and all six code commits are published. Status was read at 12:46 PM PST [measured].",
+    "line": 421
+   }
+  ],
+  "project_state": "The project's automated Maturation Pipeline had five of its mods stalled until four pipeline defects were fixed—advancing Explosive Knockback and Pyrelands—leaving remaining stalls waiting on owner sign-off for Gimme Some Slack and Pyrelands' spend ceiling, Contagion's daily cap, and two newly filed pipeline gaps."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:34:20-0800",
+ "seconds": 50.5,
+ "state": "good"
+}

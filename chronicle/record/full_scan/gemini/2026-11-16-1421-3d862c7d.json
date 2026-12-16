@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1421-3d862c7d",
+ "record_path": "conversations/2026-11-16-1421-3d862c7d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:05:20-0800",
+   "seconds": 89.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a203b70272c7415adb7e9ba6957f9497121bda23c1334086e6afbb3a162157a7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"I think we need an even better definition of bar here, and this is a good idea to define. Work with me to make a great definition that Designer and Judge can use. Don't quote me verbatim, work with me, this is brainstorming:\", \"line\": 693},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Fix:** publish and sync now check each commit against origin before replaying it. Two new tests failed before the fix and pass after. It is on origin as `657a2a262a`, filed and closed as `RIMMANDRAKE_SKIP_LANDED_TWINS_PUBLISH_REPLAY_RESURRECTS_FILES`.\", \"line\": 773},\n  \"despair_and_frustration\": {\"level\": 3, \"quote\": \"WTF save the game now and release the lock! RIGHT NOW!\", \"line\": 495},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I fixed the bug: a dead OWNER driver lock no longer blocks takes once he has released his hold, and the item is closed. The fix is published as `9d0451b34a`, and the close and ledger commit as `3e592ae61d`.\", \"line\": 608}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Gimme Some Slack review map walk\",\n  \"Cord angle and pole sway fixes\",\n  \"Dead owner driver lock bug\",\n  \"Contagion rescoping and pedantic judges\",\n  \"Defining mod bars and publish fix\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I just clicked on the junction box at a location, and there's no UI element to change the style of the wiring. Why is that?\",\n  \"line\": 187\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"So we need offline checks and online checks to protect against this angle stuff. It's a big deal. I've asked for it many times and it's getting ignored. Let's fix that using our new requirements process.\",\n   \"line\": 285\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"You're right about the inefficiency, and this one was mine. You asked for a save, a ten-second job, and I handed it to a helper. When the helper was refused I launched a second one to fix the lock code first, and told you about it instead of just saving.\",\n   \"line\": 520\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"The mod passing bars should not specify flora and fauna yield rates! That would mean every time we renormalize every mod must repass its bars... drop that! How do we get the Judges to not demand pendantic stuff like this? Who cares the halfmade tree has more than one graphic?\",\n   \"line\": 641\n  }\n ],\n \"project_state\": \"Multiple RimWorld mods are moving through the automated Maturation Pipeline—with Gimme Some Slack under owner review for wiring angle and sway defects, Contagion rescoped after a pedantic coverage judge stalled it, and Pyrelands and FlowWorks actively running—while core pipeline tooling bugs in bridge locking, commit publishing, and judge bar definitions are being fixed on the fly.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "64027d1d61ccd2022ee4e94c365627c3236c85d5fb870df7e297fe2ee9a450d7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I think we need an even better definition of bar here, and this is a good idea to define. Work with me to make a great definition that Designer and Judge can use. Don't quote me verbatim, work with me, this is brainstorming:",
+    "line": 693
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fix:** publish and sync now check each commit against origin before replaying it. Two new tests failed before the fix and pass after. It is on origin as `657a2a262a`, filed and closed as `RIMMANDRAKE_SKIP_LANDED_TWINS_PUBLISH_REPLAY_RESURRECTS_FILES`.",
+    "line": 773
+   },
+   "despair_and_frustration": {
+    "level": 3,
+    "quote": "WTF save the game now and release the lock! RIGHT NOW!",
+    "line": 495
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I fixed the bug: a dead OWNER driver lock no longer blocks takes once he has released his hold, and the item is closed. The fix is published as `9d0451b34a`, and the close and ledger commit as `3e592ae61d`.",
+    "line": 608
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack review map walk",
+   "Cord angle and pole sway fixes",
+   "Dead owner driver lock bug",
+   "Contagion rescoping and pedantic judges",
+   "Defining mod bars and publish fix"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I just clicked on the junction box at a location, and there's no UI element to change the style of the wiring. Why is that?",
+   "line": 187
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "So we need offline checks and online checks to protect against this angle stuff. It's a big deal. I've asked for it many times and it's getting ignored. Let's fix that using our new requirements process.",
+    "line": 285
+   },
+   {
+    "who": "agent",
+    "text": "You're right about the inefficiency, and this one was mine. You asked for a save, a ten-second job, and I handed it to a helper. When the helper was refused I launched a second one to fix the lock code first, and told you about it instead of just saving.",
+    "line": 520
+   },
+   {
+    "who": "user",
+    "text": "The mod passing bars should not specify flora and fauna yield rates! That would mean every time we renormalize every mod must repass its bars... drop that! How do we get the Judges to not demand pendantic stuff like this? Who cares the halfmade tree has more than one graphic?",
+    "line": 641
+   }
+  ],
+  "project_state": "Multiple RimWorld mods are moving through the automated Maturation Pipeline—with Gimme Some Slack under owner review for wiring angle and sway defects, Contagion rescoped after a pedantic coverage judge stalled it, and Pyrelands and FlowWorks actively running—while core pipeline tooling bugs in bridge locking, commit publishing, and judge bar definitions are being fixed on the fly."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:05:20-0800",
+ "seconds": 89.8,
+ "state": "good"
+}

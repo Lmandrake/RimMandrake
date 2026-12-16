@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1714-6c99bcc7",
+ "record_path": "conversations/2026-11-16-1714-6c99bcc7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T16:27:58-0800",
+   "seconds": 47.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6bfa45fcf6dba3c62853a3ab9e2b44ed2952b712a029712a1543fad5b69dafb6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FeverWood contract scenario evaluation\",\n  \"Automated accept and reject verdicts\",\n  \"Biome mechanics acceptance criteria\",\n  \"False-pass challenger scenarios\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The single Lukas turn is a machine-generated evaluation prompt with <sheet.md>, <tree.json>, and <scenarios> blocks instructing the agent to return only a JSON verdicts object with no tools.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Evaluate each concrete scenario against the supplied contract. Return accept if the described scoped behavior/proof satisfies the applicable contract, reject if it violates it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"{\\\"id\\\":\\\"examiner_01\\\",\\\"verdict\\\":\\\"reject\\\",\\\"leaf\\\":\\\"branch_home\\\",\\\"reason\\\":\\\"Ordinary jobs skip the branch routes and a heavy base builds on untreated marsh, which is the stated failure.\\\"},\",\n   \"line\": 813\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"{\\\"id\\\":\\\"challenger_adult_quiet_tenant_bypass\\\",\\\"verdict\\\":\\\"reject\\\",\\\"leaf\\\":\\\"adult_quiet\\\",\\\"reason\\\":\\\"The defeated adult still strikes through the shared shore exposure, so defeat and shared strikes disagree.\\\"},\",\n   \"line\": 835\n  }\n ],\n \"project_state\": \"FeverWood's north star and concept contract were validated and undergoing automated scenario-verdict evaluation, while delivery work, fresh exam, coverage review, and owner first-touch acceptance remained pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8c356ac0c909b2098a9ef8673c52f833ac2772857caa6f3618f3fd2ed1ea1bcb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood contract scenario evaluation",
+   "Automated accept and reject verdicts",
+   "Biome mechanics acceptance criteria",
+   "False-pass challenger scenarios"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The single Lukas turn is a machine-generated evaluation prompt with <sheet.md>, <tree.json>, and <scenarios> blocks instructing the agent to return only a JSON verdicts object with no tools.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Evaluate each concrete scenario against the supplied contract. Return accept if the described scoped behavior/proof satisfies the applicable contract, reject if it violates it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "{\"id\":\"examiner_01\",\"verdict\":\"reject\",\"leaf\":\"branch_home\",\"reason\":\"Ordinary jobs skip the branch routes and a heavy base builds on untreated marsh, which is the stated failure.\"},",
+    "line": 813
+   },
+   {
+    "who": "agent",
+    "text": "{\"id\":\"challenger_adult_quiet_tenant_bypass\",\"verdict\":\"reject\",\"leaf\":\"adult_quiet\",\"reason\":\"The defeated adult still strikes through the shared shore exposure, so defeat and shared strikes disagree.\"},",
+    "line": 835
+   }
+  ],
+  "project_state": "FeverWood's north star and concept contract were validated and undergoing automated scenario-verdict evaluation, while delivery work, fresh exam, coverage review, and owner first-touch acceptance remained pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T16:27:58-0800",
+ "seconds": 47.3,
+ "state": "good"
+}
