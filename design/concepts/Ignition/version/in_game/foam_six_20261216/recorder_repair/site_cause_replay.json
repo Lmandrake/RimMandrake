@@ -1,0 +1,340 @@
+{
+  "result": "PASS",
+  "outcome": "ENVIRONMENT FAULT",
+  "why": null,
+  "row": {
+    "game": "archmagi",
+    "mod_sha": "bc53fe8652",
+    "mod_hash": "sha256:e056541aeb0f498ab339dbc57e60f8effffb91a4417ad166c3c3e972f19486d8",
+    "game_build": "1.7.5028 rev893",
+    "active_mods": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "ludeon.rimworld.odyssey",
+      "brrainz.rimbridgeserver",
+      "owlchemist.cherrypicker",
+      "ray1203.simplecamerasetting",
+      "void.charactereditor",
+      "mandrake.rm.gimmesomeslack",
+      "mandrake.rm.flowworks",
+      "mandrake.rm.explosiveknockback",
+      "mandrake.rm.hugethings",
+      "mandrake.rm.ignition",
+      "mandrake.rm.luminouspigment",
+      "mandrake.rm.biomes"
+    ],
+    "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/Ignition",
+    "list_builds": {
+      "GimmeSomeSlack": {
+        "pid": "mandrake.rm.gimmesomeslack",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/GimmeSomeSlack",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "ExplosiveKnockback": {
+        "pid": "mandrake.rm.explosiveknockback",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/ExplosiveKnockback",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "CreatureBehaviors": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/_Kits/CreatureBehaviors",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "ExplosiveGrowth": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/_Kits/ExplosiveGrowth",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "EnvironmentalHazards": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/_Kits/EnvironmentalHazards",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Wreckage": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/_Kits/Wreckage",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Bones": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/_Kits/Bones",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Abyss": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/Abyss",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "BlueDesert": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/BlueDesert",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Cauldron": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/Cauldron",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Contagion": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/Contagion",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "CrackedLands": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/CrackedLands",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "FeverWood": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/FeverWood",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "GelatinousSlime": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/GelatinousSlime",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Greentide": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/Greentide",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "LanternDeeps": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/LanternDeeps",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "LeaningScrub": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/LeaningScrub",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "LongShade": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/LongShade",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Miasma": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/Miasma",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Pyrelands": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/Pyrelands",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "RustCathedral": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/RustCathedral",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "SleepingIce": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/SleepingIce",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Stillsand": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/Stillsand",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "TerminalBiomes": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/TerminalBiomes",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "TheForge": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/TheForge",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "TheRot": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/TheRot",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "TheSump": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/TheSump",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Scarlands": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/Warscar",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Wastes": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/Wastes",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "Webwork": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/Webwork",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "WeepingStones": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/WeepingStones",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "DivingInteraction": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/DivingInteraction",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "MovingDunes": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/MovingDunes",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "SeaShores": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes/Biomes/SeaShores",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "BiomesShell": {
+        "pid": "mandrake.rm.biomes",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimMandrake.Biomes",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "FlowWorks": {
+        "pid": "mandrake.rm.flowworks",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/FlowWorks",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "LuminousPigment": {
+        "pid": "mandrake.rm.luminouspigment",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/LuminousPigment",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      },
+      "HugeThings": {
+        "pid": "mandrake.rm.hugethings",
+        "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/HugeThings",
+        "current": true,
+        "why": "its stamps and DLLs equal the source's"
+      }
+    },
+    "unit": "rm-codex-job-65cf67c9709d42ffbf9ca8900a0d876f",
+    "tier": "mods__mandrake_rm_ignition__mandrake_rm_explosiveknockback__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
+    "test": "sc_foam_path_through_fire",
+    "verdict": "UNMEASURED",
+    "outcome": "ENVIRONMENT FAULT",
+    "site_checked": true,
+    "run_started": 1797431004.0,
+    "held": [
+      "standard calm profile: storyteller and incident holds; fixed staged cast; range hazard holds between reads"
+    ],
+    "declared": [
+      {
+        "kind": "fire",
+        "why": "The staged live fire is the intended hazard of the Ignition foam-path scene."
+      }
+    ],
+    "forbidden": [],
+    "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game ArchBig",
+    "evidence": "design/concepts/Ignition/version/in_game/foam_six_20261216/run_01/reading.json",
+    "captures": [
+      "design/concepts/Ignition/version/in_game/foam_six_20261216/run_01/foam_path_through_fire_foam_path_S1_crossed.png",
+      "design/concepts/Ignition/version/in_game/foam_six_20261216/run_01/foam_path_through_fire_foam_path_S2_returned.png"
+    ],
+    "run_number": 1,
+    "source_record": "/mnt/d/ClaudeWork/rimmandrake/scratch/scene_ranges/Ignition/rehearsal.json",
+    "site": {
+      "source": "site_watch",
+      "state": "BREACH",
+      "readings": 178,
+      "since": 1797431004.0,
+      "until": 1797431396.950071,
+      "breaches": [
+        "condition: game condition RM_SheenExposureLock, map 0",
+        "condition: game condition RM_SmokySky, map 1",
+        "storyteller: the storyteller was on (not held): it can fire an incident between two readings, map None"
+      ],
+      "excused": [
+        "fire: 19 fire(s), first at 84,329, 93,329, 89,321, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 23 fire(s), first at 84,329, 141,325, 89,321, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 28 fire(s), first at 84,329, 141,325, 89,321, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 33 fire(s), first at 84,329, 141,325, 89,321, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 35 fire(s), first at 84,329, 141,325, 89,321, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 37 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 41 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 44 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 51 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 55 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 61 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 62 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 68 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 69 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 71 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 72 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 73 fire(s), first at 84,329, 141,325, 144,325, 129,323, 139,322, map 1, cell 84,329",
+        "fire: 72 fire(s), first at 154,325, 141,325, 144,325, 129,323, 139,322, map 1, cell 154,325",
+        "fire: 56 fire(s), first at 154,325, 134,324, 144,325, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 51 fire(s), first at 154,325, 134,324, 144,325, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 46 fire(s), first at 154,325, 134,324, 144,325, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 41 fire(s), first at 154,325, 134,324, 144,325, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 36 fire(s), first at 154,325, 134,324, 132,324, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 35 fire(s), first at 154,325, 134,324, 132,324, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 31 fire(s), first at 154,325, 134,324, 150,322, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 22 fire(s), first at 154,325, 134,324, 152,323, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 18 fire(s), first at 154,325, 134,324, 134,322, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 15 fire(s), first at 154,325, 133,325, 152,322, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 12 fire(s), first at 154,325, 154,323, 151,325, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 8 fire(s), first at 154,325, 153,322, 134,325, 153,325, 154,324, map 1, cell 154,325",
+        "fire: 4 fire(s), first at 154,325, 154,324, 154,322, 153,325, map 1, cell 154,325",
+        "fire: 2 fire(s), first at 154,325, 153,325, map 1, cell 154,325",
+        "fire: 1 fire(s), first at 154,325, map 1, cell 154,325",
+        "fire: 3 fire(s), first at 133,399, 133,398, 133,400, map 1, cell 133,399"
+      ],
+      "unread": []
+    },
+    "site_breach": true,
+    "was_verdict": "PASS",
+    "spoiled_by": "site_watch: condition: game condition RM_SheenExposureLock, map 0; condition: game condition RM_SmokySky, map 1; storyteller: the storyteller was on (not held): it can fire an incident between two readings, map None (recorded in row.site)",
+    "class": "SITE"
+  }
+}

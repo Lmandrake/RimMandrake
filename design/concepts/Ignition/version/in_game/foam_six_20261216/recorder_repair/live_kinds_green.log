@@ -1,0 +1,43 @@
+PASS  old-rows-read-as-today
+PASS  absent-tag-is-kind-a
+PASS  unknown-outcome-refused
+PASS  success-needs-a-pass
+PASS  spoiled-run-speaks-for-nobody
+PASS  voided-run-speaks-for-nobody
+PASS  last-run-spoiled-runs-again
+PASS  environment-fault-needs-its-record
+PASS  unresolved-holds-until-classed
+PASS  forbidden-effect-is-mod-failure
+PASS  random-miss-only-by-design
+PASS  kind-b-one-success
+PASS  kind-b-x-of-y
+PASS  inconclusive-is-not-pass-or-fail
+PASS  tag-without-evidence-refused
+PASS  hunt-is-never-in-the-exit
+PASS  per-scene-run-list
+PASS  a-spoiled-fail-is-no-refused-bar
+PASS  briefs-name-the-fields
+PASS  brief-names-unclassed-runs
+PASS  hunt-open-tells-both
+PASS  budgeted-runs-repeat
+PASS  shortfall-escalates
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+PASS  shortfall-escalates-from-the-tick
+PASS  shortfall-holds-until-call
+PASS  marked-x-of-y-decides-itself
+PASS  call-needed-is-mod-failure
+PASS  call-guess-judges-again
+PASS  conductor-records-the-call
+PASS  conductor-call-requires-readable-exit
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+tick seconds: start_and_repair_landing 0.0, sync_clone 0.0, widen 0.0, gather 0.0, machine_load_and_game_deploy_sync 0.0, judge_calibration_watch 0.0, decide_and_execute 0.0
+PASS selftest_live_kinds: 30 tests; every planted fault caught (27)
