@@ -15917,3 +15917,11 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-01-whole-job-routing/boundary.md` (87 lines) and `src/RimMandrake/rimflow/selftest_whole_jobs.py` (1353 lines) whole beside `whole_jobs.py`. `boundary_check.py` covers 30 of 30 promises, and `style_door.py` reads GREEN across 6 lint rows. `selftest_whole_jobs.py` passes all 31 tests across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified remote `read-result` handling, local reads without SSH, and unread fallback refusal in `whole_jobs.result_reading`. Marked both files clean at `b3c4fcc3a2` (`RESULT: 0 left of 2774 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Tue Dec 15 21:28:26 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `39de9d94a -> 666f62925`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2774 matched`: `src/RimMandrake/rimflow/selftest_work_bundle.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
