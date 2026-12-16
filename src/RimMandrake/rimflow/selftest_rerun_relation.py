@@ -2462,6 +2462,40 @@ def t_part_words_are_shared_by_declaration():
         tr.close()
 
 
+def t_part_hits_are_read_once_per_declaration():
+    """One relation reads a changed part-declared file once for each declaration and old commit, however many checks
+    share the declaration and though `undeclared` asks again after `touches`. (GimmeSomeSlack, 2026-12-16, cold relation
+    of its 234 in-game checks: 11,397 part_hits calls, 5,873 of them a repeat of an earlier (declaration, file, old commit);
+    `undeclared` alone 7.4 s of 18.1 s.)"""
+    name = "part-hits-are-read-once-per-declaration"
+    decl = [H + "::Fire", S + "::~"]
+    ck = {"c0": list(decl), "c1": list(decl), "other": [H + "::Rain", S + "::~"]}
+    tr, base, tests = _part_tree(ck)
+    try:
+        tr.edit(S, "return 4;", "return 5;")
+        tr.edit(H, "return 1;", "return 2;")
+        tr.commit("the change")
+        RR.forget()
+        # the reading itself: `_part_hits` where the asks are kept apart from it, else each ask of `part_hits` reads
+        inner = "_part_hits" if hasattr(RR.Relation, "_part_hits") else "part_hits"
+        calls, real = [], getattr(RR.Relation, inner)
+
+        def counted(self, tid, f, o, spec=None):
+            calls.append(tid)
+            return real(self, tid, f, o, spec)
+        with patch.object(RR.Relation, inner, counted):
+            res = relate(tr, all_rows(base, tests), tests)
+        ok(name + ": the answer is the answer of each check alone",
+           _states(res, ck) == {"c0": "touched", "c1": "touched", "other": "untouched"}
+           and res["undeclared"] in ([S + "::P/Settings/Reset()"], [S + "::Settings/Reset()"]),
+           (_states(res, ck), res["undeclared"]))
+        ok(name + ": two declarations and two changed part files read four times, not once per check and asker",
+           len(calls) == 4, "%d part reads: %s" % (len(calls), calls))
+    finally:
+        RR.forget()
+        tr.close()
+
+
 def t_part_file_follows_what_the_other_declared_csharp_calls():
     """A file declared by some of its parts still holds what the check's other declared C# calls there: Graffiti's
     sc_weathered_raid_mark declared Filth_Mark whole (MakeMark calls GraffitiSocial.Notify_WentOver) and GraffitiSocial.cs by
@@ -3322,6 +3356,7 @@ def main():
     t_reached_part_follows_the_declared_csharp()
     t_part_file_follows_what_the_other_declared_csharp_calls()
     t_part_words_are_shared_by_declaration()
+    t_part_hits_are_read_once_per_declaration()
     t_changed_member_no_check_declares_is_listed()
     t_declared_none_is_read_as_no_csharp()
     t_reading_counts_live_checks_that_name_no_csharp_member()

@@ -151,6 +151,11 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   file's reach nor runs `cs_reach` on it again. (GSS 0.3.0, 2026-12-05, all 228 in-game checks declared by parts: a
   cache keyed on the check and on all its words ran `cs_reach` 10,317 times for 40 checks, and the table took over
   10 minutes; with this, 35 s, against 21 s for the same table declared by whole files.)
+- **part-hits-are-read-once-per-declaration.** One relation reads a changed file that checks declare by parts once for
+  each declaration and old commit: checks that declare the same C# by the same parts share the reading, and the list of
+  changed members no check declares reads it again for nothing. The answer is the answer of each check alone.
+  (GimmeSomeSlack, 2026-12-16, a cold relation of its 234 in-game checks: 5,873 of 11,397 such readings repeated an earlier
+  one; the list of undeclared members alone took 7.4 s of 18.1 s.)
 - **changed-member-no-check-declares-is-listed.** In a C# file that checks declare only by parts, the changed members that
   no check reaches rerun nothing and are listed (`F.cs::member`). A file that one check declares whole lists nothing.
 - **declared-none-is-read-as-no-csharp.** A live check whose `exercises` says `none` keeps its row on a change of shipped

@@ -428,10 +428,6 @@ class Git:
         return self._diff[k]
 
 
-def head_sha(root, runner=subprocess.run):
-    return Git(root, runner).rev("HEAD")
-
-
 # ---- what a check declares ------------------------------------------------------------------------------------------
 
 def part_names(p):
@@ -1165,6 +1161,8 @@ CS_TYPE_KW = ("class", "struct", "interface", "enum", "record")
 UNITY_MESSAGES = {"Awake", "Start", "Update", "LateUpdate", "FixedUpdate", "OnGUI", "OnDestroy", "OnEnable",
                   "OnDisable", "OnApplicationQuit", "OnApplicationFocus", "OnApplicationPause"}
 CS_LIST_TOKENS = {"new", "string"}
+CS_SPACE = re.compile(r"\s*")
+CS_LABEL = re.compile(r"(case\b[^:;{}]*|default\s*):")
 
 
 def cs_mask(text):
@@ -1300,7 +1298,7 @@ def _strip_attrs(code, a, b, sq):
     """-> (start after any leading [attribute] sections, had one)."""
     had = False
     while True:
-        m = re.compile(r"\s*").match(code, a, b)
+        m = CS_SPACE.match(code, a, b)
         a = m.end()
         if a < b and code[a] == "[" and a in sq and sq[a] < b:
             a, had = sq[a] + 1, True
@@ -1469,7 +1467,7 @@ def cs_units(text):
             q = pa.get(p)
             if q is None:
                 continue
-            r = re.compile(r"\s*").match(code, q + 1).end()
+            r = CS_SPACE.match(code, q + 1).end()
             if r >= b or code[r] != "{":
                 continue
             if any(a2 <= r < b2 for u2 in units.values() if u2.parent is parent and u2.kind == "case"
@@ -1484,7 +1482,7 @@ def cs_units(text):
                 if ch == "(":
                     i = pa[i] + 1
                     continue
-                lm = re.compile(r"(case\b[^:;{}]*|default\s*):").match(code, i)
+                lm = CS_LABEL.match(code, i)
                 if lm and not re.match(r"[A-Za-z0-9_.]", code[i - 1]):   # `goto case "x";` ends on ';', no label
                     labels.append((i, lm.end()))
                     i = lm.end()
@@ -1554,7 +1552,7 @@ def cs_units(text):
         out = {}
         for a, b in own:
             for m in CS_WORD.finditer(code, a, b):
-                q = re.compile(r"\s*").match(code, m.end()).end()
+                q = CS_SPACE.match(code, m.end()).end()
                 if head is not None and q == head:
                     continue
                 n = args(q + 1, pa[q]) if q < len(code) and code[q] == "(" and q in pa else None
@@ -2239,8 +2237,17 @@ class Relation:
     def part_hits(self, tid, f, o, spec=None):
         """-> (hit, why, changed, reached) for a changed C# file that check `tid` declares by its parts: the changed units,
         and those of them that the declared parts reach. Not readable, a part the file holds at neither commit, a `~` with
-        nothing to follow, or a changed using or namespace line: the whole file (reached is every changed unit)."""
+        nothing to follow, or a changed using or namespace line: the whole file (reached is every changed unit). Read once
+        per declaration, file and old commit: checks that share a declaration, and `undeclared` after `touches`, share
+        it (part-hits-are-read-once-per-declaration; GimmeSomeSlack 2026-12-16: 5,873 of 11,397 reads were repeats)."""
         spec = (self.tests.get(tid) or {}) if spec is None else spec
+        k = ("parthits", self._decl_key(tid, spec), f, o)       # holds o, so drop(o) forgets it
+        if k not in self._py:
+            hit, why, chg, got = self._part_hits(tid, f, o, spec)
+            self._py[k] = (hit, why, frozenset(chg), frozenset(got))
+        return self._py[k]
+
+    def _part_hits(self, tid, f, o, spec):
         parts = self._parts(tid, spec)
         a, b = self._cs(o, f), self._cs(self.new, f)
         if a is None or b is None:
