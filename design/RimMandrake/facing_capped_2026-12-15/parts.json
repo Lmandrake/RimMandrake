@@ -1,0 +1,18 @@
+[
+  {
+    "name": "he releases the kept sets for a whole-set redraw",
+    "effect": null,
+    "fooled_by": null,
+    "route": {
+      "who": "owner",
+      "ask": "1 capped creature facing set still waits for your pick: the young fambaa (RSW_Fambaa__Fambaa_j). Keep your three kept cartoon pictures, or take the painted set that a fresh judge passed against canon, with canon beside it on the sheet D:\\ClaudeWork\\rimmandrake\\showings\\RIMMANDRAKE_BUILD_PICK_SHEET_CAPPED_FACING_SETS_CANON_BESIDE\\29_RSW_Fambaa__Fambaa_j.png. The other 41 of the 42 capped sets with a kept picture: 26 need nothing (your card of 2026-11-28), 11 you answered by card on 2026-11-28, PekoPeko_m you answered 2026-12-06, Klorslug_j and Iliss you answered 2026-12-11, and Falumpaset holds no kept front or back view (agent work). Count: design/RimMandrake/facing_capped_last_card_2026-12-12.md. This is your act 2 (a replacement of kept art).",
+      "resumes": "his pick on the young fambaa sheet (--owner-said or --by-card); then art install of the picked views"
+    }
+  },
+  {
+    "name": "the three sets with no kept picture are redrawn whole and accepted by art_eval",
+    "effect": "cmd:python3 -c 'import json,sys;s=json.load(open('\"'\"'/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/state.json'\"'\"'));k=['\"'\"'RM_Huldu_n'\"'\"','\"'\"'RSW_Falumpaset__FalumpasetE'\"'\"','\"'\"'RSW_Gullipud__Gullipud_Swimming_n'\"'\"'];b=[x for x in k if s[x].get('\"'\"'done'\"'\"')!='\"'\"'ACCEPT'\"'\"'];print('\"'\"'not accepted'\"'\"',b);sys.exit(1 if b else 0)'",
+    "fooled_by": "an ACCEPT written into state.json by hand rather than by auto_judge/drv.py",
+    "route": null
+  }
+]
