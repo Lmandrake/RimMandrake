@@ -37,10 +37,15 @@ Tokens left before the quota refresh. That lives server-side; there is no
 2026-08-15, v2.1.233). `/usage` inside a session is the only surface, and it is
 interactive. If a machine-readable one ever appears, add it here.
 """
+import glob
 import json
 import os
+import re
+import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 _SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
 if _SETTINGS_MODULE not in sys.path:
@@ -51,8 +56,16 @@ from settings_source import settings_path  # noqa: E402
 BIG, SMALL = 1_000_000, 200_000
 BAR = 14
 
+_ANSI_RE = re.compile(r"\033\[[0-9;]*m")
+
+
+def _visible_len(s):
+    """Length of `s` once ANSI colour codes are stripped -- what the terminal actually spends."""
+    return len(_ANSI_RE.sub("", s))
+
 
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+LEDGER_EVENTS = os.path.join(REPO, "infrastructure", "state", "ledger", "events")
 
 
 def _render_if_stale(view):
@@ -176,6 +189,202 @@ def reset_badge(seat, session_id, used, env=os.environ):
     return RM.badge(mode, past)
 
 
+# ── account/budget segment (Task 1, owner 2026-12-16: "please add the standard
+#    account tracking to this project's status line ... Most projects have it") ──
+#
+# Reuses bin/genai-budget-read.sh, the standalone script Lodestar's own 20-work.sh
+# block now also delegates to (sha 226201ae) -- one place parses the Augur snapshot
+# shape, so this file never re-derives that jq. Shows percent LEFT only, never
+# percent used or a dollar figure (list-every-account.md); reads the gateway env
+# (ANTHROPIC_BASE_URL etc.) only inside that script, never names an account here
+# (genai-account.md). LODESTAR_ROOT overrides the script's location the same way
+# Lodestar's own test sandboxes it, for a selftest that must not touch the real
+# script/Augur state.
+BUDGET_READ = os.path.join(os.environ.get("LODESTAR_ROOT") or os.path.expanduser("~/dev/Lodestar"),
+                            "bin", "genai-budget-read.sh")
+
+
+def budget_segment(run=subprocess.run, budget_read=None):
+    """"ENV" dim + a LEFT-percent bar, or "" if the script/snapshot can't answer.
+
+    Never raises, never shows a used/spent figure, never shows 0 for "couldn't read" --
+    an unreadable source is silence (same degrade 20-work.sh already uses for a missing
+    script or an unreadable Augur snapshot), not a false "0% left".
+    """
+    path = budget_read or BUDGET_READ
+    if not os.path.isfile(path) or not os.access(path, os.X_OK):
+        return ""
+    try:
+        res = run([path], capture_output=True, text=True, timeout=2)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    if res.returncode != 0:
+        return ""
+    fields = (res.stdout or "").split("|")
+    if len(fields) != 3:
+        return ""
+    env_name, left_s, _sub_id = fields
+    parts = []
+    if env_name:
+        parts.append("\033[2m%s\033[0m" % env_name)
+    if left_s:
+        try:
+            left = max(0.0, min(100.0, float(left_s)))
+        except ValueError:
+            left = None
+        if left is not None:
+            frac_used = (100.0 - left) / 100.0
+            parts.append("%s%s\033[0m %d%% left" % (colour(frac_used), bar(1.0 - frac_used), round(left)))
+    return " ".join(parts)
+
+
+# ── closed-ticket counter (Task 2, owner 2026-12-16: "Yes, build it") ──
+#
+# Counts ledger `close` events (infrastructure/state/ledger/events/*.jsonl) whose `ts`
+# falls on today's Pacific date. Cached under rmpaths' agent-storage root (never /tmp --
+# owner, 2026-10-19) keyed by each shard's (size, mtime); a shard that only grew is
+# re-scanned from its old size on, never from byte 0 -- the ledger's biggest shard is
+# 40+MB and a per-turn full rescan would blow the status line's own cheapness rule.
+#
+# "this session" is left OUT on purpose: the brief allows shipping "closed today" alone
+# "if not cheaply reliable", and there is no cheap, reliable session-start wall-clock
+# anchor on the stdin JSON -- total_duration_ms is elapsed *busy* time, not a start
+# timestamp, and the alternative (reading the transcript's first line) is not cheap.
+PACIFIC = ZoneInfo("America/Los_Angeles")
+
+
+def _pacific_date(ts):
+    """`ts` like "2026-12-16T07:48:30Z" -> "2026-12-16" in Pacific, or None if unparseable."""
+    try:
+        dt = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (ValueError, TypeError):
+        return None
+    return dt.astimezone(PACIFIC).date().isoformat()
+
+
+_CLOSE_RE = re.compile(rb'"event":"close"')
+_TS_RE = re.compile(rb'"ts":"([^"]+)"')
+
+
+def _scan_shard_tail(path, start_byte):
+    """Close-event Pacific dates from `path`, read from `start_byte` to EOF only.
+
+    Returns (dates, new_size) or (None, None) on any read failure -- the caller must
+    treat None as "could not look", never as zero closes.
+    """
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(start_byte)
+            data = fh.read()
+            new_size = fh.tell()
+    except OSError:
+        return None, None
+    dates = []
+    for line in data.split(b"\n"):
+        if not line or _CLOSE_RE.search(line) is None:
+            continue
+        m = _TS_RE.search(line)
+        if m:
+            d = _pacific_date(m.group(1).decode("ascii", "replace"))
+            if d:
+                dates.append(d)
+    return dates, new_size
+
+
+def _cache_path():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import rmpaths
+    return rmpaths.rm_path("statusline", "closed_counts_cache.json")
+
+
+def closed_today_count(events_dir=None, cache_file=None, today=None, load_cache_path=_cache_path):
+    """Close events on today's Pacific date, across every ledger shard. None on any
+    read failure anywhere in the chain -- the caller renders "closed ?", never "closed 0"."""
+    events_dir = events_dir or LEDGER_EVENTS
+    try:
+        shard_paths = sorted(glob.glob(os.path.join(events_dir, "*.jsonl")))
+    except OSError:
+        return None
+    if not shard_paths:
+        return None
+
+    cache_path = cache_file
+    if cache_path is None:
+        try:
+            cache_path = str(load_cache_path())
+        except Exception:                                   # noqa: BLE001 — cache is optional
+            cache_path = None
+
+    cache = {}
+    if cache_path:
+        try:
+            with open(cache_path, encoding="utf-8") as fh:
+                cache = json.load(fh)
+        except (OSError, ValueError):
+            cache = {}
+    shards = cache.get("shards") if isinstance(cache, dict) else None
+    if not isinstance(shards, dict):
+        shards = {}
+
+    today_str = today or datetime.now(PACIFIC).date().isoformat()
+    total = 0
+    changed = False
+    seen = set()
+    for path in shard_paths:
+        name = os.path.basename(path)
+        seen.add(name)
+        try:
+            st = os.stat(path)
+        except OSError:
+            return None
+        size, mtime = st.st_size, st.st_mtime
+        entry = shards.get(name)
+        if isinstance(entry, dict) and entry.get("size") == size and entry.get("mtime") == mtime:
+            total += (entry.get("counts") or {}).get(today_str, 0)
+            continue
+        # New, grown, or shrunk since the cache was written. A shrink (truncation/replace,
+        # never expected of an append-only ledger shard but cheap to guard) forces a full
+        # rescan from 0 rather than trusting stale per-date counts.
+        start = entry.get("size", 0) if isinstance(entry, dict) and entry.get("size", 0) <= size else 0
+        prior_counts = dict((entry or {}).get("counts") or {}) if start else {}
+        dates, new_size = _scan_shard_tail(path, start)
+        if dates is None:
+            return None
+        counts = prior_counts
+        for d in dates:
+            counts[d] = counts.get(d, 0) + 1
+        # Keep the cache from growing without bound on a long-lived shard: a status
+        # line only ever asks about recent dates, so drop all but the most recent few.
+        if len(counts) > 5:
+            keep = sorted(counts)[-5:]
+            counts = {d: counts[d] for d in keep}
+        shards[name] = {"size": new_size, "mtime": mtime, "counts": counts}
+        total += counts.get(today_str, 0)
+        changed = True
+
+    stale = set(shards) - seen
+    if stale:
+        for name in stale:
+            shards.pop(name, None)
+        changed = True
+
+    if changed and cache_path:
+        try:
+            os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+            tmp = cache_path + ".tmp.%d" % os.getpid()
+            with open(tmp, "w", encoding="utf-8") as fh:
+                json.dump({"shards": shards}, fh)
+            os.replace(tmp, cache_path)
+        except OSError:
+            pass                                             # cache is an optimisation, never load-bearing
+    return total
+
+
+def closed_segment():
+    n = closed_today_count()
+    return "\033[2mclosed %s\033[0m" % (n if n is not None else "?")
+
+
 def main():
     if "--selftest" in sys.argv:
         p = sys.argv[sys.argv.index("--selftest") + 1]
@@ -247,7 +456,30 @@ def main():
     cost = (ev.get("cost") or {}).get("total_cost_usd")
     if isinstance(cost, (int, float)) and cost > 0:
         parts.append("\033[2m$%.2f\033[0m" % cost)
-    print("  ".join(parts))
+
+    # Low-priority tail: dropped first if $COLUMNS is too narrow. `core` holds the
+    # seat name + context bar built above -- never dropped, same as the Lodestar base
+    # never drops folder/branch until every block's shrink_offer is spent first.
+    core = parts
+    tail = []
+    seg = budget_segment()
+    if seg:
+        tail.append(seg)
+    tail.append(closed_segment())
+
+    # $COLUMNS is set by Claude Code itself in the status-line child's own environment
+    # (never inherited from a shell -- base.sh's own comment on this, confirmed live);
+    # 80 is the same fallback Lodestar's base.sh uses (WIDTH=${COLUMNS:-80}).
+    try:
+        width = int(os.environ.get("COLUMNS") or 80)
+    except ValueError:
+        width = 80
+    shown = list(core)
+    for extra in tail:
+        candidate = shown + [extra]
+        if _visible_len("  ".join(candidate)) <= width or not shown:
+            shown = candidate
+    print("  ".join(shown))
     return 0
 
 
