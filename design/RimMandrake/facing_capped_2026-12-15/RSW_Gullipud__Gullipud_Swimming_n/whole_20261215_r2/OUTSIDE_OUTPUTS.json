@@ -1,0 +1,24 @@
+{
+  "policy": "All deliberate workspace outputs are under this candidate directory. Built-in imagegen creates the two listed generator originals outside it; originals retained and byte-exact raw copies preserved here. East generation is inherited, not a new r2 call.",
+  "new_generator_outputs": [
+    {
+      "facing": "south",
+      "generation_path": "/home/mandrake/.codex/generated_images/01a27cf2-5788-7211-aee2-9dad0a96d245/exec-24d30b2d-5b63-42b6-9be1-4e661e939b36.png",
+      "raw_copy": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/south_raw.png",
+      "sha256": "d35d352147c8741bd5e006f1761eda31217184c78fefc0241338ebbde2f2b1f5"
+    },
+    {
+      "facing": "north",
+      "generation_path": "/home/mandrake/.codex/generated_images/01a27cf2-5788-7211-aee2-9dad0a96d245/exec-7df05cb4-6411-408e-8d7a-c49ea177fca9.png",
+      "raw_copy": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/north_raw.png",
+      "sha256": "e69899f8c388b5ddded69fd2638568553bbaea2cc9786e28dfa2e1aade9689a9"
+    }
+  ],
+  "inherited_east": {
+    "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-e12a4d2f-6508-4442-bfc8-e19c450ff6c8.png",
+    "raw_source": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east_raw.png",
+    "final_source": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east.png",
+    "local_raw": "east_raw.png",
+    "local_final": "east.png"
+  }
+}

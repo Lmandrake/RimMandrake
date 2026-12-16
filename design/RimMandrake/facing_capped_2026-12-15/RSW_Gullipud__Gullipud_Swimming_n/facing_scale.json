@@ -1,0 +1,53 @@
+{
+  "verdict": "FLAG",
+  "flags": [
+    {
+      "facing": "north",
+      "key": "d_north",
+      "value": 1.348,
+      "band": [
+        0.62626953125,
+        1.20009765625
+      ]
+    },
+    {
+      "facing": "north",
+      "key": "feet",
+      "value": 0.082,
+      "band": [
+        -0.03,
+        0.03
+      ]
+    }
+  ],
+  "fixes": {
+    "north": {
+      "action": "rescale",
+      "scale": 0.7838,
+      "target": 1.0564,
+      "width_after": 0.731,
+      "why": "common S+N factor (keeps N:S width)"
+    },
+    "south": {
+      "action": "rescale",
+      "scale": 0.7838,
+      "target": 0.8264,
+      "width_after": 0.731,
+      "why": "common S+N factor (keeps N:S width)"
+    }
+  },
+  "severity": 0.123,
+  "feet_off": {
+    "north": 0.082
+  },
+  "ratios": {
+    "w_south": 0.933,
+    "e_south": 1.054,
+    "d_south": 1.054,
+    "w_north": 0.933,
+    "e_north": 1.348,
+    "d_north": 1.348,
+    "ns": 1.278,
+    "nsw": 1.0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "generator": "image_gen__imagegen",
+  "outputs": [
+    {
+      "facing": "east",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-e12a4d2f-6508-4442-bfc8-e19c450ff6c8.png",
+      "outside_output_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-e12a4d2f-6508-4442-bfc8-e19c450ff6c8.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east_raw.png",
+      "sha256": "f2c90273130001239594b9eb3284e7aa78144b6a70dd6e4bc666fd22e9aa8a9b",
+      "original_retained": true
+    },
+    {
+      "facing": "south",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-cad66765-e391-4ef2-82ad-c227776501a1.png",
+      "outside_output_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-cad66765-e391-4ef2-82ad-c227776501a1.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/south_raw.png",
+      "sha256": "f4e5a0ba2f636340c5edf4ec1b6c8da34de905f801b76ea3307a749b82408870",
+      "original_retained": true
+    },
+    {
+      "facing": "north",
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-ba3d39af-7113-4fab-bd92-20c5c7c3a958.png",
+      "outside_output_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-ba3d39af-7113-4fab-bd92-20c5c7c3a958.png",
+      "copied_to": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/north_raw.png",
+      "sha256": "c5e6b23023aaac2499ab9cba204b3cc540b2214a15907acbadc9d96c5ba3f2f7",
+      "original_retained": true
+    }
+  ],
+  "other_outside_output_paths": []
+}

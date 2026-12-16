@@ -1,0 +1,25 @@
+[
+ {
+  "id": "arteval_RM_Siezer_n__whole_20261215_r1_reviewed_camera_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Siezer_n",
+  "prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, seen straight on in a front view facing toward the viewer. A creature sprite for RimWorld: the siezer, a mud-whale of the Miasma's channels with a short, stocky, tapering body driven by four broad paddle-like flippers and a massive head fully half its own size, most of that head a heavy jaw lined with ranks of overlapping blunt conical teeth. Scale the front-view figure down by roughly 13% on the canvas so its overall height from the downward-angled front flipper tips at the baseline to the top of the head crown matches the accepted side view and rear view at the same shared scale, with generous transparent margin above the crown. Keep the full head-on frontal orientation facing straight toward the viewer, with the massive head's anatomical scale and vertical crown-to-jaw depth matching the accepted side view exactly\u2014a broad, compact, low-crowned domed skull over the heavy closed jaw with the same jaw-to-crown height as the side-view profile. Two small dark eyes sit laterally under heavy brow folds above the corners of the wide closed mouth, which displays a single arched row of overlapping blunt ivory-cream teeth along the heavy lower jaw. Heavy wrinkled skin folds wrap the shoulders and the underside of the throat beneath the chin; the two broad front flippers sweep outward and downward to rest on the bottom baseline, and the two smaller rear flippers peek out symmetrically behind the flanks. Preserve the exact mud-grey and muted olive-brown hide mottled with irregular pale silt-cream reticulated patches across the forehead, snout, flanks, and flippers. Realistic painterly vanilla RimWorld sprite style, soft painted edges; value and colour contrast carry the silhouette. Exactly one creature, centred, whole body fully visible within the canvas on a fully transparent background.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_SIZE_JUMP, F_SIZE_JUMP",
+  "reference": "",
+  "priority": 40,
+  "source_run": "fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r1_reviewed_camera",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 3.75,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Siezer/RM_Siezer"
+ }
+]

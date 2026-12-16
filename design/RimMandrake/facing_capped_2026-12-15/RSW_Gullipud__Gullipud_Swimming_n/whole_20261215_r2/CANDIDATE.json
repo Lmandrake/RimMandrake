@@ -1,0 +1,443 @@
+{
+  "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+  "item": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS",
+  "candidate": "whole_20261215_r2",
+  "status": "CANDIDATE_PENDING_PARENT_BLIND_REVIEW",
+  "art_eval_verdict": null,
+  "installed": false,
+  "published": false,
+  "generator": "built-in image_gen__imagegen",
+  "generation_calls_this_unit": 2,
+  "generation_failures": 0,
+  "new_generation_retries": 0,
+  "raw_canvas": [
+    1254,
+    1254
+  ],
+  "derivation": {
+    "east": {
+      "operation": "byte-exact copy of settled r1 new east",
+      "source": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east.png",
+      "raw_source": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east_raw.png"
+    },
+    "south": {
+      "operation": "individual fresh front redraw directly derived from r1 east_raw master",
+      "reference": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east_raw.png",
+      "prompt": "PROMPTS.json:prompts.south"
+    },
+    "north": {
+      "operation": "individual fresh rear redraw directly derived from r1 east_raw master",
+      "reference": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east_raw.png",
+      "prompt": "PROMPTS.json:prompts.north"
+    }
+  },
+  "files": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/east.png",
+      "sha256": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8",
+      "rgba_pixel_sha256": "bf6857df1177ea7f69422ae4e1636f6b047d6bf6eb8bf37c7248804c57dead32",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt_16": [
+        9,
+        78,
+        247,
+        170
+      ],
+      "visible_extent_px": [
+        238,
+        92
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_zero_pixels": 50283,
+      "alpha_255_pixels": 0,
+      "alpha_1_to_31_pixels": 616,
+      "alpha_1_to_31_percent": 0.9399,
+      "alpha_32_to_223_percent": 0.9323,
+      "corners_clear": true,
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/east_raw.png",
+      "raw_sha256": "f2c90273130001239594b9eb3284e7aa78144b6a70dd6e4bc666fd22e9aa8a9b",
+      "raw_rgba_pixel_sha256": "47ca54d5f7461f3edeb5ed005077d79ff31fd7ad091283bcd37a8f5aa9d4c997",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-e12a4d2f-6508-4442-bfc8-e19c450ff6c8.png",
+      "generator_matches_raw_copy": true,
+      "new_vs_installed": true
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/south.png",
+      "sha256": "6cbb472bc0e9881573dfa74650eeb45c1592af6b5dfd97660237197b69d7fdfb",
+      "rgba_pixel_sha256": "945f2e5a0c847cabf44ae5a87c39cd3e646d09d678358614c7aa231ed9167407",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt_16": [
+        24,
+        61,
+        232,
+        170
+      ],
+      "visible_extent_px": [
+        208,
+        109
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_zero_pixels": 50655,
+      "alpha_255_pixels": 0,
+      "alpha_1_to_31_pixels": 666,
+      "alpha_1_to_31_percent": 1.0162,
+      "alpha_32_to_223_percent": 0.8774,
+      "corners_clear": true,
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/south_raw.png",
+      "raw_sha256": "d35d352147c8741bd5e006f1761eda31217184c78fefc0241338ebbde2f2b1f5",
+      "raw_rgba_pixel_sha256": "3d1850f8dbcb4b7b9268d27b11ed9695ac9e362ac2a6cf3c6c51d9fad9248431",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cf2-5788-7211-aee2-9dad0a96d245/exec-24d30b2d-5b63-42b6-9be1-4e661e939b36.png",
+      "generator_matches_raw_copy": true,
+      "new_vs_installed": true
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/north.png",
+      "sha256": "ae4df914547572e1e5a7599b4dc0e950576be658e3717c7d5bfa5fd7e7ef9ac9",
+      "rgba_pixel_sha256": "cf6d46197cb52e1f8dde7123c93c5634c9052e6b5a70d16deb1d58f2a9a4bd8b",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt_16": [
+        24,
+        60,
+        232,
+        170
+      ],
+      "visible_extent_px": [
+        208,
+        110
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_zero_pixels": 52199,
+      "alpha_255_pixels": 0,
+      "alpha_1_to_31_pixels": 631,
+      "alpha_1_to_31_percent": 0.9628,
+      "alpha_32_to_223_percent": 0.7248,
+      "corners_clear": true,
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/north_raw.png",
+      "raw_sha256": "e69899f8c388b5ddded69fd2638568553bbaea2cc9786e28dfa2e1aade9689a9",
+      "raw_rgba_pixel_sha256": "1c3ef721b160f1817bf2fefe257c909acea43fb3699eafdd7ff1d5e024603765",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cf2-5788-7211-aee2-9dad0a96d245/exec-7df05cb4-6411-408e-8d7a-c49ea177fca9.png",
+      "generator_matches_raw_copy": true,
+      "new_vs_installed": true
+    }
+  },
+  "conformation": {
+    "south": {
+      "method": "Uniform full-raw premultiplied-alpha RGBa BOX resize, integer translation onto RGBA canvas. No artistic pixel edits, rotation, reflection, stretching or alpha cleanup.",
+      "raw_visible_bbox_alpha_gt_16": [
+        53,
+        328,
+        1200,
+        926
+      ],
+      "scale_factor_requested": 0.18134263295553618,
+      "resized_full_canvas": [
+        227,
+        227
+      ],
+      "paste_xy": [
+        15,
+        2
+      ],
+      "target_visible_width_px": 208,
+      "target_bottom_exclusive_px": 170,
+      "final_visible_bbox_alpha_gt_16": [
+        24,
+        61,
+        232,
+        170
+      ],
+      "reason": "Equal front/rear breadth; small uniform fit correction after initial 15.3% major-span flag. Both newly drawn aspects retained.",
+      "clipped_nonzero_alpha_pixels": 0
+    },
+    "north": {
+      "method": "Uniform full-raw premultiplied-alpha RGBa BOX resize, integer translation onto RGBA canvas. No artistic pixel edits, rotation, reflection, stretching or alpha cleanup.",
+      "raw_visible_bbox_alpha_gt_16": [
+        101,
+        392,
+        1155,
+        949
+      ],
+      "scale_factor_requested": 0.19734345351043645,
+      "resized_full_canvas": [
+        247,
+        247
+      ],
+      "paste_xy": [
+        4,
+        -17
+      ],
+      "target_visible_width_px": 208,
+      "target_bottom_exclusive_px": 170,
+      "final_visible_bbox_alpha_gt_16": [
+        24,
+        60,
+        232,
+        170
+      ],
+      "reason": "Equal front/rear breadth; small uniform fit correction after initial 15.3% major-span flag. Both newly drawn aspects retained.",
+      "clipped_nonzero_alpha_pixels": 0
+    }
+  },
+  "source_references": [
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Gullipud.xml",
+      "sha256": "4db4011a7582c304b0fdc4fe5bff30399595eef1bf3321697a910cf689a95f9d"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimStarWars/canon_references/gullipud/description.md",
+      "sha256": "00ddf15e05c6b585438135e21fa5342a7fb0437e6a19f2e148fdcd2a89e71dd4"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/source.json",
+      "sha256": "2f88bfe1efc5d2d8f2620ae9b31309422b2164cfdd4085619b2d4d706a52041d"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/CANDIDATE.json",
+      "sha256": "130d6bd9fedba834ea05dbf224d9e2543c6b8f583ab89c8ac181b816ed0caf20"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/REPORT.md",
+      "sha256": "4101c99544b4a0013d6c853a1ff8ac90aa6a56a247657a1f957bd3d0163da35e"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east.png",
+      "sha256": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east_raw.png",
+      "sha256": "f2c90273130001239594b9eb3284e7aa78144b6a70dd6e4bc666fd22e9aa8a9b"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/south_raw.png",
+      "sha256": "f4e5a0ba2f636340c5edf4ec1b6c8da34de905f801b76ea3307a749b82408870"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/north_raw.png",
+      "sha256": "c5e6b23023aaac2499ab9cba204b3cc540b2214a15907acbadc9d96c5ba3f2f7"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/Gullipud_Swimming_south.png",
+      "sha256": "a0ad04620a3612c17199610e26d3213f2833ae8add83ef30a1248134bd7613a9"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/Gullipud_Swimming_east.png",
+      "sha256": "b6b6e702d705af1e186581beba10b6107a219fc961548f33f617e948978a6e2f"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/wookieepedia_canon_1.webp",
+      "sha256": "e56fdcb223bf16dc5fb9fc9f90011c340c3c965ab501b7aa2d710c075a9ee494"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/wookieepedia_canon_2.webp",
+      "sha256": "10bc4d3a5b39717ea025342759a015d141d8b2d86f3a73a09b5e80c1eff38c57"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/Gullipud_east.png",
+      "sha256": "222cdf31ac0fa9e230c30c0706f104a55adf80f42c6c9b2a49b0ede9743c23c8"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/Gullipud_Swimming_north.png",
+      "sha256": "6bf2a3ef3f12bc8c856775f7a5fedc5d605bbb9afd2414c336ef440bf8ef5d01"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Gullipud/Gullipud_Swimming_east.png",
+      "sha256": "b6b6e702d705af1e186581beba10b6107a219fc961548f33f617e948978a6e2f"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Gullipud/Gullipud_Swimming_south.png",
+      "sha256": "a0ad04620a3612c17199610e26d3213f2833ae8add83ef30a1248134bd7613a9"
+    },
+    {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Gullipud/Gullipud_Swimming_north.png",
+      "sha256": "6bf2a3ef3f12bc8c856775f7a5fedc5d605bbb9afd2414c336ef440bf8ef5d01"
+    }
+  ],
+  "validations": {
+    "canvas_from_xml": {
+      "slots": [
+        {
+          "xml_element": "swimmingGraphicData",
+          "drawSize": 0.75
+        },
+        {
+          "xml_element": "swimmingGraphicData",
+          "drawSize": 1.0
+        }
+      ],
+      "rule_canvas": [
+        256,
+        256
+      ],
+      "function": "common.canvas_for_cells",
+      "source_xml_sha256": "4db4011a7582c304b0fdc4fe5bff30399595eef1bf3321697a910cf689a95f9d"
+    },
+    "facing_set_audit": {
+      "exit_code": 0,
+      "log": "facing_set_audit.txt",
+      "result": "PASS metric gates; viewpoint skipped --no-llm",
+      "major_axis_spread_percent": 14.3,
+      "anchor_drift_percent": 0.4
+    },
+    "facing_scale_elevation_quadruped": {
+      "verdict": "ok",
+      "flags": [],
+      "fixes": {},
+      "severity": 0.0,
+      "feet_off": {},
+      "ratios": {
+        "w_south": 0.87,
+        "e_south": 1.163,
+        "d_south": 1.163,
+        "w_north": 0.87,
+        "e_north": 1.185,
+        "d_north": 1.185,
+        "ns": 1.019,
+        "nsw": 1.0
+      }
+    },
+    "installed_reference_sprite_validator": {
+      "east": {
+        "exit_code": 1,
+        "result": "REJECT",
+        "log": "validate_east.txt",
+        "blocking_geometry_count": 2,
+        "faint_alpha_warning": true
+      },
+      "south": {
+        "exit_code": 1,
+        "result": "REJECT",
+        "log": "validate_south.txt",
+        "blocking_geometry_count": 5,
+        "faint_alpha_warning": true
+      },
+      "north": {
+        "exit_code": 1,
+        "result": "REJECT",
+        "log": "validate_north.txt",
+        "blocking_geometry_count": 5,
+        "faint_alpha_warning": true
+      }
+    },
+    "initial_fit": {
+      "audit_exit_code": 1,
+      "major_axis_spread_percent": 15.3,
+      "log": "initial_fit/facing_set_audit.txt",
+      "scale_verdict": "ok",
+      "followup": "Uniform fit adjusted, affected geometry checks rerun; no new imagegen call.",
+      "installed_reference_comparisons": {
+        "east": {
+          "exit_code": 1,
+          "log": "initial_fit/validate_east.txt",
+          "result": "REJECT geometry; faint alpha warning"
+        },
+        "south": {
+          "exit_code": 1,
+          "log": "initial_fit/validate_south.txt",
+          "result": "REJECT geometry; faint alpha warning"
+        },
+        "north": {
+          "exit_code": 1,
+          "log": "initial_fit/validate_north.txt",
+          "result": "REJECT geometry; faint alpha warning"
+        }
+      }
+    },
+    "visual_inspection": {
+      "preview": "preview.png",
+      "display_sizes_px": [
+        256,
+        32
+      ],
+      "inspected": true,
+      "independent_judge": false,
+      "observed": "South has fuller dome, bare single midline stripe, no transverse shoulder band or central spine; north face/eyes hidden and near-haunch hooks small. North dorsal surface and subtle tail require parent camera judgment. No visible water/ground/shadow."
+    },
+    "r1_immutability": {
+      "baseline": "R1_BASELINE.json",
+      "recorded_files": 30,
+      "changed_files": []
+    },
+    "east_retained_byte_exact": true,
+    "final_facing_pixel_hashes_unique": true,
+    "generated_raw_copies_byte_exact": true,
+    "all_views_new_vs_installed": true
+  },
+  "retry_setting": {
+    "name": "testing.art_eval.regen_rounds_before_escalate",
+    "value": 3,
+    "revision": 1191,
+    "complete_corrected_sets_this_unit": 1,
+    "shared_counter_changed": false,
+    "reason": "Explicit second whole candidate request; no extra complete set or retry generation."
+  },
+  "limitations": [
+    "All old-installed-reference comparisons REJECT; not waived.",
+    "Faint alpha 1-31 warnings remain within silhouette.",
+    "North still shows substantial dorsal surface and subtle rump/tail; parent blind camera assessment pending.",
+    "Bounding boxes include limbs/hooks and do not independently prove anatomical body height.",
+    "No judge or in-game validation run, no acceptance claim."
+  ],
+  "workspace_scope": "Only this output directory intentionally written, aside from tool-managed imagegen originals recorded in OUTSIDE_OUTPUTS.json. No code/Textures/shared-state/publication writes.",
+  "artifact_sha256_excluding_manifest_and_preexisting_runner_files": {
+    "facing_scale.json": "0924147aeda42ff0dbd5dfe35ae064fc487df411565923c4ccb6f55f7b58683e",
+    "REPORT.md": "6d2e9066237b64e17dcf47f7462a36fc7abdf1dff5bf594a1ad8197b3e011f0f",
+    "facing_set_audit.txt": "4c25108589f15cb7c39a169fbcde7c1eea990c263e1a638339949682d2f9cc9c",
+    "validate_south.txt": "2959389fc8e9d84cb9d2f9f7596b2788a7fdf373d6c127fd13c97e3d302385c6",
+    "VERIFICATION.json": "ddb454fe123919d1eff311520f7c6449e8720ee6f0d63c900c2ab27b25d22a59",
+    "north_raw.png": "e69899f8c388b5ddded69fd2638568553bbaea2cc9786e28dfa2e1aade9689a9",
+    "validate_east.txt": "8a9f8bb0088c53f8b3cf882be37db1c33a100cb56d3bba1c215a45fedfe4653e",
+    "south.png": "6cbb472bc0e9881573dfa74650eeb45c1592af6b5dfd97660237197b69d7fdfb",
+    "R1_BASELINE.json": "fd0ce5c390c16ad6b5d3a51506b5db0c02ddbd5aee8e51d24655b2e2431004a3",
+    "east.png": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8",
+    "validate_north.txt": "7331b3a77982866e0e7e64d5f7aa5994365d1e7f6d591427b0622402fcc34807",
+    "CONFORMATION.json": "718cb5ff9857e06048f4dbcf2f7d0150bfb641d602c5fd18db42144c4197b35b",
+    "north.png": "ae4df914547572e1e5a7599b4dc0e950576be658e3717c7d5bfa5fd7e7ef9ac9",
+    "south_raw.png": "d35d352147c8741bd5e006f1761eda31217184c78fefc0241338ebbde2f2b1f5",
+    "east_raw.png": "f2c90273130001239594b9eb3284e7aa78144b6a70dd6e4bc666fd22e9aa8a9b",
+    "PROMPTS.json": "6538ac0ad227bd2062de4e02db23f301e9f2c6633fd4452e3731f602b52fd4e8",
+    "OUTSIDE_OUTPUTS.json": "aa89bdd9a653647fa621a4f277682294b92c9890a5d73054d51b8ee4fbf984d0",
+    "preview.png": "bc097782e79f46dc768cabe83a072b98bbf9f979fb9eab939369756b27b5e48a",
+    "initial_fit/facing_scale.json": "1ae629d95eb6eb58ea384467e1601af4f832a6ee4d5fab34ae73d683a533a576",
+    "initial_fit/facing_set_audit.txt": "8f3b981f187e91cac5b4dfd1a443a5a50a5fe84dfc16bfa3651db28e11d52383",
+    "initial_fit/validate_south.txt": "44e525226910f9aed34dff82d09be8c6629c5febdf18edad63a2e00038856444",
+    "initial_fit/validate_east.txt": "2d2cd9912e3fd2a35dfadc8dda03bb6a9007a891290408c90f70456f0d4f4e59",
+    "initial_fit/south.png": "141fcbf4972e95e22a20a2c9c5133a9f16ff0375e86adab9c4941e8618893c6b",
+    "initial_fit/validate_north.txt": "55276835784734b1558c99931cc752162563f156597667c0b030de3195141f1b",
+    "initial_fit/CONFORMATION.json": "70e4630330e71f33136e39bb77cdc018a277abeaec4544b5bbf08ebcdd2bb9be",
+    "initial_fit/north.png": "a6ce2505e9674cc0caab2adea05488161c1c71d7dfa33cb9e03f662604d58725",
+    "initial_fit/preview.png": "3142dd9ab2be665dd1a08fb949c859e980653e646b57f987a9aa59b6f96beacb"
+  }
+}

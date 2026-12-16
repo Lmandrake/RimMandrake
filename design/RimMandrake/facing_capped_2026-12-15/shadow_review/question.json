@@ -1,0 +1,67 @@
+{
+  "key": "pipeline_check",
+  "label": "Keep the new whole sets, or restore the originals?",
+  "explain": "All thirteen commissioned whole sets already passed art review and were installed. This comparison is the promised show-after look. KEEP changes nothing. REVERT requests restoration of every original facing in the named set; name a particular Dragonsnake variant in the note if only that variant should revert.",
+  "options": [
+    [
+      "keep",
+      "KEEP the accepted whole sets"
+    ],
+    [
+      "revert",
+      "REVERT all original facings in this row"
+    ]
+  ],
+  "rows": {
+    "RM_CrimsonOpee": {
+      "prefill": "keep",
+      "why": "[view ns] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD",
+      "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+    },
+    "RM_Huldu": {
+      "prefill": "keep",
+      "why": "[view n] PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary WEAK: F_INCONSISTENT \u00b7 GPT strong_accept",
+      "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+    },
+    "RM_Irqit": {
+      "prefill": "keep",
+      "why": "[RM_Irqit_RM_Irqit_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary WEAK: F_INCONSISTENT \u00b7 GPT strong_accept",
+      "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+    },
+    "RM_Siezer": {
+      "prefill": "keep",
+      "why": "[view n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 2) \u00b7 Gemini primary GOOD",
+      "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+    },
+    "RM_Sytheclaw": {
+      "prefill": "keep",
+      "why": "[dessicated_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary WEAK: F_INCONSISTENT \u00b7 GPT strong_accept",
+      "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+    },
+    "RSW_Blarth": {
+      "prefill": "keep",
+      "why": "[Blarth_Swimming_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 2) \u00b7 Gemini primary GOOD",
+      "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+    },
+    "RSW_Bursa": {
+      "prefill": "keep",
+      "why": "[Bursa_Swimming_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD",
+      "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+    },
+    "RSW_Dragonsnake": {
+      "prefill": "keep",
+      "why": "[Dragonsnake_A_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD || [Dragonsnake_B_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD || [Dragonsnake_C_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD || [Dragonsnake_D_n] REPLACED YOUR KEPT ART \u00b7 PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD",
+      "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+    },
+    "RSW_Falumpaset": {
+      "prefill": "keep",
+      "why": "[FalumpasetE] PIPELINE: ACCEPT (regen round 1) \u00b7 Gemini primary GOOD",
+      "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+    },
+    "RSW_Gullipud": {
+      "prefill": "keep",
+      "why": "[Gullipud_Swimming_n] PIPELINE: ACCEPT (regen round 2) \u00b7 Gemini primary GOOD",
+      "context": "Every new facing in the commissioned slot was accepted together. Original panels are read-only; REVERT restores the complete slot, preserving its former east."
+    }
+  }
+}

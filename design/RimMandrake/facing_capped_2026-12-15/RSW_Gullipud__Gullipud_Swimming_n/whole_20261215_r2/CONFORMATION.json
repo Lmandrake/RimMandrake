@@ -1,0 +1,58 @@
+{
+  "south": {
+    "method": "Uniform full-raw premultiplied-alpha RGBa BOX resize, integer translation onto RGBA canvas. No artistic pixel edits, rotation, reflection, stretching or alpha cleanup.",
+    "raw_visible_bbox_alpha_gt_16": [
+      53,
+      328,
+      1200,
+      926
+    ],
+    "scale_factor_requested": 0.18134263295553618,
+    "resized_full_canvas": [
+      227,
+      227
+    ],
+    "paste_xy": [
+      15,
+      2
+    ],
+    "target_visible_width_px": 208,
+    "target_bottom_exclusive_px": 170,
+    "final_visible_bbox_alpha_gt_16": [
+      24,
+      61,
+      232,
+      170
+    ],
+    "reason": "Equal front/rear breadth; small uniform fit correction after initial 15.3% major-span flag. Both newly drawn aspects retained.",
+    "clipped_nonzero_alpha_pixels": 0
+  },
+  "north": {
+    "method": "Uniform full-raw premultiplied-alpha RGBa BOX resize, integer translation onto RGBA canvas. No artistic pixel edits, rotation, reflection, stretching or alpha cleanup.",
+    "raw_visible_bbox_alpha_gt_16": [
+      101,
+      392,
+      1155,
+      949
+    ],
+    "scale_factor_requested": 0.19734345351043645,
+    "resized_full_canvas": [
+      247,
+      247
+    ],
+    "paste_xy": [
+      4,
+      -17
+    ],
+    "target_visible_width_px": 208,
+    "target_bottom_exclusive_px": 170,
+    "final_visible_bbox_alpha_gt_16": [
+      24,
+      60,
+      232,
+      170
+    ],
+    "reason": "Equal front/rear breadth; small uniform fit correction after initial 15.3% major-span flag. Both newly drawn aspects retained.",
+    "clipped_nonzero_alpha_pixels": 0
+  }
+}

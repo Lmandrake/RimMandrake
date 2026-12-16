@@ -1,0 +1,98 @@
+{
+  "east": {
+    "source": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/east_raw.png",
+    "source_canvas": [
+      1024,
+      1024
+    ],
+    "visible_crop_alpha32": [
+      21,
+      272,
+      1003,
+      762
+    ],
+    "crop_size": [
+      982,
+      490
+    ],
+    "uniform_factor": 0.2525458248472505,
+    "output_subject_size": [
+      248,
+      124
+    ],
+    "placement": [
+      4,
+      75
+    ],
+    "canvas": [
+      256,
+      256
+    ],
+    "alpha_cleanup": "zero source alpha<32 (invisible dust); BOX premultiplied downsample; zero output alpha<8",
+    "source_fringe_percent": 0.8151054382324219
+  },
+  "south": {
+    "source": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/south_raw.png",
+    "source_canvas": [
+      1254,
+      1254
+    ],
+    "visible_crop_alpha32": [
+      65,
+      313,
+      1180,
+      907
+    ],
+    "crop_size": [
+      1115,
+      594
+    ],
+    "uniform_factor": 0.20089686098654708,
+    "output_subject_size": [
+      224,
+      119
+    ],
+    "placement": [
+      16,
+      80
+    ],
+    "canvas": [
+      256,
+      256
+    ],
+    "alpha_cleanup": "zero source alpha<32 (invisible dust); BOX premultiplied downsample; zero output alpha<8",
+    "source_fringe_percent": 0.9348076585548254
+  },
+  "north": {
+    "source": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/north_raw.png",
+    "source_canvas": [
+      1586,
+      992
+    ],
+    "visible_crop_alpha32": [
+      75,
+      218,
+      1510,
+      861
+    ],
+    "crop_size": [
+      1435,
+      643
+    ],
+    "uniform_factor": 0.17282229965156795,
+    "output_subject_size": [
+      248,
+      111
+    ],
+    "placement": [
+      4,
+      88
+    ],
+    "canvas": [
+      256,
+      256
+    ],
+    "alpha_cleanup": "zero source alpha<32 (invisible dust); BOX premultiplied downsample; zero output alpha<8",
+    "source_fringe_percent": 3.327439185616076
+  }
+}

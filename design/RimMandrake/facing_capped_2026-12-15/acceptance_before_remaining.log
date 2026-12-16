@@ -1,0 +1,18 @@
+the young fambaa replacement has the owner decision: routed to owner (Choose the young fambaa set on the canon comparison sheet documented in design/RimMandrake/facing_capped_last_card_2026-12-12.md. Replacement of the three kept pictures is the owner act 2.); resumes on his choice on the young fambaa sheet, then art install of the chosen pictures
+the thirteen commissioned slots are whole sets with production accepts and their judged images installed: fails (cmd:python3 -c 'import json,sys
+from pathlib import Path
+sys.path.insert(0,'"'"'src/RimMandrake/Utils/art_eval'"'"')
+import facing_redraw_batch_check as F
+repo=Path.cwd();state=json.load(open('"'"'/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/state.json'"'"'));chains=F.live_chains(repo);bad=[]
+keys=['"'"'RM_CrimsonOpee_ns'"'"', '"'"'RM_Huldu_n'"'"', '"'"'RM_Irqit__RM_Irqit_RM_Irqit_n'"'"', '"'"'RM_Siezer_n'"'"', '"'"'RM_Sytheclaw__dessicated_n'"'"', '"'"'RSW_Blarth__Blarth_Swimming_n'"'"', '"'"'RSW_Bursa__Bursa_Swimming_n'"'"', '"'"'RSW_Dragonsnake__Dragonsnake_A_n'"'"', '"'"'RSW_Dragonsnake__Dragonsnake_B_n'"'"', '"'"'RSW_Dragonsnake__Dragonsnake_C_n'"'"', '"'"'RSW_Dragonsnake__Dragonsnake_D_n'"'"', '"'"'RSW_Falumpaset__FalumpasetE'"'"', '"'"'RSW_Gullipud__Gullipud_Swimming_n'"'"']
+for k in keys:
+ v=state[k]
+ if v.get('"'"'done'"'"')!='"'"'ACCEPT'"'"' or v.get('"'"'kind'"'"')!='"'"'whole'"'"':bad.append(k+'"'"': not a whole-set ACCEPT'"'"');continue
+ meta=v.get('"'"'whole_set_acceptance'"'"') or {};rid=meta.get('"'"'run'"'"');log=repo/'"'"'infrastructure/state/art_eval/runs'"'"'/str(rid)/'"'"'decisions.jsonl'"'"'
+ if not log.is_file():bad.append(k+'"'"': missing production verdict'"'"');continue
+ records=[json.loads(l) for l in log.read_text().splitlines() if l.strip()];r=records[-1]
+ if r.get('"'"'decision'"'"')!='"'"'ACCEPT'"'"' or r.get('"'"'subject'"'"')!=k or r.get('"'"'target_texpath'"'"')!=v['"'"'row'"'"']['"'"'target_texpath'"'"'] or not {'"'"'east'"'"','"'"'south'"'"','"'"'north'"'"'}<=set(r.get('"'"'source_files'"'"',{})):bad.append(k+'"'"': verdict does not bind the full slot'"'"');continue
+ status,detail=F.check_row(repo,v,'"'"'west'"'"' in v.get('"'"'judged'"'"',{}),chains)
+ if status!='"'"'ACCEPT'"'"':bad.append(k+'"'"': '"'"'+status+'"'"' '"'"'+str(detail))
+print('"'"'whole sets verified'"'"',len(keys)-len(bad),'"'"'of'"'"',len(keys));print('"'"'\n'"'"'.join(bad));sys.exit(1 if bad else 0)') whole sets verified 12 of 13 RSW_Blarth__Blarth_Swimming_n: not a whole-set ACCEPT
+FAILS: FACING_CAPPED_REDRAW_STUBBORN_NORTHS

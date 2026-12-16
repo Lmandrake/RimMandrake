@@ -1,0 +1,12 @@
+COMMAND: python3 src/RimMandrake/Utils/artpipe/facing_set_audit.py --no-llm design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/north.png design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/south.png design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east.png
+EXIT: 0
+viewpoint check SKIPPED (--no-llm) — south camera elevation not judged
+file                                            canvas  major   cov%  fringe%       meanRGB
+north.png                                    (256, 256)    222   25.8     0.76    195,134,91
+south.png                                    (256, 256)    222   20.7     1.72    182,130,91
+east.png                                     (256, 256)    238   21.4     0.94    193,131,86
+size spread 7.0%  |  anchor drift 8.2%
+
+PASS — full metric gate green.
+/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/artpipe/facing_set_audit.py:136: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for pr, pg, pb, pa in small.getdata():

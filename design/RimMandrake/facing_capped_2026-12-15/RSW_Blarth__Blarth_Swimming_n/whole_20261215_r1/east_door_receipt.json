@@ -1,0 +1,14 @@
+[
+  {
+    "log_source": "/mnt/d/ClaudeWork/logs/gpt-door/2026-12-16/image-20261215-193715-1956507-6baedd.json",
+    "id": "image-20261215-193715-1956507-6baedd",
+    "need": "image",
+    "outcome": "ANSWERED",
+    "out": "design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/east_raw.png",
+    "thread": "01a27cec-fb30-7821-9635-d15b373ab1ab",
+    "source": "placed",
+    "model": "gpt-5.6-sol",
+    "job": "/home/mandrake/.cache/gpt-door/jobs/image-20261215-193715-1956507-6baedd",
+    "exit": 0
+  }
+]

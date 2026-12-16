@@ -1,0 +1,22 @@
+east.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  18.2%   solid px 11,937
+  subject   248x124 at (4,75)  aspect 2.000
+  centroid  (143,127)
+  alpha mix clear 81.59% | fringe 0.20% | mid 0.90% | solid 0.05%
+  corners   [0, 0, 0, 0]
+  sha256    25d1f0d6c62d5555
+
+east.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  18.4%   solid px 12,074
+  subject   246x124 at (5,75)  aspect 1.984
+  centroid  (141,127)
+  alpha mix clear 80.60% | fringe 0.98% | mid 1.03% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a0caee7e1ef4ae0e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.98% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

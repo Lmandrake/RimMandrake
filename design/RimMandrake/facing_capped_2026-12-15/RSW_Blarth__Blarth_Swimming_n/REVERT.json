@@ -1,0 +1,36 @@
+{
+  "subject": "RSW_Blarth__Blarth_Swimming_n",
+  "whole_set_revert": [
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Blarth/Blarth_Swimming_east.png",
+      "4b940928fc4024233d93cc2a88f2075f1536f506350f069fa213880ecd90d4da",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Blarth/Blarth_Swimming_south.png",
+      "1652d4e82c82ba805ed9ce581024c66a59123686e641ce3f23f94075777a672e",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Blarth/Blarth_Swimming_north.png",
+      "446b422f5471360973472cca29731821089a211d164eaafad6d0c4a31bd4bee5",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "derived_images": {}
+}

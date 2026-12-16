@@ -1,0 +1,57 @@
+{
+  "subject": "RM_Sytheclaw__dessicated_n",
+  "run": "fauna_capped_whole_20261215_RM_Sytheclaw__dessicated_n_whole_20261215_r1_reseated",
+  "original_slots": [
+    {
+      "mod": "src/RimMandrake/Pyrelands",
+      "rel": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_east.png",
+      "sha": "4d90f3f0d2d3f4e592a9decd3f27ba461baad88624807f594d03303c6a5eb569",
+      "facing": "east"
+    },
+    {
+      "mod": "src/RimMandrake/Pyrelands",
+      "rel": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_south.png",
+      "sha": "cfe6ef6c35300167db09d51fc0486a5dbf8ee30ccee8bc6102d60a4497b0be9d",
+      "facing": "south"
+    },
+    {
+      "mod": "src/RimMandrake/Pyrelands",
+      "rel": "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_north.png",
+      "sha": "ce746c51e85b3613e0631a2b6837229cfd0c6bf3c6e00eaa82695beadffc121c",
+      "facing": "north"
+    }
+  ],
+  "whole_set_revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Pyrelands",
+      "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_east.png",
+      "4d90f3f0d2d3f4e592a9decd3f27ba461baad88624807f594d03303c6a5eb569",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Pyrelands",
+      "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_south.png",
+      "cfe6ef6c35300167db09d51fc0486a5dbf8ee30ccee8bc6102d60a4497b0be9d",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Pyrelands",
+      "Things/Pawn/Animal/Pyrelands/Sytheclaw/Dessicated_Sytheclaw_north.png",
+      "ce746c51e85b3613e0631a2b6837229cfd0c6bf3c6e00eaa82695beadffc121c",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "scope": "Restore every original facing together; the original slots include unkept siblings, with their own original hashes. These commands are reserved for an actual owner REVERT choice."
+}

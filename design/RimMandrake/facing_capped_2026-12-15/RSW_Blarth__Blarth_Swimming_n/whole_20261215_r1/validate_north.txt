@@ -1,0 +1,30 @@
+Blarth_Swimming_north.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  14.6%   solid px 9,562
+  subject   200x155 at (28,43)  aspect 1.290
+  centroid  (139,111)
+  alpha mix clear 84.35% | fringe 1.06% | mid 0.87% | solid 0.71%
+  corners   [0, 0, 0, 0]
+  sha256    9f71fa2e607eb083
+
+north.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  20.9%   solid px 13,703
+  subject   248x111 at (4,88)  aspect 2.234
+  centroid  (134,140)
+  alpha mix clear 78.88% | fringe 0.21% | mid 1.08% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    4ba7c2884e75e73b
+
+REJECT subject width is 248px against the reference's 200px (+24%). A damaged variant may lose area but must still span its footprint.
+REJECT subject width exceeds the reference by 18.8% of canvas - art outside the footprint overlaps neighbouring buildings in game.
+REJECT subject height is 111px against the reference's 155px (-28%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 2.234 against the reference's 1.290 - the art was squashed, not redrawn.
+REJECT subject origin x=4 against the reference's 28 - the subject sits in a different place on the canvas.
+REJECT subject origin y=88 against the reference's 43 - the subject sits in a different place on the canvas.
+WARN   0.21% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   covers 143% of the reference's area - the subject gained material.
+
+6 blocking problem(s) - do not deploy this.

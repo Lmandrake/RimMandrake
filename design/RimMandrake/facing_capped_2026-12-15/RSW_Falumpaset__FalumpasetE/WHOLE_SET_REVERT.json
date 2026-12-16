@@ -1,0 +1,57 @@
+{
+  "subject": "RSW_Falumpaset__FalumpasetE",
+  "run": "fauna_capped_whole_20261215_RSW_Falumpaset__FalumpasetE_whole_20261215_r1",
+  "original_slots": [
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "swanimals/Falumpaset/FalumpasetE_east.png",
+      "sha": "7bfb635d52cb35d0410d5c658e6b3d850b6d8682d3d7ab5b66083f54cb0b493a",
+      "facing": "east"
+    },
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "swanimals/Falumpaset/FalumpasetE_south.png",
+      "sha": "ce2f3f473c3aa0eb82a247154a3ae07b309cbefb3cd651d73012eae308187a3e",
+      "facing": "south"
+    },
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "swanimals/Falumpaset/FalumpasetE_north.png",
+      "sha": "09a688f4caf07d3306bed0b283064a4b88b33e7e89d0ee3d4664567c89c85613",
+      "facing": "north"
+    }
+  ],
+  "whole_set_revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Falumpaset/FalumpasetE_east.png",
+      "7bfb635d52cb35d0410d5c658e6b3d850b6d8682d3d7ab5b66083f54cb0b493a",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Falumpaset/FalumpasetE_south.png",
+      "ce2f3f473c3aa0eb82a247154a3ae07b309cbefb3cd651d73012eae308187a3e",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Falumpaset/FalumpasetE_north.png",
+      "09a688f4caf07d3306bed0b283064a4b88b33e7e89d0ee3d4664567c89c85613",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "scope": "Restore every original facing together; the original slots include unkept siblings, with their own original hashes. These commands are reserved for an actual owner REVERT choice."
+}

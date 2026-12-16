@@ -1,0 +1,229 @@
+{
+  "canvas_alpha_extent_hash_checks": "PASS",
+  "r1_final_sprites_unchanged": true,
+  "r1_files_snapshotted": 33,
+  "concurrent_r1_metadata_changes_not_written_by_this_run": [
+    "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/east_door_receipt.json",
+    "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/east_provenance.json"
+  ],
+  "per_facing": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/east.png",
+      "sha256": "4a4c1a0c904ad3754687c35ca4c67f89036e83cebf69ec27339107f9c0b5ab01",
+      "rgba_pixel_sha256": "a0caee7e1ef4ae0e52090be61357905f0d4402760ec0c2a346e539ad030e2efe",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_zero_pixels": 52820,
+      "alpha_ge224_pixels": 11405,
+      "alpha_max": 253,
+      "faint_alpha_1_31_pixels": 642,
+      "corners_rgba": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible_bbox_alpha_gt16": [
+        5,
+        75,
+        251,
+        199
+      ],
+      "r1_visible_bbox_alpha_gt16": [
+        4,
+        75,
+        252,
+        199
+      ],
+      "visible_bottom_row": 198,
+      "r1_visible_bottom_row": 198,
+      "inside_r1_bbox": true,
+      "r1_file_sha256": "34de1c5d9c7a7d5a3f87cec6d3b666f7d147c0c1dad95c40921f4e6107e655b1",
+      "pixel_identical_r1": false,
+      "different_pixels_vs_r1": 12864,
+      "installed_reference_file_sha256": "4b940928fc4024233d93cc2a88f2075f1536f506350f069fa213880ecd90d4da",
+      "pixel_identical_installed_reference": false
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/south.png",
+      "sha256": "f8ca533a609e1aad4e7b611c09a11eaa64c53f4373cbf45185f006fb74d48782",
+      "rgba_pixel_sha256": "17a1112e27ee7450d22fbd9f15eaa371a23be31201c99e734ed23509f3f52533",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_zero_pixels": 48161,
+      "alpha_ge224_pixels": 15874,
+      "alpha_max": 253,
+      "faint_alpha_1_31_pixels": 730,
+      "corners_rgba": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible_bbox_alpha_gt16": [
+        18,
+        80,
+        238,
+        199
+      ],
+      "r1_visible_bbox_alpha_gt16": [
+        16,
+        80,
+        240,
+        199
+      ],
+      "visible_bottom_row": 198,
+      "r1_visible_bottom_row": 198,
+      "inside_r1_bbox": true,
+      "r1_file_sha256": "69046fcc61603150e6cb35d30934c888b45fa4810955f53d9fece55278cca8b1",
+      "pixel_identical_r1": false,
+      "different_pixels_vs_r1": 17731,
+      "installed_reference_file_sha256": "1652d4e82c82ba805ed9ce581024c66a59123686e641ce3f23f94075777a672e",
+      "pixel_identical_installed_reference": false
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/north.png",
+      "sha256": "363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97",
+      "rgba_pixel_sha256": "4ba7c2884e75e73b78fa410c13ca2a42aa25304a6add46dfa4a2ac9d832cb487",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha_zero_pixels": 51698,
+      "alpha_ge224_pixels": 12999,
+      "alpha_max": 254,
+      "faint_alpha_1_31_pixels": 135,
+      "corners_rgba": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "visible_bbox_alpha_gt16": [
+        4,
+        88,
+        252,
+        199
+      ],
+      "r1_visible_bbox_alpha_gt16": [
+        4,
+        88,
+        252,
+        199
+      ],
+      "visible_bottom_row": 198,
+      "r1_visible_bottom_row": 198,
+      "inside_r1_bbox": true,
+      "r1_file_sha256": "363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97",
+      "pixel_identical_r1": true,
+      "different_pixels_vs_r1": 0,
+      "installed_reference_file_sha256": "446b422f5471360973472cca29731821089a211d164eaafad6d0c4a31bd4bee5",
+      "pixel_identical_installed_reference": false
+    }
+  },
+  "art_checks_alpha_boundary_findings": [],
+  "facing_symmetry_findings": [
+    {
+      "check": "facing_symmetry",
+      "severity": "high",
+      "subject": "RSW_Blarth swimming r2:north",
+      "measure": 0.7569020633536763,
+      "instrument": "mirror overlap of the visible silhouette about its own vertical axis",
+      "detail": "north is not a symmetric front/rear view (0.76 < 0.8) \u2014 it reads as a profile"
+    },
+    {
+      "check": "facing_symmetry",
+      "severity": "high",
+      "subject": "RSW_Blarth swimming r2:south",
+      "measure": 0.7825153557159044,
+      "instrument": "mirror overlap of the visible silhouette about its own vertical axis",
+      "detail": "south is not a symmetric front/rear view (0.78 < 0.8) \u2014 it reads as a profile"
+    }
+  ],
+  "r1_facing_symmetry_baseline_findings": [
+    {
+      "check": "facing_symmetry",
+      "severity": "high",
+      "subject": "RSW_Blarth swimming r1:north",
+      "measure": 0.7569020633536763,
+      "instrument": "mirror overlap of the visible silhouette about its own vertical axis",
+      "detail": "north is not a symmetric front/rear view (0.76 < 0.8) \u2014 it reads as a profile"
+    },
+    {
+      "check": "facing_symmetry",
+      "severity": "high",
+      "subject": "RSW_Blarth swimming r1:south",
+      "measure": 0.7863991999529384,
+      "instrument": "mirror overlap of the visible silhouette about its own vertical axis",
+      "detail": "south is not a symmetric front/rear view (0.79 < 0.8) \u2014 it reads as a profile"
+    }
+  ],
+  "numeric_viewpoint_limit": "Numeric silhouette checks cannot establish camera orientation or saliva visibility. Author visual inspection only; parent owns independent judgment."
+}

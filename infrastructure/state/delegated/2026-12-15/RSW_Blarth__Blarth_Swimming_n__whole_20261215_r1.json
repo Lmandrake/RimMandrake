@@ -1,0 +1,87 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "gemini",
+    "model_requested": "gemini-4-neon-high",
+    "transport": "agy --print",
+    "seconds": 130.8,
+    "exit_code": 0,
+    "models_reported": []
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 18.7
+   }
+  ],
+  "regen": {
+   "provider": "gemini",
+   "model_requested": "gemini-4-neon-high",
+   "transport": "agy --print",
+   "seconds": 96.3,
+   "exit_code": 0,
+   "models_reported": []
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Blarth__Blarth_Swimming_n",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS']; polish ['LEGIB_32']",
+  "gpt regen: unsettled ['K1'], own blocking ['CANON_MISS']",
+  "REPLACES YOUR KEPT ART (owner card 2026-10-23 06:42) \u2014 on the next shadow sheet with a revert"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "69046fcc61603150e6cb35d30934c888b45fa4810955f53d9fece55278cca8b1",
+  "east.png": "34de1c5d9c7a7d5a3f87cec6d3b666f7d147c0c1dad95c40921f4e6107e655b1",
+  "north.png": "363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97",
+  "scale.png": "5aa8871aeb48d47dac3f5c87e3b01966e27330da39a1f4b521c1a12337e5baa2",
+  "siblings.png": "a4d7d9a1379c957208a1baccbeaddc5a54c80a5a4d02ff2eec8a42274bfe8f7e",
+  "canon_pictures.png": "dd3f0d538ba9bcce60e84ce95d3b7b363b2461478ef833e66d4cad6072a9509a",
+  "facings.png": "ff10d0d79985be31fd29287c6c399206bae398508425dd505250f755ce1b35e6"
+ },
+ "source_sha256": {
+  "south": "69046fcc61603150e6cb35d30934c888b45fa4810955f53d9fece55278cca8b1",
+  "east": "34de1c5d9c7a7d5a3f87cec6d3b666f7d147c0c1dad95c40921f4e6107e655b1",
+  "north": "363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97",
+  "scale": "d19fbaf7b5f69c4f4c70d22a91e1ec04b26add9ba8ffd695363c79cd160132b7",
+  "siblings_Blarth_Swimming_north": "446b422f5471360973472cca29731821089a211d164eaafad6d0c4a31bd4bee5",
+  "siblings_Blarth_Swimming_east": "4b940928fc4024233d93cc2a88f2075f1536f506350f069fa213880ecd90d4da",
+  "siblings_Blarth_east": "37904cf020e51f60fb038e2d0c532d6d7ea0e3c847d786d7b6a43a302f38dee8",
+  "siblings_Blarth_Swimming_south": "1652d4e82c82ba805ed9ce581024c66a59123686e641ce3f23f94075777a672e",
+  "canon_pictures_wookieepedia_legends_1": "60d6b30e1c240c7f24735c5934c8ee424cf42e5b9e667663e50024aa9aabb8f3",
+  "canon_pictures_wookieepedia_legends_3": "0f24f6cbcf24fbc7c36d4231fd10e804d62e7785074361cdfb14e4507459b967"
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "ARTIFACT_CONSISTENCY_VERIFIED_NOT_ART_ACCEPTANCE",
+  "final_and_raw_hashes_match_manifest": true,
+  "exact_generation_paths_and_raw_copies_match": true,
+  "east_copy_matches_r1": true,
+  "all_30_baseline_r1_files_unchanged": true,
+  "all_final_rule_canvases_256_rgba": true,
+  "no_result_md": true,
+  "parent_blind_review_pending": true
+}

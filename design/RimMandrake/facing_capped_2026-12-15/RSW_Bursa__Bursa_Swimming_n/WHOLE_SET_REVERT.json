@@ -1,0 +1,57 @@
+{
+  "subject": "RSW_Bursa__Bursa_Swimming_n",
+  "run": "fauna_capped_whole_20261215_RSW_Bursa__Bursa_Swimming_n_whole_20261215_r1_references_fixed",
+  "original_slots": [
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "swanimals/Bursa/Bursa_Swimming_east.png",
+      "sha": "9cce356ec1faa436cf52a32c98e0833e1320fe6e89fa9203be35332ea9af92b1",
+      "facing": "east"
+    },
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "swanimals/Bursa/Bursa_Swimming_south.png",
+      "sha": "21037ac074be4e38aa51a0712a4e6633e3e6cd6c61b60f5fc12cdba88bd00424",
+      "facing": "south"
+    },
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "swanimals/Bursa/Bursa_Swimming_north.png",
+      "sha": "fcf6c54fec220f53fc53d1d5e888cb8e885d7acdb4b6df5485be36d5c8fcda2c",
+      "facing": "north"
+    }
+  ],
+  "whole_set_revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Bursa/Bursa_Swimming_east.png",
+      "9cce356ec1faa436cf52a32c98e0833e1320fe6e89fa9203be35332ea9af92b1",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Bursa/Bursa_Swimming_south.png",
+      "21037ac074be4e38aa51a0712a4e6633e3e6cd6c61b60f5fc12cdba88bd00424",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Bursa/Bursa_Swimming_north.png",
+      "fcf6c54fec220f53fc53d1d5e888cb8e885d7acdb4b6df5485be36d5c8fcda2c",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "scope": "Restore every original facing together; the original slots include unkept siblings, with their own original hashes. These commands are reserved for an actual owner REVERT choice."
+}

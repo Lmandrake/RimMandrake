@@ -1,0 +1,82 @@
+{
+  "schema": "rm-art-eval/opus@v1",
+  "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+  "observed": {
+    "facings.png": "Three views (south, east, north) of a stout, flattened orange-peach amphibious creature on a checkerboard at one shared scale. South shows the creature facing forward with a wide pale yellow-cream frog-like mouth, two small nostrils, two round amber-brown eyes, four splayed stubby clawed legs, a thick dark red stripe running vertically up the center of the domed orange-spotted back, and symmetric rows of curved dark red-brown spines. East shows a right-facing side profile in a long, low, stretched horizontal posture with the front leg extended forward, both hind legs trailing backward, the thick dark red stripe and curved spines visible along the upper back and flank, and wrinkled pale cream belly folds below. North shows the rear facing away from the camera with no face or eyes: a domed orange-spotted back tapering to a small pointed rump tip, the dark red dorsal stripe running down the midline to the tip, four symmetric pairs of curved dark red-brown spines, wrinkled cream underside folds, and two splayed hind legs with three dark red-brown claws each. South and north are slightly taller vertically due to the foreshortened slope of the long back, while east is flatter and longer horizontally.",
+    "south.png": "Full-resolution isolated front view on transparent alpha with clean edges and no backdrop or shadow. The creature faces straight toward the camera at a slight downward angle, showing its pale yellow-cream wide frog-like mouth, nostrils, round amber eyes, heavily wrinkled cream lower belly, four stubby wrinkled legs splayed outward (front pair angled forward, hind pair behind to the sides) each with three dark red-brown claws, orange speckled back, thick central dark red stripe, and paired curved dark red-brown dorsal spines. Painterly texture with no dark outline.",
+    "east.png": "Full-resolution isolated side profile facing right on transparent alpha with clean edges and no backdrop or shadow. The body is stretched flat horizontally with the front leg reaching forward and both hind legs trailing behind, ending in dark red-brown claws. Small head at right with one rounded eye and pale yellow-cream jaw/chin. Wavy loose cream skin folds cover the underside, transitioning to spotted orange upper flanks, a thick dark red dorsal stripe visible along the back, and small backward-curving dark red-brown spines along the upper ridge and flank.",
+    "north.png": "Full-resolution isolated rear view on transparent alpha with clean edges and no backdrop or shadow. No face or eyes are present. Shows the broad rounded orange-spotted back tapering to a pointed rump tip at bottom center, split evenly by the dark red dorsal stripe and flanked symmetrically by four pairs of small curved dark red-brown spines. Horizontal pale cream skin wrinkles sit beneath the rump, with two stubby wrinkled hind legs splayed symmetrically left and right, each with three dark red-brown claws.",
+    "scale.png": "Shows the east facing beside a vanilla RimWorld human at max zoom (211 px/cell) and beside a human and vanilla rat at normal play zoom (32 px/cell) on brown ground. The creature spans just under one cell in length, about the same length as the rat and roughly a third the height of the human. At 32 px/cell the warm orange-peach body, paler underside, and bold dark red stripe contrast clearly against the brown terrain and read as a small stretched amphibian.",
+    "siblings.png": "Reference sheet showing Gullipud_Swimming_south, Gullipud_Swimming_east, Gullipud_east, and Gullipud_Swimming_north. Gullipud_east is a taller, standing land pose of the same orange-peach loose-skinned creature with a dark red dorsal stripe and hooked spines. The three Gullipud_Swimming siblings share the exact painterly brushwork, palette, and anatomy, but have painted translucent blue-white water ripples around their flanks and Gullipud_Swimming_north is a straight top-down overhead view.",
+    "canon_pictures.png": "Two Wookieepedia canon illustrations. wookieepedia_canon_1 shows a rear three-quarter view of a flattened, loose-skinned, bulky orange-peach amphibian sprawled out with stubby red-clawed legs, a thick dark red dorsal stripe running to the rump, small hooked red-brown spines along the sides/back, and a small pale frog-like head. wookieepedia_canon_2 shows three individuals in relaxed and inflated round-ball postures with small pale frog-like faces (large eyes, wide mouths), orange-peach spotted skin, pale bellies, dark red dorsal stripes, and small curved dark red-brown spines."
+  },
+  "nearest_earth_animal": null,
+  "checklist": {
+    "SOUTH_FRONT": {
+      "status": "ok",
+      "seen": "south.png clearly shows the front of the creature with its eyes, nostrils, and wide mouth facing directly toward the camera."
+    },
+    "NORTH_REAR": {
+      "status": "ok",
+      "seen": "north.png shows only the rear: the orange-spotted back tapering to the pointed rump tip, dorsal stripe, spines, and splayed hind legs, with no face or eyes."
+    },
+    "NO_OVERHEAD": {
+      "status": "ok",
+      "seen": "All three facings use the game's angled orthographic camera (front view on south, side profile on east, rear view on north), with no straight top-down view."
+    },
+    "SAME_SIZE": {
+      "status": "ok",
+      "seen": "Although measured height spread is 20% (109/92/110 px), facings.png shows matching limb thickness, claw size, head height, and belly mass across all views; south and north are taller solely because the elongated back foreshortens upward at the orthographic camera angle while east stretches horizontally in a flat swimming pose."
+    },
+    "SAME_ANIMAL": {
+      "status": "ok",
+      "seen": "Palette, heavily wrinkled cream belly, spotted orange skin, thick dark red central dorsal stripe, backward-curving dark red-brown spines, and three-clawed stubby limbs remain consistent and turn properly with the body across south, east, and north."
+    },
+    "SIGNATURE": {
+      "status": "ok",
+      "seen": "The bulky, loose-skinned, wrinkled amphibian body and protruding dark red-brown defensive spines are clearly visible and legible on every facing."
+    },
+    "ALIEN": {
+      "status": "ok",
+      "seen": "Canon Star Wars species that reads clearly as an alien swamp creature with heavily folded loose skin, crimson dorsal stripe, red claws, and hooked spines rather than an Earth frog or fish."
+    },
+    "CANON": {
+      "status": "ok",
+      "seen": "Matches canon_pictures.png and every Must show line: bulky loose-skinned amphibian with stubby legs, small frog-like face with big eyes and wide mouth, small hooked red-brown spines and dark red back stripe, orange-to-peach skin with paler belly, and not a smooth green frog or fish."
+    },
+    "STYLE": {
+      "status": "ok",
+      "seen": "Detailed painterly vanilla RimWorld rendering with realistic skin folds, natural shading, and no dark outlines, cel shading, cartoon gloss, or 3D-render look; matches the painterly style of Gullipud_east in siblings.png."
+    },
+    "OURS": {
+      "status": "ok",
+      "seen": "Original custom painterly artwork matching the mod's gullipud sibling art, not vanilla or donor art."
+    },
+    "ALPHA": {
+      "status": "ok",
+      "seen": "All three facings have clean real alpha cut-outs on the checkerboard in facings.png with no baked backdrop, halo, ground patch, water patch, or floor shadow."
+    },
+    "SCALE": {
+      "status": "ok",
+      "seen": "In scale.png at max zoom and 32 px/cell, the gullipud is roughly rat-length and much smaller than the human, matching the description of a small prey amphibian."
+    },
+    "LEGIBLE": {
+      "status": "ok",
+      "seen": "In the 32 px/cell panel of scale.png, the bright orange-peach silhouette, pale belly, and dark red stripe separate clearly from the ground and read as a distinct small swimming creature."
+    }
+  },
+  "findings": [
+    {
+      "code": "SWIM_WATERLINE",
+      "where": "south.png, east.png, north.png",
+      "seen": "The body is posed in a horizontal swimming sprawl, but the full rounded wrinkled underside hangs completely exposed with no waterline cutoff or partial submersion, whereas the sibling swimming sprites showed the lower body sitting in the water surface.",
+      "quote": "A swimming lane (`swim_*`) reads as the body at the surface.",
+      "confidence": 0.35,
+      "model_severity": "polish",
+      "fix": "The lower belly tapers smoothly into a flat horizontal waterline so the gullipud reads as partially submerged at the water surface while maintaining clean transparent alpha."
+    }
+  ],
+  "overall": "good",
+  "needs_call_why": null,
+  "proposals": []
+}

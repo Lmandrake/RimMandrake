@@ -1,0 +1,26 @@
+vanilla_art: the install is RimWorld 1.7.5028 rev893 but its picture cache is not built (/tmp/tmp5pnt_0oe/vanilla17/bundle_textures/index.csv absent); tools show the 1.6 pictures of /mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures. Build it: python3 src/RimMandrake/Utils/art/vanilla_art.py extract
+gametex: load order or picture cache changed (ModsConfig.FULL.LATEST.xml (live list has 17 mods — a test list): 312 active -> ModsConfig.FULL.LATEST.xml (live list has 17 mods — a test list): 312 active, /mnt/d/ClaudeWork/rimmandrake/vanilla17/bundle_textures -> /mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures); rebuilding
+[art_eval] RM_DryGood: ACCEPT (142.3s) — facing truth UNMEASURED (no target_texpath; the def draws 0 texPaths) — judged by the models alone; opus band GOOD (model said good); blocking []; polish []
+[art_eval] RM_DryBad: REGEN (0.0s) — facing truth UNMEASURED (no target_texpath; the def draws 0 texPaths) — judged by the models alone; opus band REALLY_BAD (model said weak); blocking ['F_NORTH_FACE']; polish []
+[art_eval] RM_DryWeak: ACCEPT (0.0s) — facing truth UNMEASURED (no target_texpath; the def draws 0 texPaths) — judged by the models alone; opus band WEAK (model said weak); blocking ['F_NORTH_FACE']; polish []; gpt strong_accept: unsettled [], own blocking []
+[art_eval] RM_DryKept: HOLD_KEPT (0.0s) — facing truth UNMEASURED (no target_texpath; the def draws 0 texPaths) — judged by the models alone; opus band REALLY_BAD (model said weak); blocking ['STYLE_CARTOON']; polish []; kept-but-flagged: owner-kept art the first reviewer did not pass, and the card has no revert record (kept_install), so it
+[art_eval] RM_DryKeptRevertible: REGEN (0.0s) — facing truth UNMEASURED (no target_texpath; the def draws 0 texPaths) — judged by the models alone; opus band REALLY_BAD (model said weak); blocking ['STYLE_CARTOON']; polish []; REPLACES YOUR KEPT ART (owner card 2026-10-23 06:42) — on the next shadow sheet with a revert
+[art_eval] RM_DryKeptAccepted: ACCEPT (0.0s) — facing truth UNMEASURED (no target_texpath; the def draws 0 texPaths) — judged by the models alone; opus band GOOD (model said good); blocking []; polish []; REPLACES YOUR KEPT ART (owner card 2026-10-23 06:42) — on the next shadow sheet with a revert
+[art_eval] RM_DryBadCatch: REGEN_AFTER_SOURCE (0.0s) — living RM_DryBad decision REGEN
+[art_eval] RM_Two: ACCEPT (0.0s) — facing truth UNMEASURED (no target_texpath; the def draws 0 texPaths) — judged by the models alone; opus band GOOD (model said good); blocking []; polish []
+[art_eval] RM_Two: ACCEPT (0.0s) — facing truth UNMEASURED (no target_texpath; the def draws 0 texPaths) — judged by the models alone; opus band GOOD (model said good); blocking []; polish []
+[art_eval] RM_HCatch: ACCEPT (0.0s) — opus band GOOD (model said good); blocking []; polish []
+[art_eval] RM_Two: ACCEPT (0.0s) — facing truth UNMEASURED (no target_texpath; the def draws 0 texPaths) — judged by the models alone; opus band GOOD (model said good); blocking []; polish []
+[art_eval] RM_FurnaceBeast: REGEN (0.0s) — facing truth UNMEASURED (no target_texpath; the def draws 2 texPaths) — judged by the models alone; opus band REALLY_BAD (model said weak); blocking ['F_NORTH_FACE']; polish []
+[art_eval] RM_FurnaceBeast: REGEN (0.0s) — facing truth UNMEASURED (no target_texpath; the def draws 2 texPaths) — judged by the models alone; opus band REALLY_BAD (model said weak); blocking ['F_NORTH_FACE']; polish []
+[art_eval] RM_ReplayPlant__B: REGEN (0.0s) — opus band WEAK (model said weak); blocking ['STYLE_CARTOON']; polish []; gpt regen: unsettled ['K1'], own blocking []
+[art_eval] RM_Shadefern: ACCEPT (0.0s) — opus band GOOD (model said good); blocking []; polish []
+[art_eval] RM_TestPlant: REGEN (0.0s) — opus band WEAK (model said weak); blocking []; polish []; gpt regen: unsettled ['K1'], own blocking []
+/tmp/tmp_3nigqgb/digest.md: {'judged': 1, 'accepted': 0, 'regenerated': 0, 'removed': 0}
+RM_Rescale south: kept=False rc=0 
+RM_Rescale east: kept=False rc=0 
+RM_Rescale north: kept=False rc=0 
+RM_Rescale: south repaired source 9331c6558810 is not the picture judged (f5cc98fa8ca3) - source changed, not installed
+replay dstvalid: 1/1 shards finished in 0s
+/tmp/tmpgq4ty2uh/digest.md: {'judged': 1, 'accepted': 0, 'regenerated': 0, 'removed': 0}
+PASS: art_eval selftest, 0 failure(s)

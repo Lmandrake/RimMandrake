@@ -1,0 +1,112 @@
+{
+  "original_path": "/home/mandrake/.codex/generated_images/01a27cec-fb30-7821-9635-d15b373ab1ab/exec-5c29b439-b462-4574-9050-eba7366da729.png",
+  "original_sha256": "432910ca1ca06a5b153f77817498d86045361f8eee01f160277e47ab964d66ec",
+  "original_canvas": [
+    1254,
+    1254
+  ],
+  "supplied_master_sha256": "2ff87fec2fdde5bde7f6e5e34eed612a176dbbfa1af467417e046ceb9f6e2291",
+  "supplied_master_canvas": [
+    1024,
+    1024
+  ],
+  "tests": [
+    {
+      "resampler": "NEAREST",
+      "mode": "RGBA",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "NEAREST",
+      "mode": "RGBa",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "BOX",
+      "mode": "RGBA",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "BOX",
+      "mode": "RGBa",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "BILINEAR",
+      "mode": "RGBA",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "BILINEAR",
+      "mode": "RGBa",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "HAMMING",
+      "mode": "RGBA",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "HAMMING",
+      "mode": "RGBa",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "BICUBIC",
+      "mode": "RGBA",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "BICUBIC",
+      "mode": "RGBa",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "LANCZOS",
+      "mode": "RGBA",
+      "pixel_identical": false
+    },
+    {
+      "resampler": "LANCZOS",
+      "mode": "RGBa",
+      "pixel_identical": false
+    }
+  ],
+  "pnglib_resize_pixel_identical": false,
+  "pnglib_module": "/home/mandrake/dev/MandrakeWorkflows/skills/generating-images/scripts/pnglib.py",
+  "similarity_resize_tests_best": [
+    {
+      "method": "LANCZOS",
+      "reducing_gap": null,
+      "rgba_mae": 0.5141072273254395,
+      "opaque_rgb_mae": 0.6751832828482374,
+      "alpha_mae": 0.17349529266357422,
+      "opaque_max_diff": 40.0,
+      "pixel_match_fraction": 0.8125696182250977
+    },
+    {
+      "method": "LANCZOS",
+      "reducing_gap": 1,
+      "rgba_mae": 0.5141072273254395,
+      "opaque_rgb_mae": 0.6751832828482374,
+      "alpha_mae": 0.17349529266357422,
+      "opaque_max_diff": 40.0,
+      "pixel_match_fraction": 0.8125696182250977
+    },
+    {
+      "method": "LANCZOS",
+      "reducing_gap": 2,
+      "rgba_mae": 0.5141072273254395,
+      "opaque_rgb_mae": 0.6751832828482374,
+      "alpha_mae": 0.17349529266357422,
+      "opaque_max_diff": 40.0,
+      "pixel_match_fraction": 0.8125696182250977
+    }
+  ],
+  "source_identification": "Unique near-identical native source by normalized premultiplied image comparison; original differs in canvas/encoding from supplied 1024 master; not an exact original file-hash match.",
+  "normalized_64px_premultiplied_rgba_mae": 0.13108987247242643,
+  "next_nearest_generated_image_mae": 17.31785050934436,
+  "door_receipt": "east_door_receipt.json",
+  "thread_attribution_verified": true,
+  "verification": "The successful parent door request records the same Codex thread as the native image path. The supplied 1024 master remains unchanged."
+}

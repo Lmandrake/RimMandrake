@@ -1,0 +1,57 @@
+{
+  "subject": "RM_Siezer_n",
+  "run": "fauna_capped_whole_20261215_RM_Siezer_n_whole_20261215_r2",
+  "original_slots": [
+    {
+      "mod": "src/RimMandrake/Miasma",
+      "rel": "Things/Pawn/Animal/RM_Siezer/RM_Siezer_east.png",
+      "sha": "adf385a061a2e5326c0c8a8be3c6a9e3ad64edea6dff94948617ade72533752d",
+      "facing": "east"
+    },
+    {
+      "mod": "src/RimMandrake/Miasma",
+      "rel": "Things/Pawn/Animal/RM_Siezer/RM_Siezer_south.png",
+      "sha": "d98bdf9cac1208a5bed4a3b2d3ef0610dc8e9516a6ad4d1f08f2c7c313e44d1d",
+      "facing": "south"
+    },
+    {
+      "mod": "src/RimMandrake/Miasma",
+      "rel": "Things/Pawn/Animal/RM_Siezer/RM_Siezer_north.png",
+      "sha": "6db703f7818786b3ad66a971f418f52712bd0f65f365342992e12a4525805a12",
+      "facing": "north"
+    }
+  ],
+  "whole_set_revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Miasma",
+      "Things/Pawn/Animal/RM_Siezer/RM_Siezer_east.png",
+      "adf385a061a2e5326c0c8a8be3c6a9e3ad64edea6dff94948617ade72533752d",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Miasma",
+      "Things/Pawn/Animal/RM_Siezer/RM_Siezer_south.png",
+      "d98bdf9cac1208a5bed4a3b2d3ef0610dc8e9516a6ad4d1f08f2c7c313e44d1d",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/Miasma",
+      "Things/Pawn/Animal/RM_Siezer/RM_Siezer_north.png",
+      "6db703f7818786b3ad66a971f418f52712bd0f65f365342992e12a4525805a12",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "scope": "Restore every original facing together; the original slots include unkept siblings, with their own original hashes. These commands are reserved for an actual owner REVERT choice."
+}

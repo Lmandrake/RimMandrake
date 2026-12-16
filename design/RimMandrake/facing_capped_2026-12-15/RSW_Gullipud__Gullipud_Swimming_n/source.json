@@ -1,0 +1,37 @@
+{
+  "group": "1c_SWBestiary",
+  "row": {
+    "id": "arteval_RSW_Gullipud__Gullipud_Swimming_r3_n",
+    "rimflow_item_id": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+    "target_def": "RSW_Gullipud",
+    "target_texpath": "swanimals/Gullipud/Gullipud_Swimming",
+    "facings": [
+      "north"
+    ],
+    "priority": 7,
+    "biome_neutral": true,
+    "module": "swimmer",
+    "owner_ruling": {
+      "by": "question card",
+      "item": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+      "card": "2026-10-26 card \u2192 Art audit across all creatures",
+      "row": "RSW_Gullipud"
+    },
+    "slot": "swanimals/Gullipud/Gullipud_Swimming",
+    "canvas_w": 512,
+    "canvas_h": 512,
+    "canon_reference": "/home/mandrake/rm/bench/src/RimStarWars/SWBestiary/Textures/swanimals/Gullipud/Gullipud_Swimming_east.png",
+    "prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud. Gullipuds were bulky, loose-skinned, self-inflating amphibians native to the swamps of the planet Naboo. As they were small and easy prey for other animals, like pikobis, gullipuds would extend their spine to make themselves harder to catch and swallow. Due to their physical similarities to the more common gorg these creatures may have been unintentionally transported to various worlds as livestock, only to escape into the wild and establish themselves. FIX from review: art_eval regen round 1; fixes: F_SIZE_JUMP, F_INCONSISTENT, F_SIZE_JUMP, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud, a bulky, loose-skinned, self-inflating amphibian of the Naboo swamps, with a spine it can extend to be harder to swallow. This is the rear view, seen from behind: the back, the broad inflated haunches and the rump face the viewer, and the eyes are hidden. The body is as wide and as bulky as in the front view: a broad, rounded, inflated torso and haunches with loose skin, filling the canvas to the same scale as the other facings, centred, whole body visible with nothing cut off. The red dorsal stripe runs as one bare, uninterrupted band down the middle of the back. The hooked spines are scattered over the back and flanks in rows beside the stripe, in the same places as on the side view. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_SIZE_JUMP, F_SIZE_JUMP. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same body bulk, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud, a bulky, loose-skinned, self-inflating amphibian of the Naboo swamps, with a spine it can extend to be harder to swallow. This is the rear view, seen from behind: the back, the broad inflated haunches and the rump face the viewer, and the eyes are hidden. The body is drawn at full size and full breadth, as wide and as heavy as in the front view: a wide, round, inflated rump and torso with loose skin bulging out on both sides, spanning about 85% of the canvas width and about 80% of its height, at the same scale as the other facings. The widest part of the silhouette is the pair of broad inflated haunches. The animal is centred with its whole body visible inside the canvas. The red dorsal stripe runs as one bare, uninterrupted band down the middle of the back. The hooked spines are scattered over the back and flanks in rows beside the stripe, in the same places as on the side view. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred. Fully transparent background, with the animal alone on the canvas."
+  },
+  "round": 3,
+  "kind": "view",
+  "decisions": [],
+  "installed": null,
+  "reason": "N is a dorsal top-down view (whole back, four splayed legs, h0.92 vs S 0.69)",
+  "judged": {
+    "north": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/norm/r3/RSW_Gullipud__Gullipud_Swimming_n/north.png"
+  },
+  "spec": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/specs/r3/RSW_Gullipud__Gullipud_Swimming_n.spec.json",
+  "done": "ESCALATE",
+  "escalated_to": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS"
+}

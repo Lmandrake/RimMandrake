@@ -1,0 +1,135 @@
+{
+  "subject": "RSW_Blarth__Blarth_Swimming_n",
+  "run": "fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2",
+  "decision": "ACCEPT",
+  "revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Blarth/Blarth_Swimming_east.png",
+      "4b940928fc4024233d93cc2a88f2075f1536f506350f069fa213880ecd90d4da",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Blarth/Blarth_Swimming_north.png",
+      "446b422f5471360973472cca29731821089a211d164eaafad6d0c4a31bd4bee5",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Blarth/Blarth_Swimming_south.png",
+      "1652d4e82c82ba805ed9ce581024c66a59123686e641ce3f23f94075777a672e",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "whole_set_revert": [
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Blarth/Blarth_Swimming_east.png",
+      "4b940928fc4024233d93cc2a88f2075f1536f506350f069fa213880ecd90d4da",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Blarth/Blarth_Swimming_south.png",
+      "1652d4e82c82ba805ed9ce581024c66a59123686e641ce3f23f94075777a672e",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Blarth/Blarth_Swimming_north.png",
+      "446b422f5471360973472cca29731821089a211d164eaafad6d0c4a31bd4bee5",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "derived_images": {},
+  "installs": [
+    {
+      "facing": "east",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "swanimals/Blarth/Blarth_Swimming_east.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/east.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Blarth/Blarth_Swimming_east.png\", \"old\": \"4b940928fc4024233d93cc2a88f2075f1536f506350f069fa213880ecd90d4da\", \"new\": \"4a4c1a0c904ad3754687c35ca4c67f89036e83cebf69ec27339107f9c0b5ab01\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_d4r2_sheet_2026-10-26.html \u2014 3 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/narrow_back_views_kept_sheet_2026-12-04.html \u2014 114 row(s)\n",
+      "previous_sha256": "4b940928fc4024233d93cc2a88f2075f1536f506350f069fa213880ecd90d4da",
+      "installed_sha256": "4a4c1a0c904ad3754687c35ca4c67f89036e83cebf69ec27339107f9c0b5ab01"
+    },
+    {
+      "facing": "south",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "swanimals/Blarth/Blarth_Swimming_south.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/south.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Blarth/Blarth_Swimming_south.png\", \"old\": \"1652d4e82c82ba805ed9ce581024c66a59123686e641ce3f23f94075777a672e\", \"new\": \"f8ca533a609e1aad4e7b611c09a11eaa64c53f4373cbf45185f006fb74d48782\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_d4r2_sheet_2026-10-26.html \u2014 3 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/narrow_back_views_kept_sheet_2026-12-04.html \u2014 114 row(s)\n",
+      "previous_sha256": "1652d4e82c82ba805ed9ce581024c66a59123686e641ce3f23f94075777a672e",
+      "installed_sha256": "f8ca533a609e1aad4e7b611c09a11eaa64c53f4373cbf45185f006fb74d48782"
+    },
+    {
+      "facing": "north",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "swanimals/Blarth/Blarth_Swimming_north.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/north.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands.",
+        "--by-card",
+        "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Blarth/Blarth_Swimming_north.png\", \"old\": \"446b422f5471360973472cca29731821089a211d164eaafad6d0c4a31bd4bee5\", \"new\": \"363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97\", \"old_protected\": true}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26.html \u2014 20 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_d4r2_sheet_2026-10-26.html \u2014 3 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/narrow_back_views_kept_sheet_2026-12-04.html \u2014 114 row(s)\n",
+      "previous_sha256": "446b422f5471360973472cca29731821089a211d164eaafad6d0c4a31bd4bee5",
+      "installed_sha256": "363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97"
+    }
+  ]
+}

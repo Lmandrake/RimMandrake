@@ -1,0 +1,57 @@
+{
+  "subject": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+  "run": "fauna_capped_whole_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n_whole_20261215_r2",
+  "original_slots": [
+    {
+      "mod": "src/RimMandrake/CrackedLands",
+      "rel": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_east.png",
+      "sha": "e97263be3a8420326246e371ea31e232ba58baf7147b28d008c916ffbca04e7e",
+      "facing": "east"
+    },
+    {
+      "mod": "src/RimMandrake/CrackedLands",
+      "rel": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_south.png",
+      "sha": "46595a23de138c32abd2a8b19ef25b7a2f7a8ab976a41f126d76c3884e373cb0",
+      "facing": "south"
+    },
+    {
+      "mod": "src/RimMandrake/CrackedLands",
+      "rel": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_north.png",
+      "sha": "c11057daea27f96d2a2df7c7defbd8fd0e0fe062c5ae88fab08a58d54476427c",
+      "facing": "north"
+    }
+  ],
+  "whole_set_revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/CrackedLands",
+      "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_east.png",
+      "e97263be3a8420326246e371ea31e232ba58baf7147b28d008c916ffbca04e7e",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/CrackedLands",
+      "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_south.png",
+      "46595a23de138c32abd2a8b19ef25b7a2f7a8ab976a41f126d76c3884e373cb0",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/CrackedLands",
+      "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit_north.png",
+      "c11057daea27f96d2a2df7c7defbd8fd0e0fe062c5ae88fab08a58d54476427c",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "scope": "Restore every original facing together; the original slots include unkept siblings, with their own original hashes. These commands are reserved for an actual owner REVERT choice."
+}

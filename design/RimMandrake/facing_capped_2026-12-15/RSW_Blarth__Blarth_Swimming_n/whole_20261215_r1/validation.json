@@ -1,0 +1,274 @@
+{
+  "xml_drawsize": 1,
+  "rule_canvas": [
+    256,
+    256
+  ],
+  "per_facing": {
+    "east": {
+      "file": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/east.png",
+      "sha256": "34de1c5d9c7a7d5a3f87cec6d3b666f7d147c0c1dad95c40921f4e6107e655b1",
+      "rgba_pixel_sha256": "25d1f0d6c62d55555f0e188664681ce53ae452b53bc35d024a670aa7206e8a4d",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        4,
+        75,
+        252,
+        199
+      ],
+      "opaque_bbox_alpha_ge128": [
+        4,
+        75,
+        252,
+        199
+      ],
+      "clear_percent": 81.585693359375,
+      "fringe_alpha1_31_percent": 0.19989013671875,
+      "mid_alpha32_223_percent": 0.8941650390625,
+      "opaque_percent": 17.32025146484375,
+      "corners_rgba": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "edge_contact_alpha_gt16": false
+    },
+    "south": {
+      "file": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/south.png",
+      "sha256": "69046fcc61603150e6cb35d30934c888b45fa4810955f53d9fece55278cca8b1",
+      "rgba_pixel_sha256": "07bf1b1a4acaebe8f8d8f444d0ab76ba91190112b7910ad9aad7dba282b15c85",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        16,
+        80,
+        240,
+        199
+      ],
+      "opaque_bbox_alpha_ge128": [
+        16,
+        80,
+        240,
+        199
+      ],
+      "clear_percent": 73.9654541015625,
+      "fringe_alpha1_31_percent": 0.20294189453125,
+      "mid_alpha32_223_percent": 0.994873046875,
+      "opaque_percent": 24.83673095703125,
+      "corners_rgba": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "edge_contact_alpha_gt16": false
+    },
+    "north": {
+      "file": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/north.png",
+      "sha256": "363f3529d90df692b27fe275f9d0e6ed70fa4847abf671d1f273b445f8470e97",
+      "rgba_pixel_sha256": "4ba7c2884e75e73b78fa410c13ca2a42aa25304a6add46dfa4a2ac9d832cb487",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt16": [
+        4,
+        88,
+        252,
+        199
+      ],
+      "opaque_bbox_alpha_ge128": [
+        4,
+        88,
+        252,
+        199
+      ],
+      "clear_percent": 78.8848876953125,
+      "fringe_alpha1_31_percent": 0.20599365234375,
+      "mid_alpha32_223_percent": 1.07421875,
+      "opaque_percent": 19.83489990234375,
+      "corners_rgba": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "edge_contact_alpha_gt16": false
+    }
+  },
+  "unique_file_hashes": true,
+  "unique_rgba_pixel_hashes": true,
+  "numeric_set_audit": {
+    "exit_code": 0,
+    "log": "facing_set_audit.txt",
+    "no_llm": true,
+    "major_axis_spread_percent": 10.0,
+    "bottom_anchor_drift_percent": 0.0
+  },
+  "numeric_scale_lint": {
+    "verdict": "ok",
+    "flags": [],
+    "fixes": {},
+    "severity": 0.0,
+    "feet_off": {},
+    "ratios": {
+      "w_south": 0.899,
+      "e_south": 0.96,
+      "d_south": 0.96,
+      "w_north": 1.0,
+      "e_north": 0.895,
+      "d_north": 0.895,
+      "ns": 0.933,
+      "nsw": 1.112
+    }
+  },
+  "reference_comparison_commands": [
+    {
+      "name": "facing_set_audit",
+      "command": [
+        "python3",
+        "src/RimMandrake/Utils/artpipe/facing_set_audit.py",
+        "--no-llm",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/east.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/south.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/north.png"
+      ],
+      "exit_code": 0,
+      "log": "facing_set_audit.txt"
+    },
+    {
+      "name": "validate_east",
+      "command": [
+        "python3",
+        "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+        "--reference",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/Blarth_Swimming_east.png",
+        "--candidate",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/east.png",
+        "--drawsize",
+        "1"
+      ],
+      "exit_code": 0,
+      "log": "validate_east.txt"
+    },
+    {
+      "name": "validate_south",
+      "command": [
+        "python3",
+        "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+        "--reference",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/Blarth_Swimming_south.png",
+        "--candidate",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/south.png",
+        "--drawsize",
+        "1"
+      ],
+      "exit_code": 1,
+      "log": "validate_south.txt"
+    },
+    {
+      "name": "validate_north",
+      "command": [
+        "python3",
+        "skills/generating-rimworld-sprites/scripts/validate_sprite.py",
+        "--reference",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/Blarth_Swimming_north.png",
+        "--candidate",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/north.png",
+        "--drawsize",
+        "1"
+      ],
+      "exit_code": 1,
+      "log": "validate_north.txt"
+    }
+  ],
+  "reference_comparison_interpretation": {
+    "east": "Exit 0 with faint boundary-alpha warning; reference shape closely retained.",
+    "south": "Exit 1: five geometry findings (width, height, aspect and x/y origin) versus the older oblique/dorsal installed pose; also boundary-alpha and area warnings. Retained as requested new front-facing pose, not asserted as validator pass.",
+    "north": "Exit 1: six geometry findings (width, footprint, height, aspect, x/y origin) versus old long dorsal/oblique pose; also boundary-alpha and area warnings. Retained as requested new rear-facing pose, not asserted as validator pass."
+  },
+  "visual_observations": {
+    "type": "author inspection; no independent judge or accepted verdict",
+    "viewed": "inspection.png at 256px and 128px canvases, alongside installed references and both field-guide plates",
+    "east": "Supplied right-facing side master retained; buoyant barrel body with swept toe-ended paddles, cream underside, ring pores, visible tusk and tongue, finger-ended tail. Far limbs partly overlap the body in profile.",
+    "south": "Both eyes, wide frontal mouth, two lower tusks, tongue and cream throat visible; horizontal body recedes behind head, four limbs paddle sideways, tail trails behind and curls left.",
+    "north_selected": "Rounded rump and tail root nearest camera, side walls of haunches visible, forelimbs recede, crown points away; face, eyes, mouth, tusks and tongue occluded; long finger-ended tail curves sideways. Lower elevated ground view than first attempt.",
+    "identity": "Pale blue-grey skin, warm cream underside and concentric ring pores retained; no planted ground stance. Cross-facing girth inspected visually after uniform scaling.",
+    "alpha_warning_review": "Final faint alpha is confined to antialiased organic boundaries. No detached haze visible on checkerboard or dark composite.",
+    "limitations": "Camera correctness and physical bulk are author observations, not proven by numeric tests. No independent art/canon judgment or in-game verification was run. Canon drool strands are not clearly resolved at sprite size."
+  },
+  "master_unchanged": true,
+  "old_root_candidate_unchanged": {
+    "sha256_before": "a762b15761747071b7a2282432f360da43fe4cad7cc348eaec65d82b2c3b8caa",
+    "sha256_after": "a762b15761747071b7a2282432f360da43fe4cad7cc348eaec65d82b2c3b8caa"
+  }
+}

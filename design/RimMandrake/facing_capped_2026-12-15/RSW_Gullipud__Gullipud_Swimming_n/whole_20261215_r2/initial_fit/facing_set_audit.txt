@@ -1,0 +1,9 @@
+viewpoint check SKIPPED (--no-llm) — south camera elevation not judged
+file                                            canvas  major   cov%  fringe%       meanRGB
+east.png                                     (256, 256)    238   21.4     0.94    193,131,86
+south.png                                    (256, 256)    205   20.4     1.01    187,132,93
+north.png                                    (256, 256)    205   18.4     0.95    193,130,88
+size spread 15.3%  |  anchor drift 0.4%
+
+FLAGS:
+  FLAG size spread 15.3% > 15.0%

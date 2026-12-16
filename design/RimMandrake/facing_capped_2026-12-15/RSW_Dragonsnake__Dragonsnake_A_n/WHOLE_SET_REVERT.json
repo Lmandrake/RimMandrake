@@ -1,0 +1,57 @@
+{
+  "subject": "RSW_Dragonsnake__Dragonsnake_A_n",
+  "run": "fauna_capped_whole_20261215_RSW_Dragonsnake__Dragonsnake_A_n_whole_20261215_r1",
+  "original_slots": [
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_east.png",
+      "sha": "271697684f52f81e8dda9bb9b26973af6489f7d25815e7ef3339628023cc5dd3",
+      "facing": "east"
+    },
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_south.png",
+      "sha": "1daf96a996f02175fce615e9db722410db84739fd00801efe3b707d384044ced",
+      "facing": "south"
+    },
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_north.png",
+      "sha": "d100d57e79175e8c122631eae112ce30b2f6f2fd023ef6ac875148e0a9c05695",
+      "facing": "north"
+    }
+  ],
+  "whole_set_revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_east.png",
+      "271697684f52f81e8dda9bb9b26973af6489f7d25815e7ef3339628023cc5dd3",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_south.png",
+      "1daf96a996f02175fce615e9db722410db84739fd00801efe3b707d384044ced",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_north.png",
+      "d100d57e79175e8c122631eae112ce30b2f6f2fd023ef6ac875148e0a9c05695",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "scope": "Restore every original facing together; the original slots include unkept siblings, with their own original hashes. These commands are reserved for an actual owner REVERT choice."
+}

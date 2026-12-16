@@ -1,0 +1,22 @@
+Blarth_Swimming_east.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  18.6%   solid px 12,182
+  subject   248x130 at (4,69)  aspect 1.908
+  centroid  (145,124)
+  alpha mix clear 81.13% | fringe 0.28% | mid 0.95% | solid 0.97%
+  corners   [0, 0, 0, 0]
+  sha256    36f5c4c8bb84f8c0
+
+east.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  18.2%   solid px 11,937
+  subject   248x124 at (4,75)  aspect 2.000
+  centroid  (143,127)
+  alpha mix clear 81.59% | fringe 0.20% | mid 0.90% | solid 0.05%
+  corners   [0, 0, 0, 0]
+  sha256    25d1f0d6c62d5555
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.20% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

@@ -1,0 +1,36 @@
+{
+  "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+  "whole_set_revert": [
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Gullipud/Gullipud_Swimming_east.png",
+      "b6b6e702d705af1e186581beba10b6107a219fc961548f33f617e948978a6e2f",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Gullipud/Gullipud_Swimming_south.png",
+      "a0ad04620a3612c17199610e26d3213f2833ae8add83ef30a1248134bd7613a9",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Gullipud/Gullipud_Swimming_north.png",
+      "6bf2a3ef3f12bc8c856775f7a5fedc5d605bbb9afd2414c336ef440bf8ef5d01",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "derived_images": {}
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "rm-art-eval/opus@v1",
+  "subject": "RSW_Blarth__Blarth_Swimming_n",
+  "observed": {
+    "facings.png": "Three views (south, east, north) on a transparent checkerboard at one shared scale showing the same plump, horizontally wrinkled blue-grey amphibious quadruped with a cream-white underside, warm peach-orange flank transition, scattered small circular dimples, four short splayed limbs with small toes, and a long tapering tail ending in tiny finger-like tips.",
+    "south.png": "Front view of the stout, wrinkled blue-grey creature facing the camera: wide flat toad-like head with two short brow horn nubs, half-lidded eyes, nostrils, wide mouth with upturned cheek folds, two small curved lower tusks, a broad flat pink-salmon tongue lolling out with two strands of drool, cream-white pleated belly, four short splayed limbs, scattered circular pores on the back, and a long finger-tipped tail curving behind to the left.",
+    "east.png": "Right-facing side profile of the same blue-grey wrinkled creature in a buoyant swimming posture with dangling/paddling short limbs: flat head on the right with half-lidded eye, short brow nubs, upturned mouth-corner ridge, curved lower tusk, lolling pink-salmon tongue with three hanging drool strands, pale cream chest and belly with peach-orange highlights, circular dimples on flank and shoulder, and a long thick-based tail looping down to the left and ending in tiny finger-like nubs.",
+    "north.png": "Rear view facing away from the camera showing the rounded, ribbed blue-grey back and haunches with circular pore dimples, cream-white underside with peach-orange transition, two tiny horn-nub tips barely peeking over the far upper ridge (no face, no eyes, no mouth), hind and front legs splayed wide to the sides in a paddling stance, and the thick-based tail extending back toward the viewer and curving right to its finger-tipped end.",
+    "scale.png": "The east sprite shown beside a vanilla human at max zoom (211 px/cell) and alongside a human and a vanilla rat at normal play (32 px/cell). At max zoom it spans roughly one cell horizontally including the tail and stands about a third of a human's height; at 32 px/cell its overall size is close to the vanilla rat, separating from the brown dirt via its cool blue-grey hue and pale belly.",
+    "siblings.png": "Four reference sprites (Blarth_Swimming_north, Blarth_Swimming_east, Blarth_east, Blarth_Swimming_south) depicting the same blue-grey rotund amphibian creature with circular pores, lolling pink tongue, curved tusks, and finger-tipped tail in a painterly style with slightly deeper shadow contrast and slightly smoother mottled skin; the sibling swimming north/south poses are oblique diagonals.",
+    "canon_pictures.png": "Two Star Wars Legends reference illustrations showing a stout, rotund pale blue-grey quadruped with cream-white belly/throat, peach-orange highlights, concentric spiral dimples on the back and flanks, wide flat toad-like head, half-lidded eyes, short brow horn nubs, wide mouth with a large flat pink tongue and drool strands, curved lower tusks, short stubby toed legs, and a very long tapering prehensile tail ending in small finger-like nubs."
+  },
+  "nearest_earth_animal": null,
+  "checklist": {
+    "SOUTH_FRONT": {
+      "status": "ok",
+      "seen": "south.png shows a clear front view with the wide face, half-lidded eyes, tusks, lolling tongue, and chest directed straight toward the camera."
+    },
+    "NORTH_REAR": {
+      "status": "ok",
+      "seen": "north.png shows the rear haunches, ribbed back, splayed limbs, and trailing tail with no face or eyes visible."
+    },
+    "NO_OVERHEAD": {
+      "status": "ok",
+      "seen": "south.png, east.png, and north.png all use the game's angled orthographic perspective rather than a straight top-down overhead view."
+    },
+    "SAME_SIZE": {
+      "status": "ok",
+      "seen": "Measured visible-alpha height spread is 12% (119, 124, 111 px, within 15%) and facings.png shows matching bulk and scale across all three views."
+    },
+    "SAME_ANIMAL": {
+      "status": "ok",
+      "seen": "All three facings share the exact blue-grey wrinkled hide, cream-white belly, peach-orange flank transition, circular pore dimples, short brow horn nubs, stubby toed limbs, and long finger-tipped tail turning coherently with the body."
+    },
+    "SIGNATURE": {
+      "status": "ok",
+      "seen": "The amiable Naboo predator/pet reads clearly through its wide drooling toad-like mouth, big lolling tongue, rotund body, and prehensile finger-tipped tail."
+    },
+    "ALIEN": {
+      "status": "ok",
+      "seen": "The combination of powder blue-grey ringed skin, concentric pore dimples, brow horn nubs, upward tusks, lolling tongue, and long finger-tipped tail reads unmistakably as the alien Star Wars blarth rather than an Earth animal."
+    },
+    "CANON": {
+      "status": "ok",
+      "seen": "Every canon Must show requirement is present: rotund quadruped body plan, short stubby toed legs, wide flat toad-like head, long prehensile finger-tipped tail, powder blue-grey/cream-white/peach-orange palette, concentric circular pore dimples, lolling pink-salmon tongue with drool, curved lower tusks, half-lidded eyes with brow horn nubs, and realistic painterly skin without outlines."
+    },
+    "STYLE": {
+      "status": "ok",
+      "seen": "Painterly, realistic moist wrinkled amphibian rendering with natural lighting and soft value contrast, no outlines, no cartoon cel-shading, and no cute/glossy eyes."
+    },
+    "OURS": {
+      "status": "ok",
+      "seen": "Original custom painterly artwork matching the RimStarWars blarth design, not vanilla or other-mod donor art."
+    },
+    "ALPHA": {
+      "status": "ok",
+      "seen": "Measured real alpha is True on all three facings and facings.png shows a clean transparent cut-out with no halo, baked shadow, water, or ground patch."
+    },
+    "SCALE": {
+      "status": "fail",
+      "seen": "In scale.png at drawSize [1.0, 1.0], the blarth's body and overall footprint are nearly the same size as the vanilla rat in the 32 px/cell inset, which is too small for a 'medium-sized predator' and 'watch animal'."
+    },
+    "LEGIBLE": {
+      "status": "ok",
+      "seen": "At 32 px/cell in scale.png, the cool blue-grey body, pale cream belly, pink tongue, and curving tail separate cleanly from the warm brown ground as a legible creature silhouette."
+    }
+  },
+  "findings": [
+    {
+      "code": "SCALE_WRONG",
+      "where": "scale.png (east facing at max zoom and 32 px/cell)",
+      "seen": "At drawSize [1.0, 1.0], the blarth renders roughly the same overall size as the vanilla rat beside it and its torso is only a small fraction of the human's height, under-scaling a medium-sized predator and watch animal.",
+      "quote": "Blarths were medium-sized predators native to the planet Naboo... kept as a household pet and watch animal by Gungans",
+      "confidence": 0.75,
+      "model_severity": "polish",
+      "fix": "Render the blarth at a larger drawSize (around 1.4 to 1.6) so its rotund body reads as a medium-sized watch animal beside a human."
+    }
+  ],
+  "overall": "good",
+  "needs_call_why": null,
+  "proposals": [
+    "Slightly deeper shadow contrast and slightly smoother, less uniformly concentric skin ribbing would align the swimming set even more closely with Blarth_east in siblings.png."
+  ]
+}

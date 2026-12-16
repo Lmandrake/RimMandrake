@@ -1,0 +1,51 @@
+{
+  "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+  "label": "gullipud",
+  "template": "creature",
+  "module": "swimmer",
+  "candidate": "whole_20261215_r2",
+  "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+  "description": "Gullipuds were bulky, loose-skinned, self-inflating amphibians native to the swamps of the planet Naboo. As they were small and easy prey for other animals, like pikobis, gullipuds would extend their spine to make themselves harder to catch and swallow. Due to their physical similarities to the more common gorg these creatures may have been unintentionally transported to various worlds as livestock, only to escape into the wild and establish themselves.",
+  "tier": "RSW_",
+  "invented": true,
+  "size": {
+    "drawSize": [
+      1.0,
+      1.0
+    ]
+  },
+  "source": "RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Gullipud.xml",
+  "owner_kept": false,
+  "images": {
+    "east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/east.png",
+    "south": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/south.png",
+    "north": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/north.png",
+    "canon_pictures": {
+      "wookieepedia_canon_1": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/wookieepedia_canon_1.webp",
+      "wookieepedia_canon_2": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/wookieepedia_canon_2.webp"
+    },
+    "siblings": {
+      "Gullipud_Swimming_south": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/Gullipud_Swimming_south.png",
+      "Gullipud_Swimming_east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/Gullipud_Swimming_east.png",
+      "Gullipud_east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/Gullipud_east.png",
+      "Gullipud_Swimming_north": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/Gullipud_Swimming_north.png"
+    },
+    "scale": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/scale.png"
+  },
+  "graphic_class": "Graphic_Multi",
+  "kept_install": [],
+  "departures": [
+    "the canon Naboo gullipud (see canon entry gullipud)",
+    "bulky, loose-skinned self-inflating body",
+    "a spine it can extend to be harder to swallow"
+  ],
+  "earth_body_named": false,
+  "body_plan": "swimmer",
+  "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud. Gullipuds were bulky, loose-skinned, self-inflating amphibians native to the swamps of the planet Naboo. As they were small and easy prey for other animals, like pikobis, gullipuds would extend their spine to make themselves harder to catch and swallow. Due to their physical similarities to the more common gorg these creatures may have been unintentionally transported to various worlds as livestock, only to escape into the wild and establish themselves. FIX from review: art_eval regen round 1; fixes: F_SIZE_JUMP, F_INCONSISTENT, F_SIZE_JUMP, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud, a bulky, loose-skinned, self-inflating amphibian of the Naboo swamps, with a spine it can extend to be harder to swallow. This is the rear view, seen from behind: the back, the broad inflated haunches and the rump face the viewer, and the eyes are hidden. The body is as wide and as bulky as in the front view: a broad, rounded, inflated torso and haunches with loose skin, filling the canvas to the same scale as the other facings, centred, whole body visible with nothing cut off. The red dorsal stripe runs as one bare, uninterrupted band down the middle of the back. The hooked spines are scattered over the back and flanks in rows beside the stripe, in the same places as on the side view. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_SIZE_JUMP, F_SIZE_JUMP. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same body bulk, seen from the view this job asks for. A creature sprite for RimWorld: the gullipud, a bulky, loose-skinned, self-inflating amphibian of the Naboo swamps, with a spine it can extend to be harder to swallow. This is the rear view, seen from behind: the back, the broad inflated haunches and the rump face the viewer, and the eyes are hidden. The body is drawn at full size and full breadth, as wide and as heavy as in the front view: a wide, round, inflated rump and torso with loose skin bulging out on both sides, spanning about 85% of the canvas width and about 80% of its height, at the same scale as the other facings. The widest part of the silhouette is the pair of broad inflated haunches. The animal is centred with its whole body visible inside the canvas. The red dorsal stripe runs as one bare, uninterrupted band down the middle of the back. The hooked spines are scattered over the back and flanks in rows beside the stripe, in the same places as on the side view. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred. Fully transparent background, with the animal alone on the canvas.",
+  "owner_notes": [],
+  "source_artpipe_job": "arteval_RSW_Gullipud__Gullipud_Swimming_r3_n",
+  "artpipe_job": "direct_facing_capped_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2",
+  "target_texpath": "swanimals/Gullipud/Gullipud_Swimming",
+  "description_source": "src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Gullipud.xml",
+  "drawsize_source": "Current PawnKindDef graphic with exact target_texpath; largest matching life stage"
+}

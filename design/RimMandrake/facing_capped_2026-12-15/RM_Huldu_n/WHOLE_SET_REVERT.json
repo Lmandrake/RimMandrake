@@ -1,0 +1,57 @@
+{
+  "subject": "RM_Huldu_n",
+  "run": "fauna_capped_whole_20261215_RM_Huldu_n_whole_20261215_r1_current_brief",
+  "original_slots": [
+    {
+      "mod": "src/RimMandrake/WeepingStones",
+      "rel": "Things/Pawn/Animal/RM_Huldu/RM_Huldu_east.png",
+      "sha": "308e8e9a7ddc6e5bd8b4a771ca6c07a60176e3e025e0f634df8b51ff5708cb8b",
+      "facing": "east"
+    },
+    {
+      "mod": "src/RimMandrake/WeepingStones",
+      "rel": "Things/Pawn/Animal/RM_Huldu/RM_Huldu_south.png",
+      "sha": "ff4ac1991c9362fc108a39f299a6213fe6483d38602b53830e817dd84c48e425",
+      "facing": "south"
+    },
+    {
+      "mod": "src/RimMandrake/WeepingStones",
+      "rel": "Things/Pawn/Animal/RM_Huldu/RM_Huldu_north.png",
+      "sha": "8b4148d6053d21af9f426d388cc0f5fd869f214c12286490a36648e9e3c01d99",
+      "facing": "north"
+    }
+  ],
+  "whole_set_revert": [
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/WeepingStones",
+      "Things/Pawn/Animal/RM_Huldu/RM_Huldu_east.png",
+      "308e8e9a7ddc6e5bd8b4a771ca6c07a60176e3e025e0f634df8b51ff5708cb8b",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/WeepingStones",
+      "Things/Pawn/Animal/RM_Huldu/RM_Huldu_south.png",
+      "ff4ac1991c9362fc108a39f299a6213fe6483d38602b53830e817dd84c48e425",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimMandrake/WeepingStones",
+      "Things/Pawn/Animal/RM_Huldu/RM_Huldu_north.png",
+      "8b4148d6053d21af9f426d388cc0f5fd869f214c12286490a36648e9e3c01d99",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "scope": "Restore every original facing together; the original slots include unkept siblings, with their own original hashes. These commands are reserved for an actual owner REVERT choice."
+}

@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "gemini",
+    "model_requested": "gemini-4-neon-high",
+    "transport": "agy --print",
+    "seconds": 128.3,
+    "exit_code": 0,
+    "models_reported": []
+   }
+  ],
+  "regen": {
+   "provider": "gemini",
+   "model_requested": "gemini-4-neon-high",
+   "transport": "agy --print",
+   "seconds": 93.0,
+   "exit_code": 0,
+   "models_reported": []
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Huldu_n",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band REALLY_BAD (model said really_bad); blocking ['STYLE_EARTHLY', 'DEPARTURE_MISSING']; polish ['LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18",
+  "east.png": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96",
+  "north.png": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946",
+  "scale.png": "21fcab3c3f46cd447e7fa7062efb8b76cf3ce10bd45c027be2782bc5d31a228a",
+  "siblings.png": "20fab2b526ec5543fe16818d4692bf172b603146539959daf2afbb1124d960e8",
+  "facings.png": "36fc02ab956dba265a3c5ffd92faab7daa7bf78bc9995fb6bf39e2170ccde177"
+ },
+ "source_sha256": {
+  "south": "d032a1a18f04d95fbe7e817617d5f0d96d2d400afe0522ff1c0674b4bdb58a18",
+  "east": "aeaf1e8c4fa7cfba2a36783daba98fded087baee7b73fae39e4284dd8eb1df96",
+  "north": "fea3f0b3967e5cddefc533ce72d3a1cfb48f76c1884df421896555442b8ef946",
+  "scale": "ec1441fa5ff567c96f9dea8b636b9963763245b1b39a537a35d8c614e8a29bab",
+  "siblings_installed_north": "8b4148d6053d21af9f426d388cc0f5fd869f214c12286490a36648e9e3c01d99",
+  "siblings_installed_east": "308e8e9a7ddc6e5bd8b4a771ca6c07a60176e3e025e0f634df8b51ff5708cb8b",
+  "siblings_installed_south": "ff4ac1991c9362fc108a39f299a6213fe6483d38602b53830e817dd84c48e425"
+ }
+}

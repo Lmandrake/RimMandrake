@@ -1,0 +1,25 @@
+[
+ {
+  "id": "arteval_RM_CrimsonOpee_ns__whole_20261215_r1_canvas_fixed_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_CrimsonOpee_ns",
+  "prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same rust-red barnacled colours and markings, same broad flank width, and same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the crimson opee, a warm-shallows morph of the opee sea-killer, a crustacean-fish hybrid with a barnacled rust-red body, segmented armored back plates, legs planted beneath the body, and an extended tongue lure. Its lure set matches the attached side view in stalk count, attachment points, and length, including the two long filament-bearing side lures arching out past the flanks and the protruding front tongue lure. The tail terminates in the exact same tall vertical six-lobed scalloped caudal fin shown in the attached side view, held upright in the vertical midline plane with its six scalloped lobes stacked top-to-bottom. Each overlapping dorsal carapace segment ends at the centre in the same sharp, hooked, backward-pointing dorsal spine tip shown in the attached side view, forming a continuous serrated sawtooth crest down the midline. Along the strongly foreshortened stepped carapace plates in both rear and front views, every plate rises centrally to a crisp hooked dorsal spine tip projecting in visible relief along the midline ridge. Camera angle: a low, slightly raised game-camera viewpoint matching the attached side view's eye height, with the body strongly foreshortened in depth and the legs hanging straight downward to rest at ground level near the bottom of the sprite. In the rear view, seen from behind, the tall vertical six-lobed scalloped caudal fin rises upright and edge-on along the rear centreline matching the side view's height; in the front view, eyes toward the viewer, its upper edge aligns vertically along the centreline behind the arched carapace. When showing the rear view, seen from behind: the hindquarters and tail base sit closest to the viewer, the segmented spiked carapace plates stack steeply and recede away, the head and eyes stay hidden behind the body mass, the rear legs stand close beneath the haunches with the far legs tucked behind them, and only the two long side lures and outermost lure tips arch outward past the flanks. When showing the front view, eyes toward the viewer: the broad armored head, eyes, and forward tongue lure face directly toward the viewer, the broad chest and forelegs anchor the lower body at ground level, the stepped spiked carapace arches behind the head and shoulders, and the two long side lures arch outward past the flanks. Realistic painterly vanilla RimWorld sprite style, soft painted edges; value and colour contrast carry the silhouette. Exactly ONE centred creature, the entire body fully contained inside the canvas with clear margin on all sides, isolated on a fully transparent alpha background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT, F_INCONSISTENT, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wholeset_20261215_RM_CrimsonOpee_ns_canvas_fixed",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 9,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee"
+ }
+]

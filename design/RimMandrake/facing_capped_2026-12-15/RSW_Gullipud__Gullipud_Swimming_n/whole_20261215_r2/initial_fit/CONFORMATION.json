@@ -1,0 +1,54 @@
+{
+  "south": {
+    "method": "Uniform full-raw premultiplied-alpha RGBa BOX resize, then integer translation onto 256x256 RGBA; no crop, rotation, reflection, recolor, anisotropic stretch or alpha threshold applied.",
+    "raw_visible_bbox_alpha_gt_16": [
+      53,
+      328,
+      1200,
+      926
+    ],
+    "scale_factor_requested": 0.17959895379250218,
+    "resized_full_canvas": [
+      225,
+      225
+    ],
+    "paste_xy": [
+      16,
+      4
+    ],
+    "target_visible_width_px": 206,
+    "target_bottom_exclusive_px": 170,
+    "final_visible_bbox_alpha_gt_16": [
+      25,
+      63,
+      232,
+      170
+    ]
+  },
+  "north": {
+    "method": "Uniform full-raw premultiplied-alpha RGBa BOX resize, then integer translation onto 256x256 RGBA; no crop, rotation, reflection, recolor, anisotropic stretch or alpha threshold applied.",
+    "raw_visible_bbox_alpha_gt_16": [
+      101,
+      392,
+      1155,
+      949
+    ],
+    "scale_factor_requested": 0.1954459203036053,
+    "resized_full_canvas": [
+      245,
+      245
+    ],
+    "paste_xy": [
+      5,
+      -16
+    ],
+    "target_visible_width_px": 206,
+    "target_bottom_exclusive_px": 170,
+    "final_visible_bbox_alpha_gt_16": [
+      25,
+      60,
+      231,
+      170
+    ]
+  }
+}

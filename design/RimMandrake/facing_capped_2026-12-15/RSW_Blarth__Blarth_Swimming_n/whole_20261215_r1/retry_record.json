@@ -1,0 +1,5 @@
+{
+  "reason": "Retry the same benign sprite request after the prior output-stage service rejection; same prompt and references, same built-in imagegen route.",
+  "source_request_id": "381bf4b6-cc99-42e6-8bb4-3a6e7110613e",
+  "prompt_unchanged": true
+}

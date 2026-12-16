@@ -1,0 +1,25 @@
+[
+ {
+  "id": "arteval_RSW_Blarth__Blarth_Swimming_n__whole_20261215_r1_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Blarth__Blarth_Swimming_n",
+  "prompt": "Draw the SAME individual animal as the attached updated side-view reference image: same stout rotund barrel body, same proportions, same hide colour and gentle shading, same smooth continuous hide across the back carrying the same scattered ring-shaped dimples and pores in the same pattern and density, same thick-rooted tapering tail, and same scale on the canvas. A creature sprite for RimWorld: the blarth, a medium-sized amphibious predator native to Naboo kept by Gungans as an amiable household pet and watch animal. Rear view, seen from behind at the game camera's slight elevated angle, the animal facing away from the viewer. The rear surface faces the viewer: a wide, rounded rump and broad haunches spanning the full width of the body in the side view, the smoothly arched barrel back rising above them, the stubby hind legs planted under the body with the hind feet at the bottom, and the thick tail root sitting between the haunches as thick as in the side view while the tail tapers gradually and curls down toward the viewer. The head is turned away from the viewer and completely hidden behind the bulk of the arched back and shoulders, eyes hidden. Realistic painterly vanilla RimWorld sprite style, soft painted edges; value and colour contrast carry the silhouette. Exactly one creature, centred, the entire body completely inside the canvas, isolated on a clean transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "fauna_capped_whole_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r1",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 1.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Blarth/Blarth_Swimming"
+ }
+]

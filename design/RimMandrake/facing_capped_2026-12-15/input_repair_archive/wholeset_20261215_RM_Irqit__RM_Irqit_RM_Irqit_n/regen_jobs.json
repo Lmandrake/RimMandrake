@@ -1,0 +1,25 @@
+[
+ {
+  "id": "arteval_RM_Irqit__RM_Irqit_RM_Irqit_n__whole_20261215_r1_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Irqit__RM_Irqit_RM_Irqit_n",
+  "prompt": "Draw the SAME individual desiccated corpse as the attached reference image (its accepted side view): identical bony anatomy, identical proportions, identical dry tan and parchment palette, and identical size on the canvas, now seen in a strict rear view directly from behind at the same ground-level camera height. A RimWorld desiccated corpse sprite of the irqit, a small flood-pan walker reduced to dry, matte, bony remains. Seen from behind, the pointed tapered tail sits centered in the foreground between the pair of collapsed, splayed rear webbed paddling limbs, with the smaller front webbed paddling limbs splayed evenly outward further forward on both flanks, the exposed pale curved ribs visible along both sunken sides of the ribcage, and the skull and hollow eye sockets hidden ahead. All three stepped dorsal fins sit strictly in the central vertical sagittal plane along the spinal midline, standing straight, upright, and bilaterally symmetrical across the vertical centerline. Drawn from the rear of the same anatomy while preserving their front-to-back positions along the spine, the three dorsal fins stack cleanly in foreshortened depth directly above the midline: the shortest fin rising just above the centered tail, the middle fin rising taller directly behind it, and the tallest fin rising straight and upright at the peak furthest forward, each fin sweeping backward along the spine toward the viewer with its pointed tip centered squarely on the vertical axis and its dry webbed ridges tapering evenly down both sides of the back. Dry, matte, leathery tan skin and bone-tan fins with weathered warm-brown crevices and pale bone highlights along the ribs and ridges. Realistic painterly vanilla RimWorld sprite style with soft painted edges; value and colour contrast carry the silhouette. Exactly one isolated desiccated corpse, centered with generous clear margin and the entire body visible, on a fully transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wholeset_20261215_RM_Irqit__RM_Irqit_RM_Irqit_n",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 0.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/Rat/RM_Irqit/RM_Irqit"
+ }
+]

@@ -1,0 +1,37 @@
+{
+  "group": "1c_SWBestiary",
+  "row": {
+    "id": "arteval_RSW_Blarth__Blarth_Swimming_r3_n",
+    "rimflow_item_id": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+    "target_def": "RSW_Blarth",
+    "target_texpath": "swanimals/Blarth/Blarth_Swimming",
+    "facings": [
+      "north"
+    ],
+    "priority": 7,
+    "biome_neutral": true,
+    "module": "swimmer",
+    "owner_ruling": {
+      "by": "question card",
+      "item": "FACING_AUDIT_BUILD_REDRAW_BATCH",
+      "card": "2026-10-26 card \u2192 Art audit across all creatures",
+      "row": "RSW_Blarth"
+    },
+    "slot": "swanimals/Blarth/Blarth_Swimming",
+    "canvas_w": 256,
+    "canvas_h": 256,
+    "canon_reference": "/home/mandrake/rm/bench/src/RimStarWars/SWBestiary/Textures/swanimals/Blarth/Blarth_Swimming_east.png",
+    "prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the blarth. Blarths were medium-sized predators native to the planet Naboo named for the low burping sound that it made. Amiable and easily tamed, they were kept as a household pet and watch animal by Gungans since prehistoric times. More recently the animals had made their way to off-world pet shops on worlds such as Coruscant. FIX from review: art_eval regen round 1; fixes: F_TOPDOWN, F_NORTH_FACE, F_INCONSISTENT, OWNER_NOTE_IGNORED. Draw the SAME individual animal as the attached reference image (the accepted east view): same stout rotund barrel body, same proportions, same hide colours, markings and skin dimples, same thick tail, same size on the canvas. Show it in rear view, seen from behind at the game camera's angle, the animal facing away from the viewer. A creature sprite for RimWorld: the blarth, a medium-sized amphibious predator of Naboo, kept by the Gungans as an amiable household pet and watch animal. In this view the rear surface faces the viewer: a wide, rounded rump and haunches, the stubby hind legs planted under the body, the hind feet at the bottom, the broad barrel back rising above them, and the thick tail coming toward the camera from the tail base and curling down. The body is as wide and rotund as in the front view, filling the same width on short stubby legs. The head is turned away and hidden behind the bulk of the body, with the toothy reptilian snout pointing away from the viewer. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (the accepted east view): same stout rotund barrel body, same proportions, same hide colours, same scattered ring-shaped dimples and pores, same thick-rooted tail, same size on the canvas. A creature sprite for RimWorld: the blarth, a medium-sized amphibious predator of Naboo, kept by the Gungans as an amiable household pet and watch animal. Show it in rear view, seen from behind at the game camera's angle, the animal facing away from the viewer. In this view the rear surface faces the viewer: the body is the same broad, rotund barrel as in the east and front views, spanning the full width of the east body, with wide rounded haunches and a smoothly arched back. The back is a smooth, unbroken hide surface carrying only the scattered ring-shaped dimples and pores of the east view, in the same pattern and density, in the same hide colour. The stubby hind legs are planted under the body with the hind feet at the bottom. The thick tail root sits between the haunches, as thick as in the east view, and the tail tapers gradually as it curls down toward the camera. The head is turned away and hidden behind the bulk of the body, with the toothy reptilian snout pointing away from the viewer and the eyes hidden. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border."
+  },
+  "round": 3,
+  "kind": "view",
+  "decisions": [],
+  "installed": null,
+  "reason": "N is a dorsal top-down layout (spine dots, four limbs splayed, tail down, h0.82 vs S 0.55)",
+  "judged": {
+    "north": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/norm/r3/RSW_Blarth__Blarth_Swimming_n/north.png"
+  },
+  "spec": "/mnt/d/ClaudeWork/rimmandrake/facing_backlog_20261026/batch/specs/r3/RSW_Blarth__Blarth_Swimming_n.spec.json",
+  "done": "ESCALATE",
+  "escalated_to": "FACING_CAPPED_REDRAW_STUBBORN_NORTHS"
+}

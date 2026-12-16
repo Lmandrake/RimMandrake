@@ -1,0 +1,29 @@
+REJECT subject width is 208px against the reference's 190px (+9%). A damaged variant may lose area but must still span its footprint.
+REJECT subject width exceeds the reference by 7.0% of canvas - art outside the footprint overlaps neighbouring buildings in game.
+REJECT subject height is 110px against the reference's 235px (-53%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 1.891 against the reference's 0.809 - the art was squashed, not redrawn.
+REJECT subject origin y=60 against the reference's 10 - the subject sits in a different place on the canvas.
+WARN   0.96% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+INFO   canvas 256x256 is the def's rule canvas and exactly 0.5x the reference's 512x512 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)
+
+5 blocking problem(s) - do not deploy this.
+Gullipud_Swimming_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  45.9%   solid px 120,341
+  subject   380x470 at (67,20)  aspect 0.809
+  centroid  (255,268)
+  alpha mix clear 52.83% | fringe 1.26% | mid 3.78% | solid 0.14%
+  corners   [0, 0, 0, 0]
+  sha256    54e6aa5cc66f2ffc
+
+north.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  19.4%   solid px 12,706
+  subject   208x110 at (24,60)  aspect 1.891
+  centroid  (127,119)
+  alpha mix clear 79.65% | fringe 0.96% | mid 0.73% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    cf6d46197cb52e1f
+

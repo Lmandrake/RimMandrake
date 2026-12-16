@@ -1,0 +1,31 @@
+COMMAND: python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/refs/Gullipud_Swimming_south.png --candidate design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/south.png --drawsize 1
+EXIT: 1
+Gullipud_Swimming_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  45.4%   solid px 119,032
+  subject   500x353 at (6,80)  aspect 1.416
+  centroid  (256,272)
+  alpha mix clear 53.37% | fringe 1.23% | mid 0.67% | solid 0.32%
+  corners   [0, 0, 0, 0]
+  sha256    efb0996e718df487
+
+south.png
+  canvas    256x256   aspect 1.000
+  alpha     yes
+  coverage  21.7%   solid px 14,224
+  subject   224x97 at (16,75)  aspect 2.309
+  centroid  (127,130)
+  alpha mix clear 76.58% | fringe 1.72% | mid 0.98% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    465457bee112e99f
+
+REJECT subject width is 224px against the reference's 250px (-10%). A damaged variant may lose area but must still span its footprint.
+REJECT subject height is 97px against the reference's 176px (-45%). A damaged variant may lose area but must still span its footprint.
+REJECT subject aspect 2.309 against the reference's 1.420 - the art was squashed, not redrawn.
+REJECT subject origin x=16 against the reference's 3 - the subject sits in a different place on the canvas.
+REJECT subject origin y=75 against the reference's 40 - the subject sits in a different place on the canvas.
+WARN   1.72% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+INFO   canvas 256x256 is the def's rule canvas and exactly 0.5x the reference's 512x512 - geometry judged against the reference scaled to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)
+
+5 blocking problem(s) - do not deploy this.

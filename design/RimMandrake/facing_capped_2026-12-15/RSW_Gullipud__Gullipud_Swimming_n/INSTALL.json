@@ -1,0 +1,98 @@
+{
+  "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+  "run": "fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2",
+  "decision": "ACCEPT",
+  "revert": [],
+  "whole_set_revert": [
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Gullipud/Gullipud_Swimming_east.png",
+      "b6b6e702d705af1e186581beba10b6107a219fc961548f33f617e948978a6e2f",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Gullipud/Gullipud_Swimming_south.png",
+      "a0ad04620a3612c17199610e26d3213f2833ae8add83ef30a1248134bd7613a9",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ],
+    [
+      "/usr/bin/python3",
+      "src/RimMandrake/Utils/art/art.py",
+      "install",
+      "src/RimStarWars/SWBestiary",
+      "swanimals/Gullipud/Gullipud_Swimming_north.png",
+      "6bf2a3ef3f12bc8c856775f7a5fedc5d605bbb9afd2414c336ef440bf8ef5d01",
+      "--by-card",
+      "shadow sheet: replaced your kept art \u2192 REVERT"
+    ]
+  ],
+  "derived_images": {},
+  "installs": [
+    {
+      "facing": "east",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "swanimals/Gullipud/Gullipud_Swimming_east.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/east.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Gullipud/Gullipud_Swimming_east.png\", \"old\": \"b6b6e702d705af1e186581beba10b6107a219fc961548f33f617e948978a6e2f\", \"new\": \"520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8\", \"old_protected\": false}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c4r1_sheet_2026-10-26.html \u2014 3 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/dessicated_corpses_sheet_2026-11-05.html \u2014 53 row(s)\n",
+      "previous_sha256": "b6b6e702d705af1e186581beba10b6107a219fc961548f33f617e948978a6e2f",
+      "installed_sha256": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8"
+    },
+    {
+      "facing": "south",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "swanimals/Gullipud/Gullipud_Swimming_south.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/south.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Gullipud/Gullipud_Swimming_south.png\", \"old\": \"a0ad04620a3612c17199610e26d3213f2833ae8add83ef30a1248134bd7613a9\", \"new\": \"6cbb472bc0e9881573dfa74650eeb45c1592af6b5dfd97660237197b69d7fdfb\", \"old_protected\": false}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c4r1_sheet_2026-10-26.html \u2014 3 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/dessicated_corpses_sheet_2026-11-05.html \u2014 53 row(s)\n",
+      "previous_sha256": "a0ad04620a3612c17199610e26d3213f2833ae8add83ef30a1248134bd7613a9",
+      "installed_sha256": "6cbb472bc0e9881573dfa74650eeb45c1592af6b5dfd97660237197b69d7fdfb"
+    },
+    {
+      "facing": "north",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/art/art.py",
+        "install",
+        "src/RimStarWars/SWBestiary",
+        "swanimals/Gullipud/Gullipud_Swimming_north.png",
+        "--file",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/whole_20261215_r2/north.png",
+        "--why",
+        "delegated: art infrastructure/state/art_eval/runs/fauna_capped_whole_20261215_RSW_Gullipud__Gullipud_Swimming_n_whole_20261215_r2/decisions.jsonl whole-set ACCEPT; the decision record preserves revert commands."
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"installed\", \"path\": \"/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimStarWars/SWBestiary/Textures/swanimals/Gullipud/Gullipud_Swimming_north.png\", \"old\": \"6bf2a3ef3f12bc8c856775f7a5fedc5d605bbb9afd2414c336ef440bf8ef5d01\", \"new\": \"ae4df914547572e1e5a7599b4dc0e950576be658e3717c7d5bfa5fd7e7ef9ac9\", \"old_protected\": false}\n",
+      "stderr": "SHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/art_eval_shadow_audit_20261026_c4r1_sheet_2026-10-26.html \u2014 3 row(s)\nSHEET NOW HAS STALE ROWS (badged STALE when served, picks off on them, until rebuilt): Transient/biome_ffar/dessicated_corpses_sheet_2026-11-05.html \u2014 53 row(s)\n",
+      "previous_sha256": "6bf2a3ef3f12bc8c856775f7a5fedc5d605bbb9afd2414c336ef440bf8ef5d01",
+      "installed_sha256": "ae4df914547572e1e5a7599b4dc0e950576be658e3717c7d5bfa5fd7e7ef9ac9"
+    }
+  ]
+}

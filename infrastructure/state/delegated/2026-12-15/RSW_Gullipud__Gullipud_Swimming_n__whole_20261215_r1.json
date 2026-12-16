@@ -1,0 +1,86 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "gemini",
+    "model_requested": "gemini-4-neon-high",
+    "transport": "agy --print",
+    "seconds": 209.3,
+    "exit_code": 0,
+    "models_reported": []
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 40.9
+   }
+  ],
+  "regen": {
+   "provider": "gemini",
+   "model_requested": "gemini-4-neon-high",
+   "transport": "agy --print",
+   "seconds": 151.8,
+   "exit_code": 0,
+   "models_reported": []
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_SIZE_JUMP', 'F_INCONSISTENT']; polish []",
+  "gpt regen: unsettled ['K1', 'K2'], own blocking ['F_SIZE_JUMP', 'F_INCONSISTENT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "b78b7a4e7678c2ba3bb2378dae3e8a2a0340e102dc487970384a3de02cbc3179",
+  "east.png": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8",
+  "north.png": "35219d2dc2b643d5dc7cf227a767cefb4693db98a0338850fa34265efc144ce6",
+  "scale.png": "e1b8ffaee51f51b525dfc63e216260da449990c1644a7b3bb1d3df24d892b71f",
+  "siblings.png": "9836e84901e06e86b3f0fa8a6baf4d390743f602f8330c061a5dc0470e224703",
+  "canon_pictures.png": "d71c5af0d57231d8dd850ca1705f2ae8c62f094e3061a9e0a86a994d1799a7f3",
+  "facings.png": "a882385736c09fa06f28046cf09c4120c20ee326472d0ccbc2d6a682e0ee2378"
+ },
+ "source_sha256": {
+  "south": "b78b7a4e7678c2ba3bb2378dae3e8a2a0340e102dc487970384a3de02cbc3179",
+  "east": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8",
+  "north": "35219d2dc2b643d5dc7cf227a767cefb4693db98a0338850fa34265efc144ce6",
+  "scale": "82bcb27094d191b1971d8be4c2ea974b5bf1c83bc39ccbcf15d6c9973437ef9d",
+  "siblings_Gullipud_Swimming_south": "a0ad04620a3612c17199610e26d3213f2833ae8add83ef30a1248134bd7613a9",
+  "siblings_Gullipud_Swimming_east": "b6b6e702d705af1e186581beba10b6107a219fc961548f33f617e948978a6e2f",
+  "siblings_Gullipud_east": "222cdf31ac0fa9e230c30c0706f104a55adf80f42c6c9b2a49b0ede9743c23c8",
+  "siblings_Gullipud_Swimming_north": "6bf2a3ef3f12bc8c856775f7a5fedc5d605bbb9afd2414c336ef440bf8ef5d01",
+  "canon_pictures_wookieepedia_canon_1": "e56fdcb223bf16dc5fb9fc9f90011c340c3c965ab501b7aa2d710c075a9ee494",
+  "canon_pictures_wookieepedia_canon_2": "10bc4d3a5b39717ea025342759a015d141d8b2d86f3a73a09b5e80c1eff38c57"
+ }
+}

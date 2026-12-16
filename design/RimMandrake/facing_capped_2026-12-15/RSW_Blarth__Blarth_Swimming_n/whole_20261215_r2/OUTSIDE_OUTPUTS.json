@@ -1,0 +1,78 @@
+{
+  "subject": "RSW_Blarth__Blarth_Swimming_n",
+  "generator_tool": "built-in image_gen.imagegen",
+  "outside_output_paths": [
+    "/home/mandrake/.codex/generated_images/01a27d01-192a-70f2-9949-1f6312cbae57/exec-163ab162-7f5b-4527-a956-5bf4fa0efada.png",
+    "/home/mandrake/.codex/generated_images/01a27d01-192a-70f2-9949-1f6312cbae57/exec-fee63047-6baa-4634-bae9-dd95f1f09558.png",
+    "/home/mandrake/.codex/generated_images/01a27d01-192a-70f2-9949-1f6312cbae57/exec-a06f5093-0d06-4928-8c7d-1f74ba271f7e.png"
+  ],
+  "files": [
+    {
+      "facing": "east",
+      "attempt": 1,
+      "absolute_path": "/home/mandrake/.codex/generated_images/01a27d01-192a-70f2-9949-1f6312cbae57/exec-163ab162-7f5b-4527-a956-5bf4fa0efada.png",
+      "sha256": "6a9a4aecb184a011e2ef435ce4f8221048d4174243d4244afcbd997d6062da78",
+      "local_preserved_raw": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/east_raw.png",
+      "local_raw_sha256": "6a9a4aecb184a011e2ef435ce4f8221048d4174243d4244afcbd997d6062da78",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/east.prompt.txt",
+      "input_edit_target": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/east.png",
+      "selected": true,
+      "tool": "image_gen.imagegen",
+      "referenced_image_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/east.png"
+      ],
+      "transparent_background": true,
+      "note": "selected for conforming"
+    },
+    {
+      "facing": "south",
+      "attempt": 1,
+      "absolute_path": "/home/mandrake/.codex/generated_images/01a27d01-192a-70f2-9949-1f6312cbae57/exec-fee63047-6baa-4634-bae9-dd95f1f09558.png",
+      "sha256": "230396570e74e59c7338d44c3d5af3b554be86c84a6bd85de24a46c8cbd873e7",
+      "local_preserved_raw": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/south_attempt1_raw.png",
+      "local_raw_sha256": "230396570e74e59c7338d44c3d5af3b554be86c84a6bd85de24a46c8cbd873e7",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/south.prompt.txt",
+      "input_edit_target": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/south.png",
+      "selected": false,
+      "tool": "image_gen.imagegen",
+      "referenced_image_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/south.png"
+      ],
+      "transparent_background": true,
+      "note": "not selected: four strands; preserved for provenance"
+    },
+    {
+      "facing": "south",
+      "attempt": 2,
+      "absolute_path": "/home/mandrake/.codex/generated_images/01a27d01-192a-70f2-9949-1f6312cbae57/exec-a06f5093-0d06-4928-8c7d-1f74ba271f7e.png",
+      "sha256": "50891c82f6dcbf4922c8eca573c182a636e7a2485cdbb27ab5672c394f3c7d25",
+      "local_preserved_raw": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/south_raw.png",
+      "local_raw_sha256": "50891c82f6dcbf4922c8eca573c182a636e7a2485cdbb27ab5672c394f3c7d25",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "prompt_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r2/south_attempt2.prompt.txt",
+      "input_edit_target": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/south.png",
+      "selected": true,
+      "tool": "image_gen.imagegen",
+      "referenced_image_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/south.png"
+      ],
+      "transparent_background": true,
+      "note": "selected for conforming"
+    }
+  ],
+  "scope": "Every original imagegen output produced during r2, including the discarded south attempt. Originals remain in place; exact-byte raw copies are preserved inside r2. Read-only r1 inputs and their ancestor outputs were not produced by this run."
+}

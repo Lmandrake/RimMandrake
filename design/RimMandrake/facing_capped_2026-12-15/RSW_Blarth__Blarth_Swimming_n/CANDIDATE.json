@@ -1,0 +1,83 @@
+{
+  "subject": "RSW_Blarth__Blarth_Swimming_n",
+  "target_def": "RSW_Blarth",
+  "target_texpath": "swanimals/Blarth/Blarth_Swimming",
+  "status": "GENERATION_FAILED_NO_CANDIDATES",
+  "requested_facings": [
+    "east",
+    "south",
+    "north"
+  ],
+  "actual_drawsize_cells": 1,
+  "rule_canvas": [
+    256,
+    256
+  ],
+  "setting_regen_rounds_before_escalate": 3,
+  "round_counter_changed": false,
+  "generation_attempts": [
+    {
+      "facing": "east",
+      "tool": "image_gen.imagegen",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Create exactly ONE new EAST SIDE PROFILE master sprite for RimWorld, a living swimming BLARTH from Star Wars, nose pointing RIGHT. Input images are design references: image 1 is installed swimming east (primary identity, proportions and palette reference), image 2 is the field-guide anatomy reference (not its ink drawing style).\nPreserve the installed animal's stout low barrel torso, wide flattened toad-like head blending directly into torso, short stubby four legs with small separate toes, pale powder blue-grey rubbery amphibian skin, cream throat and belly with subtle warm peach margins, scattered small concentric ring pores, small half-closed eyes under wrinkled brows, small brow horn nubs, curved ivory lower tusk, broad mouth and salmon-pink lolling tongue. A very long tapering prehensile tail, thick at its root and about body length, ends in tiny finger-like nubs. Smooth moist skin, no fur, no armor, no big dorsal spines.\nThe creature is actively SWIMMING: buoyant horizontal torso, short legs extended slightly outward then swept back in a paddle stroke, feet never planted below it, long flexible tail trailing left in a gentle S wave. Retain feet with toes, not flippers. The head is lifted slightly to swim forward, mouth relaxed with short tongue, no aggressive roar.\nCamera is orthographic elevated ground camera about 30 degrees above horizontal, looking at its side; a clear side profile with visible side of flank and face and modest top surface. No overhead camera. Natural realistic painterly game creature rendering, modeled anatomy, clean colored value edges WITHOUT ink outline, broad readable shapes and restrained skin detail.\nSquare full-resolution 1024x1024 image. Center entire animal and curled tail; silhouette about 90% canvas width and 48% canvas height, with comfortable clear margin. Keep body horizontally low and compact, not standing tall. Fully transparent background with real alpha. Only the animal, no water or splashes, no ground, no cast shadow, no props, no labels or text or border.",
+      "reference_paths": [
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/Blarth_Swimming_east.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/wookieepedia_legends_1.webp"
+      ],
+      "result": "HTTP 400 moderation_blocked",
+      "moderation_stage": "output",
+      "categories": [
+        "other"
+      ],
+      "request_id": "381bf4b6-cc99-42e6-8bb4-3a6e7110613e",
+      "generator_paths": [],
+      "outside_output_paths": []
+    }
+  ],
+  "candidates": [],
+  "final_candidate_sha256": {},
+  "validation": {
+    "candidate_sprite_alpha": "NOT_RUN: no generated candidate",
+    "candidate_facing_size": "NOT_RUN: no generated candidate",
+    "reference_description": {
+      "tool": "validate_sprite.py --reference refs/Blarth_Swimming_east.png --describe",
+      "exit_code": 0,
+      "canvas": [
+        256,
+        256
+      ],
+      "visible_subject": [
+        248,
+        130
+      ],
+      "visible_origin": [
+        4,
+        69
+      ],
+      "alpha": true
+    },
+    "prior_output_search": {
+      "exit_code": 0,
+      "tool": "src/RimMandrake/Utils/artpipe/artpipe_state.py find --names-only --no-resolve --no-legacy RSW_Blarth",
+      "raw_text_hits": 9
+    },
+    "independent_art_eval": "NOT_RUN: parent owns judging"
+  },
+  "failed_commands": [
+    {
+      "command": "python3 src/RimMandrake/Utils/artpipe_state.py find --names-only --no-resolve --no-legacy RSW_Blarth",
+      "error": "Path does not exist; corrected to Utils/artpipe/artpipe_state.py and successful."
+    },
+    {
+      "command": "python3 src/RimMandrake/Utils/artpipe/facing_set_audit.py --help",
+      "error": "CLI has no --help flag; reported need at least two facings. Read source; no candidate audit performed."
+    }
+  ],
+  "notes": [
+    "Source row explicitly targets swimming Blarth; the generic Irqit corpse sentence contradicts this source and was not used.",
+    "Installed refs extracted from git HEAD only to this subject's refs/; all six viewed.",
+    "South and north not attempted because east master returned no image.",
+    "No retries, round resets, ACCEPT, judge, install, publish, Textures changes, source-code changes, or shared batch writes."
+  ]
+}

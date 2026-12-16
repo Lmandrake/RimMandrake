@@ -1,0 +1,108 @@
+{
+ "subject": "RM_Siezer_n",
+ "label": "siezer",
+ "template": "creature",
+ "module": "swimmer",
+ "candidate": "whole_20261215_r1",
+ "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+ "description": "A mud-whale of the Miasma's channels: a short, tapering body driven by four broad flippers, carrying a head fully half its own size. Most of that head is jaw \u2014 ranks of overlapping teeth on a hinge so heavy that once it closes, it does not open again until the siezer decides. It hauls itself through the silt half-submerged, a long grey ridge with two small eyes, slow and unhurried in everything but the bite. It prefers the channels' own wildlife to people, but nothing it has seized has ever been pulled free.",
+ "tier": "RM_",
+ "invented": true,
+ "size": {
+  "drawSize": [
+   3.75,
+   3.75
+  ]
+ },
+ "source": "RimMandrake/Miasma/Defs/ThingDefs_Races/RM_Siezer.xml",
+ "owner_kept": true,
+ "graphic_class": "Graphic_Multi",
+ "kept_install": [
+  {
+   "mod": "src/RimMandrake/Miasma",
+   "rel": "Things/Pawn/Animal/RM_Siezer/RM_Siezer_south.png",
+   "sha": "d98bdf9cac1208a5bed4a3b2d3ef0610dc8e9516a6ad4d1f08f2c7c313e44d1d"
+  },
+  {
+   "mod": "src/RimMandrake/Miasma",
+   "rel": "Things/Pawn/Animal/RM_Siezer/RM_Siezer_north.png",
+   "sha": "6db703f7818786b3ad66a971f418f52712bd0f65f365342992e12a4525805a12"
+  },
+  {
+   "mod": "src/RimMandrake/Miasma",
+   "rel": "Things/Pawn/Animal/RM_Siezer/RM_Siezer_east.png",
+   "sha": "adf385a061a2e5326c0c8a8be3c6a9e3ad64edea6dff94948617ade72533752d"
+  }
+ ],
+ "departures": [
+  "a short tapering body driven by four broad flippers",
+  "a head fully half its body size, mostly jaw",
+  "ranks of overlapping teeth on a heavy hinge",
+  "mud-grey ridge of a back with two small eyes"
+ ],
+ "earth_body_named": false,
+ "body_plan": "swimmer",
+ "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the siezer. A mud-whale of the Miasma's channels: a short, tapering body driven by four broad flippers, carrying a head fully half its own size. Most of that head is jaw \u2014 ranks of overlapping teeth on a hinge so heavy that once it closes, it does not open again until the siezer decides. It hauls itself through the silt half-submerged, a long grey ridge with two small eyes, slow and unhurried in everything but the bite. It prefers the channels' own wildlife to people, but nothing it has seized has ever been pulled free. FIX from review: art_eval regen round 1; fixes: F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the siezer. A mud-whale of the Miasma's channels: a short, tapering body driven by four broad flippers, carrying a head fully half its own size. Most of that head is jaw \u2014 ranks of overlapping teeth on a hinge so heavy that once it closes, it does not open again until the siezer decides. It hauls itself through the silt half-submerged, a long grey ridge with two small eyes, slow and unhurried in everything but the bite. It prefers the channels' own wildlife to people, but nothing it has seized has ever been pulled free. FIX from review: art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the siezer. A mud-whale of the Miasma's channels: a short, tapering body driven by four broad flippers, carrying a head fully half its own size. Most of that head is jaw, with ranks of overlapping teeth on a heavy hinge. It hauls itself through the silt half-submerged, a long mud-grey ridge with two small eyes. Visible features: a short tapering body driven by four broad flippers; a head fully half its body size, mostly jaw; a mud-grey ridge of a back. In this view the animal is seen from behind (rear view). The mud-grey ridge of the back runs down the centre and the four broad flippers spread to either side. At the far end, behind and above the shoulders, the massive head shows as a broad domed skull mass, clearly wider than the shoulders, as wide across as the head in the accepted front view and as large against the body as the head in the accepted side view: the head is about as massive as the whole torso, so the animal reads as big-headed even from behind. The jaw and eyes are hidden on the far side of this domed skull. The tail sits at the bottom of the canvas: a narrow, muscular peduncle that widens into a broad two-lobed fluke, one lobe to each side of the centreline, the same broadened terminal paddle seen in the side view. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.",
+ "owner_notes": [],
+ "source_artpipe_job": "arteval_RM_Siezer_r3_n",
+ "artpipe_job": "direct_facing_capped_20261215_RM_Siezer_n_whole_20261215_r1",
+ "target_texpath": "Things/Pawn/Animal/RM_Siezer/RM_Siezer",
+ "description_source": "src/RimMandrake/Miasma/Defs/ThingDefs_Races/RM_Siezer.xml",
+ "drawsize_source": "Current PawnKindDef graphic with exact target_texpath; largest matching life stage",
+ "canvas_px": {
+  "south": [
+   512,
+   512
+  ],
+  "east": [
+   512,
+   512
+  ],
+  "north": [
+   512,
+   512
+  ]
+ },
+ "panels": {
+  "south": "south.png",
+  "east": "east.png",
+  "north": "north.png",
+  "scale": "scale.png",
+  "siblings": "siblings.png",
+  "facings": "facings.png"
+ },
+ "image_sha256": {
+  "south.png": "77da8e85a40374ad9b7a97cff14b3ed4f619d1987342bd54b2aa1474fb372357",
+  "east.png": "597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f",
+  "north.png": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf",
+  "scale.png": "9d7eca2d8035cb35a61e634dc31740bb2d95d1328e3aab1f9017f5b624ba5c83",
+  "siblings.png": "a4ee1fd86d6ac6582f131b38b84afe2db44327a3555fe54579fcd234ceb387e4",
+  "facings.png": "f86bc6b607c323df656120a68bf7336b40d8ef11a31616ff3cec34fa4496effe"
+ },
+ "source_sha256": {
+  "south": "77da8e85a40374ad9b7a97cff14b3ed4f619d1987342bd54b2aa1474fb372357",
+  "east": "597a5aa2d210b4b4e63a93495e668647eb812d090d1acf8017945f5b60b1d65f",
+  "north": "04f068edc6440d4a1c8a468b716e9b72cccd45d17722597473cb59d4f32c7ccf",
+  "scale": "c654ae96c9663d6d8e6e34dc7af4489d626e1ef94ad43bab6e6ac0402e4f5c2b",
+  "siblings_installed_north": "6db703f7818786b3ad66a971f418f52712bd0f65f365342992e12a4525805a12",
+  "siblings_human_anchor_south": "9d7ccb6a6ccb749094d591339247faeeda82a6b9f48017137f01addc97ae9e40",
+  "siblings_installed_east": "adf385a061a2e5326c0c8a8be3c6a9e3ad64edea6dff94948617ade72533752d",
+  "siblings_installed_south": "d98bdf9cac1208a5bed4a3b2d3ef0610dc8e9516a6ad4d1f08f2c7c313e44d1d"
+ },
+ "gates": {
+  "alpha": {
+   "south": true,
+   "east": true,
+   "north": true
+  },
+  "visible_height_px": {
+   "south": 237,
+   "east": 208,
+   "north": 199
+  },
+  "duplicates": [],
+  "height_spread": 0.191,
+  "height_spread_flag": true
+ },
+ "card_sha": "c7d5001ca34e0d16"
+}

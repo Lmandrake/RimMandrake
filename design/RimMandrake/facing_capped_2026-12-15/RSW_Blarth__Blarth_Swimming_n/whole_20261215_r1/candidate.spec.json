@@ -1,0 +1,67 @@
+{
+  "subject": "RSW_Blarth__Blarth_Swimming_n",
+  "label": "blarth",
+  "template": "creature",
+  "module": "swimmer",
+  "candidate": "whole_20261215_r1",
+  "provenance": "Whole-set commission FACING_CAPPED_REDRAW_STUBBORN_NORTHS, 2026-12-15; east master and individually derived south/north.",
+  "description": "Blarths were medium-sized predators native to the planet Naboo named for the low burping sound that it made. Amiable and easily tamed, they were kept as a household pet and watch animal by Gungans since prehistoric times. More recently the animals had made their way to off-world pet shops on worlds such as Coruscant.",
+  "tier": "RSW_",
+  "invented": true,
+  "size": {
+    "drawSize": [
+      1.0,
+      1.0
+    ]
+  },
+  "source": "RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Blarth.xml",
+  "owner_kept": true,
+  "images": {
+    "east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/east.png",
+    "south": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/south.png",
+    "north": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/north.png",
+    "canon_pictures": {
+      "wookieepedia_legends_1": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/wookieepedia_legends_1.webp",
+      "wookieepedia_legends_3": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/wookieepedia_legends_3.webp"
+    },
+    "siblings": {
+      "Blarth_Swimming_north": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/Blarth_Swimming_north.png",
+      "Blarth_Swimming_east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/Blarth_Swimming_east.png",
+      "Blarth_east": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/Blarth_east.png",
+      "Blarth_Swimming_south": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/refs/Blarth_Swimming_south.png"
+    },
+    "scale": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Blarth__Blarth_Swimming_n/whole_20261215_r1/scale.png"
+  },
+  "graphic_class": "Graphic_Multi",
+  "kept_install": [
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "swanimals/Blarth/Blarth_Swimming_east.png",
+      "sha": "4b940928fc4024233d93cc2a88f2075f1536f506350f069fa213880ecd90d4da"
+    },
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "swanimals/Blarth/Blarth_Swimming_north.png",
+      "sha": "446b422f5471360973472cca29731821089a211d164eaafad6d0c4a31bd4bee5"
+    },
+    {
+      "mod": "src/RimStarWars/SWBestiary",
+      "rel": "swanimals/Blarth/Blarth_Swimming_south.png",
+      "sha": "1652d4e82c82ba805ed9ce581024c66a59123686e641ce3f23f94075777a672e"
+    }
+  ],
+  "departures": [
+    "the canon Naboo blarth (see canon entry blarth)",
+    "a medium-sized amphibious predator kept as a Gungan pet",
+    "a toothy reptilian snout"
+  ],
+  "earth_body_named": false,
+  "body_plan": "swimmer",
+  "previous_prompt": "Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the blarth. Blarths were medium-sized predators native to the planet Naboo named for the low burping sound that it made. Amiable and easily tamed, they were kept as a household pet and watch animal by Gungans since prehistoric times. More recently the animals had made their way to off-world pet shops on worlds such as Coruscant. FIX from review: art_eval regen round 1; fixes: F_TOPDOWN, F_NORTH_FACE, F_INCONSISTENT, OWNER_NOTE_IGNORED. Draw the SAME individual animal as the attached reference image (the accepted east view): same stout rotund barrel body, same proportions, same hide colours, markings and skin dimples, same thick tail, same size on the canvas. Show it in rear view, seen from behind at the game camera's angle, the animal facing away from the viewer. A creature sprite for RimWorld: the blarth, a medium-sized amphibious predator of Naboo, kept by the Gungans as an amiable household pet and watch animal. In this view the rear surface faces the viewer: a wide, rounded rump and haunches, the stubby hind legs planted under the body, the hind feet at the bottom, the broad barrel back rising above them, and the thick tail coming toward the camera from the tail base and curling down. The body is as wide and rotund as in the front view, filling the same width on short stubby legs. The head is turned away and hidden behind the bulk of the body, with the toothy reptilian snout pointing away from the viewer. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (the accepted east view): same stout rotund barrel body, same proportions, same hide colours, same scattered ring-shaped dimples and pores, same thick-rooted tail, same size on the canvas. A creature sprite for RimWorld: the blarth, a medium-sized amphibious predator of Naboo, kept by the Gungans as an amiable household pet and watch animal. Show it in rear view, seen from behind at the game camera's angle, the animal facing away from the viewer. In this view the rear surface faces the viewer: the body is the same broad, rotund barrel as in the east and front views, spanning the full width of the east body, with wide rounded haunches and a smoothly arched back. The back is a smooth, unbroken hide surface carrying only the scattered ring-shaped dimples and pores of the east view, in the same pattern and density, in the same hide colour. The stubby hind legs are planted under the body with the hind feet at the bottom. The thick tail root sits between the haunches, as thick as in the east view, and the tail tapers gradually as it curls down toward the camera. The head is turned away and hidden behind the bulk of the body, with the toothy reptilian snout pointing away from the viewer and the eyes hidden. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.",
+  "owner_notes": [],
+  "source_artpipe_job": "arteval_RSW_Blarth__Blarth_Swimming_r3_n",
+  "artpipe_job": "direct_facing_capped_20261215_RSW_Blarth__Blarth_Swimming_n_whole_20261215_r1",
+  "target_texpath": "swanimals/Blarth/Blarth_Swimming",
+  "description_source": "src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Blarth.xml",
+  "drawsize_source": "Current PawnKindDef graphic with exact target_texpath; largest matching life stage"
+}

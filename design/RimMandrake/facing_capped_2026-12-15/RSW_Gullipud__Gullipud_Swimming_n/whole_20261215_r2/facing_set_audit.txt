@@ -1,0 +1,10 @@
+/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/src/RimMandrake/Utils/artpipe/facing_set_audit.py:136: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for pr, pg, pb, pa in small.getdata():
+viewpoint check SKIPPED (--no-llm) — south camera elevation not judged
+file                                            canvas  major   cov%  fringe%       meanRGB
+east.png                                     (256, 256)    238   21.4     0.94    193,131,86
+south.png                                    (256, 256)    207   20.8     1.02    187,132,93
+north.png                                    (256, 256)    207   18.7     0.96    192,130,88
+size spread 14.3%  |  anchor drift 0.4%
+
+PASS — full metric gate green.

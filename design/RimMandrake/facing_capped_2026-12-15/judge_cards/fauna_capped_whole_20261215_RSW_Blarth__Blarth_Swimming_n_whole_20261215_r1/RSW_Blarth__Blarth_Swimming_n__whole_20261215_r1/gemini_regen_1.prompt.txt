@@ -1,0 +1,75 @@
+<!-- version: regen_prompt_edit@v2 -->
+# Task: turn review findings into the next generator prompt
+
+You write the prompt for the NEXT render of one RimWorld sprite. The input has three parts: the subject's description,
+the previous generator prompt (if any), and the review findings that made this render fail. A reroll with the same
+words is a wasted render. So every blocking finding below must become an explicit change in the prompt.
+
+Rules (from `generating-rimworld-sprites` and `rimworld-sprite-facings`):
+- Phrase every change as the state wanted, never as a prohibition. Write "the north view shows the rear: back, tail
+  and haunches, eyes hidden". Do not write "no face on north". Image models condition on the words present.
+- Say the surface, never the compass: "rear view, seen from behind", "front view, eyes toward the viewer".
+- Keep what passed. Name the invariants that must not change: palette, body plan, the features that the review
+  confirmed. Then a fix of one thing does not break another.
+- Some findings reject the ANATOMY (reads as an Earth animal, wrong body). Then the old render must not be the
+  reference image. Say `reference: none`. Build the body from the description and the departures (the visible features
+  that make the subject NOT its nearest Earth animal).
+- A catch item is a dead specimen of the living body, lying on the ground, limp, eyes dull.
+- Transparent background, painterly vanilla RimWorld style, realistic. Value and colour contrast against the ground
+  carry the silhouette.
+- The style has no outlines. Write nothing about an outline, a keyline or a drawn line in your prompt. The queue tool
+  adds the house style text, which says that. For a finding about an outline or a keyline, the change is: "soft painted
+  edges; value and colour contrast carry the silhouette". The queue tool leaves that text out when your prompt itself says "no
+  outlines". Take such words out of the previous prompt.
+
+Return exactly this JSON object (no prose, no code fence):
+
+{
+  "schema": "rm-art-eval/regen@v1",
+  "subject": "<defName>",
+  "edits": [{"finding": "<code>", "change": "<the sentence added or replaced in the prompt>"}],
+  "invariants": ["<what must stay as it is>"],
+  "reference": "keep|none",
+  "prompt": "<the full next generator prompt>"
+}
+
+
+# Subject
+
+{
+ "subject": "RSW_Blarth__Blarth_Swimming_n",
+ "label": "blarth",
+ "template": "creature",
+ "module": "swimmer",
+ "description": "Blarths were medium-sized predators native to the planet Naboo named for the low burping sound that it made. Amiable and easily tamed, they were kept as a household pet and watch animal by Gungans since prehistoric times. More recently the animals had made their way to off-world pet shops on worlds such as Coruscant.",
+ "departures": [],
+ "depends_on": null,
+ "size": {
+  "drawSize": [
+   1.0,
+   1.0
+  ]
+ }
+}
+
+# Previous generator prompt
+
+Draw the SAME individual animal as the attached reference image (its accepted side view): same anatomy, same proportions, same colours and markings, same size on the canvas, seen from the view this job asks for. A creature sprite for RimWorld: the blarth. Blarths were medium-sized predators native to the planet Naboo named for the low burping sound that it made. Amiable and easily tamed, they were kept as a household pet and watch animal by Gungans since prehistoric times. More recently the animals had made their way to off-world pet shops on worlds such as Coruscant. FIX from review: art_eval regen round 1; fixes: F_TOPDOWN, F_NORTH_FACE, F_INCONSISTENT, OWNER_NOTE_IGNORED. Draw the SAME individual animal as the attached reference image (the accepted east view): same stout rotund barrel body, same proportions, same hide colours, markings and skin dimples, same thick tail, same size on the canvas. Show it in rear view, seen from behind at the game camera's angle, the animal facing away from the viewer. A creature sprite for RimWorld: the blarth, a medium-sized amphibious predator of Naboo, kept by the Gungans as an amiable household pet and watch animal. In this view the rear surface faces the viewer: a wide, rounded rump and haunches, the stubby hind legs planted under the body, the hind feet at the bottom, the broad barrel back rising above them, and the thick tail coming toward the camera from the tail base and curling down. The body is as wide and rotund as in the front view, filling the same width on short stubby legs. The head is turned away and hidden behind the bulk of the body, with the toothy reptilian snout pointing away from the viewer. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border. FIX from review: art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT. Draw the SAME individual animal as the attached reference image (the accepted east view): same stout rotund barrel body, same proportions, same hide colours, same scattered ring-shaped dimples and pores, same thick-rooted tail, same size on the canvas. A creature sprite for RimWorld: the blarth, a medium-sized amphibious predator of Naboo, kept by the Gungans as an amiable household pet and watch animal. Show it in rear view, seen from behind at the game camera's angle, the animal facing away from the viewer. In this view the rear surface faces the viewer: the body is the same broad, rotund barrel as in the east and front views, spanning the full width of the east body, with wide rounded haunches and a smoothly arched back. The back is a smooth, unbroken hide surface carrying only the scattered ring-shaped dimples and pores of the east view, in the same pattern and density, in the same hide colour. The stubby hind legs are planted under the body with the hind feet at the bottom. The thick tail root sits between the haunches, as thick as in the east view, and the tail tapers gradually as it curls down toward the camera. The head is turned away and hidden behind the bulk of the body, with the toothy reptilian snout pointing away from the viewer and the eyes hidden. Realistic painterly vanilla RimWorld sprite style, soft painted edges in a deeper shade of the local colour, clean dark outline. Exactly ONE creature, centred, the whole body visible with nothing cut off. Fully transparent background: no ground, no water, no shadow, no text, no border.
+
+# Findings that made this render fail
+
+[
+ {
+  "code": "CANON_MISS",
+  "where": "south.png and east.png (mouth and tongue)",
+  "seen": "The wide toad-like mouth and large flat pink-salmon tongue are clearly shown, but no strands of drool are painted hanging from the mouth or tongue.",
+  "fix": "The south and east facings show fine translucent strands of drool hanging from the wide mouth and lolling pink tongue."
+ },
+ {
+  "code": "CANON_MISS",
+  "where": "south.png and east.png, mouth and tongue",
+  "seen": "Both visible mouths show the tongue but lack the required strands of drool.",
+  "fix": "Fine translucent strands of drool hang visibly from the lips or tongue in the south and east facings."
+ }
+]
+Return only the requested JSON object in the final response. Read the referenced image files with the image-reading tool. Do not edit files, run Claude, launch another model, or inspect any other verdict.

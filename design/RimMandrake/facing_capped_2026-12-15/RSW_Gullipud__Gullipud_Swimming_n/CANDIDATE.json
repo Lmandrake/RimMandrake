@@ -1,0 +1,206 @@
+{
+  "subject": "RSW_Gullipud__Gullipud_Swimming_n",
+  "target_def": "RSW_Gullipud",
+  "target_texpath": "swanimals/Gullipud/Gullipud_Swimming",
+  "status": "CANDIDATE_SET_GENERATED_WITH_VALIDATION_FLAGS",
+  "art_eval_verdict": null,
+  "installed": false,
+  "generator": "built-in image_gen__imagegen",
+  "generation_calls": 3,
+  "generation_failures": 0,
+  "derivation": {
+    "east": "installed swimming east and canon image 2 references",
+    "south": "individually redrawn from new east_raw.png",
+    "north": "individually redrawn from new east_raw.png"
+  },
+  "drawsize": {
+    "adult": 1.0,
+    "juvenile_shared_slot": 0.75,
+    "rule_canvas": [
+      256,
+      256
+    ]
+  },
+  "conformation": "Uniform full-canvas BOX downsample in premultiplied alpha RGBa from native 1254x1254 to 256x256. No rotation, reflection, stretch, recolor or painted water removal. Raw drawings requested no water.",
+  "files": {
+    "east": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east.png",
+      "sha256": "520657b13d4791d3ed1bbae979dc40ec515888685c8504852e58fd06ca3281d8",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt_16": [
+        9,
+        78,
+        247,
+        170
+      ],
+      "alpha_zero_pixels": 50283,
+      "alpha_255_pixels": 0,
+      "corners_clear": true,
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/east_raw.png",
+      "raw_sha256": "f2c90273130001239594b9eb3284e7aa78144b6a70dd6e4bc666fd22e9aa8a9b",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-e12a4d2f-6508-4442-bfc8-e19c450ff6c8.png"
+    },
+    "south": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/south.png",
+      "sha256": "ec5aba46b614232451e7382504a0a728d536d2ab36eb2347d05a6814f126835c",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt_16": [
+        16,
+        75,
+        240,
+        172
+      ],
+      "alpha_zero_pixels": 50186,
+      "alpha_255_pixels": 0,
+      "corners_clear": true,
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/south_raw.png",
+      "raw_sha256": "f4e5a0ba2f636340c5edf4ec1b6c8da34de905f801b76ea3307a749b82408870",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-cad66765-e391-4ef2-82ad-c227776501a1.png"
+    },
+    "north": {
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/north.png",
+      "sha256": "9a6ab9c72e66b67f595ea31846bd28dca1d78d7e3545c37130d261ac3073243b",
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "visible_bbox_alpha_gt_16": [
+        17,
+        67,
+        239,
+        191
+      ],
+      "alpha_zero_pixels": 47527,
+      "alpha_255_pixels": 0,
+      "corners_clear": true,
+      "raw_path": "/home/mandrake/rm/scratch/BENCH/cx-facing-capped-redraw-stubborn-1add332a-1797389460/design/RimMandrake/facing_capped_2026-12-15/RSW_Gullipud__Gullipud_Swimming_n/north_raw.png",
+      "raw_sha256": "c5e6b23023aaac2499ab9cba204b3cc540b2214a15907acbadc9d96c5ba3f2f7",
+      "raw_canvas": [
+        1254,
+        1254
+      ],
+      "generator_path": "/home/mandrake/.codex/generated_images/01a27cdc-f39e-7262-ac4f-3dbdc463e963/exec-ba3d39af-7113-4fab-bd92-20c5c7c3a958.png"
+    }
+  },
+  "validations": {
+    "reference_sprite_validator": {
+      "east": {
+        "exit_code": 1,
+        "log": "validate_east.txt",
+        "result": "REJECT old-reference geometry differs; alpha warning within silhouette"
+      },
+      "south": {
+        "exit_code": 1,
+        "log": "validate_south.txt",
+        "result": "REJECT old-reference geometry differs; alpha warning within silhouette"
+      },
+      "north": {
+        "exit_code": 1,
+        "log": "validate_north.txt",
+        "result": "REJECT old-reference geometry differs; alpha warning within silhouette"
+      }
+    },
+    "facing_set_audit": {
+      "exit_code": 0,
+      "log": "facing_set_audit.txt",
+      "result": "PASS offline metric gates",
+      "major_size_spread_pct": 7.0,
+      "anchor_drift_pct": 8.2,
+      "llm_viewpoint_check": "SKIPPED --no-llm, as instructed"
+    },
+    "facing_scale_lint_elevation_quadruped": {
+      "verdict": "FLAG",
+      "flags": [
+        {
+          "facing": "north",
+          "key": "d_north",
+          "value": 1.348,
+          "band": [
+            0.62626953125,
+            1.20009765625
+          ]
+        },
+        {
+          "facing": "north",
+          "key": "feet",
+          "value": 0.082,
+          "band": [
+            -0.03,
+            0.03
+          ]
+        }
+      ],
+      "fixes": {
+        "north": {
+          "action": "rescale",
+          "scale": 0.7838,
+          "target": 1.0564,
+          "width_after": 0.731,
+          "why": "common S+N factor (keeps N:S width)"
+        },
+        "south": {
+          "action": "rescale",
+          "scale": 0.7838,
+          "target": 0.8264,
+          "width_after": 0.731,
+          "why": "common S+N factor (keeps N:S width)"
+        }
+      },
+      "severity": 0.123,
+      "feet_off": {
+        "north": 0.082
+      },
+      "ratios": {
+        "w_south": 0.933,
+        "e_south": 1.054,
+        "d_south": 1.054,
+        "w_north": 0.933,
+        "e_north": 1.348,
+        "d_north": 1.348,
+        "ns": 1.278,
+        "nsw": 1.0
+      }
+    },
+    "visual_inspection": {
+      "preview": "preview.png",
+      "inspected": true,
+      "display_sizes_px": [
+        256,
+        32
+      ],
+      "observed": "Same peach-orange/cream palette and paddle anatomy. East profile and south front readable. North has no face or eyes but shows too much dorsal back; south adds lateral red shoulder marks and an apex spine. No independent art judge launched."
+    }
+  },
+  "limitations": [
+    "North height 1.348 of east exceeds elevation band upper 1.200; lower anchor +0.082 canvas.",
+    "North camera remains higher/dorsal-looking than requested; no accepted rear-camera result claimed.",
+    "South adds transverse red shoulder markings and an apex spine absent or ambiguous in east master.",
+    "All old-reference geometry validators reject. Whole-set camera/pose correction changes silhouettes; these rejections are preserved, not waived.",
+    "Soft alpha warnings remain inside silhouettes.",
+    "Independent art_eval pending parent; no ACCEPT or round counter modification."
+  ],
+  "retry_setting": {
+    "name": "testing.art_eval.regen_rounds_before_escalate",
+    "value": 3,
+    "revision": 1191,
+    "applied_retries": 0,
+    "reason": "User requested stop after one complete candidate set."
+  }
+}

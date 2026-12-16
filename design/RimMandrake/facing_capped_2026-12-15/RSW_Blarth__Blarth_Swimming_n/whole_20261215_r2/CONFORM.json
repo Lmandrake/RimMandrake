@@ -1,0 +1,72 @@
+{
+  "east": {
+    "input_size": [
+      1254,
+      1254
+    ],
+    "raw_visible_box_alpha_gt16": [
+      17,
+      362,
+      1245,
+      981
+    ],
+    "r1_visible_box_alpha_gt16": [
+      4,
+      75,
+      252,
+      199
+    ],
+    "uniform_scale": 0.20032310177705978,
+    "scaled_size": [
+      246,
+      124
+    ],
+    "placement": [
+      5,
+      75
+    ],
+    "resampling": "Pillow RGBA BOX (premultiplied alpha)",
+    "anchor": "r1 visible bottom row; horizontally centered in r1 visible bbox",
+    "final_visible_box_alpha_gt16": [
+      5,
+      75,
+      251,
+      199
+    ]
+  },
+  "south": {
+    "input_size": [
+      1254,
+      1254
+    ],
+    "raw_visible_box_alpha_gt16": [
+      73,
+      392,
+      1208,
+      1005
+    ],
+    "r1_visible_box_alpha_gt16": [
+      16,
+      80,
+      240,
+      199
+    ],
+    "uniform_scale": 0.19412724306688417,
+    "scaled_size": [
+      220,
+      119
+    ],
+    "placement": [
+      18,
+      80
+    ],
+    "resampling": "Pillow RGBA BOX (premultiplied alpha)",
+    "anchor": "r1 visible bottom row; horizontally centered in r1 visible bbox",
+    "final_visible_box_alpha_gt16": [
+      18,
+      80,
+      238,
+      199
+    ]
+  }
+}
