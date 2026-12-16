@@ -1,0 +1,44 @@
+{
+  "provenance": "Projection of three real detached records read 2026-12-16 PST; retained selector/classifier fields unchanged; live-status, stop and system-cause readings supplied by the test to avoid live calls.",
+  "source_sha256": {
+    "rm-detached-bench-selftest-fix-dig-controls-scene-qoqe-1797164822": "927f1d3379bb655b88eeeffc486b015b2c22739cac77f0656d3ef0a147131604",
+    "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797181473": "5646b408577540c9c7141a31e9bcb9588d096f916355acb9e1df217c9c82479d",
+    "rm-detached-bench-accountplan-fix-undoes-switch-in-four-mi-1795677911": "ab3f2844b7a980974c13026feeff6c0735d0dfc12cd0e80f915697063d670997"
+  },
+  "records": [
+    {
+      "unit": "rm-detached-bench-selftest-fix-dig-controls-scene-qoqe-1797164822",
+      "item": "SELFTEST_FIX_DIG_CONTROLS_SCENE_QOQE",
+      "status": "finished",
+      "result": "success (exited 0)",
+      "env": {
+        "RM_PICKED_ACCOUNT": "steven",
+        "RM_ROUTER_DECIDED": "1",
+        "RM_ATTEMPT_ID": "bf1578afa477416d8156afac1150df5b"
+      }
+    },
+    {
+      "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797181473",
+      "item": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO",
+      "status": "finished",
+      "result": "success (exited 0)",
+      "env": {
+        "RM_CONTROL_MOD": "Pyrelands",
+        "RM_CONTROL_ROLE": "fixer",
+        "RM_CONTROL_STAGE": "in_game",
+        "RM_GAME_INSTANCE": "b",
+        "RM_PICKED_ACCOUNT": "steven",
+        "RM_ROUTER_DECIDED": "1",
+        "RM_ATTEMPT_ID": "026116b08d9244c280f25548ad4d6ec5"
+      }
+    },
+    {
+      "unit": "rm-detached-bench-accountplan-fix-undoes-switch-in-four-mi-1795677911",
+      "item": "ACCOUNTPLAN_FIX_UNDOES_SWITCH_IN_FOUR_MIN",
+      "status": "finished",
+      "result": "success (exited 0)",
+      "next_act_owner": "list_dispatch"
+    }
+  ],
+  "expected_facts_sha256": "c8fcb66a3ea51629535355c7452056fdb60a116f8ba480b2b7760a937fe943a4"
+}

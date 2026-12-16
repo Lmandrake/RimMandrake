@@ -196,14 +196,14 @@ def ledger_items_of(w, ids, closed, now):
     return out
 
 
-def detached_runs(ids):
+def detached_runs(ids, records=None):
     """-> {item: {"live": [units], "ended": [units]}} from the detached-run records (live_status, never a stale record)."""
     import control as C
     import detached_helper as DH
     import run_void as RV
     out = {}
     voids = RV.active()
-    for rec in DH.all_records():
+    for rec in DH.all_records() if records is None else records:
         if rec.get("item") not in ids:
             continue
         st = DH.live_status(rec)
@@ -378,10 +378,15 @@ def gather():
     facts = {"reds": reds, "items": ledger_items(ids) if ids else {}, "runs": {}, "night": night_details()}
     if ids:
         try:    # the run records are read here first: one that cannot be read reads blind, never a crashed tick
-            facts["runs"] = detached_runs(set(ids))
+            import detached_helper as DH
+            torn = []
+            records = list(DH.all_records(unreadable=torn.append))
+            facts["runs"] = detached_runs(set(ids), records=records)
             mods = concept_mods()
             facts["mods"] = mods
-            facts["mod_runs"] = mod_runs(mods)
+            if torn:
+                raise OSError("run record(s) that cannot be read: %s" % ", ".join(sorted(torn)))
+            facts["mod_runs"] = mod_runs(mods, records=records)
         except Exception as e:  # noqa: BLE001  could not look: no fixer launches on a mod's red (decide: blind)
             facts["mods"], facts["mod_runs"] = None, None
             facts["mod_runs_why"] = "%s: %s" % (type(e).__name__, e)

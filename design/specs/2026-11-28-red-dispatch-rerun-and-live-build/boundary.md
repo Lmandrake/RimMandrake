@@ -99,6 +99,10 @@ names. A **mod run** is a live detached run of a mod's own work (a build, a blin
   a-hand-launch-and-a-bundle-never-take-one-ticket). A bundle that ended holds nothing: its fixers start.
 - **an-unreadable-bundle-store-launches-nothing.** A bundle store that cannot be read reads blind and names the cause.
 
+- **gather-reads-run-records-once.** One gather shares one detached-record reading between red ownership and mod
+  ownership; the recorded facts stay identical, a torn record still reads blind, and the next gather reads afresh.
+  `selftest_red_dispatch_build_live.py::t_gather_reads_run_records_once` checks saved real projected records.
+
 ## LIMITS
 
 - `RERUN_S` 1500: the danger is a hung `run_selftests.py` that holds the tick until systemd kills the service

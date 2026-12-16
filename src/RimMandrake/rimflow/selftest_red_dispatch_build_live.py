@@ -387,6 +387,7 @@ def bundle_tick(reds, read_bundles):
     from unittest import mock
     import ops_watch as OW
     import work_bundle as WB
+    import detached_helper as DH
 
     fx, calls, facts = world(reds)
     del fx["facts"]
@@ -397,9 +398,11 @@ def bundle_tick(reds, read_bundles):
     with open(os.path.join(ops, "alarms.json"), "w", encoding="utf-8") as f:
         json.dump(alarms, f)
 
-    with mock.patch.object(OW, "ops_dir", return_value=ops), mock.patch.object(WB, "all_bundles", read_bundles):
+    with mock.patch.object(OW, "ops_dir", return_value=ops), mock.patch.object(WB, "all_bundles", read_bundles), \
+            mock.patch.object(DH, "all_records", lambda **kwargs: iter(())):
         with mock.patch.multiple(RD, ledger_items=lambda ids: facts["items"], night_details=lambda: {},
-                                 detached_runs=lambda ids: {}, concept_mods=lambda: MODS, mod_runs=lambda mods: {},
+                                 detached_runs=lambda ids, records=None: {}, concept_mods=lambda: MODS,
+                                 mod_runs=lambda mods, records=None: {},
                                  game_pause_fact=lambda: {"on": False}, read_role_registry=lambda: {"roles": {}}):
             return RD.tick(CFG, apply=True, fx=fx, now=NOW), calls
 
@@ -479,8 +482,65 @@ def t_a_red_in_a_mod_the_game_work_pause_holds_starts_no_fixer():
     check("a-red-in-a-mod-the-game-work-pause-holds-starts-no-fixer", ok, (r, calls, r2, g1, g2))
 
 
+
+def t_gather_reads_run_records_once():
+    from pathlib import Path
+    from contextlib import ExitStack
+    from unittest import mock
+    import copy
+    import hashlib
+    import control as C
+    import detached_helper as DH
+    import ops_watch as OW
+    import run_void as RV
+    import work_bundle as WB
+    saved = json.loads((Path(HERE) / "fixtures/red_dispatch_gather_records.json").read_text())
+    records = saved["records"]
+    iid = records[0]["item"]
+    calls = []
+    torn = []
+
+    def read_records(root=None, unreadable=None, **kwargs):
+        calls.append(1)
+        if unreadable:
+            for name in torn:
+                unreadable(name)
+        return iter(copy.deepcopy(records))
+
+    with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
+        Path(directory, "alarms.json").write_text(json.dumps({"NIGHTLY_RED:testing.red_recorded": alarm(iid, [PIPE])}))
+        for obj, name, value in (
+            (OW, "ops_dir", lambda: directory),
+            (DH, "all_records", read_records),
+            (DH, "live_status", lambda r: r["status"]),
+            (RV, "active", lambda: {}),
+            (RV, "system_cause", lambda r: None),
+            (C, "run_stop", lambda unit: None),
+            (RD, "ledger_items", lambda ids: {i: {"state": "proposed"} for i in ids}),
+            (RD, "concept_mods", lambda: list(MODS)),
+            (RD, "night_details", lambda: {}),
+            (RD, "game_pause_fact", lambda: None),
+            (RD, "read_role_registry", lambda: {"roles": {}}),
+            (WB, "all_bundles", lambda: {}),
+        ):
+            stack.enter_context(mock.patch.object(obj, name, value))
+        got = RD.gather()
+        digest = hashlib.sha256(json.dumps(got, sort_keys=True).encode()).hexdigest()
+        check("gather-reads-run-records-once: recorded facts preserved",
+              digest == saved["expected_facts_sha256"], (digest, got))
+        check("gather-reads-run-records-once: at most one scan", len(calls) <= 1, len(calls))
+        # The next gather sees fresh input, including a torn record: no persistent snapshot.
+        calls.clear()
+        torn.append("rm-detached-torn.json")
+        bad = RD.gather()
+        check("gather-reads-run-records-once: torn record remains blind",
+              bad["mods"] is None and bad["mod_runs"] is None
+              and "rm-detached-torn.json" in bad["mod_runs_why"] and len(calls) <= 1, bad)
+
+
 def main():
-    tests = (t_a_red_green_on_rerun_starts_no_fixer_and_closes_its_item,
+    tests = (t_gather_reads_run_records_once,
+             t_a_red_green_on_rerun_starts_no_fixer_and_closes_its_item,
              t_a_red_in_a_mod_with_a_live_build_run_starts_no_fixer_and_notes_the_run,
              t_the_run_is_noted_once_not_once_per_tick,
              t_a_red_in_a_finished_mod_with_no_live_run_still_starts_its_fixer,
