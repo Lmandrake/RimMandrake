@@ -17193,3 +17193,12 @@ Outcome: CLEAN
 - what: Read `selftest_control_settings.py` whole beside `control_settings.py`, `2026-11-29-one-control-store/boundary.md`, and `polish.md`. `boundary_check.py` covered 35 of 35 promises. `code_review_status.py check control_settings.py` read CLEAN across 16 pages. `style_door.py` read GREEN across 6 lints. Under `RM_LIVE_SETTINGS_GUARD=1`, all 47 settings promises passed. AST check confirmed all 47 `t_*` tests run in `main()`, with 0 unused functions. `t_the_count_of_mods_at_once_may_be_zero` checks `mod_pipeline.mods_at_once` bounds `[0, 50]` directly and through `pipe set`, matching `control_settings.py:1131`. Found no broken promise, test gap, wrong claim, live write, or waste. Marked clean (`RESULT: 0 left of 2810 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec 16 19:38:49 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `940087ac3 -> 1fc5602cb`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2810 matched`; 2553 read, 257 flagged), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Checking newly arrived upstream commits after landing preflight.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
