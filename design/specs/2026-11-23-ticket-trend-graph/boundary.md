@@ -11,7 +11,8 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
 
 - **the-ledger.** The events of `model.read()`, folded by `model.replay` with its `observe` call; or nothing.
 - **the-run-records.** The detached-run records (`item`, `at`, `ended`, `status`, `live_state`), or nothing.
-- **the-hold-list.** `mod_owner_hold.json`, as it stands now. It is used for all five days.
+- **the-hold-list.** `mod_owner_hold.load()`, as it stands now: his owner holds and every live `pipe off <Mod>` (a
+  Temporary Stop or a standing hold). Nothing starts a ticket on such a mod by program. It is used for all five days.
 - **the-mods.** The mods on the page, and every mod folder with an About.xml (`src/*/*/About/About.xml`).
 
 ## DOES NOT SURVIVE
@@ -38,7 +39,7 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   stale or parked, waiting of both classes plus being worked moves by exactly opened minus closed of both classes; with
   nothing worked either, each class's waiting does (a worked ticket does not wait: `worked-is-run-or-lease`). An event
   after now is not counted.
-- **left-out-tickets-are-named-and-counted.** A ticket is left out when it is on a mod he holds, on an old mod, for a
+- **left-out-tickets-are-named-and-counted.** A ticket is left out when it is on a mod he holds or has stopped, on an old mod, for a
   later version, parked (a wait not come, or a block whose blocker is still open or that names none), or stale (not
   filed, taken up, run or given a check, wait or block in `STALE_DAYS`). The first that is true is its group. A note,
   a re-homing or a program's re-check does not make a ticket fresh. The page prints each group with its count, and how

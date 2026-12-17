@@ -42,7 +42,7 @@ DAY = 86400
 STALE_DAYS = 7
 CLASSES = ("nonmod", "mod")
 GROUPS = ("held", "oldmod", "later", "parked", "stale", "paused", "owed", "handstop")
-GROUP_WORDS = {"held": "on a mod you hold", "oldmod": "on an old mod (not in the mod pipeline)",
+GROUP_WORDS = {"held": "on a mod you hold or stopped", "oldmod": "on an old mod (not in the mod pipeline)",
                "later": "for a later version", "parked": "parked (blocked, or a date not come)",
                "stale": "stale (not filed or worked in %d days)" % STALE_DAYS,
                "paused": "game work held by your game work pause",
@@ -58,12 +58,14 @@ PROGRAM_SEATS = ("RUNNER", "DISPATCHER")
 
 
 def held_mods():
-    """The mods on the owner's hold list (control store owner layer). Raises when it cannot be read."""
+    """The mods held or stopped in the control store, of either layer: his owner holds and every live `pipe off <Mod>`
+    (a Temporary Stop or a standing hold). Nothing starts a ticket on such a mod by program, so it does not wait.
+    Raises when it cannot be read."""
     rf = os.path.join(REPO, "src", "RimMandrake", "rimflow")
     if rf not in sys.path:
         sys.path.insert(0, rf)
     import mod_owner_hold as MOH
-    return {m for m, h in MOH.load().items() if not h.get("control")}
+    return set(MOH.load())
 
 
 def old_mods(page_mods, root=REPO):

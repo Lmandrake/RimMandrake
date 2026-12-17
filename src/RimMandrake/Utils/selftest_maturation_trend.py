@@ -438,13 +438,31 @@ def t_lane_reads_each_shared_setting_once():
     assert npf == {"pause": 1, "mods": 0}, npf
 
 
+def t_held_counts_every_live_hold_and_stop():
+    """the-hold-list (RIMMANDRAKE_READ_THE_75_MOD_TICKETS_NOBODY_IS_ON_ANSWER): a mod held or stopped in the control
+    store is held, whichever layer holds it. On 2026-12-16 held_mods() kept only the owner-layer row (PyrelandsMechanics)
+    and dropped the `pipe off` rows (control=True) of his five Temporary Stops and seven standing holds, so 37 of the
+    page's 75 mod tickets nobody is on sat on a stopped or held mod and nothing could start them."""
+    import mod_owner_hold as MOH
+    keep = MOH.load
+    MOH.load = lambda path=None: {"OwnerHeld": {"mod": "OwnerHeld", "store": True},
+                                  "PipeOff": {"mod": "PipeOff", "control": True, "until": None}}
+    try:
+        got = T.held_mods()
+    finally:
+        MOH.load = keep
+    assert got == {"OwnerHeld", "PipeOff"}, got
+    d = run(BASE + [filed("RIMMANDRAKE_FIX_PYRELANDS_THING", 9, title="Pyrelands: a thing")], held=("Pyrelands",))
+    assert d["where"]["RIMMANDRAKE_FIX_PYRELANDS_THING"] == ("mod", "held"), d["where"]["RIMMANDRAKE_FIX_PYRELANDS_THING"]
+
+
 def main():
     tests = [t_hours_of_five_days, t_stocks_and_flows_by_replay, t_left_out_tickets_are_named_and_counted,
              t_mod_by_the_page_rule_and_unclassed_counted, t_worked_is_run_or_lease, t_replay_matches_the_ledger,
              t_graph_is_one_line_with_six_series, t_four_answers_differ, t_headline_never_reads_as_ready,
              t_waiting_non_mod_count_shows_its_split, t_graph_says_what_it_leaves_out_of_the_block,
              t_one_ticket_one_class_in_graph_and_block, t_waiting_counts_only_what_could_start_now,
-             t_lane_reads_each_shared_setting_once]
+             t_lane_reads_each_shared_setting_once, t_held_counts_every_live_hold_and_stop]
     failed = 0
     for t in tests:
         try:
