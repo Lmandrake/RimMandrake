@@ -17076,3 +17076,12 @@ Outcome: CLEAN
 - what: Read all three files whole beside `companion_guard.py`, `scene.py`, `scene_world.py`, and `game_wait.py`. The updated `boundary.md` now lists all 13 promises, and `boundary_check.py` covers 13 of 13. `code_review_status.py check` reads CLEAN on `companion_guard.py` and `game_wait.py`. `selftest_scene_library.py` passed 22/22 core and 75/75 extra checks, and `selftest_game_wait.py` passed 0 failed. `scene.py help open` printed `open.md`, and `OLD_COMPANION` matches `scene.py:390`. `shared_lists.row_name` matches `rimflow.game_wait.py.json`, and `style_door.py` reads GREEN. Added one minor wording nit to `design/specs/2026-11-23-scene-library/polish.md`. Found no broken promise, test gap, wrong claim, or significant waste. Marked all three files clean (`RESULT: 0 left of 2810 matched`).
 - landed: main (3 clean records, polish.md, and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec 16 17:23:18 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced at `a236f6981f`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2810 matched`; 2553 read, 257 flagged), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No jobs left across kinds 1 through 5 at `a236f6981f`.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
