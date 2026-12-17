@@ -17238,3 +17238,12 @@ Outcome: CLEAN
 - what: Read all three files whole beside `run_peek.py`, `handoff_record.py`, `control.void_books`, and `polish.md`. `boundary_check.py` covered 18 of 18 promises, `code_review_status.py check run_peek.py` read CLEAN, and `style_door.py` read GREEN. Under `RM_LIVE_SETTINGS_GUARD=1`, `selftest_run_peek.py` passed all checks in 0.36 s under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`. Verified full isolation (temp DB, ledger, records, voids, and `shadow_write` test skip) and 0 unused functions. `selftest_shared_lists.py` passed, `row_name` matches, and all listed inputs exist. The stale `conductor.md` header citation is already on `polish.md`. Found no broken promise, test gap, wrong claim, or waste. Marked all three clean (`RESULT: 1 left of 2810 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-scan-selftest (1 file)   Wed Dec 16 20:01:19 PST 2026
+- files: src/RimMandrake/rimflow/selftest_quiet_scan.py
+- result: CLEAN
+- what: Read the updated `selftest_quiet_scan.py` whole beside `quiet_scan.py` and `design/specs/2026-11-24-quiet-scan/boundary.md`. `boundary_check.py` covered 16 of 16 promises, `code_review_status.py check quiet_scan.py` read CLEAN, and `style_door.py` read GREEN. Under `RM_LIVE_SETTINGS_GUARD=1`, all 16 tests passed under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`. AST confirmed all 16 `t_*` tests run in `main()`, with 0 unused functions and isolated temp directories. Verified the added checks for unreadable git in `door_files_doc`, `gather` wiring for `work_desktop_room` and `pause_facts`, and `ends.jsonl` skip hashing. Found no broken promise, test gap, wrong claim, live write, or waste. Marked clean (`RESULT: 0 left of 2810 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
