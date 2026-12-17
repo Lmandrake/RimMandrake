@@ -17877,3 +17877,12 @@ Outcome: CLEAN
 - what: Blind read against `2026-11-30-judge-calibration-folder/boundary.md`, `2026-12-07-keep-judge-authority/boundary.md`, and `stop_rule_calibration.py`. Verified brief hash `ab0efeedbe4f5261` matches `roles/operations.md` and `status()` reads CALIBRATED. Verified 5 planted cases (2 refuse, 3 pass) match `stop_rule_calibration.py` with 5 of 5 green. Verified `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, and `selftest_stop_rule_calibration.py` all pass. Stale `note` wording is already on `2026-12-07-keep-judge-authority/polish.md`. Census: `RESULT: 0 left of 2810 matched`.
 - landed: main (with `OUTSIDE_REVIEWER.jsonl` clean mark)
 - machine: nothing
+
+
+
+## PREFLIGHT   Thu Dec 17 13:39:40 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `bb3b7887b -> a962577044`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2810 matched`; 2552 read, 258 flagged), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 duplicate mod names, 0 missing across 137 audit files). Checking newly arrived upstream commits after landing preflight.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
