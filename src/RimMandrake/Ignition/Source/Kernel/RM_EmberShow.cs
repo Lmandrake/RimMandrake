@@ -59,7 +59,7 @@ namespace RimMandrake.Ignition
         public const double StreakSigma = 1.0 * CellsPerPixel;
         /// <summary>A drawn round piece is SigmaToWidth sigmas wide (the picture's gaussian reaches its edge at 3 sigma).</summary>
         public const double SigmaToWidth = 6.0;
-        public const double StreakSeconds = 0.1, SmokeSeconds = 0.4, SmokyShare = 0.65;
+        public const double StreakSeconds = 0.055, SmokeSeconds = 0.4, SmokyShare = 0.65;
         public const double CoreR = 1.0, CoreG = 244.0 / 255.0, CoreB = 205.0 / 255.0;
         public const double HaloR = 1.0, HaloG = 120.0 / 255.0, HaloB = 20.0 / 255.0;
         public const double SmokeR = 222.0 / 255.0, SmokeG = 216.0 / 255.0, SmokeB = 206.0 / 255.0;
@@ -467,7 +467,7 @@ namespace RimMandrake.Ignition
                 into.Add(new EmberPiece
                 {
                     Kind = EmberPieceKind.Streak, Id = e.Id, X = hx, Z = hz, X2 = tx, Z2 = ty + th * HeightToScreen,
-                    Width = StreakSigma * SigmaToWidth * e.Size, Alpha = Math.Min(1.0, 0.9 * g), R = br, G = bg, B = bb,
+                    Width = StreakSigma * SigmaToWidth * e.Size, Alpha = Math.Min(1.0, 0.55 * g), R = br, G = bg, B = bb,
                 });
             into.Add(Round(EmberPieceKind.Halo, e.Id, hx, hz, HaloSigma * e.Size, 0.15 * g, HaloR, HaloG, HaloB));
             into.Add(Round(EmberPieceKind.Body, e.Id, hx, hz, BodySigma * e.Size, Math.Min(1.0, 1.05 * g), br, bg, bb));

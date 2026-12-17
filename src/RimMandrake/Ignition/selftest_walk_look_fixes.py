@@ -421,10 +421,12 @@ def check_fire_start_mark_organic():
                          and colorsys.rgb_to_hsv(px[x, y][0] / 255.0, px[x, y][1] / 255.0, px[x, y][2] / 255.0)[2] >= 0.6]
             max_r = max((p[0] for p in ember_rgb), default=255)
             mean_g = sum(p[1] for p in ember_rgb) / float(max(1, len(ember_rgb)))
-            check("fire_start_mark_uses_muted_deep_red_coals_not_bright_orange_starburst",
-                  bool(ember_rgb) and max_r <= 165 and mean_g <= 28.0,
-                  "ember max_r=%d mean_g=%.1f (want deep charred-coal crimson max_r<=165, mean_g<=28 so it never glows bright orange under flames)"
-                  % (max_r, mean_g))
+            ember_sats = [colorsys.rgb_to_hsv(p[0] / 255.0, p[1] / 255.0, p[2] / 255.0)[1] for p in ember_rgb]
+            mean_s = sum(ember_sats) / float(max(1, len(ember_sats)))
+            check("fire_start_mark_uses_muted_smoky_ember_coals_not_cherry_red_reticle",
+                  bool(ember_rgb) and max_r <= 170 and 42.0 <= mean_g <= 95.0 and mean_s <= 0.72,
+                  "ember max_r=%d mean_g=%.1f mean_s=%.3f (want muted smoky ember-coal tone max_r<=170, 42<=mean_g<=95, mean_s<=0.72, never 96%% cherry-red paint or bright orange starburst)"
+                  % (max_r, mean_g, mean_s))
             core35_ember = sum(
                 1 for y in range(h) for x in range(w)
                 if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= 0.35 * (w / 2.0)
@@ -573,6 +575,24 @@ def check_run12_walk_look_fixes():
           "Soot.cs RM_PawnSootDrawer must union BodyGraphic with worn torso apparel graphics (Parka/Duster/Jacket)")
 
 
+def check_run13_walk_look_fixes():
+    # Run 13 Station 2 Plumes: campfire trickle at 8.5/s packed ~11 embers into a tiny cluster with bright 0.1s streaks
+    # having a 0.15 tail floor, forming a star-map web. Keep campfire trickle moderate and MakeStreak tapered to 0 at tail.
+    ftxt = open(FIRE_GAME_CS, encoding="utf-8").read()
+    mh = re.search(r"HearthTricklePerSecond\s*=\s*([0-9.]+)", ftxt)
+    ht = float(mh.group(1)) if mh else 99.0
+    check("campfire_ember_trickle_avoids_dense_star_map_cluster",
+          2.0 <= ht <= 4.5,
+          "Fire.cs HearthTricklePerSecond=%.2f (want 2.0..4.5 so single campfire throws spaced drifting sparks, not an 11-spark cluster)" % ht)
+
+    ctxt = open(COMPS_GAME_CS, encoding="utf-8").read()
+    ms = re.search(r"static\s+Texture2D\s+MakeStreak\([^)]*\)\s*\{(.*?)\n        \}", ctxt, re.S)
+    ms_body = ms.group(1) if ms else ""
+    check("ember_streak_texture_tapers_smoothly_to_zero_at_tail",
+          bool(ms_body) and "0.15f +" not in ms_body and "q * q * q" in ms_body,
+          "Comps.cs MakeStreak must taper cleanly to 0 at tail (q*q*q, no flat 0.15f tail floor)")
+
+
 def main():
     check_fixtures()
     check_tar_smoke_colour()
@@ -585,6 +605,7 @@ def main():
     check_shut_room_haze_isolation()
     check_run11_walk_look_fixes()
     check_run12_walk_look_fixes()
+    check_run13_walk_look_fixes()
     check_walk_stage_prose()
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_look_fixes: %s (%d of %d)" % ("FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))

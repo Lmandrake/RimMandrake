@@ -333,7 +333,7 @@ namespace RimMandrake.Ignition
                 for (int x = 0; x < w; x++)
                 {
                     float q = x / (float)(w - 1);                    // 0 tail .. 1 head
-                    float along = (0.15f + 0.85f * q * q) * Mathf.Clamp01((1f - q) * 12f + 0.35f);
+                    float along = q * q * q * Mathf.Clamp01((1f - q) * 12f + 0.35f);
                     float across = Mathf.Exp(-(y - c) * (y - c) / (2f * sigma * sigma));
                     float a = along * across;
                     if (a < 0.012f || x == 0 || x == w - 1) a = 0f;

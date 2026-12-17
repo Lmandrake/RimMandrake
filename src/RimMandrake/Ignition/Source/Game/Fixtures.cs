@@ -2,7 +2,9 @@
 // (design/concepts/Ignition/contracts.md), so a scene drives the mod with a placed thing and never with a live write.
 // One comp class serves every fixture; its props name the kind and the parameters of the row in runtime_surface.md.
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using RimWorld;
 using Verse;
 
@@ -85,6 +87,87 @@ namespace RimMandrake.Ignition
                 removed++;
             }
             return removed;
+        }
+
+        /// <summary>Stage-build helper (walk_dense_stage.py via jawa/static_call): clear ghost mapgen natural-pond
+        /// bodies and dry bed hollows recorded by FlowWorks' RM_MapComponent_Excavation before stage_map.make flattened
+        /// the terrain to Granite_Rough (walk_look_arrival_1 Run 13 Station 4 Red sky: ghost pond Body 1 drew a black
+        /// depth rim at z=76, x=148..152). Uses reflection so Ignition keeps zero compile-time dependency on FlowWorks;
+        /// returns 0 when FlowWorks is absent or already clean.</summary>
+        public static int ClearForeignStageBedsForStage(Map map)
+        {
+            if (map == null || map.components == null) return 0;
+            const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+            object ex = null;
+            for (int i = 0; i < map.components.Count; i++)
+            {
+                object c = map.components[i];
+                if (c != null && c.GetType().FullName == "RimMandrake.FlowWorks.RM_MapComponent_Excavation")
+                {
+                    ex = c;
+                    break;
+                }
+            }
+            if (ex == null) return 0;
+            Type t = ex.GetType();
+            int cleared = 0;
+            object stock = t.GetField("stock", Flags)?.GetValue(ex);
+            if (stock != null)
+            {
+                Type st = stock.GetType();
+                if (st.GetField("bodies", Flags)?.GetValue(stock) is IList bodies && bodies.Count > 0)
+                {
+                    cleared += bodies.Count;
+                    bodies.Clear();
+                }
+                if (st.GetField("cellToBody", Flags)?.GetValue(stock) is IDictionary c2b && c2b.Count > 0)
+                {
+                    cleared += c2b.Count;
+                    c2b.Clear();
+                }
+                if (st.GetField("byId", Flags)?.GetValue(stock) is IDictionary byId && byId.Count > 0)
+                {
+                    cleared += byId.Count;
+                    byId.Clear();
+                }
+                FieldInfo fDirty = st.GetField("indexDirty", Flags);
+                if (fDirty != null && fDirty.FieldType == typeof(bool)) fDirty.SetValue(stock, false);
+            }
+            string[] byteGrids = { "bedGrid", "bedRecord" };
+            for (int g = 0; g < byteGrids.Length; g++)
+            {
+                if (t.GetField(byteGrids[g], Flags)?.GetValue(ex) is byte[] arr)
+                {
+                    int nz = 0;
+                    for (int k = 0; k < arr.Length; k++) if (arr[k] != 0) nz++;
+                    if (nz > 0)
+                    {
+                        cleared += nz;
+                        Array.Clear(arr, 0, arr.Length);
+                    }
+                }
+            }
+            FieldInfo fCount = t.GetField("bedCellCount", Flags);
+            if (fCount != null && fCount.GetValue(ex) is int bc && bc != 0)
+            {
+                cleared += bc;
+                fCount.SetValue(ex, 0);
+            }
+            string[] dicts = { "originalTerrain", "sunkFloor", "pondMudSince", "detachedBedCells" };
+            for (int d = 0; d < dicts.Length; d++)
+            {
+                if (t.GetField(dicts[d], Flags)?.GetValue(ex) is IDictionary dict && dict.Count > 0)
+                {
+                    cleared += dict.Count;
+                    dict.Clear();
+                }
+            }
+            if (cleared > 0)
+            {
+                t.GetMethod("BumpClimbGeneration", Flags, null, Type.EmptyTypes, null)?.Invoke(ex, null);
+                map.mapDrawer?.RegenerateEverythingNow();
+            }
+            return cleared;
         }
 
         public List<IntVec3> Rect(int shift = 0, Map onMap = null)

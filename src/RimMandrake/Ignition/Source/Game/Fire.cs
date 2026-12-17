@@ -404,7 +404,7 @@ namespace RimMandrake.Ignition
         /// <summary>The drawn trickle and log pops of a campfire (ember_mockup.py: 12 a second in all with the kernel's own
         /// sparks, and a pop of 4 to 8 about every 0.6 s), scaled for a smaller flame by its heat output against a campfire's
         /// 21/s (never under ShowMinScale); a burning pawn and a burning thing the front cannot hold throw fewer.</summary>
-        public const double HearthTricklePerSecond = 8.5, HearthPopsPerSecond = 1.6, ShowMinScale = 0.3;
+        public const double HearthTricklePerSecond = 3.5, HearthPopsPerSecond = 0.8, ShowMinScale = 0.3;
         public const double AttachedTricklePerSecond = 5.0, AttachedPopsPerSecond = 0.8;
         public const double ThingTricklePerSecond = 3.0, ThingPopsPerSecond = 0.4;
         /// <summary>A burning tree, brush or wooden wall pops now and then (wood cracks); grass does not.</summary>

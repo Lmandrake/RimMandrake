@@ -351,6 +351,25 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertEqual(landsShow.Arcs + landsShow.Duds, landsDrawn,
                     "maxBirthTick clamps every restored Lands arc and dud to <= now (" + landsDrawn + "/" + (landsShow.Arcs + landsShow.Duds) + ")");
             });
+
+            t.RunCase("ember_look/streaks_stay_short_and_soft_not_star_map_webs", () =>
+            {
+                // Run 13 Station 2 Plumes: long 0.1 s high-alpha (0.9) streaks over a dense campfire cluster joined
+                // neighboring sparks into a branching constellation / star-map shape. Keep each streak a short, soft
+                // motion hint behind its head.
+                TestRunner.AssertTrue(RM_EmberShow.StreakSeconds <= 0.06,
+                    "StreakSeconds stays short (<= 0.06 s, got " + RM_EmberShow.StreakSeconds.ToString("0.000") + ")");
+                var show = new RM_EmberShow(51UL);
+                Vec2 air = RM_EmberShow.AirOf(new WindSample(RM_WindLevels.Ordinary, 0.0), false);
+                show.WarmStart(1357.0, 144.0, 6.5, 6.5, 4.0, air);
+                var pieces = new List<EmberPiece>();
+                show.Frame(null, 1357.0, pieces);
+                var streaks = pieces.Where(p => p.Kind == EmberPieceKind.Streak).ToList();
+                TestRunner.AssertTrue(streaks.Count > 0, "rising embers still emit short motion streaks");
+                double maxAlpha = streaks.Max(p => p.Alpha);
+                TestRunner.AssertTrue(maxAlpha <= 0.60,
+                    "streak alpha stays soft (<= 0.60, got " + maxAlpha.ToString("0.000") + ") so nearby sparks never look joined by solid bars");
+            });
         }
 
         private static double Hue(double r, double g, double b)

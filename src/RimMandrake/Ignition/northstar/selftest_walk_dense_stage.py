@@ -263,13 +263,16 @@ def check_despawn_undestroyables():
     order = [t for t, _ in fb.calls if t in ("jawa/static_call", "rimworld/pause_game", "rimworld/save_game")]
     check("despawns_undestroyables_and_resaves_when_removed",
           rc == 0
-          and len(scalls) == 1
+          and len(scalls) == 2
           and scalls[0].get("type") == "RimMandrake.Ignition.RM_CompAirFixture"
           and scalls[0].get("method") == "DespawnUndestroyablesForStage"
           and scalls[0].get("args") == "current"
+          and scalls[1].get("type") == "RimMandrake.Ignition.RM_CompAirFixture"
+          and scalls[1].get("method") == "ClearForeignStageBedsForStage"
+          and scalls[1].get("args") == "current"
           and len(pauses) == 1 and pauses[0].get("pause") is True
           and saves == [{"saveName": "RM_Stage_ArchSmall_dense"}]
-          and order == ["jawa/static_call", "rimworld/pause_game", "rimworld/save_game"],
+          and order == ["jawa/static_call", "jawa/static_call", "rimworld/pause_game", "rimworld/save_game"],
           (rc, scalls, pauses, saves, order))
 
     # 2. When 0 undestroyables remain, static_call still runs and no redundant re-save occurs.
@@ -354,6 +357,120 @@ namespace RimMandrake.Ignition
 }
 """.replace("METHOD_BODY", method(fixtures_cs, sig))
         check("despawn_undestroyables_cs_only_vanishes_spawned_non_pawn_undestroyables", run_cs(probe), "C# probe failed")
+
+    # 5. Run 13 Station 4 Red sky: FlowWorks ghost dry pond hollows left after stage_map.make flattens mapgen water.
+    # walk_dense_stage must call ClearForeignStageBedsForStage and re-save when ghost beds were cleared.
+    bed_sig = "public static int ClearForeignStageBedsForStage(Map map)"
+    has_bed_sig = bed_sig in fixtures_cs
+    check("fixtures_defines_clear_foreign_stage_beds_for_stage", has_bed_sig, bed_sig)
+    fb_bed = FakeBridge([{"success": True, "state": {"programState": "Entry", "longEventPending": False}}])
+    orig_call = fb_bed.call
+
+    def _wrapped_call(tool, args=None, check=True):
+        if tool == "jawa/static_call":
+            a = dict(args or {})
+            fb_bed.calls.append((tool, a))
+            if a.get("method") == "ClearForeignStageBedsForStage":
+                return {"success": True, "result": "5"}
+            return {"success": True, "result": "0"}
+        return orig_call(tool, args=args, check=check)
+
+    fb_bed.call = _wrapped_call
+    with patch.object(SM, "connect", return_value=fb_bed), \
+         patch.object(SM, "make", return_value=0):
+        rc_bed = WDS.main(["--game", "ArchSmall"])
+    bed_methods = [a.get("method") for t, a in fb_bed.calls if t == "jawa/static_call"]
+    bed_saves = [a for t, a in fb_bed.calls if t == "rimworld/save_game"]
+    check("walk_dense_stage_clears_foreign_stage_beds_and_resaves_when_found",
+          rc_bed == 0 and "ClearForeignStageBedsForStage" in bed_methods and bed_saves == [{"saveName": "RM_Stage_ArchSmall_dense"}],
+          (rc_bed, bed_methods, bed_saves))
+    if has_bed_sig:
+        bed_probe = r"""
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using RimMandrake.Ignition;
+
+int fails = 0;
+var map = new Map();
+var ex = new RimMandrake.FlowWorks.RM_MapComponent_Excavation();
+ex.SeedGhostLake();
+map.components.Add(ex);
+
+int cleared = FixtureHost.ClearForeignStageBedsForStage(map);
+if (cleared <= 0) { Console.WriteLine("FAIL cleared=" + cleared); fails++; }
+if (ex.BodyCount() != 0) { Console.WriteLine("FAIL bodies remain=" + ex.BodyCount()); fails++; }
+if (ex.NonZeroBeds() != 0) { Console.WriteLine("FAIL bed cells remain=" + ex.NonZeroBeds()); fails++; }
+if (ex.BedCellCount() != 0) { Console.WriteLine("FAIL bedCellCount=" + ex.BedCellCount()); fails++; }
+if (ex.ClimbBumps != 1) { Console.WriteLine("FAIL ClimbBumps=" + ex.ClimbBumps); fails++; }
+if (map.mapDrawer.RegenCalls != 1) { Console.WriteLine("FAIL RegenCalls=" + map.mapDrawer.RegenCalls); fails++; }
+
+// Idempotent on second call (nothing left to clear, no redundant regen)
+int cleared2 = FixtureHost.ClearForeignStageBedsForStage(map);
+if (cleared2 != 0) { Console.WriteLine("FAIL second call cleared=" + cleared2); fails++; }
+
+// Safe no-op when FlowWorks is absent
+var emptyMap = new Map();
+if (FixtureHost.ClearForeignStageBedsForStage(emptyMap) != 0) { Console.WriteLine("FAIL emptyMap"); fails++; }
+if (FixtureHost.ClearForeignStageBedsForStage(null) != 0) { Console.WriteLine("FAIL null"); fails++; }
+return fails == 0 ? 0 : 1;
+
+namespace RimMandrake.FlowWorks
+{
+    public class FakeStock
+    {
+        private List<object> bodies = new List<object>();
+        private Dictionary<int, int> cellToBody = new Dictionary<int, int>();
+        private Dictionary<int, object> byId = new Dictionary<int, object>();
+        private bool indexDirty = true;
+        public void Seed() { bodies.Add(new object()); cellToBody[148] = 1; byId[1] = bodies[0]; }
+        public int Count => bodies.Count + cellToBody.Count + byId.Count;
+    }
+    public class RM_MapComponent_Excavation
+    {
+        private FakeStock stock = new FakeStock();
+        private byte[] bedGrid = new byte[16];
+        private byte[] bedRecord = new byte[16];
+        private int bedCellCount = 3;
+        private Dictionary<int, object> originalTerrain = new Dictionary<int, object>();
+        private Dictionary<int, object> sunkFloor = new Dictionary<int, object>();
+        private Dictionary<int, int> pondMudSince = new Dictionary<int, int>();
+        private Dictionary<int, int> detachedBedCells = new Dictionary<int, int>();
+        public int ClimbBumps;
+        public void SeedGhostLake()
+        {
+            stock.Seed();
+            bedGrid[1] = 2; bedGrid[2] = 2; bedGrid[3] = 2;
+            bedRecord[1] = 2; bedRecord[2] = 2; bedRecord[3] = 2;
+            originalTerrain[1] = "WaterShallow";
+            sunkFloor[2] = "Soil";
+            pondMudSince[3] = 100;
+            detachedBedCells[1] = 1;
+        }
+        public void BumpClimbGeneration() { ClimbBumps++; }
+        public int BodyCount() => stock.Count + originalTerrain.Count + sunkFloor.Count + pondMudSince.Count + detachedBedCells.Count;
+        public int NonZeroBeds()
+        {
+            int n = 0;
+            for (int i = 0; i < bedGrid.Length; i++) if (bedGrid[i] != 0 || bedRecord[i] != 0) n++;
+            return n;
+        }
+        public int BedCellCount() => bedCellCount;
+    }
+}
+
+namespace RimMandrake.Ignition
+{
+    public class MapDrawer { public int RegenCalls; public void RegenerateEverythingNow() { RegenCalls++; } }
+    public class Map { public List<object> components = new List<object>(); public MapDrawer mapDrawer = new MapDrawer(); }
+    public static class FixtureHost
+    {
+        METHOD_BODY
+    }
+}
+""".replace("METHOD_BODY", method(fixtures_cs, bed_sig))
+        check("clear_foreign_stage_beds_cs_wipes_ghost_lake_beds_and_regenerates_mesh", run_cs(bed_probe), "C# bed probe failed")
 
 
 def check_walk_stage_declares_fires_and_smoky_sky_and_rebuilds_past_dec12():

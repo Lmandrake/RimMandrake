@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """make_fire_start_mark_texture.py -- writes the ground scorch & glowing-ember mark of RM_FireStartMark (bar fire_start_mark).
 
-An organic charred ground scorch ringed with softly glowing embers and a warm ember-coal core on a transparent ground:
-stands out clearly on grey ash and brown soil (>= 15% opaque ember pixels for selftest_fire_start_mark_visible.py)
-without looking like a flat black-outlined UI target badge or poking a hard orange tab under live flames
-(walk_look_arrival_1.json, Stations 2 & 9). Dedicated art can replace it through `art install`.
+An organic dark charred ground scorch with irregularly scattered, ash-crusted smoldering coal nuggets around a hollow
+charred pit on a transparent ground: stands out clearly on grey ash and brown soil (>= 15% opaque ember pixels for
+selftest_fire_start_mark_visible.py) without looking like a bright cherry-red target reticle or flat UI badge
+(walk_look_arrival_1.json, Stations 1, 2 & 9). Dedicated art can replace it through `art install`.
 
     python3 src/RimMandrake/Ignition/make_fire_start_mark_texture.py <out.png>
     python3 src/RimMandrake/Utils/art/art.py install Ignition Things/Misc/RM_FireStartMark.png --file <out.png> \
@@ -51,36 +51,35 @@ def _smooth(v):
     return v * v * (3.0 - 2.0 * v)
 
 
-# Asymmetric scattered pockets of smoldering coal nuggets around a wide dark charred pit,
-# separated by irregular dark charcoal gaps (5/16 dark angular sectors) so the mark reads
-# as a dark scorched ring of broken coals in the ground, never a flat red disc or sticker.
-# Tuple format: (angle_deg, radius, rx, ry, rot_deg)
+# Irregular, asymmetric scattering of small craggy smoldering coal nuggets at varied radii (0.48..0.78) separated by
+# wide dark charcoal gaps (>= 6 dark angular sectors) and deep charred fissures so the mark reads as charred ground
+# with broken smoldering coals, never a symmetric four-arc target reticle. Tuple: (angle_deg, radius, rx, ry, rot_deg)
 COALS = (
     # Pocket 1 (E)
-    ( 10, 0.67, 0.21, 0.14,  24),
-    ( 24, 0.74, 0.21, 0.14, -34),
-    ( 38, 0.63, 0.21, 0.14,  56),
-    ( 24, 0.55, 0.16, 0.11, -14),
+    ( 14, 0.64, 0.21, 0.14,  24),
+    ( 26, 0.74, 0.20, 0.14, -34),
+    ( 34, 0.56, 0.20, 0.14,  54),
+    ( 20, 0.50, 0.18, 0.12, -16),
     # Pocket 2 (SSE)
-    ( 90, 0.70, 0.22, 0.15, -22),
-    (104, 0.63, 0.21, 0.14,  42),
-    (116, 0.75, 0.20, 0.14, -48),
-    ( 98, 0.77, 0.18, 0.12,  18),
-    # Pocket 3 (SW)
-    (166, 0.68, 0.22, 0.15,  20),
-    (178, 0.75, 0.21, 0.14, -30),
-    (190, 0.63, 0.21, 0.14,  64),
-    (174, 0.56, 0.16, 0.11, -18),
+    ( 92, 0.68, 0.21, 0.14, -22),
+    (104, 0.56, 0.20, 0.14,  44),
+    (112, 0.74, 0.20, 0.14, -48),
+    ( 98, 0.76, 0.18, 0.12,  18),
+    # Pocket 3 (WSW)
+    (170, 0.66, 0.21, 0.14,  20),
+    (182, 0.74, 0.20, 0.14, -30),
+    (190, 0.56, 0.20, 0.14,  62),
+    (176, 0.50, 0.18, 0.12, -18),
     # Pocket 4 (NW)
-    (240, 0.71, 0.22, 0.15, -18),
-    (254, 0.63, 0.22, 0.15,  38),
-    (268, 0.74, 0.21, 0.14, -44),
-    (250, 0.77, 0.18, 0.12,  14),
+    (246, 0.68, 0.21, 0.14, -20),
+    (258, 0.56, 0.20, 0.14,  38),
+    (266, 0.74, 0.20, 0.14, -44),
+    (252, 0.76, 0.18, 0.12,  14),
     # Pocket 5 (NNE)
-    (318, 0.70, 0.21, 0.14,  34),
-    (330, 0.63, 0.21, 0.14, -26),
-    (340, 0.74, 0.20, 0.13,  50),
-    (326, 0.77, 0.17, 0.11, -52),
+    (320, 0.66, 0.20, 0.14,  34),
+    (332, 0.56, 0.20, 0.14, -26),
+    (338, 0.74, 0.19, 0.13,  50),
+    (326, 0.76, 0.17, 0.12, -52),
 )
 
 
@@ -89,7 +88,7 @@ def build():
     px = img.load()
     c = (N - 1) / 2.0
     max_r = c - 1.5
-    scale = 1.22
+    scale = 1.26
     coal_specs = []
     for adeg, rad, rx, ry, rot in COALS:
         a = math.radians(adeg)
@@ -111,15 +110,15 @@ def build():
             n_fine = _vnoise(dx + 7.3, dy + 5.9, 18.0, 53)
             n_grain = _vnoise(dx + 2.4, dy + 9.1, 32.0, 137)
 
-            # Soft ragged charred-earth scorch bed fading smoothly into soil (Transparent shader; no Cutout rim).
+            # Ragged dark charred-earth scorch bed fading softly into soil (Transparent shader; no Cutout rim).
             rr_outer = r + 0.16 * n_edge + 0.09 * n_lobe + 0.05 * n_lobe2
             scorch = _smooth((1.05 - rr_outer) / 0.22)
             if scorch <= 0.01:
                 continue
 
-            # Domain-warped coordinates so coal chunks look rough, craggy, and fractured by dark charcoal fissures.
-            wx = dx + 0.125 * (_fbm(dx + 2.1, dy + 5.4, 37) - 0.5)
-            wy = dy + 0.125 * (_fbm(dx + 7.2, dy + 1.3, 47) - 0.5)
+            # Domain-warped coordinates + high-frequency rock-fissure cracks so every coal looks rough and fractured.
+            wx = dx + 0.14 * (_fbm(dx + 2.1, dy + 5.4, 37) - 0.5)
+            wy = dy + 0.14 * (_fbm(dx + 7.2, dy + 1.3, 47) - 0.5)
 
             best = -1.0
             for cx0, cy0, rx, ry, cr0, sr0 in coal_specs:
@@ -131,46 +130,50 @@ def build():
                 if v > best:
                     best = v
 
-            crag = 0.24 * (_vnoise(wx + 4.1, wy + 8.3, 20.0, 73) - 0.5)
-            ridge = 1.0 - abs(2.0 * _vnoise(wx + 6.3, wy + 2.7, 17.5, 101) - 1.0)
-            fissure = 0.46 * _smooth((ridge - 0.55) / 0.34)
+            crag = 0.24 * (_vnoise(wx + 4.1, wy + 8.3, 22.0, 73) - 0.5)
+            ridge = 1.0 - abs(2.0 * _vnoise(wx + 6.3, wy + 2.7, 19.0, 101) - 1.0)
+            fissure = 0.52 * _smooth((ridge - 0.50) / 0.34)
             coal_val = best + crag - fissure
 
-            # Warped organic inner/outer falloff: strictly hollow dark charred pit inside r <= 0.35 (0 ember px),
-            # fractured deep-crimson coals in the broken ring, and ragged dark charred earth rim outside ~0.84.
+            # Strictly hollow dark charred pit inside r <= 0.35 (0 ember px), broken smoldering coals in the ring,
+            # and ragged dark charred soil outside ~0.84.
             r_in_w = r + 0.05 * n_edge
             r_out_w = r + 0.07 * n_edge + 0.04 * n_lobe
-            inner_fade = _smooth((r_in_w - 0.37) / 0.075)
-            outer_fade = _smooth((0.86 - r_out_w) / 0.085)
+            inner_fade = _smooth((r_in_w - 0.38) / 0.075)
+            outer_fade = _smooth((0.85 - r_out_w) / 0.085)
             coal_val = -1.0 + (coal_val + 1.0) * inner_fade * outer_fade
             if r <= 0.35:
                 coal_val = -1.0
 
-            # Soft dark burnt-charcoal crust halo around each coal nugget + muted deep-crimson coal heart.
-            halo = _smooth((coal_val + 0.48) / 0.44)
-            ember = _smooth((coal_val + 0.13) / 0.12)
+            # Internal coal shading: dark charcoal crust -> dim rusty rim -> warm muted smoldering ember heart.
+            halo = _smooth((coal_val + 0.46) / 0.40)
+            ember = _smooth((coal_val + 0.19) / 0.12)
+            heart = _smooth((coal_val - 0.02) / 0.24)
 
-            # Deep dark charred charcoal scorch bed: heavy dark charred pit in the center + ragged dark outer rim.
-            outer_soot = _smooth((rr_outer - 0.08) / 0.18) * scorch * (0.82 + 0.15 * n_coal)
-            center_soot = _smooth((0.50 - rr_outer) / 0.22) * (0.78 + 0.15 * n_coal)
+            # Dark charred scorch bed (heavy center pit + irregular dark charred earth around the coals).
+            outer_soot = _smooth((rr_outer - 0.08) / 0.18) * scorch * (0.80 + 0.15 * n_coal)
+            center_soot = _smooth((0.50 - rr_outer) / 0.22) * (0.78 + 0.14 * n_coal)
             soot_alpha = _clamp(max(outer_soot, center_soot))
 
-            # Subtle semi-translucent smoldering coals (alpha 0.508..0.542 >= 0.50 for T_FIRE_START_MARK_VISIBLE)
-            # nestled in heavier dark charcoal so the mark reads dark and grounded even under RimWorld firelight.
-            coal_alpha = 0.508 + 0.034 * n_fine
-            bed_alpha = soot_alpha * (1.0 - 0.45 * ember)
+            # Subtle semi-translucent smoldering coals (alpha 0.51..0.545 >= 0.50 for T_FIRE_START_MARK_VISIBLE)
+            # nestled in heavier dark charcoal so the mark reads dark and grounded even under live flames.
+            coal_alpha = 0.510 + 0.034 * n_fine
+            bed_alpha = soot_alpha * (1.0 - 0.44 * ember)
             alpha = _clamp(max(bed_alpha, ember * coal_alpha))
             if alpha <= 0.01:
                 continue
 
-            # Charred earth (14..28) -> dark ember crust (52, 14, 7) -> muted deep crimson coal (155..161, 15..22, 6..9)
-            # (HSV v ~ 0.62 >= 0.60, s ~ 0.94 >= 0.50, low green so warm firelight never shifts it into an orange blob).
-            char_r = 15 + 13 * n_fine + 5 * (n_grain - 0.5)
-            char_g = 12 + 10 * n_fine + 4 * (n_grain - 0.5)
-            char_b = 10 + 9 * n_fine + 3 * (n_grain - 0.5)
-            cr = char_r + (52 - char_r) * halo + (156 + 6 * n_grain - 52) * ember
-            cg = char_g + (14 - char_g) * halo + (16 + 7 * n_fine - 14) * ember
-            cb = char_b + (7 - char_b) * halo + (6 + 3 * n_grain - 7) * ember
+            # Charred earth (16..28) -> dark burnt-umber crust (46, 28, 20) -> warm muted ember-rust (156..164, 62..78, 46..56)
+            # (HSV v ~ 0.62 >= 0.60, s ~ 0.67 >= 0.50, warm smoky amber-rust hue ~10-14 deg; never 96% cherry red).
+            char_r = 16 + 12 * n_fine + 5 * (n_grain - 0.5)
+            char_g = 14 + 10 * n_fine + 4 * (n_grain - 0.5)
+            char_b = 12 + 8 * n_fine + 3 * (n_grain - 0.5)
+            ember_r = 158 + 7 * heart + 4 * n_grain
+            ember_g = 64 + 14 * heart + 6 * n_fine
+            ember_b = 46 + 8 * heart + 4 * n_grain
+            cr = char_r + (46 - char_r) * halo + (ember_r - 46) * ember
+            cg = char_g + (28 - char_g) * halo + (ember_g - 28) * ember
+            cb = char_b + (20 - char_b) * halo + (ember_b - 20) * ember
             px[x, y] = (int(_clamp(cr, 0, 255)), int(_clamp(cg, 0, 255)), int(_clamp(cb, 0, 255)),
                         int(_clamp(alpha * 255, 0, 255)))
 

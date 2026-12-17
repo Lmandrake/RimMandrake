@@ -311,6 +311,50 @@ def whole_fire_and_red_sun_cases():
                  if grp == "things" and spec.get("thing") == "Wall"]
         case("wk_red_sun omits stray 1x1 granite stub wall", not walls, walls)
 
+    # Run 13 Station 2 Plumes (3 of 3 passes): sc_plumes sent lighter (Stomp) on Goto (2, 2) at +450, walking
+    # straight across Campfire (5, 5) at the +600 save so Stomp hid the campfire logs and half its flame.
+    case("walk_turn_north replaces sc_plumes with wk_plumes in its exact slot",
+         "wk_plumes" in W.MEMBERS and "sc_plumes" not in W.MEMBERS,
+         W.MEMBERS)
+    if "wk_plumes" in W.MEMBERS:
+        import wk_plumes as WP
+        import sc_plumes as SP
+        import dn_turn_north as DN
+        fs_p = TimedSession()
+        got_p, _ = dense.collect_all(fs_p, [WP], real_run=fs_p.play, margin=W.MARGIN)
+        case("wk_plumes runs with no error", not got_p[WP.SCENE][2], got_p[WP.SCENE][2])
+        case("wk_plumes keeps sc_plumes STATION size and member index",
+             WP.STATION == SP.STATION and W.MEMBERS.index("wk_plumes") == DN.MEMBERS.index("sc_plumes"),
+             (WP.STATION, SP.STATION))
+        o_p = fs_p.rect[:2]
+        tag_p = WP.SCENE + "_"
+        hold_abs = (o_p[0] + WP.LIGHTER_HOLD[0], o_p[1] + WP.LIGHTER_HOLD[1])
+        hold_face = (hold_abs[0], hold_abs[1] - 1)
+        camp_dist = ((WP.LIGHTER_HOLD[0] - SP.FIRE[0]) ** 2 + (WP.LIGHTER_HOLD[1] - SP.FIRE[1]) ** 2) ** 0.5
+        p_jobs = [(t, a[1], k.get("cell")) for t, verb, a, k in fs_p.timed
+                  if t < V.SAVE_AT and verb == "job" and len(a) > 1 and a[0] == tag_p + "lighter"]
+        old_hold_abs = (o_p[0] + SP.HOLD[0], o_p[1] + SP.HOLD[1])
+        no_camp_crossing = not any(cell == old_hold_abs for _t, _j, cell in p_jobs)
+        case("wk_plumes holds lighter far from campfire (5,5) and never walks across it to (2,2)",
+             camp_dist >= 8.0 and no_camp_crossing
+             and any(j == "Goto" and cell == hold_abs for _t, j, cell in p_jobs)
+             and not any(j == "Wait" for _t, j, _cell in p_jobs),
+             (WP.LIGHTER_HOLD, camp_dist, p_jobs))
+
+        class PlumesArrivingSession(TimedSession):
+            def read(self, target, path):
+                if target == tag_p + "lighter" and path == "positionInt" and self.now >= 420:
+                    return types.SimpleNamespace(state="ok", v=list(hold_abs))
+                return super().read(target, path)
+
+        fs_pa = PlumesArrivingSession()
+        dense.collect_all(fs_pa, [WP], real_run=fs_pa.play, margin=W.MARGIN)
+        pa_jobs = [(t, a[1], k.get("cell")) for t, verb, a, k in fs_pa.timed
+                   if t < V.SAVE_AT and verb == "job" and len(a) > 1 and a[0] == tag_p + "lighter"]
+        case("wk_plumes switches lighter to Wait facing south once arrived on LIGHTER_HOLD before save",
+             bool(pa_jobs) and pa_jobs[-1][1] == "Wait" and pa_jobs[-1][2] == hold_face,
+             (pa_jobs, hold_abs, hold_face))
+
 
 def ash_storm_and_incoming_cases():
     """Walk look arrival 1 (2026-12-13): wk_ash_storm's unheld sweeper wandered into Station 6 Blast (leaving Station 10

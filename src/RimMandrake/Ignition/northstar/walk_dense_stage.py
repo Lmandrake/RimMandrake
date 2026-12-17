@@ -84,27 +84,34 @@ def ensure_entry(c, say, timeout_s=MENU_WAIT_S):
     raise stage_map.Stop(1, "the game did not reach the main menu in %d s: %s" % (timeout_s, last))
 
 
-def clear_undestroyables(c, save, say):
-    """Despawn non-pawn indestructible mapgen things (e.g. SteamGeyser) left by jawa/clear_area and re-save if any went."""
+def _stage_cleanup_call(c, method):
     res = stage_map.must(
         stage_map.call(
             c,
             "jawa/static_call",
             type="RimMandrake.Ignition.RM_CompAirFixture",
-            method="DespawnUndestroyablesForStage",
+            method=method,
             args="current",
         ),
-        "DespawnUndestroyablesForStage",
+        method,
     )
     try:
-        removed = int(str(res.get("result", "0")).strip())
+        return int(str(res.get("result", "0")).strip())
     except ValueError as e:
-        raise stage_map.Stop(1, "DespawnUndestroyablesForStage returned non-integer %r" % (res.get("result"),)) from e
-    if removed > 0:
-        stage_map.must(stage_map.call(c, "rimworld/pause_game", pause=True), "pause after clearing undestroyables")
-        stage_map.must(stage_map.call(c, "rimworld/save_game", saveName=save), "save_game after clearing undestroyables")
-        say("cleared %d indestructible mapgen thing(s) from %s and re-saved" % (removed, save))
-    return removed
+        raise stage_map.Stop(1, "%s returned non-integer %r" % (method, res.get("result"))) from e
+
+
+def clear_undestroyables(c, save, say):
+    """Despawn non-pawn indestructible mapgen things (e.g. SteamGeyser) and wipe ghost FlowWorks mapgen pond beds
+    left by jawa/clear_area, then re-save once if either cleared anything."""
+    removed = _stage_cleanup_call(c, "DespawnUndestroyablesForStage")
+    beds = _stage_cleanup_call(c, "ClearForeignStageBedsForStage")
+    if removed > 0 or beds > 0:
+        stage_map.must(stage_map.call(c, "rimworld/pause_game", pause=True), "pause after clearing stage leftovers")
+        stage_map.must(stage_map.call(c, "rimworld/save_game", saveName=save), "save_game after clearing stage leftovers")
+        say("cleared %d undestroyable(s) and %d foreign stage bed entry(ies) from %s and re-saved"
+            % (removed, beds, save))
+    return removed + beds
 
 
 def verify_quiet_site(c, say):
