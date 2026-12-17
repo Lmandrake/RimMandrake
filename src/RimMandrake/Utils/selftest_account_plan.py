@@ -3469,6 +3469,16 @@ def t_a_cached_codex_reading_is_aged_when_read():
         got = AP.gather_meters(NOW, None)["codex"]
         check("a-cached-codex-reading-is-aged-when-read: 88 h after the pass the row is 88 h + 11 min old",
               got.get("age_min") == round(11.0 + 88 * 60, 1), got.get("age_min"))
+        legacy = {k: v for k, v in row.items() if k != "read_at"}
+        frame.write_text(json.dumps({"codex": legacy, "genai": [], "at": at}))
+        got_legacy = AP.gather_meters(NOW, None)["codex"]
+        check("a-cached-codex-reading-is-aged-when-read: a cached row without read_at still ages from frame.at",
+              got_legacy.get("age_min") == round(11.0 + 88 * 60, 1), got_legacy.get("age_min"))
+        unmeasured = {**AP.reading(None, at), "burn_h": None}
+        frame.write_text(json.dumps({"codex": unmeasured, "genai": [], "at": at}))
+        got_unm = AP.gather_meters(NOW, None)["codex"]
+        check("a-cached-codex-reading-is-aged-when-read: an unmeasured cached row (age_min None) stays unmeasured without error",
+              got_unm.get("age_min") is None and got_unm.get("ok") is False, got_unm)
     finally:
         if keep is not None:
             os.environ["RM_ACCOUNT_PLAN_FRAME"] = keep
