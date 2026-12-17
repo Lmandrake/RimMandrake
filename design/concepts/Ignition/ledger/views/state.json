@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "872ba2ec2b5ac7bd6e8d94763d8070b1179bbd5c16e4657e8d42adca737166d7",
+  "body_sha256": "35f082f37e11177c5162b6db75f625ce48b5646aa65da83306058be093971b0e",
   "reducer": 1,
   "shards": {
    "BACKFILL": 57138,
@@ -35,6 +35,7 @@
    "HOLDER.run-1797453707": 1341,
    "HOLDER.run-1797456279": 1264,
    "HOLDER.run-1797459737": 1498,
+   "HOLDER.run-1797463804": 1760,
    "STEWARD": 1256
   }
  },
@@ -301,11 +302,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797459737",
-   "done": "Fixed 5 mod/staging walk_look Run 11 defects at b7889d30248e (fresh read 75ad3a7622ef, repair 25a4dce7d939): paused-load embers, hollow dark fire-start mark + plant hide, St1 lighter Wait, R12; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_AND_WATER (d5ba8304a8).",
-   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R12 on the new build and runs walk_look Run 12 at his_walk",
-   "ruled_out": "3 Run 11 defects are vanilla judge errors: St7 DebrisStoneA, St10 DebrisStoneB (0 Ignition things/filth/ash), St4 t10/t11 and t02/t03 soil RGB identical within 0.08/255; Ash storm pass 2 COULD NOT LOOK was judge typo x21 vs x17.",
-   "ts": "2026-12-16T23:04:52Z"
+   "by": "HOLDER.run-1797463804",
+   "done": "Fixed 7 Run 12 walk_look defects at 15c5dda71dbb (fresh read ac573ec9b76b, repair 2e4f7faab3a6): ash seam, feathered smoke cloud, apparel soot mask, fractured coal mark, St3 stacks, St8 roof clear, R13; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_EMBERS_AND_SOIL_SEAM.",
+   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R13 on the new build and runs walk_look Run 13 at his_walk",
+   "ruled_out": "St9 t00 yellow dot is live rising embers serial 238/239 from Fire56061 at (125,104) over shared RM_FireStartMark.png; St1 t07 bare-soil seam at x151.8 is vanilla Soil.png line at soil_x=499.3/1024 (corr=0.6299).",
+   "ts": "2026-12-17T00:44:51Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -397,7 +398,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 352,
+  "events": 356,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -755,7 +756,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-16T23:31:05Z",
+   "last": "2026-12-17T00:44:51Z",
    "lease": "run-1797463804",
    "released": false,
    "token": 36
@@ -810,6 +811,7 @@
    "HOLDER.run-1797453707",
    "HOLDER.run-1797456279",
    "HOLDER.run-1797459737",
+   "HOLDER.run-1797463804",
    "STEWARD"
   ],
   "spend_tokens": 0,

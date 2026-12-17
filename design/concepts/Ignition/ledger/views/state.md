@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":57138,"DISPATCH":45672,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"HOLDER.run-1797244683":1553,"HOLDER.run-1797250928":1575,"HOLDER.run-1797259660":1649,"HOLDER.run-1797265538":1523,"HOLDER.run-1797269943":805,"HOLDER.run-1797273155":1482,"HOLDER.run-1797408124":1211,"HOLDER.run-1797451593":1513,"HOLDER.run-1797453707":1341,"HOLDER.run-1797456279":1264,"HOLDER.run-1797459737":1498,"STEWARD":1256} body_sha256=94e3d92c08eb6222f9c0b8eec9682bcb331d0465dfe018b00ee5e2317778caec -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":57138,"DISPATCH":45672,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"HOLDER.run-1797235746":1517,"HOLDER.run-1797244683":1553,"HOLDER.run-1797250928":1575,"HOLDER.run-1797259660":1649,"HOLDER.run-1797265538":1523,"HOLDER.run-1797269943":805,"HOLDER.run-1797273155":1482,"HOLDER.run-1797408124":1211,"HOLDER.run-1797451593":1513,"HOLDER.run-1797453707":1341,"HOLDER.run-1797456279":1264,"HOLDER.run-1797459737":1498,"HOLDER.run-1797463804":1760,"STEWARD":1256} body_sha256=361a1003e318e4eba64440ea96cc7a8f162c539d581893d57c513b0cf6187016 -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage his_walk · 352 events in 33 shards · reducer 1
-holder lease run-1797463804, token 36, last active 2026-12-16T23:31:05Z
+version 0.2.0 · stage his_walk · 356 events in 34 shards · reducer 1
+holder lease run-1797463804, token 36, last active 2026-12-17T00:44:51Z
 holder session 5b5c6db0-a4ea-4907-bc12-258cbf973759, context 418621 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1797459737, 2026-12-16T23:04:52Z)
-- done: Fixed 5 mod/staging walk_look Run 11 defects at b7889d30248e (fresh read 75ad3a7622ef, repair 25a4dce7d939): paused-load embers, hollow dark fire-start mark + plant hide, St1 lighter Wait, R12; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_PEBBLES_AND_WATER (d5ba8304a8).
-- next: Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R12 on the new build and runs walk_look Run 12 at his_walk
-- ruled out: 3 Run 11 defects are vanilla judge errors: St7 DebrisStoneA, St10 DebrisStoneB (0 Ignition things/filth/ash), St4 t10/t11 and t02/t03 soil RGB identical within 0.08/255; Ash storm pass 2 COULD NOT LOOK was judge typo x21 vs x17.
+## Last checkpoint (HOLDER.run-1797463804, 2026-12-17T00:44:51Z)
+- done: Fixed 7 Run 12 walk_look defects at 15c5dda71dbb (fresh read ac573ec9b76b, repair 2e4f7faab3a6): ash seam, feathered smoke cloud, apparel soot mask, fractured coal mark, St3 stacks, St8 roof clear, R13; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_EMBERS_AND_SOIL_SEAM.
+- next: Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R13 on the new build and runs walk_look Run 13 at his_walk
+- ruled out: St9 t00 yellow dot is live rising embers serial 238/239 from Fire56061 at (125,104) over shared RM_FireStartMark.png; St1 t07 bare-soil seam at x151.8 is vanilla Soil.png line at soil_x=499.3/1024 (corr=0.6299).
 
 ## Open findings (12)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -113,6 +113,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 352 events (views/history.md; never read whole)
+- the full history: 356 events (views/history.md; never read whole)
 
-cursor: t=2026-12-16T23:31:05Z.1797463865653653919 (modledger.py since --mod Ignition t=2026-12-16T23:31:05Z.1797463865653653919 prints what changed after this packet)
+cursor: t=2026-12-17T00:44:51Z.1797468291069985792 (modledger.py since --mod Ignition t=2026-12-17T00:44:51Z.1797468291069985792 prints what changed after this packet)
