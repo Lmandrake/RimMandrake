@@ -253,7 +253,12 @@ while a pawn flies). Under a low sun (morning or evening) a pawn's shadow stretc
 ground away from the sun, a grey wedge on a pale floor. On a Male body the vanilla shirt hem can show a tiny orange V
 below the shirt, and on a Female or Thin body the vanilla shirt hem can show a small grey jagged slit at the bottom
 centre: both are ordinary RimWorld art, never a stray painted mark or tuft. A colonist is drawn as a head over a body with no legs or feet:
-a railing or edge that crosses the bottom of the body covers what the game draws of the legs. The base game draws
+a railing or edge that crosses the bottom of the body covers what the game draws of the legs. A colonist with a Thin body
+seen from the side, facing east or west, is drawn by the base game with a slanted body whose bottom swings back under
+the head (vanilla ShirtBasic_Thin_east.png, mirrored when the colonist faces west), even when the colonist stands still:
+a standing Thin-body colonist that seems to lean that way is ordinary RimWorld art, never a leaning or tilted-body
+fault. A pawn drawn tilted whole, its head tilted with the body, a pawn drawn lying when it should stand, or a body
+drawn apart from its head, is judged. The base game draws
 height toward the top of the picture: a tall post, tower, mast, frame or lifted gate stands upright, so it is drawn
 rising past the north edge of what it stands on, and a line tied to its top meets it there; judge such a part by
 whether its foot stands where it should, not by where its top reaches. The base game's battery is a grey box showing a
@@ -298,7 +303,12 @@ grain on both sides: that is ordinary terrain. The base game's Soil.png repeats 
 straight upright grain lines of its own, where the soil's grain changes from one side to the other. When a straight
 line crosses an ash, smoke or soot patch, follow it onto the bare soil beyond the patch: where the grain changes along
 the same line on bare ground beyond the patch too, that line is the soil's own grain, never a mod seam. Judge the patch
-by itself: a patch that stops or turns faint on the line is still a fault. A haze, smoke, ash or soot of the station that stops in a straight line,
+by itself: a patch that stops or turns faint on the line is still a fault, unless the only change there is the
+soil's grain. A faint see-through ash, smoke or haze wash looks a little fainter over the coarser, darker-speckled
+side of the soil's grain line by contrast alone, though the wash itself thins smoothly: where the bare soil just
+outside the patch (above and below an upright line) turns from smoother to coarser grain on the same line, and the
+wash still shows on the coarser side, the fainter look is the soil's grain, never an ash cutoff. A patch that stops
+on the line, so that bare ground shows on one side, is always a fault. A haze, smoke, ash or soot of the station that stops in a straight line,
 so that it is there on one side and gone on the other, is a fault. A low sun's shadow edge, and a bright beam of sun
 through a gap between buildings or an open door, crosses haze, smoke or a weather bank as it crosses the ground: where
 the haze goes on across that straight line, only darker or lighter on one side, the line is a shadow and never a fault.

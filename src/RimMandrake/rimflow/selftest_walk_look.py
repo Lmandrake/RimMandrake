@@ -1565,6 +1565,32 @@ def t_the_brief_names_rising_embers_and_the_soil_grain_line():
           "the soil grain exception must keep an ash or smoke patch cut on the line a fault")
 
 
+def t_the_brief_names_the_thin_body_side_lean_and_a_wash_over_coarser_grain():
+    """Ignition arrival 1 run thirteen (RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_THIN_BODY_SOIL): station 8 faulted Greg, a
+    stationary Thin-body colonist facing west, as leaning; vanilla ShirtBasic_Thin_east.png draws that slant. Station 1
+    faulted a faint ash wash that looks fainter over the coarser side of Soil.png's grain line, where the ash-over-soil
+    luminance lift stays smooth (+10.4 .. +9.6 across x=151.6..152.6). A body that really tilts and a patch that stops
+    on the line stay faults."""
+    part = dict(STATIONS[0], part=1, parts=1, crops=[], overview_room=None)
+    brief = " ".join(WL.prompt(part, "/judge_room").lower().split())
+    check("the_brief_names_the_thin_body_side_lean",
+          re.search(r"thin body[^.]*side[^.]*east or west[^.]*shirtbasic_thin_east", brief) is not None
+          and re.search(r"thin-body colonist[^.]*lean[^.]*ordinary rimworld art[^.]*never a leaning", brief) is not None,
+          "delivered prompt must name the vanilla Thin body's slanted side view (ShirtBasic_Thin_east) as ordinary art")
+    check("the_brief_keeps_a_really_tilted_body_a_fault",
+          re.search(r"head[^.]*tilted with (?:it|the body)[^.]*lying[^.]*is judged", brief) is not None,
+          "the Thin-body exception must keep a whole pawn drawn tilted, or a body off its head, judged")
+    check("the_brief_names_a_faint_wash_over_coarser_soil_grain",
+          re.search(r"see-through[^.]*wash[^.]*fainter[^.]*coarser[^.]*grain[^.]*contrast", brief) is not None
+          and re.search(r"bare soil just outside the patch[^.]*smoother to coarser[^.]*same line[^.]*never an? "
+                        r"(?:ash|mod) cut", brief) is not None,
+          "delivered prompt must name a faint wash that looks fainter over Soil.png's coarser grain as contrast")
+    check("the_brief_keeps_a_patch_that_stops_on_the_line_a_fault",
+          re.search(r"patch that stops on the line[^.]*bare ground[^.]*is always a fault", brief) is not None
+          and re.search(r"patch that stops or turns faint on (?:the|that) line is still a fault", brief) is not None,
+          "the wash exception must keep an ash or smoke patch that stops on the line a fault")
+
+
 def t_flowworks_station_lines_identify_intentional_draws():
     """The real station plan carries narrow exceptions and fixture positions to the delivered judge prompt."""
     with open(os.path.join(WL.REPO, "design/concepts/FlowWorks/version/walk_stage.json"), encoding="utf-8") as f:
@@ -1652,6 +1678,7 @@ def main():
              t_the_brief_names_base_game_pebbles_and_shirt_hems, t_the_brief_names_pebbles_under_smoke_or_haze,
              t_the_brief_names_large_pebbles_in_clear_air_and_water_contrast,
              t_the_brief_names_rising_embers_and_the_soil_grain_line,
+             t_the_brief_names_the_thin_body_side_lean_and_a_wash_over_coarser_grain,
              t_flowworks_station_lines_identify_intentional_draws,
              t_the_brief_names_a_grey_shirt_hem_slit_on_every_body, t_flowworks_run_five_judge_errors_reach_their_stations)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red

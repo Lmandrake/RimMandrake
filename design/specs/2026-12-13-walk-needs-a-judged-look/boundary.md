@@ -218,6 +218,20 @@ and the READY decision with a fake judge process and real small capture pictures
   the strongest upright grain step within 8 pixels of x=500 ranks 39th to 167th of 1016 columns; in the other 2 bands it
   ranks 438th and 490th. The texture holds stronger grain lines elsewhere too. The prompt therefore names grain lines in general, not one column.
   Enforced by: `src/RimMandrake/rimflow/selftest_walk_look.py::t_the_brief_names_rising_embers_and_the_soil_grain_line`.
+- **the-brief-names-the-thin-body-side-lean-and-a-wash-over-coarser-grain.** The delivered prompt names the base
+  game's Thin body seen from the side (facing east or west): vanilla `ShirtBasic_Thin_east.png`, mirrored for west,
+  draws a slanted body whose bottom swings back under the head, so a standing Thin-body colonist that seems to lean is
+  ordinary RimWorld art. A pawn drawn tilted whole, a pawn drawn lying when it should stand, or a body drawn apart from
+  its head stays judged. The prompt also names a faint see-through ash, smoke or haze wash that looks fainter over the
+  coarser side of the soil's grain line by contrast alone: where the bare soil just outside the patch turns from
+  smoother to coarser grain on the same line and the wash still shows, the look is the soil's grain. A patch that stops
+  on the line, with bare ground on one side, stays a fault. Evidence: Ignition arrival 1 run thirteen (2026-12-16,
+  `RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_THIN_BODY_SOIL`), pass 3 of 3 only. Station 8 faulted Greg (`Human44874`,
+  (181,52), facing west, `Thin`, `curJob=Wait`, unmoved since tick 1146 at frozen tick 1357) as leaning; Ignition patches
+  no pawn drawing. Station 1 faulted the ash along z15 as turning faint at x≈151.8: the saved `ashDepth` thins
+  smoothly (0.0617 at x151, 0.0366 at x152), the ash-over-soil luminance lift stays +9.4 to +10.4 across x151.6..152.6,
+  and the bare soil's per-column grain spread at z14 and z16 jumps from 5.00 to 6.84 on that same line.
+  Enforced by: `src/RimMandrake/rimflow/selftest_walk_look.py::t_the_brief_names_the_thin_body_side_lean_and_a_wash_over_coarser_grain`.
 - **flowworks-station-lines-identify-intentional-draws.** The delivered FlowWorks station LOOK lines locate the dug
   ridge separately from the undug pillar at station 1. Station 88 distinguishes the grey central monitor at (148,71)
   from the brass sprinkler at (150,71) on continuous pipe. Station 62 describes the near cable in front of a pawn.
