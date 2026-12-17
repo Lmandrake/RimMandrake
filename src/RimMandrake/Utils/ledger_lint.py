@@ -12,7 +12,9 @@ landing. So this lint does, refusing:
   NO_NEWLINE     a non-empty shard whose last byte is not "\\n" — the next union or
                  append would glue two events into one unparsable line
   NOT_APPEND     a line present on the base (origin/main) that is gone from the
-                 checked revision: an edit or deletion in place. Union would keep BOTH
+                 checked revision: an edit or deletion in place. When the checked revision
+                 is behind the base, "the base" is their fork point (merge-base): a line
+                 that landed after the revision was never in it. Union would keep BOTH
                  the old and the new line on the next merge, so an edit never sticks.
                  A shard emptied or deleted outright is the same finding, per line
   DUP_DIFFERENT  a NEW line (not on the base) with the same event identity —
@@ -174,6 +176,22 @@ def lint_blob(path, data, base_data=None):
     return out
 
 
+def fork_point(root, rev, base):
+    """-> (the ref the append checks compare against, a note or None). A line that landed on `base` after `rev` forked
+    from it was never in `rev`, so `rev` did not remove it: compare against the fork point of the two (the nightly checked
+    main 00d1c47f2165 while origin/main moved on, and two lines landed after it read NOT_APPEND). When `rev` is at or
+    ahead of `base` (a push, a publish), the fork point is `base` itself."""
+    r = _git(root, "merge-base", rev or "HEAD", base)
+    fork = r.stdout.decode().strip()
+    if r.returncode != 0 or not fork:
+        return base, ("no fork point of %s and %s; the append checks compare against %s itself"
+                      % (rev or "the worktree's HEAD", base, base))
+    if fork == _git(root, "rev-parse", "--verify", "-q", base + "^{commit}").stdout.decode().strip():
+        return base, None
+    return fork, ("%s does not hold all of %s: the append checks compare against their fork point %s"
+                  % (rev or "the worktree", base, fork[:12]))
+
+
 def lint(root=REPO_ROOT, rev=None, base="origin/main"):
     """-> (findings, notes). rev None = worktree."""
     notes = []
@@ -181,6 +199,10 @@ def lint(root=REPO_ROOT, rev=None, base="origin/main"):
     if not have_base:
         notes.append("no base ref %r — NOT_APPEND/FROZEN checks UNMEASURED, structure only"
                      % base)
+    if have_base:
+        base, why = fork_point(root, rev, base)
+        if why:
+            notes.append(why)
     findings = []
     if rev is not None and have_base:
         paths = changed_shards(root, base, rev)

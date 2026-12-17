@@ -186,8 +186,12 @@ def t_at_most_the_limit_run_at_once(tmp):
     evs = events(log)
     starts = sum(1 for e in evs if e[1] == "start")
     check(starts == 4, "at-most-the-limit-run-at-once: the probe ran once per publish (%d of 4)" % starts)
+    # a publish that ends with no DOOR line says how it ended: its exit code (a negative one is the signal that killed it)
+    # and its last lines (RIMMANDRAKE_FIX_NIGHTLY_DOOR_C00D1C47F2165: the nightly read one publish that stopped after
+    # "tree checks: no check reads a changed path", and the case kept neither)
     check(sum("DOOR GREEN" in o for o in outs) == 4, "at-most-the-limit-run-at-once: all four publishes went green (%s)"
-          % [o.strip().splitlines()[-1:] for o in outs])
+          % [o.strip().splitlines()[-1:] if "DOOR GREEN" in o else
+             {"rc": p.returncode, "last": o.strip().splitlines()[-6:]} for p, o in zip(ps, outs)])
     top = max_overlap(evs)
     check(top <= 2 and starts == 4, "at-most-the-limit-run-at-once: at most 2 probes ran at once (%d)" % top)
 

@@ -207,6 +207,53 @@ finally:
     import shutil
     shutil.rmtree(_root, ignore_errors=True)
 
+
+def _behind_repo():
+    """base ("fork"): shard X holds A; "ahead" (origin/main moved on): X gains B; "dropped" (a branch off the fork that
+    removes A). The checked revision sits at the fork, behind its base."""
+    import subprocess
+    import tempfile
+    root = tempfile.mkdtemp(prefix="ledger_lint_behind_")
+    g = lambda *a: subprocess.run(["git", "-C", root, *a], capture_output=True, check=True)  # noqa: E731
+    g("init", "-q")
+    g("config", "user.email", "selftest@example.invalid")
+    g("config", "user.name", "selftest")
+    os.makedirs(os.path.join(root, L.SHARD_DIR))
+    shard = L.SHARD_DIR + "/X.jsonl"
+    with open(os.path.join(root, shard), "w") as fh:
+        fh.write(A + "\n")
+    g("add", shard)
+    g("commit", "-q", "-m", "fork")
+    g("tag", "fork")
+    with open(os.path.join(root, shard), "a") as fh:
+        fh.write(B + "\n")
+    g("commit", "-q", "-am", "origin appends B")
+    g("tag", "ahead")
+    g("checkout", "-q", "fork")
+    with open(os.path.join(root, shard), "w") as fh:
+        fh.write("")
+    g("commit", "-q", "-am", "a branch drops A")
+    g("tag", "dropped")
+    g("checkout", "-q", "fork")
+    return root, shard
+
+
+# RIMMANDRAKE_FIX_NIGHTLY_DOOR_C00D1C47F2165: the nightly checked main 00d1c47f2165 while origin/main moved on past it,
+# and the lines landed after the checked commit read as NOT_APPEND ("2 findings"). A line the checked revision never
+# had was not removed by it: the lint compares against the fork point of the revision and its base.
+_root, _shard = _behind_repo()
+try:
+    check("a worktree behind its base: lines landed on the base after it are no NOT_APPEND",
+          sorted({(f[0], f[1]) for f in L.lint(_root, None, "ahead")[0]}), [])
+    check("a revision behind its base: lines landed on the base after it are no NOT_APPEND",
+          sorted({(f[0], f[1]) for f in L.lint(_root, "fork", "ahead")[0]}), [])
+    check("a branch that removed a line of the fork is still NOT_APPEND against a base that moved on",
+          sorted({(f[0], f[1]) for f in L.lint(_root, "dropped", "ahead")[0]}), [("NOT_APPEND", _shard)])
+    check("CLI: a worktree behind its base exits 0", L.main(["--root", _root, "--base", "ahead"]), 0)
+finally:
+    import shutil
+    shutil.rmtree(_root, ignore_errors=True)
+
 _cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish_tree_checks.json"),
                       encoding="utf-8"))
 _rows = [c for c in _cfg["checks"] if c["test"] == "src/RimMandrake/Utils/ledger_lint.py"]
