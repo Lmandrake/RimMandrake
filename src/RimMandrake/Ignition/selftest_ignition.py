@@ -11,6 +11,8 @@ Runs all offline proofs without RimWorld/Verse:
   7. Runtime surface: every promised name in the game-side source and defs (`selftest_ignition_surface.py`), generated
      field and fixture files current (`make_surface_fields.py --check`, `make_fixture_defs.py --check`)
 
+  8. Bar black: a second refuge chosen after a turn-back is watched (selftest_black_new_refuge_reassessed.py)
+
 Usage:
   python3 src/RimMandrake/Ignition/selftest_ignition.py
   python3 src/RimMandrake/Ignition/selftest_ignition.py --only wind
@@ -588,6 +590,15 @@ namespace RimMandrake.MovingDunes
         return ok, proc.stdout + proc.stderr
 
 
+def check_black_new_refuge_reassessed() -> bool:
+    """bar black: a pawn turned back from a refuge that went unsafe and sent at once to a second refuge has that second
+    refuge watched too. selftest_black_new_refuge_reassessed.py compiles the shipped ReassessFlees and NoteRefuge (red when
+    ReassessFlees drops the new refuge after ending the flee); it is run here so the registered kernel check decides it.
+    Its exit 2 (no dotnet, or the probe did not build) is UNMEASURED, a failure here, never a pass."""
+    ok, _ = run_step("black_new_refuge_reassessed", [sys.executable, str(HERE / "selftest_black_new_refuge_reassessed.py")], cwd=REPO)
+    return ok
+
+
 def check_staged_pall_matches_sky_test() -> bool:
     """sc_red_sun's staged pall (RM_IgnitionFixture_PallScript in make_fixture_defs.py) is the pall that SkyTests reads
     through the real plume and sky kernels (PallSide and the full emission schedule): the offline case that shows the pall
@@ -645,6 +656,9 @@ def main(argv: list[str] | None = None) -> int:
         print("UNMEASURED: dotnet SDK not found on this machine; cannot run pure-C# kernel harness")
         return 1
 
+    if args.only == "black_refuge":
+        return 0 if check_black_new_refuge_reassessed() else 1
+
     if args.only == "game_smoke":
         return 0 if check_game_smoke(dotnet) else 1
 
@@ -696,6 +710,8 @@ def main(argv: list[str] | None = None) -> int:
     ok_ash, _ = check_ash_depth_provider(dotnet, HERE / "Source" / "Game" / "DunesAdapter.cs")
     results.append(("ash_depth_provider", ok_ash))
     results.append(("ash_keeps_sand_eligibility", check_ash_burial_keeps_sand_eligibility(HERE / "Source" / "Game" / "HeatAshSky.cs")))
+
+    results.append(("black_new_refuge_reassessed", check_black_new_refuge_reassessed()))
 
     results.append(("staged_pall_matches_sky_test", check_staged_pall_matches_sky_test()))
 
