@@ -1,0 +1,2 @@
+An outcome check that reads machine state (mount, systemctl, a /mnt path) reads whatever machine runs it: the split part of RIMMANDRAKE_END_DRIVE_READ_REFUSALS_SMALLER_NINEP_BUFFER ('! mount | grep msize=65536') held on Archmagi but read FAILS when a SteveDesktop run checked it, because SteveDesktop's own drives carry msize=65536. Pin such a check to its machine (ssh <host> '<cmd>', or a guard on hostname) when the item is written.
+item: RIMMANDRAKE_END_DRIVE_READ_REFUSALS_SMALLER_NINEP_BUFFER
