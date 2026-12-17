@@ -38,7 +38,9 @@ is needed to decide any promise below.
   parts with a state of READ, MISSING or UNMEASURED. It also reads FAULT when `decided` or `started` is empty or
   `needs_conductor` is not a number, or when no line appended to the Conductor log since `log_at` names the run's unit
   (or its first unit, for a resume). It also reads FAULT when the count of `NEEDS CONDUCTOR` lines that name its unit
-  differs from `needs_conductor`, or when an item id in `started` is in none of those lines.
+  differs from `needs_conductor`, or when an item id in `started` is in none of those lines. A line counts as a
+  `NEEDS CONDUCTOR` line only when the marker stands at its head: after the stamp (if any), with only separators and
+  the run's unit (bare or in brackets) before it. A mention of the marker in the line's prose is not counted.
 - An alarm run reads FAULT when it has no `ACT RECORD` block or an alarm given to it has no line. It also reads FAULT
   when a line names an alarm that the run was not given, when one alarm has two lines, or when `read`, `decided` or
   `started` is empty. It also reads FAULT when `decided` starts with none of FIXED, FILED, NOTED, NOT REAL or NOT WORTH
@@ -67,6 +69,11 @@ does not grow with the log.
   given alarm reads OK.
 - **another_writers_lines_are_not_the_runs.** A `NEEDS CONDUCTOR` line of another writer in the same window is not
   counted. Lines that name a resumed run's first unit are counted as the run's own.
+- **a_prose_mention_of_the_marker_is_not_a_marker_line.** A run's line that says "No NEEDS CONDUCTOR line" in its
+  prose is not counted (measured 2026-12-17: the substring count raised a false `role:Conductor:act_record` alarm).
+  Each head form the Conductor's runs write (`- <local stamp> <unit>: NEEDS CONDUCTOR:`, `<UTC stamp> — NEEDS
+  CONDUCTOR [<unit>]`, `<local stamp> <unit> — NEEDS CONDUCTOR:`, and a line with no stamp) counts once beside a prose
+  mention.
 - **a_blind_log_reads_unread_never_ok.** A log that did not read at the launch, or that is shorter than its launch
   offset, reads UNREAD.
 - **the_end_of_a_run_writes_the_reading_and_raises_a_fault.** `supervise_roles` writes `act_record` on a finished run
