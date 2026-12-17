@@ -9,6 +9,8 @@ launch_fleet.ps1 — open the fleet's windows, each Windows Terminal window plac
     BOTTOM-LEFT  CONDUCTOR     (green — with the owner)
     BOTTOM-RIGHT MESSENGER     (cyan — the owner's small Sonnet window: status, the door, his stops;
                                 the retired FOUNDRY seat's tile)
+    BOTTOM-RIGHT HANSOLO       (pink-magenta — the HanSolo experiment's console, /home/mandrake/hansolo/console;
+                                opens over MESSENGER's tile, by the owner's card answer of 2026-12-16)
 
 Redesign #4, 2026-08-27: the four-seat fleet (DECIDE/CHECK/BUILD/REP quadrants) is
 retired, the status board stays removed, and the queue publisher loop is gone too —
@@ -87,7 +89,7 @@ Normally invoked by the Desktop shortcut written by install_fleet_shortcut.py.
 #>
 param(
     [int]$Gap = 0,
-    [string[]]$Seats = @('SERVER', 'HESTIA', 'ARTIST', 'EMERGENCY', 'MESSENGER', 'BENCH'),
+    [string[]]$Seats = @('SERVER', 'HESTIA', 'ARTIST', 'EMERGENCY', 'MESSENGER', 'BENCH', 'HANSOLO'),
     [int]$TimeoutSec = 30,
     [int]$DelaySec = 0,
     [switch]$Test,
@@ -218,6 +220,7 @@ $place = [ordered]@{
     EMERGENCY = @(($X + 2909), ($Y + 465),  923, 374)
     BENCH     = @(($X + 24),   ($Y + 900), 1835, 1151)
     MESSENGER = @(($X + 1899), ($Y + 901), 1930, 1151)   # the retired FOUNDRY seat's tile
+    HANSOLO   = @(($X + 1899), ($Y + 901), 1930, 1151)   # over MESSENGER's tile (owner's card, 2026-12-16)
 }
 
 # The wt profile name IS the live window title (no --title override on a real
@@ -231,6 +234,7 @@ $titleFor = [ordered]@{
     SERVER    = 'Server'
     EMERGENCY = 'EMERGENCY'
     MESSENGER = 'MESSENGER'
+    HANSOLO   = 'HANSOLO'
     BENCH     = 'CONDUCTOR'      # seat BENCH's tile is named CONDUCTOR (install_wt_seat_profiles.py TILE_NAME)
     FOUNDRY   = 'AGENT FOUNDRY'
 }

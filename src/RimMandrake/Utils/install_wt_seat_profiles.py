@@ -246,6 +246,11 @@ SEATS = {
     # home (the role and its two hooks) and restarts the window at its context line. Role: rimflow/roles/messenger.md.
     "MESSENGER": ("#5FD7FF", "sonnet", "cyan — the owner's messenger: status, the door, his stops; NOT a seat",
                   (rm_str("messenger"), rm_win("messenger")), None),
+    # HANSOLO (owner, 2026-12-16): the console of the HanSolo experiment, a separate repo (git@github.com:Lmandrake/HanSolo,
+    # cloned at /home/mandrake/hansolo). Not a seat (no AGENT_SEAT): its home is HanSolo's console/ folder, whose
+    # CLAUDE.md makes it a reporter of the solo run, not a builder. It opens over MESSENGER's tile (his card answer).
+    "HANSOLO": ("#FF79C6", "opus", "pink-magenta — the HanSolo experiment's console, NOT a seat here",
+                ("/home/mandrake/hansolo/console", r"\\wsl.localhost\Ubuntu\home\mandrake\hansolo\console"), None),
 }
 # Tiles whose launch runs inside their own loop script (it writes the home and restarts the window), from BENCH's clone.
 LOOP_TILES = {"MESSENGER": SEAT_CLONES["BENCH"][0] + "/src/RimMandrake/Utils/messenger_loop.sh"}
