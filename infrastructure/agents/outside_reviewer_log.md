@@ -17067,3 +17067,12 @@ Outcome: CLEAN
 - what: Read `companion_guard.py`, its boundary page, its selftest, and all three registration JSON rows whole beside `companion_identity.py`, `game_lock.py`, `game_wait.py`, `scene.py`, and `scene_world.py`. `boundary_check.py` covered 12 of 12 promises. `code_review_status.py check` read CLEAN. `selftest_companion_guard.py` passed 26 of 26 checks under `RM_LIVE_SETTINGS_GUARD=1`, and `selftest_shared_lists.py` passed all checks. `style_door.py` read GREEN on all five files, and every `shared_lists.row_name` matches. Added three minor nits to `design/specs/2026-12-16-old-companion-claim-guard/polish.md`. Found no broken promise, test gap, wrong claim, or significant waste. Marked all five files clean (`RESULT: 2 left of 2810 matched`).
 - landed: main (5 clean records, polish.md, and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE scene-open-game-wait-and-guard-boundary (3 files)   Wed Dec 16 17:17:21 PST 2026
+- files: design/specs/2026-12-16-old-companion-claim-guard/boundary.md, src/RimMandrake/Utils/scene_contracts/open.md, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.game_wait.py.json
+- result: CLEAN
+- what: Read all three files whole beside `companion_guard.py`, `scene.py`, `scene_world.py`, and `game_wait.py`. The updated `boundary.md` now lists all 13 promises, and `boundary_check.py` covers 13 of 13. `code_review_status.py check` reads CLEAN on `companion_guard.py` and `game_wait.py`. `selftest_scene_library.py` passed 22/22 core and 75/75 extra checks, and `selftest_game_wait.py` passed 0 failed. `scene.py help open` printed `open.md`, and `OLD_COMPANION` matches `scene.py:390`. `shared_lists.row_name` matches `rimflow.game_wait.py.json`, and `style_door.py` reads GREEN. Added one minor wording nit to `design/specs/2026-11-23-scene-library/polish.md`. Found no broken promise, test gap, wrong claim, or significant waste. Marked all three files clean (`RESULT: 0 left of 2810 matched`).
+- landed: main (3 clean records, polish.md, and this log entry)
+- machine: nothing

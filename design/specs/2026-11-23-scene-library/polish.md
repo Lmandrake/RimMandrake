@@ -18,3 +18,5 @@
 - src/RimMandrake/Utils/scene.py: 1080 `tools("")` (`scene.py tools` with no words) prints "looked: no tool matches ''" instead of asking for words.
 - 2026-12-03 (RIMMANDRAKE_FIND_MASK_WEAR_SILENTLY_FAILS_ON_IGNITION_SMALL_LIST): `src/RimMandrake/Utils/code_review_status.py check src/RimMandrake/Utils/scene_names.py` reads NO PAGE, although this page's section "THE FIVE NAMES OF 0.3.0" names `scene_names.py` in its own Code: sentence; the tool reads only the page's first Code: sentence.
 - 2026-12-13 (outside reviewer scan): `src/RimMandrake/Utils/scene_contracts/shot.md` lines 22, 31, and 64 describe off-screen capture (`jawa/artboard_capture`, camera unmoved) without noting that `screen=True` points the camera at `rect` via `test_camera.point` and crops `jawa/take_screenshot` without restoring `s._site`; risk: a caller assuming `s.shot(..., screen=True)` leaves the camera unmoved or restores the staged site may leave the camera elsewhere.
+
+- 2026-12-16 (outside reviewer scan): `src/RimMandrake/Utils/scene_contracts/open.md` line 41 (and `scene.py:111`) says "the four names", while `game_names.known()` lists five games.
