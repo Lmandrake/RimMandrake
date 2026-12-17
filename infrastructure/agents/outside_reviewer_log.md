@@ -17265,3 +17265,12 @@ Outcome: CLEAN
 - what: Read `selftest_run_peek.py` whole beside `run_peek.py`, `design/specs/2026-11-25-run-peek/boundary.md`, and `polish.md`. `boundary_check.py` covered 18 of 18 promises. `code_review_status.py check run_peek.py` read CLEAN. `style_door.py` read GREEN across 6 lints. Under `RM_LIVE_SETTINGS_GUARD=1`, all checks passed in 0.40 s under `OUTSIDE_REVIEWER`, `FOREIGN_SEAT`, and unset seat. Verified temp isolation for control store, ledger, records, voids, and `shadow_write`, with 0 unused functions and clean `/dev/shm` removal. Found no broken promise, test gap, wrong claim, live write, or waste. Marked clean (`RESULT: 0 left of 2810 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec 16 20:23:50 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `8a225a111 -> f4a7a04e0`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2810 matched`; 2552 read, 258 flagged), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files, including both rows at `the_scald_floor_sitting_agenda_2026-10-02.md:218`), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Checking newly arrived upstream commits after landing preflight.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
