@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797477973.4780068,
+ "last_act_at": 1797483196.6403377,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1224,
+ "rev": 1226,
  "schema": 1,
- "sent_at": 1797478586.6913984,
- "sent_at_utc": "2026-12-17T03:36:26Z",
+ "sent_at": 1797483987.3444562,
+ "sent_at_utc": "2026-12-17T05:06:27Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1055,6 +1055,17 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_001225",
+   "at_pacific": "2026-12-16 08:52:36 PM PST",
+   "date": "2026-12-17",
+   "extra": "{\"temporary_stop\": {\"what\": \"new starts on family:quiet_scan\", \"why\": \"his order of 8:52 PM PST 2026-12-16\", \"expected_end\": \"he says\", \"expected_end_at\": null, \"ages_out_at\": 1797569556.4754372, \"started_at\": 1797483156.4754372, \"stated_by\": \"user\", \"owner_words\": \"Please pause the quiet file scan\", \"targets\": [\"family:quiet_scan\"], \"missing\": [\"what\", \"ages_out\"]}}",
+   "layer": "control",
+   "said": "Please pause the quiet file scan",
+   "scope": "family:quiet_scan",
+   "until": 1797569556.4754372,
+   "why": "his order of 8:52 PM PST 2026-12-16"
+  },
   {
    "act": "ct_001207",
    "at_pacific": "2026-12-16 07:07:28 AM PST",
