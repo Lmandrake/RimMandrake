@@ -1651,11 +1651,13 @@ def t_flowworks_run_five_judge_errors_reach_their_stations():
           "station 1 must direct the judge to compare water away from the warm soil")
     check("flowworks_run_five_judge_errors_reach_their_stations",
           re.search(r"same depth[^.]*one colour", looks[1]) is not None and "contrast" in looks[1]
-          and "battery" in looks[93] and "copper end caps" in looks[93] and "battery" in looks[94]
+          and re.search(r"base game'?s battery", looks[93]) is not None
+          and re.search(r"unused pump ports? carry copper end caps", looks[93]) is not None
+          and re.search(r"base game'?s battery", looks[94]) is not None
           and "distinct silhouette" in looks[95] and "logical pipe" in looks[95]
           and "front, back" in looks[96] and "asymmetric" in looks[96],
-          "stations 1, 93, 94, 95 and 96 must carry the run-five calibrations (water contrast, battery, "
-          "pump caps, grade silhouettes, true front and back views)")
+          "stations 1, 93, 94, 95 and 96 must carry the run-five calibrations (water contrast, the base game's "
+          "battery, copper caps on unused pump ports, grade silhouettes, true front and back views)")
 
 
 def main():
