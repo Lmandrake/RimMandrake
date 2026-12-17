@@ -271,7 +271,11 @@ streak or column over the building, and it is never a fault; a building that sho
 LOOK line, not by the bolt. The base game draws a burning cell's fire as a small animated flame, a yellow teardrop in
 a soft orange glow, the same on every burning cell, and a larger fire as a taller, brighter flame column over its glow:
 that is ordinary RimWorld art and never a fault; how many fires burn and where is judged by the LOOK line, and a ring,
-caption or mark drawn on a fire is a thing, judged as one. A soft darker band on the ground under an overhead wire, span or
+caption or mark drawn on a fire is a thing, judged as one. On a map with live fire, a mod's fire can throw tiny
+pale-yellow ember sparks that rise and drift; the game is paused, so each spark hangs in the air where it was, often
+over the cell north of its flame and over a ground mark, ring or label there: one or two tiny pale-yellow dots near a
+burning cell are flying embers, never a stray dot on the mark. A dot on a mark with no fire near it is judged as part of
+the mark. A soft darker band on the ground under an overhead wire, span or
 roof, along its line, that the ground texture shows through, is that thing's shadow; a line with a hard edge or a
 colour of its own is a thing, and judged as one. Inside a walled, roofed room, the base game darkens the unlit interior
 uniformly to the walls with a straight edge along the walls: that is ordinary RimWorld indoor lighting, never a fault. Under a low sun a building's shadow reaches far, so its edge can cross
@@ -290,7 +294,11 @@ illusion of the eye, so the same soil can look warmer in a picture that shows wa
 that shows none: never report a colour shift between overlapping tiles for that, unless a visible seam or a jump in
 brightness or colour shows inside one picture or across the overview, which is a fault. The
 ground's own texture repeats across the map, and where the texture repeats a faint straight line can show, the same
-grain on both sides: that is ordinary terrain. A haze, smoke, ash or soot of the station that stops in a straight line,
+grain on both sides: that is ordinary terrain. The base game's Soil.png repeats every 16 cells and carries faint
+straight upright grain lines of its own, where the soil's grain changes from one side to the other. When a straight
+line crosses an ash, smoke or soot patch, follow it onto the bare soil beyond the patch: where the grain changes along
+the same line on bare ground beyond the patch too, that line is the soil's own grain, never a mod seam. Judge the patch
+by itself: a patch that stops or turns faint on the line is still a fault. A haze, smoke, ash or soot of the station that stops in a straight line,
 so that it is there on one side and gone on the other, is a fault. A low sun's shadow edge, and a bright beam of sun
 through a gap between buildings or an open door, crosses haze, smoke or a weather bank as it crosses the ground: where
 the haze goes on across that straight line, only darker or lighter on one side, the line is a shadow and never a fault.

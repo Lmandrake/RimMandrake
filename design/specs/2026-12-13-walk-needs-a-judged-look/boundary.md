@@ -202,6 +202,21 @@ and the READY decision with a fake judge process and real small capture pictures
   ash or smoke there); station 4 faulted a framing colour shift where overlapping tiles measure a mean absolute pixel
   difference of 0.08 to 0.62 out of 255.
   Enforced by: `src/RimMandrake/rimflow/selftest_walk_look.py::t_the_brief_names_large_pebbles_in_clear_air_and_water_contrast`.
+- **the-brief-names-rising-embers-and-the-soil-grain-line.** The delivered prompt names tiny pale-yellow ember sparks
+  of a live fire: in the paused game a spark hangs in the air, often over the cell north of its flame and over a ground
+  mark there, and one or two such dots near a burning cell are flying embers, never a stray dot on the mark. A dot on a
+  mark with no fire near it stays judged as part of the mark. The prompt also names vanilla `Soil.png`: it repeats
+  every 16 cells and carries faint straight upright grain lines. A line whose grain change runs on through bare soil
+  beyond an ash, smoke or soot patch is the soil's own grain, never a mod seam. A patch that stops or turns faint on
+  that line stays a fault. Evidence: Ignition arrival 1 run twelve (2026-12-16,
+  `RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_EMBERS_AND_SOIL_SEAM`). Station 9 faulted a dot on the lightning
+  `RM_FireStartMark` at (125,105) in 3 of 3 passes. The save's `emberFlights` hold two live rising embers (serials 238
+  and 239, launched at tick 5090 from `Fire56061` at (125,104)) at frozen tick 5107, and the mark's one shared texture
+  holds no dot. Station 1 faulted a grain change at x≈151.8 that runs on through bare soil at z14 and z16, where
+  Ignition draws no ash. Measured on the vanilla 1.7 `Soil.png` (1024 by 1024 pixels): in 12 of 14 three-cell row bands,
+  the strongest upright grain step within 8 pixels of x=500 ranks 39th to 167th of 1016 columns; in the other 2 bands it
+  ranks 438th and 490th. The texture holds stronger grain lines elsewhere too. The prompt therefore names grain lines in general, not one column.
+  Enforced by: `src/RimMandrake/rimflow/selftest_walk_look.py::t_the_brief_names_rising_embers_and_the_soil_grain_line`.
 - **flowworks-station-lines-identify-intentional-draws.** The delivered FlowWorks station LOOK lines locate the dug
   ridge separately from the undug pillar at station 1. Station 88 distinguishes the grey central monitor at (148,71)
   from the brass sprinkler at (150,71) on continuous pipe. Station 62 describes the near cable in front of a pawn.

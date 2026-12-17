@@ -1540,6 +1540,31 @@ def t_the_brief_names_large_pebbles_in_clear_air_and_water_contrast():
           "the contrast exception must keep a visible seam or brightness jump inside one picture a fault")
 
 
+def t_the_brief_names_rising_embers_and_the_soil_grain_line():
+    """Ignition arrival 1 run twelve (RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_EMBERS_AND_SOIL_SEAM): station 9 faulted two
+    live rising embers (save emberFlights serials 238 and 239, from Fire56061 one cell south) as a stray dot on the
+    lightning fire-start mark, and station 1 faulted vanilla Soil.png's own upright grain line, which runs on through
+    bare soil where the mod draws nothing, as an ash seam. The cut-off-ash and mark-dot fault rules stay."""
+    part = dict(STATIONS[0], part=1, parts=1, crops=[], overview_room=None)
+    brief = " ".join(WL.prompt(part, "/judge_room").lower().split())
+    check("the_brief_names_rising_ember_sparks_near_a_fire",
+          re.search(r"pale-yellow ember sparks[^.]*paused[^.]*hangs?[^.]*mark", brief) is not None
+          and re.search(r"pale-yellow dots? near a burning cell[^.]*flying embers?[^.]*never a stray dot", brief)
+          is not None,
+          "delivered prompt must name paused rising ember sparks over a nearby mark as flying embers")
+    check("the_brief_keeps_a_dot_on_a_mark_with_no_fire_a_fault",
+          re.search(r"no fire[^.]*part of the mark", brief) is not None,
+          "the ember exception must keep a dot on a mark with no flame near it judged as the mark")
+    check("the_brief_names_the_soil_grain_line_beyond_a_patch",
+          re.search(r"soil\.png[^.]*every 16 cells[^.]*upright grain", brief) is not None
+          and re.search(r"bare (?:soil|ground)[^.]*beyond the patch[^.]*never a mod seam", brief) is not None,
+          "delivered prompt must name vanilla Soil.png's grain line that runs on past an ash or smoke patch")
+    check("the_brief_keeps_a_patch_cut_on_the_grain_line_a_fault",
+          re.search(r"patch that stops or turns faint on (?:the|that) line is still a fault", brief) is not None
+          and re.search(r"a haze, smoke, ash or soot[^.]*stops in a straight line[^.]*is a fault", brief) is not None,
+          "the soil grain exception must keep an ash or smoke patch cut on the line a fault")
+
+
 def t_flowworks_station_lines_identify_intentional_draws():
     """The real station plan carries narrow exceptions and fixture positions to the delivered judge prompt."""
     with open(os.path.join(WL.REPO, "design/concepts/FlowWorks/version/walk_stage.json"), encoding="utf-8") as f:
@@ -1626,6 +1651,7 @@ def main():
              t_the_brief_names_base_game_roofed_room_darkness, t_the_brief_names_eastward_dusk_wall_shadows,
              t_the_brief_names_base_game_pebbles_and_shirt_hems, t_the_brief_names_pebbles_under_smoke_or_haze,
              t_the_brief_names_large_pebbles_in_clear_air_and_water_contrast,
+             t_the_brief_names_rising_embers_and_the_soil_grain_line,
              t_flowworks_station_lines_identify_intentional_draws,
              t_the_brief_names_a_grey_shirt_hem_slit_on_every_body, t_flowworks_run_five_judge_errors_reach_their_stations)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
