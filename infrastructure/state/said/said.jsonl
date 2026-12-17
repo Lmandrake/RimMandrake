@@ -425,3 +425,4 @@
 {"at": "2026-12-17T03:28:49Z", "by": "BENCH", "eid": "S20261217T031920Z-7d8c-b-258d91", "ev": "bind", "key": "S20261217T031920Z-7d8c", "to": ["item:RIMMANDRAKE_REBUILD_ACTIVE_MOD_LIVE_TESTS_NO_TEST_DEBT"]}
 {"at": "2026-12-17T03:28:55Z", "by": "BENCH", "eid": "S20261217T032544Z-337a-b-1aebe9", "ev": "bind", "key": "S20261217T032544Z-337a", "to": ["item:RIMMANDRAKE_REBUILD_DIRECTSUN_WALK_SAVE_AND_VERIFY_LOOK_READY"]}
 {"at": "2026-12-17T03:30:48Z", "by": "detached_helper launch --said", "eid": "S20261217T031920Z-7d8c-b-fd2ff3", "ev": "bind", "key": "S20261217T031920Z-7d8c", "to": ["unit:rm-detached-bench-rimmandrake-long-on-one-check-pauses-the-1797478218", "item:RIMMANDRAKE_LONG_ON_ONE_CHECK_PAUSES_THE_RUN_AT_AN"]}
+{"at": "2026-12-17T04:52:16Z", "eid": "S20261217T045216Z-6ca6", "ev": "said", "host": "Archmagi", "key": "S20261217T045216Z-6ca6", "session": "d19adc27-5c73-40f2-aa43-f2adbe91c34a", "source": "typed", "words": "Please pause the quiet file scan"}
