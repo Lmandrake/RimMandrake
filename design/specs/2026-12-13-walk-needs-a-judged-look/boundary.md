@@ -87,8 +87,9 @@ and the READY decision with a fake judge process and real small capture pictures
   ten crops never opened and never asked for (`RIMMANDRAKE_FIX_WALK_LOOK_JUDGE_BRIEF_AND_STITCH_SEAMS`).
 - **ready-only-with-every-verdict-and-no-fault.** The look reads READY only when every station has a verdict and no
   verdict names a fault. A station with no verdict, an empty `checked` list, a fault with no tile, or a fault whose tile
-  is not one of that part's pictures is not READY (a malformed answer is asked again up to `judge.malformed_limit` of the control store,
-  then COULD NOT LOOK).
+  is not one of that part's pictures is not READY (a malformed answer is asked again once; the second unreadable answer
+  stops the asking and alerts the Conductor, per `design/specs/2026-12-14-judge-malformed-alert/boundary.md`, and the
+  station with no readable answer is COULD NOT LOOK).
 - **the-verdicts-are-written-beside-the-captures.** Each look writes `walk_look.json` (each station's verdict, each fault
   with its tile, the judge's model, session and weighted tokens) and `walk_look.md` (the verdict table) into the
   capture folder, READY or not.
