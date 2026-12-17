@@ -422,6 +422,48 @@ def test_the_read_arms_the_quiet_profile_with_its_gates_open_on_the_range_and_cl
     assert reader.range_restore_scene is None
 
 
+def test_recruit_and_cast_runs_start_with_the_green_rooms_colony_vanished():
+    """Before each RECRUITS or CASTS_COLONY run the green room holds no pawn of its own colony (Recruit then spawns the
+    cast at the centre, beside the chain's wall); every other off-range run finds the colony as saved."""
+    assert RS.CLEAR_COLONY and set(RS.CLEAR_COLONY) <= set(RS.OFF_RANGE)
+    n = 0
+    for name in RS.SCENES:
+        room = {}
+        _read_spied(name, lambda run, session: room.__setitem__(run, sorted(session.room_pawns)))
+        for run, pawns in room.items():
+            if run in RS.CLEAR_COLONY:
+                assert pawns == [], (name, run, pawns)
+                n += 1
+            elif run in RS.OFF_RANGE:
+                assert pawns == sorted(ROOM_PAWNS), (name, run, pawns)
+    assert n == len(RS.CLEAR_COLONY), n
+    return "runs with the colony vanished %d" % n
+
+
+def test_a_compat_row_of_a_member_the_list_lacks_decides_no_bar():
+    """sc_spree_wall's compat rows of SacredGraffiti and GraffitiImperial read UNMEASURED '(member absent)' on the small
+    list; the run reads PASS on its own rows and names them; any other UNMEASURED compat row still decides."""
+    absent = dict(name="compat_sacredgraffiti_marks", verdict="UNMEASURED",
+                  detail="ExpectationFailed: UNMEASURED: mandrake.rm.sacredgraffiti not on the running list (member absent)")
+    unread = dict(name="compat_graffitiimperial_marks", verdict="UNMEASURED",
+                  detail="ExpectationFailed: UNMEASURED: jawa/running_mods unreadable")
+    own = dict(name="spree_paints_marks", verdict="PASS", detail="")
+    kept, gone = RS._members_absent([own, absent])
+    assert kept == [own] and gone == [absent["name"]], (kept, gone)
+    assert RS._members_absent([own, unread]) == ([own, unread], [])
+    _, staged = _staged("dn_spree_corridor")
+    real = M.read_chain
+    M.read_chain = lambda V, session, row, live=False, confine_to=None: dict(
+        marked=True, components=[own, absent] if row["chain"] == RS.chain_of("sc_spree_wall") else [own],
+        maps_made=False, reloads=0, live_calls=0)
+    try:
+        out = RS.read(FakeRange(), staged)
+    finally:
+        M.read_chain = real
+    assert out["inv_spree"]["value"] == "PASS", out["inv_spree"]
+    assert out["inv_spree"]["evidence"]["members_absent"] == {"sc_spree_wall": [absent["name"]]}, out["inv_spree"]["evidence"]
+
+
 def test_raid_retaken_reads_no_claim_held_as_the_kernels_minus_one():
     raid = sys.modules["graffiti_scene_dn_after_the_raid"]
     assert raid._stage_fell([(4, 1), (2, None)]) is True

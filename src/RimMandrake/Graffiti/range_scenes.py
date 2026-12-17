@@ -46,6 +46,20 @@ earlier run's pawns left its marks, its world flags and its pawns' needs behind 
 'marks within 3 cells [RM_Graffiti_Stencil_Fist@129,125]' at mood_returns_to_zero, 'the no-ideoligion flag is on' at
 H1_IDEO_RELOAD after sc_settings). Harness housekeeping, never a reading.
 
+Colony: before each RECRUITS or CASTS_COLONY run every pawn of the green room's own colony is vanished, so the chain's
+cast stands at the green room's centre, beside its wall. RM_GraffitiSocialProof.Recruit spawns beside the map's first
+free colonist, or at the map's centre when none is left; on a fresh quicktest the colony stood inside the chain's cleared
+square (_prep_site's clear_area takes its pawns), so the cast came to the centre. The green room's colony stands about 30
+cells from its centre, the cast spawned there, and a paint joy job looks for a wall within 12 cells
+(GraffitiJobUtility.SearchRadius): diagnostic rehearsal on Steve1, 2026-12-16, sc_own_fun 'GrfFun (joy < 0.3) never seen
+on RM_PaintGraffitiJob in 30000 ticks', RM_GraffitiStage.Who 'wall=False give=null' for the colony. The standing save
+puts the colony back before the next run.
+
+Small list: a compat row of a foreign pool member that the small list does not load reads UNMEASURED '(member absent)'
+(validation._compat_one). It decides no bar of the run: visit 2 recorded sc_spree_wall PASS beside the same two rows
+(design/concepts/Graffiti/version/in_game/visit_2/rows.jsonl). The read names such rows in the evidence
+(`members_absent`) and reads the run without them.
+
 Quiet profile: the calm profile's gates (JawaBenchGates) are global: while the profile is armed they refuse every
 incident and every mental state on every map. The chains force their own (jawa/pawn_force_mental_break of
 RM_GraffitiPaintingSpreeBreak and RM_GraffitiCompulsiveCleaningBreak, jawa/storyteller_fire TraderCaravanArrival), and
@@ -141,6 +155,8 @@ for _group, _runs in (("CENTRE_SITE", CENTRE_SITE), ("RECRUITS", RECRUITS), ("CA
 LIVE_START = tuple(r for runs in SCENES.values() for r in runs if r not in BAY_STAGED)
 OFF_RANGE = tuple(r for r in LIVE_START if r not in BAY_LIVE)
 OPEN_GATES = ("incident_gate", "mental_gate")     # calm profile controls (JawaBenchCalmProfileCore) left off in a read
+CLEAR_COLONY = tuple(r for r in OFF_RANGE if r in RECRUITS or r in CASTS_COLONY)
+MEMBER_ABSENT = "(member absent)"
 
 
 def side(run):
@@ -263,6 +279,29 @@ def _quiet_range(session, home):
         session._look("jawa/set_current_map", mapId=here["mapId"])
 
 
+def _clear_colony(session):
+    """-> the ids of the current map's player pawns, each vanished (the green room's own colony; see Colony above)."""
+    rows = (session._look("jawa/list_pawns", faction="player", limit=500) or {}).get("pawns")
+    if not isinstance(rows, list):
+        raise M.Diverged("the green room's colony is unread: %s" % str(rows)[:160])  # cut-ok: a message that a person reads
+    gone = []
+    for p in rows:
+        if not isinstance(p, dict) or not p.get("id") or p.get("dead"):
+            continue
+        back = session._look("jawa/pawn_force_incapacitate", pawn=p["id"], action="vanish") or {}
+        if back.get("success") is False:
+            raise M.Diverged("green room: %s did not vanish: %s" % (p["id"], str(back)[:160]))  # cut-ok: a message that a person reads
+        gone.append(p["id"])
+    return gone
+
+
+def _members_absent(components):
+    """-> (the run's components that decide its reading, the names of the compat rows of members the list lacks)."""
+    absent = [c["name"] for c in components if str(c["name"]).startswith("compat_")
+              and str(c["verdict"]).startswith("UNMEASURED") and MEMBER_ABSENT in str(c.get("detail") or "")]
+    return [c for c in components if c["name"] not in absent], absent
+
+
 def _reload_standing(session, save):
     """-> the save loaded again: the standing save, the one the session had loaded when the read began (scene.Session._load
     names it; a chain's own load names its own save there)."""
@@ -274,7 +313,7 @@ def _reload_standing(session, save):
 
 def read(session, staged):
     name = staged["name"]
-    results, closed, reloaded = {}, {}, {}
+    results, closed, reloaded, cleared, absent = {}, {}, {}, {}, {}
     home = M.home_map(session)
     keep = {m.get("mapId") for m in M.loaded_maps(session)}
     split = SR.Split()
@@ -299,6 +338,8 @@ def read(session, staged):
             if run != SCENES[name][0]:
                 reloaded[run] = _reload_standing(session, standing)
             M.go_away(session, home)
+            if run in CLEAR_COLONY:
+                cleared[run] = _clear_colony(session)
             row = dict(row, anchor=_green_room_anchor(session))
         return M.read_chain(V, session, row, live=run in LIVE_START,
                             confine_to=None if run in OFF_RANGE else row.get("rect"))
@@ -311,6 +352,9 @@ def read(session, staged):
             row = staged["runs"][run]
             out = split.run(run, one, run, row)        # not fresh: the runs share the range map and the green room
             results[run] = out["components"] if out is not None else M.error_components(split.error(run))
+            results[run], gone = _members_absent(results[run])
+            if gone:
+                absent[run] = gone
             if out is not None and out.get("windows_closed"):
                 closed[run] = out["windows_closed"]
             if out is None or out["maps_made"] or run in OFF_RANGE:
@@ -333,8 +377,10 @@ def read(session, staged):
         left = {r: closed[r] for r in deciders[bar] if r in closed}
         if left:
             reading["evidence"]["windows_closed_after"] = left       # a pausing window the run left open, closed
-        again = {r: reloaded[r] for r in deciders[bar] if r in reloaded}
-        if again:
-            reading["evidence"]["standing_save_loaded_before"] = again
+        for key, per in (("standing_save_loaded_before", reloaded), ("green_room_colony_vanished_before", cleared),
+                         ("members_absent", absent)):
+            mine = {r: per[r] for r in deciders[bar] if r in per}
+            if mine:
+                reading["evidence"][key] = mine
         reading["evidence"]["quiet_profile_except"] = _excepted(quiet_before)
     return out

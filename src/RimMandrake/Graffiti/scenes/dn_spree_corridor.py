@@ -428,7 +428,12 @@ def scene_own_fun(t):
     with t.component("site_ready_own_fun"):
         _site_start(t)
         _prep_site(t, 40)
+        # Two bare runs, 7 cells apart (beyond RM_GraffitiKernel.StretchRadius, inside the 12 cells a painter looks): outdoors a stretch of
+        # wall holds two marks (StretchHoldsEnough), so one 13-cell run filled with the joy hand's marks before the idle hand tagged, on a
+        # map with no other wall in reach (diagnostic rehearsal on Steve1's green room, 2026-12-16: 'GrfIdle ... marks by it 0'; a fresh
+        # quicktest had its colony's walls in reach).
         _wall_run(t, x - 6, z + 1, 13)
+        _wall_run(t, x - 6, z - 6, 13)
         t.bridge_call("jawa/map_commit")                 # fixture write (walls/terrain), never marks
         for nick in (fun, idle):
             # a recruit's temperament is rolled, and one with no paint urge can never paint (visit 1 on ArchBig, 2026-12-06: urge 0.00):
@@ -505,6 +510,11 @@ def scene_own_fun(t):
                 t.bridge_call("jawa/set_draft", pawnId=nick, drafted=False)
             lines0 = {n: _marks_by(t, n) for n in (fun, idle)}
             before = {n: len(v) for n, v in lines0.items()}
+            # The control's own bare wall run, 7 cells north of the first: by now the site's runs hold their share of marks
+            # (StretchHoldsEnough), and on a map with no other wall in reach the joy giver had nothing to offer (diagnostic rehearsal on
+            # Steve1's green room, 2026-12-16: gives_on ['null']; a fresh quicktest had its colony's walls in reach).
+            _wall_run(t, x - 6, z + 8, 13)
+            t.bridge_call("jawa/map_commit")                 # fixture write (walls), never marks
             joys(0.2, 0.9)
             jobs, gives, gives_on, waited = set(), set(), set(), 0
             while waited < 15000 and t._guard():
