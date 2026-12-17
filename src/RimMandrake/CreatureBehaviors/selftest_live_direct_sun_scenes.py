@@ -1592,6 +1592,41 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
         M.SAVES_SEEN['names'] = None
 
 
+def a_fresh_range_map_keeps_no_hostile():
+    """Inside the range (KEEP_TILES) each run generates a fresh map, and no calm of the scene's own runs there: a
+    Mountainous map's hidden hive woke with the map (a Megaspider, a Megascarab and a Spelopede awake at (89..90, 60..61)
+    from the first census of the band camp's map), the staging cleared the hive with the rock, and in the 2000 ticks of
+    sc_band_takes_heat_and_light's foil the insects took the open panel 30 cells away (SolarGenerator88855 gone, its twin
+    at full 300 HP: DirectSun rehearsals on ArchSmall 2026-12-16, twice). A fresh map, and each whole-map clear of rock,
+    vanishes every hostile pawn on it (jawa/kill_hostiles hiddenOnly false), so a scene's site holds only its cast."""
+    class Hive(Fake):
+        def call(s, tool, **kw):
+            if tool == 'jawa/world_tile_map_generate':
+                s.hostiles = [{'id': 'Megaspider1', 'def': 'Megaspider'}, {'id': 'Spelopede1', 'def': 'Spelopede'}]
+            if tool == 'jawa/kill_hostiles':
+                s.kills = getattr(s, 'kills', []) + [kw]
+                gone = [] if kw.get('hiddenOnly') else list(getattr(s, 'hostiles', []))
+                if not kw.get('hiddenOnly'):
+                    s.hostiles = []
+                return {'success': True, 'killed': len(gone), 'killedPawns': gone, 'hostilesLeft': 0}
+            return Fake.call(s, tool, **kw)
+    f = Hive()
+    try:
+        M.KEEP_TILES = {999}
+        with SE._VirtualClock():
+            M.map_at(f, M.E_MID, 'Desert', hilliness='Mountainous')
+        assert not getattr(f, 'hostiles', None), "a fresh range map kept its hostiles: %s" % f.hostiles
+        assert any(k.get('hiddenOnly') is False for k in getattr(f, 'kills', [])), \
+            "no awake hostile was vanished on the fresh map: %s" % getattr(f, 'kills', None)
+        # the hive's next insect, after the map came: the whole-map clear of rock vanishes it too
+        f.hostiles = [{'id': 'Megascarab1', 'def': 'Megascarab'}]
+        with SE._VirtualClock():
+            M.clear_map_rock(f, (120, 120))
+        assert not f.hostiles, "the whole-map clear of rock kept a hostile: %s" % f.hostiles
+    finally:
+        M.KEEP_TILES = set()
+
+
 def a_held_colonist_stays_held_through_a_long_scene():
     """The game undrafts a drafted colonist that has only waited for 10,000 ticks (AutoUndrafter), and a clock jump passes
     that at once: the settings camp's open colonist took an idle job and left its cell, and where it stood in shade the
@@ -2009,7 +2044,8 @@ def main():
                   a_held_colonist_stays_held_through_a_long_scene,
                   a_standing_lightning_front_is_ended_before_a_scene_reads,
                   the_sky_settle_waits_only_for_a_lerp_under_way,
-                  a_scene_run_by_its_entry_point_loads_its_standing_map, a_look_frames_the_cells_the_scene_read,
+                  a_scene_run_by_its_entry_point_loads_its_standing_map, a_fresh_range_map_keeps_no_hostile,
+                  a_look_frames_the_cells_the_scene_read,
                   camp_herd_is_a_kind_the_sun_heats, band_foil_reads_the_map_that_stands,
                   band_foil_lets_the_open_half_carry_its_own_shade, settings_camp_colonist_outlives_the_scene,
                   lamp_row_matches_a_lamp_lit_twin, crops_take_no_band_where_the_high_sun_throws_none,

@@ -687,7 +687,31 @@ def fresh_map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_a
     name_settlements(s)
     mi = call(s, "jawa/map_info")
     need(mi.get("tile") == tile, "the current map is not the generated one (tile %s, want %s)" % (mi.get("tile"), tile))
+    if KEEP_TILES:
+        # inside the range nothing calms a fresh map; a standing map's quiet and census decide its save (make_quiet)
+        vanish_hostiles(s, "the generated map")
     return mi
+
+
+def vanish_hostiles(s, where):
+    """Every hostile pawn of the current map vanishes, awake or sealed, with no corpse. Inside the range nothing calms a
+    scene's fresh map: a Mountainous map's hive woke with it and its insects took sc_band_takes_heat_and_light's open
+    panel during the foil (DirectSun rehearsals on ArchSmall 2026-12-16; selftest a_fresh_range_map_keeps_no_hostile)."""
+    k = call(s, "jawa/kill_hostiles", hiddenOnly=False, destroyCorpses=True)
+    need(k.get("success") is not False, "the hostiles of %s could not be cleared: %s" % (where, json.dumps(k)[:200]))
+    if k.get("killed"):
+        print("QUIET %s: %s hostile(s) vanished %s" % (where, k.get("killed"), [
+            p.get("kind") or p.get("def") or p.get("id") for p in (k.get("killedPawns") or [])][:6]), flush=True)
+
+
+def clear_map_rock(s, size):
+    """The whole map loses its roof and its buildings (rock, a hive), items and filth, then every hostile left by them
+    (a hive's insects outlive the hive)."""
+    whole = "0,0,%d,%d" % (size[0], size[1])
+    call(s, "jawa/set_roof_batch", ops="None:" + whole, roofDef="None")
+    d = call(s, "jawa/destroy_batch", rects=whole, categories="Building,Item,Filth")
+    need(d.get("success") is not False, "the map's rock could not be cleared: %s" % json.dumps(d)[:200])
+    vanish_hostiles(s, "the cleared map")
 
 
 def adult(s, c, apparel_off=True):
@@ -728,10 +752,7 @@ def site(s, size):
     held natural rock or roof (DirectSun visit 1, Steve2 2026-12-11). -> (cx, cz)."""
     # the whole map, not each square: rock left outside a square cast its mountain band into it (the cold IceSheet map
     # and the settings camp read no open square, visit 1, Steve2 2026-12-11)
-    whole = "0,0,%d,%d" % (size[0], size[1])
-    call(s, "jawa/set_roof_batch", ops="None:" + whole, roofDef="None")
-    d = call(s, "jawa/destroy_batch", rects=whole, categories="Building,Item,Filth")
-    need(d.get("success") is not False, "the map's rock could not be cleared: %s" % json.dumps(d)[:200])
+    clear_map_rock(s, size)
     return looked(A.find_site, s, size)
 
 
@@ -1829,10 +1850,7 @@ if Suite is not None:
         arena = "%d,%d,70,70" % (ax, az)
         # the whole map loses its own rock and roof, not the arena alone: a natural mountain beside the arena cast its
         # band into it, onto the massif's up-sun side (visit 1, Steve2 2026-12-11), so only the staged mass casts
-        whole = "0,0,%d,%d" % size
-        call(s, "jawa/set_roof_batch", ops="None:" + whole, roofDef="None")
-        d = call(s, "jawa/destroy_batch", rects=whole, categories="Building,Item,Filth")
-        need(d.get("success") is not False, "the map's rock could not be cleared: %s" % json.dumps(d)[:200])
+        clear_map_rock(s, size)
         d = call(s, "jawa/destroy_batch", rects=arena, categories="Plant")
         need(d.get("success") is not False, "the arena could not be cleared: %s" % json.dumps(d)[:200])
         call(s, "jawa/set_terrain_batch", ops="Soil:" + arena)
