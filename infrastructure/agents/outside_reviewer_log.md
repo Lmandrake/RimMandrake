@@ -17202,3 +17202,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `940087ac3 -> 1fc5602cb`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2810 matched`; 2553 read, 257 flagged), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Checking newly arrived upstream commits after landing preflight.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-list-pipeline (1 file)   Wed Dec 16 19:41:56 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_pipeline.py
+- result: CLEAN
+- what: Read `selftest_list_pipeline.py` whole beside `list_pipeline.py`, `list_shape.own_by_kind`, `list_dispatch.py`, `design/specs/2026-11-23-list-stage-view/boundary.md`, and `polish.md`. `boundary_check.py` covered 15 of 15 promises, `code_review_status.py check list_pipeline.py` read CLEAN, and `style_door.py` read GREEN across 6 lints. All 15 tests passed (0.54s) under `OUTSIDE_REVIEWER`, `FOREIGN_SEAT`, and unset seat with `RM_LIVE_SETTINGS_GUARD=1` and without `RM_UNDER_SELFTEST`; AST confirmed all 15 `t_*` tests run in `main()` with 0 unused functions and no live writes. `t_a_ticket_its_holder_owns_waits_on_its_holder` covers `mine`/`taken`/`owed`, preserved open item blocks and future dated waits, `open` direct lines, and past-due `wait_until`/`blocked_until` (with and without `effect`). Noted the 3-line duplicate `taken` check at lines 257-259 on `polish.md` and marked clean (`RESULT: 0 left of 2810 matched`).
+- landed: main (1 clean record, 1 polish line, and this log entry)
+- machine: nothing
