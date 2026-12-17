@@ -30,7 +30,8 @@ OFFLINE SIMULATION: yes. Every promise below runs on a temporary control store a
 - **a-program-off.** Any other writer of a control switch (`pipe stop` on a scope, `pipeline_control.py off`,
   `pipeline_pause.py pause`, `control.import_live`): it goes through `control._switch` or `control.stop`, where the
   same repair applies.
-- **the-count.** `./pipe set mod_pipeline.mods_at_once <N> --why "<evidence>"`: an integer from 1 to 50. The order is
+- **the-count.** `./pipe set mod_pipeline.mods_at_once <N> --why "<evidence>"`: an integer from 0 to 50 (0 works no mod: every unfinished
+  advancing mod that is neither stopped nor held reads WAITING). The order is
   the advancing order of `pipe queue`.
 - **the-live-rows.** The switch rows of the control store; a row's `extra` JSON holds `temporary_stop` or `standing`.
 

@@ -229,6 +229,15 @@ def t_a_write_is_checked_against_its_declaration(tmp):
         assert S.setting(name) == value and type(S.setting(name)) is type(value)
 
 
+def t_the_count_of_mods_at_once_may_be_zero(tmp):
+    """His order of 6:24 PM PST 2026-12-16 ("set the number of mods under development to zero"): the count of mods at
+    once takes 0 (every unfinished advancing mod reads WAITING); a negative count is still refused."""
+    vt = PRODUCTION_DECLARATIONS["mod_pipeline.mods_at_once"].value_type
+    assert vt.checked(0) == 0 and vt.parse("0") == 0, vt.allowed()
+    refused(ValueError, lambda: vt.checked(-1))
+    refused(ValueError, lambda: vt.checked(51))
+
+
 def t_a_write_checks_rules_across_settings(tmp):
     db = start(tmp)
     snapshot = acts(db)
@@ -2696,6 +2705,7 @@ def main():
         t_every_act_is_a_program,
         t_a_setting_is_declared_in_code,
         t_a_write_is_checked_against_its_declaration,
+        t_the_count_of_mods_at_once_may_be_zero,
         t_a_write_checks_rules_across_settings,
         t_a_stale_write_is_refused,
         t_an_act_binds_at_the_next_launch_decision,

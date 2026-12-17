@@ -1126,8 +1126,9 @@ DECLARATIONS = registry((
                 "mod-auto-max-live", _MOD_PIPE, ("auto_max_live_ceiling",)),
     # The count of mods at once (design/specs/2026-12-15-temporary-stop/boundary.md): a control parameter, never a stop
     # (his words of 8:28 AM PST 2026-12-15); the tick works the first N advancing mods that are neither stopped nor
-    # held, and a mod after them reads WAITING. Its first row works every advancing mod (12), today's behaviour.
-    Declaration("mod_pipeline.mods_at_once", ValueType("int", bounds=(1, 50)), 2,
+    # held, and a mod after them reads WAITING. Its first row works every advancing mod (12), today's behaviour. 0 works
+    # no mod: every unfinished advancing mod reads WAITING (his order of 6:24 PM PST 2026-12-16, an experimental phase).
+    Declaration("mod_pipeline.mods_at_once", ValueType("int", bounds=(0, 50)), 2,
                 "Too many mods worked at once crowd the machines and the accounts, and a count kept with `pipe off` "
                 "switches reads as a ban: his words of 8:28 AM PST 2026-12-15 \"It's not a ban, stop, or pause when "
                 "we set it to 1, 2, 3, etc. It's just a control parameter.\"",

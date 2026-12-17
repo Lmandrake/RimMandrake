@@ -360,6 +360,46 @@ def t_pipe_show_excludes_passed_mods_from_the_count():
     assert "ON (not in the advancing order)" in next(line for line in lines if line.startswith("Unlisted "))
 
 
+def t_a_count_of_zero_works_no_mod():
+    """His order of 6:24 PM PST 2026-12-16: the count of mods at once set to 0 is accepted; every unfinished advancing
+    mod that is neither stopped nor held reads WAITING, the tick launches none of them, a passed mod still reads PASSED
+    and `pipe show` renders the COUNT OF MODS AT ONCE line at 0."""
+    from unittest.mock import patch
+    ts = TS()
+    stages = {"Graffiti": "passed", "First": "in_game", "Held": "in_game", "Second": "his_walk"}
+    order = ts.count_order(list(stages), {"Held"}, 0, stages=stages)
+    assert order == {"First": ("waiting", 1), "Second": ("waiting", 2)}, order
+    assert ts.count_label(order["First"], 0) == "WAITING (place 1 in line; the count of mods at once is 0)"
+    import maturation_dispatch as MD
+    rows = [{"mod": m, "stage": st, "decision": "passed" if st == "passed" else "launch", "why": "w"}
+            for m, st in stages.items()]
+    left = MD.count_gate({"advancing": list(stages), "mods_at_once": 0}, rows, ["First", "Second"], {"Held": {}})
+    assert left == [], (left, rows)
+    assert all(r["decision"] == "waiting" for r in rows if r["mod"] in ("First", "Second")), rows
+    assert rows[0]["decision"] == "passed", rows[0]
+    C, p = fresh()
+    import control_settings as settings
+    settings.migrate("mods-at-once", p=p)
+    settings.set_values({ts.COUNT_SETTING: 0}, "offline fixture", p=p)
+    assert ts.read_count(p) == (0, None), ts.read_count(p)
+    concepts = tempfile.mkdtemp(prefix="concepts0_", dir=TMP)
+    for mod, stage in stages.items():
+        vdir = os.path.join(concepts, mod, "version")
+        os.makedirs(vdir)
+        with open(os.path.join(vdir, "stage_record.json"), "w", encoding="utf-8") as f:
+            json.dump({"stage": stage}, f)
+    with patch.dict(os.environ, {"RM_CONTROL_CONCEPTS": concepts}), \
+            patch.object(C, "known_mods", return_value=list(stages)), \
+            patch.object(C, "game_lines", return_value=[]), \
+            patch("mod_next.tick_reading", return_value=(None, None, "offline")):
+        lines = C.show(p=p, now=NOW)
+    count = next(line for line in lines if line.startswith("COUNT OF MODS AT ONCE:"))
+    assert count.startswith("COUNT OF MODS AT ONCE: 0 (") and "worked: none; waiting: First" in count, count
+    assert "PASSED (takes no count place)" in next(line for line in lines if line.startswith("Graffiti "))
+    assert "WAITING (place 1 in line" in next(
+        line for line in lines if line.startswith("First ")), lines
+
+
 def t_the_copy_carries_the_class():
     C, p = fresh()
     ts = TS()
@@ -399,7 +439,7 @@ def main():
              t_pipe_show_prints_two_lists, t_a_stop_whose_expected_end_has_passed_reads_due,
              t_a_waiting_mod_reads_waiting_never_off, t_the_count_admits_the_first_mods_in_order,
              t_a_passed_mod_takes_no_place, t_the_count_gate_skips_passed_mods,
-             t_pipe_show_excludes_passed_mods_from_the_count,
+             t_pipe_show_excludes_passed_mods_from_the_count, t_a_count_of_zero_works_no_mod,
              t_the_copy_carries_the_class, t_each_limit_names_its_danger]
     for t in tests:
         try:
