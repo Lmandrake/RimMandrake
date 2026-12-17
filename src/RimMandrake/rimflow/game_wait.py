@@ -44,7 +44,7 @@ FULL_LIST_GAMES = ("ArchBig",)      # the game of the full mod list (game_names.
 POLL_S = 2.0                        # this machine's locks are read in ~40 ms (boundary page); a freed game is taken in 2 s
 FAR_POLL_S = 20.0                   # one ssh reads and claims the other machine's games; measured 0.34 s per call
 # budget: danger=a hung ssh stalls the wait loop, so this machine's freed game would go untaken; measured 0.34 s per call;
-# ends no wait: a timed-out call reads COULD NOT LOOK for the far games and the loop goes on
+# budget: ends no work: a timed-out call reads COULD NOT LOOK for the far games and the loop goes on
 FAR_CALL_TIMEOUT_S = 60
 BEAT_S = 600.0                      # a line on stderr that the wait still goes on (a caller's output stays alive)
 FAR = {"archmagi": ("ARCHMAGI_WSL", "mandrake@archmagi-wsl", "~/rm/bench"),

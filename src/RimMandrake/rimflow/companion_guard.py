@@ -44,10 +44,6 @@ REPO_ENV = "RM_COMPANION_REPO"          # tests: the repository whose companion 
 DLL_ENV = "RM_COMPANION_DLL_%s"         # a game's DLL by letter (tests; the only source under a test ledger)
 CURRENT, OLD, UNREAD, NONE, NOT_LIVE = "CURRENT", "OLD", "UNREAD", "NONE", "NOT A LIVE GAME"
 EX_OLD = 4
-# budget: danger=a hung git (drvfs, network) holds a claim; a fetch is only on a mismatch with an unknown build commit
-# and before `status`; the measured fetch of origin main on SteveDesktop is about 1 s; ends no work: the reading is
-# judged on what this clone knows and says so
-FETCH_TIMEOUT_S = 120
 
 
 def repair(game):
@@ -59,9 +55,11 @@ def _repo():
     return os.environ.get(REPO_ENV) or REPO
 
 
-def _git(repo, *args, timeout=60):
+def _git(repo, *args, timeout=None):
     try:
-        r = subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True, timeout=timeout)
+        import time_budget     # CALL_S: a hung git (drvfs, network) would hold the claim with no end
+        r = subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True,
+                           timeout=timeout or time_budget.CALL_S)
         return r.returncode, r.stdout.strip()
     except (OSError, subprocess.SubprocessError) as e:
         return -1, str(e)
@@ -78,7 +76,7 @@ def current_ref(repo):
 
 def fetch_origin(repo):
     """-> None when origin main was fetched, else the cause."""
-    rc, out = _git(repo, "fetch", "-q", "origin", "main", timeout=FETCH_TIMEOUT_S)
+    rc, out = _git(repo, "fetch", "-q", "origin", "main")
     return None if rc == 0 else "git fetch origin main: exit %s %s" % (rc, out[-200:])  # cut-ok: one terminal line
 
 
