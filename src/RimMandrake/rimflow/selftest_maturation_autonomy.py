@@ -1173,6 +1173,25 @@ def polish_checks():
        "limit 2/2; 1 case)" % (len(set(seen)), len(files)))
 
 
+def count_wait_checks():
+    """A mod after the count of mods at once waits by plan, never as a pause or a stuck visit (measured 2026-12-17 03:32Z:
+    his count of 0 left DirectSun visit 3 WAITING; count_gate wrote klass planned, _klass rewrote it paused, and the
+    ops_watch visit clocks, which skip a planned stop, started counting it toward INGAME_VISIT_STUCK and NO_DRIVER)."""
+    import maturation_autonomy as A
+    import ops_watch as OW
+    rows = [{"mod": "DirectSun", "stage": "in_game", "decision": "would_launch", "why": "in-game visit 3 owed", "live": []}]
+    left = MD.count_gate({"mods_at_once": 0, "advancing": ["DirectSun"]}, rows, ["DirectSun"], {})
+    r = rows[0]
+    ok(left == [] and r.get("decision") == "waiting", "count wait: a count of 0 withholds the launch (read %s, left %s)"
+       % (r.get("decision"), left))
+    A._klass(CFG, {}, r, CLOCK, {})
+    ok(r.get("klass") == "planned" and "paused_min" not in r,
+       "count wait: the tick's class of a mod after the count stays planned, never paused (read %s: %s)"
+       % (r.get("klass"), str(r.get("status"))[:120]))
+    ok(OW.planned_stop({"mods": {"DirectSun": r}}, "DirectSun").startswith("WAITING"),
+       "count wait: ops_watch reads it as a planned stop, so no visit clock counts it")
+
+
 def launch_wait_checks(root):
     """A refused launch that waits is a named wait, not a stall (measured 2026-12-10 5:08 PM PST: DirectSun's card look
     waited on a full Claude slot, read 'waiting on nothing running (launch_wait)' and MATURATION_STALLED rang)."""
@@ -1468,6 +1487,7 @@ def main():
         designer_lock_checks(root)
         designer_hold_checks(root)
         launch_wait_checks(root)
+        count_wait_checks()
         launch_retry_checks(root)
         live_steward_checks(root)
         polish_checks()

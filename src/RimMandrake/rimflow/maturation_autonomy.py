@@ -169,7 +169,9 @@ LAUNCH = {"launch", "launched", "would_launch"}
 # a Conductor hold stands: nothing automatic is routed past it, a road-back fixer included
 # (RIMMANDRAKE_HONOUR_CONDUCTOR_HOLD_ROAD_BACK_FIXER_IGNORED_IT)
 HOLDS = {"held"}
-PLANNED = {"pipeline_paused", "disabled", "designer_first_run"}     # a stop someone chose: class planned, never an alarm
+# a stop someone chose: class planned, never an alarm. "waiting" is maturation_dispatch.count_gate's mod after the count
+# of mods at once, a control parameter (selftest_maturation_autonomy.count_wait_checks)
+PLANNED = {"pipeline_paused", "disabled", "designer_first_run", "waiting"}
 STEWARD_ON = {"hand_step", "ready", "exit_met", "exit_not_met", "batch_fix"}
 OWNER_STAGES = {"his_walk": "his live walk (Stage 8): the version passes on his words alone"}
 # A passed version rests (spec: "pass record written; the mod rests"). Nothing here opens its next version: the version
