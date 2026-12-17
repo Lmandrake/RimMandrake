@@ -270,10 +270,9 @@ Script: `/mnt/d/RimTest/data/scratch/quiet_enf/live_proof.py`; output: `live_pro
 
 ### 5.2 What is not proven
 
-- **The other games run the old companion.** Only Steve1 has `jawa/site_census`. Until a game has it, the client
-  reads that game's current map through the fallback, and a game with more than one map reads UNREAD: its rows become
-  COULD NOT LOOK, and its looks cannot start. Deploy the companion to each game while it is stopped:
-  `python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance <Game>`.
+- **Each game's companion is checked by a program.** A claim of a game whose companion is not the current source is
+  refused with its repair line: `src/RimMandrake/rimflow/companion_guard.py`, page
+  `design/specs/2026-12-16-old-companion-claim-guard/boundary.md`. `companion_guard.py status` reads all five games.
 - **The EK save loaded with 8 of its 27 mods missing** (Steve1's list). Whether the save's own list puts the mechs in
   the map's pawn list is `unknown`; the census reads them through the lord either way.
 - **The fresh reader's repair (3547c17d08)** came after the fourth run and is not live-proven. It does three things:

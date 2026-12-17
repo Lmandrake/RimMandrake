@@ -15,6 +15,7 @@ an old-style release frees it.
     game_lock.py query   [ArchBig|ArchSmall|all] [--json]     who drives it, since when, for what; or FREE
     game_lock.py claim   ArchBig|ArchSmall --for "<what>" [--seat S] [--force WHY] [--flyer] [--despite-hold WHY]
                          [--with-owner "<his words>"]   (also on run: his sitting passes the pipe hold and a flight)
+                         [--despite-old-companion WHY]  (also on run, wait, --any: take a game whose companion is old)
     game_lock.py claim   --any [--list full|tier] [--machine archmagi|stevedesktop] --for "<what>"   the first free game
                          of the five that can run the caller's list, on either machine; says which
     game_lock.py wait    <Game>|--any --for "<what>" [--list ..] [--machine ..]   queue first come first served; returns
@@ -33,6 +34,8 @@ Exit codes keep four answers apart (every verb):
     0   free (query) / done (claim, release; run: CMD's own exit code)
     75  held by someone else (query: held by anyone, this process tree included)
     3   his hold stops it: his OWNER hold, or `./pipe off game:<g>`
+    4   the game's JawaBench companion is old or missing (claim, run, wait; companion_guard.py, with its REPAIR line;
+        `--despite-old-companion "<why>"` passes it; page design/specs/2026-12-16-old-companion-claim-guard/boundary.md)
     2   could not look, with the cause (an unreadable lock or control store, no lock path). Never free, never held.
 `query all` exits 2 when any game could not be looked at, else 0; each game's own answer is on its line.
 
@@ -79,6 +82,7 @@ def _host_guard():
     return host_guard
 
 EX_FREE, EX_HELD, EX_HIS, EX_BLIND = 0, 75, 3, 2
+EX_OLD = 4                              # companion_guard.EX_OLD: the game's companion is old or missing
 
 
 class Blind(Exception):
@@ -483,7 +487,7 @@ def _admission(g, purpose, seat, flyer, despite, with_owner):
 
 
 def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=None, despite=None, with_owner=None,
-          for_mod=None, ticket=None):
+          for_mod=None, ticket=None, companion=False, despite_companion=None):
     """Take game g for `identity` (default: this process tree's owner, the window or run; driver_lock.owner_pid).
     -> {ok, code, line, ...}. His rules are read, not re-invented: `pipe off game:<g>`, his OWNER hold (measured by
     host_guard's owner gate, owner_interaction), and a flyer's flight (never claimed but by him).
@@ -493,7 +497,10 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
     for_mod: the mod this take is for (else the run's RM_CONTROL_MOD): a game that a deploy kept for another mod's visit
     is refused (driver_lock.reserve), as a held one is.
     ticket: the id of this caller's own place in the game's wait queue (game_wait); a fresh take is refused while a live
-    ticket stands before it, or before a caller with none. `force` and a take-back (for_mod) pass the queue."""
+    ticket stands before it, or before a caller with none. `force` and a take-back (for_mod) pass the queue.
+    companion: a fresh take is refused when the game's JawaBench companion is not the current source (companion_guard:
+    exit 4 OLD or NONE, exit 2 UNREAD, each with its REPAIR line); the doors `claim`, `run`, `wait` and scene.py's open
+    pass it. despite_companion: the reason to take it anyway, said on stderr."""
     seat = (seat or default_seat()).upper()
     with_owner = with_owner.strip() if isinstance(with_owner, str) and with_owner.strip() else None
     if with_owner:
@@ -532,6 +539,15 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
                         "served (`game_lock.py wait %s --for \"...\"` takes a place)" % (
                             first.get("seat"), _local(first.get("since"))[0], first.get("purpose") or "?",
                             game_names.show(g)))
+    if companion:
+        despite_companion = despite_companion.strip() if isinstance(despite_companion, str) else None
+        if despite_companion:
+            sys.stderr.write("game_lock: %s: the companion is not checked: %s\n" % (game_names.show(g), despite_companion))
+        else:
+            import companion_guard
+            old = companion_guard.claim_refusal(g)
+            if old:
+                return _res(False, old[0], g, old[1])
     os.makedirs(os.path.dirname(path), exist_ok=True)
     r = _host_guard().acquire(seat, purpose, force=force, identity=identity or driver_lock.my_identity(), path=path,
                               for_mod=for_mod)
@@ -795,7 +811,8 @@ def _data_root(env):
         return None
 
 
-def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None, despite=None):
+def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None, despite=None, companion=False,
+        despite_companion=None):
     """Hold game g for CMD's life: the holder is THIS process, so the lock frees when CMD ends however it ends (exit,
     crash, SIGTERM or SIGINT forwarded and then released; SIGKILL of this process: its process is gone, so the game
     reads FREE at once). Children inherit the take (RM_HOST_GUARD_GEN). -> CMD's exit code, or a refusal's."""
@@ -829,7 +846,8 @@ def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None, de
                     and driver_lock._alive(cur)[0]):
                 inherited = cur.get("generation")
         if inherited is None:
-            r = claim(g, purpose, seat=seat, force=force, flyer=flyer, identity=me, despite=despite, with_owner=with_owner)
+            r = claim(g, purpose, seat=seat, force=force, flyer=flyer, identity=me, despite=despite, with_owner=with_owner,
+                      companion=companion, despite_companion=despite_companion)
             if not r["ok"]:
                 sys.stderr.write(r["line"] + "\n")
                 return r["code"]
@@ -964,6 +982,8 @@ def far_verb(a):
             args += ["--with-owner", a.with_owner]
         if a.despite:
             args += ["--despite-hold", a.despite]
+        if a.despite_companion:
+            args += ["--despite-old-companion", a.despite_companion]
     tail = "python3 src/RimMandrake/rimflow/game_lock.py " + " ".join(shlex.quote(x) for x in args)
     W = _wait()
     try:
@@ -1033,6 +1053,8 @@ def main(argv=None):
                            help="his words that he is present: passes the pipe hold and a flyer's flight; recorded on the lock")
             s.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
                            help="act despite the pipe game hold")
+            s.add_argument("--despite-old-companion", dest="despite_companion", metavar="WHY", default=None,
+                           help="take the game although its JawaBench companion is old or missing (companion_guard.py)")
     cmd = []
     if argv[:1] == ["run"] and "--" in argv:     # everything after `--` is CMD, whatever flags it carries
         i = argv.index("--")
@@ -1046,11 +1068,12 @@ def main(argv=None):
         if a.any or a.cmd == "wait":
             if a.cmd == "claim":
                 r = _wait().claim_any(a.purpose, seat=a.seat, list_kind=a.list_kind, machine=a.machine,
-                                        flyer=a.flyer, despite=a.despite, with_owner=a.with_owner)
+                                        flyer=a.flyer, despite=a.despite, with_owner=a.with_owner, companion=True,
+                                        despite_companion=a.despite_companion)
             else:
                 r = _wait().wait(a.purpose, seat=a.seat, only=a.game, list_kind=a.list_kind, machine=a.machine,
                                    flyer=a.flyer, despite=a.despite, with_owner=a.with_owner, poll_s=a.poll,
-                                   far_poll_s=a.far_poll)
+                                   far_poll_s=a.far_poll, companion=True, despite_companion=a.despite_companion)
             _emit(r, a.json)
             return r["code"]
     if a.cmd in ("claim", "release") and game_names.elsewhere(a.game) and not a.identity_json:
@@ -1066,7 +1089,8 @@ def main(argv=None):
         return code
     if a.cmd == "claim":
         r = claim(a.game, a.purpose, seat=a.seat, force=a.force, flyer=a.flyer, despite=a.despite, with_owner=a.with_owner,
-                  identity=json.loads(a.identity_json) if a.identity_json else None)
+                  identity=json.loads(a.identity_json) if a.identity_json else None, companion=True,
+                  despite_companion=a.despite_companion)
         _emit(r, a.json)
         return r["code"]
     if a.cmd == "release":
@@ -1087,7 +1111,8 @@ def main(argv=None):
         return r["code"]
     if not cmd:
         ap.error("run needs a command after --")
-    return run(a.game, a.purpose, cmd, seat=a.seat, force=a.force, flyer=a.flyer, with_owner=a.with_owner, despite=a.despite)
+    return run(a.game, a.purpose, cmd, seat=a.seat, force=a.force, flyer=a.flyer, with_owner=a.with_owner, despite=a.despite,
+               companion=True, despite_companion=a.despite_companion)
 
 
 if __name__ == "__main__":

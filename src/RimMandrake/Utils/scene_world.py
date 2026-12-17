@@ -450,7 +450,7 @@ class RealWorld(object):
 
     # ---- the driver lock
     def lock_take(self, letter, purpose, with_owner=None, despite=None):
-        """-> {code: 0 | 75 | 3 | 2, line, inherited}. `inherited`: this process drives under a take that is not its own.
+        """-> {code: 0 | 75 | 3 | 4 | 2, line, inherited}; 4: the game's companion is old or missing (companion_guard.py). `inherited`: this process drives under a take that is not its own.
         with_owner: his words that he is present (`--with-owner`): the take passes the game's pipe hold and a flyer's
         flight, and records the words on the lock (game_lock.claim). His OWNER lock still refuses.
         despite: a run's reason to act under the game's pipe hold (walk_stage.py --despite-hold, scene.Session's
@@ -473,7 +473,9 @@ class RealWorld(object):
         if q["code"] != 0:
             return {"code": q["code"], "line": q["line"], "inherited": False}
         if os.name != "nt":
-            r = gl.claim(letter, purpose, identity=hg.self_identity(), with_owner=with_owner, despite=despite)
+            # companion: a game whose JawaBench companion is old or missing is refused exit 4 with its REPAIR line
+            # (companion_guard.py; design/specs/2026-12-16-old-companion-claim-guard/boundary.md)
+            r = gl.claim(letter, purpose, identity=hg.self_identity(), with_owner=with_owner, despite=despite, companion=True)
             if r["code"] == 0 and r.get("generation") is not None:
                 os.environ[hg.ENV_GEN] = str(r["generation"])
             return {"code": r["code"], "line": r["line"], "inherited": bool(r.get("reentrant"))}
@@ -499,7 +501,7 @@ class RealWorld(object):
             return {"code": 0, "line": said, "inherited": "inherited" in said}
         p.stdin.close()
         rc = p.wait(60)                             # 60 s: a hang guard on a child that has already said why it ends
-        return {"code": rc if rc in (75, 3, 2) else 2, "line": said or "the lock holder ended with exit %s and said nothing" % rc, "inherited": False}
+        return {"code": rc if rc in (75, 3, 4, 2) else 2, "line": said or "the lock holder ended with exit %s and said nothing" % rc, "inherited": False}
 
     def lock_release(self, letter):
         gl, hg = _import("game_lock", RIMFLOW), _import("host_guard", RIMFLOW)

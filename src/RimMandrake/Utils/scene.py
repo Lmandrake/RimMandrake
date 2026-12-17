@@ -386,6 +386,8 @@ class Session(object):
         if r["code"] == 3:
             raise Refused("OWNER_HOLD", "%s; use ArchSmall, or SteveDesktop through its lane%s" % (
                 r["line"], "" if self.with_owner else "; for his own sitting, pass with_owner (--with-owner \"<his words>\")"))
+        if r["code"] == 4:
+            raise Refused("OLD_COMPANION", r["line"])
         if r["code"] != 0:
             raise Fault("COULD_NOT_LOOK", detail="the driver lock of %s could not be read: %s" % (self.game, r["line"]))
         self._locked = not r.get("inherited")

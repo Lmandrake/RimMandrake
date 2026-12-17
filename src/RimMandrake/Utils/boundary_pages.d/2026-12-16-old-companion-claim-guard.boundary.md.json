@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-16-old-companion-claim-guard/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_companion_guard.py"
+}

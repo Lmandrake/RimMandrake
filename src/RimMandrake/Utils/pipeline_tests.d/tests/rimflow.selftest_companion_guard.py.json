@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_companion_guard.py",
+  "seconds": 30,
+  "inputs": [
+    "design/specs/2026-12-16-old-companion-claim-guard/boundary.md",
+    "src/RimMandrake/Utils/scene_world.py",
+    "src/RimMandrake/Utils/scene.py"
+  ]
+}

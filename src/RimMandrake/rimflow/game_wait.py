@@ -16,7 +16,8 @@ Order of choice for a small-list caller: this machine's games, then the other ma
 that holds the full list). `--list full` offers ArchBig only. A game of the other machine is reached over ssh through
 that machine's own `game_lock.py`, so its own queue and its own closure of the machine apply there.
 
-Exit codes are game_lock's: 0 claimed, 75 every wanted game held (claim --any only), 3 his hold, 2 could not look.
+Exit codes are game_lock's: 0 claimed, 75 every wanted game held (claim --any only), 3 his hold, 4 every wanted game's companion
+old (companion_guard.py; never waited for), 2 could not look.
 Page: design/specs/2026-12-14-queued-game-wait/boundary.md. Tests: selftest_game_wait.py.
 """
 import json
@@ -178,8 +179,13 @@ def _far_cmd(machine, tail):
     envvar, target, clone = FAR[machine]
     clone = os.environ.get("RM_FAR_CLONE_%s" % machine.upper()) or clone
     cd = ("~/" + shlex.quote(clone[2:])) if clone.startswith("~/") else shlex.quote(clone)
-    # the far clone's own environment file names its instances (SteveDesktop's), as host_guard.remote_argv does
-    cmd = "cd %s && if test -f %s; then unset RM_INSTANCES_ROOT; . %s; fi; %s" % (cd, FAR_ENV_FILE, FAR_ENV_FILE, tail)
+    # SteveDesktop's environment file names its instances and its install, as host_guard.remote_argv does. Sourced on
+    # SteveDesktop only: on Archmagi it pointed ArchBig at /mnt/d/SteamLibrary and its lock path at None, so a far claim
+    # of ArchBig read COULD NOT LOOK (measured 2026-12-16, design/specs/2026-12-16-old-companion-claim-guard/boundary.md)
+    if machine == "stevedesktop":
+        cmd = "cd %s && if test -f %s; then unset RM_INSTANCES_ROOT; . %s; fi; %s" % (cd, FAR_ENV_FILE, FAR_ENV_FILE, tail)
+    else:
+        cmd = "cd %s && %s" % (cd, tail)
     prefix = os.environ.get("RM_FAR_SSH")
     if prefix:                           # tests: a stub that runs the command in a far box instead of ssh
         return shlex.split(prefix) + [machine, cmd]
@@ -187,7 +193,7 @@ def _far_cmd(machine, tail):
             os.environ.get(envvar) or target, cmd]
 
 
-def far_claims(machine, games, purpose, seat, ident, with_owner=None, despite=None):
+def far_claims(machine, games, purpose, seat, ident, with_owner=None, despite=None, despite_companion=None):
     """Claim, in order, the first free of `games` (names on `machine`) through that machine's own game_lock.py.
     -> [{game, ok, code, line}] one per game tried; the last has ok True when one was taken. Games that could not be
     looked at (ssh failed, no answer) carry code 2: never free."""
@@ -197,6 +203,8 @@ def far_claims(machine, games, purpose, seat, ident, with_owner=None, despite=No
         flags += " --with-owner %s" % shlex.quote(with_owner)
     if despite:
         flags += " --despite-hold %s" % shlex.quote(despite)
+    if despite_companion:
+        flags += " --despite-old-companion %s" % shlex.quote(despite_companion)
     one = ("python3 src/RimMandrake/rimflow/game_lock.py claim %%s --for %s --seat %s --identity-json %s --json%s"
            % (shlex.quote(purpose), shlex.quote(seat), shlex.quote(json.dumps(ident)), flags))
     tail = "for g in %s; do " % " ".join(shlex.quote(g) for g in games) + (one % '"$g"') + \
@@ -226,15 +234,19 @@ def far_claims(machine, games, purpose, seat, ident, with_owner=None, despite=No
 
 
 # --- one pass over the wanted games -------------------------------------------------------------------------------
-def _local_attempt(gl, row, purpose, seat, flyer, despite, with_owner, tid):
+def _local_attempt(gl, row, purpose, seat, flyer, despite, with_owner, tid, companion=False, despite_companion=None):
     name, _m, letter = row
-    r = gl.claim(letter, purpose, seat=seat, flyer=flyer, despite=despite, with_owner=with_owner, ticket=tid)
+    r = gl.claim(letter, purpose, seat=seat, flyer=flyer, despite=despite, with_owner=with_owner, ticket=tid,
+                 companion=companion, despite_companion=despite_companion)
     return dict(game=name, machine=game_names.machine(), ok=r["ok"], code=r["code"], line=r["line"],
                 generation=r.get("generation"), reentrant=r.get("reentrant"))
 
 
-def attempt(rows, purpose, seat, flyer=False, despite=None, with_owner=None, tid=None, far=True, ident=None):
-    """One pass: claim the first wanted game that is free. -> (taken or None, [every game's answer])."""
+def attempt(rows, purpose, seat, flyer=False, despite=None, with_owner=None, tid=None, far=True, ident=None,
+            companion=False, despite_companion=None):
+    """One pass: claim the first wanted game that is free. -> (taken or None, [every game's answer]).
+    companion: a local game whose JawaBench companion is not current is refused (game_lock.claim); a far game's own
+    game_lock.py checks it always."""
     gl = _gl()
     here = game_names.machine()
     tried = []
@@ -242,14 +254,14 @@ def attempt(rows, purpose, seat, flyer=False, despite=None, with_owner=None, tid
     for machine, games in groupby(rows, key=lambda row: row[1]):
         if machine == here:
             for row in games:
-                a = _local_attempt(gl, row, purpose, seat, flyer, despite, with_owner, tid)
+                a = _local_attempt(gl, row, purpose, seat, flyer, despite, with_owner, tid, companion, despite_companion)
                 tried.append(a)
                 if a["ok"]:
                     return a, tried
         elif far:
             names = [row[0] for row in games]
             for a in far_claims(machine, names, purpose, seat, ident or driver_lock.my_identity(),
-                                with_owner=with_owner, despite=despite):
+                                with_owner=with_owner, despite=despite, despite_companion=despite_companion):
                 a = dict(a, machine=machine)
                 tried.append(a)
                 if a.get("ok"):
@@ -262,12 +274,15 @@ def attempt(rows, purpose, seat, flyer=False, despite=None, with_owner=None, tid
 
 
 def refusal_code(tried):
-    """-> 75 when any wanted game is held, else 3 when his hold stops a game, else 2 (could not look, or none wanted)."""
+    """-> 75 when any wanted game is held, else 3 when his hold stops a game, else 4 when a game's companion is old,
+    else 2 (could not look, or none wanted)."""
     codes = [a.get("code") for a in tried]
     if 75 in codes:
         return 75
     if 3 in codes:
         return 3
+    if 4 in codes:
+        return 4
     return 2
 
 
@@ -283,7 +298,7 @@ def _flight_refusal(gl, purpose, seat, flyer, with_owner):
 
 
 def claim_any(purpose, seat=None, list_kind="tier", machine=None, flyer=False, despite=None, with_owner=None,
-              identity=None):
+              identity=None, companion=False, despite_companion=None):
     """`claim --any`. -> {ok, code, game, machine, line}."""
     gl = _gl()
     seat = (seat or gl.default_seat()).upper()
@@ -291,11 +306,12 @@ def claim_any(purpose, seat=None, list_kind="tier", machine=None, flyer=False, d
     if why:
         return dict(ok=False, code=gl.EX_HIS, game=None, machine=None, line=why)
     rows = wanted(list_kind, machine)
-    got, tried = attempt(rows, purpose, seat, flyer, despite, with_owner, ident=identity)
+    got, tried = attempt(rows, purpose, seat, flyer, despite, with_owner, ident=identity, companion=companion,
+                         despite_companion=despite_companion)
     if got:
         return dict(got, tried=tried)
     code = refusal_code(tried)
-    word = {75: "EVERY WANTED GAME IS HELD", 3: "HIS HOLD", 2: "COULD NOT LOOK"}[code]
+    word = {75: "EVERY WANTED GAME IS HELD", 3: "HIS HOLD", 4: "OLD COMPANION", 2: "COULD NOT LOOK"}[code]
     return dict(ok=False, code=code, game=None, machine=None, tried=tried,
                 line="%s (list %s%s):\n%s" % (word, list_kind, ", " + machine if machine else "", _summary(tried)))
 
@@ -306,7 +322,7 @@ def _identity_of_waiter():
 
 
 def wait(purpose, seat=None, only=None, list_kind="tier", machine=None, flyer=False, despite=None, with_owner=None,
-         poll_s=POLL_S, far_poll_s=FAR_POLL_S, say=None, identity=None):
+         poll_s=POLL_S, far_poll_s=FAR_POLL_S, say=None, identity=None, companion=False, despite_companion=None):
     """`wait`. Queues, then claims the first wanted game that is free for this caller, the moment one is. No time limit:
     the wait ends with a claim, with his hold on a flight, with a first look at nothing, or with the process."""
     gl = _gl()
@@ -354,7 +370,8 @@ def wait(purpose, seat=None, only=None, list_kind="tier", machine=None, flyer=Fa
                     enqueue(p, tid, rec)
                     say("TICKET WRITTEN AGAIN for %s: it was removed while this wait went on" % name)
             do_far = time.time() >= next_far
-            got, tried = attempt(rows, purpose, seat, flyer, despite, with_owner, tid, far=do_far, ident=identity)
+            got, tried = attempt(rows, purpose, seat, flyer, despite, with_owner, tid, far=do_far, ident=identity,
+                                 companion=companion, despite_companion=despite_companion)
             if do_far:
                 next_far = time.time() + far_poll_s
             if got:
@@ -362,9 +379,12 @@ def wait(purpose, seat=None, only=None, list_kind="tier", machine=None, flyer=Fa
                 got["tried"] = [dict(t) for t in tried if t is not got]   # never the answer itself (--json)
                 return got
             code = refusal_code(tried)
-            if first and tried and all(a.get("code") == gl.EX_BLIND for a in tried):
-                return dict(ok=False, code=gl.EX_BLIND, game=None, machine=None, tried=tried,
-                            line="COULD NOT LOOK (nothing to wait for):\n%s" % _summary(tried))
+            if first and tried and all(a.get("code") in (gl.EX_BLIND, gl.EX_OLD) for a in tried):
+                # nothing here frees by itself: a game that cannot be looked at, or whose companion is old (its REPAIR)
+                old = any(a.get("code") == gl.EX_OLD for a in tried)
+                return dict(ok=False, code=gl.EX_OLD if old else gl.EX_BLIND, game=None, machine=None, tried=tried,
+                            line="%s (nothing to wait for):\n%s" % ("OLD COMPANION" if old else "COULD NOT LOOK",
+                                                                    _summary(tried)))
             n_ahead = min([sum(1 for t, _r in live_tickets(p) if t < tid) for p in paths.values() if p] or [0])
             if first or n_ahead != last_ahead or time.time() - last_beat >= BEAT_S:
                 say("QUEUED for %s; %d ahead of you; %d min so far. Each game now:\n%s" % (

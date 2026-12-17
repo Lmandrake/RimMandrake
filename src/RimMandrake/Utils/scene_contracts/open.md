@@ -41,6 +41,7 @@ changes the mod list, and never puts the game in focus or in fullscreen.
 | `UNKNOWN_GAME` | the name is not one of the four | the message lists the four names |
 | `GAME_HELD` | another process drives that game | the message names the holder; use a free game |
 | `OWNER_HOLD` | his hold is on that game | use ArchSmall or SteveDesktop; for his own sitting, pass `with_owner` with his words |
+| `OLD_COMPANION` | the game's JawaBench companion is not the current source, or is missing (`companion_guard.py`) | the message gives the `build.py --gm --apply --instance <Game>` line; install it with the game stopped |
 | `SESSION_OPEN` | a session is already open on that game | `scene.attach(game)` |
 | `MOD_NOT_LOADED` | a needed mod is not in the loaded list | the message gives the mod list command and `./game` line |
 | `WRONG_BUILD` | a loaded DLL of ours does not match the source at this commit | the message gives the deploy command |
