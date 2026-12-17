@@ -17184,3 +17184,12 @@ Outcome: CLEAN
 - what: Read `list_pipeline.py`, `selftest_list_pipeline.py`, and `boundary.md` whole beside `list_shape.own_by_kind` and `polish.md`. Found Reason 2 test gaps under `a-ticket-its-holder-owns-waits-on-its-holder` in `t_a_ticket_its_holder_owns_waits_on_its_holder`. It never tested a `taken` direct line or that an existing wait stays untouched (`if d["waits"] is None:`). Added both checks to `selftest_list_pipeline.py`. Verified both planted faults fail and real code passes (15/15 under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` with `RM_LIVE_SETTINGS_GUARD=1`). Verified `boundary_check.py` (15/15), `code_review_status.py check` (CLEAN), and `style_door.py` (GREEN). Published the test fix as `93925d7f94be` and marked all three files clean (`RESULT: 1 left of 2810 matched`).
 - landed: main 93925d7f94be (test-gap fix); main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE control-settings-selftest (1 file)   Wed Dec 16 19:34:17 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py
+- result: CLEAN
+- what: Read `selftest_control_settings.py` whole beside `control_settings.py`, `2026-11-29-one-control-store/boundary.md`, and `polish.md`. `boundary_check.py` covered 35 of 35 promises. `code_review_status.py check control_settings.py` read CLEAN across 16 pages. `style_door.py` read GREEN across 6 lints. Under `RM_LIVE_SETTINGS_GUARD=1`, all 47 settings promises passed. AST check confirmed all 47 `t_*` tests run in `main()`, with 0 unused functions. `t_the_count_of_mods_at_once_may_be_zero` checks `mod_pipeline.mods_at_once` bounds `[0, 50]` directly and through `pipe set`, matching `control_settings.py:1131`. Found no broken promise, test gap, wrong claim, live write, or waste. Marked clean (`RESULT: 0 left of 2810 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
