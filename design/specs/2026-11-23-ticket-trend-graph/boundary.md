@@ -1,6 +1,6 @@
 # BOUNDARY: the graph of tickets by hour on MATURATION_NOW, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/maturation_trend.py` (all of it, `lane_group` included), `maturation_nonmod.page_class` and `trend_groups`, and its calls in `src/RimMandrake/Utils/maturation_now.py`
+Code: `src/RimMandrake/Utils/maturation_trend.py` (all of it, `lane_group` included), `maturation_nonmod.page_class` and `work_groups`, and its calls in `src/RimMandrake/Utils/maturation_now.py`
 (`trend`, `build`, `phone_trend`). Tests: `src/RimMandrake/Utils/selftest_maturation_trend.py` (each promise below has a
 test of its name). Item: `RIMMANDRAKE_REDRAW_NONMOD_PAGE_HALF_SLEEK_SUMMARY_NOT_LOG_BARF`. The owner, 2026-11-23: *"of
 the tickets NOT held (due to staleness, old mods, etc), not many are waiting, being worked, and have been completed as a
@@ -52,9 +52,9 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   does not list, `list_dispatch._game_paused` (the one rule) reads it. No lane reading given: only `owed` applies. The
   page passes the rows that the non-mod block reads (`maturation_now.trend`, `lane_rows`). Why: on 2026-11-28 7:45 PM
   PST the graph counted 40 waiting non-mod tickets, of which 13 the pause held, 4 were owed items and 2 were hand
-  stops (item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING). Cost: one more fold of the
-  ledger when no `classify_item` is given, and at most one `_game_paused` per ticket that reaches the lane groups
-  (memoised). Tested by `t_waiting_counts_only_what_could_start_now` and `t_a_ticket_its_filer_owns_does_not_wait`
+  stops (item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING). Cost: at most one
+  `_game_paused` per ticket that reaches the lane groups (memoised), from the single fold's final items. Tested by
+  `t_waiting_counts_only_what_could_start_now` and `t_a_ticket_its_filer_owns_does_not_wait`
   (2026-12-16 6:35 PM PST: 37 of the 47 non-mod tickets this line counted were Conductor direct lines marked `mine`;
   item RIMMANDRAKE_SORT_THE_OLD_TICKETS_THE_WORKSHOP_PAGE_COUNTS_AS).
 - **mod-by-the-page-rule-and-unclassed-counted.** Mod or non-mod is `maturation_nonmod.page_class`, the page's one
@@ -96,6 +96,11 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   once for all the tickets that the lane tick lists not, and a failed read is met the same way by each ticket. Waste read
   60 measured 741 reads of each on the ledger of 2026-12-16, and they took about 3 s of a 5.9 s call. Tested by
   `t_lane_reads_each_shared_setting_once`.
+- **hours-folds-the-ledger-once-and-classes-only-window-tickets.** One `hours()` call folds the ledger once (not twice)
+  and calls `classify_item` only for tickets active in the five-day window (open at any bin end, open at now, or opened
+  or closed inside the window), producing the same reading. Measured on the ledger of 2026-12-16 (119,675 events, 13,512
+  items): 1 fold instead of 2 and 1,599 `classify_item` calls instead of 13,512 (3.87 s down to 1.92 s). Tested by
+  `t_hours_folds_the_ledger_once_and_classes_only_window_tickets`.
 
 ## LIMITS
 
@@ -105,5 +110,6 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
 
 ## LIFE CYCLES
 
-- **a page build:** `gather` reads the ledger and the run records once → `trend` folds the ledger again, once to class each
-  ticket by its state now (`page_classifier`) and once hour by hour → `block` and `phone_trend` draw one list of primitives (`ops`).
+- **a page build:** `gather` reads the ledger and the run records once → `trend` folds the ledger once hour by hour, then
+  classes only the tickets active in the five-day window from their final state (`page_classifier`) → `block` and
+  `phone_trend` draw one list of primitives (`ops`).

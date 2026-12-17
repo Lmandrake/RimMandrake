@@ -7,24 +7,18 @@ the past five days would be a great start. ... waiting(mod), waiting(non-mod), o
 closed(mod), closed(non-mod)". Boundary page: design/specs/2026-11-23-ticket-trend-graph/boundary.md. Tests:
 selftest_maturation_trend.py.
 
-hours() folds the ledger through rimflow's own model.replay and looks at every open ticket at the end of each clock hour
-(Pacific); given the page's one rule (classify_item), it first folds the ledger once more to class each ticket by its
-state now. ops() lays the graph out as drawing primitives; svg() and the phone page each draw those primitives.
+hours() folds the ledger once through rimflow's own model.replay and looks at every open ticket at the end of each clock
+hour (Pacific); given the page's one rule (classify_item), it classes only the tickets active in the five-day window
+from their final state after that single fold. ops() lays the graph out as drawing primitives; svg() and the phone page
+each draw those primitives.
 """
 import datetime as dt
 import glob
 import html
-import json
 import os
 import re
 import sys
 from zoneinfo import ZoneInfo
-from pathlib import Path
-
-_SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
-if _SETTINGS_MODULE not in sys.path:
-    sys.path.insert(0, _SETTINGS_MODULE)
-from settings_source import settings_path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -96,7 +90,6 @@ def _snap(it, prev, t, acted):
     ls = it.lease if isinstance(it.lease, dict) else {}
     return _Shadow(open=bool(it.open), target=it.target, blocked=bool(it.blocked), kind=getattr(it, "kind", None),
                    bkind=it.blocked_kind or ("item" if it.blocked_on else "other"), bon=it.blocked_on,
-                   buntil=epoch(it.blocked_until) if it.blocked_until else None,
                    wait=epoch(it.wait_until) if it.wait_until else None, waits=bool(it.wait_until),
                    lease=None if (not ls or ls.get("released")) else epoch(ls.get("expires")),
                    owns=bool(own_by_kind(it)),
@@ -198,76 +191,50 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
         for iid, a, z in runs:
             spans.setdefault(iid, []).append((a, z))
 
-    final, now_items = {}, {}
-    if classify_item is not None or lane_rows is not None:      # each ticket's state now, folded once
-        now_items = replay([e for e in evs if not to_come(e)]).items
-    if classify_item is not None:     # one class per ticket, from its state now: the class the non-mod block gives it
-        for i, x in now_items.items():
-            final[i] = (classify_item(i, x), x.title)
-    lanes, lane_shared = {}, {}
-
-    def lane_of(iid):
-        if lane_rows is None:
-            return None
-        if iid not in lanes:
-            lanes[iid] = lane_group(iid, lane_rows.get(iid), now_items.get(iid), lane_shared)
-        return lanes[iid]
-
-    def klass(iid, it):
-        if iid not in kl:
-            if iid in final:
-                (kl[iid], mod), title = final[iid]
-            else:
-                kl[iid], mod, title = classify(iid, it.title, mods, run_mods), None, it.title
-            if kl[iid] == "mod" and mod is None:
-                mod = item_identity.item_mod(iid, mods, title)
-            # a ticket that mod_work places in a mod that is not on the page is on an old mod
-            info[iid] = (mod, (kl[iid] == "nonmod" and names_old_mod(iid, title, tokens))
-                         or (kl[iid] == "mod" and mod is not None and mod not in mods))
-        return kl[iid]
+    evs_now = [e for e in evs if not to_come(e)]
+    open_ids, first_title = set(), {}
+    bin_worked = [[] for _ in range(B - 1)]
+    bin_maybe_wait = [[] for _ in range(B - 1)]
+    flows = []
 
     def is_open(iid):
         s = sh.get(iid)
         return s is None or s["open"]         # a blocker never filed here cannot be read as closed
-
-    def out_of(iid, s, t):
-        return left_out(s, kl[iid], info[iid][0], info[iid][1], held, t, is_open, lambda: lane_of(iid))
 
     def in_work(iid, s, t):
         if s["lease"] is not None and s["lease"] > t:
             return True
         return any(a <= t and (z is None or z > t) for a, z in spans.get(iid, ()))
 
-    where = [{}]
+    def mid_group(s, t):
+        if s["target"] not in (None, "v1"):
+            return "later"
+        if s["waits"] and (s["wait"] is None or s["wait"] > t):
+            return "parked"
+        if s["blocked"] and not (s["bkind"] == "item" and s["bon"] and not is_open(s["bon"])):
+            return "parked"
+        if t - s["act"] > STALE_DAYS * DAY:
+            return "stale"
+        return None
 
-    def sample(b):
+    def record_bin(b):
         t = ends[b]
-        grp = {c: {g: 0 for g in GROUPS} for c in CLASSES}
-        where[0] = {}               # at the end of this hour: each classed open ticket -> its class and its place
-        for iid, s in sh.items():
-            if not s["open"] or kl[iid] not in CLASSES:
-                continue
+        w_list, m_list = bin_worked[b], bin_maybe_wait[b]
+        for iid in open_ids:
+            s = sh[iid]
             if in_work(iid, s, t):
-                worked[b] += 1
-                where[0][iid] = (kl[iid], "worked")
-                continue
-            g = out_of(iid, s, t)
-            if g:
-                grp[kl[iid]][g] += 1
-            else:
-                waiting[kl[iid]][b] += 1
-            where[0][iid] = (kl[iid], g or "waiting")
-        return grp
+                w_list.append(iid)
+            elif mid_group(s, t) is None and not s.get("owns"):
+                m_list.append(iid)
 
     cur = [0]
-    last = [None]
 
     def observe(ev, world, ok):
         t = epoch(ev.get("ts"))
         if t is None or t > now:
             return
         while cur[0] < B - 1 and t >= ends[cur[0]]:
-            last[0] = sample(cur[0])
+            record_bin(cur[0])
             cur[0] += 1
         iid = ev.get("name") if ev.get("event") == "spawn" else ev.get("id")
         it = world.items.get(iid)
@@ -278,32 +245,127 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
         s = _snap(it, prev, t, acted)
         if prev is not None and not prev["open"] and s["open"]:
             s["act"] = t                      # a reopening is an act, whoever did it
-        k = klass(iid, it)
+        if iid not in first_title:
+            first_title[iid] = it.title
         sh[iid] = s
+        if s["open"]:
+            open_ids.add(iid)
+        else:
+            open_ids.discard(iid)
         was = prev is not None and prev["open"]
-        if was == s["open"] or t < t0 or k not in CLASSES:
+        if was == s["open"] or t < t0:
             return
         if s["open"]:
             # judged without its block or wait: a ticket filed and parked at once was still opened
-            g = out_of(iid, dict(s, blocked=False, waits=False), t)
-            (flow_out.__setitem__("opened", flow_out["opened"] + 1) if g else
-             opened[k].__setitem__(cur[0], opened[k][cur[0]] + 1))
+            flows.append(("open", cur[0], iid, mid_group(dict(s, blocked=False, waits=False), t),
+                          bool(s.get("owns"))))
+        elif in_work(iid, prev, t):
+            flows.append(("close_work", cur[0], iid, None, False))
         else:
-            g = None if in_work(iid, prev, t) else out_of(iid, prev, t)
-            (flow_out.__setitem__("closed", flow_out["closed"] + 1) if g else
-             closed[k].__setitem__(cur[0], closed[k][cur[0]] + 1))
+            flows.append(("close", cur[0], iid, mid_group(prev, t), bool(prev.get("owns"))))
 
-    world = replay([e for e in evs if not to_come(e)], observe=observe)
-    while cur[0] < B:
-        last[0] = sample(cur[0])
+    world = replay(evs_now, observe=observe)
+    while cur[0] < B - 1:
+        record_bin(cur[0])
         cur[0] += 1
+
+    now_items = world.items
+    lanes, lane_shared = {}, {}
+
+    def lane_of(iid):
+        if lane_rows is None:
+            return None
+        if iid not in lanes:
+            lanes[iid] = lane_group(iid, lane_rows.get(iid), now_items.get(iid), lane_shared)
+        return lanes[iid]
+
+    def klass(iid):
+        if iid not in kl:
+            it = now_items.get(iid)
+            if classify_item is not None and it is not None:
+                (kl[iid], mod), title = classify_item(iid, it), it.title
+            else:
+                title = first_title.get(iid, it.title if it is not None else "")
+                kl[iid], mod = classify(iid, title, mods, run_mods), None
+            if kl[iid] == "mod" and mod is None:
+                mod = item_identity.item_mod(iid, mods, title)
+            # a ticket that mod_work places in a mod that is not on the page is on an old mod
+            info[iid] = (mod, (kl[iid] == "nonmod" and names_old_mod(iid, title, tokens))
+                         or (kl[iid] == "mod" and mod is not None and mod not in mods))
+        return kl[iid]
+
+    def finish_group(iid, mg, is_owed):
+        mod, old_flag = info[iid]
+        if mod is not None and mod in held:
+            return "held"
+        if old_flag:
+            return "oldmod"
+        if mg is not None:
+            return mg
+        g = lane_of(iid)
+        if g == "paused":
+            return g
+        if is_owed:
+            return "owed"
+        return g
+
+    def out_of(iid, s, t):
+        return left_out(s, kl[iid], info[iid][0], info[iid][1], held, t, is_open, lambda: lane_of(iid))
+
+    for kind, b, iid, mg, is_owed in flows:
+        k = klass(iid)
+        if k not in CLASSES:
+            continue
+        if kind == "open":
+            g = finish_group(iid, mg, is_owed)
+            if g:
+                flow_out["opened"] += 1
+            else:
+                opened[k][b] += 1
+        elif kind == "close_work":
+            closed[k][b] += 1
+        else:
+            g = finish_group(iid, mg, is_owed)
+            if g:
+                flow_out["closed"] += 1
+            else:
+                closed[k][b] += 1
+
+    for b in range(B - 1):
+        for iid in bin_worked[b]:
+            if klass(iid) in CLASSES:
+                worked[b] += 1
+        for iid in bin_maybe_wait[b]:
+            k = klass(iid)
+            if k in CLASSES and finish_group(iid, None, False) is None:
+                waiting[k][b] += 1
+
+    t_last = ends[B - 1]
+    last_grp = {c: {g: 0 for g in GROUPS} for c in CLASSES}
+    where = {}
+    for iid in open_ids:
+        k = klass(iid)
+        if k not in CLASSES:
+            continue
+        s = sh[iid]
+        if in_work(iid, s, t_last):
+            worked[B - 1] += 1
+            where[iid] = (k, "worked")
+            continue
+        g = out_of(iid, s, t_last)
+        if g:
+            last_grp[k][g] += 1
+        else:
+            waiting[k][B - 1] += 1
+        where[iid] = (k, g or "waiting")
+
     op = {i for i, x in world.items.items() if x.open}
-    mine = {i for i, s in sh.items() if s["open"]}
+    mine = set(open_ids)
     return {"t0": t0, "ends": ends, "waiting": waiting, "opened": opened, "closed": closed,
-            "worked": UNM if runs is None else worked, "out": last[0], "flow_out": flow_out, "open": len(op),
-            "where": where[0], "waiting_ids": {c: sorted(i for i, (k, p) in where[0].items() if k == c and p == "waiting")
-                                               for c in CLASSES},
-            "unclassed": sum(1 for i in mine if kl[i] not in CLASSES), "mismatch": len(op ^ mine), "now": now}
+            "worked": UNM if runs is None else worked, "out": last_grp, "flow_out": flow_out, "open": len(op),
+            "where": where, "waiting_ids": {c: sorted(i for i, (k, p) in where.items() if k == c and p == "waiting")
+                                            for c in CLASSES},
+            "unclassed": sum(1 for i in mine if klass(i) not in CLASSES), "mismatch": len(op ^ mine), "now": now}
 
 
 def run_spans(records, live):

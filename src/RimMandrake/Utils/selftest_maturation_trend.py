@@ -483,6 +483,44 @@ def t_a_ticket_its_filer_owns_does_not_wait():
     assert line_open in d["waiting_ids"]["nonmod"], d["where"].get(line_open)
 
 
+def t_hours_folds_the_ledger_once_and_classes_only_window_tickets():
+    """Waste fix: hours() folds the ledger once (not twice) and classes only tickets active in the five-day window,
+    preserving exact results including blockers closed before the window and old tickets reopened inside it."""
+    import model
+    old_closed = ["RIMMANDRAKE_OLD_CLOSED_HISTORY_%d" % i for i in range(6)]
+    reopened = "RIMMANDRAKE_OLD_CLOSED_REOPENED_ONE"
+    blocked_on_old = "RIMMANDRAKE_BLOCKED_ON_OLD_CLOSED_ONE"
+    evs = list(BASE)
+    for iid in old_closed:
+        evs += [filed(iid, 24 * 20), closed(iid, 24 * 15)]
+    evs += [filed(reopened, 24 * 20), ev("close", reopened, 24 * 15, sha="0000000", noCode="done", live="unit:foo.timer"),
+            ev("live", reopened, 4, seat="RUNNER", result="broken", detail="stopped"),
+            filed(blocked_on_old, 8),
+            ev("block", blocked_on_old, 7, reason="after old", on=old_closed[0], kind="item")]
+    evs = sorted(evs, key=lambda e: (e["ts"], e["tsn"]))
+    fn = N.page_classifier(MODS, set(), set())
+    counts = {"replay": 0, "classed": []}
+
+    def counted_replay(items, observe=None):
+        counts["replay"] += 1
+        return model.replay(items, observe=observe)
+
+    def counted_classify(iid, it):
+        counts["classed"].append(iid)
+        return fn(iid, it)
+
+    d = T.hours(evs, NOW, MODS, N.classify, (), [], ("Cauldron",), ("OldMod",),
+                replay=counted_replay, classify_item=counted_classify, lane_rows={})
+    assert counts["replay"] == 1, "hours() folded the ledger %d times, not 1" % counts["replay"]
+    classed = set(counts["classed"])
+    leaked = classed & set(old_closed)
+    assert not leaked, "hours() classified tickets closed before the five-day window: %s" % sorted(leaked)
+    assert reopened in d["waiting_ids"]["nonmod"], "reopened ticket missing from waiting_ids"
+    assert d["opened"]["nonmod"][bin_of(d, 4)] == 1, "reopened ticket not counted as opened"
+    assert blocked_on_old in d["waiting_ids"]["nonmod"], "ticket blocked on pre-window closed ticket should not stay parked"
+    assert d["mismatch"] == 0, d["mismatch"]
+
+
 def main():
     tests = [t_hours_of_five_days, t_stocks_and_flows_by_replay, t_left_out_tickets_are_named_and_counted,
              t_mod_by_the_page_rule_and_unclassed_counted, t_worked_is_run_or_lease, t_replay_matches_the_ledger,
@@ -490,7 +528,8 @@ def main():
              t_waiting_non_mod_count_shows_its_split, t_graph_says_what_it_leaves_out_of_the_block,
              t_one_ticket_one_class_in_graph_and_block, t_waiting_counts_only_what_could_start_now,
              t_lane_reads_each_shared_setting_once, t_held_counts_every_live_hold_and_stop,
-             t_a_ticket_its_filer_owns_does_not_wait]
+             t_a_ticket_its_filer_owns_does_not_wait,
+             t_hours_folds_the_ledger_once_and_classes_only_window_tickets]
     failed = 0
     for t in tests:
         try:
