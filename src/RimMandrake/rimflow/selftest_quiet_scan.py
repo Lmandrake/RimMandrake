@@ -617,6 +617,15 @@ def t_work_desktop_door_gets_the_file_list_and_archmagi_yields_to_it():
                 pass
             else:
                 raise AssertionError("unreadable pause did not raise Blind")
+        with mock.patch.object(C, "blocked", lambda spec: None), mock.patch.object(PP, "blocks", lambda mod, now: None), \
+                mock.patch.object(QS, "_flags", dict), mock.patch.object(QS, "_records", dict), \
+                mock.patch.object(QS, "_holds", dict), mock.patch.object(QS, "pause_facts", lambda f: dict(no_pauses)):
+            try:
+                QS.door_files_doc(root=tempfile.mkdtemp(dir=TMP), cfg=CFG, now=t, limit=10)
+            except QS.Blind:
+                pass
+            else:
+                raise AssertionError("unreadable git did not raise Blind")
 
     # Archmagi's tick yields to the Work Desktop Gemini worker when ready, and launches nothing locally
     d_wd = QS.decide(CFG, {}, facts(work_desktop="Work Desktop Gemini worker has room"), NOW)
@@ -646,6 +655,23 @@ def t_work_desktop_door_gets_the_file_list_and_archmagi_yields_to_it():
     with mock.patch.object(GL, "desktop_room", lambda r, now=None: {"load": 1.0, "cores": 16, "why": None}), \
             mock.patch.object(GL, "advice", lambda now=None: {"state": "LINE", "why": "at leave line"}):
         eq(QS.work_desktop_room(root, t), None, "agy at leave line has no room")
+
+    # gather wires work_desktop_room into facts["work_desktop"]
+    import detached_helper as DH
+    import scratch_clone as SC
+    rdir = tempfile.mkdtemp(dir=TMP)
+    json.dump({"at": t, "mods": {}}, open(os.path.join(rdir, "reading.json"), "w"))
+    with mock.patch.object(C, "blocked", lambda spec: None), mock.patch.object(PP, "blocks", lambda mod, now: None), \
+            mock.patch.object(SC, "pool_admit", lambda dest: None), mock.patch.object(DH, "all_records", list), \
+            mock.patch.object(DH, "find_clone", lambda name: None), mock.patch.object(QS, "git", lambda r, *a: ""), \
+            mock.patch.object(QS, "gather_files", lambda r, days, now: files_facts()), \
+            mock.patch.object(QS, "pause_facts", lambda f: dict(no_pauses)), \
+            mock.patch.object(GL, "desktop_room", lambda r, now=None: {"load": 1.0, "cores": 16, "why": None}), \
+            mock.patch.object(GL, "advice", lambda now=None: {"state": "OK", "why": "agy has 80% left"}), \
+            mock.patch.dict(os.environ, {"RM_MATURATION_DISPATCH_DIR": rdir}):
+        fg = QS.gather(CFG, {}, t, root)
+    assert fg["work_desktop"] and "Work Desktop" in fg["work_desktop"], fg
+    eq(QS.decide(CFG, {}, fg, t)["decision"], "work_desktop", "gather -> decide yields to Work Desktop")
 
     # When ticket_lane.claude_for_mod_builds_only is True, account_gate refuses a Claude fallback run
     with mock.patch.object(LD, "account_gate", lambda: (True, "ok")), \
@@ -752,6 +778,30 @@ def t_the_code_review_and_game_work_pauses_hold_the_scan():
     assert f["blind"] and "game work pause" in f["blind"], "an unreadable game pause is blind: %r" % f
     f = gathered(review=ValueError("bad json"))
     assert f["blind"] and "code review pause" in f["blind"], "an unreadable review pause is blind: %r" % f
+    # gather wires pause_facts into facts["review"], facts["files"]["game_paused"], and facts["blind"]
+    import control as C
+    import detached_helper as DH
+    import pipeline_pause as PP
+    import scratch_clone as SC
+    root, t = repo()
+    rdir = tempfile.mkdtemp(dir=TMP)
+    json.dump({"at": t, "mods": {}}, open(os.path.join(rdir, "reading.json"), "w"))
+
+    def gather_with_pauses(pz):
+        with mock.patch.object(C, "blocked", lambda spec: None), mock.patch.object(PP, "blocks", lambda mod, now: None), \
+                mock.patch.object(SC, "pool_admit", lambda dest: None), mock.patch.object(DH, "all_records", list), \
+                mock.patch.object(DH, "find_clone", lambda name: None), mock.patch.object(QS, "git", lambda r, *a: ""), \
+                mock.patch.object(QS, "gather_files", lambda r, days, now: files_facts()), \
+                mock.patch.object(QS, "work_desktop_room", lambda r, now: None), \
+                mock.patch.object(QS, "pause_facts", lambda f: dict(pz)), \
+                mock.patch.dict(os.environ, {"RM_MATURATION_DISPATCH_DIR": rdir}):
+            return QS.gather(CFG, {}, t, root)
+    fg = gather_with_pauses({"review": "code review is paused: hold", "game_paused": {"ModA": "paused"}, "blind": None})
+    eq(fg["review"], "code review is paused: hold", "gather wires review pause")
+    eq(fg["files"]["game_paused"], {"ModA": "paused"}, "gather wires game_paused into files")
+    assert not [p for p in QS.candidates(fg["files"]) if "/ModA/" in p], fg["files"]
+    fg_b = gather_with_pauses({"review": None, "game_paused": {}, "blind": "the code review pause: unreadable"})
+    assert fg_b["blind"] and "code review pause" in fg_b["blind"], "gather wires pause blind: %r" % fg_b
 
 
 def t_gather_hashes_only_files_it_may_pick():
@@ -771,6 +821,8 @@ def t_gather_hashes_only_files_it_may_pick():
         books.append(name)
         return real_rows(name)
     with own_state(), mock.patch.object(QS, "sha256", sha), mock.patch.object(QS, "_rows", rows):
+        for n in ("new.cs", "edge8.cs"):
+            QS._append("ends.jsonl", {"at": t, "run": "u0", "path": p + n, "outcome": "noted", "sha256": "0" * 64})
         f = QS.gather_files(root, 7, t, readers={"flags": lambda: {p + "edge8.cs": {}}, "records": lambda: recs,
                                                  "holds": dict})
     eq(sorted(hashed), [p + "old.cs"], "files hashed: new.cs and edge6.cs changed, edge8.cs is flagged")
