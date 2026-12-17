@@ -1800,7 +1800,33 @@ def t_switched_off_ages_use_page_clock():
 
 
 @selftest_state()
+def t_visit_head_reads_an_empty_exit_as_open():
+    """The page's visit headline asks the pipeline's rule for an exit (maturation.read_ingame_exit: an Exit block
+    with every key of INGAME_KEYS). On 2026-12-16 LeaningScrub's visit_1/SUMMARY.md held '## Exit' over '(not yet
+    written)' while its rehearsals ran, and the headline read 'ended' (RIMMANDRAKE_READ_THE_75_MOD_TICKETS_NOBODY_IS_ON_ANSWER)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("matnow_visit_head", PROG)
+    mn = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mn)
+    with tempfile.TemporaryDirectory(prefix="visit_head_") as root:
+        v = os.path.join(root, "design", "concepts", "FakeMod", "version")
+        os.makedirs(os.path.join(v, "in_game", "visit_1"))
+        json.dump({"stage": "in_game", "since": "2026-12-13T00:52:00-08:00",
+                   "moves": [{"from": "blind_challenge", "to": "in_game", "at": "2026-12-13T00:52:00-08:00"}]},
+                  open(os.path.join(v, "stage_record.json"), "w"))
+        summ = os.path.join(v, "in_game", "visit_1", "SUMMARY.md")
+        now = dt.datetime(2026, 12, 16, 20, 0, tzinfo=dt.timezone.utc).timestamp()
+        open(summ, "w").write("# visit 1\n\n## Exit\n\n(not yet written)\n\n## Progress 08:18\n\n- rehearsal 39\n")
+        vh = mn.visit_head(root, "FakeMod", [], now)
+        check("an Exit heading over '(not yet written)' reads owed, not ended", vh.get("state") == "owed", str(vh))
+        open(summ, "w").write("# visit 1\n\n## Exit\n\ningame_rows: {sc_a: pass}\nstrange_open: 0\n"
+                              "savegame: FAKE_SAVE\nexit_met: true\n")
+        vh = mn.visit_head(root, "FakeMod", [], now)
+        check("an Exit block with its four keys reads ended", vh.get("state") == "ended", str(vh))
+
+
 def main():
+    t_visit_head_reads_an_empty_exit_as_open()
     t_switched_off_ages_use_page_clock()
     t_tick_history_scan_measurement()
     t_stage_prose_reader_supports_seed()

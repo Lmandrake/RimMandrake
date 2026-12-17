@@ -1320,10 +1320,19 @@ def launches_line(runs, folder):
     return "%d helper launch%s (%s)" % (len(runs), "" if len(runs) == 1 else "es", ", ".join(parts) or "none")
 
 
+def exit_written(text):
+    """Whether a visit's SUMMARY.md text holds the Exit block that the pipeline reads as an exit: the rule of
+    maturation.read_ingame_exit, every key of maturation.INGAME_KEYS. An Exit heading over '(not yet written)' is a
+    visit in progress."""
+    import maturation as MAT    # noqa: E402
+    blk = MAT.ingame_exit_block(text)
+    return bool(blk) and all(k in blk for k in MAT.INGAME_KEYS)
+
+
 def visit_head(root, folder, runs, now):
     """-> the in-game stage's headline facts {"n", "state": owed | running | ended, "since", "since_t"}, None when the
     mod is not at in_game, or UNM when its record cannot be read. A visit is running while a live run's item is the
-    mod's visit driver; owed while visit N has no Exit section; ended when it has one."""
+    mod's visit driver; owed while visit N has no written Exit block (exit_written); ended when it has one."""
     rec, _ = read_json(os.path.join(root, "design", "concepts", folder, "version", "stage_record.json"))
     if not isinstance(rec, dict):
         return UNM if os.path.exists(os.path.join(root, "design", "concepts", folder, "version",
@@ -1340,7 +1349,7 @@ def visit_head(root, folder, runs, now):
     summ = os.path.join(root, "design", "concepts", folder, "version", "in_game", "visit_%d" % n, "SUMMARY.md")
     try:
         with open(summ, encoding="utf-8", errors="replace") as fh:
-            ended = any(re.match(r"^##\s+Exit\b", ln) for ln in fh)
+            ended = exit_written(fh.read())
     except OSError:
         ended = False
     live = [r for r in runs if r.get("live") and launch_job(r, folder) == "driver"] if isinstance(runs, list) else []
