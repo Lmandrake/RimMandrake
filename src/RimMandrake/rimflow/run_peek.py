@@ -101,35 +101,55 @@ def check_ids(clone, mod, repo=REPO):
     raise CouldNotLook("no test table of %s: %s" % (mod, "; ".join(why) or "no clone"))
 
 
-def calls(path):
-    """-> ([(epoch, input text)] of the run's own tool calls, oldest first, the count of calls with no readable time).
-    CouldNotLook when the file cannot be read."""
+def _scan_transcript(path):
+    """-> ([(epoch, input text)] of the run's own tool calls, oldest first, undated count, last assistant text or '').
+    CouldNotLook when the file cannot be read. Reads one line at a time so the transcript is never held whole."""
     import monitor_read as MR
 
     def _scan():                            # line by line: a transcript held whole peaked at 443 MB for 49 MB
+        out, undated, last_msg = [], 0, ""
         with open(path, encoding="utf-8", errors="replace") as fh:
-            return MR.value([ln for ln in fh if '"tool_use"' in ln])
-    out, undated = [], 0
+            for ln in fh:
+                has_use = '"tool_use"' in ln
+                has_txt = '"text"' in ln and '"assistant"' in ln
+                if not has_use and not has_txt:
+                    continue
+                try:
+                    r = json.loads(ln)
+                except ValueError:
+                    continue
+                if not isinstance(r, dict) or r.get("type") != "assistant" or r.get("isSidechain"):
+                    continue
+                content = (r.get("message") or {}).get("content")
+                if not isinstance(content, list):
+                    continue
+                if has_use:
+                    uses = [c for c in content if isinstance(c, dict) and c.get("type") == "tool_use"]
+                    if uses:
+                        try:
+                            t = ep(r.get("timestamp"))
+                        except ValueError:
+                            undated += len(uses)
+                        else:
+                            out += [(t, json.dumps(c.get("input"), ensure_ascii=False)) for c in uses]
+                if has_txt:
+                    parts = [c["text"] for c in content
+                             if isinstance(c, dict) and c.get("type") == "text" and c.get("text")]
+                    if parts:
+                        last_msg = "\n".join(parts)
+        return MR.value((out, undated, last_msg))
     ans = MR.read_with_retry(_scan, retries=1, label=str(path))
     if not ans.ok:
         raise CouldNotLook("transcript: %s" % ans)
-    for ln in ans.value:
-        try:
-            r = json.loads(ln)
-        except ValueError:
-            continue
-        if not isinstance(r, dict) or r.get("type") != "assistant" or r.get("isSidechain"):
-            continue
-        content = (r.get("message") or {}).get("content")
-        uses = [c for c in (content if isinstance(content, list) else [])
-                if isinstance(c, dict) and c.get("type") == "tool_use"]
-        try:
-            t = ep(r.get("timestamp"))
-        except ValueError:
-            undated += len(uses)
-            continue
-        out += [(t, json.dumps(c.get("input"), ensure_ascii=False)) for c in uses]
+    out, undated, last_msg = ans.value
     out.sort(key=lambda x: x[0])
+    return out, undated, last_msg
+
+
+def calls(path):
+    """-> ([(epoch, input text)] of the run's own tool calls, oldest first, the count of calls with no readable time).
+    CouldNotLook when the file cannot be read."""
+    out, undated, _ = _scan_transcript(path)
     return out, undated
 
 
@@ -244,7 +264,7 @@ def peek_run(rec, now, projects=None, repo=REPO, mod=None):
     try:
         ids = check_ids(rec.get("clone"), row["mod"], repo)
         path = RA.transcript(rec, projects)
-        evs, undated = calls(path)
+        evs, undated, last_msg = _scan_transcript(path)
         evs = [e for e in evs if e[0] >= (rec.get("at") or 0)]   # a resumed session's older calls are not this run's
     except (CouldNotLook, RA.CouldNotLook) as e:
         row["blind"] = "could not look: %s" % e
@@ -264,11 +284,7 @@ def peek_run(rec, now, projects=None, repo=REPO, mod=None):
     if undated:
         row["undated_calls"] = undated      # counted in no check's time; said, never dropped
     row["progress"] = last_progress(evs)
-    try:
-        row["message"] = RA._flat(RA.last_message(path))
-    except RA.CouldNotLook as e:
-        row["message"] = None
-        row["message_blind"] = str(e)
+    row["message"] = RA._flat(last_msg)
     return row
 
 

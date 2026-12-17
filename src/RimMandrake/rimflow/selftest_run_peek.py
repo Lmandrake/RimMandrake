@@ -456,11 +456,14 @@ def t_each_decision_does_what_it_says():
         check("each-decision-does-what-it-says: %s orders the continuation and lifts the hold" % d,
               out["ok"] and not held(row["item"], db) and kicked == [1] and word in lead and "sc_barrage" in lead,
               "%s | %s" % (json.dumps(out)[:300], lead))
-    row, tick, root, db, out, kicked = decided("d_defer_live", "defer", live=True)
-    warns = [r for r in C._q("SELECT * FROM stops WHERE unit=? AND mode='warn'", (row["unit"],), p=db)]
-    check("each-decision-does-what-it-says: a live run gets the order as a warn order",
-          out["ok"] and len(warns) == 1 and "DEFER" in warns[0]["why"] and not pending_orders(row["unit"], db)[1:],
-          "%s | %s" % (json.dumps(out)[:300], warns))
+    for d, word in (("defer", "DEFER"), ("cheaper-test", "CHEAPER TEST")):
+        row, tick, root, db, out, kicked = decided("d_%s_live" % d.replace("-", "_"), d, live=True)
+        warns = [r for r in C._q("SELECT * FROM stops WHERE unit=? AND mode='warn'", (row["unit"],), p=db)]
+        pending = pending_orders(row["unit"], db)
+        check("each-decision-does-what-it-says: %s sends a live run a warn order and lifts the hold" % d,
+              out["ok"] and len(warns) == 1 and word in warns[0]["why"]
+              and [r["mode"] for r in pending] == ["warn"] and not held(row["item"], db),
+              "%s | warns %s | pending %s" % (json.dumps(out)[:300], warns, pending))
     row, tick, root, db, out, kicked = decided("d_end", "end")
     rec = DH.read_record(row["unit"], root)
     check("each-decision-does-what-it-says: end voids by hand, so no stop carries it on",
@@ -473,14 +476,17 @@ def t_each_decision_does_what_it_says():
 
 
 def t_a_second_alarm_pauses_again():
-    row, tick, root, db, out, kicked = decided("again", "go-on", live=True)
-    logged = []
-    observe_in(row, tick, db, now=NOW + 200, logged=logged)
-    quiet = not logged
-    row2 = dict(row, checks=[["sc_barrage", 4140 + RP.LONG_S]])
-    observe_in(row2, tick, db, now=NOW + RP.LONG_S + 300, logged=logged)
-    check("a-second-alarm-pauses-again", quiet and len(logged) == 1 and "PAUSED" in logged[0]
-          and held(row["item"], db) and len(pending_orders(row["unit"], db)) == 1, "%s | %s" % (quiet, logged))
+    for d in ("go-on", "defer", "cheaper-test"):
+        row, tick, root, db, out, kicked = decided("again_" + d.replace("-", "_"), d, live=True)
+        logged = []
+        observe_in(row, tick, db, now=NOW + 200, logged=logged)
+        quiet = not logged
+        row2 = dict(row, checks=[["sc_barrage", 4140 + RP.LONG_S]])
+        observe_in(row2, tick, db, now=NOW + RP.LONG_S + 300, logged=logged)
+        stops = [r for r in pending_orders(row["unit"], db) if r["mode"] == "at_easy_spot"]
+        check("a-second-alarm-pauses-again: after %s" % d,
+              quiet and len(logged) == 1 and "PAUSED" in logged[0]
+              and held(row["item"], db) and len(stops) == 1, "%s | %s | %s" % (quiet, logged, stops))
 
 
 def t_the_peek_fails_quiet_in_the_tick():
@@ -525,8 +531,10 @@ def t_it_stops_only_at_its_alarm():
 def t_a_transcript_is_read_line_by_line():
     """The tick reads each live run's transcript each minute; one 49 MB transcript held whole peaked at 443 MB."""
     import tracemalloc
-    p = os.path.join(TMP, "big.jsonl")
+    rec, proj = world(TMP, "u-big", None)
+    p = os.path.join(DH.project_dir(rec["clone"], proj), "s1.jsonl")
     with open(p, "w") as fh:
+        fh.write(json.dumps(say(T0, "Still on sc_gas.")) + "\n")
         pad = json.dumps({"type": "user", "message": {"content": "x" * 4000}})
         for i in range(1500):
             fh.write(pad + "\n")
@@ -534,11 +542,12 @@ def t_a_transcript_is_read_line_by_line():
                 fh.write(json.dumps(call(T0 + i, "run sc_gas")) + "\n")
     size = os.path.getsize(p)
     tracemalloc.start()
-    evs, undated = RP.calls(p)
+    row = RP.peek_run(rec, T0 + 2000, proj, repo=TMP)
     peak = tracemalloc.get_traced_memory()[1]
     tracemalloc.stop()
-    check("a-transcript-is-read-line-by-line", len(evs) == 3 and undated == 0 and peak < size // 4,
-          "calls %d, peak %d bytes against a %d-byte file" % (len(evs), peak, size))
+    check("a-transcript-is-read-line-by-line", row.get("calls") == 3 and not row.get("undated_calls")
+          and row.get("message") == "Still on sc_gas." and peak < size // 4,
+          "calls %s, msg %r, peak %d bytes against a %d-byte file" % (row.get("calls"), row.get("message"), peak, size))
 
 
 def main():
