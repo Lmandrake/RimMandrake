@@ -64,6 +64,7 @@ def t_a_planted_empty_or_contradictory_scheduled_check_record_reads_fault():
         "a read with a coined state": (GOOD_C.replace("canon READ", "canon FINE"), GOOD_LOG),
         "an empty decided": (GOOD_C.replace("decided: two direct lines wait for the window; raise the digest failure "
                                             "first", "decided:"), GOOD_LOG),
+        "an empty started": (GOOD_C.replace("started: RIMMANDRAKE_FIX_THE_DIGEST_PAGE_WRITER", "started:"), GOOD_LOG),
         "a needs_conductor that is not a number": (GOOD_C.replace("needs_conductor: 1", "needs_conductor: some"),
                                                    GOOD_LOG),
     }
@@ -111,6 +112,11 @@ def t_a_prose_mention_of_the_marker_is_not_a_marker_line():
     check(bool(f), "C8 planted: a record that counts the prose mention as a second line reads FAULT (%r)" % f)
     f = AR.check_conductor(rec1, "[%s] nothing new; no NEEDS CONDUCTOR line today\n" % UNIT, [UNIT])
     check(bool(f), "C9 planted: a stampless prose mention is not counted, so a record of 1 reads FAULT (%r)" % f)
+    pos_prose = "[%s] SCHEDULED CHECK: reviewed prior NEEDS CONDUCTOR entry; nothing new\n" % UNIT
+    f0 = AR.check_conductor(rec0, pos_prose, [UNIT])
+    f1 = AR.check_conductor(rec1, pos_prose, [UNIT])
+    check(f0 == [] and bool(f1),
+          "C10 a prose mention without a preceding 'no' is still not counted as a marker line (%r, %r)" % (f0, f1))
 
 
 GOOD_A ="""Both alarms answered.
@@ -138,6 +144,7 @@ def t_a_planted_empty_or_contradictory_alarm_record_reads_fault():
         "a nonnumeric worse suffix": GOOD_A.replace("@worse2", "@worsebogus"),
         "a worse marker inside a key": GOOD_A.replace("@worse2", "@worse2.extra"),
         "an empty read": GOOD_A.replace("read: the meter", "read:"),
+        "an empty started": GOOD_A.replace("started: NONE", "started:"),
     }
     for what, text in plants.items():
         f = AR.check_alarms(text, KEYS)
@@ -228,6 +235,16 @@ def t_the_end_of_a_run_writes_the_reading_and_raises_a_fault():
     run = dict(base, unit="rm-role-operations-3", mode="economy")
     rec, acts = _supervise("Operations", run, "anything")
     check("act_record" not in rec, "W6 a run that owed no record gets no reading")
+    run = dict(base, unit=UNIT, mode="quick", act_kind=AR.CONDUCTOR_CHECK, log_at=None, log_at_why="OSError: x")
+    rec, acts = _supervise("Conductor", run, GOOD_C, p)
+    done = [a for a in acts if a.get("do") == "role_done"]
+    al_u = [a for a in acts if a.get("kind") == "role:Conductor:act_record_unread"]
+    al_f = [a for a in acts if a.get("kind") == "role:Conductor:act_record"]
+    check(str(rec.get("act_record", "")).startswith("UNREAD") and bool(done) and "ACT RECORD: UNREAD" in done[0]["why"]
+          and len(al_u) == 1 and al_u[0].get("note") and not al_u[0].get("raise_first")
+          and not al_u[0].get("conductor_log") and not al_f,
+          "W7 planted: a blind log reads UNREAD on the run and role_done, and raises role:Conductor:act_record_unread "
+          "as a note only (%r)" % rec.get("act_record"))
 
 
 def _decide_wiring():
@@ -268,6 +285,17 @@ def _resume_carries():
     check(len(la) == 1 and la[0].get("act_kind") == AR.CONDUCTOR_CHECK and la[0].get("log_at") == 77,
           "R1 a resumed scheduled check keeps its act_kind and its first launch offset (%r)" % [
               (a.get("act_kind"), a.get("log_at")) for a in la])
+    arun = {"unit": "rm-role-operations-1", "tokens": 5, "mode": "alarm", "slot": "alarm OPS_X", "item": "I",
+            "act_kind": AR.ALARM_RUN, "seen": list(KEYS)}
+    arec, _ = RL.resume_record(arun, {"session_id": "s2", "result": ""}, "limit", 1000.0, {"name": "Operations"})
+    acts = []
+    rs = {"resume": dict(arec, due=0)}
+    RL.resume_due("Operations", rs, {"seat": "BENCH", "name": "Operations", "run_max_s": 1800}, 2000.0,
+                  lambda **kw: acts.append(kw), set(), None)
+    la = [a for a in acts if a.get("do") == "role_launch"]
+    check(len(la) == 1 and la[0].get("act_kind") == AR.ALARM_RUN and la[0].get("seen") == list(KEYS),
+          "R2 a resumed alarm run keeps its act_kind and its alarm keys (%r)" % [
+              (a.get("act_kind"), a.get("seen")) for a in la])
 
 
 def _execute_records():
