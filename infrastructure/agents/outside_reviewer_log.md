@@ -17175,3 +17175,12 @@ Outcome: CLEAN
 - what: Read `maturation_trend.py`, `selftest_maturation_trend.py`, and `boundary.md` whole. Found Reason 4 waste (`wasteful`) in `hours()`, called every 15 minutes by `maturation_now.trend`. On the real ledger (119,675 events, 13,512 items), `hours()` folded the ledger twice and classified all 13,512 items. Only 1,599 items were active in the five-day window. Added failing test `t_hours_folds_the_ledger_once_and_classes_only_window_tickets`, then changed `hours()` to fold once and class lazily. Also removed unused imports (`json`, `Path`, `settings_path`), unused `_snap` field `buntil`, and fixed `trend_groups` to `work_groups` on `boundary.md`. Verified bit-for-bit equal output on the real ledger (5.19 s down to 1.61 s; 1 fold, 1,599 calls). Verified `selftest_maturation_trend.py` (17/17 PASS), `selftest_maturation_nonmod.py` (30/30 PASS), `selftest_whole_jobs.py` (35/35 PASS), `boundary_check.py` (15/15), and `style_door.py` (GREEN). Return value stayed identical, so marked all three files clean per `code_review.md` (`RESULT: 4 left of 2810 matched`).
 - landed: main 87142f08b189 (waste fix, test, and boundary update); main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE list-stage-view (3 files)   Wed Dec 16 19:30:25 PST 2026
+- files: src/RimMandrake/rimflow/list_pipeline.py, src/RimMandrake/rimflow/selftest_list_pipeline.py, design/specs/2026-11-23-list-stage-view/boundary.md
+- result: TEST GAP
+- what: Read `list_pipeline.py`, `selftest_list_pipeline.py`, and `boundary.md` whole beside `list_shape.own_by_kind` and `polish.md`. Found Reason 2 test gaps under `a-ticket-its-holder-owns-waits-on-its-holder` in `t_a_ticket_its_holder_owns_waits_on_its_holder`. It never tested a `taken` direct line or that an existing wait stays untouched (`if d["waits"] is None:`). Added both checks to `selftest_list_pipeline.py`. Verified both planted faults fail and real code passes (15/15 under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` with `RM_LIVE_SETTINGS_GUARD=1`). Verified `boundary_check.py` (15/15), `code_review_status.py check` (CLEAN), and `style_door.py` (GREEN). Published the test fix as `93925d7f94be` and marked all three files clean (`RESULT: 1 left of 2810 matched`).
+- landed: main 93925d7f94be (test-gap fix); main (3 clean records and this log entry)
+- machine: nothing
