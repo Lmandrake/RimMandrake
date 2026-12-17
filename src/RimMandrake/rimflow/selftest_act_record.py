@@ -163,6 +163,13 @@ def t_a_planted_empty_or_contradictory_alarm_record_reads_fault():
             "(no code change, so no commit sha)\n")
     f = AR.check_alarms(fold, ["OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA"])
     check(f == [], "A4 FIXED by a ledger act that names the item it acted on reads OK (%r)" % f)
+    noted_and_nwtt = (
+        "ACT RECORD\n"
+        "alarm: OPS_QUEUE_STALLED_X | read: status.json row | decided: NOT WORTH THE TOUCH transient single-tick blip | started: NONE\n"
+        "alarm: alarm:accounts.system.runway@worse2 | read: the meter | decided: NOTED recorded on open ticket | started: NONE\n"
+    )
+    f = AR.check_alarms(noted_and_nwtt, KEYS)
+    check(f == [], "A5 NOT WORTH THE TOUCH and NOTED with started NONE read OK (%r)" % f)
 
 
 def t_a_blind_log_reads_unread_never_ok():
