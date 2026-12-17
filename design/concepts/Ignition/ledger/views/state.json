@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "022d41736f92f4e7c5c3a6b1d619a28ee26ef83f483391603dad08f78df935e2",
+  "body_sha256": "b79023ade0c1e019c81ef7b9268372b06b8ecd4ed854f1ba2b9a47f3758edd02",
   "reducer": 1,
   "shards": {
    "BACKFILL": 57138,
@@ -36,6 +36,7 @@
    "HOLDER.run-1797456279": 1264,
    "HOLDER.run-1797459737": 1498,
    "HOLDER.run-1797463804": 1760,
+   "HOLDER.run-1797471265": 1252,
    "STEWARD": 1256
   }
  },
@@ -302,11 +303,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797463804",
-   "done": "Fixed 7 Run 12 walk_look defects at 15c5dda71dbb (fresh read ac573ec9b76b, repair 2e4f7faab3a6): ash seam, feathered smoke cloud, apparel soot mask, fractured coal mark, St3 stacks, St8 roof clear, R13; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_EMBERS_AND_SOIL_SEAM.",
-   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R13 on the new build and runs walk_look Run 13 at his_walk",
-   "ruled_out": "St9 t00 yellow dot is live rising embers serial 238/239 from Fire56061 at (125,104) over shared RM_FireStartMark.png; St1 t07 bare-soil seam at x151.8 is vanilla Soil.png line at soil_x=499.3/1024 (corr=0.6299).",
-   "ts": "2026-12-17T00:44:51Z"
+   "by": "HOLDER.run-1797471265",
+   "done": "Fixed 5 Run 13 walk_look defects at de144cf9cd28 (fresh read sealed, repair e25a5b472f): wk_plumes Stomp clear of campfire, softer campfire embers/streaks, muted scorched coal mark, FlowWorks ghost pond bed wipe in walk_dense_stage/Fixtures.cs, R14; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_THIN_BODY_SOIL.",
+   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R14 on the new build and runs walk_look Run 14 at his_walk",
+   "ruled_out": "St8 t02 Greg lean is vanilla ShirtBasic_Thin_east.png flipped West (moving=False 211t, Thin body); St1 t07 x=151.8 line is vanilla Soil.png 2x coarseness jump (bare_std 4.76->8.84 on z=14,16; ash delta smooth +10.4..+9.4).",
+   "ts": "2026-12-17T02:13:54Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -398,7 +399,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 359,
+  "events": 361,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -756,7 +757,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-17T01:35:02Z",
+   "last": "2026-12-17T02:13:54Z",
    "lease": "run-1797471265",
    "released": false,
    "token": 37
@@ -812,6 +813,7 @@
    "HOLDER.run-1797456279",
    "HOLDER.run-1797459737",
    "HOLDER.run-1797463804",
+   "HOLDER.run-1797471265",
    "STEWARD"
   ],
   "spend_tokens": 0,
