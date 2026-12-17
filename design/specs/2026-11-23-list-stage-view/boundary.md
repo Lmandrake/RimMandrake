@@ -70,7 +70,7 @@ disagree.
   holder (`waiting`, resumes at its holder's own act); it never reads `shape`, because no lane run shapes or starts it.
   An `open` direct line still reads `shape`. Why: on 2026-12-16 6:35 PM PST the page listed 37 Conductor lines marked
   `mine` as "needs ticket intake" (item RIMMANDRAKE_SORT_THE_OLD_TICKETS_THE_WORKSHOP_PAGE_COUNTS_AS). Tested by
-  `t_a_ticket_its_filer_owns_waits_on_its_holder`.
+  `t_a_ticket_its_holder_owns_waits_on_its_holder`.
 - **the-tick-and-the-page-call-it.** `list_dispatch.tick` writes each row's `stage` into `reading.json`, from
   `list_dispatch.row_stage`: `stage_of` over the tick's own facts (its fresh verdict, waits and decision).
   `maturation_now` hands `stage_of` to `maturation_nonmod.section`, which places every open non-mod item by
