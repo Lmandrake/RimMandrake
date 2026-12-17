@@ -79,7 +79,7 @@ def current_ref(repo):
 def fetch_origin(repo):
     """-> None when origin main was fetched, else the cause."""
     rc, out = _git(repo, "fetch", "-q", "origin", "main", timeout=FETCH_TIMEOUT_S)
-    return None if rc == 0 else "git fetch origin main: exit %s %s" % (rc, out[-200:])
+    return None if rc == 0 else "git fetch origin main: exit %s %s" % (rc, out[-200:])  # cut-ok: one terminal line
 
 
 def dll_path(letter):
@@ -200,7 +200,7 @@ def far_facts(machine):
     try:
         return json.loads(p.stdout)["games"], None
     except (ValueError, KeyError, TypeError):
-        return None, "ssh to %s: exit %s, no answer (%s)" % (machine, p.returncode, (p.stderr or p.stdout).strip()[-200:])
+        return None, "ssh to %s: exit %s, no answer (%s)" % (machine, p.returncode, (p.stderr or p.stdout).strip()[-200:])  # cut-ok: one terminal line
 
 
 def status(do_fetch=True):
