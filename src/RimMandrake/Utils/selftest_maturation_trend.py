@@ -443,17 +443,31 @@ def t_held_counts_every_live_hold_and_stop():
     store is held, whichever layer holds it. On 2026-12-16 held_mods() kept only the owner-layer row (PyrelandsMechanics)
     and dropped the `pipe off` rows (control=True) of his five Temporary Stops and seven standing holds, so 37 of the
     page's 75 mod tickets nobody is on sat on a stopped or held mod and nothing could start them."""
+    import tempfile
     import mod_owner_hold as MOH
     keep = MOH.load
+    evs = sorted(BASE + [filed("RIMMANDRAKE_FIX_PYRELANDS_THING", 9, title="Pyrelands: a thing")],
+                 key=lambda e: (e["ts"], e["tsn"]))
     MOH.load = lambda path=None: {"OwnerHeld": {"mod": "OwnerHeld", "store": True},
-                                  "PipeOff": {"mod": "PipeOff", "control": True, "until": None}}
-    try:
-        got = T.held_mods()
-    finally:
-        MOH.load = keep
-    assert got == {"OwnerHeld", "PipeOff"}, got
-    d = run(BASE + [filed("RIMMANDRAKE_FIX_PYRELANDS_THING", 9, title="Pyrelands: a thing")], held=("Pyrelands",))
-    assert d["where"]["RIMMANDRAKE_FIX_PYRELANDS_THING"] == ("mod", "held"), d["where"]["RIMMANDRAKE_FIX_PYRELANDS_THING"]
+                                  "PipeOff": {"mod": "PipeOff", "control": True, "until": None},
+                                  "Pyrelands": {"mod": "Pyrelands", "control": True, "until": iso(NOW + 24 * H)}}
+    with tempfile.TemporaryDirectory() as empty_root:
+        try:
+            got = T.held_mods()
+            d = T.safe(evs, NOW, MODS, N.classify, (), [], N.is_live, root=empty_root)
+        finally:
+            MOH.load = keep
+        assert got == {"OwnerHeld", "PipeOff", "Pyrelands"}, got
+        assert d["state"] == "ok" and d["where"]["RIMMANDRAKE_FIX_PYRELANDS_THING"] == ("mod", "held"), d
+
+        def boom(path=None):
+            raise OSError("control store unreadable")
+        MOH.load = boom
+        try:
+            bad = T.safe(evs, NOW, MODS, N.classify, (), [], N.is_live, root=empty_root)
+        finally:
+            MOH.load = keep
+        assert bad["state"] == "failed" and "control store unreadable" in bad["cause"], bad
 
 
 def main():
