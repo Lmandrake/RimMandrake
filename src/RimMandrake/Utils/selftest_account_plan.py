@@ -25,6 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TMP = Path(tempfile.mkdtemp(prefix="selftest_account_plan_"))
+__import__("atexit").register(__import__("shutil").rmtree, TMP, True)   # one scratch folder per run, removed at exit
 os.environ["RM_ACCOUNT_PLAN_DIR"] = str(TMP / "plan")
 os.environ["RM_ACCOUNT_PLAN_FRAME"] = str(TMP / "frame.json")
 os.environ["RM_ACCOUNT_PLAN_SERIES"] = str(TMP / "series.jsonl")
