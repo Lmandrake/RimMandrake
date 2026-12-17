@@ -90,6 +90,9 @@ its own current source. Exit 0 every game CURRENT, 1 any game OLD or NONE, 2 oth
 - **a-claim-of-a-game-with-the-current-companion-is-taken.**
 - **a-commit-that-changes-no-companion-source-keeps-a-game-current.** And a commit that changes one makes it OLD.
 - **a-clean-build-of-a-later-commit-reads-current.**
+- **a-clone-behind-origin-fetches-once-on-unknown-build-commit.** A claim from a clone whose origin/main is behind the
+  game's build fetches origin main once and reads CURRENT; a build that matches only an older origin/main reads OLD.
+  (Test added by the fresh reader of d0e6a6abf0.)
 - **the-four-answers-are-told-apart.** CURRENT, OLD, UNREAD (no stamp; unreadable source) and NONE, each by name.
 - **run-is-refused-and-runs-nothing.** `run` on an old game exits 4 and CMD never starts.
 - **despite-old-companion-passes-the-guard.** The take is made and the reason is said.
