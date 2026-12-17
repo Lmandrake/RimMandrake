@@ -1531,7 +1531,13 @@ def v1_clause(t, clause):
     import graffiti_v1_live_proof as P
 
     class _Bridge(object):
+        """The clause's clock steps are this session's clock (t.wait_ticks): on the quiet range a bare
+        rimworld/step_game_ticks is refused while the scene session runs jawa/run_until, so the clock never moved and A6
+        and A7 read their orders undone (rehearsal r1, ArchBig 2026-12-16: 'pending 3 (want 0)'). Off the range wait_ticks
+        steps the same call, read against the real clock."""
         def call(self, name, args):
+            if name == "rimworld/step_game_ticks":
+                return t.wait_ticks(int((args or {}).get("ticks") or 0))
             return t.bridge_call(name, **(args or {}))
 
     code, why = P.run(clause, _Bridge(), None)

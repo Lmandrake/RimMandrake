@@ -37,9 +37,35 @@ class FakeRange(object):
         self.id, self.tick, self._insession, self.contract = "drv", 0, True, None
         self.calls, self.things, self.pawns, self.n, self.current = [], [], {}, 0, 0
         self.room_pawns = {p: {"id": p, "x": 5, "z": 5} for p in ROOM_PAWNS}
+        self._loaded, self.loads, self.arms, self.calm = "RM_Range_Graffiti", [], 0, []
+        self.range_quiet = {"time": True, "temperature": True}
+
+    # the scene library's load half (scene.Session): a load puts the green room back as saved, the range map current
+    def _end_hand(self, how, driver, state=None):
+        self._insession = False
+
+    def _load(self, p, where, rec):
+        self.loads.append(where)
+        self._loaded, self.current = where, 0 if where == "RM_Range_Graffiti" else 1   # a chain saves on the green room
+        self.room_pawns = {p: {"id": p, "x": 5, "z": 5} for p in ROOM_PAWNS}
+
+    def _settle(self, p, where):
+        pass
+
+    def _arm(self, p, contract, rec):
+        self.arms += 1
+        self._insession = True
+
+    def _receipt(self, name, request=None):
+        return name
 
     def _look(self, tool, **args):
         self.calls.append((tool, args))
+        if tool == "jawa/range_environment" and args.get("action") == "arm":
+            return {"success": True, "timePinned": args["time"], "temperaturePinned": args["temperature"]}
+        if tool == "jawa/calm_profile" and args.get("action") == "arm":
+            self.calm.append((self.current, json.loads(args["spec"])))
+            return {"success": True}
         if tool == "jawa/set_current_map":
             if args.get("mapId") == -1:
                 return {"success": False, "details": {"loadedMaps": [{"mapId": 0, "tile": RANGE_TILE},
@@ -149,10 +175,16 @@ def test_bars_are_the_test_tables_decides():
 
 
 def test_every_run_names_a_chain_of_validation():
+    """Each run's chain is registered, and the function registered under the chain's name is the chain itself: a helper
+    put between `@suite.chain(...)` and its chain takes the name (dn_after_the_raid, 2026-12-16: _stage_fell was
+    registered as scene_raid_retaken)."""
     chains = dict(RS.V.suite.chains)
     for runs in RS.SCENES.values():
         for run in runs:
             assert RS.chain_of(run) in chains, "%s names no chain of validation.py" % run
+            fn = chains[RS.chain_of(run)]
+            fn = getattr(fn, "__wrapped__", fn)
+            assert fn.__name__ == RS.chain_of(run), "%s: the chain %s is the function %s" % (run, RS.chain_of(run), fn.__name__)
 
 
 def test_bay_staged_runs_reach_their_start_mark():
@@ -182,15 +214,15 @@ def test_live_start_and_off_range_runs_are_named_with_their_reason():
     every = [r for rs in RS.SCENES.values() for r in rs]
     assert len(every) == len(set(every)) == 30, len(every)          # live_plan.md: 5 scenarios, 30 runs
     assert set(RS.BAY_STAGED) | set(RS.LIVE_START) == set(every) and not set(RS.BAY_STAGED) & set(RS.LIVE_START)
-    assert set(RS.OFF_RANGE) == set(RS.LIVE_START)
+    assert set(RS.OFF_RANGE) == set(RS.LIVE_START) - set(RS.BAY_LIVE) and set(RS.BAY_LIVE) <= set(RS.LIVE_START)
     assert set(RS.REASONS) == set(RS.LIVE_START), sorted(set(RS.REASONS) ^ set(RS.LIVE_START))
-    groups = ("CENTRE_SITE", "RECRUITS", "CASTS_COLONY", "OWN_SAVE")
+    groups = ("CENTRE_SITE", "RECRUITS", "CASTS_COLONY", "OWN_SAVE", "BAY_LIVE")
     for run, why in RS.REASONS.items():
         group, _, text = why.partition(": ")
         assert group in groups and len(text) > 20, (run, why)
-        assert RS.side(run) == RS.NO_BAY, run
+        assert (RS.side(run) == RS.NO_BAY) is (run in RS.OFF_RANGE), run
     doc = RS.__doc__
-    for word in groups + tuple(RS.BAY_STAGED):
+    for word in groups + tuple(RS.BAY_STAGED) + tuple(RS.BAY_LIVE):
         assert word in doc, "the module docstring does not give the reason %s" % word
     _, staged = _staged("dn_social_wall")
     for run, row in staged["runs"].items():
@@ -280,7 +312,7 @@ def test_every_staged_write_lies_in_its_sub_bay():
 
 
 def test_read_never_calls_stage_and_sends_no_staged_bay_write():
-    for name in ("dn_spree_corridor", "dn_gallery_and_devout"):
+    for name in [n for n, runs in RS.SCENES.items() if set(runs) & set(RS.BAY_STAGED)]:
         _, staged = _staged(name)
         marked = [r for r, row in staged["runs"].items() if row.get("marked")]
         assert marked, "no run of %s reached its start mark on the fake game" % name
@@ -320,23 +352,134 @@ def test_off_range_runs_read_live_on_the_green_room_centre():
             if run in RS.OFF_RANGE:
                 want = (list((ROOM_SIZE[0] // 2, ROOM_SIZE[1] // 2)), True, None, 1)
             else:
-                want = (staged["runs"][run]["anchor"], False, staged["runs"][run]["rect"], 0)
+                want = (staged["runs"][run]["anchor"], run in RS.LIVE_START, staged["runs"][run]["rect"], 0)
             assert (anchor, live, confine, current) == want, (name, run, (anchor, live, confine, current), want)
         assert reader.current == 0, "%s's read did not end on the range" % name
 
 
-def test_green_room_keeps_its_own_pawns_and_drops_a_runs_newcomers():
-    RS._GREEN_ROOM.clear()
+def _read_spied(name, chain_act=None):
+    """RS.read of a scene on the fake game, each chain replaced by a spy -> (reader, [(run, loads before it, current map)])."""
+    _, staged = _staged(name)
+    reader = FakeRange()
+    reader.pawns = {"Bay_1": {"id": "Bay_1", "x": 20, "z": 20}}
+    seen, runs = [], iter(RS.SCENES[name])
+    real = M.read_chain
+
+    def spy(V, session, row, live=False, confine_to=None):
+        run = next(runs)
+        seen.append((run, list(session.loads), session.current))
+        if chain_act:
+            chain_act(run, session)
+        return dict(marked=True, components=[], maps_made=False, reloads=0, live_calls=0)
+    M.read_chain = spy
+    try:
+        RS.read(reader, staged)
+    finally:
+        M.read_chain = real
+    return reader, seen
+
+
+def test_each_off_range_run_after_the_first_starts_on_the_standing_save_loaded_again():
+    """The green room as saved for each OFF_RANGE run: the session's standing save is loaded before each one but a
+    scene's first run (the rehearsal loaded it just before the scene), never before a bay-staged run."""
+    for name in RS.SCENES:
+        reader, seen = _read_spied(name)
+        before = 0
+        for i, (run, loads, current) in enumerate(seen):
+            want = before + (1 if run in RS.OFF_RANGE and i > 0 else 0)
+            assert len(loads) == want and set(loads) <= {"RM_Range_Graffiti"}, (name, run, loads, want)
+            assert current == (1 if run in RS.OFF_RANGE else 0), (name, run, current)
+            before = want
+        assert reader.current == 0 and reader._insession, name
     s = FakeRange()
-    s.current = 1
-    room = {"mapId": 1, "tile": ROOM_TILE}
-    assert RS.tidy_green_room(s, room) == []
-    s._look("jawa/spawn_pawn", kindDef="Colonist", x=50, z=50, faction="player")
-    newcomer = "Pawn_%d" % s.n
-    s.room_pawns["Dead_1"] = {"id": "Dead_1", "dead": True}
-    assert RS.tidy_green_room(s, room) == [newcomer]
-    assert set(s.room_pawns) == set(ROOM_PAWNS) | {"Dead_1"}, sorted(s.room_pawns)
-    RS._GREEN_ROOM.clear()
+    s._loaded = "fresh:quicktest"
+    try:
+        RS._reload_standing(s, s._loaded)
+        raise AssertionError("a fresh map was taken for a standing save")
+    except M.Diverged:
+        pass
+
+
+def test_the_read_arms_the_quiet_profile_with_its_gates_open_on_the_range_and_closes_them_after():
+    """Every arm of the profile in a read is on the range map, holds the range's pawns only and excepts OPEN_GATES (with
+    the scene's own `except`); a chain's own load arms it so again and leaves the green room current; the read's last arm
+    is the scene's plain profile."""
+    def chain_reload(run, session):
+        if run == "sc_settings":
+            M.RangeBridge(session, "live").reload("RM_Graffiti_chain_save")
+            assert session.current == 1, "the chain's own load did not leave the green room current"
+    reader, seen = _read_spied("dn_reload_settings", chain_reload)
+    *during, last = reader.calm
+    # the read's own arm, three standing loads (before the 2nd, 3rd and 4th run), the chain's own load
+    assert len(during) == 5, [c for c, _ in reader.calm]
+    assert reader.loads == ["RM_Graffiti_chain_save"] + ["RM_Range_Graffiti"] * 3, reader.loads
+    for current, spec in during:
+        assert current == 0 and spec["holdNeeds"] == "Bay_1", (current, spec)
+        assert set(spec["except"].split(",")) == set(RS.OPEN_GATES), spec
+    assert last[0] == 0 and "except" not in last[1], last
+    reader.range_quiet = {"time": True, "temperature": True, "except": "weather"}
+    assert RS._excepted(reader.range_quiet) == "weather,incident_gate,mental_gate"
+    assert reader.range_restore_scene is None
+
+
+def test_raid_retaken_reads_no_claim_held_as_the_kernels_minus_one():
+    raid = sys.modules["graffiti_scene_dn_after_the_raid"]
+    assert raid._stage_fell([(4, 1), (2, None)]) is True
+    assert raid._stage_fell([(4, 0), (3, 0)]) is False
+    assert raid._stage_fell([(4, None), (3, None)]) is False
+
+
+def test_a_bay_live_run_stages_nothing_and_writes_only_in_its_sub_bay_in_the_read():
+    """A BAY_LIVE run stages no write (its marks would meet the range's load), and its read, live on the range, names
+    only cells of its own sub-bay; the gallery's first page reads back the marks it placed."""
+    n_cells = 0
+    for name, runs in RS.SCENES.items():
+        for run in [r for r in runs if r in RS.BAY_LIVE]:
+            session, staged = _staged(name)
+            row = staged["runs"][run]
+            assert not row["record"] and not row["marked"], (run, row["record"][:1])
+            assert not [c for t, a in session.calls for c in _cells_of(t, a)], "%s's stage wrote cells" % run
+            reader = FakeRange()
+            out = M.read_chain(RS.V, reader, row, live=True, confine_to=row["rect"])
+            sx, sz, sw, sh = row["rect"]
+            cells = [c for t, a in reader.calls for c in _cells_of(t, a)]
+            n_cells += len(cells)
+            stray = sorted({c for c in cells if not (sx <= c[0] < sx + sw and sz <= c[1] < sz + sh)})
+            assert cells and not stray, (run, row["rect"], stray[:3])
+            verdicts = {c["name"]: c["verdict"] for c in out["components"]}
+            assert verdicts.get("gallery_page_0") == "PASS", (run, out["components"][:2])
+    assert n_cells, "no BAY_LIVE run wrote a cell"
+    return "cells %d, outside the sub-bay 0 (limit 0)" % n_cells
+
+
+def test_v1_clauses_step_the_sessions_clock():
+    """graffiti_v1_live_proof steps its clock with rimworld/step_game_ticks, which the range session refuses (r1: A6 and
+    A7 read 'pending 3' with the clock never moved); v1_clause hands each step to t.wait_ticks, the range clock."""
+    import graffiti_v1_live_proof as P
+    src = Path(P.__file__).read_text(encoding="utf-8")
+    assert not re.search(r"jawa/safe_advance|jawa/time_|run_until", src), "the v1 proof moves the clock another way"
+
+    class T(object):
+        def __init__(self):
+            self.waited, self.sent = [], []
+            self._current = type("C", (), {"detail": None})()
+
+        def wait_ticks(self, n):
+            self.waited.append(n)
+            return {"success": True}
+
+        def bridge_call(self, tool, **kw):
+            self.sent.append(tool)
+            return {"success": True}
+
+    real, t = P.run, T()
+    P.run = lambda clause, rb, R: (rb.call("rimworld/step_game_ticks", {"ticks": 700}), rb.call("jawa/static_call", {}),
+                                   (0, "ok"))[-1]
+    try:
+        RS.V.v1_clause(t, "A6")
+    finally:
+        P.run = real
+    assert t.waited == [700] and t.sent == ["jawa/static_call"], (t.waited, t.sent)
 
 
 class _T(object):

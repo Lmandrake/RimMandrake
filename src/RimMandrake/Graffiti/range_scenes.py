@@ -16,11 +16,17 @@ inv_mark_art_set in dn_gallery_and_devout (sc_gallery; not sc_spree_variety), in
 
 BAY_STAGED: the runs whose whole start is the chain's own bay writes and pawns, placed round its anchor:
 - sc_spree_wall: the lane walls, the painters and their cast; the spree is the read's (START_MARK after the walls).
-- sc_gallery: the first page of the gallery's pieces; the later pages are built live in the read.
 
-Every other run is LIVE_START and OFF_RANGE: its start is placed in its read, every call live, on the green room (the
-quicktest colony that the scene library keeps loaded beside the range; M.go_away), at that map's centre, with no rect,
-so the chain reads that map as it did before the range. The reason of each run is in REASONS; one of:
+Every other run is LIVE_START: its start is placed in its read, every call live. BAY_LIVE: in its own sub-bay on the
+range, confined to it:
+- sc_gallery: every page of the gallery is built in the read. Its marks stand on the floor row north of each wall run,
+  the wall's hidden face, and the mod moves every mark off a hidden or edge-on face on the first tick after a load
+  (MapComponent_GraffitiSocial.MoveOffEdges); a page staged before the range's save read back empty after the load
+  (rehearsal r1, ArchBig 2026-12-16: 'gallery placement dropped def(s) [...] (read back {})').
+
+Every other LIVE_START run is OFF_RANGE: on the green room (the quicktest colony that the scene library keeps loaded
+beside the range; M.go_away), at that map's centre, with no rect, so the chain reads that map as it did before the
+range. The reason of each LIVE_START run is in REASONS; one of:
 - CENTRE_SITE: a C# proof or stage site of RM_GraffitiProof / RM_GraffitiStage that builds at a fixed place on the
   current map (its centre, or a fixed origin), not at the anchor: on the range it would build over another bay.
 - RECRUITS: RM_GraffitiSocialProof.Recruit spawns the new colonist beside the map's first free colonist, or at the map's
@@ -29,12 +35,27 @@ so the chain reads that map as it did before the range. The reason of each run i
   hold no colony of their own.
 - OWN_SAVE: the chain saves and loads the game itself, or changes world-level state (an ideoligion removed, the classic
   flag), which a bay cannot hold.
-Their side is NO_BAY: they place nothing on the range. Moving any of them into a bay needs a C# origin argument on the
+- BAY_LIVE: the run's own sub-bay, every write in the read (above).
+The side of an OFF_RANGE run is NO_BAY: it places nothing on the range. Moving any of them into a bay needs a C# origin argument on the
 site or the recruit (design/concepts/Graffiti/version/next_version/README.md).
 
-Green room: the OFF_RANGE runs of a session share it. Before each OFF_RANGE run after the first, every living pawn that
-was not on the green room when this module first saw it is vanished (an earlier chain's pawns stayed for the next on one
-shared map: visit 1 on ArchBig, 2026-12-06). Harness housekeeping, never a reading.
+Green room: the OFF_RANGE runs of a scene share it, and before visit 3 each chain had a fresh quicktest map of its own
+(visit 2: 29 of 30 PASS). Before each OFF_RANGE run after a scene's first run the standing save that the session loaded
+is loaded again (scene_modcheck.RangeBridge.reload), so each chain starts on the green room as saved. A sweep of an
+earlier run's pawns left its marks, its world flags and its pawns' needs behind (rehearsal r1, ArchBig 2026-12-16:
+'marks within 3 cells [RM_Graffiti_Stencil_Fist@129,125]' at mood_returns_to_zero, 'the no-ideoligion flag is on' at
+H1_IDEO_RELOAD after sc_settings). Harness housekeeping, never a reading.
+
+Quiet profile: the calm profile's gates (JawaBenchGates) are global: while the profile is armed they refuse every
+incident and every mental state on every map. The chains force their own (jawa/pawn_force_mental_break of
+RM_GraffitiPaintingSpreeBreak and RM_GraffitiCompulsiveCleaningBreak, jawa/storyteller_fire TraderCaravanArrival), and
+the mod starts its own (the C# proof sprees, SocialFighting, RaiderPressure's RaidEnemy); before the range no gate stood
+(r1: 'CALL REFUSED jawa/pawn_force_mental_break ... started false'; 'TraderCaravanArrival fired False, canFireNow
+True'). So a scene's read arms the profile with OPEN_GATES excepted, on the range map, holding the needs of the range's
+pawns only; the storyteller and the random mental states and diseases stay off. Every load inside the read (this
+module's, and a chain's own) arms it so again through the session's range_restore_scene, and the read ends with the
+plain profile armed again. After a chain's own load the scene library re-armed the profile on the current map, the
+green room, holding its colonists' needs (r1: sc_own_fun 'joy 0.83: joy now 0.66').
 """
 import importlib.util
 import json
@@ -76,7 +97,7 @@ SCENES = {
                           "sc_weathered_raid_mark", "sc_pressure_points_read", "sc_visitors", "sc_visit_orders"),
     "dn_reload_settings": ("sc_settings", "H1_IDEO_RELOAD", "sc_marks_survive_reload", "sc_breach_pick_read"),
 }
-BAY_STAGED = ("sc_spree_wall", "sc_gallery")
+BAY_STAGED = ("sc_spree_wall",)
 # side = the chain's _prep_site square + 8 (4 cells of margin each side): spree_wall _prep_site(70) (its lanes reach
 # +-23 x, +-19 z), gallery _prep_site(50) (x0 = x-12, z0 = z-10, four pages of 6 rows). selftest_graffiti_range reads
 # every staged write against its sub-bay.
@@ -111,18 +132,19 @@ OWN_SAVE = {
     "sc_visit_orders": "saves and loads the game (validation._load)",
     "sc_marks_survive_reload": "saves and loads the game (validation._reload, _load)",
 }
+BAY_LIVE = {"sc_gallery": "its pages are built in its sub-bay in the read: the mod moves a hidden-face mark at a load"}
 REASONS = {}
 for _group, _runs in (("CENTRE_SITE", CENTRE_SITE), ("RECRUITS", RECRUITS), ("CASTS_COLONY", CASTS_COLONY),
-                      ("OWN_SAVE", OWN_SAVE)):
+                      ("OWN_SAVE", OWN_SAVE), ("BAY_LIVE", BAY_LIVE)):
     for _run, _why in _runs.items():
         REASONS[_run] = "%s: %s" % (_group, _why)
 LIVE_START = tuple(r for runs in SCENES.values() for r in runs if r not in BAY_STAGED)
-OFF_RANGE = LIVE_START
-_GREEN_ROOM = {}            # green room mapId -> ids of the pawns on it when first seen
+OFF_RANGE = tuple(r for r in LIVE_START if r not in BAY_LIVE)
+OPEN_GATES = ("incident_gate", "mental_gate")     # calm profile controls (JawaBenchCalmProfileCore) left off in a read
 
 
 def side(run):
-    if run in LIVE_START:
+    if run in OFF_RANGE:
         return NO_BAY
     return RUN_SIDE.get(run, DEFAULT_SIDE)
 
@@ -199,8 +221,9 @@ def stage(session, bay):
     for run, cell in cells:
         anchor = _anchor(bay, cell)
         if run in LIVE_START:
+            where = "in its sub-bay" if run in BAY_LIVE else "on the green room"
             runs[run] = dict(chain=chain_of(run), anchor=list(anchor), marked=False, record=[], stage_components=[],
-                             skipped="start placed in the read, on the green room: " + REASONS[run],
+                             skipped="start placed in the read, %s: %s" % (where, REASONS[run]),
                              rect=_sub_rect(bay, cell))
             continue
         staged = M.stage_chain(V, session, chain_of(run), anchor, confine_to=_sub_rect(bay, cell))
@@ -219,57 +242,87 @@ def _green_room_anchor(session):
     return [info["sizeX"] // 2, info["sizeZ"] // 2]
 
 
-def tidy_green_room(session, room):
-    """-> the ids vanished. The first sight of a green room records its pawns; each later call vanishes every living,
-    spawned pawn that was not there then (an earlier run's recruits and visitors)."""
-    pawns = session._look("jawa/list_pawns", limit=500).get("pawns") or []
-    key = room.get("mapId")
-    if key not in _GREEN_ROOM:
-        _GREEN_ROOM[key] = {p.get("id") for p in pawns if isinstance(p, dict)}
-        return []
-    gone = []
-    for p in pawns:
-        if not isinstance(p, dict) or p.get("id") in _GREEN_ROOM[key] or p.get("dead") or p.get("spawned") is False:
-            continue
-        back = session._look("jawa/pawn_force_incapacitate", pawn=p["id"], action="vanish") or {}
-        if back.get("success") is False:
-            raise M.Diverged("green room: %s did not vanish: %s" % (p["id"], str(back)[:160]))  # cut-ok: a message that a person reads
-        gone.append(p["id"])
-    return gone
+def _excepted(quiet):
+    """The scene's `except` controls (range_live quiet: 'weather' for a scene that disturbs it) and OPEN_GATES."""
+    have = [c for c in str((quiet or {}).get("except") or "").split(",") if c]
+    return ",".join(have + [g for g in OPEN_GATES if g not in have])
+
+
+def _current_map(session):
+    tile = (session._look("jawa/map_info") or {}).get("tile")
+    return next((m for m in M.loaded_maps(session) if m.get("tile") == tile), None)
+
+
+def _quiet_range(session, home):
+    """The range's pins and the session's profile (session.range_quiet) armed on the range map, holding the needs of the
+    range's pawns; then the map that was current is current again."""
+    here = _current_map(session)
+    session._look("jawa/set_current_map", mapId=home["mapId"])
+    M.RangeBridge(session, "live").rearm_quiet()
+    if here is not None and here.get("mapId") != home["mapId"]:
+        session._look("jawa/set_current_map", mapId=here["mapId"])
+
+
+def _reload_standing(session, save):
+    """-> the save loaded again: the standing save, the one the session had loaded when the read began (scene.Session._load
+    names it; a chain's own load names its own save there)."""
+    if not save or str(save).startswith("fresh:"):
+        raise M.Diverged("no standing save to load before an off-range run: the session loaded %r" % (save,))
+    M.RangeBridge(session, "live").reload(save)
+    return save
 
 
 def read(session, staged):
     name = staged["name"]
-    results, closed, tidied = {}, {}, {}
+    results, closed, reloaded = {}, {}, {}
     home = M.home_map(session)
     keep = {m.get("mapId") for m in M.loaded_maps(session)}
     split = SR.Split()
+    standing = getattr(session, "_loaded", None)
+    quiet_before = getattr(session, "range_quiet", None)
+    restore_before = getattr(session, "range_restore_scene", None)
+
+    def rearm():
+        """After a load in this read: the session's hand again (RangeBridge.reload skips it when this hook is set), then
+        the pins and the profile with OPEN_GATES excepted on the range map."""
+        session.range_restore_scene = None
+        try:
+            session._arm({"did": []}, session.contract, session._receipt("range.graffiti.rearm"))
+            _quiet_range(session, home)
+        finally:
+            session.range_restore_scene = rearm
 
     def one(run, row):
         for pid in row.get("cast") or ():
             session._look("jawa/stop_job", pawnId=pid, mode="stopall")
         if run in OFF_RANGE:
-            room = M.go_away(session, home)
-            gone = tidy_green_room(session, room)
-            if gone:
-                tidied[run] = gone
+            if run != SCENES[name][0]:
+                reloaded[run] = _reload_standing(session, standing)
+            M.go_away(session, home)
             row = dict(row, anchor=_green_room_anchor(session))
         return M.read_chain(V, session, row, live=run in LIVE_START,
-                            confine_to=None if run in LIVE_START else row.get("rect"))
+                            confine_to=None if run in OFF_RANGE else row.get("rect"))
 
-    for run in SCENES[name]:
-        row = staged["runs"][run]
-        out = split.run(run, one, run, row)        # not fresh: the runs share the range map and the green room
-        results[run] = out["components"] if out is not None else M.error_components(split.error(run))
-        if out is not None and out.get("windows_closed"):
-            closed[run] = out["windows_closed"]
-        if out is None or out["maps_made"] or run in OFF_RANGE:
-            M.go_home(session, home, keep)
-        if run in BAY_STAGED:
-            step = run + ".pin"
-            split.run(step, _pin, session, row["rect"])
-            if split.error(step):
-                results[run].extend(M.error_components(split.error(step)))
+    session.range_quiet = dict(quiet_before or {}, **{"except": _excepted(quiet_before)})
+    try:
+        _quiet_range(session, home)
+        session.range_restore_scene = rearm
+        for run in SCENES[name]:
+            row = staged["runs"][run]
+            out = split.run(run, one, run, row)        # not fresh: the runs share the range map and the green room
+            results[run] = out["components"] if out is not None else M.error_components(split.error(run))
+            if out is not None and out.get("windows_closed"):
+                closed[run] = out["windows_closed"]
+            if out is None or out["maps_made"] or run in OFF_RANGE:
+                M.go_home(session, home, keep)
+            if run in BAY_STAGED:
+                step = run + ".pin"
+                split.run(step, _pin, session, row["rect"])
+                if split.error(step):
+                    results[run].extend(M.error_components(split.error(step)))
+    finally:
+        session.range_quiet, session.range_restore_scene = quiet_before, restore_before
+    _quiet_range(session, home)                     # the plain profile again: the gates closed
     deciders = bar_runs()
     out = {bar: M.bar_reading({r: results[r] for r in deciders[bar] if r in results}) for bar in bars(name)}
     steps = {bar: [step for run in deciders[bar] if run in results for step in (run, run + ".pin")] for bar in out}
@@ -280,7 +333,8 @@ def read(session, staged):
         left = {r: closed[r] for r in deciders[bar] if r in closed}
         if left:
             reading["evidence"]["windows_closed_after"] = left       # a pausing window the run left open, closed
-        swept = {r: tidied[r] for r in deciders[bar] if r in tidied}
-        if swept:
-            reading["evidence"]["green_room_vanished_before"] = swept
+        again = {r: reloaded[r] for r in deciders[bar] if r in reloaded}
+        if again:
+            reading["evidence"]["standing_save_loaded_before"] = again
+        reading["evidence"]["quiet_profile_except"] = _excepted(quiet_before)
     return out
