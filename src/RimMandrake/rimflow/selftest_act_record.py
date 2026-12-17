@@ -272,6 +272,12 @@ def _decide_wiring():
           and "OPS_X_ITEM" in la[0]["message"].split(AR.HEAD)[0].split("one line per alarm")[-1],
           "D1 the alarm run's launch carries act_kind and the record form naming its alarm (%r)"
           % [a.get("act_kind") for a in la])
+    form = "\n".join(AR.prompt_lines(AR.ALARM_RUN, la[0]["unit"] if la else "", ["OPS_X_ITEM"]))
+    want = ["act_record.py) reads", "OPS_X_ITEM", AR.HEAD, "alarm: <key>", "| read:", "| decided:", "| started:",
+            "It is a fault when"]
+    check(bool(la) and all(w in form for w in want) and form in la[0]["message"],
+          "D1b the alarm run's launch carries the whole record form: that a program reads it, its alarm keys, every "
+          "field and its faults (%r)" % [w for w in want if w not in form])
     t8 = SD.at_local("08:00")
     st = {"roles": {"Conductor": {"done": {}, "runs": []}}}
     acts = []
@@ -282,6 +288,13 @@ def _decide_wiring():
           and lc[0]["unit"] in lc[0]["message"].split(AR.HEAD)[0],
           "D2 the scheduled check's launch carries act_kind and the form naming its unit (%r)"
           % [a.get("act_kind") for a in lc])
+    unit = lc[0]["unit"] if lc else ""
+    form = "\n".join(AR.prompt_lines(AR.CONDUCTOR_CHECK, unit))
+    want = ["act_record.py) reads", unit, AR.HEAD, "read:", "decided:", "started:", "needs_conductor:",
+            "It is a fault when"] + list(AR.PARTS)
+    check(bool(lc) and all(w in form for w in want) and form in lc[0]["message"],
+          "D2b the scheduled check's launch carries the whole record form: that a program reads it, its unit, every "
+          "field and its faults (%r)" % [w for w in want if w not in form])
 
 
 def _resume_carries():
