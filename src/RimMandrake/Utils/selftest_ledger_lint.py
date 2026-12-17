@@ -107,6 +107,12 @@ try:
     except RuntimeError:
         check("an unknown --rev cannot run (it listed no shards and read clean)", "raised", "raised")
     check("CLI: an unknown --rev exits 2, not 0", L.main(["--root", _root, "--rev", "no_such_rev", "--base", "base"]), 2)
+    # the fresh read of 394a34d88128 (sealed): a --rev that is no commit, or an unknown --rev with no base either,
+    # could not run, and says so
+    check("CLI: an unknown --rev with a missing --base exits 2, not 0",
+          L.main(["--root", _root, "--rev", "no_such_rev", "--base", "no_such_base"]), 2)
+    check("CLI: a tree given as --rev exits 2, not 0 (the lint reads commits)",
+          L.main(["--root", _root, "--rev", "base^{tree}", "--base", "base"]), 2)
 finally:
     import shutil
     shutil.rmtree(_root, ignore_errors=True)

@@ -193,8 +193,13 @@ def fork_point(root, rev, base):
 
 
 def lint(root=REPO_ROOT, rev=None, base="origin/main"):
-    """-> (findings, notes). rev None = worktree."""
+    """-> (findings, notes). rev None = worktree. A rev that is no commit (unknown, or a tree) cannot run: RuntimeError."""
     notes = []
+    if rev is not None:
+        r = _git(root, "rev-parse", "--verify", "-q", "--end-of-options", rev + "^{commit}")
+        if r.returncode != 0:
+            raise RuntimeError("--rev %s is no commit" % rev)
+        rev = r.stdout.decode().strip()
     have_base = bool(base) and ref_exists(root, base)
     if not have_base:
         notes.append("no base ref %r — NOT_APPEND/FROZEN checks UNMEASURED, structure only"
