@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "dddb631179dee2a93346f02202191165dbf6a5faa8055aae469eb2a4a92d9639",
+  "body_sha256": "4f3979f086a28867bc42ef53dcde7c1f395b0a5e7b32535bafebc062a3e1cc93",
   "reducer": 1,
   "shards": {
    "BACKFILL": 57138,
@@ -37,6 +37,7 @@
    "HOLDER.run-1797459737": 1498,
    "HOLDER.run-1797463804": 1760,
    "HOLDER.run-1797471265": 1252,
+   "HOLDER.run-1797474349": 1046,
    "STEWARD": 1256
   }
  },
@@ -303,11 +304,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797471265",
-   "done": "Fixed 5 Run 13 walk_look defects at de144cf9cd28 (fresh read sealed, repair e25a5b472f): wk_plumes Stomp clear of campfire, softer campfire embers/streaks, muted scorched coal mark, FlowWorks ghost pond bed wipe in walk_dense_stage/Fixtures.cs, R14; filed RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_THIN_BODY_SOIL.",
-   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R14 on the new build and runs walk_look Run 14 at his_walk",
-   "ruled_out": "St8 t02 Greg lean is vanilla ShirtBasic_Thin_east.png flipped West (moving=False 211t, Thin body); St1 t07 x=151.8 line is vanilla Soil.png 2x coarseness jump (bare_std 4.76->8.84 on z=14,16; ash delta smooth +10.4..+9.4).",
-   "ts": "2026-12-17T02:13:54Z"
+   "by": "HOLDER.run-1797474349",
+   "done": "Fixed walk_look Run 14 rebuild BAD_CHECKS at f260b6784b25 (fresh read sealed 5afe15197d4d PASS): dense.run passes checks=rows or None for empty walk rows while keeping error/bar rows; red-first tests in selftest_ignition_scenes.py and selftest_walk_v020.py; walk_stage.json bumped to R15 (build 8f6a66d73e0c).",
+   "next": "Dispatch tick rebuilds IGNITION_0.2.0_WALK_REBUILT_20261216_R15 on build 8f6a66d73e0c and runs walk_look Run 15 at his_walk",
+   "ruled_out": "0 visual defects in walk_look_arrival_1 (rm-walk-look-ignition-1797473943): all 10 wk_* members ran with 0 errors, saved IGNITION_0.1.0_WALK at +600, site QUIET (34 readings), scene_judge.judge(checks=None) reads SUCCESS; only dense.py passing checks=[] after de144cf9cd28 caused BAD_CHECKS.",
+   "ts": "2026-12-17T02:39:46Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -399,7 +400,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 364,
+  "events": 365,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -757,7 +758,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-17T02:26:24Z",
+   "last": "2026-12-17T02:39:46Z",
    "lease": "run-1797474349",
    "released": false,
    "token": 38
@@ -814,6 +815,7 @@
    "HOLDER.run-1797459737",
    "HOLDER.run-1797463804",
    "HOLDER.run-1797471265",
+   "HOLDER.run-1797474349",
    "STEWARD"
   ],
   "spend_tokens": 0,
