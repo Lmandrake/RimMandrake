@@ -66,6 +66,13 @@ def _run_pipe(db, *args, timeout=10):
     return r.returncode, ((r.stdout or "") + (("\n" + r.stderr) if r.stderr else "")).strip(), dt
 
 
+def _launch_id(tier):
+    """The `--model` argument a tier launches as: its id when the environment sets one (ANTHROPIC_DEFAULT_<TIER>_MODEL),
+    else the bare alias; the tile line never carries the bare alias when the variable is set."""
+    import role_launch
+    return role_launch.launch_model(tier)
+
+
 def _flag_val(argv, flag):
     i = argv.index(flag)
     return argv[i + 1]
@@ -234,7 +241,7 @@ def t_seat_restart_launch_line_carries_store_model_and_effort():
         rc3, out3, dt3 = _run_pipe(db, "model", "messenger", "opus", "medium", "--why", "messenger store check")
         check(rc3 == 0 and dt3 < 1.0, "switch messenger to opus medium under 1 s (%.3f s)" % dt3, (rc3, out3))
         mline = W.launch_line("MESSENGER").split()
-        check(_flag_val(mline, "--model") == "opus" and _flag_val(mline, "--effort") == "medium",
+        check(_flag_val(mline, "--model") == _launch_id("opus") and _flag_val(mline, "--effort") == "medium",
               "install_wt_seat_profiles.launch_line(MESSENGER) carries store model/effort", mline)
         check(EF.level("opus", window="messenger") == "medium",
               "effort.level(window='messenger') reads store effort", EF.level("opus", window="messenger"))
@@ -451,7 +458,7 @@ def t_mod_model_pins_and_non_seat_windows_stay_unchanged():
               "seat_loop.sh passes non-store seat FOUNDRY argv through unchanged", (rf.returncode, f_got, rf.stderr))
         # Non-store tile HESTIA keeps Opus high
         h_line = W.launch_line("HESTIA").split()
-        check(_flag_val(h_line, "--model") == "opus" and _flag_val(h_line, "--effort") == "high",
+        check(_flag_val(h_line, "--model") == _launch_id("opus") and _flag_val(h_line, "--effort") == "high",
               "non-store tile HESTIA keeps opus / high", h_line)
 
 
