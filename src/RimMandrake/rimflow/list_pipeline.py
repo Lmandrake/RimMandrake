@@ -236,6 +236,11 @@ def facts(it, runs=(), lane_row=None, lane_at=None, lane_cause=None, his=False, 
                                             "a %s block" % (kind or "unnamed"),
                                             _clip(g(it, "blocked_reason") or "no reason given", 80)),
                           "resumes": "the block is lifted", "until": epoch(g(it, "blocked_until"))}
+    if d["waits"] is None:
+        own = _own_by_kind(it)
+        if own:        # no lane run shapes or starts it, so it never reads Shape (ticket intake)
+            d["waits"] = {"on": "its holder: " + _clip(own, 110), "until": None,
+                          "resumes": "its holder's own act (a close, or `rimflow direct mark <id> open`)"}
     shaped_route = _shape_route(it)
     if shaped_route:
         d["route"] = shaped_route          # the ticket's split (list_shape.first_route): the route it wrote
@@ -244,6 +249,13 @@ def facts(it, runs=(), lane_row=None, lane_at=None, lane_cause=None, his=False, 
     elif ready_note:
         d["route"] = {"who": "review", "ask": _clip(ready_note, 120), "resumes": "his look"}
     return d
+
+
+def _own_by_kind(it):
+    """list_shape.own_by_kind: why a ticket is its holder's own (kind owed, a direct line marked mine or taken by a run),
+    or None."""
+    import list_shape
+    return list_shape.own_by_kind(it)
 
 
 def _shape_route(it):

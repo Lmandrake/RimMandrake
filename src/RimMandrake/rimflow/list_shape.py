@@ -81,6 +81,20 @@ def filer_owns(x):
     of kind `owed` is its filer's own act (boundary an-owed-ticket-is-never-due). This is the state guard that replaced
     the 24-hour wait before a ticket with no check (removed 2026-11-29 on the owner's order: "No pauses on crap like
     that."); a live lease, a live run, a wait, a block, a route and `pipe off` are the lane's other guards."""
+    own = own_by_kind(x)
+    if own:
+        return own
+    claimed = x.get("window_claim") if isinstance(x, dict) else getattr(x, "window_claim", False)
+    state = x.get("state") if isinstance(x, dict) else getattr(x, "state", None)
+    if claimed and state in ("ready", "doing"):
+        return ("the Conductor window claimed it (no run's unit on the claim): he works it, so no lane launches a "
+                "second worker on it")
+    return None
+
+
+def own_by_kind(x):
+    """-> why a ticket is its holder's own by what it is (kind owed, or a direct line marked mine or taken by a run), or
+    None: filer_owns without the window claim, for the page's stage and its graph of tickets by hour."""
     kind = x.get("kind") if isinstance(x, dict) else getattr(x, "kind", None)
     if str(kind or "").strip().lower() == OWED:
         return "it is an owed act (kind owed): its filer's own work, so the lane shapes, bundles and launches nothing on it"
@@ -90,11 +104,6 @@ def filer_owns(x):
     if mark and mark != "open":
         return ("it is a direct line (%s): known work its holder does to its end, so the lane shapes, bundles and "
                 "launches nothing on it" % ("taken by one run" if mark == "taken" else "mine: the Conductor's"))
-    claimed = x.get("window_claim") if isinstance(x, dict) else getattr(x, "window_claim", False)
-    state = x.get("state") if isinstance(x, dict) else getattr(x, "state", None)
-    if claimed and state in ("ready", "doing"):
-        return ("the Conductor window claimed it (no run's unit on the claim): he works it, so no lane launches a "
-                "second worker on it")
     return None
 
 

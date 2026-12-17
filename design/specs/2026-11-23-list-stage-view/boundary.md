@@ -65,6 +65,12 @@ disagree.
   on 2026-11-23 such a question stood under "stuck, needs a hand", and the owner read it as a broken run.
 - **a-block-on-an-item-names-it-with-or-without-a-kind.** In `facts`, a block with a `blocked_on` and no kind is a wait on
   that item (`priority.block_kind`); a block on an item that is not open is no wait.
+- **a-ticket-its-holder-owns-waits-on-its-holder.** In `facts`, a ticket that `list_shape.own_by_kind` reads as its
+  holder's own (kind `owed`, or a direct line marked `mine` or `taken` by a run) and that has no other wait waits on its
+  holder (`waiting`, resumes at its holder's own act); it never reads `shape`, because no lane run shapes or starts it.
+  An `open` direct line still reads `shape`. Why: on 2026-12-16 6:35 PM PST the page listed 37 Conductor lines marked
+  `mine` as "needs ticket intake" (item RIMMANDRAKE_SORT_THE_OLD_TICKETS_THE_WORKSHOP_PAGE_COUNTS_AS). Tested by
+  `t_a_ticket_its_filer_owns_waits_on_its_holder`.
 - **the-tick-and-the-page-call-it.** `list_dispatch.tick` writes each row's `stage` into `reading.json`, from
   `list_dispatch.row_stage`: `stage_of` over the tick's own facts (its fresh verdict, waits and decision).
   `maturation_now` hands `stage_of` to `maturation_nonmod.section`, which places every open non-mod item by

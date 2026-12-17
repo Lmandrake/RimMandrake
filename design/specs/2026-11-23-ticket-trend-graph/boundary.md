@@ -45,8 +45,8 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   a re-homing or a program's re-check does not make a ticket fresh. The page prints each group with its count, and how
   many opened and closed events fell on left-out tickets and are not drawn. A ticket filed and parked at once is opened.
 - **waiting-counts-only-what-could-start-now.** Three more groups leave a ticket out, after the five above: game work
-  held by the owner's game work pause (`paused`), a Conductor owed item that waits for the owner's word (`owed`: its
-  kind is `owed`), and a stop that only a hand ends (`handstop`: the lane row reads `chain_stop`, `close_refused` or
+  held by the owner's game work pause (`paused`), the Conductor's own (`owed`: `list_shape.own_by_kind` reads it so: its
+  kind is `owed`, or it is a direct line marked `mine` or `taken` by a run, which no lane starts), and a stop that only a hand ends (`handstop`: the lane row reads `chain_stop`, `close_refused` or
   `adopt_too_heavy`). The lane's own row decides where the newest tick has one (`off` with the game pause's words is
   paused; any other row is not), so the graph and `list_dispatch.py status` cannot disagree; for a ticket the tick
   does not list, `list_dispatch._game_paused` (the one rule) reads it. No lane reading given: only `owed` applies. The
@@ -54,7 +54,9 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   PST the graph counted 40 waiting non-mod tickets, of which 13 the pause held, 4 were owed items and 2 were hand
   stops (item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING). Cost: one more fold of the
   ledger when no `classify_item` is given, and at most one `_game_paused` per ticket that reaches the lane groups
-  (memoised). Tested by `t_waiting_counts_only_what_could_start_now`.
+  (memoised). Tested by `t_waiting_counts_only_what_could_start_now` and `t_a_ticket_its_filer_owns_does_not_wait`
+  (2026-12-16 6:35 PM PST: 37 of the 47 non-mod tickets this line counted were Conductor direct lines marked `mine`;
+  item RIMMANDRAKE_SORT_THE_OLD_TICKETS_THE_WORKSHOP_PAGE_COUNTS_AS).
 - **mod-by-the-page-rule-and-unclassed-counted.** Mod or non-mod is `maturation_nonmod.page_class`, the page's one
   rule, which the non-mod block also calls: `classify` (the id or title names a mod on the page, or a mod stage's run
   recorded its mod), then `mod_work` (its home is `mod:<folder>`, or every repo path it names is inside one mod's

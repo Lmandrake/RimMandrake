@@ -31,6 +31,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
 import item_identity  # noqa: E402
 from list_pipeline import epoch  # noqa: E402  a time from a number or an ISO text; None when it has none
+from list_shape import own_by_kind  # noqa: E402  the one rule of a ticket that is its holder's own by what it is
 
 PAC = ZoneInfo("America/Los_Angeles")
 UNM = "UNMEASURED"
@@ -46,7 +47,7 @@ GROUP_WORDS = {"held": "on a mod you hold or stopped", "oldmod": "on an old mod 
                "later": "for a later version", "parked": "parked (blocked, or a date not come)",
                "stale": "stale (not filed or worked in %d days)" % STALE_DAYS,
                "paused": "game work held by your game work pause",
-               "owed": "a Conductor owed item that waits for your word",
+               "owed": "the Conductor's own (an owed item, or its direct line marked mine or taken by a run)",
                "handstop": "stopped, and only a hand ends the stop (chain stop, close refused, check too heavy)"}
 # The lane's rows whose stop only a hand ends (list_dispatch: chain_stop, close_refused, adopt_too_heavy).
 HAND_STOPS = ("chain_stop", "close_refused", "adopt_too_heavy")
@@ -98,6 +99,7 @@ def _snap(it, prev, t, acted):
                    buntil=epoch(it.blocked_until) if it.blocked_until else None,
                    wait=epoch(it.wait_until) if it.wait_until else None, waits=bool(it.wait_until),
                    lease=None if (not ls or ls.get("released")) else epoch(ls.get("expires")),
+                   owns=bool(own_by_kind(it)),
                    act=t if (acted or prev is None) else prev["act"])
 
 
@@ -120,7 +122,7 @@ def left_out(s, klass, mod, old, held, t, is_open, lane=None):
     g = lane() if lane is not None else None
     if g == "paused":
         return g
-    if s.get("kind") == "owed":
+    if s.get("owns"):          # list_shape.own_by_kind: kind owed, or a direct line marked mine or taken by a run
         return "owed"
     return g
 

@@ -470,13 +470,27 @@ def t_held_counts_every_live_hold_and_stop():
         assert bad["state"] == "failed" and "control store unreadable" in bad["cause"], bad
 
 
+def t_a_ticket_its_filer_owns_does_not_wait():
+    """waiting-counts-only-what-could-start-now (RIMMANDRAKE_SORT_THE_OLD_TICKETS_THE_WORKSHOP_PAGE_COUNTS_AS): a ticket
+    that list_shape.own_by_kind reads as its holder's own (kind owed, or a direct line marked mine) is left out as
+    `owed`; an open direct line, which one free worker may start, still waits. On 2026-12-16 6:35 PM PST 37 of the
+    page's 47 non-mod tickets nobody is on were the Conductor's direct lines marked mine, which no lane ever starts."""
+    mine, line_open = "RIMMANDRAKE_CONDUCTOR_LINE_MARKED_MINE", "RIMMANDRAKE_CONDUCTOR_LINE_MARKED_OPEN"
+    evs = BASE + [ev("file", mine, 9, title="A Conductor line", kind="direct", mark="mine", **{"for": "BENCH"}),
+                  ev("file", line_open, 9, title="An open line", kind="direct", mark="open", **{"for": "BENCH"})]
+    d = run(evs)
+    assert d["where"][mine] == ("nonmod", "owed"), d["where"].get(mine)
+    assert line_open in d["waiting_ids"]["nonmod"], d["where"].get(line_open)
+
+
 def main():
     tests = [t_hours_of_five_days, t_stocks_and_flows_by_replay, t_left_out_tickets_are_named_and_counted,
              t_mod_by_the_page_rule_and_unclassed_counted, t_worked_is_run_or_lease, t_replay_matches_the_ledger,
              t_graph_is_one_line_with_six_series, t_four_answers_differ, t_headline_never_reads_as_ready,
              t_waiting_non_mod_count_shows_its_split, t_graph_says_what_it_leaves_out_of_the_block,
              t_one_ticket_one_class_in_graph_and_block, t_waiting_counts_only_what_could_start_now,
-             t_lane_reads_each_shared_setting_once, t_held_counts_every_live_hold_and_stop]
+             t_lane_reads_each_shared_setting_once, t_held_counts_every_live_hold_and_stop,
+             t_a_ticket_its_filer_owns_does_not_wait]
     failed = 0
     for t in tests:
         try:

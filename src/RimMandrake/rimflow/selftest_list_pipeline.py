@@ -231,13 +231,30 @@ def t_each_limit_names_its_danger():
     assert m and "Danger" in m.group(1) and "Evidence" in m.group(1), "LANE_STALE_S has no danger and evidence beside it"
 
 
+def t_a_ticket_its_filer_owns_waits_on_its_holder():
+    """In `facts`, a ticket that list_shape.own_by_kind reads as its holder's own (kind owed, or a direct line marked mine
+    or taken) waits on its holder; it never reads `shape` (ticket intake), because no lane run shapes or starts it.
+    An open direct line still reads `shape`. On 2026-12-16 the page listed 37 Conductor lines marked mine as "needs
+    ticket intake" (RIMMANDRAKE_SORT_THE_OLD_TICKETS_THE_WORKSHOP_PAGE_COUNTS_AS)."""
+    need()
+    for x in ({"state": "proposed", "kind": "direct", "direct": ("2026-12-16T00:00:00Z", "a line", "mine", None)},
+              {"state": "proposed", "kind": "owed"}):
+        f = LP.facts(x, now=NOW)
+        s = LP.stage_of(f, NOW)
+        assert s["stage"] == "waiting" and f["waits"]["resumes"], (x, s, f["waits"])
+    f = LP.facts({"state": "proposed", "kind": "direct", "direct": ("2026-12-16T00:00:00Z", "a line", "open", None)},
+                 now=NOW)
+    assert LP.stage_of(f, NOW)["stage"] == "shape", f
+
+
 def main():
     tests = [t_one_stage_per_item_from_one_rule, t_facts_that_disagree_are_a_conflict,
              t_unmeasured_is_never_closed_or_ready, t_a_wait_and_a_route_name_what_resumes,
              t_a_promise_rides_beside_the_stage, t_lane_row_to_verdict, t_a_run_end_the_tick_has_not_read_is_verify,
              t_a_dead_run_nobody_acted_on_is_trouble, t_six_answers_from_the_stages, t_a_question_for_the_conductor_is_not_trouble,
              t_a_block_on_an_item_names_it_with_or_without_a_kind, t_the_tick_and_the_page_call_it,
-             t_each_stage_says_program_or_by_hand, t_each_limit_names_its_danger]
+             t_each_stage_says_program_or_by_hand, t_each_limit_names_its_danger,
+             t_a_ticket_its_filer_owns_waits_on_its_holder]
     failed = 0
     for t in tests:
         try:
