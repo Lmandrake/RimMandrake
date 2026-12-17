@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797483196.6403377,
+ "last_act_at": 1797520054.5612662,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1226,
+ "rev": 1227,
  "schema": 1,
- "sent_at": 1797483987.3444562,
- "sent_at_utc": "2026-12-17T05:06:27Z",
+ "sent_at": 1797520917.3584273,
+ "sent_at_utc": "2026-12-17T15:21:57Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1065,17 +1065,6 @@
    "scope": "family:quiet_scan",
    "until": 1797569556.4754372,
    "why": "his order of 8:52 PM PST 2026-12-16"
-  },
-  {
-   "act": "ct_001207",
-   "at_pacific": "2026-12-16 07:07:28 AM PST",
-   "date": "2026-12-16",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts of the waste-read ticket from this machine's lanes, so two machines do not read the same files\", \"why\": \"his order 7:06 AM PST 2026-12-16\", \"expected_end\": \"he says\", \"expected_end_at\": null, \"ages_out_at\": 1797520048.6615508, \"started_at\": 1797433648.6615508, \"stated_by\": \"user\", \"owner_words\": \"Stop that agy ticket for claude. That is already being worked on another machine\", \"targets\": [\"item:RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "Stop that agy ticket for claude. That is already being worked on another machine",
-   "scope": "item:RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT",
-   "until": 1797520048.6615508,
-   "why": "his order 7:06 AM PST 2026-12-16"
   },
   {
    "act": "ct_001008",
