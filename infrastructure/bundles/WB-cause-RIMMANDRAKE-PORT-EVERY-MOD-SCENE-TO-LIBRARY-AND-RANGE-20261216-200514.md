@@ -79,3 +79,13 @@ Plan (WreckedMachines pattern, src/RimMandrake/WreckedMachines/range_scenes.py o
 6. selftest beside the adapter (template src/RimMandrake/WreckedMachines/selftest_wm_range.py); test_table commands ->
    range_live.py visit Graffiti --scene <scenario>; narrow exercises.json; red runs recorded (maturation.py red-seen).
 7. Rehearse (range_live.py rehearse Graffiti --game <free>) and iterate on each FAIL/UNMEASURED, as the WreckedMachines bundle.
+
+## Graffiti segment (2026-12-16 15:00-16:30 PST, segment 2)
+
+- Offline port landed 0f7ae1c04b: range.json (5 scenes = the 5 scenarios, 30 runs; scene count 5 before and after), adapter `src/RimMandrake/Graffiti/range_scenes.py`, `selftest_graffiti_range.py` (red on two plants, green on the real plan). Two runs stage in bays (sc_spree_wall, sc_gallery); 28 run LIVE_START/OFF_RANGE on the green room until a C# site-origin change (next_version/README.md).
+- Fresh read of 0f7ae1c04b: PASS on range_scenes.py; TEST GAP on the selftest, repaired by the reader at e41d106631 (landed).
+- Live gate was REFUSED on stage-check rule cast_random (validation._spree_lanes spawned painters without the fixed cast); fixed and landed 30660a2dd4; stage check GREEN, live gate OPEN.
+- Steve1 refuses a rehearsal driven from Archmagi (GAME_HELD: driven through its own test lane); use ArchBig/ArchSmall.
+- `maturation.py game-repair` deploys but does not set the list: set the tier with `modset_builder.py --tier graffiti_solo --apply` with the game down. Script: `D:\ClaudeWork\rimmandrake\scratch\graffiti_port_20261216\big_cycle2.sh`.
+- Rehearsal on ArchBig began 15:33 PST (waitalive job gr_big_cycle2). NEXT: on COMPLETE, publish range_rehearsal.json and range_saves.json, read `range_live.py check Graffiti` on the landed tree, then close.
+- Ignition: still refused files-held; NEXT as in segment 1 (big_cycle.sh on a free ArchBig after the walk-look series).
