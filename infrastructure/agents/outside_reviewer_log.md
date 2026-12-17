@@ -17693,3 +17693,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced at `05b3cbceda`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2810 matched`; 2551 read, 258 flagged; unread: `design/specs/2026-12-15-act-record/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 duplicate mod names, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline file scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE act-record-boundary (1 file)   Thu Dec 17 08:31:08 PST 2026
+- files: design/specs/2026-12-15-act-record/boundary.md
+- result: CLEAN
+- what: Blind read against `act_record.py`, `role_launch.py`, `dispatcher.py`, `alarm_routes.json`, and `selftest_act_record.py`. Verified all 7 promises covered (`boundary_check.py`, RC=0), `selftest_act_record.py` ALL PASS, and `code_review_status.py check` CLEAN. Every cited path, field, and marker-head rule matches the code. Census: `RESULT: 0 left of 2810 matched`.
+- landed: main (with `OUTSIDE_REVIEWER.jsonl` clean mark)
+- machine: nothing
