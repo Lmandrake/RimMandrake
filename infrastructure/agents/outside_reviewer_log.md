@@ -17568,3 +17568,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `2e1b509b7 -> c9ee9f8fda`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2810 matched`; 2551 read, 258 flagged; unread: `src/RimMandrake/Utils/selftest_account_plan.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 duplicate mod names, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline file scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE selftest-account-plan (1 file)   Thu Dec 17 04:57:11 PST 2026
+- files: src/RimMandrake/Utils/selftest_account_plan.py
+- result: CLEAN
+- what: Blind read against `2026-11-24-account-plan-one-file/boundary.md` (90/90 promises) and `2026-11-27-account-line-schedule/boundary.md` (14/14 promises). Ran `selftest_account_plan.py` (0 FAIL in 12.7 s, 78.7 MB RSS). Verified temp-dir isolation, no live writes, 117/117 test functions called in `main()`, and 0 unused helpers. Census: `RESULT: 0 left of 2810 matched`.
+- landed: main (with `OUTSIDE_REVIEWER.jsonl` clean mark)
+- machine: nothing
