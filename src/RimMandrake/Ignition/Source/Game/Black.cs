@@ -89,25 +89,24 @@ namespace RimMandrake.Ignition
         private void ReassessFlees()
         {
             if (refugeOf.Count == 0) return;
-            var drop = new List<Pawn>();
-            foreach (KeyValuePair<Pawn, IntVec3> kv in refugeOf)
+            // a copy: ending a job starts the pawn's next one at once (EndCurrentJob), and a new flee notes its refuge here
+            foreach (KeyValuePair<Pawn, IntVec3> kv in new List<KeyValuePair<Pawn, IntVec3>>(refugeOf))
             {
                 Pawn p = kv.Key;
                 IntVec3 c = kv.Value;
-                Job j = p?.CurJob;
-                bool heading = p != null && p.Spawned && !p.Dead && p.Map == map && j != null && j.def == JobDefOf.Flee
-                               && j.targetA.Cell == c;
+                Job j = p.CurJob;
+                bool heading = p.Spawned && !p.Dead && p.Map == map && j != null && j.def == JobDefOf.Flee && j.targetA.Cell == c;
                 bool arrived = heading && p.Position == c;
-                if (!heading) { drop.Add(p); continue; }
+                if (!heading) { refugeOf.Remove(p); continue; }
                 // the refuge still qualifies, no flame burns beside it, and the rest of the walk there is breathable
                 bool still = arrived || (c.InBounds(map) && blackSafe[Idx(c)] && !FlameNear(c) && WalkedRouteAirSafe(p, c));
                 if (RM_BlackSafetyKernel.Reassess(heading, still, arrived))
                 {
-                    drop.Add(p);
-                    p.jobs.EndCurrentJob(JobCondition.InterruptForced);   // the pawn thinks again; a new flee picks a new refuge
+                    // removed first: the flee the pawn starts as it thinks again notes its new refuge, which is then watched
+                    refugeOf.Remove(p);
+                    p.jobs.EndCurrentJob(JobCondition.InterruptForced);
                 }
             }
-            foreach (Pawn p in drop) refugeOf.Remove(p);
         }
 
         private bool UnsafeAirAt(int x, int z)
