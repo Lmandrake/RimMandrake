@@ -272,6 +272,50 @@ def t_the_far_command_sources_steve_env_on_stevedesktop_only():
           "only a far command to SteveDesktop sources its environment file", (to_arch, to_steve))
 
 
+def t_a_clone_behind_origin_fetches_once_on_unknown_build_commit():
+    G = guard()
+    base = os.path.join(TMP, "behind_origin")
+    bare, pusher, clone1, clone2 = [os.path.join(base, n) for n in ("origin.git", "pusher", "clone1", "clone2")]
+    os.makedirs(bare)
+    git(bare, "init", "--bare", "-q")
+    git(bare, "symbolic-ref", "HEAD", "refs/heads/main")
+    os.makedirs(os.path.join(pusher, SRC))
+    git(pusher, "init", "-q")
+    git(pusher, "config", "user.email", "t@t")
+    git(pusher, "config", "user.name", "t")
+    git(pusher, "checkout", "-q", "-B", "main")
+    with open(os.path.join(pusher, SRC, "Tools.cs"), "w", encoding="utf-8") as f:
+        f.write("class A {}\n")
+    git(pusher, "add", "-A")
+    git(pusher, "commit", "-q", "-m", "c1")
+    c1 = git(pusher, "rev-parse", "HEAD")
+    git(pusher, "remote", "add", "origin", bare)
+    git(pusher, "push", "-q", "origin", "main")
+    subprocess.run(["git", "clone", "-q", bare, clone1], check=True)
+    subprocess.run(["git", "clone", "-q", bare, clone2], check=True)
+    with open(os.path.join(pusher, SRC, "Tools.cs"), "w", encoding="utf-8") as f:
+        f.write("class A { int fetched; }\n")
+    git(pusher, "add", "-A")
+    git(pusher, "commit", "-q", "-m", "c_new")
+    c_new = git(pusher, "rev-parse", "HEAD")
+    git(pusher, "push", "-q", "origin", "main")
+    dll_new = plant(os.path.join(base, "new", CI.DLL_NAME), CI.srchash_at(pusher, c_new), c_new)
+    dll_old = plant(os.path.join(base, "old", CI.DLL_NAME), CI.srchash_at(pusher, c1), c1)
+    v = G.judge(G.facts_of(dll_new, True), repo=clone1, fetch=True)
+    check(v["state"] == "CURRENT" and v.get("ref") == "origin/main" and v.get("ref_commit") == c_new,
+          "a behind clone fetches origin main once on an unknown build commit and reads CURRENT", v)
+    v_old = G.judge(G.facts_of(dll_old, True), repo=clone1, fetch=False)
+    check(v_old["state"] == "OLD" and v_old.get("ref") == "origin/main",
+          "a build matching only an older local HEAD reads OLD against origin/main", v_old)
+    bx = Box()
+    bx.env.update(RM_COMPANION_REPO=clone2, RM_COMPANION_DLL_B=dll_new)
+    s = sleeper()
+    r = bx.gl("claim", "ArchSmall", "--for", "a test", pid=s.pid)
+    check(r.returncode == 0 and "CLAIMED" in r.stdout,
+          "claim on a behind clone fetches origin main once and takes a game holding the newer build", r.stdout + r.stderr)
+    kill(s)
+
+
 def main():
     for t in (t_a_claim_of_a_game_with_an_old_companion_is_refused_with_its_repair,
               t_a_claim_of_a_game_with_the_current_companion_is_taken,
@@ -284,7 +328,8 @@ def main():
               t_wait_ends_at_once_when_every_wanted_game_is_old,
               t_scene_open_refuses_old_companion,
               t_status_prints_one_line_for_each_of_the_five_games,
-              t_the_far_command_sources_steve_env_on_stevedesktop_only):
+              t_the_far_command_sources_steve_env_on_stevedesktop_only,
+              t_a_clone_behind_origin_fetches_once_on_unknown_build_commit):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that cannot run is a failure by name, never a pass
