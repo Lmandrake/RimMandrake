@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1339,6 +1340,53 @@ def t_the_pipeline_staging_keeps_the_guard():
                 "without it the guard goes off for his look, as before"), good, out.getvalue())
 
 
+def t_a_dead_walk_look_units_dirty_clone_is_swept():
+    """RIMMANDRAKE_LAND_SCENE_RUN_ROW_AT_WALK_LOOK_END (2026-12-17): a walk-look unit that died before its `finally` left
+    RIMMANDRAKE_LOOK_AT_WALK_OF_Ignition.det dirty with one scene_runs.jsonl row and no detached record; the pool read it as
+    stranded and rang CLONE_POOL_BREACH. The sweep of `return --all` restores it once the dirt is an hour old, and leaves a
+    fresh one, a clone with other dirt, and a clone with an unlanded commit alone."""
+    d = tempfile.mkdtemp(prefix="walk_look_sweep_", dir=TMP)
+    clones = os.path.join(d, "clones")
+    rel = "design/concepts/%s/version/scene_runs.jsonl" % MOD
+
+    def make(name, extra_dirt=None, unlanded=False):
+        origin = os.path.join(d, name + ".origin.git")
+        repo = os.path.join(clones, name)
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origin], check=True, timeout=120)
+        subprocess.run(["git", "clone", "-q", origin, repo], check=True, capture_output=True, timeout=120)
+        git(repo, "config", "user.email", "selftest@example.invalid")
+        git(repo, "config", "user.name", "selftest")
+        put(repo, rel, '{"row": 1}\n')
+        put(repo, "other.txt", "base\n")
+        commit(repo, "base")
+        git(repo, "push", "-q", "origin", "HEAD:main")
+        git(repo, "fetch", "-q", "origin", "main")
+        if unlanded:
+            put(repo, "other.txt", "unlanded\n")
+            commit(repo, "unlanded")
+        put(repo, rel, '{"row": 1}\n{"row": 2}\n')
+        if extra_dirt:
+            put(repo, extra_dirt, "mine\n")
+        return repo
+
+    stale = make("RIMMANDRAKE_LOOK_AT_WALK_OF_%s.det" % MOD.upper())
+    other = make("RIMMANDRAKE_LOOK_AT_WALK_OF_OTHER.det", extra_dirt="other.txt")
+    ahead = make("RIMMANDRAKE_LOOK_AT_WALK_OF_AHEAD.det", unlanded=True)
+    young_name = "RIMMANDRAKE_LOOK_AT_WALK_OF_YOUNG.det"
+    young = make(young_name)
+    now = time.time() + 7200
+    real = lambda argv, cwd=None, **kw: subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=120)  # noqa: E731
+    # the young clone's dirt is two hours old only under `now`; give it dirt from "now" by moving the clock back for it
+    young_t = time.time()
+    os.utime(os.path.join(young, rel), (young_t + 7000, young_t + 7000))
+    said = MD.sweep_stranded_walk_look_clones([clones], 3600, runner=real, now=lambda: now)
+    check("the dead unit's stale clone is cleaned", git(stale, "status", "--porcelain", "-uall").strip() == "" and len(said) == 1,
+          "status %r said %r" % (git(stale, "status", "--porcelain", "-uall"), said))
+    check("a clone with other dirt is left", "M other.txt" in git(other, "status", "--porcelain", "-uall"))
+    check("a clone with an unlanded commit is left", "scene_runs" in git(ahead, "status", "--porcelain", "-uall"))
+    check("a clone touched inside the grace is left", "scene_runs" in git(young, "status", "--porcelain", "-uall"))
+
+
 def main():
     tests = (t_the_walk_needs_a_ready_look_on_the_build_of_now, t_a_changed_rebuild_script_is_a_new_build,
              t_open_lines_refuse_nothing,
@@ -1356,7 +1404,7 @@ def main():
              t_a_push_race_refusal_on_the_walk_look_retries, t_a_ready_look_completes_the_card,
              t_a_mod_at_his_walk_is_owed_the_look_first, t_the_unit_lands_what_it_saw,
              t_a_multiline_staging_fault_still_lands_not_ready,
-             t_walk_look_clone_cleans_its_side_effects,
+             t_walk_look_clone_cleans_its_side_effects, t_a_dead_walk_look_units_dirty_clone_is_swept,
              t_the_pipeline_staging_keeps_the_guard)
     try:
         for t in tests:

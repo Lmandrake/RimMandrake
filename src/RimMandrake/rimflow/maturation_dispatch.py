@@ -5211,6 +5211,42 @@ def clean_walk_look_side_effects(clone, mod, runner, kw, strict_all=True, includ
     return "cleaned walk-look side effect(s) (%s) in %s" % (", ".join(sorted({p for _xy, p in chosen})), clone)
 
 
+def sweep_stranded_walk_look_clones(clones_dirs, grace_s, runner=subprocess.run, now=time.time):
+    """-> one line per pool clone RIMMANDRAKE_LOOK_AT_WALK_OF_<MOD>.det that a walk-look unit left dirty and nobody has
+    touched for grace_s: the unit died (killed, rebooted) before walk_look_worker's own `finally` ran, and its detached
+    record does not exist, so `detached_helper return --all` found no run to return. The walk rebuild's side effects
+    (scene_runs.jsonl, look_cells/*) are restored by clean_walk_look_side_effects (strict: only when every dirty path is
+    such a side effect and no commit is unlanded), so CLONE_POOL_BREACH (stranded) stops ringing for a clone that holds
+    nothing of value (RIMMANDRAKE_LAND_SCENE_RUN_ROW_AT_WALK_LOOK_END)."""
+    out, kw = [], {"capture_output": True, "text": True, "stdin": subprocess.DEVNULL}
+    for cdir in clones_dirs:
+        try:
+            names = sorted(os.listdir(cdir))
+        except OSError:
+            continue
+        for name in names:
+            if not (name.startswith("RIMMANDRAKE_LOOK_AT_WALK_OF_") and name.endswith(".det")):
+                continue
+            clone = os.path.join(cdir, name)
+            if not os.path.isdir(os.path.join(clone, ".git")):
+                continue
+            st = runner(["git", "-c", "core.quotePath=false", "status", "--porcelain", "-uall"], cwd=clone, timeout=120, **kw)  # budget: class=call
+            rows = _parse_porcelain(st.stdout) if not st.returncode else None
+            if not rows:
+                continue
+            mods = {m.group(1) for _xy, p in rows for m in [re.match(r"design/concepts/([^/]+)/", p)] if m}
+            try:
+                newest = max(os.path.getmtime(os.path.join(clone, p)) for _xy, p in rows if os.path.lexists(os.path.join(clone, p)))
+            except (OSError, ValueError):
+                continue
+            if len(mods) != 1 or now() - newest < grace_s:
+                continue
+            said = clean_walk_look_side_effects(clone, mods.pop(), runner, kw, strict_all=True, include_record=True)
+            if said:
+                out.append(said)
+    return out
+
+
 def walk_look_worker(mod, game, unit, seat="BENCH", runner=subprocess.run, take=None, now=time.time, showings=None):
     """The unit's body: in a pool clone synced to origin/main, `walk_stage.py MOD --game G --keep-guard --out DIR`, then
     the walk look record (walk_look_record) written and landed. Exit 75 (the game was taken before the lock) lands

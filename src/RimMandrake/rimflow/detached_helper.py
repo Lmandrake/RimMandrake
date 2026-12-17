@@ -5496,6 +5496,8 @@ def _main(argv=None):
             import job_clone_return      # the sweep's second half: a stranded Codex clone (cx-*) gets the same return;
             # its third: an ended job's clone that its own return kept (a borrower then) is returned once the gate reads clean
             text = "\n".join([text] + job_clone_return.return_strays() + job_clone_return.return_ended())
+            import maturation_dispatch      # its fourth: a walk-look clone that a dead unit left dirty, with no run record
+            text = "\n".join([text] + maturation_dispatch.sweep_stranded_walk_look_clones([os.path.join(r, "clones") for r in pool_roots()], args.grace_s))
         else:
             rc, text = return_clone(args.unit, publish_ledger=not args.no_publish_ledger)
     else:
