@@ -475,6 +475,74 @@ def foam_roof_cases():
          "get_roof_batch" in (err or "") and "could not" in (err or "").lower(), err)
 
 
+def walk_turn_north_dense_run_cases():
+    """Walk-look Run 14 (2026-12-16): once walk_turn_north swapped its last sc_* member to wk_plumes, every member's
+    decide() returned [] and dense.run(walk_turn_north) called scene.judge(folder, checks=[]), which scene_judge
+    refuses with BAD_CHECKS. Running walk_turn_north through dense.run with real scene_judge.checks_check must pass
+    checks=None and exit 0."""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    repo = os.path.abspath(os.path.join(IGN, "..", "..", ".."))
+    rimflow = os.path.join(repo, "src", "RimMandrake", "rimflow")
+    utils = os.path.join(repo, "src", "RimMandrake", "Utils")
+    for p in (rimflow, utils):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    import scene_cond
+    import scene_judge
+    import scene_names
+
+    seen = {"checks": [], "error": None}
+    with tempfile.TemporaryDirectory() as td:
+        class WalkRunSession(RoofingSession):
+            def __init__(self):
+                super().__init__()
+                self.run_dir = td
+
+            def run(self, until=None, limit=None, **k):
+                self.play(until if isinstance(until, int) else getattr(until, "ticks", 60))
+                return super().run(until=until, limit=limit, **k)
+
+        @contextmanager
+        def fake_open(game, contract=None, needs=None):
+            yield WalkRunSession()
+
+        def fake_judge(folder, rejudge=False, checks=None):
+            seen["checks"].append(checks)
+            if checks is not None:
+                scene_judge.checks_check(checks)
+            return types.SimpleNamespace(outcome="SUCCESS")
+
+        fake_scene = types.SimpleNamespace(
+            LAUNCH={"game": "ArchBig"},
+            plant=lambda: None,
+            open=fake_open,
+            judge=fake_judge,
+            Refused=scene_judge.Refused,
+            names=scene_names,
+            cond=scene_cond,
+            contract=scene_names.contract,
+        )
+        rc = None
+        prev_progress = dense.PROGRESS
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), \
+                 patch.dict(sys.modules, {"scene": fake_scene}):
+                dense.run(W)
+            rc = 0
+        except SystemExit as e:
+            rc = e.code
+        except Exception as e:
+            seen["error"] = "%s: %s" % (type(e).__name__, e)
+        finally:
+            dense.PROGRESS = prev_progress
+    case("walk_turn_north runs end-to-end through dense.run without BAD_CHECKS on empty walk rows",
+         rc == 0 and seen["checks"] == [None] and seen["error"] is None,
+         (rc, seen))
+
+
 def main():
     members = [importlib.import_module(n) for n in W.MEMBERS]
     fs, got = run(members)
@@ -534,6 +602,7 @@ def main():
     blast_cases()
     whole_fire_and_red_sun_cases()
     ash_storm_and_incoming_cases()
+    walk_turn_north_dense_run_cases()
 
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_v020: %s (%d of %d)" % ("FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))

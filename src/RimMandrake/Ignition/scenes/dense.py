@@ -435,7 +435,10 @@ def run(module):
     r = clock.rate
     print("TICK RATE %s: %d ticks in %.1f s of play (%.0f ticks/s)" % (module.SCENARIO, r["ticks"], r["seconds"],
           r["ticks"] / r["seconds"] if r["seconds"] > 0 else 0.0))
-    v = scene.judge(folder, checks=rows)
+    # Walk-only scenarios (walk_turn_north: all wk_* members decide no rows) pass checks=None so scene.judge judges
+    # from the contract alone instead of refusing BAD_CHECKS on []; any non-empty rows (including a failed member's
+    # UNMEASURED member_ran row) still pass through unchanged.
+    v = scene.judge(folder, checks=rows or None)
     print(v)
     out = getattr(v, "outcome", None) or (v.get("outcome") if isinstance(v, dict) else None)
     sys.exit(0 if out == "SUCCESS" else 1)

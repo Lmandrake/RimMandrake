@@ -1080,6 +1080,132 @@ class DenseTests(unittest.TestCase):
         self.assertNotIn("quick", str(got.get("e")).split("did not")[0], "P5: a member that asked in time is not named")
         self.assertLess(time.monotonic() - t0, 5)
 
+    def _run_dense_with_real_checks_check(self, members, *, scenario="wk_test", early=None):
+        """Exercise dense.run(module) with a fake scene.open and real scene_judge.checks_check."""
+        dense, _ = self._dense()
+        import contextlib
+        import io
+        import tempfile
+        import types
+        from unittest.mock import patch
+        rimflow = os.path.join(REPO, "src", "RimMandrake", "rimflow")
+        if rimflow not in sys.path:
+            sys.path.insert(0, rimflow)
+        import scene_judge
+
+        seen = {"checks": [], "judged_dir": None}
+        with tempfile.TemporaryDirectory() as td:
+            class RunFakeSession(FakeSession):
+                def __init__(self):
+                    super().__init__()
+                    self.run_dir = td
+
+                def raw(self, tool, **kw):
+                    return {"success": True}
+
+            @contextlib.contextmanager
+            def fake_open(game, contract=None, needs=None):
+                yield RunFakeSession()
+
+            def fake_judge(folder, rejudge=False, checks=None):
+                seen["judged_dir"] = folder
+                seen["checks"].append(checks)
+                if checks is not None:
+                    scene_judge.checks_check(checks)
+                verdicts = [r["verdict"] for r in (checks or ())]
+                if "FAIL" in verdicts:
+                    out = "MOD FAILURE"
+                elif "INVALID" in verdicts:
+                    out = "APPARATUS FAULT"
+                elif "UNMEASURED" in verdicts:
+                    out = "COULD NOT LOOK"
+                else:
+                    out = "SUCCESS"
+                return types.SimpleNamespace(outcome=out)
+
+            fake_scene = types.SimpleNamespace(
+                LAUNCH={"game": "ArchBig"},
+                plant=lambda: None,
+                open=fake_open,
+                judge=fake_judge,
+                Refused=scene_judge.Refused,
+                names=NAMES,
+            )
+            mod = types.SimpleNamespace(
+                SCENARIO=scenario,
+                MEMBERS=tuple(m.SCENE for m in members),
+                BIG_MAP=True,
+                MARGIN=8,
+                EARLY_LOOK=early,
+            )
+            prev_progress = dense.PROGRESS
+            try:
+                with contextlib.redirect_stdout(io.StringIO()), \
+                     patch.dict(sys.modules, {"scene": fake_scene}), \
+                     patch.object(dense, "member_modules", return_value=members), \
+                     patch.object(K, "standard_contract", return_value=types.SimpleNamespace(end=60, limit=120)):
+                    try:
+                        dense.run(mod)
+                        rc = 0
+                    except SystemExit as e:
+                        rc = e.code
+            finally:
+                dense.PROGRESS = prev_progress
+            readings_exists = os.path.isfile(os.path.join(td, "readings.json"))
+        return rc, seen, readings_exists
+
+    def test_run_passes_checks_none_when_all_walk_members_decide_no_rows(self):
+        """Walk-look Run 14 (2026-12-16): once walk_turn_north swapped its last sc_* member to wk_plumes, every
+        member's decide() returned [] and dense.run called scene.judge(folder, checks=[]), which scene_judge.checks_check
+        refuses with BAD_CHECKS. Walk-only runs with zero errors must pass checks=None."""
+        import types
+        m1 = types.SimpleNamespace(
+            SCENE="wk_one", BAR="plumes", STATION=dict(size=(6, 6)),
+            contract=lambda: K.standard_contract("wk one", []),
+            collect=lambda s, rd: (K.stage(s, rd, station=dict(size=(6, 6)), things={"a": dict(thing="Steel", at=(1, 1))}), K.play(s, 10)),
+            decide=lambda r: [],
+        )
+        m2 = types.SimpleNamespace(
+            SCENE="wk_two", BAR="ash", STATION=dict(size=(6, 6)),
+            contract=lambda: K.standard_contract("wk two", []),
+            collect=lambda s, rd: (K.stage(s, rd, station=dict(size=(6, 6)), things={"b": dict(thing="Steel", at=(1, 1))}), K.play(s, 10)),
+            decide=lambda r: [],
+        )
+        rc, seen, has_readings = self._run_dense_with_real_checks_check([m1, m2])
+        self.assertEqual(rc, 0)
+        self.assertEqual(seen["checks"], [None])
+        self.assertTrue(has_readings)
+
+    def test_run_passes_member_error_row_when_walk_member_raises(self):
+        """Guard: a walk-only member that raises in collect() still produces a non-empty UNMEASURED member_ran row
+        passed to scene.judge, so the run never reads SUCCESS."""
+        import types
+        broken = types.SimpleNamespace(
+            SCENE="wk_broken", BAR="plumes", STATION=dict(size=(6, 6)),
+            contract=lambda: K.standard_contract("wk broken", []),
+            collect=lambda s, rd: (_ for _ in ()).throw(RuntimeError("planted walk fault")),
+            decide=lambda r: [],
+        )
+        rc, seen, _ = self._run_dense_with_real_checks_check([broken])
+        self.assertEqual(rc, 1)
+        self.assertEqual(len(seen["checks"]), 1)
+        rows = seen["checks"][0]
+        self.assertIsInstance(rows, list)
+        self.assertEqual([(r["id"], r["verdict"]) for r in rows], [("wk_broken:member_ran", "UNMEASURED")])
+
+    def test_run_still_passes_nonempty_check_rows_to_judge(self):
+        """Guard: a scenario whose member returns check rows still passes those rows to scene.judge."""
+        import types
+        bar_mod = types.SimpleNamespace(
+            SCENE="sc_bar", BAR="plumes", STATION=dict(size=(6, 6)),
+            contract=lambda: K.standard_contract("bar check", []),
+            collect=lambda s, rd: (K.stage(s, rd, station=dict(size=(6, 6)), things={"a": dict(thing="Steel", at=(1, 1))}), K.play(s, 10)),
+            decide=lambda r: [{"id": "r1", "verdict": "FAIL", "text": "planted bar failure"}],
+        )
+        rc, seen, _ = self._run_dense_with_real_checks_check([bar_mod])
+        self.assertEqual(rc, 1)
+        self.assertEqual(seen["checks"], [[{"id": "sc_bar:r1", "verdict": "FAIL", "text": "planted bar failure"}]])
+
 class SoundDefTests(unittest.TestCase):
     """The fire's crackle-to-roar mix (Defs/SoundDefs/RM_Ignition_Sounds.xml; fresh read of 9f5cb473: a test gap)."""
 
