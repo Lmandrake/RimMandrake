@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797476623.2414057,
+ "last_act_at": 1797477340.7887073,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -80,14 +80,6 @@
    "mod": "GimmeSomeSlack",
    "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
-  "Ignition": {
-   "act": "ct_001211",
-   "at_pacific": "2026-12-16 06:55:46 PM PST",
-   "control": true,
-   "date": "2026-12-16",
-   "mod": "Ignition",
-   "said": "his order of 6:24 PM PST 2026-12-16 is not in force yet: the control store refuses the count 0 (bound 1), the fix run rm-detached-bench-rimmandrake-let-mod-pipeline-mods-at-onc-1797474399 has not landed, and at 6:45 PM PST the tick started a new Ignition walk look with seven judges. This stop holds new mod starts until the count reads 0."
-  },
   "LeaningScrub": {
    "act": "ct_001169",
    "at_pacific": "2026-12-15 01:56:01 PM PST",
@@ -137,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1220,
+ "rev": 1222,
  "schema": 1,
- "sent_at": 1797476786.0872633,
- "sent_at_utc": "2026-12-17T03:06:26Z",
+ "sent_at": 1797477686.5952168,
+ "sent_at_utc": "2026-12-17T03:21:26Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1161,17 +1153,6 @@
    "scope": "mod:GimmeSomeSlack",
    "until": 1797976561.2940984,
    "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
-  },
-  {
-   "act": "ct_001211",
-   "at_pacific": "2026-12-16 06:55:46 PM PST",
-   "date": "2026-12-17",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on mod:Ignition, mod:DirectSun\", \"why\": \"his order of 6:24 PM PST 2026-12-16 is not in force yet: the control store refuses the count 0 (bound 1), the fix run rm-detached-bench-rimmandrake-let-mod-pipeline-mods-at-onc-1797474399 has not landed, and at 6:45 PM PST the tick started a new Ignition walk look with seven judges. This stop holds new mod starts until the count reads 0.\", \"expected_end\": \"mod_pipeline.mods_at_once reads 0\", \"expected_end_at\": null, \"ages_out_at\": 1797562546.901824, \"started_at\": 1797476146.901824, \"stated_by\": \"user\", \"owner_words\": \"Please set the number of mods under development to zero. We are entering an experimental phase.\", \"targets\": [\"mod:Ignition\", \"mod:DirectSun\"], \"missing\": [\"what\"]}}",
-   "layer": "control",
-   "said": "Please set the number of mods under development to zero. We are entering an experimental phase.",
-   "scope": "mod:Ignition",
-   "until": 1797562546.901824,
-   "why": "his order of 6:24 PM PST 2026-12-16 is not in force yet: the control store refuses the count 0 (bound 1), the fix run rm-detached-bench-rimmandrake-let-mod-pipeline-mods-at-onc-1797474399 has not landed, and at 6:45 PM PST the tick started a new Ignition walk look with seven judges. This stop holds new mod starts until the count reads 0."
   },
   {
    "act": "ct_001169",
