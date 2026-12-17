@@ -236,6 +236,20 @@ def t_the_count_of_mods_at_once_may_be_zero(tmp):
     assert vt.checked(0) == 0 and vt.parse("0") == 0, vt.allowed()
     refused(ValueError, lambda: vt.checked(-1))
     refused(ValueError, lambda: vt.checked(51))
+    # the write through `pipe set` and its read-back, on the production declaration and rules (fresh read of 821d14d)
+    name = "mod_pipeline.mods_at_once"
+    start(tmp, migrate=False)
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), patch.dict(S.RULES, PRODUCTION_RULES, clear=True):
+        d = S.DECLARATIONS[name]
+        source = tmp / d.source
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text('{"mods_at_once": 12}', encoding="utf-8")
+        with patch.dict(S.DECLARATIONS, {name: d}, clear=True):
+            S.migrate(d.step, root=tmp)
+        code, output = command(C.main, "set", name, "0", "--why", WHY)
+        assert code == 0 and S.setting(name) == 0 and type(S.setting(name)) is int, (code, output)
+        code, output = command(C.main, "set", name, "-1", "--why", WHY)
+        assert code == C.REFUSED and "int in [0, 50]" in output and S.setting(name) == 0, (code, output)
 
 
 def t_a_write_checks_rules_across_settings(tmp):

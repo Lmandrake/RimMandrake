@@ -381,7 +381,9 @@ def t_a_count_of_zero_works_no_mod():
     import control_settings as settings
     settings.migrate("mods-at-once", p=p)
     settings.set_values({ts.COUNT_SETTING: 0}, "offline fixture", p=p)
+    # the tick reads the count through read_count (maturation_dispatch.py, "mods_at_once" not in cfg): 0 stays 0
     assert ts.read_count(p) == (0, None), ts.read_count(p)
+    C.hold_owner("Held", "held in fixture", p=p, now=NOW)
     concepts = tempfile.mkdtemp(prefix="concepts0_", dir=TMP)
     for mod, stage in stages.items():
         vdir = os.path.join(concepts, mod, "version")
@@ -394,10 +396,13 @@ def t_a_count_of_zero_works_no_mod():
             patch("mod_next.tick_reading", return_value=(None, None, "offline")):
         lines = C.show(p=p, now=NOW)
     count = next(line for line in lines if line.startswith("COUNT OF MODS AT ONCE:"))
-    assert count.startswith("COUNT OF MODS AT ONCE: 0 (") and "worked: none; waiting: First" in count, count
+    assert count.startswith("COUNT OF MODS AT ONCE: 0 (") and count.endswith("worked: none; waiting: First, Second"), count
     assert "PASSED (takes no count place)" in next(line for line in lines if line.startswith("Graffiti "))
-    assert "WAITING (place 1 in line" in next(
-        line for line in lines if line.startswith("First ")), lines
+    held = next(line for line in lines if line.startswith("Held "))
+    assert "WAITING" not in held, held
+    for m, place in (("First", 1), ("Second", 2)):
+        line = next(line for line in lines if line.startswith(m + " "))
+        assert "WAITING (place %d in line" % place in line and "OFF" not in line, line
 
 
 def t_the_copy_carries_the_class():
