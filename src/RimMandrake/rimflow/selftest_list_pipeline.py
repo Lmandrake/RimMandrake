@@ -254,6 +254,25 @@ def t_a_ticket_its_holder_owns_waits_on_its_holder():
     f = LP.facts({"state": "proposed", "kind": "direct", "direct": ("2026-12-16T00:00:00Z", "a line", "open", None)},
                  now=NOW)
     assert LP.stage_of(f, NOW)["stage"] == "shape", f
+    taken = {"state": "proposed", "kind": "direct", "direct": ("2026-12-16T00:00:00Z", "a line", "taken", "rm-run-1")}
+    ft = LP.facts(taken, now=NOW)
+    assert LP.stage_of(ft, NOW)["stage"] == "waiting" and ft["waits"]["on"].startswith("its holder:"), ft
+    active_mine = {"state": "proposed", "kind": "direct", "direct": ("2026-12-16T00:00:00Z", "a line", "mine", None),
+                   "wait_until": NOW + H, "wait_reason": "later today"}
+    fa = LP.facts(active_mine, now=NOW)
+    assert LP.stage_of(fa, NOW)["stage"] == "waiting" and fa["waits"]["until"] == NOW + H and "later today" in fa["waits"]["on"], fa
+    # an owned ticket whose dated wait or timed block already came due waits on its holder, never shape
+    for due in ({"state": "proposed", "kind": "direct", "direct": ("2026-12-16T00:00:00Z", "a line", "mine", None),
+                 "wait_until": NOW - H, "wait_reason": "past check"},
+                {"state": "proposed", "kind": "owed", "wait_until": NOW - H, "wait_reason": "past check"},
+                {"state": "proposed", "kind": "owed", "blocked": True, "blocked_until": NOW - H,
+                 "blocked_reason": "past block"}):
+        fd = LP.facts(due, now=NOW)
+        sd = LP.stage_of(fd, NOW)
+        assert sd["stage"] == "waiting" and fd["waits"]["on"].startswith("its holder:"), (due, sd, fd)
+    due_eff = {"state": "ready", "kind": "owed", "effect": "cmd:false", "wait_until": NOW - H, "wait_reason": "past"}
+    fde = LP.facts(due_eff, lane_row={"decision": "slots_full", "why": "2 live"}, lane_at=NOW - 60, now=NOW)
+    assert LP.stage_of(fde, NOW)["stage"] == "waiting" and fde["waits"]["on"].startswith("its holder:"), fde
 
 
 def main():

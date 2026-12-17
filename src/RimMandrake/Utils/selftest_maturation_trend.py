@@ -135,6 +135,9 @@ def t_left_out_tickets_are_named_and_counted():
     for k in T.GROUPS:
         assert T.GROUP_WORDS[k] in L, k
     assert "Left out now: 5 of" in L, L
+    later = run(BASE + [filed("RIMMANDRAKE_FOR_V2_LATER_ONE", 8, target="v2")])
+    assert later["out"]["nonmod"]["later"] == 1 and later["where"]["RIMMANDRAKE_FOR_V2_LATER_ONE"] == ("nonmod", "later"), later["out"]
+    assert "RIMMANDRAKE_FOR_V2_LATER_ONE" not in later["waiting_ids"]["nonmod"], later["waiting_ids"]
 
 
 def t_mod_by_the_page_rule_and_unclassed_counted():
@@ -476,10 +479,14 @@ def t_a_ticket_its_filer_owns_does_not_wait():
     `owed`; an open direct line, which one free worker may start, still waits. On 2026-12-16 6:35 PM PST 37 of the
     page's 47 non-mod tickets nobody is on were the Conductor's direct lines marked mine, which no lane ever starts."""
     mine, line_open = "RIMMANDRAKE_CONDUCTOR_LINE_MARKED_MINE", "RIMMANDRAKE_CONDUCTOR_LINE_MARKED_OPEN"
+    taken = "RIMMANDRAKE_CONDUCTOR_LINE_MARKED_TAKEN"
     evs = BASE + [ev("file", mine, 9, title="A Conductor line", kind="direct", mark="mine", **{"for": "BENCH"}),
-                  ev("file", line_open, 9, title="An open line", kind="direct", mark="open", **{"for": "BENCH"})]
+                  ev("file", line_open, 9, title="An open line", kind="direct", mark="open", **{"for": "BENCH"}),
+                  ev("file", taken, 9, title="A taken line", kind="direct", mark="open", **{"for": "BENCH"}),
+                  ev("start", taken, 8, role_unit="rm-detached-bench-worker")]
     d = run(evs)
     assert d["where"][mine] == ("nonmod", "owed"), d["where"].get(mine)
+    assert d["where"][taken] == ("nonmod", "owed") and taken not in d["waiting_ids"]["nonmod"], d["where"].get(taken)
     assert line_open in d["waiting_ids"]["nonmod"], d["where"].get(line_open)
 
 

@@ -236,7 +236,7 @@ def facts(it, runs=(), lane_row=None, lane_at=None, lane_cause=None, his=False, 
                                             "a %s block" % (kind or "unnamed"),
                                             _clip(g(it, "blocked_reason") or "no reason given", 80)),
                           "resumes": "the block is lifted", "until": epoch(g(it, "blocked_until"))}
-    if d["waits"] is None:
+    if d["waits"] is None or (d["waits"].get("until") is not None and d["waits"]["until"] <= now):
         own = _own_by_kind(it)
         if own:        # no lane run shapes or starts it, so it never reads Shape (ticket intake)
             d["waits"] = {"on": "its holder: " + _clip(own, 110), "until": None,
