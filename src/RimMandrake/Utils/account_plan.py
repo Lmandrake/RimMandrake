@@ -836,6 +836,10 @@ def gather_meters(now, plan, slow=False):
         cache = {"codex": codex, "genai": genai, "at": now}
         write_atomic(plan_dir() / "frame.json", cache)
     codex = cache.get("codex") or {**reading(None, now), "why": "no timed pass has read it yet", "burn_h": None}
+    read_at = codex.get("read_at", cache.get("at"))
+    if is_num(codex.get("age_min")) and is_num(read_at):
+        # the row's age was taken at the timed pass: age it to now (a stale frame once read "11 min old" 88 h later)
+        codex = {**codex, "age_min": round(codex["age_min"] + max(0.0, now - read_at) / 60, 1)}
     try:
         sys.path.insert(0, str(HERE.parent / "rimflow")) if str(HERE.parent / "rimflow") not in sys.path else None
         import machine_line         # the one load reader (guarded under the door's flag)

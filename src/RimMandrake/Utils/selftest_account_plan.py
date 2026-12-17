@@ -3452,6 +3452,31 @@ def t_scan_flush_ledger_isolates_progress_write_error():
                   "ledger notes not written: OSError: disk full" in err.getvalue(), err.getvalue())
 
 
+def t_a_cached_codex_reading_is_aged_when_read():
+    """The timed pass's codex reading (frame.json) carries its age at the pass; a later read gives its age now. On
+    SteveDesktop 2026-12-17 `./acct status` showed a reading of 88 h before as "100% left [measured, 11 min old]" while
+    the meter read 8% (RIMMANDRAKE_FIX_NIGHTLY_DOOR_C00D1C47F2165)."""
+    d = Path(os.environ["RM_ACCOUNT_PLAN_DIR"])
+    d.mkdir(parents=True, exist_ok=True)
+    at = NOW - 88 * 3600
+    row = {"left": 100.0, "ok": True, "state": "MEASURED", "reset": NOW + 79 * 3600, "reset_passed": False,
+           "age_min": 11.0, "last_left": 100.0, "why": "", "burn_h": 0.0, "read_at": at}
+    keep, frame = os.environ.pop("RM_ACCOUNT_PLAN_FRAME", None), d / "frame.json"
+    old = frame.read_bytes() if frame.exists() else None
+    try:
+        frame.write_text(json.dumps({"codex": row, "genai": [], "at": at}))
+        got = AP.gather_meters(NOW, None)["codex"]
+        check("a-cached-codex-reading-is-aged-when-read: 88 h after the pass the row is 88 h + 11 min old",
+              got.get("age_min") == round(11.0 + 88 * 60, 1), got.get("age_min"))
+    finally:
+        if keep is not None:
+            os.environ["RM_ACCOUNT_PLAN_FRAME"] = keep
+        if old is None:
+            frame.unlink()
+        else:
+            frame.write_bytes(old)
+
+
 def main():
     for t in (t_scan_flush_ledger_isolates_progress_write_error, t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
@@ -3506,7 +3531,7 @@ def main():
               t_ls_a_schedule_replaces_the_reset_day_rule, t_ls_every_reader_gets_the_line_from_one_function,
               t_ls_the_week_ahead_follows_the_schedule, t_ls_status_plan_forecast_show_the_schedule,
               t_ls_measures_count_the_reserve, t_ls_a_reset_read_a_week_ahead_is_the_week_start,
-              t_plan_marks_a_step_ended_at_its_reset):
+              t_plan_marks_a_step_ended_at_its_reset, t_a_cached_codex_reading_is_aged_when_read):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a check that broke is a FAIL of its promise, by name
