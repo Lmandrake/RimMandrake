@@ -155,12 +155,24 @@ namespace RimMandrake.Ignition.SelfTest
                     var landings = new List<EmberLanding>();
                     long seen = -1;
                     var pieces = new List<EmberPiece>();
+                    // each landing arc: its drawn head just before its flight ends, to set beside the kernel's touchdown point
+                    var arcIds = new List<(long serial, long id, int landsTick)>();
+                    var arcHeads = new Dictionary<long, (double x, double z)>();
                     for (int tk = 10; tk <= 2400; tk += 10)
                     {
+                        foreach (var a in arcIds.Where(a => a.landsTick <= tk).ToList())
+                        {
+                            arcIds.Remove(a);
+                            pieces.Clear();
+                            show.Frame(k, a.landsTick - 0.01, pieces);
+                            foreach (EmberPiece p in pieces.Where(p => p.Kind == EmberPieceKind.Body && p.Id == a.id))
+                                arcHeads[a.serial] = (p.X, p.Z);
+                        }
                         sim.AdvanceTo(tk, onLanding: l => { landings.Add(l); show.Landed(l, tk); });
                         foreach (EmberFlight f in k.Flights.Values.Where(f => f.Serial > seen).OrderBy(f => f.Serial).ToList())
                         {
                             show.SeeFlight(f, RM_EmberShow.AirOf(wind, f.Sheltered), k, c => edge.IsAvailable(map, c));
+                            if (show.TryArcId(f.Serial, out long arcId)) arcIds.Add((f.Serial, arcId, f.LandsTick));
                             seen = Math.Max(seen, f.Serial);
                         }
                         for (int s = 0; s < 4; s++) { pieces.Clear(); show.Frame(k, tk + s * 2.5, pieces); }
@@ -176,6 +188,23 @@ namespace RimMandrake.Ignition.SelfTest
                             "a touchdown lands inside a cell at risk");
                         TestRunner.AssertTrue((int)Math.Round(l.X, MidpointRounding.ToEven) == l.Target.X && (int)Math.Round(l.Y, MidpointRounding.ToEven) == l.Target.Y,
                             "the touchdown point lies in its target cell");
+                    }
+                    // the drawn arc ends where the kernel rolls: its head just before the flight ends is on the touchdown point
+                    // its ground glow and catch flare are drawn at (the point plus half a cell)
+                    int compared = 0;
+                    double worst = 0.0;
+                    foreach (EmberLanding l in landings.Where(l => l.TouchedDown && arcHeads.ContainsKey(l.Flight.Serial)))
+                    {
+                        (double x, double z) head = arcHeads[l.Flight.Serial];
+                        double off = Math.Max(Math.Abs(head.x - (l.X + 0.5)), Math.Abs(head.z - (l.Y + 0.5)));
+                        worst = Math.Max(worst, off);
+                        compared++;
+                    }
+                    if (strength > 0.0)
+                    {
+                        TestRunner.AssertTrue(compared > 5, "wind " + strength + ": enough touchdowns with a drawn arc to compare (" + compared + ")");
+                        TestRunner.AssertTrue(worst < 0.15, "wind " + strength + ": an arc ends on its kernel touchdown point, worst miss "
+                            + worst.ToString("0.000") + " cells over " + compared + " touchdowns");
                     }
                     foreach (Cell2 spot in k.Spots)
                         TestRunner.AssertTrue(landings.Any(l => l.Lit && l.Target == spot), "every spot fire came from a drawn touchdown");

@@ -299,6 +299,15 @@ namespace RimMandrake.Ignition
             }
         }
 
+        /// <summary>The Id of the drawn arc of a landing flight (the Id its pieces carry), false when the flight draws no arc
+        /// (a rising flight, or an arc already ended).</summary>
+        public bool TryArcId(long serial, out long id)
+        {
+            if (_arcBySerial.TryGetValue(serial, out Ember arc)) { id = arc.Id; return true; }
+            id = 0;
+            return false;
+        }
+
         /// <summary>A kernel flight ended at <paramref name="tick"/>. A touchdown glows on the ground where the kernel rolled
         /// (0.35 to 0.75 s); a touchdown that lit the cell flares. An ember that winked out leaves nothing.</summary>
         public void Landed(EmberLanding landing, int tick)
