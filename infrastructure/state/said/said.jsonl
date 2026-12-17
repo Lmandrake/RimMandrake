@@ -400,3 +400,4 @@
 {"at": "2026-12-17T00:45:35Z", "by": "BENCH", "eid": "S20261217T004526Z-da0e-b-a447d3", "ev": "bind", "key": "S20261217T004526Z-da0e", "to": ["item:RIMMANDRAKE_REFUSE_GAME_CLAIM_ON_OLD_BRIDGE_COMPANION"]}
 {"at": "2026-12-17T02:24:44Z", "eid": "S20261217T022444Z-3ee7", "ev": "said", "host": "Archmagi", "key": "S20261217T022444Z-3ee7", "session": "c546c2d2-a1f3-4598-85df-0121aa618822", "source": "typed", "words": "Please set the number of mods under development to zero. We are entering an experimental phase."}
 {"at": "2026-12-17T02:24:59Z", "by": "BENCH", "eid": "S20261217T022444Z-3ee7-a", "ev": "answered", "key": "S20261217T022444Z-3ee7", "why": ""}
+{"at": "2026-12-17T02:27:01Z", "by": "detached_helper launch --said", "eid": "S20261217T022444Z-3ee7-b-806fcc", "ev": "bind", "key": "S20261217T022444Z-3ee7", "to": ["unit:rm-detached-bench-rimmandrake-let-mod-pipeline-mods-at-onc-1797474399", "item:RIMMANDRAKE_LET_MOD_PIPELINE_MODS_AT_ONCE_BE_ZERO_BOUND"]}
