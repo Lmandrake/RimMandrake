@@ -653,9 +653,10 @@ def brief_text():
 
 
 def launch_argv(cfg, brief):
-    """-> the detached launch argv when the account plan picks a local run. Names no model."""
+    """-> the detached launch argv when the account plan picks a local run. Names no model. `--host local` keeps the run on
+    this machine: its `next` and `end` read this machine's state directory, which no other machine sees."""
     return [sys.executable, os.path.join(HERE, "detached_helper.py"), "launch", "--by-program", "quiet_scan",
-            "--seat", cfg["seat"], "--item", RUN_ITEM, "--brief-file", brief,
+            "--host", "local", "--seat", cfg["seat"], "--item", RUN_ITEM, "--brief-file", brief,
             "--budget-usd", "%g" % cfg["sonnet_cap_usd"], "--next-act-owner", FAMILY]
 
 

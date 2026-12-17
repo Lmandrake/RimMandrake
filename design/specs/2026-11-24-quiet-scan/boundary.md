@@ -52,6 +52,9 @@ name in `src/RimMandrake/rimflow/selftest_quiet_scan.py`. `acceptance/quiet_scan
 - **the-run-names-no-model-and-knows-the-method.** `launch_argv` names no model (no `--model` or model name such as
   `sonnet`), so the account plan picks the provider, and its brief names the review method, the fresh reader and the
   three outcomes.
+- **the-run-starts-on-the-machine-that-holds-the-scan-state.** `launch_argv` passes `--host local`, so the work router
+  keeps the run on the machine whose `tick` launched it. The run's `next` and `end` read that machine's state directory;
+  a run placed on another machine reads an empty state and yields with no pick.
 - **work-desktop-door-gets-the-file-list-and-archmagi-yields-to-it.** `door_files_doc` returns the quiet scan's
   candidates in order (unchanged 7 days or more, mod content first, unread at current bytes, honoring `quiet_scan.enabled`,
   holds and pauses) and raises `Blind` when any gate or git read fails. When the Work Desktop Gemini worker has room

@@ -389,6 +389,7 @@ def t_the_gates_launch_nothing():
         with mock.patch.object(C, "blocked", p["blocked"]), mock.patch.object(PP, "blocks", p["blocks"]), \
                 mock.patch.object(SC, "pool_admit", p["pool"]), mock.patch.object(DH, "all_records", lambda: list(recs)), \
                 mock.patch.object(DH, "pool_root", lambda: TMP), mock.patch.object(QS, "_run", p["run"]), \
+                mock.patch.object(DH, "find_clone", lambda name: None), \
                 mock.patch.object(DH, "live_status", lambda r: "running"), mock.patch.object(QS, "gather_files", gf), \
                 mock.patch.object(QS, "git", lambda r, *a: ""), \
                 mock.patch.dict(os.environ, {"RM_MATURATION_DISPATCH_DIR": rdir}):
@@ -666,6 +667,14 @@ def t_a_scan_run_does_not_wake_the_conductor():
     eq(argv[argv.index("--next-act-owner") + 1], "quiet_scan", "the launch says whose run it is")
 
 
+def t_the_run_starts_on_the_machine_that_holds_the_scan_state():
+    # `next` and `end` read this machine's state directory; a run the router placed on SteveDesktop read an empty one and
+    # yielded with no pick (rm-detached-bench-rimmandrake-restart-quiet-file-scan-3580-1797478699, 2026-12-16)
+    argv = QS.launch_argv(CFG, "/b.md")
+    assert "--host" in argv, "quiet_scan.py launch_argv must pin the run's machine: %r" % (argv,)
+    eq(argv[argv.index("--host") + 1], "local", "the launch pins the run to the tick's own machine")
+
+
 def t_a_dry_tick_writes_nothing():
     d = tempfile.mkdtemp(dir=TMP)
     os.environ["RM_QUIET_SCAN_DIR"] = os.path.join(d, "s")
@@ -781,6 +790,7 @@ def main():
              t_the_run_names_no_model_and_knows_the_method,
              t_work_desktop_door_gets_the_file_list_and_archmagi_yields_to_it,
              t_a_scan_run_does_not_wake_the_conductor,
+             t_the_run_starts_on_the_machine_that_holds_the_scan_state,
              t_a_dry_tick_writes_nothing,
              t_each_limit_names_its_danger,
              t_the_code_review_and_game_work_pauses_hold_the_scan,
