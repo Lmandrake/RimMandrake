@@ -1162,7 +1162,26 @@ def record_says(rec, p):
     return "ended with work left"
 
 
+def decision_lead(rec):
+    """-> the Conductor's decision on the alarm LONG ON ONE CHECK that paused this run (run_peek.decide), as the first
+    lines of its continuation's brief, or "" (no decision, or end: no continuation)."""
+    dec = rec.get("long_check_decision") if isinstance(rec, dict) else None
+    if not isinstance(dec, dict) or dec.get("decision") == "end":
+        return ""
+    import run_peek
+    try:
+        return run_peek.order_text(dec) + "\n"
+    except (KeyError, TypeError, ValueError) as e:  # a torn record: said, never a header that hides it
+        return "THE CONDUCTOR'S DECISION on the alarm LONG ON ONE CHECK could not be read (%s: %s): %s\n" % (
+            type(e).__name__, e, json.dumps(dec, default=str)[:400])  # cut-ok: a torn record's head
+
+
 def header(rec, p, now):
+    """The continuation's brief header, after the Conductor's decision on a paused run (decision_lead)."""
+    return decision_lead(rec) + _header(rec, p, now)
+
+
+def _header(rec, p, now):
     """The continuation's brief header. Its first line says what the record shows (record_says). Never a word on spend,
     its cap, what is left of one or why a run was stopped (RIMMANDRAKE_HIDE_CAP_STOP_FROM_RESUMED_RUN_READER_TRIMMED)."""
     joined = ("Joined at this restart, new ready tickets of the bundle's home (read each with `python3 "

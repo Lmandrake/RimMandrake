@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """selftest_run_peek.py: the promises of design/specs/2026-11-25-run-peek/boundary.md, one check of each name.
-Planted transcripts and run records in a temp folder; no real run, log or state is read or written."""
+Planted transcripts, run records and a control store in a temp folder; no real run, log or state is read or written."""
 import datetime as dt
 import json
 import os
@@ -11,8 +11,19 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+# in memory where the machine has it: each control-store commit on the seat's disk costs about 50 ms (5.2 s against 0.5 s
+# for the whole test, measured 2026-12-16 on SteveDesktop)
+TMP = tempfile.mkdtemp(prefix="run_peek_", dir="/dev/shm" if os.path.isdir("/dev/shm") else None)
+DB = os.path.join(TMP, "control.db")
+os.makedirs(os.path.join(TMP, "ledger"), exist_ok=True)
+# an empty ledger: each alarm line's hand-off record looks its item up there (the real one replays in about 8 s a call)
+os.environ.update(RM_UNDER_SELFTEST="1", RM_CONTROL_DB=DB, RM_CONTROL_SNAPSHOT="",
+                  RIMFLOW_LEDGER=os.path.join(TMP, "ledger", "events.jsonl"),
+                  RM_CONDUCTOR_RECORDS=os.path.join(TMP, "records.jsonl"), RM_RUN_VOIDS_FILE=os.path.join(TMP, "voids.jsonl"))
+import control as C  # noqa: E402
 import detached_helper as DH  # noqa: E402
 import run_peek as RP  # noqa: E402
+C.init(DB)
 
 FAILS = []
 T0 = 1795600000.0
@@ -68,7 +79,6 @@ def long_run():
             say(T0 + 4100, "Retrying sc_barrage on ArchSmall.")]
 
 
-TMP = tempfile.mkdtemp(prefix="run_peek_")
 NOW = T0 + 4200
 
 
@@ -322,6 +332,157 @@ def t_the_conductor_is_asked_once():
     check("the-conductor-is-asked-once: an unwritten line is tried again", len(failing) == 2, str(failing))
 
 
+def started(unit, item, db=DB):
+    """A run of `unit` admitted and started in the control store, as detached_helper.launch leaves it."""
+    run = C.admit({"family": "detached", "unit": unit, "item": item}, p=db)["run"]
+    assert C.condition(run, p=db)[0] == C.OK
+    return run
+
+
+def pause_world(name):
+    """-> (row of a run 69 min on sc_barrage, the tick folder, the run-record root, the store); the run is started there.
+    One store for every world (its setup is the slow part); each world has its own unit and item."""
+    db = DB
+    unit, item = "rm-detached-" + name, "ITEM_" + name.upper()
+    started(unit, item, db)
+    root = os.path.join(TMP, name + "_state")
+    rec = {"unit": unit, "item": item, "at": T0 - 10, "status": "running", "env": {"RM_CONTROL_MOD": MOD}}
+    os.makedirs(DH.runs_dir(root), exist_ok=True)
+    DH.write_record(rec, root)
+    row = {"unit": unit, "mod": MOD, "item": item, "at": T0 - 10, "checks": [["sc_barrage", 4140]],
+           "long": ["sc_barrage"], "focus": ["sc_barrage"], "progress": None, "message": "x"}
+    return row, os.path.join(TMP, name + "_tick"), root, db
+
+
+def observe_in(row, tick, db, now=NOW, logged=None):
+    return RP.observe(now, {}, {"peek": lambda n, u: [row], "log": (logged if logged is not None else []).append,
+                                "store": db}, tick, {})
+
+
+def held(item, db, family="detached", unit="rm-detached-next"):
+    return C.blocked({"family": family, "unit": unit, "item": item}, p=db)
+
+
+def pending_orders(unit, db):
+    return [r for r in C._q("SELECT * FROM stops WHERE unit=?", (unit,), p=db) if r["state"] in ("pending", "seen")]
+
+
+def t_the_alarm_pauses_the_run():
+    row, tick, root, db = pause_world("pause_a")
+    logged = []
+    rd = observe_in(row, tick, db, logged=logged)
+    orders = pending_orders(row["unit"], db)
+    line = logged[0] if logged else ""
+    cmd = "run_peek.py decide %s:sc_barrage" % row["unit"]
+    check("the-alarm-pauses-the-run", len(orders) == 1 and orders[0]["mode"] == "at_easy_spot"
+          and held(row["item"], db) and "PAUSED" in line and "NOT PAUSED" not in line and cmd in line
+          and all(d in line for d in ("go-on", "defer", "cheaper-test", "end"))
+          and rd["peek"]["told"][0].get("paused") == "paused", "%s | orders %s | %s" % (line, orders, rd["peek"]))
+    hold = [s for s in C.switches(p=db) if s["scope"] == "item:" + row["item"]]
+    import temporary_stop as TS
+    check("the-alarm-pauses-the-run: the hold is standing (it never ages out)",
+          len(hold) == 1 and TS.kind(hold[0]) == "standing" and hold[0]["until"] is None, str(hold))
+    # a pause that could not be written says so, and the next tick writes it
+    row2, tick2, _, db2 = pause_world("pause_b")
+    logged2 = []
+    rd1 = observe_in(row2, tick2, os.path.join(TMP, "no_such_dir", "x.db"), logged=logged2)
+    rd2 = observe_in(row2, tick2, db2, now=NOW + 60, logged=logged2)
+    check("the-alarm-pauses-the-run: NOT PAUSED is said, and the next tick pauses it",
+          len(logged2) >= 1 and "NOT PAUSED" in logged2[0] and rd1["peek"]["told"][0].get("paused") != "paused"
+          and len(pending_orders(row2["unit"], db2)) == 1 and held(row2["item"], db2)
+          and RP.read_paused(tick2).get(row2["unit"] + ":sc_barrage", {}).get("state") == "paused",
+          "%s | %s" % (logged2, rd2["peek"]))
+
+
+def t_a_paused_run_is_not_relaunched():
+    row, tick, root, db = pause_world("relaunch")
+    item = row["item"]
+    before = held(item, db)
+    observe_in(row, tick, db)
+    refused = {"the tick's builder or driver": held(item, db),
+               "the list lane": held(item, db, unit="rm-detached-bench-lane-1"),
+               "a bundle's continuation step": held(item, db, family="left_open_continue", unit=row["unit"] + "-continue"),
+               "the carry step": held(item, db, family="left_open_continue", unit="rm-detached-x-continue")}
+    for _ in range(3):                  # later ticks lift nothing
+        observe_in(row, tick, db, now=NOW + 3 * 86400)
+    import temporary_stop as TS
+    swept = TS.sweep(apply=True, now=NOW + 3 * 86400, p=db, log=os.path.join(TMP, "ts_log.md"))
+    check("a-paused-run-is-not-relaunched", before is None and all(refused.values())
+          and held(item, db, unit="rm-detached-later"), "before %s | %s | sweep %s" % (before, refused, swept))
+
+
+def decided(name, decision, live=False):
+    row, tick, root, db = pause_world(name)
+    observe_in(row, tick, db)
+    if not live:        # the run obeyed: it ended, and its continuation step waits for the hold to lift
+        C._q("SELECT 1", p=db)
+        with C.txn(db) as c:
+            c.execute("UPDATE runs SET state='ended', ended_at=? WHERE unit=?", (NOW + 30, row["unit"]))
+            c.execute("UPDATE stops SET state='done', seen_n=1, seen_at=?, ended_at=? WHERE unit=?",
+                      (NOW + 10, NOW + 30, row["unit"]))
+        rec = DH.read_record(row["unit"], root)
+        rec.update(status="done", result="success (exited 0)", continue_plan={"act": "continue", "target": row["item"]},
+                   continue_waits={"at": NOW + 40, "why": "switch: held", "on": "switch"})
+        DH.write_record(rec, root)
+    kicked = []
+    out = RP.decide("%s:sc_barrage" % row["unit"], decision, "the Conductor's reason", tick_dir=tick, root=root, p=db,
+                    kicker=lambda: kicked.append(1) or "left_open: continue kicked", now=NOW + 100)
+    return row, tick, root, db, out, kicked
+
+
+def t_each_decision_does_what_it_says():
+    import conductor_record as CR
+    row, tick, root, db, out, kicked = decided("go_on", "go-on")
+    rec = DH.read_record(row["unit"], root)
+    check("each-decision-does-what-it-says: go-on lifts the hold and kicks the continuation",
+          out["ok"] and not held(row["item"], db) and kicked == [1]
+          and (rec.get("long_check_decision") or {}).get("decision") == "go-on"
+          and RP.read_paused(tick)[row["unit"] + ":sc_barrage"]["state"] == "go-on", json.dumps(out)[:500])
+    import left_open_continue as LOC
+    lead = LOC.decision_lead(rec)
+    check("each-decision-does-what-it-says: the continuation's brief opens with the decision",
+          "GO ON" in lead and "sc_barrage" in lead and "the Conductor's reason" in lead, lead)
+    recs, _ = CR.read()
+    check("each-decision-does-what-it-says: one Conductor record", any(
+        r.get("item") == row["item"] and "go-on" in r.get("decision", "") for r in recs), str(recs[-2:]))
+    # a live run that has not obeyed: go-on withdraws its order, and the run keeps working
+    row, tick, root, db, out, kicked = decided("go_on_live", "go-on", live=True)
+    check("each-decision-does-what-it-says: go-on withdraws an order the live run has not obeyed",
+          out["ok"] and not pending_orders(row["unit"], db) and not held(row["item"], db), json.dumps(out)[:500])
+    for d, word in (("defer", "DEFER"), ("cheaper-test", "CHEAPER TEST")):
+        row, tick, root, db, out, kicked = decided("d_" + d.replace("-", "_"), d)
+        rec = DH.read_record(row["unit"], root)
+        lead = LOC.decision_lead(rec)
+        check("each-decision-does-what-it-says: %s orders the continuation and lifts the hold" % d,
+              out["ok"] and not held(row["item"], db) and kicked == [1] and word in lead and "sc_barrage" in lead,
+              "%s | %s" % (json.dumps(out)[:300], lead))
+    row, tick, root, db, out, kicked = decided("d_defer_live", "defer", live=True)
+    warns = [r for r in C._q("SELECT * FROM stops WHERE unit=? AND mode='warn'", (row["unit"],), p=db)]
+    check("each-decision-does-what-it-says: a live run gets the order as a warn order",
+          out["ok"] and len(warns) == 1 and "DEFER" in warns[0]["why"] and not pending_orders(row["unit"], db)[1:],
+          "%s | %s" % (json.dumps(out)[:300], warns))
+    row, tick, root, db, out, kicked = decided("d_end", "end")
+    rec = DH.read_record(row["unit"], root)
+    check("each-decision-does-what-it-says: end voids by hand, so no stop carries it on",
+          out["ok"] and C.carry_stop(row["unit"], p=db) is None and row["unit"] in C.voided(p=db)
+          and not rec.get("continue_waits") and kicked == [] and not held(row["item"], db),
+          "%s | carry %s" % (json.dumps(out)[:300], C.carry_stop(row["unit"], p=db)))
+    bad = RP.decide("rm-nobody:sc_x", "go-on", "why", tick_dir=tick, root=root, p=db, kicker=lambda: "", now=NOW)
+    check("each-decision-does-what-it-says: an alarm with no pause is refused by name",
+          not bad["ok"] and "rm-nobody:sc_x" in " ".join(bad["said"]), json.dumps(bad))
+
+
+def t_a_second_alarm_pauses_again():
+    row, tick, root, db, out, kicked = decided("again", "go-on", live=True)
+    logged = []
+    observe_in(row, tick, db, now=NOW + 200, logged=logged)
+    quiet = not logged
+    row2 = dict(row, checks=[["sc_barrage", 4140 + RP.LONG_S]])
+    observe_in(row2, tick, db, now=NOW + RP.LONG_S + 300, logged=logged)
+    check("a-second-alarm-pauses-again", quiet and len(logged) == 1 and "PAUSED" in logged[0]
+          and held(row["item"], db) and len(pending_orders(row["unit"], db)) == 1, "%s | %s" % (quiet, logged))
+
+
 def t_the_peek_fails_quiet_in_the_tick():
     src = open(os.path.join(HERE, "maturation_dispatch.py"), encoding="utf-8").read()
     tm = re.search(r"(?m)^def _tick\([^\n]*\n(.*?)(?=^(?:def |class )|\Z)", src, re.S)
@@ -354,9 +515,11 @@ def t_live_says_the_tick_runs_it():
     check("live-says-the-tick-runs-it", got == [0, 1, 1, 1, 2], str(got))
 
 
-def t_it_changes_no_run():
+def t_it_stops_only_at_its_alarm():
     me = open(os.path.join(HERE, "run_peek.py"), encoding="utf-8").read()
-    check("it-changes-no-run", not re.search(r"\bsubprocess\b|systemctl|cli\.py\"|\.launch\(|kill\(", me))
+    stops = re.findall(r"\bC\.stop\((?:[^()]|\([^()]*\))*\)", me)
+    check("it-stops-only-at-its-alarm", not re.search(r"\bsubprocess\b|systemctl|cli\.py\"|\.launch\(|kill\(", me)
+          and len(stops) == 1 and '"at_easy_spot"' in stops[0], str(stops))
 
 
 def t_a_transcript_is_read_line_by_line():
@@ -382,7 +545,9 @@ def main():
     tests = (t_a_long_check_is_named, t_the_conductor_is_asked_once, t_the_focus_lapses, t_a_check_time_is_never_longer_than_the_run,
              t_bookkeeping_is_not_focus, t_a_check_ends_at_its_row, t_a_wait_is_not_a_long_check,
              t_a_blind_run_says_so, t_the_tick_reads_its_own_runs, t_one_run_never_stops_the_others,
-             t_the_peek_fails_quiet_in_the_tick, t_live_says_the_tick_runs_it, t_it_changes_no_run,
+             t_the_peek_fails_quiet_in_the_tick, t_live_says_the_tick_runs_it, t_it_stops_only_at_its_alarm,
+             t_the_alarm_pauses_the_run, t_a_paused_run_is_not_relaunched, t_each_decision_does_what_it_says,
+             t_a_second_alarm_pauses_again,
              t_a_transcript_is_read_line_by_line)
     try:
         for fn in tests:

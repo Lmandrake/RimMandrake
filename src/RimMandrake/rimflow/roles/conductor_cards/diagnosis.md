@@ -40,8 +40,17 @@ A round, zero or alarming number is a query bug until a probe shows that the ins
 - `HUNT OPENED`: call a Fable rescue, add the hunt to a later rescue, or look at the evidence yourself; write which on
   the item. Give a scene its tag B or C, with the evidence, when the tester did not.
 - `SHORT OF X OF Y` (only when a scene lacks `x_of_y_mark` of `needed` or `guard`; marked scenes decide themselves): read the claim and tag evidence of the scene. Decide if the mod needs X of Y or X was a guess: `python3 src/RimMandrake/rimflow/shortfall.py call <Mod> <scene> needed --item <ID> --why "<reason>"` (or `guess --x N [--y M]` with the same two flags).
-- `LONG ON ONE CHECK`: decide if the test stays, is deferred, is examined again, is replaced by a cheaper test
-  (`cheaper_why`), or goes to the user with its evidence. Log the call as your act.
+- `LONG ON ONE CHECK`: the run is already PAUSED. It has a stop order at an easy spot, and a standing hold on its
+  item stops every launcher from starting the work again. Nothing lifts the pause by itself. Decide with the command
+  that the line prints, on the machine that the line names:
+  `python3 src/RimMandrake/rimflow/run_peek.py decide <unit>:<check> go-on|defer|cheaper-test|end --why "<reason>"`.
+  `go-on` carries the run on with its session resumed. `defer` sets the check aside for this run. `cheaper-test`
+  replaces the check with a cheaper test, or with its `cheaper_why`. `end` ends the work, and no run carries it on.
+  Another hour on the same check pauses the run again. A check that you cannot judge goes to the user with its
+  evidence, and the run stays paused until then. `run_peek.py paused` lists the pauses. The command writes your
+  Conductor record.
+  Enforced by: `src/RimMandrake/rimflow/run_peek.py` (`observe` pauses, `decide` lifts), tested by
+  `src/RimMandrake/rimflow/selftest_run_peek.py`.
 - `CEILING SPENT`: read the stage's real spend (the mod's `run_spend.jsonl`), then release it or say why not.
 
 ## Peek and measure

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""run_peek.py: what each live mod run spends its time on, and the Conductor asked when one check takes over an hour.
+"""run_peek.py: what each live mod run spends its time on; a run with over an hour on one check is paused, and the
+Conductor decides.
 
 Item RIMMANDRAKE_PEEK_AT_LIVE_MOD_RUNS_HE_SAID_IT_IS_THE_CONDUCTORS_JOB. The owner, 2026-11-24: "If they're spending a lot
 of time on one or two tests, PLEASE let's ask if it's even sensible to try that, if it needs to be deferred, re-examined,
@@ -8,11 +9,16 @@ selftest_run_peek.py. No model, no tokens.
 
     run_peek.py show [--json]     every live mod run: its checks by time, its last PROGRESS note, its last message
     run_peek.py live              exit 0 the applied tick wrote a fresh peek; 1 it did not; 2 could not look
+    run_peek.py paused            the pauses of this machine's tick and their decisions
+    run_peek.py decide <unit>:<check> go-on|defer|cheaper-test|end --why "..." [--per-ruling ID] [--owner-said "..."]
 
 The applied tick (maturation_dispatch._tick) calls observe(): a run with LONG_S on one check gets ONE `LONG ON ONE
-CHECK:` line in the Conductor log and one Needs Conductor line, once per run and check. A check's time stops at its row
-(early_rows.jsonl or a visit's rows.jsonl in the run's clone); a run with no check running reads `WAITS <n> min after
-<check>`, never long. It stops nothing, launches nothing and writes no rimflow note.
+CHECK:` line in the Conductor log and one Needs Conductor line, once per run and check, and in the same pass the run is
+PAUSED: a stop order at an easy spot (control.stop, the function of `pipe stop --at-easy-spot`) and a standing hold on
+its item (`item:<ID>`), so no launcher starts its work again until `decide` (line
+RIMMANDRAKE_LONG_ON_ONE_CHECK_PAUSES_THE_RUN_AT_AN; on 2026-12-16 an alarm that only asked let a run go on 3 more
+hours). A check's time stops at its row (early_rows.jsonl or a visit's rows.jsonl in the run's clone); a run with no
+check running reads `WAITS <n> min after <check>`, never long. It launches nothing itself and writes no rimflow note.
 """
 import argparse
 import datetime as dt
@@ -28,8 +34,15 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 ITEM = "RIMMANDRAKE_PEEK_AT_LIVE_MOD_RUNS_HE_SAID_IT_IS_THE_CONDUCTORS_JOB"
+LINE = "RIMMANDRAKE_LONG_ON_ONE_CHECK_PAUSES_THE_RUN_AT_AN"     # the per_ruling of the pause's control acts
 # The page's LIMITS name each number's reason and measurement.
-LONG_S = 3600       # the item: "a program that names a run with over an hour on one check"; the point of asking, not a limit
+# LONG_S: the point at which a run pauses for the Conductor's decision (the item: "a program that names a run with over
+# an hour on one check"); it ends no work: the run stops at an easy spot and goes on at the decision.
+# danger=a run spends hours on one check that a cheaper test could decide, and nobody decides; evidence=2026-12-16 4:14 PM
+# PST, 3 more hours on sc_band_takes_heat_and_light after the alarm, until the owner ordered the run shut down;
+# 2026-12-11, sc_burn_line_walks run 7 times at about 40 min while an offline model decided it in under 2 min; 4 runs
+# past it in the 3 days to 2026-11-25, the largest sc_barrage_perf at 349 min (the page's LIMITS)
+LONG_S = 3600
 LAPSE_CALLS = 10    # calls with no check named before the focus clears (the page: 79 min against 30 min, measured)
 # budget: danger=a tick that no longer calls the peek still reads as live; ends no work: the age bound of a reading,
 # budget: 15 ticks; longest=60s (rm-maturation-dispatch.timer OnUnitActiveSec)
@@ -37,6 +50,19 @@ FRESH_S = 900       # the tick runs each 60 s; an older peek block means the tic
 CLAIM = re.compile(r"cli\.py\s+(claim|start)\s")
 PROGRESS = re.compile(r"PROGRESS:(?:[^\"\\]|\\[^\"])*")   # in the call's JSON text: up to the note's closing quote
 HEAD = "LONG ON ONE CHECK"
+PAUSE_RULE = ("LONG ON ONE CHECK: a run paused at an hour on one check waits for the Conductor's decision "
+              "(run_peek.py decide); nothing lifts it by itself")
+DECISIONS = ("go-on", "defer", "cheaper-test", "end")
+# what each decision orders the run that carries the work on (a live run as a warn order; a continuation's first lines)
+ORDER = {
+    "go-on": "GO ON: carry on with %(check)s as before. Another hour on it pauses you again.",
+    "defer": "DEFER %(check)s: do not run it again in this run. Write a note on your item that %(check)s is deferred and "
+             "why (the reason below), then carry on with the rest of your work.",
+    "cheaper-test": "A CHEAPER TEST for %(check)s: do not run %(check)s as it stands again. Write the cheaper test that "
+                    "decides the same bar and run that instead; if no cheaper test can decide it, write why in the "
+                    "check's `cheaper_why` in the test table and say so on your item.",
+    "end": "END: this work ends here; no run carries it on. Do not start %(check)s again.",
+}
 
 
 class CouldNotLook(Exception):
@@ -312,19 +338,97 @@ def _write(path, obj):
     os.replace(tmp, path)
 
 
-def ask_line(row, check, secs):
+def paused_path(tick_dir=None):
+    """The pauses and their decisions, beside the seen pairs: {"<unit>:<check>": {unit, item, mod, check, secs, state,
+    ...}}; state paused | pause_failed | one of DECISIONS."""
+    return os.path.join(os.path.dirname(seen_path(tick_dir)), "run_peek_paused.json")
+
+
+def read_paused(tick_dir=None):
+    """-> the pauses ({} when none was written). Raises CouldNotLook when the file is there and unreadable."""
+    try:
+        with open(paused_path(tick_dir), encoding="utf-8") as fh:
+            got = json.load(fh)
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as e:
+        raise CouldNotLook("the pauses %s: %s" % (paused_path(tick_dir), e))
+    return got if isinstance(got, dict) else {}
+
+
+def decide_cmd(alarm):
+    return ("python3 src/RimMandrake/rimflow/run_peek.py decide %s go-on|defer|cheaper-test|end --why \"...\""
+            % alarm)
+
+
+def pause(row, check, secs, now, p=None, done=None):
+    """The alarm's pause of one run: a stop order at an easy spot (control.stop, `pipe stop --at-easy-spot`'s function)
+    and a standing hold on its item. `done`: the pause record so far; a part already written is not written again.
+    -> the pause record {unit, item, mod, check, secs, at, state: paused | pause_failed, stop_act, hold_act, said}."""
+    import control as C
+    alarm = "%s:%s" % (row["unit"], check)
+    out = dict(done or {}, unit=row["unit"], item=row.get("item"), mod=row.get("mod"), check=check,
+               secs=max(int(secs), int((done or {}).get("secs") or 0)), at=(done or {}).get("at") or now)
+    why = "%s: %d min on check %s; paused until the Conductor decides: %s" % (HEAD, secs // 60, check, decide_cmd(alarm))
+    causes = []
+    if not out.get("stop_act"):
+        try:
+            r = C.stop("unit:" + row["unit"], "at_easy_spot", why, per_ruling=LINE, p=p, now=now)
+            units = r.get("units") or []
+            if r.get("act") and all(u.get("ok") for u in units):
+                out["stop_act"] = r["act"]["id"]
+                out["stop_said"] = "; ".join(u.get("said") or "" for u in units) or "no live run of it: none to order"
+            else:
+                causes.append("no stop order: %s" % ("; ".join(u.get("said") or "" for u in units) if r.get("act") else
+                                                     "this machine's control store holds no run of %s" % row["unit"]))
+        except Exception as e:  # noqa: BLE001  said on the line; the next tick tries again
+            causes.append("the stop order failed: %s: %s" % (type(e).__name__, e))
+    if not out.get("hold_act") and not out.get("no_item"):
+        if not row.get("item"):
+            out["no_item"] = "its run record names no item: no hold"
+        else:
+            try:
+                r = C.switch("item:" + row["item"], True, why, per_ruling=LINE, p=p, now=now,
+                             extra={"standing": {"rule": PAUSE_RULE}, "long_check": {"unit": row["unit"],
+                                                                                    "check": check}})
+                out["hold_act"] = (r.get("act") or {}).get("id") or "standing"
+            except Exception as e:  # noqa: BLE001
+                causes.append("the hold on item:%s failed: %s: %s" % (row["item"], type(e).__name__, e))
+    import socket
+    out["host"] = socket.gethostname()     # decide reads this machine's pause file: it runs here
+    ok = out.get("stop_act") and (out.get("hold_act") or out.get("no_item"))
+    out["state"] = "paused" if ok else "pause_failed"
+    out["said"] = "; ".join(causes) if causes else out.get("no_item") or ""
+    return out
+
+
+def pause_text(pz):
+    alarm = "%s:%s" % (pz["unit"], pz["check"])
+    where = " on %s" % pz["host"] if pz.get("host") else ""
+    if pz.get("state") == "paused":
+        return ("PAUSED: the run has a stop order at an easy spot (act %s) and %s; no launcher starts this work again "
+                "until you decide%s: `%s`" % (pz.get("stop_act"), "its item %s is held (act %s)" % (
+                    pz["item"], pz.get("hold_act")) if not pz.get("no_item") else pz["no_item"], where,
+                                               decide_cmd(alarm)))
+    return ("NOT PAUSED (%s): the tick tries the pause again each minute. Decide%s with `%s`" % (
+        pz.get("said") or "cause not read", where, decide_cmd(alarm)))
+
+
+def ask_line(row, check, secs, pz=None):
     return ("%s: %s (%s, item %s) has spent %d min on check %s. Its last PROGRESS: %s. Its last message: %s. Ask: is "
             "the test sensible? Defer it, re-examine it, replace it with a cheaper test (cheaper_why), or raise it with "
-            "him. `python3 src/RimMandrake/rimflow/run_peek.py show`" % (
+            "him. `python3 src/RimMandrake/rimflow/run_peek.py show`%s" % (
                 HEAD, row["unit"], row.get("mod"), row.get("item"), secs // 60, check,
                 row.get("progress") or "none (looked)",
                 '"%s"' % row["message"] if row.get("message") else ("none (looked)" if row.get("message") == ""
-                                                                    else "could not look")))
+                                                                    else "could not look"),
+                (" " + pause_text(pz)) if pz else ""))
 
 
 def observe(now, rd, fx=None, tick_dir=None, facts=None):
     """The applied tick's pass over the live runs it placed on its mods. -> rd with rd['peek']; each new (run, check)
-    past LONG_S gets its Conductor line once."""
+    past LONG_S gets its Conductor line once and is paused (pause); a pause that failed is tried again each tick. After
+    a decision other than end, the same run and check alarm again once LONG_S more is spent on it."""
     import detached_helper as DH
     fx = fx or {}
     sp = fx.get("seen") or seen_path(tick_dir)
@@ -335,14 +439,29 @@ def observe(now, rd, fx=None, tick_dir=None, facts=None):
             seen = set(json.load(fh))
     except FileNotFoundError:
         seen = set()
+    pp = os.path.join(os.path.dirname(sp), os.path.basename(paused_path(tick_dir)))
+    try:
+        with open(pp, encoding="utf-8") as fh:
+            paused = json.load(fh)
+    except FileNotFoundError:
+        paused = {}
     told = []
     for row in rows:
         for check in row.get("long") or []:
             key = "%s|%s" % (row["unit"], check)
-            if key in seen:
-                continue
+            alarm = "%s:%s" % (row["unit"], check)
             secs = dict((k, v) for k, v in row["checks"]).get(check, 0)
-            line = ask_line(row, check, secs)
+            pz = paused.get(alarm)
+            if key in seen:
+                if pz and pz.get("state") == "pause_failed":
+                    paused[alarm] = pause(row, check, secs, now, fx.get("store"), pz)
+                continue
+            if pz and pz.get("state") in DECISIONS and secs < int(pz.get("rearm_secs") or 0):
+                continue        # decided: the next alarm comes after LONG_S more on it
+            if not pz or pz.get("state") not in ("paused", "pause_failed"):
+                pz = None       # a new alarm (or one after a decision): a new pause
+            pz = paused[alarm] = pause(row, check, secs, now, fx.get("store"), pz)
+            line = ask_line(row, check, secs, pz)
             import handoff_record as HR
             rec, _ = HR.shadow_write({"writer": "maturation_dispatch", "ticket": row.get("item") or "none",
                                       "about": "run:" + (row.get("unit") or "run_peek"),
@@ -357,14 +476,125 @@ def observe(now, rd, fx=None, tick_dir=None, facts=None):
             if said == "logged":
                 seen.add(key)
             rd.setdefault("needs_conductor", []).append(line)
-            told.append({"unit": row["unit"], "check": check, "min": secs // 60, "log": said})
+            told.append({"unit": row["unit"], "check": check, "min": secs // 60, "log": said, "paused": pz["state"]})
     _write(sp, sorted(seen))
+    _write(pp, paused)
     rd["peek"] = {"at": now, "runs": len(rows), "told": told,
                   "checks": {r["unit"]: (r.get("checks") or [])[:3] for r in rows if not r.get("blind")},
                   "long": {r["unit"]: r["long"] for r in rows if r.get("long")},
                   "waits": {r["unit"]: r["waits"] for r in rows if r.get("waits")},
                   "blind": {r["unit"]: r["blind"] for r in rows if r.get("blind")}}
     return rd
+
+
+def order_text(dec):
+    """-> the decision's order to the run that carries the work on (a live run's warn order, a continuation's lead)."""
+    return ("THE CONDUCTOR'S DECISION on the alarm %s (run_peek.py decide, %s): check %s had %d min when the alarm paused "
+            "the run. %s Reason: %s" % (HEAD, pst(dec["at"]), dec["check"], int(dec.get("secs") or 0) // 60,
+                                         ORDER[dec["decision"]] % {"check": dec["check"]}, dec["why"]))
+
+
+def _kick_waiting():
+    import left_open_continue as LOC     # the account plan's timed pass calls the same step
+    return LOC.kick_waiting()
+
+
+def decide(alarm, decision, why, tick_dir=None, root=None, p=None, kicker=None, now=None, owner_said=None,
+           per_ruling=None):
+    """The Conductor's decision on one paused alarm (the page's each-decision-does-what-it-says). -> {ok, said: [...]}.
+    go-on, defer, cheaper-test: the run's unobeyed stop order is withdrawn, the decision is put on its run record (the
+    continuation's first lines, left_open_continue.decision_lead) and, for defer and cheaper-test, sent to a live run as
+    a warn order; the hold lifts and the waiting continuation is kicked. end: the run is voided by hand (no stop carries
+    it on), its waiting continuation is dropped, and the hold lifts. Every act is in the control store, and one
+    Conductor record (conductor_record.add) says the decision."""
+    import control as C
+    import detached_helper as DH
+    now = time.time() if now is None else now
+    if decision not in DECISIONS:
+        return {"ok": False, "said": ["no decision %r (%s)" % (decision, ", ".join(DECISIONS))]}
+    if not (why or "").strip():
+        return {"ok": False, "said": ["a decision carries --why"]}
+    try:
+        paused = read_paused(tick_dir)
+    except CouldNotLook as e:
+        return {"ok": False, "said": ["COULD NOT LOOK: %s" % e]}
+    pz = paused.get(alarm)
+    if not pz:
+        return {"ok": False, "said": ["no pause of %s is recorded in %s; its pauses: %s" % (
+            alarm, paused_path(tick_dir), ", ".join("%s (%s)" % (k, v.get("state")) for k, v in sorted(paused.items()))
+            or "none")]}
+    unit, check, item = pz["unit"], pz["check"], pz.get("item")
+    act_why = "%s %s: %s" % (decision, alarm, why.strip())
+    kw = {"owner_said": owner_said, "per_ruling": per_ruling or LINE, "p": p, "now": now}
+    dec = {"decision": decision, "alarm": alarm, "check": check, "secs": pz.get("secs"), "why": why.strip(), "at": now}
+    said, ok = [], True
+    rec = DH.read_record(unit, root)
+    if isinstance(rec, dict):
+        rec["long_check_decision"] = dec
+        if decision == "end" and rec.get("continue_waits"):
+            rec["continue_skipped"] = {"at": now, "why": "the Conductor decided end on %s" % alarm}
+            rec.pop("continue_waits")
+            said.append("its waiting continuation is dropped")
+        DH.write_record(rec, root)
+        said.append("the decision is on its run record")
+    else:
+        said.append("no run record of %s could be read: no continuation carries the decision" % unit)
+    try:
+        if decision == "end":
+            v = C.void(unit, act_why, mod=pz.get("mod"), **kw)
+            said.append("the run is void (act %s): no stop carries it on" % v["act"]["id"])
+            said.append(C.void_books(unit, v.get("mod"), act_why, owner_said, v["act"]["id"], p,
+                                     per_ruling=kw["per_ruling"]).lstrip("; ") or "dispatch books: not this store's")
+        else:
+            w = C.switch("unit:" + unit, False, act_why, **kw)
+            said.append("its unobeyed stop order withdrawn (%s)" % len(w.get("withdrawn") or [])
+                        if w.get("withdrawn") else "no unobeyed stop order of it was left")
+        if decision != "go-on":
+            C.order_runs([unit], "warn", order_text(dec), p=p, now=now, kind="stop", scope="unit:" + unit)
+            said.append("the order is sent to the run (a warn order; an ended run never reads it)")
+        if item and not pz.get("no_item"):
+            h = C.switch("item:" + item, False, act_why, **kw)
+            said.append("the hold on item:%s is lifted%s" % (item, "" if h.get("had") else " (none stood)"))
+            if h.get("still"):
+                said.append("item:%s is still held by: %s" % (item, "; ".join(map(str, h["still"]))))
+    except Exception as e:  # noqa: BLE001  said whole: the pause record keeps its state, so the decision can be given again
+        return {"ok": False, "said": said + ["the control store refused: %s: %s" % (type(e).__name__, e)]}
+    pz.update(state=decision, decided_at=now, why=why.strip(), rearm_secs=int(pz.get("secs") or 0) + LONG_S)
+    paused[alarm] = pz
+    _write(paused_path(tick_dir), paused)
+    if decision != "end":
+        sp = seen_path(tick_dir)
+        try:
+            with open(sp, encoding="utf-8") as fh:
+                seen = set(json.load(fh))
+        except FileNotFoundError:
+            seen = set()
+        seen.discard("%s|%s" % (unit, check))
+        _write(sp, sorted(seen))
+        try:
+            said.append((kicker or _kick_waiting)())
+        except Exception as e:  # noqa: BLE001  the account plan's timed pass kicks it later
+            said.append("the kick failed (%s: %s); the account plan's timed pass kicks the waiting continuation"
+                        % (type(e).__name__, e))
+    try:
+        import conductor_record as CR
+        CR.add("%s %s: %s" % (HEAD, alarm, decision), why, item=item or "", next_act=ORDER[decision] % {"check": check})
+        said.append("Conductor record written")
+    except Exception as e:  # noqa: BLE001
+        ok = False
+        said.append("the Conductor record could not be written: %s: %s" % (type(e).__name__, e))
+    return {"ok": ok, "said": said}
+
+
+def paused_text(paused):
+    if not paused:
+        return "no pause recorded (looked at %s)" % paused_path()
+    out = []
+    for k, v in sorted(paused.items(), key=lambda kv: kv[1].get("at") or 0):
+        out.append("- %s  %s  item %s  %d min  at %s%s" % (k, v.get("state"), v.get("item"), int(v.get("secs") or 0) // 60,
+                                                           pst(v.get("at") or 0), "  why: %s" % v["why"] if v.get("why")
+                                                           else ("  " + v["said"]) if v.get("said") else ""))
+    return "\n".join(out)
 
 
 def live(now=None, reading=None):
@@ -427,12 +657,32 @@ def main(argv=None):
     s = sub.add_parser("show")
     s.add_argument("--json", action="store_true")
     sub.add_parser("live")
+    sub.add_parser("paused")
+    d = sub.add_parser("decide")
+    d.add_argument("alarm", help="<unit>:<check>, as the LONG ON ONE CHECK line prints it")
+    d.add_argument("decision", choices=DECISIONS)
+    d.add_argument("--why", required=True)
+    d.add_argument("--per-ruling")
+    d.add_argument("--owner-said")
     a = ap.parse_args(argv)
     now = time.time()
     if a.cmd == "live":
         rc, text = live(now)
         print(text)
         return rc
+    if a.cmd == "paused":
+        try:
+            print(paused_text(read_paused()))
+        except CouldNotLook as e:
+            print("COULD NOT LOOK: %s" % e)
+            return 2
+        return 0
+    if a.cmd == "decide":
+        r = decide(a.alarm, a.decision, a.why, now=now, owner_said=a.owner_said, per_ruling=a.per_ruling)
+        print(("DECIDED %s %s" % (a.alarm, a.decision) if r["ok"] else "NOT DONE: %s %s" % (a.alarm, a.decision)))
+        for x in r["said"]:
+            print("  " + str(x))
+        return 0 if r["ok"] else 1
     try:
         rows = peek(now)
     except OSError as e:

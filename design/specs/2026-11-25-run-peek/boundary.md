@@ -1,4 +1,4 @@
-# BOUNDARY: the peek at what each live mod run spends its time on, Design Version 0.1.0
+# BOUNDARY: the peek at what each live mod run spends its time on, and the pause at an hour on one check, Design Version 0.2.0
 
 Code: `src/RimMandrake/rimflow/run_peek.py`, and its one call in the applied tick of
 `src/RimMandrake/rimflow/maturation_dispatch.py`. The Conductor's start of turn runs `run_peek.py show`
@@ -6,6 +6,10 @@ Code: `src/RimMandrake/rimflow/run_peek.py`, and its one call in the applied tic
 Item: `RIMMANDRAKE_PEEK_AT_LIVE_MOD_RUNS_HE_SAID_IT_IS_THE_CONDUCTORS_JOB`. The owner, 2026-11-24: "If they're spending a
 lot of time on one or two tests, PLEASE let's ask if it's even sensible to try that, if it needs to be deferred,
 re-examined, replaced with a simpler test, or needs to be raised with me".
+Version 0.2.0, line `RIMMANDRAKE_LONG_ON_ONE_CHECK_PAUSES_THE_RUN_AT_AN`: the alarm pauses the run until the Conductor
+decides. On 2026-12-16 at 4:14 PM PST the alarm fired for the DirectSun walk-save rebuild (check
+`sc_band_takes_heat_and_light`); no decision was recorded, and the run went on for 3 more hours until the owner ordered it
+shut down. An alarm that only asks does not hold. The owner, 7:19 PM PST 2026-12-16: "Yes, do that."
 Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_peek.py`.
 
 ## ACCEPTS (the only inputs this is built for)
@@ -45,6 +49,13 @@ A call dated before the run's `at` is skipped before this count starts (a resume
 - **a-call-with-no-time.** A tool call whose line holds no readable `timestamp` puts no time on any check. The row
   counts such calls as `undated_calls`.
 - **a-run-on-another-host.** A run on another machine reads blind with its host. Its transcript is not on this machine.
+  It is never named long, so it is never paused from here.
+- **a-run-that-does-not-reach-an-easy-spot.** The stop order reaches the run at its next tool call (the run's
+  PostToolUse hook). A run inside one long command sees it when the command ends. The pause sets no kill deadline.
+- **a-run-with-no-item.** A run record with no item gets the stop order and no hold. The line says so.
+- **go-on-for-a-run-that-no-carry-step-continues.** A run whose next act belongs to another launcher (the list lane's
+  own count, a work bundle's restart, which a stop's void refuses) is not started again by `decide go-on`: the hold
+  lifts, and the command says that no continuation of the run waited.
 
 ## PROMISES (each one is owed a check of the same name)
 
@@ -53,6 +64,26 @@ A call dated before the run's `at` is skipped before this count starts (a resume
 - **the-conductor-is-asked-once.** The tick writes one `LONG ON ONE CHECK:` line into the Conductor log and one Needs
   Conductor line, once for each run and check. The line asks the four questions: is the test sensible, defer it,
   re-examine it or replace it with a cheaper test, or raise it with him. A later tick does not write the same line again.
+- **the-alarm-pauses-the-run.** In the same pass that writes the line, the tick sends the run a stop order at an easy
+  spot through `control.stop` (the function of `pipe stop --at-easy-spot`), and writes a standing hold on the run's
+  item (`item:<ID>`, `control.switch` with a standing rule, so it never ages out). The line says `PAUSED` and prints the
+  decide command. A pause that could not be written says `NOT PAUSED` with its cause; the tick tries the pause again at
+  each tick until it holds.
+- **a-paused-run-is-not-relaunched.** While the hold stands, admission (`control.blocked`) refuses every launch of the
+  item: the tick's builder or driver, the list lane's, a work bundle's continuation and `left_open_continue`'s carry
+  step. Nothing lifts the hold by itself; only `run_peek.py decide` (or a hand `pipe on item:<ID>`) lifts it.
+- **each-decision-does-what-it-says.** `run_peek.py decide <unit>:<check> go-on|defer|cheaper-test|end --why "..."`
+  writes one Conductor record (`conductor_record.add`) and:
+  `go-on`: withdraws a stop order that the run has not obeyed, lifts the hold, and kicks the continuation that waited
+  for it (`left_open_continue.kick_waiting`: the session resumed under the one resume rule). The continuation's brief
+  opens with the decision.
+  `defer` and `cheaper-test`: as `go-on`, and the decision's order reaches the run: a live run as a warn order, a
+  continuation in its first lines. `defer` sets the check aside for this run; `cheaper-test` replaces it with a cheaper
+  test that decides the same bar, or its `cheaper_why`.
+  `end`: voids the run by hand (`control.void`, so no stop carries it on), drops its waiting continuation, and lifts the
+  hold. No run carries the work on.
+- **a-second-alarm-pauses-again.** After `go-on`, `defer` or `cheaper-test`, another `LONG_S` on the same run and check
+  writes a new line and pauses again. A continuation is a new run, and its own hour counts from its launch.
 - **a-check-time-is-never-longer-than-the-run.** A check's time comes only from tool calls made at or after the run's
   launch (`at`). A run that resumes an older session holds that session's calls in its transcript; they put no time on
   any check. So the time of a check is at most the age of the run.
@@ -74,16 +105,21 @@ A call dated before the run's `at` is skipped before this count starts (a resume
   the tick.
 - **live-says-the-tick-runs-it.** `run_peek.py live` exits 0 only when the tick's reading holds a peek block younger
   than `FRESH_S` with no `peek_error`; 1 when it does not; 2 when the reading could not be read.
-- **it-changes-no-run.** It stops no run, launches nothing, and writes no rimflow note.
+- **it-stops-only-at-its-alarm.** It launches nothing itself, kills nothing, and writes no rimflow note. Its one stop
+  is the alarm's order at an easy spot; its one start is `decide`'s kick of a continuation that already waits.
 - **a-transcript-is-read-line-by-line.** The peek reads a transcript one line at a time and keeps only its tool calls;
   it never holds the whole file. The tick reads each live run's transcript each minute, and a 49 MB transcript held
   whole peaked at 443 MB (tracemalloc, 2026-12-16).
 
 ## LIMITS
 
-- `LONG_S` 3600 s: the item's title asks for a program that names a run with over an hour on one check. This is not a
-  limit on the run; it is the point at which the Conductor is asked. Measured over 3 days of mod runs to 2026-11-25
-  (`LAPSE_CALLS` 10): 4 runs passed it, the largest `sc_barrage_perf` at 349 min in one ExplosiveKnockback visit.
+- `LONG_S` 3600 s: the item's title asks for a program that names a run with over an hour on one check. From 0.2.0 it
+  is the point at which the run pauses for the Conductor's decision; it ends no work. Danger: a run spends hours on one
+  check that a cheaper test could decide, and nobody decides (2026-12-16: 3 more hours on `sc_band_takes_heat_and_light`
+  after the alarm; 2026-12-11: `sc_burn_line_walks` run 7 times at about 40 min while an offline model decided the same
+  in under 2 min). Measured over 3 days of mod runs to 2026-11-25 (`LAPSE_CALLS` 10): 4 runs passed it, the largest
+  `sc_barrage_perf` at 349 min in one ExplosiveKnockback visit. 169 `LONG ON ONE CHECK` lines stood in the Conductor
+  log on 2026-12-16.
 - `LAPSE_CALLS` 10: without a lapse, the 50 minutes of publishing after the last `sc_pawn_height` call of the FlowWorks
   visit-thirteen route run (2026-11-25) counted as work on that check (79 min against 30 min with the lapse).
 - `FRESH_S` 900 s: the tick runs each 60 s. A peek block older than 15 ticks means that the tick does not run it.
