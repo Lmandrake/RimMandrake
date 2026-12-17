@@ -138,7 +138,8 @@ def t_a_planted_empty_or_contradictory_alarm_record_reads_fault():
         "an alarm the run was not given": GOOD_A + "alarm: OPS_NOT_GIVEN_TO_IT | read: x | decided: NOTED x | started: NONE\n",
         "one alarm on two lines": GOOD_A + "alarm: OPS_QUEUE_STALLED_X | read: x | decided: NOTED x | started: NONE\n",
         "FILED with no item id": GOOD_A.replace("started: RIMMANDRAKE_RESTART_THE_STALLED_LANE", "started: NONE"),
-        "FIXED with no sha": GOOD_A.replace("decided: FILED", "decided: FIXED"),
+        "FIXED with neither a sha nor an item id": GOOD_A.replace("decided: FILED", "decided: FIXED").replace(
+            "started: RIMMANDRAKE_RESTART_THE_STALLED_LANE", "started: the lane restarted (no commit)"),
         "NOT WORTH THE TOUCH that started an item": GOOD_A.replace("decided: FILED", "decided: NOT WORTH THE TOUCH"),
         "a coined decision": GOOD_A.replace("decided: FILED", "decided: HANDLED"),
         "a nonnumeric worse suffix": GOOD_A.replace("@worse2", "@worsebogus"),
@@ -152,6 +153,16 @@ def t_a_planted_empty_or_contradictory_alarm_record_reads_fault():
     fixed = GOOD_A.replace("decided: FILED", "decided: FIXED").replace(
         "started: RIMMANDRAKE_RESTART_THE_STALLED_LANE", "started: 4f8cd56479")
     check(AR.check_alarms(fixed, KEYS) == [], "A3 FIXED with the fix sha reads OK")
+    # The record line of Operations run rm-role-operations-1797540953 (2026-12-17), word for word: a fix by a ledger
+    # act (two hand acts folded) makes no commit, so it names the item the fold went on. It read FAULT before.
+    fold = ("ACT RECORD\nalarm: OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA | read: digest.md, alarms.json, "
+            "`maturation_hands.py list` (2 open hand_run acts on the DirectSun walk-save rebuild ticket, 17 h and 24 h "
+            "old), ticket RIMMANDRAKE_REBUILD_DIRECTSUN_WALK_SAVE_AND_VERIFY_LOOK_READY | decided: FIXED the real alarm; "
+            "both acts folded with `maturation_hands.py fold --item` onto the open ticket that owns the work, list now "
+            "shows 0 open | started: ledger fold records on RIMMANDRAKE_REBUILD_DIRECTSUN_WALK_SAVE_AND_VERIFY_LOOK_READY "
+            "(no code change, so no commit sha)\n")
+    f = AR.check_alarms(fold, ["OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA"])
+    check(f == [], "A4 FIXED by a ledger act that names the item it acted on reads OK (%r)" % f)
 
 
 def t_a_blind_log_reads_unread_never_ok():

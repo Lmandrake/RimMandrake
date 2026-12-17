@@ -71,9 +71,11 @@ def prompt_lines(kind, unit, keys=()):
             "with, and a fault is raised to the Conductor window. Write exactly one line per alarm, for each of: %s"
             % ", ".join(keys or ["(none given)"]),
             HEAD,
-            "alarm: <key> | read: <what you read> | decided: <%s> <why> | started: <the fix sha, the item id you "
-            "filed or noted, or NONE>" % "|".join(DECISIONS),
-            "It is a fault when an alarm has no line, a line names an alarm you were not given, FIXED names no sha, "
+            "alarm: <key> | read: <what you read> | decided: <%s> <why> | started: <the fix sha (or, for a fix "
+            "that made no commit, the item id it acted on), the item id you filed or noted, or NONE>"
+            % "|".join(DECISIONS),
+            "It is a fault when an alarm has no line, a line names an alarm you were not given, FIXED names neither "
+            "a sha nor an item id, "
             "FILED names no item id, or NOT WORTH THE TOUCH names something started."]
     return []
 
@@ -248,8 +250,11 @@ def check_alarms(text, keys):
         if row.get("decided") and verb is None:
             faults.append("alarm %s: `decided` starts with none of %s" % (key, ", ".join(DECISIONS)))
         started = _ids(row.get("started"))
-        if verb == "FIXED" and not any(SHA_RX.match(s) for s in started):
-            faults.append("alarm %s: decided FIXED but `started` names no sha" % key)
+        # A fix by a ledger or control act (a fold, an ack, a clear, a timer restart) makes no commit: it names the
+        # item it acted on. FIXED that names neither leaves nothing anyone can check.
+        if verb == "FIXED" and not any(SHA_RX.match(s) or ITEM_RX.match(s) for s in started):
+            faults.append("alarm %s: decided FIXED but `started` names neither the fix sha nor, for a fix that made "
+                          "no commit (a fold, an ack, a clear), the item id it acted on" % key)
         if verb == "FILED" and not any(ITEM_RX.match(s) for s in started):
             faults.append("alarm %s: decided FILED but `started` names no item id" % key)
         if verb == "NOT WORTH THE TOUCH" and started:

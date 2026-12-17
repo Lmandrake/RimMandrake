@@ -44,7 +44,8 @@ is needed to decide any promise below.
 - An alarm run reads FAULT when it has no `ACT RECORD` block or an alarm given to it has no line. It also reads FAULT
   when a line names an alarm that the run was not given, when one alarm has two lines, or when `read`, `decided` or
   `started` is empty. It also reads FAULT when `decided` starts with none of FIXED, FILED, NOTED, NOT REAL or NOT WORTH
-  THE TOUCH, when FIXED names no sha, when FILED names no item id, or when NOT WORTH THE TOUCH names something started.
+  THE TOUCH, when FIXED names neither a sha nor an item id (a fix by a ledger or control act, such as a fold or an
+  ack, makes no commit and names the item it acted on), when FILED names no item id, or when NOT WORTH THE TOUCH names something started.
   The `@worse<n>` suffix of a key is the same alarm.
 
 ## Switch
@@ -65,8 +66,8 @@ does not grow with the log.
   non-number count. A complete record that agrees with its log lines reads OK.
 - **a_planted_empty_or_contradictory_alarm_record_reads_fault.** Each planted case of the alarm-run record reads FAULT:
   no block, no alarm line, an alarm left out, an alarm not given, two lines for one alarm, FILED with no id, FIXED with
-  no sha, NOT WORTH THE TOUCH with an item started, a coined decision, and an empty `read`. One complete line per
-  given alarm reads OK.
+  neither a sha nor an item id, NOT WORTH THE TOUCH with an item started, a coined decision, and an empty `read`. One complete line per
+  given alarm reads OK, and so does FIXED that names the item a fix with no commit acted on.
 - **another_writers_lines_are_not_the_runs.** A `NEEDS CONDUCTOR` line of another writer in the same window is not
   counted. Lines that name a resumed run's first unit are counted as the run's own.
 - **a_prose_mention_of_the_marker_is_not_a_marker_line.** A run's line that says "No NEEDS CONDUCTOR line" in its

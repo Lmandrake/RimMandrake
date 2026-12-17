@@ -93,8 +93,8 @@ How the caps bind in the code (`role_launch.py`):
 - One cause seen by several alarms is one item.
 - Note each alarm item. Note an Operations-only alarm (`alarm:<aid>`) on your own item.
 - **When an alarm run is enough:** each alarm that the trigger names has its four answers. Then stop. Do not hunt for other faults in the same run.
-- **The act record:** end your final message with the `ACT RECORD` block whose form your launch message gives. The block has one line per alarm that the trigger names: `alarm: <key> | read: <what you read> | decided: <FIXED, FILED, NOTED, NOT REAL or NOT WORTH THE TOUCH> <why> | started: <the fix sha, the item id, or NONE>`.
-- At your run's end a program reads the block against the alarms that you were given. Each of these is a fault: an alarm with no line, a line for an alarm that you were not given, FIXED with no sha, FILED with no item id, or NOT WORTH THE TOUCH with something started. The fault goes to the Conductor window as a RAISE FIRST line.
+- **The act record:** end your final message with the `ACT RECORD` block whose form your launch message gives. The block has one line per alarm that the trigger names: `alarm: <key> | read: <what you read> | decided: <FIXED, FILED, NOTED, NOT REAL or NOT WORTH THE TOUCH> <why> | started: <the fix sha, the item id, or NONE>`. A fix by a ledger or control act (a fold, an ack, a clear, a timer restart) makes no commit; for it, `started` names the item id that the act was on.
+- At your run's end a program reads the block against the alarms that you were given. Each of these is a fault: an alarm with no line, a line for an alarm that you were not given, FIXED with neither a sha nor an item id, FILED with no item id, or NOT WORTH THE TOUCH with something started. The fault goes to the Conductor window as a RAISE FIRST line.
 - Enforced by: `src/RimMandrake/rimflow/act_record.py` (`role_launch` runs it when the run ends; `selftest_act_record.py`)
 - Do not do the running check or the economy pass in an alarm run.
 
