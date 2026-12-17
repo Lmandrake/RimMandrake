@@ -17869,3 +17869,11 @@ Outcome: CLEAN
 - what: Blind read against `act_record.py`, `role_launch.py`, `dispatcher.py`, `alarm_routes.json`, role cards, and `selftest_act_record.py`. Verified 7 of 7 promises covered (`boundary_check.py` RC=0). Verified `selftest_act_record.py` ALL PASS and `code_review_status.py check` CLEAN. Every cited symbol, route, and fault rule matches the code. Census: `RESULT: 1 left of 2810 matched`.
 - landed: main (with `OUTSIDE_REVIEWER.jsonl` clean mark)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE operations-alarm-stop-json (1 file)   Thu Dec 17 13:28:08 PST 2026
+- files: infrastructure/state/judge_calibration/operations_alarm_stop.json
+- result: CLEAN
+- what: Blind read against `2026-11-30-judge-calibration-folder/boundary.md`, `2026-12-07-keep-judge-authority/boundary.md`, and `stop_rule_calibration.py`. Verified brief hash `ab0efeedbe4f5261` matches `roles/operations.md` and `status()` reads CALIBRATED. Verified 5 planted cases (2 refuse, 3 pass) match `stop_rule_calibration.py` with 5 of 5 green. Verified `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, and `selftest_stop_rule_calibration.py` all pass. Stale `note` wording is already on `2026-12-07-keep-judge-authority/polish.md`. Census: `RESULT: 0 left of 2810 matched`.
+- landed: main (with `OUTSIDE_REVIEWER.jsonl` clean mark)
+- machine: nothing
