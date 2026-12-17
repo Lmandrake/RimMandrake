@@ -127,6 +127,40 @@ def run_lines(log_text, names):
     return [ln for ln in str(log_text or "").splitlines() if any(unit.search(ln) for unit in units)]
 
 
+NEEDS_MARK = "NEEDS CONDUCTOR"
+# A log line's head: an optional list bullet, then its stamp (UTC `...Z` or local `YYYY-MM-DD HH:MM PST`). The launch
+# form (prompt_lines) does not demand a stamp, so a line may also begin with the unit itself.
+STAMP_RX = re.compile(r"^\s*(?:[-*]\s+)?(?:\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?Z?(?:\s+[A-Z]{2,4}\b)?)?")
+SEP_RX = re.compile(r"^(?:—|--|-|:)")
+
+
+def is_marker_line(line, names):
+    """True when NEEDS CONDUCTOR stands in the marker position of `line`: after the stamp (if any), with only
+    separators and the run's own unit names (bare or in brackets) between. A mention in the line's prose is not a marker line.
+    run_end_wake.CONDUCTOR_LOG_RE knows only the `<UTC stamp> — <tag>` form; the Conductor's runs also write
+    `- <local stamp> <unit>: NEEDS CONDUCTOR:` and `<local stamp> <unit> — NEEDS CONDUCTOR:` (conductor log, 2026-12-15)."""
+    line = str(line or "")
+    rest, units = line[STAMP_RX.match(line).end():], [n for n in names if n]
+    while True:
+        rest = rest.lstrip()
+        if rest.startswith(NEEDS_MARK):
+            return True
+        s = SEP_RX.match(rest)
+        if s:
+            rest = rest[s.end():]
+            continue
+        for n in units:
+            for form in ("[%s]" % n, n):
+                if rest.startswith(form) and not re.match(r"[\w-]", rest[len(form):len(form) + 1]):
+                    rest = rest[len(form):]
+                    break
+            else:
+                continue
+            break
+        else:
+            return False
+
+
 def check_conductor(text, log_text, names):
     """Pure. -> list of faults (empty = OK) of a scheduled check's record against the log lines it appended."""
     block = _block(text)
@@ -167,7 +201,7 @@ def check_conductor(text, log_text, names):
         faults.append("no line of the Conductor log appended since the launch names this run (%s)" % ", ".join(
             n for n in names if n))
         return faults
-    n_log = sum(1 for ln in mine if "NEEDS CONDUCTOR" in ln)
+    n_log = sum(1 for ln in mine if is_marker_line(ln, names))
     if n_claimed is not None and n_claimed != n_log:
         faults.append("the record says %d NEEDS CONDUCTOR line(s), the log holds %d naming this run" % (
             n_claimed, n_log))

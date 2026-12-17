@@ -87,6 +87,32 @@ def t_another_writers_lines_are_not_the_runs():
           "C4 a resumed run's lines that name its first unit count as its own")
 
 
+def t_a_prose_mention_of_the_marker_is_not_a_marker_line():
+    # MEASURED 2026-12-17T16:03:49Z: run rm-role-conductor-1797523288 wrote `needs_conductor: 0` and the prose line below;
+    # the substring count read it as 1 NEEDS CONDUCTOR line and raised a false role:Conductor:act_record alarm.
+    prose = "2026-12-17T16:03:01Z — [%s] Raise first with the user: nothing is owed from this check. No NEEDS " \
+            "CONDUCTOR line; the fleet stays idle on his count-of-mods-0 order.\n" % UNIT
+    rec0 = GOOD_C.replace("needs_conductor: 1", "needs_conductor: 0").replace(
+        "started: RIMMANDRAKE_FIX_THE_DIGEST_PAGE_WRITER", "started: NONE")
+    f = AR.check_conductor(rec0, prose, [UNIT])
+    check(f == [], "C6 a line that only mentions NEEDS CONDUCTOR in its prose is not counted (%r)" % f)
+    # The marker lines the Conductor's runs really wrote (conductor log on Archmagi, lines 21722, 21805, 21915), each
+    # with a prose mention beside it: each marker line counts, the prose never.
+    shapes = ["- 2026-12-15 20:02 PST %s: NEEDS CONDUCTOR: an item is still proposed\n" % UNIT,
+              "2026-12-16T16:06:46Z — NEEDS CONDUCTOR [%s] OPS PROPOSAL: proposed act\n" % UNIT,
+              "2026-12-15 08:05 PST %s — NEEDS CONDUCTOR: two direct lines wait.\n" % UNIT,
+              "%s NEEDS CONDUCTOR: a line with no stamp (the launch form asks for none)\n" % UNIT]
+    rec1 = rec0.replace("needs_conductor: 0", "needs_conductor: 1")
+    for s in shapes:
+        f = AR.check_conductor(rec1, prose + s, [UNIT])
+        check(f == [], "C7 a marker line in its place counts once beside a prose mention: %r (%r)" % (s.strip(), f))
+    rec2 = rec0.replace("needs_conductor: 0", "needs_conductor: 2")
+    f = AR.check_conductor(rec2, prose + shapes[1], [UNIT])
+    check(bool(f), "C8 planted: a record that counts the prose mention as a second line reads FAULT (%r)" % f)
+    f = AR.check_conductor(rec1, "[%s] nothing new; no NEEDS CONDUCTOR line today\n" % UNIT, [UNIT])
+    check(bool(f), "C9 planted: a stampless prose mention is not counted, so a record of 1 reads FAULT (%r)" % f)
+
+
 GOOD_A ="""Both alarms answered.
 
 ACT RECORD
@@ -275,6 +301,7 @@ def t_the_launch_says_the_check_will_run():
 def main():
     for t in (t_a_planted_empty_or_contradictory_scheduled_check_record_reads_fault,
               t_a_planted_empty_or_contradictory_alarm_record_reads_fault, t_another_writers_lines_are_not_the_runs,
+              t_a_prose_mention_of_the_marker_is_not_a_marker_line,
               t_a_blind_log_reads_unread_never_ok, t_the_end_of_a_run_writes_the_reading_and_raises_a_fault,
               t_the_launch_says_the_check_will_run):
         try:
