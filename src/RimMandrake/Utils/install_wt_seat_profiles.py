@@ -249,8 +249,12 @@ SEATS = {
     # HANSOLO (owner, 2026-12-16): the console of the HanSolo experiment, a separate repo (git@github.com:Lmandrake/HanSolo,
     # cloned at /home/mandrake/hansolo). Not a seat (no AGENT_SEAT): its home is HanSolo's console/ folder, whose
     # CLAUDE.md makes it a reporter of the solo run, not a builder. It opens over MESSENGER's tile (his card answer).
-    "HANSOLO": ("#FF79C6", "opus", "pink-magenta — the HanSolo experiment's console, NOT a seat here",
-                ("/home/mandrake/hansolo/console", r"\\wsl.localhost\Ubuntu\home\mandrake\hansolo\console"), None),
+    # Since 2026-12-16 ~11 PM (owner: "Start it as the pink Hansolo terminal ok?") the tile runs the solo agent itself, live:
+    # hansolo_tile.sh -> window_loop.sh launches an interactive claude that restarts itself fresh on its own goodbye.
+    # A commandline override (like ARTIST/SERVER), so this installer adds no claude launch of its own.
+    "HANSOLO": ("#FF79C6", None, "pink-magenta — the HanSolo solo agent, live (window_loop.sh); NOT a seat here",
+                ("/home/mandrake/hansolo", r"\\wsl.localhost\Ubuntu\home\mandrake\hansolo"),
+                "/home/mandrake/hansolo/harness/hansolo_tile.sh"),
 }
 # Tiles whose launch runs inside their own loop script (it writes the home and restarts the window), from BENCH's clone.
 LOOP_TILES = {"MESSENGER": SEAT_CLONES["BENCH"][0] + "/src/RimMandrake/Utils/messenger_loop.sh"}
@@ -294,7 +298,7 @@ def seat_guid(seat):
 # ["AGENT BENCH"] (a window launched before the rename), rimflow/session_match.names_of. Never "AGENT CONDUCTOR": that
 # is the Conductor role's window_name HOLD. The profile guid derives from the seat KEY, so the rename updates in place.
 # launch_fleet.ps1 $titleFor must name the same string (it opens `-p <name>` and waits for that window title).
-TILE_NAME = {"BENCH": "CONDUCTOR"}
+TILE_NAME = {"BENCH": "CONDUCTOR", "HANSOLO": "HANSOLO"}   # HANSOLO keeps its capitals although it is a commandline tile
 
 
 def tile_name_for(seat):
