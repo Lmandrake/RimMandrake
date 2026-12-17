@@ -238,10 +238,19 @@ def t_a_ticket_its_holder_owns_waits_on_its_holder():
     ticket intake" (RIMMANDRAKE_SORT_THE_OLD_TICKETS_THE_WORKSHOP_PAGE_COUNTS_AS)."""
     need()
     for x in ({"state": "proposed", "kind": "direct", "direct": ("2026-12-16T00:00:00Z", "a line", "mine", None)},
+              {"state": "proposed", "kind": "direct", "direct": ("2026-12-16T00:00:00Z", "a line", "taken", "rm-run-1")},
               {"state": "proposed", "kind": "owed"}):
         f = LP.facts(x, now=NOW)
         s = LP.stage_of(f, NOW)
-        assert s["stage"] == "waiting" and f["waits"]["resumes"], (x, s, f["waits"])
+        assert s["stage"] == "waiting" and f["waits"]["on"].startswith("its holder:") and f["waits"]["resumes"], (x, s, f["waits"])
+    # an owned ticket that already has another wait keeps that wait rather than overwriting it with its holder
+    blocked_mine = {"state": "proposed", "kind": "direct", "direct": ("2026-12-16T00:00:00Z", "a line", "mine", None),
+                    "blocked": True, "blocked_on": "P", "blocked_kind": "item", "blocked_reason": "after P"}
+    fb = LP.facts(blocked_mine, now=NOW, open_ids={"P"})
+    assert fb["waits"]["on"] == "P" and fb["waits"]["resumes"] == "P closes", fb["waits"]
+    dated_owed = {"state": "proposed", "kind": "owed", "wait_until": NOW + H, "wait_reason": "next hour"}
+    fd = LP.facts(dated_owed, now=NOW)
+    assert fd["waits"]["until"] == NOW + H and "next hour" in fd["waits"]["on"], fd["waits"]
     f = LP.facts({"state": "proposed", "kind": "direct", "direct": ("2026-12-16T00:00:00Z", "a line", "open", None)},
                  now=NOW)
     assert LP.stage_of(f, NOW)["stage"] == "shape", f
