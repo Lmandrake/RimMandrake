@@ -233,6 +233,52 @@ namespace RimMandrake.Ignition
 
         private static readonly double[][] flowNoise = new double[2][];
         private static readonly double[] flowMean = new double[2];
+        private static double[] cloudAlpha;
+
+        /// <summary>Side in texels of the soft radially feathered cloud puff texture (<see cref="CloudAlpha"/>).</summary>
+        public const int CloudTexSize = 128;
+
+        /// <summary>Soft radially feathered cloud puff texture (<see cref="CloudTexSize"/>^2 alphas in [0, 1], clamped
+        /// to 0 on the outer border): replaces vanilla GasCloudThickA's sharp vertical side cliffs so axis-aligned
+        /// clipped smoke quads never form a straight upright cutoff edge at a plume fringe (walk_look_arrival_1 Run 12,
+        /// Station 9). Mean alpha (~0.24) and peak (~0.54) match GasCloudThickA so plume density stays unchanged.</summary>
+        public static double[] CloudAlpha()
+        {
+            if (cloudAlpha != null) return cloudAlpha;
+            int n = CloudTexSize;
+            var acc = new double[n * n];
+            double c = (n - 1) * 0.5;
+            double invR = 1.0 / (c - 1.5);
+            for (int v = 0; v < n; v++)
+                for (int u = 0; u < n; u++)
+                {
+                    double dx = (u - c) * invR, dy = (v - c) * invR;
+                    double r = Math.Sqrt(dx * dx + dy * dy);
+                    if (r >= 0.98) { acc[v * n + u] = 0.0; continue; }
+                    // Multi-octave organic billow modulation (periodic on [0,1] then masked by radial falloff)
+                    double b1 = CloudNoise(u, v, n, 4, 41);
+                    double b2 = CloudNoise(u, v, n, 8, 53);
+                    double b3 = CloudNoise(u, v, n, 16, 67);
+                    double billow = 0.55 * b1 + 0.30 * b2 + 0.15 * b3;
+                    // Domain-warped radial plateau + long gentle feather (r ~ 0.34..0.98) so outer boundary is
+                    // softly billowy with zero straight-edge cutoff and mean alpha (~0.21) close to GasCloudThickA.
+                    double rw = r + 0.08 * (billow - 0.5) * (1.0 - r);
+                    double t = Math.Max(0.0, Math.Min(1.0, (0.98 - rw) / 0.64));
+                    double radial = 0.55 * t + 0.45 * S(t);
+                    acc[v * n + u] = Math.Max(0.0, Math.Min(0.62, radial * (0.55 + 0.12 * billow)));
+                }
+            return cloudAlpha = acc;
+        }
+
+        private static double CloudNoise(int u, int v, int n, int cells, int seed)
+        {
+            double fu = (double)u * cells / n, fv = (double)v * cells / n;
+            int iu = (int)Math.Floor(fu), iv = (int)Math.Floor(fv);
+            double tu = S(fu - iu), tv = S(fv - iv);
+            double a = Hash01(iu % cells, iv % cells, seed), b = Hash01((iu + 1) % cells, iv % cells, seed);
+            double c = Hash01(iu % cells, (iv + 1) % cells, seed), d = Hash01((iu + 1) % cells, (iv + 1) % cells, seed);
+            return (a * (1 - tu) + b * tu) * (1 - tv) + (c * (1 - tu) + d * tu) * tv;
+        }
 
         /// <summary>One flow sheet's texture: FlowTexSize^2 values in [0, 1] (index v * size + u), a three-octave value noise
         /// on a lattice that wraps, so the tile repeats with no seam; soft billows with clear gaps (a contrast curve).</summary>

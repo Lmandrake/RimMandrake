@@ -282,6 +282,23 @@ def whole_fire_and_red_sun_cases():
         case("wk_ash_lane holds its sweeper waiting and facing south before the save",
              any(who == "sweeper" and j == "Wait" and cell == want_sw for _t, who, j, cell in a_jobs),
              (a_jobs, want_sw))
+        # Run 12 Station 3 defect: all three exposed loose supply stacks (A Steel, B WoodLog, C ComponentIndustrial)
+        # must stand inside the active eastward ash dusting lane (local x in 7..9, z in 12..13 -> world 72..74, 13..14)
+        # while R (Steel) stays under the roofed lane at (11, 10).
+        exposed_stacks = {}
+        for key in ("pA", "pB", "pC", "pR"):
+            sp = fs_a.specs.get(tag_a + key)
+            if sp and sp[0] == "things":
+                exposed_stacks[key] = sp[1].get("at")
+        in_lane = all(
+            isinstance(exposed_stacks.get(k), tuple)
+            and 7 <= exposed_stacks[k][0] <= 9 and exposed_stacks[k][1] in (12, 13)
+            for k in ("pA", "pB", "pC")
+        )
+        distinct = len({exposed_stacks.get(k) for k in ("pA", "pB", "pC")}) == 3
+        case("wk_ash_lane places all three exposed stacks inside the active eastward ash lane (x 7..9, z 12..13)",
+             in_lane and distinct and exposed_stacks.get("pR") == SASH.PAY["R"][1],
+             exposed_stacks)
     if "wk_red_sun" in W.MEMBERS:
         import wk_red_sun as WR
         import sc_red_sun as SR
@@ -312,7 +329,7 @@ def ash_storm_and_incoming_cases():
          (jobs, want_cell))
 
     import wk_foam_path as WFP
-    fs_fp = TimedSession()
+    fs_fp = RawSession()
     got_fp, _clock = dense.collect_all(fs_fp, [WFP], real_run=fs_fp.play, margin=W.MARGIN)
     case("wk_foam_path runs with no error", not got_fp[WFP.SCENE][2], got_fp[WFP.SCENE][2])
     o_fp = fs_fp.rect[:2]
@@ -323,6 +340,12 @@ def ash_storm_and_incoming_cases():
     case("wk_foam_path leaves carrier waiting and facing south before the save",
          bool(fp_jobs) and fp_jobs[-1][1:] == ("carrier", "Wait", want_fp),
          (fp_jobs[-2:], want_fp))
+    whole_fp = (o_fp[0], o_fp[1], WFP.STATION["size"][0], WFP.STATION["size"][1])
+    fp_roof = [t for t, tool, k in fs_fp.raws if tool == "jawa/paint_area" and k.get("area") == "roof" and k.get("value") is False
+               and k.get("ops") == "%d,%d,%d,%d" % whole_fp]
+    case("wk_foam_path clears the build-roof area over its whole station at staging so carrier never roofs the lane",
+         bool(fp_roof) and min(fp_roof) == 0,
+         (fp_roof, whole_fp))
 
     import wk_incoming_fire as WI
     fs_in = TimedSession()

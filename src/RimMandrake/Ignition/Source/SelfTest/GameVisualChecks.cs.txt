@@ -58,10 +58,13 @@ internal static class GameVisualChecks
              + dy * ((1 - dx) * At(left, bottom + 1) + dx * At(left + 1, bottom + 1));
     }
 
-    // The walk's sooted pawn wore brown firefoam spots. Inspect the material requested by the shipped drawer.
+    // The walk's sooted pawn wore brown firefoam spots, and a parka-wearing pawn's soot stopped at the narrower naked body
+    // leaving clean side strips (Run 12 Station 6). Inspect both bare and parka-wearing materials from the shipped drawer.
     internal static void CheckPawnSootOverlay()
     {
-        var drawer = new RM_PawnSootDrawer(new Pawn());
+        Graphics.BlitCalls = 0;
+        var barePawn = new Pawn();
+        var drawer = new RM_PawnSootDrawer(barePawn);
         var material = drawer.DrawBody().overlayMat;
         var tint = material.color;
         double[] expected = RM_PawnSootKernel.Tint;
@@ -76,6 +79,48 @@ internal static class GameVisualChecks
         for (int i = 0; i < smudge.Length; i++)
             if (texture.Pixels[i].a != (byte)Math.Round(255 * smudge[i]))
                 throw new Exception($"The pawn overlay texture differs from the soot smudge at texel {i}.");
+        if (Graphics.BlitCalls != 0)
+            throw new Exception($"Bare pawn with no torso apparel should not blit a union mask (got {Graphics.BlitCalls} blits).");
+
+        // Parka-wearing pawn (4x1 strip: naked body covers middle 2 pixels [1..2], parka covers all 4 pixels [0..3];
+        // an Overhead hat covering nothing extra must be skipped). The union mask must cover all 4 pixels [0..3], cache
+        // across repeated calls, and ClearCache when worn torso apparel changes.
+        var bodyTex = new Texture2D(4, 1, TextureFormat.RGBA32, false);
+        bodyTex.SetPixels32(new[] { new Color32(0, 0, 0, 0), new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 255), new Color32(0, 0, 0, 0) });
+        var parkaTex = new Texture2D(4, 1, TextureFormat.RGBA32, false);
+        parkaTex.SetPixels32(new[] { new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 255) });
+        var hatTex = new Texture2D(4, 1, TextureFormat.RGBA32, false);
+        hatTex.SetPixels32(new[] { new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 255) });
+
+        var parka = new Apparel { def = new ThingDef { defName = "Apparel_Parka", apparel = new ApparelProperties { layers = new List<ApparelLayerDef> { ApparelLayerDefOf.Shell } } } };
+        var hat = new Apparel { def = new ThingDef { defName = "Apparel_Tuque", apparel = new ApparelProperties { layers = new List<ApparelLayerDef> { ApparelLayerDefOf.Overhead } } } };
+        ApparelGraphicRecordGetter.Graphics[parka] = new Graphic { Texture = parkaTex };
+        ApparelGraphicRecordGetter.Graphics[hat] = new Graphic { Texture = hatTex };
+
+        var dressed = new Pawn();
+        dressed.Drawer.renderer.BodyGraphic.Texture = bodyTex;
+        dressed.apparel.WornApparel.Add(parka);
+        dressed.apparel.WornApparel.Add(hat);
+
+        var dressedDrawer = new RM_PawnSootDrawer(dressed);
+        dressedDrawer.SyncApparelMask();
+        var dressedMat = dressedDrawer.DrawBody().overlayMat;
+        var unionMask = dressedMat.maskTexture as Texture2D;
+        if (unionMask == null || unionMask.name != "RM_IgnitionSootBodyMask")
+            throw new Exception("Parka-wearing pawn must use a composite RM_IgnitionSootBodyMask.");
+        if (unionMask.Pixels == null || unionMask.Pixels.Length != 4
+            || unionMask.Pixels[0].a != 255 || unionMask.Pixels[1].a != 255
+            || unionMask.Pixels[2].a != 255 || unionMask.Pixels[3].a != 255)
+            throw new Exception("Composite soot mask must union outer parka columns [0,3] with inner body columns [1,2].");
+        if (Graphics.BlitCalls != 2)
+            throw new Exception($"Expected 2 blits (body + Shell parka, skipping Overhead hat), got {Graphics.BlitCalls}.");
+        dressedDrawer.DrawBody();
+        if (Graphics.BlitCalls != 2)
+            throw new Exception($"Cached composite mask should not re-blit on second draw (got {Graphics.BlitCalls}).");
+        dressed.apparel.WornApparel.Remove(parka);
+        dressedDrawer.SyncApparelMask();
+        if (dressedDrawer.ClearCacheCalls != 1)
+            throw new Exception($"Dropping torso apparel must clear cached soot overlay once (got {dressedDrawer.ClearCacheCalls}).");
     }
 }
 
@@ -145,6 +190,8 @@ namespace RimMandrake.Ignition
             FlushAshCover();
             if (!map.mapDrawer.CoverDirty.Contains((1, 1)) || ashCoverDirty.Count != 0)
                 throw new Exception("The air step must mark the deepened cell's cover (flag RM_AshCover) and empty the queue.");
+            if (!map.mapDrawer.CoverDirtyAdjacentSections.Contains((1, 1)))
+                throw new Exception("FlushAshCover must pass regenAdjacentSections=true so ash cover never splits across section seams (Run 12 Station 1).");
             if (!AshClumpsHiddenAt(cell) || map.mapDrawer.Dirty.Contains((1, 1)))
                 throw new Exception("Deepening ash keeps its clumps hidden with no second Things redraw (one per flip).");
             if (Patch_Thing_Print_AshCoverHidesClumps.Prefix(drift))
@@ -370,8 +417,10 @@ namespace Verse
 
     public partial class ThingDef
     {
+        public string defName = "";
         public float hideAtSnowOrSandDepth = 99999f;
         public PlantProperties plant = new();
+        public RimWorld.ApparelProperties apparel;
     }
 
     public class PlantProperties { public bool IsTree, Sowable; }
@@ -395,6 +444,8 @@ namespace Verse
     {
         public int thingIDNumber = 1;
         public readonly PawnDrawer Drawer = new();
+        public readonly RimWorld.Pawn_ApparelTracker apparel = new();
+        public readonly RimWorld.Pawn_StoryTracker story = new();
     }
 
     public class PawnDrawer
@@ -409,9 +460,10 @@ namespace Verse
 
     public class Graphic
     {
+        public Texture2D Texture = new Texture2D(1, 1, TextureFormat.RGBA32, false);
         public bool EastFlipped => false;
         public bool WestFlipped => false;
-        public Material MatAt(Rot4 rot) => new Material(new Shader()) { mainTexture = new Texture2D(1, 1, TextureFormat.RGBA32, false) };
+        public Material MatAt(Rot4 rot) => new Material(new Shader()) { mainTexture = Texture };
     }
 
     public enum Rot4 { East, West }
@@ -439,7 +491,7 @@ namespace Verse
     public static partial class MaterialPool
     {
         public static Material MatFrom(MaterialRequest request) =>
-            new Material(request.shader) { mainTexture = request.mainTex, color = request.color };
+            new Material(request.shader) { mainTexture = request.mainTex, maskTexture = request.maskTex, color = request.color };
     }
 }
 
@@ -476,12 +528,56 @@ namespace RimWorld
         }
     }
 
+    public class ApparelLayerDef { }
+    public static class ApparelLayerDefOf
+    {
+        public static readonly ApparelLayerDef OnSkin = new(), Middle = new(), Shell = new(), Belt = new(), Overhead = new(), EyeCover = new();
+    }
+    public class ApparelProperties
+    {
+        public List<ApparelLayerDef> layers = new();
+        public ApparelLayerDef LastLayer => layers != null && layers.Count > 0 ? layers[layers.Count - 1] : null;
+    }
+    public class Apparel : Thing
+    {
+        public new ThingDef def = new();
+    }
+    public class Pawn_ApparelTracker
+    {
+        public readonly List<Apparel> WornApparel = new();
+    }
+    public class BodyTypeDef { }
+    public class Pawn_StoryTracker
+    {
+        public BodyTypeDef bodyType = new();
+    }
+    public struct ApparelGraphicRecord
+    {
+        public Graphic graphic;
+    }
+    public static class ApparelGraphicRecordGetter
+    {
+        public static readonly Dictionary<Apparel, Graphic> Graphics = new();
+        public static bool TryGetGraphicApparel(Apparel apparel, BodyTypeDef bodyType, bool forStatue, out ApparelGraphicRecord rec)
+        {
+            if (apparel != null && Graphics.TryGetValue(apparel, out Graphic g))
+            {
+                rec = new ApparelGraphicRecord { graphic = g };
+                return true;
+            }
+            rec = default;
+            return false;
+        }
+    }
+
     public struct PawnDrawParms { }
 
     public abstract class PawnOverlayDrawer
     {
         protected readonly Pawn pawn;
+        public int ClearCacheCalls;
         protected PawnOverlayDrawer(Pawn pawn) => this.pawn = pawn;
+        public void ClearCache() => ClearCacheCalls++;
         protected enum OverlayLayer { Body }
 
         protected struct CacheKey

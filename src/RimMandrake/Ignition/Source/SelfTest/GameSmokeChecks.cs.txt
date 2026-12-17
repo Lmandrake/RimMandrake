@@ -79,9 +79,14 @@ switch (args[0])
             if (!tarLayer.HasPaintedSheet("RM_IgnitionSmokeFlow" + j))
                 throw new Exception("Dense tar smoke is missing textured flow sheet " + j + " with visible alpha.");
         if (tarLayer.SubMeshes.Count < 3
+            || tarLayer.SubMeshes[0].mat.name != "RM_IgnitionSmoke"
             || tarLayer.SubMeshes[1].mat.name != "RM_IgnitionSmokeFlow1"
             || tarLayer.SubMeshes[2].mat.name != "RM_IgnitionSmokeFlow0")
-            throw new Exception("Flow sheet 1 (dark crevice) must draw before flow sheet 0 (billow crest) so grey crests sit on top.");
+            throw new Exception("Smoke submeshes must be RM_IgnitionSmoke (soft feathered cloud), then RM_IgnitionSmokeFlow1 (dark crevice), then RM_IgnitionSmokeFlow0 (billow crest).");
+        var cloudTex = tarLayer.SubMeshes[0].mat.mainTexture as UnityEngine.Texture2D;
+        if (cloudTex == null || cloudTex.name != "RM_IgnitionSmokeCloud" || cloudTex.wrapMode != UnityEngine.TextureWrapMode.Clamp
+            || cloudTex.Pixels == null || cloudTex.Pixels.Length != RM_SmokePaint.CloudTexSize * RM_SmokePaint.CloudTexSize)
+            throw new Exception("Smoke cloud submesh must use the clamped procedural RM_IgnitionSmokeCloud texture.");
         // Shut room isolation (walk_look_arrival_1, Station 2 Plumes t67): an outdoor weather bank passing over a closed
         // room's roof (smokeOverhead > 0) and hitting its closed door (BlocksAir = true) must paint zero haze inside the
         // clean shut room and zero smoke on the closed door cell.
@@ -329,7 +334,12 @@ namespace Verse
         public readonly HashSet<(int, int)> Dirty = new HashSet<(int, int)>();
         public void MapMeshDirty(IntVec3 cell, int flag) => Dirty.Add((cell.x, cell.z));
         public readonly HashSet<(int, int)> CoverDirty = new HashSet<(int, int)>();
-        public void MapMeshDirty(IntVec3 cell, ulong flag, bool adjacentCells, bool adjacentSections) => CoverDirty.Add((cell.x, cell.z));
+        public readonly HashSet<(int, int)> CoverDirtyAdjacentSections = new HashSet<(int, int)>();
+        public void MapMeshDirty(IntVec3 cell, ulong flag, bool adjacentCells, bool adjacentSections)
+        {
+            CoverDirty.Add((cell.x, cell.z));
+            if (adjacentSections) CoverDirtyAdjacentSections.Add((cell.x, cell.z));
+        }
     }
     public static class Find
     {
@@ -427,6 +437,7 @@ namespace UnityEngine
         public Material(Material other) { }
         public Material(Shader shader) { }
         public Texture mainTexture;
+        public Texture maskTexture;
         public Vector2 mainTextureOffset;
         public string name;
         public Color color;
@@ -441,16 +452,55 @@ namespace UnityEngine
         public static Color white => default;
     }
     public class Shader { }
-    public class Texture { public TextureWrapMode wrapMode; public FilterMode filterMode; public string name; }
+    public class Object
+    {
+        public static void Destroy(Object obj) { }
+    }
+    public class Texture : Object
+    {
+        private static int nextInstanceId = 1;
+        private readonly int instanceId = nextInstanceId++;
+        public TextureWrapMode wrapMode;
+        public FilterMode filterMode;
+        public string name;
+        public int width = 1, height = 1;
+        public int GetInstanceID() => instanceId;
+    }
     public class Texture2D : Texture
     {
-        public Texture2D(int w, int h, TextureFormat format, bool mips) { }
+        public Texture2D(int w, int h, TextureFormat format, bool mips) { width = w; height = h; }
         public Color32[] Pixels { get; private set; }
         public void SetPixels32(Color32[] px) => Pixels = px;
-        public void Apply(bool mips, bool readOnly) { }
+        public Color32[] GetPixels32() => Pixels;
+        public void ReadPixels(Rect source, int destX, int destY, bool recalculateMipMaps = true)
+        {
+            Pixels = RenderTexture.active?.LastBlittedPixels != null
+                ? (Color32[])RenderTexture.active.LastBlittedPixels.Clone()
+                : new Color32[width * height];
+        }
+        public void Apply(bool mips = true, bool readOnly = false) { }
     }
-    public enum TextureFormat { RGBA32 }
-    public enum TextureWrapMode { Repeat }
+    public class RenderTexture : Texture
+    {
+        public static RenderTexture active;
+        public Color32[] LastBlittedPixels;
+        public static RenderTexture GetTemporary(int w, int h, int depth, RenderTextureFormat format, RenderTextureReadWrite rw = RenderTextureReadWrite.Default)
+            => new RenderTexture { width = w, height = h };
+        public static void ReleaseTemporary(RenderTexture rt) { }
+    }
+    public static class Graphics
+    {
+        public static int BlitCalls;
+        public static void Blit(Texture source, RenderTexture dest)
+        {
+            BlitCalls++;
+            if (dest != null && source is Texture2D t2d) dest.LastBlittedPixels = t2d.Pixels;
+        }
+    }
+    public enum RenderTextureFormat { ARGB32 }
+    public enum RenderTextureReadWrite { Default, Linear }
+    public enum TextureFormat { RGBA32, ARGB32 }
+    public enum TextureWrapMode { Repeat, Clamp }
     public enum FilterMode { Bilinear }
     public struct Color32 { public readonly byte a; public Color32(byte r, byte g, byte b, byte a) { this.a = a; } }
     public struct Vector2

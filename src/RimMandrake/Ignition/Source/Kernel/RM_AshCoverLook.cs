@@ -24,12 +24,13 @@ namespace RimMandrake.Ignition
         /// Steve2, 2026-12-12).</summary>
         public const int RenderQueue = 2460;
 
-        /// <summary>Concave boundary shaping across a cell-depth step: leaves uniform patches untouched (lo == hi -> lo)
-        /// while keeping the fade into adjacent bare cells narrow and gentle so a 1-cell bare gap stays visibly open
-        /// ground instead of pinching into a dark vertical stripe between bright ramps.</summary>
+        /// <summary>Concave boundary shaping across a bare-ground step: stays linear between covered cells (lo > 0 ->
+        /// smooth gradient with no step pinch at integer cell edges) while keeping the fade into adjacent bare cells
+        /// (lo == 0) narrow and gentle so a 1-cell bare gap stays visibly open ground.</summary>
         private static double ShapeBoundary(double mean, double lo, double hi)
         {
             if (hi <= lo) return lo;
+            if (lo > 0.0) return mean;
             double t = Math.Max(0.0, Math.Min(1.0, (mean - lo) / (hi - lo)));
             return lo + (hi - lo) * Math.Pow(t, 2.6);
         }

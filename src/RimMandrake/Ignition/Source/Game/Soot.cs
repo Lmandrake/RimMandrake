@@ -253,6 +253,131 @@ namespace RimMandrake.Ignition
                                                              (float)RM_PawnSootKernel.AnimalTint[2], (float)RM_PawnSootKernel.AnimalTintAlpha);
         private static Texture2D smudgeTex;
         private static Texture2D animalSmudgeTex;
+        private static readonly Dictionary<string, Texture2D> unionMaskCache = new Dictionary<string, Texture2D>();
+        private const int MaxUnionMaskCache = 256;
+        private string lastApparelSig;
+
+        private static bool IsBodyApparel(Apparel ap)
+        {
+            ApparelProperties props = ap?.def?.apparel;
+            if (props?.layers == null || props.layers.Count == 0) return false;
+            ApparelLayerDef last = props.LastLayer;
+            if (last == ApparelLayerDefOf.Overhead || last == ApparelLayerDefOf.EyeCover || last == ApparelLayerDefOf.Belt) return false;
+            for (int i = 0; i < props.layers.Count; i++)
+            {
+                ApparelLayerDef l = props.layers[i];
+                if (l == ApparelLayerDefOf.Shell || l == ApparelLayerDefOf.Middle || l == ApparelLayerDefOf.OnSkin) return true;
+            }
+            return false;
+        }
+
+        private string ComputeApparelSig()
+        {
+            List<Apparel> worn = pawn?.apparel?.WornApparel;
+            if (worn == null || worn.Count == 0) return "";
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < worn.Count; i++)
+            {
+                if (!IsBodyApparel(worn[i])) continue;
+                if (sb.Length > 0) sb.Append(',');
+                sb.Append(worn[i].def.defName);
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>Clears cached overlay calls if worn body apparel changed (e.g. equipping or dropping a parka)
+        /// so the composite silhouette mask always matches the pawn's current clothes.</summary>
+        internal void SyncApparelMask()
+        {
+            string sig = ComputeApparelSig();
+            if (lastApparelSig != null && sig != lastApparelSig) ClearCache();
+            lastApparelSig = sig;
+        }
+
+        /// <summary>Builds a single union alpha mask of the pawn's body and any worn torso apparel (Parka, Duster,
+        /// Jacket, etc.) so soot covers the full outer silhouette instead of stopping short at the narrower naked body
+        /// and leaving clean side strips (walk_look_arrival_1 Run 12, Station 6 Blast).</summary>
+        private Texture2D ResolveMaskTex(Graphic graphic, Rot4 rot, bool isHead, bool isAnimal)
+        {
+            Texture2D baseTex = graphic.MatAt(rot)?.mainTexture as Texture2D;
+            if (baseTex == null || isHead || isAnimal) return baseTex;
+            List<Apparel> worn = pawn?.apparel?.WornApparel;
+            BodyTypeDef bodyType = pawn?.story?.bodyType;
+            if (worn == null || worn.Count == 0 || bodyType == null) return baseTex;
+            List<Texture2D> extras = null;
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel ap = worn[i];
+                if (!IsBodyApparel(ap)) continue;
+                if (!ApparelGraphicRecordGetter.TryGetGraphicApparel(ap, bodyType, false, out ApparelGraphicRecord rec)) continue;
+                Texture2D appTex = rec.graphic?.MatAt(rot)?.mainTexture as Texture2D;
+                if (appTex == null || appTex == baseTex) continue;
+                if (extras == null) extras = new List<Texture2D>(4);
+                if (!extras.Contains(appTex)) extras.Add(appTex);
+            }
+            if (extras == null || extras.Count == 0) return baseTex;
+
+            var keySb = new System.Text.StringBuilder(32);
+            keySb.Append(baseTex.GetInstanceID());
+            for (int i = 0; i < extras.Count; i++) { keySb.Append(':'); keySb.Append(extras[i].GetInstanceID()); }
+            string cacheKey = keySb.ToString();
+            if (unionMaskCache.TryGetValue(cacheKey, out Texture2D cached) && cached != null) return cached;
+
+            int w = baseTex.width, h = baseTex.height;
+            for (int i = 0; i < extras.Count; i++)
+            {
+                if (extras[i].width > w) w = extras[i].width;
+                if (extras[i].height > h) h = extras[i].height;
+            }
+            w = System.Math.Max(1, System.Math.Min(256, w));
+            h = System.Math.Max(1, System.Math.Min(256, h));
+
+            RenderTexture prev = RenderTexture.active;
+            RenderTexture rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            Texture2D scratch = null;
+            try
+            {
+                scratch = new Texture2D(w, h, TextureFormat.RGBA32, false);
+                var merged = new Color32[w * h];
+                AccumulateMaskAlpha(baseTex, rt, scratch, w, h, merged);
+                for (int i = 0; i < extras.Count; i++) AccumulateMaskAlpha(extras[i], rt, scratch, w, h, merged);
+                var unionTex = new Texture2D(w, h, TextureFormat.RGBA32, false)
+                {
+                    wrapMode = TextureWrapMode.Clamp,
+                    filterMode = FilterMode.Bilinear,
+                    name = "RM_IgnitionSootBodyMask",
+                };
+                unionTex.SetPixels32(merged);
+                unionTex.Apply(false, true);
+                if (unionMaskCache.Count < MaxUnionMaskCache) unionMaskCache[cacheKey] = unionTex;
+                return unionTex;
+            }
+            catch (System.Exception)
+            {
+                return baseTex;
+            }
+            finally
+            {
+                RenderTexture.active = prev;
+                RenderTexture.ReleaseTemporary(rt);
+                if (scratch != null) UnityEngine.Object.Destroy(scratch);
+            }
+        }
+
+        private static void AccumulateMaskAlpha(Texture2D src, RenderTexture rt, Texture2D scratch, int w, int h, Color32[] dst)
+        {
+            Graphics.Blit(src, rt);
+            RenderTexture.active = rt;
+            scratch.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);
+            scratch.Apply(false);
+            Color32[] px = scratch.GetPixels32();
+            if (px == null) return;
+            int n = System.Math.Min(dst.Length, px.Length);
+            for (int i = 0; i < n; i++)
+            {
+                if (px[i].a > dst[i].a) dst[i] = px[i];
+            }
+        }
 
         /// <summary>The smudge texture, made once from RM_PawnSootKernel.SmudgeAlpha: alpha matches SmudgeAlpha bit-for-bit,
         /// while RGB modulates from lighter dusting (255) down to dark charcoal streaks (45) so streaks read visibly over
@@ -328,9 +453,10 @@ namespace RimMandrake.Ignition
                 bool isHead = key.layer != OverlayLayer.Body;
                 bool isAnimal = pawn.Drawer.renderer.HeadGraphic == null;
                 Color tint = isHead ? HeadTint : isAnimal ? AnimalTint : SootTint;
+                Texture2D maskTex = ResolveMaskTex(graphic, rot, isHead, isAnimal);
                 Material mat = MaterialPool.MatFrom(new MaterialRequest
                 {
-                    maskTex = (Texture2D)graphic.MatAt(rot).mainTexture,
+                    maskTex = maskTex,
                     mainTex = isAnimal ? AnimalSmudgeTex : SmudgeTex,
                     color = tint,
                     shader = ShaderDatabase.FirefoamOverlay,
@@ -365,8 +491,10 @@ namespace RimMandrake.Ignition
         public override bool CanDrawNow(PawnRenderNode node, PawnDrawParms parms)
         {
             if (def == null) def = DefDatabase<HediffDef>.GetNamedSilentFail(RM_PawnSootKernel.HediffDefName);
-            return base.CanDrawNow(node, parms) && parms.rotDrawMode == RotDrawMode.Fresh && def != null
+            bool ok = base.CanDrawNow(node, parms) && parms.rotDrawMode == RotDrawMode.Fresh && def != null
                 && parms.pawn.health?.hediffSet?.HasHediff(def) == true;
+            if (ok) RM_PawnSoot.DrawerFor(parms.pawn).SyncApparelMask();
+            return ok;
         }
     }
 }

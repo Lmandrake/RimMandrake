@@ -203,6 +203,14 @@ namespace RimMandrake.Ignition.SelfTest
                     "a straight patch edge has uniform opacity across corners and midpoints (no sawtooth comb)");
                 TestRunner.AssertNear(0.0, RM_AshCoverLook.EdgeOpacity(0, 0), 1e-12,
                     "two bare neighbours share a bare edge midpoint (no pale horizontal seam in a bare gap)");
+                // Run 12 Station 1 (x151.8 seam): between two covered cells (lo > 0), EdgeOpacity and CornerOpacity
+                // must interpolate linearly without concave pinching, while bare-ground borders (lo == 0) stay concave.
+                TestRunner.AssertNear(0.37, RM_AshCoverLook.EdgeOpacity(0.42, 0.32), 1e-12,
+                    "two covered neighbours interpolate linearly across their shared edge (no vertical pinch seam)");
+                TestRunner.AssertNear(0.37, RM_AshCoverLook.CornerOpacity(0.42, 0.32, 0.42, 0.32), 1e-12,
+                    "four covered neighbours interpolate linearly at their shared corner");
+                TestRunner.AssertTrue(RM_AshCoverLook.EdgeOpacity(1.0, 0.0) < 0.25,
+                    "bare-ground edge keeps its concave fade so 1-cell bare gaps stay crisp");
             });
 
             t.RunCase("ash/cover_stays_after_fall_ends", () =>

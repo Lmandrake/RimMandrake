@@ -390,7 +390,7 @@ namespace RimMandrake.Ignition
             foreach (int i in ashCoverDirty)
             {
                 IntVec3 c = CellOf(i);
-                map.mapDrawer.MapMeshDirty(c, f, true, false);
+                map.mapDrawer.MapMeshDirty(c, f, true, true);
             }
             ashCoverDirty.Clear();
             foreach (int i in ashClumpsDirty) map.mapDrawer.MapMeshDirty(CellOf(i), MapMeshFlagDefOf.Things);

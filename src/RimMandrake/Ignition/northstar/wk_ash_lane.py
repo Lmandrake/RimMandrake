@@ -24,6 +24,15 @@ BAR, SCENE, FEATURE = "ash", "wk_ash_lane", None
 STATION = SRC.STATION
 NEEDS_MODS = list(SRC.NEEDS_MODS)
 PLUME_CELLS = [SRC.SRC, (SRC.SRC[0], SRC.SRC[1] + 1)]   # (6, 12) and (6, 13) -> world (71, 13) and (71, 14)
+# Walk stack positions (Run 12 Station 3 defect): place all three exposed loose supply stacks directly inside the active
+# eastward ash dusting lane x 72..74, z 13..14 (local (7,12), (7,13), (8,13); depths ~0.12..0.21 < BuryDepth 0.35 at
+# +600, all crossing BuryDepth when played forward) while R stays clean under the roofed lane at (11, 10).
+WALK_PAY = {
+    "A": ("Steel", (7, 13)),              # world (72, 14)
+    "B": ("WoodLog", (8, 13)),            # world (73, 14)
+    "C": ("ComponentIndustrial", (7, 12)),  # world (72, 13)
+    "R": SRC.PAY["R"],                    # world (76, 11) under roofed lane
+}
 
 
 def contract():
@@ -41,7 +50,7 @@ def collect(s, rd):
         "bush": dict(thing="Plant_Bush", at=SRC.BUSH),
         "home_clear": dict(thing="RM_IgnitionFixture_OutsideHome", at=SRC.HOME_CLEAR),
     })
-    for k, (d, c) in SRC.PAY.items():
+    for k, (d, c) in WALK_PAY.items():
         things["p" + k] = dict(thing=d, at=c)
     for k, (c, fx) in SRC.SAND.items():
         things["p" + k] = dict(thing="MealSurvivalPack", at=c)

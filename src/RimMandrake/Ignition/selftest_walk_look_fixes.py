@@ -40,7 +40,10 @@ BLAST_GAME_CS = os.path.join(HERE, "Source", "Game", "Blast.cs")
 FIRE_GAME_CS = os.path.join(HERE, "Source", "Game", "Fire.cs")
 FIRE_MARK_GAME_CS = os.path.join(HERE, "Source", "Game", "FireStartMark.cs")
 PATCHES_GAME_CS = os.path.join(HERE, "Source", "Game", "Patches.cs")
+HEAT_ASH_SKY_CS = os.path.join(HERE, "Source", "Game", "HeatAshSky.cs")
 WK_WHOLE_FIRE_PY = os.path.join(HERE, "northstar", "wk_whole_fire.py")
+WK_FOAM_PATH_PY = os.path.join(HERE, "northstar", "wk_foam_path.py")
+WK_ASH_LANE_PY = os.path.join(HERE, "northstar", "wk_ash_lane.py")
 MARK_XML = os.path.join(HERE, "Defs", "ThingDefs", "RM_Ignition_FireStartMark.xml")
 
 USER_SPAWNED_VISIBLE = frozenset({
@@ -438,7 +441,7 @@ def check_fire_start_mark_organic():
                   "core35_ember=%d center_mean_a=%.3f center_mean_r=%.1f (want 0 ember px in r<=0.35 and dark charred pit >=0.60 alpha, mean_r<=35)"
                   % (core35_ember, center_mean_a, center_mean_r))
             outer_px = [px[x, y] for y in range(h) for x in range(w)
-                        if 0.66 * (w / 2.0) <= ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= 0.84 * (w / 2.0)]
+                        if 0.84 * (w / 2.0) <= ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= 0.94 * (w / 2.0)]
             outer_mean_a = sum(p[3] / 255.0 for p in outer_px) / float(max(1, len(outer_px)))
             outer_ember = sum(
                 1 for r, g, b, a in outer_px
@@ -462,9 +465,37 @@ def check_fire_start_mark_organic():
                            and colorsys.rgb_to_hsv(px[x, y][0] / 255.0, px[x, y][1] / 255.0, px[x, y][2] / 255.0)[2] >= 0.6]
             mean_ember_a = sum(ember_alpha) / float(max(1, len(ember_alpha)))
             check("fire_start_mark_coals_fractured_and_translucent",
-                  ann_dark_share >= 0.22 and mean_ember_a <= 195.0,
-                  "ann_dark_share=%.3f mean_ember_a=%.1f (want >=22%% dark charcoal fissures in coal ring and translucent coals <=195 alpha, not a solid red badge)"
+                  ann_dark_share >= 0.48 and mean_ember_a <= 150.0,
+                  "ann_dark_share=%.3f mean_ember_a=%.1f (want >=48%% dark charcoal fissures in coal ring and low-alpha smoldering coals <=150, not a solid red badge)"
                   % (ann_dark_share, mean_ember_a))
+            # Check around 16 angular sectors (22.5 deg each) in the visible coal ring r=0.38..0.74:
+            # discrete coal chunks separated by charcoal gaps must leave >= 5 dark sectors (<22% ember),
+            # never a continuous unbroken red ring around the flame (Run 12 Stations 1 & 2).
+            import math
+            sector_ember = [0] * 16
+            sector_total = [0] * 16
+            for y in range(h):
+                for x in range(w):
+                    dx = (x - cx) / (w / 2.0)
+                    dy = (y - cy) / (h / 2.0)
+                    rr = math.hypot(dx, dy)
+                    if 0.38 <= rr <= 0.74:
+                        ang = math.atan2(dy, dx)
+                        sec = int(((ang + math.pi) / (2.0 * math.pi)) * 16) % 16
+                        sector_total[sec] += 1
+                        r, g, b, a = px[x, y]
+                        if a / 255.0 >= 0.5:
+                            _hh, ss, vv = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+                            if ss >= 0.5 and vv >= 0.6:
+                                sector_ember[sec] += 1
+            dark_sectors = sum(
+                1 for e, tot in zip(sector_ember, sector_total)
+                if tot > 0 and (e / float(tot)) < 0.22
+            )
+            check("fire_start_mark_ring_broken_into_discrete_coals_around_circumference",
+                  dark_sectors >= 5,
+                  "dark_sectors=%d/16 (want >=5 sectors with <22%% ember so coals read as broken dark chunks, not a solid red disc)"
+                  % dark_sectors)
     mark_root = ET.parse(MARK_XML).getroot()
     shader = (mark_root.findtext("ThingDef/graphicData/shaderType") or "").strip()
     check("fire_start_mark_uses_transparent_shader_for_soft_scorch_edges",
@@ -507,6 +538,41 @@ def check_run11_walk_look_fixes():
           "wk_whole_fire.py must verify lighter has reached LIGHTER_REST via rd.pos before issuing Wait")
 
 
+def check_run12_walk_look_fixes():
+    # Defect 1 (St1/3/10 ash seam): FlushAshCover must dirty adjacent sections too, and ShapeBoundary must stay
+    # linear between covered cells (only concave when fading into bare ground lo == 0).
+    htxt = open(HEAT_ASH_SKY_CS, encoding="utf-8").read()
+    m_flush = re.search(r"private\s+void\s+FlushAshCover\(\)\s*\{(.*?)\n        \}", htxt, re.S)
+    flush_body = m_flush.group(1) if m_flush else ""
+    check("ash_cover_flush_marks_adjacent_sections_dirty",
+          "MapMeshDirty(c, f, true, true)" in flush_body,
+          "HeatAshSky.cs FlushAshCover must pass regenAdjacentSections=true so section-border ash never clips")
+
+    atxt = open(ASH_COVER_LOOK_CS, encoding="utf-8").read()
+    m_sb = re.search(r"private\s+static\s+double\s+ShapeBoundary\([^)]*\)\s*\{(.*?)\n        \}", atxt, re.S)
+    sb_body = m_sb.group(1) if m_sb else ""
+    check("ash_cover_shape_boundary_linear_between_covered_cells",
+          "if (lo > 0" in sb_body or "lo > 0.0" in sb_body,
+          "RM_AshCoverLook.ShapeBoundary must stay linear between covered cells (lo > 0) and only curve into bare ground")
+
+    # Defect 4 (St9/1/2/6 blast smoke vertical cutoff): SectionLayer_RMSmoke must draw a soft radially feathered
+    # procedural cloud (RM_SmokePaint.CloudAlpha, Clamp) instead of axis-aligned hard-edged GasCloudThickA.
+    stxt = open(SMOKE_PAINT_GAME_CS, encoding="utf-8").read()
+    sktxt = open(SMOKE_PAINT_CS, encoding="utf-8").read()
+    check("smoke_paint_uses_soft_radial_procedural_cloud_not_hard_gascloudthicka",
+          "CloudAlpha(" in sktxt and "RM_SmokePaint.CloudAlpha()" in stxt
+          and "GasCloudThickA" not in stxt and "TextureWrapMode.Clamp" in stxt,
+          "SmokePaint.cs must build its cloud texture from RM_SmokePaint.CloudAlpha() with Clamp wrap (no hard-edged GasCloudThickA)")
+
+    # Defect 7 (St6 Blast Richards' soot over Apparel_Parka): RM_PawnSootDrawer must union BodyGraphic with worn
+    # body apparel masks via ApparelGraphicRecordGetter so wider outer clothes (Parka/Duster/Jacket) are sooted whole.
+    soot_txt = open(SOOT_GAME_CS, encoding="utf-8").read()
+    check("pawn_soot_drawer_unions_worn_body_apparel_masks",
+          "TryGetGraphicApparel(" in soot_txt and "ApparelLayerDefOf.Overhead" in soot_txt
+          and "RenderTexture.GetTemporary(" in soot_txt,
+          "Soot.cs RM_PawnSootDrawer must union BodyGraphic with worn torso apparel graphics (Parka/Duster/Jacket)")
+
+
 def main():
     check_fixtures()
     check_tar_smoke_colour()
@@ -518,6 +584,7 @@ def main():
     check_fire_start_mark_organic()
     check_shut_room_haze_isolation()
     check_run11_walk_look_fixes()
+    check_run12_walk_look_fixes()
     check_walk_stage_prose()
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_look_fixes: %s (%d of %d)" % ("FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))

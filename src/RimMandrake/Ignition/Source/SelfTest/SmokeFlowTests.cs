@@ -235,6 +235,36 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(minBlob > 0.0, "a cloud quad went fully clear under the sheets");
                 TestRunner.AssertTrue(RM_SmokePaint.BlobAlphaUnderFlow(0.0) == 0.0, "no smoke drew a cloud");
             });
+
+            // Run 12 Station 9 (t02 blast smoke straight vertical edge): the base cloud quad texture must feather
+            // smoothly to 0 alpha on every border texel with no steep vertical cutoff like vanilla GasCloudThickA.
+            t.RunCase("smoke_flow/cloud_texture_feathers_smoothly_to_transparent_border", () =>
+            {
+                int n = RM_SmokePaint.CloudTexSize;
+                double[] alpha = RM_SmokePaint.CloudAlpha();
+                TestRunner.AssertEqual(n * n, alpha.Length, "cloud alpha table matches CloudTexSize^2");
+                double borderMax = 0.0, sum = 0.0, peak = 0.0, worstRimStep = 0.0;
+                double half = (n - 1) * 0.5;
+                for (int y = 0; y < n; y++)
+                    for (int x = 0; x < n; x++)
+                    {
+                        double a = alpha[y * n + x];
+                        sum += a;
+                        if (a > peak) peak = a;
+                        if (x == 0 || x == n - 1 || y == 0 || y == n - 1) borderMax = Math.Max(borderMax, a);
+                        double r = Math.Sqrt(((x - half) / half) * ((x - half) / half) + ((y - half) / half) * ((y - half) / half));
+                        if (r >= 0.65 && x + 8 < n)
+                            worstRimStep = Math.Max(worstRimStep, Math.Abs(alpha[y * n + x + 8] - a));
+                        if (r >= 0.65 && y + 8 < n)
+                            worstRimStep = Math.Max(worstRimStep, Math.Abs(alpha[(y + 8) * n + x] - a));
+                    }
+                double mean = sum / alpha.Length;
+                Console.WriteLine($"  smoke cloud tex: borderMax {borderMax:F4}, peak {peak:F3}, mean {mean:F3}, max 8px rim step {worstRimStep:F3}");
+                TestRunner.AssertTrue(borderMax == 0.0, $"cloud border texel must be 0 alpha so clamped quads never cut off (got {borderMax:F4})");
+                TestRunner.AssertTrue(mean >= 0.19 && mean <= 0.29, $"cloud mean alpha {mean:F3} stays balanced with vanilla GasCloudThickA (~0.235)");
+                TestRunner.AssertTrue(peak >= 0.45 && peak <= 0.65, $"cloud peak alpha {peak:F3} stays soft and billowy");
+                TestRunner.AssertTrue(worstRimStep <= 0.16, $"cloud rim alpha jumped {worstRimStep:F3} over 8 px (straight-edge cutoff risk)");
+            });
         }
 
         /// <summary>A pan step, unwrapped: the shortest signed move between two wrapped pans of one tile.</summary>

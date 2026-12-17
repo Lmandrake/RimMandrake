@@ -15,7 +15,18 @@ import walk_v020 as V  # noqa: E402
 
 BAR, SCENE, FEATURE = "foam_path_through_fire", "wk_foam_path", None
 STATION = SRC.STATION
+WHOLE = (0, 0) + tuple(STATION["size"])   # clear auto-created build-roof area so carrier never roofs the enclosed lane
 BACK = (2, 9)
+
+
+def _clear_roof_area(s, rd):
+    """Take the whole Foam path station out of RimWorld's auto-created BuildRoof area (Run 12 Station 8: idle carrier
+    otherwise built 21 cells of RoofConstructed over x 178..182, z 49..53 between Equip and +290)."""
+    raw = getattr(getattr(s, "real", None), "raw", None)
+    if raw is None:
+        return None
+    x, z, w, h = rd.rect(WHOLE)
+    return s.locked(lambda: raw("jawa/paint_area", area="roof", ops="%d,%d,%d,%d" % (x, z, w, h), value=False))
 
 
 def contract():
@@ -33,9 +44,11 @@ def collect(s, rd):
     }, cast={"carrier": dict(kind="Colonist", at=SRC.START)},
        terrain={"soil": dict(rect=(0, 0, 20, 16), terrain="Soil")})
     rd.put("station.origin", K.ok(list(rd.origin)))
+    _clear_roof_area(s, rd)
     s.act.job("carrier", "Equip", target="sprayer")
     c = V.Clock(K, s)
     c.to(V.LIGHT_AT - V.IGNITER_DELAY)
+    _clear_roof_area(s, rd)
     with s.act.batch() as b:
         for cell in SRC.FIRE_LINE:
             b.place("RM_IgnitionFixture_DeclaredIgniter", rd.at((cell[0] - 1, cell[1])))

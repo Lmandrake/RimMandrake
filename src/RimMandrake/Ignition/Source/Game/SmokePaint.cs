@@ -19,12 +19,13 @@ namespace RimMandrake.Ignition
     [StaticConstructorOnStartup]
     public class SectionLayer_RMSmoke : SectionLayer
     {
-        private const string CloudTex = "Things/Gas/GasCloudThickA";   // vanilla's soft gas cloud
         // ONE material for all smoke (drawn after the light): each cloud's colour and opacity ride in its vertex colours,
         // as vanilla prints a static thing's colour; the material's own colour carries only the sky's brightness
         // (SetBrightness). One sub-mesh per section, its clouds in one global cell order: two sections paint the pixels
         // beside their shared edge from the same clouds in the same order (the cut seams of the second-look staging came
-        // from per-level materials that each section drew in its own order over a texture whose grey varies)
+        // from per-level materials that each section drew in its own order over a texture whose grey varies).
+        // The cloud texture is RM_SmokePaint.CloudAlpha() (soft radial-feathered billow with Clamp wrap) so axis-aligned
+        // quads never show hard vertical cutoff edges at a plume's fringe (walk_look_arrival_1 Run 12, Station 9).
         private static Material mat;
         private static float brightness = 1f;
         private static readonly int[] nbMat = new int[9];
@@ -40,8 +41,15 @@ namespace RimMandrake.Ignition
             get
             {
                 if (mat != null) return mat;
-                mat = new Material(MaterialPool.MatFrom(CloudTex, ShaderDatabase.TransparentPostLight, Color.white));
-                mat.name = "RM_IgnitionSmoke";
+                int n = RM_SmokePaint.CloudTexSize;
+                double[] alpha = RM_SmokePaint.CloudAlpha();
+                var tex = new Texture2D(n, n, TextureFormat.RGBA32, true)
+                    { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = "RM_IgnitionSmokeCloud" };
+                var px = new Color32[n * n];
+                for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, 255, 255, (byte)Math.Round(255 * alpha[i]));
+                tex.SetPixels32(px);
+                tex.Apply(true, true);
+                mat = new Material(ShaderDatabase.TransparentPostLight) { name = "RM_IgnitionSmoke", mainTexture = tex };
                 mat.renderQueue = RM_SmokePaint.RenderQueue;
                 mat.color = new Color(brightness, brightness, brightness, 1f);
                 return mat;
