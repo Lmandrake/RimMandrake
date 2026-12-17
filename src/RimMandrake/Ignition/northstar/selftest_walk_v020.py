@@ -11,7 +11,8 @@ the latest forcing wins). Cases:
   wk_incoming_fire keeps sc_incoming_fire_upwind's size and place in the member order (every 0.1.0 station stays put);
   every fixture a wk_ member places is a generated fixture def (make_fixture_defs.F);
   a planted member that places a batched trigger after the save is caught;
-  wk_blast holds each of its pawns facing south (the camera), so the user sees the soot on a face.
+  wk_blast holds each of its pawns facing south (the camera), so the user sees the soot on a face;
+  wk_foam_path saves no roof over its station, and reports a refused or ineffective build-roof clear.
 Exit 0 all PASS, 1 a FAIL.
 """
 from contextlib import contextmanager
@@ -329,7 +330,7 @@ def ash_storm_and_incoming_cases():
          (jobs, want_cell))
 
     import wk_foam_path as WFP
-    fs_fp = RawSession()
+    fs_fp = RoofingSession()
     got_fp, _clock = dense.collect_all(fs_fp, [WFP], real_run=fs_fp.play, margin=W.MARGIN)
     case("wk_foam_path runs with no error", not got_fp[WFP.SCENE][2], got_fp[WFP.SCENE][2])
     o_fp = fs_fp.rect[:2]
@@ -340,12 +341,7 @@ def ash_storm_and_incoming_cases():
     case("wk_foam_path leaves carrier waiting and facing south before the save",
          bool(fp_jobs) and fp_jobs[-1][1:] == ("carrier", "Wait", want_fp),
          (fp_jobs[-2:], want_fp))
-    whole_fp = (o_fp[0], o_fp[1], WFP.STATION["size"][0], WFP.STATION["size"][1])
-    fp_roof = [t for t, tool, k in fs_fp.raws if tool == "jawa/paint_area" and k.get("area") == "roof" and k.get("value") is False
-               and k.get("ops") == "%d,%d,%d,%d" % whole_fp]
-    case("wk_foam_path clears the build-roof area over its whole station at staging so carrier never roofs the lane",
-         bool(fp_roof) and min(fp_roof) == 0,
-         (fp_roof, whole_fp))
+    foam_roof_cases()
 
     import wk_incoming_fire as WI
     fs_in = TimedSession()
@@ -361,6 +357,78 @@ def ash_storm_and_incoming_cases():
     case("wk_incoming_fire stages tall grass in all three patches",
          all(plant == "Plant_TallGrass" for plant, _ in plants) and grass_cells == want_grass,
          (sorted({plant for plant, _ in plants}), len(grass_cells), len(want_grass)))
+
+
+class RoofingSession(RawSession):
+    """RawSession with the game's auto build-roof: AutoBuildRoofAreaSetter puts the walled lane in the BuildRoof area on
+    the first tick after staging (Verse/Map.cs MapPreTick), not at staging, and the idle carrier roofs what stays in the
+    area while later ticks play. `plant`: None, or "refused" (paint_area answers success false), "raises" (the bridge
+    raises), "ineffective" (paint_area reads back clean, the area stays), "unread" (no roof can be read)."""
+
+    def __init__(self, plant=None):
+        super().__init__()
+        self.plant_fault, self.area, self.roofs, self.generated = plant, set(), set(), False
+        self.origin_xz = None
+
+    def play(self, gap):
+        before = self.now
+        super().play(gap)
+        if not self.generated and self.now >= 1:
+            self.generated = True
+            ox, oz, w, h = self.rect[0], self.rect[1], 12, 6
+            self.area = {(ox + x, oz + z) for x in range(w) for z in range(h)}
+            before = 1
+        if self.generated and self.now > max(before, 1):
+            self.roofs |= self.area
+
+    def raw(self, tool, **k):
+        self.raws.append((self.now, tool, k))
+        if tool == "jawa/paint_area":
+            x, z, w, h = (int(v) for v in k["ops"].split(","))
+            if self.plant_fault == "raises":
+                raise RuntimeError("RAW_FAILED: jawa/paint_area failed: no current map")
+            if self.plant_fault == "refused":
+                return {"success": False, "message": "REFUSED: RUN_ACTIVE", "requested": w * h, "setCount": 0}
+            if self.plant_fault != "ineffective" and k.get("value") is False:
+                self.area -= {(x + i, z + j) for i in range(w) for j in range(h)}
+            return {"success": True, "requested": w * h, "setCount": w * h, "failedVerify": 0, "outOfBounds": 0}
+        if tool == "jawa/get_roof_batch":
+            x, z, w, h = (int(v) for v in k["rects"].split(","))
+            if self.plant_fault == "unread":
+                return {"success": False, "message": "Map has no roofGrid."}
+            cells = {(x + i, z + j) for i in range(w) for j in range(h)}
+            roofed = cells & self.roofs
+            roofs = (["RoofConstructed"] if roofed else []) + (["None"] if cells - roofed else [])
+            return {"success": True, "cellsRead": w * h, "roofs": roofs}
+        return {"success": True}
+
+
+def foam_roof_cases():
+    """Run 12 Station 8: the idle carrier roofed the enclosed lane. The BuildRoof area does not exist at staging, so a
+    clear at tick 0 takes nothing out; and a clear that is refused or does nothing must not pass without a word."""
+    import wk_foam_path as WFP
+
+    def foam(plant=None):
+        fs = RoofingSession(plant)
+        got, _ = dense.collect_all(fs, [WFP], real_run=fs.play, margin=W.MARGIN)
+        return fs, got[WFP.SCENE][2]
+
+    def saved(fs):
+        return fs.now >= V.SAVE_AT and any(v == "job" and a[1] == "Wait" for _t, v, a, _k in fs.timed)
+
+    fs, err = foam()
+    case("wk_foam_path saves no roof when the BuildRoof area appears on the first tick after staging",
+         fs.generated and saved(fs) and not fs.roofs and not err, (err, len(fs.roofs), fs.raws[:4]))
+    for plant in ("refused", "raises"):
+        fs, err = foam(plant)
+        case("wk_foam_path reports a %s build-roof clear and still stages to the save" % plant,
+             "paint_area" in (err or "") and saved(fs), (err, fs.now))
+    fs, err = foam("ineffective")
+    case("wk_foam_path reports a roof over its station at the save",
+         bool(fs.roofs) and "RoofConstructed" in (err or ""), (err, len(fs.roofs)))
+    fs, err = foam("unread")
+    case("wk_foam_path reports a roof it could not read at the save",
+         "get_roof_batch" in (err or "") and "could not" in (err or "").lower(), err)
 
 
 def main():
