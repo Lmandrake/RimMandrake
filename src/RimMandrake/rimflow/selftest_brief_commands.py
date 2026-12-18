@@ -233,10 +233,12 @@ def t_the_landing_command_is_offered():
 
     def parses():
         a = finish.build_parser().parse_intermixed_args(line()[2:])
-        return (a.item == IT and a.seat == "BENCH" and a.message.startswith(IT + ":") and a.paths
-                and re.fullmatch(r"<[^<>]+>", a.evidence) and a.live is None)
+        return (a.item == IT and a.seat == "BENCH"
+                and re.fullmatch(re.escape(IT) + r":\s*<[^<>]+>", a.message) is not None
+                and bool(a.paths) and all(re.fullmatch(r"<[^<>]+>", p) for p in a.paths)
+                and re.fullmatch(r"<[^<>]+>", a.evidence) is not None and a.live is None)
     chk(parses, "the-landing-command-is-offered: the line parses with finish.py's own parser; item and seat filled, "
-        "evidence a blank, no --live")
+        "subject, path and evidence blanks, no --live")
     import detached_helper as DH
     chk(lambda: "the finish line" in DH.FOOTER, "the-landing-command-is-offered: the footer points at the finish line")
 
