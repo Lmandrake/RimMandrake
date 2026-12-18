@@ -107,7 +107,7 @@ planted fault and green on the real code.
 
 - Read `CLAUDE.md` whole at the start of a session, then your role file, then
   `skills/clone-landing-commits/SKILL.md`.
-- Test 1, before you touch code, a def, a test, a hook or a brief: someone would care. A failure happened, or the
+- Test 1, before you touch code, a def, a test, a hook or a brief, check that one of these holds: a failure happened, or the
   finding is significant and ordinary operation reaches it, or a red test shows a wrong result. A finding that fails
   test 1 gets no ticket: one line on the `polish.md` beside the page, or you fix it when it is in a file you changed.
 - Test 2: a fault that you find and can fix, you fix in this session, test first. Write what you could not fix in

@@ -172,7 +172,7 @@
 ## Touching code has a cost; if you see it, do it
 
 - **Who this binds:** every agent and program that sees a fault: each worker in a run, the Conductor, and each program (the tick, the tip check, ops watch, Operations, the findings judge, sweeps), including pre-existing open tickets.
-- **Test 1, the worth of the touch, asked before the touch.** Change code, a def, a test, a hook, or a brief only when someone would care about the fix—namely when at least one holds:
+- **Test 1, the worth of the touch, asked before the touch.** Before you change code, a def, a test, a hook or a brief, check that one of these holds:
   - the finding is significant (§Code is clean when its promises are tested) and ordinary operation reaches it (a repo call site, documented command, player game, or later run produces the input);
   - a failure happened (a run, test, player-visible fault, or user report);
   - the ticket carries a red test demonstrating misbehavior (a wrong result or failure, read by a judge; a red test that merely restates the ticket is not a go).
