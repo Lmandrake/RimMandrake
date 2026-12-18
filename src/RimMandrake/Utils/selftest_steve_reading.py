@@ -419,11 +419,20 @@ def t_steve_check_tells_old_unread_and_decoded_apart():
         r = run()
         assert r.returncode == 1 and "no route" in r.stdout, r
 
-        for malformed in ({"view": ["broken"]}, {"view": {"machine": ["broken"]}}):
+        for malformed in ({"view": ["broken"]}, {"view": []}, {"view": {"machine": ["broken"]}}, {"view": {"machine": []}}):
             with open(p, "w") as f:
                 json.dump(malformed, f)
             r = run()
             assert r.returncode == 1 and "UNMEASURED" in r.stdout and "expected an object" in r.stdout, r
+        for unreadable in (json.dumps(["broken"]), "{broken"):
+            with open(p, "w") as f:
+                f.write(unreadable)
+            r = run()
+            assert r.returncode == 1 and "UNMEASURED" in r.stdout and "decoded" not in r.stdout and not r.stderr, r
+        with open(p, "w") as f:
+            json.dump({"view": {"unknown": "ZeroDivisionError: division by zero"}}, f)
+        r = run()
+        assert r.returncode == 1 and "UNMEASURED" in r.stdout and "ZeroDivisionError" in r.stdout and "decoded" not in r.stdout, r
 
 
 def main():
