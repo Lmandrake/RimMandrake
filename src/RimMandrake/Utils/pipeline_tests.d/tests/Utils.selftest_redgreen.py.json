@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_redgreen.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/Utils/redgreen.py",
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "src/RimMandrake/rimflow/plant_record.py",
+    "design/specs/2026-11-23-one-test-call/boundary.md"
+  ]
+}

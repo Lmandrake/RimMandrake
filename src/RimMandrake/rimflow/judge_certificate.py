@@ -1546,6 +1546,66 @@ def red_seen(root, mod, test_id, patch=None, runner=subprocess.run, now=None):
     return r
 
 
+def plant_and_run(root, patch, run_fn, *, mod="", test_id="", watched=None, git_timeout_s=GIT_APPLY_TIMEOUT_S):
+    """Shared fault-planting lifecycle used by `red_seen`, `redgreen.py`, and `cycle_kit.py`.
+    Records original bytes in `plant_record`, guards SIGTERM/SIGHUP, applies `patch`, executes `run_fn()`,
+    reverses `patch` in `finally`, byte-restores any watched file that still differs, and clears `plant_record`.
+    -> {"applied", "apply_err", "result", "restored_by_hand", "rev_rc", "paths", "patch_text"}."""
+    abs_patch = os.path.abspath(patch)
+    with open(abs_patch, encoding="utf-8", errors="replace") as fh:
+        patch_text = fh.read()
+    paths, perr = _patch_paths(root, abs_patch)
+    if paths is None:
+        return {"applied": False, "apply_err": perr, "result": None, "restored_by_hand": [],
+                "rev_rc": None, "paths": None, "patch_text": patch_text}
+    watch = sorted(set(watched or ()) | set(paths))
+    before = _snapshot(root, watch)
+    try:
+        rec = PR.write(root, mod, test_id, patch_text, {p: before.get(p) for p in paths})
+    except (OSError, PR.Unreadable) as e:
+        return {"applied": False, "apply_err": "the plant record cannot be written before the plant: %s" % e,
+                "result": None, "restored_by_hand": [], "rev_rc": None, "paths": paths, "patch_text": patch_text}
+    held = _hold_signals()
+    try:
+        a = subprocess.run(["git", "apply", abs_patch], cwd=root, capture_output=True, text=True, timeout=git_timeout_s)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        PR.clear(root, rec)
+        _release_signals(held)
+        return {"applied": False, "apply_err": "git apply could not run: %s" % e,
+                "result": None, "restored_by_hand": [], "rev_rc": None, "paths": paths, "patch_text": patch_text}
+    if a.returncode != 0:
+        PR.clear(root, rec)
+        _release_signals(held)
+        return {"applied": False, "apply_err": "the fault does not apply: %s" % a.stderr.strip(),
+                "result": None, "restored_by_hand": [], "rev_rc": None, "paths": paths, "patch_text": patch_text}
+    rev_rc = None
+    bad = []
+    res = None
+    try:
+        res = run_fn()
+    finally:
+        try:
+            rev = subprocess.run(["git", "apply", "-R", abs_patch], cwd=root, capture_output=True, text=True,
+                                 timeout=git_timeout_s)
+            rev_rc = rev.returncode
+        except (OSError, subprocess.TimeoutExpired):
+            rev_rc = -1
+        for p, old in _snapshot_changes(root, before):  # not restored (the reverse, or the test's own writes): by hand
+            fp = os.path.join(root, p)
+            if old is None:
+                if os.path.exists(fp):
+                    os.remove(fp)
+            else:
+                os.makedirs(os.path.dirname(fp) or ".", exist_ok=True)
+                with open(fp, "wb") as fh:
+                    fh.write(old)
+            bad.append(p)
+        PR.clear(root, rec)     # every watched file holds its bytes from before: the plant is gone
+        _release_signals(held)
+    return {"applied": True, "apply_err": "", "result": res, "restored_by_hand": bad,
+            "rev_rc": rev_rc, "paths": paths, "patch_text": patch_text}
+
+
 def _red_seen(root, mod, test_id, patch, runner, now):
     tt, err = read_table(root, mod)
     if tt is None:
@@ -1594,46 +1654,24 @@ def _red_seen(root, mod, test_id, patch, runner, now):
     if reds is None:
         return {"ok": False, "why": "did not run: %s is there but cannot be read; nothing is overwritten" % RED_SEEN}
     watched = _watch_paths(root, t, paths)
-    before = _snapshot(root, watched)
     dirty0 = _git_dirty(root)
-    # RIMMANDRAKE_RESTORE_RED_SEEN_TREE_WHEN_A_TIMEOUT_KILLS_IT: a default SIGTERM/SIGHUP ends Python without `finally`, so
-    # a `timeout`-killed red-seen left its planted fault in the work tree (FlowWorks blind cycle 5). While the fault is
-    # planted, those signals raise SystemExit instead, the finally below reverses the fault, and the exit goes on.
-    # RIMMANDRAKE_RESTORE_TREE_WHEN_RED_SEEN_IS_KILLED_PLANT_STAYED_APPLIED: a SIGKILL skips every finally, so the
-    # original bytes are recorded before the plant; the next red-seen, certificate or ./publish reverses a leftover
-    try:
-        rec = PR.write(root, mod, test_id, patch_text, {p: before.get(p) for p in paths})
-    except (OSError, PR.Unreadable) as e:
-        return {"ok": False, "why": "did not run: the plant record cannot be written before the plant: %s" % e}
-    held = _hold_signals()
-    a = subprocess.run(["git", "apply", os.path.abspath(patch)], cwd=root, capture_output=True, text=True, timeout=GIT_APPLY_TIMEOUT_S)
-    if a.returncode != 0:
-        PR.clear(root, rec)
-        _release_signals(held)
-        return {"ok": False, "why": "did not run: the fault does not apply: %s" % a.stderr.strip()}
-    try:
+
+    def _run_cmd():
         try:
             r = runner(t["command"], shell=True, cwd=root, capture_output=True, text=True, timeout=RUN_TIMEOUT_S,
                        env=_run_env())
-            rc, last = r.returncode, _last_line(r.stdout, r.stderr)
+            return r.returncode, _last_line(r.stdout, r.stderr)
         except subprocess.TimeoutExpired:
-            rc, last = None, "timed out after %d s" % RUN_TIMEOUT_S
+            return None, "timed out after %d s" % RUN_TIMEOUT_S
         except OSError as e:
-            rc, last = None, "could not start: %s" % e
-    finally:
-        rev = subprocess.run(["git", "apply", "-R", os.path.abspath(patch)], cwd=root, capture_output=True, text=True,
-                             timeout=GIT_APPLY_TIMEOUT_S)
-        bad = []
-        for p, old in _snapshot_changes(root, before):  # not restored (the reverse, or the test's own writes): by hand
-            fp = os.path.join(root, p)
-            if old is None:
-                os.remove(fp)
-            else:
-                with open(fp, "wb") as fh:
-                    fh.write(old)
-            bad.append(p)
-        PR.clear(root, rec)     # every watched file holds its bytes from before: the plant is gone
-        _release_signals(held)
+            return None, "could not start: %s" % e
+
+    planted = plant_and_run(root, patch, _run_cmd, mod=mod, test_id=test_id, watched=watched)
+    if not planted["applied"]:
+        return {"ok": False, "why": "did not run: %s" % planted["apply_err"]}
+    rc, last = planted["result"]
+    bad = planted["restored_by_hand"]
+    rev_rc = planted["rev_rc"]
     dirty1 = _git_dirty(root) if dirty0 is not None else None
     new = sorted(dirty1 - dirty0) if dirty1 is not None else []
     if new:     # the run changed the tree outside what was watched: no bytes to restore it from, so name it
@@ -1642,7 +1680,7 @@ def _red_seen(root, mod, test_id, patch, runner, now):
     if bad:
         return {"ok": False, "why": "after the run and the fault's reverse (rc %s) %s still differed from before (the "
                 "reverse failed or the test wrote them); restored from the bytes read before; nothing recorded"
-                % (rev.returncode, ", ".join(bad))}
+                % (rev_rc, ", ".join(bad))}
     if _no_verdict(rc):
         return {"ok": False, "why": "did not run to a verdict under the fault (rc %s: %s); nothing recorded" % (rc, last)}
     if rc == 0:

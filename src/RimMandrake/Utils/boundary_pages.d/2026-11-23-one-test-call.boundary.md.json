@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-one-test-call/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_redgreen.py"
+}
