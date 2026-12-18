@@ -1,0 +1,10 @@
+{
+  "test": "design/specs/2026-11-23-agent-work-to-code/acceptance/rank2_visit_and_cycle_kits_accept.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/rimflow/visit_kit.py",
+    "src/RimMandrake/rimflow/cycle_kit.py",
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "design/specs/2026-11-23-visit-and-cycle-kits/boundary.md"
+  ]
+}

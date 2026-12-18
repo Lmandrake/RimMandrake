@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_visit_kit.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/visit_kit.py",
+    "src/RimMandrake/rimflow/cycle_kit.py",
+    "src/RimMandrake/rimflow/selftest_cycle_kit.py",
+    "src/RimMandrake/rimflow/spend_talk.py",
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "design/specs/2026-11-23-visit-and-cycle-kits/boundary.md"
+  ]
+}
