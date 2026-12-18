@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797584684.8833392,
+ "last_act_at": 1797627404.5553722,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1230,
+ "rev": 1231,
  "schema": 1,
- "sent_at": 1797584848.3632388,
- "sent_at_utc": "2026-12-18T09:07:28Z",
+ "sent_at": 1797628067.9088326,
+ "sent_at_utc": "2026-12-18T21:07:47Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -877,7 +877,7 @@
   "router.start_share_e": 0.58,
   "router.waiting_starts": false,
   "seat_windows.conductor.effort": "medium",
-  "seat_windows.conductor.model": "claude-fable-5-2",
+  "seat_windows.conductor.model": "opus",
   "seat_windows.messenger.effort": "low",
   "seat_windows.messenger.model": "sonnet",
   "slot_allocator.advisory.enabled": true,
