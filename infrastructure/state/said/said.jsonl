@@ -449,3 +449,4 @@
 {"at": "2026-12-18T07:48:51Z", "eid": "S20261218T074851Z-27e5", "ev": "said", "host": "Archmagi", "key": "S20261218T074851Z-27e5", "session": "89ef0bf4-e933-4292-aa86-80271d022a12", "source": "typed", "words": "I understand it shows \"driven by hansolo\" for the game. But it doesn't show the PROCESS information that's doing the driving!"}
 {"at": "2026-12-18T07:49:05Z", "by": "BENCH", "eid": "S20261218T074454Z-37dc-a", "ev": "answered", "key": "S20261218T074454Z-37dc", "why": ""}
 {"at": "2026-12-18T07:49:10Z", "eid": "S20261218T074910Z-7eb5", "ev": "said", "host": "Archmagi", "key": "S20261218T074910Z-7eb5", "session": "89ef0bf4-e933-4292-aa86-80271d022a12", "source": "typed", "words": "And you used to..."}
+{"at": "2026-12-18T07:49:19Z", "by": "BENCH", "eid": "S20261218T074910Z-7eb5-n", "ev": "noted", "key": "S20261218T074910Z-7eb5", "why": "message cut off at 'And you used to...'; asked him to finish it"}
