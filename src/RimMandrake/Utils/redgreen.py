@@ -375,7 +375,8 @@ def _format_leg(name, leg):
     return "\n".join(lines)
 
 
-def main(argv=None):
+def build_parser():
+    """-> the parser of the command (brief_commands.py fills each detached brief's redgreen line from it)."""
     ap = argparse.ArgumentParser(description="Run one test on parent, working tree, and planted faults.")
     ap.add_argument("--root", default=os.getcwd())
     ap.add_argument("--parent", default="HEAD")
@@ -385,6 +386,11 @@ def main(argv=None):
     ap.add_argument("--deadline", type=float, default=DEFAULT_DEADLINE_S)
     ap.add_argument("--live-check", action="store_true")
     ap.add_argument("command", nargs=argparse.REMAINDER)
+    return ap
+
+
+def main(argv=None):
+    ap = build_parser()
     args = ap.parse_args(argv)
     cmd = list(args.command)
     if cmd and cmd[0] == "--":

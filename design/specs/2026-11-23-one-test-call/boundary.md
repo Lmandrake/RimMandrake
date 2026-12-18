@@ -4,6 +4,9 @@ Code: `src/RimMandrake/Utils/redgreen.py`, `src/RimMandrake/Utils/selftest_redgr
 
 Item: `RIMMANDRAKE_BUILD_ONE_TEST_CALL_PARENT_FIX_AND_FAULT`. Acceptance: `design/specs/2026-11-23-agent-work-to-code/acceptance/rank4_one_test_call_accept.py`.
 
+Every detached brief offers the command in its filled command block (`brief_commands.py`, promise
+`the-test-command-is-offered`).
+
 Offline simulation: **yes**. Every promise is tested offline in disposable temporary git repositories with synthetic code, tests, overlays, fault patches, built-file fixtures, crashes, and timeouts, with no live game or network call required.
 
 ## ACCEPTS

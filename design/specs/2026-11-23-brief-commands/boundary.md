@@ -1,8 +1,8 @@
 # BOUNDARY: the filled commands in each detached brief (brief_commands.py), Design Version 0.2.0
 
 Code: `src/RimMandrake/rimflow/brief_commands.py` (all of it), `detached_helper.brief_message`, and `build_parser()` of
-`src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/Utils/lessons.py`, `src/RimMandrake/Utils/publish.py` and
-`src/RimMandrake/Utils/finish.py`.
+`src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/Utils/lessons.py`, `src/RimMandrake/Utils/publish.py`,
+`src/RimMandrake/Utils/finish.py` and `src/RimMandrake/Utils/redgreen.py`.
 Item: `RIMMANDRAKE_FILL_COMMANDS_INTO_BRIEFS_HELP_ASKED_2807_TIMES`. Why: agents asked for help text in 2,807 turns of the
 week to 2026-11-23, and the launcher held four hand-written copies of the commands. Each promise has a test of its name
 in `src/RimMandrake/rimflow/selftest_brief_commands.py`. Acceptance:
@@ -11,8 +11,8 @@ in `src/RimMandrake/rimflow/selftest_brief_commands.py`. Acceptance:
 ## ACCEPTS (the only inputs this is built for)
 
 - **an-item-and-a-seat.** Two non-empty strings. Anything else is a `ValueError`.
-- **an-argparse-parser-for-each-tool.** `rimflow` (`cli.py`), `maturation` and `lessons` with subparsers, `publish`
-  and `finish` without. `parsers={"rimflow": ...}` replaces one of them, for a test. The default is each tool's `build_parser()`.
+- **an-argparse-parser-for-each-tool.** `rimflow` (`cli.py`), `maturation` and `lessons` with subparsers, `publish`,
+  `finish` and `redgreen` without. `parsers={"rimflow": ...}` replaces one of them, for a test. The default is each tool's `build_parser()`.
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -27,7 +27,7 @@ in `src/RimMandrake/rimflow/selftest_brief_commands.py`. Acceptance:
 
 - **lines-come-from-the-parser.** Each line holds every required positional and every required flag of the parser it is
   made from, at call time. A new required flag shows, with a blank, with no edit of the module. Every flag in a line is
-  in the parser.
+  in the parser. A positional that takes every word after it (`argparse.REMAINDER`) goes last, after `--`.
 - **could-not-look-is-said.** A parser that cannot be read, a verb that the parser lost and a wanted flag that the parser
   lost are each named in `could_not_look` and in the text, with the `--help` command to run. The other lines stay.
 - **item-and-seat-are-filled.** Each ledger line holds the item and the seat. An empty item or seat is a `ValueError`.
@@ -44,6 +44,9 @@ in `src/RimMandrake/rimflow/selftest_brief_commands.py`. Acceptance:
   filled, the subject and the evidence blanks, no `--live`. The footer points at that line. Why: on 2026-12-04 to
   2026-12-18 only 34 of 925 detached briefs named the command, and it ran 16 times against about 2,400 `./publish` calls
   a week (`design/specs/2026-11-23-agent-work-to-code/rank1_measured.md`).
+- **the-test-command-is-offered.** The text holds a `redgreen.py` line that its own parser reads: the test command
+  last, after `--`, and it and the planted fault are blanks. Why: rank 4 of agent work to code, a command that agents
+  must choose, was named in no brief when it was built (2026-12-18), the state in which rank 1 ran 16 times in 14 days.
 - **a-launch-never-fails-on-the-lines.** When `filled` raises, the brief still goes out, and it says could not look, with
   the cause and the `--help` command.
 

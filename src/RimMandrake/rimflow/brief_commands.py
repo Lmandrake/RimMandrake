@@ -51,12 +51,18 @@ def _finish():
     return finish.build_parser()
 
 
+def _redgreen():
+    import redgreen
+    return redgreen.build_parser()
+
+
 # tool -> (the command as a run types it, its parser)
 TOOLS = {"rimflow": ("python3 src/RimMandrake/rimflow/cli.py", _rimflow),
          "maturation": ("python3 src/RimMandrake/rimflow/maturation.py", _maturation),
          "lessons": ("python3 src/RimMandrake/Utils/lessons.py", _lessons),
          "publish": ("./publish", _publish),
-         "finish": ("python3 src/RimMandrake/Utils/finish.py", _finish)}
+         "finish": ("python3 src/RimMandrake/Utils/finish.py", _finish),
+         "redgreen": ("python3 src/RimMandrake/Utils/redgreen.py", _redgreen)}
 IT, SEAT, AUTO = object(), object(), "detached run"
 # (tool, verb, what it is for, {positional: value}, [(wanted flag, value)]). A value: IT, SEAT, text, or None for a switch.
 # A required positional or flag that is not named here is added from the parser, as a blank.
@@ -82,6 +88,9 @@ SPEC = (
       ("--effect", "<outcome check that fails now; none exists: drop --effect>"), ("--seat", SEAT), ("--why", "<your reason>"), ("--publish", None)]),
     ("maturation", "red-seen", "record that a deciding test was seen red on a planted fault",
      {"mod": "<Mod>", "test": "<test id>"}, [("--patch", "<the planted fault's patch>")]),
+    ("redgreen", None, "see a test red on the parent commit, green on your work and red on a planted fault, in one call "
+     "(put the test's own command words after --)", {"command": "<the test command>"},
+     [("--fault", "<path of the planted fault's patch>")]),
     ("lessons", "add", "file one lesson", {"text": "<the lesson>"}, [("--seat", SEAT), ("--item", IT)]),
     ("publish", None, "land files (explicit paths)", {"paths": "<path>"}, [("-m", "{item}: <what>")]),
 )
@@ -126,6 +135,10 @@ def _line(cmd, verb, p, posn, wanted, item, seat):
         if a.option_strings or isinstance(a, argparse._SubParsersAction):
             continue
         if a.nargs in ("?", "*") and a.dest not in posn:
+            continue
+        if a.nargs == argparse.REMAINDER:   # it takes every word after it: it goes last, after --
+            last[:0] = ["--", _word(posn.get(a.dest, _blank(a)), item, seat)]
+            used.append(a)
             continue
         (last if a.nargs in ("*", "+") else words).append(_word(posn.get(a.dest, _blank(a)), item, seat))
         used.append(a)

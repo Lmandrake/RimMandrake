@@ -27,7 +27,9 @@ pipeline, while postponing the medium and large items until we learn from the sm
    by the alarm items' closes and reopens a week (`census/reopens.py`; 427 / 365 and 442 / 394 before it) and the
    alarm runs that ended in an ack; rank 4 by the test pool (`one_test` + `red_green`, 2.04M / 2.12M per 100 runs
    before it) and the `redgreen.py` calls; rank 2 by the in-game driver turns and the kit calls. A command that no brief
-   names reads as not adopted, never as no saving (`RIMMANDRAKE_OFFER_REDGREEN_IN_EVERY_BRIEF_NAMED_IN_NONE`).
+   names reads as not adopted, never as no saving. `redgreen.py` is in every detached brief since the run that
+   filed this item (promise `the-test-command-is-offered`); rank 2's kits are named in no brief: when they are unused
+   for that reason, name them in the in-game driver's brief before the reading counts them.
 5. Write one line that starts `DECISION:`: what of the agent-work-to-code set goes next, or that the set is finished.
    No item of the set waits on it today.
 

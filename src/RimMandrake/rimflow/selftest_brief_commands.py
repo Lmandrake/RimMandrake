@@ -243,6 +243,25 @@ def t_the_landing_command_is_offered():
     chk(lambda: "the finish line" in DH.FOOTER, "the-landing-command-is-offered: the footer points at the finish line")
 
 
+def t_the_test_command_is_offered():
+    import redgreen
+
+    def line():
+        ln = next(x for x in got()["text"].splitlines() if "Utils/redgreen.py" in x and "could not look" not in x.lower())
+        return shlex.split(ln.strip().strip("`"))
+    chk(lambda: line()[:2] == ["python3", "src/RimMandrake/Utils/redgreen.py"],
+        "the-test-command-is-offered: every detached brief has a redgreen.py line")
+
+    def parses():
+        w = line()
+        a = redgreen.build_parser().parse_args(w[2:])
+        cmd = [x for x in a.command if x != "--"]
+        return (w.index("--") == len(w) - 2 and len(cmd) == 1 and re.fullmatch(r"<[^<>]+>", cmd[0])
+                and len(a.fault) == 1 and re.fullmatch(r"<[^<>]+>", a.fault[0]))
+    chk(parses, "the-test-command-is-offered: the line parses with redgreen.py's own parser; the test command comes last, "
+        "after --, and it and the fault are blanks")
+
+
 def t_a_launch_never_fails_on_the_lines():
     import detached_helper as DH
 
@@ -261,7 +280,7 @@ def main():
     for t in (t_lines_come_from_the_parser, t_could_not_look_is_said, t_item_and_seat_are_filled,
               t_judgement_stays_a_blank, t_no_owner_flag, t_no_spend_in_the_text, t_the_text_stays_short,
               t_every_detached_launch_carries_the_lines, t_the_landing_command_is_offered,
-              t_a_launch_never_fails_on_the_lines):
+              t_the_test_command_is_offered, t_a_launch_never_fails_on_the_lines):
         try:
             t()
         except Exception as e:  # noqa: BLE001

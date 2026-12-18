@@ -95,7 +95,9 @@ The pick is overtaken: **ranks 9, 4 and 2 were all built and closed on 2026-12-1
 is left to sequence. What is owed is the first reading of the three, 7 days after they went live, with rank 1's second
 reading (`RIMMANDRAKE_READ_LANDING_COMMAND_AGAIN_ONCE_BRIEFS_NAME_IT`, wait to 2026-12-26). Rank 4 (`redgreen.py`) and
 rank 2 (the visit and cycle kits) are commands that agents must choose: until a brief names them, their reading will
-read about 0, as rank 1's did (`RIMMANDRAKE_OFFER_REDGREEN_IN_EVERY_BRIEF_NAMED_IN_NONE`).
+read about 0, as rank 1's did. This run put `redgreen.py` in every detached brief too (promise
+`the-test-command-is-offered`). The kits are named in no brief: their live visit is UNRUN, so the second reading
+decides whether the in-game driver's brief names them.
 
 ## Findings beside the rows
 
