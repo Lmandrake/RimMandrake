@@ -190,7 +190,9 @@ def t_screen_cells_matches_capture_overlay():
 
 
 def main():
-    tests = [v for k, v in sorted(globals().items()) if k.startswith("t_")]
+    tests = (t_every_tool_says_what_it_refuses, t_fire_raid_stays_a_dry_run_by_default, t_every_kind_names_a_real_incident,
+             t_the_trace_hooks_follow_the_hook_rules, t_the_trace_is_registered_as_test_only,
+             t_the_trace_records_the_group_fields, t_screen_cells_matches_capture_overlay)
     bad = 0
     for t in tests:
         try:
