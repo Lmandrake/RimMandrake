@@ -169,20 +169,36 @@ against fuel-as-danger, opposite poles of one design.
 - **The fire itself** — daughters of the eternal flame, carried as the
   Tribes carry them.
 
-## 8. Inhabited objects — the fire-farmers
+## 8. Inhabited objects — the fire harvesters
 
-🔴 **The Deep Desert Tribes are the fire-farmers of the ruled §231 pattern**
-(`hydrology_and_fire_ecology.md`: *"they set fires deliberately, on their
-schedule... they are not victims of the fire, they are its farmers — and
-they will treat an unplanned burn as an act of war"*).
+🔴 **Two natures, one people (owner, 2026-12-18).** Everywhere else the Deep
+Desert Tribes are Tusken-style raiders: hostile and dangerous on the roads and
+in the desert sands. In the Pyrelands they are calm, because the ground is
+sacred to them; this is part of their religion. Owner, typed: *"They absolutely
+are Tusken-style raiders, hostile and dangerous to any on the roads or in the
+desert sands. However, in the Pyrelands, their nature changes into one that's a
+bit more calm and peaceful due to the sacred nature of where they are. This
+should be documented in Pyrelands guidance documents (please confirm or find
+older versions that did). It's part of their religion."* No older document said
+this; the nearest are R14 (`_freeze_rulings_2026-09-07.md`: harvest and rite,
+then home) and the 2026-11-05 Tribes vision (`design/concepts/PyrelandsMechanics/version/vision.md`).
 
-- **The flame harvest**: controlled burns on the Tribes' schedule; the
-  burn-line walked for scorch-fruit; sacred fire carried away — every
-  Tribes hearth a daughter of the Pyrelands flame. The Impids (the Tribes'
-  fire-callers, `faction_roster_v2.md`) lead the burns.
-- ⭐ **Fire raids** (found and canonized): an unplanned burn — a careless
-  camp, a raider's torch, a player's mistake — is answered as arson-justice:
-  short, furious Tribes raids against whoever broke the schedule.
+🔴 **They are fire harvesters, not fire-farmers** (R14: *"They are not
+'farmers,' I have never liked that term."*). They come periodically for their
+sacred fire rites and to reap the bounty, then go home to the deep desert. The
+Pyre burns with or without them.
+
+- **The flame harvest**: the rite party lights grass where it stands, walks the
+  black behind the front for scorch-fruit and carries it off; sacred fire is
+  carried away, every Tribes hearth a daughter of the Pyrelands flame. The
+  Impids (the Tribes' fire-callers, `faction_roster_v2.md`) lead the burns.
+- **The fruit defence, not a raid**: a colonist picking in the scar they are
+  harvesting is warned, then attacked until it leaves; no goodwill is lost.
+  Attack them openly and the raider nature returns: they raid you back.
+- ⛔ **No arson-justice.** The old "fire raids" for an unplanned burn are struck
+  (owner 2026-11-05: *"just remove the count thing... that's a mechanic we don't
+  even need"*; deletion confirmed by card 2026-12-18). They keep no count of
+  your fires and never blame you for what an animal does.
 - ⭐ **The Sun-Debt reconciliation** (ruled this sitting, propagates at the
   canon sitting): **the Tribes worship no sun — they worship the
   repayment.** Ground-fire is the thief's plunder finally brought within

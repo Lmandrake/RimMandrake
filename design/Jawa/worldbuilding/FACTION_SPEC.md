@@ -171,6 +171,8 @@ ideoName     the Covenant of Free Wells    -- Structure_TheistAbstract,
 
 ### 4 · Deep Desert Tribes — PATCH vanilla `TribeCivil`
 
+🔴 **Two natures (owner, 2026-12-18):** hostile Tusken-style raiders on the roads and in the desert sands; calm and peaceful in the Pyrelands, because that ground is sacred to their religion. Full text and his words: `design/Jawa/worldbuilding/biomes/the_pyrelands.md` §8.
+
 ```
 label        Deep Desert Tribes
 description  Territorial clans for whom water is sacred and moisture farming
