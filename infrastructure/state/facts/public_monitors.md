@@ -17,8 +17,8 @@ Order: the user's, 2026-12-18 (item RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS
 
 ## How they are made
 
-- Program: `src/RimMandrake/Utils/public_monitors.py`, no model. Unit: `rm-public-monitors.{service,timer}` on Archmagi,
-  run from the dispatch clone, 2 min after each pass ends. Install: `python3 src/RimMandrake/Utils/ops_clocks.py
+- Program: `src/RimMandrake/Utils/public_monitors.py`, no model. Unit: `rm-public-monitors.{service,timer}` on Archmagi.
+  The unit runs the program from Archmagi's `/home/mandrake/rm/dispatch` checkout, 2 min after each pass ends. Install: `python3 src/RimMandrake/Utils/ops_clocks.py
   install rm-public-monitors --apply --enable`.
 - Local folder: `D:\ClaudeWork\rimmandrake\public_monitors\site\`. State: `last_push.json` (each pass's upload line)
   and `pushed.json` (written only when a read-back of the public `status.json` shows this pass's stamp).
@@ -30,10 +30,12 @@ Order: the user's, 2026-12-18 (item RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS
 
 ## Left off the pages on purpose
 
-Account names and per-account quota, alarms and flags about one account, the Codex plan, project names other than
-RimMandrake and HanSolo, HanSolo's agent-written progress and activity text, the owner's inbox and words, commit
-subjects, token and spend figures, pids, session ids, commands, hostnames, ports and file paths. The Desktop and
-Laptop read COULD NOT LOOK: no route from Archmagi reaches the work Macs.
+- Accounts: account names, per-account quota, alarms and flags about one account, and the Codex plan.
+- Projects: every project name other than RimMandrake and HanSolo.
+- Text that people or agents wrote: HanSolo's progress and activity text, the owner's inbox and words, commit subjects.
+- Spend and plumbing: token and spend figures, pids, session ids, commands, hostnames, ports and file paths.
+
+The Desktop and Laptop read COULD NOT LOOK: no route from Archmagi reaches the work Macs.
 
 ## The upload's one missing step (2026-12-18)
 
