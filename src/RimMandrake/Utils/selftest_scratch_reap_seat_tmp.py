@@ -39,7 +39,7 @@ def t_a_seat_root_is_swept(f):
 
 def run_sweeps(f):
     """Make the entries, wait out the test's idle line, then one dry sweep and one --apply run of the whole reap."""
-    s, t, bench = f["s"], f["t"], f["bench"]
+    s, t, bench, seat_root = f["s"], f["t"], f["bench"], f["bench"].parent
     os.environ["SCRATCH_REAP_SEAT_TMP_IDLE_HOURS"] = str(IDLE / 3600)
     (bench / "rl_live_abc12345" / "sub").mkdir(parents=True)
     (bench / "rl_live_abc12345" / "sub" / "control.db").write_bytes(b"d" * 4096)
@@ -52,6 +52,13 @@ def run_sweeps(f):
     (bench / "saves" / "a.rws").write_text("<savegame/>")
     (bench / "used").mkdir()
     (bench / "freshinside" / "deep").mkdir(parents=True)
+    empty_seat = seat_root / "EMPTY_SEAT"
+    empty_seat.mkdir()
+    f["empty_seat"] = empty_seat
+    for i in range(1, 21):
+        extra = seat_root / f"SEAT_{i:02d}"
+        extra.mkdir()
+        (extra / "old.txt").write_text("x")
     time.sleep(IDLE + 0.5)
     (bench / "freshinside" / "deep" / "new").write_text("now")
     f["procs"].append(subprocess.Popen(["sleep", "300"], cwd=str(bench / "used")))
@@ -91,15 +98,17 @@ def t_work_and_held_entries_stay(f):
 
 
 def t_the_run_records_the_seat_sweep(f):
-    td, bench = f["td"], f["bench"]
+    td, bench, empty_seat = f["td"], f["bench"], f["empty_seat"]
     rec = json.loads((td / "state" / "last_run.json").read_text())
     st = rec.get("seat_tmp") or {}
-    ok(st.get("removed") == 2 and st.get("roots") == 1 and st.get("removed_in") == [str(bench)],
-       "the-run-records-the-seat-sweep: last_run.json counts the roots, names the root that lost entries, and counts "
-       "the removals (%s)" % st)
+    removed_in = st.get("removed_in") or []
+    ok(st.get("removed") == 22 and st.get("roots") == 22 and len(removed_in) == 20
+       and str(bench) in removed_in and str(empty_seat) not in removed_in,
+       "the-run-records-the-seat-sweep: last_run.json counts all 22 roots, names up to 20 roots that lost entries "
+       "(skipping an empty root), and counts the 22 removals (%s)" % st)
     mans = list((td / "archive").rglob("*.manifest.json"))
-    ok(mans and any(r["kind"] == "seat-tmp" for r in json.loads(mans[0].read_text())),
-       "the-run-records-the-seat-sweep: the manifest lists the seat-tmp removals")
+    ok(mans and sum(1 for r in json.loads(mans[0].read_text()) if r["kind"] == "seat-tmp") == 22,
+       "the-run-records-the-seat-sweep: the manifest lists the 22 seat-tmp removals")
 
 
 def main():
