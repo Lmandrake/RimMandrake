@@ -51,6 +51,9 @@ def t_a_slow_rise_calls_the_agent():
     # Rise smaller than share stays program
     who3, why3 = IP.answer("disk.x", _facts(readings=_rd([2, 3, 4, 5])), ROUTE)
     assert who3 == "program", "sub-threshold rise should stay program, got %r (%s)" % (who3, why3)
+    # Low reading older than slow_rise.days must not trigger a slow rise when the window itself is steady
+    who4, why4 = IP.answer("disk.x", _facts(readings=_rd([0, 6, 6, 6, 6, 6, 6, 6, 6])), ROUTE)
+    assert who4 == "program", "rise older than slow_rise.days should stay program, got %r (%s)" % (who4, why4)
 
 
 def t_could_not_look_calls_the_agent():
@@ -125,6 +128,19 @@ def t_packet_holds_facts_and_blank_agent_lines():
 
     pk_none = IP.packet("disk.x", _facts(definition=None, owner_of_cause=None))
     assert set(pk_none["could_not_look"]) == {"definition", "owner_of_cause"}, pk_none
+
+    many_readings = _rd(list(range(1, 20)))
+    many_acts = [{"ts": "t%02d" % i, "text": "acked: act-%02d" % i} for i in range(1, 11)]
+    pk_cap = IP.packet("disk.x", _facts(readings=many_readings, last_acts=many_acts))
+    cap_lines = pk_cap["text"].splitlines()
+    reading_lines = [ln for ln in cap_lines if ln.startswith("  - v=")]
+    act_lines = [ln for ln in cap_lines if ln.startswith("  - [t")]
+    assert len(reading_lines) == IP.MAX_READINGS_SHOWN, (len(reading_lines), reading_lines)
+    assert "v=1 " not in pk_cap["text"] and "v=7 " not in pk_cap["text"], pk_cap["text"]
+    assert "v=8 " in pk_cap["text"] and "v=19 " in pk_cap["text"], pk_cap["text"]
+    assert len(act_lines) == IP.MAX_ACTS_SHOWN, (len(act_lines), act_lines)
+    assert "act-01" not in pk_cap["text"] and "act-04" not in pk_cap["text"], pk_cap["text"]
+    assert "act-05" in pk_cap["text"] and "act-10" in pk_cap["text"], pk_cap["text"]
 
 
 def t_no_spend_reaches_the_agent():
