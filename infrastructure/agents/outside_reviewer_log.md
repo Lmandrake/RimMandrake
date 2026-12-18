@@ -17995,3 +17995,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced at `b06d64f42a`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2811 matched`: `src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_rimflow_author.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files, 0 count mismatches), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 duplicate mod names, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline file scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## PIPELINE_SCAN   Thu Dec 17 16:43:54 PST 2026
+- files: src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_rimflow_author.py.json
+- result: CLEAN
+- what: Read the row against `design/specs/2026-11-30-shared-lists-one-file-per-row/boundary.md` and `src/RimMandrake/Utils/selftest_rimflow_author.py`. The file name matches `shared_lists.row_name`, and `publish.pipeline_delta` selects the test for every shipped service and drop-in. `selftest_rimflow_author.py` (9/9 ok), `selftest_shared_lists.py`, `selftest_land_door.py`, and `selftest_publish_one_setting_selects_few.py` all pass. `gemini_scan_census.py` now reads `RESULT: 0 left of 2811 matched`.
+- landed: main (with this log entry)
+- machine: nothing
