@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Selftest for log_since.py and save_peek.py (page: design/specs/2026-12-17-log-since-save-peek/boundary.md).
 Plain script: each t_<promise> prints PASS/FAIL; exit 0 when all pass."""
+import atexit
 import contextlib
 import gzip
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -14,6 +16,7 @@ import log_since
 import save_peek
 
 TMP = tempfile.mkdtemp(prefix="lsp_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_LOG_SINCE_DIR"] = os.path.join(TMP, "cur")
 
 LOG = """Loading game
@@ -32,8 +35,15 @@ Error: plain thing
 
 @contextlib.contextmanager
 def fresh(name):
+    old = os.environ.get("RM_LOG_SINCE_DIR")
     os.environ["RM_LOG_SINCE_DIR"] = os.path.join(TMP, "cur_" + name)
-    yield
+    try:
+        yield
+    finally:
+        if old is None:
+            os.environ.pop("RM_LOG_SINCE_DIR", None)
+        else:
+            os.environ["RM_LOG_SINCE_DIR"] = old
 
 
 def call(mod, argv):
@@ -67,6 +77,17 @@ def t_log_attributes_to_mod_namespace():
         assert e[1]["mod"] == "Baz Mod", e[1]["mod"]
         assert e[2]["mod"] == "harmony-patched RimWorld.Pawn::Tick", e[2]["mod"]
         assert e[3]["mod"] == "vanilla-or-unknown", e[3]["mod"]
+        extra = (
+            "NullReferenceException: after engine frame\n"
+            "  at Verse.TickManager.DoSingleTick () [0x00001]\n"
+            "  at Foo.Bar.Thing.Do () [0x00002]\n"
+            "[Bar] Error with stack\n"
+            "  at Foo.Bar.Thing.Do () [0x00003]\n"
+        )
+        e2 = log_since.run(wlog("b2.log", extra), all_=True)["entries"]
+        assert len(e2) == 2, e2
+        assert e2[0]["mod"] == "Foo", e2[0]
+        assert e2[1]["mod"] == "Bar", e2[1]
 
 
 def t_log_cursor_advances():
@@ -162,7 +183,11 @@ def t_save_field_histogram():
     p = wlog("f.rws", SAVE)
     rc, out = peek(p, "--field", "stackCount", "--json")
     r = json.loads(out)
-    assert r["hits"] == 4 and r["distinct"] == 2 and r["top"][0] == ["10", 3], r
+    assert r["hits"] == 4 and r["single_line"] == 4 and r["distinct"] == 2 and r["top"][0] == ["10", 3], r
+    p2 = wlog("f2.rws", SAVE.replace("</things>", "<stackCount>\n<li>99</li>\n</stackCount>\n</things>"))
+    rc2, out2 = peek(p2, "--field", "stackCount", "--json")
+    r2 = json.loads(out2)
+    assert rc2 == 0 and r2["hits"] == 5 and r2["single_line"] == 4 and r2["distinct"] == 2, r2
 
 
 def t_save_gzip_read():
