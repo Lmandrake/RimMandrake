@@ -107,6 +107,123 @@ def check_naming_lint() -> bool:
     return True
 
 
+def check_allocate_surface_preserves_existing(dotnet: str, generated: Path) -> bool:
+    """Fresh read of 7adb369036 (2026-12-17): AllocateSurface(n) guards every array with
+    `if (arr == null || arr.Length != n)` so already-allocated arrays of length n keep their data,
+    yet previously ran unguarded `-1` fill loops afterward that wiped all 15 `-1`-defaulted arrays
+    back to -1 while leaving zero-defaulted arrays intact."""
+    stage = None
+    if dotnet.endswith(".exe"):
+        stage = _stage_root()
+        stage.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix="ignition-alloc-", dir=stage) as tmp:
+        folder = Path(tmp)
+        project = folder / "AllocateSurface.csproj"
+        project.write_text(
+            '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+            '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>',
+            encoding="utf-8",
+        )
+        shutil.copyfile(generated, folder / generated.name)
+        (folder / "Program.cs").write_text(ALLOCATE_SURFACE_PROGRAM, encoding="utf-8")
+        project_arg = _wsl_to_win(project) if stage is not None else str(project)
+        ok, _ = run_step("allocate_surface", [dotnet, "run", "--project", project_arg, "-c", "Release"], cwd=REPO)
+        return ok
+
+
+ALLOCATE_SURFACE_PROGRAM = """using System;
+using System.Collections.Generic;
+using System.Reflection;
+using RimMandrake.Ignition;
+
+var comp = new RM_IgnitionMapComponent();
+comp.AllocateForTest(10);
+
+var fields = typeof(RM_IgnitionMapComponent).GetFields(BindingFlags.Public | BindingFlags.Instance);
+var minusNames = new HashSet<string>();
+var arrayCount = 0;
+
+foreach (var f in fields)
+{
+    if (!f.FieldType.IsArray) continue;
+    arrayCount++;
+    var arr = (Array)f.GetValue(comp);
+    if (arr == null || arr.Length != 10)
+        throw new Exception($"{f.Name}: expected length 10 after first AllocateSurface, got {arr?.Length}");
+    if (arr is int[] ia)
+    {
+        if (ia[3] == -1) minusNames.Add(f.Name);
+        ia[3] = 420;
+    }
+    else if (arr is float[] fa)
+    {
+        if (fa[3] == -1f) minusNames.Add(f.Name);
+        fa[3] = 0.75f;
+    }
+    else if (arr is bool[] ba)
+    {
+        ba[3] = true;
+    }
+}
+
+if (!minusNames.Contains("burnedTick") || !minusNames.Contains("portShare") || !minusNames.Contains("wallLitTick"))
+    throw new Exception("Expected burnedTick, portShare, wallLitTick to initialize to -1 on fresh allocation.");
+
+// Calling AllocateSurface with the same n must preserve every already-allocated array, including -1-defaulted ones.
+comp.AllocateForTest(10);
+foreach (var f in fields)
+{
+    if (!f.FieldType.IsArray) continue;
+    var arr = (Array)f.GetValue(comp);
+    if (arr is int[] ia && ia[3] != 420)
+        throw new Exception($"{f.Name}[3] was wiped on same-size AllocateSurface(10): expected 420, got {ia[3]}");
+    if (arr is float[] fa && fa[3] != 0.75f)
+        throw new Exception($"{f.Name}[3] was wiped on same-size AllocateSurface(10): expected 0.75, got {fa[3]}");
+    if (arr is bool[] ba && !ba[3])
+        throw new Exception($"{f.Name}[3] was wiped on same-size AllocateSurface(10): expected true, got false");
+}
+
+// Calling AllocateSurface with a different n must reallocate and initialize every -1-defaulted array to -1.
+comp.AllocateForTest(12);
+foreach (var f in fields)
+{
+    if (!f.FieldType.IsArray) continue;
+    var arr = (Array)f.GetValue(comp);
+    if (arr == null || arr.Length != 12)
+        throw new Exception($"{f.Name}: expected length 12 after resize, got {arr?.Length}");
+    bool wantMinus = minusNames.Contains(f.Name);
+    if (arr is int[] ia)
+    {
+        int want = wantMinus ? -1 : 0;
+        for (int i = 0; i < 12; i++)
+            if (ia[i] != want) throw new Exception($"{f.Name}[{i}] after resize: expected {want}, got {ia[i]}");
+    }
+    else if (arr is float[] fa)
+    {
+        float want = wantMinus ? -1f : 0f;
+        for (int i = 0; i < 12; i++)
+            if (fa[i] != want) throw new Exception($"{f.Name}[{i}] after resize: expected {want}, got {fa[i]}");
+    }
+    else if (arr is bool[] ba)
+    {
+        for (int i = 0; i < 12; i++)
+            if (ba[i]) throw new Exception($"{f.Name}[{i}] after resize: expected false, got true");
+    }
+}
+
+Console.WriteLine($"AllocateSurface preserves all {arrayCount} arrays ({minusNames.Count} -1-defaulted) on same-size call and resets on resize");
+
+namespace RimMandrake.Ignition
+{
+    public partial class RM_IgnitionMapComponent
+    {
+        public void AllocateForTest(int n) => AllocateSurface(n);
+    }
+}
+"""
+
+
 def check_edifice_fuel_reads_stuff(dotnet: str, adapter: Path) -> bool:
     """Exercise FuelAt with wall and door definitions whose material changes their flammability."""
     stage = None
@@ -659,6 +776,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.only == "black_refuge":
         return 0 if check_black_new_refuge_reassessed() else 1
 
+    if args.only == "allocate_surface":
+        return 0 if check_allocate_surface_preserves_existing(
+            dotnet, HERE / "Source" / "Game" / "Generated" / "RM_SurfaceFields.g.cs"
+        ) else 1
+
     if args.only == "game_smoke":
         return 0 if check_game_smoke(dotnet) else 1
 
@@ -719,7 +841,8 @@ def main(argv: list[str] | None = None) -> int:
     ok_s, _ = run_step("surface", [sys.executable, str(HERE / "selftest_ignition_surface.py")], cwd=REPO)
     ok_f, _ = run_step("surface_fields_current", [sys.executable, str(HERE / "make_surface_fields.py"), "--check"], cwd=REPO)
     ok_x, _ = run_step("fixture_defs_current", [sys.executable, str(HERE / "make_fixture_defs.py"), "--check"], cwd=REPO)
-    results.append(("surface", ok_s and ok_f and ok_x))
+    ok_a = check_allocate_surface_preserves_existing(dotnet, HERE / "Source" / "Game" / "Generated" / "RM_SurfaceFields.g.cs")
+    results.append(("surface", ok_s and ok_f and ok_x and ok_a))
 
     passed = sum(1 for _, ok in results if ok)
     total = len(results)

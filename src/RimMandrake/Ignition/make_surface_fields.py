@@ -40,7 +40,7 @@ def render():
          "// The stored names the live scenes read (design/concepts/Ignition/version/runtime_surface.md).",
          "using System.Collections.Generic;", "", "namespace RimMandrake.Ignition", "{",
          "    public partial class RM_IgnitionMapComponent", "    {"]
-    arrays, minus = [], []
+    arrays, minus = [], set()
     for name, text in S.MAP_FIELDS.items():
         t = ptype(text)
         L.append("        /// <summary>%s</summary>" % comment(text).replace("&", "and").replace("<", "(").replace(">", ")"))
@@ -48,16 +48,18 @@ def render():
             L.append("        public %s %s;" % (t, name))
             arrays.append((name, t))
             if default(name, text):
-                minus.append(name)
+                minus.add(name)
         else:
             d = default(name, text)
             L.append("        public %s %s%s;" % (t, name, (" = " + d) if d else ""))
     L += ["", "        /// <summary>Allocate every map-sized field for n cells, at its never value.</summary>",
           "        private void AllocateSurface(int n)", "        {"]
     for name, t in arrays:
-        L.append("            if (%s == null || %s.Length != n) %s = new %s[n];" % (name, name, name, t[:-2]))
-    for name in minus:
-        L.append("            for (int i = 0; i < n; i++) %s[i] = -1;" % name)
+        if name in minus:
+            L.append("            if (%s == null || %s.Length != n) { %s = new %s[n]; for (int i = 0; i < n; i++) %s[i] = -1; }"
+                     % (name, name, name, t[:-2], name))
+        else:
+            L.append("            if (%s == null || %s.Length != n) %s = new %s[n];" % (name, name, name, t[:-2]))
     L += ["        }", "    }"]
     for cls, fields in S.COMPS.items():
         L += ["", "    public partial class %s" % cls, "    {"]

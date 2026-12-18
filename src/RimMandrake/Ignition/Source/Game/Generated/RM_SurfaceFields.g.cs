@@ -180,29 +180,29 @@ namespace RimMandrake.Ignition
         {
             if (cellWindX == null || cellWindX.Length != n) cellWindX = new float[n];
             if (cellWindZ == null || cellWindZ.Length != n) cellWindZ = new float[n];
-            if (burnedTick == null || burnedTick.Length != n) burnedTick = new int[n];
-            if (emberLitTick == null || emberLitTick.Length != n) emberLitTick = new int[n];
-            if (emberLitSource == null || emberLitSource.Length != n) emberLitSource = new int[n];
+            if (burnedTick == null || burnedTick.Length != n) { burnedTick = new int[n]; for (int i = 0; i < n; i++) burnedTick[i] = -1; }
+            if (emberLitTick == null || emberLitTick.Length != n) { emberLitTick = new int[n]; for (int i = 0; i < n; i++) emberLitTick[i] = -1; }
+            if (emberLitSource == null || emberLitSource.Length != n) { emberLitSource = new int[n]; for (int i = 0; i < n; i++) emberLitSource[i] = -1; }
             if (wallFarHeat == null || wallFarHeat.Length != n) wallFarHeat = new float[n];
             if (shimmer == null || shimmer.Length != n) shimmer = new float[n];
             if (smokeHead == null || smokeHead.Length != n) smokeHead = new float[n];
             if (smokeOverhead == null || smokeOverhead.Length != n) smokeOverhead = new float[n];
-            if (smokeMaterial == null || smokeMaterial.Length != n) smokeMaterial = new int[n];
+            if (smokeMaterial == null || smokeMaterial.Length != n) { smokeMaterial = new int[n]; for (int i = 0; i < n; i++) smokeMaterial[i] = -1; }
             if (gasHead == null || gasHead.Length != n) gasHead = new float[n];
-            if (blastLitTick == null || blastLitTick.Length != n) blastLitTick = new int[n];
+            if (blastLitTick == null || blastLitTick.Length != n) { blastLitTick = new int[n]; for (int i = 0; i < n; i++) blastLitTick[i] = -1; }
             if (sootDepth == null || sootDepth.Length != n) sootDepth = new float[n];
             if (ashDepth == null || ashDepth.Length != n) ashDepth = new float[n];
             if (smokeUnderDeck == null || smokeUnderDeck.Length != n) smokeUnderDeck = new float[n];
             if (smokeRoofLayer == null || smokeRoofLayer.Length != n) smokeRoofLayer = new float[n];
             if (hazardHead == null || hazardHead.Length != n) hazardHead = new float[n];
-            if (portShare == null || portShare.Length != n) portShare = new float[n];
+            if (portShare == null || portShare.Length != n) { portShare = new float[n]; for (int i = 0; i < n; i++) portShare[i] = -1; }
             if (gasBlindSmoke == null || gasBlindSmoke.Length != n) gasBlindSmoke = new float[n];
             if (gasToxGas == null || gasToxGas.Length != n) gasToxGas = new float[n];
             if (gasRotStink == null || gasRotStink.Length != n) gasRotStink = new float[n];
             if (gasDeadlifeDust == null || gasDeadlifeDust.Length != n) gasDeadlifeDust = new float[n];
-            if (litTick == null || litTick.Length != n) litTick = new int[n];
-            if (spreadLitTick == null || spreadLitTick.Length != n) spreadLitTick = new int[n];
-            if (spreadSourceX == null || spreadSourceX.Length != n) spreadSourceX = new int[n];
+            if (litTick == null || litTick.Length != n) { litTick = new int[n]; for (int i = 0; i < n; i++) litTick[i] = -1; }
+            if (spreadLitTick == null || spreadLitTick.Length != n) { spreadLitTick = new int[n]; for (int i = 0; i < n; i++) spreadLitTick[i] = -1; }
+            if (spreadSourceX == null || spreadSourceX.Length != n) { spreadSourceX = new int[n]; for (int i = 0; i < n; i++) spreadSourceX[i] = -1; }
             if (fireNow == null || fireNow.Length != n) fireNow = new bool[n];
             if (wetness == null || wetness.Length != n) wetness = new float[n];
             if (loft == null || loft.Length != n) loft = new float[n];
@@ -211,17 +211,17 @@ namespace RimMandrake.Ignition
             if (emberDriftZ == null || emberDriftZ.Length != n) emberDriftZ = new float[n];
             if (emberLaunchedFrom == null || emberLaunchedFrom.Length != n) emberLaunchedFrom = new int[n];
             if (emberReach == null || emberReach.Length != n) emberReach = new float[n];
-            if (emberLandTick == null || emberLandTick.Length != n) emberLandTick = new int[n];
+            if (emberLandTick == null || emberLandTick.Length != n) { emberLandTick = new int[n]; for (int i = 0; i < n; i++) emberLandTick[i] = -1; }
             if (emberLandCount == null || emberLandCount.Length != n) emberLandCount = new int[n];
-            if (refusedTick == null || refusedTick.Length != n) refusedTick = new int[n];
-            if (refusedReason == null || refusedReason.Length != n) refusedReason = new int[n];
+            if (refusedTick == null || refusedTick.Length != n) { refusedTick = new int[n]; for (int i = 0; i < n; i++) refusedTick[i] = -1; }
+            if (refusedReason == null || refusedReason.Length != n) { refusedReason = new int[n]; for (int i = 0; i < n; i++) refusedReason[i] = -1; }
             if (litFromDX == null || litFromDX.Length != n) litFromDX = new int[n];
             if (litFromDZ == null || litFromDZ.Length != n) litFromDZ = new int[n];
-            if (deckLitTick == null || deckLitTick.Length != n) deckLitTick = new int[n];
-            if (spillLitTick == null || spillLitTick.Length != n) spillLitTick = new int[n];
+            if (deckLitTick == null || deckLitTick.Length != n) { deckLitTick = new int[n]; for (int i = 0; i < n; i++) deckLitTick[i] = -1; }
+            if (spillLitTick == null || spillLitTick.Length != n) { spillLitTick = new int[n]; for (int i = 0; i < n; i++) spillLitTick[i] = -1; }
             if (blackSafe == null || blackSafe.Length != n) blackSafe = new bool[n];
             if (wallHotCue == null || wallHotCue.Length != n) wallHotCue = new float[n];
-            if (wallLitTick == null || wallLitTick.Length != n) wallLitTick = new int[n];
+            if (wallLitTick == null || wallLitTick.Length != n) { wallLitTick = new int[n]; for (int i = 0; i < n; i++) wallLitTick[i] = -1; }
             if (directSun == null || directSun.Length != n) directSun = new float[n];
             if (sourceHeat == null || sourceHeat.Length != n) sourceHeat = new float[n];
             if (waterTint == null || waterTint.Length != n) waterTint = new float[n];
@@ -229,21 +229,6 @@ namespace RimMandrake.Ignition
             if (pawnSoot == null || pawnSoot.Length != n) pawnSoot = new int[n];
             if (ashPathCost == null || ashPathCost.Length != n) ashPathCost = new int[n];
             if (ashHidesPlant == null || ashHidesPlant.Length != n) ashHidesPlant = new bool[n];
-            for (int i = 0; i < n; i++) burnedTick[i] = -1;
-            for (int i = 0; i < n; i++) emberLitTick[i] = -1;
-            for (int i = 0; i < n; i++) emberLitSource[i] = -1;
-            for (int i = 0; i < n; i++) smokeMaterial[i] = -1;
-            for (int i = 0; i < n; i++) blastLitTick[i] = -1;
-            for (int i = 0; i < n; i++) portShare[i] = -1;
-            for (int i = 0; i < n; i++) litTick[i] = -1;
-            for (int i = 0; i < n; i++) spreadLitTick[i] = -1;
-            for (int i = 0; i < n; i++) spreadSourceX[i] = -1;
-            for (int i = 0; i < n; i++) emberLandTick[i] = -1;
-            for (int i = 0; i < n; i++) refusedTick[i] = -1;
-            for (int i = 0; i < n; i++) refusedReason[i] = -1;
-            for (int i = 0; i < n; i++) deckLitTick[i] = -1;
-            for (int i = 0; i < n; i++) spillLitTick[i] = -1;
-            for (int i = 0; i < n; i++) wallLitTick[i] = -1;
         }
     }
 
