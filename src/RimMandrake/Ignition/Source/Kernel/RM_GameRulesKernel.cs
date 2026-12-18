@@ -144,6 +144,16 @@ namespace RimMandrake.Ignition
             return list;
         }
     }
+    /// <summary>Whether a cell's fuel is spent: the front burned it and no new fuel came after. A plant that sprouted after
+    /// the burn, or an edifice built after it (a wooden wall raised on the scar), is new fuel.</summary>
+    public static class RM_SpentFuelRule
+    {
+        /// <param name="burnedTick">the tick the front spent the cell; -1 never</param>
+        /// <param name="plantRegrown">a plant that sprouted after the burn stands in the cell</param>
+        /// <param name="edificeSpawnedTick">the spawn tick of the cell's edifice; -1 no edifice</param>
+        public static bool Spent(int burnedTick, bool plantRegrown, int edificeSpawnedTick)
+            => burnedTick >= 0 && !plantRegrown && edificeSpawnedTick <= burnedTick;
+    }
     /// <summary>Where a pawn throws a burning rag from: within Reach of the aim. A pawn out of reach walks first, to the
     /// in-reach stand cell nearest itself (never a throw across the map).</summary>
     public static class RM_RagThrowRule

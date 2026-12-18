@@ -227,6 +227,18 @@ namespace RimMandrake.Ignition.SelfTest
                 var calm = RM_FireOrderRule.SafeSides(new WindSample(0.0, 0.0));
                 TestRunner.AssertEqual(8, calm.Count, "calm: every side serves");
             });
+            t.RunCase("game_rules/wall_built_on_burned_ground_is_fuel", () =>
+            {
+                // the front spent the cell at tick 1000; with nothing new on it, it stays spent
+                TestRunner.AssertTrue(RM_SpentFuelRule.Spent(1000, false, -1), "bare scar: spent");
+                // a wall that stood through the burn (built at 200) is the fuel that burned: spent
+                TestRunner.AssertTrue(RM_SpentFuelRule.Spent(1000, false, 200), "wall that stood through the burn: spent");
+                // a wooden wall raised on the scar afterwards (tick 5000) is new fuel: the front and a molotov light it
+                TestRunner.AssertTrue(!RM_SpentFuelRule.Spent(1000, false, 5000), "wall built after the burn: fuel");
+                // a plant that sprouted after the burn is new fuel; a cell that never burned is never spent
+                TestRunner.AssertTrue(!RM_SpentFuelRule.Spent(1000, true, -1), "regrown: fuel");
+                TestRunner.AssertTrue(!RM_SpentFuelRule.Spent(-1, false, 5000), "never burned: fuel");
+            });
             t.RunCase("game_rules/rag_thrown_only_from_within_reach", () =>
             {
                 // sc_fire_orders' thrower stands 6 cells from the aim: in reach, it throws where it stands

@@ -84,6 +84,15 @@ namespace RimMandrake.Ignition
             return p != null && burnedTick[i] >= 0 && p.Age < Now - burnedTick[i];
         }
 
+        /// <summary>The cell's fuel is spent (reads Burned): the front burned it and no new fuel came after, neither a plant
+        /// that sprouted since nor an edifice built since (RM_SpentFuelRule).</summary>
+        public bool FuelSpent(int i)
+        {
+            if (burnedTick[i] < 0) return false;
+            Building ed = CellOf(i).GetEdifice(map);
+            return RM_SpentFuelRule.Spent(burnedTick[i], FuelRegrown(i), ed != null ? ed.spawnedTick : -1);
+        }
+
         /// <summary>The front spent the cell's fuel: the plant burns away, the flame goes out, ash marks the ground.</summary>
         public void MarkBurned(int i)
         {
@@ -114,7 +123,7 @@ namespace RimMandrake.Ignition
             if (!c.InBounds(map)) return false;
             int i = Idx(c);
             if (IsFloatingSpill(i)) return false;
-            return wetness[i] >= WetFuelThreshold || (burnedTick[i] >= 0 && !FuelRegrown(i)) || IsDeclaredSubmerged(i);
+            return wetness[i] >= WetFuelThreshold || FuelSpent(i) || IsDeclaredSubmerged(i);
         }
 
         public bool HasDeclaredGroundFuel(int i) => declaredGroundFuel.Contains(i);

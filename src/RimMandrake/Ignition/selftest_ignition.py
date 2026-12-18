@@ -316,7 +316,7 @@ namespace RimMandrake.Ignition
         public const double WetFuelThreshold = 0.5;
         public int Idx(int x, int y) => 0;
         public static IntVec3 IV(Cell2 cell) => new IntVec3();
-        public bool FuelRegrown(int index) => false;
+        public bool FuelSpent(int index) => false;
         public bool IsFloatingSpill(int index) => false;
         public bool IsDeclaredSubmerged(int index) => false;
         public bool HasDeclaredGroundFuel(int index) => false;

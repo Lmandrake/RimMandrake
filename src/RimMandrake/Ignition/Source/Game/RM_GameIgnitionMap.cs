@@ -1,6 +1,5 @@
 // The RimWorld map as the kernels see it (IIgnitionMap): fuel, dryness, air blocking, submersion and foam, read from the
 // game's own state. The kernels decide; this adapter only reads and records.
-using System;
 using RimWorld;
 using Verse;
 
@@ -37,7 +36,7 @@ namespace RimMandrake.Ignition
         {
             if (!InBounds(c)) return FuelKind.Bare;
             int i = comp.Idx(c.X, c.Y);
-            if (comp.burnedTick[i] >= 0 && !comp.FuelRegrown(i)) return FuelKind.Burned;
+            if (comp.FuelSpent(i)) return FuelKind.Burned;
             if (comp.IsFloatingSpill(i)) return FuelKind.Dry;
             if (comp.wetness[i] >= RM_IgnitionMapComponent.WetFuelThreshold) return FuelKind.Wet;
             IntVec3 cell = RM_IgnitionMapComponent.IV(c);
@@ -105,6 +104,7 @@ namespace RimMandrake.Ignition
             return false;
         }
 
+        // the game keeps no breach list: a burned-through wall or door is really destroyed, and Air reads rooms from the game
         public void RecordBreach(Cell2 c)
         {
         }
