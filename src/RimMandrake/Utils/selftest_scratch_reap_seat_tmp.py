@@ -94,8 +94,9 @@ def t_the_run_records_the_seat_sweep(f):
     td, bench = f["td"], f["bench"]
     rec = json.loads((td / "state" / "last_run.json").read_text())
     st = rec.get("seat_tmp") or {}
-    ok(st.get("removed") == 2 and st.get("roots") == [str(bench)],
-       "the-run-records-the-seat-sweep: last_run.json names the root and the removals (%s)" % st)
+    ok(st.get("removed") == 2 and st.get("roots") == 1 and st.get("removed_in") == [str(bench)],
+       "the-run-records-the-seat-sweep: last_run.json counts the roots, names the root that lost entries, and counts "
+       "the removals (%s)" % st)
     mans = list((td / "archive").rglob("*.manifest.json"))
     ok(mans and any(r["kind"] == "seat-tmp" for r in json.loads(mans[0].read_text())),
        "the-run-records-the-seat-sweep: the manifest lists the seat-tmp removals")

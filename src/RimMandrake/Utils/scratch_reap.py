@@ -4474,15 +4474,18 @@ def run(a, sd: Path) -> int:
     tmp_before = tmp_reading()
     tmp, tmp_rows = sweep_tmp(ctx, a.apply, start + a.max_seconds / 2 if a.max_seconds else 0)
     lap("tmp")
-    seat_tmp = {"roots": [], "removed": 0, "bytes": 0, "young": 0, "held": 0, "work": 0, "skipped": 0, "deferred": 0,
-                "errors": [], "failed": []}
+    # the record keeps a count of roots, not their names: 2,087 seat dirs made a 180 KB last_run.json on 2026-12-17
+    seat_tmp = {"roots": 0, "removed_in": [], "removed": 0, "bytes": 0, "young": 0, "held": 0, "work": 0, "skipped": 0,
+                "deferred": 0, "errors": [], "failed": []}
     for sr in seat_tmp_roots():
         o, r = sweep_tmp(ctx, a.apply, start + a.max_seconds / 2 if a.max_seconds else 0, root=sr,
                          idle_s=seat_tmp_idle_s())
-        seat_tmp["roots"].append(o["root"])
+        seat_tmp["roots"] += 1
+        if o["removed"] and len(seat_tmp["removed_in"]) < 20:
+            seat_tmp["removed_in"].append(o["root"])
         for k in ("removed", "bytes", "young", "held", "work", "skipped", "deferred"):
             seat_tmp[k] += o[k]
-        seat_tmp["errors"] += o["errors"]
+        seat_tmp["errors"] = list(dict.fromkeys(seat_tmp["errors"] + o["errors"]))[:20]
         seat_tmp["failed"] += o["failed"]
         tmp_rows += r
     lap("seat_tmp")

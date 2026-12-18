@@ -21,7 +21,8 @@ counts atime, and every walk of the tree (the hourly reap included) keeps atime 
 - The idle line is `SEAT_TMP_IDLE_H`, 72 h, not the `/tmp` line of 6 h, and disk pressure does not shorten it.
 - Nothing is archived. TMPDIR is temp by declaration. A repo or a save in it goes to the clone judgment, bundle first.
 - The run records the sweep as `seat_tmp` in `last_run.json`, the rows in `tmp_runs.jsonl` and the manifest, as
-  `kind: seat-tmp`.
+  `kind: seat-tmp`. The record counts the roots and does not name each one: the first apply run saw 2,087 seat dirs,
+  and their names made `last_run.json` 180 KB. Errors are kept once each, at most 20.
 
 ## The danger the limits guard
 
@@ -48,7 +49,8 @@ counts atime, and every walk of the tree (the hourly reap included) keeps atime 
 - **the-session-tree-and-fixtures-stay.** `claude-<uid>` and a `selftest_` dir are skipped.
 - **work-and-held-entries-stay.** A clone and a save are work, a dir a process works in is held, and a dir with a fresh
   file inside is young. All of them stay.
-- **the-run-records-the-seat-sweep.** `last_run.json` names the roots and the removals, and the manifest lists them.
+- **the-run-records-the-seat-sweep.** `last_run.json` counts the roots, names up to 20 roots that lost entries, and
+  counts the removals, and the manifest lists them.
 
 ## Offline simulation: yes
 
