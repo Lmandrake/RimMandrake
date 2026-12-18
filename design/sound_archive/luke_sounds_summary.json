@@ -1,0 +1,1378 @@
+{
+ "total": {
+  "files": 10511,
+  "read": 10462,
+  "unreadable": 49,
+  "bytes": 3431810431,
+  "total_s": 198388.8,
+  "formats": {
+   ".wav": 8642,
+   ".mp3": 1803,
+   ".gif": 1,
+   ".htt": 2,
+   ".au": 17,
+   ".pk": 26,
+   "(none)": 8,
+   ".htm": 1,
+   ".aif": 1,
+   ".ses": 5,
+   ".wc": 4,
+   ".txt": 1
+  },
+  "min_s": 0.0,
+  "median_s": 3.083,
+  "max_s": 3602.108,
+  "under2s": 4049,
+  "over30s": 1020
+ },
+ "top": {
+  "(root)": {
+   "files": 44,
+   "read": 44,
+   "unreadable": 0,
+   "bytes": 115908409,
+   "total_s": 3443.4,
+   "formats": {
+    ".wav": 5,
+    ".mp3": 39
+   },
+   "min_s": 2.002,
+   "median_s": 16.248,
+   "max_s": 330.378,
+   "under2s": 0,
+   "over30s": 19
+  },
+  "Star Trek": {
+   "files": 116,
+   "read": 116,
+   "unreadable": 0,
+   "bytes": 4307292,
+   "total_s": 241.3,
+   "formats": {
+    ".wav": 116
+   },
+   "min_s": 0.377,
+   "median_s": 1.28,
+   "max_s": 26.586,
+   "under2s": 71,
+   "over30s": 0
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)": {
+   "files": 292,
+   "read": 292,
+   "unreadable": 0,
+   "bytes": 856246387,
+   "total_s": 53502.6,
+   "formats": {
+    ".mp3": 292
+   },
+   "min_s": 52.002,
+   "median_s": 183.203,
+   "max_s": 298.063,
+   "under2s": 0,
+   "over30s": 292
+  },
+  "ambient": {
+   "files": 546,
+   "read": 542,
+   "unreadable": 4,
+   "bytes": 1375372687,
+   "total_s": 57960.3,
+   "formats": {
+    ".mp3": 500,
+    ".gif": 1,
+    ".htt": 1,
+    ".wav": 38,
+    ".au": 4,
+    ".pk": 2
+   },
+   "min_s": 0.318,
+   "median_s": 18.717,
+   "max_s": 3602.108,
+   "under2s": 31,
+   "over30s": 212
+  },
+  "avp_rips": {
+   "files": 2890,
+   "read": 2868,
+   "unreadable": 22,
+   "bytes": 162779900,
+   "total_s": 5186.2,
+   "formats": {
+    ".wav": 2868,
+    "(none)": 8,
+    ".pk": 14
+   },
+   "min_s": 0.043,
+   "median_s": 0.686,
+   "max_s": 70.737,
+   "under2s": 2238,
+   "over30s": 2
+  },
+  "baldur_rip": {
+   "files": 5246,
+   "read": 5244,
+   "unreadable": 2,
+   "bytes": 138042342,
+   "total_s": 34279.7,
+   "formats": {
+    ".wav": 5244,
+    ".htt": 1,
+    ".mp3": 1
+   },
+   "min_s": 0.185,
+   "median_s": 3.664,
+   "max_s": 236.617,
+   "under2s": 1471,
+   "over30s": 131
+  },
+  "effect": {
+   "files": 191,
+   "read": 187,
+   "unreadable": 4,
+   "bytes": 18531619,
+   "total_s": 984.9,
+   "formats": {
+    ".mp3": 93,
+    ".wav": 81,
+    ".pk": 3,
+    ".au": 12,
+    ".htm": 1,
+    ".aif": 1
+   },
+   "min_s": 0.163,
+   "median_s": 2.743,
+   "max_s": 74.109,
+   "under2s": 68,
+   "over30s": 2
+  },
+  "events": {
+   "files": 21,
+   "read": 21,
+   "unreadable": 0,
+   "bytes": 39287502,
+   "total_s": 3048.6,
+   "formats": {
+    ".mp3": 21
+   },
+   "min_s": 20.767,
+   "median_s": 90.514,
+   "max_s": 328.576,
+   "under2s": 0,
+   "over30s": 19
+  },
+  "luke imitations": {
+   "files": 76,
+   "read": 76,
+   "unreadable": 0,
+   "bytes": 7507264,
+   "total_s": 170.2,
+   "formats": {
+    ".wav": 76
+   },
+   "min_s": 0.352,
+   "median_s": 2.005,
+   "max_s": 7.705,
+   "under2s": 38,
+   "over30s": 0
+  },
+  "mass effect": {
+   "files": 639,
+   "read": 639,
+   "unreadable": 0,
+   "bytes": 480796700,
+   "total_s": 27068.3,
+   "formats": {
+    ".mp3": 639
+   },
+   "min_s": 1.044,
+   "median_s": 22.068,
+   "max_s": 505.548,
+   "under2s": 7,
+   "over30s": 264
+  },
+  "music": {
+   "files": 5,
+   "read": 5,
+   "unreadable": 0,
+   "bytes": 1755550,
+   "total_s": 321.3,
+   "formats": {
+    ".mp3": 4,
+    ".au": 1
+   },
+   "min_s": 6.003,
+   "median_s": 62.66,
+   "max_s": 124.774,
+   "under2s": 0,
+   "over30s": 4
+  },
+  "nwn_ambient": {
+   "files": 106,
+   "read": 106,
+   "unreadable": 0,
+   "bytes": 46700104,
+   "total_s": 2916.0,
+   "formats": {
+    ".mp3": 106
+   },
+   "min_s": 6.478,
+   "median_s": 24.177,
+   "max_s": 121.182,
+   "under2s": 0,
+   "over30s": 12
+  },
+  "overlord2": {
+   "files": 21,
+   "read": 21,
+   "unreadable": 0,
+   "bytes": 42969600,
+   "total_s": 1342.8,
+   "formats": {
+    ".mp3": 21
+   },
+   "min_s": 39.864,
+   "median_s": 55.752,
+   "max_s": 120.072,
+   "under2s": 0,
+   "over30s": 21
+  },
+  "raelen dragon": {
+   "files": 2,
+   "read": 2,
+   "unreadable": 0,
+   "bytes": 1172375,
+   "total_s": 73.3,
+   "formats": {
+    ".mp3": 2
+   },
+   "min_s": 22.1,
+   "median_s": 36.637,
+   "max_s": 51.174,
+   "under2s": 0,
+   "over30s": 1
+  },
+  "sovereign promo": {
+   "files": 32,
+   "read": 32,
+   "unreadable": 0,
+   "bytes": 92258698,
+   "total_s": 5784.2,
+   "formats": {
+    ".mp3": 32
+   },
+   "min_s": 26.253,
+   "median_s": 75.324,
+   "max_s": 769.698,
+   "under2s": 0,
+   "over30s": 31
+  },
+  "spells": {
+   "files": 27,
+   "read": 22,
+   "unreadable": 5,
+   "bytes": 3210737,
+   "total_s": 135.1,
+   "formats": {
+    ".mp3": 14,
+    ".ses": 5,
+    ".wav": 8
+   },
+   "min_s": 0.341,
+   "median_s": 3.435,
+   "max_s": 22.831,
+   "under2s": 8,
+   "over30s": 0
+  },
+  "stargate": {
+   "files": 257,
+   "read": 245,
+   "unreadable": 12,
+   "bytes": 44963265,
+   "total_s": 1930.8,
+   "formats": {
+    ".mp3": 39,
+    ".wc": 4,
+    ".wav": 206,
+    ".pk": 7,
+    ".txt": 1
+   },
+   "min_s": 0.0,
+   "median_s": 2.141,
+   "max_s": 334.681,
+   "under2s": 117,
+   "over30s": 10
+  }
+ },
+ "depth2": {
+  "(root)": {
+   "files": 44,
+   "read": 44,
+   "unreadable": 0,
+   "bytes": 115908409,
+   "total_s": 3443.4,
+   "formats": {
+    ".wav": 5,
+    ".mp3": 39
+   },
+   "min_s": 2.002,
+   "median_s": 16.248,
+   "max_s": 330.378,
+   "under2s": 0,
+   "over30s": 19
+  },
+  "Star Trek": {
+   "files": 116,
+   "read": 116,
+   "unreadable": 0,
+   "bytes": 4307292,
+   "total_s": 241.3,
+   "formats": {
+    ".wav": 116
+   },
+   "min_s": 0.377,
+   "median_s": 1.28,
+   "max_s": 26.586,
+   "under2s": 71,
+   "over30s": 0
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-01": {
+   "files": 23,
+   "read": 23,
+   "unreadable": 0,
+   "bytes": 61358907,
+   "total_s": 3834.9,
+   "formats": {
+    ".mp3": 23
+   },
+   "min_s": 52.002,
+   "median_s": 182.901,
+   "max_s": 188.674,
+   "under2s": 0,
+   "over30s": 23
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-02": {
+   "files": 11,
+   "read": 11,
+   "unreadable": 0,
+   "bytes": 31622299,
+   "total_s": 1975.9,
+   "formats": {
+    ".mp3": 11
+   },
+   "min_s": 130.697,
+   "median_s": 183.281,
+   "max_s": 192.215,
+   "under2s": 0,
+   "over30s": 11
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-03": {
+   "files": 24,
+   "read": 24,
+   "unreadable": 0,
+   "bytes": 70479397,
+   "total_s": 4403.8,
+   "formats": {
+    ".mp3": 24
+   },
+   "min_s": 180.986,
+   "median_s": 183.203,
+   "max_s": 192.372,
+   "under2s": 0,
+   "over30s": 24
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-04": {
+   "files": 21,
+   "read": 21,
+   "unreadable": 0,
+   "bytes": 62777264,
+   "total_s": 3922.6,
+   "formats": {
+    ".mp3": 21
+   },
+   "min_s": 112.855,
+   "median_s": 183.099,
+   "max_s": 282.103,
+   "under2s": 0,
+   "over30s": 21
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-05": {
+   "files": 22,
+   "read": 22,
+   "unreadable": 0,
+   "bytes": 64971161,
+   "total_s": 4059.7,
+   "formats": {
+    ".mp3": 22
+   },
+   "min_s": 181.013,
+   "median_s": 183.294,
+   "max_s": 204.806,
+   "under2s": 0,
+   "over30s": 22
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-06": {
+   "files": 18,
+   "read": 18,
+   "unreadable": 0,
+   "bytes": 55966083,
+   "total_s": 3497.0,
+   "formats": {
+    ".mp3": 18
+   },
+   "min_s": 182.263,
+   "median_s": 183.464,
+   "max_s": 239.969,
+   "under2s": 0,
+   "over30s": 18
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-07": {
+   "files": 20,
+   "read": 20,
+   "unreadable": 0,
+   "bytes": 60749281,
+   "total_s": 3795.9,
+   "formats": {
+    ".mp3": 20
+   },
+   "min_s": 181.117,
+   "median_s": 183.255,
+   "max_s": 242.344,
+   "under2s": 0,
+   "over30s": 20
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-08": {
+   "files": 22,
+   "read": 22,
+   "unreadable": 0,
+   "bytes": 66333679,
+   "total_s": 4144.8,
+   "formats": {
+    ".mp3": 22
+   },
+   "min_s": 180.437,
+   "median_s": 183.033,
+   "max_s": 255.902,
+   "under2s": 0,
+   "over30s": 22
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-09": {
+   "files": 21,
+   "read": 21,
+   "unreadable": 0,
+   "bytes": 60386907,
+   "total_s": 3773.2,
+   "formats": {
+    ".mp3": 21
+   },
+   "min_s": 110.766,
+   "median_s": 183.02,
+   "max_s": 242.579,
+   "under2s": 0,
+   "over30s": 21
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-10": {
+   "files": 20,
+   "read": 20,
+   "unreadable": 0,
+   "bytes": 60302089,
+   "total_s": 3767.9,
+   "formats": {
+    ".mp3": 20
+   },
+   "min_s": 138.69,
+   "median_s": 183.347,
+   "max_s": 251.67,
+   "under2s": 0,
+   "over30s": 20
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-11": {
+   "files": 20,
+   "read": 20,
+   "unreadable": 0,
+   "bytes": 60076314,
+   "total_s": 3753.8,
+   "formats": {
+    ".mp3": 20
+   },
+   "min_s": 132.869,
+   "median_s": 182.877,
+   "max_s": 298.063,
+   "under2s": 0,
+   "over30s": 20
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-12": {
+   "files": 20,
+   "read": 20,
+   "unreadable": 0,
+   "bytes": 58869261,
+   "total_s": 3678.4,
+   "formats": {
+    ".mp3": 20
+   },
+   "min_s": 180.985,
+   "median_s": 183.53,
+   "max_s": 191.954,
+   "under2s": 0,
+   "over30s": 20
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-13": {
+   "files": 25,
+   "read": 25,
+   "unreadable": 0,
+   "bytes": 74663623,
+   "total_s": 4665.3,
+   "formats": {
+    ".mp3": 25
+   },
+   "min_s": 147.964,
+   "median_s": 183.647,
+   "max_s": 213.871,
+   "under2s": 0,
+   "over30s": 25
+  },
+  "The Series 10.000 Ambience III Sound Effects Library (14 CDs)/S10-14": {
+   "files": 25,
+   "read": 25,
+   "unreadable": 0,
+   "bytes": 67690122,
+   "total_s": 4229.4,
+   "formats": {
+    ".mp3": 25
+   },
+   "min_s": 55.752,
+   "median_s": 183.072,
+   "max_s": 186.651,
+   "under2s": 0,
+   "over30s": 25
+  },
+  "ambient": {
+   "files": 362,
+   "read": 361,
+   "unreadable": 1,
+   "bytes": 1323819565,
+   "total_s": 55073.4,
+   "formats": {
+    ".mp3": 341,
+    ".pk": 1,
+    ".wav": 20
+   },
+   "min_s": 1.045,
+   "median_s": 30.015,
+   "max_s": 3602.108,
+   "under2s": 11,
+   "over30s": 181
+  },
+  "ambient/Folder Settings": {
+   "files": 2,
+   "read": 0,
+   "unreadable": 2,
+   "bytes": 104223,
+   "total_s": 0,
+   "formats": {
+    ".gif": 1,
+    ".htt": 1
+   },
+   "min_s": null,
+   "median_s": null,
+   "max_s": null,
+   "under2s": 0,
+   "over30s": 0
+  },
+  "ambient/animal_ambient": {
+   "files": 103,
+   "read": 103,
+   "unreadable": 0,
+   "bytes": 43267658,
+   "total_s": 2373.5,
+   "formats": {
+    ".mp3": 99,
+    ".wav": 4
+   },
+   "min_s": 1.385,
+   "median_s": 13.949,
+   "max_s": 210.264,
+   "under2s": 2,
+   "over30s": 30
+  },
+  "ambient/machine": {
+   "files": 79,
+   "read": 78,
+   "unreadable": 1,
+   "bytes": 8181241,
+   "total_s": 513.3,
+   "formats": {
+    ".mp3": 60,
+    ".wav": 14,
+    ".au": 4,
+    ".pk": 1
+   },
+   "min_s": 0.318,
+   "median_s": 4.277,
+   "max_s": 60.437,
+   "under2s": 18,
+   "over30s": 1
+  },
+  "avp_rips/Ambients": {
+   "files": 193,
+   "read": 192,
+   "unreadable": 1,
+   "bytes": 44814286,
+   "total_s": 1294.7,
+   "formats": {
+    ".wav": 192,
+    "(none)": 1
+   },
+   "min_s": 0.043,
+   "median_s": 6.431,
+   "max_s": 30.033,
+   "under2s": 26,
+   "over30s": 1
+  },
+  "avp_rips/Characters": {
+   "files": 905,
+   "read": 904,
+   "unreadable": 1,
+   "bytes": 32617458,
+   "total_s": 1323.1,
+   "formats": {
+    ".wav": 904,
+    ".pk": 1
+   },
+   "min_s": 0.16,
+   "median_s": 1.013,
+   "max_s": 13.076,
+   "under2s": 719,
+   "over30s": 0
+  },
+  "avp_rips/Doors": {
+   "files": 40,
+   "read": 39,
+   "unreadable": 1,
+   "bytes": 3325848,
+   "total_s": 85.7,
+   "formats": {
+    "(none)": 1,
+    ".wav": 39
+   },
+   "min_s": 0.499,
+   "median_s": 1.702,
+   "max_s": 11.671,
+   "under2s": 25,
+   "over30s": 0
+  },
+  "avp_rips/Events": {
+   "files": 252,
+   "read": 245,
+   "unreadable": 7,
+   "bytes": 47945080,
+   "total_s": 1405.8,
+   "formats": {
+    ".wav": 245,
+    "(none)": 3,
+    ".pk": 4
+   },
+   "min_s": 0.153,
+   "median_s": 4.323,
+   "max_s": 70.737,
+   "under2s": 61,
+   "over30s": 1
+  },
+  "avp_rips/FootSteps": {
+   "files": 581,
+   "read": 581,
+   "unreadable": 0,
+   "bytes": 4770808,
+   "total_s": 212.0,
+   "formats": {
+    ".wav": 581
+   },
+   "min_s": 0.075,
+   "median_s": 0.303,
+   "max_s": 2.979,
+   "under2s": 580,
+   "over30s": 0
+  },
+  "avp_rips/Impacts": {
+   "files": 419,
+   "read": 419,
+   "unreadable": 0,
+   "bytes": 3819728,
+   "total_s": 225.9,
+   "formats": {
+    ".wav": 419
+   },
+   "min_s": 0.066,
+   "median_s": 0.45,
+   "max_s": 3.555,
+   "under2s": 415,
+   "over30s": 0
+  },
+  "avp_rips/Interface": {
+   "files": 58,
+   "read": 58,
+   "unreadable": 0,
+   "bytes": 2563780,
+   "total_s": 66.0,
+   "formats": {
+    ".wav": 58
+   },
+   "min_s": 0.056,
+   "median_s": 0.559,
+   "max_s": 10.0,
+   "under2s": 51,
+   "over30s": 0
+  },
+  "avp_rips/Items": {
+   "files": 8,
+   "read": 8,
+   "unreadable": 0,
+   "bytes": 111380,
+   "total_s": 5.2,
+   "formats": {
+    ".wav": 8
+   },
+   "min_s": 0.33,
+   "median_s": 0.516,
+   "max_s": 1.504,
+   "under2s": 8,
+   "over30s": 0
+  },
+  "avp_rips/Lifts": {
+   "files": 9,
+   "read": 8,
+   "unreadable": 1,
+   "bytes": 1042776,
+   "total_s": 26.5,
+   "formats": {
+    ".wav": 8,
+    "(none)": 1
+   },
+   "min_s": 1.245,
+   "median_s": 3.105,
+   "max_s": 5.709,
+   "under2s": 2,
+   "over30s": 0
+  },
+  "avp_rips/Menu": {
+   "files": 23,
+   "read": 22,
+   "unreadable": 1,
+   "bytes": 4016664,
+   "total_s": 82.6,
+   "formats": {
+    ".wav": 22,
+    ".pk": 1
+   },
+   "min_s": 0.052,
+   "median_s": 0.353,
+   "max_s": 17.563,
+   "under2s": 16,
+   "over30s": 0
+  },
+  "avp_rips/Powerups": {
+   "files": 13,
+   "read": 13,
+   "unreadable": 0,
+   "bytes": 396590,
+   "total_s": 7.4,
+   "formats": {
+    ".wav": 13
+   },
+   "min_s": 0.29,
+   "median_s": 0.557,
+   "max_s": 0.975,
+   "under2s": 13,
+   "over30s": 0
+  },
+  "avp_rips/SFX": {
+   "files": 133,
+   "read": 128,
+   "unreadable": 5,
+   "bytes": 4490292,
+   "total_s": 163.5,
+   "formats": {
+    ".wav": 128,
+    ".pk": 4,
+    "(none)": 1
+   },
+   "min_s": 0.086,
+   "median_s": 0.603,
+   "max_s": 7.153,
+   "under2s": 104,
+   "over30s": 0
+  },
+  "avp_rips/Weapons": {
+   "files": 227,
+   "read": 223,
+   "unreadable": 4,
+   "bytes": 12156952,
+   "total_s": 270.0,
+   "formats": {
+    ".wav": 223,
+    ".pk": 4
+   },
+   "min_s": 0.099,
+   "median_s": 0.74,
+   "max_s": 17.189,
+   "under2s": 192,
+   "over30s": 0
+  },
+  "avp_rips/switch": {
+   "files": 29,
+   "read": 28,
+   "unreadable": 1,
+   "bytes": 708258,
+   "total_s": 17.7,
+   "formats": {
+    "(none)": 1,
+    ".wav": 28
+   },
+   "min_s": 0.102,
+   "median_s": 0.5,
+   "max_s": 2.112,
+   "under2s": 26,
+   "over30s": 0
+  },
+  "baldur_rip": {
+   "files": 826,
+   "read": 826,
+   "unreadable": 0,
+   "bytes": 27559021,
+   "total_s": 6949.3,
+   "formats": {
+    ".wav": 826
+   },
+   "min_s": 0.311,
+   "median_s": 3.76,
+   "max_s": 55.738,
+   "under2s": 280,
+   "over30s": 68
+  },
+  "baldur_rip/done": {
+   "files": 4420,
+   "read": 4418,
+   "unreadable": 2,
+   "bytes": 110483321,
+   "total_s": 27330.4,
+   "formats": {
+    ".htt": 1,
+    ".wav": 4418,
+    ".mp3": 1
+   },
+   "min_s": 0.185,
+   "median_s": 3.651,
+   "max_s": 236.617,
+   "under2s": 1191,
+   "over30s": 63
+  },
+  "effect": {
+   "files": 65,
+   "read": 63,
+   "unreadable": 2,
+   "bytes": 11139890,
+   "total_s": 560.1,
+   "formats": {
+    ".mp3": 45,
+    ".wav": 17,
+    ".pk": 2,
+    ".au": 1
+   },
+   "min_s": 0.919,
+   "median_s": 5.711,
+   "max_s": 74.109,
+   "under2s": 12,
+   "over30s": 2
+  },
+  "effect/animal_effect": {
+   "files": 22,
+   "read": 22,
+   "unreadable": 0,
+   "bytes": 903737,
+   "total_s": 56.5,
+   "formats": {
+    ".mp3": 22
+   },
+   "min_s": 0.575,
+   "median_s": 1.97,
+   "max_s": 8.124,
+   "under2s": 11,
+   "over30s": 0
+  },
+  "effect/machine": {
+   "files": 79,
+   "read": 78,
+   "unreadable": 1,
+   "bytes": 4220525,
+   "total_s": 272.8,
+   "formats": {
+    ".wav": 41,
+    ".pk": 1,
+    ".au": 11,
+    ".mp3": 26
+   },
+   "min_s": 0.163,
+   "median_s": 1.978,
+   "max_s": 21.838,
+   "under2s": 39,
+   "over30s": 0
+  },
+  "effect/office": {
+   "files": 25,
+   "read": 24,
+   "unreadable": 1,
+   "bytes": 2267467,
+   "total_s": 95.6,
+   "formats": {
+    ".wav": 23,
+    ".htm": 1,
+    ".aif": 1
+   },
+   "min_s": 1.601,
+   "median_s": 3.021,
+   "max_s": 9.069,
+   "under2s": 6,
+   "over30s": 0
+  },
+  "events": {
+   "files": 21,
+   "read": 21,
+   "unreadable": 0,
+   "bytes": 39287502,
+   "total_s": 3048.6,
+   "formats": {
+    ".mp3": 21
+   },
+   "min_s": 20.767,
+   "median_s": 90.514,
+   "max_s": 328.576,
+   "under2s": 0,
+   "over30s": 19
+  },
+  "luke imitations": {
+   "files": 76,
+   "read": 76,
+   "unreadable": 0,
+   "bytes": 7507264,
+   "total_s": 170.2,
+   "formats": {
+    ".wav": 76
+   },
+   "min_s": 0.352,
+   "median_s": 2.005,
+   "max_s": 7.705,
+   "under2s": 38,
+   "over30s": 0
+  },
+  "mass effect": {
+   "files": 639,
+   "read": 639,
+   "unreadable": 0,
+   "bytes": 480796700,
+   "total_s": 27068.3,
+   "formats": {
+    ".mp3": 639
+   },
+   "min_s": 1.044,
+   "median_s": 22.068,
+   "max_s": 505.548,
+   "under2s": 7,
+   "over30s": 264
+  },
+  "music": {
+   "files": 5,
+   "read": 5,
+   "unreadable": 0,
+   "bytes": 1755550,
+   "total_s": 321.3,
+   "formats": {
+    ".mp3": 4,
+    ".au": 1
+   },
+   "min_s": 6.003,
+   "median_s": 62.66,
+   "max_s": 124.774,
+   "under2s": 0,
+   "over30s": 4
+  },
+  "nwn_ambient": {
+   "files": 106,
+   "read": 106,
+   "unreadable": 0,
+   "bytes": 46700104,
+   "total_s": 2916.0,
+   "formats": {
+    ".mp3": 106
+   },
+   "min_s": 6.478,
+   "median_s": 24.177,
+   "max_s": 121.182,
+   "under2s": 0,
+   "over30s": 12
+  },
+  "overlord2": {
+   "files": 21,
+   "read": 21,
+   "unreadable": 0,
+   "bytes": 42969600,
+   "total_s": 1342.8,
+   "formats": {
+    ".mp3": 21
+   },
+   "min_s": 39.864,
+   "median_s": 55.752,
+   "max_s": 120.072,
+   "under2s": 0,
+   "over30s": 21
+  },
+  "raelen dragon": {
+   "files": 2,
+   "read": 2,
+   "unreadable": 0,
+   "bytes": 1172375,
+   "total_s": 73.3,
+   "formats": {
+    ".mp3": 2
+   },
+   "min_s": 22.1,
+   "median_s": 36.637,
+   "max_s": 51.174,
+   "under2s": 0,
+   "over30s": 1
+  },
+  "sovereign promo": {
+   "files": 32,
+   "read": 32,
+   "unreadable": 0,
+   "bytes": 92258698,
+   "total_s": 5784.2,
+   "formats": {
+    ".mp3": 32
+   },
+   "min_s": 26.253,
+   "median_s": 75.324,
+   "max_s": 769.698,
+   "under2s": 0,
+   "over30s": 31
+  },
+  "spells": {
+   "files": 27,
+   "read": 22,
+   "unreadable": 5,
+   "bytes": 3210737,
+   "total_s": 135.1,
+   "formats": {
+    ".mp3": 14,
+    ".ses": 5,
+    ".wav": 8
+   },
+   "min_s": 0.341,
+   "median_s": 3.435,
+   "max_s": 22.831,
+   "under2s": 8,
+   "over30s": 0
+  },
+  "stargate": {
+   "files": 39,
+   "read": 39,
+   "unreadable": 0,
+   "bytes": 12329803,
+   "total_s": 733.3,
+   "formats": {
+    ".mp3": 39
+   },
+   "min_s": 0.679,
+   "median_s": 4.78,
+   "max_s": 334.681,
+   "under2s": 5,
+   "over30s": 4
+  },
+  "stargate/stargate_total_conversion": {
+   "files": 218,
+   "read": 206,
+   "unreadable": 12,
+   "bytes": 32633462,
+   "total_s": 1197.5,
+   "formats": {
+    ".wc": 4,
+    ".wav": 206,
+    ".pk": 7,
+    ".txt": 1
+   },
+   "min_s": 0.0,
+   "median_s": 1.424,
+   "max_s": 214.152,
+   "under2s": 112,
+   "over30s": 6
+  }
+ },
+ "unreadable": [
+  [
+   "ambient/Folder Settings/Background.GIF",
+   "no audio stream",
+   103582
+  ],
+  [
+   "ambient/Folder Settings/Folder.htt",
+   "/mnt/d/Luke/sounds/ambient/Folder Settings/Folder.htt: Invalid data found when processing input",
+   641
+  ],
+  [
+   "ambient/machine/machine, clicking water pumps.pk",
+   "/mnt/d/Luke/sounds/ambient/machine/machine, clicking water pumps.pk: Invalid data found when processing input",
+   13948
+  ],
+  [
+   "ambient/people, breathing.pk",
+   "/mnt/d/Luke/sounds/ambient/people, breathing.pk: Invalid data found when processing input",
+   27124
+  ],
+  [
+   "avp_rips/Ambients/DirTypeSounds",
+   "zero-byte file",
+   0
+  ],
+  [
+   "avp_rips/Characters/medonfire.pk",
+   "/mnt/d/Luke/sounds/avp_rips/Characters/medonfire.pk: Invalid data found when processing input",
+   4024
+  ],
+  [
+   "avp_rips/Doors/DirTypeSounds",
+   "zero-byte file",
+   0
+  ],
+  [
+   "avp_rips/Events/DirTypeSounds",
+   "zero-byte file",
+   0
+  ],
+  [
+   "avp_rips/Events/apc_fall.pk",
+   "/mnt/d/Luke/sounds/avp_rips/Events/apc_fall.pk: Invalid data found when processing input",
+   4568
+  ],
+  [
+   "avp_rips/Events/dronescreams/DirTypeSounds",
+   "zero-byte file",
+   0
+  ],
+  [
+   "avp_rips/Events/lightning_strike.pk",
+   "/mnt/d/Luke/sounds/avp_rips/Events/lightning_strike.pk: Invalid data found when processing input",
+   4656
+  ],
+  [
+   "avp_rips/Events/runnerscreams/DirTypeSounds",
+   "zero-byte file",
+   0
+  ],
+  [
+   "avp_rips/Events/scary_loop.pk",
+   "/mnt/d/Luke/sounds/avp_rips/Events/scary_loop.pk: Invalid data found when processing input",
+   14352
+  ],
+  [
+   "avp_rips/Events/shipcrash.pk",
+   "/mnt/d/Luke/sounds/avp_rips/Events/shipcrash.pk: Invalid data found when processing input",
+   9064
+  ],
+  [
+   "avp_rips/Lifts/DirTypeSounds",
+   "zero-byte file",
+   0
+  ],
+  [
+   "avp_rips/Menu/Marine/marineambloop.pk",
+   "/mnt/d/Luke/sounds/avp_rips/Menu/Marine/marineambloop.pk: Invalid data found when processing input",
+   7728
+  ],
+  [
+   "avp_rips/SFX/Explosions/explode_3Exposedland.pk",
+   "/mnt/d/Luke/sounds/avp_rips/SFX/Explosions/explode_3Exposedland.pk: Invalid data found when processing input",
+   4552
+  ],
+  [
+   "avp_rips/SFX/Explosions/met_explode_1.pk",
+   "/mnt/d/Luke/sounds/avp_rips/SFX/Explosions/met_explode_1.pk: Invalid data found when processing input",
+   4384
+  ],
+  [
+   "avp_rips/SFX/Explosions/multiexplo.pk",
+   "/mnt/d/Luke/sounds/avp_rips/SFX/Explosions/multiexplo.pk: Invalid data found when processing input",
+   4632
+  ],
+  [
+   "avp_rips/SFX/Explosions/wat_explode_1.pk",
+   "/mnt/d/Luke/sounds/avp_rips/SFX/Explosions/wat_explode_1.pk: Invalid data found when processing input",
+   5008
+  ],
+  [
+   "avp_rips/SFX/Shells/DirTypeSounds",
+   "zero-byte file",
+   0
+  ],
+  [
+   "avp_rips/Weapons/Exosuit/walking.pk",
+   "/mnt/d/Luke/sounds/avp_rips/Weapons/Exosuit/walking.pk: Invalid data found when processing input",
+   7152
+  ],
+  [
+   "avp_rips/Weapons/Marine/FlameThrower/loopfire.pk",
+   "/mnt/d/Luke/sounds/avp_rips/Weapons/Marine/FlameThrower/loopfire.pk: Invalid data found when processing input",
+   4568
+  ],
+  [
+   "avp_rips/Weapons/Predator/EnergySift/loop.pk",
+   "/mnt/d/Luke/sounds/avp_rips/Weapons/Predator/EnergySift/loop.pk: Invalid data found when processing input",
+   6984
+  ],
+  [
+   "avp_rips/Weapons/Predator/Medicomp/select.pk",
+   "/mnt/d/Luke/sounds/avp_rips/Weapons/Predator/Medicomp/select.pk: Invalid data found when processing input",
+   4456
+  ],
+  [
+   "avp_rips/switch/DirTypeSounds",
+   "zero-byte file",
+   0
+  ],
+  [
+   "baldur_rip/done/Folder Settings/Folder.htt",
+   "/mnt/d/Luke/sounds/baldur_rip/done/Folder Settings/Folder.htt: Invalid data found when processing input",
+   641
+  ],
+  [
+   "baldur_rip/done/speech/NPCSound5242.wav",
+   "zero-byte file",
+   0
+  ],
+  [
+   "effect/machine/DECLoak.pk",
+   "/mnt/d/Luke/sounds/effect/machine/DECLoak.pk: Invalid data found when processing input",
+   4760
+  ],
+  [
+   "effect/monster, enormous, awakening.pk",
+   "/mnt/d/Luke/sounds/effect/monster, enormous, awakening.pk: Invalid data found when processing input",
+   5584
+  ],
+  [
+   "effect/office/Pagerbeeperalarm.htm",
+   "/mnt/d/Luke/sounds/effect/office/Pagerbeeperalarm.htm: Invalid data found when processing input",
+   320
+  ],
+  [
+   "effect/scream, male, falling.pk",
+   "/mnt/d/Luke/sounds/effect/scream, male, falling.pk: Invalid data found when processing input",
+   4024
+  ],
+  [
+   "spells/alarm_session.ses",
+   "/mnt/d/Luke/sounds/spells/alarm_session.ses: Invalid data found when processing input",
+   2153
+  ],
+  [
+   "spells/lightning_session.ses",
+   "/mnt/d/Luke/sounds/spells/lightning_session.ses: Invalid data found when processing input",
+   2828
+  ],
+  [
+   "spells/magmis_session.ses",
+   "/mnt/d/Luke/sounds/spells/magmis_session.ses: Invalid data found when processing input",
+   2155
+  ],
+  [
+   "spells/missiles.ses",
+   "/mnt/d/Luke/sounds/spells/missiles.ses: Invalid data found when processing input",
+   1791
+  ],
+  [
+   "spells/phaskill_session.ses",
+   "/mnt/d/Luke/sounds/spells/phaskill_session.ses: Invalid data found when processing input",
+   3631
+  ],
+  [
+   "stargate/stargate_total_conversion/GameCfg.wc",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/GameCfg.wc: Invalid data found when processing input",
+   3644
+  ],
+  [
+   "stargate/stargate_total_conversion/ambience/GameCfg.wc",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/ambience/GameCfg.wc: Invalid data found when processing input",
+   1840
+  ],
+  [
+   "stargate/stargate_total_conversion/ambience/livinitup.pk",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/ambience/livinitup.pk: Invalid data found when processing input",
+   147648
+  ],
+  [
+   "stargate/stargate_total_conversion/ambience/sg_pyramide/GameCfg.wc",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/ambience/sg_pyramide/GameCfg.wc: Invalid data found when processing input",
+   1840
+  ],
+  [
+   "stargate/stargate_total_conversion/ambience/strike3.pk",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/ambience/strike3.pk: Invalid data found when processing input",
+   112424
+  ],
+  [
+   "stargate/stargate_total_conversion/ambience/thor04.pk",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/ambience/thor04.pk: Invalid data found when processing input",
+   13048
+  ],
+  [
+   "stargate/stargate_total_conversion/ambience/thor05.pk",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/ambience/thor05.pk: Invalid data found when processing input",
+   14640
+  ],
+  [
+   "stargate/stargate_total_conversion/ambience/thor06.pk",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/ambience/thor06.pk: Invalid data found when processing input",
+   26592
+  ],
+  [
+   "stargate/stargate_total_conversion/ambience/thor07.pk",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/ambience/thor07.pk: Invalid data found when processing input",
+   65048
+  ],
+  [
+   "stargate/stargate_total_conversion/materials.txt",
+   "no audio stream",
+   2002
+  ],
+  [
+   "stargate/stargate_total_conversion/sg_rush/GameCfg.wc",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/sg_rush/GameCfg.wc: Invalid data found when processing input",
+   1840
+  ],
+  [
+   "stargate/stargate_total_conversion/weapons/gasflow.pk",
+   "/mnt/d/Luke/sounds/stargate/stargate_total_conversion/weapons/gasflow.pk: Invalid data found when processing input",
+   20752
+  ]
+ ],
+ "years": {
+  "2003": 189,
+  "2006": 10,
+  "1993": 4,
+  "1995": 19,
+  "1994": 18,
+  "1996": 3,
+  "2002": 155,
+  "1992": 5,
+  "1999": 77,
+  "2000": 139,
+  "1997": 41,
+  "2005": 217,
+  "2008": 328,
+  "2001": 5608,
+  "2004": 2987,
+  "2010": 41,
+  "1998": 3,
+  "2009": 27,
+  "2014": 1,
+  "2013": 639
+ }
+}
