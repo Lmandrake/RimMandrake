@@ -62,9 +62,10 @@
 # 2. Seat temp on ext4. TMPDIR and CLAUDE_CODE_TMPDIR = ~/.seat-tmp/<SEAT> (0700).
 #    /tmp is tmpfs: its pages are charged to the seat as shmem and outlive the
 #    writer, which is how six seats died between 10-01 and 10-08. ext4 page cache is
-#    reclaimable. Aged out after 3 days by claude-seat-tmp.conf (systemd-tmpfiles,
-#    installed below); each launcher holds a shared flock on its seat dir, which
-#    tmpfiles honours, so a LIVE seat's files are never aged out.
+#    reclaimable. Loose entries are aged out after 72 h by scratch_reap.py's seat
+#    TMPDIR backstop; the 3-day age of claude-seat-tmp.conf (systemd-tmpfiles,
+#    installed below) counts atime, which walks keep fresh, so it rarely fires.
+#    Each launcher holds a shared flock on its seat dir, which tmpfiles honours.
 # 3. Terminal reset. No `exec`: when Claude exits for ANY reason (kill -9 and OOM
 #    included) this script turns mouse tracking, bracketed paste and the alt screen
 #    off and runs `stty sane`, then exits with Claude's status. A killed Claude used

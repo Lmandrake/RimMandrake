@@ -1026,9 +1026,65 @@ class suite_lock:
             os.close(self.fd)
 
 
+# A killed run never reaches run_cache.__exit__, so its run-cache-<pid> dir stays; 180 of them held 19 GB of the root
+# disk on 2026-12-17 (RIMMANDRAKE_CENSUS_WHAT_HOLDS_THE_ARCHMAGI_ROOT_DISK_FLAG). The age guards the one danger of the
+# sweep: a runner in another pid namespace, whose pid this /proc does not show, still writing its cache. 24 h is the
+# scratch reaper's TTL for the same doubt. Test: selftest_run_cache_sweep.py.
+RUN_CACHE_LEAK_AGE_S = 24 * 3600
+_RUN_CACHE_RE = re.compile(r"run-cache-(\d+)")
+
+
+def pid_alive(pid):
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except (PermissionError, OverflowError, ValueError):
+        return pid > 0 and not isinstance(pid, bool)   # another user's process runs; a bad pid is no process
+    return True
+
+
+def _newest_mtime(path):
+    newest = os.lstat(path).st_mtime
+    for dp, dn, fn in os.walk(path):
+        for n in dn + fn:
+            try:
+                newest = max(newest, os.lstat(os.path.join(dp, n)).st_mtime)
+            except OSError:
+                pass
+    return newest
+
+
+def sweep_dead_run_caches(state_dir, mine=None, alive=pid_alive, now=None):
+    """Remove each run-cache-<pid> dir under state_dir whose pid does not run and in which nothing changed for
+    RUN_CACHE_LEAK_AGE_S. Returns [(name, bytes freed)]. Any error leaves that dir alone."""
+    now = time.time() if now is None else now
+    out = []
+    try:
+        entries = list(os.scandir(state_dir))
+    except OSError:
+        return out
+    for e in entries:
+        m = _RUN_CACHE_RE.fullmatch(e.name)
+        if not m or (mine is not None and os.path.abspath(e.path) == os.path.abspath(mine)):
+            continue
+        try:
+            if not e.is_dir(follow_symlinks=False) or alive(int(m.group(1))):
+                continue
+            if now - _newest_mtime(e.path) < RUN_CACHE_LEAK_AGE_S:
+                continue
+            size = sum(os.lstat(os.path.join(dp, n)).st_size for dp, dn, fn in os.walk(e.path) for n in fn)
+            shutil.rmtree(e.path)
+        except OSError:
+            continue
+        out.append((e.name, size))
+    return out
+
+
 class run_cache:
     """A per-run scratch dir on ext4 (never /tmp tmpfs) that tests may share derived indexes through, exported as
-    RM_SELFTEST_CACHE_DIR; removed when the run ends. A nested runner reuses its parent's."""
+    RM_SELFTEST_CACHE_DIR; removed when the run ends. A nested runner reuses its parent's. An outer runner's start
+    removes the dirs killed runs left (sweep_dead_run_caches)."""
     def __enter__(self):
         self.mine = None
         if not os.environ.get("RM_SELFTEST_CACHE_DIR"):
@@ -1036,6 +1092,10 @@ class run_cache:
             self.mine = STATE_DIR / f"run-cache-{os.getpid()}"
             self.mine.mkdir(exist_ok=True)
             os.environ["RM_SELFTEST_CACHE_DIR"] = str(self.mine)
+            gone = sweep_dead_run_caches(STATE_DIR, mine=self.mine)
+            if gone:
+                print("run cache: removed %d dir(s) that killed runs left (%.1f MB)"
+                      % (len(gone), sum(b for _, b in gone) / 2 ** 20), file=sys.stderr)
         return self
 
     def __exit__(self, *exc):

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-17-run-cache-leak-sweep/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_run_cache_sweep.py"
+}

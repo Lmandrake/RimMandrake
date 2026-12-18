@@ -157,6 +157,11 @@ SELF_ITEMS = ("REAPER_", "SCRATCH_", "OPS_SCRATCH_", "TMP_SCRATCH_", "TMPREAP_")
 BLIND_RETRIES = 5
 PRESSURE_GB = 420.0         # ops_watch_rules' DISK_TWO_DAYS line
 TMP_IDLE_H = 6.0            # owner-authority brief 2026-11-03: a /tmp entry nothing inside was touched in 6 h may go
+# The seat TMPDIR backstop (design/specs/2026-12-17-reap-seat-tmp-backstop/boundary.md): a loose entry of
+# ~/.seat-tmp/<SEAT> that nothing inside was touched in 72 h may go, as the 3-day age of claude-seat-tmp.conf meant.
+# That tmpfiles rule never fired: it counts atime, which every walk of the tree keeps fresh; 58,704 such dirs held
+# 16.4 GB on 2026-12-17. The line guards a paused run's TMPDIR that no process holds; 72 h is that rule's own age.
+SEAT_TMP_IDLE_H = 72.0
 TMP_PRESSURE_GB = 4.0       # the TMP_FULL alarm's lines when ops_watch_rules.json cannot be read; the run starts
 TMP_PRESSURE_PCT = 80.0     # TMP_PRESSURE_MARGIN_PCT / _GB before them (tmp_pressure_lines)
 TMP_PRESSURE_MARGIN_PCT = 10.0  # OPS_TMP_DRAIN_RESTORE_JVCO: a trigger ON the alarm line drained only after the alarm fired
@@ -209,6 +214,23 @@ def tmp_root() -> Path | None:
     if v is not None:
         return Path(v) if v else None
     return None if os.environ.get("SCRATCH_REAP_ROOTS") is not None else Path("/tmp")
+
+
+def seat_tmp_roots() -> list[Path]:
+    """Each ~/.seat-tmp/<SEAT> dir under a reap root named .seat-tmp: the seat TMPDIR backstop's roots."""
+    out = []
+    for r in roots():
+        if r.name != ".seat-tmp":
+            continue
+        try:
+            out += sorted(Path(e.path) for e in os.scandir(r) if e.is_dir(follow_symlinks=False))
+        except OSError:
+            continue
+    return out
+
+
+def seat_tmp_idle_s() -> float:
+    return float(os.environ.get("SCRATCH_REAP_SEAT_TMP_IDLE_HOURS", SEAT_TMP_IDLE_H)) * 3600
 
 
 def corpus_roots() -> list[Path]:
@@ -3805,7 +3827,8 @@ def tmp_idle_s() -> float:
     return idle
 
 
-def sweep_tmp(ctx: Ctx, apply: bool, deadline: float) -> tuple[dict, list[dict]]:
+def sweep_tmp(ctx: Ctx, apply: bool, deadline: float, root: Path | None = None,
+              idle_s: float | None = None) -> tuple[dict, list[dict]]:
     """The /tmp backstop (TMP_SCRATCH_ENFORCE_MUTANTS_CLEAN_UP): what agents and tools write to literal /tmp paths,
     which no per-run TMPDIR reaches. A top-level entry of OUR uid goes when nothing inside it was touched for
     TMP_IDLE_H (the newest mtime/ctime of anything inside) and nothing holds it: no process uses,
@@ -3813,17 +3836,19 @@ def sweep_tmp(ctx: Ctx, apply: bool, deadline: float) -> tuple[dict, list[dict]]
     names, selftest fixtures (sweep_fixtures, 24 h) and anything holding a git repo or a save (the clone judgment,
     bundle unique first) are not this sweep's. Nothing is archived: /tmp is a tmpfs, lost whole at every reboot, so
     what sits there was never kept; the work that matters (repos, saves) goes the clone way instead.
+    root/idle_s: the seat TMPDIR backstop runs this same sweep on each ~/.seat-tmp/<SEAT> (seat_tmp_roots) at
+    SEAT_TMP_IDLE_H; there TMP_PROTECTED keeps the claude-<uid> session tree and the fixture list keeps selftest_ dirs.
     -> (summary, [one row per removal])."""
     out = {"root": None, "removed": 0, "bytes": 0, "young": 0, "held": 0, "work": 0, "skipped": 0, "deferred": 0,
            "errors": [], "failed": []}
-    tr = tmp_root()
+    tr = tmp_root() if root is None else root
     if tr is None or not tr.is_dir():
         return out, []
     out["root"] = str(tr)
     if ctx.global_holds():
         out["errors"].append("global holds: every /tmp entry kept: " + "; ".join(ctx.global_holds()[:2]))
         return out, []
-    idle, uid, done, pinned, batch = tmp_idle_s(), os.getuid(), [], [], 0.0
+    idle, uid, done, pinned, batch = tmp_idle_s() if idle_s is None else idle_s, os.getuid(), [], [], 0.0
     fixtures = set(fixture_dirs())
     try:
         names = sorted(os.listdir(tr))
@@ -3883,7 +3908,7 @@ def sweep_tmp(ctx: Ctx, apply: bool, deadline: float) -> tuple[dict, list[dict]]
                 _record_young(p, tree, keeps=False)
                 out["young"] += 1
                 continue
-        row = {"kind": "tmp", "path": str(p), "bytes": size, "age_h": round((ctx.now - newest) / 3600, 1),
+        row = {"kind": "tmp" if root is None else "seat-tmp", "path": str(p), "bytes": size, "age_h": round((ctx.now - newest) / 3600, 1),
                "verdict": "DELETE", "why": [f"nothing inside touched for {idle / 3600:g} h; no process, mount or borrower"]}
         if not apply:
             done.append(row)
@@ -4449,6 +4474,18 @@ def run(a, sd: Path) -> int:
     tmp_before = tmp_reading()
     tmp, tmp_rows = sweep_tmp(ctx, a.apply, start + a.max_seconds / 2 if a.max_seconds else 0)
     lap("tmp")
+    seat_tmp = {"roots": [], "removed": 0, "bytes": 0, "young": 0, "held": 0, "work": 0, "skipped": 0, "deferred": 0,
+                "errors": [], "failed": []}
+    for sr in seat_tmp_roots():
+        o, r = sweep_tmp(ctx, a.apply, start + a.max_seconds / 2 if a.max_seconds else 0, root=sr,
+                         idle_s=seat_tmp_idle_s())
+        seat_tmp["roots"].append(o["root"])
+        for k in ("removed", "bytes", "young", "held", "work", "skipped", "deferred"):
+            seat_tmp[k] += o[k]
+        seat_tmp["errors"] += o["errors"]
+        seat_tmp["failed"] += o["failed"]
+        tmp_rows += r
+    lap("seat_tmp")
     # the real run-dir root only on a real run (a test that sets its roots names RM_RUN_TMP_ROOT to get one)
     deadline = start + a.max_seconds if a.max_seconds else 0
     runs_tmp = {}
@@ -4456,15 +4493,17 @@ def run(a, sd: Path) -> int:
             os.environ.get("SCRATCH_REAP_ROOTS") is None or os.environ.get("RM_RUN_TMP_ROOT")):
         runs_tmp = sweep_run_tmp(deadline)
     lap("run_tmp")
-    if tmp_rows or tmp["errors"]:
+    if tmp_rows or tmp["errors"] or seat_tmp["errors"]:
         rotate(sd / "tmp_runs.jsonl")
         with open(sd / "tmp_runs.jsonl", "a") as f:
-            f.write(json.dumps({"ts": stamp, "apply": a.apply, "summary": tmp, "rows": tmp_rows}) + "\n")
+            f.write(json.dumps({"ts": stamp, "apply": a.apply, "summary": tmp, "seat_tmp": seat_tmp,
+                                "rows": tmp_rows}) + "\n")
     orphans = prune_orphan_bundles() if a.apply and os.environ.get("SCRATCH_REAP_ROOTS") is None else {}
     lap("orphans")
     rows = judge_all(ctx)
     lap("judge")
-    failures: list[str] = list(fixtures.get("failed", [])) + list(tmp.get("failed", []))   # judged gone, would not go
+    failures: list[str] = list(fixtures.get("failed", [])) + list(tmp.get("failed", [])) \
+        + list(seat_tmp["failed"])                                                            # judged gone, would not go
     freed, deferred = 0, 0
     if a.apply:
         freed, deferred = apply_rows(rows, ctx, a.max_seconds, failures, start)
@@ -4488,7 +4527,7 @@ def run(a, sd: Path) -> int:
                                  for r in done], indent=1))
         if root:
             acts_append(root, {"ts": local_ts(), "kind": "scratch-expiry-run", "path": f"{len(done)} scratch path(s)",
-                               "size": freed + (tmp["bytes"] if a.apply else 0), "archive": str(dest), "manifest": str(m),
+                               "size": freed + (tmp["bytes"] + seat_tmp["bytes"] if a.apply else 0), "archive": str(dest), "manifest": str(m),
                                "verify": "every path re-judged immediately before rmtree",
                                "evidence": str(sd / "runs.jsonl")})
     counts = {}
@@ -4502,6 +4541,7 @@ def run(a, sd: Path) -> int:
            "blind_dirs": len(ctx.borrows.blind), "other_uid_procs": ctx.live.other_uid,
            "refused_bytes": sum(r["bytes"] or 0 for r in rows if r["verdict"] == "REFUSE"),
            "tmp": dict(tmp, errors=tmp["errors"][:5], before=tmp_before, after=tmp_reading()), "run_tmp": runs_tmp,
+           "seat_tmp": dict(seat_tmp, errors=seat_tmp["errors"][:5], failed=seat_tmp["failed"][:5]),
            "orphan_bundles": orphans, "phase_s": phase_s,
            "archive_root_error": (_ARCHIVE_ROOT or (None, None))[1],
            "borrow_walks": {"n": len(ctx.borrow_walks), "s": round(sum(ctx.borrow_walks), 1),
@@ -4525,6 +4565,7 @@ def run(a, sd: Path) -> int:
         report(rows, a, sd, freed)
         print(f"selftest fixtures: {fixtures}")
         print(f"/tmp backstop: {dict(tmp, errors=tmp['errors'][:3])}")
+        print(f"seat TMPDIR backstop: {dict(seat_tmp, errors=seat_tmp['errors'][:3])}")
         for command, timing in rec.get("child_commands", {}).items():
             print(f"child {command}: {timing['seconds']:.6f} s over {timing['calls']} call(s)")
         for f in failures:      # the journal keeps these; last_run.json is overwritten by the next run

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-17-reap-seat-tmp-backstop/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_scratch_reap_seat_tmp.py"
+}
