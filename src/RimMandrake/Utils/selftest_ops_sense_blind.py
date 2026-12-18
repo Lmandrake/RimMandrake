@@ -456,9 +456,15 @@ def _share_guard():
 
 def _share_cases(name, prefixes):
     r = _share_guard()
-    rows = [ln for ln in r.stdout.splitlines() if ln.split(" ", 1)[-1].startswith(prefixes)]
-    check("%s: the guard's cases pass" % name, rows and all(ln.startswith("PASS ") for ln in rows),
-          "rc=%s %s" % (r.returncode, "\n".join(ln for ln in rows if not ln.startswith("PASS "))[:600] or r.stderr[-300:]))
+    lines = r.stdout.splitlines()
+    last = (r.stdout.strip().splitlines() or [""])[-1]
+    done = (r.returncode == 0 and last == "ALL PASS") or (r.returncode == 1 and last.startswith("FAILED: "))
+    rows = [ln for ln in lines if ln.split(" ", 1)[-1].startswith(prefixes)]
+    seen = {p for p in prefixes if any(ln.split(" ", 1)[-1].startswith(p) for ln in rows)}
+    ok = bool(done and seen == set(prefixes) and all(ln.startswith("PASS ") for ln in rows))
+    check("%s: the guard's cases pass" % name, ok,
+          "rc=%s last=%r seen=%s %s" % (r.returncode, last, sorted(seen),
+                                        "\n".join(ln for ln in rows if not ln.startswith("PASS "))[:600] or r.stderr[-300:]))
 
 
 def t_the_share_counts_chosen_commits():
@@ -466,9 +472,37 @@ def t_the_share_counts_chosen_commits():
     _share_cases("the-share-counts-chosen-commits", ("records:", "mixed:", "process:"))
 
 
+def _probe_share_cases(proc, prefixes):
+    """Run _share_cases against a synthetic guard result without printing or mutating FAILS; -> bool (passed)."""
+    global check
+    saved_r, saved_check = dict(_SHARE), check
+    seen = []
+    _SHARE["r"] = proc
+    check = lambda name, cond, detail="": seen.append(bool(cond))
+    try:
+        _share_cases("probe", prefixes)
+    finally:
+        check = saved_check
+        _SHARE.clear()
+        _SHARE.update(saved_r)
+    return len(seen) == 1 and seen[0]
+
+
 def t_the_share_target_waits_while_no_mod_may_run():
     """With mod_pipeline.mods_at_once 0 the share's target reads not applicable and no flag rises."""
     _share_cases("the-share-target-waits-while-no-mod-may-run", ("no mods:", "unread:"))
+    crashed = subprocess.CompletedProcess([], 1, "PASS no mods: the share is still read\n", "Traceback: boom\n")
+    late_crash = subprocess.CompletedProcess([], 1, "PASS no mods: ok\nPASS unread: ok\n", "Traceback: late boom\n")
+    missing_prefix = subprocess.CompletedProcess([], 0, "PASS no mods: the share is still read\nALL PASS\n", "")
+    other_failed = subprocess.CompletedProcess(
+        [], 1, "FAIL records: bad\nPASS no mods: ok\nPASS unread: ok\nFAILED: records: bad\n", "")
+    check("the-share-target-waits-while-no-mod-may-run: _share_cases fails when the guard crashes mid-run",
+          not _probe_share_cases(crashed, ("no mods:", "unread:"))
+          and not _probe_share_cases(late_crash, ("no mods:", "unread:")))
+    check("the-share-target-waits-while-no-mod-may-run: _share_cases fails when a required prefix is missing",
+          not _probe_share_cases(missing_prefix, ("no mods:", "unread:")))
+    check("the-share-target-waits-while-no-mod-may-run: _share_cases passes its own group when another group failed cleanly",
+          _probe_share_cases(other_failed, ("no mods:", "unread:")))
 
 
 def main():

@@ -105,8 +105,8 @@ commit(["src/RimMandrake/Pyrelands/Defs/A.xml"], "Pyrelands: mod work", NOW - 2 
 commit(["src/RimMandrake/Pyrelands/Source/B.cs"], "Pyrelands: more mod work", NOW - 3 * DAY)
 commit(["src/RimMandrake/Pyrelands/Defs/C.xml", "infrastructure/state/ledger/events/BENCH.jsonl"],
        "Pyrelands: mod work and its ledger line", NOW - 4000)
-commit(["src/RimMandrake/Utils/tool.py", "infrastructure/state/ledger/events/BENCH.jsonl"],
-       "tool: process work and its ledger line", NOW - 5000)
+commit(["src/RimMandrake/Utils/tool.py", "infrastructure/state/ledger/events/BENCH.jsonl", "observed/snapshot.json"],
+       "tool: process work beside ledger and non-process record files", NOW - 5000)
 mix = process()
 m7 = mix["process.share_7d"]
 m24 = mix["process.share_24h"]
