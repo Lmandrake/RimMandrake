@@ -79,8 +79,6 @@ def read_definition(metric, repo=REPO):
         for idx, line in enumerate(lines, start=1):
             if quoted_rx.search(line):
                 snippet = " ".join(line.strip().split())
-                if len(snippet) > 200:
-                    snippet = snippet[:197] + "..."
                 return {"text": snippet, "source": "%s:%d" % (rel, idx)}
     return None
 
