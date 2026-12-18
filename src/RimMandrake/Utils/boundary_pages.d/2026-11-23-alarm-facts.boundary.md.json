@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-alarm-facts/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_incident_packet.py"
+}

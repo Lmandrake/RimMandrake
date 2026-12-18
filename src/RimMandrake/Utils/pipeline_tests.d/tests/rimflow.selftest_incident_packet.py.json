@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_incident_packet.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/incident_packet.py",
+    "src/RimMandrake/rimflow/role_launch.py",
+    "src/RimMandrake/rimflow/spend_talk.py",
+    "design/specs/2026-11-23-alarm-facts/boundary.md"
+  ]
+}

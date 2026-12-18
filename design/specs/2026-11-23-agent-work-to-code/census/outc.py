@@ -1,5 +1,6 @@
 import json,glob,os,re,sys
-sys.path.insert(0,'/home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIND_AGENT_WORK_THAT_PYTHON_CAN_DO_TOKEN_FREE.det/src/RimMandrake/rimflow')
+_REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(_REPO, "src", "RimMandrake", "rimflow"))
 import role_launch as rl
 cut=1795492604-7*86400
 for role in('operations','conductor','designer'):

@@ -952,7 +952,7 @@ def _door_lines(role, unit):
 
 
 def prompt(role, mode, trigger, reading, budget, cap, spent, unit, rows=None, reasons=None,
-           scope=None, root=None):
+           scope=None, root=None, packets=None):
     """The launch message. Every role is spend-blind (owner 2026-11-16): no message states its budget, cap or spend. Only
     a `token_aware: true` role (Operations; the Conductor, owner 2026-10-31) is told the ACCOUNT's reading; every other
     role is token-blind (owner 2026-10-27): its message carries no runway, week, budget or cap,
@@ -974,6 +974,8 @@ def prompt(role, mode, trigger, reading, budget, cap, spent, unit, rows=None, re
         # the alarm rows and the instructions that apply, so the run does not spend turns finding them
         # (OPS_ROLE_SHRINK_RUN_COST; `scope_by_mode` is schedule data)
         lines += ["The alarms this run covers (ops_watch status.json, at launch):"] + list(rows)
+    if mode == "alarm" and packets:
+        lines += ["Incident packets (gathered from code and ops_watch before launch; Plan and Trigger are yours):"] + list(packets)
     if reasons:
         # a re-run of a rejected stage close: every reason in full (RELENTLESS_ROLE_LAUNCH_HARDEN_CAUSE_BOOK; the
         # trigger above carries at most four, cut to 400 characters)
@@ -1872,6 +1874,7 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                     due.append({"key": "alarm " + fresh[0], "slot": None, "first": False, "mode": "alarm",
                                 "cap": cfg.get("run_token_cap"), "seen": fresh,
                                 "rows": alarm_rows((reading_cache["s"] or {}).get("alarms"), fresh),
+                                "packets": (obs.get("alarm_packets") or alarm_packets)(reading_cache["s"], fresh),
                                 "item": role["ledger_item"] if item.startswith(ALARM_KEY_PREFIX) else item,
                                 "trigger": "ops_watch alarm " + ", ".join(fresh)})
         rs["done"] = {k: v for k, v in rs["done"].items() if k[:10] >= day_of(now - 2 * 86400)}
@@ -2033,7 +2036,7 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
         # built before anything is consumed: a raise here leaves the slot due (review V, V7)
         message = prompt(cfg, job["mode"], job["trigger"], r, budget, job["cap"] or 0, spent, unit,
                          rows=job.get("rows"), reasons=job.get("reasons"),
-                         scope=launch_scope(job))
+                         scope=launch_scope(job), packets=job.get("packets"))
         if packet:
             message += "\n\n" + packet
         # the record the run owes and the program that reads it at its end (act_record.py; census gaps 3 and 4)
@@ -2235,6 +2238,17 @@ def alarm_rows(alarms, keys):
         out.append("- %s = %s: %s (since %s, reading %s)" % (k, aid, str(a.get("title") or ""),
                                                               a.get("since"), told.get("v")))
     return out
+
+
+def alarm_packets(status, keys):
+    """Gather incident packets for alarm launch briefs; returns [] under isolated selftest without RM_OPS_WATCH_DIR."""
+    if os.environ.get("RM_UNDER_SELFTEST") and not os.environ.get("RM_OPS_WATCH_DIR"):
+        return []
+    try:
+        import incident_packet as IP
+        return IP.alarm_packets(status, keys)
+    except Exception:  # noqa: BLE001 - packet failure never blocks an alarm launch
+        return []
 
 
 def alarm_reading(alarms):

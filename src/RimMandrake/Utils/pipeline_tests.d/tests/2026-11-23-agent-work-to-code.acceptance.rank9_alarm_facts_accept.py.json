@@ -1,0 +1,9 @@
+{
+  "test": "design/specs/2026-11-23-agent-work-to-code/acceptance/rank9_alarm_facts_accept.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/incident_packet.py",
+    "src/RimMandrake/rimflow/spend_talk.py",
+    "design/specs/2026-11-23-alarm-facts/boundary.md"
+  ]
+}
