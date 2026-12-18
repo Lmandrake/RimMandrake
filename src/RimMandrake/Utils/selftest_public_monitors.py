@@ -141,13 +141,15 @@ def _fixture(root):
 
 
 SOLO = {"state": {"key": "running", "model": "claude-fable-5-2"}, "run": {"name": "FlowWorks-20261218T055626Z"},
-        "commit": {"time": 1797619000, "subject": "his words: secret plan"},
+        "commit": {"time": 1797619000, "subject": "plain commit sentinel\nhis words: secret plan"},
         "sessions": {"rows": [{}, {}]}, "bars": {"rows": [{"state": "passing"}, {"state": "working"}]},
-        "walk": {"needed": True}, "owner": {"inbox": [{"title": "Lukas private note owner@example.com"}]},
-        "progress": {"lines": ["Zebracornia notes at /home/mandrake/secret"]}, "now": 1797620000}
+        "walk": {"needed": True},
+        "owner": {"inbox": [{"title": "Lukas private note owner@example.com"}, {"title": "plain inbox sentinel"}]},
+        "progress": {"lines": ["Zebracornia notes at /home/mandrake/secret", "plain progress sentinel"]},
+        "now": 1797620000}
 MATS = {"mods": [{"label": "Graffiti Framework", "version": "0.1.0", "column": "passed", "status": "waiting",
                   "stage_text": "x", "bars_met": 47, "bars_total": 47, "held": False, "last_move": "Sun Dec 6",
-                  "questions": "his words: plant me", "tokens": 9223164}]}
+                  "questions": "plain question sentinel\nhis words: plant me", "tokens": 9223164}]}
 GAMES = {"games": [{"game": "a", "state": "FREE", "line": "ArchBig: FREE", "path": "/mnt/d/ClaudeWork/x"}]}
 
 
@@ -174,7 +176,8 @@ def test_build(tmp):
     check(all(v == "made" for v in res.values()), "every page is made from the planted world: %s" % res)
     allpages = "\n".join((site / f).read_text() for f in os.listdir(site))
     for bad in ["lukasprime", "stevenacct", "Zebracornia", "owner@example.com", "/home/mandrake", "/mnt/d",
-                "10.0.0.5", "prolite", "secret plan", "plant me", "9223164", "Steven", "pid 42", "Lukas private",
+                "10.0.0.5", "prolite", "secret plan", "plain commit sentinel", "plant me", "plain question sentinel",
+                "plain progress sentinel", "plain inbox sentinel", "9223164", "Steven", "pid 42", "Lukas private",
                 "spend.daily_usd", "cost.tokens", "99999"]:
         check(bad not in allpages, "planted %r is on no page" % bad)
     fleet = (site / "fleet.html").read_text()
@@ -186,6 +189,8 @@ def test_build(tmp):
     check("1 of 2 passing" in solo and "needed" in solo, "solo bars and walk read from their fields")
     ops = (site / "ops.html").read_text()
     check("DISK_LOW" in ops and "RUNWAY_LOW" not in ops, "a per-account alarm is left off, a machine alarm shown")
+    check("runway" not in ops and "rising" not in ops and "an account" not in ops,
+          "per-account flags, KPI readings and headline are left off (not merely scrubbed)")
     check("accounts.fleet_burn_pct_h" in ops, "a fleet-wide accounts reading (no name) is kept")
     return now, site
 
@@ -357,8 +362,23 @@ def test_push_and_readback(tmp):
             lp = json.loads((state_dir / "last_push.json").read_text())
             check(rc == 0 and lp["ok"] and pushed["gen"] == int(now),
                   "matching read-back exits 0 and writes pushed.json: rc=%s pushed=%s" % (rc, pushed))
-    check(bool(seen_argvs) and all("--delete" not in a for a in seen_argvs),
-          "rsync never passes --delete: %s" % seen_argvs[:1])
+    def _rsync_paths(argv):
+        paths, skip = [], False
+        for tok in argv[1:]:
+            if skip:
+                skip = False
+            elif tok == "-e":
+                skip = True
+            elif not tok.startswith("-"):
+                paths.append(tok)
+        return paths
+
+    expected_paths = [str(site) + "/", env["RM_PUBLIC_MONITORS_DEST"]]
+    check(bool(seen_argvs) and all(
+        a[0] == "rsync" and all(not x.startswith("--delete") and x != "--del" for x in a)
+        and _rsync_paths(a) == expected_paths
+        for a in seen_argvs),
+        "rsync sends only the monitors folder with no delete flag: %s" % seen_argvs[:1])
 
 
 def test_untracked_import_failure_blocks_build(tmp):
