@@ -603,8 +603,11 @@ def push(site, now, state_dir):
     except subprocess.TimeoutExpired:
         return False, "COULD NOT PUSH: rsync gave no answer in 300 s"
     if r.returncode != 0:
-        tail = (r.stderr.strip().splitlines() or ["no message"])[-1]
-        return False, "COULD NOT PUSH: rsync exit %d (%s)" % (r.returncode, tail[:200])  # cut-ok: one stderr line in a status line; the whole run is in the journal
+        # ssh's own line names the cause (a refused key, an unknown host); rsync's trailer only says "code 255".
+        lines = [x.strip() for x in r.stderr.replace("\r", "").splitlines() if x.strip()]
+        cause = next((x for x in lines if not x.lower().startswith("rsync")), lines[-1] if lines else "no message")
+        cause = re.sub(r"^\S+@\S+:\s*", "", cause)        # the login name is not for a status line
+        return False, "COULD NOT PUSH: rsync exit %d (%s)" % (r.returncode, cause[:200])  # cut-ok: one stderr line in a status line; the whole run is in the journal
     try:
         req = urllib.request.Request(url + "/status.json?t=%d" % now, headers={"Cache-Control": "no-cache"})
         with urllib.request.urlopen(req, timeout=60) as resp:

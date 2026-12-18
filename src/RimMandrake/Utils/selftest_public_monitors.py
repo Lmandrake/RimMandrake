@@ -321,6 +321,15 @@ def test_push_and_readback(tmp):
             check(rc == 3 and not lp["ok"] and "COULD NOT PUSH" in lp["line"],
                   "main exits 3 and records rsync failure in last_push.json: rc=%s lp=%s" % (rc, lp))
             check(not (state_dir / "pushed.json").exists(), "main leaves pushed.json absent on rsync failure")
+        # 1b. the cause names ssh's own line, not rsync's generic trailer (seen live 2026-12-18: exit 255)
+        def rsync_auth(argv, **_kw):
+            return SimpleNamespace(returncode=255, stdout="", stderr=(
+                "u@h: Permission denied (publickey,password).\r\nrsync: connection unexpectedly closed (0 bytes "
+                "received so far) [sender]\nrsync error: unexplained error (code 255) at io.c(303) [sender=3.5.2]\n"))
+        with patch.object(PM.subprocess, "run", rsync_auth):
+            ok, line = PM.push(str(site), now, str(state_dir))
+            check(not ok and "Permission denied" in line and "u@h" not in line,
+                  "a refused login names ssh's cause, scrubbed: %s" % line)
         # 2. read-back error -> no pushed.json
         def open_err(_req, timeout=60):
             raise OSError("network unreachable")
