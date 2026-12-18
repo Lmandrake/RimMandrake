@@ -3,7 +3,9 @@
 
 Covers every promise on design/specs/2026-11-23-one-test-call/boundary.md plus planted-fault cases.
 """
+import contextlib
 import hashlib
+import io
 import os
 import subprocess
 import sys
@@ -82,9 +84,14 @@ def _snap(d):
 
 def t_the_tree_is_as_it_was():
     d = _make_repo()
+    # Stage notes.txt and add a further unstaged edit so both the git index and working tree have changes.
+    _git(d, "add", "notes.txt")
+    with open(os.path.join(d, "notes.txt"), "a", encoding="utf-8") as fh:
+        fh.write("unstaged after stage\n")
     p_good = _make_patch(2, 9)
     p_stale = _make_patch(77, 78)
     before = _snap(d)
+    assert "MM notes.txt" in before[1], before[1]
     r = RG.redgreen(d, CMD, faults=[p_good, p_stale])
     assert r["answer"] == "COULD_NOT_LOOK", r
     assert _snap(d) == before, "tree or index changed after redgreen"
@@ -133,8 +140,30 @@ def t_each_leg_names_its_build():
     r = RG.redgreen(d, CMD, reads_build=["m.dll", "gone.dll"])
     assert head in r["parent"]["tree"], r["parent"]["tree"]
     assert "work" in r["work"]["tree"].lower(), r["work"]["tree"]
+    assert r["parent"]["build"] == {"m.dll": "absent", "gone.dll": "absent"}, r["parent"]["build"]
     assert r["work"]["build"] == {"m.dll": h, "gone.dll": "absent"}, r["work"]["build"]
     assert r["answer"] == "COULD_NOT_LOOK", r
+
+    # When m.dll exists in both parent and work with distinct bytes, each leg reports its own SHA-256 and passes.
+    d2 = _make_repo()
+    with open(os.path.join(d2, "m.dll"), "wb") as fh:
+        fh.write(b"parent build")
+    _git(d2, "add", "m.dll")
+    _git(d2, "commit", "-qm", "add dll")
+    with open(os.path.join(d2, "m.dll"), "wb") as fh:
+        fh.write(b"work build")
+    h_parent = hashlib.sha256(b"parent build").hexdigest()
+    h_work = hashlib.sha256(b"work build").hexdigest()
+    head2 = _git(d2, "rev-parse", "HEAD").strip()[:10]
+    p_catch = _make_patch(2, 9)
+    r2 = RG.redgreen(d2, CMD, faults=[p_catch], reads_build=["m.dll"])
+    assert r2["answer"] == "RED_THEN_GREEN", r2
+    assert head2 in r2["parent"]["tree"], r2["parent"]["tree"]
+    assert "work" in r2["work"]["tree"].lower(), r2["work"]["tree"]
+    assert os.path.basename(p_catch) in r2["faults"][0]["tree"], r2["faults"][0]["tree"]
+    assert r2["parent"]["build"] == {"m.dll": h_parent}, r2["parent"]["build"]
+    assert r2["work"]["build"] == {"m.dll": h_work}, r2["work"]["build"]
+    assert r2["faults"][0]["build"] == {"m.dll": h_work}, r2["faults"][0]["build"]
 
 
 def t_parent_red_work_green_gives_red_then_green():
@@ -192,6 +221,35 @@ def t_failing_lines_extracted_not_whole_output():
     assert r["work"]["lines"] == [], r["work"]["lines"]
 
 
+def t_live_check_refuses_game_loaded_faults():
+    d = _make_repo()
+    with open(os.path.join(d, "Mod.cs"), "w", encoding="utf-8") as fh:
+        fh.write("class M {\n    int X = 2;\n}\n")
+    _git(d, "add", "Mod.cs")
+    _git(d, "commit", "-qm", "add cs")
+    fd, p_cs = tempfile.mkstemp(prefix="rg_cs_fault_", suffix=".patch")
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write("--- a/Mod.cs\n+++ b/Mod.cs\n@@ -1,3 +1,3 @@\n class M {\n-    int X = 2;\n+    int X = 9;\n }\n")
+
+    before = _snap(d)
+    r = RG.redgreen(d, CMD, faults=[p_cs], live_check=True)
+    assert r["answer"] == "COULD_NOT_LOOK", r
+    assert r["faults"][0]["verdict"] == "could_not_look", r["faults"][0]
+    assert "game-loaded" in r["faults"][0]["why"].lower(), r["faults"][0]
+    assert _snap(d) == before, "tree changed despite live_check refusal"
+
+    # CLI --live-check must also refuse game-loaded faults with exit code 2.
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = RG.main(["--root", d, "--fault", p_cs, "--live-check", "--"] + CMD)
+    assert rc == 2 and "COULD_NOT_LOOK" in buf.getvalue(), (rc, buf.getvalue())
+
+    # Non-game-loaded faults (.py) still run cleanly under live_check=True.
+    p_py = _make_patch(2, 9)
+    r_py = RG.redgreen(d, CMD, faults=[p_py], live_check=True)
+    assert r_py["answer"] == "RED_THEN_GREEN" and r_py["faults"][0]["verdict"] == "red", r_py
+
+
 def main():
     tests = [
         t_the_tree_is_as_it_was,
@@ -201,6 +259,7 @@ def main():
         t_overlay_applies_new_test_to_parent,
         t_shares_planting_code_with_red_seen,
         t_failing_lines_extracted_not_whole_output,
+        t_live_check_refuses_game_loaded_faults,
     ]
     for fn in tests:
         fn()
