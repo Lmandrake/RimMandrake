@@ -36,7 +36,7 @@ namespace RimMandrake.Ignition
         public float columnX;
         /// <summary>the column's centre z (cells)</summary>
         public float columnZ;
-        /// <summary>the far-face heat of the wall that stands in the cell (HotWallState.FarFaceHeat, 0..100)</summary>
+        /// <summary>the far-face heat of the wall that stands in the cell (RM_HotWallRule heat, 0..100)</summary>
         public float[] wallFarHeat;
         /// <summary>the drawn shimmer strength over the cell, 0 none</summary>
         public float[] shimmer;

@@ -1,9 +1,8 @@
 // Pure C# contract-invariant kernels supporting T_KERNEL_AND_CENSUS (design/concepts/Ignition/contracts.md & tree.json):
 //   - Blast & flash event deduplication across save/load (AirWave contract)
-//   - Breathing warning-before-collapse episode latch & clean-air recovery (BreathingHarm contract)
-//   - Ash burial payload identity & material separation tracker (AshAndBurn contract)
-//   - Hot wall bounded conduction & cooling (IgnitionLaw / hot_wall)
-//   - Safe-black eligibility check (black is safe only when burned, cooled, reachable, breathable)
+//   - Gust bound and declared gas source split (Wind and GasSource contracts)
+//   - What "recently burned" means and how a burn's actor is named (AshAndBurn contract)
+//   - Safe-black eligibility and the fire flee's and smoke retreat's refuge pick
 // Zero Verse/UnityEngine dependencies.
 using System;
 using System.Collections.Generic;
@@ -57,128 +56,6 @@ namespace RimMandrake.Ignition
         }
     }
 
-    public struct BreathingEpisodeState
-    {
-        public double LungDose;     // [0, 1], collapse >= 0.85, death >= 1.0
-        public double EyeIrritation; // [0, 1]
-        public bool WarningLatched;
-        public int WarningsIssued;
-    }
-
-    /// <summary>
-    /// Tracks pawn breathing dose, eye irritation, and warning episode latching (BreathingHarm contract).
-    /// Warning fires strictly before collapse; latch survives reload and clears only after recovery in clean air;
-    /// lungless pawns take zero lung dose; goggles protect eyes independently of mask seal.
-    /// </summary>
-    public static class RM_BreathingKernel
-    {
-        public const double WarningThreshold = 0.28;
-        public const double RecoveryThreshold = 0.08;
-        public const double CollapseThreshold = 0.85;
-
-        public static bool StepPawn(
-            ref BreathingEpisodeState state,
-            double headSmokeDensity,
-            double irritancy,
-            bool hasLungs,
-            double maskProtection,
-            double eyeProtection,
-            bool isVanillaHarmlessBlindSmoke,
-            RM_IgnitionSettingsData settings = null)
-        {
-            if (settings != null && !settings.BreathingAndEyesEnabled)
-            {
-                // Safely clear residuals when feature is off.
-                state.LungDose = Math.Max(0.0, state.LungDose - 0.05);
-                state.EyeIrritation = Math.Max(0.0, state.EyeIrritation - 0.08);
-                if (state.LungDose <= RecoveryThreshold) state.WarningLatched = false;
-                return false;
-            }
-
-            double dangerScale = settings != null ? Math.Max(0.0, (double)settings.SmokeDangerScale) : 1.0;
-            double effDensity = Math.Max(0.0, headSmokeDensity);
-            double effIrritancy = Math.Max(0.0, irritancy);
-            double maskFactor = 1.0 - IgnitionMath.Clamp(maskProtection, 0.0, 0.95);
-            double eyeFactor = 1.0 - IgnitionMath.Clamp(eyeProtection, 0.0, 1.0);
-
-            if (hasLungs && !isVanillaHarmlessBlindSmoke && effDensity > IgnitionMath.VisibleThreshold)
-            {
-                state.LungDose = IgnitionMath.Clamp(state.LungDose + effDensity * effIrritancy * 0.22 * dangerScale * maskFactor, 0.0, 1.0);
-            }
-            else if (!hasLungs)
-            {
-                state.LungDose = 0.0;
-            }
-            else
-            {
-                state.LungDose = Math.Max(0.0, state.LungDose - 0.03);
-            }
-
-            if (effDensity > IgnitionMath.VisibleThreshold && effIrritancy > 0.0)
-            {
-                state.EyeIrritation = IgnitionMath.Clamp(state.EyeIrritation + effDensity * effIrritancy * 0.35 * eyeFactor, 0.0, 1.0);
-            }
-            else
-            {
-                state.EyeIrritation = Math.Max(0.0, state.EyeIrritation - 0.06);
-            }
-
-            bool emittedWarningNow = false;
-            if (hasLungs && !state.WarningLatched && state.LungDose >= WarningThreshold)
-            {
-                state.WarningLatched = true;
-                state.WarningsIssued++;
-                emittedWarningNow = true;
-            }
-            else if (state.WarningLatched && state.LungDose <= RecoveryThreshold)
-            {
-                state.WarningLatched = false;
-            }
-
-            return emittedWarningNow;
-        }
-    }
-
-    public struct HotWallState
-    {
-        public double FarFaceHeat; // [0, 100] bounded heat units
-        public bool AirSealed;     // always true for an intact wall
-    }
-
-    /// <summary>Bounded heat conduction through stone/metal walls without leaking smoke/air.</summary>
-    public static class RM_HotWallKernel
-    {
-        public const double MaxWallHeat = 100.0;
-        public const double IgnitionHeatThreshold = 70.0;
-
-        public static void StepWall(
-            ref HotWallState wall,
-            double nearSideFireHeat,
-            double conductivity, // e.g. 0.14 stone, 0.24 metal
-            RM_IgnitionSettingsData settings = null)
-        {
-            wall.AirSealed = true;
-            if (settings != null && !settings.HotWallsEnabled)
-            {
-                wall.FarFaceHeat = Math.Max(0.0, wall.FarFaceHeat - 6.0);
-                return;
-            }
-
-            double gain = Math.Max(0.0, nearSideFireHeat) * IgnitionMath.Clamp(conductivity, 0.0, 0.5);
-            double cooling = 2.5 + 0.08 * wall.FarFaceHeat;
-            wall.FarFaceHeat = IgnitionMath.Clamp(wall.FarFaceHeat + gain - cooling, 0.0, MaxWallHeat);
-        }
-
-        public static bool CanIgniteTouchingFuel(HotWallState wall, double fuelFlammability, int distanceCells, RM_IgnitionSettingsData settings = null)
-        {
-            if (settings != null && !settings.HotWallsEnabled) return false;
-            if (distanceCells > 1 || fuelFlammability <= 0.0) return false;
-            return wall.FarFaceHeat >= IgnitionHeatThreshold;
-        }
-    }
-
-    /// <summary>Pure rules for "The black is safe" (plan.md & sc_black): which spent cells qualify (blackSafe), and which
-    /// one a pawn fleeing a fire retreats to (Game/Black.cs).</summary>
     /// <summary>Small contract rules (contracts.md Wind and GasSource) that the game layer applies.</summary>
     public static class RM_ContractRules
     {
@@ -214,6 +91,8 @@ namespace RimMandrake.Ignition
         public static string Name(string actorId) => string.IsNullOrEmpty(actorId) ? "unknown" : actorId;
     }
 
+    /// <summary>Pure rules for "The black is safe" (plan.md & sc_black): which spent cells qualify (blackSafe), and which
+    /// one a pawn fleeing a fire retreats to (Game/Black.cs).</summary>
     public static class RM_BlackSafetyKernel
     {
         /// <summary>The route a pawn would walk is breathable: no cell after its start is unsafe (harmful air or flame). No

@@ -1376,56 +1376,6 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(!reloaded.TryAccept(""), "empty ID rejected");
             });
 
-            t.RunCase("contracts/breathing_warning_before_collapse_and_gear_isolation", () =>
-            {
-                var unprotected = new BreathingEpisodeState();
-                var masked = new BreathingEpisodeState();
-                var gogglesOnly = new BreathingEpisodeState();
-                var lungless = new BreathingEpisodeState();
-                var blindSmokePawn = new BreathingEpisodeState();
-
-                bool warnedBeforeCollapse = false;
-                for (int step = 0; step < 30; step++)
-                {
-                    bool w = RM_BreathingKernel.StepPawn(ref unprotected, 0.30, 1.0, hasLungs: true, maskProtection: 0.0, eyeProtection: 0.0, isVanillaHarmlessBlindSmoke: false);
-                    if (w && unprotected.LungDose < RM_BreathingKernel.CollapseThreshold)
-                        warnedBeforeCollapse = true;
-                    RM_BreathingKernel.StepPawn(ref masked, 0.30, 1.0, hasLungs: true, maskProtection: 0.75, eyeProtection: 0.0, isVanillaHarmlessBlindSmoke: false);
-                    RM_BreathingKernel.StepPawn(ref gogglesOnly, 0.30, 1.0, hasLungs: true, maskProtection: 0.0, eyeProtection: 1.0, isVanillaHarmlessBlindSmoke: false);
-                    RM_BreathingKernel.StepPawn(ref lungless, 0.30, 1.0, hasLungs: false, maskProtection: 0.0, eyeProtection: 0.0, isVanillaHarmlessBlindSmoke: false);
-                    RM_BreathingKernel.StepPawn(ref blindSmokePawn, 0.30, 1.0, hasLungs: true, maskProtection: 0.0, eyeProtection: 0.0, isVanillaHarmlessBlindSmoke: true);
-                }
-
-                TestRunner.AssertTrue(warnedBeforeCollapse, "warning must fire before collapse");
-                TestRunner.AssertEqual(1, unprotected.WarningsIssued, "latched episode emits exactly one warning");
-                TestRunner.AssertTrue(masked.LungDose < unprotected.LungDose, "mask must reduce lung dose");
-                TestRunner.AssertNear(0.0, gogglesOnly.EyeIrritation, 1e-12, "goggles protect eyes");
-                TestRunner.AssertNear(unprotected.LungDose, gogglesOnly.LungDose, 1e-12, "goggles alone do not protect lungs");
-                TestRunner.AssertNear(0.0, lungless.LungDose, 1e-12, "lungless pawn takes zero lung dose");
-                TestRunner.AssertNear(0.0, blindSmokePawn.LungDose, 1e-12, "vanilla harmless BlindSmoke adds zero lung dose");
-
-                // Recovery in clean air clears latch so an independent new episode can warn again
-                for (int step = 0; step < 50; step++)
-                    RM_BreathingKernel.StepPawn(ref unprotected, 0.0, 0.0, hasLungs: true, maskProtection: 0.0, eyeProtection: 0.0, isVanillaHarmlessBlindSmoke: false);
-                TestRunner.AssertTrue(!unprotected.WarningLatched, "clean air recovery clears warning latch");
-            });
-
-            t.RunCase("contracts/hot_wall_bounded_conduction_and_cooling", () =>
-            {
-                var wall = new HotWallState { FarFaceHeat = 0.0, AirSealed = true };
-                for (int i = 0; i < 40; i++)
-                    RM_HotWallKernel.StepWall(ref wall, nearSideFireHeat: 60.0, conductivity: 0.24);
-
-                TestRunner.AssertTrue(wall.AirSealed, "intact wall stays air-sealed");
-                TestRunner.AssertTrue(wall.FarFaceHeat >= RM_HotWallKernel.IgnitionHeatThreshold && wall.FarFaceHeat <= RM_HotWallKernel.MaxWallHeat, "bounded hot face");
-                TestRunner.AssertTrue(RM_HotWallKernel.CanIgniteTouchingFuel(wall, 1.0, distanceCells: 1), "touching fuel can ignite");
-                TestRunner.AssertTrue(!RM_HotWallKernel.CanIgniteTouchingFuel(wall, 1.0, distanceCells: 2), "distant fuel stays safe");
-
-                for (int i = 0; i < 50; i++)
-                    RM_HotWallKernel.StepWall(ref wall, nearSideFireHeat: 0.0, conductivity: 0.24);
-                TestRunner.AssertTrue(!RM_HotWallKernel.CanIgniteTouchingFuel(wall, 1.0, distanceCells: 1), "cooled wall stops igniting");
-            });
-
             t.RunCase("contracts/black_is_safe_conditions", () =>
             {
                 TestRunner.AssertTrue(RM_BlackSafetyKernel.IsSafeBlackCell(FuelKind.Burned, false, 0.05, 0.01, true), "cooled breathable reachable black is safe");
@@ -1508,18 +1458,9 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(plumes.OutdoorDensity(new Cell2(50, 50)) < 0.01, "AllOff clears residual plumes and emits none");
                 TestRunner.AssertTrue(rooms.GetOrCreateStore(1).Head < 0.15, "AllOff decays residual indoor smoke");
 
-                // 3. Blast dedup, Breathing, HotWall with AllOff: clean no-op & residual clearing
+                // 3. Blast dedup with AllOff: clean no-op
                 var dedup = new RM_BlastDeduplicator();
                 TestRunner.AssertTrue(!dedup.TryAccept("blast:999", allOff), "AllOff ignores blast aftermath");
-
-                var breath = new BreathingEpisodeState { LungDose = 0.4, EyeIrritation = 0.5, WarningLatched = true };
-                bool warned = RM_BreathingKernel.StepPawn(ref breath, 0.8, 1.0, true, 0.0, 0.0, false, allOff);
-                TestRunner.AssertTrue(!warned && breath.LungDose < 0.4 && breath.EyeIrritation < 0.5, "AllOff clears breathing residuals without warning");
-
-                var wall = new HotWallState { FarFaceHeat = 80.0, AirSealed = true };
-                RM_HotWallKernel.StepWall(ref wall, 100.0, 0.24, allOff);
-                TestRunner.AssertTrue(wall.FarFaceHeat < 80.0, "AllOff cools hot wall");
-                TestRunner.AssertTrue(!RM_HotWallKernel.CanIgniteTouchingFuel(wall, 1.0, 1, allOff), "AllOff blocks hot wall ignition");
             });
         }
     }

@@ -42,7 +42,7 @@ MAP_FIELDS = {
     "columnX": "float: the column's centre x (cells)",
     "columnZ": "float: the column's centre z (cells)",
     # heat (bars hot_wall, shimmer)
-    "wallFarHeat": "float[] map-sized: the far-face heat of the wall that stands in the cell (HotWallState.FarFaceHeat, 0..100)",
+    "wallFarHeat": "float[] map-sized: the far-face heat of the wall that stands in the cell (RM_HotWallRule heat, 0..100)",
     "shimmer": "float[] map-sized: the drawn shimmer strength over the cell, 0 none",
     # air (bars plumes, shelter, breathing, cover, fan, red_sun)
     "smokeHead": "float[] map-sized: smoke density at pawn head height, the ONE sample that draw, breath, eyes and sight read",

@@ -34,7 +34,7 @@ Conventions:
 | `columnStrength` | float: the local fire-weather column's strength now, 0 when there is none |
 | `columnX` | float: the column's centre x (cells) |
 | `columnZ` | float: the column's centre z (cells) |
-| `wallFarHeat` | float[] map-sized: the far-face heat of the wall that stands in the cell (HotWallState.FarFaceHeat, 0..100) |
+| `wallFarHeat` | float[] map-sized: the far-face heat of the wall that stands in the cell (RM_HotWallRule heat, 0..100) |
 | `shimmer` | float[] map-sized: the drawn shimmer strength over the cell, 0 none |
 | `smokeHead` | float[] map-sized: smoke density at pawn head height, the ONE sample that draw, breath, eyes and sight read |
 | `smokeOverhead` | float[] map-sized: smoke density above roof height (loose puffs passing overhead) |
