@@ -29,17 +29,24 @@ def t_the_line_is_72_hours(f):
     s = f["s"]
     ok(s.seat_tmp_idle_s() == 72 * 3600, "the-line-is-72-hours: the seat line is 72 h unless the env names "
                                          "another (%s)" % s.seat_tmp_idle_s())
+    os.environ["SCRATCH_REAP_SEAT_TMP_IDLE_HOURS"] = "2"
+    try:
+        ok(s.seat_tmp_idle_s() == 2 * 3600, "the-line-is-72-hours: SCRATCH_REAP_SEAT_TMP_IDLE_HOURS overrides "
+                                            "the seat line (%s)" % s.seat_tmp_idle_s())
+    finally:
+        os.environ.pop("SCRATCH_REAP_SEAT_TMP_IDLE_HOURS", None)
 
 
 def t_a_seat_root_is_swept(f):
     s = f["s"]
-    ok(s.seat_tmp_roots() == [f["bench"]], "a-seat-root-is-swept: each <SEAT> under a .seat-tmp root is a root, and "
-                                           "nothing under another root (%s)" % s.seat_tmp_roots())
+    ok(s.seat_tmp_roots() == f["seat_roots"],
+       "a-seat-root-is-swept: each <SEAT> dir under a .seat-tmp root is a root, and nothing under another root "
+       "or a non-dir under .seat-tmp (%s)" % s.seat_tmp_roots())
 
 
 def run_sweeps(f):
     """Make the entries, wait out the test's idle line, then one dry sweep and one --apply run of the whole reap."""
-    s, t, bench, seat_root = f["s"], f["t"], f["bench"], f["bench"].parent
+    s, t, bench = f["s"], f["t"], f["bench"]
     os.environ["SCRATCH_REAP_SEAT_TMP_IDLE_HOURS"] = str(IDLE / 3600)
     (bench / "rl_live_abc12345" / "sub").mkdir(parents=True)
     (bench / "rl_live_abc12345" / "sub" / "control.db").write_bytes(b"d" * 4096)
@@ -52,12 +59,7 @@ def run_sweeps(f):
     (bench / "saves" / "a.rws").write_text("<savegame/>")
     (bench / "used").mkdir()
     (bench / "freshinside" / "deep").mkdir(parents=True)
-    empty_seat = seat_root / "EMPTY_SEAT"
-    empty_seat.mkdir()
-    f["empty_seat"] = empty_seat
-    for i in range(1, 21):
-        extra = seat_root / f"SEAT_{i:02d}"
-        extra.mkdir()
+    for extra in f["extras"]:
         (extra / "old.txt").write_text("x")
     time.sleep(IDLE + 0.5)
     (bench / "freshinside" / "deep" / "new").write_text("now")
@@ -107,16 +109,20 @@ def t_the_run_records_the_seat_sweep(f):
        "the-run-records-the-seat-sweep: last_run.json counts all 22 roots, names up to 20 roots that lost entries "
        "(skipping an empty root), and counts the 22 removals (%s)" % st)
     mans = list((td / "archive").rglob("*.manifest.json"))
-    ok(mans and sum(1 for r in json.loads(mans[0].read_text()) if r["kind"] == "seat-tmp") == 22,
-       "the-run-records-the-seat-sweep: the manifest lists the 22 seat-tmp removals")
+    seat_rows = [r for r in json.loads(mans[0].read_text()) if r["kind"] == "seat-tmp"] if mans else []
+    seat_paths = {r["path"] for r in seat_rows}
+    ok(len(seat_rows) == 22 and {str(bench / "rl_live_abc12345"), str(bench / "loose.txt")} <= seat_paths,
+       "the-run-records-the-seat-sweep: the manifest lists the 22 seat-tmp removals including BENCH's dir and file")
 
 
 def main():
     td = Path(tempfile.mkdtemp(prefix="selftest_scratch_reap_seat_tmp_"))
     roots, seat_root, tmp = td / "roots", td / ".seat-tmp", td / "tmp"
-    bench = seat_root / "BENCH"
-    for d in (roots / "OTHER", bench, tmp, td / "transcripts", td / "archive"):
+    bench, empty_seat = seat_root / "BENCH", seat_root / "EMPTY_SEAT"
+    extras = [seat_root / f"SEAT_{i:02d}" for i in range(1, 21)]
+    for d in (roots / "OTHER", bench, empty_seat, *extras, tmp, td / "transcripts", td / "archive"):
         d.mkdir(parents=True)
+    (seat_root / "not_a_dir").write_text("loose file directly under .seat-tmp")
     os.environ.pop("SCRATCH_REAP_SEAT_TMP_IDLE_HOURS", None)
     os.environ.update(SCRATCH_REAP_ROOTS=os.pathsep.join([str(roots), str(seat_root)]), SCRATCH_REAP_TMP=str(tmp),
                       SCRATCH_REAP_SCAN=os.pathsep.join([str(roots), str(seat_root)]),
@@ -128,7 +134,8 @@ def main():
     import scratch_reap as s
     import selftest_scratch_reap_tmp as t
     s.proc_entries = t.own_tree
-    f = {"s": s, "t": t, "td": td, "bench": bench, "procs": []}
+    f = {"s": s, "t": t, "td": td, "bench": bench, "empty_seat": empty_seat, "extras": extras,
+         "seat_roots": sorted([bench, empty_seat, *extras]), "procs": []}
     try:
         t_the_line_is_72_hours(f)
         t_a_seat_root_is_swept(f)
