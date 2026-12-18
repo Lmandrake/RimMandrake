@@ -111,6 +111,14 @@ def t_lines_come_from_the_parser():
         subs(p)["note"].add_argument("second")
         return any("SECOND" in x.upper() for x in words(got(parsers={"rimflow": p})["text"], "note"))
     chk(positional, "lines-come-from-the-parser: a new required positional shows")
+
+    def remainder_last():
+        p = fake()
+        subs(p)["note"].add_argument("files", nargs="+")
+        subs(p)["note"].add_argument("rest", nargs=argparse.REMAINDER)
+        w = words(got(parsers={"rimflow": p})["text"], "note")
+        return w[-2] == "--" and "REST" in w[-1].upper() and any("FILES" in x.upper() for x in w[:-2])
+    chk(remainder_last, "lines-come-from-the-parser: an argparse.REMAINDER positional goes last, after --")
     chk(lambda: got()["could_not_look"] == [], "lines-come-from-the-parser: the four real tools are all read")
     chk(lambda: all(s in got()["text"] for s in ("./publish -m", "maturation.py red-seen", "lessons.py add", "--patch")),
         "lines-come-from-the-parser: publish, red-seen and lessons are there")

@@ -130,14 +130,14 @@ def _verb_parser(parser, verb):
 
 def _line(cmd, verb, p, posn, wanted, item, seat):
     """-> (the filled command, [(flag, why) that could not be put in it], the actions it used)."""
-    words, lost, used, last = [cmd] + ([verb] if verb else []), [], [], []
+    words, lost, used, last, tail = [cmd] + ([verb] if verb else []), [], [], [], []
     for a in p._actions:            # the positionals, in the parser's order
         if a.option_strings or isinstance(a, argparse._SubParsersAction):
             continue
         if a.nargs in ("?", "*") and a.dest not in posn:
             continue
         if a.nargs == argparse.REMAINDER:   # it takes every word after it: it goes last, after --
-            last[:0] = ["--", _word(posn.get(a.dest, _blank(a)), item, seat)]
+            tail.extend(["--", _word(posn.get(a.dest, _blank(a)), item, seat)])
             used.append(a)
             continue
         (last if a.nargs in ("*", "+") else words).append(_word(posn.get(a.dest, _blank(a)), item, seat))
@@ -164,7 +164,7 @@ def _line(cmd, verb, p, posn, wanted, item, seat):
         used.append(a)
         if _flag_takes_value(a):
             words.append(_word(_blank(a), item, seat))
-    return " ".join(words + last), lost, used
+    return " ".join(words + last + tail), lost, used
 
 
 def _help(a):
