@@ -445,13 +445,14 @@ namespace RimMandrake.Ignition.SelfTest
             return landings;
         }
 
-        /// <summary>The mean distance from source to touch-down over a lane's landings from its patches.</summary>
-        internal static double MeanLaneReach(List<LaneLanding> landings)
+        /// <summary>The mean distance from source to touch-down over a lane's landings from its patches (optionally restricted
+        /// to sources at or downwind of <paramref name="minSourceX"/> so patches of different widths face the same break geometry).</summary>
+        internal static double MeanLaneReach(List<LaneLanding> landings, int minSourceX = int.MinValue)
         {
             double sum = 0.0;
             int n = 0;
             foreach (LaneLanding l in landings)
-                if (l.Patch >= 0) { sum += l.Reach; n++; }
+                if (l.Patch >= 0 && l.Source.X >= minSourceX) { sum += l.Reach; n++; }
             TestRunner.AssertTrue(n > 0, "the source patch must touch down across the bare break");
             return sum / n;
         }
@@ -694,8 +695,10 @@ namespace RimMandrake.Ignition.SelfTest
                     double sum = 0, sum2 = 0, ms = 0, mb = 0;
                     for (ulong seed = 1; seed <= seeds; seed++)
                     {
-                        double a = MeanLaneReach(ComposedHeatLane(seed * 7919UL + 3UL, ws, new[] { small }, lit, lit + 1200));
-                        double b = MeanLaneReach(ComposedHeatLane(seed * 7919UL + 3UL, ws, new[] { big }, lit, lit + 1200));
+                        // Compare equal downwind column depths (both 2-3 cells upwind of receiverX) so big's extra upwind
+                        // columns do not inflate its mean reach by left-truncating short flights at receiverX.
+                        double a = MeanLaneReach(ComposedHeatLane(seed * 7919UL + 3UL, ws, new[] { small }, lit, lit + 1200), small[0]);
+                        double b = MeanLaneReach(ComposedHeatLane(seed * 7919UL + 3UL, ws, new[] { big }, lit, lit + 1200), big[0] + big[2] - small[2]);
                         ms += a; mb += b; sum += b - a; sum2 += (b - a) * (b - a);
                     }
                     double gap = sum / seeds, sd = Math.Sqrt(Math.Max(0.0, (sum2 - seeds * gap * gap) / (seeds - 1)));
@@ -939,19 +942,20 @@ namespace RimMandrake.Ignition.SelfTest
                 int tick = 0;
                 for (int s = 0; s < 30; s++, tick += IgnitionMath.AirStepTicks) k.Step(tick, breeze, fire);
                 int atEnd = Look(out int paintedAtEnd, out double reachAtEnd);
-                int peak = atEnd, peakPainted = paintedAtEnd, cloud = atEnd, lastCloud = atEnd, lastPainted = paintedAtEnd;
+                int peak = atEnd, peakPainted = paintedAtEnd, cloud = atEnd, lastPaintedCloud = atEnd, lastPainted = paintedAtEnd;
                 double reachAtPeak = reachAtEnd;
                 for (int s = 0; s < 150 && cloud > 0; s++, tick += IgnitionMath.AirStepTicks)
                 {
                     k.Step(tick, calm, null);
                     cloud = Look(out int painted, out double reach);
-                    if (cloud > 0) { lastCloud = cloud; lastPainted = painted; }
+                    if (painted > 0) { lastPaintedCloud = cloud; lastPainted = painted; }
                     if (cloud > peak) { peak = cloud; reachAtPeak = reach; }
                     peakPainted = Math.Max(peakPainted, painted);
                 }
                 TestRunner.AssertTrue(cloud == 0, $"the cloud clears within 150 steps of calm air ({cloud} cells left)");
-                TestRunner.AssertTrue(lastPainted <= 0.15 * peakPainted && lastPainted <= 0.15 * lastCloud,
-                    $"it ends by thinning away into sparse wisps: the last painted frame draws {lastPainted} cells, of a {peakPainted}-cell painted peak and a {lastCloud}-cell cloud");
+                TestRunner.AssertTrue(peakPainted > 0, "the calm cloud paints before it clears");
+                TestRunner.AssertTrue(lastPainted <= 0.15 * peakPainted && lastPainted <= 0.15 * lastPaintedCloud,
+                    $"it ends by thinning away into sparse wisps: the last painted frame draws {lastPainted} cells, of a {peakPainted}-cell painted peak and a {lastPaintedCloud}-cell cloud");
                 TestRunner.AssertTrue(peak >= 1.3 * atEnd, $"the cloud widens after its fire goes out ({atEnd} cells -> at most {peak}), never only shrinks");
                 TestRunner.AssertTrue(reachAtPeak >= reachAtEnd, $"its edge moves out as it widens (reach {reachAtEnd:F1} -> {reachAtPeak:F1})");
             });
