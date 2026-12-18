@@ -441,3 +441,4 @@
 {"at": "2026-12-18T07:20:57Z", "by": "BENCH", "eid": "S20261218T071854Z-0bfa-n", "ev": "noted", "key": "S20261218T071854Z-0bfa", "why": "slash command, not a request"}
 {"at": "2026-12-18T07:21:01Z", "by": "BENCH", "eid": "S20261218T071854Z-9422-n", "ev": "noted", "key": "S20261218T071854Z-9422", "why": "slash command, not a request"}
 {"at": "2026-12-18T07:22:28Z", "eid": "S20261218T072228Z-ccdc", "ev": "said", "host": "Archmagi", "key": "S20261218T072228Z-ccdc", "session": "89ef0bf4-e933-4292-aa86-80271d022a12", "source": "typed", "words": "Neither Hansolo job shows on Archmagi or Stevedesktop, nor their subagents if they have any"}
+{"at": "2026-12-18T07:23:13Z", "by": "detached_helper launch --said", "eid": "S20261218T072045Z-8a9a-b-4eaf7d", "ev": "bind", "key": "S20261218T072045Z-8a9a", "to": ["unit:rm-detached-bench-rimmandrake-fleet-now-shows-archmagi-gam-1797578570", "item:RIMMANDRAKE_FLEET_NOW_SHOWS_ARCHMAGI_GAMES_ARCHBIG_ARCHSMALL"]}
