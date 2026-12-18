@@ -57,11 +57,14 @@ def t_the_line_is_read_from_the_rule():
 
 
 def t_an_unreadable_rule_falls_back():
+    os.environ.pop("SCRATCH_REAP_PRESSURE_GB", None)
     os.environ["RM_OPS_WATCH_RULES"] = "/nonexistent/ops_watch_rules.json"
     ok(s.pressure_line_gb() == s.PRESSURE_GB, "an-unreadable-rule-falls-back: no rules file gives PRESSURE_GB (%s)"
        % s.pressure_line_gb())
-    os.environ["RM_OPS_WATCH_RULES"] = str(rules_with(123))
     os.environ["SCRATCH_REAP_PRESSURE_GB"] = "7"
+    ok(s.pressure_line_gb() == 7.0, "an-unreadable-rule-falls-back: SCRATCH_REAP_PRESSURE_GB overrides the fallback (%s)"
+       % s.pressure_line_gb())
+    os.environ["RM_OPS_WATCH_RULES"] = str(rules_with(123))
     ok(s.pressure_line_gb() == 7.0, "an-unreadable-rule-falls-back: SCRATCH_REAP_PRESSURE_GB overrides the rule")
     os.environ.pop("SCRATCH_REAP_PRESSURE_GB", None)
 
