@@ -59,6 +59,8 @@ def _run_shell_decider(command, root, deadline_s):
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
+        encoding="utf-8",
+        errors="replace",  # decider bytes that are not UTF-8 must not abort lane2
         start_new_session=True,
         env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
     )
@@ -131,7 +133,7 @@ def lane2(faults, deciders, root, out_path, deadline_s=DEFAULT_DECIDER_DEADLINE_
             continue
         try:
             rc, _out, _err, hung = _run_shell_decider(cmd, abs_root, deadline_s)
-        except OSError as exc:
+        except (OSError, ValueError) as exc:
             baseline[did] = (False, None, "decider could not start on clean tree: %s" % exc)
         else:
             if hung:
@@ -170,7 +172,7 @@ def lane2(faults, deciders, root, out_path, deadline_s=DEFAULT_DECIDER_DEADLINE_
                             continue
                         try:
                             rc, stdout, stderr, hung = _run_shell_decider(dec["command"], abs_root, deadline_s)
-                        except OSError as exc:
+                        except (OSError, ValueError) as exc:
                             per_dec.append(_row(fid, did, "could_not_look", None, "could not start decider: %s" % exc))
                             continue
                         if hung:

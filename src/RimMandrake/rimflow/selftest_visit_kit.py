@@ -57,6 +57,21 @@ def t_a_dead_scene_leaves_a_row():
     assert len(disk_lines) == 1 and json.loads(disk_lines[0])["verdict"] == "PASS", (r7, disk_lines)
 
 
+def t_undecodable_scene_output_leaves_a_row_and_next_scene_runs():
+    d = tempfile.mkdtemp(prefix="vk_bytes_")
+    row = 'ROW {"check": "c1", "verdict": "PASS"}'
+    bad = "import sys; sys.stdout.buffer.write(%r + b'\\n\\xff\\xfe\\n'); sys.stdout.flush()" % row.encode()
+    r = VK.run_scenes([_scene(bad, "s_bytes"), _scene(ROW_CMD % "PASS", "s_next")],
+                      d, lambda: "B1", "B1", deadline_s=10)  # budget: fixture
+    by_scene = {}
+    for row in r["rows"]:
+        by_scene.setdefault(row["scene"], []).append(row["verdict"])
+    assert by_scene.get("s_bytes"), r
+    assert by_scene.get("s_next") == ["PASS"], r
+    disk = open(os.path.join(d, "rows.jsonl"), encoding="utf-8").read().splitlines()
+    assert len(disk) == len(r["rows"]), (disk, r)
+
+
 def t_the_kit_never_classes():
     d = tempfile.mkdtemp(prefix="vk_cls_")
     # Even if a scene prints a FAIL row with a class field, the kit forces class=None.
@@ -87,6 +102,23 @@ def t_the_build_is_read_before_each_scene():
     assert [x["verdict"] for x in r["rows"]] == ["PASS", "COULD NOT LOOK", "COULD NOT LOOK"], r
     assert "OLD" in r["rows"][1]["why"] and "B1" in r["rows"][1]["why"], r["rows"][1]
     assert r["rows"][2]["build"] is None, r["rows"][2]
+
+    # A build_read that raises leaves COULD NOT LOOK (build None), never runs the scene, and the next scene still runs.
+    marker = os.path.join(d, "ran.marker")
+    ran = "open(%r, 'w').write('x')" % marker
+    calls = iter(["RAISE", "B1"])
+
+    def raising_reader():
+        v = next(calls)
+        if v == "RAISE":
+            raise RuntimeError("reader boom")
+        return v
+
+    r2 = VK.run_scenes([_scene(ran, "s_raise"), _scene(ROW_CMD % "PASS", "s_after")],
+                       d, raising_reader, "B1", deadline_s=10)  # budget: fixture
+    assert [x["verdict"] for x in r2["rows"]] == ["COULD NOT LOOK", "PASS"], r2
+    assert r2["rows"][0]["build"] is None and "raised" in r2["rows"][0]["why"], r2["rows"][0]
+    assert not os.path.exists(marker), "scene ran despite a raising build reader"
 
 
 def t_no_cross_mod_copy_on_open():
@@ -123,6 +155,7 @@ def t_tree_restored_after_every_fault():
 def main():
     tests = [
         t_a_dead_scene_leaves_a_row,
+        t_undecodable_scene_output_leaves_a_row_and_next_scene_runs,
         t_the_kit_never_classes,
         t_the_build_is_read_before_each_scene,
         t_no_cross_mod_copy_on_open,

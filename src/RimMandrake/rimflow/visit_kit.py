@@ -132,6 +132,8 @@ def _run_process_with_deadline(argv, deadline_s):
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
+        encoding="utf-8",
+        errors="replace",  # scene bytes that are not UTF-8 must not abort the visit
         start_new_session=True,
         env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
     )
@@ -204,7 +206,7 @@ def run_scenes(scenes, out_dir, build_read, expect_build, deadline_s=DEFAULT_SCE
             else:
                 try:
                     rc, stdout, stderr, hung = _run_process_with_deadline(argv, deadline_s)
-                except OSError as exc:
+                except (OSError, ValueError) as exc:
                     scene_rows.append(_cnl_row(sid, cur_build, "could not start scene: %s" % exc))
                 else:
                     emitted = _parse_rows_from_stdout(stdout, sid, cur_build)

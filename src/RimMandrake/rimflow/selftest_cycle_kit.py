@@ -5,9 +5,11 @@ Tests all cycle_kit promises on design/specs/2026-11-23-visit-and-cycle-kits/bou
 """
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -111,11 +113,70 @@ def t_tree_restored_after_every_fault():
     assert "  Hole:\n" in txt and "  Class:\n" in txt, txt
 
 
+def t_undecodable_decider_output_is_a_row_not_a_crash():
+    d = _make_tree()
+    p1 = _make_patch(1, 2, "X")
+    out = os.path.join(tempfile.mkdtemp(prefix="ck_out_"), "lane2.jsonl")
+    # Prints a non-UTF-8 byte; exits 1 only under the fault, 0 on the clean tree.
+    dec = {"id": "d_bytes", "command": "grep -q 'X = 1' a.py || { printf '\\377\\376'; exit 1; }; printf '\\377'"}
+    r = CK.lane2([{"id": "f1", "patch": p1}, {"id": "f2", "patch": p1}], [dec], d, out, deadline_s=10)  # budget: fixture
+    assert [row["fault"] for row in r["rows"]] == ["f1", "f2"], r
+    assert all(row["verdict"] in ("caught", "could_not_look") for row in r["rows"]), r
+    assert r["tree_clean"], r
+
+
+def t_sigterm_during_plant_restores_tree():
+    d = _make_tree()
+    p1 = _make_patch(1, 2, "X")
+    root = tempfile.mkdtemp(prefix="ck_sig_")
+    out = os.path.join(root, "lane2.jsonl")
+    started = os.path.join(root, "started")
+    # Green on the clean tree; under the fault it signals it has started, then sleeps.
+    cmd = "grep -q 'X = 1' a.py || { touch %s; sleep 20; }" % started
+    manifest = os.path.join(root, "m.json")
+    with open(manifest, "w", encoding="utf-8") as fh:
+        json.dump({"faults": [{"id": "f1", "patch": p1}], "deciders": [{"id": "d1", "command": cmd}]}, fh)
+    proc = subprocess.Popen([PY, "-B", os.path.join(HERE, "cycle_kit.py"), "lane2", "--manifest", manifest,
+                             "--root", d, "--out", out, "--deadline", "60"],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        for _ in range(200):  # budget: fixture
+            if os.path.exists(started) or proc.poll() is not None:
+                break
+            time.sleep(0.1)
+        assert os.path.exists(started), "decider never ran under the fault: %s" % (proc.poll(),)
+        proc.send_signal(signal.SIGTERM)
+        proc.communicate(timeout=30)  # budget: fixture
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.communicate()
+    st = subprocess.run(["git", "-C", d, "status", "--porcelain"], capture_output=True, text=True, timeout=30)  # budget: fixture
+    assert st.stdout.strip() == "", "tree dirty after SIGTERM: %r" % st.stdout
+    with open(os.path.join(d, "a.py"), encoding="utf-8") as fh:
+        assert fh.read() == "X = 1\nY = 5\n", "fault left in tree after SIGTERM"
+
+
+def t_leftover_plant_record_stops_lane2():
+    d = _make_tree()
+    p1 = _make_patch(1, 2, "X")
+    PR = CK.PR
+    with open(PR.path(d), "w", encoding="utf-8") as fh:  # an unreadable record: whether a fault is planted is unknown
+        fh.write("not json")
+    assert PR.check(d)["state"] in PR.STOPS, PR.check(d)
+    out = os.path.join(tempfile.mkdtemp(prefix="ck_out_"), "lane2.jsonl")
+    r = CK.lane2([{"id": "f1", "patch": p1}], [DEC_X], d, out, deadline_s=10)  # budget: fixture
+    assert [row["verdict"] for row in r["rows"]] == ["could_not_look"], r
+
+
 def main():
     tests = [
         t_the_kit_writes_no_fault,
         t_clean_baseline_and_build_error_rules,
         t_tree_restored_after_every_fault,
+        t_undecodable_decider_output_is_a_row_not_a_crash,
+        t_sigterm_during_plant_restores_tree,
+        t_leftover_plant_record_stops_lane2,
     ]
     for fn in tests:
         fn()
