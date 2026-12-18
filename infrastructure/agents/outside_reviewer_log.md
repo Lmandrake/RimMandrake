@@ -18323,3 +18323,11 @@ Outcome: CLEAN
 - what: Read `finish.py` and `2026-11-23-one-landing-command/boundary.md` beside `selftest_finish.py` and `rank1_landing_accept.py`. `code_review_status.py check` read CLEAN (6 of 6 promises covered; also 10 of 10 in `brief-commands`). `selftest_finish.py` (9/9) and `rank1_landing_accept.py` (18/18) passed under both `OUTSIDE_REVIEWER` and unset seat. Verified path checks, commit proof, check-tree outcome check, race retries, and ledger close repair. Marked both files clean.
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+## PIPELINE_SCAN   Fri Dec 18 01:02:32 PST 2026
+- files: src/RimMandrake/Utils/redgreen.py, src/RimMandrake/Utils/selftest_redgreen.py, design/specs/2026-11-23-one-test-call/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-11-23-one-test-call.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/Utils.redgreen.py.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/Utils.selftest_redgreen.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/2026-11-23-agent-work-to-code.acceptance.rank4_one_test_call_accept.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_redgreen.py.json
+- result: CLEAN
+- what: Read `redgreen.py`, `selftest_redgreen.py`, `2026-11-23-one-test-call/boundary.md`, and all 5 registry/test JSON files beside `plant_and_run` and `rank4_one_test_call_accept.py`. `code_review_status.py check` read CLEAN (7 of 7 promises covered). `selftest_redgreen.py` (8/8 under both seats) and `rank4_one_test_call_accept.py` (15/15) passed. Added one polish line on `design/specs/2026-11-23-one-test-call/polish.md` for unremoved temp dirs in `selftest_redgreen.py`. Marked all 8 files clean.
+- landed: main (polish.md, 8 clean records, and this log entry)
+- machine: nothing
