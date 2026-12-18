@@ -30,7 +30,7 @@ def load_reading(src):
     if isinstance(d, dict) and isinstance(d.get("content"), list) and d["content"]:
         d = json.loads(d["content"][0].get("text") or "{}")
     if not isinstance(d, dict) or d.get("success") is False:
-        raise ValueError("screen_cells reading is not a success: %s" % str(d)[:120])
+        raise ValueError("screen_cells reading is not a success: %s" % str(d)[:120])  # cut-ok: an error message quotes the head of the reply; the whole reply is the caller's file
     for k in ("screen", "cellPx", "origin", "view", "things"):
         if k not in d:
             raise ValueError("screen_cells reading lacks %r" % k)
