@@ -18265,3 +18265,11 @@ Outcome: CLEAN
 - what: Read `2026-11-23-bridge-v2/boundary.md` whole. `boundary_check.py` covers 11 of 11 promises. All 13 bridge-v2 selftests passed with every planted fault red. Read `2026-12-12-quiet-range-map-slots/boundary.md` beside `JawaBenchRangeMapCore.cs`, `JawaBenchCalmProfile.cs`, and `selftest_range_maps.py`. `boundary_check.py` covers 5 of 5 promises. `selftest_range_maps.py` (20 cases) and `selftest_range_map_core.py` (2172 C# cases) passed. Marked both files clean.
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+## PIPELINE_SCAN   Thu Dec 17 23:50:40 PST 2026
+- files: design/specs/2026-12-17-bridge-raid-tools/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-17-bridge-raid-tools.boundary.md.json, src/RimMandrake/Utils/selftest_bridge_raid_tools.py
+- result: PROBLEM
+- what: Read `2026-12-17-bridge-raid-tools/boundary.md` and its registry JSON beside `JawaBenchRaidTools.cs`, `JawaBenchEventTools.cs`, `JawaBenchSafetyCore.cs`, `JawaBenchRunLockCore.cs`, `HOOKS.md`, and `selftest_bridge_raid_tools.py`. Found two Reason 3 false page claims (`boundary_check.py` / `gemini_scan_census.py` readers). First, `every_tool_says_what_it_refuses` claimed `jawa/fire_raid` names its refusals, which `JawaBenchEventTools.cs:553-567` omits. Second, `Live proof` pointed to nonexistent `live_proof.md`. Also found a Reason 2 test gap in `check_registered`: dropping `"status"` or `"off"` from `JawaBenchSafetyCore.cs:163` left all tests passing. Fixed both page claims, added the `"status"`/`"off"` checks and plants, removed unused `event`/`capture_overlay`, and wrote `polish.md`. Verified 7/7 PASS under `OUTSIDE_REVIEWER` and unset seat. Published the fix as `20bcde9029ad`, flagged `boundary.md`, and marked the JSON and selftest clean.
+- landed: main 20bcde9029ad (boundary, test, polish); main (flag, 2 clean records, and this log entry)
+- machine: nothing
