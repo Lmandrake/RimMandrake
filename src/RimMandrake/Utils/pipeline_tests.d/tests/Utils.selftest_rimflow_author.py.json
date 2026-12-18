@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_rimflow_author.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/selftest_rimflow_author.py",
+    "src/RimMandrake/Utils/systemd/*.service",
+    "src/RimMandrake/Utils/systemd/*/50-rimflow-author.conf",
+    "src/RimMandrake/Utils/systemd/stevedesktop/*.service"
+  ],
+  "_why": "Pipeline commits read as the owner (Lukas Mandrake); owner ruled 2026-12-17 they carry RimFlow",
+  "whole_why": "the coverage check reads every shipped service so a new unit outside the four families fails at publish"
+}
