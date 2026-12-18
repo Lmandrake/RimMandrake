@@ -13,8 +13,10 @@ reading at 91.5 against the 61 target.
             on the digest row, and no flag rises (so nothing escalates);
   unread    a setting that cannot be read leaves the target applicable, with the cause on the reading.
 Fixture-only: a temp git repo as the data clone, a stub setting reader."""
+import atexit
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -26,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "ops_core"))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_ops_watch_process_share_records_"))
+atexit.register(shutil.rmtree, TMP, ignore_errors=True)
 os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "ops")
 os.environ["RM_STREAMS_BENCH"] = str(TMP / "repo")
 os.environ.pop("METRONOME_DEADLINE", None)
@@ -90,21 +93,30 @@ for d in range(7):
 
 rec = process()
 p7 = rec["process.share_7d"]
-check("records: a week of record-only commits gives no share (UNMEASURED), never a process share",
-      p7.get("m") == "UNMEASURED" and "chosen" in (p7.get("why") or ""), p7)
+p24 = rec["process.share_24h"]
+check("records: a week of record-only commits gives no share (UNMEASURED) with the left-out count, never a process share",
+      p7.get("m") == "UNMEASURED" and "chosen" in (p7.get("why") or "") and str(n_rec) in (p7.get("why") or ""), p7)
+check("records: a 24h window of record-only commits gives no share (UNMEASURED) with its left-out count",
+      p24.get("m") == "UNMEASURED" and "chosen" in (p24.get("why") or "") and str(len(RECORDS)) in (p24.get("why") or ""),
+      p24)
 check("records: no PROCESS_SHARE flag rises on records alone", not share_flags(rec), share_flags(rec))
 
 commit(["src/RimMandrake/Pyrelands/Defs/A.xml"], "Pyrelands: mod work", NOW - 2 * DAY)
 commit(["src/RimMandrake/Pyrelands/Source/B.cs"], "Pyrelands: more mod work", NOW - 3 * DAY)
 commit(["src/RimMandrake/Pyrelands/Defs/C.xml", "infrastructure/state/ledger/events/BENCH.jsonl"],
-       "Pyrelands: mod work and its ledger line", NOW - 4 * DAY)
-commit(["src/RimMandrake/Utils/tool.py"], "tool: process work", NOW - 5 * DAY)
+       "Pyrelands: mod work and its ledger line", NOW - 4000)
+commit(["src/RimMandrake/Utils/tool.py", "infrastructure/state/ledger/events/BENCH.jsonl"],
+       "tool: process work and its ledger line", NOW - 5000)
 mix = process()
 m7 = mix["process.share_7d"]
+m24 = mix["process.share_24h"]
 check("mixed: the share is process commits of chosen commits (1 of 4 = 25.0)",
       m7.get("m") == "MEASURED" and m7.get("v") == 25.0 and (m7.get("x") or {}).get("commits") == 4, m7)
 check("mixed: the reading says how many record-only commits it left out",
       (m7.get("x") or {}).get("records_left_out") == n_rec, m7)
+check("mixed: share_24h is process commits of chosen commits in 24h (1 of 2 = 50.0) with its left-out count",
+      m24.get("m") == "MEASURED" and m24.get("v") == 50.0 and (m24.get("x") or {}).get("commits") == 2
+      and (m24.get("x") or {}).get("records_left_out") == len(RECORDS), m24)
 
 for d in range(7):
     for i, p in enumerate(["design/specs/2026-12-17-x/boundary.md", "src/RimMandrake/rimflow/tool_%d.py" % d,
@@ -112,15 +124,20 @@ for d in range(7):
         commit([p], "process %d %d" % (d, i), NOW - d * DAY - 300 - i * 30)
 pro = process()
 r7 = pro["process.share_7d"]
+r24 = pro["process.share_24h"]
 check("process: a week of real process commits reads above the target (22 of 25 = 88.0)", r7.get("v") == 88.0, r7)
+check("process: share_24h reads chosen commits in 24h (4 of 5 = 80.0)", r24.get("v") == 80.0, r24)
 check("process: the PROCESS_SHARE target flag rises", len(share_flags(pro)) == 1, share_flags(pro))
-check("process: no not-applicable cause while mods may run", "na" not in r7, r7)
+check("process: no not-applicable cause while mods may run", "na" not in r7 and "na" not in r24, (r7, r24))
 
 off = process(setting=(0, None))
 o7 = off["process.share_7d"]
-check("no mods: the share is still read", o7.get("m") == "MEASURED" and o7.get("v") == 88.0, o7)
+o24 = off["process.share_24h"]
+check("no mods: the share is still read", o7.get("m") == "MEASURED" and o7.get("v") == 88.0
+      and o24.get("m") == "MEASURED" and o24.get("v") == 80.0, (o7, o24))
 check("no mods: the reading carries the not-applicable cause naming the setting",
-      "mod_pipeline.mods_at_once" in str(o7.get("na") or ""), o7)
+      "mod_pipeline.mods_at_once" in str(o7.get("na") or "")
+      and "mod_pipeline.mods_at_once" in str(o24.get("na") or ""), (o7, o24))
 check("no mods: no PROCESS_SHARE flag rises, so nothing escalates", not share_flags(off), share_flags(off))
 alarm_rules = dict(RULES, targets=[dict(t, alarm=True) for t in RULES["targets"] if t.get("tag") == "PROCESS_SHARE"])
 st = OW.target_state(off, alarm_rules)
@@ -133,9 +150,11 @@ check("no mods: the digest row reads the target not applicable, with the cause",
 
 un = process(setting=(None, "control store unreadable: boom"))
 u7 = un["process.share_7d"]
+u24 = un["process.share_24h"]
 check("unread: a setting that cannot be read leaves the target applicable", len(share_flags(un)) == 1, share_flags(un))
 check("unread: the reading says why the setting was not read",
-      "boom" in str((u7.get("x") or {}).get("mods_at_once_unread")), u7)
+      "boom" in str((u7.get("x") or {}).get("mods_at_once_unread"))
+      and "boom" in str((u24.get("x") or {}).get("mods_at_once_unread")), (u7, u24))
 
 print("ALL PASS" if not FAILS else "FAILED: %s" % ", ".join(FAILS))
 sys.exit(1 if FAILS else 0)

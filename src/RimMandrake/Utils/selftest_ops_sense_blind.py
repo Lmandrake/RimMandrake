@@ -2,9 +2,12 @@
 """The sense families read cheaply, and a family that stays unread raises an alarm
 (RIMMANDRAKE_WATCH_OPS_SENSE_OVERRUN_MOST_FAMILIES_BLIND). Page: design/specs/2026-11-22-sense-families-cheap/boundary.md;
 each check is named for its promise. Fixture-only: stub collectors, temp dirs, a temp git repo, no live store."""
+import atexit
 import calendar
 import json
 import os
+import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -17,6 +20,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "sim"))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
 _TMP = Path(_tf.mkdtemp(prefix="selftest_ops_sense_blind_"))
+atexit.register(shutil.rmtree, _TMP, ignore_errors=True)
 os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops")
 os.environ["RM_OPS_WATCH_LIVE_DIR"] = str(_TMP / "live_elsewhere")
 os.environ.pop("METRONOME_DEADLINE", None)
@@ -237,6 +241,18 @@ def t_the_week_of_commits_is_read_once():
     wx = OW.git_window(now - 7 * 86400, "^design/", now=now)
     check("the-week-of-commits-is-read-once: a changed process regex reads whole",
           [c[2] for c in wx] == [False, True, True], wx)
+    old_rr, old_rx = OW.RECORD_REGEX, OW._RECORD_RX
+    gl.clear()
+    subprocess.run = spy
+    try:
+        OW.RECORD_REGEX = "^design/"
+        OW._RECORD_RX = re.compile(OW.RECORD_REGEX)
+        wr = OW.git_window(now - 7 * 86400, "^design/", now=now)
+    finally:
+        OW.RECORD_REGEX, OW._RECORD_RX = old_rr, old_rx
+        subprocess.run = _run
+    check("the-week-of-commits-is-read-once: a changed record set (RECORD_REGEX) reads whole",
+          len(gl) == 1 and not any(".." in str(x) for x in gl[0]) and [c[1] for c in wr] == [1, 0, 0], (gl, wr))
     OW.COLLECTORS = dict(REAL)
     pp = OW.c_process(now, rules, {})
     check("the-week-of-commits-is-read-once: process reads from it",
