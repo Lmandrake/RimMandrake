@@ -2,9 +2,11 @@
 """Selftest for game_ready.py and capture_overlay.py (page: design/specs/2026-12-17-game-ready-overlay/boundary.md).
 Plain script: each t_<promise> prints PASS/FAIL; exit 0 when all pass. No socket is opened. Overlay tests need Pillow
 and print SKIP (and pass) without it."""
+import atexit
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -18,6 +20,7 @@ except ImportError:
     Image = None
 
 TMP = tempfile.mkdtemp(prefix="gro_")
+atexit.register(shutil.rmtree, TMP, True)
 
 
 class Fake:
@@ -152,6 +155,11 @@ def t_overlay_grid_on_predicted_pixels():
         assert im.getpixel((25, Y)) != BG, z
     heavy, thin = im.getpixel((20 + 50, 12)), im.getpixel((20 + 40, 12))   # x=5 heavy, x=4 thin
     assert heavy != thin and sum(heavy) > sum(thin) - 1, (heavy, thin)
+    h_row, t_row = im.getpixel((105, 90 - 50)), im.getpixel((105, 90 - 40))   # z=5 heavy, z=4 thin
+    assert h_row == heavy and t_row == thin, (h_row, t_row, heavy, thin)
+    _, _, _, _, im3 = _run(_reading(things=[]), every=3, name="every3")
+    assert im3.getpixel((20 + 30, 15)) == heavy and im3.getpixel((20 + 50, 15)) == thin, "column --every=3"
+    assert im3.getpixel((105, 90 - 30)) == heavy and im3.getpixel((105, 90 - 50)) == thin, "row --every=3"
     assert res["grid_cells"] == 15 * 8, res
     print("  worst mismatch=%d limit=0 lines=%d" % (bad, 16 + 9))
 
