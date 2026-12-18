@@ -24,6 +24,18 @@ KEPT = {
             "alarms and health readings, for Operations"),
 }
 
+# The PUBLIC copies (anyone, no login), made by public_monitors.py every 2 min from an allowlist of fields through one
+# scrub (design/specs/2026-12-18-public-monitors/boundary.md; addresses: infrastructure/state/facts/public_monitors.md).
+PUBLIC_BASE = "https://www.myrandus.com/monitors/"
+PUBLIC = {
+    "index": PUBLIC_BASE + "index.html",
+    "fleet": PUBLIC_BASE + "fleet.html",
+    "solo": PUBLIC_BASE + "solo.html",
+    "codebase": PUBLIC_BASE + "code.html",
+    "maturation": PUBLIC_BASE + "mods.html",
+    "ops": PUBLIC_BASE + "ops.html",
+}
+
 
 def _others(self_key):
     if self_key not in KEPT:
@@ -49,3 +61,5 @@ def crossref_html(self_key):
 if __name__ == "__main__":
     for k in KEPT:
         print("%-10s %s" % (k, crossref_md(k)))
+    for k, url in PUBLIC.items():
+        print("public %-10s %s" % (k, url))

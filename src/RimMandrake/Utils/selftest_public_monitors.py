@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""selftest for public_monitors.py (RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS_TO_PUBLIC_WEB). Fixtures only: no
+network, no ssh, no push. Boundary page: design/specs/2026-12-18-public-monitors/boundary.md.
+
+The danger it guards: the pages are PUBLIC, so a forbidden kind (an email, an account name, a key, an address, a path,
+a person's name, money, an untracked project, JPL detail) that survives the scrub is published to everyone. Each kind
+is planted; the test goes red when the raw plant is NOT caught by leaks() (a blind gate) or when it survives scrub(),
+and when a planted value reaches a built page.
+
+    python3 src/RimMandrake/Utils/selftest_public_monitors.py
+"""
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import public_monitors as PM  # noqa: E402
+
+FAILS = []
+
+
+def check(ok, msg):
+    print(("ok    " if ok else "FAIL  ") + msg)
+    if not ok:
+        FAILS.append(msg)
+
+
+class FakeUntracked:
+    """Stands in for Lodestar's untracked filter: the planted project name is untracked."""
+    @staticmethod
+    def is_untracked_text(text):
+        return "Zebracornia" in (text or "")
+
+
+# (kind, planted line, the secret part that must not survive)
+PLANTS = [
+    ("email", "mail sent to someone.private@example.org today", "someone.private"),
+    ("url", "see https://internal.example.net/a?b=c for more", "a?b=c"),
+    ("ipv4", "reached at 192.168.1.37 over the LAN", "192.168.1.37"),
+    ("ipv6", "addr fe80:0:0:0:202:b3ff:fe1e:8329 bound", "fe80:0:0:0:202"),
+    ("host", "ssh to iad1-shared-e1-34.dreamhost.com worked", "dreamhost.com"),
+    ("port", "Steve1 stopped port 5174 now", "5174"),
+    ("port", "listening on myhost:8443 since noon", "8443"),
+    ("secret", "key sk-ant-api03-abcdefghijklmnop1234 in env", "sk-ant-api03-abcdefghijklmnop1234"),
+    ("secret", "token ghp_aBcDeFgHiJkLmNoPqRsT12345 leaked", "ghp_aBcDeFgHiJkLmNoPqRsT12345"),
+    ("uuid", "session 2b75ddd2-40ce-4d07-9a1b-0123456789ab ended", "2b75ddd2-40ce-4d07-9a1b-0123456789ab"),
+    ("longtoken", "blob Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZg== here", "Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZg=="),
+    ("path", "wrote /home/mandrake/hansolo/runs/X/notes.md", "/home/mandrake"),
+    ("path", r"opened D:\Luke\dev\Hestia\secrets in Explorer", r"D:\Luke"),
+    ("money", "renewal is $359.76 every two years", "359.76"),
+    ("money", "it costs 1,200 USD a year", "1,200"),
+    ("phone", "call (626) 555-0142 after five", "555-0142"),
+    ("person", "Steven asked for the walk", "Steven"),
+    ("person", "Steve said yes", "Steve "),
+    ("person", "copied to sjlewis home", "sjlewis"),
+    ("withheld word", "the JPL proxy was down", "JPL"),
+    ("withheld word", "the unfunded proposal Moonbeam is due", "Moonbeam"),
+    ("withheld word", "his words: make it public", "make it public"),
+    ("untracked project", "Zebracornia session idle", "Zebracornia"),
+    ("account name", "account lukasprime has 34% left", "lukasprime"),
+    ("pid", "process pid 3425657 alive", "3425657"),
+    ("budget", "the budget is forty thousand a year", "forty thousand"),
+]
+
+
+def test_each_kind():
+    with patch.object(PM, "_untracked_mod", lambda: FakeUntracked):
+        PM.set_account_words(["lukasprime"])
+        for kind, line, secret in PLANTS:
+            raw_hits = PM.leaks(line)
+            check(bool(raw_hits), "gate sees a raw %s plant (%r): %s" % (kind, line, raw_hits))
+            out = PM.scrub(line)
+            check(secret not in out, "scrub removes the %s plant: %r -> %r" % (kind, line, out))
+            check(PM.leaks(out) == [], "the scrubbed %s line passes the gate: %r -> %s" % (kind, out, PM.leaks(out)))
+
+
+def test_no_false_alarms():
+    """Ordinary page text must survive whole: a gate that withholds every page publishes nothing."""
+    with patch.object(PM, "_untracked_mod", lambda: FakeUntracked):
+        for line in ["Made at Fri Dec 18, 10:55 AM PT", "since 2026-12-18T04:52:54Z", "SteveDesktop | Steve3 | up",
+                     "Graffiti Framework | 0.1.0 | passed | 47 of 47", "load 0.43/core, 74% free",
+                     "RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS_TO_PUBLIC_WEB", "src/RimMandrake/Utils | 903 | 378",
+                     "FlowWorks-20261218T055626Z | running | Fable | 24"]:
+            check(PM.scrub(line) == line, "plain text kept: %r -> %r" % (line, PM.scrub(line)))
+            check(PM.leaks(line) == [], "plain text is not a leak: %r %s" % (line, PM.leaks(line)))
+
+
+def _fixture(root):
+    """A fake world: every source holds planted forbidden values beside fields the pages may show."""
+    augur = root / "augur" / "live"
+    augur.mkdir(parents=True)
+    now = 1797620000.0
+    (augur / "snapshot.json").write_text(json.dumps({
+        "written_at": now - 3,
+        "machine": {"cpu": {"busy_pct": 20, "loadavg_1m_per_core": 0.3}, "memory": {"available_pct": 70}},
+        "sessions": [{"project": "Zebracornia", "engine": "claude", "model": "claude-opus-5-5",
+                      "output": {"last_write_at": now - 10}},
+                     {"project": "RimMandrake", "engine": "claude", "model": "claude-fable-5-2",
+                      "output": {"last_write_at": now - 1000}}],
+        "fleet": {"accounts": {"rows": [{"account": "lukasprime", "left_pct": 34.0},
+                                        {"account": "stevenacct", "left_pct": 96.0}]},
+                  "live_account": {"account": "lukasprime"},
+                  "codex": {"left_pct": 8.0, "plan": "prolite-secret-plan"},
+                  "antigravity": {"rows": [{"pool": "Gemini Models", "window": "Weekly", "left_pct": 25.0}]},
+                  "codex_jobs": {"count": 0}, "agy_jobs": {"count": 0}}}))
+    data = root / "data"
+    (data / "conductor").mkdir(parents=True)
+    (data / "ops_watch").mkdir(parents=True)
+    (data / "conductor" / "running_steve.json").write_text(json.dumps({"view": {
+        "written_at": now - 30, "machine": {"load1": 4.0, "ncpu": 16, "mem_free_pct": 90, "cpu_pct": 10, "gpu_pct": 5,
+                                            "disk_free_pct": 80},
+        "games": {"rows": [{"name": "Steve3", "up": True, "driver_state": "HELD", "driver": "HANSOLO",
+                            "for": "Steven's look at /home/mandrake/x", "process": {"pid": 42}}]},
+        "claude_runs": {"rows": [{"item": "RIMMANDRAKE_FIX_THING", "model": "claude-opus-5-5", "status": "busy",
+                                  "active_at": now - 5}]}}}))
+    (data / "conductor" / "CODEBASE_NOW.json").write_text(json.dumps({
+        "built": now - 3600, "totals": {"read-clean": {"files": 2, "lines": 30}},
+        "pages": {"CLEAN": {"files": 1, "lines": 10}},
+        "files": [{"path": "src/RimMandrake/Utils/a.py", "loc": 10, "state": "read-clean"},
+                  {"path": "src/RimMandrake/Utils/b.py", "loc": 20, "state": "dirty"}]}))
+    (data / "ops_watch" / "digest.json").write_text(json.dumps({
+        "t": now - 60, "headline": "runway lukasprime 10 owner@example.com",
+        "alarms": {"RUNWAY_LOW:accounts.lukasprime.runway": {"state": "OPEN", "since": "2026-12-18T04:52:54Z"},
+                   "DISK_LOW:disk.root": {"state": "OPEN", "since": "2026-12-18T05:00:00Z"}},
+        "flags": [{"key": "accounts.stevenacct.runway", "rule": "run", "detail": "rising", "since": "x"},
+                  {"key": "disk.load5_here", "rule": "band", "detail": "seen at 10.0.0.5:22", "since": "y"}],
+        "kpis": {"accounts.lukasprime.runway": {"v": 1, "unit": "x", "m": "MEASURED"},
+                 "accounts.fleet_burn_pct_h": {"v": 1.7, "unit": "%", "m": "MEASURED"},
+                 "disk.root_free_gb": {"v": 375, "unit": "GB free on /mnt/d/secret", "m": "MEASURED"}}}))
+    return now, augur.parent, data
+
+
+SOLO = {"state": {"key": "running", "model": "claude-fable-5-2"}, "run": {"name": "FlowWorks-20261218T055626Z"},
+        "commit": {"time": 1797619000, "subject": "his words: secret plan"},
+        "sessions": {"rows": [{}, {}]}, "bars": {"rows": [{"state": "passing"}, {"state": "working"}]},
+        "walk": {"needed": True}, "owner": {"inbox": [{"title": "Lukas private note owner@example.com"}]},
+        "progress": {"lines": ["Zebracornia notes at /home/mandrake/secret"]}, "now": 1797620000}
+MATS = {"mods": [{"label": "Graffiti Framework", "version": "0.1.0", "column": "passed", "status": "waiting",
+                  "stage_text": "x", "bars_met": 47, "bars_total": 47, "held": False, "last_move": "Sun Dec 6",
+                  "questions": "his words: plant me", "tokens": 9223164}]}
+GAMES = {"games": [{"game": "a", "state": "FREE", "line": "ArchBig: FREE", "path": "/mnt/d/ClaudeWork/x"}]}
+
+
+def fake_run_json(argv, timeout, cwd=None):
+    joined = " ".join(argv)
+    if "game_lock.py" in joined:
+        return GAMES, None
+    if "maturation_now.py" in joined:
+        return MATS, None
+    if "now.py" in joined and "ssh" not in joined:
+        return SOLO, None
+    return None, "no answer in 120 s"            # the remote solo host: unreachable
+
+
+def test_build(tmp):
+    now, augur_home, data = _fixture(tmp)
+    env = {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs"),
+           "RM_PUBLIC_MONITORS_SOLO_REMOTES": "SteveDesktop=fake-target"}
+    site = tmp / "site"
+    with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
+            patch.object(PM, "run_json", fake_run_json):
+        PM._ACCOUNT_WORDS.clear()
+        res = PM.build(now, str(tmp), str(site))
+    check(all(v == "made" for v in res.values()), "every page is made from the planted world: %s" % res)
+    allpages = "\n".join((site / f).read_text() for f in os.listdir(site))
+    for bad in ["lukasprime", "stevenacct", "Zebracornia", "owner@example.com", "/home/mandrake", "/mnt/d",
+                "10.0.0.5", "prolite", "secret plan", "plant me", "9223164", "Steven", "pid 42", "Lukas private"]:
+        check(bad not in allpages, "planted %r is on no page" % bad)
+    fleet = (site / "fleet.html").read_text()
+    check("another project" in fleet and "RimMandrake" in fleet, "a project not RimMandrake/HanSolo reads 'another "
+                                                                  "project'")
+    check("34%" in fleet and "96%" in fleet, "pool quota shows without names")
+    solo = (site / "solo.html").read_text()
+    check("COULD NOT LOOK" in solo and "SteveDesktop" in solo, "an unreachable solo host reads COULD NOT LOOK")
+    check("1 of 2 passing" in solo and "needed" in solo, "solo bars and walk read from their fields")
+    ops = (site / "ops.html").read_text()
+    check("DISK_LOW" in ops and "RUNWAY_LOW" not in ops, "a per-account alarm is left off, a machine alarm shown")
+    check("accounts.fleet_burn_pct_h" in ops, "a fleet-wide accounts reading (no name) is kept")
+    for key in ("index", "fleet", "solo", "code", "mods", "ops"):
+        t = (site / (key + ".html")).read_text()
+        check('content="noindex,nofollow"' in t, "%s: noindex meta" % key)
+        check('http-equiv="refresh" content="%d"' % PM.CADENCE_S in t, "%s: reloads itself at the cadence" % key)
+        check("var G=%d,C=%d,K=%d" % (int(now), PM.CADENCE_S, PM.STALE_CADENCES) in t, "%s: STALE clock armed" % key)
+    check((site / "robots.txt").read_text() == "User-agent: *\nDisallow: /\n", "robots.txt keeps crawlers out")
+    st = json.loads((site / "status.json").read_text())
+    check(st["gen"] == int(now), "status.json carries this pass's stamp for the read-back")
+    return now, augur_home, data, env
+
+
+def test_missing_source(tmp):
+    now, augur_home, data = _fixture(tmp)
+    (data / "conductor" / "CODEBASE_NOW.json").unlink()
+    env = {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs")}
+    with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
+            patch.object(PM, "run_json", fake_run_json):
+        PM.build(now, str(tmp), str(tmp / "site"))
+    code = (tmp / "site" / "code.html").read_text()
+    check("COULD NOT LOOK" in code and "file missing" in code, "a missing source reads COULD NOT LOOK with its cause")
+
+
+def test_leak_withholds_page(tmp):
+    """Mutate the checker's subject: with scrub() a no-op the gate must withhold the page, never publish it."""
+    now, augur_home, data = _fixture(tmp)
+    env = {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs")}
+    with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
+            patch.object(PM, "run_json", fake_run_json), patch.object(PM, "scrub", lambda s: str(s)):
+        PM._ACCOUNT_WORDS.clear()
+        try:
+            res = PM.build(now, str(tmp), str(tmp / "site"))
+        except SystemExit:
+            res = {"index": "refused"}
+    ops = (tmp / "site" / "ops.html").read_text()
+    check(res.get("ops", "").startswith("withheld") and "/mnt/d/secret" not in ops,
+          "with the scrub off, the page holding a planted path is withheld: %s" % res.get("ops"))
+    check("COULD NOT LOOK" in ops, "the withheld page says COULD NOT LOOK and why")
+
+
+def test_push_without_dest(tmp):
+    with patch.dict(os.environ, {"RM_PUBLIC_MONITORS_DEST": "", "RM_PUBLIC_MONITORS_URL": ""}):
+        ok, line = PM.push(str(tmp), 1.0, str(tmp))
+    check(not ok and "COULD NOT PUSH" in line, "no destination set reads COULD NOT PUSH, never PUBLISHED")
+    check(not (tmp / "pushed.json").exists(), "no pushed.json (the deadman reading) without a read-back")
+
+
+def test_real_untracked_filter_loads():
+    try:
+        mod = PM._untracked_mod()
+        check(callable(getattr(mod, "is_untracked_text", None)), "Lodestar's untracked filter loads here")
+    except Exception as e:  # the generator refuses to publish without it; on a machine with no Lodestar, say so
+        print("UNMEASURED Lodestar untracked filter not importable here: %s" % type(e).__name__)
+
+
+def main():
+    test_each_kind()
+    test_no_false_alarms()
+    for fn in (test_build, test_missing_source, test_leak_withholds_page, test_push_without_dest):
+        with tempfile.TemporaryDirectory(prefix="selftest_pubmon_") as d:
+            fn(Path(d))
+    test_real_untracked_filter_loads()
+    print("\n%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

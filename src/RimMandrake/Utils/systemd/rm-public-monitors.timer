@@ -1,0 +1,10 @@
+[Unit]
+Description=RimMandrake public monitor pages, 2 min after each pass ends
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=2min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

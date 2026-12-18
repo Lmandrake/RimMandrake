@@ -40,6 +40,7 @@
     "rm-idle-assets": "rm-idle-assets.timer",
     "rm-quiet-scan": "rm-quiet-scan.timer",
     "rm-maturation-page": "rm-maturation-page.timer",
+    "rm-public-monitors": "rm-public-monitors.timer",
     "rm-run-alive": "rm-run-alive.timer",
     "rm-game-watch": "rm-game-watch.timer",
     "rm-family-clean": "rm-family-clean.timer",

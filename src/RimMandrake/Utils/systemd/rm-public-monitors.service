@@ -1,0 +1,35 @@
+# The PUBLIC monitor pages (Utils/public_monitors.py): Fleet Now, Solo Now, Code Status Now, Mods Now, Ops Now, made from
+# an allowlist of fields, every text line through one scrub, then rsync of the monitors folder only and a read-back.
+# Order of the user, 2026-12-18 (RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS_TO_PUBLIC_WEB); boundary
+# design/specs/2026-12-18-public-monitors/boundary.md. No model, no tokens. Runs from the dispatch clone.
+# Reading: D:\ClaudeWork\rimmandrake\public_monitors\pushed.json (written only after a read-back shows this pass's page)
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-public-monitors --apply --enable
+[Unit]
+Description=RimMandrake public monitor pages, every 2 min
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=RM_DATA_ROOT=/mnt/d/ClaudeWork/rimmandrake
+Environment=AUGUR_HOME=/mnt/d/ClaudeWork/augur
+Environment=HANSOLO_HOME=/home/mandrake/hansolo
+Environment=RM_PUBLIC_MONITORS_SOLO_REMOTES=SteveDesktop=stevedesktop-wsl
+# The upload: the ssh alias `myrandus` (Myrandus README) and the folder the public URL serves.
+Environment=RM_PUBLIC_MONITORS_DEST=myrandus:myrandus.com/monitors/
+Environment=RM_PUBLIC_MONITORS_URL=https://www.myrandus.com/monitors
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/public_monitors.py
+# Exit 3 = the pages were made but the upload or its read-back failed; the pass says why in last_push.json and the
+# deadman reading (pushed.json) goes stale, which is where the outage is seen. It is not a unit failure.
+SuccessExitStatus=3
+Nice=10
+# MemoryMax guards the WSL VM against a build that grows without bound; the 7.8 MB CODEBASE_NOW.json is the largest read.
+MemoryMax=1G
+# A hang guard, not a speed bar: a dead ssh or drvfs read never ends, and a oneshot that never ends never fires again.
+# budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=24.1s (maturation_now.py --json, 2026-12-18; a full pass 22.6 s)
+TimeoutStartSec=1800
+
+[Service]
+MemoryAccounting=yes
+ExecStopPost=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/timer_cost.py record %n
