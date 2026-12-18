@@ -301,14 +301,40 @@ namespace RimMandrake.Ignition
         {
             double rad = bearingDeg * (Math.PI / 180.0);
             double ux = -Math.Cos(rad), uz = -Math.Sin(rad);   // march upwind
-            double px = x + 0.5, pz = z + 0.5;
-            int lx = x, lz = z;
-            const double step = 0.5;
-            for (double d = step; d <= LeeCells + 1e-9; d += step)
+            int stepX = Math.Abs(ux) > 1e-12 ? Math.Sign(ux) : 0;
+            int stepZ = Math.Abs(uz) > 1e-12 ? Math.Sign(uz) : 0;
+            double tDeltaX = stepX != 0 ? 1.0 / Math.Abs(ux) : double.PositiveInfinity;
+            double tDeltaZ = stepZ != 0 ? 1.0 / Math.Abs(uz) : double.PositiveInfinity;
+            double tMaxX = stepX != 0 ? 0.5 * tDeltaX : double.PositiveInfinity;
+            double tMaxZ = stepZ != 0 ? 0.5 * tDeltaZ : double.PositiveInfinity;
+            int cx = x, cz = z;
+            while (true)
             {
-                int cx = (int)Math.Floor(px + ux * d), cz = (int)Math.Floor(pz + uz * d);
-                if (cx == lx && cz == lz) continue;
-                lx = cx; lz = cz;
+                double tNext = tMaxX < tMaxZ ? tMaxX : tMaxZ;
+                if (tNext > LeeCells + 1e-9) return 1.0;
+                if (Math.Abs(tMaxX - tMaxZ) <= 1e-9)
+                {
+                    int nx = cx + stepX, nz = cz + stepZ;
+                    bool blockX = nx >= 0 && nx < width && cz >= 0 && cz < height && blocksAir(nx, cz);
+                    bool blockZ = cx >= 0 && cx < width && nz >= 0 && nz < height && blocksAir(cx, nz);
+                    if (blockX && blockZ)
+                    {
+                        double dist = Math.Max(Math.Abs(nx - x), Math.Abs(cz - z)) - 1;
+                        return Math.Max(0.0, Math.Min(1.0, dist / LeeCells));
+                    }
+                    cx = nx; cz = nz;
+                    tMaxX += tDeltaX; tMaxZ += tDeltaZ;
+                }
+                else if (tMaxX < tMaxZ)
+                {
+                    cx += stepX;
+                    tMaxX += tDeltaX;
+                }
+                else
+                {
+                    cz += stepZ;
+                    tMaxZ += tDeltaZ;
+                }
                 if (cx < 0 || cz < 0 || cx >= width || cz >= height) return 1.0;
                 if (blocksAir(cx, cz))
                 {
@@ -316,7 +342,6 @@ namespace RimMandrake.Ignition
                     return Math.Max(0.0, Math.Min(1.0, dist / LeeCells));
                 }
             }
-            return 1.0;
         }
     }
 }

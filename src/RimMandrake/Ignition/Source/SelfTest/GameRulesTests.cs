@@ -955,6 +955,15 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertNear(1.0, RM_WindLee.Share(25, 4, east, Blocks, w, h), 1e-9, "past the corridor's end, in line with it");
                 double north = 90.0;   // wind toward +z: the south wall (z 2) is upwind of the corridor's cells
                 TestRunner.AssertTrue(RM_WindLee.Share(10, 3, north, Blocks, w, h) < 0.2, "a crosswind is stopped by the side wall");
+                // oblique and diagonal upwind rays never skip a blocking cell they enter (fresh read of 4faa05c0)
+                double oblique = RM_WindLee.Share(9, 9, 35.0, (cx, cz) => cx == 8 && cz == 9, 20, 20);
+                TestRunner.AssertNear(0.0, oblique, 1e-9, $"an oblique wind entering an adjacent wall sits in full lee ({oblique:F2})");
+                double sealedCorner = RM_WindLee.Share(9, 9, 45.0, (cx, cz) => (cx == 8 && cz == 9) || (cx == 9 && cz == 8), 20, 20);
+                TestRunner.AssertNear(0.0, sealedCorner, 1e-9, $"a 45-degree wind stops at a sealed diagonal corner ({sealedCorner:F2})");
+                double grazedCorner = RM_WindLee.Share(9, 9, 45.0, (cx, cz) => cx == 8 && cz == 9, 20, 20);
+                TestRunner.AssertNear(1.0, grazedCorner, 1e-9, $"a 45-degree wind grazing one open corner passes ({grazedCorner:F2})");
+                double obliqueMid = RM_WindLee.Share(9, 9, Math.Atan2(4.0, 5.0) * 180.0 / Math.PI, (cx, cz) => cx == 6 && cz == 6, 20, 20);
+                TestRunner.AssertNear(2.0 / RM_WindLee.LeeCells, obliqueMid, 1e-9, $"an oblique wind catches a mid-fetch wall cell ({obliqueMid:F2})");
                 var k = new RM_WindKernel();
                 WindSample whole = k.SampleAt(new Cell2(5, 4), 6.0, 0.0, default(PrevailingWindSpec), null, true);
                 WindSample lee = k.SampleAt(new Cell2(5, 4), 6.0, 0.0, default(PrevailingWindSpec), null, true, null, 0.0);
