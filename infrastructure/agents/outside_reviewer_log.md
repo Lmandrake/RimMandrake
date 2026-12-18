@@ -18281,3 +18281,11 @@ Outcome: CLEAN
 - what: Read `2026-12-17-game-ready-overlay/boundary.md` and its registry JSON beside `game_ready.py`, `capture_overlay.py`, and `selftest_game_ready_overlay.py`. `boundary_check.py` covers 9 of 9 promises. Found a Reason 2 test gap under `overlay grid on predicted pixels`. `t_overlay_grid_on_predicted_pixels` checked only default `every=5` on columns, never `--every` or heavy rows. Added row checks, an `every=3` case, and temp-dir cleanup in `selftest_game_ready_overlay.py`. Verified FAIL on planted `hardcode_every_5` and `drop_heavy_rows` faults. Verified 9/9 PASS on real code under `OUTSIDE_REVIEWER` and unset seat. Published the test fix as `164277a04ca4` and marked all three files clean.
 - landed: main 164277a04ca4 (test-gap fix); main (3 clean records and this log entry)
 - machine: nothing
+
+
+## PIPELINE_SCAN   Thu Dec 17 23:57:28 PST 2026
+- files: design/specs/2026-12-17-log-since-save-peek/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-17-log-since-save-peek.boundary.md.json, src/RimMandrake/Utils/selftest_log_since_save_peek.py
+- result: TEST GAP
+- what: Read `2026-12-17-log-since-save-peek/boundary.md` and its registry JSON beside `log_since.py`, `save_peek.py`, and `selftest_log_since_save_peek.py`. `boundary_check.py` covers 11 of 11 promises. Found Reason 2 test gaps under `log attributes to mod namespace` and `save field histogram`. The bracketed entry had no stack trace, and every `<stackCount>` tag was single-line. Added a leading-engine-frame case, a bracket-with-stack case, a multi-line `<stackCount>` case, env restore, and temp-dir cleanup in `selftest_log_since_save_peek.py`. Verified FAIL on planted `stack_beats_bracket`, `drop_engine_roots`, and `single_line_only_hits` faults. Verified 11/11 PASS on real code under `OUTSIDE_REVIEWER` and unset seat. Published the test fix as `d2ba70aa10fc` and marked all three files clean (`RESULT: 0 left of 2823 matched`).
+- landed: main d2ba70aa10fc (test-gap fix); main (3 clean records and this log entry)
+- machine: nothing
