@@ -30,6 +30,7 @@ def good():
     return {"up": "20000", "load": "0.5", "cores": "18", "ram": "1000 64000", "disk": "900 1000", "game": "1", "claude": "2",
             "gpu": "NVIDIA GeForce RTX 2080 Ti, 27, 4400, 11264", "stat": "cpu 10 0 10 80 0 0 0 0 0 0",
             "locks_json": json.dumps({"out": json.dumps({"games": [lockrow("a", "HELD", "RUNNER", "testq J-run0.a1"), lockrow("b", "FREE")]})}),
+            "game_process_json": json.dumps({"out": json.dumps({"a": {"state": "ALIVE", "pid": 7, "cmd": "game_lock.py run", "elapsed_s": 60.0, "run": "tmux x"}})}),
             "status_json": json.dumps({"out": "Steve1 running pid 29576 port 5174\nSteve2 stopped port 5175\n"}),
             "services_json": json.dumps({"out": "testq-J-run0_a1.service loaded active running lane\ndbus.service loaded active running dbus\n"
                                                 "list-item-FlowWorks.service loaded active running item\n"}),
@@ -99,6 +100,17 @@ def t_steve_games_up_and_driver():
     a, b = game(v, "Steve1"), game(v, "Steve2")
     assert a["up"] is True and a["driver"] == "RUNNER" and a["for"] == "testq J-run0.a1", a
     assert a["job"] == "FlowWorks guard; chains water,power", a
+    assert a["process"]["state"] == "ALIVE" and a["process"]["pid"] == 7 and b["process"] is None, "a held game carries its process, a free one none"
+    e = Fake()
+    e.reading.pop("game_process_json")      # a probe cache from before this reading: UNREAD with the cause, never blank or alive
+    p = game(view_of(e), "Steve1")["process"]
+    assert p["state"] == "UNREAD" and p["why"], p
+    e = Fake()
+    e.reading["game_process_json"] = json.dumps({"why": "python3 exited 1: no module"})
+    assert "no module" in game(view_of(e), "Steve1")["process"]["why"]
+    e = Fake()
+    e.reading["game_process_json"] = json.dumps({"out": json.dumps({})})
+    assert game(view_of(e), "Steve1")["process"]["state"] == "UNREAD", "a process reading that omits the held game is UNREAD"
     assert b["up"] is False and b["driver_state"] == "FREE" and b["driver"] is None, b
     e = Fake()
     e.reading["locks_json"] = json.dumps({"out": "{broken JSON"})
@@ -329,7 +341,7 @@ def t_steve_one_ssh_per_probe():
     R.probe_steve(e)
     assert e.calls == ["ssh", "ssh"], e.calls
     assert not re.search(r"^\s*ssh\b", R.STEVE_SCRIPT, re.M), "the probe opens no further ssh"
-    assert all(w in R.STEVE_SCRIPT for w in ("game_lock.py", "game_instance.py", "services_json", "unit_jobs_json", "unit_sessions_json", "RM_HOST", "~/rm/runner"))
+    assert all(w in R.STEVE_SCRIPT for w in ("game_lock.py", "game_instance.py", "services_json", "unit_jobs_json", "unit_sessions_json", "game_process_json", "RM_HOST", "~/rm/runner"))
     # the Python body of the probe, run here with fixture programs on PATH
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(d + "/rm/runner")

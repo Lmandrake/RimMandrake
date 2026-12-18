@@ -52,6 +52,8 @@ jobs_root = os.path.expanduser('~/rm/runs/conductor_jobs')
 # The enclosing ssh's existing 20 s budget bounds these reads: danger is a hung Windows process-list call blocking the next probe.
 for key, argv, cwd in (
     ('locks_json', ['python3', 'src/RimMandrake/rimflow/game_lock.py', 'query', 'all', '--json'], runner),
+    ('game_process_json', ['python3', '-m', 'augur.dashboard.game_process', '--lock-reader',
+                           os.path.join(runner, 'src/RimMandrake/rimflow/game_lock.py')], augur),
     ('status_json', ['python3', 'src/RimMandrake/Utils/game_instance.py', 'status'], runner),
     ('services_json', ['systemctl', '--user', 'list-units', '--type=service', '--state=running', '--no-pager', '--plain', '--no-legend'], None),
     ('unit_jobs_json', ['python3', '-m', 'augur.dashboard.unit_jobs', '--jobs-root', jobs_root], augur),
@@ -220,7 +222,7 @@ def steve_view_block(env, cache, now):
         machine["agents"] = int(good["claude"]) if str(good.get("claude", "")).isdigit() else None
         games = {"observed_at": cache["good_t"], "rows": [
             {"name": r["game"], "up": r["up"], "up_why": r["up_why"], "driver_state": r["driver_state"], "driver": r["driver"],
-             "driver_why": r["driver_why"], "for": r["for"], "job": r["job"]} for r in g["games"]]}
+             "driver_why": r["driver_why"], "for": r["for"], "job": r["job"], "process": r["process"]} for r in g["games"]]}
 
     def mine(rows, folder):
         if rows is None:
@@ -340,8 +342,15 @@ def collect_steve_games(cache, now, jobs):
             raise Unmeasured("broken game lock JSON: duplicate game")
         return {r["game"]: r for r in rows}
 
+    def processes():
+        d = json.loads(read("game_process_json"))
+        if not isinstance(d, dict) or d.get("why"):
+            raise Unmeasured((d or {}).get("why") if isinstance(d, dict) else "broken game_process_json: expected an object")
+        return d
+
     status, status_why = guarded(statuses)
     drivers, driver_why = guarded(locks)
+    procs, procs_why = guarded(processes)
     for letter in game_letters:
         name = game_names.show(letter, "stevedesktop")
         up = None if status is None else status.get(name, "stopped").startswith("running")
@@ -357,7 +366,9 @@ def collect_steve_games(cache, now, jobs):
                 break
         if "testq " in purpose and jobs.get("running_why"):
             job = "UNMEASURED: " + jobs["running_why"]
-        out["games"].append({"game": name, "up": up,
+        held = not who_why and driver["state"] in ("HELD", "HIS_HOLD")
+        process = None if not held else (procs or {}).get(letter) or {"state": "UNREAD", "why": procs_why or "the process reading omits this game"}
+        out["games"].append({"game": name, "up": up, "process": process,
                              "up_why": status_why if up is None else None, "driver_why": who_why,
                              "driver_state": None if who_why else driver["state"], "driver": None if who_why else driver.get("seat"),
                              "for": None if who_why else driver.get("purpose"), "job": job})
