@@ -58,12 +58,6 @@ def render():
         L.append("            if (%s == null || %s.Length != n) %s = new %s[n];" % (name, name, name, t[:-2]))
     for name in minus:
         L.append("            for (int i = 0; i < n; i++) %s[i] = -1;" % name)
-    L += ["        }", "", "        /// <summary>Every map-sized field reset to its never value (a fresh map).</summary>",
-          "        private void ClearSurface()", "        {"]
-    for name, t in arrays:
-        L.append("            System.Array.Clear(%s, 0, %s.Length);" % (name, name))
-    for name in minus:
-        L.append("            for (int i = 0; i < %s.Length; i++) %s[i] = -1;" % (name, name))
     L += ["        }", "    }"]
     for cls, fields in S.COMPS.items():
         L += ["", "    public partial class %s" % cls, "    {"]
