@@ -144,6 +144,36 @@ namespace RimMandrake.Ignition
             return list;
         }
     }
+    /// <summary>Where a pawn throws a burning rag from: within Reach of the aim. A pawn out of reach walks first, to the
+    /// in-reach stand cell nearest itself (never a throw across the map).</summary>
+    public static class RM_RagThrowRule
+    {
+        /// <summary>The rag's throwing range in cells.</summary>
+        public const double Range = 7.9;
+
+        /// <summary>The farthest a thrower stands from the aim: 0.95 of the range, so the throw is never at its limit.</summary>
+        public const double Reach = Range * 0.95;
+
+        public static bool InReach(Cell2 from, Cell2 aim)
+        {
+            double dx = from.X - aim.X, dz = from.Y - aim.Y;
+            return dx * dx + dz * dz <= Reach * Reach;
+        }
+
+        /// <summary>The indices of the candidates in reach of the aim, nearest the thrower first (ties keep list order).</summary>
+        public static List<int> StandOrder(IList<Cell2> candidates, Cell2 thrower, Cell2 aim)
+        {
+            var order = new List<int>();
+            for (int k = 0; k < candidates.Count; k++) if (InReach(candidates[k], aim)) order.Add(k);
+            long D(int k)
+            {
+                long dx = candidates[k].X - thrower.X, dz = candidates[k].Y - thrower.Y;
+                return dx * dx + dz * dz;
+            }
+            order.Sort((a, b) => { int c = D(a).CompareTo(D(b)); return c != 0 ? c : a.CompareTo(b); });
+            return order;
+        }
+    }
     /// <summary>One burning cell's input to local fire weather: its heat now and whether a roof covers it.</summary>
     public struct FireWeatherCell
     {

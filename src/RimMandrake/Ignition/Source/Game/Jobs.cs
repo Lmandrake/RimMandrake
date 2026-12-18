@@ -158,17 +158,16 @@ namespace RimMandrake.Ignition
         }
     }
 
-    /// <summary>A pawn throws a burning rag: it flies with a cinder and smoke trail and resolves where it lands.</summary>
+    /// <summary>A pawn throws a burning rag: it flies with a cinder and smoke trail and resolves where it lands. A pawn out
+    /// of the rag's reach (RM_RagThrowRule) first walks to the in-sight stand cell nearest itself.</summary>
     public class JobDriver_RM_ThrowBurningRag : JobDriver
     {
-        public const float Range = 7.9f;
-
         public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOn(() => RM_IgnitionMapComponent.Of(pawn.Map) == null);
-            yield return Toils_Combat.GotoCastPosition(TargetIndex.A, TargetIndex.None, false, 0.95f);
+            yield return GotoThrowCell();
             yield return Toils_General.Wait(45).WithProgressBarToilDelay(TargetIndex.A);
             var toss = ToilMaker.MakeToil("RM_Throw");
             toss.initAction = () =>
@@ -179,6 +178,45 @@ namespace RimMandrake.Ignition
             };
             toss.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return toss;
+        }
+
+        /// <summary>Toils_Combat.GotoCastPosition skips ahead for a cell target, so the rag needs its own walk: stay when
+        /// the aim is in reach and in sight, else walk to the reachable in-sight stand cell nearest the pawn; with none,
+        /// show "Can't reach" at the aim and end the job.</summary>
+        private Toil GotoThrowCell()
+        {
+            Toil toil = ToilMaker.MakeToil("RM_GotoThrowCell");
+            toil.initAction = () =>
+            {
+                Map map = pawn.Map;
+                IntVec3 aim = job.targetA.Cell;
+                Cell2 aim2 = RM_IgnitionMapComponent.C2(aim);
+                if (RM_RagThrowRule.InReach(RM_IgnitionMapComponent.C2(pawn.Position), aim2)
+                    && GenSight.LineOfSight(pawn.Position, aim, map, skipFirstCell: true))
+                {
+                    pawn.pather.StopDead();
+                    ReadyForNextToil();
+                    return;
+                }
+                var cells = new List<IntVec3>();
+                var cells2 = new List<Cell2>();
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(aim, (float)RM_RagThrowRule.Reach, true))
+                {
+                    if (!c.InBounds(map) || !c.Standable(map) || !GenSight.LineOfSight(c, aim, map, skipFirstCell: true)) continue;
+                    cells.Add(c);
+                    cells2.Add(RM_IgnitionMapComponent.C2(c));
+                }
+                foreach (int k in RM_RagThrowRule.StandOrder(cells2, RM_IgnitionMapComponent.C2(pawn.Position), aim2))
+                {
+                    if (!pawn.CanReach(cells[k], PathEndMode.OnCell, Danger.Deadly)) continue;
+                    pawn.pather.StartPath(cells[k], PathEndMode.OnCell);
+                    return;
+                }
+                RM_IgnitionMapComponent.Of(map)?.ShowRefusal(aim, RM_FireOrderReason.Unreachable);
+                EndJobWith(JobCondition.Incompletable);
+            };
+            toil.defaultCompleteMode = ToilCompleteMode.PatherArrival;
+            return toil;
         }
     }
 

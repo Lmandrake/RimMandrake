@@ -227,6 +227,24 @@ namespace RimMandrake.Ignition.SelfTest
                 var calm = RM_FireOrderRule.SafeSides(new WindSample(0.0, 0.0));
                 TestRunner.AssertEqual(8, calm.Count, "calm: every side serves");
             });
+            t.RunCase("game_rules/rag_thrown_only_from_within_reach", () =>
+            {
+                // sc_fire_orders' thrower stands 6 cells from the aim: in reach, it throws where it stands
+                var aim = new Cell2(10, 46);
+                TestRunner.AssertTrue(RM_RagThrowRule.InReach(new Cell2(4, 46), aim), "6 cells: in reach");
+                // a thrower 50 cells away is out of reach: it walks first, never throws across the map
+                TestRunner.AssertTrue(!RM_RagThrowRule.InReach(new Cell2(60, 46), aim), "50 cells: out of reach");
+                TestRunner.AssertTrue(!RM_RagThrowRule.InReach(new Cell2(18, 46), aim), "8 cells: past the 7.9 rag range");
+                // it walks to the in-reach stand cell nearest itself; a cell past reach is never chosen
+                var stands = new List<Cell2> { new Cell2(11, 46), new Cell2(19, 46), new Cell2(17, 46), new Cell2(16, 46) };
+                List<int> order = RM_RagThrowRule.StandOrder(stands, new Cell2(60, 46), aim);
+                TestRunner.AssertEqual(3, order.Count, "the 9-cell candidate is dropped");
+                TestRunner.AssertEqual(2, order[0], "nearest the thrower first: (17,46)");
+                TestRunner.AssertEqual(3, order[1], "then (16,46)");
+                TestRunner.AssertEqual(0, order[2], "then (11,46)");
+                TestRunner.AssertEqual(0, RM_RagThrowRule.StandOrder(new List<Cell2> { new Cell2(30, 46) }, new Cell2(60, 46), aim).Count,
+                    "no candidate in reach: none");
+            });
             t.RunCase("game_rules/smoke_off_clears_its_residual_puffs", () =>
             {
                 // switched off: no new puff, and the puffs aloft clear within a minute of game time (a residual that
