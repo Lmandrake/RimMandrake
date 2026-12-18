@@ -18121,3 +18121,12 @@ Outcome: CLEAN
 - what: Read `2026-12-17-reap-seat-tmp-backstop/boundary.md` whole beside `scratch_reap.py` and `selftest_scratch_reap_seat_tmp.py`. `boundary_check.py` covers 6 of 6 promises. Found a Reason 2 test gap under `the-run-records-the-seat-sweep`. The test created only one seat root (`BENCH`), which lost entries. Dropping `o["removed"]` or `len(seat_tmp["removed_in"]) < 20` at `scratch_reap.py:4484` still passed all checks. Added an empty seat root (`EMPTY_SEAT`) and 20 extra roots (`SEAT_01`..`SEAT_20`) in `selftest_scratch_reap_seat_tmp.py`. Confirmed FAIL on both planted faults (`drop_removed_filter`, `drop_cap_20`). Confirmed `ALL PASS` on real code across `OUTSIDE_REVIEWER` and unset seat under `RM_LIVE_SETTINGS_GUARD=1`. Published the test fix as `3be406193d91` and marked both files clean (`RESULT: 0 left of 2815 matched`).
 - landed: main 3be406193d91 (test-gap fix); main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Thu Dec 17 19:54:25 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced at `142913cec5`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2815 matched`; 2557 read, 258 flagged), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files, 0 count mismatches), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 duplicate mod names, 0 missing across 137 audit files). Checking newly arrived upstream commits after landing preflight.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
