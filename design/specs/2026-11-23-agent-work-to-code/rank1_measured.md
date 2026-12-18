@@ -41,7 +41,7 @@ Against the baseline: -59.5M and -52.1M a week. `publish_refused` is not split b
 **The fall is not rank 1's.** Rank 1 was almost never used:
 
 - `finish.py` ran in 15 tool calls (10 sessions) in r1 A and in 1 call in r1 B, on both machines together. `./publish`
-  ran in 2,396 and 2,565 calls; `cli.py close` in 509 and 275 (`a2c_r1_finish_use.py`).
+  ran in 2,396 and 2,565 calls; `cli.py close` in 509 and 275 (`census/finish_use.py`).
 - By the reason that `finish.py` writes on a close, it made 4 closes in r1 A and 0 in r1 B, of 1,199 and 1,062 closes.
 - Of the detached briefs launched, 26 of 468 (r1 A) and 8 of 457 (r1 B) named `finish.py`; every brief named
   `./publish`. Only the Work, Take and lane-cause briefs of `list_dispatch.py` named it. The Work Bundle brief, the
@@ -57,7 +57,7 @@ points at it (promise `the-landing-command-is-offered`, `design/specs/2026-11-23
 
 - **Closes that were reopened** (a broken live promise or a failed verify), by `rimflow.model.replay(observe=...)`, the
   method of rank 1's recorded baseline. The counter reproduces that baseline exactly (1,383 closes, 18 reopens, 1.30 per
-  100). Script: `a2c_r1_reopens.py`, `a2c_r1_reopens2.py`; output `a2c_r1_reopens2.out`.
+  100). Script: `census/reopens.py`; output `a2c_r1_reopens2.out` beside the readings.
 
   | window | closes | reopens | per 100 closes | alarm items: closes / reopens | the rest: reopens per 100 closes | reopens after a `finish.py` close |
   |---|---|---|---|---|---|---|
@@ -89,18 +89,23 @@ lands work names it.** The small items that delivered were programs that ran wit
 | 4 | `RIMMANDRAKE_BUILD_ONE_TEST_CALL_PARENT_FIX_AND_FAULT` | medium | about 18M | about 13M (12M to 14M) if agents use it; about 0 if they do not | its pool fell 24% to 27% (2.78M -> 2.04M / 2.12M per 100 runs). `redgreen.py` is a command that agents must choose, the kind that rank 1 showed is not taken up by itself |
 | 9 | `RIMMANDRAKE_GATHER_ALARM_FACTS_BY_PROGRAM_MOST_END_ACKED` | medium | 10M | not corrected in tokens (no census key reads its pool); its pool grew | alarm items closed 31 -> 427 / 442 a week and reopened 8 -> 365 / 394 a week; detached runs named for an alarm (ops-, live-, tip-check-red-) 4 -> 42 / 56 a week `[guess ~60%: a file-name rule]`. The packet and the steady routes run by program: the launcher puts the packet in the brief, and a route answers without an agent |
 
-DECISION: `RIMMANDRAKE_GATHER_ALARM_FACTS_BY_PROGRAM_MOST_END_ACKED` (rank 9) goes next. It replaces an act by a program
-that runs without an agent choosing it, the kind that delivered, and its pool grew about tenfold since its guess. Rank 4
-and rank 2 wait for the second reading of rank 1 (`RIMMANDRAKE_READ_LANDING_COMMAND_AGAIN_ONCE_BRIEFS_NAME_IT`), 7
-days after the `finish.py` line reached every detached brief: that reading shows whether a command that every brief
-names is taken up. Rank 4 is a command of that kind; rank 2 is large.
+DECISION: rank 9 (`RIMMANDRAKE_GATHER_ALARM_FACTS_BY_PROGRAM_MOST_END_ACKED`) was the pick: it replaces an act by a
+program that runs with no agent choosing it, the kind that delivered, and its pool grew about tenfold since its guess.
+The pick is overtaken: **ranks 9, 4 and 2 were all built and closed on 2026-12-18 before it landed** (below). Nothing
+is left to sequence. What is owed is the first reading of the three, 7 days after they went live, with rank 1's second
+reading (`RIMMANDRAKE_READ_LANDING_COMMAND_AGAIN_ONCE_BRIEFS_NAME_IT`, wait to 2026-12-26). Rank 4 (`redgreen.py`) and
+rank 2 (the visit and cycle kits) are commands that agents must choose: until a brief names them, their reading will
+read about 0, as rank 1's did (`RIMMANDRAKE_OFFER_REDGREEN_IN_EVERY_BRIEF_NAMED_IN_NONE`).
 
 ## Findings beside the rows
 
-- **Rank 2 started before this pick.** Its dated wait ended at 2026-12-18 8:00 AM UTC, and a Gemini whole-jobs run
-  (`rm-gemini-job-c29bfce7498d4204bb9a62c8f76487d9`, on Archmagi) claimed it at 8:09 AM UTC, before this reading closed.
-  This run does not stop another run; the Conductor decides whether it goes on. The wait ran out because the pick was
-  due at the same time as the wait; the next waits end a day after the reading that picks.
+- **The three waiting items were built before this pick.** Their dated waits ended at 2026-12-18 8:00 AM UTC, the time
+  this reading was due. A Gemini whole-jobs run of the parent cause
+  (`RIMMANDRAKE_TICKET_TEN_AGENT_WORK_TO_CODE_CHANGES_SMALL_ONES_FIRST`, unit
+  `rm-gemini-job-c29bfce7498d4204bb9a62c8f76487d9` on Archmagi) took them as work bundle members and closed rank 9 at
+  8:31 AM, rank 4 at 8:41 AM (`f227a7a7`) and rank 2 at 8:47 AM UTC (`b191dc08`; its live visit UNRUN). A pick that is
+  due when the waits it orders end cannot order them: a later chain of this kind sets the waits to end a day after the
+  reading that picks.
 - **The walk-look judge burst** (1,684 runs, 184.0M, 2026-12-13 to 2026-12-16, SteveDesktop) changes every per-100-run
   rate of window B by a factor of 1.7. Any later reading of a window that holds it reads the rates without those rooms,
   or by share of the window's weighted tokens.

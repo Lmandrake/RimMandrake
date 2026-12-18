@@ -31,3 +31,5 @@ Test: `../acceptance/census_window_accept.py`.
 | `p6.py` | item lookups, progress notes, lease renewals |
 | `cond.py` | the Conductor window's turns |
 | `outc.py` | what Operations, Conductor and Designer role runs ended with |
+| `reopens.py` | closes and reopens of the ledger per window, alarm items apart, and those that `finish.py` closed |
+| `finish_use.py` | tool calls and sessions that run `finish.py`, `./publish` or `cli.py close`, from this machine's transcripts |
