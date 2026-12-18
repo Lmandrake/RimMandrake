@@ -246,7 +246,6 @@ namespace RimMandrake.Ignition
         public const double VisibleThreshold = 0.013;
 
         public static double Clamp(double v, double lo, double hi) => v < lo ? lo : (v > hi ? hi : v);
-        public static float ClampF(float v, float lo, float hi) => v < lo ? lo : (v > hi ? hi : v);
 
         public static int FloorDiv(int a, int b)
         {
@@ -313,8 +312,6 @@ namespace RimMandrake.Ignition
         {
             return lo + (hi - lo) * NextDouble();
         }
-
-        public DeterministicRng Clone() => new DeterministicRng(State);
     }
 
     /// <summary>Simple binary min-heap compatible with net472 and net8.0.</summary>
