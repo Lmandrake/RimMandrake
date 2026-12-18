@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797578368.93795,
+ "last_act_at": 1797584684.8833392,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1229,
+ "rev": 1230,
  "schema": 1,
- "sent_at": 1797578546.6168253,
- "sent_at_utc": "2026-12-18T07:22:26Z",
+ "sent_at": 1797584848.3632388,
+ "sent_at_utc": "2026-12-18T09:07:28Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1055,6 +1055,17 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_001230",
+   "at_pacific": "2026-12-18 01:04:44 AM PST",
+   "date": "2026-12-18",
+   "extra": "{\"temporary_stop\": {\"what\": \"every new start of the Gemini outside reviewer (outside_reviewer_keeper.py tick, rm-outside-reviewer-keep timer)\", \"why\": \"his order 2026-12-18 (S20261218T090423Z-1478), with his quiet-scan order of 2026-12-17: the Gemini outside reviewer is off until he says on\", \"expected_end\": \"he says turn it back on\", \"expected_end_at\": null, \"ages_out_at\": 1829120684.8833392, \"started_at\": 1797584684.8833392, \"stated_by\": \"user\", \"owner_words\": \"Yes stop Gemini code review timer and process.\", \"targets\": [\"family:outside_reviewer_keep\"], \"missing\": []}}",
+   "layer": "control",
+   "said": "Yes stop Gemini code review timer and process.",
+   "scope": "family:outside_reviewer_keep",
+   "until": 1829120684.8833392,
+   "why": "his order 2026-12-18 (S20261218T090423Z-1478), with his quiet-scan order of 2026-12-17: the Gemini outside reviewer is off until he says on"
+  },
   {
    "act": "ct_001229",
    "at_pacific": "2026-12-17 11:19:28 PM PST",
