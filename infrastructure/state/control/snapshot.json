@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797569562.8478396,
+ "last_act_at": 1797578368.93795,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1228,
+ "rev": 1229,
  "schema": 1,
- "sent_at": 1797570444.328382,
- "sent_at_utc": "2026-12-18T05:07:24Z",
+ "sent_at": 1797578546.6168253,
+ "sent_at_utc": "2026-12-18T07:22:26Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1055,6 +1055,17 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_001229",
+   "at_pacific": "2026-12-17 11:19:28 PM PST",
+   "date": "2026-12-18",
+   "extra": "{\"temporary_stop\": {\"what\": \"every new start of the quiet-file scan (quiet_scan.py tick, rm-quiet-scan timer, Work Desktop door reads)\", \"why\": \"his order 2026-12-17 (S20261218T071911Z-84f2): turn off the quiet time clean/dirty code scan and review completely until further notice\", \"expected_end\": \"he says turn it back on\", \"expected_end_at\": null, \"ages_out_at\": 1829114368.93795, \"started_at\": 1797578368.93795, \"stated_by\": \"user\", \"owner_words\": \"Turn off the quiet time clean/dirty code scan and review completely until further notice\", \"targets\": [\"family:quiet_scan\"], \"missing\": []}}",
+   "layer": "control",
+   "said": "Turn off the quiet time clean/dirty code scan and review completely until further notice",
+   "scope": "family:quiet_scan",
+   "until": 1829114368.93795,
+   "why": "his order 2026-12-17 (S20261218T071911Z-84f2): turn off the quiet time clean/dirty code scan and review completely until further notice"
+  },
   {
    "act": "ct_001008",
    "at_pacific": "2026-12-13 04:30:26 PM PST",
