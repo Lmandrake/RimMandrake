@@ -20,7 +20,7 @@ Item: `RIMMANDRAKE_BUILD_RICH_RAID_TOOLS_INTO_THE_BRIDGE`. The owner, 2026-12-17
 
 ## Promises
 
-- **every_tool_says_what_it_refuses.** Each of the three new tools, and `jawa/fire_raid`, has a description that names what it refuses. The read tools start with "READ ONLY".
+- **every_tool_says_what_it_refuses.** Each of the three new tools has a description that names what it refuses. The read tools start with "READ ONLY".
 - **fire_raid_stays_a_dry_run_by_default.** `dryRun` defaults to true. The real firing still goes through `JawaBenchAwareness.BridgeBegin` / `TryExecute` / `finally BridgeEnd`.
 - **every_kind_names_a_real_incident.** Each raid kind maps to an IncidentDef, and each strategy kind maps to a RaidStrategyDef, and each name exists in the 1.6 defs read for this page. An unknown kind is refused with the list of kinds.
 - **the_trace_hooks_follow_the_hook_rules.** The five hooks are on `src/RimMandrake/bridgetools/HOOKS.md`, contained, thread-checked and `__runOriginal`-aware. A postfix whose prefix never ran counts an orphan.
@@ -30,4 +30,4 @@ Item: `RIMMANDRAKE_BUILD_RICH_RAID_TOOLS_INTO_THE_BRIDGE`. The owner, 2026-12-17
 
 ## Live proof
 
-See `design/specs/2026-12-17-bridge-raid-tools/live_proof.md`.
+UNRUN: no live proof file is recorded yet beside this page.

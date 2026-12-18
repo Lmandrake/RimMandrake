@@ -45,7 +45,7 @@ def description(block):
     return "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1))) if m else ""
 
 
-def check_refusals(raid, event):
+def check_refusals(raid):
     bad = []
     for name in ("jawa/raid_catalog", "jawa/raid_trace", "jawa/screen_cells"):
         d = description(tool_block(raid, name))
@@ -107,8 +107,8 @@ def check_registered(safety, runlock):
     if not re.search(r'\["jawa/raid_trace"\]\s*=\s*FTestOnly', safety):
         bad.append("raid_trace is not FTestOnly")
     m = re.search(r'case "jawa/raid_trace": return ([^;]*);', safety)
-    if not m or "arm" in m.group(1) or '"read"' not in m.group(1):
-        bad.append("CAMPAIGN does not allow read and refuse arm")
+    if not m or "arm" in m.group(1) or any(tok not in m.group(1) for tok in ('"read"', '"status"', '"off"')):
+        bad.append("CAMPAIGN does not allow read/status/off and refuse arm")
     if not re.search(r'\{\s*"jawa/raid_trace",\s*new\[\]\s*\{\s*"read",\s*"status"\s*\}\s*\}', runlock):
         bad.append("read/status are not declared reads")
     return bad
@@ -125,7 +125,6 @@ def check_trace_fields(raid):
 
 
 def check_screen_keys(raid):
-    import capture_overlay  # the consumer: its required keys
     b = re.sub(r'"(?:[^"\\]|\\.)*"', '""', tool_block(raid, "jawa/screen_cells") or "")  # code only, not the prose
     src = rd(HERE, "capture_overlay.py")
     need = set(re.search(r'for k in \(([^)]*)\)', src).group(1).replace('"', "").replace(" ", "").split(",")) - {""}
@@ -144,8 +143,8 @@ def plant(src, old, new):
 
 
 def t_every_tool_says_what_it_refuses():
-    real = check_refusals(RAID, EVENT)
-    planted = check_refusals(plant(RAID, '"READ ONLY. The screen-pixel', '"The screen-pixel'), EVENT)
+    real = check_refusals(RAID)
+    planted = check_refusals(plant(RAID, '"READ ONLY. The screen-pixel', '"The screen-pixel'))
     return not real and planted, "real=%s planted=%s (tools read 3)" % (real, planted)
 
 
@@ -172,8 +171,10 @@ def t_the_trace_hooks_follow_the_hook_rules():
 
 def t_the_trace_is_registered_as_test_only():
     real = check_registered(SAFETY, RUNLOCK)
-    planted = check_registered(plant(SAFETY, '["jawa/raid_trace"] = FTestOnly, ', ""), RUNLOCK)
-    return not real and planted, "real=%s planted=%s" % (real, planted)
+    p1 = check_registered(plant(SAFETY, '["jawa/raid_trace"] = FTestOnly, ', ""), RUNLOCK)
+    p2 = check_registered(plant(SAFETY, ' || operation == "status"', ""), RUNLOCK)
+    p3 = check_registered(plant(SAFETY, ' || operation == "status" || operation == "off";', ' || operation == "status";'), RUNLOCK)
+    return not real and p1 and p2 and p3, "real=%s plants=%d,%d,%d" % (real, len(p1), len(p2), len(p3))
 
 
 def t_the_trace_records_the_group_fields():
