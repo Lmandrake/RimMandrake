@@ -14,6 +14,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
@@ -42,6 +43,7 @@ PLANTS = [
     ("url", "see https://internal.example.net/a?b=c for more", "a?b=c"),
     ("ipv4", "reached at 192.168.1.37 over the LAN", "192.168.1.37"),
     ("ipv6", "addr fe80:0:0:0:202:b3ff:fe1e:8329 bound", "fe80:0:0:0:202"),
+    ("ipv6", "addr fe80::202:b3ff:fe1e:8329 bound", "fe80::202"),
     ("host", "ssh to iad1-shared-e1-34.dreamhost.com worked", "dreamhost.com"),
     ("port", "Steve1 stopped port 5174 now", "5174"),
     ("port", "listening on myhost:8443 since noon", "8443"),
@@ -59,7 +61,9 @@ PLANTS = [
     ("person", "copied to sjlewis home", "sjlewis"),
     ("withheld word", "the JPL proxy was down", "JPL"),
     ("withheld word", "the unfunded proposal Moonbeam is due", "Moonbeam"),
+    ("withheld word", "waiting on funding approval for next quarter", "funding"),
     ("withheld word", "his words: make it public", "make it public"),
+    ("withheld word", "he said: keep this internal", "keep this internal"),
     ("untracked project", "Zebracornia session idle", "Zebracornia"),
     ("account name", "account lukasprime has 34% left", "lukasprime"),
     ("pid", "process pid 3425657 alive", "3425657"),
@@ -130,6 +134,8 @@ def _fixture(root):
                   {"key": "disk.load5_here", "rule": "band", "detail": "seen at 10.0.0.5:22", "since": "y"}],
         "kpis": {"accounts.lukasprime.runway": {"v": 1, "unit": "x", "m": "MEASURED"},
                  "accounts.fleet_burn_pct_h": {"v": 1.7, "unit": "%", "m": "MEASURED"},
+                 "spend.daily_usd": {"v": 42.5, "unit": "USD", "m": "MEASURED"},
+                 "cost.tokens": {"v": 99999, "unit": "tok", "m": "MEASURED"},
                  "disk.root_free_gb": {"v": 375, "unit": "GB free on /mnt/d/secret", "m": "MEASURED"}}}))
     return now, augur.parent, data
 
@@ -168,7 +174,8 @@ def test_build(tmp):
     check(all(v == "made" for v in res.values()), "every page is made from the planted world: %s" % res)
     allpages = "\n".join((site / f).read_text() for f in os.listdir(site))
     for bad in ["lukasprime", "stevenacct", "Zebracornia", "owner@example.com", "/home/mandrake", "/mnt/d",
-                "10.0.0.5", "prolite", "secret plan", "plant me", "9223164", "Steven", "pid 42", "Lukas private"]:
+                "10.0.0.5", "prolite", "secret plan", "plant me", "9223164", "Steven", "pid 42", "Lukas private",
+                "spend.daily_usd", "cost.tokens", "99999"]:
         check(bad not in allpages, "planted %r is on no page" % bad)
     fleet = (site / "fleet.html").read_text()
     check("another project" in fleet and "RimMandrake" in fleet, "a project not RimMandrake/HanSolo reads 'another "
@@ -245,6 +252,127 @@ def test_leak_withholds_page(tmp):
     check("COULD NOT LOOK" in ops, "the withheld page says COULD NOT LOOK and why")
 
 
+def test_index_leak_writes_nothing(tmp):
+    now, augur_home, data = _fixture(tmp)
+    env = {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs")}
+    site = tmp / "site"
+    site.mkdir()
+    (site / "fleet.html").write_text("OLD_FLEET_CONTENT")
+    raised = False
+    with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
+            patch.object(PM, "run_json", fake_run_json):
+        PM._ACCOUNT_WORDS.clear()
+        PM.set_account_words(["monitors"])
+        try:
+            PM.build(now, str(tmp), str(site))
+        except SystemExit:
+            raised = True
+        finally:
+            PM._ACCOUNT_WORDS.clear()
+    check(raised, "a leaking index page raises SystemExit")
+    check((site / "fleet.html").read_text() == "OLD_FLEET_CONTENT",
+          "when the index leaks, existing monitor files are not overwritten")
+    check(sorted(os.listdir(site)) == ["fleet.html"],
+          "when the index leaks, no new files are written to site: %s" % sorted(os.listdir(site)))
+
+
+class _FakeResp:
+    def __init__(self, payload):
+        self._raw = json.dumps(payload).encode("utf-8")
+
+    def read(self):
+        return self._raw
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_a):
+        return False
+
+
+def test_push_and_readback(tmp):
+    now, augur_home, data = _fixture(tmp)
+    state_dir = data / "public_monitors"
+    site = state_dir / "site"
+    site.mkdir(parents=True)
+    env = {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs"),
+           "RM_PUBLIC_MONITORS_DEST": "user@host:/web/monitors/",
+           "RM_PUBLIC_MONITORS_URL": "https://example.invalid/monitors"}
+    seen_argvs = []
+
+    def rsync_ok(argv, **_kw):
+        seen_argvs.append(list(argv))
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    def rsync_fail(argv, **_kw):
+        seen_argvs.append(list(argv))
+        return SimpleNamespace(returncode=1, stdout="", stderr="connection refused\n")
+
+    with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
+            patch.object(PM, "run_json", fake_run_json), patch.object(PM.time, "time", lambda: now):
+        PM._ACCOUNT_WORDS.clear()
+        # 1. rsync failure -> no pushed.json, main exits 3 with cause in last_push.json
+        with patch.object(PM.subprocess, "run", rsync_fail):
+            ok, line = PM.push(str(site), now, str(state_dir))
+            check(not ok and "COULD NOT PUSH" in line, "rsync failure reads COULD NOT PUSH: %s" % line)
+            check(not (state_dir / "pushed.json").exists(), "rsync failure writes no pushed.json")
+            rc = PM.main([])
+            lp = json.loads((state_dir / "last_push.json").read_text())
+            check(rc == 3 and not lp["ok"] and "COULD NOT PUSH" in lp["line"],
+                  "main exits 3 and records rsync failure in last_push.json: rc=%s lp=%s" % (rc, lp))
+            check(not (state_dir / "pushed.json").exists(), "main leaves pushed.json absent on rsync failure")
+        # 2. read-back error -> no pushed.json
+        def open_err(_req, timeout=60):
+            raise OSError("network unreachable")
+
+        with patch.object(PM.subprocess, "run", rsync_ok), patch.object(PM.urllib.request, "urlopen", open_err):
+            ok, line = PM.push(str(site), now, str(state_dir))
+            check(not ok and "READ-BACK FAILED" in line, "read-back error fails push: %s" % line)
+            check(not (state_dir / "pushed.json").exists(), "read-back error writes no pushed.json")
+        # 3. stale status.json read-back -> no pushed.json, main exits 3 with last_push.json
+        with patch.object(PM.subprocess, "run", rsync_ok), \
+                patch.object(PM.urllib.request, "urlopen", lambda _req, timeout=60: _FakeResp({"gen": int(now) - 120})):
+            ok, line = PM.push(str(site), now, str(state_dir))
+            check(not ok and "OLDER PAGE" in line, "stale read-back fails push: %s" % line)
+            check(not (state_dir / "pushed.json").exists(), "stale read-back writes no pushed.json")
+            rc = PM.main([])
+            lp = json.loads((state_dir / "last_push.json").read_text())
+            check(rc == 3 and not lp["ok"] and "OLDER PAGE" in lp["line"],
+                  "main exits 3 and records stale read-back in last_push.json: rc=%s lp=%s" % (rc, lp))
+            check(not (state_dir / "pushed.json").exists(), "main leaves pushed.json absent on stale read-back")
+        # 4. matching stamp read-back -> writes pushed.json, main exits 0, rsync has no --delete
+        with patch.object(PM.subprocess, "run", rsync_ok), \
+                patch.object(PM.urllib.request, "urlopen", lambda _req, timeout=60: _FakeResp({"gen": int(now)})):
+            rc = PM.main([])
+            pushed = json.loads((state_dir / "pushed.json").read_text())
+            lp = json.loads((state_dir / "last_push.json").read_text())
+            check(rc == 0 and lp["ok"] and pushed["gen"] == int(now),
+                  "matching read-back exits 0 and writes pushed.json: rc=%s pushed=%s" % (rc, pushed))
+    check(bool(seen_argvs) and all("--delete" not in a for a in seen_argvs),
+          "rsync never passes --delete: %s" % seen_argvs[:1])
+
+
+def test_untracked_import_failure_blocks_build(tmp):
+    now, augur_home, data = _fixture(tmp)
+    env = {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs")}
+    site = tmp / "site"
+
+    def fail_import():
+        raise ImportError("no lodestar")
+
+    raised = False
+    with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", fail_import), \
+            patch.object(PM, "run_json", fake_run_json):
+        PM._ACCOUNT_WORDS.clear()
+        try:
+            PM.build(now, str(tmp), str(site))
+        except ImportError:
+            raised = True
+    check(raised, "a missing untracked filter raises ImportError from build()")
+    check(not site.exists() or os.listdir(site) == [],
+          "a missing untracked filter writes no files to site")
+
+
 def test_push_without_dest(tmp):
     with patch.dict(os.environ, {"RM_PUBLIC_MONITORS_DEST": "", "RM_PUBLIC_MONITORS_URL": ""}):
         ok, line = PM.push(str(tmp), 1.0, str(tmp))
@@ -270,6 +398,7 @@ def t_ordinary_text_is_kept():
 
 def t_a_page_with_a_leak_is_withheld():
     _in_tmp(test_leak_withholds_page)
+    _in_tmp(test_index_leak_writes_nothing)
 
 
 def t_unreadable_source_reads_could_not_look():
@@ -278,10 +407,12 @@ def t_unreadable_source_reads_could_not_look():
 
 def t_published_means_read_back():
     _in_tmp(test_push_without_dest)
+    _in_tmp(test_push_and_readback)
 
 
 def t_the_untracked_filter_must_load():
     test_real_untracked_filter_loads()
+    _in_tmp(test_untracked_import_failure_blocks_build)
 
 
 def main():

@@ -61,7 +61,10 @@ KINDS = [
     ("email", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "[email]"),
     ("url", re.compile(r"\b(?:https?|ftp|sftp|ssh|file)://\S+", re.I), "[link]"),
     ("ipv4", re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"), "[ip]"),
-    ("ipv6", re.compile(r"\b(?:[0-9a-f]{1,4}:){4,7}[0-9a-f]{1,4}\b", re.I), "[ip]"),
+    ("ipv6", re.compile(
+        r"(?:(?<![\w:])(?:[0-9a-f]{1,4}:){4,7}[0-9a-f]{1,4}(?![\w:])"
+        r"|(?<![\w:])(?=[0-9a-f:]*\d)(?:(?:[0-9a-f]{1,4}:){1,6}:(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,5})?"
+        r"|::(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})(?![\w:]))", re.I), "[ip]"),
     ("host", re.compile(r"\b[\w-]+(?:\.[\w-]+)*\." + _TLDS + r"\b", re.I), "[host]"),
     ("port", re.compile(r"(?:\bport\s+\d{2,5}\b|(?<=[A-Za-z\]]):\d{2,5}\b(?![:\d]))", re.I), "[port]"),
     ("secret", re.compile(r"\b(?:sk-[\w-]{10,}|ghp_\w{10,}|gho_\w{10,}|github_pat_\w{10,}|xox[abprs]-[\w-]{10,}|"
@@ -76,7 +79,7 @@ KINDS = [
     ("budget", re.compile(r"\b(?:budget|salary|salaries|cost rate|invoice|price)\b[^.;|]*", re.I), "[withheld]"),
 ]
 # A line with one of these words is withheld whole: JPL infrastructure, funding, the owner's words.
-WITHHOLD = re.compile(r"\b(?:jpl|nasa|genai|cui|itar|ear99|proposal|his words|owner said|said:)\b", re.I)
+WITHHOLD = re.compile(r"(?:\b(?:jpl|nasa|genai|cui|itar|ear99|funding|proposal|his words|owner said)\b|\bsaid:)", re.I)
 # Other people's names become the machine nickname; Steve1..3 and SteveDesktop are names of machines and games.
 PEOPLE = [(re.compile(r"\bSteven?\b", re.I), "SteveDesktop"), (re.compile(r"\b(?:sjlewis|Lewis)\b", re.I), "SteveDesktop")]
 # Account names known from config (env RM_PUBLIC_MONITORS_ACCOUNT_WORDS, comma list) and from the live readings.
@@ -540,8 +543,7 @@ def write_atomic(path, text):
 
 
 def build(now, state_dir, site):
-    os.makedirs(site, exist_ok=True)
-    data, gathered, results = {}, {}, {}
+    data, gathered, results, pages_out = {}, {}, {}, {}
     gatherers = {"fleet": gather_fleet, "solo": gather_solo, "code": gather_code,
                  "mods": lambda t: gather_mods(t, state_dir), "ops": gather_ops}
     renderers = {"fleet": render_fleet, "solo": render_solo, "code": render_code, "mods": render_mods, "ops": render_ops}
@@ -571,10 +573,13 @@ def build(now, state_dir, site):
             results[key] = "withheld: " + ", ".join(kinds)
         else:
             results[key] = "made"
-        write_atomic(os.path.join(site, key + ".html"), text)
+        pages_out[key + ".html"] = text
     idx = render_index(now, results)
     if leaks(idx):
         raise SystemExit("public_monitors: the index page failed the public filter; nothing new is published")
+    os.makedirs(site, exist_ok=True)
+    for fname, text in pages_out.items():
+        write_atomic(os.path.join(site, fname), text)
     write_atomic(os.path.join(site, "index.html"), idx)
     write_atomic(os.path.join(site, "status.json"), json.dumps({"gen": int(now), "cadence_s": CADENCE_S,
                                                                 "pages": results}) + "\n")
