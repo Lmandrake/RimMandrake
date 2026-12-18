@@ -180,15 +180,41 @@ def test_build(tmp):
     ops = (site / "ops.html").read_text()
     check("DISK_LOW" in ops and "RUNWAY_LOW" not in ops, "a per-account alarm is left off, a machine alarm shown")
     check("accounts.fleet_burn_pct_h" in ops, "a fleet-wide accounts reading (no name) is kept")
-    for key in ("index", "fleet", "solo", "code", "mods", "ops"):
-        t = (site / (key + ".html")).read_text()
-        check('content="noindex,nofollow"' in t, "%s: noindex meta" % key)
-        check('http-equiv="refresh" content="%d"' % PM.CADENCE_S in t, "%s: reloads itself at the cadence" % key)
-        check("var G=%d,C=%d,K=%d" % (int(now), PM.CADENCE_S, PM.STALE_CADENCES) in t, "%s: STALE clock armed" % key)
-    check((site / "robots.txt").read_text() == "User-agent: *\nDisallow: /\n", "robots.txt keeps crawlers out")
-    st = json.loads((site / "status.json").read_text())
-    check(st["gen"] == int(now), "status.json carries this pass's stamp for the read-back")
-    return now, augur_home, data, env
+    return now, site
+
+
+def _in_tmp(fn):
+    with tempfile.TemporaryDirectory(prefix="selftest_pubmon_") as d:
+        return fn(Path(d))
+
+
+def t_pages_show_allowlisted_fields_only():
+    _in_tmp(test_build)
+
+
+def t_pages_refresh_and_go_stale():
+    def run(tmp):
+        now, site = test_build(tmp)
+        for key in ("index", "fleet", "solo", "code", "mods", "ops"):
+            t = (site / (key + ".html")).read_text()
+            check('http-equiv="refresh" content="%d"' % PM.CADENCE_S in t, "%s: reloads itself at the cadence" % key)
+            check("var G=%d,C=%d,K=%d" % (int(now), PM.CADENCE_S, PM.STALE_CADENCES) in t,
+                  "%s: STALE clock armed" % key)
+            check("Made by a program (no model) at <b>" in t, "%s: states its generation time" % key)
+        st = json.loads((site / "status.json").read_text())
+        check(st["gen"] == int(now), "status.json carries this pass's stamp for the read-back")
+    _in_tmp(run)
+
+
+def t_crawlers_are_asked_to_stay_out():
+    def run(tmp):
+        _now, site = test_build(tmp)
+        for key in ("index", "fleet", "solo", "code", "mods", "ops"):
+            check('content="noindex,nofollow"' in (site / (key + ".html")).read_text(), "%s: noindex meta" % key)
+        check((site / "robots.txt").read_text() == "User-agent: *\nDisallow: /\n", "robots.txt keeps crawlers out")
+        ht = (site / ".htaccess").read_text()
+        check("X-Robots-Tag" in ht and "-Indexes" in ht, ".htaccess sets noindex and no listing")
+    _in_tmp(run)
 
 
 def test_missing_source(tmp):
@@ -234,13 +260,40 @@ def test_real_untracked_filter_loads():
         print("UNMEASURED Lodestar untracked filter not importable here: %s" % type(e).__name__)
 
 
-def main():
+def t_every_forbidden_kind_is_scrubbed():
     test_each_kind()
+
+
+def t_ordinary_text_is_kept():
     test_no_false_alarms()
-    for fn in (test_build, test_missing_source, test_leak_withholds_page, test_push_without_dest):
-        with tempfile.TemporaryDirectory(prefix="selftest_pubmon_") as d:
-            fn(Path(d))
+
+
+def t_a_page_with_a_leak_is_withheld():
+    _in_tmp(test_leak_withholds_page)
+
+
+def t_unreadable_source_reads_could_not_look():
+    _in_tmp(test_missing_source)
+
+
+def t_published_means_read_back():
+    _in_tmp(test_push_without_dest)
+
+
+def t_the_untracked_filter_must_load():
     test_real_untracked_filter_loads()
+
+
+def main():
+    t_every_forbidden_kind_is_scrubbed()
+    t_ordinary_text_is_kept()
+    t_pages_show_allowlisted_fields_only()
+    t_a_page_with_a_leak_is_withheld()
+    t_unreadable_source_reads_could_not_look()
+    t_pages_refresh_and_go_stale()
+    t_crawlers_are_asked_to_stay_out()
+    t_published_means_read_back()
+    t_the_untracked_filter_must_load()
     print("\n%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 

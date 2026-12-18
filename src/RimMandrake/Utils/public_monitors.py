@@ -599,7 +599,7 @@ def push(site, now, state_dir):
         return False, "COULD NOT PUSH: rsync gave no answer in 300 s"
     if r.returncode != 0:
         tail = (r.stderr.strip().splitlines() or ["no message"])[-1]
-        return False, "COULD NOT PUSH: rsync exit %d (%s)" % (r.returncode, tail[:200])
+        return False, "COULD NOT PUSH: rsync exit %d (%s)" % (r.returncode, tail[:200])  # cut-ok: one stderr line in a status line; the whole run is in the journal
     try:
         req = urllib.request.Request(url + "/status.json?t=%d" % now, headers={"Cache-Control": "no-cache"})
         with urllib.request.urlopen(req, timeout=60) as resp:
