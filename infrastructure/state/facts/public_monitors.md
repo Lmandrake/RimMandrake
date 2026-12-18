@@ -37,14 +37,10 @@ Order: the user's, 2026-12-18 (item RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS
 
 The Desktop and Laptop read COULD NOT LOOK: no route from Archmagi reaches the work Macs.
 
-## The upload's one missing step (2026-12-18)
+## Archmagi's upload access (2026-12-18)
 
-Archmagi has its own key, `~/.ssh/id_ed25519_dreamhost`, and a `myrandus` alias without a user name. The server
-does not know the key yet. The stored DreamHost passwords in Hestia's store (`dreamhost_ftp_account`, `dreamhost`)
-are refused over SSH and FTP, so no agent can add the key itself. From a Mac whose `myrandus` alias works, this one
-line adds the key and prints the SFTP user name:
-
-    echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPK3pGLkgUBHypYHd2VHCJrt2qCiaMDaGJd9LEr90h1S archmagi-public-monitors' | ssh myrandus 'mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys' && ssh -G myrandus | grep '^user '
-
-Then add `User <that name>` under `Host myrandus` in Archmagi's `~/.ssh/config`. The next pass of the timer uploads,
-reads back and writes `pushed.json`; nothing else needs to change.
+Archmagi uploads with its own key, `~/.ssh/id_ed25519_dreamhost` (comment `archmagi-public-monitors`), through the
+`myrandus` alias in its `~/.ssh/config` (`User` set). The key was added to the server's `~/.ssh/authorized_keys` from
+the Work Desktop on 2026-12-18 at 12:57 PST, beside the Desktop's and the Laptop's keys (the server kept a copy of the
+old file as `authorized_keys.bak-20261218`). Read back: `ssh myrandus` from Archmagi logs in, and an `scp` of a test file
+into `myrandus.com/` and back succeeded.
