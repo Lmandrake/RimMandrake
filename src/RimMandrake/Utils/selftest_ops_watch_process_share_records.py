@@ -35,7 +35,7 @@ import ops_watch as OW  # noqa: E402
 FAILS = []
 NOW = float(int(time.time()))
 DAY = 86400
-RULES = json.loads((HERE / "ops_watch_rules.json").read_text())
+RULES = json.loads((HERE.parent / "rimflow/fixtures/settings/Utils/ops_watch_rules.json").read_text())   # its target rows
 REPO = TMP / "repo"
 REPO.mkdir()
 G = ["git", "-C", str(REPO), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]

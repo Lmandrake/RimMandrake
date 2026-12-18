@@ -427,6 +427,34 @@ def t_a_failed_series_read_is_retried_never_an_alarm():
           "rc=%s %s" % (r.returncode, "\n".join(ln for ln in r.stdout.splitlines() if ln.startswith("FAIL"))[:600]))
 
 
+_SHARE = {}
+
+
+def _share_guard():
+    """The share guard keeps its own repo and store; it runs once for both promises below."""
+    if "r" not in _SHARE:
+        _SHARE["r"] = subprocess.run([sys.executable, str(HERE / "selftest_ops_watch_process_share_records.py")],
+                                     capture_output=True, text=True, timeout=600)   # hang guard: the guard runs in ~3 s
+    return _SHARE["r"]
+
+
+def _share_cases(name, prefixes):
+    r = _share_guard()
+    rows = [ln for ln in r.stdout.splitlines() if ln.split(" ", 1)[-1].startswith(prefixes)]
+    check("%s: the guard's cases pass" % name, rows and all(ln.startswith("PASS ") for ln in rows),
+          "rc=%s %s" % (r.returncode, "\n".join(ln for ln in rows if not ln.startswith("PASS "))[:600] or r.stderr[-300:]))
+
+
+def t_the_share_counts_chosen_commits():
+    """RIMMANDRAKE_REPAIR_OPS_READING_PROCESS_SHARE_7D_IT_COUNTS: record-only commits count on neither side."""
+    _share_cases("the-share-counts-chosen-commits", ("records:", "mixed:", "process:"))
+
+
+def t_the_share_target_waits_while_no_mod_may_run():
+    """With mod_pipeline.mods_at_once 0 the share's target reads not applicable and no flag rises."""
+    _share_cases("the-share-target-waits-while-no-mod-may-run", ("no mods:", "unread:"))
+
+
 def main():
     for t in (t_a_family_left_unread_raises_the_blind_alarm,
               t_a_blind_familys_points_say_why,
@@ -439,7 +467,9 @@ def main():
               t_the_ledger_and_the_stamps_are_read_once,
               t_the_alarm_pass_files_in_its_own_pass,
               t_an_unreadable_series_is_not_blind,
-              t_a_failed_series_read_is_retried_never_an_alarm):
+              t_a_failed_series_read_is_retried_never_an_alarm,
+              t_the_share_counts_chosen_commits,
+              t_the_share_target_waits_while_no_mod_may_run):
         try:
             t()
         except (Exception, SystemExit) as e:  # noqa: BLE001  a test that raises is a red, named

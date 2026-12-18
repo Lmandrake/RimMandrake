@@ -89,7 +89,8 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
   log, a mod's ledger and stage records) counts on neither side; a record file beside other files is dropped and the
   rest decide. A window with no chosen commit reads UNMEASURED with the count it left out, never 100. Why: on
   2026-12-17 8406 of 11821 commits in 7 days were record-only and held the share at 91.5 (73.8 without them), so no run
-  could move it. Guard: `src/RimMandrake/Utils/selftest_ops_watch_process_share_records.py`.
+  could move it. Guard: `src/RimMandrake/Utils/selftest_ops_watch_process_share_records.py`, run whole by this page's
+  test.
 - **the-share-target-waits-while-no-mod-may-run.** With `mod_pipeline.mods_at_once` at 0 the share is still read, but
   its point carries `na` with the cause: no target flag rises on it (`andon`), an alarm target on it reads clear
   (`target_state`), and the digest row says "target not applicable" with the cause, so nothing escalates. A setting

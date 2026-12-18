@@ -3436,7 +3436,7 @@ def mods_at_once():
         import control_settings as CS
         return int(CS.setting("mod_pipeline.mods_at_once")), None
     except Exception as e:  # noqa: BLE001  could not look: the target stays applicable, the cause rides on the reading
-        return None, "%s: %s" % (type(e).__name__, str(e)[:200])
+        return None, "%s: %s" % (type(e).__name__, e)
 
 
 def c_process(now, rules, ctx):
