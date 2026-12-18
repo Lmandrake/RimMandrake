@@ -2242,7 +2242,7 @@ def alarm_rows(alarms, keys):
 
 def alarm_packets(status, keys):
     """Gather incident packets for alarm launch briefs; returns [] under isolated selftest without RM_OPS_WATCH_DIR."""
-    if os.environ.get("RM_UNDER_SELFTEST") and not os.environ.get("RM_OPS_WATCH_DIR"):
+    if (os.environ.get("RM_UNDER_SELFTEST") or os.environ.get("RM_TEST_LIVE_SETTINGS_REPORT")) and not os.environ.get("RM_OPS_WATCH_DIR"):
         return []
     try:
         import incident_packet as IP

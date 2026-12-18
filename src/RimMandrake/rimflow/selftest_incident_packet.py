@@ -150,7 +150,7 @@ def t_reader_deadline_returns_none_on_hang_or_error():
             "last_acts": lambda: 1 / 0,
             "owner_of_cause": lambda: "Operations",
         },
-        deadline_s=0.4,
+        deadline_s=0.4,  # budget: fixture
     )
     elapsed = time.monotonic() - t0
     assert f["readings"] is None, f
@@ -176,7 +176,14 @@ def t_alarm_launch_brief_carries_packet():
         },
     }
     with tempfile.TemporaryDirectory() as tmp:
-        pkts = IP.alarm_packets(status, ["OPS_SCRATCH_DIRT_MEASURE_AT_END"], ops_dir=tmp)
+        code_dir = os.path.join(tmp, "src", "RimMandrake", "Utils")
+        os.makedirs(code_dir)
+        with open(os.path.join(code_dir, "ops_watch.py"), "w", encoding="utf-8") as fh:
+            fh.write("points['disk.scratch_dirty_end'] = M(0, 'problems')\n")
+        routes_p = os.path.join(tmp, "alarm_routes.json")
+        with open(routes_p, "w", encoding="utf-8") as fh:
+            fh.write('{"routes": [{"match": "disk.scratch_dirty_end", "route": "program", "reader": "Operations"}]}\n')
+        pkts = IP.alarm_packets(status, ["OPS_SCRATCH_DIRT_MEASURE_AT_END"], ops_dir=tmp, repo=tmp, routes_path=routes_p)
     assert len(pkts) == 1, pkts
     assert "INCIDENT PACKET: disk.scratch_dirty_end" in pkts[0], pkts[0]
     assert "Plan:\nTrigger:" in pkts[0], pkts[0]

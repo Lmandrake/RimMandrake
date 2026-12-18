@@ -25,14 +25,13 @@ if HERE not in sys.path:
 
 import spend_talk  # noqa: E402
 
-# budget: danger=a hung reader delays alarm launch; longest=1s (local code/series reads); contract deadline_s=20
+# budget: danger=a hung reader delays alarm launch; evidence=rank9_alarm_facts_accept.py contract deadline_s=20; longest=1s (local code and series reads)
 DEFAULT_DEADLINE_S = 20.0
 MAX_READINGS_SHOWN = 12
 MAX_ACTS_SHOWN = 6
 PARTS = ("definition", "readings", "owner_of_cause", "last_acts")
 CODE_SOURCES = (
     "src/RimMandrake/Utils/ops_watch.py",
-    "src/RimMandrake/Utils/ops_watch_rules.json",
 )
 
 
@@ -69,6 +68,7 @@ def read_definition(metric, repo=REPO):
         return None
     target = metric.strip()
     quoted_rx = re.compile(r"""["']%s["']""" % re.escape(target))
+    word_rx = re.compile(r"""(?:^|[^A-Za-z0-9_.-])%s(?:$|[^A-Za-z0-9_.-])""" % re.escape(target))
     for rel in CODE_SOURCES:
         full = os.path.join(repo, rel)
         try:
@@ -76,10 +76,15 @@ def read_definition(metric, repo=REPO):
                 lines = fh.readlines()
         except OSError:
             continue
+        fallback = None
         for idx, line in enumerate(lines, start=1):
             if quoted_rx.search(line):
                 snippet = " ".join(line.strip().split())
                 return {"text": snippet, "source": "%s:%d" % (rel, idx)}
+            if fallback is None and word_rx.search(line):
+                fallback = {"text": " ".join(line.strip().split()), "source": "%s:%d" % (rel, idx)}
+        if fallback is not None:
+            return fallback
     return None
 
 
@@ -388,7 +393,7 @@ def default_readers(metric, ops_dir=None, repo=REPO, routes_path=None):
     }
 
 
-def alarm_packets(status, keys, ops_dir=None, repo=REPO, deadline_s=5.0):
+def alarm_packets(status, keys, ops_dir=None, repo=REPO, routes_path=None, deadline_s=DEFAULT_DEADLINE_S):
     """Build incident packet texts for alarm `keys` from `status`; never raises on missing/unreadable sources."""
     if not isinstance(status, dict) or not keys:
         return []
@@ -414,7 +419,11 @@ def alarm_packets(status, keys, ops_dir=None, repo=REPO, deadline_s=5.0):
             continue
         seen_metrics.add(metric)
         try:
-            facts = gather(metric, default_readers(metric, ops_dir=ops_dir, repo=repo), deadline_s=deadline_s)
+            facts = gather(
+                metric,
+                default_readers(metric, ops_dir=ops_dir, repo=repo, routes_path=routes_path),
+                deadline_s=deadline_s,
+            )
             if facts.get("readings") is None and isinstance(status.get("points"), dict):
                 pt = status["points"].get(metric)
                 if isinstance(pt, dict) and _is_num(status.get("t")):
