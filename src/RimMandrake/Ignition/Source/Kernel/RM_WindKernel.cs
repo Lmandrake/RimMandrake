@@ -127,19 +127,6 @@ namespace RimMandrake.Ignition
             _localSources.Add(source);
         }
 
-        public bool RemoveLocalSource(string id)
-        {
-            for (int i = 0; i < _localSources.Count; i++)
-            {
-                if (_localSources[i].Id == id)
-                {
-                    _localSources.RemoveAt(i);
-                    return true;
-                }
-            }
-            return false;
-        }
-
         public void AdvancePhase(int deltaTicks)
         {
             if (deltaTicks <= 0) return;
@@ -297,6 +284,7 @@ namespace RimMandrake.Ignition
             return new WindSample(totalStrength, outBearing, vx, vy, false);
         }
     }
+
     /// <summary>The lee of walls: weather wind does not blow through a cell that blocks air. A cell whose upwind line
     /// meets a blocking cell within LeeCells sits in that wall's wind shadow; the weather comes back linearly over the
     /// fetch (share = distance / LeeCells), and is whole past it or with no wall upwind. Local sources (fans, a fire's
