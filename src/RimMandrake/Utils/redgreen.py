@@ -30,7 +30,7 @@ for _p in (HERE, RIMFLOW):
 import judge_certificate as JC  # noqa: E402
 import plant_record as PR  # noqa: E402
 
-# budget: danger=a hung test holds the caller and leaves a planted fault in the tree; evidence=rank4_one_test_call_accept.py contract deadline_s=600 and judge_certificate.RUN_TIMEOUT_S; longest=599s (slowest offline C# suite, 2026-11-24)
+# budget: danger=a hung test holds the caller and leaves a planted fault in the tree; evidence=rank4_one_test_call_accept.py contract deadline_s=600; longest=5s (single offline Python selftest run, 2026-12-18)
 DEFAULT_DEADLINE_S = 600
 # budget: danger=a hung git rev-parse or git archive blocks redgreen; evidence=local git export in tests and repo; longest=5s (local repo export)
 GIT_TIMEOUT_S = 120

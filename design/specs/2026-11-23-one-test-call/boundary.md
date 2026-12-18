@@ -19,7 +19,7 @@ Offline simulation: **yes**. Every promise is tested offline in disposable tempo
 
 ## LIMITS
 
-- `DEFAULT_DEADLINE_S = 600`. Danger: a hung test blocks the caller and leaves a planted fault in the working tree. Evidence: `rank4_one_test_call_accept.py` contract sets `deadline_s=600`, matching the slowest measured offline C# suite (`judge_certificate.RUN_TIMEOUT_S`, 599 s measured 2026-11-24).
+- `DEFAULT_DEADLINE_S = 600`. Danger: a hung test blocks the caller and leaves a planted fault in the working tree. Evidence: `rank4_one_test_call_accept.py` contract sets `deadline_s=600`; single offline Python selftests run in <= 5 s (measured 2026-12-18), giving >10x headroom while bounding hangs.
 - `MAX_FAIL_LINES = 40`. Danger: dumping full verbose logs into an agent's turn inflates context (2026-11-23 census: 123.3M weighted tokens in test turns). Evidence: failing assertion lines sit within 40 lines while passing logs run to hundreds of lines.
 
 ## PROMISES
