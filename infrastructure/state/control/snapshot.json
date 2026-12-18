@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797627404.5553722,
+ "last_act_at": 1797631272.384951,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -97,12 +97,12 @@
    "said": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
   },
   "Pyrelands": {
-   "act": "ct_001170",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
+   "act": "ct_001232",
+   "at_pacific": "2026-12-18 02:01:12 PM PST",
    "control": true,
-   "date": "2026-12-15",
+   "date": "2026-12-18",
    "mod": "Pyrelands",
-   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
+   "said": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
   },
   "PyrelandsMechanics": {
    "act": "ct_000028",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 1231,
+ "rev": 1232,
  "schema": 1,
- "sent_at": 1797628067.9088326,
- "sent_at_utc": "2026-12-18T21:07:47Z",
+ "sent_at": 1797631682.6011374,
+ "sent_at_utc": "2026-12-18T22:08:02Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1188,15 +1188,15 @@
    "why": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
   },
   {
-   "act": "ct_001170",
-   "at_pacific": "2026-12-15 01:56:01 PM PST",
-   "date": "2026-12-15",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
+   "act": "ct_001232",
+   "at_pacific": "2026-12-18 02:01:12 PM PST",
+   "date": "2026-12-18",
+   "extra": "{\"temporary_stop\": {\"what\": \"new starts on mod:Pyrelands\", \"why\": \"HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod\", \"expected_end\": \"the HanSolo Pyrelands run writes DONE\", \"expected_end_at\": null, \"ages_out_at\": 1798840872.384951, \"started_at\": 1797631272.384951, \"stated_by\": \"user\", \"owner_words\": \"What happens to the pipeline Pyrelands work? -> Stand it down for Pyrelands (Recommended) [card 2026-12-18 ~2:00 PM PST]\", \"targets\": [\"mod:Pyrelands\"], \"missing\": [\"what\"]}}",
    "layer": "control",
-   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
+   "said": "What happens to the pipeline Pyrelands work? -> Stand it down for Pyrelands (Recommended) [card 2026-12-18 ~2:00 PM PST]",
    "scope": "mod:Pyrelands",
-   "until": 1797976561.2940984,
-   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
+   "until": 1798840872.384951,
+   "why": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
   },
   {
    "act": "ct_000028",
