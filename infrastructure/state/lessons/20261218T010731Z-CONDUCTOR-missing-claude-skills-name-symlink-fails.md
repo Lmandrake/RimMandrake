@@ -1,0 +1,2 @@
+A missing ~/.claude/skills/<name> symlink fails every timer that imports a skill's scripts (rm-defdump-db exits 2 when measuring-large-artifacts is gone). On 2026-12-17 about 15:50 PST something outside the repo rewrote ~/.claude/skills and dropped measuring-large-artifacts, confident-wrong-numbers and validity-floors; relink from ~/dev/MandrakeWorkflows/skills/<name>. Check 'ls -la ~/.claude/skills' first when a skill-using unit fails.
+home: infrastructure/state/facts/tool_traps.md
