@@ -105,7 +105,7 @@ def main():
     td = Path(tempfile.mkdtemp(prefix="selftest_scratch_reap_seat_tmp_"))
     roots, seat_root, tmp = td / "roots", td / ".seat-tmp", td / "tmp"
     bench = seat_root / "BENCH"
-    for d in (roots, bench, tmp, td / "transcripts", td / "archive"):
+    for d in (roots / "OTHER", bench, tmp, td / "transcripts", td / "archive"):
         d.mkdir(parents=True)
     os.environ.pop("SCRATCH_REAP_SEAT_TMP_IDLE_HOURS", None)
     os.environ.update(SCRATCH_REAP_ROOTS=os.pathsep.join([str(roots), str(seat_root)]), SCRATCH_REAP_TMP=str(tmp),

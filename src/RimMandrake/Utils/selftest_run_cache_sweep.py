@@ -48,11 +48,14 @@ def sweep_fixture(state):
          "other": make(state, "known_results", day + 3600), "odd": make(state, "run-cache-notapid", day + 3600),
          # dead and old, but its newest file is young: a runner in another pid namespace still writes it
          "dead_fresh_inside": make(state, "run-cache-900005", day + 3600)}
-    (d["dead_fresh_inside"] / "trace" / "1-1" / "new.txt").write_bytes(b"y")
+    # overwrite existing file so parent dir mtimes stay old: checks file mtimes, not just dir mtimes
+    (d["dead_fresh_inside"] / "trace" / "1-1" / "out.txt").write_bytes(b"y")
     return d, RS.sweep_dead_run_caches(state, mine=d["mine"], alive=lambda pid: pid == 900003)
 
 
 def t_a_dead_old_cache_goes(state):
+    check("a-dead-old-cache-goes: the leak age line is 24 h",
+          RS.RUN_CACHE_LEAK_AGE_S == 24 * 3600, RS.RUN_CACHE_LEAK_AGE_S)
     d, removed = sweep_fixture(state)
     names = sorted(n for n, _ in removed)
     check("a-dead-old-cache-goes: the dead, old run-cache dir goes",
