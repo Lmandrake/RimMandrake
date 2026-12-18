@@ -537,7 +537,7 @@
   {"key": "testing.nothing_h_7d", "op": ">", "value": 18, "alarm": false, "tag": "TEST_HOURS_WASTED", "marks": ["MEASURED", "ESTIMATE"],
    "why": "v3 section 6 target: test hours that catch nothing <= 18 h/wk"},
   {"key": "process.share_7d", "op": ">=", "value": 61, "alarm": false, "tag": "PROCESS_SHARE",
-   "why": "v3 section 6 target: process-commit share 70% -> under 61%"},
+   "why": "v3 section 6 target: process-commit share 70% -> under 61%, of chosen commits (record-only commits a program writes are left out, ops_watch RECORD_REGEX); not applicable while mod_pipeline.mods_at_once is 0"},
   {"key": "process.bridge_h_7d", "op": "<", "value": 56, "alarm": false, "tag": "BRIDGE_LANE_LOW",
    "why": "FOUNDRY_THROUGHPUT_MEASURE_V2_GAP: bridge held 14.6 h/day in the best v2 week, 2.5 in early v3; flag under 8 h/day while live checks are owed"},
   {"key": "testing.nightly_news", "op": ">", "value": 0, "alarm": true, "tag": "NIGHTLY_NEWS", "name": "OPS_NIGHTLY_RED_DIAGNOSE", "marks": ["MEASURED"], "title_field": "said", "note_field": "news",

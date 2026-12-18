@@ -81,8 +81,19 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
 - **tps-reads-only-the-recent-segments.** `tps_record.py --recent` opens only the segments written within the window
   and its slack, and its summary of a fresh session equals the whole read's.
 - **the-week-of-commits-is-read-once.** `git_window` reads only the commits since its cached head, and its answer
-  equals a whole `git log` read. A head that does not descend from the cached head, or a changed process regex, reads
-  whole. process takes its commits from it.
+  equals a whole `git log` read. A head that does not descend from the cached head, a changed process regex or a
+  changed record set (`RECORD_REGEX`) reads whole. process takes its commits from it.
+- **the-share-counts-chosen-commits.** `process.share_24h` and `process.share_7d` are the share of chosen commits that
+  touch process paths only (`process_regex`). A commit whose every file is a record a program writes (`RECORD_REGEX`
+  in `ops_watch.py`: ledger shards, item prose, said, control, code-review state, conversations, the outside-reviewer
+  log, a mod's ledger and stage records) counts on neither side; a record file beside other files is dropped and the
+  rest decide. A window with no chosen commit reads UNMEASURED with the count it left out, never 100. Why: on
+  2026-12-17 8406 of 11821 commits in 7 days were record-only and held the share at 91.5 (73.8 without them), so no run
+  could move it. Guard: `src/RimMandrake/Utils/selftest_ops_watch_process_share_records.py`.
+- **the-share-target-waits-while-no-mod-may-run.** With `mod_pipeline.mods_at_once` at 0 the share is still read, but
+  its point carries `na` with the cause: no target flag rises on it (`andon`), an alarm target on it reads clear
+  (`target_state`), and the digest row says "target not applicable" with the cause, so nothing escalates. A setting
+  that cannot be read leaves the target applicable and says why on the reading. Guard: the same selftest.
 - **few-old-progress-names-are-restatted.** A pass stats every new name in a progress folder and at most
   `PROGRESS_RESTAT` old ones; a rewrite in place under an old name is still seen once the cursor reaches it.
 - **codex-skips-day-folders-past-the-lookback.** `readings(newer_than=…)` stats no rollout in a day folder older than

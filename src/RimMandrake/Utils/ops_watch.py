@@ -3355,9 +3355,26 @@ def steve_incident_unclaimed(world, model, now, rules, fault_since=None):
 
 GIT_LOG_FMT = "--format=%x1e%ct%x1f"
 
+# RECORD_REGEX: the paths a program writes as a record of work, never work an agent chose over mod work. A commit whose
+# every file is here counts on neither side of process.share_*; a record file beside other files is dropped and the rest
+# decide (a mod change with its ledger line is mod work). Measured on origin/main's 7 days to 2026-12-17 8 PM PST: 8406
+# of 11821 commits touched these paths only (subject prefixes ledger 5061, outside-reviewer 743, maturation 557,
+# seat_dirt 487, said 353, conversations 160, control 131, modledger 121) and held the share at 91.5; without them it
+# read 73.8 (2519 process of 3415 chosen). Lessons, handoffs, facts, design pages and pipeline code stay process work:
+# an agent chose to write them. RIMMANDRAKE_REPAIR_OPS_READING_PROCESS_SHARE_7D_IT_COUNTS.
+RECORD_REGEX = (r"^(infrastructure/state/(ledger|items|said|control|code_review|judge_calibration|art|art_eval|delegated"
+                r"|evidence|testpilot)/|infrastructure/state/evidence_metrics\.jsonl$"
+                r"|infrastructure/agents/outside_reviewer_log\.md$|conversations/|chronicle/record/|observed/"
+                r"|design/concepts/[^/]+/(ledger/|journal\.md$|record\.json$|stage\.json$|version/(stage_record\.json"
+                r"|stage_check\.json|test_table\.(json|md)|run_spend\.jsonl|build_state\.md|walk_stage\.json"
+                r"|judge_look_scenes\.json|scene_runs\.jsonl|range_rehearsal\.json|range_saves\.json|evidence/"
+                r"|judge_looks/|walk_brief/|in_game/)))")
+_RECORD_RX = re.compile(RECORD_REGEX)
+
 
 def _git_log_commits(root, rx, *rev):
-    """-> [[ct, n_files, all_process]] for `git log <rev>`, oldest first."""
+    """-> [[ct, n_files, all_process]] for `git log <rev>`, oldest first. Record files (RECORD_REGEX) are not counted:
+    a record-only commit reads [ct, 0, False], and the share leaves it out."""
     r = subprocess.run(["git", "-C", str(root), "log", "--no-renames", "--name-only", GIT_LOG_FMT] + list(rev),
                        capture_output=True, text=True, timeout=120)
     if r.returncode != 0:
@@ -3371,7 +3388,7 @@ def _git_log_commits(root, rx, *rev):
             ct = int(parts[0].strip())
         except ValueError:
             continue
-        files = [f.strip() for f in parts[1].split("\n") if f.strip()]
+        files = [f.strip() for f in parts[1].split("\n") if f.strip() and not _RECORD_RX.match(f.strip())]
         out.append([ct, len(files), bool(files) and all(rx.match(f) for f in files)])
     out.reverse()
     return out
@@ -3384,13 +3401,14 @@ def git_window(since, rx_pattern, now=None):
     not descended from the cached one, a changed regex or root, or a window the cache does not cover reads whole."""
     root = str(data_clone())
     rx = re.compile(rx_pattern)
+    key = rx_pattern + "\n" + RECORD_REGEX        # a changed record set reads whole, as a changed process regex does
     p = ops_dir() / "git_window_cache.json"
     r = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
         raise RuntimeError("git rev-parse: " + r.stderr.strip())
     head = r.stdout.strip()
     c = _load_json_dict(p)
-    ok = (c.get("v") == 2 and c.get("root") == root and c.get("rx") == rx_pattern and isinstance(c.get("head"), str)
+    ok = (c.get("v") == 2 and c.get("root") == root and c.get("rx") == key and isinstance(c.get("head"), str)
           and is_num(c.get("from")) and c["from"] <= since and isinstance(c.get("commits"), list))
     if ok and c["head"] != head:
         anc = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", c["head"], head],
@@ -3399,7 +3417,7 @@ def git_window(since, rx_pattern, now=None):
         if ok:
             c["commits"] = c["commits"] + _git_log_commits(root, rx, "%s..%s" % (c["head"], head))
     if not ok:
-        c = {"v": 2, "root": root, "rx": rx_pattern, "from": since,
+        c = {"v": 2, "root": root, "rx": key, "from": since,
              "commits": _git_log_commits(root, rx, "--since=@%d" % int(since), head)}
     if c.get("head") != head or not ok:
         c["head"] = head
@@ -3409,17 +3427,39 @@ def git_window(since, rx_pattern, now=None):
     return [x for x in c["commits"] if x[0] >= since]
 
 
+def mods_at_once():
+    """-> (mod_pipeline.mods_at_once, None), or (None, why it could not be read)."""
+    try:
+        rf = str(HERE.parent / "rimflow")
+        if rf not in sys.path:
+            sys.path.insert(0, rf)
+        import control_settings as CS
+        return int(CS.setting("mod_pipeline.mods_at_once")), None
+    except Exception as e:  # noqa: BLE001  could not look: the target stays applicable, the cause rides on the reading
+        return None, "%s: %s" % (type(e).__name__, str(e)[:200])
+
+
 def c_process(now, rules, ctx):
+    """process.share_*: the share of chosen commits (record-only commits left out, RECORD_REGEX) that touch process
+    paths only. With no mod allowed to run (mod_pipeline.mods_at_once 0) mod work cannot happen, so the share's target
+    is not applicable: the point carries `na` (andon and target_state skip it; the digest row says why)."""
     commits = git_window(now - 7 * DAY, rules["process_regex"], now=now)
+    n_mods, unread = mods_at_once()
     out = {}
     for key, span in (("share_24h", DAY), ("share_7d", 7 * DAY)):
-        cs = [x for x in commits if x[1] and x[0] >= now - span]
+        win = [x for x in commits if x[0] >= now - span]
+        cs = [x for x in win if x[1]]
         if not cs:
-            out["process." + key] = U("no commit with files in the window")
+            out["process." + key] = U("no chosen commit in the window (%d record-only commits left out)" % len(win))
             continue
         p = sum(1 for x in cs if x[2])
-        out["process." + key] = M(round(100.0 * p / len(cs), 1), "% of commits touching process paths only",
-                                  commits=len(cs), process_only=p)
+        x = {"commits": len(cs), "process_only": p, "records_left_out": len(win) - len(cs)}
+        if unread:
+            x["mods_at_once_unread"] = unread
+        pt = M(round(100.0 * p / len(cs), 1), "% of chosen commits touching process paths only", **x)
+        if n_mods == 0:
+            pt["na"] = "mod_pipeline.mods_at_once is 0: no mod may run, so the share cannot move"
+        out["process." + key] = pt
     try:  # the live lane's occupancy (FOUNDRY_THROUGHPUT_MEASURE_V2_GAP); a ledger that will not read must not cost the shares above
         import bridge_hours as BH
         evs = ctx.get("events")     # the ledger this pass's flow family read: one reader a pass (c_flow)
@@ -5035,8 +5075,8 @@ def andon(points, hist, last_measured, rules, now):
             if not fnmatch.fnmatchcase(k, tg["key"]):
                 continue
             v = num(p)
-            if v is None or p.get("m") not in marks or judged_elsewhere(p, points):
-                continue
+            if v is None or p.get("m") not in marks or judged_elsewhere(p, points) or p.get("na"):
+                continue    # na: the reading says its targets do not apply now (c_process); the digest row says why
             if _cmp(v, tg["op"], tg["value"]):
                 flags.append({"rule": "target", "key": k, "value": v, "window": "now", "tag": tg["tag"],
                               "alarm": bool(tg.get("alarm")), "mark": p.get("m"),
@@ -5062,7 +5102,7 @@ def target_state(points, rules):
                 continue
             aid = "%s:%s" % (tg["tag"], k)
             v = num(p)
-            new = False if judged_elsewhere(p, points) else (
+            new = False if (judged_elsewhere(p, points) or p.get("na")) else (
                 None if (v is None or p.get("m") not in marks) else bool(_cmp(v, tg["op"], tg["value"])))
             # two targets on one id: a crossing wins, then a hold; the later row never hides an earlier crossing
             old = st.get(aid, False)
@@ -5954,7 +5994,8 @@ def build_digest(points, hist, flags, alarms, now, run_s):
         kpis[k] = {"v": p.get("v"), "m": p.get("m"), "unit": p.get("unit"), "why": p.get("why"),
                    "d24": None if (v is None or d24 is None) else round(v - d24, 3),
                    "d7": None if (v is None or d7 is None) else round(v - d7, 3),
-                   "n7": len([1 for t, _ in hs if t >= now - 7 * DAY]), "flags": by.get(k, [])}
+                   "n7": len([1 for t, _ in hs if t >= now - 7 * DAY]),
+                   "flags": by.get(k, []) + (["target not applicable: " + str(p["na"])] if p.get("na") else [])}
         if "class" in p:
             kpis[k].update({f: p.get(f) for f in ("class", "owner", "ack_within_min", "max_age_min")})
     return {"schema": SCHEMA, "at": iso(now), "t": now, "run_s": run_s, "headline": headline(points, flags, alarms),
