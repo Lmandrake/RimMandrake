@@ -135,9 +135,10 @@ def t_could_not_look_is_said():
     chk(lost_flag, "could-not-look-is-said: a wanted flag the parser lost is named, and is not in the line")
 
     def every_tool():
-        r = got(parsers={k: Broken() for k in ("rimflow", "maturation", "lessons", "publish")})
-        return len(r["could_not_look"]) == 4 and r["text"].lower().count("could not look") >= 4
-    chk(every_tool, "could-not-look-is-said: four unreadable parsers are four lines, never an empty text")
+        tools = list(BC().TOOLS)
+        r = got(parsers={k: Broken() for k in tools})
+        return len(r["could_not_look"]) == len(tools) and r["text"].lower().count("could not look") >= len(tools)
+    chk(every_tool, "could-not-look-is-said: each unreadable parser is its own line, never an empty text")
 
 
 def t_item_and_seat_are_filled():
@@ -221,6 +222,25 @@ def t_every_detached_launch_carries_the_lines():
         "every-detached-launch-carries-the-lines: FOOTER holds no second copy of a command")
 
 
+def t_the_landing_command_is_offered():
+    import finish
+
+    def line():
+        ln = next(x for x in got()["text"].splitlines() if "Utils/finish.py" in x and "could not look" not in x.lower())
+        return shlex.split(ln.strip().strip("`"))
+    chk(lambda: line()[:2] == ["python3", "src/RimMandrake/Utils/finish.py"],
+        "the-landing-command-is-offered: every detached brief has a finish.py line")
+
+    def parses():
+        a = finish.build_parser().parse_intermixed_args(line()[2:])
+        return (a.item == IT and a.seat == "BENCH" and a.message.startswith(IT + ":") and a.paths
+                and re.fullmatch(r"<[^<>]+>", a.evidence) and a.live is None)
+    chk(parses, "the-landing-command-is-offered: the line parses with finish.py's own parser; item and seat filled, "
+        "evidence a blank, no --live")
+    import detached_helper as DH
+    chk(lambda: "the finish line" in DH.FOOTER, "the-landing-command-is-offered: the footer points at the finish line")
+
+
 def t_a_launch_never_fails_on_the_lines():
     import detached_helper as DH
 
@@ -238,7 +258,8 @@ def t_a_launch_never_fails_on_the_lines():
 def main():
     for t in (t_lines_come_from_the_parser, t_could_not_look_is_said, t_item_and_seat_are_filled,
               t_judgement_stays_a_blank, t_no_owner_flag, t_no_spend_in_the_text, t_the_text_stays_short,
-              t_every_detached_launch_carries_the_lines, t_a_launch_never_fails_on_the_lines):
+              t_every_detached_launch_carries_the_lines, t_the_landing_command_is_offered,
+              t_a_launch_never_fails_on_the_lines):
         try:
             t()
         except Exception as e:  # noqa: BLE001

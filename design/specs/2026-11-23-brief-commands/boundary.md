@@ -1,7 +1,8 @@
-# BOUNDARY: the filled commands in each detached brief (brief_commands.py), Design Version 0.1.0
+# BOUNDARY: the filled commands in each detached brief (brief_commands.py), Design Version 0.2.0
 
 Code: `src/RimMandrake/rimflow/brief_commands.py` (all of it), `detached_helper.brief_message`, and `build_parser()` of
-`src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/Utils/lessons.py` and `src/RimMandrake/Utils/publish.py`.
+`src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/Utils/lessons.py`, `src/RimMandrake/Utils/publish.py` and
+`src/RimMandrake/Utils/finish.py`.
 Item: `RIMMANDRAKE_FILL_COMMANDS_INTO_BRIEFS_HELP_ASKED_2807_TIMES`. Why: agents asked for help text in 2,807 turns of the
 week to 2026-11-23, and the launcher held four hand-written copies of the commands. Each promise has a test of its name
 in `src/RimMandrake/rimflow/selftest_brief_commands.py`. Acceptance:
@@ -11,7 +12,7 @@ in `src/RimMandrake/rimflow/selftest_brief_commands.py`. Acceptance:
 
 - **an-item-and-a-seat.** Two non-empty strings. Anything else is a `ValueError`.
 - **an-argparse-parser-for-each-tool.** `rimflow` (`cli.py`), `maturation` and `lessons` with subparsers, `publish`
-  without. `parsers={"rimflow": ...}` replaces one of them, for a test. The default is each tool's `build_parser()`.
+  and `finish` without. `parsers={"rimflow": ...}` replaces one of them, for a test. The default is each tool's `build_parser()`.
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -39,6 +40,10 @@ in `src/RimMandrake/rimflow/selftest_brief_commands.py`. Acceptance:
   the lists of other flags. A filled line is never cut.
 - **every-detached-launch-carries-the-lines.** `detached_helper.brief_message` holds `filled()["text"]`, and
   `_launch_locked` makes its message with it. `FOOTER` holds no second copy of a command that `SPEC` fills.
+- **the-landing-command-is-offered.** The text holds a `finish.py` line that its own parser reads: the item and the seat
+  filled, the subject and the evidence blanks, no `--live`. The footer points at that line. Why: on 2026-12-04 to
+  2026-12-18 only 34 of 925 detached briefs named the command, and it ran 16 times against about 2,400 `./publish` calls
+  a week (`design/specs/2026-11-23-agent-work-to-code/rank1_measured.md`).
 - **a-launch-never-fails-on-the-lines.** When `filled` raises, the brief still goes out, and it says could not look, with
   the cause and the `--help` command.
 

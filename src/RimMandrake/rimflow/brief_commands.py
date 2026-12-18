@@ -46,11 +46,17 @@ def _publish():
     return publish.build_parser()
 
 
+def _finish():
+    import finish
+    return finish.build_parser()
+
+
 # tool -> (the command as a run types it, its parser)
 TOOLS = {"rimflow": ("python3 src/RimMandrake/rimflow/cli.py", _rimflow),
          "maturation": ("python3 src/RimMandrake/rimflow/maturation.py", _maturation),
          "lessons": ("python3 src/RimMandrake/Utils/lessons.py", _lessons),
-         "publish": ("./publish", _publish)}
+         "publish": ("./publish", _publish),
+         "finish": ("python3 src/RimMandrake/Utils/finish.py", _finish)}
 IT, SEAT, AUTO = object(), object(), "detached run"
 # (tool, verb, what it is for, {positional: value}, [(wanted flag, value)]). A value: IT, SEAT, text, or None for a switch.
 # A required positional or flag that is not named here is added from the parser, as a blank.
@@ -61,6 +67,9 @@ SPEC = (
     ("rimflow", "wait", "put a dated wait on your item", {"id": IT},
      [("--until", "<YYYY-MM-DD>"), ("--reason", "<who acts next and on what>"), ("--seat", SEAT), ("--why", AUTO),
       ("--publish", None)]),
+    ("finish", None, "land your files, run your item's outcome check and close it, in one command (for code: ./publish "
+     "with the same -m first, the fresh reader reads, then this finds the landed commit)",
+     {"item": IT, "paths": "<path>"}, [("-m", "{item}: <what>"), ("--evidence", "<what ran and its result>"), ("--seat", SEAT)]),
     ("rimflow", "close", "close your item", {"id": IT},
      [("--sha", "<sha that ./publish printed>"), ("--evidence", "<what ran and its result>"), ("--seat", SEAT),
       ("--why", "<your reason>"), ("--publish", None)]),

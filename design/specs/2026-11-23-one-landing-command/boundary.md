@@ -4,7 +4,8 @@ Code: `src/RimMandrake/Utils/finish.py` and `src/RimMandrake/Utils/selftest_fini
 
 Item: `RIMMANDRAKE_BUILD_ONE_LANDING_COMMAND_215_FORM_REFUSALS`.
 
-The Workshop Pipeline Work, Take, and lane-cause briefs offer the command. Pass an operational item's `--live` promise before `--` and list its files after `--`.
+Every detached brief offers the command in its filled command block (`brief_commands.py`); the Workshop Pipeline Work,
+Take, and lane-cause briefs also name it. Pass an operational item's `--live` promise before `--` and list its files after `--`.
 
 Offline simulation: **yes**. The selftest runs the real orchestration with fake command results and tests Git evidence in a temporary repository. The rank 1 acceptance covers the same command boundary. A private publication checks the live path.
 

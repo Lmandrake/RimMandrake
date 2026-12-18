@@ -254,7 +254,8 @@ def finish(item, paths, subject, evidence, effect=None, live=None, seat="BENCH",
         return result(item, "landed_open" if sha else "stopped", sha, str(error))
 
 
-def main(argv=None):
+def build_parser():
+    """-> the parser of the command (brief_commands.py fills each detached brief's finish line from it)."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("item")
     parser.add_argument("-m", "--message", required=True, help="commit subject")
@@ -262,6 +263,11 @@ def main(argv=None):
     parser.add_argument("--live", help="rimflow live promise for an operational item")
     parser.add_argument("--seat", default=os.environ.get("RIMFLOW_SEAT") or "BENCH")
     parser.add_argument("paths", nargs="+")
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
     args = parser.parse_intermixed_args(argv)
     try:
         finished = finish(args.item, args.paths, args.message, args.evidence, live=args.live, seat=args.seat)

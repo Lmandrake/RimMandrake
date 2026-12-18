@@ -157,7 +157,7 @@ FOOTER = """
 You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone {clone} (your cwd).
 Ledger item: {item}. Seat: {seat}. {bound_text}.
 - Work only in that clone. Land code with `./publish` and explicit paths (never git add -A, never --force). The command
-  lines named below (claim, note, wait, close, publish) stand filled in at the end of this brief.
+  lines named below (claim, note, wait, finish, close, publish) stand filled in at the end of this brief.
 - Land pipeline code once in a run, at the end of the work: each publish of pipeline code can wait for a tree-check slot.
   A note (`--publish`) takes no tree-check slot, so land notes between. A publish of text only also takes none, except
   on a machine that sets PUBLISH_TEXT_IN_SLOT (SteveDesktop): there a text publish that selects any pipeline test
@@ -166,7 +166,9 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
   OWNER.jsonl included when the event is the owner's, and prints `PUBLISHED <sha>`. Exit 4 means written but not
   landed: the line names the cause and the command that passes.
 - First, claim your item (the claim line).
-- At the end, close it with the sha ./publish printed (the close line; an operational item also takes `--live`), or, when
+- At the end, land and close with the finish line: it publishes your named paths (or finds them landed), runs the
+  outcome check and closes only when the check holds; an operational item adds `--live`. Or close with the sha ./publish
+  printed (the close line). Or, when
   anything is left, write a note whose text starts `LEFT OPEN:` and says exactly what. A run that ends success with its item open and no such note is
   flagged to the Conductor.
 - {fixer}
