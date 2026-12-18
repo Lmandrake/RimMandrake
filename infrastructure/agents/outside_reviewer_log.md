@@ -18315,3 +18315,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced at `d63de13a14`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 34 left of 2852 matched`; 2559 read, 259 flagged; 11 `.py`, 5 `.md`, 18 `.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files, 0 count mismatches), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 duplicate mod names, 0 missing across 137 audit files). Proceeding to Kind 3 pipeline scan after landing preflight.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## PIPELINE_SCAN   Fri Dec 18 01:00:02 PST 2026
+- files: src/RimMandrake/Utils/finish.py, design/specs/2026-11-23-one-landing-command/boundary.md
+- result: CLEAN
+- what: Read `finish.py` and `2026-11-23-one-landing-command/boundary.md` beside `selftest_finish.py` and `rank1_landing_accept.py`. `code_review_status.py check` read CLEAN (6 of 6 promises covered; also 10 of 10 in `brief-commands`). `selftest_finish.py` (9/9) and `rank1_landing_accept.py` (18/18) passed under both `OUTSIDE_REVIEWER` and unset seat. Verified path checks, commit proof, check-tree outcome check, race retries, and ledger close repair. Marked both files clean.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
