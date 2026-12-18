@@ -155,7 +155,7 @@ BUNDLE_CAP = 5 * 1024 ** 3
 MENTION_DAYS = 7
 SELF_ITEMS = ("REAPER_", "SCRATCH_", "OPS_SCRATCH_", "TMP_SCRATCH_", "TMPREAP_")     # the cleaner's own ledger items: their mentions never pin
 BLIND_RETRIES = 5
-PRESSURE_GB = 420.0         # ops_watch_rules' DISK_TWO_DAYS line
+PRESSURE_GB = 340.0         # ops_watch_rules' DISK_TWO_DAYS line, used only when that file cannot be read (pressure_line_gb)
 TMP_IDLE_H = 6.0            # owner-authority brief 2026-11-03: a /tmp entry nothing inside was touched in 6 h may go
 # The seat TMPDIR backstop (design/specs/2026-12-17-reap-seat-tmp-backstop/boundary.md): a loose entry of
 # ~/.seat-tmp/<SEAT> that nothing inside was touched in 72 h may go, as the 3-day age of claude-seat-tmp.conf meant.
@@ -3429,8 +3429,7 @@ def pinned_holds(p: Path, pin: Path, row: dict, ctx: Ctx) -> list[str]:
 
 def apply_pressed() -> bool:
     """The root disk under the pressure line, or /tmp past its lines: bytes matter more than the count."""
-    line = float(os.environ.get("SCRATCH_REAP_PRESSURE_GB", PRESSURE_GB))
-    return free_gb() < line or tmp_low(tmp_reading())
+    return free_gb() < pressure_line_gb() or tmp_low(tmp_reading())
 
 
 def apply_rows(rows: list[dict], ctx: Ctx, max_s: float, failures: list[str], started: float) -> tuple[int, int]:
@@ -3782,6 +3781,24 @@ def sweep_fixtures(ctx: Ctx, apply: bool, deadline: float) -> dict:
     if apply and out["removed"]:
         _FIXTURE_DIRS_CACHE = None
     return out
+
+
+def pressure_line_gb() -> float:
+    """-> the root disk's pressure line: SCRATCH_REAP_PRESSURE_GB, else the value of ops_watch's DISK_TWO_DAYS target
+    on disk.root_free_gb in ops_watch_rules.json beside this file (RM_OPS_WATCH_RULES overrides), else PRESSURE_GB.
+    One decider: the warning flag and the reaper's pressure start move together
+    (design/specs/2026-12-17-root-two-days-line/boundary.md)."""
+    env = os.environ.get("SCRATCH_REAP_PRESSURE_GB")
+    if env is not None:
+        return float(env)
+    try:
+        doc = json.loads(settings_path(Path(os.environ.get("RM_OPS_WATCH_RULES", Path(__file__).resolve().parent / "ops_watch_rules.json"))).read_text())
+        for t in doc.get("targets") or []:
+            if t.get("tag") == "DISK_TWO_DAYS" and t.get("key") == "disk.root_free_gb":
+                return float(t["value"])
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        pass
+    return PRESSURE_GB
 
 
 def tmp_alarm_lines() -> tuple[float, float]:
@@ -4378,7 +4395,7 @@ def pressure_check() -> int:
     """Runs on its own short timer. The TTL does not move; the point is not to wait for the next hour."""
     sd = state_dir()
     sd.mkdir(parents=True, exist_ok=True)
-    line = float(os.environ.get("SCRATCH_REAP_PRESSURE_GB", PRESSURE_GB))
+    line = pressure_line_gb()
     cool = float(os.environ.get("SCRATCH_REAP_COOLDOWN_MIN", COOLDOWN_MIN)) * 60
     free = free_gb()
     try:        # name the grower while it grows: a fall the reaper cannot answer (ROOT_DISK_FIX_NIGHT_GROWTH_OUTRUNS_REAPER)
