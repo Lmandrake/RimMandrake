@@ -274,6 +274,68 @@ namespace JawaBench.BridgeTools
             }
         }
 
+        // ------------------------------------------------------------------------------------------------ 10
+        /// <summary>An allow entry as a window: a count and an expiry tick, in the token form and the JSON form.</summary>
+        static void AllowWindow()
+        {
+            // a plain name is today's behaviour: once, no expiry
+            var (g0, _) = Armed(K.Incident, "RaidEnemy");
+            True(Try(g0, "RaidEnemy", tick: 999999999) && !Try(g0, "RaidEnemy", tick: 999999999), "a plain name is not once with no expiry");
+            // Name*N: N passes; Name*N@T: N passes up to and including tick T, held after T with count left
+            var (g, _) = Armed(K.Incident, "RaidEnemy*5@1000, ManhunterPack*2");
+            Eq(g.AllowLeft(), "ManhunterPack x2,RaidEnemy x5 until 1000", "allow left as armed");
+            for (int i = 0; i < 3; i++) True(Try(g, "RaidEnemy", tick: 990 + i), "a pass inside the window was held");
+            True(Try(g, "RaidEnemy", tick: 1000), "a pass at untilTick was held");
+            True(!Try(g, "RaidEnemy", tick: 1001), "a pass after untilTick went through with count left");
+            True(g.Rows().Last().Detail.Contains("ended at tick 1000"), "a hold after the window does not say so: " + g.Rows().Last().Detail);
+            True(Try(g, "ManhunterPack", tick: 5000) && Try(g, "ManhunterPack", tick: 6000) && !Try(g, "ManhunterPack", tick: 6001), "Name*2 is not twice");
+            Eq(g.AllowLeft(), "RaidEnemy x1 until 1000", "allow left after use");
+            var sum = JsonDocument.Parse(g.Summary(1001)).RootElement.GetProperty("allow");
+            Eq(sum.GetArrayLength(), 1, "allow rows in the summary");
+            Eq(sum[0].GetProperty("name").GetString(), "RaidEnemy", "allow row name");
+            Eq(sum[0].GetProperty("count").GetInt32(), 1, "allow row count");
+            Eq(sum[0].GetProperty("untilTick").GetInt64(), 1000L, "allow row untilTick");
+            True(sum[0].GetProperty("expired").GetBoolean(), "an ended window does not read expired");
+            // two windows for one name are kept apart: the one that ends first is used first
+            var (g2w, _) = Armed(K.Incident, "RaidEnemy@100, RaidEnemy*2@300");
+            True(Try(g2w, "RaidEnemy", tick: 50), "the first window");
+            Eq(g2w.AllowLeft(), "RaidEnemy x2 until 300", "the window that ends first was not used first");
+            True(Try(g2w, "RaidEnemy", tick: 250) && Try(g2w, "RaidEnemy", tick: 300) && !Try(g2w, "RaidEnemy", tick: 300), "the second window");
+            var (g2r, _) = Armed(K.Incident, "RaidEnemy*2@300, RaidEnemy@100");   // given late-first: still the first to end is used first
+            True(Try(g2r, "RaidEnemy", tick: 50), "the first window, given second");
+            Eq(g2r.AllowLeft(), "RaidEnemy x2 until 300", "the window that ends first was not used first (given second)");
+            // an unknown tick never opens a window that has an expiry
+            var (gu, _) = Armed(K.Incident, "RaidEnemy@1000");
+            True(!Try(gu, "RaidEnemy", tick: -1), "an unknown tick opened a window with an expiry");
+            // the JSON object and the JSON array
+            var (gj, _) = Armed(K.Incident, "{\"def\":\"RaidEnemy\",\"count\":2,\"untilTick\":50}");
+            True(Try(gj, "RaidEnemy", tick: 10) && Try(gj, "RaidEnemy", tick: 50) && !Try(gj, "RaidEnemy", tick: 20), "the JSON object window");
+            var (ga, _) = Armed(K.Incident, "[{\"def\":\"RaidEnemy\",\"count\":3},{\"def\":\"Infestation\",\"untilTick\":7}]");
+            Eq(ga.AllowLeft(), "Infestation until 7,RaidEnemy x3", "the JSON array as armed");
+            True(!Try(ga, "Infestation", tick: 8), "the JSON array untilTick");
+            // an exception (AllowOne) is its own pass, not bound to a window, and TakeBack takes it back first
+            var (ge, _) = Armed(K.Incident, "RaidEnemy@100");
+            ge.AllowOne("RaidEnemy");
+            True(Try(ge, "RaidEnemy", tick: 50), "the windowed pass inside its window");
+            True(Try(ge, "RaidEnemy", tick: 500), "the exception's pass was bound to the window");
+            Eq(ge.TakeBack("RaidEnemy"), 0, "a used exception taken back");
+            ge.AllowOne("ManhunterPack");
+            Eq(ge.TakeBack("ManhunterPack"), 1, "an unused exception not taken back");
+            // refusals, each clear, each leaving the gate as it was
+            foreach (var bad in new[] { "RaidEnemy*0", "RaidEnemy*-2", "RaidEnemy*x", "RaidEnemy*", "RaidEnemy@", "RaidEnemy@-5", "RaidEnemy@soon",
+                                        "*3", "RaidEnemy*1.5", "{\"def\":\"RaidEnemy\",\"count\":0}", "{\"count\":2}", "{\"def\":\"RaidEnemy\",\"cnt\":2}",
+                                        "[{\"def\":\"RaidEnemy\"},3]", "{\"def\":\"R\"", "{\"def\":\"RaidEnemy\",\"untilTick\":1.5}" })
+            {
+                var gb = new K.Gate(K.Incident);
+                var why = gb.Arm(Game, false, bad);
+                True(why != null && why.StartsWith("REFUSED"), "a bad allow '" + bad + "' was taken");
+                True(why.Contains("Name*count@untilTick") || why.Contains("untilTick"), "the refusal of '" + bad + "' does not name the forms: " + why);
+                True(!gb.On, "a refused allow armed the gate: " + bad);
+            }
+            var err = K.ParseAllow("RaidEnemy*0", out _);
+            True(err != null && err.Contains("count") && err.Contains("1 or more"), "count<1 refusal: " + err);
+        }
+
         static int Main()
         {
             Check("the_allow_list_lets_one_named_incident_through_once", AllowOnce);
@@ -285,6 +347,7 @@ namespace JawaBench.BridgeTools
             Check("the_quest_gate_follows_the_hook_rules", () => HookRules(K.Quest));
             Check("the_mental_gate_follows_the_hook_rules", () => HookRules(K.Mental));
             Check("with_a_canonical_save_loaded_every_gate_is_refused", CampaignRefused);
+            Check("an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick", AllowWindow);
             Console.WriteLine("U-count " + _n);
             return _bad == 0 ? 0 : 1;
         }

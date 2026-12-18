@@ -7,7 +7,12 @@
 // What it does:
 //   Gate      - one gate (incident, quest or mental): off, or armed for one game with an allow list. While armed, every attempt
 //               that reaches it is counted; an attempt whose name is on the allow list goes through and uses up that entry (a
-//               name listed once goes through once); every other attempt is held, counted, and recorded with its caller and
+//               name listed once goes through once). An entry is a WINDOW (ParseAllow): `Name`, `Name*count`, `Name@untilTick`,
+//               `Name*count@untilTick`, or the JSON {"def":..,"count":..,"untilTick":..} / an array of those; count defaults to 1,
+//               untilTick to none; after untilTick the entry lets nothing through, count left or not, and an unknown tick (-1)
+//               opens no entry that has an expiry. Of two open entries for one name the one that ends first is used first; a
+//               scene's exception (AllowOne) is a pass of its own with no expiry, used after the windows. Every other attempt
+//               is held, counted, and recorded with its caller and
 //               tick. An off gate decides nothing, counts nothing and records nothing. A gate armed for another game, or one
 //               whose game is now under a canonical save (CAMPAIGN), lets the attempt through and releases itself, with the
 //               reason kept.
@@ -41,6 +46,107 @@ namespace JawaBench.BridgeTools
             public string Name, Caller, Detail, Outcome;     // Outcome: "held" | "allowed"
         }
 
+        /// <summary>One allow entry: Left passes for Name up to and including tick Until (long.MaxValue: no expiry).</summary>
+        internal sealed class Window
+        {
+            public string Name;
+            public int Left;
+            public long Until = long.MaxValue;
+            public bool Counted;                                   // given with a count: the readback keeps " xN" down to x1
+            public bool HasEnd { get { return Until != long.MaxValue; } }
+            public bool OpenAt(long tick) { return Left > 0 && (!HasEnd || (tick >= 0 && tick <= Until)); }
+            public string Text() { return Name + (Left > 1 || Counted ? " x" + Left.ToString(CultureInfo.InvariantCulture) : "") + (HasEnd ? " until " + Until.ToString(CultureInfo.InvariantCulture) : ""); }
+        }
+
+        internal const string AllowForms = "the allow forms are Name, Name*count, Name@untilTick, Name*count@untilTick (comma separated), " +
+                                           "or JSON {\"def\":\"Name\",\"count\":N,\"untilTick\":T} or an array of those; count is a whole number 1 or more " +
+                                           "(default 1), untilTick a whole game tick 0 or more (default none)";
+
+        /// <summary>Parse an allow list into windows. null when good, else the refusal (REFUSED: ..., naming the forms).</summary>
+        internal static string ParseAllow(string allow, out List<Window> windows)
+        {
+            windows = new List<Window>();
+            var t = (allow ?? "").Trim();
+            if (t.Length == 0) return null;
+            if (t[0] == '{' || t[0] == '[')
+            {
+                object v;
+                try { v = JawaBenchCondCore.ParseJson(t); }
+                catch (Exception e) { return "REFUSED: allow is not JSON (" + e.Message + "); " + AllowForms; }
+                var items = v is System.Collections.IList l ? l : new List<object> { v };
+                foreach (var it in items)
+                {
+                    string why;
+                    Window w;
+                    if (it is string str) { if (str.Trim().Length == 0) continue; why = Token(str.Trim(), out w); }
+                    else why = FromJson(it as Dictionary<string, object>, out w);
+                    if (why != null) return "REFUSED: allow " + why + "; " + AllowForms;
+                    windows.Add(w);
+                }
+                return null;
+            }
+            foreach (var raw in t.Split(','))
+            {
+                var n = raw.Trim();
+                if (n.Length == 0) continue;
+                Window w;
+                var why = Token(n, out w);
+                if (why != null) return "REFUSED: allow " + why + "; " + AllowForms;
+                windows.Add(w);
+            }
+            return null;
+        }
+
+        static string Token(string tok, out Window w)
+        {
+            w = null;
+            string name = tok, cs = null, us = null;
+            int at = name.IndexOf('@');
+            if (at >= 0) { us = name.Substring(at + 1).Trim(); name = name.Substring(0, at); }
+            int st = name.IndexOf('*');
+            if (st >= 0) { cs = name.Substring(st + 1).Trim(); name = name.Substring(0, st); }
+            name = name.Trim();
+            if (name.Length == 0 || name.IndexOfAny(new[] { '*', '@', '{', '}', '[', ']', '"' }) >= 0) return "'" + tok + "' names no def";
+            int count = 1;
+            bool counted = cs != null;
+            if (cs != null && (!int.TryParse(cs, NumberStyles.None, CultureInfo.InvariantCulture, out count) || count < 1))
+                return "'" + tok + "': count '" + cs + "' is not a whole number 1 or more";
+            long until = long.MaxValue;
+            if (us != null && (!long.TryParse(us, NumberStyles.None, CultureInfo.InvariantCulture, out until) || us.IndexOf('@') >= 0))
+                return "'" + tok + "': untilTick '" + us + "' is not a whole game tick 0 or more";
+            w = new Window { Name = name, Left = count, Until = until, Counted = counted };
+            return null;
+        }
+
+        static string FromJson(Dictionary<string, object> d, out Window w)
+        {
+            w = null;
+            if (d == null) return "entry is neither a name nor an object";
+            foreach (var k in d.Keys)
+                if (k != "def" && k != "count" && k != "untilTick") return "object key '" + k + "' is unknown (def, count, untilTick)";
+            object o;
+            var name = d.TryGetValue("def", out o) ? o as string : null;
+            if (name == null || name.Trim().Length == 0) return "object names no def";
+            name = name.Trim();
+            int count = 1;
+            bool counted = d.ContainsKey("count");
+            if (d.TryGetValue("count", out o))
+            {
+                if (!JawaBenchCondCore.IsInt(o) || JawaBenchCondCore.Num(o) < 1 || JawaBenchCondCore.Num(o) > int.MaxValue)
+                    return "'" + name + "': count " + JawaBenchCondCore.Canon(o) + " is not a whole number 1 or more";
+                count = (int)JawaBenchCondCore.Num(o);
+            }
+            long until = long.MaxValue;
+            if (d.TryGetValue("untilTick", out o) && o != null)
+            {
+                if (!(o is double t) || t != Math.Floor(t) || t < 0 || t > 9e15)
+                    return "'" + name + "': untilTick " + JawaBenchCondCore.Canon(o) + " is not a whole game tick 0 or more";
+                until = (long)JawaBenchCondCore.Num(o);
+            }
+            w = new Window { Name = name, Left = count, Until = until, Counted = counted };
+            return null;
+        }
+
         internal sealed class Gate
         {
             internal const int MaxRows = 200;                // bounded log: a gate left armed on a busy map must not grow without end
@@ -48,7 +154,8 @@ namespace JawaBench.BridgeTools
             readonly object _lock = new object();
             volatile bool _on;
             object _game;
-            readonly Dictionary<string, int> _allow = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            readonly List<Window> _allow = new List<Window>();          // the armed windows, in the order given
+            readonly Dictionary<string, int> _extra = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);   // exceptions (AllowOne)
             readonly LinkedList<Attempt> _rows = new LinkedList<Attempt>();
             long _seq;
             public long Attempts, Held, Allowed, ForeignPassed, AlreadySkipped, Faults, RowsDropped, Outside, SinkDropped;
@@ -60,21 +167,20 @@ namespace JawaBench.BridgeTools
 
             public bool On { get { return _on; } }
 
-            /// <summary>Arm for this game. campaign: a canonical world save is loaded. allow: names, comma separated; a name listed
+            /// <summary>Arm for this game. campaign: a canonical world save is loaded. allow: windows (ParseAllow); a name listed
             /// N times goes through N times. null when armed, else the refusal (nothing changed).</summary>
             public string Arm(object game, bool campaign, string allow)
             {
                 if (campaign) return "REFUSED: the " + Kind + " gate does not arm while a canonical world save is loaded (CAMPAIGN)";
                 if (game == null) return "REFUSED: the " + Kind + " gate needs a game";
+                List<Window> ws;
+                var bad = ParseAllow(allow, out ws);
+                if (bad != null) return bad.Replace("REFUSED: allow", "REFUSED: the " + Kind + " gate's allow list:");
                 lock (_lock)
                 {
                     _allow.Clear();
-                    foreach (var raw in (allow ?? "").Split(','))
-                    {
-                        var n = raw.Trim();
-                        if (n.Length == 0) continue;
-                        int c; _allow.TryGetValue(n, out c); _allow[n] = c + 1;
-                    }
+                    _extra.Clear();
+                    _allow.AddRange(ws);
                     _game = game;
                     _on = true;
                 }
@@ -83,13 +189,13 @@ namespace JawaBench.BridgeTools
 
             public void Release(string why)
             {
-                lock (_lock) { if (_on) LastRelease = why; _on = false; _game = null; _allow.Clear(); }
+                lock (_lock) { if (_on) LastRelease = why; _on = false; _game = null; _allow.Clear(); _extra.Clear(); }
             }
 
             /// <summary>One more pass for this name (a scene's exception, JawaBenchCalmProfileCore.Session.Except).</summary>
             public void AllowOne(string name)
             {
-                lock (_lock) { int c; _allow.TryGetValue(name, out c); _allow[name] = c + 1; }
+                lock (_lock) { int c; _extra.TryGetValue(name, out c); _extra[name] = c + 1; }
             }
 
             /// <summary>Take back one pass for this name if it is still unused. Returns 1 when one was taken back (the pass was not
@@ -99,22 +205,57 @@ namespace JawaBench.BridgeTools
                 lock (_lock)
                 {
                     int c;
-                    if (!_allow.TryGetValue(name, out c) || c <= 0) return 0;
-                    _allow[name] = c - 1;
+                    if (!_extra.TryGetValue(name, out c) || c <= 0) return 0;
+                    _extra[name] = c - 1;
                     return 1;
                 }
             }
 
-            /// <summary>The allow entries not used yet, "name xN".</summary>
+            /// <summary>The allow entries not used yet, "name xN until T" (an ended window still listed: see Summary(now)).</summary>
             public string AllowLeft()
+            {
+                var l = new List<string>();
+                foreach (var w in Left()) l.Add(w.Text());
+                l.Sort(string.CompareOrdinal);
+                return string.Join(",", l.ToArray());
+            }
+
+            /// <summary>The entries not used yet, merged by name (case aside) and expiry; exceptions join the no-expiry entry.</summary>
+            public List<Window> Left()
             {
                 lock (_lock)
                 {
-                    var l = new List<string>();
-                    foreach (var kv in _allow) if (kv.Value > 0) l.Add(kv.Key + (kv.Value > 1 ? " x" + kv.Value : ""));
-                    l.Sort(string.CompareOrdinal);
-                    return string.Join(",", l.ToArray());
+                    var o = new List<Window>();
+                    void Put(string n, int c, long u, bool counted)
+                    {
+                        if (c <= 0) return;
+                        foreach (var w in o)
+                            if (w.Until == u && string.Equals(w.Name, n, StringComparison.OrdinalIgnoreCase)) { w.Left += c; w.Counted |= counted; return; }
+                        o.Add(new Window { Name = n, Left = c, Until = u, Counted = counted });
+                    }
+                    foreach (var w in _allow) Put(w.Name, w.Left, w.Until, w.Counted);
+                    foreach (var kv in _extra) Put(kv.Key, kv.Value, long.MaxValue, false);
+                    return o;
                 }
+            }
+
+            /// <summary>Use one pass for name at tick: the open window that ends first, else an exception. null when none, with
+            /// ended: the latest ended window for the name that still had passes (for the held row).</summary>
+            string Use(string name, long tick, out Window ended)
+            {
+                ended = null;
+                if (name == null) return null;
+                Window best = null;
+                foreach (var w in _allow)
+                {
+                    if (!string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase) || w.Left <= 0) continue;
+                    if (w.OpenAt(tick)) { if (best == null || w.Until < best.Until) best = w; }
+                    else if (ended == null || w.Until > ended.Until) ended = w;
+                }
+                if (best != null) { best.Left--; return "window"; }
+                int c;
+                if (_extra.TryGetValue(name, out c) && c > 0) { _extra[name] = c - 1; return "exception"; }
+                return null;
             }
 
             /// <summary>The prefix half. true: the original runs; false: the attempt is held (the hook skips the original and
@@ -130,17 +271,16 @@ namespace JawaBench.BridgeTools
                     if (campaign) { Release("a canonical world save is loaded (CAMPAIGN)"); return true; }
                     if (!ReferenceEquals(game, _game)) { Release("the game changed (a load or a new game)"); return true; }
                     bool allowed;
-                    lock (_lock)
-                    {
-                        int left;
-                        allowed = name != null && _allow.TryGetValue(name, out left) && left > 0;
-                        if (allowed) _allow[name] = _allow[name] - 1;
-                    }
+                    Window ended;
+                    lock (_lock) allowed = Use(name, tick, out ended) != null;
                     Attempts++;
                     if (allowed) Allowed++; else Held++;
                     var a = new Attempt { Tick = tick, Name = name, Outcome = allowed ? "allowed" : "held" };
                     try { a.Caller = caller == null ? null : caller(); } catch (Exception e) { a.Caller = "unknown: " + e.GetType().Name; }
                     try { a.Detail = detail == null ? null : detail(); } catch { }
+                    if (!allowed && ended != null)
+                        a.Detail = (a.Detail == null ? "" : a.Detail + "; ") + "allow " + ended.Text() + " ended at tick " +
+                                   ended.Until.ToString(CultureInfo.InvariantCulture) + (tick < 0 ? " (the tick is unknown)" : "") + ", the attempt at tick " + tick;
                     try { Log(a); }
                     catch (Exception e) { Faults++; try { LastFault = "log: " + e.GetType().Name + ": " + e.Message; } catch { } }   // the decision stands
                     return allowed;
@@ -175,10 +315,23 @@ namespace JawaBench.BridgeTools
 
             public List<Attempt> Rows() { lock (_lock) return new List<Attempt>(_rows); }
 
-            public string Summary()
+            /// <summary>now: the game tick (-1 unknown): each allow row says whether its window has ended.</summary>
+            public string Summary(long now = -1)
             {
                 string I(long v) { return v.ToString(CultureInfo.InvariantCulture); }
-                return "{\"gate\":" + S(Kind) + ",\"on\":" + (_on ? "true" : "false") + ",\"allowLeft\":" + S(AllowLeft()) + ",\"attempts\":" + I(Attempts) +
+                var rows = new StringBuilder("[");
+                var left = Left();
+                left.Sort((x, y) => string.CompareOrdinal(x.Text(), y.Text()));
+                for (int i = 0; i < left.Count; i++)
+                {
+                    var w = left[i];
+                    if (i > 0) rows.Append(',');
+                    rows.Append("{\"name\":").Append(S(w.Name)).Append(",\"count\":").Append(I(w.Left)).Append(",\"untilTick\":")
+                        .Append(w.HasEnd ? I(w.Until) : "null").Append(",\"expired\":")
+                        .Append(!w.HasEnd ? "false" : now < 0 ? "null" : now > w.Until ? "true" : "false").Append('}');
+                }
+                rows.Append(']');
+                return "{\"gate\":" + S(Kind) + ",\"on\":" + (_on ? "true" : "false") + ",\"allowLeft\":" + S(AllowLeft()) + ",\"allow\":" + rows + ",\"attempts\":" + I(Attempts) +
                        ",\"held\":" + I(Held) + ",\"allowed\":" + I(Allowed) + ",\"foreignPassed\":" + I(ForeignPassed) + ",\"alreadySkipped\":" + I(AlreadySkipped) +
                        ",\"faults\":" + I(Faults) + ",\"lastFault\":" + S(LastFault) + ",\"rowsDropped\":" + I(RowsDropped) + ",\"outside\":" + I(Outside) +
                        ",\"sinkDropped\":" + I(SinkDropped) + ",\"lastRelease\":" + S(LastRelease) + "}";
@@ -198,11 +351,11 @@ namespace JawaBench.BridgeTools
                 return null;
             }
 
-            public string Summary()
+            public string Summary(long now = -1)
             {
                 var sb = new StringBuilder("{\"gates\":[");
                 var a = All;
-                for (int i = 0; i < a.Length; i++) { if (i > 0) sb.Append(','); sb.Append(a[i].Summary()); }
+                for (int i = 0; i < a.Length; i++) { if (i > 0) sb.Append(','); sb.Append(a[i].Summary(now)); }
                 return sb.Append("],\"queue\":").Append(Queue.Summary()).Append('}').ToString();
             }
         }

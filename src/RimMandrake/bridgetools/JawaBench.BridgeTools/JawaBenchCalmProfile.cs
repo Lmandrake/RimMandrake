@@ -297,8 +297,9 @@ namespace JawaBench.BridgeTools
             List<Pawn> found;
             try
             {
-                found=JawaBenchRangeMapCore.Resolve(Find.Maps.SelectMany(m=>m.mapPawns.AllPawnsSpawned),ids,
-                    pawn=>pawn.ThingID,pawn=>pawn.thingIDNumber.ToString(CultureInfo.InvariantCulture));
+                found=JawaBenchRangeMapCore.ResolvePawns(Find.Maps.SelectMany(m=>m.mapPawns.AllPawnsSpawned),ids,
+                    pawn=>pawn.ThingID,pawn=>pawn.thingIDNumber.ToString(CultureInfo.InvariantCulture),
+                    pawn=>new[]{pawn.Name?.ToStringShort,pawn.LabelShort,pawn.Name?.ToStringFull});
             }
             catch(Exception error){return P.Applied.Fail("holdNeeds: "+error.Message);}
             foreach(var pawn in found)if(pawn.needs==null)return P.Applied.Fail("holdNeeds: pawn "+pawn.ThingID+" has no needs");
@@ -452,7 +453,7 @@ namespace JawaBench.BridgeTools
             {
                 var v = kv.Value;
                 o[kv.Key] = v == null ? null : v is bool b ? (b ? "true" : "false") : v is double x ? x.ToString("R", CultureInfo.InvariantCulture)
-                          : v is List<object> l ? string.Join(",", l.Select(i => Convert.ToString(i, CultureInfo.InvariantCulture)).ToArray())
+                          : v is Dictionary<string, object> || v is List<object> ? JawaBenchCondCore.Canon(v)   // allowIncidents' JSON windows
                           : Convert.ToString(v, CultureInfo.InvariantCulture);
             }
             return o;
@@ -472,6 +473,13 @@ namespace JawaBench.BridgeTools
                 "attempt, arrival in a tick, weather change and second driver's write is a breach (class ENVIRONMENT or APPARATUS), also a " +
                 "`breach` row of a running run's trace. The profile holds for `minutes` (default 30, max 240) of wall time, re-arms itself " +
                 "after a load, and puts every entry back in reverse order with read-back at leave or at the end of its lease. " +
+                "allowIncidents (allowQuests, allowMental alike) is a list of WINDOWS: `RaidEnemy` (once), `RaidEnemy*5` (5 times), " +
+                "`RaidEnemy*5@123456` (5 times, up to and including game tick 123456, then refused even with count left), comma separated, or " +
+                "the JSON {\"def\":\"RaidEnemy\",\"count\":5,\"untilTick\":123456} or an array of those (count defaults to 1, untilTick to " +
+                "none); refused, with nothing armed: a count below 1 or not a whole number, an untilTick that is not a whole tick 0 or more, an " +
+                "empty name or part, an unknown JSON key. gates.gates[].allow reads each window's name, count left, untilTick and expired. " +
+                "holdNeeds names pawns, comma separated, each by ThingID (Human885), thingIDNumber (885) or name (short, label or full, case " +
+                "aside; an ID wins); a token that matches no pawn, or a name that matches 2+ pawns, is refused with the candidates' ThingIDs. " +
                 "action=arm (spec: a JSON object of profile keys; driver) | read | renew (minutes) | except (gate incident|quest|mental, name: one " +
                 "event through once) | leave.",
             ResultDescription =
@@ -482,7 +490,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx, CancellationToken cancellationToken,
             [ToolParameter(Description = "arm | read | renew | except | leave", DefaultValue = "read")] string action = "read",
             [ToolParameter(Description = "who drives: the profile belongs to the driver that arms it; another driver may only read", DefaultValue = null)] string driver = null,
-            [ToolParameter(Description = "arm: a JSON object of profile keys: profile, version, except, allowIncidents, allowQuests, allowMental, weather, minutes, clear, holdNeeds, keepDefs, keepIds, certified. An unknown key is refused.", DefaultValue = null)] string spec = null,
+            [ToolParameter(Description = "arm: a JSON object of profile keys: profile, version, except, allowIncidents, allowQuests, allowMental (each a window list: Name, Name*count, Name*count@untilTick, or JSON {def,count,untilTick} or an array of those), weather, minutes, clear, holdNeeds (ThingID, thingIDNumber or pawn name), keepDefs, keepIds, certified. An unknown key is refused.", DefaultValue = null)] string spec = null,
             [ToolParameter(Description = "renew: lease minutes from now (max 240)", DefaultValue = 0.0)] double minutes = 0.0,
             [ToolParameter(Description = "except: incident | quest | mental", DefaultValue = null)] string gate = null,
             [ToolParameter(Description = "except: the one event (incident def, quest root def, mental state def) let through once", DefaultValue = null)] string name = null,

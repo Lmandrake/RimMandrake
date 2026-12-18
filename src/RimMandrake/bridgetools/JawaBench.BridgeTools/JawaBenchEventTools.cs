@@ -579,12 +579,24 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "PawnsArrivalModeDef. Empty lets the worker choose.")] string arrivalMode = null,
             [ToolParameter(Description = "Spawn centre 'x,z'. Empty lets the worker choose.")] string spawnCenter = null,
             [ToolParameter(Description = "Friendly raid instead of hostile.")] bool friendly = false,
-            [ToolParameter(Description = "Resolve and REPORT without firing. Default true - you must opt in to the raid.")] bool dryRun = true)
+            [ToolParameter(Description = "Resolve and REPORT without firing. Default true - you must opt in to the raid.")] bool dryRun = true,
+            [ToolParameter(Description = "Raid kind (jawa/raid_catalog lists them): raid (default), siege, sapper, breach, smart, stage, infestation, mechcluster, shamblers, psychicritualsiege. A strategy kind sets strategy unless strategy is given.")] string kind = "raid",
+            [ToolParameter(Description = "Raids to send, 1 to 10. The first fires now; each later one is queued spacingTicks after the one before.")] int count = 1,
+            [ToolParameter(Description = "Ticks between queued raids when count > 1, 60 to 600000.")] int spacingTicks = 2500,
+            [ToolParameter(Description = "pawnGroupMakerSeed: a fixed seed makes the same pawn group from the same parms. -1: none.")] int seed = -1,
+            [ToolParameter(Description = "raidNeverFleeIndividual: the raiders never flee.")] bool raidNeverFlee = false)
         {
             return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
+                var kindRow = RaidKindRow(kind);
+                if (kindRow == null) return Fail("BAD_ARGS: unknown kind '" + kind + "'.", new { kinds = RaidKinds.Select(k => k[0]).ToList() });
+                if (count < 1 || count > 10) return Fail("BAD_ARGS: count is 1 to 10.");
+                if (count > 1 && (spacingTicks < 60 || spacingTicks > 600000)) return Fail("BAD_ARGS: spacingTicks is 60 to 600000.");
+                var kindIncident = DefDatabase<IncidentDef>.GetNamedSilentFail(kindRow[1]);
+                if (kindIncident == null) return Fail("kind '" + kindRow[0] + "' needs IncidentDef " + kindRow[1] + ", which is not loaded.");
+                if (friendly && kindRow[0] != "raid") return Fail("BAD_ARGS: friendly takes kind=raid only.");
 
                 Faction requestedFaction = null;
                 IncidentParms parms;
@@ -609,6 +621,14 @@ namespace JawaBench.BridgeTools
                     if (sd == null) return Fail("No RaidStrategyDef '" + strategy + "'.", DefSuggestions<RaidStrategyDef>(strategy));
                     parms.raidStrategy = sd;
                 }
+                if (string.IsNullOrEmpty(strategy) && kindRow[2] != "")
+                {
+                    var ksd = DefDatabase<RaidStrategyDef>.GetNamedSilentFail(kindRow[2]);
+                    if (ksd == null) return Fail("kind '" + kindRow[0] + "' needs RaidStrategyDef " + kindRow[2] + ", which is not loaded.");
+                    parms.raidStrategy = ksd;
+                }
+                if (seed >= 0) parms.pawnGroupMakerSeed = seed;
+                if (raidNeverFlee) parms.raidNeverFleeIndividual = true;
                 if (!string.IsNullOrEmpty(arrivalMode))
                 {
                     var ad = DefDatabase<PawnsArrivalModeDef>.GetNamedSilentFail(arrivalMode.Trim());
@@ -656,12 +676,14 @@ namespace JawaBench.BridgeTools
                     else factionNotes.Add("no hostile faction in this world can stage attacks");
                 }
 
-                var incident = friendly ? IncidentDefOf.RaidFriendly : IncidentDefOf.RaidEnemy;
+                var incident = friendly ? IncidentDefOf.RaidFriendly : kindIncident;
                 // ⚠ `resolved` is THE REQUEST, after this tool's own parsing. It is not the
                 // outcome, and reading it as one is what this tool used to invite.
                 var resolved = new
                 {
                     incident = incident.defName,
+                    kind = kindRow[0], count, spacingTicks = count > 1 ? (int?)spacingTicks : null,
+                    seed = parms.pawnGroupMakerSeed, raidNeverFlee = parms.raidNeverFleeIndividual,
                     points = parms.points,
                     faction = parms.faction != null ? parms.faction.def.defName : "(worker chooses)",
                     raidStrategy = parms.raidStrategy != null ? parms.raidStrategy.defName : "(worker chooses)",
@@ -694,6 +716,23 @@ namespace JawaBench.BridgeTools
                 // a raid replaced by a modal is reported as such, not as executed:true.
                 var windowIdsBefore = SnapshotWindowIds();
 
+                // The groups report: the raid trace records each group TryGenerateRaidInfo makes (faction, arrival mode,
+                // spawn cell, pawn count). Armed for this firing only when the caller had not armed it.
+                bool traceWasArmed = JawaBenchRaidTrace.Armed;
+                string traceWhy = JawaBenchRaidTrace.Install();
+                if (traceWhy == null) JawaBenchRaidTrace.Armed = true;
+                int traceSeq0 = JawaBenchRaidTrace.NextSeq - 1;
+                // count > 1: the later raids are queued copies of these parms (Storyteller.incidentQueue), spacingTicks apart.
+                var queued = new List<object>();
+                for (int qi = 1; qi < count; qi++)
+                {
+                    var qp = parms.ShallowCopy(); qp.forced = true;
+                    int fireTick = Find.TickManager.TicksGame + qi * spacingTicks;
+                    bool added = false; string qerr = null;
+                    try { added = Find.Storyteller.incidentQueue.Add(incident, fireTick, qp, 0); } catch (Exception e) { qerr = e.Message; }
+                    queued.Add(new { index = qi, fireTick, added, error = qerr });
+                }
+
                 bool executed;
                 var awareness = JawaBenchAwareness.BridgeBegin("jawa/fire_raid");
                 try { executed = incident.Worker.TryExecute(parms); }
@@ -701,6 +740,8 @@ namespace JawaBench.BridgeTools
                 finally { JawaBenchAwareness.BridgeEnd(awareness); }
 
                 var windowsOpened = WindowsOpenedSince(windowIdsBefore);
+                var groups = traceWhy == null ? JawaBenchRaidTrace.Since(traceSeq0) : null;
+                if (!traceWasArmed) JawaBenchRaidTrace.Armed = false;
 
                 var after = new Dictionary<Faction, int>();
                 foreach (var p in map.mapPawns.AllPawnsSpawned)
@@ -751,6 +792,9 @@ namespace JawaBench.BridgeTools
                     },
                     arrived = arrivals,
                     pawnsArrivedTotal,
+                    // Each raid group generated by this firing: arrivalMode, spawnCell, pawnCount, pointsAfterFactor. Null with
+                    // groupsWhy when the trace could not install; empty for infestation and mech cluster (not traced).
+                    groups, groupsWhy = traceWhy, queued,
                     note = blockedByDialog
                         ? swallowNote
                         : (!executed

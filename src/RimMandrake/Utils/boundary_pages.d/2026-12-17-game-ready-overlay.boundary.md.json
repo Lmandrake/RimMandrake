@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-17-game-ready-overlay/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_game_ready_overlay.py"
+}

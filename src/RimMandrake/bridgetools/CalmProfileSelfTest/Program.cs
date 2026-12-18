@@ -270,6 +270,12 @@ namespace JawaBench.BridgeTools
                 True(w != null && w.Contains("'soon'"), "a bad lease was taken: " + w);
                 w = refused(new Dictionary<string, string> { ["profile"] = "standard" });
                 True(w != null && w.Contains("driver"), "a profile with no driver was taken: " + w);
+                w = refused(new Dictionary<string, string> { ["driver"] = "A", ["allowIncidents"] = "RaidEnemy*0" });
+                True(w != null && w.Contains("allowIncidents") && w.Contains("1 or more"), "an allow window of count 0 was taken: " + w);
+                w = refused(new Dictionary<string, string> { ["driver"] = "A", ["allowMental"] = "{\"def\":\"Berserk\",\"untilTick\":-3}" });
+                True(w != null && w.Contains("allowMental") && w.Contains("untilTick"), "a negative untilTick was taken: " + w);
+                var win = P.Parse(new Dictionary<string, string> { ["driver"] = "A", ["allowIncidents"] = "[{\"def\":\"RaidEnemy\",\"count\":5,\"untilTick\":123456}]" }, out why);
+                True(win != null, "a good JSON allow window was refused: " + why);
                 var ok = P.Parse(new Dictionary<string, string> { ["driver"] = "A", ["except"] = "weather", ["version"] = "1" }, out why);
                 True(ok != null && ok.Id == "standard/1" && ok.Except.Contains("weather"), "a good profile was refused: " + why);
             });

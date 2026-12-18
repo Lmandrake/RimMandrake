@@ -259,7 +259,9 @@ profile with its lease and its tool call; this ticket gives them no tool of thei
 
 `JawaBenchGates.Arm(kind, allow)` arms one gate for the game now loaded, on the main thread. While armed, every attempt that reaches
 the gate is counted. An attempt whose name is on the allow list goes through and uses up that entry: a name listed once goes through
-once, a name listed twice goes through twice. Every other attempt is held, counted and logged with its caller (the first stack frame
+once, a name listed twice goes through twice. An entry is a window: `Name*count@untilTick` (`RaidEnemy*5`, `RaidEnemy*5@123456`),
+or the JSON `{"def":"RaidEnemy","count":5,"untilTick":123456}` or an array of those; count defaults to 1 and untilTick to none.
+Every other attempt is held, counted and logged with its caller (the first stack frame
 that is not ours, not Harmony's replacement and not the gated method), its tick and a detail; while a run is running it is also a
 `gate` row of the run's trace (`gate`, `outcome` `held` or `allowed`, `name`, `caller`, `detail`, `gseq`, `gtick`). An off gate
 returns at once. A gate whose game changed, or whose game is now under a canonical save, lets the attempt run and releases itself,
@@ -314,6 +316,13 @@ and names each entry.
 - **the-mental-gate-follows-the-hook-rules.** The same, for the mental prefix, which also sets the result false for a held attempt.
 - **with-a-canonical-save-loaded-every-gate-is-refused.** Under CAMPAIGN, arming each of the three gates and holding the queue is
   refused by name and changes nothing, and a gate armed on a test save lets go when a canonical save is loaded under it.
+- **an-allow-entry-is-a-window-of-a-count-and-an-expiry-tick.** `Name*count@untilTick` lets the name through count times up to and
+  including tick untilTick, and after it not at all, count left or not (the held row says the window ended, and when); an unknown tick
+  opens no window that has an expiry. Of two open windows for one name the one that ends first is used first; a scene's exception is a
+  pass of its own with no expiry. A count below 1, a count or tick that is not a whole number, an empty part, an unknown JSON key or
+  an entry with no def is refused naming the accepted forms, and the gate stays off. The readback (`allowLeft`, and `allow` rows of
+  name, count, untilTick and expired at the tick now) shows what is left; JSON windows given in the calm profile's spec reach the gate
+  as JSON.
 
 ## TAP CERTIFICATE
 

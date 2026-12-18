@@ -925,10 +925,15 @@
   "jawa/fire_raid": {
    "parameters": [
     "arrivalMode",
+    "count",
     "dryRun",
     "faction",
     "friendly",
+    "kind",
     "points",
+    "raidNeverFlee",
+    "seed",
+    "spacingTicks",
     "spawnCenter",
     "strategy"
    ],
@@ -2615,6 +2620,14 @@
    "required": [],
    "source": "csharp"
   },
+  "jawa/raid_catalog": {
+   "parameters": [
+    "faction",
+    "points"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/raid_preview": {
    "parameters": [
     "points"
@@ -2633,6 +2646,14 @@
     "raidNeverFleeIndividual"
    ],
    "required": []
+  },
+  "jawa/raid_trace": {
+   "parameters": [
+    "action",
+    "since"
+   ],
+   "required": [],
+   "source": "csharp"
   },
   "jawa/rain_suppress": {
    "parameters": [
@@ -2969,6 +2990,14 @@
     "speed",
     "tracks",
     "until"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
+  "jawa/screen_cells": {
+   "parameters": [
+    "max",
+    "pawnsOnly"
    ],
    "required": [],
    "source": "csharp"

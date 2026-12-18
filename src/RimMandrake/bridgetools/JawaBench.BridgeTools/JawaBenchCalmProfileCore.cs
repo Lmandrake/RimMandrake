@@ -114,6 +114,12 @@ namespace JawaBench.BridgeTools
             p.Clear = cl == "true";
             p.Weather = V("weather", "Clear");
             p.AllowIncidents = V("allowIncidents", ""); p.AllowQuests = V("allowQuests", ""); p.AllowMental = V("allowMental", "");
+            foreach (var kv in new[] { new[] { "allowIncidents", p.AllowIncidents }, new[] { "allowQuests", p.AllowQuests }, new[] { "allowMental", p.AllowMental } })
+            {
+                List<JawaBenchGatesCore.Window> ws;
+                var bad = JawaBenchGatesCore.ParseAllow(kv[1], out ws);
+                if (bad != null) { refusal = bad.Replace("REFUSED: allow", "REFUSED: " + kv[0]); return null; }
+            }
             p.HoldNeeds = V("holdNeeds", ""); p.KeepDefs = V("keepDefs", ""); p.KeepIds = V("keepIds", "");
             p.Driver = V("driver", "");
             if (p.Driver.Length == 0) { refusal = "REFUSED: driver is needed: the profile belongs to the driver that arms it"; return null; }

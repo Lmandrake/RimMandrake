@@ -42,6 +42,7 @@ namespace JawaBench.BridgeTools
             { "jawa/first_exception", new[] { "read" } }, { "jawa/health", new[] { "status" } }, { "jawa/vitals", new[] { "status" } },
             { "jawa/quiet_site", new[] { "status" } }, { "jawa/damage_log", new[] { "read", "status" } },
             { "jawa/rand_trace", new[] { "read" } },
+            { "jawa/raid_trace", new[] { "read", "status" } },
             { "jawa/mod_settings_fields", new[] { "read" } },
             { "jawa/drawn_positions", new[] { "keep" } }, { "jawa/telemetry_mark", new[] { "mark" } },
             { "jawa/render_state", new[] { "read" } },

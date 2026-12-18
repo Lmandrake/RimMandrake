@@ -3,7 +3,7 @@
 """Selftest: the scene gates of BRIDGE v2.0 - incident, quest and mental-state gates with an allow list and an attempt count, and
 the incident queue held aside and given back (JawaBenchGatesCore.cs; the Verse half JawaBenchGates.cs and the incident gate's call
 in JawaBenchAwareness.IncPre). Item RIMMANDRAKE_BUILD_INCIDENT_QUEST_MENTAL_GATES_BEFORE_CERTIFICATE.
-Page: design/specs/2026-11-23-bridge-v2/boundary.md §SCENE GATES; one test per promise there, 9 checks:
+Page: design/specs/2026-11-23-bridge-v2/boundary.md §SCENE GATES; one test per promise there, 10 checks:
 
   1 the allow list lets one named incident through once    2 a held attempt is counted and recorded with its caller
   3 a gate that is off changes nothing and records nothing
@@ -33,7 +33,7 @@ CORE = "JawaBenchGatesCore.cs"
 VERSE = "JawaBenchGates.cs"
 AWARE = "JawaBenchAwareness.cs"
 PROJ = os.path.join(HERE, "GatesSelfTest", "GatesSelfTest.csproj")
-N_UNITS = 9                     # fewer printed = the harness did not run whole
+N_UNITS = 10                    # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -45,8 +45,43 @@ def read(path):
         return f.read()
 
 
-def units(core_text):
-    """Build the harness with this gates core, run it -> {unit: "ok" | "FAIL why"}."""
+def native_dotnet():
+    """A native .NET SDK (macOS / Linux without WSL interop), or None: then the winbuild route runs."""
+    if shutil.which("wslpath"):
+        return None
+    for c in (os.environ.get("RM_DOTNET", "").strip(), shutil.which("dotnet"), "/opt/homebrew/bin/dotnet",
+              os.path.expanduser("~/.dotnet/dotnet")):
+        if c and os.path.isfile(c):
+            return c
+    return None
+
+
+def native_units(dotnet, core_name, core_text, proj, stage_name):
+    """Build the harness natively in a temp copy (the repo gets no bin/obj) -> the run (CompletedProcess)."""
+    import subprocess
+    tmp = tempfile.mkdtemp(prefix=stage_name + "_")
+    try:
+        cs = os.path.join(tmp, "JawaBench.BridgeTools")
+        shutil.copytree(CS, cs, ignore=shutil.ignore_patterns("bin", "obj"))
+        with open(os.path.join(cs, core_name), "w", encoding="utf-8") as f:
+            f.write(core_text)
+        pd = os.path.join(tmp, stage_name)
+        os.makedirs(pd)
+        for n in os.listdir(os.path.dirname(proj)):
+            if n.endswith((".cs", ".csproj")):
+                shutil.copy2(os.path.join(os.path.dirname(proj), n), pd)
+        env = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
+        b = subprocess.run([dotnet, "build", os.path.join(pd, os.path.basename(proj)), "-c", "Release", "-v:q", "-nologo",
+                            "--disable-build-servers"], capture_output=True, text=True, timeout=400, env=env)
+        if b.returncode:
+            raise Unmeasured("the native harness build failed (rc %s): %s" % (b.returncode, (b.stdout + b.stderr)[-1500:]))
+        dll = os.path.join(pd, "bin", "Release", "net8.0", stage_name + ".dll")
+        return subprocess.run([dotnet, dll], capture_output=True, text=True, timeout=180, env=env)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def winbuild_units(core_text):
     import winbuild
     d = tempfile.mkdtemp(prefix="GatesCore_", dir=winbuild.BUILD_ROOT)
     log = os.path.join(winbuild.BUILD_ROOT, "selftest_scene_gates.log")
@@ -71,6 +106,16 @@ def units(core_text):
         raise Unmeasured("the harness build failed (rc %s), log %s" % (rc, log))
     dll = winbuild.staged_win(rec, os.path.dirname(PROJ)) + "\\bin\\Release\\net8.0\\GatesSelfTest.dll"
     pr = winbuild.run_interop_captured([winbuild.dotnet_exe(), dll], capture_output=True, text=True, cwd="/mnt/d", timeout=180)
+    return pr
+
+
+def units(core_text):
+    """Build the harness with this gates core, run it -> {unit: "ok" | "FAIL why"}."""
+    dotnet = native_dotnet()
+    if dotnet:
+        pr = native_units(dotnet, CORE, core_text, PROJ, "GatesSelfTest")
+    else:
+        pr = winbuild_units(core_text)
     out = {}
     for ln in pr.stdout.splitlines():
         if ln.startswith("U ") and not ln.startswith("U-count"):
@@ -110,7 +155,7 @@ def both(*vals):
     return "ok" if not bad else "; ".join(bad)
 
 
-# ------------------------------------------------------------------------------------------------ the 9 checks
+# ------------------------------------------------------------------------------------------------ the 10 checks
 _HOOKS = [None]
 
 
@@ -187,6 +232,12 @@ def t_the_mental_gate_follows_the_hook_rules():
                 on_table("MentalGatePre[c,ro,th]"), unit("the_mental_gate_follows_the_hook_rules"), hook_table())
 
 
+def t_an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick():
+    return both(wired(VERSE, "internal static string Summary() { return G.Summary(Tick()); }"),
+                wired("JawaBenchCalmProfile.cs", "v is Dictionary<string, object> || v is List<object> ? JawaBenchCondCore.Canon(v)"),
+                unit("an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick"))
+
+
 def t_with_a_canonical_save_loaded_every_gate_is_refused():
     s = code(os.path.join(CS, VERSE))
     n = s.count("Current.Game, Campaign(),")
@@ -199,7 +250,8 @@ CHECKS = [t_the_allow_list_lets_one_named_incident_through_once, t_a_held_attemp
           t_a_gate_that_is_off_changes_nothing_and_records_nothing, t_a_held_queue_entry_comes_back_with_its_fire_tick_moved,
           t_a_held_queue_entry_comes_back_with_its_retry_window_moved,
           t_an_entry_past_its_retry_window_when_held_is_reported_never_dropped_in_silence, t_the_quest_gate_follows_the_hook_rules,
-          t_the_mental_gate_follows_the_hook_rules, t_with_a_canonical_save_loaded_every_gate_is_refused]
+          t_the_mental_gate_follows_the_hook_rules, t_with_a_canonical_save_loaded_every_gate_is_refused,
+          t_an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick]
 
 # ------------------------------------------------------------------------------------------------ plants
 PLANTS = [
@@ -208,7 +260,14 @@ PLANTS = [
     ("a queue return that moves nothing", "a_held_queue_entry_comes_back_with_its_fire_tick_moved",
      [("m.FireTick = e.FireTick + held;", "m.FireTick = e.FireTick;")]),
     ("an allow entry that is never used up", "the_allow_list_lets_one_named_incident_through_once",
-     [("if (allowed) _allow[name] = _allow[name] - 1;", "if (false) _allow[name] = _allow[name] - 1;")]),
+     [('if (best != null) { best.Left--; return "window"; }', 'if (best != null) { return "window"; }')]),
+    ("an allow window that never ends", "an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick",
+     [("public bool OpenAt(long tick) { return Left > 0 && (!HasEnd || (tick >= 0 && tick <= Until)); }",
+       "public bool OpenAt(long tick) { return Left > 0; }")]),
+    ("two windows for one name used in the order given, not the first to end first", "an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick",
+     [("if (best == null || w.Until < best.Until) best = w;", "if (best == null) best = w;")]),
+    ("a count of 0 accepted", "an_allow_entry_is_a_window_of_a_count_and_an_expiry_tick",
+     [("out count) || count < 1))", "out count) || count < 0))")]),
     ("a held attempt with no caller", "a_held_attempt_is_counted_and_recorded_with_its_caller",
      [("try { a.Caller = caller == null ? null : caller(); }", "try { a.Caller = null; }")]),
     ("an off gate that counts", "a_gate_that_is_off_changes_nothing_and_records_nothing",

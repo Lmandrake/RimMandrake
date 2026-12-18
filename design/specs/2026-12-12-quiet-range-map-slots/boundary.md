@@ -26,8 +26,10 @@ Command: `python3 src/RimMandrake/Utils/selftest_range_maps.py`.
   before the baseline save. The record retains original mapId,tile,size,biome;
   load/read switches and validates the original before quiet,census,bind/read.
   Every slot has null and save/load checks; a missing/substituted map refuses.
-- **inactive_maps_keep_needs**: Explicit holdNeeds IDs resolve over loaded maps
-  without falling back on a name or dropping a missing ID. Releasing the active
+- **inactive_maps_keep_needs**: Explicit holdNeeds tokens resolve over loaded
+  maps: a ThingID or bare thingIDNumber first, else a pawn name (short, label or
+  full, case aside); a token matching no pawn, or a name matching 2+ pawns, is
+  refused naming the accepted forms and the candidates' ThingIDs, never dropped. Releasing the active
   bay's needs leaves every other map's original pawn held. Temperature/weather
   scope names the same explicit maps; old default current-map scope remains.
 - **single_owned_firebreak_fits_actual_map**: A single hazardous bay whose

@@ -71,7 +71,22 @@ class CalmReloadProbe {
 '''
 
 
+def dotnet():
+    """The dotnet to build with: RM_DOTNET, ~/.dotnet (net10, the Linux seats), then PATH or Homebrew (the Mac, net8)."""
+    import shutil
+    for c in (os.environ.get('RM_DOTNET'), str(Path.home()/'.dotnet/dotnet'), shutil.which('dotnet'), '/opt/homebrew/bin/dotnet'):
+        if c and os.path.isfile(c):
+            return c
+    return None
+
+
 def main():
+    global DOTNET,TFM
+    DOTNET=dotnet()
+    if DOTNET is None:
+        print('FAIL UNMEASURED no dotnet on this machine; worst=1 limit=0 cases=0');return 1
+    sdks=subprocess.run([DOTNET,'--list-sdks'],text=True,capture_output=True).stdout
+    TFM='net10.0' if re.search(r'^1\d\.',sdks,re.MULTILINE) else 'net8.0'
     if not CORE.is_file():
         print('FAIL missing shipped map/needs selector; worst=1 limit=0 cases=1');return 1
     program=r'''using System;
@@ -79,7 +94,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Globalization;
 using JawaBench.BridgeTools;
-class Pawn {public string Id;public string Number;public int Map;}
+class Pawn {public string Id;public string Number;public int Map;public string[] Names=new string[0];}
 class Program {
  static int cases;
  static void Check(bool ok) {cases++;if(!ok)throw new Exception("selection mismatch case"+cases);}
@@ -105,15 +120,34 @@ class Program {
   }
   for(int map=0;map<32;map++)for(int excluded=-1;excluded<32;excluded++)
    Check(JawaBenchRangeMapCore.Held(map,excluded)==(map!=excluded));
+  // holdNeeds names: ThingID, bare number or a name (short, label, full), case aside; an ID wins over a name
+  var hana=new Pawn{Id="Human885",Number="885",Names=new[]{"Hana","Hana","Hana 'Hana' Ito"}};
+  var kai1=new Pawn{Id="Human12",Number="12",Names=new[]{"Kai","Kai","Kai Mori"}};
+  var kai2=new Pawn{Id="Human40",Number="40",Names=new[]{"Kai","Kai","Kai Sato"}};
+  var odd=new Pawn{Id="Human7",Number="7",Names=new[]{"885",null,""}};
+  var town=new List<Pawn>{hana,kai1,kai2,odd};
+  List<Pawn> ByName(params string[] ids)=>JawaBenchRangeMapCore.ResolvePawns(town,ids,p=>p.Id,p=>p.Number,p=>p.Names);
+  string NameRefusal(params string[] ids){try{ByName(ids);}catch(InvalidOperationException e){cases++;return e.Message;}cases++;return null;}
+  Check(ByName("Human885").Single()==hana);Check(ByName("885").Single()==hana);Check(ByName("hana").Single()==hana);
+  Check(ByName("HANA").Single()==hana);Check(ByName("Hana 'Hana' Ito").Single()==hana);Check(ByName(" human885 ").Single()==hana);
+  Check(ByName("Kai Mori").Single()==kai1);Check(ByName("Kai Sato","hana").SequenceEqual(new[]{kai2,hana}));
+  Check(ByName("Hana","885","Human885").Count==1);
+  var amb=NameRefusal("kai");
+  Check(amb!=null && amb.Contains("Human12") && amb.Contains("Human40") && amb.Contains("matched 2") && !amb.Contains("Ito") && amb.Contains("Kai Sato (Human40)"));
+  var none=NameRefusal("x");
+  Check(none!=null && none.Contains("ThingID (Human885)") && none.Contains("thingIDNumber (885)") && none.Contains("pawn name (Hana)")
+        && none.Contains("'x' matched none") && none.Contains("Candidates:") && none.Contains("Kai Mori (Human12)"));
+  Check(NameRefusal("Hana","missing")!=null);Check(NameRefusal("")!=null);
+  Check(ByName("Human7").Single()==odd);
   Console.WriteLine("native map/needs selection worst=0 lost/ambiguous selections limit=0 cases="+cases);
  }
 }'''
     with tempfile.TemporaryDirectory(prefix='range-map-selector-') as td:
         root=Path(td);(root/'Program.cs').write_text(program + calm_reload_probe())
         from xml.sax.saxutils import escape
-        (root/'Probe.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup><ItemGroup><Compile Include="'+escape(str(CORE))+'" /></ItemGroup></Project>')
+        (root/'Probe.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>'+TFM+'</TargetFramework><OutputType>Exe</OutputType></PropertyGroup><ItemGroup><Compile Include="'+escape(str(CORE))+'" /></ItemGroup></Project>')
         env=dict(os.environ,DOTNET_SYSTEM_GLOBALIZATION_INVARIANT='1',DOTNET_CLI_TELEMETRY_OPTOUT='1')
-        result=subprocess.run([str(Path.home()/'.dotnet/dotnet'),'run','--project',str(root/'Probe.csproj'),'-c','Release'],
+        result=subprocess.run([DOTNET,'run','--project',str(root/'Probe.csproj'),'-c','Release'],
                               env=env,text=True,capture_output=True,timeout=120)
         print(result.stdout,end='');print(result.stderr,end='')
         return result.returncode

@@ -48,8 +48,43 @@ def read(path):
         return f.read()
 
 
-def units(core_text, *, planted=False):
-    """Build the harness with this profile core, run it -> {unit: "ok" | "FAIL why"}."""
+def native_dotnet():
+    """A native .NET SDK (macOS / Linux without WSL interop), or None: then the winbuild route runs."""
+    if shutil.which("wslpath"):
+        return None
+    for c in (os.environ.get("RM_DOTNET", "").strip(), shutil.which("dotnet"), "/opt/homebrew/bin/dotnet",
+              os.path.expanduser("~/.dotnet/dotnet")):
+        if c and os.path.isfile(c):
+            return c
+    return None
+
+
+def native_units(dotnet, core_name, core_text, proj, stage_name):
+    """Build the harness natively in a temp copy (the repo gets no bin/obj) -> the run (CompletedProcess)."""
+    import subprocess
+    tmp = tempfile.mkdtemp(prefix=stage_name + "_")
+    try:
+        cs = os.path.join(tmp, "JawaBench.BridgeTools")
+        shutil.copytree(CS, cs, ignore=shutil.ignore_patterns("bin", "obj"))
+        with open(os.path.join(cs, core_name), "w", encoding="utf-8") as f:
+            f.write(core_text)
+        pd = os.path.join(tmp, stage_name)
+        os.makedirs(pd)
+        for n in os.listdir(os.path.dirname(proj)):
+            if n.endswith((".cs", ".csproj")):
+                shutil.copy2(os.path.join(os.path.dirname(proj), n), pd)
+        env = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
+        b = subprocess.run([dotnet, "build", os.path.join(pd, os.path.basename(proj)), "-c", "Release", "-v:q", "-nologo",
+                            "--disable-build-servers"], capture_output=True, text=True, timeout=400, env=env)
+        if b.returncode:
+            raise Unmeasured("the native harness build failed (rc %s): %s" % (b.returncode, (b.stdout + b.stderr)[-1500:]))
+        dll = os.path.join(pd, "bin", "Release", "net8.0", stage_name + ".dll")
+        return subprocess.run([dotnet, dll], capture_output=True, text=True, timeout=180, env=env)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def winbuild_units(core_text):
     import winbuild
     d = tempfile.mkdtemp(prefix="CalmProfileCore_", dir=winbuild.BUILD_ROOT)
     log = os.path.join(winbuild.BUILD_ROOT, "selftest_calm_profile.log")
@@ -74,6 +109,16 @@ def units(core_text, *, planted=False):
         raise Unmeasured("the harness build failed (rc %s), log %s" % (rc, log))
     dll = winbuild.staged_win(rec, os.path.dirname(PROJ)) + "\\bin\\Release\\net8.0\\CalmProfileSelfTest.dll"
     pr = winbuild.run_interop_captured([winbuild.dotnet_exe(), dll], capture_output=True, text=True, cwd="/mnt/d", timeout=180)
+    return pr
+
+
+def units(core_text, *, planted=False):
+    """Build the harness with this profile core, run it -> {unit: "ok" | "FAIL why"}."""
+    dotnet = native_dotnet()
+    if dotnet:
+        pr = native_units(dotnet, CORE, core_text, PROJ, "CalmProfileSelfTest")
+    else:
+        pr = winbuild_units(core_text)
     out = {}
     for ln in pr.stdout.splitlines():
         if ln.startswith("U ") and not ln.startswith("U-count"):
@@ -292,6 +337,8 @@ PLANTS = [
      [('                B.Add(Apparatus, "second_driver", tick, ', '                if (false) B.Add(Apparatus, "second_driver", tick, ')]),
     ("an unknown key ignored", "unknown_profile_keys_are_refused",
      [('if (!Keys.Contains(k)) { refusal = "REFUSED: unknown profile key', 'if (false) { refusal = "REFUSED: unknown profile key')]),
+    ("a bad allow window taken at arm", "unknown_profile_keys_are_refused",
+     [('if (bad != null) { refusal = bad.Replace("REFUSED: allow", "REFUSED: " + kv[0]); return null; }', '')]),
     ("a NOT UNDONE entry put back", "a_not_undone_control_is_listed_as_such",
      [("if (e.Class == NotUndone) { NotUndoneDone.Add(e); continue; }", "if (false) { NotUndoneDone.Add(e); continue; }")]),
 ]

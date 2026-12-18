@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-17-log-since-save-peek/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_log_since_save_peek.py"
+}

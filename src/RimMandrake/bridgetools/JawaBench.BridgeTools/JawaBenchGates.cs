@@ -149,7 +149,7 @@ namespace JawaBench.BridgeTools
             catch { _queued = null; return false; }
         }
 
-        internal static string Summary() { return G.Summary(); }
+        internal static string Summary() { return G.Summary(Tick()); }
 
         // ------------------------------------------------------------------ hooks
         /// <summary>Main thread. null when the quest and mental prefixes are on, else why not.</summary>
