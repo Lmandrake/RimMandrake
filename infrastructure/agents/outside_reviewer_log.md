@@ -18147,3 +18147,11 @@ Outcome: CLEAN
 - what: Read all 3 unread pipeline files beside `scratch_reap.py`, `ops_watch_rules.json`, and `selftest_scratch_reap_pressure_line.py`. `boundary_check.py` covers 4 of 4 promises. `selftest_scratch_reap_pressure_line.py` passed (`ALL PASS`, including under `RM_LIVE_SETTINGS_GUARD=1`). `selftest_shared_lists.py`, `selftest_ops_watch.py`, `selftest_scratch_reap_apply_order.py`, `selftest_tests_read_no_live_settings.py`, and `ops_watch.py lint` on the fixture all passed. `code_review_status.py check` on `scratch_reap.py` read `CLEAN`. Logged one polish line in `design/specs/2026-12-17-root-two-days-line/polish.md` for temp dirs leaked by `rules_with()`. Marked all 3 files clean (`RESULT: 0 left of 2817 matched`).
 - landed: main (3 clean records, polish.md, and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Thu Dec 17 20:24:23 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced at `6d1c61864a`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2817 matched`; 2557 read, 258 flagged; unread: `design/specs/2026-11-22-sense-families-cheap/boundary.md`, `src/RimMandrake/rimflow/fixtures/settings/Utils/ops_watch_rules.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files, 0 count mismatches), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 duplicate mod names, 0 missing across 137 audit files). Proceeding to Kind 3 pipeline scan after landing preflight.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
