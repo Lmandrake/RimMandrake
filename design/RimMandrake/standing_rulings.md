@@ -213,7 +213,8 @@
   - A non-code small change (defs, art, settings, text or a read-back) is checked on the spot (offline checks, a hash, a read or a single bridge call) and closed in one command: `rimflow close <ID> --sha <sha> --evidence "<what ran and its result>"`. The command records the pass and the close together.
   - A seat or helper that finds why an item is stuck makes the fix, runs the remaining check, and closes the item with that evidence instead of writing a diagnosis or `NEXT:` onto the ticket. Never queue, unhold, or re-release an item for a check alone; return an item to the pipeline only when real build work remains.
 - Scope: every worker, the Conductor, and every program that sees a fault.
-- Checked by: `src/RimMandrake/rimflow/selftest_touching_code_cost_rule.py`, `src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py`, and `src/RimMandrake/Utils/polish_door.py`.
+- Enforced by: `src/RimMandrake/rimflow/filing_gate.py` (`rimflow` filing gate), `.claude/hooks/filing_refusal_before_stop.py` (Stop hook), and `src/RimMandrake/rimflow/maturation.py` (`repair_shown` and `red-seen`).
+- Unenforced parts: Test 1 is judgment, and `src/RimMandrake/Utils/polish_door.py` prints a publish advisory only. Stopping-level and blind-boundary checks have no enforcing program yet.
 - Root line: `CLAUDE.md` §Touching code has a cost; if you see it, do it.
 
 ## Old work is filtered before any process takes it
