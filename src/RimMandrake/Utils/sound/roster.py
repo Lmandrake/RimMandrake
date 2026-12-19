@@ -457,7 +457,7 @@ class Roster:
         """Audio files git tracks under the mod's Sounds/ that are not on disk (a slim clone holds no media)."""
         if mod not in self._nomedia:
             p = subprocess.run(["git", "-C", str(self.repo), "ls-files", "--", f"{mod}/Sounds"],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, timeout=600)   # a hung git (index lock); runs take <1 s
             self._nomedia[mod] = sum(1 for f in p.stdout.splitlines() if f.lower().endswith(AUDIO_EXTS)
                                      and f"/Sounds/{GEN}/" not in f and not (self.repo / f).exists())
         return self._nomedia[mod]
@@ -843,7 +843,8 @@ def do_publish(r: Roster, apply, dep) -> int:
             print("deploy copies the working tree; commit first so a deleted clip leaves the game too")
         for mod in mods:
             p = subprocess.run([sys.executable, str(r.repo / "src/RimMandrake/Utils/deploy_custom_mods.py"), "--mod",
-                                mod.rsplit("/", 1)[-1], "--apply"], capture_output=True, text=True)
+                                mod.rsplit("/", 1)[-1], "--apply"], capture_output=True, text=True,
+                               timeout=3600)   # a hung copy into the game folder; one mod's deploy takes minutes at most
             print(f"DEPLOY {mod} rc={p.returncode} {(p.stdout.strip().splitlines() or [''])[-1]}")
             rc = rc or p.returncode
     return rc
@@ -961,7 +962,8 @@ def run(a) -> int:
         import rmpaths  # noqa: E402
         print(f"PAGE {rmpaths.to_win(path)} ({len(rows)} needs)")
         if a.open:
-            subprocess.run([sys.executable, str(r.repo / "src/RimMandrake/Utils/open_front.py"), str(path)])
+            subprocess.run([sys.executable, str(r.repo / "src/RimMandrake/Utils/open_front.py"), str(path)],
+                           timeout=300)   # a hung Windows shell; opening a page takes seconds
     elif a.cmd == "enact":
         raw = Path(a.file).read_bytes()
         keep = r.db / "decisions" / f"{hashlib.sha256(raw).hexdigest()[:12]}.json"
@@ -995,14 +997,14 @@ def run(a) -> int:
     elif a.cmd == "sync":
         r.store.mkdir(parents=True, exist_ok=True)
         p = subprocess.run(["rsync", "-a", "--ignore-existing", "--exclude", "pages/", a.source.rstrip("/") + "/",
-                            str(r.store) + "/"])
+                            str(r.store) + "/"], timeout=7200)   # a dead link; a full store (1-2 GB) copies in minutes
         print(f"sync {a.source} -> {r.store}: rc={p.returncode}")
         return p.returncode
     elif a.cmd == "log":
         n = r.need(a.need)
         rel = (r.needs_dir / f"{n['id']}.json").relative_to(r.repo)
         p = subprocess.run(["git", "-C", str(r.repo), "log", "--follow", "--format=%h %ad %s", "--date=short", "--",
-                            str(rel)], capture_output=True, text=True)
+                            str(rel)], capture_output=True, text=True, timeout=600)   # a hung git; runs take <1 s
         print(p.stdout.rstrip() or f"no commits yet for {n['id']}")
     elif a.cmd == "where":
         nob = sum(1 for s in r.samples if not is_vanilla(s) and not r.has_bytes(s))
