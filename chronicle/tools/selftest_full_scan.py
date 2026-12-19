@@ -124,6 +124,19 @@ class RateTest(unittest.TestCase):
             # every attempt number is new, so a door that refuses an identical payload never sees one
             self.assertEqual([a["attempt"] for a in r.saved("gpt")["attempts"]], list(range(1, FS.MAX_ANSWER_TRIES + 2)))
 
+    def test_the_gemini_door_asks_to_resend_because_a_record_it_is_called_for_has_no_answer(self):
+        # the door is called only for a record with no stored answer; a run that died with a call in flight left the
+        # same packet in Dispatch's ledger as sent, and without --resend the door refuses it for ever (door_error)
+        seen = {}
+
+        def fake_run(cmd, **kw):
+            seen["cmd"] = cmd
+            return type("P", (), {"returncode": 0, "stdout": "{}", "stderr": ""})()
+
+        with TemporaryDirectory() as d, patch.object(FS.subprocess, "run", fake_run):
+            FS.door_gemini("prompt", "r1", 1, d)
+        self.assertIn("--resend", seen["cmd"])
+
     def test_no_partial_file_is_left_beside_the_ratings(self):
         with TemporaryDirectory() as d:
             r = Repo(d)

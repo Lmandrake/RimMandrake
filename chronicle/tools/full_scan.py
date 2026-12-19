@@ -176,14 +176,16 @@ def records_for(reader):
 
 def door_gemini(prompt, rid, attempt, tmpdir):
     """Dispatch's Gemini door (agy), run here on Archmagi, the prompt attached. The attempt number is in the ask, so
-    a re-ask is never the identical packet that the door refuses to send twice."""
+    a re-ask is never the identical packet that the door refuses to send twice. --resend: this door is called only for a
+    record with no stored answer, so a packet that Dispatch's ledger holds as sent had its answer lost (a run that died
+    with the call in flight) and must go again; without the flag the door refuses it for ever."""
     pf = os.path.join(tmpdir, "%s.a%d.txt" % (rid, attempt))
     with open(pf, "w", encoding="utf-8") as fh:
         fh.write(prompt)
     ask = ("Rate the conversation record in the attached file %s exactly as its own instructions say "
            "(attempt %d). Answer with the one JSON object only." % (os.path.basename(pf), attempt))
     cmd = [sys.executable, GEMINI_DOOR, ask, "--attach", pf, "--kind", "other", "--trigger", "user_asked",
-           "--deadline", str(RR.CALL_DEADLINE_S)]
+           "--resend", "--deadline", str(RR.CALL_DEADLINE_S)]
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=RR.CALL_DEADLINE_S + 300, cwd=REPO)
     finally:
