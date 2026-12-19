@@ -146,6 +146,17 @@ def t_supply_cap_follows_account_runway_and_gate():
     s_burn = MLC.supply_capacity(plan, f_burn, d_burn, bm_burn, now=NOW, ceiling=4)
     assert s_burn["status"] == "MEASURED" and s_burn["cap"] == 4, s_burn
 
+    # 4b. Burn Mode target_burn_pct_h lifts cap above pool rate alone: f_mod pool rate is 1.2 %/h (cap 2),
+    #     while Burn Mode on with target_burn_pct_h=2.5 lifts avail_rate to 2.5 %/h -> cap 4.
+    bm_lift = {"accounts": {"steven": {"state": "on", "target_burn_pct_h": 2.5}}}
+    s_burn_lift = MLC.supply_capacity(plan, f_mod, d_mod, bm_lift, now=NOW, ceiling=4)
+    assert (
+        s_burn_lift["status"] == "MEASURED"
+        and s_burn_lift["burn_mode"] == "on"
+        and s_burn_lift["avail_rate_pct_h"] == 2.5
+        and s_burn_lift["cap"] == 4
+    ), s_burn_lift
+
     # 5. At or under leave line (soft/stop): cap 0.
     f_stop = _make_frame(steven_left=50.0, steven_reset=RESET_15H)
     d_stop = AP.decide(plan, f_stop)
@@ -251,6 +262,23 @@ def t_supply_counts_the_whole_claude_pool():
     # 3. an estimate older than ESTIMATE_MAX_AGE_H counts nothing, and the why names it with its reason.
     s = _pool_case(lukas_row=_lukas_estimate(age_min=13 * 60.0))
     assert s["pool_usable_pts"] == 176.0, s
+    assert "lukas" in s["why"] and "not counted" in s["why"], s["why"]
+    # 3b. an estimate with missing/None age_min counts nothing and is named with its reason.
+    for missing_age_row in (
+        {"source": "ESTIMATE", "stale": False, "week_pct_left": 100.0, "age_min": None,
+         "week_resets_at": "2026-12-16T15:00:00-08:00"},
+        {"source": "ESTIMATE", "stale": False, "week_pct_left": 100.0,
+         "week_resets_at": "2026-12-16T15:00:00-08:00"},
+    ):
+        s = _pool_case(lukas_row=missing_age_row)
+        assert s["pool_usable_pts"] == 176.0, s
+        assert any(x["account"] == "lukas" and "unknown age" in x["why"] for x in s["pool_left_out"]), s["pool_left_out"]
+        assert "lukas" in s["why"] and "not counted" in s["why"], s["why"]
+    # 3c. a measured reading with no reset time counts nothing and is named with its reason.
+    no_reset_row = {"source": "MEASURED", "stale": False, "week_pct_left": 100.0, "age_min": 5.0}
+    s = _pool_case(lukas_row=no_reset_row)
+    assert s["pool_usable_pts"] == 176.0, s
+    assert any(x["account"] == "lukas" and "no reset time" in x["why"] for x in s["pool_left_out"]), s["pool_left_out"]
     assert "lukas" in s["why"] and "not counted" in s["why"], s["why"]
     # 4. no reading at all: nothing counted for lukas, and it is named.
     s = _pool_case(lukas_row={})
@@ -511,6 +539,28 @@ def t_switch_off_or_stale_reading_falls_back_to_static():
     # Missing reading -> falls back to static (2).
     r_miss = MLC.effective_max_live(2, auto_enabled=True, reading=None, now=NOW)
     assert r_miss["max_live"] == 2 and r_miss["source"] == "fallback_missing", r_miss
+
+    # Malformed mod_live_count.json on disk -> read_live_count returns None -> falls back to static (2).
+    with tempfile.TemporaryDirectory(prefix="rm-unit-malformed-lc-") as tmp:
+        p = Path(tmp) / MLC.LIVE_COUNT_FILE
+        for bad_text in ("{not json", "[]", json.dumps({"schema": 99, "epoch": NOW - 60, "max_live": 4})):
+            p.write_text(bad_text, encoding="utf-8")
+            got = MLC.read_live_count(Path(tmp))
+            assert got is None, (bad_text, got)
+            r_bad_file = MLC.effective_max_live(2, auto_enabled=True, reading=got, now=NOW)
+            assert r_bad_file["max_live"] == 2 and r_bad_file["source"] == "fallback_missing", (bad_text, r_bad_file)
+
+    # Malformed reading dicts (missing/non-numeric epoch, non-int/bool/negative max_live) -> fall back to static (2).
+    for bad_ep in (
+        {"schema": 1, "status": "MEASURED", "max_live": 4},
+        dict(fresh, epoch="not-a-number"),
+        dict(fresh, epoch=True),
+    ):
+        r_bad_ep = MLC.effective_max_live(2, auto_enabled=True, reading=bad_ep, now=NOW)
+        assert r_bad_ep["max_live"] == 2 and r_bad_ep["source"] == "fallback_missing", (bad_ep, r_bad_ep)
+    for bad_val in (dict(fresh, max_live="four"), dict(fresh, max_live=True), dict(fresh, max_live=-1)):
+        r_bad_val = MLC.effective_max_live(2, auto_enabled=True, reading=bad_val, now=NOW)
+        assert r_bad_val["max_live"] == 2 and r_bad_val["source"] == "fallback_unmeasured", (bad_val, r_bad_val)
 
     # Stale reading (> 20 min) -> falls back to static (2).
     stale = dict(fresh, epoch=NOW - MLC.LIVE_COUNT_FRESH_S - 10)
