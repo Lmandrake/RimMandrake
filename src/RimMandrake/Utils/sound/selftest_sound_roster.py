@@ -403,7 +403,8 @@ def t_no_media_named():
         cli("lock", "RT_Hand_Call", fx.f2, "--origin", "generated")
         (fx.repo / "src/RimTest/ModA/Sounds/Hand/Many/m1.wav").unlink()   # tracked by git, gone from disk
         rc, out = cli("publish", "--apply")
-        assert rc == 1 and any(x.startswith("NOMEDIA RT_Hand_Call") for x in out), out
+        assert rc == 1 and [x for x in out if x.startswith("NOMEDIA")] == [x for x in out if x.startswith(
+            "NOMEDIA src/RimTest/ModA: 1 audio files")] and len([x for x in out if x.startswith("NOMEDIA")]) == 1, out
         assert not (fx.repo / "src/RimTest/ModA/Patches").exists()
     finally:
         fx.done()

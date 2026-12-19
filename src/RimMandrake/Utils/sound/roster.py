@@ -546,7 +546,7 @@ class Roster:
             mods.add("/".join(p.relative_to(self.repo).parts[:3]))
         for mod in sorted(mods):
             want[mod] = {}
-            nomedia = None
+            nomedia, held_media = None, []
             for n in sorted((n for n in self.needs.values() if n["mod"] == mod), key=lambda n: n["id"]):
                 if not n["lock"] or n["kind"] not in KIND_DEFAULTS:
                     if n["lock"] and n["kind"] == "song":
@@ -564,8 +564,10 @@ class Roster:
                     if nomedia is None:
                         nomedia = self.missing_media(mod)
                     if nomedia:
-                        lines.append(f"NOMEDIA {n['id']} ({nomedia} audio files of {mod} are not on disk: "
-                                     "python3 src/RimMandrake/Utils/scratch_clone.py shape . --full)")
+                        if not held_media:     # one line per mod, not per need: a slim clone holds ~900 hand needs
+                            lines.append(f"NOMEDIA {mod}: {nomedia} audio files are not on disk, so its hand needs are "
+                                         "not checked (python3 src/RimMandrake/Utils/scratch_clone.py shape . --full)")
+                        held_media.append(n["id"])
                         rc = 1
                         want[mod].update({k: None for k in keep})
                         continue
