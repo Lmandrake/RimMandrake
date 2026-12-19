@@ -71,3 +71,4 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
   a review or fix pass. To let a run finish its phase and start nothing after: `fleet.py stop <machine> <run>`.
 - 2026-12-19: `walk.py begin` on a stopped game loads nothing later. Launch with `game_instance.py launch <Game> --wait
   --despite-hold ".." --front ".."`, then load the save by `walk.bridge(...)` (`rimworld/load_game_ready`).
+- 2026-12-19: SteveDesktop's meters: `readings_from` in `~/.claude-accounts/account_usage.json`.
