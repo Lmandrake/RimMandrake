@@ -581,7 +581,8 @@ def t_page_is_servable():
         doc["decisions"][b]["note"] = "the brighter one"
         doc["decisions"]["RT_Gone|abc"] = {"decision": "lock", "prefill": "pass", "note": ""}
         dec.write_text(json.dumps(doc))
-        cli("page", "--by", "seat:TEST")
+        rc, out = cli("page", "--by", "seat:TEST")
+        assert rc == 0 and any(ln.startswith("GONE ") and "RT_Gone|abc" in ln for ln in out), out
         d = json.loads(dec.read_text())["decisions"]
         assert d[b]["decision"] == "lock" and d[b]["note"] == "the brighter one", d
         assert d[a]["decision"] == "lock" and "RT_Gone|abc" not in d, d
@@ -602,69 +603,85 @@ IMA_STEPS = roster.IMA_STEPS
 IMA_INDEX = [-1, -1, -1, -1, 2, 4, 6, 8]
 
 
-def ima_wav(path: Path, pcm, rate=8000, block=256):
-    """An IMA ADPCM (format 0x11) mono WAV of `pcm`, by a plain reference encoder."""
-    spb = (block - 4) * 2 + 1
+def ima_wav(path: Path, pcm, rate=8000, block=256, ch=1):
+    """An IMA ADPCM (format 0x11) mono or stereo WAV of interleaved `pcm`, by a plain reference encoder."""
+    nframes = len(pcm) // ch
+    tracks = [pcm[c::ch] for c in range(ch)]
+    spb = (block - 4 * ch) * 2 // ch + 1
     data, recon = b"", []
-    for k in range(0, len(pcm), spb):
-        chunk = pcm[k:k + spb]
-        pred, idx = chunk[0], 0
-        recon.append(pred)
-        out = struct.pack("<hBB", pred, idx, 0)
-        nibs = []
-        for x in chunk[1:] + [chunk[-1]] * (spb - len(chunk)):
-            step = IMA_STEPS[idx]
-            d, n = x - pred, 0
-            if d < 0:
-                n, d = 8, -d
-            diff = step >> 3
-            if d >= step:
-                n |= 4; d -= step; diff += step
-            if d >= step >> 1:
-                n |= 2; d -= step >> 1; diff += step >> 1
-            if d >= step >> 2:
-                n |= 1; diff += step >> 2
-            pred = max(-32768, min(32767, pred - diff if n & 8 else pred + diff))
-            idx = max(0, min(88, idx + IMA_INDEX[n & 7]))
-            nibs.append(n)
-            recon.append(pred)
-        out += bytes(nibs[i] | (nibs[i + 1] << 4) for i in range(0, len(nibs), 2))
+    for k in range(0, nframes, spb):
+        hdr, ch_bytes, ch_recon = b"", [], []
+        for c in range(ch):
+            chunk = tracks[c][k:k + spb]
+            pred, idx = chunk[0], 0
+            hdr += struct.pack("<hBB", pred, idx, 0)
+            rec = [pred]
+            nibs = []
+            for x in chunk[1:] + [chunk[-1]] * (spb - len(chunk)):
+                step = IMA_STEPS[idx]
+                d, n = x - pred, 0
+                if d < 0:
+                    n, d = 8, -d
+                diff = step >> 3
+                if d >= step:
+                    n |= 4; d -= step; diff += step
+                if d >= step >> 1:
+                    n |= 2; d -= step >> 1; diff += step >> 1
+                if d >= step >> 2:
+                    n |= 1; diff += step >> 2
+                pred = max(-32768, min(32767, pred - diff if n & 8 else pred + diff))
+                idx = max(0, min(88, idx + IMA_INDEX[n & 7]))
+                nibs.append(n)
+                rec.append(pred)
+            ch_bytes.append(bytes(nibs[i] | (nibs[i + 1] << 4) for i in range(0, len(nibs), 2)))
+            ch_recon.append(rec)
+        out = hdr
+        for pos in range(0, len(ch_bytes[0]), 4):
+            for c in range(ch):
+                out += ch_bytes[c][pos:pos + 4]
         data += out
-    fmt = struct.pack("<HHIIHHHH", 0x11, 1, rate, rate * block // spb, block, 4, 2, spb)
-    _riff(path, fmt, data, len(pcm))
-    return recon[:len(pcm)]
+        recon += [s for frame in zip(*ch_recon) for s in frame]
+    fmt = struct.pack("<HHIIHHHH", 0x11, ch, rate, rate * block // spb, block, 4, 2, spb)
+    _riff(path, fmt, data, nframes)
+    return recon[:nframes * ch]
 
 
 MS_COEF = [(256, 0), (512, -256), (0, 0), (192, 64), (240, 0), (460, -208), (392, -232)]
 MS_ADAPT = [230, 230, 230, 230, 307, 409, 512, 614, 768, 614, 512, 409, 307, 230, 230, 230]
 
 
-def ms_wav(path: Path, pcm, rate=8000, block=256):
-    """An MS ADPCM (format 2) mono WAV of `pcm`, by a plain reference encoder (predictor 1 throughout)."""
-    spb = (block - 7) * 2 + 2
+def ms_wav(path: Path, pcm, rate=8000, block=256, ch=1):
+    """An MS ADPCM (format 2) mono or stereo WAV of interleaved `pcm`, by a plain reference encoder."""
+    nframes = len(pcm) // ch
+    tracks = [pcm[c::ch] for c in range(ch)]
+    spb = (block - 7 * ch) * 2 // ch + 2
+    preds = [1, 3][:ch]
     data, recon = b"", []
-    c1, c2 = MS_COEF[1]
-    for k in range(0, len(pcm), spb):
-        chunk = pcm[k:k + spb]
-        chunk = chunk + [chunk[-1]] * (spb - len(chunk))
-        s2, s1, delta = chunk[0], chunk[1], 16
-        out = struct.pack("<Bhhh", 1, delta, s1, s2)
-        recon += [s2, s1]
+    for k in range(0, nframes, spb):
+        chunks = [t[k:k + spb] for t in tracks]
+        chunks = [c + [c[-1]] * (spb - len(c)) for c in chunks]
+        s2 = [c[0] for c in chunks]
+        s1 = [c[1] for c in chunks]
+        delta = [16] * ch
+        out = bytes(preds) + struct.pack(f"<{ch}h", *delta) + struct.pack(f"<{ch}h", *s1) + struct.pack(f"<{ch}h", *s2)
+        recon += s2 + s1
         nibs = []
-        for x in chunk[2:]:
-            pred = (s1 * c1 + s2 * c2) >> 8
-            n = max(-8, min(7, round((x - pred) / delta)))
-            new = max(-32768, min(32767, pred + n * delta))
-            s2, s1 = s1, new
-            delta = max(16, (MS_ADAPT[n & 15] * delta) >> 8)
-            nibs.append(n & 15)
-            recon.append(new)
+        for i in range(2, spb):
+            for c in range(ch):
+                c1, c2 = MS_COEF[preds[c]]
+                pred = (s1[c] * c1 + s2[c] * c2) >> 8
+                n = max(-8, min(7, round((chunks[c][i] - pred) / delta[c])))
+                new = max(-32768, min(32767, pred + n * delta[c]))
+                s2[c], s1[c] = s1[c], new
+                delta[c] = max(16, (MS_ADAPT[n & 15] * delta[c]) >> 8)
+                nibs.append(n & 15)
+                recon.append(new)
         out += bytes((nibs[i] << 4) | nibs[i + 1] for i in range(0, len(nibs), 2))
         data += out
     ext = struct.pack("<HH", spb, len(MS_COEF)) + b"".join(struct.pack("<hh", a, b) for a, b in MS_COEF)
-    fmt = struct.pack("<HHIIHHH", 2, 1, rate, rate * block // spb, block, 4, len(ext)) + ext
-    _riff(path, fmt, data, len(pcm))
-    return recon[:len(pcm)]
+    fmt = struct.pack("<HHIIHHH", 2, ch, rate, rate * block // spb, block, 4, len(ext)) + ext
+    _riff(path, fmt, data, nframes)
+    return recon[:nframes * ch]
 
 
 def _riff(path, fmt, data, nsamples):
@@ -678,21 +695,27 @@ def _riff(path, fmt, data, nsamples):
 def t_listen_copy_decodes_adpcm():
     tmp = Path(tempfile.mkdtemp(prefix="soundadpcm_"))
     try:
-        pcm = [int(9000 * math.sin(2 * math.pi * 440 * i / 8000) + 3000 * math.sin(2 * math.pi * 97 * i / 8000))
-               for i in range(3000)]
-        for make in (ima_wav, ms_wav):
-            src, dest = tmp / f"{make.__name__}.wav", tmp / f"{make.__name__}_pcm.wav"
-            recon = make(src, pcm)
-            assert roster.listen_copy(src, dest), make.__name__
-            with wave.open(str(dest)) as w:
-                assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, 8000)
-                got = list(struct.unpack(f"<{w.getnframes()}h", w.readframes(w.getnframes())))
-            assert len(got) == len(pcm), (make.__name__, len(got))
-            assert got == recon, (make.__name__, "decoder differs from the encoder's reconstruction",
-                                  [i for i, (a, b) in enumerate(zip(got, recon)) if a != b][:5])
-            err = math.sqrt(sum((a - b) ** 2 for a, b in zip(got, pcm)) / len(pcm))
-            assert err < 2000, (make.__name__, err)    # the signal's rms is about 6700; a wrong mirror is noise
-        assert not roster.listen_copy(mkwav(tmp / "pcm.wav", 300), tmp / "no.wav"), "PCM needs no listen copy"
+        left = [int(9000 * math.sin(2 * math.pi * 440 * i / 8000) + 3000 * math.sin(2 * math.pi * 97 * i / 8000))
+                for i in range(3000)]
+        right = [int(8000 * math.sin(2 * math.pi * 660 * i / 8000) - 2500 * math.sin(2 * math.pi * 131 * i / 8000))
+                 for i in range(3000)]
+        stereo = [s for pair in zip(left, right) for s in pair]
+        for ch, pcm in ((1, left), (2, stereo)):
+            for make in (ima_wav, ms_wav):
+                tag = f"{make.__name__}_ch{ch}"
+                src, dest = tmp / f"{tag}.wav", tmp / f"{tag}_pcm.wav"
+                recon = make(src, pcm, ch=ch)
+                assert roster.listen_copy(src, dest), tag
+                with wave.open(str(dest)) as w:
+                    assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (ch, 2, 8000), tag
+                    got = list(struct.unpack(f"<{w.getnframes() * ch}h", w.readframes(w.getnframes())))
+                assert len(got) == len(pcm), (tag, len(got))
+                assert got == recon, (tag, "decoder differs from the encoder's reconstruction",
+                                      [i for i, (a, b) in enumerate(zip(got, recon)) if a != b][:5])
+                err = math.sqrt(sum((a - b) ** 2 for a, b in zip(got, pcm)) / len(pcm))
+                assert err < 2000, (tag, err)    # the signal's rms is ~6000; a wrong mirror is noise
+        no = tmp / "no.wav"
+        assert not roster.listen_copy(mkwav(tmp / "pcm.wav", 300), no) and not no.exists(), "PCM needs no listen copy"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
