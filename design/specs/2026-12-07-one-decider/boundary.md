@@ -25,12 +25,13 @@ Tests: `src/RimMandrake/rimflow/selftest_router_binds.py`.
 
 `list_dispatch.tick` groups ready routable tickets into work bundles first (`ready_bundles`), leaving out `lane_hold`
 and `codex_held` members, keeping kind bundles and climb-tracked tickets (`climb` or `routes_tried`) solo, and
-splitting a system only when members carry different provider orders, then passes those current-tick bundles to
-`work_router.py plan --bundles -` once per tick so each bundle is evaluated once. In `_decide`, every member of a
-bundle takes that bundle's one route: Claude routes flow through the Claude room gates and `work_bundle.group`,
-Gemini/Codex routes start once via `router_sends` with a bundle brief, and waits stay `router_waits`. The Codex and
-Gemini lane (`codex_lane.plan`, `offer_gemini`) makes no new pick of its own while the plan binds; the lane's records
-of sent, built and queued jobs go on as before.
+splitting a system when members carry different effective provider orders or reservations
+(`work_router._effective_order`: `provider_order`, `codex_only`, or active provider reservations), then passes those
+current-tick bundles to `work_router.py plan --bundles -` once per tick so each bundle is evaluated once. In `_decide`,
+every member of a bundle takes that bundle's one route: Claude routes flow through the Claude room gates and
+`work_bundle.group`, Gemini/Codex routes start once via `router_sends` with a bundle brief, and waits stay
+`router_waits`. The Codex and Gemini lane (`codex_lane.plan`, `offer_gemini`) makes no new pick of its own while the
+plan binds; the lane's records of sent, built and queued jobs go on as before.
 
 ## Failures outside step 1
 
@@ -45,7 +46,8 @@ of sent, built and queued jobs go on as before.
   (`launch_providers.read_launch_providers` in `list_dispatch._tick`), else keep the lane's Claude rule. For
   `list.live_check`, `_decide` also falls back to `cfg["in_game_provider"]` when supplied in `cfg`;
   `list_dispatch._tick` does not read `mod_pipeline.in_game_provider` from the control store. Open direct lines
-  (`direct == "open"`) stay on the lane's Claude rule.
+  (`direct == "open"`) stay on the lane's Claude rule. On a bound tick, `onboard_step` attaches eligible old tickets
+  only to homes that already have a Claude lead and starts no standalone onboarding bundle.
 - Standalone `work_router.py plan` (without `--bundles`) reads the lane's reading of the tick before; on a bound lane
   tick, `list_dispatch.tick` passes current-tick `ready_bundles` via `--bundles -`, so newly ready bundleable tickets
   get their plan row on the same tick, while any ready ticket absent from `routes` still waits as `router_waits`.
@@ -55,13 +57,17 @@ of sent, built and queued jobs go on as before.
   router: `router_check`, `router_sends`, and `list_dispatch._decide` validate the plan row's `model` and `effort` via
   `_validate_plan_model` (`effort.resolve_model`, or usable `agy` `claude-*` models on Gemini via `gemini_lane`,
   refusing unknown names as `router_waits`). `list_dispatch._decide` starts a Claude route with the plan row's
-  validated `model` and `effort`. A pending Claude climb (`climb_state`) takes precedence, and `shape` (Work intake)
-  and `look` (second look) keep `_role_model("builder")`. When a plan row omits `model` or `router.binds` is off,
-  `_decide` uses `_role_model("builder")` for `after_gemini` and `new_machinery_review.is_review`, and `pick_model` for
-  ordinary checks.
-- The lane's switch `ticket_lane.claude_for_mod_builds_only` holds no ticket that the plan routes: the plan chooses
-  its provider. The switch `ticket_lane.claude_for_mod_builds_only` still holds what the plan does not route in step 1
-  (the list above, onboarding included).
+  validated `model` and `effort`. A pending Claude climb (`climb_state`) takes precedence; `shape` (Work intake),
+  `look` (second look), and Claude-routed kind bundles (`launch_kinds`) keep `_role_model("builder")`. When a plan row
+  omits `model` or `router.binds` is off, `_decide` uses `_role_model("builder")` for `after_gemini` and
+  `new_machinery_review.is_review`, and `pick_model` for ordinary checks (applying `role_models.effort_override` when
+  neither climb nor plan supplies `effort`).
+- The lane's switch `ticket_lane.claude_for_mod_builds_only` holds no plan-routed ticket (`row["router"]`), no run-now
+  (`--only`), no special kind routed off Claude via `router.launch_providers` or `cfg["in_game_provider"]`, and no
+  pending Claude climb. The switch also leaves alone live-game runs and tickets kept by `codex_lane.claude_keeps`
+  (advancing-mod `BLOCKS`, ops alarms, broken live promises, explicit provider orders, `after_gemini`, non-offline
+  `needs`, or graphics). The switch `ticket_lane.claude_for_mod_builds_only` still holds onboarding (`-onboard` reads
+  `gemini_waits`) and any other unrouted Claude start.
 - The Work Desktop worker learns the setting only through the door (`work_desktop_door.sh gemini-holds`); a door that
   cannot be read keeps the worker's own pick.
 
@@ -83,8 +89,9 @@ of sent, built and queued jobs go on as before.
   no lane takes it by its own rule.
 - **a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane.** A Claude route starts by the lane's
   present launch with the plan row's validated model and effort (or the lane's own model rule — `pick_model`, or
-  `_role_model("builder")` for `shape`, `look`, `after_gemini`, or `new_machinery_review.is_review` — when the plan row
-  omits `model` or is overridden by climb); the Codex and Gemini lane does not take the ticket.
+  `_role_model("builder")` for `shape`, `look`, kind bundles in `launch_kinds`, `after_gemini`, or
+  `new_machinery_review.is_review` — when the plan row omits `model` or is overridden by climb); the Codex and Gemini
+  lane does not take the ticket.
 - **the_work_desktop_worker_takes_no_ticket_the_plan_did_not_give_it.** The door tells the worker that the plan binds;
   then the worker's pass takes no ticket by its own pick, marked (ordered to Gemini) or unmarked. Its whole jobs (the
   plan's sends) go on. With the setting off or the door unreadable, it takes both kinds as today.
@@ -95,20 +102,22 @@ of sent, built and queued jobs go on as before.
 - **a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason.** The plan and the lane read the lanes' own holds
   that come before the plan from one function, `list_dispatch.lane_hold`: a Stage 3 build or other Dispatch-filed item
   (`codex_lane.dispatch_owned`), its filer's own act (`list_shape.filer_owns`: kind owed, a direct line held, a window
-  claim) and an open Work Desktop take (`codex_lane.desktop_takes`). A Stage 3 build, a Dispatch-filed item and an open
-  Work Desktop take each get a plan row with no route carrying `lane_hold`'s text. The bound lane's row for each
-  carries that same text. A filer-owned act is parked before the plan by `list_home.offer` (so the plan emits no row
-  for it) while `lane_hold` and the bound lane carry its `filer_owns` text. A Work Desktop take that cannot be read is
-  no take, in the plan as in the lane.
+  claim) and an open Work Desktop take (`codex_lane.desktop_takes`). In standalone `work_router.py plan` (without
+  `--bundles`), an offered Stage 3 build, Dispatch-filed item, or open Work Desktop take gets a plan row with no route
+  carrying `lane_hold`'s text, while `list_home.offer` parks filer-owned acts (and mod-home items) before the plan. On
+  a bound lane tick (`work_router.py plan --bundles -`), `ready_bundles` leaves `lane_hold` tickets out of the bundles
+  list in `held_map`, and `_decide` emits the bound lane's row carrying `lane_hold`'s text directly. A Work Desktop
+  take that cannot be read is no take, in the plan as in the lane.
 - **the_setting_off_keeps_todays_routes_and_reads_no_plan.** With the setting off or unreadable, the plan is not read
   and every lane does what it does today. The present lane selftests stay green.
 - **the_setting_ships_off.** The declaration and its first row ship `false`.
 - **an_unreadable_plan_falls_back_to_the_lanes_own_rule_with_one_note.** A plan that cannot be read (an error, a
   timeout of `ROUTER_PLAN_HANG_S`, a malformed plan or row) stops no ticket start: the lane uses its own rule for that
   pass. The lane's reading carries the fault on each tick, and the journal gets one note for each new fault.
-- **a_work_bundle_is_asked_once_not_member_by_member.** Ready tickets of one system without conflicting provider orders
-  or climb-solo state (`climb` / `routes_tried`) form one work bundle and ask the router once. All bundle members share
-  one route and keep the bundle's size; kind bundles and climb-tracked tickets remain member by member.
+- **a_work_bundle_is_asked_once_not_member_by_member.** Ready tickets of one system without conflicting effective
+  provider orders or reservations (`work_router._effective_order`) or climb-solo state (`climb` / `routes_tried`) form
+  one work bundle and ask the router once. All bundle members share one route and keep the bundle's size; kind bundles
+  and climb-tracked tickets remain member by member.
 
 ## How we know it works, or is in the way
 
