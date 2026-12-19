@@ -24,31 +24,41 @@ Tests: `src/RimMandrake/rimflow/selftest_router_binds.py`.
 ## Where the lane asks the plan
 
 `list_dispatch.tick` groups ready routable tickets into work bundles first (`ready_bundles`), leaving out `lane_hold`
-members and splitting a system only when members carry different provider orders, then passes those current-tick
-bundles to `work_router.py plan --bundles -` once per tick so each bundle is evaluated once. In `_decide`, every member
-of a bundle takes that bundle's one route: Claude routes flow through the Claude room gates and `work_bundle.group`,
-Gemini/Codex routes start once via `router_sends` with a bundle brief, and waits stay `router_waits`. Kind bundles stay
-member by member. The Codex and Gemini lane (`codex_lane.plan`, `offer_gemini`) makes no new pick of its own while the
-plan binds; its records of sent, built and queued jobs go on as before.
+and `codex_held` members, keeping kind bundles and climb-tracked tickets (`climb` or `routes_tried`) solo, and
+splitting a system only when members carry different provider orders, then passes those current-tick bundles to
+`work_router.py plan --bundles -` once per tick so each bundle is evaluated once. In `_decide`, every member of a
+bundle takes that bundle's one route: Claude routes flow through the Claude room gates and `work_bundle.group`,
+Gemini/Codex routes start once via `router_sends` with a bundle brief, and waits stay `router_waits`. The Codex and
+Gemini lane (`codex_lane.plan`, `offer_gemini`) makes no new pick of its own while the plan binds; the lane's records
+of sent, built and queued jobs go on as before.
 
 ## Failures outside step 1
 
-- Judges, live checks of a game, check repairs, close fixes, take and chain take runs, bundle recoveries, lane-cause
-  runs, a run-now (`--only`), and old tickets by home (onboarding) bypass `router_check` and are not offered by
-  `work_router.py plan`. Step 3 (`step3_every_start_asks_the_router.md`) moved mod stage runs, `judge_beside.py`,
-  `fresh_reader.py`, `fast_add.py` and `detached_helper.py launch` onto `work_router.route_start`; the eight special
-  `list_dispatch._decide` kinds instead route via `router.launch_providers` (and `mod_pipeline.in_game_provider` for
-  `list.live_check`, `launch_providers.py`) when configured, else keep the lane's Claude rule.
+- Several lane kinds bypass `router_check` and stay out of `ready_bundles` on a bound tick: judges, live game checks,
+  check repairs, close fixes, take runs, open direct lines (`direct == "open"`), chain take runs, bundle recoveries,
+  lane-cause runs, members joining a live work bundle (`bundles_live`), run-now (`--only`), and onboarding. Standalone
+  `work_router.py plan` without `--bundles` still offers ready-staged rows from `reading.json` via `offer_rows`. Step 3
+  (`step3_every_start_asks_the_router.md`) moved mod stage runs, `judge_beside.py`, `fresh_reader.py`, `fast_add.py`
+  and `detached_helper.py launch` onto `work_router.route_start`. The eight special `list_dispatch._decide` kinds
+  (`list.judge`, `list.live_check`, `list.repair_check`, `list.close_fix`, `list.take`, `list.chain_take`,
+  `list.lane_cause`, `list.bundle_recovery`) route via `router.launch_providers`
+  (`launch_providers.read_launch_providers` in `list_dispatch._tick`), else keep the lane's Claude rule. For
+  `list.live_check`, `_decide` also falls back to `cfg["in_game_provider"]` when supplied in `cfg`;
+  `list_dispatch._tick` does not read `mod_pipeline.in_game_provider` from the control store. Open direct lines
+  (`direct == "open"`) stay on the lane's Claude rule.
 - Standalone `work_router.py plan` (without `--bundles`) reads the lane's reading of the tick before; on a bound lane
   tick, `list_dispatch.tick` passes current-tick `ready_bundles` via `--bundles -`, so newly ready bundleable tickets
   get their plan row on the same tick, while any ready ticket absent from `routes` still waits as `router_waits`.
 - A ticket sent on a Gemini or Codex route is a queued whole job until a machine picks it up; the plan does not
   route it again. `work_router.py withdraw <ITEM>` takes a queued job back.
 - Step 2 (`design/specs/2026-12-01-work-router/boundary.md`, `effort.py`) moved model and effort selection to the
-  router: `router_sends` validates the plan row's `model` and `effort` via `_validate_plan_model` (`effort.resolve_model`,
-  refusing unknown names as `router_waits`) and `list_dispatch._decide` starts a Claude route with the plan row's
-  validated `model` and `effort`, falling back to `pick_model` only when a plan row omits `model` or `router.binds` is
-  off.
+  router: `router_check`, `router_sends`, and `list_dispatch._decide` validate the plan row's `model` and `effort` via
+  `_validate_plan_model` (`effort.resolve_model`, or usable `agy` `claude-*` models on Gemini via `gemini_lane`,
+  refusing unknown names as `router_waits`). `list_dispatch._decide` starts a Claude route with the plan row's
+  validated `model` and `effort`. A pending Claude climb (`climb_state`) takes precedence, and `shape` (Work intake)
+  and `look` (second look) keep `_role_model("builder")`. When a plan row omits `model` or `router.binds` is off,
+  `_decide` uses `_role_model("builder")` for `after_gemini` and `new_machinery_review.is_review`, and `pick_model` for
+  ordinary checks.
 - The lane's switch `ticket_lane.claude_for_mod_builds_only` holds no ticket that the plan routes: the plan chooses
   its provider. The switch `ticket_lane.claude_for_mod_builds_only` still holds what the plan does not route in step 1
   (the list above, onboarding included).
@@ -72,8 +82,9 @@ plan binds; its records of sent, built and queued jobs go on as before.
 - **a_ticket_the_plan_has_not_seen_waits_for_the_next_plan.** A ready ticket with no plan row waits for the next plan;
   no lane takes it by its own rule.
 - **a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane.** A Claude route starts by the lane's
-  present launch with the plan row's validated model and effort (or `pick_model`'s model when the plan row omits
-  `model`); the Codex and Gemini lane does not take it.
+  present launch with the plan row's validated model and effort (or the lane's own model rule — `pick_model`, or
+  `_role_model("builder")` for `shape`, `look`, `after_gemini`, or `new_machinery_review.is_review` — when the plan row
+  omits `model` or is overridden by climb); the Codex and Gemini lane does not take the ticket.
 - **the_work_desktop_worker_takes_no_ticket_the_plan_did_not_give_it.** The door tells the worker that the plan binds;
   then the worker's pass takes no ticket by its own pick, marked (ordered to Gemini) or unmarked. Its whole jobs (the
   plan's sends) go on. With the setting off or the door unreadable, it takes both kinds as today.
@@ -96,11 +107,13 @@ plan binds; its records of sent, built and queued jobs go on as before.
   timeout of `ROUTER_PLAN_HANG_S`, a malformed plan or row) stops no ticket start: the lane uses its own rule for that
   pass. The lane's reading carries the fault on each tick, and the journal gets one note for each new fault.
 - **a_work_bundle_is_asked_once_not_member_by_member.** Ready tickets of one system without conflicting provider orders
-  form one work bundle first and ask the router once as a whole bundle (so all members share one route and keep the
-  bundle's size); kind bundles remain member by member.
+  or climb-solo state (`climb` / `routes_tried`) form one work bundle and ask the router once. All bundle members share
+  one route and keep the bundle's size; kind bundles and climb-tracked tickets remain member by member.
 
 ## How we know it works, or is in the way
 
-`work_router.py agreement` reads the plan against the day's launches. `idle_assets_check.py` reads a ready ticket that
-waits while an account could take it. The lane's reading carries `router` (`binds`, `why`, `rows`, `fault`) on every
-tick.
+`work_router.py agreement` reads the plan log against the day's launches. `idle_assets_check.py` forwards
+`list_dispatch.idle_room` for the four Claude room gates (`IDLE_GATES`: `slots_full`, `bundle_hold`, `machine_load`,
+`pool_full`) beside a free Claude lane slot when Claude's `account_gate` is open; neither `list_dispatch.idle_room` nor
+`idle_assets_check.py` inspects `router_waits` or non-Claude accounts. The lane's reading carries `router` (`at`,
+`binds`, `why`, plus `rows` when a bound plan succeeded or `fault` when reading the plan failed) on every tick.
