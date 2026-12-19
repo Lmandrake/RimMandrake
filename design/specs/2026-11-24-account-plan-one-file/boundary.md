@@ -190,7 +190,9 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   command exit 2 where the answer needs it; a measured zero prints 0 and exits 0; nothing to list exits 5 with NONE;
   a write that broke exits 4.
 - **every_account_is_listed_as_left.** `status` and `readings` have one line for system, lukas, steven, codex and
-  jpl-genai: what is left, the reset in Pacific time, the age; never what is used; an absent one says so.
+  jpl-genai: what is left, the reset in Pacific time, the age; never what is used; an absent one says so. A Claude
+  line also gives each per-model weekly meter of the account (`Fable week N% left, resets ...`), UNMEASURED by name
+  when its window reset since the reading or the account's reading is not MEASURED and fresh (owner 2026-12-19).
 - **status_reads_no_slow_source.** `status`, `next`, `plan`, `readings`, `forecast` and `whatif` run no poll, no model
   and no Codex reader, and answer in under a second on a full plan.
 - **the_tool_never_touches_a_credential.** The code opens no credential file and calls the switcher only for `status`

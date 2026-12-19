@@ -12,6 +12,7 @@ import io
 import itertools
 import json
 import os
+import re
 # The door refuses a read of the live load (rimflow/test_process.DOOR_MARK; selftest_live_read_guard.py): this test
 # brings a quiet machine, so no verdict here moves with the load.
 os.getloadavg = lambda: (0.5, 0.5, 0.5)
@@ -1040,6 +1041,18 @@ def t_every_account_is_listed_as_left():
         check("%s: %s says that jpl-genai is not on this machine" % (n, cmd), "not on this machine" in lines["jpl-genai"])
     rc, text = acct("readings", frame=F("lukas", FAR, codex=codex, genai=["failed", "exit 3: no session"]))
     check(n + ": a genai read that failed is UNMEASURED with its cause", "UNMEASURED: exit 3: no session" in text, text)
+    # each Claude account's own per-model weekly meter (Fable) prints beside the all-models one, as LEFT
+    fw = lambda p, h: {"Fable": {"pct_left": p, "hours_to_reset": h, "resets_at": None if h is None else AP.iso(NOW + h * 3600)}}
+    rows = {"system": {**R(25, 96), "model_weeks": fw(10, 96)}, "lukas": {**R(85, 99), "model_weeks": fw(None, None)},
+            "steven": {**R(86, 98, stale=True), "model_weeks": fw(98, 98)}}
+    rc, text = acct("readings", frame=F("system", rows, codex=codex))
+    ln = {a: next((x for x in text.splitlines() if x.strip().startswith(a)), "") for a in rows}
+    check(n + ": a measured Fable meter prints as left with its Pacific reset",
+          re.search(r"25% left.*\]  Fable week 10% left, resets .*(PST|PDT) \(in 96 h\)  step", ln["system"]), ln["system"])
+    check(n + ": a Fable meter whose window reset since is UNMEASURED by name, never full or empty",
+          "Fable week UNMEASURED: its window reset since the reading" in ln["lukas"], ln["lukas"])
+    check(n + ": a Fable meter of a stale reading is UNMEASURED now, at most its last level",
+          "Fable week UNMEASURED now (STALE): at most 98% left" in ln["steven"] and "used" not in text, ln["steven"])
 
 
 def t_status_reads_no_slow_source():

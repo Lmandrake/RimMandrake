@@ -2731,7 +2731,26 @@ def account_lines(plan, f) -> list:
             lvl, mark = "UNMEASURED now (%s): at most %s%% left" % (r["state"], g(r["last_left"])), age
         else:
             lvl, mark = "UNMEASURED: %s" % (r.get("why") or r["state"]), age
-        out.append("  %-10s %s, %s [%s]  %s%s" % (a, lvl, reset, mark, rule, "  LIVE" if a == f.get("live") else ""))
+        out.append("  %-10s %s, %s [%s]%s  %s%s" % (a, lvl, reset, mark, model_week_text(f.get("rows", {}).get(a), r, now),
+                                                  rule, "  LIVE" if a == f.get("live") else ""))
+    return out
+
+
+def model_week_text(row, r, now) -> str:
+    """Each per-model weekly meter of one Claude account (account_usage's `model_weeks`, e.g. "Fable"), as LEFT, for the
+    readings line: "  Fable week 10% left, resets <Pacific> (in 96.9 h)". A meter is a level only when its account's
+    all-models reading `r` is MEASURED and fresh; otherwise UNMEASURED by name, never full and never empty
+    (owner 2026-12-19: "we also need to track the specific Fable-only usage meters for each Claude account")."""
+    out = ""
+    for scope, w in sorted(((row or {}).get("model_weeks") or {}).items()):
+        p, rs = (w or {}).get("pct_left"), stamp((w or {}).get("resets_at"))
+        if p is None:
+            out += "  %s week UNMEASURED: its window reset since the reading" % scope
+        elif not r["ok"]:
+            out += "  %s week UNMEASURED now (%s): at most %s%% left" % (scope, r["state"], g(p))
+        else:
+            out += "  %s week %s%% left, %s" % (scope, g(p), "reset unknown" if rs is None else "resets %s (in %s h)" % (
+                pacific(rs), g((rs - now) / 3600)))
     return out
 
 
