@@ -9,11 +9,11 @@ Order: the user's, 2026-12-18 (item RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS
 | page | address | what it answers |
 |---|---|---|
 | index | https://www.myrandus.com/monitors/index.html | the list of the pages below and whether this pass made each |
-| Fleet Now | https://www.myrandus.com/monitors/fleet.html | Augur's FLEET_NOW card as drawn on Archmagi (account names, plan, other projects, pids and ids taken out) |
+| Fleet Now | https://www.myrandus.com/monitors/fleet.html | Augur's FLEET_NOW page as it is on Archmagi |
 | Solo Now | https://www.myrandus.com/monitors/solo.html | the HanSolo run each machine is running: state, sessions, bars by state, walk |
-| Code Status Now | https://www.myrandus.com/monitors/code.html | CODEBASE_NOW's clean/dirty treemap, click to zoom (reason texts scrubbed) |
+| Code Status Now | https://www.myrandus.com/monitors/code.html | CODEBASE_NOW's clean/dirty treemap, click to zoom |
 | Mods Now | https://www.myrandus.com/monitors/mods.html | each mod's version, stage, status and bars met |
-| Ops Now | https://www.myrandus.com/monitors/ops.html | open alarms, flags and readings of the ops watch (no per-account rows) |
+| Ops Now | https://www.myrandus.com/monitors/ops.html | open alarms, flags and readings of the ops watch |
 
 ## How they are made
 
@@ -28,12 +28,11 @@ Order: the user's, 2026-12-18 (item RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS
   Mods Now re-gathers its facts every 10 min. Code Status Now's source census is rebuilt daily at 6 AM.
 - Standing check: the deadman promise `unit=rm-public-monitors.timer reading=/mnt/d/ClaudeWork/rimmandrake/public_monitors/pushed.json max_age=15m`.
 
-## Left off the pages on purpose
+## Not filtered
 
-- Accounts: account names, per-account quota, alarms and flags about one account, and the Codex plan.
-- Projects: every project name other than RimMandrake and HanSolo.
-- Text that people or agents wrote: HanSolo's progress and activity text, the owner's inbox and words, commit subjects.
-- Spend and plumbing: token and spend figures, pids, session ids, commands, hostnames, ports and file paths.
+The owner's order, 2026-12-18 ~4:30 PM PT: "DO NOT FILTER ANYTHING IN THESE WEB PAGES! Nobody is going to discover
+them. NO FILTERING/CHANGES." Each page shows its source as it is. The one rule kept is the global rule that an
+untracked project is named nowhere (such a line reads [withheld]).
 
 The Desktop and Laptop read COULD NOT LOOK: no route from Archmagi reaches the work Macs.
 

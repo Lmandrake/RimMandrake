@@ -37,60 +37,15 @@ class FakeUntracked:
         return "Zebracornia" in (text or "")
 
 
-# (kind, planted line, the secret part that must not survive)
-PLANTS = [
-    ("email", "mail sent to someone.private@example.org today", "someone.private"),
-    ("url", "see https://internal.example.net/a?b=c for more", "a?b=c"),
-    ("ipv4", "reached at 192.168.1.37 over the LAN", "192.168.1.37"),
-    ("ipv6", "addr fe80:0:0:0:202:b3ff:fe1e:8329 bound", "fe80:0:0:0:202"),
-    ("ipv6", "addr fe80::202:b3ff:fe1e:8329 bound", "fe80::202"),
-    ("host", "ssh to iad1-shared-e1-34.dreamhost.com worked", "dreamhost.com"),
-    ("port", "Steve1 stopped port 5174 now", "5174"),
-    ("port", "listening on myhost:8443 since noon", "8443"),
-    ("secret", "key sk-ant-api03-abcdefghijklmnop1234 in env", "sk-ant-api03-abcdefghijklmnop1234"),
-    ("secret", "token ghp_aBcDeFgHiJkLmNoPqRsT12345 leaked", "ghp_aBcDeFgHiJkLmNoPqRsT12345"),
-    ("uuid", "session 2b75ddd2-40ce-4d07-9a1b-0123456789ab ended", "2b75ddd2-40ce-4d07-9a1b-0123456789ab"),
-    ("longtoken", "blob Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZg== here", "Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZg=="),
-    ("path", "wrote /home/mandrake/hansolo/runs/X/notes.md", "/home/mandrake"),
-    ("path", r"opened D:\Luke\dev\Hestia\secrets in Explorer", r"D:\Luke"),
-    ("money", "renewal is $359.76 every two years", "359.76"),
-    ("money", "it costs 1,200 USD a year", "1,200"),
-    ("phone", "call (626) 555-0142 after five", "555-0142"),
-    ("person", "Steven asked for the walk", "Steven"),
-    ("person", "Steve said yes", "Steve "),
-    ("person", "copied to sjlewis home", "sjlewis"),
-    ("withheld word", "the JPL proxy was down", "JPL"),
-    ("withheld word", "the unfunded proposal Moonbeam is due", "Moonbeam"),
-    ("withheld word", "waiting on funding approval for next quarter", "funding"),
-    ("withheld word", "his words: make it public", "make it public"),
-    ("withheld word", "he said: keep this internal", "keep this internal"),
-    ("untracked project", "Zebracornia session idle", "Zebracornia"),
-    ("account name", "account lukasprime has 34% left", "lukasprime"),
-    ("pid", "process pid 3425657 alive", "3425657"),
-    ("budget", "the budget is forty thousand a year", "forty thousand"),
-]
-
-
-def test_each_kind():
+def test_untracked_lines_only():
+    """The scrub changes nothing but a line that names an untracked project."""
     with patch.object(PM, "_untracked_mod", lambda: FakeUntracked):
-        PM.set_account_words(["lukasprime"])
-        for kind, line, secret in PLANTS:
-            raw_hits = PM.leaks(line)
-            check(bool(raw_hits), "gate sees a raw %s plant (%r): %s" % (kind, line, raw_hits))
-            out = PM.scrub(line)
-            check(secret not in out, "scrub removes the %s plant: %r -> %r" % (kind, line, out))
-            check(PM.leaks(out) == [], "the scrubbed %s line passes the gate: %r -> %s" % (kind, out, PM.leaks(out)))
-
-
-def test_no_false_alarms():
-    """Ordinary page text must survive whole: a gate that withholds every page publishes nothing."""
-    with patch.object(PM, "_untracked_mod", lambda: FakeUntracked):
-        for line in ["Made at Fri Dec 18, 10:55 AM PT", "since 2026-12-18T04:52:54Z", "SteveDesktop | Steve3 | up",
-                     "Graffiti Framework | 0.1.0 | passed | 47 of 47", "load 0.43/core, 74% free",
-                     "RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS_TO_PUBLIC_WEB", "src/RimMandrake/Utils | 903 | 378",
-                     "FlowWorks-20261218T055626Z | running | Fable | 24"]:
-            check(PM.scrub(line) == line, "plain text kept: %r -> %r" % (line, PM.scrub(line)))
-            check(PM.leaks(line) == [], "plain text is not a leak: %r %s" % (line, PM.leaks(line)))
+        for line in ["account lukasprime has 34% left", "Steven asked for the walk", "the JPL proxy was down",
+                     "wrote /home/mandrake/hansolo/runs/X/notes.md", "process pid 3425657 alive"]:
+            check(PM.scrub(line) == line, "not filtered: %r" % line)
+            check(PM.leaks(line) == [], "not a leak: %r" % line)
+        check(PM.scrub("Zebracornia session idle") == "[withheld]", "a line naming an untracked project is withheld")
+        check(PM.leaks("x\nZebracornia here") == [(2, "untracked project")], "the gate finds the untracked line")
 
 
 def _fixture(root):
@@ -195,37 +150,27 @@ def test_build(tmp):
     site = tmp / "site"
     with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
             patch.object(PM, "run_json", fake_run_json):
-        PM._ACCOUNT_WORDS.clear()
         res = PM.build(now, str(tmp), str(site))
     check(all(v == "made" for v in res.values()), "every page is made from the planted world: %s" % res)
     allpages = "\n".join((site / f).read_text() for f in os.listdir(site))
-    for bad in ["lukasprime", "stevenacct", "Zebracornia", "owner@example.com", "/home/mandrake", "/mnt/d",
-                "10.0.0.5", "prolite", "secret plan", "plain commit sentinel", "plant me", "plain question sentinel",
-                "plain progress sentinel", "plain inbox sentinel", "9223164", "Steven", "pid 42", "Lukas private",
-                "spend.daily_usd", "cost.tokens", "99999"]:
-        check(bad not in allpages, "planted %r is on no page" % bad)
+    for kept in ["lukasprime", "LIVE HERE 34% left", "stevenacct 96% left", "prolite-secret-plan", "pid 4242",
+                 "Steven asked", "RimMandrake CONDUCTOR", "JPL GenAI could not look"]:
+        check(kept in allpages, "Fleet Now shows %r as Augur drew it" % kept)
+    check("Zebracornia" not in allpages, "an untracked project is named on no page")
     fleet = (site / "fleet.html").read_text()
-    check("<svg" in fleet and "RimMandrake CONDUCTOR" in fleet and "LIVE HERE 34% left" in fleet,
-          "Fleet Now is Augur's FLEET_NOW card as drawn")
-    check("an account" in fleet and "a plan" in fleet and "--session-id [id]" in fleet and "pid 4242" not in fleet,
-          "the card's account names, plan, session id and pid are scrubbed in text and attributes")
-    check("file:///" not in fleet, "the card's local links are left off")
+    check("<svg" in fleet and "file:///D:/x.md" in fleet, "Fleet Now is Augur's whole FLEET_NOW page")
     code = (site / "code.html").read_text()
     check("<svg" in code and 'class="map"' in code and "codemapsentinel_a.py" in code,
-          "Code Status Now is CODEBASE_NOW's treemap with the public repo's file paths")
-    check("src/Zebracornia" not in code and "Steven" not in code and "the dispatch clone" in code,
-          "an untracked tree is dropped, reason texts are scrubbed, the clone path is not shown")
-    check("src/RimMandrake/said/c.py" in code or '"said"' in code,
-          "a public repo path with a withheld word in it (said/) is kept, not withheld")
+          "Code Status Now is CODEBASE_NOW's treemap page")
+    check("Steven saw it at /mnt/d/secret on 10.0.0.5" in code and "src/RimMandrake/said/c.py" in code,
+          "the treemap's reason texts and paths are as the census wrote them")
+    check("src/Zebracornia" not in code, "a file under an untracked project is left out of the treemap")
     solo = (site / "solo.html").read_text()
     check("COULD NOT LOOK" in solo and "SteveDesktop" in solo, "an unreachable solo host reads COULD NOT LOOK")
     check("1 of 2 passing (1 working)" in solo and "needed" in solo, "solo bars (with the others' states) and walk "
           "read from their fields")
     ops = (site / "ops.html").read_text()
-    check("DISK_LOW" in ops and "RUNWAY_LOW" not in ops, "a per-account alarm is left off, a machine alarm shown")
-    check("runway" not in ops and "rising" not in ops and "an account" not in ops,
-          "per-account flags, KPI readings and headline are left off (not merely scrubbed)")
-    check("accounts.fleet_burn_pct_h" in ops, "a fleet-wide accounts reading (no name) is kept")
+    check("DISK_LOW" in ops and "RUNWAY_LOW" in ops and "spend.daily_usd" in ops, "Ops Now shows every alarm and reading")
     return now, site
 
 
@@ -234,18 +179,8 @@ def _in_tmp(fn):
         return fn(Path(d))
 
 
-def t_pages_show_allowlisted_fields_only():
+def t_pages_are_not_filtered():
     _in_tmp(test_build)
-
-
-def t_fleet_is_augurs_card():
-    _in_tmp(test_build)
-    _in_tmp(test_leak_withholds_page)
-
-
-def t_code_is_the_treemap():
-    _in_tmp(test_build)
-    _in_tmp(test_leak_withholds_page)
 
 
 def t_solo_reads_the_run_each_machine_runs():
@@ -289,26 +224,15 @@ def test_missing_source(tmp):
 
 
 def test_leak_withholds_page(tmp):
-    """Mutate the checker's subject: with scrub() a no-op the gate must withhold the page, never publish it."""
+    """Mutate the checker's subject: with the untracked rule off in the builder, the gate must withhold the page."""
     now, augur_home, data = _fixture(tmp)
     env = {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs")}
     with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
-            patch.object(PM, "run_json", fake_run_json), patch.object(PM, "scrub", lambda s: str(s)):
-        PM._ACCOUNT_WORDS.clear()
-        try:
-            res = PM.build(now, str(tmp), str(tmp / "site"))
-        except SystemExit:
-            res = {"index": "refused"}
-    ops = (tmp / "site" / "ops.html").read_text()
-    check(res.get("ops", "").startswith("withheld") and "/mnt/d/secret" not in ops,
-          "with the scrub off, the page holding a planted path is withheld: %s" % res.get("ops"))
-    check("COULD NOT LOOK" in ops, "the withheld page says COULD NOT LOOK and why")
-    code = (tmp / "site" / "code.html").read_text()
-    check(res.get("code", "").startswith("withheld") and "10.0.0.5" not in code and "Steven" not in code,
-          "with the scrub off, the treemap holding a planted reason text is withheld: %s" % res.get("code"))
+            patch.object(PM, "run_json", fake_run_json), patch.object(PM, "scrub_markup", lambda s: s):
+        res = PM.build(now, str(tmp), str(tmp / "site"))
     fleet = (tmp / "site" / "fleet.html").read_text()
-    check(res.get("fleet", "").startswith("withheld") and "lukasprime" not in fleet,
-          "with the scrub off, the fleet card holding an account name is withheld: %s" % res.get("fleet"))
+    check(res.get("fleet", "").startswith("withheld") and "Zebracornia" not in fleet and "COULD NOT LOOK" in fleet,
+          "with the untracked rule off, the page naming an untracked project is withheld: %s" % res.get("fleet"))
 
 
 def test_index_leak_writes_nothing(tmp):
@@ -320,14 +244,14 @@ def test_index_leak_writes_nothing(tmp):
     raised = False
     with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
             patch.object(PM, "run_json", fake_run_json):
-        PM._ACCOUNT_WORDS.clear()
-        PM.set_account_words(["monitors"])
+        real = PM.render_index
+        PM.render_index = lambda gen, results: real(gen, results) + "Zebracornia"
         try:
             PM.build(now, str(tmp), str(site))
         except SystemExit:
             raised = True
         finally:
-            PM._ACCOUNT_WORDS.clear()
+            PM.render_index = real
     check(raised, "a leaking index page raises SystemExit")
     check((site / "fleet.html").read_text() == "OLD_FLEET_CONTENT",
           "when the index leaks, existing monitor files are not overwritten")
@@ -369,7 +293,6 @@ def test_push_and_readback(tmp):
 
     with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
             patch.object(PM, "run_json", fake_run_json), patch.object(PM.time, "time", lambda: now):
-        PM._ACCOUNT_WORDS.clear()
         # 1. rsync failure -> no pushed.json, main exits 3 with cause in last_push.json
         with patch.object(PM.subprocess, "run", rsync_fail):
             ok, line = PM.push(str(site), now, str(state_dir))
@@ -446,7 +369,6 @@ def test_untracked_import_failure_blocks_build(tmp):
     raised = False
     with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", fail_import), \
             patch.object(PM, "run_json", fake_run_json):
-        PM._ACCOUNT_WORDS.clear()
         try:
             PM.build(now, str(tmp), str(site))
         except ImportError:
@@ -471,15 +393,9 @@ def test_real_untracked_filter_loads():
         print("UNMEASURED Lodestar untracked filter not importable here: %s" % type(e).__name__)
 
 
-def t_every_forbidden_kind_is_scrubbed():
-    test_each_kind()
-
-
-def t_ordinary_text_is_kept():
-    test_no_false_alarms()
-
-
-def t_a_page_with_a_leak_is_withheld():
+def t_untracked_projects_are_never_named():
+    test_untracked_lines_only()
+    _in_tmp(test_build)
     _in_tmp(test_leak_withholds_page)
     _in_tmp(test_index_leak_writes_nothing)
 
@@ -499,13 +415,9 @@ def t_the_untracked_filter_must_load():
 
 
 def main():
-    t_every_forbidden_kind_is_scrubbed()
-    t_ordinary_text_is_kept()
-    t_pages_show_allowlisted_fields_only()
-    t_fleet_is_augurs_card()
-    t_code_is_the_treemap()
+    t_pages_are_not_filtered()
+    t_untracked_projects_are_never_named()
     t_solo_reads_the_run_each_machine_runs()
-    t_a_page_with_a_leak_is_withheld()
     t_unreadable_source_reads_could_not_look()
     t_pages_refresh_and_go_stale()
     t_crawlers_are_asked_to_stay_out()

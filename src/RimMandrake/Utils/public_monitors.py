@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """public_monitors.py: the PUBLIC monitor pages (Fleet Now, Solo Now, Code Status Now, Mods Now, Ops Now), made by a
-program with no model, every text line passed through one scrub, then pushed to the public web folder.
+program with no model, each from its source as it is, then pushed to the public web folder.
 
 Boundary page: design/specs/2026-12-18-public-monitors/boundary.md. Order: the user's of 2026-12-18 (item
 RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS_TO_PUBLIC_WEB). The pages are PUBLIC: anyone reads them with no login.
@@ -9,12 +9,11 @@ RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS_TO_PUBLIC_WEB). The pages are PUBLI
     python3 src/RimMandrake/Utils/public_monitors.py --no-push  the same without the push and the read-back
 
 What it reads (each a source; one that cannot be read shows COULD NOT LOOK with its cause, never an old panel):
-    fleet  $AUGUR_HOME/dashboard/FLEET_NOW.md (Augur's own card, published as it is drawn, every text through the scrub;
-           the owner's order of 2026-12-18 ~3:00 PM PT: "Fleet Now could have just published precisely what FLEET_NOW.md
-           shows"), with $AUGUR_HOME/live/snapshot.json for the account names the scrub must replace
+    fleet  $AUGUR_HOME/dashboard/FLEET_NOW.md, published as it is (the owner's order of 2026-12-18 ~3:00 PM PT:
+           "Fleet Now could have just published precisely what FLEET_NOW.md shows")
     solo   $HANSOLO_HOME/harness/now.py --json for the run THIS machine runs (its loop.json names the host), here and on
            each RM_PUBLIC_MONITORS_SOLO_REMOTES host (Name=sshtarget,...)
-    code   $RM_DATA_ROOT/conductor/CODEBASE_NOW.json, drawn as CODEBASE_NOW's own treemap (codebase_now.render)
+    code   $RM_DATA_ROOT/conductor/CODEBASE_NOW.json, drawn as CODEBASE_NOW's own page (codebase_now.render)
     mods   maturation_now.py --json (kept for MODS_EVERY_S, because one gather costs about 25 s)
     ops    $RM_DATA_ROOT/ops_watch/digest.json
 What it writes: $RM_DATA_ROOT/public_monitors/site/ (index.html, one page per monitor, status.json, robots.txt,
@@ -22,11 +21,9 @@ What it writes: $RM_DATA_ROOT/public_monitors/site/ (index.html, one page per mo
 $RM_PUBLIC_MONITORS_URL/status.json; only a read-back that shows this pass's stamp writes
 $RM_DATA_ROOT/public_monitors/pushed.json (the deadman reading: a stale public page goes red there).
 
-THE PUBLIC FILTER. Pages are built from an allowlist of fields; every text that reaches a page goes through scrub();
-then leaks() reads every line of every page, and a page with any leak left is not written: it is replaced by a
-COULD NOT LOOK page naming the leak's kind (never its text). Left off on purpose: account names and per-account quota,
-project names other than RimMandrake and HanSolo, agent-written progress text, the owner's inbox and words, token
-and spend figures, plans, pids, session ids, commands, hostnames, ports and paths.
+NO FILTER (the owner's order, 2026-12-18 ~4:30 PM PT: "DO NOT FILTER ANYTHING IN THESE WEB PAGES! Nobody is going
+to discover them. NO FILTERING/CHANGES."): each page shows its source as it is. The one rule kept is the standing
+global rule that an untracked project is never named: such a line reads [withheld], and leaks() reads only that.
 """
 import argparse
 import html
@@ -52,100 +49,11 @@ PAGES = [("fleet", "Fleet Now", "what is running on each machine, the games, the
          ("code", "Code Status Now", "how much of the RimMandrake code is read clean"),
          ("mods", "Mods Now", "each RimMandrake mod in the Maturation Pipeline: stage, bars met"),
          ("ops", "Ops Now", "open alarms and flags of the pipeline's health watch")]
-PUBLIC_PROJECTS = {"RimMandrake", "HanSolo"}
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# The one scrub, and the one gate after it
+# The one rule kept: an untracked project is never named
 # ----------------------------------------------------------------------------------------------------------------
-
-# Each kind: (name, pattern, replacement). Order matters: emails before hosts, URLs before hosts, paths before words.
-_TLDS = r"(?:com|net|org|io|gov|edu|dev|app|ai|us|local|lan|internal|cloud|co|uk|info|biz|me)"
-KINDS = [
-    ("email", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "[email]"),
-    ("url", re.compile(r"\b(?:https?|ftp|sftp|ssh|file)://\S+", re.I), "[link]"),
-    ("ipv4", re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"), "[ip]"),
-    ("ipv6", re.compile(
-        r"(?:(?<![\w:])(?:[0-9a-f]{1,4}:){4,7}[0-9a-f]{1,4}(?![\w:])"
-        r"|(?<![\w:])(?=[0-9a-f:]*\d)(?:(?:[0-9a-f]{1,4}:){1,6}:(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,5})?"
-        r"|::(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})(?![\w:]))", re.I), "[ip]"),
-    ("host", re.compile(r"\b[\w-]+(?:\.[\w-]+)*\." + _TLDS + r"\b", re.I), "[host]"),
-    ("port", re.compile(r"(?:\bport\s+\d{2,5}\b|(?<=[A-Za-z\]]):\d{2,5}\b(?![:\d]))", re.I), "[port]"),
-    ("secret", re.compile(r"\b(?:sk-[\w-]{10,}|ghp_\w{10,}|gho_\w{10,}|github_pat_\w{10,}|xox[abprs]-[\w-]{10,}|"
-                          r"AKIA[0-9A-Z]{12,}|AIza[\w-]{20,}|eyJ[\w-]{10,}\.[\w-]{10,})"), "[secret]"),
-    ("uuid", re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.I), "[id]"),
-    ("longtoken", re.compile(r"\b(?=[A-Za-z0-9+/=]*\d)(?=[A-Za-z0-9+/=]*[A-Za-z])[A-Za-z0-9+/=]{32,}"), "[secret]"),
-    ("path", re.compile(r"(?:(?<![\w.])/(?:home|mnt|Users|root|tmp|var|etc|opt|srv)/[^\s'\"<>|,;]*"
-                        r"|\b[A-Za-z]:\\[^\s'\"<>|,;]*)"), "[path]"),
-    ("money", re.compile(r"(?:[$€£]\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:USD|dollars?)\b)", re.I), "[amount]"),
-    ("phone", re.compile(r"(?<!\d)(?:\+?1[-. ]?)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)"), "[phone]"),
-    ("pid", re.compile(r"\bpid\s*[:=]?\s*\d+\b", re.I), "pid"),
-    ("budget", re.compile(r"\b(?:budget|salary|salaries|cost rate|invoice|price)\b[^.;|]*", re.I), "[withheld]"),
-]
-# A line with one of these words is withheld whole: JPL infrastructure, funding, the owner's words.
-WITHHOLD = re.compile(r"(?:\b(?:jpl|nasa|genai|cui|itar|ear99|funding|proposal|his words|owner said)\b|\bsaid:)", re.I)
-# Other people's names become the machine nickname; Steve1..3 and SteveDesktop are names of machines and games.
-PEOPLE = [(re.compile(r"\bSteven?\b", re.I), "SteveDesktop"), (re.compile(r"\b(?:sjlewis|Lewis)\b", re.I), "SteveDesktop")]
-# Account names known from config (env RM_PUBLIC_MONITORS_ACCOUNT_WORDS, comma list) and from the live readings.
-_ACCOUNT_WORDS = set(w.strip() for w in os.environ.get("RM_PUBLIC_MONITORS_ACCOUNT_WORDS", "").split(",") if w.strip())
-
-
-def set_account_words(words):
-    """Add account names read this pass (the accounts rows, the ops kpi keys) to the scrub's word list."""
-    for w in words:
-        w = (w or "").strip()
-        if len(w) >= 3:
-            _ACCOUNT_WORDS.add(w)
-
-
-_PROJECT_WORDS = set()
-_PLAN_WORDS = set()   # a subscription plan's name (the Codex plan) reads "a plan"
-
-
-def set_project_words(words):
-    """Names of other projects (Lodestar's registry) that a copied card may show: they read "another project"."""
-    for w in words:
-        w = (w or "").strip()
-        if len(w) >= 4 and w not in PUBLIC_PROJECTS:
-            _PROJECT_WORDS.add(w)
-
-
-def registry_projects():
-    """-> the project names of Lodestar's registry (first column of its table), or [] when it cannot be read."""
-    p = os.path.join(os.path.expanduser(os.environ.get("LODESTAR_HOME", "~/dev/Lodestar")), "sync", "registry.md")
-    try:
-        text = open(p, encoding="utf-8").read()
-    except OSError:
-        return []
-    return [m.group(1) for m in re.finditer(r"^\|\s*([A-Za-z][\w.-]+)\s*\|\s*~/", text, re.M)]
-
-
-def scrub_markup(fragment):
-    """Scrub a copied card (SVG): every text node and every attribute value goes through scrub(); the markup stays.
-    A project word becomes "another project". The gate (leaks) then reads the text of the result."""
-    def words(s):
-        for w in sorted(_ACCOUNT_WORDS, key=len, reverse=True):   # before PEOPLE: an account is not a person
-            s = re.sub(r"(?<![A-Za-z])" + re.escape(w) + r"(?![A-Za-z])", "an account", s, flags=re.I)
-        s = re.sub(r"--session-id\s+\S+", "--session-id [id]", s)
-        for w in sorted(_PLAN_WORDS, key=len, reverse=True):
-            s = re.sub(r"(?<![A-Za-z])" + re.escape(w) + r"(?![A-Za-z])", "a plan", s, flags=re.I)
-        s = scrub(s)
-        for w in sorted(_PROJECT_WORDS, key=len, reverse=True):
-            s = re.sub(r"(?<![A-Za-z])" + re.escape(w) + r"(?![A-Za-z])", "another project", s, flags=re.I)
-        return s
-
-    def text_node(m):
-        raw = html.unescape(m.group(1))
-        return ">" + html.escape(words(raw), quote=False) + "<"
-
-    def attr(m):
-        v = html.unescape(m.group(2))
-        if re.fullmatch(r"[-\d.,% #a-zA-Z()]*", v) and not any(c.isalpha() for c in v.replace("px", "")):
-            return m.group(0)   # numbers, colours, points: nothing to scrub
-        return '%s="%s"' % (m.group(1), html.escape(words(v), quote=True))
-    out = re.sub(r">([^<]+)<", text_node, fragment)
-    return re.sub(r'([\w:-]+)="([^"]*)"', attr, out)
-
 
 def _untracked_mod():
     """Lodestar's untracked filter. A filter that cannot load is a refusal (the page is not written), never a pass."""
@@ -157,55 +65,29 @@ def _untracked_mod():
 
 
 def scrub(text):
-    """-> the text with every forbidden kind replaced or the line withheld. Pure apart from the untracked lookup.
-    Works line by line: a line naming an untracked project, JPL, funding or the owner's words becomes '[withheld]'."""
-    out = []
+    """-> the text unchanged, except that a line naming an untracked project is withheld. The owner's order of
+    2026-12-18 ~4:30 PM PT: "DO NOT FILTER ANYTHING IN THESE WEB PAGES! Nobody is going to discover them. NO
+    FILTERING/CHANGES." The one rule kept is the standing global rule that never names an untracked project."""
     unt = _untracked_mod()
-    for line in str(text if text is not None else "").split("\n"):
-        if WITHHOLD.search(line) or unt.is_untracked_text(line):
-            out.append("[withheld]")
-            continue
-        for _name, rx, rep in KINDS:
-            line = rx.sub(rep, line)
-        for rx, rep in PEOPLE:
-            line = rx.sub(rep, line)
-        for w in sorted(_ACCOUNT_WORDS, key=len, reverse=True):
-            line = re.sub(r"(?<![A-Za-z])" + re.escape(w) + r"(?![A-Za-z])", "an account", line, flags=re.I)
-        out.append(line)
-    return "\n".join(out)
+    return "\n".join("[withheld]" if unt.is_untracked_text(line) else line
+                      for line in str(text if text is not None else "").split("\n"))
 
 
-PATHLIKE = re.compile(r"[\w.+@-]+(?:/[\w.+@-]+)+")
-
-
-def leaks(page, allow=None, keep_scripts=False):
-    """-> [(line number, kind)] of anything forbidden still on a rendered page (markup included). Names no text.
-    allow: strings that are public by construction (the public repo's own tracked file paths, for Code Status Now);
-    a path-like run equal to one of them is not read. keep_scripts: read <script> blocks too (a page whose script
-    carries data, the treemap's tree)."""
-    found = []
+def leaks(page):
+    """-> [(line number, "untracked project")] for each line of the page that names an untracked project. Nothing else
+    is read (the owner's order of 2026-12-18: no filtering)."""
     unt = _untracked_mod()
-    # The <style> and <script> blocks are this program's constants (no data enters them but the stamp's digits): blank
-    # them, keeping their line count so the numbers still point at the page's lines.
-    blank = r"<(style)\b[^>]*>.*?</\1>" if keep_scripts else r"<(style|script)\b[^>]*>.*?</\1>"
-    page = re.sub(blank, lambda m: "\n" * m.group(0).count("\n"), page, flags=re.S)
-    for i, line in enumerate(page.split("\n"), 1):
-        body = re.sub(r"<[^>]+>", " ", line)
-        if allow:
-            body = PATHLIKE.sub(lambda m: " " if m.group(0) in allow else m.group(0), body)
-        for name, rx, _rep in KINDS:      # no replacement text matches its own kind, so a hit is a real leak
-            if rx.search(body):
-                found.append((i, name))
-        if WITHHOLD.search(body):
-            found.append((i, "withheld word"))
-        if unt.is_untracked_text(body):
-            found.append((i, "untracked project"))
-        if any(rx.search(body) for rx, _ in PEOPLE):
-            found.append((i, "person's name"))
-        for w in _ACCOUNT_WORDS:
-            if re.search(r"(?<![A-Za-z])" + re.escape(w) + r"(?![A-Za-z])", body, re.I):
-                found.append((i, "account name"))
-    return found
+    return [(i, "untracked project") for i, line in enumerate(page.split("\n"), 1)
+            if unt.is_untracked_text(re.sub(r"<[^>]+>", " ", line))]
+
+
+def scrub_markup(fragment):
+    """A copied page, unchanged except that a text node or attribute naming an untracked project is withheld."""
+    unt = _untracked_mod()
+    out = re.sub(r">([^<]+)<", lambda m: ">[withheld]<" if unt.is_untracked_text(html.unescape(m.group(1)))
+                 else m.group(0), fragment)
+    return re.sub(r'([\w:-]+)="([^"]*)"', lambda m: '%s="[withheld]"' % m.group(1)
+                  if unt.is_untracked_text(html.unescape(m.group(2))) else m.group(0), out)
 
 
 def T(s):
@@ -280,29 +162,20 @@ def model_family(m):
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# Gatherers: each -> a dict of allowlisted fields only
+# Gatherers
 # ----------------------------------------------------------------------------------------------------------------
 
 def gather_fleet(now):
-    """Augur's FLEET_NOW card as it is drawn (the owner's order, 2026-12-18), every text and attribute scrubbed."""
-    snap, _ = read_json(os.path.join(env_path("AUGUR_HOME"), "live", "snapshot.json"))
-    fleet = (snap or {}).get("fleet") or {}
-    set_account_words([a.get("account") for a in (fleet.get("accounts") or {}).get("rows") or []]
-                      + [(fleet.get("live_account") or {}).get("account")])
-    set_project_words(registry_projects())
-    plan = (fleet.get("codex") or {}).get("plan")
-    if plan and len(str(plan)) >= 3:
-        _PLAN_WORDS.add(str(plan))
+    """Augur's FLEET_NOW page as it is (the owner's orders, 2026-12-18)."""
     p = os.path.join(env_path("AUGUR_HOME"), "dashboard", "FLEET_NOW.md")
     try:
         text = open(p, encoding="utf-8").read()
         written = os.path.getmtime(p)
     except OSError as e:
         return {"could_not": "FLEET_NOW.md: %s" % (e.strerror or type(e).__name__)}
-    m = re.search(r"<svg\b.*?</svg>", text, re.S)
-    if not m:
+    if "<svg" not in text:
         return {"could_not": "FLEET_NOW.md holds no card"}
-    return {"svg": scrub_markup(m.group(0)), "written": written}
+    return {"svg": scrub_markup(text), "written": written}
 
 
 # The run this machine runs: a HanSolo clone holds every machine's runs (the sync merges them), so the newest folder
@@ -359,16 +232,9 @@ def gather_solo(now):
     return {"rows": rows}
 
 
-def _subpaths(path):
-    """Every run of consecutive segments of a repo path joined by '/': the treemap draws collapsed folder names."""
-    seg = path.split("/")
-    return {"/".join(seg[i:j]) for i in range(len(seg)) for j in range(i + 1, len(seg) + 1)}
-
-
 def gather_code(now, state_dir=None):
-    """CODEBASE_NOW's own treemap page (the owner's order, 2026-12-18: the treemap version already existed), from its
-    facts file. The file paths are the PUBLIC repo's own tracked paths and stay; every reason text (review notes,
-    flag notes, page details) goes through the scrub; the clone path and the local links are taken out. Rendered
+    """CODEBASE_NOW's own treemap page (the owner's order, 2026-12-18: the treemap version already existed), drawn by
+    codebase_now.render from its facts file, as it is; only files under an untracked project are left out. Rendered
     once per census build (it is rebuilt daily) and kept in state_dir."""
     import codebase_now as CN   # noqa: E402  the page's own renderer, so the public copy is the same picture
     p = os.path.join(env_path("RM_DATA_ROOT"), "conductor", "CODEBASE_NOW.json")
@@ -378,30 +244,13 @@ def gather_code(now, state_dir=None):
     cache = os.path.join(state_dir, "code_cache.json") if state_dir else None
     if cache:
         c, _ = read_json(cache)
-        if c and c.get("built") == d.get("built") and c.get("v") == 3:
+        if c and c.get("built") == d.get("built") and c.get("v") == 4:
             return c
     unt = _untracked_mod()
-    files, allow = [], set()
-    for f in d.get("files") or []:
-        path = f.get("path") or ""
-        if not path or unt.is_untracked_text(path):
-            continue
-        g = dict(f)
-        for k in ("why", "flag_why", "page_detail"):
-            if g.get(k):
-                g[k] = scrub(re.sub(r"\s+", " ", str(g[k])))
-        files.append(g)
-        allow |= _subpaths(path)
-    facts = dict(d, files=files, root="the dispatch clone", blind_pages=[scrub(x) for x in d.get("blind_pages") or []],
-                 causes=[scrub(x) for x in d.get("causes") or []])
-    doc = CN.render(facts, "the conductor folder")
-    doc = doc.replace(CN.PX.crossref_html("codebase"), "")
-    doc = re.sub(r'<p class="sub">Page: <code>.*?</p>', "", doc, flags=re.S)
+    files = [f for f in d.get("files") or [] if f.get("path") and not unt.is_untracked_text(f["path"])]
+    doc = CN.render(dict(d, files=files), r"D:\ClaudeWork\rimmandrake\conductor")
     doc = doc.replace('content="900"', 'content="%d"' % CADENCE_S)
-    # The gate reads the census page once per census build (it reads ~56k lines; 189 s on Archmagi, measured
-    # 2026-12-18), and each pass then gates only what it adds (the nav, the stamp, the STALE clock).
-    gate = sorted({k for _, k in leaks(code_gate_text(doc, allow), allow=allow, keep_scripts=True)})
-    out = {"v": 3, "built": d.get("built"), "doc": doc, "allow": sorted(allow), "gate_kinds": gate}
+    out = {"v": 4, "built": d.get("built"), "doc": doc}
     if cache:
         write_atomic(cache, json.dumps(out))
     return out
@@ -438,22 +287,15 @@ def gather_ops(now):
     if d is None:
         return {"could_not": "digest.json: %s" % why}
     kpis = d.get("kpis") or {}
-    per_account = set()
-    for k in kpis:
-        parts = k.split(".")
-        if parts[0] == "accounts" and len(parts) > 2:
-            per_account.add(parts[1])
-    set_account_words(per_account)
 
     def public_key(k):
-        parts = (k or "").split(".")
-        return not (parts and parts[0] == "accounts" and len(parts) > 2)
+        return True   # the owner's order of 2026-12-18: no filtering
     alarms = [{"key": k, "state": a.get("state"), "since": a.get("since")}
               for k, a in (d.get("alarms") or {}).items() if public_key(k.split(":")[-1])]
     flags = [{"key": f.get("key"), "rule": f.get("rule"), "detail": f.get("detail"), "since": f.get("since")}
              for f in d.get("flags") or [] if public_key(f.get("key"))]
     rows = [{"key": k, "v": v.get("v"), "unit": v.get("unit"), "m": v.get("m")}
-            for k, v in sorted(kpis.items()) if public_key(k) and not k.startswith(("spend", "cost"))]
+            for k, v in sorted(kpis.items())]
     return {"t": d.get("t"), "alarms": alarms, "flags": flags, "kpis": rows,
             "withheld_alarms": len(d.get("alarms") or {}) - len(alarms)}
 
@@ -509,8 +351,7 @@ def num(v, fmt="%.0f", unit=""):
 def render_fleet(f, now):
     if f.get("could_not"):
         return cnl("Augur's fleet card", f["could_not"])
-    return ('<p class="m">Augur\'s FLEET_NOW card as it is drawn on Archmagi, written %s ago. Account names read "an '
-            'account", other projects "another project", and addresses, pids and session ids are taken out.</p>'
+    return ('<p class="m">Augur\'s FLEET_NOW page as it is on Archmagi, written %s ago.</p>'
             '<div style="max-width:1040px">%s</div>' % (T(age(now - f["written"])), f["svg"]))
 
 
@@ -547,34 +388,6 @@ def render_code(c, now):
 CODE_DOC = ""   # marks a body that is a whole document (build() publishes it as it is)
 
 
-def code_gate_text(doc, allow):
-    """-> the Code Status document as the gate reads it: the two script constants of codebase_now (no data) are
-    dropped, and the treemap's tree (JSON) is parsed and replaced by its strings one a line, each public path or
-    name dropped. Parsing, not a regex, so an escaped quote cannot shift what is read."""
-    import codebase_now as CN   # noqa: E402
-    doc = doc.replace(CN.STALE_JS, "").replace(CN.CLICK_JS, "")
-    m = re.search(r'<script type="application/json" id="tree">(.*?)</script>', doc, re.S)
-    if not m:
-        return doc
-    out = []
-
-    def walk(n):
-        if isinstance(n, dict):
-            for v in n.values():
-                walk(v)
-        elif isinstance(n, list):
-            for v in n:
-                walk(v)
-        elif isinstance(n, str) and n not in allow:
-            out.append(n.replace("\n", " "))
-    try:
-        walk(json.loads(m.group(1)))
-    except ValueError:
-        out.append("[the tree could not be parsed: unreadable]")
-        return doc[:m.start()] + "\n".join(out) + doc[m.end():]
-    return doc[:m.start()] + "\n".join(out) + doc[m.end():]
-
-
 def render_mods(m, now):
     if m.get("could_not"):
         return cnl("the mods' pipeline state", m["could_not"])
@@ -594,9 +407,6 @@ def render_ops(o, now):
     parts.append(table(["alarm", "state", "since (UTC)"], [[T(a["key"]), T(a["state"]), T(a["since"])]
                                                             for a in o["alarms"]]) if o["alarms"]
                  else '<p class="m">No public alarm open.</p>')
-    if o.get("withheld_alarms"):
-        parts.append('<p class="m">%d alarm(s) about a single account are left off this page.</p>'
-                     % o["withheld_alarms"])
     parts.append("<h2>OPEN FLAGS</h2>")
     parts.append(table(["reading", "rule", "detail", "since (UTC)"], [[T(f["key"]), T(f["rule"]), T(f["detail"]),
                                                                        T(f["since"])] for f in o["flags"]]))
@@ -611,8 +421,7 @@ def render_index(gen, results):
     for key, title, q in PAGES:
         rows.append(['<a href="%s.html">%s</a>' % (key, html.escape(title)), html.escape(q), T(results.get(key, ""))])
     body = "<h2>MONITORS</h2>" + table(["page", "what it answers", "this pass"], rows) + (
-        '<p class="m">These pages are public. They leave off account names, per-account quota, project names other '
-        'than RimMandrake and HanSolo, agent-written text, spend and every address.</p>')
+        '<p class="m">Each page shows its source as it is on Archmagi.</p>')
     return page("index", "RimMandrake monitors", "the public status pages of the RimMandrake agent factory", gen, body)
 
 
@@ -632,7 +441,7 @@ def build(now, state_dir, site):
     gatherers = {"fleet": gather_fleet, "solo": gather_solo, "code": lambda t: gather_code(t, state_dir),
                  "mods": lambda t: gather_mods(t, state_dir), "ops": gather_ops}
     renderers = {"fleet": render_fleet, "solo": render_solo, "code": render_code, "mods": render_mods, "ops": render_ops}
-    for key, fn in gatherers.items():     # every source first: each adds the account names it saw to the scrub
+    for key, fn in gatherers.items():
         try:
             data[key] = fn(now)
         except SystemExit:
@@ -652,16 +461,11 @@ def build(now, state_dir, site):
         whole = key == "code" and isinstance(data.get("code"), dict) and not data["code"].get("could_not") \
             and gathered[key].lstrip().startswith("<!DOCTYPE")
         text = gathered[key] if whole else page(key, title, q, now, gathered[key])
-        if whole:
-            c = data["code"]
-            added = render_code(dict(c, doc="<html><head></head><body></body></html>"), now)
-            bad = [(0, k) for k in c["gate_kinds"]] + leaks(added)
-        else:
-            bad = leaks(text)
+        bad = leaks(text)
         if bad:
             kinds = sorted({k for _, k in bad})
-            text = page(key, title, q, now, cnl("this monitor", "the public filter found %s on the page, so it was not "
-                                                "published" % ", ".join(kinds)))
+            text = page(key, title, q, now, cnl("this monitor", "the page named an untracked project (%s), so it was "
+                                                "not published" % ", ".join(kinds)))
             results[key] = "withheld: " + ", ".join(kinds)
         else:
             results[key] = "made"
