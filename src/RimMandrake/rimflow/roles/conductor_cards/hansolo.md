@@ -49,6 +49,9 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
 
 ## Games and walks
 
+- Every walk follows `~/hansolo/SOLOWALK.md`: in-game board (capabilities ACCEPTED/WORKING/FUTURE, passes, decide,
+  issues) and numbered station signs, from the run's `outbox/walk_plan.json`, fresh-read before he sees it.
+
 - The user walks on ArchBig (C:) and ArchSmall (D:) only. Steve1-3 build and review, and their walks come over by
   `walk_port.py`.
 - A review holds its game for hours. Free a game by asking the run through its inbox or by `stop_run.sh`; never take
