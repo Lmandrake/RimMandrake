@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0321-63957843",
+ "record_path": "conversations/2026-11-28-0321-63957843.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:40:09-0800",
+   "seconds": 73.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "890c22ead80cac495342672afb1c4cab0b8d98b128e3e1b5dd417c7298bcd132",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- **Floating shadow:** at a low sun the crown's shadow lands 16 cells from the tree and nothing on the ground joins it to the trunk. Should the trunk's shadow be drawn too?\", \"line\": 402},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Build clean, all tests green. Adding a `--previous-as` option so one reading can hold both the dense-forest cost run and the sparse review run. Then redeploy and run both.\", \"line\": 284},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"My last edit script failed on a leftover line before it wrote anything. The range I replace already includes `FlushShadow`, so I'm dropping that step and re-running.\", \"line\": 265},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I built the greatbole's drawn crown shadow and it passes in the game, but the item stays open. What is left is your ruling on the review save, which is the pass at your walk.\", \"line\": 390}\n },\n \"work_kind\": {\"design_and_inspiration\": 5, \"coding_and_implementation\": 35, \"testing_and_debugging\": 45, \"pipeline\": 15, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"greatbole rendered crown shadow\",\n  \"max-blend shadow layer rewrite\",\n  \"live game shadow performance testing\",\n  \"ArchSmall deployment and review save\",\n  \"RimFlow ticket publishing and ledger\"\n ],\n \"presence\": {\"value\": \"user_away\", \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\", \"line\": 12},\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red for the reason (\\\"they stack\\\", alpha 2), green with max. Now rewriting the drawer around one shadow-layer texture.\", \"line\": 259},\n  {\"who\": \"agent\", \"text\": \"Dense run passes: 150 drawn, one layer, about 1.2 µs per frame to draw, and an 11 ms rebuild each time the grid recomputes. Looking at the shot.\", \"line\": 293},\n  {\"who\": \"agent\", \"text\": \"I built the greatbole's drawn crown shadow and it passes in the game, but the item stays open. What is left is your ruling on the review save, which is the pass at your walk.\", \"line\": 390}\n ],\n \"project_state\": \"The project is running an automated RimFlow worker pipeline with live RimWorld test instances, where a detached agent built, rewrote, benchmarked, and deployed a single-layer rendered crown shadow experiment for the greatbole while leaving final visual approval to Lukas and noting pre-existing stale heat fields in three held biome mods.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1d1c11753a59b021d923479be36241d4d54c72834798fe1592c4b897804c2fdb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Floating shadow:** at a low sun the crown's shadow lands 16 cells from the tree and nothing on the ground joins it to the trunk. Should the trunk's shadow be drawn too?",
+    "line": 402
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Build clean, all tests green. Adding a `--previous-as` option so one reading can hold both the dense-forest cost run and the sparse review run. Then redeploy and run both.",
+    "line": 284
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My last edit script failed on a leftover line before it wrote anything. The range I replace already includes `FlushShadow`, so I'm dropping that step and re-running.",
+    "line": 265
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I built the greatbole's drawn crown shadow and it passes in the game, but the item stays open. What is left is your ruling on the review save, which is the pass at your walk.",
+    "line": 390
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 45,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "greatbole rendered crown shadow",
+   "max-blend shadow layer rewrite",
+   "live game shadow performance testing",
+   "ArchSmall deployment and review save",
+   "RimFlow ticket publishing and ledger"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red for the reason (\"they stack\", alpha 2), green with max. Now rewriting the drawer around one shadow-layer texture.",
+    "line": 259
+   },
+   {
+    "who": "agent",
+    "text": "Dense run passes: 150 drawn, one layer, about 1.2 µs per frame to draw, and an 11 ms rebuild each time the grid recomputes. Looking at the shot.",
+    "line": 293
+   },
+   {
+    "who": "agent",
+    "text": "I built the greatbole's drawn crown shadow and it passes in the game, but the item stays open. What is left is your ruling on the review save, which is the pass at your walk.",
+    "line": 390
+   }
+  ],
+  "project_state": "The project is running an automated RimFlow worker pipeline with live RimWorld test instances, where a detached agent built, rewrote, benchmarked, and deployed a single-layer rendered crown shadow experiment for the greatbole while leaving final visual approval to Lukas and noting pre-existing stale heat fields in three held biome mods."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:40:09-0800",
+ "seconds": 73.2,
+ "state": "good"
+}

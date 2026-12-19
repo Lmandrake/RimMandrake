@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0924-bf049f1b",
+ "record_path": "conversations/2026-11-28-0924-bf049f1b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:59:01-0800",
+   "seconds": 70.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1d8f1f88dffb64c596d3b5566c8acc3eec0b14b4627b47bca987def6b955d90b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"All five readers are done. Three groups changed C# (ladder parity, pit relief floor wedges, wash search). Next I check the diffs, build the DLL once, run the touched tests, then commit each fix.\", \"line\": 120},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The hook blocked the general-purpose agent type, so I'm relaunching the five readers as rm-builder (Opus).\", \"line\": 49},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All ten fresh-reader tickets in bundle WB-pipeline-read-other-20261128-092015 are done. The 17 FlowWorks files were each read once by five fresh Opus readers. Four real faults turned up, and each was fixed test first: a test was written, seen failing, then passing after the fix.\", \"line\": 224}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks fresh-reader code review\",\n  \"C# and XML bug fixes\",\n  \"Pit relief water layer fix\",\n  \"ArchSmall live game verification\",\n  \"Parallel subagent ticket bundle\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Planning the reads: 17 FlowWorks files, about 13,000 lines. I'll split them across five fresh-reader subagents that run in parallel.\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"126/126 C# cases and all four Python selftests pass. Committing the XML fix first, then the three C# fixes together with the DLL.\",\n   \"line\": 138\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Live:** run on ArchSmall with the FlowWorks small list. The mod loaded with no errors and the ladder rule is present on a live race. WATER_ONE_SURFACE_LIVE passed all four rules on the owner's walk save after the wedge fix. The live row is recorded (7dcaa9b7b9).\",\n   \"line\": 237\n  }\n ],\n \"project_state\": \"The FlowWorks mod is in an active review and stabilization phase, with an autonomous agent pipeline running parallel fresh-reader audits, landing test-first bug fixes, and verifying them in offline self-tests and live RimWorld sessions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "026a70ece8beb3c0508b9515af28c088d34f8c8027596f27e795782359d79fea",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All five readers are done. Three groups changed C# (ladder parity, pit relief floor wedges, wash search). Next I check the diffs, build the DLL once, run the touched tests, then commit each fix.",
+    "line": 120
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The hook blocked the general-purpose agent type, so I'm relaunching the five readers as rm-builder (Opus).",
+    "line": 49
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All ten fresh-reader tickets in bundle WB-pipeline-read-other-20261128-092015 are done. The 17 FlowWorks files were each read once by five fresh Opus readers. Four real faults turned up, and each was fixed test first: a test was written, seen failing, then passing after the fix.",
+    "line": 224
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 50,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks fresh-reader code review",
+   "C# and XML bug fixes",
+   "Pit relief water layer fix",
+   "ArchSmall live game verification",
+   "Parallel subagent ticket bundle"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Planning the reads: 17 FlowWorks files, about 13,000 lines. I'll split them across five fresh-reader subagents that run in parallel.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "126/126 C# cases and all four Python selftests pass. Committing the XML fix first, then the three C# fixes together with the DLL.",
+    "line": 138
+   },
+   {
+    "who": "agent",
+    "text": "- **Live:** run on ArchSmall with the FlowWorks small list. The mod loaded with no errors and the ladder rule is present on a live race. WATER_ONE_SURFACE_LIVE passed all four rules on the owner's walk save after the wedge fix. The live row is recorded (7dcaa9b7b9).",
+    "line": 237
+   }
+  ],
+  "project_state": "The FlowWorks mod is in an active review and stabilization phase, with an autonomous agent pipeline running parallel fresh-reader audits, landing test-first bug fixes, and verifying them in offline self-tests and live RimWorld sessions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:59:01-0800",
+ "seconds": 70.6,
+ "state": "good"
+}

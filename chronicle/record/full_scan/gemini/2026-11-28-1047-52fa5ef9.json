@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1047-52fa5ef9",
+ "record_path": "conversations/2026-11-28-1047-52fa5ef9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:03:14-0800",
+   "seconds": 78.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ecb5d9fb48ec1062b189d8525459deca96321804973d724f7f1044e5944352c6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"To help avoid absurdities ladders should have max weight supported. Any creature attempting to use a ladder above this weight destroys the ladder with a letter and a crunching noise. This should include guant humanoids in heavy armor and gear as well as your elephant example.\",\n      \"line\": 878\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Second defect found, cleared and sent for repair** (`RIMMANDRAKE_REAP_DEAD_LANE_RUN_HOLDS_CLONE_AND_ITEM`). One review run never started, yet kept its working copy and blocked its ticket for 52 minutes. I ended that run by hand; the repair makes a program do it.\",\n      \"line\": 60\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- The scene then ran for about 52 seconds. Its own reading: one Skinflap in flight, the others not flying inside its window. That is the same weak result as on Nov 27, so the script still cannot judge; your eyes decide.\",\n      \"line\": 906\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Review map:** a fresh build places 91 of 91 stations, up from 90, and every hose lays. The two maze stations had failed because the staged hose reels faced into the maze wall. The mod was right and the staged scene was wrong.\",\n      \"line\": 773\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 55,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Overnight Conductor operations and pipeline repairs\",\n    \"FlowWorks bug fixes and review map\",\n    \"Direct Sun mountain shade design card\",\n    \"Skinflap live flight sitting on ArchBig\",\n    \"Ladder weight limit and fast-add mode\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Question card me. I am back at the keyboard. Can we do any walks soon?\",\n    \"line\": 814\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"**3:09 AM PST, fresh Conductor window.** You sent nothing after \\\"Going afk\\\", and nothing needs you tonight.\",\n      \"line\": 55\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"It's also hilarious so it's a good add. \\\"Omg my stupid mercenary tried to use the ladder and broke it!\\\" Or another way for raiders to accidentally strand themselves in a pit. It's all good. Implement that right now. No waiting.\",\n      \"line\": 878\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**9:08 AM PST. The take-off scene ran once on your \\\"go\\\", but I could not force the whole flock up. What do you see on ArchBig?**\",\n      \"line\": 902\n    }\n  ],\n  \"project_state\": \"The autonomous pipeline ran overnight repairing its own defects and grinding down FlowWorks and review tickets toward FlowWorks 0.1.0 acceptance, while Lukas returned in the morning to answer Direct Sun and biome cards, start a live Skinflap flight sitting, and fast-track a new ladder weight-limit mechanic.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a476bade18ae7cd0ffa4ed83b8fe287d84c781d6d14f626a87efdea1e6370aba",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "To help avoid absurdities ladders should have max weight supported. Any creature attempting to use a ladder above this weight destroys the ladder with a letter and a crunching noise. This should include guant humanoids in heavy armor and gear as well as your elephant example.",
+    "line": 878
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Second defect found, cleared and sent for repair** (`RIMMANDRAKE_REAP_DEAD_LANE_RUN_HOLDS_CLONE_AND_ITEM`). One review run never started, yet kept its working copy and blocked its ticket for 52 minutes. I ended that run by hand; the repair makes a program do it.",
+    "line": 60
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The scene then ran for about 52 seconds. Its own reading: one Skinflap in flight, the others not flying inside its window. That is the same weak result as on Nov 27, so the script still cannot judge; your eyes decide.",
+    "line": 906
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Review map:** a fresh build places 91 of 91 stations, up from 90, and every hose lays. The two maze stations had failed because the staged hose reels faced into the maze wall. The mod was right and the staged scene was wrong.",
+    "line": 773
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 20,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Overnight Conductor operations and pipeline repairs",
+   "FlowWorks bug fixes and review map",
+   "Direct Sun mountain shade design card",
+   "Skinflap live flight sitting on ArchBig",
+   "Ladder weight limit and fast-add mode"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Question card me. I am back at the keyboard. Can we do any walks soon?",
+   "line": 814
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**3:09 AM PST, fresh Conductor window.** You sent nothing after \"Going afk\", and nothing needs you tonight.",
+    "line": 55
+   },
+   {
+    "who": "user",
+    "text": "It's also hilarious so it's a good add. \"Omg my stupid mercenary tried to use the ladder and broke it!\" Or another way for raiders to accidentally strand themselves in a pit. It's all good. Implement that right now. No waiting.",
+    "line": 878
+   },
+   {
+    "who": "agent",
+    "text": "**9:08 AM PST. The take-off scene ran once on your \"go\", but I could not force the whole flock up. What do you see on ArchBig?**",
+    "line": 902
+   }
+  ],
+  "project_state": "The autonomous pipeline ran overnight repairing its own defects and grinding down FlowWorks and review tickets toward FlowWorks 0.1.0 acceptance, while Lukas returned in the morning to answer Direct Sun and biome cards, start a live Skinflap flight sitting, and fast-track a new ladder weight-limit mechanic."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:03:14-0800",
+ "seconds": 78.7,
+ "state": "good"
+}

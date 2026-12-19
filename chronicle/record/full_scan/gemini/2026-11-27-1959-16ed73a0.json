@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1959-16ed73a0",
+ "record_path": "conversations/2026-11-27-1959-16ed73a0.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:27:03-0800",
+   "seconds": 60.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9f9db5a9c6e9842dc40a27d3dd9360bb5f58c7efb326b7d9d94c4211ddaf208f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red for the reason named (4 fail; the numbered-lane case passes already). Now the fix.\", \"line\": 46},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The background publish was killed at the harness's 10-minute limit. Checking whether the commit landed.\", \"line\": 109},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Wrecked Machines readiness:** the list (`D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\readiness_wreckedmachines_20261126.md`) now reads READY on every stage. Row 23 was the last open row, and it could be read once the Designer locked 0.1.0:\", \"line\": 132}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"lane brief detection bug fix\",\n  \"Wrecked Machines pipeline readiness\",\n  \"in-game visit token spend check\",\n  \"spurious continuation run diagnosis\",\n  \"orphan git bundle verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking why this continuation launched: the previous run finished, but `left_open_continue.py` reads any brief that contains the word \\\"lane\\\" as a lane brief. That looks like a defect.\",\n   \"line\": 28\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The background publish was killed at the harness's 10-minute limit. Checking whether the commit landed.\",\n   \"line\": 109\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed `RIMMANDRAKE_READY_PIPELINE_FOR_WRECKED_MACHINES_HE_HOLDS_GO` (close 1683eed67c). This continuation should not have launched, and that fault is now fixed.\",\n   \"line\": 129\n  }\n ],\n \"project_state\": \"The RimMandrake pipeline readiness checklist for the Wrecked Machines 0.1.0 mod now reads READY on every stage with the mod carried in the live Fable build run, a spurious lane-continuation bug in left_open_continue.py has been fixed and published, and a pre-existing red stage-6 selftest remains tracked under an open ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "723cd94a7425b79e850abcf656e9865504213189d8c0eed989eaadb3fbc93cfe",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red for the reason named (4 fail; the numbered-lane case passes already). Now the fix.",
+    "line": 46
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The background publish was killed at the harness's 10-minute limit. Checking whether the commit landed.",
+    "line": 109
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Wrecked Machines readiness:** the list (`D:\\ClaudeWork\\rimmandrake\\conductor\\readiness_wreckedmachines_20261126.md`) now reads READY on every stage. Row 23 was the last open row, and it could be read once the Designer locked 0.1.0:",
+    "line": 132
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "lane brief detection bug fix",
+   "Wrecked Machines pipeline readiness",
+   "in-game visit token spend check",
+   "spurious continuation run diagnosis",
+   "orphan git bundle verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking why this continuation launched: the previous run finished, but `left_open_continue.py` reads any brief that contains the word \"lane\" as a lane brief. That looks like a defect.",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "The background publish was killed at the harness's 10-minute limit. Checking whether the commit landed.",
+    "line": 109
+   },
+   {
+    "who": "agent",
+    "text": "I closed `RIMMANDRAKE_READY_PIPELINE_FOR_WRECKED_MACHINES_HE_HOLDS_GO` (close 1683eed67c). This continuation should not have launched, and that fault is now fixed.",
+    "line": 129
+   }
+  ],
+  "project_state": "The RimMandrake pipeline readiness checklist for the Wrecked Machines 0.1.0 mod now reads READY on every stage with the mod carried in the live Fable build run, a spurious lane-continuation bug in left_open_continue.py has been fixed and published, and a pre-existing red stage-6 selftest remains tracked under an open ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:27:03-0800",
+ "seconds": 60.7,
+ "state": "good"
+}

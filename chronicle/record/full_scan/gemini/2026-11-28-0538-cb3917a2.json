@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0538-cb3917a2",
+ "record_path": "conversations/2026-11-28-0538-cb3917a2.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:47:10-0800",
+   "seconds": 82.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c98b9afdafefbf7f971b27af1b3b453b5a40a7dadd7c9690876f641cf4351b96",
+   "reask": false,
+   "raw": "```json\n{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- How tall does a mountain stand? The game keeps no height for a map after it is made, so any height is ours to invent.\", \"line\": 180},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The page has all its inputs now. I'm writing the admission page, the journal and the version record.\", \"line\": 110},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Step 5 is left open:** no command runs the Designer while that switch is off, because the switch covers every run on the mod, the Designer's included. A switch for the build stages only does not exist, and I did not build it.\", \"line\": 184},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Direct Sun is now in the Maturation Pipeline at intake, Design Version 0.1.0, switched off. It is published at bda9d44fc2, and nothing is uncommitted.\", \"line\": 168}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 65,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Direct Sun Maturation Pipeline admission\",\n  \"Tree and mountain shade audit\",\n  \"Pipe switch and Designer gating\",\n  \"Offline sun and shade selftests\",\n  \"Admission proposal and ticket notes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Measured: vanilla rock casts a shadow the same height as a wall (height 1), and our grid does the same, so mountain shade has no code. Now I'm counting the files, settings, tests and tickets.\",\n   \"line\": 51\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Direct Sun is now in the Maturation Pipeline at intake, Design Version 0.1.0, switched off. It is published at bda9d44fc2, and nothing is uncommitted.\",\n   \"line\": 168\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Step 5 is left open:** no command runs the Designer while that switch is off, because the switch covers every run on the mod, the Designer's included. A switch for the build stages only does not exist, and I did not build it.\",\n   \"line\": 184\n  }\n ],\n \"project_state\": \"Direct Sun has working sun-and-shade code with passing offline selftests across several mods (though mountain shade has no design or code yet), and has just been admitted into the Maturation Pipeline at intake (Design Version 0.1.0) and switched off awaiting Mandrake's design decisions and a Designer run.\"\n}\n```\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e34106aac125ba581ba68035b32fdb05f54bdbbf0e52ddaa2e6f4089ffc2518b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- How tall does a mountain stand? The game keeps no height for a map after it is made, so any height is ours to invent.",
+    "line": 180
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The page has all its inputs now. I'm writing the admission page, the journal and the version record.",
+    "line": 110
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Step 5 is left open:** no command runs the Designer while that switch is off, because the switch covers every run on the mod, the Designer's included. A switch for the build stages only does not exist, and I did not build it.",
+    "line": 184
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Direct Sun is now in the Maturation Pipeline at intake, Design Version 0.1.0, switched off. It is published at bda9d44fc2, and nothing is uncommitted.",
+    "line": 168
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Direct Sun Maturation Pipeline admission",
+   "Tree and mountain shade audit",
+   "Pipe switch and Designer gating",
+   "Offline sun and shade selftests",
+   "Admission proposal and ticket notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Measured: vanilla rock casts a shadow the same height as a wall (height 1), and our grid does the same, so mountain shade has no code. Now I'm counting the files, settings, tests and tickets.",
+    "line": 51
+   },
+   {
+    "who": "agent",
+    "text": "Direct Sun is now in the Maturation Pipeline at intake, Design Version 0.1.0, switched off. It is published at bda9d44fc2, and nothing is uncommitted.",
+    "line": 168
+   },
+   {
+    "who": "agent",
+    "text": "- **Step 5 is left open:** no command runs the Designer while that switch is off, because the switch covers every run on the mod, the Designer's included. A switch for the build stages only does not exist, and I did not build it.",
+    "line": 184
+   }
+  ],
+  "project_state": "Direct Sun has working sun-and-shade code with passing offline selftests across several mods (though mountain shade has no design or code yet), and has just been admitted into the Maturation Pipeline at intake (Design Version 0.1.0) and switched off awaiting Mandrake's design decisions and a Designer run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:47:10-0800",
+ "seconds": 82.1,
+ "state": "good"
+}

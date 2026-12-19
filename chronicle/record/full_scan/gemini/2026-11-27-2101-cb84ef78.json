@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-2101-cb84ef78",
+ "record_path": "conversations/2026-11-27-2101-cb84ef78.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:29:15-0800",
+   "seconds": 72.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2a7a5c2cd1e637ccc54a7dcaffaf1f16800e144a5a1a276a8844c379cdc310cb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Case 1 is red on the base: SIGTERM and SIGHUP leave the plant. Now wiring the record into `red_seen`, `certify`, the CLI and publish.\", \"line\": 104},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Origin moved under me: conflicts in `boundary_check.py` (a new PAGES line) and `steve_lane_sweep.py` (someone landed the same fix). Rebasing in my own clone and resolving:\", \"line\": 219},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I closed the item at `7e100eb098`. After a kill, the next `red-seen`, `certificate` or `./publish` on that clone now finds a planted fault that is still in the tree and removes it. The clone is level with origin and nothing is left uncommitted.\", \"line\": 308}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"plant record recovery after SIGKILL\",\n  \"RimMandrake red-seen tree restore\",\n  \"selftests and fault mutation checks\",\n  \"publish gate lint and calibration\",\n  \"git rebase conflicts on origin\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"14/14 green. Now planting faults in my own restore code to see the cases go red:\", \"line\": 119},\n  {\"who\": \"agent\", \"text\": \"Origin moved under me: conflicts in `boundary_check.py` (a new PAGES line) and `steve_lane_sweep.py` (someone landed the same fix). Rebasing in my own clone and resolving:\", \"line\": 219},\n  {\"who\": \"agent\", \"text\": \"I closed the item at `7e100eb098`. After a kill, the next `red-seen`, `certificate` or `./publish` on that clone now finds a planted fault that is still in the tree and removes it. The clone is level with origin and nothing is left uncommitted.\", \"line\": 308}\n ],\n \"project_state\": \"Multiple detached RimMandrake agents are actively landing concurrent fixes and hardening the rimflow verification and publish pipeline—complete with boundary specs, planted-fault checks, calibration guards, and lint gates—while this work remains entirely offline on pipeline machinery rather than live RimWorld mods.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "57b727a2a68e4e1f6458bbfaa465331530556d6689098d52849e0bd863de1484",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Case 1 is red on the base: SIGTERM and SIGHUP leave the plant. Now wiring the record into `red_seen`, `certify`, the CLI and publish.",
+    "line": 104
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Origin moved under me: conflicts in `boundary_check.py` (a new PAGES line) and `steve_lane_sweep.py` (someone landed the same fix). Rebasing in my own clone and resolving:",
+    "line": 219
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I closed the item at `7e100eb098`. After a kill, the next `red-seen`, `certificate` or `./publish` on that clone now finds a planted fault that is still in the tree and removes it. The clone is level with origin and nothing is left uncommitted.",
+    "line": 308
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "plant record recovery after SIGKILL",
+   "RimMandrake red-seen tree restore",
+   "selftests and fault mutation checks",
+   "publish gate lint and calibration",
+   "git rebase conflicts on origin"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "14/14 green. Now planting faults in my own restore code to see the cases go red:",
+    "line": 119
+   },
+   {
+    "who": "agent",
+    "text": "Origin moved under me: conflicts in `boundary_check.py` (a new PAGES line) and `steve_lane_sweep.py` (someone landed the same fix). Rebasing in my own clone and resolving:",
+    "line": 219
+   },
+   {
+    "who": "agent",
+    "text": "I closed the item at `7e100eb098`. After a kill, the next `red-seen`, `certificate` or `./publish` on that clone now finds a planted fault that is still in the tree and removes it. The clone is level with origin and nothing is left uncommitted.",
+    "line": 308
+   }
+  ],
+  "project_state": "Multiple detached RimMandrake agents are actively landing concurrent fixes and hardening the rimflow verification and publish pipeline—complete with boundary specs, planted-fault checks, calibration guards, and lint gates—while this work remains entirely offline on pipeline machinery rather than live RimWorld mods."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:29:15-0800",
+ "seconds": 72.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0616-877204cf",
+ "record_path": "conversations/2026-11-28-0616-877204cf.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:50:46-0800",
+   "seconds": 62.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f42f5bb1886b89d4a0d2e2d8872d411d36461ac7efaf581a72c7635757dadf46",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the C# patch now: the duplicate pickup will ask the same full reach check (vanilla plus FlowWorks' pit vetoes) that every other haul asks.\", \"line\": 84},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Two publish refusals, both of form: the restore check reads my prior-value read as an unguarded write, and the static-state check wants a review line for the `[ThreadStatic]` actor. I'll repair both.\", \"line\": 187},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Green on the fix: all 20 steel reached the stockpile and B's stack stayed put. I'll confirm the new patch is live in the game, then release ArchBig.\", \"line\": 164}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks duplicate pickup reach veto\",\n  \"Covered pits walk map verification\",\n  \"Live game testing on ArchBig\",\n  \"C# patch and offline guard tests\",\n  \"FlowWorks bundle bookkeeping and handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The covered-pit stations already exist on the rebuilt walk map; I'm checking the save and the captures, then I'll close the item as done already.\", \"line\": 36},\n  {\"who\": \"agent\", \"text\": \"Evidence is in: red on main, green on the fix, with the same scene, and the only change between the two builds is this patch. Next I'll land the fix with its tests and evidence.\", \"line\": 171},\n  {\"who\": \"agent\", \"text\": \"**Bundle:** 11 members are still open. The bundle restarts fresh from its state file, which I updated at c373e1a92d; next up is the wild animal that shows no sign while under tar. I also filed one lesson: that kind of base-game search never asks FlowWorks' reach rules.\", \"line\": 253}\n ],\n \"project_state\": \"The FlowWorks mod is in active bug-fixing and verification under an automated work bundle, with covered-pit walk-map verification closed, a duplicate-pickup sealed-pit haul bug fixed and live-tested on ArchBig, and 11 bundle items remaining.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fd04c90df386713cff749c084cf42bf7c57ce87bd46fd1281b34ca252d3fced3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the C# patch now: the duplicate pickup will ask the same full reach check (vanilla plus FlowWorks' pit vetoes) that every other haul asks.",
+    "line": 84
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two publish refusals, both of form: the restore check reads my prior-value read as an unguarded write, and the static-state check wants a review line for the `[ThreadStatic]` actor. I'll repair both.",
+    "line": 187
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Green on the fix: all 20 steel reached the stockpile and B's stack stayed put. I'll confirm the new patch is live in the game, then release ArchBig.",
+    "line": 164
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 55,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks duplicate pickup reach veto",
+   "Covered pits walk map verification",
+   "Live game testing on ArchBig",
+   "C# patch and offline guard tests",
+   "FlowWorks bundle bookkeeping and handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The covered-pit stations already exist on the rebuilt walk map; I'm checking the save and the captures, then I'll close the item as done already.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "Evidence is in: red on main, green on the fix, with the same scene, and the only change between the two builds is this patch. Next I'll land the fix with its tests and evidence.",
+    "line": 171
+   },
+   {
+    "who": "agent",
+    "text": "**Bundle:** 11 members are still open. The bundle restarts fresh from its state file, which I updated at c373e1a92d; next up is the wild animal that shows no sign while under tar. I also filed one lesson: that kind of base-game search never asks FlowWorks' reach rules.",
+    "line": 253
+   }
+  ],
+  "project_state": "The FlowWorks mod is in active bug-fixing and verification under an automated work bundle, with covered-pit walk-map verification closed, a duplicate-pickup sealed-pit haul bug fixed and live-tested on ArchBig, and 11 bundle items remaining."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:50:46-0800",
+ "seconds": 62.7,
+ "state": "good"
+}

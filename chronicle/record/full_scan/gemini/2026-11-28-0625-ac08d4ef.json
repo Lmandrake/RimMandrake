@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0625-ac08d4ef",
+ "record_path": "conversations/2026-11-28-0625-ac08d4ef.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:53:03-0800",
+   "seconds": 136.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "95a12716bbe3cdd8bae9ef706c3172ed71b37c8e3ef28ade02c3af96b17db9b2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"3+1 and also standard mountain-type mining. But this will be different for specific species of animals, these are just the meta-rules as an example. We will need to spec out many, many kinds of utility animals and their idiosyncratic behavior together.\", \"line\": 587},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- I repaired that test, so it now checks the switch in either position. The same fault sat on the game work pause; I repaired that too.\", \"line\": 657},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I don't understand why clean/dirty reviews are sources of large bundles... that seems unnecessary. But yes lift the ban now. And also reconsider making large bundles REQUIRE clean/dirty code reviews.\", \"line\": 587},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**11:06 PM PST. The Knockback haul walk-back is removed, as your card answer \\\"Leave it for hauling\\\" asked. The ticket is closed and Explosive Knockback 0.2.0 stays passed.**\", \"line\": 300}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 65,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline bundling and review pause\",\n  \"Conductor seat restarts and alarms\",\n  \"FlowWorks and Knockback mod fixes\",\n  \"Utility creatures and Direct Sun design\",\n  \"Flyer sizing and facing review pictures\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"User typed card answers and messages at the keyboard before leaving: \\\"I must go to my phone now, otherwise AFK.\\\"\",\n  \"line\": 620\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"**11:42 PM PST. The check is in: the large-bundles repair is true for its replay and does not work in the live lane today. One decision is yours: whether to lift your code review pause.**\", \"line\": 422},\n  {\"who\": \"user\", \"text\": \"I must go to my phone now, otherwise AFK. Good luck. Keep up the pipeline work, and review files as needed to get those bundles assembled. Use GPT as needed as well.\", \"line\": 620},\n  {\"who\": \"agent\", \"text\": \"**1:14 AM PST. The code review pause lift is landed (`c0c65ce0e8`). The lane has not picked it up yet, and no review bundle has started.**\", \"line\": 851}\n ],\n \"project_state\": \"The RimFlow agent pipeline is steadily landing mod fixes (FlowWorks, Explosive Knockback, flyer sizing) and alarm/tooling repairs while working through bundling bottlenecks and landing the code review pause lift, with Utility creatures' second pass recorded and Direct Sun's root plus 42 creature facing reviews queued for Lukas.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "998198c9b1e623ee5f7a4e02c10eb3bf7a2b9245b8ddcc41ee90fb8fa77d1e16",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "3+1 and also standard mountain-type mining. But this will be different for specific species of animals, these are just the meta-rules as an example. We will need to spec out many, many kinds of utility animals and their idiosyncratic behavior together.",
+    "line": 587
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- I repaired that test, so it now checks the switch in either position. The same fault sat on the game work pause; I repaired that too.",
+    "line": 657
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I don't understand why clean/dirty reviews are sources of large bundles... that seems unnecessary. But yes lift the ban now. And also reconsider making large bundles REQUIRE clean/dirty code reviews.",
+    "line": 587
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**11:06 PM PST. The Knockback haul walk-back is removed, as your card answer \"Leave it for hauling\" asked. The ticket is closed and Explosive Knockback 0.2.0 stays passed.**",
+    "line": 300
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 10,
+   "pipeline": 65,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline bundling and review pause",
+   "Conductor seat restarts and alarms",
+   "FlowWorks and Knockback mod fixes",
+   "Utility creatures and Direct Sun design",
+   "Flyer sizing and facing review pictures"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "User typed card answers and messages at the keyboard before leaving: \"I must go to my phone now, otherwise AFK.\"",
+   "line": 620
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**11:42 PM PST. The check is in: the large-bundles repair is true for its replay and does not work in the live lane today. One decision is yours: whether to lift your code review pause.**",
+    "line": 422
+   },
+   {
+    "who": "user",
+    "text": "I must go to my phone now, otherwise AFK. Good luck. Keep up the pipeline work, and review files as needed to get those bundles assembled. Use GPT as needed as well.",
+    "line": 620
+   },
+   {
+    "who": "agent",
+    "text": "**1:14 AM PST. The code review pause lift is landed (`c0c65ce0e8`). The lane has not picked it up yet, and no review bundle has started.**",
+    "line": 851
+   }
+  ],
+  "project_state": "The RimFlow agent pipeline is steadily landing mod fixes (FlowWorks, Explosive Knockback, flyer sizing) and alarm/tooling repairs while working through bundling bottlenecks and landing the code review pause lift, with Utility creatures' second pass recorded and Direct Sun's root plus 42 creature facing reviews queued for Lukas."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:53:03-0800",
+ "seconds": 136.4,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0823-25d53891",
+ "record_path": "conversations/2026-11-28-0823-25d53891.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:55:43-0800",
+   "seconds": 49.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7331b3a97b0460ce9041489358e0c411c89c5beba50204dbbaa2c2cd679be9ed",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I'm implementing both Part 2 changes now. Tests come first: new cases in the owner-queue and one-view selftests, run red, then the rule fixes.\", \"line\": 71},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I'm checking whether the five failures come from my def edits or from this slim clone, which has no PNGs.\", \"line\": 95},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Both are published. Next I'm filing the fresh reader for the code fix, then closing the item.\", \"line\": 122}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"flyer stage flight size defs\",\n  \"owner queue hold routing\",\n  \"maturation page flight tag filter\",\n  \"slim clone missing media selftests\",\n  \"detached helper ticket completion\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"I'm implementing both Part 2 changes now. Tests come first: new cases in the owner-queue and one-view selftests, run red, then the rule fixes.\", \"line\": 71},\n  {\"who\": \"agent\", \"text\": \"All of them are missing media, which is the slim clone and not my edit. I'll fetch the media (`shape . --full`) and run again.\", \"line\": 107},\n  {\"who\": \"agent\", \"text\": \"Both are published. Next I'm filing the fresh reader for the code fix, then closing the item.\", \"line\": 122}\n ],\n \"project_state\": \"The RimMandrake project is operating an automated detached-helper pipeline with ticket queues, slim clones, and fresh-reader reviews, while offline flyer stage-size definitions for all 21 flyers are now fixed and passing selftests with owner-held mods and live in-game flight tests still pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "224a6b936fe0040e18fcfb597b63a8a85d0589d025505421c375beb94fa3451f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I'm implementing both Part 2 changes now. Tests come first: new cases in the owner-queue and one-view selftests, run red, then the rule fixes.",
+    "line": 71
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I'm checking whether the five failures come from my def edits or from this slim clone, which has no PNGs.",
+    "line": 95
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both are published. Next I'm filing the fresh reader for the code fix, then closing the item.",
+    "line": 122
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 25,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "flyer stage flight size defs",
+   "owner queue hold routing",
+   "maturation page flight tag filter",
+   "slim clone missing media selftests",
+   "detached helper ticket completion"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm implementing both Part 2 changes now. Tests come first: new cases in the owner-queue and one-view selftests, run red, then the rule fixes.",
+    "line": 71
+   },
+   {
+    "who": "agent",
+    "text": "All of them are missing media, which is the slim clone and not my edit. I'll fetch the media (`shape . --full`) and run again.",
+    "line": 107
+   },
+   {
+    "who": "agent",
+    "text": "Both are published. Next I'm filing the fresh reader for the code fix, then closing the item.",
+    "line": 122
+   }
+  ],
+  "project_state": "The RimMandrake project is operating an automated detached-helper pipeline with ticket queues, slim clones, and fresh-reader reviews, while offline flyer stage-size definitions for all 21 flyers are now fixed and passing selftests with owner-held mods and live in-game flight tests still pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:55:43-0800",
+ "seconds": 49.7,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1328-28552139",
+ "record_path": "conversations/2026-11-28-1328-28552139.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:07:33-0800",
+   "seconds": 91.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b1f11aa8f5af53ec243c491dac68af096bb231b73fee5148ccec229237f3af29",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I repaired the probe (`raid_trench_proof.py`). It now tells \\\"chopping\\\" from \\\"planned a chop but never started\\\". Its offline selftest failed on the old code and passes now.\", \"line\": 91},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The real cause is still unknown. It needs a live raid run, which the raid pause holds.\", \"line\": 92},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The new C# case failed on the old code (12 of 13 cases passed, only the new one red) and passes after the change (25/25). The mod built with no warnings.\", \"line\": 88}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks raider ladders bug fixes\",\n  \"Short ladder at 4m pit patch\",\n  \"Raid trench proof probe repair\",\n  \"FlowWorks 0.1.0 vs 0.2.0 scoping\",\n  \"Detached ticket closure and handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red on the old code. Now the repair.\", \"line\": 49},\n  {\"who\": \"agent\", \"text\": \"The raider-ladders item (`RIMMANDRAKE_FIX_FLOWWORKS_RAIDER_LADDERS_FOUR_FAULTS_ONE_PATH`) is closed at 75a4c57aae. Two of its four faults were already fixed in FlowWorks 0.1.0 by earlier sessions. The other two belong to version 0.2.0, so I did not land their code in 0.1.0.\", \"line\": 82},\n  {\"who\": \"agent\", \"text\": \"- **\\\"The axe never lands\\\":** the ticket's premise was wrong. I measured this in the old run file `r55.json`: its \\\"raiders chop for ~8000 ticks\\\" came from the probe counting the planned next job as the running job. In fact the raiders stood on their spawn squares, one of them for 6250 ticks.\", \"line\": 90}\n ],\n \"project_state\": \"FlowWorks 0.1.0 is at its in-game acceptance stage under a raid pause that blocks live raid tests, with two deferred raider-ladder items moved to 0.2.0 (one patched offline, one awaiting a live run after a probe fix) and five bundle tickets still open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1aa4c057b8656b10b21e922f7cb91ae88a0fed9207ab2e57fa0babb1489f01de",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I repaired the probe (`raid_trench_proof.py`). It now tells \"chopping\" from \"planned a chop but never started\". Its offline selftest failed on the old code and passes now.",
+    "line": 91
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The real cause is still unknown. It needs a live raid run, which the raid pause holds.",
+    "line": 92
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The new C# case failed on the old code (12 of 13 cases passed, only the new one red) and passes after the change (25/25). The mod built with no warnings.",
+    "line": 88
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 45,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks raider ladders bug fixes",
+   "Short ladder at 4m pit patch",
+   "Raid trench proof probe repair",
+   "FlowWorks 0.1.0 vs 0.2.0 scoping",
+   "Detached ticket closure and handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on the old code. Now the repair.",
+    "line": 49
+   },
+   {
+    "who": "agent",
+    "text": "The raider-ladders item (`RIMMANDRAKE_FIX_FLOWWORKS_RAIDER_LADDERS_FOUR_FAULTS_ONE_PATH`) is closed at 75a4c57aae. Two of its four faults were already fixed in FlowWorks 0.1.0 by earlier sessions. The other two belong to version 0.2.0, so I did not land their code in 0.1.0.",
+    "line": 82
+   },
+   {
+    "who": "agent",
+    "text": "- **\"The axe never lands\":** the ticket's premise was wrong. I measured this in the old run file `r55.json`: its \"raiders chop for ~8000 ticks\" came from the probe counting the planned next job as the running job. In fact the raiders stood on their spawn squares, one of them for 6250 ticks.",
+    "line": 90
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is at its in-game acceptance stage under a raid pause that blocks live raid tests, with two deferred raider-ladder items moved to 0.2.0 (one patched offline, one awaiting a live run after a probe fix) and five bundle tickets still open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:07:33-0800",
+ "seconds": 91.9,
+ "state": "good"
+}

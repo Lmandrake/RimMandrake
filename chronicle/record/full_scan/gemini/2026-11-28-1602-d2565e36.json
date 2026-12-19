@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1602-d2565e36",
+ "record_path": "conversations/2026-11-28-1602-d2565e36.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:12:48-0800",
+   "seconds": 77.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3eb08a6d2fd5edaea718d9dd97a033897dee9191fd95c86dd6bb045845e86ede",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"At the current rate the whole fleet stops in about 15.3 hours.\", \"line\": 56},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor 08:00 scheduled quick check\",\n  \"Account quota and runway monitoring\",\n  \"Open incidents and ticket status\",\n  \"Daily delegated digest and log\",\n  \"Design doc canon check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795881712]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The 08:00 quick check is finished. Its report is in `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`. I filed nothing and changed nothing in the repo.\",\n   \"line\": 49\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"At the current rate the whole fleet stops in about 15.3 hours.\",\n   \"line\": 56\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**First thing to raise with you:** the system account will reach 15% left at about 4:45 PM PST today. That time is Operations' estimate, not a measurement. 15% is the point where you are told so you can reset it.\",\n   \"line\": 64\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is running steadily with passing design-doc canon checks, three open incidents that already have recovery plans, and pending review and owner-blocked items, though low account runway puts the agent fleet on pace to stop in about 15.3 hours unless the system account is reset.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2b109fa3547ee0c3703f04d04cbd7daddc7025554b4f2ca1fa2d2716b7bd58f8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "At the current rate the whole fleet stops in about 15.3 hours.",
+    "line": 56
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor 08:00 scheduled quick check",
+   "Account quota and runway monitoring",
+   "Open incidents and ticket status",
+   "Daily delegated digest and log",
+   "Design doc canon check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795881712]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The 08:00 quick check is finished. Its report is in `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`. I filed nothing and changed nothing in the repo.",
+    "line": 49
+   },
+   {
+    "who": "agent",
+    "text": "At the current rate the whole fleet stops in about 15.3 hours.",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "**First thing to raise with you:** the system account will reach 15% left at about 4:45 PM PST today. That time is Operations' estimate, not a measurement. 15% is the point where you are told so you can reset it.",
+    "line": 64
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running steadily with passing design-doc canon checks, three open incidents that already have recovery plans, and pending review and owner-blocked items, though low account runway puts the agent fleet on pace to stop in about 15.3 hours unless the system account is reset."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:12:48-0800",
+ "seconds": 77.4,
+ "state": "good"
+}

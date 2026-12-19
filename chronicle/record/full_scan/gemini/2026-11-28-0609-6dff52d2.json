@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0609-6dff52d2",
+ "record_path": "conversations/2026-11-28-0609-6dff52d2.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:49:51-0800",
+   "seconds": 70.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9ebbe8d1226db15ebb51411dbe87af1ccfe94576fac84ccea1dee3120adc18d0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Three planted faults, three reds. Part 8 next: the size line on the page, test first.\", \"line\": 125},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I closed `RIMMANDRAKE_FILL_BUNDLES_BY_HOME_HOLD_MEDIAN_ONE_TODAY` at 8753303b66: all eight parts of the brief are built and tested offline. The lane cannot show a median of 5 yet: no bundle has started, because the code review pause and the game work pause hold the lane's tickets.\", \"line\": 259}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimMandrake bundle sizing and restarts\",\n  \"Work bundle waiting ticket handoff\",\n  \"Status page bundle size metrics\",\n  \"Pipeline pause and end-time polish\",\n  \"Dry lane tick and ticket closure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing part 5 test-first: a live bundle records the home's new ready tickets the lane sees each tick (`waiting`), and its next restart takes the ones still open into its members.\",\n   \"line\": 70\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Lint GREEN. The 21 unreadable ones are ended SteveDesktop markers that carry no end time, and the line now says so, where before it dropped them without a word. Publishing again:\",\n   \"line\": 183\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed `RIMMANDRAKE_FILL_BUNDLES_BY_HOME_HOLD_MEDIAN_ONE_TODAY` at 8753303b66: all eight parts of the brief are built and tested offline. The lane cannot show a median of 5 yet: no bundle has started, because the code review pause and the game work pause hold the lane's tickets.\",\n   \"line\": 259\n  }\n ],\n \"project_state\": \"The RimMandrake pipeline has landed and offline-tested an eight-part bundle-sizing and status-page overhaul with two polish fixes, while live lane runs remain blocked by active code review and game work pauses holding 105 tickets.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a9f8e943932fd8b21da582ad47aaa8ea71f4b6d1236af99a1783909fd83bca39",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Three planted faults, three reds. Part 8 next: the size line on the page, test first.",
+    "line": 125
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I closed `RIMMANDRAKE_FILL_BUNDLES_BY_HOME_HOLD_MEDIAN_ONE_TODAY` at 8753303b66: all eight parts of the brief are built and tested offline. The lane cannot show a median of 5 yet: no bundle has started, because the code review pause and the game work pause hold the lane's tickets.",
+    "line": 259
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimMandrake bundle sizing and restarts",
+   "Work bundle waiting ticket handoff",
+   "Status page bundle size metrics",
+   "Pipeline pause and end-time polish",
+   "Dry lane tick and ticket closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing part 5 test-first: a live bundle records the home's new ready tickets the lane sees each tick (`waiting`), and its next restart takes the ones still open into its members.",
+    "line": 70
+   },
+   {
+    "who": "agent",
+    "text": "Lint GREEN. The 21 unreadable ones are ended SteveDesktop markers that carry no end time, and the line now says so, where before it dropped them without a word. Publishing again:",
+    "line": 183
+   },
+   {
+    "who": "agent",
+    "text": "I closed `RIMMANDRAKE_FILL_BUNDLES_BY_HOME_HOLD_MEDIAN_ONE_TODAY` at 8753303b66: all eight parts of the brief are built and tested offline. The lane cannot show a median of 5 yet: no bundle has started, because the code review pause and the game work pause hold the lane's tickets.",
+    "line": 259
+   }
+  ],
+  "project_state": "The RimMandrake pipeline has landed and offline-tested an eight-part bundle-sizing and status-page overhaul with two polish fixes, while live lane runs remain blocked by active code review and game work pauses holding 105 tickets."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:49:51-0800",
+ "seconds": 70.7,
+ "state": "good"
+}

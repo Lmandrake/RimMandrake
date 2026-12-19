@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0039-aede46da",
+ "record_path": "conversations/2026-11-28-0039-aede46da.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:36:30-0800",
+   "seconds": 85.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "295eb235588e1db25be09887e0946982f0ebccc5446d505883d1ce5539d0767c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- At a low sun the crown's shadow lands 16 cells from the tree with nothing joining it to the trunk. Should the trunk's shadow be drawn too?\",\n   \"line\": 573\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"**6:27 PM PST. The headline: FlowWorks' in-game visit is being held up by a pipeline defect, and I launched its fix.**\",\n   \"line\": 371\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **This is the third time that cause has rung.** I wrote the permanent fix on the alarm's ticket: the run that uses a Codex build must clean up that build's clone.\",\n   \"line\": 236\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **FlowWorks moved into the in-game stage.** Blind cycle five met its exit, so the mod is now one stage from your walk.\",\n   \"line\": 250\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 50,\n  \"hardware\": 20,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor pipeline monitoring and repairs\",\n  \"Backblaze exclusion and backup schedule\",\n  \"Creature sprite review on phone\",\n  \"FlowWorks advancement to in-game testing\",\n  \"Weekday account leave-line schedules\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"Any graphics I can review on the phone? I am on the phone...\",\n  \"line\": 196\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Any graphics I can review on the phone? I am on the phone...\",\n   \"line\": 196\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **How:** I made both changes in Backblaze's own Preferences panel, so the program wrote its settings file itself. I moved your mouse for about five minutes to do that, and the panel is closed again.\",\n   \"line\": 158\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Check those art pics you shared. The east facing example often is much larger than the north or south variant.\",\n   \"line\": 481\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is actively running with Wrecked Machines parked at its Stage 3 exit, FlowWorks advancing into in-game testing as the sole advancing mod, Backblaze reconfigured to exclude D:\\\\ClaudeWork, and steady pipeline repairs, weekday account schedules, and creature art reviews progressing while Lukas checks in from his phone.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7f17230d728e20fa88c7e6a88dfc7ba0d82c32a84a460aa2e88d8e065d9f03fd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- At a low sun the crown's shadow lands 16 cells from the tree with nothing joining it to the trunk. Should the trunk's shadow be drawn too?",
+    "line": 573
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**6:27 PM PST. The headline: FlowWorks' in-game visit is being held up by a pipeline defect, and I launched its fix.**",
+    "line": 371
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **This is the third time that cause has rung.** I wrote the permanent fix on the alarm's ticket: the run that uses a Codex build must clean up that build's clone.",
+    "line": 236
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **FlowWorks moved into the in-game stage.** Blind cycle five met its exit, so the mod is now one stage from your walk.",
+    "line": 250
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 15,
+   "pipeline": 50,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "Conductor pipeline monitoring and repairs",
+   "Backblaze exclusion and backup schedule",
+   "Creature sprite review on phone",
+   "FlowWorks advancement to in-game testing",
+   "Weekday account leave-line schedules"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Any graphics I can review on the phone? I am on the phone...",
+   "line": 196
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Any graphics I can review on the phone? I am on the phone...",
+    "line": 196
+   },
+   {
+    "who": "agent",
+    "text": "- **How:** I made both changes in Backblaze's own Preferences panel, so the program wrote its settings file itself. I moved your mouse for about five minutes to do that, and the panel is closed again.",
+    "line": 158
+   },
+   {
+    "who": "user",
+    "text": "Check those art pics you shared. The east facing example often is much larger than the north or south variant.",
+    "line": 481
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is actively running with Wrecked Machines parked at its Stage 3 exit, FlowWorks advancing into in-game testing as the sole advancing mod, Backblaze reconfigured to exclude D:\\ClaudeWork, and steady pipeline repairs, weekday account schedules, and creature art reviews progressing while Lukas checks in from his phone."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:36:30-0800",
+ "seconds": 85.5,
+ "state": "good"
+}

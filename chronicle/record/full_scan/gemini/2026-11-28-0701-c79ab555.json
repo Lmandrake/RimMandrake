@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0701-c79ab555",
+ "record_path": "conversations/2026-11-28-0701-c79ab555.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:54:17-0800",
+   "seconds": 73.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "717932a95b7deb2a0d05299e771d16ee4a354d8e06c58a1525f0eec85c24b36e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Building the sign: reuse the geyser's `RM_Fleck_VentBubble`, emitted on a tick cadence over any living pawn that the cut rule hides. Checking the fleck def and the Wet() reader.\",\n      \"line\": 140\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Rebuilding both, rerunning the offline case, then redeploying to ArchSmall and rerunning the scene.\",\n      \"line\": 299\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"My awk took the word \\\"pid\\\" instead of the number, so the game never stopped and the DLL stayed locked. Fixing the field and rerunning.\",\n      \"line\": 260\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Restart 4 of the FlowWorks work bundle is finished and everything is published (last landing `416e7ac194`). Eleven members are still open; the next restart picks up from the bundle state file.\",\n      \"line\": 433\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks work bundle restart 4\",\n    \"Bridge client wrong-game binding check\",\n    \"Bundle re-homed ticket tracking fix\",\n    \"Hidden pawn under tar bubble sign\",\n    \"Bridge drag landing refusal message\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Item closed. Next: the restart launcher listed 9 re-homed members as \\\"still open\\\" and picked one to work first. Checking `left_open_continue.py` for that defect.\",\n      \"line\": 68\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All four rows PASS on ArchSmall: the tar hare alone is owed the sign and 4 were sent in 360 ticks; the dry and half-out hares owe none. Looking at the after capture.\",\n      \"line\": 266\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Restart 4 of the FlowWorks work bundle is finished and everything is published (last landing `416e7ac194`). Eleven members are still open; the next restart picks up from the bundle state file.\",\n      \"line\": 433\n    }\n  ],\n  \"project_state\": \"The project is running automated multi-restart work bundles across dual live RimWorld instances (ArchBig and ArchSmall) with offline tests, live visual scenes, and art-judge checks, steadily closing FlowWorks mod tickets and hardening its own pipeline with eleven bundle items still open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e924616fe0aecd9968fa00d61549df02381769df24f08c9fe141b72636df3dcc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Building the sign: reuse the geyser's `RM_Fleck_VentBubble`, emitted on a tick cadence over any living pawn that the cut rule hides. Checking the fleck def and the Wet() reader.",
+    "line": 140
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Rebuilding both, rerunning the offline case, then redeploying to ArchSmall and rerunning the scene.",
+    "line": 299
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My awk took the word \"pid\" instead of the number, so the game never stopped and the DLL stayed locked. Fixing the field and rerunning.",
+    "line": 260
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Restart 4 of the FlowWorks work bundle is finished and everything is published (last landing `416e7ac194`). Eleven members are still open; the next restart picks up from the bundle state file.",
+    "line": 433
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 35,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks work bundle restart 4",
+   "Bridge client wrong-game binding check",
+   "Bundle re-homed ticket tracking fix",
+   "Hidden pawn under tar bubble sign",
+   "Bridge drag landing refusal message"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Item closed. Next: the restart launcher listed 9 re-homed members as \"still open\" and picked one to work first. Checking `left_open_continue.py` for that defect.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "All four rows PASS on ArchSmall: the tar hare alone is owed the sign and 4 were sent in 360 ticks; the dry and half-out hares owe none. Looking at the after capture.",
+    "line": 266
+   },
+   {
+    "who": "agent",
+    "text": "Restart 4 of the FlowWorks work bundle is finished and everything is published (last landing `416e7ac194`). Eleven members are still open; the next restart picks up from the bundle state file.",
+    "line": 433
+   }
+  ],
+  "project_state": "The project is running automated multi-restart work bundles across dual live RimWorld instances (ArchBig and ArchSmall) with offline tests, live visual scenes, and art-judge checks, steadily closing FlowWorks mod tickets and hardening its own pipeline with eleven bundle items still open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:54:17-0800",
+ "seconds": 73.6,
+ "state": "good"
+}

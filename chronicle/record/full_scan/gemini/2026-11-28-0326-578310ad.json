@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0326-578310ad",
+ "record_path": "conversations/2026-11-28-0326-578310ad.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:41:18-0800",
+   "seconds": 68.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "93b5fcdad4b590d01d1c156d8a804697ca91294e32b00bb8845cd3378ce46f83",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Adding the per-tree door-reads record (the page's recommendation 2): writing its test first.\",\n      \"line\": 36\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Publish refused by the could-not-look lint on `records()`; adding its allowlist entry (an absent folder is a measured \\\"no record\\\"), then publishing again.\",\n      \"line\": 70\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The new test failed on the old code and passes on the new; the publish ran 195 pipeline tests, all green.\",\n      \"line\": 127\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"door-reads per-tree record fix\",\n    \"publish slot measurement\",\n    \"could-not-look lint allowlist\",\n    \"unseen door reads investigation\",\n    \"rimflow item filing and notes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Publish refused by the could-not-look lint on `records()`; adding its allowlist entry (an absent folder is a measured \\\"no record\\\"), then publishing again.\",\n      \"line\": 70\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The unseen-read kinds are stubs and whole-tree git verbs; no narrowing is known to be sound. The gate wants three theories, the third from GPT, so I'm asking GPT.\",\n      \"line\": 100\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I finished the publish-slot measurement item. While doing it I built one of the fixes it recommends, which is now on origin/main.\",\n      \"line\": 124\n    }\n  ],\n  \"project_state\": \"The RimMandrake agent pipeline is running autonomous detached helpers against a two-slot publish queue (9 to 17 minutes per publish) with automated lints, filing gates, and 195 pipeline tests, and is actively reducing redundant test re-runs by caching per-tree door-read records while investigating remaining unseen-read cases.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1fbf88844ef3d849b4fa2ca60dc3c268810f8b3a4a73c4815a53c06bec1951d1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Adding the per-tree door-reads record (the page's recommendation 2): writing its test first.",
+    "line": 36
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused by the could-not-look lint on `records()`; adding its allowlist entry (an absent folder is a measured \"no record\"), then publishing again.",
+    "line": 70
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The new test failed on the old code and passes on the new; the publish ran 195 pipeline tests, all green.",
+    "line": 127
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "door-reads per-tree record fix",
+   "publish slot measurement",
+   "could-not-look lint allowlist",
+   "unseen door reads investigation",
+   "rimflow item filing and notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Publish refused by the could-not-look lint on `records()`; adding its allowlist entry (an absent folder is a measured \"no record\"), then publishing again.",
+    "line": 70
+   },
+   {
+    "who": "agent",
+    "text": "The unseen-read kinds are stubs and whole-tree git verbs; no narrowing is known to be sound. The gate wants three theories, the third from GPT, so I'm asking GPT.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "I finished the publish-slot measurement item. While doing it I built one of the fixes it recommends, which is now on origin/main.",
+    "line": 124
+   }
+  ],
+  "project_state": "The RimMandrake agent pipeline is running autonomous detached helpers against a two-slot publish queue (9 to 17 minutes per publish) with automated lints, filing gates, and 195 pipeline tests, and is actively reducing redundant test re-runs by caching per-tree door-read records while investigating remaining unseen-read cases."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:41:18-0800",
+ "seconds": 68.8,
+ "state": "good"
+}

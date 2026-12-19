@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0032-ddc9a018",
+ "record_path": "conversations/2026-11-28-0032-ddc9a018.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:36:19-0800",
+   "seconds": 81.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "79add98049938cd20519963015451f656659197e0e1abb2f5a12f031f2b636fa",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"I changed one word of the brief's design. Each point now says the line up to its moment: `hold` keeps that percent up to the point, and `ramp` is a straight line from the point before. With that reading, your example string means exactly your sentence.\",\n   \"line\": 382\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"13 of 17 planted faults caught. The 4 misses: two are my plants' faults (one had a syntax error), two show checks that are too loose. Looking at why the replay missed a +0.5 change on Codex's line.\",\n   \"line\": 166\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The sub-test hangs for 120 s using under 5 s of CPU: it waits on something, it does not compute. Running it against the old account plan code to see whether my change matters.\",\n   \"line\": 235\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The account plan now takes a leave line that changes through the week: a line schedule. Every reader of the line gets it from one function, `line_of_step`. The live plan is unchanged, and the item is closed with the timer's live promise.\",\n   \"line\": 376\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Weekly account leave line schedule\",\n  \"Account plan CLI and boundary spec\",\n  \"Planted-fault mutant testing\",\n  \"Claude and Codex regime sweeps\",\n  \"Live dispatch pass verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Design settled. Writing the boundary page now, then the tests (to be seen red on the present code), then the code.\",\n   \"line\": 58\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All 136 planted faults now caught (132 in the full run, the 4 re-aimed ones just now). Reading the line-schedule regime map for corner cases.\",\n   \"line\": 195\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The account plan now takes a leave line that changes through the week: a line schedule. Every reader of the line gets it from one function, `line_of_step`. The live plan is unchanged, and the item is closed with the timer's live promise.\",\n   \"line\": 376\n  }\n ],\n \"project_state\": \"The project's RimMandrake automation pipeline was running autonomous detached helpers and timed account-plan passes across machines (including SteveDesktop) with code review paused, and had just added and verified weekly leave-line scheduling for Claude and Codex accounts without yet activating a live schedule.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9ae9525a6476c06c0ab4429d1b9f3f723af9773c72ad843b59726400adc941af",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I changed one word of the brief's design. Each point now says the line up to its moment: `hold` keeps that percent up to the point, and `ramp` is a straight line from the point before. With that reading, your example string means exactly your sentence.",
+    "line": 382
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "13 of 17 planted faults caught. The 4 misses: two are my plants' faults (one had a syntax error), two show checks that are too loose. Looking at why the replay missed a +0.5 change on Codex's line.",
+    "line": 166
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The sub-test hangs for 120 s using under 5 s of CPU: it waits on something, it does not compute. Running it against the old account plan code to see whether my change matters.",
+    "line": 235
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The account plan now takes a leave line that changes through the week: a line schedule. Every reader of the line gets it from one function, `line_of_step`. The live plan is unchanged, and the item is closed with the timer's live promise.",
+    "line": 376
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Weekly account leave line schedule",
+   "Account plan CLI and boundary spec",
+   "Planted-fault mutant testing",
+   "Claude and Codex regime sweeps",
+   "Live dispatch pass verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Design settled. Writing the boundary page now, then the tests (to be seen red on the present code), then the code.",
+    "line": 58
+   },
+   {
+    "who": "agent",
+    "text": "All 136 planted faults now caught (132 in the full run, the 4 re-aimed ones just now). Reading the line-schedule regime map for corner cases.",
+    "line": 195
+   },
+   {
+    "who": "agent",
+    "text": "The account plan now takes a leave line that changes through the week: a line schedule. Every reader of the line gets it from one function, `line_of_step`. The live plan is unchanged, and the item is closed with the timer's live promise.",
+    "line": 376
+   }
+  ],
+  "project_state": "The project's RimMandrake automation pipeline was running autonomous detached helpers and timed account-plan passes across machines (including SteveDesktop) with code review paused, and had just added and verified weekly leave-line scheduling for Claude and Codex accounts without yet activating a live schedule."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:36:19-0800",
+ "seconds": 81.2,
+ "state": "good"
+}

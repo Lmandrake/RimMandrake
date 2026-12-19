@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1355-d04baafd",
+ "record_path": "conversations/2026-11-28-1355-d04baafd.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:09:47-0800",
+   "seconds": 72.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6f374d633d0404c560df427cb3fee8f6eb616baf97c12d43f2d061e1a27a75e3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Each fix went red-then-green in `selftest_review_map.py`, `selftest_owner_review_stage.py` or `selftest_ticket_preflight.py`. Fresh readers are filed for both code fixes.\",\n      \"line\": 337\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The build produced no output for 10 minutes and the game log has not moved; checking whether the bridge answers at all.\",\n      \"line\": 97\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I closed `RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL` at `1de2b5a88e`. All three merged tickets now pass their checks, offline and live on ArchBig.\",\n      \"line\": 331\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks review map fixes\",\n    \"Owner review stager live verification\",\n    \"Hose reel maze staging bug\",\n    \"Ticket preflight gate bug fix\",\n    \"Sluice and plank cover stations\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The claim is refused by a preflight gate bug (B10 refuses a merged ticket for citing the tickets merged into it). Fixing the gate, test first.\",\n      \"line\": 38\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The reel faces the free end of its hose (east), but the maze's way out is the west door. Live test: rebuild the station-67 reel facing West, with the door at 1 square and at 2 squares.\",\n      \"line\": 157\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I closed `RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL` at `1de2b5a88e`. All three merged tickets now pass their checks, offline and live on ArchBig.\",\n      \"line\": 331\n    }\n  ],\n  \"project_state\": \"FlowWorks's merged review-map and owner-review-stager ticket and a pipeline preflight gate bug are fixed and verified offline and live on ArchBig with 91/91 review stations placing cleanly, leaving four remaining bundle items (sluice edge seal, six hose faults, seven harness rows, and nine owed live rows) for the next run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "15a8a8abf97e3fda4d2b07814c62887f83a484e74badb7e0ba4d8ed95cba2fa2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Each fix went red-then-green in `selftest_review_map.py`, `selftest_owner_review_stage.py` or `selftest_ticket_preflight.py`. Fresh readers are filed for both code fixes.",
+    "line": 337
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The build produced no output for 10 minutes and the game log has not moved; checking whether the bridge answers at all.",
+    "line": 97
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I closed `RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL` at `1de2b5a88e`. All three merged tickets now pass their checks, offline and live on ArchBig.",
+    "line": 331
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks review map fixes",
+   "Owner review stager live verification",
+   "Hose reel maze staging bug",
+   "Ticket preflight gate bug fix",
+   "Sluice and plank cover stations"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The claim is refused by a preflight gate bug (B10 refuses a merged ticket for citing the tickets merged into it). Fixing the gate, test first.",
+    "line": 38
+   },
+   {
+    "who": "agent",
+    "text": "The reel faces the free end of its hose (east), but the maze's way out is the west door. Live test: rebuild the station-67 reel facing West, with the door at 1 square and at 2 squares.",
+    "line": 157
+   },
+   {
+    "who": "agent",
+    "text": "I closed `RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL` at `1de2b5a88e`. All three merged tickets now pass their checks, offline and live on ArchBig.",
+    "line": 331
+   }
+  ],
+  "project_state": "FlowWorks's merged review-map and owner-review-stager ticket and a pipeline preflight gate bug are fixed and verified offline and live on ArchBig with 91/91 review stations placing cleanly, leaving four remaining bundle items (sluice edge seal, six hose faults, seven harness rows, and nine owed live rows) for the next run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:09:47-0800",
+ "seconds": 72.3,
+ "state": "good"
+}

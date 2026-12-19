@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0603-12176af3",
+ "record_path": "conversations/2026-11-28-0603-12176af3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:47:38-0800",
+   "seconds": 70.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2a1cabbe9844ea04a2fef857e547015bc5f87df87e2f0b87f0fcb8bc22bec63c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Fixing the hidden-process start (the first form kept the shell open for the child's whole life; trying WMI's process create).\", \"line\": 87},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **A separate bug I saw once:** a Steam start of ArchBig at the moment another run starts ArchSmall made Steam treat ArchSmall's start as its own, and ArchBig never started. That run is left out of the verdicts above. A retry worked, and this is one line in the page's `polish.md` with its risk.\", \"line\": 178},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I fixed it. A game that we launch now opens behind your windows and keeps the focus off it, on both ArchSmall and ArchBig. The item is closed at `926dd5420b`; follow-up `14684d11dd` sharpened the probe.\", \"line\": 164}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"launching RimWorld behind user windows\",\n  \"preventing game focus stealing\",\n  \"Windows foreground focus probe\",\n  \"WMI hidden game launch\",\n  \"RimMandrake launcher fix and tests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Fixing the hidden-process start (the first form kept the shell open for the child's whole life; trying WMI's process create).\", \"line\": 87},\n  {\"who\": \"agent\", \"text\": \"I fixed it. A game that we launch now opens behind your windows and keeps the focus off it, on both ArchSmall and ArchBig. The item is closed at `926dd5420b`; follow-up `14684d11dd` sharpened the probe.\", \"line\": 164},\n  {\"who\": \"agent\", \"text\": \"- **Behind, not minimised:** a minimised game still gave a full screenshot, so either was allowed. I chose behind because it is what you asked for, and a game behind your windows was measured to draw.\", \"line\": 171}\n ],\n \"project_state\": \"The project is running an automated multi-agent RimMandrake pipeline with isolated clones, game locks, and 172 publish checks, and a detached helper has just fixed and verified non-focus-stealing RimWorld launches across direct and Steam paths.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c59e915554e27d49e022aa4620cfb59bcae71bee98284f3af3bd3b8bfe206d08",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Fixing the hidden-process start (the first form kept the shell open for the child's whole life; trying WMI's process create).",
+    "line": 87
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **A separate bug I saw once:** a Steam start of ArchBig at the moment another run starts ArchSmall made Steam treat ArchSmall's start as its own, and ArchBig never started. That run is left out of the verdicts above. A retry worked, and this is one line in the page's `polish.md` with its risk.",
+    "line": 178
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I fixed it. A game that we launch now opens behind your windows and keeps the focus off it, on both ArchSmall and ArchBig. The item is closed at `926dd5420b`; follow-up `14684d11dd` sharpened the probe.",
+    "line": 164
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "launching RimWorld behind user windows",
+   "preventing game focus stealing",
+   "Windows foreground focus probe",
+   "WMI hidden game launch",
+   "RimMandrake launcher fix and tests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fixing the hidden-process start (the first form kept the shell open for the child's whole life; trying WMI's process create).",
+    "line": 87
+   },
+   {
+    "who": "agent",
+    "text": "I fixed it. A game that we launch now opens behind your windows and keeps the focus off it, on both ArchSmall and ArchBig. The item is closed at `926dd5420b`; follow-up `14684d11dd` sharpened the probe.",
+    "line": 164
+   },
+   {
+    "who": "agent",
+    "text": "- **Behind, not minimised:** a minimised game still gave a full screenshot, so either was allowed. I chose behind because it is what you asked for, and a game behind your windows was measured to draw.",
+    "line": 171
+   }
+  ],
+  "project_state": "The project is running an automated multi-agent RimMandrake pipeline with isolated clones, game locks, and 172 publish checks, and a detached helper has just fixed and verified non-focus-stealing RimWorld launches across direct and Steam paths."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:47:38-0800",
+ "seconds": 70.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1015-8cd9c0b4",
+ "record_path": "conversations/2026-11-28-1015-8cd9c0b4.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:00:43-0800",
+   "seconds": 61.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7199bca962dc4092c2c189225601484de0d3d2cff3a7b3b70989629084168b0e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Full C# suite 1498/1498 green, DLL built. Next I record the red run for the edited decider and write the live scene.\", \"line\": 240},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Two selftests read red. I'm checking whether my change caused them or they were already red on main.\", \"line\": 212},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"PASS 5/5 on the fix: the alert names the colonist (1.5 m of water), and all four controls stay quiet. Releasing ArchSmall and saving the evidence.\", \"line\": 311}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Tank sprites in picked designs\",\n  \"Protected art pick review sheet\",\n  \"Pit filling with rain alert\",\n  \"Offline and live game testing\",\n  \"Detached helper batch workflow\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The old files are protected (`old_protected: true`). Replacing art he kept is one of his five acts, so checking whether he kept these or only a sweep marked them.\",\n   \"line\": 104\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Full C# suite 1498/1498 green, DLL built. Next I record the red run for the edited decider and write the live scene.\",\n   \"line\": 240\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"PASS 5/5 on the fix: the alert names the colonist (1.5 m of water), and all four controls stay quiet. Releasing ArchSmall and saving the evidence.\",\n   \"line\": 311\n  }\n ],\n \"project_state\": \"The RimWorld mod project runs autonomous batched worker sessions with automated offline C# tests (1498 passing), live in-game verification rigs (ArchSmall and ArchBig), art review ledgers, and fresh-reader checks, with one pre-existing FlowWorks selftest (selftest_extensions.py) red on main.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bf85f76e66ff9618823b9a891a3f2e7e0fc5d7644436fecd815523fb082673ff",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Full C# suite 1498/1498 green, DLL built. Next I record the red run for the edited decider and write the live scene.",
+    "line": 240
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two selftests read red. I'm checking whether my change caused them or they were already red on main.",
+    "line": 212
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "PASS 5/5 on the fix: the alert names the colonist (1.5 m of water), and all four controls stay quiet. Releasing ArchSmall and saving the evidence.",
+    "line": 311
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 40,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Tank sprites in picked designs",
+   "Protected art pick review sheet",
+   "Pit filling with rain alert",
+   "Offline and live game testing",
+   "Detached helper batch workflow"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The old files are protected (`old_protected: true`). Replacing art he kept is one of his five acts, so checking whether he kept these or only a sweep marked them.",
+    "line": 104
+   },
+   {
+    "who": "agent",
+    "text": "Full C# suite 1498/1498 green, DLL built. Next I record the red run for the edited decider and write the live scene.",
+    "line": 240
+   },
+   {
+    "who": "agent",
+    "text": "PASS 5/5 on the fix: the alert names the colonist (1.5 m of water), and all four controls stay quiet. Releasing ArchSmall and saving the evidence.",
+    "line": 311
+   }
+  ],
+  "project_state": "The RimWorld mod project runs autonomous batched worker sessions with automated offline C# tests (1498 passing), live in-game verification rigs (ArchSmall and ArchBig), art review ledgers, and fresh-reader checks, with one pre-existing FlowWorks selftest (selftest_extensions.py) red on main."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:00:43-0800",
+ "seconds": 61.7,
+ "state": "good"
+}

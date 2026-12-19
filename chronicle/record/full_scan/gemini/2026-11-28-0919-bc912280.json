@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0919-bc912280",
+ "record_path": "conversations/2026-11-28-0919-bc912280.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:57:50-0800",
+   "seconds": 82.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "26d0e23444d9e8021932c0f3cca2fdf78165155f74ef13c3cb274ec7ce1e2664",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Soften every sunlit map but also add language that planning for unwanted mountain shade is a major concern too.\",\n   \"line\": 256\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"- **Repair:** I synced that clone at 2:35 AM, and the switch code is now present there `[measured]`. A background check reports the next start attempt, due within about 3 minutes. I have not yet seen the Designer start.\",\n   \"line\": 281\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- The Dispatcher tried 22 times since 1:32 AM to start the Direct Sun Designer. Every try was refused `[measured]`.\",\n   \"line\": 279\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- **Dark pit floors: fixed and closed.** A dry pit floor now shows the ground it was dug in, darkened by depth. All 9 grounds pass live on ArchSmall; the old build failed 4 of 9. A fresh art judge passed it `[run's report, not checked by me]`.\",\n   \"line\": 158\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor restart and pipeline monitoring\",\n  \"Direct Sun design question card\",\n  \"Facing-set art review on phone\",\n  \"Stale Designer clone launch defect\",\n  \"FlowWorks pit floor and bridge fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"Any art I can review on my phone or a question card I can answer?\",\n  \"line\": 237\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**1:31 AM PST. Fresh Conductor window. You sent nothing after the close-out. The review bundles started, and the review pictures are on your phone.**\",\n   \"line\": 41\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Any art I can review on my phone or a question card I can answer?\",\n   \"line\": 237\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"This window crossed the 400k context limit at 2:37 AM, mostly from looking at the 42 pictures. I stopped the log watcher and the background check so that nothing holds the restart. The next window re-arms the watcher.\",\n   \"line\": 333\n  }\n ],\n \"project_state\": \"The RimWorld mod pipeline is running autonomously overnight—with three review bundles live, FlowWorks landing pit-floor and bridge fixes before moving on to art and a sluice-seal fault, 41 facing-set pictures queued for phone review, and Direct Sun awaiting a newly synced Designer start after Lukas answered its design card.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c9ebfef83875da24918616773afbb46c16e1e787ed7ea3f17e7a3a26730c3321",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Soften every sunlit map but also add language that planning for unwanted mountain shade is a major concern too.",
+    "line": 256
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Repair:** I synced that clone at 2:35 AM, and the switch code is now present there `[measured]`. A background check reports the next start attempt, due within about 3 minutes. I have not yet seen the Designer start.",
+    "line": 281
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The Dispatcher tried 22 times since 1:32 AM to start the Direct Sun Designer. Every try was refused `[measured]`.",
+    "line": 279
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Dark pit floors: fixed and closed.** A dry pit floor now shows the ground it was dug in, darkened by depth. All 9 grounds pass live on ArchSmall; the old build failed 4 of 9. A fresh art judge passed it `[run's report, not checked by me]`.",
+    "line": 158
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 5,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor restart and pipeline monitoring",
+   "Direct Sun design question card",
+   "Facing-set art review on phone",
+   "Stale Designer clone launch defect",
+   "FlowWorks pit floor and bridge fixes"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Any art I can review on my phone or a question card I can answer?",
+   "line": 237
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**1:31 AM PST. Fresh Conductor window. You sent nothing after the close-out. The review bundles started, and the review pictures are on your phone.**",
+    "line": 41
+   },
+   {
+    "who": "user",
+    "text": "Any art I can review on my phone or a question card I can answer?",
+    "line": 237
+   },
+   {
+    "who": "agent",
+    "text": "This window crossed the 400k context limit at 2:37 AM, mostly from looking at the 42 pictures. I stopped the log watcher and the background check so that nothing holds the restart. The next window re-arms the watcher.",
+    "line": 333
+   }
+  ],
+  "project_state": "The RimWorld mod pipeline is running autonomously overnight—with three review bundles live, FlowWorks landing pit-floor and bridge fixes before moving on to art and a sluice-seal fault, 41 facing-set pictures queued for phone review, and Direct Sun awaiting a newly synced Designer start after Lukas answered its design card."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:57:50-0800",
+ "seconds": 82.0,
+ "state": "good"
+}

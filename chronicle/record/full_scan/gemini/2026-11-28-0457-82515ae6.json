@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-0457-82515ae6",
+ "record_path": "conversations/2026-11-28-0457-82515ae6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:44:14-0800",
+   "seconds": 85.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3a8af75fdce6c847be68c29031048b518cc0f23dbf88a10965e07dc11e16cad0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"We should also add shadows cast by mountain-covered squares that are much larger than short walls would, so you get a feel for said mountain on the map depending on the sun angle. Very cool!\",\n      \"line\": 243\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Pipeline repairs (4):** the rest of large bundles, the restart alarm, the disk alarm, and launching the game behind your windows.\",\n      \"line\": 449\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Are we polishing -> making bugs and growing out of control again? Work bundles were said to be a key point here. PLEASE PLEASE do all the tickets that work bundles need to succeed (getting old tickets ready for them etc.) and then work in LARGE BUNDLES. It's critical.\",\n      \"line\": 55\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **The game-work switch is built, on, and its ticket is closed** (`8cbefaeb3c`). That is the first of tonight's three repair tickets.\",\n      \"line\": 488\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 30,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline backlog and work bundles\",\n    \"Lane game work throttle switch\",\n    \"Direct Sun and mountain shade\",\n    \"Utility creatures and shared spots\",\n    \"Explosive Knockback haul behavior\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"When you launch Rimworld for testing, can you launch it not as the most foreground window? It's very distracting to have it steal focus and be in front all the time.\",\n    \"line\": 348\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Are we polishing -> making bugs and growing out of control again? Work bundles were said to be a key point here. PLEASE PLEASE do all the tickets that work bundles need to succeed (getting old tickets ready for them etc.) and then work in LARGE BUNDLES. It's critical.\",\n      \"line\": 55\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **My seat's failure:** 21 decisions, 5 stopped tickets and 11 finished runs with unclosed tickets wait on the Conductor. No program ends those. Earlier windows answered run results and did not clear them. They are still open; I take them at my next wake.\",\n      \"line\": 131\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"We should also add shadows cast by mountain-covered squares that are much larger than short walls would, so you get a feel for said mountain on the map depending on the sun angle. Very cool!\",\n      \"line\": 243\n    }\n  ],\n  \"project_state\": \"Most game mods remain paused while pipeline repairs—especially work-bundle batching, game-ticket gating, alarm fixes, and background game launches—take top priority alongside FlowWorks' ongoing repair bundle, with Direct Sun newly admitted for design and Utility Creatures and Shared Work Spots progressing through concept design.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fd22cdee8962acae71e0cff1a161fbf0a7d9b5b8adc90d8d708ef5b708e159b5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "We should also add shadows cast by mountain-covered squares that are much larger than short walls would, so you get a feel for said mountain on the map depending on the sun angle. Very cool!",
+    "line": 243
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Pipeline repairs (4):** the rest of large bundles, the restart alarm, the disk alarm, and launching the game behind your windows.",
+    "line": 449
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Are we polishing -> making bugs and growing out of control again? Work bundles were said to be a key point here. PLEASE PLEASE do all the tickets that work bundles need to succeed (getting old tickets ready for them etc.) and then work in LARGE BUNDLES. It's critical.",
+    "line": 55
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **The game-work switch is built, on, and its ticket is closed** (`8cbefaeb3c`). That is the first of tonight's three repair tickets.",
+    "line": 488
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 5,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline backlog and work bundles",
+   "Lane game work throttle switch",
+   "Direct Sun and mountain shade",
+   "Utility creatures and shared spots",
+   "Explosive Knockback haul behavior"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "When you launch Rimworld for testing, can you launch it not as the most foreground window? It's very distracting to have it steal focus and be in front all the time.",
+   "line": 348
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Are we polishing -> making bugs and growing out of control again? Work bundles were said to be a key point here. PLEASE PLEASE do all the tickets that work bundles need to succeed (getting old tickets ready for them etc.) and then work in LARGE BUNDLES. It's critical.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "- **My seat's failure:** 21 decisions, 5 stopped tickets and 11 finished runs with unclosed tickets wait on the Conductor. No program ends those. Earlier windows answered run results and did not clear them. They are still open; I take them at my next wake.",
+    "line": 131
+   },
+   {
+    "who": "user",
+    "text": "We should also add shadows cast by mountain-covered squares that are much larger than short walls would, so you get a feel for said mountain on the map depending on the sun angle. Very cool!",
+    "line": 243
+   }
+  ],
+  "project_state": "Most game mods remain paused while pipeline repairs—especially work-bundle batching, game-ticket gating, alarm fixes, and background game launches—take top priority alongside FlowWorks' ongoing repair bundle, with Direct Sun newly admitted for design and Utility Creatures and Shared Work Spots progressing through concept design."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:44:14-0800",
+ "seconds": 85.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-2123-a66f6512",
+ "record_path": "conversations/2026-11-27-2123-a66f6512.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:31:09-0800",
+   "seconds": 52.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ef90049db8d3e04325a0a75d56ae61d501dd60c11117dd39478b8282c8b00900",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"I landed Codex's patch and closed the item. The stream `collect` now resolves each subject alias once per run and checks the alias file for changes once per run.\",\n      \"line\": 53\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The first publish was cut off at the 10-minute background limit (waiting for a tree-check slot).\",\n      \"line\": 59\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Check:** the acceptance selftest passes 3/3 in my clone (`selftest_subject_aliases_memo.py`). With the memo scope taken out of `art_queue`, it fails 2/3 (15 alias loads and 15 stats), so the test can see the fault.\",\n      \"line\": 55\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"subject alias memoization patch\",\n    \"detached helper patch verification\",\n    \"selftest regression triage\",\n    \"publish retry under waitalive\",\n    \"RimMandrake stream collect optimization\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both failures already exist without the patch (same counts), so the patch didn't cause them. Landing now.\",\n      \"line\": 42\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I landed Codex's patch and closed the item. The stream `collect` now resolves each subject alias once per run and checks the alias file for changes once per run.\",\n      \"line\": 53\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Landed:** `./publish` printed `PUBLISHED db371e01aa01`; the close landed as `d63e8c77` and `0eb21e68`. The first publish was cut off at the 10-minute background limit (waiting for a tree-check slot). The rerun under `waitalive` finished.\",\n      \"line\": 59\n    }\n  ],\n  \"project_state\": \"The automated RimMandrake agent pipeline is actively dispatching, verifying, and landing Codex-authored performance fixes for its own stream collection tooling, while carrying a couple of pre-existing selftest failures on main and occasional publish delays waiting for tree-check slots.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e4987c3dfb744cae0a3757da6d38caaa320dcb11f39821772a02d39b8feea574",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I landed Codex's patch and closed the item. The stream `collect` now resolves each subject alias once per run and checks the alias file for changes once per run.",
+    "line": 53
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The first publish was cut off at the 10-minute background limit (waiting for a tree-check slot).",
+    "line": 59
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Check:** the acceptance selftest passes 3/3 in my clone (`selftest_subject_aliases_memo.py`). With the memo scope taken out of `art_queue`, it fails 2/3 (15 alias loads and 15 stats), so the test can see the fault.",
+    "line": 55
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "subject alias memoization patch",
+   "detached helper patch verification",
+   "selftest regression triage",
+   "publish retry under waitalive",
+   "RimMandrake stream collect optimization"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both failures already exist without the patch (same counts), so the patch didn't cause them. Landing now.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "I landed Codex's patch and closed the item. The stream `collect` now resolves each subject alias once per run and checks the alias file for changes once per run.",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "- **Landed:** `./publish` printed `PUBLISHED db371e01aa01`; the close landed as `d63e8c77` and `0eb21e68`. The first publish was cut off at the 10-minute background limit (waiting for a tree-check slot). The rerun under `waitalive` finished.",
+    "line": 59
+   }
+  ],
+  "project_state": "The automated RimMandrake agent pipeline is actively dispatching, verifying, and landing Codex-authored performance fixes for its own stream collection tooling, while carrying a couple of pre-existing selftest failures on main and occasional publish delays waiting for tree-check slots."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:31:09-0800",
+ "seconds": 52.9,
+ "state": "good"
+}

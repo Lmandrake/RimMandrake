@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-2031-d4c5e028",
+ "record_path": "conversations/2026-11-27-2031-d4c5e028.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:28:32-0800",
+   "seconds": 88.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ca0fc6a281912d943c1ea3824220d1d9318968b5e426a2db52016f9a9bafea87",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"for the account switcher purposes, we need to be able to set preservation %'s per day of week as they reduce as we near the reset time. Please upgrade it to handle that and then we will set them (example codex save 40% for personal use we'd through sat, then drop to 0% bu Tuesday afternoon).\",\n      \"line\": 614\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"**4:16 PM PST: the timer fix is live, and the publish pile-up has a known cause and an owner.**\",\n      \"line\": 595\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **What:** 11 runs are inside `./publish` at once. The oldest has waited 51 minutes, the newest 3. Each one runs the pipeline's selftests in its own temporary tree before it may land, and several of those check trees are active at the same moment. Load is 48.\",\n      \"line\": 565\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**2:27 PM PST: FlowWorks 0.1.0 met the exit of its blind challenge (cycle 5).**\",\n      \"line\": 336\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 75,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor pipeline monitoring and fixes\",\n    \"Publish pile-up and machine load\",\n    \"FlowWorks and Wrecked Machines testing\",\n    \"Backblaze disk load and WSL\",\n    \"Account switcher weekday preservation schedules\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Why did you measure Backblaze? How does it interact with our system?\",\n    \"line\": 614\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"**The first change built by Codex has landed** (`db371e01aa01`, on origin).\",\n      \"line\": 372\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**4:08 PM PST: the main thing slowing work right now is a pile-up at the publish door.**\",\n      \"line\": 562\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Why did you measure Backblaze? How does it interact with our system? Did we decide what to copy over from windows to wsl and did we already do it? If so did it help? Are we bundling work correctly now (larger than 2-4 per?)\",\n      \"line\": 614\n    }\n  ],\n  \"project_state\": \"The project's automated multi-agent pipeline was running heavily in parallel—advancing FlowWorks 0.1.0 past its blind challenge, testing Wrecked Machines live scenes, and landing its first Codex-built fix—while contending with high machine load from Backblaze and a publish-queue bottleneck and adding weekday account-preservation schedules.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0d07580d235889c19fb81ac4f437bdffc725ed052c19bebcfd71fc210a114ca5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "for the account switcher purposes, we need to be able to set preservation %'s per day of week as they reduce as we near the reset time. Please upgrade it to handle that and then we will set them (example codex save 40% for personal use we'd through sat, then drop to 0% bu Tuesday afternoon).",
+    "line": 614
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**4:16 PM PST: the timer fix is live, and the publish pile-up has a known cause and an owner.**",
+    "line": 595
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **What:** 11 runs are inside `./publish` at once. The oldest has waited 51 minutes, the newest 3. Each one runs the pipeline's selftests in its own temporary tree before it may land, and several of those check trees are active at the same moment. Load is 48.",
+    "line": 565
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**2:27 PM PST: FlowWorks 0.1.0 met the exit of its blind challenge (cycle 5).**",
+    "line": 336
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 75,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Conductor pipeline monitoring and fixes",
+   "Publish pile-up and machine load",
+   "FlowWorks and Wrecked Machines testing",
+   "Backblaze disk load and WSL",
+   "Account switcher weekday preservation schedules"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Why did you measure Backblaze? How does it interact with our system?",
+   "line": 614
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**The first change built by Codex has landed** (`db371e01aa01`, on origin).",
+    "line": 372
+   },
+   {
+    "who": "agent",
+    "text": "**4:08 PM PST: the main thing slowing work right now is a pile-up at the publish door.**",
+    "line": 562
+   },
+   {
+    "who": "user",
+    "text": "Why did you measure Backblaze? How does it interact with our system? Did we decide what to copy over from windows to wsl and did we already do it? If so did it help? Are we bundling work correctly now (larger than 2-4 per?)",
+    "line": 614
+   }
+  ],
+  "project_state": "The project's automated multi-agent pipeline was running heavily in parallel—advancing FlowWorks 0.1.0 past its blind challenge, testing Wrecked Machines live scenes, and landing its first Codex-built fix—while contending with high machine load from Backblaze and a publish-queue bottleneck and adding weekday account-preservation schedules."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:28:32-0800",
+ "seconds": 88.4,
+ "state": "good"
+}
