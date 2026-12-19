@@ -436,6 +436,12 @@ def t_check_finds_faults():
         (fx.tmp / "store" / sid2[:2] / f"{sid2}.wav").unlink()
         rc, out = cli("check")
         assert rc == 0 and out[-1].startswith("check: 0 fault(s)") and "1 without bytes" in out[-1], out
+        # Publish faults (such as CLASH) are reported by check and fail it
+        cli("need", "add", "RT_Hand_Call", "--mod", "src/RimTest/ModB")
+        cli("lock", "RT_Hand_Call", fx.sha(fx.f1)[:8])
+        rc, out = cli("check")
+        assert rc == 1 and any(x.startswith("CLASH RT_Hand_Call src/RimTest/ModA/Defs/SoundDefs/Hand.xml")
+                               for x in out), out
         stray = fx.repo / "src/RimTest/ModB/Patches/SoundRoster/RT_X.xml"
         stray.parent.mkdir(parents=True)
         stray.write_text("<Patch/>")
@@ -488,6 +494,10 @@ def t_scan_defs_imports():
         before = fx.tree(fx.db)
         rc, out = cli("scan-defs", fx.repo / "src/RimTest/ModA")
         assert fx.tree(fx.db) == before and "0 new needs, 0 new candidates, 0 locks" in out[-1], out
+        # Re-scanning a hand need that already has a lock keeps its lock
+        cli("lock", "RT_Hand_Call", fx.f2, "--origin", "generated", "--why", "custom")
+        rc, out = cli("scan-defs", fx.repo / "src/RimTest/ModA")
+        assert rc == 0 and fx.need("RT_Hand_Call")["lock"] == [fx.sha(fx.f2)] and "0 locks" in out[-1], out
     finally:
         fx.done()
 
@@ -773,7 +783,11 @@ def t_page_says_what_plays_it():
         cli("need", "add", "RT_Quiet"); cli("add", "RT_Quiet", fx.f2, "--origin", "generated")
         cli("need", "add", "RT_Lone"); cli("add", "RT_Lone", fx.f1, "--origin", "generated")
         cli("need", "set", "RT_Lone", "desc=its own words")
-        cli("need", "add", "RT_Unused"); cli("add", "RT_Unused", fx.f1, "--origin", "generated")
+        cli("need", "add", "RT_Unused", "--mod", "src/RimTest/ModB")
+        cli("lock", "RT_Unused", fx.f1, "--origin", "generated")
+        cli("need", "set", "RT_New", "param.sustainStartSound=RT_Unused")
+        assert cli("publish", "--apply")[0] == 0
+        assert cli("scan-defs", fx.repo / "src/RimTest/ModA")[0] == 0
         cli("page", "--by", "seat:TEST")
         store, page, dec, rec = page_files(fx)
         heads = {it["group"]: it["snd"]["need"]["desc"] for it in items_of(page) if "need" in it["snd"]}
@@ -782,6 +796,7 @@ def t_page_says_what_plays_it():
         assert heads["RT_Hush"] == "Played from C#: src/RimTest/ModB/Source/DefOf.cs", heads
         assert heads["RT_Lone"] == "its own words", heads
         assert heads["RT_Unused"].startswith("Nothing under src/ names this sound") and "vanilla" in heads["RT_Unused"], heads
+        assert heads["RT_Folder"].startswith("Nothing under src/ names this sound"), heads
         assert fx.need("RT_New")["desc"] == "", "the page wrote its derived line into the record"
     finally:
         roster.decode_in_browser = old
