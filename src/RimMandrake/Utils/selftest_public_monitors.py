@@ -309,14 +309,16 @@ def t_solo_shows_every_run_with_its_account():
             "    r=sys.argv[-1];n=os.path.basename(r)\n"
             "    m='gemini-4-neon-high' if n.startswith('Gem') else 'claude-opus-5-5'\n"
             "    st={'key':'done','model':m}\n"
-            "    if n.startswith('LiveEnv'): st={'key':'running','model':m,'pid':int(os.environ['ENV_PID'])}\n"
+            "    if n.startswith(('LiveEnv', 'LiveMoved')): st={'key':'running','model':m,'pid':int(os.environ['ENV_PID'])}\n"
             "    elif n.startswith('LiveDefault'): st={'key':'running','model':m,'pid':int(os.environ['BARE_PID'])}\n"
             "    print(json.dumps({'run':{'name':n,'dir':os.path.abspath(r),'label':'SOLO: X review'},\n"
             "      'state':st,'sessions':{'rows':[]}}))\n")
         runs = (("XReview001-20261219T000000Z", "HANSOLO_CLAUDE_CONFIG_DIR=~/.claude-accounts/lukas\n"
                  "HANSOLO_CLAUDE_CONFIG_DIR=~/.claude-accounts/steven\n"),
                 ("Gem-20261219T000001Z", None), ("Old-20261219T000002Z", None),
-                ("LiveEnv-20261219T000003Z", None), ("LiveDefault-20261219T000004Z", None))
+                ("LiveEnv-20261219T000003Z", None), ("LiveDefault-20261219T000004Z", None),
+                ("LiveMoved-20261219T000005Z", "HANSOLO_CLAUDE_CONFIG_DIR=~/.claude-accounts/lukas\n"
+                 "HANSOLO_CLAUDE_CONFIG_DIR=~/.claude-accounts/steven\n"))
         for n, env_txt in runs:
             (tmp / "runs" / n).mkdir(parents=True)
             if env_txt:
@@ -337,6 +339,8 @@ def t_solo_shows_every_run_with_its_account():
                 c.wait()
         check(got["XReview001-20261219T000000Z"] == {"name": "steven", "from": "run.env"},
               "run.env's last account line names the account (the loop appends on a move): %r" % got)
+        check(got["LiveMoved-20261219T000005Z"] == {"name": "steven", "from": "run.env"},
+              "a live loop that moved accounts takes run.env over the loop's own environment: %r" % got)
         check(got["LiveEnv-20261219T000003Z"] == {"name": "envacct", "from": "the loop's environment"},
               "a live loop with no run.env names its account from the loop's own environment: %r" % got)
         check(got["LiveDefault-20261219T000004Z"] == {"name": "live login (plantedlive)", "from": "the machine's live login"},
