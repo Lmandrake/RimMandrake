@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0731-8249b04a",
+ "record_path": "conversations/2026-11-30-0731-8249b04a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:44:52-0800",
+   "seconds": 82.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "33d52ade5f0bd1cac304210b154b18177c55a8d22077a6ed5e6df04ba8eab7e7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"- **A paste-back step:** each edit was pasted back only inside its listed wound regions, onto no part that no wound names. Raw Codex edits change pixels across the whole picture, and in one first-round edit Codex repainted the red vessel green, a part that no wound names.\",\n   \"line\": 215\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"A faint mark is still there at the tank's left edge, inside the 7 px border that the protection rule leaves free for blending. Narrowing that border to 3 px and looking again.\",\n   \"line\": 186\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **The open flaw:** in Kludged `_east`, the original grey drop pipe still stands under the bypass after three Codex rounds, the art pipeline's limit.\",\n   \"line\": 221\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The method works: all three states read as the same machine, in all four facings. The judge found one flaw that I could not fix within the three-round limit.\",\n   \"line\": 210\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"tar refinery multi-state art proof\",\n  \"3D blockout and wound map\",\n  \"Codex image generation and paste-back\",\n  \"Opus art judge evaluation\",\n  \"owner review matrix sheet\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"No scipy here, and I install nothing, so I'll write the blob step as morphological reconstruction using PIL filters.\",\n   \"line\": 92\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"My enlargement made a new fault. The human's caption now runs into the \\\"south\\\" column label, and \\\"south\\\" sits on \\\"its front\\\". Widening the label column and spacing the header, then one final look.\",\n   \"line\": 150\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The method works: all three states read as the same machine, in all four facings. The judge found one flaw that I could not fix within the three-round limit.\",\n   \"line\": 210\n  }\n ],\n \"project_state\": \"The project has an autonomous multi-agent art-generation and evaluation pipeline and has just proven a 3D-blockout and wound-masked method for drawing the FlowWorks tar refinery across four facings and three damage states, though the sprites are not yet installed in the mod and three remaining machines still need the same work.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b935599b1beb85e1bd1453a47432e0f2ff894add6d0d9619de03012fda360047",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **A paste-back step:** each edit was pasted back only inside its listed wound regions, onto no part that no wound names. Raw Codex edits change pixels across the whole picture, and in one first-round edit Codex repainted the red vessel green, a part that no wound names.",
+    "line": 215
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "A faint mark is still there at the tank's left edge, inside the 7 px border that the protection rule leaves free for blending. Narrowing that border to 3 px and looking again.",
+    "line": 186
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **The open flaw:** in Kludged `_east`, the original grey drop pipe still stands under the bypass after three Codex rounds, the art pipeline's limit.",
+    "line": 221
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The method works: all three states read as the same machine, in all four facings. The judge found one flaw that I could not fix within the three-round limit.",
+    "line": 210
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 25,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "tar refinery multi-state art proof",
+   "3D blockout and wound map",
+   "Codex image generation and paste-back",
+   "Opus art judge evaluation",
+   "owner review matrix sheet"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "No scipy here, and I install nothing, so I'll write the blob step as morphological reconstruction using PIL filters.",
+    "line": 92
+   },
+   {
+    "who": "agent",
+    "text": "My enlargement made a new fault. The human's caption now runs into the \"south\" column label, and \"south\" sits on \"its front\". Widening the label column and spacing the header, then one final look.",
+    "line": 150
+   },
+   {
+    "who": "agent",
+    "text": "The method works: all three states read as the same machine, in all four facings. The judge found one flaw that I could not fix within the three-round limit.",
+    "line": 210
+   }
+  ],
+  "project_state": "The project has an autonomous multi-agent art-generation and evaluation pipeline and has just proven a 3D-blockout and wound-masked method for drawing the FlowWorks tar refinery across four facings and three damage states, though the sprites are not yet installed in the mod and three remaining machines still need the same work."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:44:52-0800",
+ "seconds": 82.9,
+ "state": "good"
+}

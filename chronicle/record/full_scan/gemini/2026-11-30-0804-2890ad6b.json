@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0804-2890ad6b",
+ "record_path": "conversations/2026-11-30-0804-2890ad6b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:47:48-0800",
+   "seconds": 61.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7cfe21e9ea1a0a22eb17fa86705d02b9619b87f7273f5bf7fcc75422eef7aa0c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The rotation logic was right for 31 of the 35 checked site-facing cells (counting the Wrecked tar pool with feed_tank_front_end); four are wrong (the four 'flaw' rows above).\", \"line\": 85},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Starting from pristine and painting only the site regions gives the same machine in every state and facing. The diffs are confined to the listed sites, so the owner's main complaint (different machines per state) is solved.\", \"line\": 85}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Tar Refinery art evaluation\",\n  \"Pristine-to-wrecked degradation method\",\n  \"Four-facing rotational wound consistency\",\n  \"Automated art judge review\",\n  \"FlowWorks building sprite defects\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a fresh art judge for RimMandrake, a RimWorld mod project. You drew none of these pictures.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"You are a fresh art judge for RimMandrake, a RimWorld mod project. You drew none of these pictures.\", \"line\": 12},\n  {\"who\": \"agent\", \"text\": \"Reading the 16 pictures now: comparing each damaged state with the pristine picture of the same facing, and checking where each wound sits.\", \"line\": 57},\n  {\"who\": \"agent\", \"text\": \"Starting from pristine and painting only the site regions gives the same machine in every state and facing. The diffs are confined to the listed sites, so the owner's main complaint (different machines per state) is solved.\", \"line\": 85}\n ],\n \"project_state\": \"The RimMandrake FlowWorks art pipeline is validating a pristine-to-degraded sprite generation method on the 2x4 Tar Refinery across four states and four facings, confirming machine identity holds while four local facing-specific flaws and minor pristine baseline issues still need targeted regeneration.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "03db0c5a873e2d52f108f64a4ef11850edf2fccb78f6f8ad9decdecb514d3393",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The rotation logic was right for 31 of the 35 checked site-facing cells (counting the Wrecked tar pool with feed_tank_front_end); four are wrong (the four 'flaw' rows above).",
+    "line": 85
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Starting from pristine and painting only the site regions gives the same machine in every state and facing. The diffs are confined to the listed sites, so the owner's main complaint (different machines per state) is solved.",
+    "line": 85
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Tar Refinery art evaluation",
+   "Pristine-to-wrecked degradation method",
+   "Four-facing rotational wound consistency",
+   "Automated art judge review",
+   "FlowWorks building sprite defects"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a fresh art judge for RimMandrake, a RimWorld mod project. You drew none of these pictures.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a fresh art judge for RimMandrake, a RimWorld mod project. You drew none of these pictures.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Reading the 16 pictures now: comparing each damaged state with the pristine picture of the same facing, and checking where each wound sits.",
+    "line": 57
+   },
+   {
+    "who": "agent",
+    "text": "Starting from pristine and painting only the site regions gives the same machine in every state and facing. The diffs are confined to the listed sites, so the owner's main complaint (different machines per state) is solved.",
+    "line": 85
+   }
+  ],
+  "project_state": "The RimMandrake FlowWorks art pipeline is validating a pristine-to-degraded sprite generation method on the 2x4 Tar Refinery across four states and four facings, confirming machine identity holds while four local facing-specific flaws and minor pristine baseline issues still need targeted regeneration."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:47:48-0800",
+ "seconds": 61.7,
+ "state": "good"
+}

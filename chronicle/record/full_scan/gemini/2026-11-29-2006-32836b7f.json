@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-2006-32836b7f",
+ "record_path": "conversations/2026-11-29-2006-32836b7f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:22:45-0800",
+   "seconds": 65.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f9df417b4922edc0f63f7679c7c7359401d9a7e87bfd529400671332ca05ad2a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"1. **The brief:** `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\FlowWorks\\\\version\\\\walk_brief\\\\arrival_5.md`. It covers all 85 stations: cells by area, what Mandrake asked for at walk 4 with what became of each and its new station number, the known faults, and what I noticed first.\", \"line\": 108},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Advance refused on `walk_checks_stand` only, as the brief foresaw. Closing the cover-fade item (its station is on the map) and my own item.\", \"line\": 99},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I wrote and published the walk brief for arrival 5 at `e6b3080b10`. The move to his walk was refused, and I left that move to the Conductor.\", \"line\": 106}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks arrival 5 walk brief\",\n    \"walk 4 fix verification\",\n    \"moat long-play bar failure\",\n    \"pit cover fade stations\",\n    \"refused pipeline stage advance\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Advance refused on `walk_checks_stand` only, as the brief foresaw. Closing the cover-fade item (its station is on the map) and my own item.\", \"line\": 99},\n    {\"who\": \"agent\", \"text\": \"I wrote and published the walk brief for arrival 5 at `e6b3080b10`. The move to his walk was refused, and I left that move to the Conductor.\", \"line\": 106},\n    {\"who\": \"agent\", \"text\": \"2. **Moat, station 31:** your brief says commit `0d05feb3ca` cut the season-long part, but it did not. That commit left the four locked mods alone, FlowWorks among them. The bar `walk_moat_season` still says \\\"through a season\\\", and `check_long_play_bars.py` still fails on it [measured].\", \"line\": 109}\n  ],\n  \"project_state\": \"The FlowWorks mod was staged on a fresh 85-station walk map awaiting Lukas's arrival-5 inspection walk, with its walk brief published and cover-fade stations in place, while the pipeline advance remained blocked on walk_checks_stand and a moat long-play cut still needed to be applied.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d0058ac770d55fc423cc8d17a972295a47b9f641c4e282ee02259e66c94e5546",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "1. **The brief:** `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\FlowWorks\\version\\walk_brief\\arrival_5.md`. It covers all 85 stations: cells by area, what Mandrake asked for at walk 4 with what became of each and its new station number, the known faults, and what I noticed first.",
+    "line": 108
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Advance refused on `walk_checks_stand` only, as the brief foresaw. Closing the cover-fade item (its station is on the map) and my own item.",
+    "line": 99
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I wrote and published the walk brief for arrival 5 at `e6b3080b10`. The move to his walk was refused, and I left that move to the Conductor.",
+    "line": 106
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks arrival 5 walk brief",
+   "walk 4 fix verification",
+   "moat long-play bar failure",
+   "pit cover fade stations",
+   "refused pipeline stage advance"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Advance refused on `walk_checks_stand` only, as the brief foresaw. Closing the cover-fade item (its station is on the map) and my own item.",
+    "line": 99
+   },
+   {
+    "who": "agent",
+    "text": "I wrote and published the walk brief for arrival 5 at `e6b3080b10`. The move to his walk was refused, and I left that move to the Conductor.",
+    "line": 106
+   },
+   {
+    "who": "agent",
+    "text": "2. **Moat, station 31:** your brief says commit `0d05feb3ca` cut the season-long part, but it did not. That commit left the four locked mods alone, FlowWorks among them. The bar `walk_moat_season` still says \"through a season\", and `check_long_play_bars.py` still fails on it [measured].",
+    "line": 109
+   }
+  ],
+  "project_state": "The FlowWorks mod was staged on a fresh 85-station walk map awaiting Lukas's arrival-5 inspection walk, with its walk brief published and cover-fade stations in place, while the pipeline advance remained blocked on walk_checks_stand and a moat long-play cut still needed to be applied."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:22:45-0800",
+ "seconds": 65.4,
+ "state": "good"
+}

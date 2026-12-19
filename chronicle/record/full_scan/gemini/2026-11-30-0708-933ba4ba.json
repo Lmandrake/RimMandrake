@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0708-933ba4ba",
+ "record_path": "conversations/2026-11-30-0708-933ba4ba.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:42:17-0800",
+   "seconds": 69.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bb3a886efc42e8c2495870374b5002f07500e6661428a672ebef342538972d58",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Four pick images written. Fixing a small script fault (the \\\"sheet\\\" command also printed the help text) and then looking at each image at 700 px.\",\n      \"line\": 124\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- Round 2 failed his rule about pipes lying on the ground: the outlet pipe in both south pictures showed its open hole. I closed the end. The pictures that ship today have the same fault.\",\n      \"line\": 180\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All four redraws are drawn and judged, and every redraw has at least one picture to offer. They are published at `09fea3f4692f`, and the item is closed. Nothing is installed: Mandrake's look decides each one.\",\n      \"line\": 162\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 60,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks art redraws from notes\",\n    \"Steel bridge south railing compositing\",\n    \"Modern hose reel recolouring\",\n    \"Modern drawbridge missing support post\",\n    \"Generic tar sign and pick sheets\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Steel check: each \\\"after\\\" picture differs from his pick only in the south railing band (measured; the rest is identical pixel for pixel). Now looking at the reel and gate pictures.\",\n      \"line\": 77\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- Round 2 failed his rule about pipes lying on the ground: the outlet pipe in both south pictures showed its open hole. I closed the end. The pictures that ship today have the same fault.\",\n      \"line\": 180\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All four redraws are drawn and judged, and every redraw has at least one picture to offer. They are published at `09fea3f4692f`, and the item is closed. Nothing is installed: Mandrake's look decides each one.\",\n      \"line\": 162\n    }\n  ],\n  \"project_state\": \"FlowWorks art for the next version is undergoing automated redraw and judging passes via detached agents using Codex and pick sheets, with four revised asset sets published for Conductor and user review before any textures or C# rendering changes are installed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "695a90be54bd7614b8385b02e00b631ad1b3713ed340d9e8018f8dd60327c139",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Four pick images written. Fixing a small script fault (the \"sheet\" command also printed the help text) and then looking at each image at 700 px.",
+    "line": 124
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Round 2 failed his rule about pipes lying on the ground: the outlet pipe in both south pictures showed its open hole. I closed the end. The pictures that ship today have the same fault.",
+    "line": 180
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All four redraws are drawn and judged, and every redraw has at least one picture to offer. They are published at `09fea3f4692f`, and the item is closed. Nothing is installed: Mandrake's look decides each one.",
+    "line": 162
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 60,
+   "testing_and_debugging": 25,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks art redraws from notes",
+   "Steel bridge south railing compositing",
+   "Modern hose reel recolouring",
+   "Modern drawbridge missing support post",
+   "Generic tar sign and pick sheets"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Steel check: each \"after\" picture differs from his pick only in the south railing band (measured; the rest is identical pixel for pixel). Now looking at the reel and gate pictures.",
+    "line": 77
+   },
+   {
+    "who": "agent",
+    "text": "- Round 2 failed his rule about pipes lying on the ground: the outlet pipe in both south pictures showed its open hole. I closed the end. The pictures that ship today have the same fault.",
+    "line": 180
+   },
+   {
+    "who": "agent",
+    "text": "All four redraws are drawn and judged, and every redraw has at least one picture to offer. They are published at `09fea3f4692f`, and the item is closed. Nothing is installed: Mandrake's look decides each one.",
+    "line": 162
+   }
+  ],
+  "project_state": "FlowWorks art for the next version is undergoing automated redraw and judging passes via detached agents using Codex and pick sheets, with four revised asset sets published for Conductor and user review before any textures or C# rendering changes are installed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:42:17-0800",
+ "seconds": 69.1,
+ "state": "good"
+}

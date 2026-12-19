@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-1205-336be7e6",
+ "record_path": "conversations/2026-11-29-1205-336be7e6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:10:50-0800",
+   "seconds": 58.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "788dba5384ffc550de8e87c19e58584033ebe0debea9dd8623fbf4ce887cda86",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the code now: the chain take decision in `list_dispatch.py`'s gate, its brief, and the test, red first.\", \"line\": 44},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A ledger write with `--publish` partway through my work moved the clone onto newer code while my edits sat on the old version. My first publish would have quietly undone upstream commit `aa0495b59b`; the publish checks refused it, and I merged and published again.\", \"line\": 159},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I've built the change and closed the item. A ticket that hits the chain limit now gets one Opus run that judges it, instead of waiting a day or more for the Conductor. The limit itself is unchanged. No real chain-stopped ticket has gone through it yet.\", \"line\": 151}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"chain-stop ticket take runs\",\n  \"list_dispatch gate implementation\",\n  \"work_bundle grouper bug fix\",\n  \"chain_take_check outcome test\",\n  \"upstream merge and publish lesson\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Writing the code now: the chain take decision in `list_dispatch.py`'s gate, its brief, and the test, red first.\", \"line\": 44},\n  {\"who\": \"agent\", \"text\": \"Found it: the work-bundle grouper would fold a chain take row into a bundle. Fixing that, with a test.\", \"line\": 95},\n  {\"who\": \"agent\", \"text\": \"I've built the change and closed the item. A ticket that hits the chain limit now gets one Opus run that judges it, instead of waiting a day or more for the Conductor. The limit itself is unchanged. No real chain-stopped ticket has gone through it yet.\", \"line\": 151}\n ],\n \"project_state\": \"The project's RimMandrake autonomous agent pipeline is actively running and self-improving on main, with a detached helper landing automatic single-run judgement for chain-stopped tickets (not yet exercised live) while a pre-existing Pyrelands stage-6 publish check remains failing on origin/main.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e421f73eb06c84db532f63a5b265f155e4dd1556509b28938c5e38dc56244e94",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the code now: the chain take decision in `list_dispatch.py`'s gate, its brief, and the test, red first.",
+    "line": 44
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A ledger write with `--publish` partway through my work moved the clone onto newer code while my edits sat on the old version. My first publish would have quietly undone upstream commit `aa0495b59b`; the publish checks refused it, and I merged and published again.",
+    "line": 159
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've built the change and closed the item. A ticket that hits the chain limit now gets one Opus run that judges it, instead of waiting a day or more for the Conductor. The limit itself is unchanged. No real chain-stopped ticket has gone through it yet.",
+    "line": 151
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "chain-stop ticket take runs",
+   "list_dispatch gate implementation",
+   "work_bundle grouper bug fix",
+   "chain_take_check outcome test",
+   "upstream merge and publish lesson"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the code now: the chain take decision in `list_dispatch.py`'s gate, its brief, and the test, red first.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "Found it: the work-bundle grouper would fold a chain take row into a bundle. Fixing that, with a test.",
+    "line": 95
+   },
+   {
+    "who": "agent",
+    "text": "I've built the change and closed the item. A ticket that hits the chain limit now gets one Opus run that judges it, instead of waiting a day or more for the Conductor. The limit itself is unchanged. No real chain-stopped ticket has gone through it yet.",
+    "line": 151
+   }
+  ],
+  "project_state": "The project's RimMandrake autonomous agent pipeline is actively running and self-improving on main, with a detached helper landing automatic single-run judgement for chain-stopped tickets (not yet exercised live) while a pre-existing Pyrelands stage-6 publish check remains failing on origin/main."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:10:50-0800",
+ "seconds": 58.9,
+ "state": "good"
+}

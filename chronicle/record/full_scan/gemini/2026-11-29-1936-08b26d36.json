@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-1936-08b26d36",
+ "record_path": "conversations/2026-11-29-1936-08b26d36.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:22:03-0800",
+   "seconds": 116.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "93e1d970a95c10564099ee0e35bc4c78ff229190ecef39e150d9fb2885a0f5e8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"I think we're using the wrong metaphor for these. It should be more similar to building a bridge: you indicate a region to \\\"cover\\\" and it is made if it is supported on all sides (unlike a bridge).\",\n      \"line\": 549\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"**One more record step still refuses your word:** the move from the walk-brief stage to \\\"his walk\\\" has no human override, and it also wants the walk brief. Neither blocks your walk. I am launching one worker to add the override there and one to write the brief.\",\n      \"line\": 145\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"[Image #10] I've told you this before. The electric cables need to go into pipe devices like pumps that take pipe connections in all directions from diagonals... otherwise they look like they come in through a pipe connector and it looks very odd.\",\n      \"line\": 688\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**FlowWorks 0.1.0 has passed.** I recorded your verdict in your words at 3:15 PM PST, moved the mod to passed, and the tag `mod/FlowWorks/v0.1.0` is on origin on commit `248983c6bc`. It is published (`bfbcd496e6`).\",\n      \"line\": 967\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 12,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 38,\n    \"pipeline\": 45,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks 0.1.0 acceptance walk\",\n    \"FlowWorks visual and art findings\",\n    \"Mixed-mod interaction rule\",\n    \"Pipeline overrides and dashboard\",\n    \"Pyrelands walk staging\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"You have been able to see the images I send you directly through windows region capture before...\",\n    \"line\": 536\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"E/W drawbridge looks great, but it cannot change look yet. But this particular instantiation looks great, and the lowering animation was AMAZING, well done!\",\n      \"line\": 507\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"We clearly need some kind of simple dashboard showing me what is enabled and disabled for both pipelines. I am forever learning something is disabled that I didn't realize.\",\n      \"line\": 1060\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"You are right, and that miss is mine. No picture of any station was taken or looked at before you opened the save. Your ok replaced the 35 in-game reruns; it did not replace the look at the stations, and I sent the staging worker without that step.\",\n      \"line\": 472\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 passed its in-game walk and was tagged with its visual polish and redesigned concealed pits queued for the next version, while Pyrelands (42/42 in-game checks) was re-enabled to advance toward its walk alongside pipeline work on mixed-mod contracts, load limits, and a restricted-now dashboard.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6b39418e2b62d00625b2a9919a271c96225ab895dfc1640f09a126c77700d0bb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I think we're using the wrong metaphor for these. It should be more similar to building a bridge: you indicate a region to \"cover\" and it is made if it is supported on all sides (unlike a bridge).",
+    "line": 549
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**One more record step still refuses your word:** the move from the walk-brief stage to \"his walk\" has no human override, and it also wants the walk brief. Neither blocks your walk. I am launching one worker to add the override there and one to write the brief.",
+    "line": 145
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "[Image #10] I've told you this before. The electric cables need to go into pipe devices like pumps that take pipe connections in all directions from diagonals... otherwise they look like they come in through a pipe connector and it looks very odd.",
+    "line": 688
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**FlowWorks 0.1.0 has passed.** I recorded your verdict in your words at 3:15 PM PST, moved the mod to passed, and the tag `mod/FlowWorks/v0.1.0` is on origin on commit `248983c6bc`. It is published (`bfbcd496e6`).",
+    "line": 967
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 12,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 38,
+   "pipeline": 45,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 0.1.0 acceptance walk",
+   "FlowWorks visual and art findings",
+   "Mixed-mod interaction rule",
+   "Pipeline overrides and dashboard",
+   "Pyrelands walk staging"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "You have been able to see the images I send you directly through windows region capture before...",
+   "line": 536
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "E/W drawbridge looks great, but it cannot change look yet. But this particular instantiation looks great, and the lowering animation was AMAZING, well done!",
+    "line": 507
+   },
+   {
+    "who": "user",
+    "text": "We clearly need some kind of simple dashboard showing me what is enabled and disabled for both pipelines. I am forever learning something is disabled that I didn't realize.",
+    "line": 1060
+   },
+   {
+    "who": "agent",
+    "text": "You are right, and that miss is mine. No picture of any station was taken or looked at before you opened the save. Your ok replaced the 35 in-game reruns; it did not replace the look at the stations, and I sent the staging worker without that step.",
+    "line": 472
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 passed its in-game walk and was tagged with its visual polish and redesigned concealed pits queued for the next version, while Pyrelands (42/42 in-game checks) was re-enabled to advance toward its walk alongside pipeline work on mixed-mod contracts, load limits, and a restricted-now dashboard."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:22:03-0800",
+ "seconds": 116.0,
+ "state": "good"
+}

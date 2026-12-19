@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-2343-f36dcd95",
+ "record_path": "conversations/2026-11-29-2343-f36dcd95.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:28:00-0800",
+   "seconds": 129.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f82903fe9b320be28e322265b3b3dd93abefe9f299050f2bdf3af951227fd26f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"- Move every setting into the control store. Then a setting change needs no publish, no checks and no merge.\", \"line\": 441},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Fix:** both now use a stand-in idle load reading. The self-test showed 17 failures at a load of about 20 before the fix and passes at a load of 17 after it; the load-gate's own self-test still passes.\", \"line\": 327},\n  \"despair_and_frustration\": {\"level\": 3, \"quote\": \"What the hell is wrong with \\\"the elier publish as undone a second time by the same self-test fault.\\\" This is so stupid... why are we even having problems like this?\", \"line\": 415},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**Pyrelands 0.2.0 passed in-game acceptance and is now at the walk brief stage.** All 42 in-game checks passed on the walk build, and both fixes made during the visit (grass drawn under ash, the fire-hawk job error) were read by a fresh reader and found sound.\", \"line\": 104}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 60,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands walk staging and testing\",\n  \"FlowWorks 0.2.0 scope and art\",\n  \"Load gate selftest publish failures\",\n  \"Single control store pipeline design\",\n  \"Disk space and study decisions\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Launch all new art needed for FlowWorks at this time. I am ok working on the next FlowWorks version design.\",\n  \"line\": 124\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Pushback if you must, but I'm getting tired of this feeling like a pipeline held together by loose text files anyone can mess with, and ceremony that refuses things for foolish reasons.\",\n   \"line\": 415\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- Each check was added after a real failure. The checks are not foolish one by one. Their total cost was never measured, and that cost is the problem.\",\n   \"line\": 438\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Second observation: \\\"The Burn is coming\\\" event happened to occur during this walkthrough. That's awesome. It appeared at the edge of the map correctly. But it immediately was extinguished because the wind was blowing against it.\",\n   \"line\": 489\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is tagged with new art generating and 0.2.0 scoping underway, Pyrelands 0.2.0 passed in-game acceptance and is mid-walkthrough with Lukas, while the agent pipeline strains under tight token budgets, load-sensitive test failures, and settings-publish friction slated for a single control store redesign.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ae9600fb009a3a0db72a2ff502c329a0a4e2f19c8a40bd5ba280c11c7d839ad3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- Move every setting into the control store. Then a setting change needs no publish, no checks and no merge.",
+    "line": 441
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fix:** both now use a stand-in idle load reading. The self-test showed 17 failures at a load of about 20 before the fix and passes at a load of 17 after it; the load-gate's own self-test still passes.",
+    "line": 327
+   },
+   "despair_and_frustration": {
+    "level": 3,
+    "quote": "What the hell is wrong with \"the elier publish as undone a second time by the same self-test fault.\" This is so stupid... why are we even having problems like this?",
+    "line": 415
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Pyrelands 0.2.0 passed in-game acceptance and is now at the walk brief stage.** All 42 in-game checks passed on the walk build, and both fixes made during the visit (grass drawn under ash, the fire-hawk job error) were read by a fresh reader and found sound.",
+    "line": 104
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 20,
+   "pipeline": 60,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands walk staging and testing",
+   "FlowWorks 0.2.0 scope and art",
+   "Load gate selftest publish failures",
+   "Single control store pipeline design",
+   "Disk space and study decisions"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Launch all new art needed for FlowWorks at this time. I am ok working on the next FlowWorks version design.",
+   "line": 124
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Pushback if you must, but I'm getting tired of this feeling like a pipeline held together by loose text files anyone can mess with, and ceremony that refuses things for foolish reasons.",
+    "line": 415
+   },
+   {
+    "who": "agent",
+    "text": "- Each check was added after a real failure. The checks are not foolish one by one. Their total cost was never measured, and that cost is the problem.",
+    "line": 438
+   },
+   {
+    "who": "user",
+    "text": "Second observation: \"The Burn is coming\" event happened to occur during this walkthrough. That's awesome. It appeared at the edge of the map correctly. But it immediately was extinguished because the wind was blowing against it.",
+    "line": 489
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is tagged with new art generating and 0.2.0 scoping underway, Pyrelands 0.2.0 passed in-game acceptance and is mid-walkthrough with Lukas, while the agent pipeline strains under tight token budgets, load-sensitive test failures, and settings-publish friction slated for a single control store redesign."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:28:00-0800",
+ "seconds": 129.4,
+ "state": "good"
+}

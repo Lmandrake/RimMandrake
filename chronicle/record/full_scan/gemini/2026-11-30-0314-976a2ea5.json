@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0314-976a2ea5",
+ "record_path": "conversations/2026-11-30-0314-976a2ea5.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:35:04-0800",
+   "seconds": 68.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0990f41244ad959ce0a0e2b38593e109c4819d705645ac314616abc26edf4265",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All 13 rebuilt with the corrected builder. Rechecking every gate and recapturing through the running servers (their URLs stay the same).\", \"line\": 317},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Thumbnails and scale panels are missing in `/home/mandrake/rm/bench`. Rebuilding one sheet there (sheet-only, decisions untouched) as a trial.\", \"line\": 94},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All 13 FlowWorks sheets are served. Each URL answers 200 from WSL and from Windows, and each sheet has a saved picture for the Conductor to look at first. The item is closed at `4696537864`, the commit that holds the result page.\", \"line\": 387}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Serving thirteen FlowWorks art sheets\",\n  \"Rebuilding missing art sheet assets\",\n  \"Fixing art_sheet.py sibling list bloat\",\n  \"Headless Chromium full-page sheet capture\",\n  \"Repairing review sheet question options\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Thumbnails and scale panels are missing in `/home/mandrake/rm/bench`. Rebuilding one sheet there (sheet-only, decisions untouched) as a trial.\", \"line\": 94},\n  {\"who\": \"agent\", \"text\": \"Both cases are red on the published code (the rope one names the 281-entry regression). Fixing `subject_dir`.\", \"line\": 303},\n  {\"who\": \"agent\", \"text\": \"All 13 FlowWorks sheets are served. Each URL answers 200 from WSL and from Windows, and each sheet has a saved picture for the Conductor to look at first. The item is closed at `4696537864`, the commit that holds the result page.\", \"line\": 387}\n ],\n \"project_state\": \"All thirteen FlowWorks art review sheets have been rebuilt, repaired, captured as full-page pictures, and served on durable local units for human art review, with a few minor form and art doubts logged on the result page.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4c214dba27b9a62563e09b1489441c56d0eaf4681043fae5add6bb9c6f805610",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All 13 rebuilt with the corrected builder. Rechecking every gate and recapturing through the running servers (their URLs stay the same).",
+    "line": 317
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Thumbnails and scale panels are missing in `/home/mandrake/rm/bench`. Rebuilding one sheet there (sheet-only, decisions untouched) as a trial.",
+    "line": 94
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All 13 FlowWorks sheets are served. Each URL answers 200 from WSL and from Windows, and each sheet has a saved picture for the Conductor to look at first. The item is closed at `4696537864`, the commit that holds the result page.",
+    "line": 387
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Serving thirteen FlowWorks art sheets",
+   "Rebuilding missing art sheet assets",
+   "Fixing art_sheet.py sibling list bloat",
+   "Headless Chromium full-page sheet capture",
+   "Repairing review sheet question options"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Thumbnails and scale panels are missing in `/home/mandrake/rm/bench`. Rebuilding one sheet there (sheet-only, decisions untouched) as a trial.",
+    "line": 94
+   },
+   {
+    "who": "agent",
+    "text": "Both cases are red on the published code (the rope one names the 281-entry regression). Fixing `subject_dir`.",
+    "line": 303
+   },
+   {
+    "who": "agent",
+    "text": "All 13 FlowWorks sheets are served. Each URL answers 200 from WSL and from Windows, and each sheet has a saved picture for the Conductor to look at first. The item is closed at `4696537864`, the commit that holds the result page.",
+    "line": 387
+   }
+  ],
+  "project_state": "All thirteen FlowWorks art review sheets have been rebuilt, repaired, captured as full-page pictures, and served on durable local units for human art review, with a few minor form and art doubts logged on the result page."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:35:04-0800",
+ "seconds": 68.7,
+ "state": "good"
+}

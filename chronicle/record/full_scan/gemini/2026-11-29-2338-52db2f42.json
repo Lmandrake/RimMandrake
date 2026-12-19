@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-2338-52db2f42",
+ "record_path": "conversations/2026-11-29-2338-52db2f42.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:25:50-0800",
+   "seconds": 65.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7191654b869ba5234d4efb111e5c8ef7f0384fd8d489df41fd23485526c0e11c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Sources mapped (about 14, five beyond the brief). Now checking the readiness-list reader and the lane pause readers, then I write the promise page and tests.\",\n      \"line\": 70\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"**How it was tested:** 12 tests, all red on the code before the change, then green. Each test also goes red when its own fault is planted. The six selftests next to the files I changed pass. All 14 sources read in 0.27 s together.\",\n      \"line\": 275\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Two lint refusals, both form: a new timeout must use the shared hang class, and an `or {}` in the readiness reader. Fixing both.\",\n      \"line\": 225\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I've added a \\\"Restricted now\\\" section as the first section of the Maturation Pipeline page. It is live in `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\MATURATION_NOW.md` and `.html` (built 4:30 PM PST), and also on `MATURATION_DETAIL` and the phone overview. The item is closed at `0ef68b1a15`.\",\n      \"line\": 268\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Restricted now pipeline page section\",\n    \"Mapping pipeline restriction sources\",\n    \"Selftests with planted fault checks\",\n    \"Pause timestamps and narrowed settings\",\n    \"Publishing and live page verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Sources mapped (about 14, five beyond the brief). Now checking the readiness-list reader and the lane pause readers, then I write the promise page and tests.\",\n      \"line\": 70\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"One mutant survived: moving the section below the needs panel stayed green, because the needs panel has no `##` heading. Tightening that test.\",\n      \"line\": 149\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've added a \\\"Restricted now\\\" section as the first section of the Maturation Pipeline page. It is live in `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\MATURATION_NOW.md` and `.html` (built 4:30 PM PST), and also on `MATURATION_DETAIL` and the phone overview. The item is closed at `0ef68b1a15`.\",\n      \"line\": 268\n    }\n  ],\n  \"project_state\": \"The project is focused on automated pipeline cleanup and tooling improvements—here adding a live 'Restricted now' section to the Maturation Pipeline page—while most game mod work (except FlowWorks), code reviews, and raid tests are paused or throttled to stretch the single remaining Claude account until the December 2 reset.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "98465330f5b2b2f46627487ca81ed7e0ec39e48f954d42d824e46f76d0d09926",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Sources mapped (about 14, five beyond the brief). Now checking the readiness-list reader and the lane pause readers, then I write the promise page and tests.",
+    "line": 70
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**How it was tested:** 12 tests, all red on the code before the change, then green. Each test also goes red when its own fault is planted. The six selftests next to the files I changed pass. All 14 sources read in 0.27 s together.",
+    "line": 275
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two lint refusals, both form: a new timeout must use the shared hang class, and an `or {}` in the readiness reader. Fixing both.",
+    "line": 225
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I've added a \"Restricted now\" section as the first section of the Maturation Pipeline page. It is live in `D:\\ClaudeWork\\rimmandrake\\conductor\\MATURATION_NOW.md` and `.html` (built 4:30 PM PST), and also on `MATURATION_DETAIL` and the phone overview. The item is closed at `0ef68b1a15`.",
+    "line": 268
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Restricted now pipeline page section",
+   "Mapping pipeline restriction sources",
+   "Selftests with planted fault checks",
+   "Pause timestamps and narrowed settings",
+   "Publishing and live page verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Sources mapped (about 14, five beyond the brief). Now checking the readiness-list reader and the lane pause readers, then I write the promise page and tests.",
+    "line": 70
+   },
+   {
+    "who": "agent",
+    "text": "One mutant survived: moving the section below the needs panel stayed green, because the needs panel has no `##` heading. Tightening that test.",
+    "line": 149
+   },
+   {
+    "who": "agent",
+    "text": "I've added a \"Restricted now\" section as the first section of the Maturation Pipeline page. It is live in `D:\\ClaudeWork\\rimmandrake\\conductor\\MATURATION_NOW.md` and `.html` (built 4:30 PM PST), and also on `MATURATION_DETAIL` and the phone overview. The item is closed at `0ef68b1a15`.",
+    "line": 268
+   }
+  ],
+  "project_state": "The project is focused on automated pipeline cleanup and tooling improvements—here adding a live 'Restricted now' section to the Maturation Pipeline page—while most game mod work (except FlowWorks), code reviews, and raid tests are paused or throttled to stretch the single remaining Claude account until the December 2 reset."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:25:50-0800",
+ "seconds": 65.6,
+ "state": "good"
+}

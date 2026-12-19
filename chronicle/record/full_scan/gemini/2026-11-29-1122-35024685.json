@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-1122-35024685",
+ "record_path": "conversations/2026-11-29-1122-35024685.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:05:59-0800",
+   "seconds": 73.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9be12677ff8b5a52d717d6ac6a6e7426ccc97372f810254a5b2f6a601180fdb8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"4. **Two new general bridge tools:** `jawa/fire_journal` records which code started each fire; `jawa/job_trace` catches the moment a job reads a step it doesn't have. These two found the spark source and the fire-hawk bug.\",\n   \"line\": 962\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"2. **Ten wrong test scenes repaired**, each shown failing on a planted fault and passing on the real build.\",\n   \"line\": 960\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"3. **One mistake of my own:** a probe script I wrote left five fire switches off from about 05:13 to 08:15. Every run it could have affected was marked as spoiled and run again, and I filed a lesson.\",\n   \"line\": 961\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Pyrelands 0.2.0 in-game visit 1 is finished. All 42 stage-6 checks pass in their latest run, all 42 count on the build Mandrake will walk [measured], and the item is closed (a9db87dc9c).\",\n   \"line\": 953\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands 0.2.0 in-game acceptance\",\n  \"grass hidden under deep ash\",\n  \"fire-hawk CurToil bug fix\",\n  \"test scene repairs and reruns\",\n  \"new bridge diagnostic tools\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Confirmed: with a 5-tick settle after the clear, the room keeps its whole roof. Putting the settle in `_open_ground` itself (class fix for every pad that builds after clearing rock).\",\n   \"line\": 198\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"3. **One mistake of my own:** a probe script I wrote left five fire switches off from about 05:13 to 08:15. Every run it could have affected was marked as spoiled and run again, and I filed a lesson.\",\n   \"line\": 961\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pyrelands 0.2.0 in-game visit 1 is finished. All 42 stage-6 checks pass in their latest run, all 42 count on the build Mandrake will walk [measured], and the item is closed (a9db87dc9c).\",\n   \"line\": 953\n  }\n ],\n \"project_state\": \"The Pyrelands 0.2.0 mod completed its first live in-game acceptance visit with all 42 stage-6 checks passing on the walk build, two mod bugs fixed, ten test scenes repaired, and only two fresh-reader reviews remaining before exit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "77034e16ba740cfccb2e4d3f21adf56bb3efbec6519f388d7358bdf1566e7e39",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "4. **Two new general bridge tools:** `jawa/fire_journal` records which code started each fire; `jawa/job_trace` catches the moment a job reads a step it doesn't have. These two found the spark source and the fire-hawk bug.",
+    "line": 962
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "2. **Ten wrong test scenes repaired**, each shown failing on a planted fault and passing on the real build.",
+    "line": 960
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "3. **One mistake of my own:** a probe script I wrote left five fire switches off from about 05:13 to 08:15. Every run it could have affected was marked as spoiled and run again, and I filed a lesson.",
+    "line": 961
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands 0.2.0 in-game visit 1 is finished. All 42 stage-6 checks pass in their latest run, all 42 count on the build Mandrake will walk [measured], and the item is closed (a9db87dc9c).",
+    "line": 953
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 65,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.2.0 in-game acceptance",
+   "grass hidden under deep ash",
+   "fire-hawk CurToil bug fix",
+   "test scene repairs and reruns",
+   "new bridge diagnostic tools"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Confirmed: with a 5-tick settle after the clear, the room keeps its whole roof. Putting the settle in `_open_ground` itself (class fix for every pad that builds after clearing rock).",
+    "line": 198
+   },
+   {
+    "who": "agent",
+    "text": "3. **One mistake of my own:** a probe script I wrote left five fire switches off from about 05:13 to 08:15. Every run it could have affected was marked as spoiled and run again, and I filed a lesson.",
+    "line": 961
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands 0.2.0 in-game visit 1 is finished. All 42 stage-6 checks pass in their latest run, all 42 count on the build Mandrake will walk [measured], and the item is closed (a9db87dc9c).",
+    "line": 953
+   }
+  ],
+  "project_state": "The Pyrelands 0.2.0 mod completed its first live in-game acceptance visit with all 42 stage-6 checks passing on the walk build, two mod bugs fixed, ten test scenes repaired, and only two fresh-reader reviews remaining before exit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:05:59-0800",
+ "seconds": 73.1,
+ "state": "good"
+}

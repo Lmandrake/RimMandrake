@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0919-3dec47ce",
+ "record_path": "conversations/2026-11-30-0919-3dec47ce.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:52:05-0800",
+   "seconds": 45.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "53da1230a801b56354152e6799d11509c989f946e07a2672758b11c6b4623d30",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Load is still over the line, and the cause is the same one already acked. Now I'm writing Mandrake's line and refreshing the ack.\",\n      \"line\": 30\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 60,\n    \"hardware\": 40,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Archmagi high CPU load incident\",\n    \"RimFlow Conductor incident ack\",\n    \"publish selftest load wave\",\n    \"overnight incident summary for Mandrake\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796030358]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Load is still over the line, and the cause is the same one already acked. Now I'm writing Mandrake's line and refreshing the ack.\",\n      \"line\": 30\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Mandrake's line:** \\\"Archmagi was busy overnight: from 12:20 AM PST the load ran about 21 on 14 cores (the line is 14). Selftest waves from publishes caused it. Nothing broke. New launches waited until the load fell, and no work was lost. You need to do nothing.\\\"\",\n      \"line\": 43\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The 3 AM claim \\\"no work was lost\\\" is a guess: I didn't check whether any launch failed while it was held back.\",\n      \"line\": 46\n    }\n  ],\n  \"project_state\": \"The RimFlow agent pipeline is running unattended overnight on Archmagi with elevated CPU load from overlapping publish and helper self-tests, holding back new launches while the Conductor monitors and refreshes the ongoing load incident.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "55aa08b03c7f4c3ee97108731e51f1e3de947080d6324186d92ab49577f59857",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Load is still over the line, and the cause is the same one already acked. Now I'm writing Mandrake's line and refreshing the ack.",
+    "line": 30
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 60,
+   "hardware": 40,
+   "other": 0
+  },
+  "topics": [
+   "Archmagi high CPU load incident",
+   "RimFlow Conductor incident ack",
+   "publish selftest load wave",
+   "overnight incident summary for Mandrake"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796030358]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Load is still over the line, and the cause is the same one already acked. Now I'm writing Mandrake's line and refreshing the ack.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "- **Mandrake's line:** \"Archmagi was busy overnight: from 12:20 AM PST the load ran about 21 on 14 cores (the line is 14). Selftest waves from publishes caused it. Nothing broke. New launches waited until the load fell, and no work was lost. You need to do nothing.\"",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "The 3 AM claim \"no work was lost\" is a guess: I didn't check whether any launch failed while it was held back.",
+    "line": 46
+   }
+  ],
+  "project_state": "The RimFlow agent pipeline is running unattended overnight on Archmagi with elevated CPU load from overlapping publish and helper self-tests, holding back new launches while the Conductor monitors and refreshes the ongoing load incident."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:52:05-0800",
+ "seconds": 45.3,
+ "state": "good"
+}

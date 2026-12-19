@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0507-89f99800",
+ "record_path": "conversations/2026-11-30-0507-89f99800.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:38:16-0800",
+   "seconds": 67.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "31e4f2af4c6d0dc3af821ee48529d07205dca0fcfccda9cf6fd3c69b846b62a3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Two faults of form: doubled marks (\\\"A: A, Scrapper look\\\") and a words-only \\\"now\\\" wasting a whole picture cell. Fixing both.\",\n      \"line\": 85\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Both planted faults stayed green: the checks were weak. Tightening them.\",\n      \"line\": 70\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Both checks now go red on their planted faults and green on the real code. Regenerating and looking at the rest.\",\n      \"line\": 76\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks art pick-image tool\",\n    \"Tool selftest and fault checks\",\n    \"Visual check of pick images\",\n    \"FlowWorks art review result page\",\n    \"Detached rimflow item completion\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both planted faults stayed green: the checks were weak. Tightening them.\",\n      \"line\": 70\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Two faults of form: doubled marks (\\\"A: A, Scrapper look\\\") and a words-only \\\"now\\\" wasting a whole picture cell. Fixing both.\",\n      \"line\": 85\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- The item is closed at that commit, recorded in commit `e4a4e72589`. The claim was refused at the start because the killed earlier run still held the lease; the close went through.\",\n      \"line\": 142\n    }\n  ],\n  \"project_state\": \"The RimMandrake project is preparing art-choice review materials for the next version of FlowWorks through an automated Conductor and rimflow pipeline, with 17 pick images for 13 art sheets now built, visually checked, and linked on a result page for review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1a524f8d49dc90c8702073b4d55412b0980a2ca388b3aa50db93e3a93b0e1aac",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Two faults of form: doubled marks (\"A: A, Scrapper look\") and a words-only \"now\" wasting a whole picture cell. Fixing both.",
+    "line": 85
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both planted faults stayed green: the checks were weak. Tightening them.",
+    "line": 70
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both checks now go red on their planted faults and green on the real code. Regenerating and looking at the rest.",
+    "line": 76
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks art pick-image tool",
+   "Tool selftest and fault checks",
+   "Visual check of pick images",
+   "FlowWorks art review result page",
+   "Detached rimflow item completion"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both planted faults stayed green: the checks were weak. Tightening them.",
+    "line": 70
+   },
+   {
+    "who": "agent",
+    "text": "Two faults of form: doubled marks (\"A: A, Scrapper look\") and a words-only \"now\" wasting a whole picture cell. Fixing both.",
+    "line": 85
+   },
+   {
+    "who": "agent",
+    "text": "- The item is closed at that commit, recorded in commit `e4a4e72589`. The claim was refused at the start because the killed earlier run still held the lease; the close went through.",
+    "line": 142
+   }
+  ],
+  "project_state": "The RimMandrake project is preparing art-choice review materials for the next version of FlowWorks through an automated Conductor and rimflow pipeline, with 17 pick images for 13 art sheets now built, visually checked, and linked on a result page for review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:38:16-0800",
+ "seconds": 67.6,
+ "state": "good"
+}

@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0816-63abff13",
+ "record_path": "conversations/2026-11-30-0816-63abff13.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:49:16-0800",
+   "seconds": 59.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "272f271854369a807adcff91ac17ba2ba89d43dd4f348c6389907bbcd87b2eed",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"But that tall vertical drop into the receiver is still the original thick dark-grey pipe with its pristine domed cap. It is identical to the pristine east picture in width, colour and cap.\",\n   \"line\": 50\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"The timber frame to the right of the column, under the red vessel, now holds mismatched scrap plates (grey, rust-red, galvanised), screwed into the old frame. No pristine fins are left. This matches the scrap plates in that frame in south, east and west.\",\n   \"line\": 50\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"tar refinery sprite review\",\n  \"verifying four art flaws\",\n  \"kludged and wrecked damage states\",\n  \"detecting new visual defects\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Automated art-judge prompt with embedded flaw JSON: \\\"You are a fresh art judge for a RimWorld mod.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a fresh art judge for a RimWorld mod. You drew none of these pictures.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm comparing the three changed pictures with the pristine ones at each wound site. I zoomed in on the pipe tops and the tank end.\",\n   \"line\": 48\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The crack is minor (it is small and is not a tar pool), but it repeats on a smaller scale the near-side-leak problem that the removed pool had. Paint it out.\",\n   \"line\": 50\n  }\n ],\n \"project_state\": \"The FlowWorks tar refinery's 16-picture multi-state art set is in automated visual review after revisions, with three of four prior flaws fixed, one overhead-pipe flaw still remaining on the kludged east sprite, and one minor new hairline crack found on the wrecked north tank cap.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5fb5f9b3d4e0eb6e8ae83fdb2a44dcea56a4d73e0c840a2f84b547230a902049",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "But that tall vertical drop into the receiver is still the original thick dark-grey pipe with its pristine domed cap. It is identical to the pristine east picture in width, colour and cap.",
+    "line": 50
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The timber frame to the right of the column, under the red vessel, now holds mismatched scrap plates (grey, rust-red, galvanised), screwed into the old frame. No pristine fins are left. This matches the scrap plates in that frame in south, east and west.",
+    "line": 50
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "tar refinery sprite review",
+   "verifying four art flaws",
+   "kludged and wrecked damage states",
+   "detecting new visual defects"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated art-judge prompt with embedded flaw JSON: \"You are a fresh art judge for a RimWorld mod.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a fresh art judge for a RimWorld mod. You drew none of these pictures.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I'm comparing the three changed pictures with the pristine ones at each wound site. I zoomed in on the pipe tops and the tank end.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "The crack is minor (it is small and is not a tar pool), but it repeats on a smaller scale the near-side-leak problem that the removed pool had. Paint it out.",
+    "line": 50
+   }
+  ],
+  "project_state": "The FlowWorks tar refinery's 16-picture multi-state art set is in automated visual review after revisions, with three of four prior flaws fixed, one overhead-pipe flaw still remaining on the kludged east sprite, and one minor new hairline crack found on the wrecked north tank cap."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:49:16-0800",
+ "seconds": 59.9,
+ "state": "good"
+}

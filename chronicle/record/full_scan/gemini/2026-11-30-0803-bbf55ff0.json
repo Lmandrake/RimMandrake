@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0803-bbf55ff0",
+ "record_path": "conversations/2026-11-30-0803-bbf55ff0.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:47:09-0800",
+   "seconds": 51.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "04f0c730f60fa2fa11a15012db07b7c7fb0398e5506f3876ea9a440d36e8dd0e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Checking found an error in my page note: mod homes go to each mod's own bundle, and game homes are off for now. I'm correcting the note, then I'll publish and close.\", \"line\": 28},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I closed `RIMMANDRAKE_GROUP_OLD_TICKETS_BY_HOME_AND_KEEP_THE_LIST_FOR_GOOD` at d192147f3f9. The close event landed at d1486ffc9b.\", \"line\": 47}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"old tickets by home list\",\n  \"closing rimflow ticket item\",\n  \"updating one-page spec documentation\",\n  \"resolving dependent sort item wait\",\n  \"owner digest evidence-for-ask note\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Checking found an error in my page note: mod homes go to each mod's own bundle, and game homes are off for now. I'm correcting the note, then I'll publish and close.\", \"line\": 28},\n  {\"who\": \"agent\", \"text\": \"I closed `RIMMANDRAKE_GROUP_OLD_TICKETS_BY_HOME_AND_KEEP_THE_LIST_FOR_GOOD` at d192147f3f9. The close event landed at d1486ffc9b.\", \"line\": 47},\n  {\"who\": \"agent\", \"text\": \"Showing him a page is not one of his five acts, so I closed the item myself and logged the call as evidence-for-ask in note 82e7769923.\", \"line\": 49}\n ],\n \"project_state\": \"The RimMandrake pipeline's old-tickets-by-home list is live with 178 open tickets (69 without a home) and automated onboarding active except for game-needs homes, while its tracking item has been closed with an updated one-page spec and a dependent sort item unblocked for 2026-12-01.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "86979a391ebbed040c2f24da72808be7e04c2dad2721d5d19aac03cfdbe75398",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Checking found an error in my page note: mod homes go to each mod's own bundle, and game homes are off for now. I'm correcting the note, then I'll publish and close.",
+    "line": 28
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I closed `RIMMANDRAKE_GROUP_OLD_TICKETS_BY_HOME_AND_KEEP_THE_LIST_FOR_GOOD` at d192147f3f9. The close event landed at d1486ffc9b.",
+    "line": 47
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "old tickets by home list",
+   "closing rimflow ticket item",
+   "updating one-page spec documentation",
+   "resolving dependent sort item wait",
+   "owner digest evidence-for-ask note"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking found an error in my page note: mod homes go to each mod's own bundle, and game homes are off for now. I'm correcting the note, then I'll publish and close.",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "I closed `RIMMANDRAKE_GROUP_OLD_TICKETS_BY_HOME_AND_KEEP_THE_LIST_FOR_GOOD` at d192147f3f9. The close event landed at d1486ffc9b.",
+    "line": 47
+   },
+   {
+    "who": "agent",
+    "text": "Showing him a page is not one of his five acts, so I closed the item myself and logged the call as evidence-for-ask in note 82e7769923.",
+    "line": 49
+   }
+  ],
+  "project_state": "The RimMandrake pipeline's old-tickets-by-home list is live with 178 open tickets (69 without a home) and automated onboarding active except for game-needs homes, while its tracking item has been closed with an updated one-page spec and a dependent sort item unblocked for 2026-12-01."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:47:09-0800",
+ "seconds": 51.9,
+ "state": "good"
+}

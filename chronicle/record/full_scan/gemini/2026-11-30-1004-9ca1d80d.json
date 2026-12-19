@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1004-9ca1d80d",
+ "record_path": "conversations/2026-11-30-1004-9ca1d80d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:54:38-0800",
+   "seconds": 58.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a2b1aab507bb4b7bcaa8425f11f9ce69c6a22f3964f584c01a0cf1ccc6bea770",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"about 20 tests, plus the readers `seat_restart.py`, `launch_permissions.py`, `maturation_dispatch.py` and `alpha_biomes_census.py`, and the acceptance script `rank7_long_waits_accept.py`, read live settings files or the live control db. These now use fixtures or their own store.\",\n      \"line\": 182\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The machine is busy with other Codex-lane landers, so the claim is slow but still running. I'll wait for it to finish.\",\n      \"line\": 30\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"`RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES` is closed. The change landed at `907198bc0d03` and the close at `c5eb3d7fd0b0`. The outcome check passes. At the publish door, 261 pipeline checks were green and 31 tree checks green.\",\n      \"line\": 177\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Codex patch landing and verification\",\n    \"Test fixtures for fleet settings\",\n    \"Publish door live-read guard\",\n    \"Fixing missed live settings reads\",\n    \"Pipeline selftests and item closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The machine is busy with other Codex-lane landers, so the claim is slow but still running. I'll wait for it to finish.\",\n      \"line\": 30\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The hook fix works, so the full pipeline-test set now runs at the door. Next I'll list every test it flags.\",\n      \"line\": 136\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES` is closed. The change landed at `907198bc0d03` and the close at `c5eb3d7fd0b0`. The outcome check passes. At the publish door, 261 pipeline checks were green and 31 tree checks green.\",\n      \"line\": 177\n    }\n  ],\n  \"project_state\": \"The project's autonomous RimMandrake pipeline is running multiple Codex-lane landers concurrently and is hardening its test suite and publish door so all 261 pipeline checks use fleet-settings fixtures instead of live settings files, with a typed settings store still pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "45fcc445e2fcfb386cfe6a6a03430def6dba808206a3ce9da650615bae77ead5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "about 20 tests, plus the readers `seat_restart.py`, `launch_permissions.py`, `maturation_dispatch.py` and `alpha_biomes_census.py`, and the acceptance script `rank7_long_waits_accept.py`, read live settings files or the live control db. These now use fixtures or their own store.",
+    "line": 182
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The machine is busy with other Codex-lane landers, so the claim is slow but still running. I'll wait for it to finish.",
+    "line": 30
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "`RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES` is closed. The change landed at `907198bc0d03` and the close at `c5eb3d7fd0b0`. The outcome check passes. At the publish door, 261 pipeline checks were green and 31 tree checks green.",
+    "line": 177
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Codex patch landing and verification",
+   "Test fixtures for fleet settings",
+   "Publish door live-read guard",
+   "Fixing missed live settings reads",
+   "Pipeline selftests and item closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The machine is busy with other Codex-lane landers, so the claim is slow but still running. I'll wait for it to finish.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "The hook fix works, so the full pipeline-test set now runs at the door. Next I'll list every test it flags.",
+    "line": 136
+   },
+   {
+    "who": "agent",
+    "text": "`RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES` is closed. The change landed at `907198bc0d03` and the close at `c5eb3d7fd0b0`. The outcome check passes. At the publish door, 261 pipeline checks were green and 31 tree checks green.",
+    "line": 177
+   }
+  ],
+  "project_state": "The project's autonomous RimMandrake pipeline is running multiple Codex-lane landers concurrently and is hardening its test suite and publish door so all 261 pipeline checks use fleet-settings fixtures instead of live settings files, with a typed settings store still pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:54:38-0800",
+ "seconds": 58.4,
+ "state": "good"
+}

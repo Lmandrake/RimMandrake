@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0208-9d321ae8",
+ "record_path": "conversations/2026-11-30-0208-9d321ae8.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:31:55-0800",
+   "seconds": 65.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "38180d783c2888fdc5c24118f319d4864538b8173bfe5feb508bc6a09275a32a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"2. **Fix (not published):** `launch_brief` now always passes `--by-program maturation`. The new test `t_the_mod_ticks_own_launch_is_a_programs_launch` in `selftest_detached_load_hold.py` was red on the parent (the launch was HELD, exit 2) and is green on the fix.\",\n      \"line\": 83\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I still have not published the fix. Mandrake's order of about 5:20 PM (\\\"DO NOT CHANGE ANYTHING YET\\\") is still unanswered, so the item stays open and now waits for his word.\",\n      \"line\": 253\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"3. **Checks:** all nine selftests that the change touches pass, and `code_review_status` reads CLEAN for `maturation_autonomy.py`.\",\n      \"line\": 84\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"maturation local launch load-hold bug\",\n    \"missing by-program flag fix\",\n    \"detached helper selftests\",\n    \"stop order holding publication\",\n    \"premature continuation and dated wait\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both Lukas turns were written by programs: a detached-helper launcher brief (line 12) and an automated left_open_continue.py continuation prompt (line 90).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found it: the Maturation tick's `launch_brief` passes `--by-program` only for a remote host, so a local steward/fixer launch is held as a hand launch. Writing the red test now.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I stopped this run on the stop order. Mandrake's 5:20 PM order (\\\"DO NOT CHANGE ANYTHING YET\\\") covers this change, so the fix is written and tested but not published, and the item stays open with a LEFT OPEN note.\",\n      \"line\": 80\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"3. **Why this run relaunched one minute after the stop:** the stop was set to continue on the old unit only, and no program reads its words \\\"when he says so\\\". Only a dated wait on the item holds a relaunch. My first run should have put one there, as the brief says for a hold to lift, and did not.\",\n      \"line\": 257\n    }\n  ],\n  \"project_state\": \"The automated RimMandrake agent pipeline is running detached repair workers under an active owner stop order (\\\"DO NOT CHANGE ANYTHING YET\\\"), with a tested fix for local Maturation tick launches saved as a patch behind a dated wait until the owner lifts the freeze.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "20786b4eafe4ff8e2183b6efc6af84cf4ff9de6d78a7e9841a0eaf1fc4f70827",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. **Fix (not published):** `launch_brief` now always passes `--by-program maturation`. The new test `t_the_mod_ticks_own_launch_is_a_programs_launch` in `selftest_detached_load_hold.py` was red on the parent (the launch was HELD, exit 2) and is green on the fix.",
+    "line": 83
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I still have not published the fix. Mandrake's order of about 5:20 PM (\"DO NOT CHANGE ANYTHING YET\") is still unanswered, so the item stays open and now waits for his word.",
+    "line": 253
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "3. **Checks:** all nine selftests that the change touches pass, and `code_review_status` reads CLEAN for `maturation_autonomy.py`.",
+    "line": 84
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation local launch load-hold bug",
+   "missing by-program flag fix",
+   "detached helper selftests",
+   "stop order holding publication",
+   "premature continuation and dated wait"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns were written by programs: a detached-helper launcher brief (line 12) and an automated left_open_continue.py continuation prompt (line 90).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found it: the Maturation tick's `launch_brief` passes `--by-program` only for a remote host, so a local steward/fixer launch is held as a hand launch. Writing the red test now.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "I stopped this run on the stop order. Mandrake's 5:20 PM order (\"DO NOT CHANGE ANYTHING YET\") covers this change, so the fix is written and tested but not published, and the item stays open with a LEFT OPEN note.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "3. **Why this run relaunched one minute after the stop:** the stop was set to continue on the old unit only, and no program reads its words \"when he says so\". Only a dated wait on the item holds a relaunch. My first run should have put one there, as the brief says for a hold to lift, and did not.",
+    "line": 257
+   }
+  ],
+  "project_state": "The automated RimMandrake agent pipeline is running detached repair workers under an active owner stop order (\"DO NOT CHANGE ANYTHING YET\"), with a tested fix for local Maturation tick launches saved as a patch behind a dated wait until the owner lifts the freeze."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:31:55-0800",
+ "seconds": 65.8,
+ "state": "good"
+}

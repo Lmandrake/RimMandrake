@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0442-74c95cc5",
+ "record_path": "conversations/2026-11-30-0442-74c95cc5.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:38:30-0800",
+   "seconds": 128.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "68c1a90475d9e22af149f143bb5ccb7735e810e42fe336e804ea6b2f543a1e8e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"I think you should generate these by starting with a pristine one, then degrade it to the different levels of \\\"repair\\\" from original->desired level while keeping everything else the same. You'll need to figure out how to make the patches/wounds you add rotationally sensible. That's tricky.\",\n   \"line\": 544\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **The fix, by the mixed-mod rule:** Gimme Some Slack now lets any device declare where a cord enters it. The FlowWorks pump, pumping stations and the desalination, detox and tar works each declare \\\"at a corner\\\" in their own defs. Neither mod names the other's items.\",\n   \"line\": 373\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"**The pages are not fit to hand you:** the pictures you must choose between sit at the bottom of each row, under columns of old renders, long lists of approved art and grader comments. The facing sets of the four works also show cropped.\",\n   \"line\": 120\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"**FlowWorks self-tests are green again.** The lane run on the two tickets I sorted at wake ended cleanly at 10:00 PM PST. All three red FlowWorks self-tests now pass on main:\",\n   \"line\": 300\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 40,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks art review and redraws\",\n  \"Conductor seat handoff and orchestration\",\n  \"FlowWorks self-tests and cord-entry fix\",\n  \"Four works degradation and footprints\",\n  \"Account quota and quiet-scan pause\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Please open all the art to review on my desktop\",\n  \"line\": 262\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**The pages are not fit to hand you:** the pictures you must choose between sit at the bottom of each row, under columns of old renders, long lists of approved art and grader comments. The facing sets of the four works also show cropped.\",\n   \"line\": 120\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"wrt the hose+reel combo, NO the modern hose should be the tan of modern firehoses, and the reel should be changed accordingly. Here's an actual image from a fire truck: [Image #1]. Four placeholder art (icons): Option A please.\",\n   \"line\": 415\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Modern steel drawbridge:** you were right, a vertical support pole is missing. The game cuts the two hinge posts from a centre strip of a side picture, and Modern's picture is a front view, so the strip lands in the empty space between the legs.\",\n   \"line\": 619\n  }\n ],\n \"project_state\": \"All four current mods (Pyrelands 0.2.0, Explosive Knockback 0.2.0, FlowWorks 0.1.0, and Gimme Some Slack 0.2.0) are resting between versions with FlowWorks self-tests and the cord-entry fix green on main, most FlowWorks art picks settled and installing or redrawing under tight account quota, and the choice of Ignition's first scope and next advancing mod waiting on Lukas.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "60c3401de7cb48bcdd13038e5b31ee24c2c9d6856033072aca85b6a71ab469f9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I think you should generate these by starting with a pristine one, then degrade it to the different levels of \"repair\" from original->desired level while keeping everything else the same. You'll need to figure out how to make the patches/wounds you add rotationally sensible. That's tricky.",
+    "line": 544
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **The fix, by the mixed-mod rule:** Gimme Some Slack now lets any device declare where a cord enters it. The FlowWorks pump, pumping stations and the desalination, detox and tar works each declare \"at a corner\" in their own defs. Neither mod names the other's items.",
+    "line": 373
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**The pages are not fit to hand you:** the pictures you must choose between sit at the bottom of each row, under columns of old renders, long lists of approved art and grader comments. The facing sets of the four works also show cropped.",
+    "line": 120
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**FlowWorks self-tests are green again.** The lane run on the two tickets I sorted at wake ended cleanly at 10:00 PM PST. All three red FlowWorks self-tests now pass on main:",
+    "line": 300
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 10,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks art review and redraws",
+   "Conductor seat handoff and orchestration",
+   "FlowWorks self-tests and cord-entry fix",
+   "Four works degradation and footprints",
+   "Account quota and quiet-scan pause"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please open all the art to review on my desktop",
+   "line": 262
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**The pages are not fit to hand you:** the pictures you must choose between sit at the bottom of each row, under columns of old renders, long lists of approved art and grader comments. The facing sets of the four works also show cropped.",
+    "line": 120
+   },
+   {
+    "who": "user",
+    "text": "wrt the hose+reel combo, NO the modern hose should be the tan of modern firehoses, and the reel should be changed accordingly. Here's an actual image from a fire truck: [Image #1]. Four placeholder art (icons): Option A please.",
+    "line": 415
+   },
+   {
+    "who": "agent",
+    "text": "- **Modern steel drawbridge:** you were right, a vertical support pole is missing. The game cuts the two hinge posts from a centre strip of a side picture, and Modern's picture is a front view, so the strip lands in the empty space between the legs.",
+    "line": 619
+   }
+  ],
+  "project_state": "All four current mods (Pyrelands 0.2.0, Explosive Knockback 0.2.0, FlowWorks 0.1.0, and Gimme Some Slack 0.2.0) are resting between versions with FlowWorks self-tests and the cord-entry fix green on main, most FlowWorks art picks settled and installing or redrawing under tight account quota, and the choice of Ignition's first scope and next advancing mod waiting on Lukas."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:38:30-0800",
+ "seconds": 128.2,
+ "state": "good"
+}

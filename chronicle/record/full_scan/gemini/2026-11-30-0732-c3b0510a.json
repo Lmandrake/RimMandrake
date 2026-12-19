@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0732-c3b0510a",
+ "record_path": "conversations/2026-11-30-0732-c3b0510a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:45:49-0800",
+   "seconds": 56.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7f4dd240d1b7b7b547431e7ad8825990d030e5e3ec171373f09fb8052a1a2b38",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Publishing the def change, the new check and the item prose.\", \"line\": 79},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Item prose:** the item had no prose, and the claim was refused for missing `## refs`, `## spec`, `## verify` and `## criteria` sections. I wrote that prose, then claimed, shaped (size small, one part) and closed the item.\", \"line\": 98},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I closed `RIMMANDRAKE_MATCH_HEAVY_JETTY_CABLE_TO_HIS_BRIDGE_PICK` at `9fbcd9f86e`. The heavy jetty now draws the same cable as the heavy bridge in both looks.\", \"line\": 93}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Heavy jetty cable suspension styles\",\n  \"FlowWorks selftest authoring and updates\",\n  \"Repairing malformed rimflow item prose\",\n  \"Filing fresh reader review ticket\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Repairing the item's prose so the claim passes, then the jetty cable change.\",\n   \"line\": 34\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed `RIMMANDRAKE_MATCH_HEAVY_JETTY_CABLE_TO_HIS_BRIDGE_PICK` at `9fbcd9f86e`. The heavy jetty now draws the same cable as the heavy bridge in both looks.\",\n   \"line\": 93\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"ArchBig and ArchSmall were both free, but I did not run a live check. No live row in FlowWorks's test table reads the style file. The in-game drawing is therefore unseen until the owner walks the mod [guess ~90% it looks right, because the heavy bridge already draws these cables].\",\n   \"line\": 97\n  }\n ],\n \"project_state\": \"The RimMandrake FlowWorks mod is in active automated maintenance via detached Rimflow workers, with the heavy jetty suspension cables now matched to the heavy bridge's existing textures, verified by offline selftests, and queued for a fresh-eyes review while awaiting in-game visual inspection.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "989dfc4314226d4b2c5673eaefaabb47b519ddf3dcbcff57e57769e8f207edc9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Publishing the def change, the new check and the item prose.",
+    "line": 79
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Item prose:** the item had no prose, and the claim was refused for missing `## refs`, `## spec`, `## verify` and `## criteria` sections. I wrote that prose, then claimed, shaped (size small, one part) and closed the item.",
+    "line": 98
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I closed `RIMMANDRAKE_MATCH_HEAVY_JETTY_CABLE_TO_HIS_BRIDGE_PICK` at `9fbcd9f86e`. The heavy jetty now draws the same cable as the heavy bridge in both looks.",
+    "line": 93
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 45,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Heavy jetty cable suspension styles",
+   "FlowWorks selftest authoring and updates",
+   "Repairing malformed rimflow item prose",
+   "Filing fresh reader review ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Repairing the item's prose so the claim passes, then the jetty cable change.",
+    "line": 34
+   },
+   {
+    "who": "agent",
+    "text": "I closed `RIMMANDRAKE_MATCH_HEAVY_JETTY_CABLE_TO_HIS_BRIDGE_PICK` at `9fbcd9f86e`. The heavy jetty now draws the same cable as the heavy bridge in both looks.",
+    "line": 93
+   },
+   {
+    "who": "agent",
+    "text": "ArchBig and ArchSmall were both free, but I did not run a live check. No live row in FlowWorks's test table reads the style file. The in-game drawing is therefore unseen until the owner walks the mod [guess ~90% it looks right, because the heavy bridge already draws these cables].",
+    "line": 97
+   }
+  ],
+  "project_state": "The RimMandrake FlowWorks mod is in active automated maintenance via detached Rimflow workers, with the heavy jetty suspension cables now matched to the heavy bridge's existing textures, verified by offline selftests, and queued for a fresh-eyes review while awaiting in-game visual inspection."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:45:49-0800",
+ "seconds": 56.6,
+ "state": "good"
+}

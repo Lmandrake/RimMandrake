@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0856-0fec614b",
+ "record_path": "conversations/2026-11-30-0856-0fec614b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:51:42-0800",
+   "seconds": 72.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "16ed0f4c9fcb2c07b6857c61a608d3b424fa534d49f3bea518e28c3aa9145923",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Account end lines keep a floor in code after the move.** When the store cannot be read, no new run starts, and the brakes act on the floor. Lost: one value lives outside the store. Undo: remove the floor.\",\n   \"line\": 378\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Tests on fixtures landed (`907198bc0d03`):** tests no longer read the live settings files. Codex's patch missed 25 live reads; the lander found and fixed them, and reverted Codex's change to the account plan code because it broke that code's test.\",\n   \"line\": 675\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **Cost of that tonight:** the load alarm rang three times, one incident opened, and my hand launches were held for over 40 minutes. Nothing broke.\",\n   \"line\": 199\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **Your card answer \\\"One check tree, and repack\\\" is carried out on SteveDesktop (`d68ec34fe5`).** The room check went from SHORT (3 runs) at 11:43 PM to ROOM (22 runs, 44.2 GB free) at 2:17 AM PST, by the run's reading.\",\n   \"line\": 289\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 85,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight Conductor pipeline maintenance\",\n  \"Archmagi CPU load spikes\",\n  \"Control store spec and settings table\",\n  \"Out-of-order Codex lane landings\",\n  \"SteveDesktop disk space recovery\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Every Lukas turn is a seat restart prompt ('nobody typed this') or an automated task-notification.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fresh Conductor window, 1:05 AM PST Monday 2026-11-30. You sent nothing after the close-out [measured: the wake lists no unhomed message], so the night order stands and I am carrying it on.\",\n   \"line\": 43\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Archmagi's load is still rising: 48 (1 min) and 39 (5 min) on 14 cores at 2:21 AM PST, with six publishes queued at once, two of them waiting 24 and 32 minutes. It is all real work in contention, not a runaway. New Codex starts stay off, and I am holding my own publish back.\",\n   \"line\": 297\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Run-end wake at 4:15 AM PST, not a message from you: the repair for the tickets taken out of order is done, and my guess about its cause was partly wrong. Nothing needs you.\",\n   \"line\": 711\n  }\n ],\n \"project_state\": \"Mod work is paused overnight while the autonomous Conductor and worker lanes land major pipeline upgrades—including the control store spec, typed settings table, test fixtures, card rulings, and disk-space and reliability fixes—amid heavy Archmagi CPU contention, leaving art picks and morning decisions waiting for Lukas.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "376795cf411a08606883ff02336d4735fc0ec3f0e50616fcba1ff4ddc7cc2884",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Account end lines keep a floor in code after the move.** When the store cannot be read, no new run starts, and the brakes act on the floor. Lost: one value lives outside the store. Undo: remove the floor.",
+    "line": 378
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Tests on fixtures landed (`907198bc0d03`):** tests no longer read the live settings files. Codex's patch missed 25 live reads; the lander found and fixed them, and reverted Codex's change to the account plan code because it broke that code's test.",
+    "line": 675
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Cost of that tonight:** the load alarm rang three times, one incident opened, and my hand launches were held for over 40 minutes. Nothing broke.",
+    "line": 199
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Your card answer \"One check tree, and repack\" is carried out on SteveDesktop (`d68ec34fe5`).** The room check went from SHORT (3 runs) at 11:43 PM to ROOM (22 runs, 44.2 GB free) at 2:17 AM PST, by the run's reading.",
+    "line": 289
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Overnight Conductor pipeline maintenance",
+   "Archmagi CPU load spikes",
+   "Control store spec and settings table",
+   "Out-of-order Codex lane landings",
+   "SteveDesktop disk space recovery"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is a seat restart prompt ('nobody typed this') or an automated task-notification.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fresh Conductor window, 1:05 AM PST Monday 2026-11-30. You sent nothing after the close-out [measured: the wake lists no unhomed message], so the night order stands and I am carrying it on.",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "Archmagi's load is still rising: 48 (1 min) and 39 (5 min) on 14 cores at 2:21 AM PST, with six publishes queued at once, two of them waiting 24 and 32 minutes. It is all real work in contention, not a runaway. New Codex starts stay off, and I am holding my own publish back.",
+    "line": 297
+   },
+   {
+    "who": "agent",
+    "text": "Run-end wake at 4:15 AM PST, not a message from you: the repair for the tickets taken out of order is done, and my guess about its cause was partly wrong. Nothing needs you.",
+    "line": 711
+   }
+  ],
+  "project_state": "Mod work is paused overnight while the autonomous Conductor and worker lanes land major pipeline upgrades—including the control store spec, typed settings table, test fixtures, card rulings, and disk-space and reliability fixes—amid heavy Archmagi CPU contention, leaving art picks and morning decisions waiting for Lukas."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:51:42-0800",
+ "seconds": 72.8,
+ "state": "good"
+}

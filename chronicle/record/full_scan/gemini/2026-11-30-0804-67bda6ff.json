@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0804-67bda6ff",
+ "record_path": "conversations/2026-11-30-0804-67bda6ff.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:48:16-0800",
+   "seconds": 67.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "046e099520272a61124a90c562d1916519a95149ddc614fcde980f0b33901ff2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"I fixed the one gate fault I found, but the item stays open: 3 of its 30 bars still need their long-play words cut, and the owner's game work pause holds that work.\", \"line\": 101},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The note gate misread \\\"game work pause\\\" as a held game; looking at the gate to see if it is a gate fault.\", \"line\": 37},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The test is now green, the boundary page says the same, and 201 pipeline checks passed at publish.\", \"line\": 107}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"filing gate false positive fix\",\n  \"long-play bars check status\",\n  \"game work pause hold\",\n  \"rimflow ledger notes and wait\",\n  \"publishing pipeline gate selftest\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The note gate misread \\\"game work pause\\\" as a held game; looking at the gate to see if it is a gate fault.\", \"line\": 37},\n  {\"who\": \"agent\", \"text\": \"My note's own words \\\"as a held game\\\" tripped it — a true match. Rewording.\", \"line\": 90},\n  {\"who\": \"agent\", \"text\": \"I fixed the one gate fault I found, but the item stays open: 3 of its 30 bars still need their long-play words cut, and the owner's game work pause holds that work.\", \"line\": 101}\n ],\n \"project_state\": \"Under an active game work pause that allows only Pyrelands and FlowWorks to advance while holding Graffiti and GimmeSomeSlack until mid-December, 3 of 30 long-play bar cuts remain deferred while autonomous RimMandrake helpers continue maintaining and fixing the rimflow pipeline.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ab14e5fe47256aee8be578bce968da6f0d153061ec36d61cd27b656c77849530",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I fixed the one gate fault I found, but the item stays open: 3 of its 30 bars still need their long-play words cut, and the owner's game work pause holds that work.",
+    "line": 101
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The note gate misread \"game work pause\" as a held game; looking at the gate to see if it is a gate fault.",
+    "line": 37
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The test is now green, the boundary page says the same, and 201 pipeline checks passed at publish.",
+    "line": 107
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "filing gate false positive fix",
+   "long-play bars check status",
+   "game work pause hold",
+   "rimflow ledger notes and wait",
+   "publishing pipeline gate selftest"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The note gate misread \"game work pause\" as a held game; looking at the gate to see if it is a gate fault.",
+    "line": 37
+   },
+   {
+    "who": "agent",
+    "text": "My note's own words \"as a held game\" tripped it — a true match. Rewording.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the one gate fault I found, but the item stays open: 3 of its 30 bars still need their long-play words cut, and the owner's game work pause holds that work.",
+    "line": 101
+   }
+  ],
+  "project_state": "Under an active game work pause that allows only Pyrelands and FlowWorks to advance while holding Graffiti and GimmeSomeSlack until mid-December, 3 of 30 long-play bar cuts remain deferred while autonomous RimMandrake helpers continue maintaining and fixing the rimflow pipeline."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:48:16-0800",
+ "seconds": 67.4,
+ "state": "good"
+}

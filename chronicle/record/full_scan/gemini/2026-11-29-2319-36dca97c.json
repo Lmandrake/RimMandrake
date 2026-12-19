@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-2319-36dca97c",
+ "record_path": "conversations/2026-11-29-2319-36dca97c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:24:01-0800",
+   "seconds": 58.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "27bb789c7eadec73dbc56a39f57d980b5a5968978b5ff22edc0a666eabfd5de6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Archmagi's machine load line is now 1 per core: `load_line` is 14 and `machine_load_per_core` is 1 in `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\src\\\\RimMandrake\\\\rimflow\\\\list_dispatch.json`. The change landed as `39d2927`, and the item is closed at that sha.\",\n      \"line\": 83\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Test:** I added a case to `selftest_list_dispatch.py` that reads `machine_load` at load 14 on 14 cores. It failed on the base, where the line was 28, and passes now. At publish, all 29 tree checks and 133 pipeline checks passed (629.6 s).\",\n      \"line\": 85\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Archmagi machine load line\",\n    \"rimflow list dispatch configuration\",\n    \"bundle-hold selftest fixture updates\",\n    \"planted fault test verification\",\n    \"hand-launch load check gap\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red on the base as intended: the three new load-14 cases fail at line 28. Now changing the settings.\",\n      \"line\": 53\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The planted fault (hold at 0) turns all three moved cases red; the real lines pass. Publishing.\",\n      \"line\": 69\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Archmagi's machine load line is now 1 per core: `load_line` is 14 and `machine_load_per_core` is 1 in `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\src\\\\RimMandrake\\\\rimflow\\\\list_dispatch.json`. The change landed as `39d2927`, and the item is closed at that sha.\",\n      \"line\": 83\n    }\n  ],\n  \"project_state\": \"Following ENOMEM failures under high load, the automated RimMandrake pipeline is operational and tightening its Archmagi dispatch cap to 1 per core (load 14), though Conductor hand launches and ops watch still lack load checks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cd906c442eac1d6e065ba4646484178a929c14a8d4e3b1eb8abd45a3af975158",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Archmagi's machine load line is now 1 per core: `load_line` is 14 and `machine_load_per_core` is 1 in `D:\\Luke\\dev\\RimMandrake\\src\\RimMandrake\\rimflow\\list_dispatch.json`. The change landed as `39d2927`, and the item is closed at that sha.",
+    "line": 83
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Test:** I added a case to `selftest_list_dispatch.py` that reads `machine_load` at load 14 on 14 cores. It failed on the base, where the line was 28, and passes now. At publish, all 29 tree checks and 133 pipeline checks passed (629.6 s).",
+    "line": 85
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Archmagi machine load line",
+   "rimflow list dispatch configuration",
+   "bundle-hold selftest fixture updates",
+   "planted fault test verification",
+   "hand-launch load check gap"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on the base as intended: the three new load-14 cases fail at line 28. Now changing the settings.",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "The planted fault (hold at 0) turns all three moved cases red; the real lines pass. Publishing.",
+    "line": 69
+   },
+   {
+    "who": "agent",
+    "text": "Archmagi's machine load line is now 1 per core: `load_line` is 14 and `machine_load_per_core` is 1 in `D:\\Luke\\dev\\RimMandrake\\src\\RimMandrake\\rimflow\\list_dispatch.json`. The change landed as `39d2927`, and the item is closed at that sha.",
+    "line": 83
+   }
+  ],
+  "project_state": "Following ENOMEM failures under high load, the automated RimMandrake pipeline is operational and tightening its Archmagi dispatch cap to 1 per core (load 14), though Conductor hand launches and ops watch still lack load checks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:24:01-0800",
+ "seconds": 58.3,
+ "state": "good"
+}

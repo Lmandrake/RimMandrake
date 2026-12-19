@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-1402-3b6497d6",
+ "record_path": "conversations/2026-11-29-1402-3b6497d6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:17:30-0800",
+   "seconds": 78.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fab39f3a8b85e329c769816d2bc1f99efcb804d6eb3f4e31629ec08565d1d0e9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"I am interested in incorporating a human component into the pipeline so that a human overseeing something in mod development can shortcut long slow automated steps. Especially if they have already gotten repeatedly stuck. A human \\\"this is ok\\\" should be sufficient to skip many automated checks\",\n   \"line\": 157\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Human override:** an Opus worker has been on the ticket since 11:15 AM PST. It makes your word pass the \\\"build match\\\" the same way it already passes the stage exit, test first. When it lands I advance FlowWorks' record with your answer.\",\n   \"line\": 285\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Why is archmsgi's limit so high?! Stop dispatching new work please until it reduces. This is crazy. I thought dispatch and operations were supposed to handle precisely this.\",\n   \"line\": 162\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- **Landed at 11:35 AM PST:** the fix-review pause from your card, the file that records your human-ok idea, and all ledger entries (`e7e51e70af`).\",\n   \"line\": 405\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 75,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"Token budget throttling until Wednesday\",\n  \"Human override for automated checks\",\n  \"Archmagi high CPU load\",\n  \"Staging FlowWorks in-game walk\",\n  \"Reverting SteveDesktop clones to NVMe\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am at the keyboard.\",\n  \"line\": 89\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Why is archmsgi's limit so high?! Stop dispatching new work please until it reduces. This is crazy. I thought dispatch and operations were supposed to handle precisely this.\",\n   \"line\": 162\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Work that ticket immediately to add the human override then get it built. I'm telling you to do it. Do them in parallel. I'm not waiting if you to build permission and then grant it. I don't need permission.\",\n   \"line\": 267\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Yes. A run moved SteveDesktop's run-clone pool back onto the hard disk this morning, between 6:11 and 7:01 AM PST, and that reversed part of your move of November 25. I then reported it to you as good news without checking that history.\",\n   \"line\": 310\n  }\n ],\n \"project_state\": \"FlowWorks has passed all 41 in-game checks and is being staged for a manual walk while Pyrelands finishes its live run, but the multi-agent pipeline is under token-budget throttling (cut back to one mod and paused fix reviews until Wednesday's reset) while addressing high Archmagi load, a missing human build-match override, and a mistakenly reverted SteveDesktop NVMe clone pool.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9a971fa1a514c5952cf3a145398a202b5cf14f7ffed8746afd561ec87ab92211",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I am interested in incorporating a human component into the pipeline so that a human overseeing something in mod development can shortcut long slow automated steps. Especially if they have already gotten repeatedly stuck. A human \"this is ok\" should be sufficient to skip many automated checks",
+    "line": 157
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Human override:** an Opus worker has been on the ticket since 11:15 AM PST. It makes your word pass the \"build match\" the same way it already passes the stage exit, test first. When it lands I advance FlowWorks' record with your answer.",
+    "line": 285
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Why is archmsgi's limit so high?! Stop dispatching new work please until it reduces. This is crazy. I thought dispatch and operations were supposed to handle precisely this.",
+    "line": 162
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Landed at 11:35 AM PST:** the fix-review pause from your card, the file that records your human-ok idea, and all ledger entries (`e7e51e70af`).",
+    "line": 405
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 75,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Token budget throttling until Wednesday",
+   "Human override for automated checks",
+   "Archmagi high CPU load",
+   "Staging FlowWorks in-game walk",
+   "Reverting SteveDesktop clones to NVMe"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at the keyboard.",
+   "line": 89
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Why is archmsgi's limit so high?! Stop dispatching new work please until it reduces. This is crazy. I thought dispatch and operations were supposed to handle precisely this.",
+    "line": 162
+   },
+   {
+    "who": "user",
+    "text": "Work that ticket immediately to add the human override then get it built. I'm telling you to do it. Do them in parallel. I'm not waiting if you to build permission and then grant it. I don't need permission.",
+    "line": 267
+   },
+   {
+    "who": "agent",
+    "text": "Yes. A run moved SteveDesktop's run-clone pool back onto the hard disk this morning, between 6:11 and 7:01 AM PST, and that reversed part of your move of November 25. I then reported it to you as good news without checking that history.",
+    "line": 310
+   }
+  ],
+  "project_state": "FlowWorks has passed all 41 in-game checks and is being staged for a manual walk while Pyrelands finishes its live run, but the multi-agent pipeline is under token-budget throttling (cut back to one mod and paused fix reviews until Wednesday's reset) while addressing high Archmagi load, a missing human build-match override, and a mistakenly reverted SteveDesktop NVMe clone pool."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:17:30-0800",
+ "seconds": 78.9,
+ "state": "good"
+}

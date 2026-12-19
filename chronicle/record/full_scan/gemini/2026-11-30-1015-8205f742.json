@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1015-8205f742",
+ "record_path": "conversations/2026-11-30-1015-8205f742.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:55:28-0800",
+   "seconds": 54.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "09f2e8a3a33dac5c8f366596445c93c5b73fbd8edf3aa0eb8d811f3b7621b013",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **What I added:** one test for a setting removed by a later act, `t_a_removed_setting_is_absent_after_restore`. I also moved the U+2028 test act so that it exercises the export fix.\",\n      \"line\": 62\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I stopped on the Conductor's write-now order before closing the item, so it stays open with a `LEFT OPEN:` note. One caveat first: `control_settings.py` is already on `origin/main` and will clash with the settings-table ticket.\",\n      \"line\": 58\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Checks:** `list_effect.py check` reads \\\"holds\\\" for the outcome check, and `run_selftests.py` is green on `selftest_control_settings` and `selftest_control_acts_export`. Restoring the real `infrastructure/state/control/acts.jsonl` (369 acts) re-exports byte for byte.\",\n      \"line\": 61\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Control store restore from acts.jsonl\",\n    \"Applying and testing Codex patch\",\n    \"Fault injection on selftest coverage\",\n    \"Conductor stop order after publish\",\n    \"Upcoming conflict on control_settings.py\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Real `acts.jsonl` (369 acts) restores with a byte-identical re-export. Next I'll add a test for the removal path, which the test doesn't cover yet, and plant faults to confirm the tests go red.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The stop order arrived, and my publish had already completed (`PUBLISHED 19836b38c778`). I'm writing the note now and starting no more work.\",\n      \"line\": 52\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I stopped on the Conductor's write-now order before closing the item, so it stays open with a `LEFT OPEN:` note. One caveat first: `control_settings.py` is already on `origin/main` and will clash with the settings-table ticket.\",\n      \"line\": 58\n    }\n  ],\n  \"project_state\": \"The RimMandrake pipeline's control-store restore patch was verified and published to origin/main as 19836b38c778, but a Conductor stop order halted the helper before closing the item, leaving it open with a pending add/add conflict on control_settings.py against the typed-settings ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7d3a60b8cfea39c1a80777b88b001d907af730c48ee1095e432f10cab67708c2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **What I added:** one test for a setting removed by a later act, `t_a_removed_setting_is_absent_after_restore`. I also moved the U+2028 test act so that it exercises the export fix.",
+    "line": 62
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I stopped on the Conductor's write-now order before closing the item, so it stays open with a `LEFT OPEN:` note. One caveat first: `control_settings.py` is already on `origin/main` and will clash with the settings-table ticket.",
+    "line": 58
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Checks:** `list_effect.py check` reads \"holds\" for the outcome check, and `run_selftests.py` is green on `selftest_control_settings` and `selftest_control_acts_export`. Restoring the real `infrastructure/state/control/acts.jsonl` (369 acts) re-exports byte for byte.",
+    "line": 61
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Control store restore from acts.jsonl",
+   "Applying and testing Codex patch",
+   "Fault injection on selftest coverage",
+   "Conductor stop order after publish",
+   "Upcoming conflict on control_settings.py"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Real `acts.jsonl` (369 acts) restores with a byte-identical re-export. Next I'll add a test for the removal path, which the test doesn't cover yet, and plant faults to confirm the tests go red.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "The stop order arrived, and my publish had already completed (`PUBLISHED 19836b38c778`). I'm writing the note now and starting no more work.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "I stopped on the Conductor's write-now order before closing the item, so it stays open with a `LEFT OPEN:` note. One caveat first: `control_settings.py` is already on `origin/main` and will clash with the settings-table ticket.",
+    "line": 58
+   }
+  ],
+  "project_state": "The RimMandrake pipeline's control-store restore patch was verified and published to origin/main as 19836b38c778, but a Conductor stop order halted the helper before closing the item, leaving it open with a pending add/add conflict on control_settings.py against the typed-settings ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:55:28-0800",
+ "seconds": 54.9,
+ "state": "good"
+}

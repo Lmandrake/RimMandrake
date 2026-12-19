@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1224-e1cf135c",
+ "record_path": "conversations/2026-11-30-1224-e1cf135c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:00:05-0800",
+   "seconds": 52.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c16fe1d7b77dda065e76c699fe4d999709def813712eb676eddb4fb57a65c83d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Fix:** I raised the inner build limit from 400 s to 5400 s, under the runner's 6000 s per-test limit. A build timeout now returns UNMEASURED instead of crashing the test. I added a `# budget:` comment naming the danger and the evidence. I did not touch any assertion.\", \"line\": 41},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the proofgate selftest red and closed the item on `e51741d5986c`.\", \"line\": 38}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 70,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback proofgate selftest timeout\",\n    \"nightly test runner worker load\",\n    \"winbuild timeout budget increase\",\n    \"UNMEASURED hang-guard verdict path\",\n    \"detached RimMandrake helper ticket\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I fixed the proofgate selftest red and closed the item on `e51741d5986c`.\",\n      \"line\": 38\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Cause:** the nightly CRASH was `selftest_explosiveknockback_proofgate.py` timing out after 400 s on its own inner `winbuild` call. The nightly ran on 6 workers at load, and the same test passes in about 5 s when the machine is quiet.\",\n      \"line\": 40\n    }\n  ],\n  \"project_state\": \"The project is running an automated RimMandrake pipeline with nightly multi-worker selftests, where a detached helper resolved a load-induced timeout crash in the ExplosiveKnockback proofgate selftest and closed the item on main.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4ddd3eaa1bb7c4207662a54339738a3bfd66af2e2d738790a7a12cbf3a5c22eb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Fix:** I raised the inner build limit from 400 s to 5400 s, under the runner's 6000 s per-test limit. A build timeout now returns UNMEASURED instead of crashing the test. I added a `# budget:` comment naming the danger and the evidence. I did not touch any assertion.",
+    "line": 41
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the proofgate selftest red and closed the item on `e51741d5986c`.",
+    "line": 38
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback proofgate selftest timeout",
+   "nightly test runner worker load",
+   "winbuild timeout budget increase",
+   "UNMEASURED hang-guard verdict path",
+   "detached RimMandrake helper ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the proofgate selftest red and closed the item on `e51741d5986c`.",
+    "line": 38
+   },
+   {
+    "who": "agent",
+    "text": "- **Cause:** the nightly CRASH was `selftest_explosiveknockback_proofgate.py` timing out after 400 s on its own inner `winbuild` call. The nightly ran on 6 workers at load, and the same test passes in about 5 s when the machine is quiet.",
+    "line": 40
+   }
+  ],
+  "project_state": "The project is running an automated RimMandrake pipeline with nightly multi-worker selftests, where a detached helper resolved a load-induced timeout crash in the ExplosiveKnockback proofgate selftest and closed the item on main."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:00:05-0800",
+ "seconds": 52.1,
+ "state": "good"
+}

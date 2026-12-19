@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-1219-1acedf2b",
+ "record_path": "conversations/2026-11-29-1219-1acedf2b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:13:09-0800",
+   "seconds": 139.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3647315e25abbb4da639298e4e0c0e9681f1debceb786a476ac0b4299928c1f8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **A failure the batch caused, now fixed:** `selftest_extensions` went red because each of the first three bars added a Mod Setting switch without its entry in `site_spec.py`. The pump builder added the entries, and the full selftest passes on 2669fc5f28 (110 toggles).\",\n      \"line\": 1312\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**The 2 fixture checks** (`sc_ladder_weight`, `sc_tank_port_first_hose`) never ran. Under Windows Python, git refuses the accept tool's command line as too long; under WSL Python the bridge cannot be reached. Their rows read FAIL but say nothing about the mod, and they still need classing.\",\n      \"line\": 2587\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"FlowWorks visit 14 is done and the mod has moved to in-game visit 15. It is not yet at his walk: I found and fixed one more fault, and that change means 35 checks must run again in the game.\",\n      \"line\": 281\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks visit 14 fix reviews\",\n    \"FlowWorks 0.2.0 offline bar builds\",\n    \"FlowWorks 0.2.0 in-game acceptance pass\",\n    \"maturation exit-reason truncation fix\",\n    \"pipeline scanner and runner fixes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found it: five places join only `why[:3]` and drop the rest without saying so. I'm fixing it test first: a boundary page with one promise, a selftest red on today's code, then one shared helper.\",\n      \"line\": 138\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I stopped this FlowWorks 0.2.0 build on the stop order of 12:11 AM PST, which moves the build to Gemini. Four of the six bars are built and landed. The STOPPED note on the item is published at 7ff3f7e67d.\",\n      \"line\": 1302\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Most UNMEASURED rows are faults in the new 0.2.0 scenes, not the mod.** Those scenes had only been tested against a fake bridge, and the real bridge refuses three kinds of call:\",\n      \"line\": 2580\n    }\n  ],\n  \"project_state\": \"FlowWorks had progressed from late 0.1.0 in-game fix reviews (visit 14/15) into 0.2.0 offline bar building and Stage 6 in-game acceptance (visit 1), with autonomous pipeline agents landing mod features, repairing pipeline tooling defects, and diagnosing live-test and bridge-call failures on ArchBig.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "12129440d8adcc0244d0dc2046374adb98d83efd09dcf846d851b733344c842e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **A failure the batch caused, now fixed:** `selftest_extensions` went red because each of the first three bars added a Mod Setting switch without its entry in `site_spec.py`. The pump builder added the entries, and the full selftest passes on 2669fc5f28 (110 toggles).",
+    "line": 1312
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**The 2 fixture checks** (`sc_ladder_weight`, `sc_tank_port_first_hose`) never ran. Under Windows Python, git refuses the accept tool's command line as too long; under WSL Python the bridge cannot be reached. Their rows read FAIL but say nothing about the mod, and they still need classing.",
+    "line": 2587
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "FlowWorks visit 14 is done and the mod has moved to in-game visit 15. It is not yet at his walk: I found and fixed one more fault, and that change means 35 checks must run again in the game.",
+    "line": 281
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 40,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit 14 fix reviews",
+   "FlowWorks 0.2.0 offline bar builds",
+   "FlowWorks 0.2.0 in-game acceptance pass",
+   "maturation exit-reason truncation fix",
+   "pipeline scanner and runner fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found it: five places join only `why[:3]` and drop the rest without saying so. I'm fixing it test first: a boundary page with one promise, a selftest red on today's code, then one shared helper.",
+    "line": 138
+   },
+   {
+    "who": "agent",
+    "text": "I stopped this FlowWorks 0.2.0 build on the stop order of 12:11 AM PST, which moves the build to Gemini. Four of the six bars are built and landed. The STOPPED note on the item is published at 7ff3f7e67d.",
+    "line": 1302
+   },
+   {
+    "who": "agent",
+    "text": "**Most UNMEASURED rows are faults in the new 0.2.0 scenes, not the mod.** Those scenes had only been tested against a fake bridge, and the real bridge refuses three kinds of call:",
+    "line": 2580
+   }
+  ],
+  "project_state": "FlowWorks had progressed from late 0.1.0 in-game fix reviews (visit 14/15) into 0.2.0 offline bar building and Stage 6 in-game acceptance (visit 1), with autonomous pipeline agents landing mod features, repairing pipeline tooling defects, and diagnosing live-test and bridge-call failures on ArchBig."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:13:09-0800",
+ "seconds": 139.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-2336-d1f1483f",
+ "record_path": "conversations/2026-11-29-2336-d1f1483f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:25:12-0800",
+   "seconds": 60.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fce990649f6d96e63fe9e1fab43b9ef7452e047d5b3f740911e53853bca5baf6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"- **Landed:** the two review rows in `fix_reviews.jsonl` (110a7909fa), and the move to Stage 7 with its journal line and stage record (1f03c8ee30).\",\n      \"line\": 84\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Pyrelands 0.2.0 has passed in-game acceptance (Stage 6) and moved to the walk brief (Stage 7). It is recorded only: the pipe is off for Pyrelands (one mod at a time), so nothing launches until the Conductor turns it back on.\",\n      \"line\": 79\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands 0.2.0 in-game acceptance\",\n    \"reviewing two mod bug fixes\",\n    \"grass depth and fire-hawk fixes\",\n    \"advancing to Stage 7 walk brief\",\n    \"closing duplicate Conductor reader tickets\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading fix e9c73fc708 (grass hide depth): red at parent, green at fix, logic matches MovingDunes' rule. Now reading fix 720a3efbce.\",\n      \"line\": 33\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Advanced. The two Conductor-filed reader tickets duplicate the read I just did; closing them so no second reader is launched.\",\n      \"line\": 72\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands 0.2.0 has passed in-game acceptance (Stage 6) and moved to the walk brief (Stage 7). It is recorded only: the pipe is off for Pyrelands (one mod at a time), so nothing launches until the Conductor turns it back on.\",\n      \"line\": 79\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.2.0 has passed Stage 6 in-game acceptance after review of two bug fixes and moved to Stage 7 (walk brief), though its automated pipeline is currently paused because the Conductor runs one mod at a time.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "96419fcbb92389cf64e20fc09c11f0d028d36f6c6303f2f2f5d78fb91667e2c7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Landed:** the two review rows in `fix_reviews.jsonl` (110a7909fa), and the move to Stage 7 with its journal line and stage record (1f03c8ee30).",
+    "line": 84
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands 0.2.0 has passed in-game acceptance (Stage 6) and moved to the walk brief (Stage 7). It is recorded only: the pipe is off for Pyrelands (one mod at a time), so nothing launches until the Conductor turns it back on.",
+    "line": 79
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.2.0 in-game acceptance",
+   "reviewing two mod bug fixes",
+   "grass depth and fire-hawk fixes",
+   "advancing to Stage 7 walk brief",
+   "closing duplicate Conductor reader tickets"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading fix e9c73fc708 (grass hide depth): red at parent, green at fix, logic matches MovingDunes' rule. Now reading fix 720a3efbce.",
+    "line": 33
+   },
+   {
+    "who": "agent",
+    "text": "Advanced. The two Conductor-filed reader tickets duplicate the read I just did; closing them so no second reader is launched.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands 0.2.0 has passed in-game acceptance (Stage 6) and moved to the walk brief (Stage 7). It is recorded only: the pipe is off for Pyrelands (one mod at a time), so nothing launches until the Conductor turns it back on.",
+    "line": 79
+   }
+  ],
+  "project_state": "Pyrelands 0.2.0 has passed Stage 6 in-game acceptance after review of two bug fixes and moved to Stage 7 (walk brief), though its automated pipeline is currently paused because the Conductor runs one mod at a time."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:25:12-0800",
+ "seconds": 60.8,
+ "state": "good"
+}

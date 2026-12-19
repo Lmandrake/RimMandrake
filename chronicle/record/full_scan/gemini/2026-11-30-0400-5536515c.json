@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0400-5536515c",
+ "record_path": "conversations/2026-11-30-0400-5536515c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:37:08-0800",
+   "seconds": 46.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8da5f894eaa3a823a1ddcdf80c2561c85e3283b017e203f5b5113aeb1efdcd4d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Conductor 20:00 quick check\",\n  \"account runway alarm and quotas\",\n  \"live Conductor window handoff\",\n  \"canon sweep and queue status\",\n  \"conductor log status report\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796011224]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Inputs read; a live Conductor window holds the seat, so I am writing the report line and stopping.\",\n   \"line\": 41\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Alarm:** one alarm is open: the system account is low on runway (0.56, with 65% of its week left and 64 h to the reset). That is the first thing to raise.\",\n   \"line\": 50\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I filed nothing and launched nothing. The report is at the end of `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`.\",\n   \"line\": 56\n  }\n ],\n \"project_state\": \"The RimFlow agent pipeline was running autonomously with a live Conductor window covering daily duties, a clean canon sweep, an empty owner queue, one unchanged enact item, and an open low-runway alarm on the system account without imminent risk of fleet stoppage.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "eef63858ace260798fc179aaf17fb0745a4c646a42164be65bf2ef00e27aa372",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor 20:00 quick check",
+   "account runway alarm and quotas",
+   "live Conductor window handoff",
+   "canon sweep and queue status",
+   "conductor log status report"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796011224]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Inputs read; a live Conductor window holds the seat, so I am writing the report line and stopping.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "- **Alarm:** one alarm is open: the system account is low on runway (0.56, with 65% of its week left and 64 h to the reset). That is the first thing to raise.",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "I filed nothing and launched nothing. The report is at the end of `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`.",
+    "line": 56
+   }
+  ],
+  "project_state": "The RimFlow agent pipeline was running autonomously with a live Conductor window covering daily duties, a clean canon sweep, an empty owner queue, one unchanged enact item, and an open low-runway alarm on the system account without imminent risk of fleet stoppage."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:37:08-0800",
+ "seconds": 46.2,
+ "state": "good"
+}

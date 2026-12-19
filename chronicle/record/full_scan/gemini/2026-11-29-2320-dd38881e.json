@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-2320-dd38881e",
+ "record_path": "conversations/2026-11-29-2320-dd38881e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:24:11-0800",
+   "seconds": 68.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0dd03e438cb7189d6cac57eea1fc6050ba79f7c805e750a2dcf782f974128a0a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Cut applied to `tree.json` in the clone; now re-pinning the `bars.md` row and taking the after readings.\",\n      \"line\": 85\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**One thing to fix outside this item:** at station 27 he found bare dirt beside the shut sluice and said one screenshot would have shown it. Nobody took or read a capture of the walk save before he opened it. I filed this as a lesson; it has no ticket.\",\n      \"line\": 197\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I did all five steps of the brief. FlowWorks 0.1.0 is recorded as passed with a polish list. All of the polish is now one work bundle on the next-version list, and I closed my item at `e38b492527`.\",\n      \"line\": 171\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 45,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks walk 5 pass result\",\n    \"Next-version polish work bundle\",\n    \"Moat bar long-play cut\",\n    \"Stale FlowWorks ticket triage\",\n    \"Validation holding and pre-walk lesson\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I did all five steps of the brief. FlowWorks 0.1.0 is recorded as passed with a polish list. All of the polish is now one work bundle on the next-version list, and I closed my item at `e38b492527`.\",\n      \"line\": 171\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The slim clone refuses media paths. Widening the clone to full, then publishing again.\",\n      \"line\": 157\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**One thing to fix outside this item:** at station 27 he found bare dirt beside the shut sluice and said one screenshot would have shown it. Nobody took or read a capture of the walk save before he opened it. I filed this as a lesson; it has no ticket.\",\n      \"line\": 197\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 has passed its fifth validation walk with its polish findings bundled for the next version, while an automated agent pipeline handles ticket triage, design-tree cuts, validation records, and process lessons.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "300ee2beccb9ccbbca3d9893a365405c7807eb2430819146cfa60f83821e4c6b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Cut applied to `tree.json` in the clone; now re-pinning the `bars.md` row and taking the after readings.",
+    "line": 85
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**One thing to fix outside this item:** at station 27 he found bare dirt beside the shut sluice and said one screenshot would have shown it. Nobody took or read a capture of the walk save before he opened it. I filed this as a lesson; it has no ticket.",
+    "line": 197
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I did all five steps of the brief. FlowWorks 0.1.0 is recorded as passed with a polish list. All of the polish is now one work bundle on the next-version list, and I closed my item at `e38b492527`.",
+    "line": 171
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 35,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks walk 5 pass result",
+   "Next-version polish work bundle",
+   "Moat bar long-play cut",
+   "Stale FlowWorks ticket triage",
+   "Validation holding and pre-walk lesson"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I did all five steps of the brief. FlowWorks 0.1.0 is recorded as passed with a polish list. All of the polish is now one work bundle on the next-version list, and I closed my item at `e38b492527`.",
+    "line": 171
+   },
+   {
+    "who": "agent",
+    "text": "The slim clone refuses media paths. Widening the clone to full, then publishing again.",
+    "line": 157
+   },
+   {
+    "who": "agent",
+    "text": "**One thing to fix outside this item:** at station 27 he found bare dirt beside the shut sluice and said one screenshot would have shown it. Nobody took or read a capture of the walk save before he opened it. I filed this as a lesson; it has no ticket.",
+    "line": 197
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 has passed its fifth validation walk with its polish findings bundled for the next version, while an automated agent pipeline handles ticket triage, design-tree cuts, validation records, and process lessons."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:24:11-0800",
+ "seconds": 68.1,
+ "state": "good"
+}

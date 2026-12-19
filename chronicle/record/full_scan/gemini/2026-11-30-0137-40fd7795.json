@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0137-40fd7795",
+ "record_path": "conversations/2026-11-30-0137-40fd7795.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:31:30-0800",
+   "seconds": 95.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "053500e79b80f8a3832ec0b59d7df695f20fadded4047cbdebed50bceb39ac40",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 3,\n   \"quote\": \"Ok. I suspect the right answer is a new mod called fire smoke and gas. It would take up all the ash work, footprints, flammable gasses, smoke plumes, global smoke conditions, health effects, gas plumes from the green geysers, custom fire behavior. I think it should be called Ignition.\",\n   \"line\": 422\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"- **What it fixes:** the tick's own launches no longer count as hand launches, so the load gate stops holding them when Archmagi is busy. The run's test fails without the fix and passes with it.\",\n   \"line\": 412\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **The pain is wider than the files.** The publish gate refused at least 337 publishes in 7 days. Only 2 of them were about a settings file.\",\n   \"line\": 272\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Pyrelands 0.2.0 is passed on your verdict, Mandrake. The tag `mod/Pyrelands/v0.2.0` is on `41099ad74a`, and the walk record is on main (`8350ac011f08`, 6:10 PM PST).\",\n   \"line\": 188\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 45,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 42,\n  \"hardware\": 3,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands 0.2.0 walk verdict\",\n  \"Smoke entity and ash storm census\",\n  \"Ignition mod divergent design\",\n  \"One control store options\",\n  \"Pipeline load gate repair\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"I am away from the machine in my phone at this time.\",\n  \"line\": 343\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Walk verdict: The core mechanics are all a pass. There is polishing needed on tunable parameters and visual effects. that should not hold up this mod's advancement.\",\n   \"line\": 172\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Come up with many different options to explore. Not yet a formal designer pass this is an earlier co creation divergent process. Be inventive and inspirational and exciting with me. Then we will neck things down and decide our next plans.\",\n   \"line\": 422\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**The dream.** The air becomes a place. Fire has a shape, and the wind gives it that shape: a fast head, slow flanks, a back that creeps. Smoke tells you what burns and where the wind goes, and you do not want to breathe it.\",\n   \"line\": 542\n  }\n ],\n \"project_state\": \"All four active mods (including the newly passed and tagged Pyrelands 0.2.0) are at rest and pipeline repairs are caught up, while control-store options, a smoke census, FlowWorks art sheet prep, and a GPT-critiqued divergent concept for a new Ignition mod await Lukas's next narrowing decisions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "157c64db62b8b74d174bdeb566ae437140b725aa7c33cf9545a5d51f3226798d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 3,
+    "quote": "Ok. I suspect the right answer is a new mod called fire smoke and gas. It would take up all the ash work, footprints, flammable gasses, smoke plumes, global smoke conditions, health effects, gas plumes from the green geysers, custom fire behavior. I think it should be called Ignition.",
+    "line": 422
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **What it fixes:** the tick's own launches no longer count as hand launches, so the load gate stops holding them when Archmagi is busy. The run's test fails without the fix and passes with it.",
+    "line": 412
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **The pain is wider than the files.** The publish gate refused at least 337 publishes in 7 days. Only 2 of them were about a settings file.",
+    "line": 272
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands 0.2.0 is passed on your verdict, Mandrake. The tag `mod/Pyrelands/v0.2.0` is on `41099ad74a`, and the walk record is on main (`8350ac011f08`, 6:10 PM PST).",
+    "line": 188
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 45,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 42,
+   "hardware": 3,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.2.0 walk verdict",
+   "Smoke entity and ash storm census",
+   "Ignition mod divergent design",
+   "One control store options",
+   "Pipeline load gate repair"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I am away from the machine in my phone at this time.",
+   "line": 343
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Walk verdict: The core mechanics are all a pass. There is polishing needed on tunable parameters and visual effects. that should not hold up this mod's advancement.",
+    "line": 172
+   },
+   {
+    "who": "user",
+    "text": "Come up with many different options to explore. Not yet a formal designer pass this is an earlier co creation divergent process. Be inventive and inspirational and exciting with me. Then we will neck things down and decide our next plans.",
+    "line": 422
+   },
+   {
+    "who": "agent",
+    "text": "**The dream.** The air becomes a place. Fire has a shape, and the wind gives it that shape: a fast head, slow flanks, a back that creeps. Smoke tells you what burns and where the wind goes, and you do not want to breathe it.",
+    "line": 542
+   }
+  ],
+  "project_state": "All four active mods (including the newly passed and tagged Pyrelands 0.2.0) are at rest and pipeline repairs are caught up, while control-store options, a smoke census, FlowWorks art sheet prep, and a GPT-critiqued divergent concept for a new Ignition mod await Lukas's next narrowing decisions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:31:30-0800",
+ "seconds": 95.0,
+ "state": "good"
+}

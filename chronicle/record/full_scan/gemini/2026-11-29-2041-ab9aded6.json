@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-2041-ab9aded6",
+ "record_path": "conversations/2026-11-29-2041-ab9aded6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:23:03-0800",
+   "seconds": 59.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1088db77ae548db4ae4b7ef0718dda22dcdab3a7806bae30004625070177aa98",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Writing the tests first (selftest cases for the pass on his word), then the fix in `maturation.py` and a `walk-reading` writer in `build_match.py`.\",\n      \"line\": 36\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Case 1 passes end to end. Case 2 trips on the pass record that case 1 left behind; that is a fault in the test, so I'll fix the cleanup.\",\n      \"line\": 56\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"`walk_build` no longer refuses Mandrake's pass of FlowWorks. The fix landed at `180210bd66`, today's walk build reading landed at `154944613a`, and the item is closed.\",\n      \"line\": 120\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"walk_build maturation gate fix\",\n    \"build_match walk-reading command\",\n    \"FlowWorks walk build reading\",\n    \"maturation selftests and calibration\",\n    \"detached RimMandrake helper run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Writing the tests first (selftest cases for the pass on his word), then the fix in `maturation.py` and a `walk-reading` writer in `build_match.py`.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Expected refusal (the brief named it): re-calibrating, keeping only the `maturation_advance` row.\",\n      \"line\": 86\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`walk_build` no longer refuses Mandrake's pass of FlowWorks. The fix landed at `180210bd66`, today's walk build reading landed at `154944613a`, and the item is closed.\",\n      \"line\": 120\n    }\n  ],\n  \"project_state\": \"The RimMandrake automation pipeline is running detached helper runs and self-checks while the FlowWorks mod has cleared all automated maturation exit gates and waits only for Lukas's final walk verdict.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "22228cd719a4b5e71f765e2ea1da8d080b8af8c94ab8ba0d03eca75aa4b68bb2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the tests first (selftest cases for the pass on his word), then the fix in `maturation.py` and a `walk-reading` writer in `build_match.py`.",
+    "line": 36
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Case 1 passes end to end. Case 2 trips on the pass record that case 1 left behind; that is a fault in the test, so I'll fix the cleanup.",
+    "line": 56
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`walk_build` no longer refuses Mandrake's pass of FlowWorks. The fix landed at `180210bd66`, today's walk build reading landed at `154944613a`, and the item is closed.",
+    "line": 120
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "walk_build maturation gate fix",
+   "build_match walk-reading command",
+   "FlowWorks walk build reading",
+   "maturation selftests and calibration",
+   "detached RimMandrake helper run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the tests first (selftest cases for the pass on his word), then the fix in `maturation.py` and a `walk-reading` writer in `build_match.py`.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "Expected refusal (the brief named it): re-calibrating, keeping only the `maturation_advance` row.",
+    "line": 86
+   },
+   {
+    "who": "agent",
+    "text": "`walk_build` no longer refuses Mandrake's pass of FlowWorks. The fix landed at `180210bd66`, today's walk build reading landed at `154944613a`, and the item is closed.",
+    "line": 120
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is running detached helper runs and self-checks while the FlowWorks mod has cleared all automated maturation exit gates and waits only for Lukas's final walk verdict."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:23:03-0800",
+ "seconds": 59.4,
+ "state": "good"
+}

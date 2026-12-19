@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0014-a63cab2b",
+ "record_path": "conversations/2026-11-30-0014-a63cab2b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:29:08-0800",
+   "seconds": 67.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c0fc73a396c280d9fdd14500c0150b8ab3b0340dc98ab7e6cd4f73500fddfe0f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"I'll add a true web option for Futuristic: hair-thin cable stays fanned from each tower top down to the deck-edge hanger feet, crossing the hangers (drawn in the same scene, before the downscale).\", \"line\": 140},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Group 8: all four sets KEEP. Building its sheet in the background (one row per work; the option is the whole set, both states, all facings), while I pre-review and land groups 5, 6 and 7.\", \"line\": 574},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Now requirement 3 refuses it: a vanilla-only row needs a pending render job. Reading exactly what requirement 3 counts, before choosing a route.\", \"line\": 397},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I've finished the art run he ordered: every group has a pick sheet, and every picture offered on them was checked by an art judge that didn't draw it (GPT). Nothing is installed in the mod and no def or C# changed; his pick decides what goes in. The item is closed at `8af910c7e6`.\", \"line\": 704}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 55,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks art review sheets\",\n  \"Suspension bridge and drawbridge art\",\n  \"GPT art judge pipeline\",\n  \"Scaled review gate bug fix\",\n  \"Gravship-turned works directional facings\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"I'll add a true web option for Futuristic: hair-thin cable stays fanned from each tower top down to the deck-edge hanger feet, crossing the hangers (drawn in the same scene, before the downscale).\", \"line\": 140},\n  {\"who\": \"agent\", \"text\": \"- **Gate fix:** the sheet checker refused any vanilla-keyed row as \\\"borrowed art with nothing new coming\\\", even when the new options sat on the row. I fixed it test-first at `de7c528bba` (red before, green after) and filed the fresh-reader ticket `RIMMANDRAKE_READ_FIX_DE7C528BBA_WITH_FRESH_EYES`.\", \"line\": 725},\n  {\"who\": \"agent\", \"text\": \"I've finished the art run he ordered: every group has a pick sheet, and every picture offered on them was checked by an art judge that didn't draw it (GPT). Nothing is installed in the mod and no def or C# changed; his pick decides what goes in. The item is closed at `8af910c7e6`.\", \"line\": 704}\n ],\n \"project_state\": \"The FlowWorks mod is in an active art-refinement phase backed by an automated generation, GPT-judging, and gated review-sheet pipeline, with 13 candidate art pick sheets now built, verified, and landed awaiting Lukas's selections before anything is installed in the mod.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6556d85acc2e7cddcd7b0ab23ea3a69f2954a749af143e6d197c2c22585f6d28",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I'll add a true web option for Futuristic: hair-thin cable stays fanned from each tower top down to the deck-edge hanger feet, crossing the hangers (drawn in the same scene, before the downscale).",
+    "line": 140
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Group 8: all four sets KEEP. Building its sheet in the background (one row per work; the option is the whole set, both states, all facings), while I pre-review and land groups 5, 6 and 7.",
+    "line": 574
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Now requirement 3 refuses it: a vanilla-only row needs a pending render job. Reading exactly what requirement 3 counts, before choosing a route.",
+    "line": 397
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I've finished the art run he ordered: every group has a pick sheet, and every picture offered on them was checked by an art judge that didn't draw it (GPT). Nothing is installed in the mod and no def or C# changed; his pick decides what goes in. The item is closed at `8af910c7e6`.",
+    "line": 704
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 5,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks art review sheets",
+   "Suspension bridge and drawbridge art",
+   "GPT art judge pipeline",
+   "Scaled review gate bug fix",
+   "Gravship-turned works directional facings"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'll add a true web option for Futuristic: hair-thin cable stays fanned from each tower top down to the deck-edge hanger feet, crossing the hangers (drawn in the same scene, before the downscale).",
+    "line": 140
+   },
+   {
+    "who": "agent",
+    "text": "- **Gate fix:** the sheet checker refused any vanilla-keyed row as \"borrowed art with nothing new coming\", even when the new options sat on the row. I fixed it test-first at `de7c528bba` (red before, green after) and filed the fresh-reader ticket `RIMMANDRAKE_READ_FIX_DE7C528BBA_WITH_FRESH_EYES`.",
+    "line": 725
+   },
+   {
+    "who": "agent",
+    "text": "I've finished the art run he ordered: every group has a pick sheet, and every picture offered on them was checked by an art judge that didn't draw it (GPT). Nothing is installed in the mod and no def or C# changed; his pick decides what goes in. The item is closed at `8af910c7e6`.",
+    "line": 704
+   }
+  ],
+  "project_state": "The FlowWorks mod is in an active art-refinement phase backed by an automated generation, GPT-judging, and gated review-sheet pipeline, with 13 candidate art pick sheets now built, verified, and landed awaiting Lukas's selections before anything is installed in the mod."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:29:08-0800",
+ "seconds": 67.7,
+ "state": "good"
+}

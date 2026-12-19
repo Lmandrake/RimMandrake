@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1218-02514baa",
+ "record_path": "conversations/2026-11-30-1218-02514baa.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:59:13-0800",
+   "seconds": 110.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "db02ba04e3eb7c30a61eb20a552f0acbec260ffb9294c19df496d27b6f13abff",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"It would need to support all the different liquids, so this is a big deal for viscosity studies. Thin liquids would work as expected. Thicker liquids (mucus) would clump and splatter disgustingly. Extremely thick liquids (tar) would simply ooze out with occasional vile sputters.\",\n   \"line\": 674\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"the control store work closed four of its six tickets. The store restores from its acts file, and store acts go into your daily digest with their undo. A test that reads the live machine now fails at publish, and a form fault no longer throws away a commit.\",\n   \"line\": 556\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Do our tickets not have a true \\\"blocked by?\\\" relationship that's honored other than a line \\\"asking\\\" the LLM to do so? I thought we implemented blocking... did we file the tickets properly using it as well?\",\n   \"line\": 507\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Run-end wake at 4:58 AM PST, not a message from you: all eight nightly failures now have a published fix.\",\n   \"line\": 259\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 30,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 40,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Nightly test fixes and machine load\",\n  \"Ticket blocking enforcement and filing checks\",\n  \"FlowWorks art picks and bridge railings\",\n  \"Fountain animation and pit pipe design\",\n  \"Tar refinery damage states art direction\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am at the keyboard, looking at the recent art redraws.\",\n  \"line\": 386\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Every worker passes this door. So where a launcher gets it wrong, the only protection today is a worker reading that line. This is exactly the \\\"line asking the LLM\\\" you suspected.\",\n   \"line\": 601\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"The fountain makes FlowWorks' various liquids come to life dramatically. I am shocked we might be able to implement an actual fountain. We should try, then optimize for performance later.\",\n   \"line\": 674\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"For the tar refinery: NO, the wrecked isn't wrecked enough, and that leaves little room for the Kludged to look Kludged and the repaired to look different than the pristine.\",\n   \"line\": 758\n  }\n ],\n \"project_state\": \"The overnight pipeline cleared all eight nightly test failures and stabilized machine load while facing a tight weekly system-account quota, and Lukas shifted into FlowWorks art review, bridge-railing verification, ticket-blocking enforcement fixes, and next-version design for animated fountains, pit and buried pipes, liquid intakes, and tar refinery damage states.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "325fb187e33fed323674bef3a67adff27ee0aebb1d4e4b7371adc1fe81e12556",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "It would need to support all the different liquids, so this is a big deal for viscosity studies. Thin liquids would work as expected. Thicker liquids (mucus) would clump and splatter disgustingly. Extremely thick liquids (tar) would simply ooze out with occasional vile sputters.",
+    "line": 674
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "the control store work closed four of its six tickets. The store restores from its acts file, and store acts go into your daily digest with their undo. A test that reads the live machine now fails at publish, and a form fault no longer throws away a commit.",
+    "line": 556
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Do our tickets not have a true \"blocked by?\" relationship that's honored other than a line \"asking\" the LLM to do so? I thought we implemented blocking... did we file the tickets properly using it as well?",
+    "line": 507
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Run-end wake at 4:58 AM PST, not a message from you: all eight nightly failures now have a published fix.",
+    "line": 259
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 20,
+   "pipeline": 40,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Nightly test fixes and machine load",
+   "Ticket blocking enforcement and filing checks",
+   "FlowWorks art picks and bridge railings",
+   "Fountain animation and pit pipe design",
+   "Tar refinery damage states art direction"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at the keyboard, looking at the recent art redraws.",
+   "line": 386
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Every worker passes this door. So where a launcher gets it wrong, the only protection today is a worker reading that line. This is exactly the \"line asking the LLM\" you suspected.",
+    "line": 601
+   },
+   {
+    "who": "user",
+    "text": "The fountain makes FlowWorks' various liquids come to life dramatically. I am shocked we might be able to implement an actual fountain. We should try, then optimize for performance later.",
+    "line": 674
+   },
+   {
+    "who": "user",
+    "text": "For the tar refinery: NO, the wrecked isn't wrecked enough, and that leaves little room for the Kludged to look Kludged and the repaired to look different than the pristine.",
+    "line": 758
+   }
+  ],
+  "project_state": "The overnight pipeline cleared all eight nightly test failures and stabilized machine load while facing a tight weekly system-account quota, and Lukas shifted into FlowWorks art review, bridge-railing verification, ticket-blocking enforcement fixes, and next-version design for animated fountains, pit and buried pipes, liquid intakes, and tar refinery damage states."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:59:13-0800",
+ "seconds": 110.0,
+ "state": "good"
+}

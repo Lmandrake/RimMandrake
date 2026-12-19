@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-1919-45c6a1cc",
+ "record_path": "conversations/2026-11-29-1919-45c6a1cc.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:19:44-0800",
+   "seconds": 67.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6cf3b3698d56608095dbc2d0bf10e3b7baf6111195a6c3ceb82914a611cc74ce",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"I'm fixing the slim-clone fault test-first: `deploy_custom_mods.py` will bring back a slim clone's media itself before it plans anything.\",\n      \"line\": 128\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The deploy refused: this slim clone has no PNGs on disk, so the tool sees the game's textures as \\\"not shipped\\\". Filling the clone with media (`shape --full`) and re-running the deploy.\",\n      \"line\": 59\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"ArchBig is ready for the FlowWorks walk: the savegame `FLOWWORKS_WALK_VISIT14_20261129` is loaded and paused, and I left the game running.\",\n      \"line\": 157\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 65,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Staging FlowWorks walk save on ArchBig\",\n    \"Slim clone deploy tool bug fix\",\n    \"RimBridge save loading via Windows Python\",\n    \"Build match and Player.log verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The deploy refused: this slim clone has no PNGs on disk, so the tool sees the game's textures as \\\"not shipped\\\". Filling the clone with media (`shape --full`) and re-running the deploy.\",\n      \"line\": 59\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm fixing the slim-clone fault test-first: `deploy_custom_mods.py` will bring back a slim clone's media itself before it plans anything.\",\n      \"line\": 128\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"ArchBig is ready for the FlowWorks walk: the savegame `FLOWWORKS_WALK_VISIT14_20261129` is loaded and paused, and I left the game running.\",\n      \"line\": 157\n    }\n  ],\n  \"project_state\": \"The RimMandrake project is actively testing the FlowWorks mod through an automated detached-agent pipeline, with ArchBig staged and verified for an in-game walkthrough and a slim-clone deployment bug newly fixed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5487a748547b05802b08c99dd36948439a22b507ea960f8778aa5f03f299f35c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I'm fixing the slim-clone fault test-first: `deploy_custom_mods.py` will bring back a slim clone's media itself before it plans anything.",
+    "line": 128
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The deploy refused: this slim clone has no PNGs on disk, so the tool sees the game's textures as \"not shipped\". Filling the clone with media (`shape --full`) and re-running the deploy.",
+    "line": 59
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "ArchBig is ready for the FlowWorks walk: the savegame `FLOWWORKS_WALK_VISIT14_20261129` is loaded and paused, and I left the game running.",
+    "line": 157
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 35,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Staging FlowWorks walk save on ArchBig",
+   "Slim clone deploy tool bug fix",
+   "RimBridge save loading via Windows Python",
+   "Build match and Player.log verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The deploy refused: this slim clone has no PNGs on disk, so the tool sees the game's textures as \"not shipped\". Filling the clone with media (`shape --full`) and re-running the deploy.",
+    "line": 59
+   },
+   {
+    "who": "agent",
+    "text": "I'm fixing the slim-clone fault test-first: `deploy_custom_mods.py` will bring back a slim clone's media itself before it plans anything.",
+    "line": 128
+   },
+   {
+    "who": "agent",
+    "text": "ArchBig is ready for the FlowWorks walk: the savegame `FLOWWORKS_WALK_VISIT14_20261129` is loaded and paused, and I left the game running.",
+    "line": 157
+   }
+  ],
+  "project_state": "The RimMandrake project is actively testing the FlowWorks mod through an automated detached-agent pipeline, with ArchBig staged and verified for an in-game walkthrough and a slim-clone deployment bug newly fixed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:19:44-0800",
+ "seconds": 67.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-2005-ea682203",
+ "record_path": "conversations/2026-11-29-2005-ea682203.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:21:40-0800",
+   "seconds": 54.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7d3861f7958ca5a199bc3839218148ebaad971dec66369ea64062ca2721a1745",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Base is red (8 FAIL), and the no-Exit-block case reproduces the exact FlowWorks refusal. Now the fix in `maturation.py`.\",\n      \"line\": 44\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Wrong indentation; redo with the file's own formatting.\",\n      \"line\": 103\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The fix is published as `77d112a79f` and the item is closed. On FlowWorks today, a read-only check of the move `pre_human` → `his_walk` with his event `OWNER:1795978973839072924` shows the move would pass, with no refusal left.\",\n      \"line\": 126\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"maturation.py walk_checks_stand owner override\",\n    \"FlowWorks pre_human to his_walk advance\",\n    \"red tests and planted fault check\",\n    \"judge calibration and pipeline publish\",\n    \"fresh reader review and closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Base is red (8 FAIL), and the no-Exit-block case reproduces the exact FlowWorks refusal. Now the fix in `maturation.py`.\",\n      \"line\": 44\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The publish was refused for the expected reason: the `maturation_advance` judge row needs re-calibration. As the brief says, I'll re-calibrate and keep only that row.\",\n      \"line\": 94\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fix is published as `77d112a79f` and the item is closed. On FlowWorks today, a read-only check of the move `pre_human` → `his_walk` with his event `OWNER:1795978973839072924` shows the move would pass, with no refusal left.\",\n      \"line\": 126\n    }\n  ],\n  \"project_state\": \"The project was operating an automated RimMandrake work pipeline with detached workers, Conductor orchestration, and 202 publish checks, and had just landed a maturation.py fix unblocking FlowWorks's advance from pre_human to his_walk on Mandrake's OWNER event.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "19538a9dc9f712b3a63771038783b66ce5ea05bb138e9296f8da9fbd3eb50717",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Base is red (8 FAIL), and the no-Exit-block case reproduces the exact FlowWorks refusal. Now the fix in `maturation.py`.",
+    "line": 44
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Wrong indentation; redo with the file's own formatting.",
+    "line": 103
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The fix is published as `77d112a79f` and the item is closed. On FlowWorks today, a read-only check of the move `pre_human` → `his_walk` with his event `OWNER:1795978973839072924` shows the move would pass, with no refusal left.",
+    "line": 126
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation.py walk_checks_stand owner override",
+   "FlowWorks pre_human to his_walk advance",
+   "red tests and planted fault check",
+   "judge calibration and pipeline publish",
+   "fresh reader review and closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Base is red (8 FAIL), and the no-Exit-block case reproduces the exact FlowWorks refusal. Now the fix in `maturation.py`.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "The publish was refused for the expected reason: the `maturation_advance` judge row needs re-calibration. As the brief says, I'll re-calibrate and keep only that row.",
+    "line": 94
+   },
+   {
+    "who": "agent",
+    "text": "The fix is published as `77d112a79f` and the item is closed. On FlowWorks today, a read-only check of the move `pre_human` → `his_walk` with his event `OWNER:1795978973839072924` shows the move would pass, with no refusal left.",
+    "line": 126
+   }
+  ],
+  "project_state": "The project was operating an automated RimMandrake work pipeline with detached workers, Conductor orchestration, and 202 publish checks, and had just landed a maturation.py fix unblocking FlowWorks's advance from pre_human to his_walk on Mandrake's OWNER event."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:21:40-0800",
+ "seconds": 54.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1133-b50caf7a",
+ "record_path": "conversations/2026-11-30-1133-b50caf7a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:56:19-0800",
+   "seconds": 51.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0cea82620659dcf93b64058f1347fd1603ee1c86baf9edb0766d6c44172aa9ab",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"The other 10 families hold the results of paid model runs, which no generator can rebuild. So I won't delete them by \\\"generating rows where read\\\". The plan: one file per family, paid results kept in git, free rows rebuilt when read.\",\n   \"line\": 599\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"I closed four of the six tickets in this bundle and stopped at a group boundary. The other two are planned and not started. I'm at 389k of the 500k context line, and the next change (moving the judge calibration file out of git) would cross it partway through.\",\n   \"line\": 580\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The first publish was killed at the 10-minute background limit. Checking where it stopped before re-running it under `waitalive.py` as the brief says.\",\n   \"line\": 222\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Published `8b77f4dd98a2`: its 245 pipeline checks ran green under the new flag (the new `publish.py` set it), which is the live pass. Closing the guard ticket.\",\n   \"line\": 448\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Control store restore from acts\",\n  \"Daily digest store acts reporting\",\n  \"Publish door live-read test guard\",\n  \"Form-lint refusal keeping HEAD commit\",\n  \"Judge calibration file git split\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The new door behaviour ran live on my own publish: a form lint red, commit `2a93dca50111` kept on HEAD, repair named. Finding the place the lint names.\",\n   \"line\": 526\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"No refusals. The blind review of the new pipeline code is filed; the fresh reader is left to the bundle's end, as the role says. Nothing I built is untested. Everything is published, and the clone has no uncommitted changes.\",\n   \"line\": 601\n  }\n ],\n \"project_state\": \"The project's autonomous RimMandrake agent pipeline is mature and actively being hardened through unattended multi-ticket bundles, 200+ publish-door checks, blind reviews, and state-file handoffs across context limits, while its control-store settings migration has not yet run on live data.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f1963930eee5109096ac73703ff7a155e6e0e6f6935b6d7a16728f399488baae",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The other 10 families hold the results of paid model runs, which no generator can rebuild. So I won't delete them by \"generating rows where read\". The plan: one file per family, paid results kept in git, free rows rebuilt when read.",
+    "line": 599
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I closed four of the six tickets in this bundle and stopped at a group boundary. The other two are planned and not started. I'm at 389k of the 500k context line, and the next change (moving the judge calibration file out of git) would cross it partway through.",
+    "line": 580
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The first publish was killed at the 10-minute background limit. Checking where it stopped before re-running it under `waitalive.py` as the brief says.",
+    "line": 222
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Published `8b77f4dd98a2`: its 245 pipeline checks ran green under the new flag (the new `publish.py` set it), which is the live pass. Closing the guard ticket.",
+    "line": 448
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Control store restore from acts",
+   "Daily digest store acts reporting",
+   "Publish door live-read test guard",
+   "Form-lint refusal keeping HEAD commit",
+   "Judge calibration file git split"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "The new door behaviour ran live on my own publish: a form lint red, commit `2a93dca50111` kept on HEAD, repair named. Finding the place the lint names.",
+    "line": 526
+   },
+   {
+    "who": "agent",
+    "text": "No refusals. The blind review of the new pipeline code is filed; the fresh reader is left to the bundle's end, as the role says. Nothing I built is untested. Everything is published, and the clone has no uncommitted changes.",
+    "line": 601
+   }
+  ],
+  "project_state": "The project's autonomous RimMandrake agent pipeline is mature and actively being hardened through unattended multi-ticket bundles, 200+ publish-door checks, blind reviews, and state-file handoffs across context limits, while its control-store settings migration has not yet run on live data."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:56:19-0800",
+ "seconds": 51.1,
+ "state": "good"
+}

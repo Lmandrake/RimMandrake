@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0201-e5e88d10",
+ "record_path": "conversations/2026-11-30-0201-e5e88d10.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:30:50-0800",
+   "seconds": 45.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b1ee19ba149460be1bb8b35c28d3237d6de4b88d5193ae8ccc268b022e419ba5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I audited the week ending 2026-11-29. The headline follow-through rate is **80%**. The audit page and its record are published at `d2eac521940b`, `follow_through.py judged` prints HOLDS, and the item is closed.\", \"line\": 76}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"weekly follow-through audit\",\n  \"pipeline ticket completion rates\",\n  \"Conductor transcript reply verification\",\n  \"audit record publishing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I audited the week ending 2026-11-29. The headline follow-through rate is **80%**. The audit page and its record are published at `d2eac521940b`, `follow_through.py judged` prints HOLDS, and the item is closed.\",\n   \"line\": 76\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"This number is generous: a reply in the window counts as a result under the audit's rules. Next to it, the page shows 34 of his 117 messages from the last three days with no home.\",\n   \"line\": 84\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **I filed no findings and changed no code.** None of the drops is an unfiled pipeline defect.\",\n   \"line\": 86\n  }\n ],\n \"project_state\": \"The RimMandrake agent pipeline is running automated weekly follow-through audits with an 80% headline completion rate for the week ending 2026-11-29, though 34 of Lukas's 117 recent messages still lack a home and a few pipeline items remain deferred or blocked.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6294d30c5868f4c3f2e2efaad93a332c9ba6fc0ee7364efa3b57ae132118d6a2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I audited the week ending 2026-11-29. The headline follow-through rate is **80%**. The audit page and its record are published at `d2eac521940b`, `follow_through.py judged` prints HOLDS, and the item is closed.",
+    "line": 76
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "weekly follow-through audit",
+   "pipeline ticket completion rates",
+   "Conductor transcript reply verification",
+   "audit record publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I audited the week ending 2026-11-29. The headline follow-through rate is **80%**. The audit page and its record are published at `d2eac521940b`, `follow_through.py judged` prints HOLDS, and the item is closed.",
+    "line": 76
+   },
+   {
+    "who": "agent",
+    "text": "This number is generous: a reply in the window counts as a result under the audit's rules. Next to it, the page shows 34 of his 117 messages from the last three days with no home.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "- **I filed no findings and changed no code.** None of the drops is an unfiled pipeline defect.",
+    "line": 86
+   }
+  ],
+  "project_state": "The RimMandrake agent pipeline is running automated weekly follow-through audits with an 80% headline completion rate for the week ending 2026-11-29, though 34 of Lukas's 117 recent messages still lack a home and a few pipeline items remain deferred or blocked."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:30:50-0800",
+ "seconds": 45.2,
+ "state": "good"
+}

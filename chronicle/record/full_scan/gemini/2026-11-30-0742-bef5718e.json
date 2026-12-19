@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-0742-bef5718e",
+ "record_path": "conversations/2026-11-30-0742-bef5718e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:46:17-0800",
+   "seconds": 85.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "01a10a1a288944400e952213c3942795d74357507776a27b7e19f7e710a8c428",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"- **Your eyes earlier:** add a ten-minute early look by you, on a saved game, for a mod heavy in visuals or UI. It would not hold the pipeline. Only your walk caught FlowWorks's faults, and each catch that late cost 45 to 56 hours.\",\n      \"line\": 98\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"The brief check returned the card-tickets worker once more, for one term (\\\"the pipeline page\\\"). I named the status page and its writer in the brief and launched again. If the check returns the brief a second time, the launcher starts it as written and keeps the faults as a note.\",\n      \"line\": 396\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **The two card tickets (one blind round, early looks):** the work bundle refused them, because a ticket filed today enters a bundle only with a failing test or a recorded failure. I wrote a brief for one worker to do both instead.\",\n      \"line\": 350\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Both night workers started at 12:42 AM PST, once the machine load fell under its line.\",\n      \"line\": 441\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 70,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"one week pipeline review\",\n    \"central control store design\",\n    \"FlowWorks art and footprint reviews\",\n    \"overnight pipeline worker launches\",\n    \"SteveDesktop disk and load monitoring\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I'm going afk to bed now, good luck overnight.\",\n    \"line\": 264\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Please ensure that the new central authority database is deterministic python, not just more LLM prose. I think that's what you were already saying, but ensure it is so as much as possible  within design reason.\",\n      \"line\": 255\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"I'm going afk to bed now, good luck overnight. We will continue our mod discussion tomorrow. No mod work overnight tonight, go as far as you can on pipeline improvement and repair issues though.\",\n      \"line\": 264\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"This window is at its hard context limit (400,955 tokens), so the Dispatcher restarts it now. A fresh Conductor window continues the night from the close-out I wrote in `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`.\",\n      \"line\": 491\n    }\n  ],\n  \"project_state\": \"Following a week in which five mod versions passed playtest walks alongside FlowWorks 0.1.0 and Pyrelands 0.2.0, Lukas kept and trimmed the existing pipeline, approved larger FlowWorks machine footprints and a deterministic Python central control store, and left overnight workers running solely on pipeline improvements and repairs ahead of Wednesday's account reset.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "28f4c8dab4082db8acd4b197fdd1c35228e7d116dbb9c33c34d510fb6db77c82",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **Your eyes earlier:** add a ten-minute early look by you, on a saved game, for a mod heavy in visuals or UI. It would not hold the pipeline. Only your walk caught FlowWorks's faults, and each catch that late cost 45 to 56 hours.",
+    "line": 98
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The brief check returned the card-tickets worker once more, for one term (\"the pipeline page\"). I named the status page and its writer in the brief and launched again. If the check returns the brief a second time, the launcher starts it as written and keeps the faults as a note.",
+    "line": 396
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **The two card tickets (one blind round, early looks):** the work bundle refused them, because a ticket filed today enters a bundle only with a failing test or a recorded failure. I wrote a brief for one worker to do both instead.",
+    "line": 350
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both night workers started at 12:42 AM PST, once the machine load fell under its line.",
+    "line": 441
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 70,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "one week pipeline review",
+   "central control store design",
+   "FlowWorks art and footprint reviews",
+   "overnight pipeline worker launches",
+   "SteveDesktop disk and load monitoring"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I'm going afk to bed now, good luck overnight.",
+   "line": 264
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please ensure that the new central authority database is deterministic python, not just more LLM prose. I think that's what you were already saying, but ensure it is so as much as possible  within design reason.",
+    "line": 255
+   },
+   {
+    "who": "user",
+    "text": "I'm going afk to bed now, good luck overnight. We will continue our mod discussion tomorrow. No mod work overnight tonight, go as far as you can on pipeline improvement and repair issues though.",
+    "line": 264
+   },
+   {
+    "who": "agent",
+    "text": "This window is at its hard context limit (400,955 tokens), so the Dispatcher restarts it now. A fresh Conductor window continues the night from the close-out I wrote in `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`.",
+    "line": 491
+   }
+  ],
+  "project_state": "Following a week in which five mod versions passed playtest walks alongside FlowWorks 0.1.0 and Pyrelands 0.2.0, Lukas kept and trimmed the existing pipeline, approved larger FlowWorks machine footprints and a deterministic Python central control store, and left overnight workers running solely on pipeline improvements and repairs ahead of Wednesday's account reset."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:46:17-0800",
+ "seconds": 85.1,
+ "state": "good"
+}
