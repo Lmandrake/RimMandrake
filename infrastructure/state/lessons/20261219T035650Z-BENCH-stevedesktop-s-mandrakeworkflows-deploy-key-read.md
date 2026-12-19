@@ -1,0 +1,1 @@
+SteveDesktop's MandrakeWorkflows deploy key is read-only: land an Augur commit made there by git bundle to Archmagi, fetch the bundle into Archmagi's ~/dev/MandrakeWorkflows and push the sha from there (push touches no working tree), then plain git pull --rebase on both machines.

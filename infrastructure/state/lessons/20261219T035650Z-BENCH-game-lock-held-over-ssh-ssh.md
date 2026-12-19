@@ -1,0 +1,1 @@
+A game lock held over ssh (ssh <host> 'nohup setsid game_lock.py run ...') has a holder whose parent chain ends at init and names no run; only the holder's SSH_CONNECTION names the machine it came from. FLEET_NOW names the driving session by seat and purpose on that machine (augur game_process ssh_from + render.ssh_driver).

@@ -1,0 +1,1 @@
+Augur's session reader must read every Claude config dir: HANSOLO runs start claude with CLAUDE_CONFIG_DIR=~/.claude-accounts/<acct>, so their session file and transcript are not under ~/.claude, and FLEET_NOW showed their rows with context unknown until fleet.py read claude_config_glob (MandrakeWorkflows 6d1693ea).
