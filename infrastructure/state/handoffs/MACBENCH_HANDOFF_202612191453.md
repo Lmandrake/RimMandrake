@@ -10,12 +10,12 @@ This Mac window stewards the HanSolo runs (Archmagi + SteveDesktop) while the ow
 ## What the owner should see
 
 <!-- Findings that need the owner's eye or decision: a number nobody ruled on, a change they can veto, anything shipped deliberately with a flag raised. Empty is a legitimate answer. -->
-Cards owed when the owner returns: Pyrelands Q5 (Impid dress via Codex? ordinary Impid raids fire-immune as built or only rite parties?); Moving Dunes Q1 (corpse burial: only wild/enemy/factionless as built, or colonists too with a letter?) and Q2 (items under deep powder drawn vanilla, or hidden look?); FlowWorks F6 chemfuel canal flash. Walk-ready and waiting: Graffiti 0.3.5 (ArchBig), SharedWorkSpots 0.3.5 (Steve1). GeminiAudio stopped with 458 WAVs.
+Cards owed when the owner returns: Pyrelands Q5 (Impid dress via Codex? ordinary Impid raids fire-immune as built or only rite parties?); Moving Dunes Q1 (corpse burial: only wild/enemy/factionless as built, or colonists too with a letter?) and Q2 (items under deep powder drawn vanilla, or hidden look?); FlowWorks F6 chemfuel canal flash; Pyrelands Q6 (grown grass hides only under ash 3.9-4.8 deep? lighter ash-dusted grass sprite?) and Q7 (raise cinderfall for more lightning burns?). Walk-ready and waiting: Graffiti 0.3.5 (ArchBig), SharedWorkSpots 0.3.5 (Steve1). GeminiAudio stopped with 458 WAVs.
 
 ## What is half-done, and where it stops
 
 <!-- Anything left mid-flight, one bullet each: `- ITEM_OR_TOPIC — state; NEXT: <one imperative action>`. A pointer without a NEXT: measured ~0% pickup; with one, near-100%. -->
-- `Pyrelands-20261218T222406Z` — Archmagi ArchSmall, lukas, Fable fix pass for PyrelandsReview020 findings (F1,F5,F6,F7,F8) running; NEXT: when DONE, start a fresh Opus reviewer on steven with the review-020 findings as previous
+- `PyrelandsReview021-20261219T150641Z` — Archmagi ArchSmall, steven, Opus review of Pyrelands 1.0.1 + Tribes 0.2.1 (builder Pyrelands-20261218T222406Z wrote DONE: F1-F10 fixed, 30/30) running; NEXT: when DONE, send faults a player would mind to a Pyrelands-20261218T222406Z Fable/lukas fix pass, else leave for the walk
 - `MovingDunesReview022-20261219T143106Z` — Archmagi ArchBig, steven, Opus review of 0.2.2 running; NEXT: when DONE, send faults a player would mind to a MovingDunes-20261219T094706Z Fable/lukas fix pass, else leave for the walk
 - `FlowWorks-20261218T055626Z` — SteveDesktop Steve3, steven, Opus 0.3.5 fix pass for FlowWorksReview034 running; NEXT: when DONE, start a fresh Opus bar-by-bar review on SteveDesktop
 
