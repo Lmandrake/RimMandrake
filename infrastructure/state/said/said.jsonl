@@ -524,3 +524,4 @@
 {"at": "2026-12-19T18:36:29Z", "eid": "S20261219T183629Z-5165", "ev": "said", "host": "Archmagi", "key": "S20261219T183629Z-5165", "session": "1d3bfd6b-6852-4f14-afff-53163ef62856", "source": "typed", "words": "Yes, correct my game please."}
 {"at": "2026-12-19T18:36:34Z", "by": "BENCH", "eid": "S20261219T183601Z-ef72-n", "ev": "noted", "key": "S20261219T183601Z-ef72", "why": "window stays: reset switch set to HOLD; both restarts today came from a typed goodbye"}
 {"at": "2026-12-19T18:37:09Z", "eid": "S20261219T183709Z-72a6", "ev": "said", "host": "Archmagi", "key": "S20261219T183709Z-72a6", "session": "1d3bfd6b-6852-4f14-afff-53163ef62856", "source": "typed", "words": "You are running jobs in your own context. Please use subagents to preserve your context."}
+{"at": "2026-12-19T18:38:54Z", "by": "BENCH", "eid": "S20261219T183629Z-5165-b-507274", "ev": "bind", "key": "S20261219T183629Z-5165", "to": ["item:RIMMANDRAKE_HIS_WORDS_OF_10_36_AM_PST_DEC_19"]}
