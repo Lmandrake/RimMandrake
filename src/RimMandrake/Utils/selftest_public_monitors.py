@@ -238,6 +238,20 @@ def t_pages_show_allowlisted_fields_only():
     _in_tmp(test_build)
 
 
+def t_fleet_is_augurs_card():
+    _in_tmp(test_build)
+    _in_tmp(test_leak_withholds_page)
+
+
+def t_code_is_the_treemap():
+    _in_tmp(test_build)
+    _in_tmp(test_leak_withholds_page)
+
+
+def t_solo_reads_the_run_each_machine_runs():
+    _in_tmp(test_build)
+
+
 def t_pages_refresh_and_go_stale():
     def run(tmp):
         now, site = test_build(tmp)
@@ -488,6 +502,9 @@ def main():
     t_every_forbidden_kind_is_scrubbed()
     t_ordinary_text_is_kept()
     t_pages_show_allowlisted_fields_only()
+    t_fleet_is_augurs_card()
+    t_code_is_the_treemap()
+    t_solo_reads_the_run_each_machine_runs()
     t_a_page_with_a_leak_is_withheld()
     t_unreadable_source_reads_could_not_look()
     t_pages_refresh_and_go_stale()
