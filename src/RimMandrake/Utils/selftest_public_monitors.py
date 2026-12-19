@@ -11,6 +11,7 @@ and when a planted value reaches a built page.
 """
 import json
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -132,6 +133,16 @@ MATS = {"mods": [{"label": "Graffiti Framework", "version": "0.1.0", "column": "
 GAMES = {"games": [{"game": "a", "state": "FREE", "line": "ArchBig: FREE", "path": "/mnt/d/ClaudeWork/x"}]}
 
 
+# Planted token spend of five jobs, as HanSolo's now.py reports it (tokens.per.<session>) and the live read of the running
+# session (live_tokens). Expected cell of each: SPEND_LIVE 1,500,000 finished + 250,000 live = 1.75M so far;
+# SPEND_DONE 900; SPEND_FLOOR 2.0K with 1 of 2 sessions unmeasured; SPEND_NONE: unmeasured, never 0; the live job whose
+# live read failed: 1.50M so far is NOT claimed, the cell is a floor naming the running session's missing read.
+SPEND_LIVE = {"of": 2, "per": {"1": {"weighted": 1500000}, "2": {"why": "running"}}}
+SPEND_DONE = {"of": 1, "per": {"1": {"weighted": 900}}}
+SPEND_FLOOR = {"of": 2, "per": {"1": {"weighted": 2000}, "2": {"why": "no result row"}}}
+SPEND_NONE = {"of": 1, "per": {"1": {"why": "no session store at x"}}}
+
+
 def fake_run_json(argv, timeout, cwd=None):
     joined = " ".join(argv)
     if "game_lock.py" in joined:
@@ -139,7 +150,12 @@ def fake_run_json(argv, timeout, cwd=None):
     if "maturation_now.py" in joined:
         return MATS, None
     if "now.py" in joined and "ssh" not in joined:
-        return [SOLO, dict(SOLO, run={"name": "Graffiti-20261219T000000Z"})], None
+        return [dict(SOLO, tokens=SPEND_LIVE, live_tokens={"weighted": 250000}),
+                dict(SOLO, run={"name": "Graffiti-20261219T000000Z"}, tokens=SPEND_DONE),
+                dict(SOLO, run={"name": "Floor-20261219T000001Z"}, tokens=SPEND_FLOOR),
+                dict(SOLO, run={"name": "Blind-20261219T000002Z"}, tokens=SPEND_NONE),
+                dict(SOLO, run={"name": "LiveBlind-20261219T000003Z"}, tokens=SPEND_LIVE,
+                     live_tokens={"why": "no session store"})], None
     return None, "no answer in 120 s"            # the remote solo host: unreachable
 
 
@@ -171,6 +187,18 @@ def test_build(tmp):
           "every run a machine is running gets its own row")
     check("1 of 2 passing (1 working)" in solo and "needed" in solo, "solo bars (with the others' states) and walk "
           "read from their fields")
+    rowof = {m.group(1): m.group(2) for m in re.finditer(r"<tr><td>[^<]*</td><td>([^<]*)</td>(.*?)</tr>", solo)}
+    check("1.75M so far" in rowof.get("FlowWorks-20261218T055626Z", ""), "a live job shows its spend so far "
+          "(finished sessions plus the running session's own read): %r" % rowof.get("FlowWorks-20261218T055626Z"))
+    check("<td>900</td>" in rowof.get("Graffiti-20261219T000000Z", ""), "a finished job shows its measured spend")
+    check("2.0K (floor: 1 of 2 sessions unmeasured)" in rowof.get("Floor-20261219T000001Z", ""),
+          "a job with an unmeasured session shows its spend as a floor, naming the gap")
+    check("<td>unmeasured</td>" in rowof.get("Blind-20261219T000002Z", ""), "a job with no reading shows unmeasured")
+    check("<td>0</td>" not in rowof.get("Blind-20261219T000002Z", ""), "a job with no reading never shows 0")
+    check("1.50M (floor: 1 of 2 sessions unmeasured)" in rowof.get("LiveBlind-20261219T000003Z", ""),
+          "a live job whose running session could not be read shows a floor, never a full count")
+    check("weighted tokens" in solo and "$" not in solo.split("</h2>")[1].split("</table>")[0],
+          "the page names the unit (weighted tokens) and the job table holds no money sign")
     ops = (site / "ops.html").read_text()
     check("DISK_LOW" in ops and "RUNWAY_LOW" in ops and "spend.daily_usd" in ops, "Ops Now shows every alarm and reading")
     return now, site
@@ -187,6 +215,39 @@ def t_pages_are_not_filtered():
 
 def t_solo_reads_the_run_each_machine_runs():
     _in_tmp(test_build)
+
+
+def t_live_session_is_read_from_the_account_store_of_its_loop():
+    """The wrapper that adds live_tokens must read the store under the CLAUDE_CONFIG_DIR of the loop's own process (the
+    store of a HanSolo run lives under its account's directory, not ~/.claude): planted with a fake now.py that gives a
+    count only when that directory is the planted one. A wrong read must say why, never 0."""
+    import subprocess
+    def run(tmp):
+        h = tmp / "harness"
+        h.mkdir()
+        (h / "now.py").write_text(
+            "import json,os,sys\n"
+            "def _session_store_usage(run,sid):\n"
+            "    return ({'usage':{}}, None) if os.environ.get('CLAUDE_CONFIG_DIR')=='/planted/acct' else (None,'no store')\n"
+            "def models_catalog(): return ({}, None)\n"
+            "def weighted_tokens(cat,r,model): return 4321, None\n"
+            "if __name__=='__main__':\n"
+            "    print(json.dumps({'run':{'dir':'/x'},'state':{'pid':int(os.environ['PLANTED_PID']),'model':'m'},\n"
+            "      'sessions':{'rows':[{'state':'running','session_id':'abc'}]}}))\n")
+        for env_dir, want in (("/planted/acct", 4321), ("/other", None)):
+            child = subprocess.Popen(["sleep", "20"], env=dict(os.environ, CLAUDE_CONFIG_DIR=env_dir))
+            try:
+                r = subprocess.run([sys.executable, "-c", PM.LIVE_TOKENS, "runs/x"], cwd=tmp, capture_output=True,
+                                   text=True, env=dict(os.environ, PLANTED_PID=str(child.pid)))
+                lt = json.loads(r.stdout).get("live_tokens")
+            finally:
+                child.kill()
+            if want:
+                check(lt == {"weighted": want}, "the running session is read from its loop's account store: %r" % lt)
+            else:
+                check(isinstance(lt, dict) and "weighted" not in lt and lt.get("why"),
+                      "a store that cannot be read gives a cause, never a number: %r" % lt)
+    _in_tmp(run)
 
 
 def t_pages_refresh_and_go_stale():
@@ -420,6 +481,7 @@ def main():
     t_pages_are_not_filtered()
     t_untracked_projects_are_never_named()
     t_solo_reads_the_run_each_machine_runs()
+    t_live_session_is_read_from_the_account_store_of_its_loop()
     t_unreadable_source_reads_could_not_look()
     t_pages_refresh_and_go_stale()
     t_crawlers_are_asked_to_stay_out()

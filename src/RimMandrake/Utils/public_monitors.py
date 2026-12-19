@@ -195,11 +195,78 @@ pick=sorted(live) if live else sorted(mine)[-1:]
 print("\n".join(os.path.join("runs",n) for _,n in pick))"""
 
 
+# now.py counts a session's tokens only when the session ends ("s1 counts when it ends"), so a live job would show
+# nothing. This wrapper runs now.py --json and adds live_tokens: the weighted_v2 count of the RUNNING session, read
+# from Claude Code's own session store by now.py's own functions (the same reading it makes of a finished session).
+# A read that fails says why ({"why": ...}); it never becomes 0. The store lives under the CLAUDE_CONFIG_DIR of the
+# account the loop runs as, so the wrapper takes that directory from the loop's own process environment first.
+LIVE_TOKENS = r"""import glob,json,os,subprocess,sys
+p=subprocess.run([sys.executable,"harness/now.py","--json",sys.argv[1]],capture_output=True,text=True)
+if p.returncode:
+    sys.stderr.write(p.stderr);sys.exit(p.returncode)
+d=json.loads(p.stdout)
+try:
+    rs=[s for s in d["sessions"]["rows"] if s.get("state")=="running"]
+    if rs:
+        if not rs[0].get("session_id"):
+            d["live_tokens"]={"why":"the running session has no session id yet"}
+        else:
+            sys.path.insert(0,"harness");import now
+            try:
+                env=open("/proc/%s/environ"%d["state"]["pid"],"rb").read().split(b"\0")
+                cfg=[e.split(b"=",1)[1].decode() for e in env if e.startswith(b"CLAUDE_CONFIG_DIR=")]
+            except Exception:
+                cfg=[]
+            if cfg:
+                os.environ["CLAUDE_CONFIG_DIR"]=cfg[0]
+            r,why=now._session_store_usage(d["run"]["dir"],rs[0]["session_id"])
+            cat,cwhy=now.models_catalog()
+            w,wwhy=(None,why) if r is None else now.weighted_tokens(cat,r,d["state"].get("model"))
+            d["live_tokens"]={"weighted":w} if w is not None else {"why":str(wwhy or cwhy or "no reading")}
+except Exception as e:
+    d["live_tokens"]={"why":"live read failed: "+type(e).__name__}
+print(json.dumps(d))"""
+
+
 def solo_cmd(home):
     """-> a shell line that prints one JSON list: now.py --json of every run this machine is running (else its newest)."""
     return ("cd %s && python3 -c %s | { printf '['; s=''; while read -r r; do printf '%%s' \"$s\"; "
-            "python3 harness/now.py --json \"$r\" || printf 'null'; s=','; done; printf ']'; }"
-            % (home, shlex.quote(PICK_RUN)))
+            "python3 -c %s \"$r\" || printf 'null'; s=','; done; printf ']'; }"
+            % (home, shlex.quote(PICK_RUN), shlex.quote(LIVE_TOKENS)))
+
+
+def tok_text(n):
+    return str(int(n)) if n < 1000 else ("%.1fK" % (n / 1e3) if n < 1e6 else "%.2fM" % (n / 1e6))
+
+
+def solo_spend(d):
+    """-> the job's token spend in weighted_v2 tokens, from its own measured readings, never an estimate: the finished
+    sessions' counts (now.py tokens.per) plus, for a running session, the live read (live_tokens). A session with no
+    reading makes the figure a floor that names the gap; no reading at all reads 'unmeasured', never 0."""
+    t = d.get("tokens")
+    per = t.get("per") if isinstance(t, dict) else None
+    if not isinstance(per, dict) or not per:
+        return "unmeasured"
+    total, missing, live = 0, 0, False
+    lt = d.get("live_tokens") if isinstance(d.get("live_tokens"), dict) else {}
+    for v in per.values():
+        v = v if isinstance(v, dict) else {}
+        if isinstance(v.get("weighted"), int) and not isinstance(v.get("weighted"), bool):
+            total += v["weighted"]
+        elif v.get("why") == "running":
+            live = True
+            if isinstance(lt.get("weighted"), int):
+                total += lt["weighted"]
+            else:
+                missing += 1
+        else:
+            missing += 1
+    if missing == len(per):
+        return "unmeasured"
+    text = tok_text(total) + (" so far" if live and not missing else "")
+    if missing:
+        text += " (floor: %d of %d sessions unmeasured)" % (missing, len(per))
+    return text
 
 
 def gather_solo(now):
@@ -240,7 +307,7 @@ def solo_row(name, d, now):
                      "last_commit": (now - commit["time"]) if commit.get("time") else None,
                      "bars": ("%d of %d passing%s" % (met, len(brows), (" (" + rest + ")") if rest else ""))
                      if brows else "not measured",
-                     "walk": "needed" if walk.get("needed") else "not needed",
+                     "walk": "needed" if walk.get("needed") else "not needed", "spend": solo_spend(d),
                      "measured": d.get("now")}
 
 
@@ -374,10 +441,13 @@ def render_solo(s, now):
             bad.append(cnl("the HanSolo run on " + r["machine"], r["could_not"]))
             continue
         rows.append([T(r["machine"]), T(r["run"]), T(r["state"]), T(r["model"]), T(r["sessions"]),
-                     T(age(r["last_commit"]) + " ago"), T(r["bars"]), T(r["walk"])])
-    head = ["machine", "run", "state", "model", "sessions", "last commit", "bars", "owner's walk"]
+                     T(age(r["last_commit"]) + " ago"), T(r["bars"]), T(r["walk"]), T(r["spend"])])
+    head = ["machine", "run", "state", "model", "sessions", "last commit", "bars", "owner's walk", "tokens spent"]
+    note = ('<p class="m">Tokens spent: weighted tokens (weighted_v2) of the job, read from its own sessions: the finished '
+            'ones and, while it runs, the running session so far. A session with no reading reads a floor; a job with '
+            'no reading reads unmeasured.</p>')
     return "\n".join(["<h2>SOLO RUNS (every run each machine is running; its newest when none runs)</h2>",
-                      table(head, rows) if rows else '<p class="m">No run read.</p>'] + bad)
+                      (table(head, rows) + note) if rows else '<p class="m">No run read.</p>'] + bad)
 
 
 def render_code(c, now):
