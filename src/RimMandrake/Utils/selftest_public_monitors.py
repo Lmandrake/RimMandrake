@@ -12,6 +12,8 @@ and when a planted value reaches a built page.
 import json
 import os
 import re
+import socket
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -72,7 +74,7 @@ def _fixture(root):
         '<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><g data-tile-account="lukasprime">'
         '<text x="1" y="1">lukasprime</text><text x="1" y="2">LIVE HERE 34% left</text></g>'
         '<text x="1" y="3">stevenacct 96% left</text><text x="1" y="4">codex prolite-secret-plan · week</text>'
-        '<text x="1" y="5">Zebracornia</text><text x="1" y="6">process: pid 4242 · alive</text>'
+        '<g data-tile-project="Zebracornia"><text x="1" y="5">Zebracornia</text></g><text x="1" y="6">process: pid 4242 · alive</text>'
         '<text x="1" y="7">command: claude -p x --session-id 2b75ddd2-40ce-4d07-9a1b-0123456789ab --model m</text>'
         '<text x="1" y="8">wrote /home/mandrake/hansolo/runs/X</text><text x="1" y="9">RimMandrake CONDUCTOR</text>'
         '<g><title>ssh to iad1-shared.dreamhost.com</title><text>Steven asked</text></g>'
@@ -175,6 +177,8 @@ def test_build(tmp):
     check("Zebracornia" not in allpages, "an untracked project is named on no page")
     fleet = (site / "fleet.html").read_text()
     check("<svg" in fleet and "file:///D:/x.md" in fleet, "Fleet Now is Augur's whole FLEET_NOW page")
+    check('data-tile-project="[withheld]"' in fleet,
+          "an SVG attribute naming an untracked project reads [withheld]")
     code = (site / "code.html").read_text()
     check("<svg" in code and 'class="map"' in code and "codemapsentinel_a.py" in code,
           "Code Status Now is CODEBASE_NOW's treemap page")
@@ -213,8 +217,47 @@ def t_pages_are_not_filtered():
     _in_tmp(test_build)
 
 
+def test_solo_picks_this_machines_run(tmp):
+    """gather_solo's real discovery path selects the run whose metrics/loop.json names this host (a live loop first),
+    not a newer folder of another host in a shared clone or a newer stopped run."""
+    h = tmp / "harness"
+    h.mkdir()
+    (h / "now.py").write_text(
+        "import json,os,sys\n"
+        "name=os.path.basename(sys.argv[-1])\n"
+        "print(json.dumps({'run':{'name':name,'dir':sys.argv[-1]},'state':{'key':'running','model':'claude-fable-5-2'},\n"
+        "  'commit':{'time':1797619000},'sessions':{'rows':[]},'bars':{'rows':[{'state':'passing'},{'state':'working'}]},\n"
+        "  'walk':{'needed':False},'tokens':{'of':1,'per':{'1':{'weighted':100}}},'now':1797620000}))\n")
+
+    def add_run(name, **loop):
+        m = tmp / "runs" / name / "metrics"
+        m.mkdir(parents=True)
+        (m / "loop.json").write_text(json.dumps(loop))
+
+    host = socket.gethostname()
+    child = subprocess.Popen(["sleep", "20"])
+    try:
+        add_run("OtherHostNewer-20261219T000003Z", host="other-host-not-here", at=300, state="running", pid=child.pid)
+        add_run("LocalStoppedNewer-20261219T000002Z", host=host, at=200, state="stopped", pid=99999999)
+        add_run("LocalLive-20261219T000001Z", host=host, at=100, state="running", pid=child.pid)
+        env = {"HANSOLO_HOME": str(tmp), "RM_PUBLIC_MONITORS_SOLO_REMOTES": ""}
+        with patch.dict(os.environ, env):
+            live_runs = [r.get("run") for r in PM.gather_solo(1797620000.0)["rows"]]
+        check(live_runs == ["LocalLive-20261219T000001Z"],
+              "picks this host's live loop over a newer stopped run or another host's newer folder: %r" % live_runs)
+    finally:
+        child.kill()
+        child.wait()
+    with patch.dict(os.environ, {"HANSOLO_HOME": str(tmp), "RM_PUBLIC_MONITORS_SOLO_REMOTES": ""}):
+        fallback_runs = [r.get("run") for r in PM.gather_solo(1797620000.0)["rows"]]
+    check(fallback_runs == ["LocalStoppedNewer-20261219T000002Z"],
+          "when no local loop is alive, falls back to this host's newest run and never another host's: %r"
+          % fallback_runs)
+
+
 def t_solo_reads_the_run_each_machine_runs():
     _in_tmp(test_build)
+    _in_tmp(test_solo_picks_this_machines_run)
 
 
 def t_solo_shows_token_spend_per_job():
