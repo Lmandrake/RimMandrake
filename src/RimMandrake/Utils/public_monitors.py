@@ -183,19 +183,22 @@ def gather_fleet(now):
 # and hid its own FlowWorks run). Pick the run whose metrics/loop.json names this host, a live loop first. HanSolo's
 # own now.py --here does the same; this copy works on a clone that has not pulled it yet.
 PICK_RUN = r"""import json,os,socket
-h=socket.gethostname();best=None
+h=socket.gethostname();live=[];mine=[]
 for n in os.listdir("runs"):
     try:d=json.load(open(os.path.join("runs",n,"metrics","loop.json")))
     except Exception:continue
     if d.get("host")!=h:continue
-    live=d.get("state")=="running" and os.path.exists("/proc/%s"%d.get("pid"))
-    k=(live,d.get("at") or d.get("started") or 0)
-    if best is None or k>best[0]:best=(k,n)
-print(os.path.join("runs",best[1]) if best else "")"""
+    at=d.get("at") or d.get("started") or 0
+    mine.append((at,n))
+    if d.get("state")=="running" and os.path.exists("/proc/%s"%d.get("pid")):live.append((at,n))
+pick=sorted(live) if live else sorted(mine)[-1:]
+print("\n".join(os.path.join("runs",n) for _,n in pick))"""
 
 
 def solo_cmd(home):
-    return ("cd %s && r=$(python3 -c %s) && [ -n \"$r\" ] && python3 harness/now.py --json \"$r\""
+    """-> a shell line that prints one JSON list: now.py --json of every run this machine is running (else its newest)."""
+    return ("cd %s && python3 -c %s | { printf '['; s=''; while read -r r; do printf '%%s' \"$s\"; "
+            "python3 harness/now.py --json \"$r\" || printf 'null'; s=','; done; printf ']'; }"
             % (home, shlex.quote(PICK_RUN)))
 
 
@@ -208,10 +211,20 @@ def gather_solo(now):
         targets.append((name.strip(), ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", target.strip(),
                                        solo_cmd("~/hansolo")]))
     for name, argv in targets:
-        d, why = run_json(argv, 120)
-        if d is None:
-            rows.append({"machine": name, "could_not": why})
+        got, why = run_json(argv, 300)
+        if got is None or not isinstance(got, list) or not got:
+            rows.append({"machine": name, "could_not": why or "no run of this machine found"})
             continue
+        for d in got:
+            if d is None:
+                rows.append({"machine": name, "could_not": "now.py failed on one of its runs"})
+                continue
+            rows.append(solo_row(name, d, now))
+    return {"rows": rows}
+
+
+def solo_row(name, d, now):
+    if True:   # one row per run (kept indented as it was inside the loop)
         st, run, commit = d.get("state") or {}, d.get("run") or {}, d.get("commit") or {}
         sess = (d.get("sessions") or {}).get("rows") or []
         bars = d.get("bars") or {}
@@ -222,14 +235,13 @@ def gather_solo(now):
             by[str(b.get("state") or "unknown").lower()] = by.get(str(b.get("state") or "unknown").lower(), 0) + 1
         rest = ", ".join("%d %s" % (by[k], k) for k in ("failing", "working", "untested", "unknown") if by.get(k))
         walk = d.get("walk") or {}
-        rows.append({"machine": name, "run": run.get("name") or "none", "state": st.get("key") or "unknown",
+        return {"machine": name, "run": run.get("name") or "none", "state": st.get("key") or "unknown",
                      "model": model_family(st.get("model")), "sessions": len(sess),
                      "last_commit": (now - commit["time"]) if commit.get("time") else None,
                      "bars": ("%d of %d passing%s" % (met, len(brows), (" (" + rest + ")") if rest else ""))
                      if brows else "not measured",
                      "walk": "needed" if walk.get("needed") else "not needed",
-                     "measured": d.get("now")})
-    return {"rows": rows}
+                     "measured": d.get("now")}
 
 
 def gather_code(now, state_dir=None):
@@ -364,7 +376,7 @@ def render_solo(s, now):
         rows.append([T(r["machine"]), T(r["run"]), T(r["state"]), T(r["model"]), T(r["sessions"]),
                      T(age(r["last_commit"]) + " ago"), T(r["bars"]), T(r["walk"])])
     head = ["machine", "run", "state", "model", "sessions", "last commit", "bars", "owner's walk"]
-    return "\n".join(["<h2>SOLO RUNS (the run each machine is running)</h2>",
+    return "\n".join(["<h2>SOLO RUNS (every run each machine is running; its newest when none runs)</h2>",
                       table(head, rows) if rows else '<p class="m">No run read.</p>'] + bad)
 
 

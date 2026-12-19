@@ -139,7 +139,7 @@ def fake_run_json(argv, timeout, cwd=None):
     if "maturation_now.py" in joined:
         return MATS, None
     if "now.py" in joined and "ssh" not in joined:
-        return SOLO, None
+        return [SOLO, dict(SOLO, run={"name": "Graffiti-20261219T000000Z"})], None
     return None, "no answer in 120 s"            # the remote solo host: unreachable
 
 
@@ -167,6 +167,8 @@ def test_build(tmp):
     check("src/Zebracornia" not in code, "a file under an untracked project is left out of the treemap")
     solo = (site / "solo.html").read_text()
     check("COULD NOT LOOK" in solo and "SteveDesktop" in solo, "an unreachable solo host reads COULD NOT LOOK")
+    check("FlowWorks-20261218T055626Z" in solo and "Graffiti-20261219T000000Z" in solo,
+          "every run a machine is running gets its own row")
     check("1 of 2 passing (1 working)" in solo and "needed" in solo, "solo bars (with the others' states) and walk "
           "read from their fields")
     ops = (site / "ops.html").read_text()
