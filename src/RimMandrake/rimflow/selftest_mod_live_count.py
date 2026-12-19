@@ -130,8 +130,8 @@ def t_supply_cap_follows_account_runway_and_gate():
     s_tight = MLC.supply_capacity(plan, f_tight, d_tight, bm_tight, now=NOW, ceiling=4)
     assert s_tight["status"] == "MEASURED" and s_tight["cap"] == 1, s_tight
 
-    # 3. Warning zone: 55% left with line 52% and warn 5% (warn_line=57%) -> cap 1.
-    f_warn = _make_frame(steven_left=55.0, steven_reset=RESET_5H, system_reset=RESET_5H)
+    # 3. Warning zone: 55% left with line 52% and warn 5% (warn_line=57%) -> cap 1 even when pool has headroom for 4.
+    f_warn = _make_frame(steven_left=55.0, steven_reset=RESET_5H, system_left=26.0, system_reset=RESET_5H)
     d_warn = AP.decide(plan, f_warn)
     assert d_warn.get("warning"), d_warn
     bm_warn = AP.burn_mode(plan, f_warn)
@@ -152,6 +152,17 @@ def t_supply_cap_follows_account_runway_and_gate():
     bm_stop = AP.burn_mode(plan, f_stop)
     s_stop = MLC.supply_capacity(plan, f_stop, d_stop, bm_stop, now=NOW, ceiling=4)
     assert s_stop["status"] == "MEASURED" and s_stop["cap"] == 0, s_stop
+
+    # 5b. Account decision gate (switch/stop/stopped/soft): cap 0 even when usable points remain in the pool.
+    f_switch = _make_frame(steven_left=50.0, steven_reset=RESET_15H, system_left=26.0, system_reset=RESET_15H)
+    d_switch = AP.decide(plan, f_switch)
+    assert d_switch.get("do") == "switch", d_switch
+    bm_switch = AP.burn_mode(plan, f_switch)
+    s_switch = MLC.supply_capacity(plan, f_switch, d_switch, bm_switch, now=NOW, ceiling=4)
+    assert s_switch["status"] == "MEASURED" and s_switch["cap"] == 0, s_switch
+    for gate_do in ("switch", "stop", "stopped", "soft"):
+        s_gate = MLC.supply_capacity(plan, f_mod, {"do": gate_do}, bm_mod, now=NOW, ceiling=4)
+        assert s_gate["status"] == "MEASURED" and s_gate["cap"] == 0, (gate_do, s_gate)
 
     # 6. Exhausted 5h short window: cap 0 even with 70% weekly left.
     f_short = _make_frame(steven_left=70.0, steven_reset=RESET_15H, short_closed=True)
@@ -266,6 +277,19 @@ def t_supply_counts_the_whole_claude_pool():
     assert s["pool_usable_pts"] == 176.0, s
     assert any(x["account"] == "lukas" and "no step" in x["why"] for x in s["pool_left_out"]), s["pool_left_out"]
     assert "lukas" in s["why"] and "not counted" in s["why"], s["why"]
+    # 9. earlier-resetting account dominates the pool rate over a later-resetting account (max cumulative pts/h
+    #    in reset order, not total pts divided by the latest reset).
+    plan_early = _make_plan(steven_line=52.0)
+    f_early = _make_frame(
+        steven_left=62.0, steven_reset=NOW + 5 * 3600.0,
+        system_left=11.0, system_reset=NOW + 100 * 3600.0,
+        lukas_left=1.0, lukas_reset=NOW + 120 * 3600.0,
+        burn_h=3.0,
+    )
+    d_early, bm_early = AP.decide(plan_early, f_early), AP.burn_mode(plan_early, f_early)
+    s_early = MLC.supply_capacity(plan_early, f_early, d_early, bm_early, now=NOW, ceiling=4)
+    assert s_early["status"] == "MEASURED" and s_early["burn_mode"] == "off", s_early
+    assert s_early["pool_usable_pts"] == 20.0 and s_early["avail_rate_pct_h"] == 2.0 and s_early["cap"] == 4, s_early
 
 
 def t_supply_counts_points_expiring_in_fifteen_seconds():
@@ -351,6 +375,15 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
             "stage": "offline_build", "build_provider": "gemini", "decision": "launched",
             "owed": "build", "live": ["rm-gemini-job-1"], "non_claude_live": ["rm-gemini-job-1"],
         },
+        # Non-Claude blind_challenge and in_game stage routes -> do NOT count as Claude waiting.
+        "BlindGem": {
+            "stage": "blind_challenge", "blind_provider": "gemini", "decision": "would_launch",
+            "owed": "certificate", "live": [],
+        },
+        "GameCodex": {
+            "stage": "in_game", "in_game_provider": "codex", "decision": "would_launch",
+            "owed": "build", "live": [],
+        },
         # Mod outside mod_pipeline.mods_at_once (decision=waiting, klass=planned) -> does NOT count as waiting.
         "SaltFlats": {"stage": "offline_build", "decision": "waiting", "klass": "planned", "owed": "build", "live": []},
     })
@@ -371,9 +404,16 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
     dem_idle = MLC.demand_summary(_mat_reading({"Graffiti": {"decision": "pipeline_paused", "live": []}}), None, now=NOW)
     assert dem_idle["status"] == "MEASURED" and dem_idle["demand_slots"] == 1, dem_idle
 
-    # Stale reading.json -> COULD NOT LOOK, and compute_live_count never raises above fallback.
-    dem_stale = MLC.demand_summary(_mat_reading({}, at=NOW - MLC.READING_STALE_S - 60), None, now=NOW)
-    assert dem_stale["status"] == "COULD NOT LOOK" and dem_stale["demand_slots"] is None, dem_stale
+    # Missing, non-numeric timestamp, stale, or future-skewed reading.json -> COULD NOT LOOK,
+    # and compute_live_count never raises above fallback.
+    for bad_reading in (
+        None,
+        {"schema": 1, "at": "not-a-number", "enabled": True, "mods": {}},
+        _mat_reading({}, at=NOW - MLC.READING_STALE_S - 60),
+        _mat_reading({}, at=NOW + MLC.FUTURE_SKEW_S + 60),
+    ):
+        dem_bad = MLC.demand_summary(bad_reading, None, now=NOW)
+        assert dem_bad["status"] == "COULD NOT LOOK" and dem_bad["demand_slots"] is None, (bad_reading, dem_bad)
     plan = _make_plan(steven_line=10.0)
     f = _make_frame(steven_left=90.0, steven_reset=RESET_15H, system_reset=RESET_15H, load=4.0)
     res = MLC.compute_live_count(
