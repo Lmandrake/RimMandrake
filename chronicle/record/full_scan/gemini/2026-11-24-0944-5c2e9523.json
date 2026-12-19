@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0944-5c2e9523",
+ "record_path": "conversations/2026-11-24-0944-5c2e9523.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:14:13-0800",
+   "seconds": 62.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5a4aeee33360354884feedae9ec33e455e9cea9b6f99a0f2443f469af8d76597",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Two real repairs found by the reader. I apply them, add the owner bar definition (the script failed before), then write the result file.\",\n      \"line\": 252\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Four tests that read the file fail, with the same output on the base text. At `./publish`, 157 pipeline checks were green and one failed the same way before this change. Four checks ran past 180 s and are UNMEASURED.\",\n      \"line\": 268\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The item `RIMMANDRAKE_REWRITE_STANDING_RULINGS_SESSION_FOUR_OF_FIVE` is closed at `6cfd21b97c`. `batch_done.py check` prints HOLDS [measured].\",\n      \"line\": 263\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Plain-English rewrite of standing_rulings.md\",\n    \"Simplified Technical English lint checks\",\n    \"Opus meaning-reader verification\",\n    \"Settling stale rule doc conflicts\",\n    \"Detached List Pipeline work run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Work list item RIMMANDRAKE_REWRITE_STANDING_RULINGS_SESSION_FOUR_OF_FIVE (the List Pipeline's Work stage, run 1 of at most 2).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading the code that each rule in scope names, so I can settle stale lines before I rewrite (pass tag, void, refusal contract, rerun relation, control switch).\",\n      \"line\": 210\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Two real repairs found by the reader. I apply them, add the owner bar definition (the script failed before), then write the result file.\",\n      \"line\": 252\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. **Scores (rule text) [measured]:** STE violations fell from 3.93 to 2.44 per 100 words, and long sentences from 84 to 34. Lines that a cold reader cannot act on went from 13 to 0 (writer's count). Both no-loss checks find 0 lost, and each failed first on a planted loss.\",\n      \"line\": 265\n    }\n  ],\n  \"project_state\": \"An automated detached agent pipeline was steadily rewriting the project's process and ruling documents into Simplified Technical English with automated no-loss checks and meaning-reader reviews, completing session 4 of 5 on standing_rulings.md to unblock the final session while a few pre-existing test failures and slow pipeline checks remained.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b1871f62f17576979e252efc63bae1183a67ccf0e493d3782c7a5a6c4c4118b3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Two real repairs found by the reader. I apply them, add the owner bar definition (the script failed before), then write the result file.",
+    "line": 252
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Four tests that read the file fail, with the same output on the base text. At `./publish`, 157 pipeline checks were green and one failed the same way before this change. Four checks ran past 180 s and are UNMEASURED.",
+    "line": 268
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The item `RIMMANDRAKE_REWRITE_STANDING_RULINGS_SESSION_FOUR_OF_FIVE` is closed at `6cfd21b97c`. `batch_done.py check` prints HOLDS [measured].",
+    "line": 263
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Plain-English rewrite of standing_rulings.md",
+   "Simplified Technical English lint checks",
+   "Opus meaning-reader verification",
+   "Settling stale rule doc conflicts",
+   "Detached List Pipeline work run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Work list item RIMMANDRAKE_REWRITE_STANDING_RULINGS_SESSION_FOUR_OF_FIVE (the List Pipeline's Work stage, run 1 of at most 2).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the code that each rule in scope names, so I can settle stale lines before I rewrite (pass tag, void, refusal contract, rerun relation, control switch).",
+    "line": 210
+   },
+   {
+    "who": "agent",
+    "text": "Two real repairs found by the reader. I apply them, add the owner bar definition (the script failed before), then write the result file.",
+    "line": 252
+   },
+   {
+    "who": "agent",
+    "text": "1. **Scores (rule text) [measured]:** STE violations fell from 3.93 to 2.44 per 100 words, and long sentences from 84 to 34. Lines that a cold reader cannot act on went from 13 to 0 (writer's count). Both no-loss checks find 0 lost, and each failed first on a planted loss.",
+    "line": 265
+   }
+  ],
+  "project_state": "An automated detached agent pipeline was steadily rewriting the project's process and ruling documents into Simplified Technical English with automated no-loss checks and meaning-reader reviews, completing session 4 of 5 on standing_rulings.md to unblock the final session while a few pre-existing test failures and slow pipeline checks remained."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:14:13-0800",
+ "seconds": 62.0,
+ "state": "good"
+}

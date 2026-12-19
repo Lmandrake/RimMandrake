@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0842-895bf239",
+ "record_path": "conversations/2026-11-24-0842-895bf239.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:09:15-0800",
+   "seconds": 79.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cbd9ec085d2b1f11daf5b253e32a75e5801127bbc2f10dbd560dd650b4cce63e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"2. **Fix, published as `4e3323090718`:** `RM_PitRecovery.cs` filters that search edge by edge, following the pits switch. It also covers pawns on the rim and colonists behind a raised ladder. The same commit stops a raider's rescue aborting the moment he picks up his fallen comrade.\",\n      \"line\": 192\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Four other FlowWorks selftests are red: `selftest_bridge_args`, `selftest_human_review`, `selftest_extensions` and `selftest_review_map`. `selftest_human_review` is red without this fix too; the other three name bars, defs and a script this fix does not touch.\",\n      \"line\": 195\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"of 5,760 generated cases, none crosses an edge (worst step over the limit 0; unfiltered, 1,204 cross). The planted old behaviour goes red and is recorded for `T_PIT_ACCESS`. The C# suite passes 1449/1449, and one fresh reader found nothing significant (3 lines added to `polish.md`).\",\n      \"line\": 193\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 40,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks moat escape bug fix\",\n    \"vanilla collision recovery pit bypass\",\n    \"raider rescue abort bug fix\",\n    \"offline case generation and testing\",\n    \"Stage 6 unrun check recording\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 112\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. **Cause: the mod was wrong.** When two pawns share a square in a fight, vanilla's collision recovery moves one straight to a neighbouring square, and the pit's step check never sees that move.\",\n      \"line\": 191\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"of 5,760 generated cases, none crosses an edge (worst step over the limit 0; unfiltered, 1,204 cross). The planted old behaviour goes red and is recorded for `T_PIT_ACCESS`. The C# suite passes 1449/1449, and one fresh reader found nothing significant (3 lines added to `polish.md`).\",\n      \"line\": 193\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"5. **Item closed and everything published (`6b3c2fc4ffd9`).** Four other FlowWorks selftests are red: `selftest_bridge_args`, `selftest_human_review`, `selftest_extensions` and `selftest_review_map`.\",\n      \"line\": 195\n    }\n  ],\n  \"project_state\": \"FlowWorks had its moat collision-recovery escape and raider-rescue abort bugs fixed and verified offline across 5,760 generated cases and 1,449 passing C# tests, while live Stage 6 verification remained unrun and four other FlowWorks selftests were red.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1611ac2aeb88b4da909cdf98ffb07c95489940d76f59f10372274bed0f32a421",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. **Fix, published as `4e3323090718`:** `RM_PitRecovery.cs` filters that search edge by edge, following the pits switch. It also covers pawns on the rim and colonists behind a raised ladder. The same commit stops a raider's rescue aborting the moment he picks up his fallen comrade.",
+    "line": 192
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Four other FlowWorks selftests are red: `selftest_bridge_args`, `selftest_human_review`, `selftest_extensions` and `selftest_review_map`. `selftest_human_review` is red without this fix too; the other three name bars, defs and a script this fix does not touch.",
+    "line": 195
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "of 5,760 generated cases, none crosses an edge (worst step over the limit 0; unfiltered, 1,204 cross). The planted old behaviour goes red and is recorded for `T_PIT_ACCESS`. The C# suite passes 1449/1449, and one fresh reader found nothing significant (3 lines added to `polish.md`).",
+    "line": 193
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 50,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks moat escape bug fix",
+   "vanilla collision recovery pit bypass",
+   "raider rescue abort bug fix",
+   "offline case generation and testing",
+   "Stage 6 unrun check recording"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 112
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "1. **Cause: the mod was wrong.** When two pawns share a square in a fight, vanilla's collision recovery moves one straight to a neighbouring square, and the pit's step check never sees that move.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "of 5,760 generated cases, none crosses an edge (worst step over the limit 0; unfiltered, 1,204 cross). The planted old behaviour goes red and is recorded for `T_PIT_ACCESS`. The C# suite passes 1449/1449, and one fresh reader found nothing significant (3 lines added to `polish.md`).",
+    "line": 193
+   },
+   {
+    "who": "agent",
+    "text": "5. **Item closed and everything published (`6b3c2fc4ffd9`).** Four other FlowWorks selftests are red: `selftest_bridge_args`, `selftest_human_review`, `selftest_extensions` and `selftest_review_map`.",
+    "line": 195
+   }
+  ],
+  "project_state": "FlowWorks had its moat collision-recovery escape and raider-rescue abort bugs fixed and verified offline across 5,760 generated cases and 1,449 passing C# tests, while live Stage 6 verification remained unrun and four other FlowWorks selftests were red."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:09:15-0800",
+ "seconds": 79.8,
+ "state": "good"
+}

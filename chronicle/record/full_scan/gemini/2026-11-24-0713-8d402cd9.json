@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0713-8d402cd9",
+ "record_path": "conversations/2026-11-24-0713-8d402cd9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:05:22-0800",
+   "seconds": 71.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "898833056bb85571f6b3fa0d43f4a9a74c47c43406169df5018097715119e62a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Data files moved in my clone; next are the prose files, then the small pipeline reader for moved scenes.\",\n      \"line\": 216\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The host is loaded and the 10-minute limit cut the landing off. The commit is still on HEAD, so I'm landing it again with no short bound.\",\n      \"line\": 266\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The FlowWorks raid proof is out of 0.1.0 and in 0.2.0, published as `4e194a0e17cb` [measured]. The item is open for the Conductor to close, with the same report in its note.\",\n      \"line\": 288\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks raid proof version move\",\n    \"Maturation pipeline moved-scene handling\",\n    \"Raid pause unblocking FlowWorks 0.1.0\",\n    \"Concurrent steward run coordination\",\n    \"Publish timeout and pipeline selftests\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_MOVE_FLOWWORKS_RAID_PROOF_TO_NEXT_VERSION_HE_ASKED.det (your cwd).\",\n    \"line\": 114\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Data files moved in my clone; next are the prose files, then the small pipeline reader for moved scenes.\",\n      \"line\": 216\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The host is loaded and the 10-minute limit cut the landing off. The commit is still on HEAD, so I'm landing it again with no short bound.\",\n      \"line\": 266\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The FlowWorks raid proof is out of 0.1.0 and in 0.2.0, published as `4e194a0e17cb` [measured]. The item is open for the Conductor to close, with the same report in its note.\",\n      \"line\": 288\n    }\n  ],\n  \"project_state\": \"FlowWorks is at Design Version 0.1.0 Stage 6 with raid tests paused; its raider-only bars and five raid scenes have now been moved to 0.2.0 and published so 0.1.0 is no longer blocked by raid scenes, while 18 of 29 visit 10 checks and a visit 9 drained-moat escape ticket remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "baf50609ef56040349aeee337ba0498bc088764004dbcef6dbb7e6720d5568de",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Data files moved in my clone; next are the prose files, then the small pipeline reader for moved scenes.",
+    "line": 216
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The host is loaded and the 10-minute limit cut the landing off. The commit is still on HEAD, so I'm landing it again with no short bound.",
+    "line": 266
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The FlowWorks raid proof is out of 0.1.0 and in 0.2.0, published as `4e194a0e17cb` [measured]. The item is open for the Conductor to close, with the same report in its note.",
+    "line": 288
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks raid proof version move",
+   "Maturation pipeline moved-scene handling",
+   "Raid pause unblocking FlowWorks 0.1.0",
+   "Concurrent steward run coordination",
+   "Publish timeout and pipeline selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_MOVE_FLOWWORKS_RAID_PROOF_TO_NEXT_VERSION_HE_ASKED.det (your cwd).",
+   "line": 114
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Data files moved in my clone; next are the prose files, then the small pipeline reader for moved scenes.",
+    "line": 216
+   },
+   {
+    "who": "agent",
+    "text": "The host is loaded and the 10-minute limit cut the landing off. The commit is still on HEAD, so I'm landing it again with no short bound.",
+    "line": 266
+   },
+   {
+    "who": "agent",
+    "text": "The FlowWorks raid proof is out of 0.1.0 and in 0.2.0, published as `4e194a0e17cb` [measured]. The item is open for the Conductor to close, with the same report in its note.",
+    "line": 288
+   }
+  ],
+  "project_state": "FlowWorks is at Design Version 0.1.0 Stage 6 with raid tests paused; its raider-only bars and five raid scenes have now been moved to 0.2.0 and published so 0.1.0 is no longer blocked by raid scenes, while 18 of 29 visit 10 checks and a visit 9 drained-moat escape ticket remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:05:22-0800",
+ "seconds": 71.1,
+ "state": "good"
+}

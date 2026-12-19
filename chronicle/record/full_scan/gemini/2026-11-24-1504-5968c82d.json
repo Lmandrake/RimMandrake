@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1504-5968c82d",
+ "record_path": "conversations/2026-11-24-1504-5968c82d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:29:00-0800",
+   "seconds": 82.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5800f7db27ed6e35960dbbabbba652debecd58bbce4ab04775c73281c11e3974",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Change:** `_mw_cross` now records `orderSaid` (canReach, accepted and job, or the reply's message when it names no pawn). It replaces `order`, which was only `success` and reads False even on a good order. Three new checks in `selftest_moat_scene.py` failed on the old scene and pass now.\", \"line\": 166},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Live proof:** Steve1 job `J20261124T151224Z-6f5d40` on `bb22243e74` read `sc_moat_walkers` PASS. On the raised leaf the colonist swam, tired to 0.108 and arrived; `orderSaid` read `canReach=True accepted=True job=Goto`, with the labels ready after 90 ticks [measured].\", \"line\": 167}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks moat walkers test scene\",\n  \"Debugging pawn order refusal logging\",\n  \"Recording orderSaid in concept_scenes.py\",\n  \"Steve1 live in-game test verification\",\n  \"Closing rimflow work list item\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SAY_WHY_MOAT_WALKER_ORDER_IS_REFUSED_TWICE_ON_STEVE.det (your cwd).\",\n  \"line\": 69\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"0 non-PASS rows\\\" could also mean no rows ran, so I'm reading the row itself.\",\n   \"line\": 155\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Live proof:** Steve1 job `J20261124T151224Z-6f5d40` on `bb22243e74` read `sc_moat_walkers` PASS. On the raised leaf the colonist swam, tired to 0.108 and arrived; `orderSaid` read `canReach=True accepted=True job=Goto`, with the labels ready after 90 ticks [measured].\",\n   \"line\": 167\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Not exercised live:** the refusal text in `orderSaid`, because the order was good this time. It was checked offline against visit 10's saved replies and in the selftest.\",\n   \"line\": 168\n  }\n ],\n \"project_state\": \"The project is running automated detached agents through a rimflow work-list pipeline and Steve1 live in-game test queue to debug, instrument, and verify FlowWorks mod test scenes such as sc_moat_walkers.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a5cad480f5a809f996d13729eb474d98ea91c24bf43aff5cad81fa2d1055e65c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Change:** `_mw_cross` now records `orderSaid` (canReach, accepted and job, or the reply's message when it names no pawn). It replaces `order`, which was only `success` and reads False even on a good order. Three new checks in `selftest_moat_scene.py` failed on the old scene and pass now.",
+    "line": 166
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Live proof:** Steve1 job `J20261124T151224Z-6f5d40` on `bb22243e74` read `sc_moat_walkers` PASS. On the raised leaf the colonist swam, tired to 0.108 and arrived; `orderSaid` read `canReach=True accepted=True job=Goto`, with the labels ready after 90 ticks [measured].",
+    "line": 167
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks moat walkers test scene",
+   "Debugging pawn order refusal logging",
+   "Recording orderSaid in concept_scenes.py",
+   "Steve1 live in-game test verification",
+   "Closing rimflow work list item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SAY_WHY_MOAT_WALKER_ORDER_IS_REFUSED_TWICE_ON_STEVE.det (your cwd).",
+   "line": 69
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "\"0 non-PASS rows\" could also mean no rows ran, so I'm reading the row itself.",
+    "line": 155
+   },
+   {
+    "who": "agent",
+    "text": "- **Live proof:** Steve1 job `J20261124T151224Z-6f5d40` on `bb22243e74` read `sc_moat_walkers` PASS. On the raised leaf the colonist swam, tired to 0.108 and arrived; `orderSaid` read `canReach=True accepted=True job=Goto`, with the labels ready after 90 ticks [measured].",
+    "line": 167
+   },
+   {
+    "who": "agent",
+    "text": "- **Not exercised live:** the refusal text in `orderSaid`, because the order was good this time. It was checked offline against visit 10's saved replies and in the selftest.",
+    "line": 168
+   }
+  ],
+  "project_state": "The project is running automated detached agents through a rimflow work-list pipeline and Steve1 live in-game test queue to debug, instrument, and verify FlowWorks mod test scenes such as sc_moat_walkers."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:29:00-0800",
+ "seconds": 82.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1810-ded79d2a",
+ "record_path": "conversations/2026-11-24-1810-ded79d2a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:40:24-0800",
+   "seconds": 70.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6d15efffdbf5ee9ed52f6cfc03d3fff544e5efb1b1e9cf170398c988b4415bef",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Offline all green: 5898 of 5898, and the DLL builds. Next I'm adding a check that the hole-black numbers match the actual pictures, then running the neighbouring self-tests.\",\n      \"line\": 288\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"You could have found these too. Lamps are shown to be pointed INTO the wall rather than OUT OF the wall like other lamps. This is true for every look shown. You do not show cables going INTO the hole in the wall to the north, just leading up to it. I've reported this before.\",\n      \"line\": 153\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All three walk defects are fixed on build `125ecabe86` [measured], and the walk is staged again. **FRESH READ OWED: `b7ec15d40a` and `125ecabe86`.** The item stays open for that reader and his walk.\",\n      \"line\": 383\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 35,\n    \"testing_and_debugging\": 55,\n    \"pipeline\": 5,\n    \"hardware\": 0,\n    \"other\": 5\n  },\n  \"topics\": [\n    \"Gimme Some Slack wall lamp defects\",\n    \"Cords stopping short of holes\",\n    \"Offline and live geometry checks\",\n    \"In-game visual verification captures\",\n    \"Re-staging the 0.2.0 live walk\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 166\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You could have found these too. Lamps are shown to be pointed INTO the wall rather than OUT OF the wall like other lamps. This is true for every look shown. You do not show cables going INTO the hole in the wall to the north, just leading up to it. I've reported this before.\",\n      \"line\": 153\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All three walk defects are fixed on build `125ecabe86` [measured], and the walk is staged again. **FRESH READ OWED: `b7ec15d40a` and `125ecabe86`.** The item stays open for that reader and his walk.\",\n      \"line\": 383\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**My error:** I ran 12 art installs over owner-protected lamp slots, citing his praise as `--owner-said`. Nothing was published; I restored all of it and turned the facing in code. No art changed. Noted on the item, lesson filed.\",\n      \"line\": 398\n    }\n  ],\n  \"project_state\": \"Gimme Some Slack 0.2.0 failed its live walk due to wall-lamp orientation and cord-into-hole rendering defects, which a detached agent has now fixed, verified with offline and live geometry checks and close captures, and re-staged on ArchSmall pending a fresh code read and the owner's next walk.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "56df75eb50e1fdce40a3f495ad6b0458f81ba46a736ca89f95812fad29c7ab8f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Offline all green: 5898 of 5898, and the DLL builds. Next I'm adding a check that the hole-black numbers match the actual pictures, then running the neighbouring self-tests.",
+    "line": 288
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "You could have found these too. Lamps are shown to be pointed INTO the wall rather than OUT OF the wall like other lamps. This is true for every look shown. You do not show cables going INTO the hole in the wall to the north, just leading up to it. I've reported this before.",
+    "line": 153
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All three walk defects are fixed on build `125ecabe86` [measured], and the walk is staged again. **FRESH READ OWED: `b7ec15d40a` and `125ecabe86`.** The item stays open for that reader and his walk.",
+    "line": 383
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 55,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 5
+  },
+  "topics": [
+   "Gimme Some Slack wall lamp defects",
+   "Cords stopping short of holes",
+   "Offline and live geometry checks",
+   "In-game visual verification captures",
+   "Re-staging the 0.2.0 live walk"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 166
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You could have found these too. Lamps are shown to be pointed INTO the wall rather than OUT OF the wall like other lamps. This is true for every look shown. You do not show cables going INTO the hole in the wall to the north, just leading up to it. I've reported this before.",
+    "line": 153
+   },
+   {
+    "who": "agent",
+    "text": "All three walk defects are fixed on build `125ecabe86` [measured], and the walk is staged again. **FRESH READ OWED: `b7ec15d40a` and `125ecabe86`.** The item stays open for that reader and his walk.",
+    "line": 383
+   },
+   {
+    "who": "agent",
+    "text": "**My error:** I ran 12 art installs over owner-protected lamp slots, citing his praise as `--owner-said`. Nothing was published; I restored all of it and turned the facing in code. No art changed. Noted on the item, lesson filed.",
+    "line": 398
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.2.0 failed its live walk due to wall-lamp orientation and cord-into-hole rendering defects, which a detached agent has now fixed, verified with offline and live geometry checks and close captures, and re-staged on ArchSmall pending a fresh code read and the owner's next walk."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:40:24-0800",
+ "seconds": 70.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0703-f0d3aad9",
+ "record_path": "conversations/2026-11-24-0703-f0d3aad9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:04:16-0800",
+   "seconds": 117.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9a586185ca0c22f5b70f8153dbcaa9978ab572f36fb13b262aceaa7c1afc29b8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"This run of the FlowWorks work bundle closed 6 of its 10 members. The context reached its line at 10:10 PM PST, so I saved the bundle state; the pipeline restarts from that file.\", \"line\": 1756},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Untested: none of these changes has run in a game. ArchBig and ArchSmall were held by other runs all evening, so four live checks are recorded as not run in `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\FlowWorks\\\\version\\\\in_game\\\\unrun.jsonl`.\", \"line\": 1765},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"3. **Pipeline defect fixed, tests first (`f054ee9f94`):** by the code, that moat item would have held visit 10 as long as raids are paused. It now gets its one fixer run, then holds nothing. The publish checks passed (156 green)\", \"line\": 728}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks visit 9 steward routing\",\n  \"Paused raid pipeline blocker fix\",\n  \"FlowWorks work bundle bug fixes\",\n  \"Bridge labels and style reach menu\",\n  \"Tar fire speed and body clamp\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both ## Lukas turns are automated detached-helper briefs (lines 639 and 1477: 'You are a DETACHED helper'); no turn was typed by the user.\",\n  \"line\": 639\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"FlowWorks visit 9 is routed: the mod moved from in-game acceptance to in-game acceptance, so visit 10 is next (`f0dd729654`). The item is closed.\",\n   \"line\": 725\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"This run of the FlowWorks work bundle closed 6 of its 10 members. The context reached its line at 10:10 PM PST, so I saved the bundle state; the pipeline restarts from that file.\",\n   \"line\": 1756\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Untested: none of these changes has run in a game. ArchBig and ArchSmall were held by other runs all evening, so four live checks are recorded as not run in `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\FlowWorks\\\\version\\\\in_game\\\\unrun.jsonl`.\",\n   \"line\": 1765\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in late-stage maturation cycling between in-game acceptance visits and offline road-back fixes, with a paused-raid pipeline blocker fixed and six of ten walk-finding items built and tested offline while awaiting free game instances for live checks and remaining art and thirst-triage work.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6486b9f9f93ce211656269fc6f30da8fb6c07a7e665b7630830a704cb588470a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "This run of the FlowWorks work bundle closed 6 of its 10 members. The context reached its line at 10:10 PM PST, so I saved the bundle state; the pipeline restarts from that file.",
+    "line": 1756
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Untested: none of these changes has run in a game. ArchBig and ArchSmall were held by other runs all evening, so four live checks are recorded as not run in `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\FlowWorks\\version\\in_game\\unrun.jsonl`.",
+    "line": 1765
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "3. **Pipeline defect fixed, tests first (`f054ee9f94`):** by the code, that moat item would have held visit 10 as long as raids are paused. It now gets its one fixer run, then holds nothing. The publish checks passed (156 green)",
+    "line": 728
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 25,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit 9 steward routing",
+   "Paused raid pipeline blocker fix",
+   "FlowWorks work bundle bug fixes",
+   "Bridge labels and style reach menu",
+   "Tar fire speed and body clamp"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both ## Lukas turns are automated detached-helper briefs (lines 639 and 1477: 'You are a DETACHED helper'); no turn was typed by the user.",
+   "line": 639
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "FlowWorks visit 9 is routed: the mod moved from in-game acceptance to in-game acceptance, so visit 10 is next (`f0dd729654`). The item is closed.",
+    "line": 725
+   },
+   {
+    "who": "agent",
+    "text": "This run of the FlowWorks work bundle closed 6 of its 10 members. The context reached its line at 10:10 PM PST, so I saved the bundle state; the pipeline restarts from that file.",
+    "line": 1756
+   },
+   {
+    "who": "agent",
+    "text": "Untested: none of these changes has run in a game. ArchBig and ArchSmall were held by other runs all evening, so four live checks are recorded as not run in `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\FlowWorks\\version\\in_game\\unrun.jsonl`.",
+    "line": 1765
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in late-stage maturation cycling between in-game acceptance visits and offline road-back fixes, with a paused-raid pipeline blocker fixed and six of ten walk-finding items built and tested offline while awaiting free game instances for live checks and remaining art and thirst-triage work."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:04:16-0800",
+ "seconds": 117.3,
+ "state": "good"
+}

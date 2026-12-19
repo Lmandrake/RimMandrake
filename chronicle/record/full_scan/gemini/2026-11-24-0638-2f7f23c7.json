@@ -1,0 +1,100 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0638-2f7f23c7",
+ "record_path": "conversations/2026-11-24-0638-2f7f23c7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:01:37-0800",
+   "seconds": 43.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "aae86e6a5f41eca99ce7b8d8cab3391ef73b00ffad3851a4f419a42ce1611dc1",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"LONG WAIT ENDED after 1500 s\", \"line\": 24}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"harness timeout setting test\",\n  \"foreground Bash long wait\",\n  \"timed sleep experiment\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single-turn harness test brief ('This run tests one harness setting...') requesting a one-line reply, with no interactive user turns.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"This run tests one harness setting. Do exactly two things and nothing else. Read no file, write no file, start no helper.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"1. Make ONE Bash call, in the foreground (no run_in_background), with the tool's `timeout` set to 2700000, of this command:\",\n   \"line\": 13\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"LONG WAIT ENDED after 1500 s\",\n   \"line\": 24\n  }\n ],\n \"project_state\": \"The project's agent harness is being tested to verify that a foreground Bash tool call with a 2,700,000 ms timeout can complete a 1,500-second sleep without being cut or backgrounded, which succeeded.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "83b20ceff587b3840fa2ba0975e6c402bd3b07463921d630d43b3f1d2cccfe03",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "LONG WAIT ENDED after 1500 s",
+    "line": 24
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "harness timeout setting test",
+   "foreground Bash long wait",
+   "timed sleep experiment"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single-turn harness test brief ('This run tests one harness setting...') requesting a one-line reply, with no interactive user turns.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "This run tests one harness setting. Do exactly two things and nothing else. Read no file, write no file, start no helper.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "1. Make ONE Bash call, in the foreground (no run_in_background), with the tool's `timeout` set to 2700000, of this command:",
+    "line": 13
+   },
+   {
+    "who": "agent",
+    "text": "LONG WAIT ENDED after 1500 s",
+    "line": 24
+   }
+  ],
+  "project_state": "The project's agent harness is being tested to verify that a foreground Bash tool call with a 2,700,000 ms timeout can complete a 1,500-second sleep without being cut or backgrounded, which succeeded."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:01:37-0800",
+ "seconds": 43.9,
+ "state": "good"
+}

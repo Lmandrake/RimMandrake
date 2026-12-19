@@ -1,0 +1,94 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0640-f15959d0",
+ "record_path": "conversations/2026-11-24-0640-f15959d0.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:03:01-0800",
+   "seconds": 43.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8fe55c17d5f800279e8fa6f1ca884ad97f9e09957f5f2746376dbaa202b9458f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"LONG WAIT ENDED after 3300 s\", \"line\": 24}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Bash tool timeout harness test\",\n    \"Foreground long-wait sleep check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"This run tests one harness setting. Do exactly two things and nothing else. Read no file, write no file, start no helper.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"This run tests one harness setting. Do exactly two things and nothing else. Read no file, write no file, start no helper.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"LONG WAIT ENDED after 3300 s\",\n      \"line\": 24\n    }\n  ],\n  \"project_state\": \"The project is on the main branch, where a single-shot harness test confirms that a foreground Bash call with a 3420000 ms timeout completes a 3300-second sleep.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f926a8a9dd4ff1dce9c8c18ddb93b3fab8cb763fbbd1883a1426a7b22e161175",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "LONG WAIT ENDED after 3300 s",
+    "line": 24
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bash tool timeout harness test",
+   "Foreground long-wait sleep check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "This run tests one harness setting. Do exactly two things and nothing else. Read no file, write no file, start no helper.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "This run tests one harness setting. Do exactly two things and nothing else. Read no file, write no file, start no helper.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "LONG WAIT ENDED after 3300 s",
+    "line": 24
+   }
+  ],
+  "project_state": "The project is on the main branch, where a single-shot harness test confirms that a foreground Bash call with a 3420000 ms timeout completes a 3300-second sleep."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:03:01-0800",
+ "seconds": 43.0,
+ "state": "good"
+}

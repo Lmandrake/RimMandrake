@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0255-d0811bf8",
+ "record_path": "conversations/2026-11-24-0255-d0811bf8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:46:44-0800",
+   "seconds": 70.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "830e52a19d69fd1a67ab39f2dd2f0ea1eee79ba55857d4b701e90235959ec95f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"4. **Checks or scenes repaired, each seen to FAIL on a planted fault and PASS on the real build:** sc_firehawk (f83b30b60a), sc_fire_sense (694d79e5b8), sc_full_list_smoke (177a585e57).\", \"line\": 733},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"9. **Limits:** two of my own runners once ran on the game at the same time and hung it for half an hour; nothing from that is counted. Stopping the long walk also left \\\"Mod enabled\\\" off, which spoiled one smoke run (recorded). The run went well past the brief's 3 hours.\", \"line\": 738},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Visit 8 is finished and its item is closed. Every check in the table passes on the walk build, and one thing is still owed: a fresh reader for the mod fix.\", \"line\": 728}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 68,\n  \"pipeline\": 20,\n  \"hardware\": 2,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands Stage 6 acceptance testing\",\n  \"firehawk master switch bug fix\",\n  \"test scene and harness repairs\",\n  \"rerun tool pipeline defect fix\",\n  \"full-list walk save creation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief Pyrelands` at 2026-11-23 6:43 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found it: a fire-hawk dropped an ember and lit grass with the master switch off. Reading the fire-hawk code.\",\n   \"line\": 393\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The owner ruled `sc_walk` out while my run was going. Three small scenes replace it: reload, fire_sense and full_list_smoke. Stopping the long walk and running those instead.\",\n   \"line\": 591\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Visit 8 is finished and its item is closed. Every check in the table passes on the walk build, and one thing is still owed: a fresh reader for the mod fix.\",\n   \"line\": 728\n  }\n ],\n \"project_state\": \"Pyrelands 0.1.0 finished Stage 6 in-game acceptance visit 8 with all 40 build-match checks passing and a labelled 315-mod walk save ready, leaving only a fresh-reader review of the fire-hawk master-switch fix before advancing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2fba80a2c059e4cb72b9755c87a4f1e8dcc7a0746e53278683266e05c05d048a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "4. **Checks or scenes repaired, each seen to FAIL on a planted fault and PASS on the real build:** sc_firehawk (f83b30b60a), sc_fire_sense (694d79e5b8), sc_full_list_smoke (177a585e57).",
+    "line": 733
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "9. **Limits:** two of my own runners once ran on the game at the same time and hung it for half an hour; nothing from that is counted. Stopping the long walk also left \"Mod enabled\" off, which spoiled one smoke run (recorded). The run went well past the brief's 3 hours.",
+    "line": 738
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Visit 8 is finished and its item is closed. Every check in the table passes on the walk build, and one thing is still owed: a fresh reader for the mod fix.",
+    "line": 728
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 68,
+   "pipeline": 20,
+   "hardware": 2,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 6 acceptance testing",
+   "firehawk master switch bug fix",
+   "test scene and harness repairs",
+   "rerun tool pipeline defect fix",
+   "full-list walk save creation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief Pyrelands` at 2026-11-23 6:43 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found it: a fire-hawk dropped an ember and lit grass with the master switch off. Reading the fire-hawk code.",
+    "line": 393
+   },
+   {
+    "who": "agent",
+    "text": "The owner ruled `sc_walk` out while my run was going. Three small scenes replace it: reload, fire_sense and full_list_smoke. Stopping the long walk and running those instead.",
+    "line": 591
+   },
+   {
+    "who": "agent",
+    "text": "Visit 8 is finished and its item is closed. Every check in the table passes on the walk build, and one thing is still owed: a fresh reader for the mod fix.",
+    "line": 728
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 finished Stage 6 in-game acceptance visit 8 with all 40 build-match checks passing and a labelled 315-mod walk save ready, leaving only a fresh-reader review of the fire-hawk master-switch fix before advancing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:46:44-0800",
+ "seconds": 70.8,
+ "state": "good"
+}

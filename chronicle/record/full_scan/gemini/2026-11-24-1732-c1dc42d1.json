@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1732-c1dc42d1",
+ "record_path": "conversations/2026-11-24-1732-c1dc42d1.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:40:27-0800",
+   "seconds": 77.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "28354acc2803b39ff2c51ec9eb8d83623e3e3ca5d475e6e333b4608950a50948",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**4. Repairs (`7ace402d2d`):** 1 budget removed, 5 replaced by the new `progress_guard.py`, 90 raised [measured]. 29 timeouts were raised in 30 changed unit files, now installed. The metronome ran on the new table (beats 17304 to 17306, exit 0).\", \"line\": 408},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"> Why do we have time budgets all over? They cause so many problems. Seems like everything is screwed down too tight.\", \"line\": 21},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The census, the repairs and the door check are landed, and the item is closed at `d2f8f87ddd`. Two pieces are left open (point 6).\", \"line\": 386}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline time budget census\",\n  \"Tight timeout and deadline repairs\",\n  \"Progress guard replacing hard timeouts\",\n  \"Publish lint check for budgets\",\n  \"Systemd service timeout tuning\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 184\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"> Why do we have time budgets all over? They cause so many problems. Seems like everything is screwed down too tight.\",\n   \"line\": 21\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**2. Where the ten tightest came from:** rule 0, ticket 1, an agent's own choice 9 [measured, git blame]. The habit was \\\"longest run seen, plus a little\\\" (a 526 s pass led to 600 s).\",\n   \"line\": 398\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The census, the repairs and the door check are landed, and the item is closed at `d2f8f87ddd`. Two pieces are left open (point 6).\",\n   \"line\": 386\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline was running under heavy machine load with hundreds of overly tight, mostly agent-chosen time budgets repeatedly cutting off services, metronome beats, scratch cleanups, and publish checks, and this autonomous run audited 499 budgets, repaired 96 of them, and landed a publish-time lint gate to block new tight budgets.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5b0f2e22e7bde4c2c8bcbde8dcb8d171b5cc12061512eb510ee5bb4b84497c02",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**4. Repairs (`7ace402d2d`):** 1 budget removed, 5 replaced by the new `progress_guard.py`, 90 raised [measured]. 29 timeouts were raised in 30 changed unit files, now installed. The metronome ran on the new table (beats 17304 to 17306, exit 0).",
+    "line": 408
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "> Why do we have time budgets all over? They cause so many problems. Seems like everything is screwed down too tight.",
+    "line": 21
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The census, the repairs and the door check are landed, and the item is closed at `d2f8f87ddd`. Two pieces are left open (point 6).",
+    "line": 386
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline time budget census",
+   "Tight timeout and deadline repairs",
+   "Progress guard replacing hard timeouts",
+   "Publish lint check for budgets",
+   "Systemd service timeout tuning"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 184
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "> Why do we have time budgets all over? They cause so many problems. Seems like everything is screwed down too tight.",
+    "line": 21
+   },
+   {
+    "who": "agent",
+    "text": "**2. Where the ten tightest came from:** rule 0, ticket 1, an agent's own choice 9 [measured, git blame]. The habit was \"longest run seen, plus a little\" (a 526 s pass led to 600 s).",
+    "line": 398
+   },
+   {
+    "who": "agent",
+    "text": "The census, the repairs and the door check are landed, and the item is closed at `d2f8f87ddd`. Two pieces are left open (point 6).",
+    "line": 386
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline was running under heavy machine load with hundreds of overly tight, mostly agent-chosen time budgets repeatedly cutting off services, metronome beats, scratch cleanups, and publish checks, and this autonomous run audited 499 budgets, repaired 96 of them, and landed a publish-time lint gate to block new tight budgets."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:40:27-0800",
+ "seconds": 77.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1649-6fa1d8fe",
+ "record_path": "conversations/2026-11-24-1649-6fa1d8fe.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:36:17-0800",
+   "seconds": 94.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4f35dcdac4ea584e0ef691f9735957c561c01230ca76018b77d16f7d9dfe18e5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"I agree. At 2% no new work is started and \\\"wrap it up cleanly and safely save your work\\\" is sent to everyone. At 1% \\\"emergency: record your state immediately and prepare for termination.\\\" Give it a beat... don't just kill at 1%.\",\n   \"line\": 1219\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, the full-list strip run has ended. Its item is closed at `df9b5961fd`, and I did the one part it left to me. The publish of that part is running now.\",\n   \"line\": 879\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"NO! We just ruled tht the full list is no longer needed. DON'T KEEP DOING THAT.\",\n   \"line\": 139\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Actually, that time budget rule we just sent is so important, I think that should actually be at the Lodestar-managed top Claude.md level for all machines and projects. That's golden.\",\n   \"line\": 458\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 2,\n  \"coding_and_implementation\": 3,\n  \"testing_and_debugging\": 22,\n  \"pipeline\": 63,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Stripping the full mod list\",\n  \"Gimme Some Slack walk and close-out\",\n  \"Global time and token limit rule\",\n  \"Graceful account-end switching design\",\n  \"Disk trash scan and load spikes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Walk: Station 32 all pass, looks great. Station 33: defects found. You could have found these too. Lamps are shown to be pointed INTO the wall rather than OUT OF the wall like other lamps. [Image #1]\",\n  \"line\": 742\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"DO NOT treat each of them as an individual fix. Do batches with the same agent and the same context. If the current pipeline doesn't do this natively, alert me immediately because that's simply dumb.\",\n   \"line\": 1069\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Actually, that time budget rule we just sent is so important, I think that should actually be at the Lodestar-managed top Claude.md level for all machines and projects. That's golden.\",\n   \"line\": 458\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- The helper ran 45 minutes and made 226 tool calls to do what one command should do. That is the cost the one-call staging ticket removes.\",\n   \"line\": 560\n  }\n ],\n \"project_state\": \"The project is in active multi-mod testing and heavy pipeline overhaul—Gimme Some Slack 0.2.0 is in live-walk defect repair and close-out, Pyrelands visit 9 is being restarted off a stalled full-list run, FlowWorks and Explosive Knockback are near completion, and six biome mods remain held while Lukas and the Conductor retire the full mod list, codify global limit and account-switching rules, and cut automation overhead.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "15ac03168b78eaa6a63f72fb4cf3e544d7d82af7439da3c786963f63dba337fd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I agree. At 2% no new work is started and \"wrap it up cleanly and safely save your work\" is sent to everyone. At 1% \"emergency: record your state immediately and prepare for termination.\" Give it a beat... don't just kill at 1%.",
+    "line": 1219
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, the full-list strip run has ended. Its item is closed at `df9b5961fd`, and I did the one part it left to me. The publish of that part is running now.",
+    "line": 879
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "NO! We just ruled tht the full list is no longer needed. DON'T KEEP DOING THAT.",
+    "line": 139
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Actually, that time budget rule we just sent is so important, I think that should actually be at the Lodestar-managed top Claude.md level for all machines and projects. That's golden.",
+    "line": 458
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 2,
+   "coding_and_implementation": 3,
+   "testing_and_debugging": 22,
+   "pipeline": 63,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Stripping the full mod list",
+   "Gimme Some Slack walk and close-out",
+   "Global time and token limit rule",
+   "Graceful account-end switching design",
+   "Disk trash scan and load spikes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Walk: Station 32 all pass, looks great. Station 33: defects found. You could have found these too. Lamps are shown to be pointed INTO the wall rather than OUT OF the wall like other lamps. [Image #1]",
+   "line": 742
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "DO NOT treat each of them as an individual fix. Do batches with the same agent and the same context. If the current pipeline doesn't do this natively, alert me immediately because that's simply dumb.",
+    "line": 1069
+   },
+   {
+    "who": "user",
+    "text": "Actually, that time budget rule we just sent is so important, I think that should actually be at the Lodestar-managed top Claude.md level for all machines and projects. That's golden.",
+    "line": 458
+   },
+   {
+    "who": "agent",
+    "text": "- The helper ran 45 minutes and made 226 tool calls to do what one command should do. That is the cost the one-call staging ticket removes.",
+    "line": 560
+   }
+  ],
+  "project_state": "The project is in active multi-mod testing and heavy pipeline overhaul—Gimme Some Slack 0.2.0 is in live-walk defect repair and close-out, Pyrelands visit 9 is being restarted off a stalled full-list run, FlowWorks and Explosive Knockback are near completion, and six biome mods remain held while Lukas and the Conductor retire the full mod list, codify global limit and account-switching rules, and cut automation overhead."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:36:17-0800",
+ "seconds": 94.4,
+ "state": "good"
+}

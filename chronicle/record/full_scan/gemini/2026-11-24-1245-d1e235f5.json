@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1245-d1e235f5",
+ "record_path": "conversations/2026-11-24-1245-d1e235f5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:20:47-0800",
+   "seconds": 56.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e6054031f0a02f24c01c546fd6bcce2f9da659c619decda96648661c27079a61",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"2. **Fix:** `fe171bf3ca` puts the clone and the spend landing in their own scope. `selftest_own_cgroup.py` is green (25 checks). The clone-sync check fails on the parent commit, and the landing check fails on a planted fault. The new-clone check was never run on old code.\",\n   \"line\": 234\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Not closed: the memory fix is live, but the outcome check still fails because it needs three launches after the fix and only one has happened.\",\n   \"line\": 231\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"In the 49 ticks from 5:50 to 6:48 AM, none hit the limit, the median wall was 65 s, and the tick held at most 421 MB of its own memory. The rest was file cache the kernel can take back.\",\n   \"line\": 235\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation dispatch tick memory spikes\",\n  \"systemd cgroup scope isolation\",\n  \"clone checkout and spend landing\",\n  \"live tick memory and wall sampling\",\n  \"list pipeline shape and outcome check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN.det (your cwd).\",\n  \"line\": 128\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The failure was a stale `.pyc` left by my mutation run, so the code is green. A launching tick was also sampled on the old code, so I'll see what filled the gigabyte and the wall time.\",\n   \"line\": 207\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **Cause:** a tick that launches a run checked out that run's roughly 4 GB clone inside its own 1G limit. Before the fix, 10 of 12 launching ticks hit 1024 MB with swap.\",\n   \"line\": 233\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Not closed: the memory fix is live, but the outcome check still fails because it needs three launches after the fix and only one has happened.\",\n   \"line\": 231\n  }\n ],\n \"project_state\": \"The project's automated maturation-dispatch pipeline was running live in detached systemd units while being hardened against 1 GB memory-limit spikes, with a cgroup isolation fix newly deployed and awaiting two more launching ticks to verify.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "36404ee5d89bff8bf491a4a48df3807e62f1ed09e32105a62d6ed9f51e507402",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. **Fix:** `fe171bf3ca` puts the clone and the spend landing in their own scope. `selftest_own_cgroup.py` is green (25 checks). The clone-sync check fails on the parent commit, and the landing check fails on a planted fault. The new-clone check was never run on old code.",
+    "line": 234
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Not closed: the memory fix is live, but the outcome check still fails because it needs three launches after the fix and only one has happened.",
+    "line": 231
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "In the 49 ticks from 5:50 to 6:48 AM, none hit the limit, the median wall was 65 s, and the tick held at most 421 MB of its own memory. The rest was file cache the kernel can take back.",
+    "line": 235
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation dispatch tick memory spikes",
+   "systemd cgroup scope isolation",
+   "clone checkout and spend landing",
+   "live tick memory and wall sampling",
+   "list pipeline shape and outcome check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN.det (your cwd).",
+   "line": 128
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The failure was a stale `.pyc` left by my mutation run, so the code is green. A launching tick was also sampled on the old code, so I'll see what filled the gigabyte and the wall time.",
+    "line": 207
+   },
+   {
+    "who": "agent",
+    "text": "1. **Cause:** a tick that launches a run checked out that run's roughly 4 GB clone inside its own 1G limit. Before the fix, 10 of 12 launching ticks hit 1024 MB with swap.",
+    "line": 233
+   },
+   {
+    "who": "agent",
+    "text": "Not closed: the memory fix is live, but the outcome check still fails because it needs three launches after the fix and only one has happened.",
+    "line": 231
+   }
+  ],
+  "project_state": "The project's automated maturation-dispatch pipeline was running live in detached systemd units while being hardened against 1 GB memory-limit spikes, with a cgroup isolation fix newly deployed and awaiting two more launching ticks to verify."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:20:47-0800",
+ "seconds": 56.8,
+ "state": "good"
+}

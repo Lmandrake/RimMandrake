@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1320-1824807a",
+ "record_path": "conversations/2026-11-24-1320-1824807a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:23:37-0800",
+   "seconds": 81.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a591ac6b124eb0a6374e4d381704480726575284f0af944cd0ab9152da44d96f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Both second rounds came back fixed. I'm gating each landing on its tests, and running the scene judge's in my full clone first.\",\n      \"line\": 205\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"My lane-cause landing caused that red: it reads a steward record with no `incident` key as unreadable, where main read it as no incident. Fixing that now.\",\n      \"line\": 228\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"1. **Tickets:** I sent 20 to Codex, and 14 landed. Of those, 12 are closed; `RIMMANDRAKE_RESTORE_ART_EVAL_REGRESSION_PICTURES_FIVE_ROWS_POINT_AT_NOTHING` and `RIMMANDRAKE_BUILD_GAME_WATCHER_NAMES_THE_BROKEN_STATE` stay open.\",\n      \"line\": 248\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Codex builder lane pipeline fixes\",\n    \"Spending Codex weekly token allowance\",\n    \"Verifying and landing pipeline tickets\",\n    \"Repairing merge conflicts and regressions\",\n    \"Stopping run on Conductor order\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached helper of the Conductor, a fresh session. Start no helpers of your own. Do not drive a game. Do not stop any run.\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both second rounds came back fixed. I'm gating each landing on its tests, and running the scene judge's in my full clone first.\",\n      \"line\": 205\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My lane-cause landing caused that red: it reads a steward record with no `incident` key as unreadable, where main read it as no incident. Fixing that now.\",\n      \"line\": 228\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"A stop order came in through the pipe: the Codex allowance is no longer to be spent here. I'm ending the four Codex jobs I just started, landing nothing that's red, and writing the handoff.\",\n      \"line\": 236\n    }\n  ],\n  \"project_state\": \"The project was using an autonomous Codex builder lane to clear open pipeline tickets before a weekly token reset while live runs held four RimWorld mods, landing 14 fixes and closing 12 landed plus nine stale tickets before a stop order halted the run with 15% Codex allowance remaining.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "aa7d4cd109fa974202ed2e0cbada55edf850efdd698d1d20a5876b4050e8572a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both second rounds came back fixed. I'm gating each landing on its tests, and running the scene judge's in my full clone first.",
+    "line": 205
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My lane-cause landing caused that red: it reads a steward record with no `incident` key as unreadable, where main read it as no incident. Fixing that now.",
+    "line": 228
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "1. **Tickets:** I sent 20 to Codex, and 14 landed. Of those, 12 are closed; `RIMMANDRAKE_RESTORE_ART_EVAL_REGRESSION_PICTURES_FIVE_ROWS_POINT_AT_NOTHING` and `RIMMANDRAKE_BUILD_GAME_WATCHER_NAMES_THE_BROKEN_STATE` stay open.",
+    "line": 248
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Codex builder lane pipeline fixes",
+   "Spending Codex weekly token allowance",
+   "Verifying and landing pipeline tickets",
+   "Repairing merge conflicts and regressions",
+   "Stopping run on Conductor order"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the Conductor, a fresh session. Start no helpers of your own. Do not drive a game. Do not stop any run.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both second rounds came back fixed. I'm gating each landing on its tests, and running the scene judge's in my full clone first.",
+    "line": 205
+   },
+   {
+    "who": "agent",
+    "text": "My lane-cause landing caused that red: it reads a steward record with no `incident` key as unreadable, where main read it as no incident. Fixing that now.",
+    "line": 228
+   },
+   {
+    "who": "agent",
+    "text": "A stop order came in through the pipe: the Codex allowance is no longer to be spent here. I'm ending the four Codex jobs I just started, landing nothing that's red, and writing the handoff.",
+    "line": 236
+   }
+  ],
+  "project_state": "The project was using an autonomous Codex builder lane to clear open pipeline tickets before a weekly token reset while live runs held four RimWorld mods, landing 14 fixes and closing 12 landed plus nine stale tickets before a stop order halted the run with 15% Codex allowance remaining."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:23:37-0800",
+ "seconds": 81.5,
+ "state": "good"
+}

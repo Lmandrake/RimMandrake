@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1614-78252ae4",
+ "record_path": "conversations/2026-11-24-1614-78252ae4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:32:26-0800",
+   "seconds": 66.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "05a19a9e6b6a34ce829ae51c687a5d467191c7e1def8627086291150adad55b4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Tests:** 50 of 52 selftests passed in the batch on main. `selftest_testq_gaps.py` then passed alone. `selftest_order_wait.py` could not run on Archmagi; I landed its missing patch at `a5dcd5bfd0`, and it passes and goes red on a planted fault [measured].\", \"line\": 196},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Deviation record:** not landed. Its guard stops a mod's own `WriteSettings`, which three of our live tests need [read in code]. A builder fixes it, and it lands after Pyrelands visit 9 and FlowWorks visit 10.\", \"line\": 200},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Answer to his question: yes for everything that landed, but not everything was finished. All 40 commits the two runs named are on origin/main, and this audit and `RIMMANDRAKE_SPEND_CODEX_ALLOWANCE_BEFORE_TUESDAY_RESET_48_LEFT` are closed [measured].\", \"line\": 193}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Auditing overnight Codex ticket fixes\",\n  \"Closing verified rimflow ledger tickets\",\n  \"Pipeline selftests and missing patch\",\n  \"Unlanded patches and companion deployment\",\n  \"Mod check status across runs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 54\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"We need to get the pipeline work done so we can focus harder on the mod work later. But we NEED these new pipeline capabilities solidified please.\",\n   \"line\": 41\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Answer to his question: yes for everything that landed, but not everything was finished. All 40 commits the two runs named are on origin/main, and this audit and `RIMMANDRAKE_SPEND_CODEX_ALLOWANCE_BEFORE_TUESDAY_RESET_48_LEFT` are closed [measured].\",\n   \"line\": 193\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Tests:** 50 of 52 selftests passed in the batch on main. `selftest_testq_gaps.py` then passed alone. `selftest_order_wait.py` could not run on Archmagi; I landed its missing patch at `a5dcd5bfd0`, and it passes and goes red on a planted fault [measured].\",\n   \"line\": 196\n  }\n ],\n \"project_state\": \"The project is solidifying its automated agent pipeline, with all 40 overnight Codex commits on main and most selftests and mod checks passing, while several pipeline fixes, companion deploys, and live verifications remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "df21911cbfb65d29503114d7646829283fa953cb5f5f62c39dff48929cb8fc81",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Tests:** 50 of 52 selftests passed in the batch on main. `selftest_testq_gaps.py` then passed alone. `selftest_order_wait.py` could not run on Archmagi; I landed its missing patch at `a5dcd5bfd0`, and it passes and goes red on a planted fault [measured].",
+    "line": 196
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Deviation record:** not landed. Its guard stops a mod's own `WriteSettings`, which three of our live tests need [read in code]. A builder fixes it, and it lands after Pyrelands visit 9 and FlowWorks visit 10.",
+    "line": 200
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Answer to his question: yes for everything that landed, but not everything was finished. All 40 commits the two runs named are on origin/main, and this audit and `RIMMANDRAKE_SPEND_CODEX_ALLOWANCE_BEFORE_TUESDAY_RESET_48_LEFT` are closed [measured].",
+    "line": 193
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Auditing overnight Codex ticket fixes",
+   "Closing verified rimflow ledger tickets",
+   "Pipeline selftests and missing patch",
+   "Unlanded patches and companion deployment",
+   "Mod check status across runs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 54
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "We need to get the pipeline work done so we can focus harder on the mod work later. But we NEED these new pipeline capabilities solidified please.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "Answer to his question: yes for everything that landed, but not everything was finished. All 40 commits the two runs named are on origin/main, and this audit and `RIMMANDRAKE_SPEND_CODEX_ALLOWANCE_BEFORE_TUESDAY_RESET_48_LEFT` are closed [measured].",
+    "line": 193
+   },
+   {
+    "who": "agent",
+    "text": "- **Tests:** 50 of 52 selftests passed in the batch on main. `selftest_testq_gaps.py` then passed alone. `selftest_order_wait.py` could not run on Archmagi; I landed its missing patch at `a5dcd5bfd0`, and it passes and goes red on a planted fault [measured].",
+    "line": 196
+   }
+  ],
+  "project_state": "The project is solidifying its automated agent pipeline, with all 40 overnight Codex commits on main and most selftests and mod checks passing, while several pipeline fixes, companion deploys, and live verifications remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:32:26-0800",
+ "seconds": 66.9,
+ "state": "good"
+}

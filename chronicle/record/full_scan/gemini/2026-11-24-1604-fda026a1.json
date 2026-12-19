@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1604-fda026a1",
+ "record_path": "conversations/2026-11-24-1604-fda026a1.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:30:53-0800",
+   "seconds": 45.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "69516d88bf6b268f96be5ed07cb4dd6635d0947c603c835b3b8e47e7fb0a7626",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The item is closed at `51e271d211e0`. I changed no code, because other work had already fixed it.\",\n      \"line\": 191\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks moat raid swim test\",\n    \"List Pipeline Shape triage\",\n    \"4-wide moat geometry verification\",\n    \"Closing already-fixed ledger item\",\n    \"Paused raid tests for 0.2.0\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_FLOWWORKS_MOAT_SWIM_ROW_MISSES_SHORT_CROSSING.det (your cwd).\",\n    \"line\": 99\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Raid tests are paused, so I need to see what now decides the swim-and-tire bar.\",\n      \"line\": 171\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The item is closed at `51e271d211e0`. I changed no code, because other work had already fixed it.\",\n      \"line\": 191\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"3. **Not done:** the 6 runs in a row were not completed; only 3 were played. The owner has since paused raid tests, and `sc_moat_raid` moved to FlowWorks 0.2.0. It is a kind A scene, so one valid run decides it.\",\n      \"line\": 195\n    }\n  ],\n  \"project_state\": \"FlowWorks is running automated detached pipeline triage on mod test items, with the 4-wide moat fix already landed and passing its swim check while live raid tests are paused and sc_moat_raid has moved to FlowWorks 0.2.0.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e0effec0dbd3389fa4fb066b79e19e6788613fbf8aa0978bfc8d9ac15610309a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The item is closed at `51e271d211e0`. I changed no code, because other work had already fixed it.",
+    "line": 191
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks moat raid swim test",
+   "List Pipeline Shape triage",
+   "4-wide moat geometry verification",
+   "Closing already-fixed ledger item",
+   "Paused raid tests for 0.2.0"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_FLOWWORKS_MOAT_SWIM_ROW_MISSES_SHORT_CROSSING.det (your cwd).",
+   "line": 99
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Raid tests are paused, so I need to see what now decides the swim-and-tire bar.",
+    "line": 171
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed at `51e271d211e0`. I changed no code, because other work had already fixed it.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "3. **Not done:** the 6 runs in a row were not completed; only 3 were played. The owner has since paused raid tests, and `sc_moat_raid` moved to FlowWorks 0.2.0. It is a kind A scene, so one valid run decides it.",
+    "line": 195
+   }
+  ],
+  "project_state": "FlowWorks is running automated detached pipeline triage on mod test items, with the 4-wide moat fix already landed and passing its swim check while live raid tests are paused and sc_moat_raid has moved to FlowWorks 0.2.0."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:30:53-0800",
+ "seconds": 45.3,
+ "state": "good"
+}

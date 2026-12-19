@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1215-44019cdb",
+ "record_path": "conversations/2026-11-24-1215-44019cdb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:18:55-0800",
+   "seconds": 69.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5033cb2dce5459fa52165e9b77f20dbc435d029058bc9326e87b5b98de910a28",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"2. **I departed from the design note.** The note resumed only the writer's session. In 13 of 13 past returns that session was never under 55 minutes old (or was not on record), so the note's rule would never have fired `[measured]`.\",\n      \"line\": 199\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The model check now reads the transcript. I'm fixing a slip in the test fixture, then I'll plant faults to prove the test goes red, run the neighbouring tests, and try it on a real transcript.\",\n      \"line\": 176\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"My close command was refused as a duplicate, so my evidence and the `--live \\\"once\\\"` text are not on the close record; the progress note covers the evidence only.\",\n      \"line\": 196\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"4. **Tests:** the new test was red on the base and is green now, and all 19 planted faults were caught. Publish ran 163 checks green; three that passed its 180 s limit are green when run alone.\",\n      \"line\": 201\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Designer session resume for mend runs\",\n    \"voided run relaunch audit\",\n    \"List Pipeline Shape stage\",\n    \"planted-fault test verification\",\n    \"missing model_id on role runs\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a program-written detached-helper brief: \\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\"\",\n    \"line\": 97\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The model check now reads the transcript. I'm fixing a slip in the test fixture, then I'll plant faults to prove the test goes red, run the neighbouring tests, and try it on a real transcript.\",\n      \"line\": 176\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"2. **I departed from the design note.** The note resumed only the writer's session. In 13 of 13 past returns that session was never under 55 minutes old (or was not on record), so the note's rule would never have fired `[measured]`.\",\n      \"line\": 199\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The change is published, and the three checks that ran past the publish time limit are green when run alone. I'm filing the lesson and closing the item.\",\n      \"line\": 190\n    }\n  ],\n  \"project_state\": \"The project is running an automated, ledger-driven agent pipeline (rimflow) with detached workers and strict verification gates, refining session-resumption for Designer mend runs while all Designer mods remain held.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5006a61f44d1eeb0c1f47ce4388cddbe3019eec6f94e8d1d7ace53b219c94240",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "2. **I departed from the design note.** The note resumed only the writer's session. In 13 of 13 past returns that session was never under 55 minutes old (or was not on record), so the note's rule would never have fired `[measured]`.",
+    "line": 199
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The model check now reads the transcript. I'm fixing a slip in the test fixture, then I'll plant faults to prove the test goes red, run the neighbouring tests, and try it on a real transcript.",
+    "line": 176
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My close command was refused as a duplicate, so my evidence and the `--live \"once\"` text are not on the close record; the progress note covers the evidence only.",
+    "line": 196
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "4. **Tests:** the new test was red on the base and is green now, and all 19 planted faults were caught. Publish ran 163 checks green; three that passed its 180 s limit are green when run alone.",
+    "line": 201
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Designer session resume for mend runs",
+   "voided run relaunch audit",
+   "List Pipeline Shape stage",
+   "planted-fault test verification",
+   "missing model_id on role runs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a program-written detached-helper brief: \"You are a DETACHED helper: you run in your own systemd unit, outside any window\"",
+   "line": 97
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The model check now reads the transcript. I'm fixing a slip in the test fixture, then I'll plant faults to prove the test goes red, run the neighbouring tests, and try it on a real transcript.",
+    "line": 176
+   },
+   {
+    "who": "agent",
+    "text": "2. **I departed from the design note.** The note resumed only the writer's session. In 13 of 13 past returns that session was never under 55 minutes old (or was not on record), so the note's rule would never have fired `[measured]`.",
+    "line": 199
+   },
+   {
+    "who": "agent",
+    "text": "The change is published, and the three checks that ran past the publish time limit are green when run alone. I'm filing the lesson and closing the item.",
+    "line": 190
+   }
+  ],
+  "project_state": "The project is running an automated, ledger-driven agent pipeline (rimflow) with detached workers and strict verification gates, refining session-resumption for Designer mend runs while all Designer mods remain held."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:18:55-0800",
+ "seconds": 69.4,
+ "state": "good"
+}

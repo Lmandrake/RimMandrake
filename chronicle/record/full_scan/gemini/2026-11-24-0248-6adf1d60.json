@@ -1,0 +1,125 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0248-6adf1d60",
+ "record_path": "conversations/2026-11-24-0248-6adf1d60.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 2,
+ "reasks": 1,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:46:54-0800",
+   "seconds": 87.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cfb644bee3ed251ab6954b214ca7c78445e3bab06e972ec9c1fc40832dc52dd6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"I had actually meant that you look for places where we are using an LLM/agent where we could actually extract some \\\"deterministic\\\" Python code to take some of the load and be token-free, reproducible, etc. A form of crystallization.\",\n   \"line\": 381\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Eleven detached runs live:** the raid ruling, the SteveDesktop clean-up, permissions, telemetry, Alpha Biomes, the old-ticket grouping, both scene library builds, two small code changes and Pyrelands visit 8.\",\n   \"line\": 1331\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Fixing telemetry is important. That's stupid that it's specific to Archmagi. PLEASE look over ALL the tickets and perform the \\\"form over specific complaint\\\" procedure: what's REALLY wrong, not just this one time, but for all times? DO PERMISSION SKIPPED RIGHT NOW, that's CRUCIAL.\",\n   \"line\": 794\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"I approve of the overview_grid.png for the drawbridges. Those look great!\",\n   \"line\": 233\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 8,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 65,\n  \"hardware\": 7,\n  \"other\": 0\n },\n \"topics\": [\n  \"Agent work crystallization to Python\",\n  \"Old ticket sorting and grouping\",\n  \"SteveDesktop cleanup and WSL Codex\",\n  \"Bridge 2 scene library launch\",\n  \"Raid testing rules and art approvals\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I'm still around near the keyboard tonight if you need me.\",\n  \"line\": 1226\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I had actually meant that you look for places where we are using an LLM/agent where we could actually extract some \\\"deterministic\\\" Python code to take some of the load and be token-free, reproducible, etc. A form of crystallization.\",\n   \"line\": 381\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"YOU LIKELY DON'T NEED RAID TESTS! That's almost like saying \\\"make the test build a whole colony and then survive a raid.\\\" It's overkill for testing almost anything except a raid-centric mod capability.\",\n   \"line\": 1045\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **The machine is now overloaded, not idle.** Load is 64 on 14 cores `[measured]`. The grouping run switched the List Pipeline back on, and it started the first small tickets; many runs are publishing at once. So I am still holding the Codex run and the paperwork run until load falls.\",\n   \"line\": 1287\n  }\n ],\n \"project_state\": \"Four mods (FlowWorks, Gimme Some Slack, Pyrelands, and ExplosiveKnockback) are in active in-game acceptance or walk preparation while an overloaded multi-agent pipeline (11 live detached runs on Archmagi plus SteveDesktop) is undergoing heavy cleanup, ticket grouping, deterministic-Python extraction, Bridge 2 scene-library construction, and a new policy pausing complex raid tests.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 1,
+    "empty": 0
+   },
+   "not_found": [
+    {
+     "field": "quote",
+     "text": "- **The machine is now overloaded, not idle.** Load is 64 on 14 cores `[measured]`. The grouping run switched the List Pipeline back on, and it started the first small tickets; many runs are publishing at once. So I am still holding the Codex run and the paperwork run until load falls.",
+     "line": 1287
+    }
+   ]
+  },
+  {
+   "attempt": 2,
+   "at": "2026-12-19T03:48:32-0800",
+   "seconds": 98.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6521df1d16d88d39fa9f99ea75e113c08a68e63c042619c2f7442b052513b85b",
+   "reask": true,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"I had actually meant that you look for places where we are using an LLM/agent where we could actually extract some \\\"deterministic\\\" Python code to take some of the load and be token-free, reproducible, etc. A form of crystallization.\",\n   \"line\": 381\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **What it fixed:** a fresh read of the Shape stage found five faults that kept items from ever being worked, and fixed them test first. One was live: 14 open items with no check and a passed wait could never enter the stage. `[measured, by the run]`\",\n   \"line\": 190\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"That's stupid that it's specific to Archmagi. PLEASE look over ALL the tickets and perform the \\\"form over specific complaint\\\" procedure: what's REALLY wrong, not just this one time, but for all times? DO PERMISSION SKIPPED RIGHT NOW, that's CRUCIAL.\",\n   \"line\": 794\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"I approve of the overview_grid.png for the drawbridges. Those look great!\",\n   \"line\": 233\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 70,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Agent work to Python crystallization\",\n  \"Old ticket triage and grouping\",\n  \"Bridge 2 scene library design\",\n  \"SteveDesktop and WSL Codex cleanup\",\n  \"Raid testing rules and art approvals\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I'm still around near the keyboard tonight if you need me.\",\n  \"line\": 1226\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Two principles. 1) no raid tests until we have better tools, pause them for now. 2) YOU LIKELY DON'T NEED RAID TESTS! That's almost like saying \\\"make the test build a whole colony and then survive a raid.\\\"\",\n   \"line\": 1045\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Ok. Sounds like I should leave you alone to attend to all the work queued up. Please alert my phone if the machine is being underutilized. Please utilize SteveDesktop as well to get things done too. Good luck. I'm still around near the keyboard tonight if you need me.\",\n   \"line\": 1226\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**The machine is now overloaded, not idle.** Load is 64 on 14 cores `[measured]`. The grouping run switched the List Pipeline back on, and it started the first small tickets; many runs are publishing at once. So I am still holding the Codex run and the paperwork run until load falls.\",\n   \"line\": 1287\n  }\n ],\n \"project_state\": \"Four mods are in late in-game acceptance or walk-brief stages with drawbridge and fire-hawk art approved, while the heavily loaded multi-agent pipeline pauses raid tests pending better tools, regroups 936 old tickets, and launches Python crystallization, Bridge 2 scene library, SteveDesktop cleanup, and WSL Codex migration work.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cc66013ba8b337c920f25897e74c087f8d07b4302f40c7047dbffb9294896e69",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I had actually meant that you look for places where we are using an LLM/agent where we could actually extract some \"deterministic\" Python code to take some of the load and be token-free, reproducible, etc. A form of crystallization.",
+    "line": 381
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **What it fixed:** a fresh read of the Shape stage found five faults that kept items from ever being worked, and fixed them test first. One was live: 14 open items with no check and a passed wait could never enter the stage. `[measured, by the run]`",
+    "line": 190
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "That's stupid that it's specific to Archmagi. PLEASE look over ALL the tickets and perform the \"form over specific complaint\" procedure: what's REALLY wrong, not just this one time, but for all times? DO PERMISSION SKIPPED RIGHT NOW, that's CRUCIAL.",
+    "line": 794
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I approve of the overview_grid.png for the drawbridges. Those look great!",
+    "line": 233
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 15,
+   "pipeline": 70,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Agent work to Python crystallization",
+   "Old ticket triage and grouping",
+   "Bridge 2 scene library design",
+   "SteveDesktop and WSL Codex cleanup",
+   "Raid testing rules and art approvals"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I'm still around near the keyboard tonight if you need me.",
+   "line": 1226
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Two principles. 1) no raid tests until we have better tools, pause them for now. 2) YOU LIKELY DON'T NEED RAID TESTS! That's almost like saying \"make the test build a whole colony and then survive a raid.\"",
+    "line": 1045
+   },
+   {
+    "who": "user",
+    "text": "Ok. Sounds like I should leave you alone to attend to all the work queued up. Please alert my phone if the machine is being underutilized. Please utilize SteveDesktop as well to get things done too. Good luck. I'm still around near the keyboard tonight if you need me.",
+    "line": 1226
+   },
+   {
+    "who": "agent",
+    "text": "**The machine is now overloaded, not idle.** Load is 64 on 14 cores `[measured]`. The grouping run switched the List Pipeline back on, and it started the first small tickets; many runs are publishing at once. So I am still holding the Codex run and the paperwork run until load falls.",
+    "line": 1287
+   }
+  ],
+  "project_state": "Four mods are in late in-game acceptance or walk-brief stages with drawbridge and fire-hawk art approved, while the heavily loaded multi-agent pipeline pauses raid tests pending better tools, regroups 936 old tickets, and launches Python crystallization, Bridge 2 scene library, SteveDesktop cleanup, and WSL Codex migration work."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:48:32-0800",
+ "seconds": 98.1,
+ "state": "good"
+}

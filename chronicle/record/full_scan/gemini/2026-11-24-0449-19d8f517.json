@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0449-19d8f517",
+ "record_path": "conversations/2026-11-24-0449-19d8f517.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:55:37-0800",
+   "seconds": 74.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "729c4653ab3e319e793e0c4ca622ee7b92f94055eae23db3b872e0c029e3bd40",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The code is in and 99 of 101 checks pass. The two reds are test-staging mistakes, so I'm fixing those, then planting faults to prove the tests can go red.\",\n      \"line\": 127\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The machine is heavily loaded and another helper's edit collided with my one-line page registration. I'm moving that line and landing again.\",\n      \"line\": 176\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Telemetry now takes a game name (ArchBig, ArchSmall, Steve1, Steve2) on every game. The item is closed at `f7bc989596`, and its live promise rests on `rm-telemetry-pull.timer`.\",\n      \"line\": 212\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 90,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"multi-game telemetry tooling\",\n    \"SteveDesktop SSH telemetry pull\",\n    \"boundary spec and mutation testing\",\n    \"hardcoded ArchBig path cleanup\",\n    \"detached worker ledger execution\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 71\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The code is in and 99 of 101 checks pass. The two reds are test-staging mistakes, so I'm fixing those, then planting faults to prove the tests can go red.\",\n      \"line\": 127\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The daemon took the backlog of every game, about 3.2 million points, and is running the new code. Now the live proof.\",\n      \"line\": 187\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Telemetry now takes a game name (ArchBig, ArchSmall, Steve1, Steve2) on every game. The item is closed at `f7bc989596`, and its live promise rests on `rm-telemetry-pull.timer`.\",\n      \"line\": 212\n    }\n  ],\n  \"project_state\": \"The project runs four RimWorld game instances across Archmagi and SteveDesktop with autonomous detached agents managing work via a ledger, and has just extended its telemetry tooling and sync daemon from ArchBig-only to cover all four games while leaving one multi-game wrap-up debt bug filed for follow-up.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a70658a13df134cd888bcff0b484fb6fd92e7a76e6f3885404a98bd2323fc38e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The code is in and 99 of 101 checks pass. The two reds are test-staging mistakes, so I'm fixing those, then planting faults to prove the tests can go red.",
+    "line": 127
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The machine is heavily loaded and another helper's edit collided with my one-line page registration. I'm moving that line and landing again.",
+    "line": 176
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Telemetry now takes a game name (ArchBig, ArchSmall, Steve1, Steve2) on every game. The item is closed at `f7bc989596`, and its live promise rests on `rm-telemetry-pull.timer`.",
+    "line": 212
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "multi-game telemetry tooling",
+   "SteveDesktop SSH telemetry pull",
+   "boundary spec and mutation testing",
+   "hardcoded ArchBig path cleanup",
+   "detached worker ledger execution"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 71
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The code is in and 99 of 101 checks pass. The two reds are test-staging mistakes, so I'm fixing those, then planting faults to prove the tests can go red.",
+    "line": 127
+   },
+   {
+    "who": "agent",
+    "text": "The daemon took the backlog of every game, about 3.2 million points, and is running the new code. Now the live proof.",
+    "line": 187
+   },
+   {
+    "who": "agent",
+    "text": "Telemetry now takes a game name (ArchBig, ArchSmall, Steve1, Steve2) on every game. The item is closed at `f7bc989596`, and its live promise rests on `rm-telemetry-pull.timer`.",
+    "line": 212
+   }
+  ],
+  "project_state": "The project runs four RimWorld game instances across Archmagi and SteveDesktop with autonomous detached agents managing work via a ledger, and has just extended its telemetry tooling and sync daemon from ArchBig-only to cover all four games while leaving one multi-game wrap-up debt bug filed for follow-up."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:55:37-0800",
+ "seconds": 74.6,
+ "state": "good"
+}

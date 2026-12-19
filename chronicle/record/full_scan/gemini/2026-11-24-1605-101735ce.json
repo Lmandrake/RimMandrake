@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1605-101735ce",
+ "record_path": "conversations/2026-11-24-1605-101735ce.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:31:19-0800",
+   "seconds": 62.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4183ea5ed8e8060f5fa4c3cc4fd054660ba0c1b751f9384e582a953d3e766ce7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"1. GimmeSomeSlack 0.2.0 is at his live walk (Stage 8) on origin/main [measured]. The brief is `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\GimmeSomeSlack\\\\version\\\\walk_brief\\\\arrival_1.md`, published as 3924fc6169, and the item is closed.\",\n   \"line\": 215\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack 0.2.0 walk brief\",\n  \"Maturation Stage 7 steward review\",\n  \"Walk save and capture verification\",\n  \"Advancing mod to Stage 8\",\n  \"Visual defects in wires and lamps\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PRE_HUMAN_STAGE_RUN_FOUR.det (your cwd).\",\n  \"line\": 102\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking that stands 32 and 33 (the new 0.2.0 features) are really in the walk save, and reading the fallen-wire lay behind one sharp corner I saw; then I write the brief.\",\n   \"line\": 195\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. GimmeSomeSlack 0.2.0 is at his live walk (Stage 8) on origin/main [measured]. The brief is `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\GimmeSomeSlack\\\\version\\\\walk_brief\\\\arrival_1.md`, published as 3924fc6169, and the item is closed.\",\n   \"line\": 215\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"4. What I noticed is in the brief, and I filed no ticket: a hard corner in a fallen wire, the Modern wall lamp nearly invisible on a near wall face, and visit 3's note that calls the Industrial lamp Scrapper.\",\n   \"line\": 218\n  }\n ],\n \"project_state\": \"GimmeSomeSlack 0.2.0 has passed all 207 in-game checks and advanced via an automated Stage 7 steward run to Stage 8 (Lukas's live walk) with its walk brief and save ready, while ArchBig is running a Pyrelands visit and four 0.1.1 fault items remain proposed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b93d11e786f81ffdcd1780d7080b1d1272f68bc89da4868011ed52e567dd5420",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "1. GimmeSomeSlack 0.2.0 is at his live walk (Stage 8) on origin/main [measured]. The brief is `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\GimmeSomeSlack\\version\\walk_brief\\arrival_1.md`, published as 3924fc6169, and the item is closed.",
+    "line": 215
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack 0.2.0 walk brief",
+   "Maturation Stage 7 steward review",
+   "Walk save and capture verification",
+   "Advancing mod to Stage 8",
+   "Visual defects in wires and lamps"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PRE_HUMAN_STAGE_RUN_FOUR.det (your cwd).",
+   "line": 102
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking that stands 32 and 33 (the new 0.2.0 features) are really in the walk save, and reading the fallen-wire lay behind one sharp corner I saw; then I write the brief.",
+    "line": 195
+   },
+   {
+    "who": "agent",
+    "text": "1. GimmeSomeSlack 0.2.0 is at his live walk (Stage 8) on origin/main [measured]. The brief is `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\GimmeSomeSlack\\version\\walk_brief\\arrival_1.md`, published as 3924fc6169, and the item is closed.",
+    "line": 215
+   },
+   {
+    "who": "agent",
+    "text": "4. What I noticed is in the brief, and I filed no ticket: a hard corner in a fallen wire, the Modern wall lamp nearly invisible on a near wall face, and visit 3's note that calls the Industrial lamp Scrapper.",
+    "line": 218
+   }
+  ],
+  "project_state": "GimmeSomeSlack 0.2.0 has passed all 207 in-game checks and advanced via an automated Stage 7 steward run to Stage 8 (Lukas's live walk) with its walk brief and save ready, while ArchBig is running a Pyrelands visit and four 0.1.1 fault items remain proposed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:31:19-0800",
+ "seconds": 62.8,
+ "state": "good"
+}

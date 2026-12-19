@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1616-a85a29f8",
+ "record_path": "conversations/2026-11-24-1616-a85a29f8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:33:27-0800",
+   "seconds": 61.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2a19dd4eb57f4f653d51e27e7409c4c9ae8a0ce28cd53f01dc670372e892b3fa",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Also fixed:** an item with a check whose dated wait had passed was never launched again; it now gets one second look. The lane keeps its 2 slots at any load and takes spare room below load 28 (both in `6b500fd738`). Items raised with `rimflow raise` go first (`ffbaf48082`).\",\n   \"line\": 178\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Wrong, fixed (`6b500fd738`):** the mod tick counted list-lane runs on FlowWorks in its own four slots. That helped hold the Gimme Some Slack walk brief from 7:21 to 8:02 AM. No mod has read \\\"slots full\\\" since 8:46 AM.\",\n   \"line\": 176\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Publish refused over one new could-not-look place, my `load_now`. I'm making it raise and letting the caller state the cause, then publishing again.\",\n   \"line\": 148\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Archmagi's List Pipeline is working pipeline items now, capability items first. What holds the rest is machine load (28 to 41 since 8:59 AM PST; the line is 28), not a limit in the code [measured]. The item is closed, and both fixes are live in the dispatch clone.\",\n   \"line\": 171\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Archmagi list pipeline pacing\",\n  \"Fixing false slots-full bug\",\n  \"Prioritizing capability list items\",\n  \"Load-gated pipeline slot scheduling\",\n  \"Tick blocked by biomes deploy\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PACE_ARCHMAGI_LIST_PIPELINE_ON_PIPELINE_ITEMS_TODAY.det (your cwd).\",\n  \"line\": 55\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"\\\"We should also be working on the pipeline items here too on Archmagi.\\\" Before it, 8:12 AM PST: \\\"We need to get the pipeline work done so we can focus harder on the mod work later. But we NEED these new pipeline capabilities solidified please.\\\"\",\n   \"line\": 17\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Publish refused over one new could-not-look place, my `load_now`. I'm making it raise and letting the caller state the cause, then publishing again.\",\n   \"line\": 148\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Archmagi's List Pipeline is working pipeline items now, capability items first. What holds the rest is machine load (28 to 41 since 8:59 AM PST; the line is 28), not a limit in the code [measured]. The item is closed, and both fixes are live in the dispatch clone.\",\n   \"line\": 171\n  }\n ],\n \"project_state\": \"The project has four mods at in-game acceptance and over a thousand open non-mod backlog items, while Archmagi's newly fixed List Pipeline is now running capability-building pipeline items first and is currently throttled only by high machine load.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "57576b5428c9a5a7042d5ef18714896cd0d79801ebe80fc7cc2ba25d0ad0d53e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Also fixed:** an item with a check whose dated wait had passed was never launched again; it now gets one second look. The lane keeps its 2 slots at any load and takes spare room below load 28 (both in `6b500fd738`). Items raised with `rimflow raise` go first (`ffbaf48082`).",
+    "line": 178
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Wrong, fixed (`6b500fd738`):** the mod tick counted list-lane runs on FlowWorks in its own four slots. That helped hold the Gimme Some Slack walk brief from 7:21 to 8:02 AM. No mod has read \"slots full\" since 8:46 AM.",
+    "line": 176
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused over one new could-not-look place, my `load_now`. I'm making it raise and letting the caller state the cause, then publishing again.",
+    "line": 148
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Archmagi's List Pipeline is working pipeline items now, capability items first. What holds the rest is machine load (28 to 41 since 8:59 AM PST; the line is 28), not a limit in the code [measured]. The item is closed, and both fixes are live in the dispatch clone.",
+    "line": 171
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Archmagi list pipeline pacing",
+   "Fixing false slots-full bug",
+   "Prioritizing capability list items",
+   "Load-gated pipeline slot scheduling",
+   "Tick blocked by biomes deploy"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PACE_ARCHMAGI_LIST_PIPELINE_ON_PIPELINE_ITEMS_TODAY.det (your cwd).",
+   "line": 55
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "\"We should also be working on the pipeline items here too on Archmagi.\" Before it, 8:12 AM PST: \"We need to get the pipeline work done so we can focus harder on the mod work later. But we NEED these new pipeline capabilities solidified please.\"",
+    "line": 17
+   },
+   {
+    "who": "agent",
+    "text": "Publish refused over one new could-not-look place, my `load_now`. I'm making it raise and letting the caller state the cause, then publishing again.",
+    "line": 148
+   },
+   {
+    "who": "agent",
+    "text": "Archmagi's List Pipeline is working pipeline items now, capability items first. What holds the rest is machine load (28 to 41 since 8:59 AM PST; the line is 28), not a limit in the code [measured]. The item is closed, and both fixes are live in the dispatch clone.",
+    "line": 171
+   }
+  ],
+  "project_state": "The project has four mods at in-game acceptance and over a thousand open non-mod backlog items, while Archmagi's newly fixed List Pipeline is now running capability-building pipeline items first and is currently throttled only by high machine load."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:33:27-0800",
+ "seconds": 61.0,
+ "state": "good"
+}

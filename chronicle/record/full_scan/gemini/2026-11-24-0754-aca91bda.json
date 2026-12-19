@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0754-aca91bda",
+ "record_path": "conversations/2026-11-24-0754-aca91bda.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:06:52-0800",
+   "seconds": 77.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5b4563a66282455fd6b8026f5c57ee67ca72382980a231820fb5a60fe0cf1ead",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"42 reviews and rereads, 167 findings Codex called Problems [measured]. I fixed about 75 [guess ~75%]; most of the rest are polish lines. First three reviews: 13 findings, 4 significant; Codex over-calls rare inputs. My rereads of GSS, FlowWorks and EK fixes found regressions in all three.\",\n      \"line\": 568\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Another run wrote to the same `/tmp/pub3.log`, so I misread its \\\"PUBLISHED\\\" line. My bundle has not landed. I'm publishing again with logs under my own folder.\",\n      \"line\": 317\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"3. **Moat escape:** vanilla's collision recovery moves a held pawn past our step veto. Two Codex readings agree and I confirmed the code; the moat run landed the fix (`3944c20b4c`).\",\n      \"line\": 575\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 30,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Spending remaining Codex token allowance\",\n    \"Mod and pipeline code reviews\",\n    \"Landing mod and pipeline fixes\",\n    \"Codex builder lane ticket runs\",\n    \"Junk sprite art generation and judging\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"All four Lukas turns are program-generated: a detached-helper launch brief outside any window and three cross-session messages from other agents.\",\n    \"line\": 131\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Signed in, 47% left [measured 11:56 PM]. I'm writing the review driver now, then starting the mod and pipeline reviews in parallel.\",\n      \"line\": 205\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Five Codex jobs are running (FlowWorks and Pyrelands merges, SteveDesktop lane, Dispatch, calm map). I'm writing the progress note while they work.\",\n      \"line\": 426\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Codex went from 47% left (Mon 11:56 PM) to 21% left (Tue 5:16 AM; resets 1:35 PM) [measured]. 21% is unspent, and the item is open with a `LEFT OPEN` note so a fresh session continues the builder lane.\",\n      \"line\": 566\n    }\n  ],\n  \"project_state\": \"An autonomous multi-agent pipeline is running overnight in parallel across four RimWorld mods (Gimme Some Slack, FlowWorks, Pyrelands, Explosive Knockback) and its own tooling, spending remaining Codex allowance on 42 code reviews, dozens of landed mod and pipeline fixes, builder-lane tickets, and junk sprite art while coordinating around active mod visits.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c18e6e9eebf4597ffd05c820bd0d60c7f758cdd57002c895f71d4bbcbdc53218",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "42 reviews and rereads, 167 findings Codex called Problems [measured]. I fixed about 75 [guess ~75%]; most of the rest are polish lines. First three reviews: 13 findings, 4 significant; Codex over-calls rare inputs. My rereads of GSS, FlowWorks and EK fixes found regressions in all three.",
+    "line": 568
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Another run wrote to the same `/tmp/pub3.log`, so I misread its \"PUBLISHED\" line. My bundle has not landed. I'm publishing again with logs under my own folder.",
+    "line": 317
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "3. **Moat escape:** vanilla's collision recovery moves a held pawn past our step veto. Two Codex readings agree and I confirmed the code; the moat run landed the fix (`3944c20b4c`).",
+    "line": 575
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 20,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Spending remaining Codex token allowance",
+   "Mod and pipeline code reviews",
+   "Landing mod and pipeline fixes",
+   "Codex builder lane ticket runs",
+   "Junk sprite art generation and judging"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All four Lukas turns are program-generated: a detached-helper launch brief outside any window and three cross-session messages from other agents.",
+   "line": 131
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Signed in, 47% left [measured 11:56 PM]. I'm writing the review driver now, then starting the mod and pipeline reviews in parallel.",
+    "line": 205
+   },
+   {
+    "who": "agent",
+    "text": "Five Codex jobs are running (FlowWorks and Pyrelands merges, SteveDesktop lane, Dispatch, calm map). I'm writing the progress note while they work.",
+    "line": 426
+   },
+   {
+    "who": "agent",
+    "text": "Codex went from 47% left (Mon 11:56 PM) to 21% left (Tue 5:16 AM; resets 1:35 PM) [measured]. 21% is unspent, and the item is open with a `LEFT OPEN` note so a fresh session continues the builder lane.",
+    "line": 566
+   }
+  ],
+  "project_state": "An autonomous multi-agent pipeline is running overnight in parallel across four RimWorld mods (Gimme Some Slack, FlowWorks, Pyrelands, Explosive Knockback) and its own tooling, spending remaining Codex allowance on 42 code reviews, dozens of landed mod and pipeline fixes, builder-lane tickets, and junk sprite art while coordinating around active mod visits."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:06:52-0800",
+ "seconds": 77.3,
+ "state": "good"
+}

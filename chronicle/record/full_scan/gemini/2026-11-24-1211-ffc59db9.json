@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1211-ffc59db9",
+ "record_path": "conversations/2026-11-24-1211-ffc59db9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:18:47-0800",
+   "seconds": 61.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4d90dc6df5e81c236c72ec823a157701ab1af0dc936a6265289f31ecc629f55e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"3. **Certificate:** it had gone stale on one offline check (`T_SITE`), so I reran it. It reads OK for 16 bars, published `314b0e5500`.\",\n      \"line\": 214\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Pyrelands is now at the walk brief (Stage 7), published `a7d1d9e0ff`, and this item is closed. In-game visit 8 reads met, 40 of 40 checks PASS on the walk build. [measured]\",\n      \"line\": 210\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands Stage 6 steward run\",\n    \"Reviewing fire-hawk ember mod fix\",\n    \"In-game visit 8 test audit\",\n    \"Advancing Pyrelands to walk brief\",\n    \"Refreshing stale offline certificate check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_EIGHT_FAILURES_BACK.det (your cwd).\",\n    \"line\": 108\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've read the fire-hawk fix and its before/after test. It looks sound. I'm now checking the sitting's test edits and whether the walk build can be read, before I write the review.\",\n      \"line\": 187\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands is now at the walk brief (Stage 7), published `a7d1d9e0ff`, and this item is closed. In-game visit 8 reads met, 40 of 40 checks PASS on the walk build. [measured]\",\n      \"line\": 210\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"4. **Seen once, not fixed:** the 04:14 PST reading called Pyrelands not deployed. The mod folder it loads from was present when I listed it, and the 04:20 reading was normal. The cause is unknown, and it is recorded in the ledger note.\",\n      \"line\": 215\n    }\n  ],\n  \"project_state\": \"Pyrelands has passed Stage 6 in-game acceptance (visit 8, 40 of 40 checks passing, 16-bar certificate refreshed) after a fresh review cleared its fire-hawk fix, advancing the mod to Stage 7 (walk brief) for the next Dispatch tick.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b352367a4f6512b092bb5b6755e0742a03c9f9a6423bfd95187ae8ca45dabd43",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "3. **Certificate:** it had gone stale on one offline check (`T_SITE`), so I reran it. It reads OK for 16 bars, published `314b0e5500`.",
+    "line": 214
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands is now at the walk brief (Stage 7), published `a7d1d9e0ff`, and this item is closed. In-game visit 8 reads met, 40 of 40 checks PASS on the walk build. [measured]",
+    "line": 210
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 6 steward run",
+   "Reviewing fire-hawk ember mod fix",
+   "In-game visit 8 test audit",
+   "Advancing Pyrelands to walk brief",
+   "Refreshing stale offline certificate check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_EIGHT_FAILURES_BACK.det (your cwd).",
+   "line": 108
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I've read the fire-hawk fix and its before/after test. It looks sound. I'm now checking the sitting's test edits and whether the walk build can be read, before I write the review.",
+    "line": 187
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands is now at the walk brief (Stage 7), published `a7d1d9e0ff`, and this item is closed. In-game visit 8 reads met, 40 of 40 checks PASS on the walk build. [measured]",
+    "line": 210
+   },
+   {
+    "who": "agent",
+    "text": "4. **Seen once, not fixed:** the 04:14 PST reading called Pyrelands not deployed. The mod folder it loads from was present when I listed it, and the 04:20 reading was normal. The cause is unknown, and it is recorded in the ledger note.",
+    "line": 215
+   }
+  ],
+  "project_state": "Pyrelands has passed Stage 6 in-game acceptance (visit 8, 40 of 40 checks passing, 16-bar certificate refreshed) after a fresh review cleared its fire-hawk fix, advancing the mod to Stage 7 (walk brief) for the next Dispatch tick."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:18:47-0800",
+ "seconds": 61.2,
+ "state": "good"
+}

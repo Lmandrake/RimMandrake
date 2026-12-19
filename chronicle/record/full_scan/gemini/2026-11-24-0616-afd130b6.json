@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0616-afd130b6",
+ "record_path": "conversations/2026-11-24-0616-afd130b6.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:00:53-0800",
+   "seconds": 51.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4c9ca6b5f5764d9756feae4aa226343ca2e68094e7499c63e0a3165769ada8df",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The module is built and the acceptance script reads 16/16; I am now fixing my own selftest's fixture ledger and then planting the faults the item lists.\", \"line\": 98},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Reading the launcher and the run records to learn how a blind role can be recognised at launch; the `start` write is still landing (machine load 47).\", \"line\": 84},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"1. **Built and published** at `d780aa666ffd`. The list lane's program closed the item by its outcome check; acceptance reads PASS 16/16 [measured].\", \"line\": 144}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"item history packets in briefs\",\n  \"withholding packets from blind roles\",\n  \"planted fault and acceptance testing\",\n  \"live brief rollout verification\",\n  \"already-done run census baseline\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PASTE_ITEM_HISTORY_INTO_BRIEFS_1503_SHOWS_CUT.det (your cwd).\",\n  \"line\": 39\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Reading the launcher and the run records to learn how a blind role can be recognised at launch; the `start` write is still landing (machine load 47).\", \"line\": 84},\n  {\"who\": \"agent\", \"text\": \"All 30 planted faults are caught. Next: one narrow fresh read of the four fixes, then publish.\", \"line\": 112},\n  {\"who\": \"agent\", \"text\": \"3. **Seen live since 11:01 PM PST** [measured]: one real maker brief carries the packet, and one real steward brief carries none. Both paths are on the item.\", \"line\": 146}\n ],\n \"project_state\": \"The project is operating an automated detached-agent work pipeline under heavy load, and this session shipped, fault-tested, and verified live item-history packets in launcher briefs (withheld from blind and steward roles) alongside a baseline census script for future measurement.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b195cdadd3237fa4d4fb9d870ab7aac8127280965c4fb5e8ab28347ab4143cba",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The module is built and the acceptance script reads 16/16; I am now fixing my own selftest's fixture ledger and then planting the faults the item lists.",
+    "line": 98
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Reading the launcher and the run records to learn how a blind role can be recognised at launch; the `start` write is still landing (machine load 47).",
+    "line": 84
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "1. **Built and published** at `d780aa666ffd`. The list lane's program closed the item by its outcome check; acceptance reads PASS 16/16 [measured].",
+    "line": 144
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "item history packets in briefs",
+   "withholding packets from blind roles",
+   "planted fault and acceptance testing",
+   "live brief rollout verification",
+   "already-done run census baseline"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PASTE_ITEM_HISTORY_INTO_BRIEFS_1503_SHOWS_CUT.det (your cwd).",
+   "line": 39
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the launcher and the run records to learn how a blind role can be recognised at launch; the `start` write is still landing (machine load 47).",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "All 30 planted faults are caught. Next: one narrow fresh read of the four fixes, then publish.",
+    "line": 112
+   },
+   {
+    "who": "agent",
+    "text": "3. **Seen live since 11:01 PM PST** [measured]: one real maker brief carries the packet, and one real steward brief carries none. Both paths are on the item.",
+    "line": 146
+   }
+  ],
+  "project_state": "The project is operating an automated detached-agent work pipeline under heavy load, and this session shipped, fault-tested, and verified live item-history packets in launcher briefs (withheld from blind and steward roles) alongside a baseline census script for future measurement."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:00:53-0800",
+ "seconds": 51.6,
+ "state": "good"
+}

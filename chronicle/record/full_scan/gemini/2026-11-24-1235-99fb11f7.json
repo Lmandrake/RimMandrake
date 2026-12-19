@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1235-99fb11f7",
+ "record_path": "conversations/2026-11-24-1235-99fb11f7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:19:58-0800",
+   "seconds": 62.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c6020ed5698c1f37bdc04abcc05d56aa256afbfc0bd2a2c8dccff58cca3b7f2f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"1. **Brief:** `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\Pyrelands\\\\version\\\\walk_brief\\\\arrival_1.md` (`2a72f586b8`). All 40 in-game checks count on the walk build, and ArchBig's Mods folder matches it [measured]. No raid bar is open, no bar moved to the next version, and no fix reader is owed.\",\n      \"line\": 230\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"3. **FOR THE CONDUCTOR, herds in a heap:** Creature Behaviors' shade dash sends every animal to the same cell (seven on one cell in the walk save). I filed `RIMMANDRAKE_SPREAD_SHADE_DASH_SEVEN_ANIMALS_ON_ONE_CELL`, recommended for Polish. Its acceptance script also fails on the present save.\",\n      \"line\": 232\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Pyrelands 0.1.0 is now at Stage 8, his live walk (`e233951dd0`), and this item is closed. The walk save should be restaged before he opens it.\",\n      \"line\": 228\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands Stage 7 walk brief\",\n    \"Maturation pipeline steward run\",\n    \"Walk save XML inspection\",\n    \"Shade dash and Tutor sky defects\",\n    \"Advancing Pyrelands to Stage 8\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Turn 1 is an automated detached steward launch brief (\\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\") and turn 2 is a <task-notification>.\",\n    \"line\": 102\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm gathering evidence for the Pyrelands walk brief. The visit 8 record and save are read, and next I check the open items and what is really on the save's map.\",\n      \"line\": 181\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands 0.1.0 is now at Stage 8, his live walk (`e233951dd0`), and this item is closed. The walk save should be restaged before he opens it.\",\n      \"line\": 228\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"3. **FOR THE CONDUCTOR, herds in a heap:** Creature Behaviors' shade dash sends every animal to the same cell (seven on one cell in the walk save). I filed `RIMMANDRAKE_SPREAD_SHADE_DASH_SEVEN_ANIMALS_ON_ONE_CELL`, recommended for Polish. Its acceptance script also fails on the present save.\",\n      \"line\": 232\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 has passed all 40 in-game checks and advanced through an automated maturation steward run to Stage 8 (Lukas's live walk), though its walk save needs restaging for a clear-sky Tutor storyteller, clustered ullai, shade-dash animal piling, and an unmeasured grass-under-ash defect.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c2ddd680ee7da27ef8215ab6f95e6b8199cd88446d16dbafcae27874923a29fb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "1. **Brief:** `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\Pyrelands\\version\\walk_brief\\arrival_1.md` (`2a72f586b8`). All 40 in-game checks count on the walk build, and ArchBig's Mods folder matches it [measured]. No raid bar is open, no bar moved to the next version, and no fix reader is owed.",
+    "line": 230
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "3. **FOR THE CONDUCTOR, herds in a heap:** Creature Behaviors' shade dash sends every animal to the same cell (seven on one cell in the walk save). I filed `RIMMANDRAKE_SPREAD_SHADE_DASH_SEVEN_ANIMALS_ON_ONE_CELL`, recommended for Polish. Its acceptance script also fails on the present save.",
+    "line": 232
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands 0.1.0 is now at Stage 8, his live walk (`e233951dd0`), and this item is closed. The walk save should be restaged before he opens it.",
+    "line": 228
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 7 walk brief",
+   "Maturation pipeline steward run",
+   "Walk save XML inspection",
+   "Shade dash and Tutor sky defects",
+   "Advancing Pyrelands to Stage 8"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Turn 1 is an automated detached steward launch brief (\"You are a DETACHED helper: you run in your own systemd unit, outside any window\") and turn 2 is a <task-notification>.",
+   "line": 102
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm gathering evidence for the Pyrelands walk brief. The visit 8 record and save are read, and next I check the open items and what is really on the save's map.",
+    "line": 181
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands 0.1.0 is now at Stage 8, his live walk (`e233951dd0`), and this item is closed. The walk save should be restaged before he opens it.",
+    "line": 228
+   },
+   {
+    "who": "agent",
+    "text": "3. **FOR THE CONDUCTOR, herds in a heap:** Creature Behaviors' shade dash sends every animal to the same cell (seven on one cell in the walk save). I filed `RIMMANDRAKE_SPREAD_SHADE_DASH_SEVEN_ANIMALS_ON_ONE_CELL`, recommended for Polish. Its acceptance script also fails on the present save.",
+    "line": 232
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 has passed all 40 in-game checks and advanced through an automated maturation steward run to Stage 8 (Lukas's live walk), though its walk save needs restaging for a clear-sky Tutor storyteller, clustered ullai, shade-dash animal piling, and an unmeasured grass-under-ash defect."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:19:58-0800",
+ "seconds": 62.9,
+ "state": "good"
+}

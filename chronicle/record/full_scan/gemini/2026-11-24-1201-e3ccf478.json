@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1201-e3ccf478",
+ "record_path": "conversations/2026-11-24-1201-e3ccf478.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:17:46-0800",
+   "seconds": 62.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b788f7de27cde1922f74eed87db386505ff6b36a78b898c8fea1e90fa708a6df",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **False pause:** `edddd2f2d5`. A visit folder holding only lane rows now still owes its driver. Tests were red on the parent and green on the fix, and a planted fault was caught.\", \"line\": 188},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The item is closed. One last check: `T_ROSTER` failed at 600.97 s, which looks like a timeout rather than a real failure, and it's what the program acts on next.\", \"line\": 170},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Certificate:** `03b6d2019a`. I ran it again in my own clone, with no tokens, so no builder launches on that false red. All 53 bars are certified. [measured]\", \"line\": 190}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks false pipeline pause\",\n  \"visit folder exit block bug\",\n  \"stage copy timeout limit fix\",\n  \"certificate rerun and game locks\",\n  \"coverage judge calibration reset\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_UNPAUSE_FLOWWORKS_VISIT_TEN_SUMMARY_HAS_NO_EXIT_BLOCK.det (your cwd).\",\n  \"line\": 67\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both tests fail on the parent. Now the fix.\",\n   \"line\": 146\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The item is closed. One last check: `T_ROSTER` failed at 600.97 s, which looks like a timeout rather than a real failure, and it's what the program acts on next.\",\n   \"line\": 170\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The false pause on FlowWorks is fixed and published, but visit 10 has not launched yet. Both Archmagi games are in use, so it now waits for one to free up.\",\n   \"line\": 184\n  }\n ],\n \"project_state\": \"The project's automated testing and certification pipeline had two false-failure bugs fixed and all 53 certificate bars certified by a detached helper, leaving FlowWorks visit 10 queued for a free Archmagi game instance while a separate coverage-judge recalibration ticket remains open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "48a0a51d64df48e3297f3b0d2e7d9df1aa3ad83e42992184989359df92152bfc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **False pause:** `edddd2f2d5`. A visit folder holding only lane rows now still owes its driver. Tests were red on the parent and green on the fix, and a planted fault was caught.",
+    "line": 188
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The item is closed. One last check: `T_ROSTER` failed at 600.97 s, which looks like a timeout rather than a real failure, and it's what the program acts on next.",
+    "line": 170
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Certificate:** `03b6d2019a`. I ran it again in my own clone, with no tokens, so no builder launches on that false red. All 53 bars are certified. [measured]",
+    "line": 190
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks false pipeline pause",
+   "visit folder exit block bug",
+   "stage copy timeout limit fix",
+   "certificate rerun and game locks",
+   "coverage judge calibration reset"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_UNPAUSE_FLOWWORKS_VISIT_TEN_SUMMARY_HAS_NO_EXIT_BLOCK.det (your cwd).",
+   "line": 67
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both tests fail on the parent. Now the fix.",
+    "line": 146
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed. One last check: `T_ROSTER` failed at 600.97 s, which looks like a timeout rather than a real failure, and it's what the program acts on next.",
+    "line": 170
+   },
+   {
+    "who": "agent",
+    "text": "The false pause on FlowWorks is fixed and published, but visit 10 has not launched yet. Both Archmagi games are in use, so it now waits for one to free up.",
+    "line": 184
+   }
+  ],
+  "project_state": "The project's automated testing and certification pipeline had two false-failure bugs fixed and all 53 certificate bars certified by a detached helper, leaving FlowWorks visit 10 queued for a free Archmagi game instance while a separate coverage-judge recalibration ticket remains open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:17:46-0800",
+ "seconds": 62.4,
+ "state": "good"
+}

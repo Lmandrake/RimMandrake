@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1415-bccabcb2",
+ "record_path": "conversations/2026-11-24-1415-bccabcb2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:25:30-0800",
+   "seconds": 63.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e13ec1c1481bd9b6e3bbbc73f25f62ea3cface4e3c160d0a1c6ac5a42f5a3398",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Whole-file declarations would still have named 38 [measured]. So I let a check declare C# by class or member, or say `none`.\",\n      \"line\": 233\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The class and member tests are green at 94 of 94. Planted faults are running against that code now, and meanwhile I'm writing the Pyrelands declaration.\",\n      \"line\": 161\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The certificate was refused on 5 of 16 bars. I reran it and saw `T_SETTINGS_SWEEP_OFFLINE` go red on a planted fault. It now reads OK [measured].\",\n      \"line\": 255\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Pyrelands is **READY** to return to in-game acceptance, and visit 9 will run 18 checks instead of 40. The item is closed and everything is published. `./pipe on Pyrelands` is yours.\",\n      \"line\": 230\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands in-game check C# declarations\",\n    \"class and member rerun filtering\",\n    \"planted fault checker mutation testing\",\n    \"wrong declaration detection gap\",\n    \"Pyrelands visit 9 readiness audit\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DECLARE_PYRE_CHECKS_CSHARP_SO_TEN_RERUN_NOT_FORTY.det (your cwd).\",\n    \"line\": 68\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The class and member tests are green at 94 of 94. Planted faults are running against that code now, and meanwhile I'm writing the Pyrelands declaration.\",\n      \"line\": 161\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands is **READY** to return to in-game acceptance, and visit 9 will run 18 checks instead of 40. The item is closed and everything is published. `./pipe on Pyrelands` is yours.\",\n      \"line\": 230\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"3. **A wrong declaration is not caught by the decision.** I planted four, and it missed all four [measured].\",\n      \"line\": 250\n    }\n  ],\n  \"project_state\": \"The project is operating an automated Conductor-driven pipeline where Pyrelands had landed six post-visit-8 mod fixes, now has class- and member-level C# check declarations narrowing visit 9 from 40 to 18 checks, and is marked ready to resume in-game acceptance testing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "acbd751f74f522a0b8073f14a8befb44ffc02fd1dddaeabde70d8a711d7616f7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Whole-file declarations would still have named 38 [measured]. So I let a check declare C# by class or member, or say `none`.",
+    "line": 233
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The class and member tests are green at 94 of 94. Planted faults are running against that code now, and meanwhile I'm writing the Pyrelands declaration.",
+    "line": 161
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The certificate was refused on 5 of 16 bars. I reran it and saw `T_SETTINGS_SWEEP_OFFLINE` go red on a planted fault. It now reads OK [measured].",
+    "line": 255
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands is **READY** to return to in-game acceptance, and visit 9 will run 18 checks instead of 40. The item is closed and everything is published. `./pipe on Pyrelands` is yours.",
+    "line": 230
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands in-game check C# declarations",
+   "class and member rerun filtering",
+   "planted fault checker mutation testing",
+   "wrong declaration detection gap",
+   "Pyrelands visit 9 readiness audit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DECLARE_PYRE_CHECKS_CSHARP_SO_TEN_RERUN_NOT_FORTY.det (your cwd).",
+   "line": 68
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The class and member tests are green at 94 of 94. Planted faults are running against that code now, and meanwhile I'm writing the Pyrelands declaration.",
+    "line": 161
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands is **READY** to return to in-game acceptance, and visit 9 will run 18 checks instead of 40. The item is closed and everything is published. `./pipe on Pyrelands` is yours.",
+    "line": 230
+   },
+   {
+    "who": "agent",
+    "text": "3. **A wrong declaration is not caught by the decision.** I planted four, and it missed all four [measured].",
+    "line": 250
+   }
+  ],
+  "project_state": "The project is operating an automated Conductor-driven pipeline where Pyrelands had landed six post-visit-8 mod fixes, now has class- and member-level C# check declarations narrowing visit 9 from 40 to 18 checks, and is marked ready to resume in-game acceptance testing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:25:30-0800",
+ "seconds": 63.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0930-b7a672c3",
+ "record_path": "conversations/2026-11-24-0930-b7a672c3.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:12:24-0800",
+   "seconds": 61.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2489c92f531592565ad738db899003ad0f3f7848bb165ce7742631a05594d547",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The code for every part is written. Now I'm writing the test file, one test per promise, then I'll run it against the parent to see it red.\", \"line\": 217},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"3. **My faults, fixed [measured]:** SteveDesktop lacked Cherry Picker, so 13 early rows counted nothing and 10 hid good ones; I corrected them and installed it on both games. My rows also held up FlowWorks visit 10's driver; another run fixed that (`edddd2f2d5`).\", \"line\": 320},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Stage 6 checks now go to Steve1 and Steve2 by program, and the results land in the visits. Published `5f4ab7002d`; the item is open for you with this report as its note.\", \"line\": 307}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Routing Stage 6 checks to SteveDesktop\",\n  \"Script-based testq block generation\",\n  \"Fixing guard refill duplicate runs\",\n  \"Running UNRUN live mod checks\",\n  \"Installing Cherry Picker on SteveDesktop\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The only Lukas turn is a program-generated detached helper brief (\\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\").\",\n  \"line\": 112\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"> \\\"Check Steve desktop. Is it productivelynhelping to close items too? Especially its own items I hope?\\\"\",\n   \"line\": 25\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A filler bug is confirmed and fixed with its test: the filler gave Steve1 the chains that Steve2 was still running. I'm finishing the test sweep before I publish.\",\n   \"line\": 238\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Stage 6 checks now go to Steve1 and Steve2 by program, and the results land in the visits. Published `5f4ab7002d`; the item is open for you with this report as its note.\",\n   \"line\": 307\n  }\n ],\n \"project_state\": \"Four RimWorld mods are in Stage 6 in-game acceptance under an automated multi-machine test pipeline, which can now dispatch script-based Stage 6 checks to SteveDesktop's two RimWorld instances and land their results in visit records, though some live checks still fail or cannot look and guard reruns still over-trigger on whole-mod hashes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fc9c3d627138975d3079d0aed89916c1ecec27cdacd5d01bcbac76cabaf8e895",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The code for every part is written. Now I'm writing the test file, one test per promise, then I'll run it against the parent to see it red.",
+    "line": 217
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "3. **My faults, fixed [measured]:** SteveDesktop lacked Cherry Picker, so 13 early rows counted nothing and 10 hid good ones; I corrected them and installed it on both games. My rows also held up FlowWorks visit 10's driver; another run fixed that (`edddd2f2d5`).",
+    "line": 320
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Stage 6 checks now go to Steve1 and Steve2 by program, and the results land in the visits. Published `5f4ab7002d`; the item is open for you with this report as its note.",
+    "line": 307
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Routing Stage 6 checks to SteveDesktop",
+   "Script-based testq block generation",
+   "Fixing guard refill duplicate runs",
+   "Running UNRUN live mod checks",
+   "Installing Cherry Picker on SteveDesktop"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a program-generated detached helper brief (\"You are a DETACHED helper: you run in your own systemd unit, outside any window\").",
+   "line": 112
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "> \"Check Steve desktop. Is it productivelynhelping to close items too? Especially its own items I hope?\"",
+    "line": 25
+   },
+   {
+    "who": "agent",
+    "text": "A filler bug is confirmed and fixed with its test: the filler gave Steve1 the chains that Steve2 was still running. I'm finishing the test sweep before I publish.",
+    "line": 238
+   },
+   {
+    "who": "agent",
+    "text": "Stage 6 checks now go to Steve1 and Steve2 by program, and the results land in the visits. Published `5f4ab7002d`; the item is open for you with this report as its note.",
+    "line": 307
+   }
+  ],
+  "project_state": "Four RimWorld mods are in Stage 6 in-game acceptance under an automated multi-machine test pipeline, which can now dispatch script-based Stage 6 checks to SteveDesktop's two RimWorld instances and land their results in visit records, though some live checks still fail or cannot look and guard reruns still over-trigger on whole-mod hashes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:12:24-0800",
+ "seconds": 61.8,
+ "state": "good"
+}

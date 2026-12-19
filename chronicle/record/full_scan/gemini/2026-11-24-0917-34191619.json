@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0917-34191619",
+ "record_path": "conversations/2026-11-24-0917-34191619.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:11:22-0800",
+   "seconds": 78.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d9b0cb1f01c6da4b35e39dd6aab8bb2469f188236cf66e80af543bbfc153b838",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Reading is done. I'm now writing the smaller scenes into the held mods that aren't locked: Contagion, PyrelandsMechanics, Cauldron, FeverWood, GelatinousSlime and Stillsand.\",\n      \"line\": 217\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"WHAT is being actually tested here? Should it even be tested? And if so, what's the MINIMUM test necessary to show it? This seems needlessly ornate and clearly doesn't work. Let's please learn from this!\",\n      \"line\": 97\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"**Fixed, text only:** 22 scenes rewritten and 22 added in the six unlocked held mods. Scene validation found no new errors; 4 related selftests pass.\",\n      \"line\": 256\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"auditing oversized mod test scenes\",\n    \"splitting held mod scenes\",\n    \"filing per-mod rimflow tickets\",\n    \"minimum test design principles\",\n    \"conductor ruling refusal on bars\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 110\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"WHAT is being actually tested here? Should it even be tested? And if so, what's the MINIMUM test necessary to show it? This seems needlessly ornate and clearly doesn't work. Let's please learn from this!\",\n      \"line\": 97\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The tool reserves that ruling for the Conductor window, so I'm not routing around it. I'll read the refusal in full, then put the act before the Conductor in a plain note.\",\n      \"line\": 238\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Fixed, text only:** 22 scenes rewritten and 22 added in the six unlocked held mods. Scene validation found no new errors; 4 related selftests pass.\",\n      \"line\": 256\n    }\n  ],\n  \"project_state\": \"Across eleven RimWorld mods beyond Pyrelands, oversized test scenes had been failing heavily in-game, so a detached helper audited them, rewrote scenes as text across six unlocked held mods, and filed tickets while the three in-game mods stayed busy with live runs and all new scenes remained uncoded and unrun.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0301800917d0c076180d28466649b5337e366885d01eaa03296395014ae5368c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Reading is done. I'm now writing the smaller scenes into the held mods that aren't locked: Contagion, PyrelandsMechanics, Cauldron, FeverWood, GelatinousSlime and Stillsand.",
+    "line": 217
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "WHAT is being actually tested here? Should it even be tested? And if so, what's the MINIMUM test necessary to show it? This seems needlessly ornate and clearly doesn't work. Let's please learn from this!",
+    "line": 97
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**Fixed, text only:** 22 scenes rewritten and 22 added in the six unlocked held mods. Scene validation found no new errors; 4 related selftests pass.",
+    "line": 256
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "auditing oversized mod test scenes",
+   "splitting held mod scenes",
+   "filing per-mod rimflow tickets",
+   "minimum test design principles",
+   "conductor ruling refusal on bars"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 110
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "WHAT is being actually tested here? Should it even be tested? And if so, what's the MINIMUM test necessary to show it? This seems needlessly ornate and clearly doesn't work. Let's please learn from this!",
+    "line": 97
+   },
+   {
+    "who": "agent",
+    "text": "The tool reserves that ruling for the Conductor window, so I'm not routing around it. I'll read the refusal in full, then put the act before the Conductor in a plain note.",
+    "line": 238
+   },
+   {
+    "who": "agent",
+    "text": "**Fixed, text only:** 22 scenes rewritten and 22 added in the six unlocked held mods. Scene validation found no new errors; 4 related selftests pass.",
+    "line": 256
+   }
+  ],
+  "project_state": "Across eleven RimWorld mods beyond Pyrelands, oversized test scenes had been failing heavily in-game, so a detached helper audited them, rewrote scenes as text across six unlocked held mods, and filed tickets while the three in-game mods stayed busy with live runs and all new scenes remained uncoded and unrun."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:11:22-0800",
+ "seconds": 78.0,
+ "state": "good"
+}

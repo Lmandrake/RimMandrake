@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1607-c29a44a8",
+ "record_path": "conversations/2026-11-24-1607-c29a44a8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:32:18-0800",
+   "seconds": 58.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "11e73bdec79c119a4fcdf87777aed1b27631b403d2695c0a548601ff21994631",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Sweep done; now making the edits: ruling text, CLAUDE.md line, Pyrelands, the six held mods, Slack, roles, then checking that no in-game check gets re-run by them.\", \"line\": 163},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"\\\"Does this play well over a season\\\" is NOT an acceptance test, that is play testing well beyond acceptance testing. Not even appropriate for a human walk-through.\", \"line\": 17},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The ruling is enacted, published and closed (`dd9c8c959e`, `3412b982a2`, `00c31f8bd8`). Season-long play is off every live walk line my search found, except the leftovers named below. No game was driven.\", \"line\": 207}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Season-long play as play testing\",\n  \"Removing long-play walk claims\",\n  \"Auditing fifteen reworded bar leaves\",\n  \"Updating standing rulings and rules\",\n  \"Pyrelands and six held mods\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached helper of the Conductor. Start no helpers of your own. Do not drive a game. Do not stop any run.\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"\\\"Does this play well over a season\\\" is NOT an acceptance test, that is play testing well beyond acceptance testing. Not even appropriate for a human walk-through.\",\n   \"line\": 17\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Sweep done; now making the edits: ruling text, CLAUDE.md line, Pyrelands, the six held mods, Slack, roles, then checking that no in-game check gets re-run by them.\",\n   \"line\": 163\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The ruling is enacted, published and closed (`dd9c8c959e`, `3412b982a2`, `00c31f8bd8`). Season-long play is off every live walk line my search found, except the leftovers named below. No game was driven.\",\n   \"line\": 207\n  }\n ],\n \"project_state\": \"The multi-mod RimWorld project is refining its automated acceptance-testing pipeline across Pyrelands, FlowWorks, Gimme Some Slack, and six held mods, enacting an owner ruling that removes season-long play from acceptance bars and human walk-throughs while leaving specific long-play bars and fifteen previously reworded acceptance leaves for Conductor review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b3b42bd803683aa2d195b97a6c9263a435fa03ead3a55e39fe334a6348c7d15d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Sweep done; now making the edits: ruling text, CLAUDE.md line, Pyrelands, the six held mods, Slack, roles, then checking that no in-game check gets re-run by them.",
+    "line": 163
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "\"Does this play well over a season\" is NOT an acceptance test, that is play testing well beyond acceptance testing. Not even appropriate for a human walk-through.",
+    "line": 17
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The ruling is enacted, published and closed (`dd9c8c959e`, `3412b982a2`, `00c31f8bd8`). Season-long play is off every live walk line my search found, except the leftovers named below. No game was driven.",
+    "line": 207
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Season-long play as play testing",
+   "Removing long-play walk claims",
+   "Auditing fifteen reworded bar leaves",
+   "Updating standing rulings and rules",
+   "Pyrelands and six held mods"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the Conductor. Start no helpers of your own. Do not drive a game. Do not stop any run.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "\"Does this play well over a season\" is NOT an acceptance test, that is play testing well beyond acceptance testing. Not even appropriate for a human walk-through.",
+    "line": 17
+   },
+   {
+    "who": "agent",
+    "text": "Sweep done; now making the edits: ruling text, CLAUDE.md line, Pyrelands, the six held mods, Slack, roles, then checking that no in-game check gets re-run by them.",
+    "line": 163
+   },
+   {
+    "who": "agent",
+    "text": "The ruling is enacted, published and closed (`dd9c8c959e`, `3412b982a2`, `00c31f8bd8`). Season-long play is off every live walk line my search found, except the leftovers named below. No game was driven.",
+    "line": 207
+   }
+  ],
+  "project_state": "The multi-mod RimWorld project is refining its automated acceptance-testing pipeline across Pyrelands, FlowWorks, Gimme Some Slack, and six held mods, enacting an owner ruling that removes season-long play from acceptance bars and human walk-throughs while leaving specific long-play bars and fifteen previously reworded acceptance leaves for Conductor review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:32:18-0800",
+ "seconds": 58.1,
+ "state": "good"
+}

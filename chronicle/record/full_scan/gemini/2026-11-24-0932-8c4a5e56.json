@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0932-8c4a5e56",
+ "record_path": "conversations/2026-11-24-0932-8c4a5e56.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:13:10-0800",
+   "seconds": 83.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "15c1971d247caa27a145368502296b6679bab7ee319f030ba059a72b0cd0e3bc",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"So I would propose we retire big-mod-list testing at this time. It is for a later game testing phase we haven't reached yet (every mod has v0.3.0 or so, approximately). That would free up huge resources that are bogging us down.\",\n   \"line\": 2098\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, the six Pyrelands fixes landed at about 4:50 AM PST, and the landing exposed a pipeline defect. I started its fix. Nothing needs you.\",\n   \"line\": 687\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"\\\"Does this play well over a season\\\" is NOT an acceptance test, that is play testing well beyond acceptance testing. Not even appropriate for a human walk-through.\",\n   \"line\": 1643\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **139 tickets filed; 177 closed and 60 superseded.** Drops are not counted in that figure. So the night ended more than it opened, which is your Droidworks condition met for one night.\",\n   \"line\": 1690\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 65,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight pipeline orchestration and fixes\",\n  \"Mod in-game acceptance visits\",\n  \"SteveDesktop test lane integration\",\n  \"Retiring full mod list testing\",\n  \"STE trial for helper briefs\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am back at the keyboard. How can I help?\",\n  \"line\": 1497\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"\\\"Does this play well over a season\\\" is NOT an acceptance test, that is play testing well beyond acceptance testing. Not even appropriate for a human walk-through.\",\n   \"line\": 1643\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"So I would propose we retire big-mod-list testing at this time. It is for a later game testing phase we haven't reached yet (every mod has v0.3.0 or so, approximately). That would free up huge resources that are bogging us down.\",\n   \"line\": 2098\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"That is how planned work gets lost: the ticket reads closed, and the remainder lives in a message nobody reads again. Tonight I caught both by hand, which is the thing you do not want this window to be needed for.\",\n   \"line\": 1167\n  }\n ],\n \"project_state\": \"Four mods are progressing through or exiting in-game acceptance and Alpha Biomes has been retired, while an overnight pipeline push closed more tickets than it opened and Lukas simplified the workflow by ruling out season-long acceptance tests, retiring full-mod-list testing until later integration, and prioritizing solidifying pipeline capabilities across Archmagi and SteveDesktop.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3c25b7a99be2a812c76a2dfc147c964957402535ef5d3ea46a93105b9d16a556",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "So I would propose we retire big-mod-list testing at this time. It is for a later game testing phase we haven't reached yet (every mod has v0.3.0 or so, approximately). That would free up huge resources that are bogging us down.",
+    "line": 2098
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, the six Pyrelands fixes landed at about 4:50 AM PST, and the landing exposed a pipeline defect. I started its fix. Nothing needs you.",
+    "line": 687
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "\"Does this play well over a season\" is NOT an acceptance test, that is play testing well beyond acceptance testing. Not even appropriate for a human walk-through.",
+    "line": 1643
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **139 tickets filed; 177 closed and 60 superseded.** Drops are not counted in that figure. So the night ended more than it opened, which is your Droidworks condition met for one night.",
+    "line": 1690
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 20,
+   "pipeline": 65,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Overnight pipeline orchestration and fixes",
+   "Mod in-game acceptance visits",
+   "SteveDesktop test lane integration",
+   "Retiring full mod list testing",
+   "STE trial for helper briefs"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am back at the keyboard. How can I help?",
+   "line": 1497
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "\"Does this play well over a season\" is NOT an acceptance test, that is play testing well beyond acceptance testing. Not even appropriate for a human walk-through.",
+    "line": 1643
+   },
+   {
+    "who": "user",
+    "text": "So I would propose we retire big-mod-list testing at this time. It is for a later game testing phase we haven't reached yet (every mod has v0.3.0 or so, approximately). That would free up huge resources that are bogging us down.",
+    "line": 2098
+   },
+   {
+    "who": "agent",
+    "text": "That is how planned work gets lost: the ticket reads closed, and the remainder lives in a message nobody reads again. Tonight I caught both by hand, which is the thing you do not want this window to be needed for.",
+    "line": 1167
+   }
+  ],
+  "project_state": "Four mods are progressing through or exiting in-game acceptance and Alpha Biomes has been retired, while an overnight pipeline push closed more tickets than it opened and Lukas simplified the workflow by ruling out season-long acceptance tests, retiring full-mod-list testing until later integration, and prioritizing solidifying pipeline capabilities across Archmagi and SteveDesktop."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:13:10-0800",
+ "seconds": 83.6,
+ "state": "good"
+}

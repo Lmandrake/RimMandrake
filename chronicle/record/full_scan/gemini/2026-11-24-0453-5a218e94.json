@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0453-5a218e94",
+ "record_path": "conversations/2026-11-24-0453-5a218e94.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:56:34-0800",
+   "seconds": 86.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1d2aee765f41859b3f63c8578aa84e8e9d0247809c66f951dc44f8c35e06d7b7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- **Built:** `scene.open`, `s.run`, `s.raw`, `scene.tools`, help, `accept`, `explore` and `raw-census`. The other seven names refuse `NOT_BUILT` and name their ticket. The contract pages are in `src/RimMandrake/Utils/scene_contracts/`.\", \"line\": 251},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Live found a real fault the fake hid: `start_debug_game_ready` works only from the main menu, and the game stood on a map. Making the fake behave as the game does (red first), then fixing it.\", \"line\": 219},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The scene library skeleton is built, live-proven on ArchSmall, landed (`9610cf8230f6`, page `4c39433faee0`), and its item is closed.\", \"line\": 249}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Bridge v2 scene library skeleton\",\n  \"Offline selftests and planted faults\",\n  \"Live smoke tests on ArchSmall\",\n  \"Driver lock and main-menu fixes\",\n  \"Closing older bridge slice items\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single Lukas turn is a Conductor launch brief: \\\"You are a detached helper of the Conductor.\\\"\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Live found a real fault the fake hid: `start_debug_game_ready` works only from the main menu, and the game stood on a map. Making the fake behave as the game does (red first), then fixing it.\", \"line\": 219},\n  {\"who\": \"agent\", \"text\": \"The scene library skeleton is built, live-proven on ArchSmall, landed (`9610cf8230f6`, page `4c39433faee0`), and its item is closed.\", \"line\": 249},\n  {\"who\": \"agent\", \"text\": \"- **Offline:** 22 of 22 ticket checks, 22 of 22 other checks, 38 of 38 planted faults red, the ticket's four included [measured]. I wrote the tests beside the code, not before it; only the main-menu fix below was test-first.\", \"line\": 252}\n ],\n \"project_state\": \"The project is building out its Bridge v2 Python scene-testing pipeline under Design Version 0.1.0, with the scene library skeleton and `jawa/run_until` landed, the first slice and smoke run live-proven on ArchSmall, and remaining features like `scene.attach`, save marks, and cast taps still unbuilt.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0dd9dca85eef2c203b4a89c7ddbf9df6a8581955986c31ce39cd632160eefc78",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Built:** `scene.open`, `s.run`, `s.raw`, `scene.tools`, help, `accept`, `explore` and `raw-census`. The other seven names refuse `NOT_BUILT` and name their ticket. The contract pages are in `src/RimMandrake/Utils/scene_contracts/`.",
+    "line": 251
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Live found a real fault the fake hid: `start_debug_game_ready` works only from the main menu, and the game stood on a map. Making the fake behave as the game does (red first), then fixing it.",
+    "line": 219
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The scene library skeleton is built, live-proven on ArchSmall, landed (`9610cf8230f6`, page `4c39433faee0`), and its item is closed.",
+    "line": 249
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bridge v2 scene library skeleton",
+   "Offline selftests and planted faults",
+   "Live smoke tests on ArchSmall",
+   "Driver lock and main-menu fixes",
+   "Closing older bridge slice items"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single Lukas turn is a Conductor launch brief: \"You are a detached helper of the Conductor.\"",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Live found a real fault the fake hid: `start_debug_game_ready` works only from the main menu, and the game stood on a map. Making the fake behave as the game does (red first), then fixing it.",
+    "line": 219
+   },
+   {
+    "who": "agent",
+    "text": "The scene library skeleton is built, live-proven on ArchSmall, landed (`9610cf8230f6`, page `4c39433faee0`), and its item is closed.",
+    "line": 249
+   },
+   {
+    "who": "agent",
+    "text": "- **Offline:** 22 of 22 ticket checks, 22 of 22 other checks, 38 of 38 planted faults red, the ticket's four included [measured]. I wrote the tests beside the code, not before it; only the main-menu fix below was test-first.",
+    "line": 252
+   }
+  ],
+  "project_state": "The project is building out its Bridge v2 Python scene-testing pipeline under Design Version 0.1.0, with the scene library skeleton and `jawa/run_until` landed, the first slice and smoke run live-proven on ArchSmall, and remaining features like `scene.attach`, save marks, and cast taps still unbuilt."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:56:34-0800",
+ "seconds": 86.2,
+ "state": "good"
+}

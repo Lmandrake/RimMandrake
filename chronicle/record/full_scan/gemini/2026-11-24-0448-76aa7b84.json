@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0448-76aa7b84",
+ "record_path": "conversations/2026-11-24-0448-76aa7b84.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:55:08-0800",
+   "seconds": 82.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d72ccb3cc4c01946d288b88ff78be5b33b22bcafcdc7990a71e2fdc78b5bf56e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"I also made the 12-hour reboot run only while a fault or its driver was seen in 48 h.\", \"line\": 384},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"5. **Built:** two equal refusals stop that game; every pause names its end; a spoiled game goes down; ledger lines name the fault window; proof jobs reach their ticket. Four tests of the open forms are red, as they should be.\", \"line\": 386},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"SteveDesktop tickets please... really.. Do what's necessary. Let's get this done.\", \"line\": 30},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**The SteveDesktop ticket clean-up is done and the item is closed.** It landed as `2bda0d7ffc`, `767bcaeba9`, `2693bc7a1e`, `4018ff1ecf` and `8f36de95c6`.\", \"line\": 380}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 80,\n  \"hardware\": 20,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop ticket cleanup\",\n  \"root-cause form analysis\",\n  \"fault tracker consolidation\",\n  \"test queue reliability fixes\",\n  \"SteveDesktop maintenance and logins\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached helper of the Conductor. This instruction carries the owner's authority\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"SteveDesktop tickets please... really.. Do what's necessary. Let's get this done.\", \"line\": 30},\n  {\"who\": \"agent\", \"text\": \"I read the stale-lock fix as its owed fresh reader and found that it clears the lock too late. I'm writing the red test first.\", \"line\": 283},\n  {\"who\": \"agent\", \"text\": \"1. **Tickets:** 61 open before, 12 now [measured]. 20 are done, 15 ended or overtaken, and 17 now sit under a form's item.\", \"line\": 382}\n ],\n \"project_state\": \"After likely resolving SteveDesktop's audio-driver faults, the project consolidated its fault monitoring, landed several test-queue reliability fixes, and cut open SteveDesktop tickets from 61 to 12, though SteveDesktop's Claude logins are lapsed or expiring and need the owner to finish signing in.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "640ad7624f079a336580833bd2d63307e84b9e9b7c2edba66bee9bb70f1b5f1d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I also made the 12-hour reboot run only while a fault or its driver was seen in 48 h.",
+    "line": 384
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "5. **Built:** two equal refusals stop that game; every pause names its end; a spoiled game goes down; ledger lines name the fault window; proof jobs reach their ticket. Four tests of the open forms are red, as they should be.",
+    "line": 386
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "SteveDesktop tickets please... really.. Do what's necessary. Let's get this done.",
+    "line": 30
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**The SteveDesktop ticket clean-up is done and the item is closed.** It landed as `2bda0d7ffc`, `767bcaeba9`, `2693bc7a1e`, `4018ff1ecf` and `8f36de95c6`.",
+    "line": 380
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop ticket cleanup",
+   "root-cause form analysis",
+   "fault tracker consolidation",
+   "test queue reliability fixes",
+   "SteveDesktop maintenance and logins"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the Conductor. This instruction carries the owner's authority",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "SteveDesktop tickets please... really.. Do what's necessary. Let's get this done.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "I read the stale-lock fix as its owed fresh reader and found that it clears the lock too late. I'm writing the red test first.",
+    "line": 283
+   },
+   {
+    "who": "agent",
+    "text": "1. **Tickets:** 61 open before, 12 now [measured]. 20 are done, 15 ended or overtaken, and 17 now sit under a form's item.",
+    "line": 382
+   }
+  ],
+  "project_state": "After likely resolving SteveDesktop's audio-driver faults, the project consolidated its fault monitoring, landed several test-queue reliability fixes, and cut open SteveDesktop tickets from 61 to 12, though SteveDesktop's Claude logins are lapsed or expiring and need the owner to finish signing in."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:55:08-0800",
+ "seconds": 82.9,
+ "state": "good"
+}
