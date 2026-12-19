@@ -642,6 +642,8 @@ def t_a_reserved_account_burn_is_not_the_fleets():
     """An account that the plan holds at a 100% line (runs on its own config folder: the HanSolo reservations of
     2026-12-18) never takes the fleet and its burn never draws on the fleet's accounts, so it stays out of the fleet's
     burn (./acct forecast read 87.3 points with no account on 2026-12-19 from that burn alone, the fleet idle)."""
+    import account_live as AL
+    import account_usage as AU
     n = "a_reserved_account_burn_is_not_the_fleets"
     rows = {"steven": R(90, 100), "system": R(27, 100), "lukas": R(86, 100)}
     held = plan(lukas={"leave": 100})
@@ -656,6 +658,34 @@ def t_a_reserved_account_burn_is_not_the_fleets():
               for a, u0, d in (("lukas", 10, 1.0), ("system", 73, 0.0)) for k in range(7)]
     burn = AP.fleet_burn(series, NOW, 24, accounts=AP.fleet_accounts(held, f))
     check(n + ": the fleet's burn reads system's flat meter (0), not lukas's 1 point an hour", burn == 0.0, burn)
+    burn_all = AP.fleet_burn(series, NOW, 24, accounts=AP.fleet_accounts(BASE, f))
+    check(n + ": with no reservation the same series reads lukas's 1 point an hour", burn_all == 1.0, burn_all)
+    fresh(BASE, f)
+    rc, txt = acct("line", "lukas", "100", "--until-reset", "--why", "solo reservation")
+    temp_held = on_disk()
+    check(n + ": a temporary --until-reset 100% reservation over the standing step also leaves the fleet's accounts",
+          rc == 0 and AP.fleet_accounts(temp_held, f) == {"steven", "system"}, (rc, txt, AP.fleet_accounts(temp_held, f)))
+    with patch.dict(os.environ), contextlib.ExitStack() as stack:
+        os.environ.pop("RM_ACCOUNT_PLAN_FRAME", None)
+        stack.enter_context(patch.object(AL, "read", return_value={}))
+        stack.enter_context(patch.object(AL, "status_of", return_value={"live": "system"}))
+        stack.enter_context(patch.object(AU, "read_now", return_value={"accounts": rows}))
+        for name, result in (("live_detached_runs", []), ("read_markers", {}), ("switches", []),
+                             ("load_state", {}), ("burn_now", None)):
+            stack.enter_context(patch.object(ACT, name, return_value=result))
+        stack.enter_context(patch.object(AP, "series_rows", return_value=series))
+        stack.enter_context(patch.object(AP, "gather_meters", return_value={}))
+        stack.enter_context(patch.object(AP, "plan_store_rev", return_value=7))
+        with patch.object(AP, "load_plan", return_value=(temp_held, None)):
+            g_held = AP.gather(NOW)
+        with patch.object(AP, "load_plan", return_value=(BASE, None)):
+            g_base = AP.gather(NOW)
+        p_held = AP.frame_for_pass(ACT, rows, "system", NOW, {}, {}, False, [], None, temp_held)
+        p_base = AP.frame_for_pass(ACT, rows, "system", NOW, {}, {}, False, [], None, BASE)
+    check(n + ": gather wires fleet_accounts into fleet_burn (0 reserved, 1 unreserved)",
+          g_held["burn_h"] == 0.0 and g_base["burn_h"] == 1.0, (g_held["burn_h"], g_base["burn_h"]))
+    check(n + ": frame_for_pass wires fleet_accounts into fleet_burn (0 reserved, 1 unreserved)",
+          p_held["burn_h"] == 0.0 and p_base["burn_h"] == 1.0, (p_held["burn_h"], p_base["burn_h"]))
 
 
 def t_an_account_outside_the_plan_is_left_alone():
