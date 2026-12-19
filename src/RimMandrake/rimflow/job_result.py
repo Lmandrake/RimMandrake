@@ -106,19 +106,19 @@ YES_NO_VALUES = ("yes", "no")
 LIST_DISPATCH_DECISIONS = (
     "account_hold", "adopt", "adopt_refused", "adopt_too_heavy", "adopted",
     "alarm_clear_wait", "blind", "blocked", "bundle_hold", "bundle_live",
-    "bundled", "chain_stop", "claimed", "close", "close_refused", "closed",
-    "closed_by_check", "codex_built", "codex_claim", "codex_lander_failed",
-    "codex_landing", "codex_launch_failed", "codex_rebuild", "codex_return_retry",
-    "codex_sent", "codex_waits", "disabled", "gemini_handoff_note_failed",
-    "gemini_live", "gemini_send", "gemini_sent", "gemini_waits", "handoff_park",
-    "handoff_wait", "held", "host_left_out", "in_bundle", "judge",
-    "judge_waits_game", "kind_ready", "launch", "launch_failed", "launched",
-    "live", "machine_load", "mod_work", "no_cap", "no_effect", "not_found",
-    "off", "onboard", "ordered", "owed", "pipeline_paused", "pool_full",
-    "provider_waits", "queued", "refused", "reshape", "routed", "router_queued",
-    "router_send", "router_sent", "router_waits", "slots_full", "stopped",
-    "system_wait", "unseen", "waiting", "waits_on", "walk_wait", "withdrawn",
-    "would_route", "would_withdraw",
+    "bundled", "chain_stop", "claimed", "climb_tried", "climb_waits",
+    "close", "close_refused", "closed", "closed_by_check", "codex_built",
+    "codex_claim", "codex_lander_failed", "codex_landing", "codex_launch_failed",
+    "codex_rebuild", "codex_return_retry", "codex_sent", "codex_waits",
+    "disabled", "gemini_handoff_note_failed", "gemini_live", "gemini_send",
+    "gemini_sent", "gemini_waits", "handoff_park", "handoff_wait", "held",
+    "host_left_out", "in_bundle", "judge", "judge_waits_game", "kind_ready",
+    "launch", "launch_failed", "launched", "live", "machine_load", "mod_work",
+    "no_cap", "no_effect", "not_found", "off", "onboard", "ordered", "owed",
+    "pipeline_paused", "pool_full", "pool_wait", "provider_waits", "queued",
+    "refused", "reshape", "routed", "router_queued", "router_send", "router_sent",
+    "router_waits", "slots_full", "stopped", "system_wait", "unseen", "waiting",
+    "waits_on", "walk_wait", "withdrawn", "would_route", "would_withdraw",
 )
 
 CODEX_LANE_STATES = (
@@ -127,8 +127,10 @@ CODEX_LANE_STATES = (
 )
 
 WORK_ROUTER_STATUSES = (
-    "WOULD", "WAIT", "running", "finished", "queued", "sent", "done", "void",
-    "stalled", "error", "failed", "killed", "hang guard",
+    "WOULD", "WAIT", "launching", "running", "recorded live", "reported",
+    "finished", "ended", "queued", "sent", "done", "built", "whole_returned",
+    "refused", "judging", "void", "stalled", "error", "failed", "killed",
+    "hang guard",
 )
 
 LANE_STATUSES = {

@@ -89,12 +89,22 @@ def t_fixed_list_field_rejects_coined_value():
     check("outcome" in errs_e.lower() and "ended by" in errs_e.lower() and "left open" in errs_e.lower(),
           f"end record coined values not reported: {errs_e!r}")
 
-    # status_line: coined decision/state
+    # status_line: coined decision/state fails; live list_dispatch decisions and work_router statuses stay green
     errs_s = "\n".join(JR.check_record("status_line", {
         "item": ITEM, "lane": "codex_lane", "status": "floating", "why": "The job is queued on Archmagi.",
     }))
     check("floating" in errs_s and "queued" in errs_s and "sent" in errs_s,
           f"status_line coined state missing allowed list: {errs_s!r}")
+    for decision in ("climb_tried", "climb_waits", "pool_wait"):
+        errs_ld = JR.check_record("status_line", {
+            "item": ITEM, "lane": "list_dispatch", "status": decision, "why": "The lane waits for the route.",
+        })
+        check(errs_ld == [], f"live list_dispatch decision {decision!r} must stay green, got {errs_ld!r}")
+    for status in ("launching", "ended", "recorded live", "reported", "whole_returned", "built", "refused", "judging"):
+        errs_wr = JR.check_record("status_line", {
+            "item": ITEM, "lane": "work_router", "status": status, "why": "The router tracks the run.",
+        })
+        check(errs_wr == [], f"live work_router status {status!r} must stay green, got {errs_wr!r}")
 
     # wait_reason: coined kind
     errs_w = "\n".join(JR.check_record("wait_reason", {
@@ -153,6 +163,24 @@ def t_failed_reading_writes_not_read_with_plain_cause():
           "legacy COULD NOT LOOK: cause must fail writer check")
     check(JR.check_not_read_text("LANDED", "NOT READ: the clone is behind origin") == [],
           "valid NOT READ: <plain cause> must pass writer check")
+    # Quoted COULD NOT LOOK inside a sentence on NOT_READ_ALLOWED_KEYS stays green, while leading COULD NOT LOOK
+    # and COULD NOT LOOK anywhere in SUMMARY fail check_text.
+    quoted_ok = "\n".join(
+        "CHANGED: src/RimMandrake/rimflow/job_result.py | Allows quoted `COULD NOT LOOK` inside a sentence"
+        if ln.startswith("CHANGED:") else ln for ln in BASE_RESULT
+    )
+    check(JR.check_text(quoted_ok) == [], f"quoted COULD NOT LOOK on CHANGED must stay green: {JR.check_text(quoted_ok)!r}")
+    lead_bad = "\n".join(
+        "CHANGED: COULD NOT LOOK: git diff failed" if ln.startswith("CHANGED:") else ln for ln in BASE_RESULT
+    )
+    check(any("COULD NOT LOOK" in e for e in JR.check_text(lead_bad)),
+          f"leading COULD NOT LOOK on CHANGED must fail check_text: {JR.check_text(lead_bad)!r}")
+    summary_bad = "\n".join(
+        "SUMMARY: The reader returned COULD NOT LOOK on the missing file." if ln.startswith("SUMMARY:") else ln
+        for ln in BASE_RESULT
+    )
+    check(any("COULD NOT LOOK" in e for e in JR.check_text(summary_bad)),
+          f"COULD NOT LOOK in SUMMARY must fail check_text: {JR.check_text(summary_bad)!r}")
 
 
 def t_readers_treat_not_read_and_could_not_look_as_same_class():
