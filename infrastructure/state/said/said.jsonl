@@ -545,3 +545,4 @@
 {"at": "2026-12-19T19:33:46Z", "by": "BENCH", "eid": "S20261219T191827Z-c0fb-b-34dab9", "ev": "bind", "key": "S20261219T191827Z-c0fb", "to": ["unit:rm-hansolo-pyrelands"]}
 {"at": "2026-12-19T19:35:33Z", "eid": "S20261219T193533Z-5cf8", "ev": "said", "host": "Archmagi", "key": "S20261219T193533Z-5cf8", "session": "0801afe2-e271-4fda-b4ec-61ade8eaf54e", "source": "typed", "words": "I see two HanSolo runs on solo.html one called DroidVoices and one called GeminiAudio. Can we examine those please?"}
 {"at": "2026-12-19T19:36:21Z", "by": "BENCH", "eid": "S20261219T193533Z-5cf8-a", "ev": "answered", "key": "S20261219T193533Z-5cf8", "why": ""}
+{"at": "2026-12-19T20:25:44Z", "eid": "S20261219T202544Z-dd7a", "ev": "said", "host": "Archmagi", "key": "S20261219T202544Z-dd7a", "session": "0801afe2-e271-4fda-b4ec-61ade8eaf54e", "source": "typed", "words": "We've got to find a way for you to build less context. Every time I look you're near 400k or higher. Handoff"}
