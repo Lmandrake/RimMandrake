@@ -534,19 +534,21 @@ def t_commit_displaced_by_the_move_is_pinned_and_named(a, b):
 
 
 @contextlib.contextmanager
-def _peer_commits_inside_the_move(a, path, text, msg):
+def _peer_commits_inside_the_move(a, path, text, msg, *more):
     """A peer's plain `git commit` lands after the publish's last HEAD check and before git reads HEAD for the move.
     No lock covers a plain commit, so the move must cope (BENCH 2026-12-19 09:51:02 PST: 7118de48f8 went off the branch).
-    -> a list that holds the peer commit's sha once the move ran."""
+    `more`: further (path, text, msg) commits made in the same gap. -> a list that holds the peer commits' shas once the
+    move ran."""
     import seat_sync as S
     real, made = S._reset_worktree, []
 
     def commit_then_move(g, head, target, protected):
         if not made:
-            write(a, path, text)
-            sh(a, "add", "--", path)
-            sh(a, "commit", "-qm", msg, "--", path)
-            made.append(sh(a, "rev-parse", "HEAD"))
+            for p_, t_, m_ in ((path, text, msg), *more):
+                write(a, p_, t_)
+                sh(a, "add", "--", p_)
+                sh(a, "commit", "-qm", m_, "--", p_)
+                made.append(sh(a, "rev-parse", "HEAD"))
         return real(g, head, target, protected)
     S._reset_worktree = commit_then_move
     try:
@@ -581,8 +583,53 @@ def t_pinned_publish_keeps_a_peer_commit_made_during_the_move(a, b):
         "Y went off the clone's branch: %s" % _subjects(a)[:4]
     assert open(os.path.join(a, "y.txt")).read() == "my Y\n" and not sh(a, "status", "--porcelain", "--", "y.txt")
     assert made[0][:12] in log, "the output must name the commit it did not land: %s" % log
+    assert sha == sh(a, "rev-parse", "origin/main") == sh(a, "rev-parse", "HEAD^"), \
+        "PUBLISHED must name the pushed X, with Y alone on top of it: %s" % sha
+    assert "PUBLISHED %s" % sha in log, log
     quiet(P.publish, a, [], None)                            # the next ./publish lands Y
     assert "Y mine" in _subjects(a, "origin/main"), _subjects(a, "origin/main")[:4]
+
+
+def t_two_peer_commits_made_during_the_move_both_stay_in_order(a, b):
+    """Two plain commits in the same gap: both go back on top, in their order, over the landed X."""
+    write(a, "x.txt", "foreign X\n")
+    sh(a, "add", "x.txt")
+    sh(a, "commit", "-qm", "X foreign", "--", "x.txt")
+    x = sh(a, "rev-parse", "HEAD")
+    peer_push(b, "z.txt", "origin moved\n")
+    with _peer_commits_inside_the_move(a, "y1.txt", "Y1\n", "Y1 mine", ("y2.txt", "Y2\n", "Y2 mine")) as made:
+        sha, _log = quiet(lambda: P.publish(a, [], None, pinned=x))
+    assert len(made) == 2
+    assert _subjects(a)[:3] == ["Y2 mine", "Y1 mine", "X foreign"], _subjects(a)[:4]
+    assert sha == sh(a, "rev-parse", "origin/main") == sh(a, "rev-parse", "HEAD~2"), sha
+    assert not sh(a, "status", "--porcelain", "--", "y1.txt", "y2.txt")
+
+
+def t_pinned_push_race_after_the_put_back_lands_x_and_keeps_y(a, b):
+    """origin moves again after Y is put back: the pinned retry replays X alone onto the new origin; Y, which did not
+    pass the door, is never pushed and stays on the clone's branch."""
+    write(a, "x.txt", "foreign X\n")
+    sh(a, "add", "x.txt")
+    sh(a, "commit", "-qm", "X foreign", "--", "x.txt")
+    x = sh(a, "rev-parse", "HEAD")
+    peer_push(b, "z.txt", "origin moved\n")
+    raced = []
+
+    def race(attempt):
+        if not raced:
+            raced.append(peer_push(b, "w.txt", "origin moved again\n", "peer again"))
+    P.before_push = race
+    try:
+        with _peer_commits_inside_the_move(a, "y.txt", "my Y\n", "Y mine") as made:
+            sha, _log = quiet(lambda: P.publish(a, [], None, pinned=x))
+    finally:
+        P.before_push = None
+    assert made and raced, (made, raced)
+    sh(a, "fetch", "-q")
+    on_origin = _subjects(a, "origin/main")
+    assert sha == sh(a, "rev-parse", "origin/main") and on_origin[:2] == ["X foreign", "peer again"], on_origin[:4]
+    assert "Y mine" not in on_origin, "Y did not pass the door and must not be pushed"
+    assert _subjects(a)[0] == "Y mine" and "X foreign" in _subjects(a), _subjects(a)[:4]
 
 
 def t_inline_publish_keeps_a_peer_commit_made_during_the_move(a, b):
@@ -620,7 +667,12 @@ def t_peer_commit_that_conflicts_with_origin_stays_rescued_and_named(a, b):
             raise AssertionError("a displaced commit that cannot be put back must refuse")
     assert made and sh(a, "rev-parse", "refs/rm-rescued/" + made[0]) == made[0]
     assert made[0][:12] in why and "NOT LANDED" in why and "nothing was lost" not in why, why
+    sh(a, "fetch", "-q")
     assert "X foreign" not in _subjects(a, "origin/main"), "nothing is pushed when a commit is off the branch"
+    gd = sh(a, "rev-parse", "--absolute-git-dir")
+    assert not any(os.path.exists(os.path.join(gd, m)) for m in ("CHERRY_PICK_HEAD", "MERGE_HEAD", "rebase-merge")), \
+        "a failed put-back must leave no git operation open"
+    assert not sh(a, "ls-files", "-u") and not sh(a, "status", "--porcelain"), sh(a, "status", "--porcelain")
 
 
 def t_save_in_the_swap_gap_survives(a, b):
