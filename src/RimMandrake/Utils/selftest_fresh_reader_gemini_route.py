@@ -979,6 +979,114 @@ class SealedCallers(Fixture):
             self.assertFalse(any("MISSING fresh reader" in m for m in missing2), missing2)
 
 
+
+FAKE_AGY = r"""#!/usr/bin/env python3
+# agy as measured on Archmagi 2026-12-19: a resumed conversation runs its commands in the directory where the
+# conversation began; when that directory is gone the command fails "Command failed to run: <dir>: no such directory".
+import json, os, re, sys, uuid
+db_path = os.environ["FAKE_AGY_DB"]
+db = json.load(open(db_path)) if os.path.exists(db_path) else {}
+args = sys.argv[1:]
+prompt = next(a[len("--print="):] for a in args if a.startswith("--print="))
+conv = args[args.index("--conversation") + 1] if "--conversation" in args else None
+if conv is None:
+    conv = uuid.uuid4().hex
+    db[conv] = os.getcwd()
+    json.dump(db, open(db_path, "w"))
+    resp = json.dumps({"code.py": {"decision": "TEST GAP", "case": "c", "repair": "r"}})
+else:
+    room = db[conv]
+    if not os.path.isdir(room):
+        resp = "Command failed to run: %s: no such directory." % room
+    else:
+        os.chdir(room)
+        m = re.search(r"Your whole brief is in one file, because it is too long for this line: (\S+)", prompt)
+        if m:
+            prompt = open(m.group(1)).read()
+        repo = re.search(r"Repair only your sealed findings now in (\S+?)\.\n", prompt).group(1)
+        if not os.path.isfile(os.path.join(repo, "code.py")):
+            resp = "the repo %s does not exist here" % repo
+        else:
+            open(os.path.join(repo, "code.py"), "w").write("print('two')\n")
+            resp = "PATCHED"
+print(json.dumps({"conversation_id": conv, "status": "SUCCESS", "response": resp}))
+"""
+
+
+class GeminiRepairResumesWhereTheReadRan(unittest.TestCase):
+    """RIMMANDRAKE_FIX_GEMINI_REPAIR_RESUME_LOST_ITS_ROOM. SteveDesktop 2026-12-19 10:36 PST: the Gemini repair over ssh
+    resumed the sealed conversation, whose commands run in the read's room, and that room was gone ("Command failed to
+    run: /tmp/tmp.hgx8OkOkT0: no such directory"); the prompt also named the caller's clone, which the agy host lacks.
+    The real ssh scripts run here under bash against an agy that behaves as measured."""
+    SHA = None
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(dir=os.path.expanduser("~"), prefix=".rm-selftest-gemini-room-")
+        self.addCleanup(self.temp.cleanup)
+        t = Path(self.temp.name)
+        self.bin, self.home, self.rooms = t / "bin", t / "home", t / "rooms"
+        for d in (self.bin, self.home, self.rooms):
+            d.mkdir()
+        (self.bin / "agy").write_text(FAKE_AGY)
+        (self.bin / "agy").chmod(0o755)
+        self.db = t / "agy.json"
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+                   GIT_COMMITTER_EMAIL="t@t", GIT_CONFIG_GLOBAL="/dev/null")
+        bare, self.src, self.root = t / "bare.git", t / "src", t / "clone"
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(bare)], check=True, env=env)
+        subprocess.run(["git", "clone", "-q", str(bare), str(self.src)], check=True, env=env)
+        (self.src / "code.py").write_text("print('one')\n")
+        for a in (["add", "code.py"], ["commit", "-qm", "base"], ["push", "-q", "origin", "HEAD:main"]):
+            subprocess.run(["git", *a], cwd=self.src, check=True, env=env)
+        subprocess.run(["git", "clone", "-q", str(bare), str(self.root)], check=True, env=env)
+        self.SHA = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.src, text=True).strip()
+        self.env = env
+
+    def runner(self, argv, **kw):
+        if argv[0] == "ssh":                             # the agy host is this machine; its HOME holds no real agy
+            env = dict(self.env, HOME=str(self.home), FAKE_AGY_DB=str(self.db),
+                       PATH="%s:%s" % (self.bin, os.environ["PATH"]))
+            return subprocess.run(["bash", "-c", argv[-1]], env=env, cwd=str(self.home),
+                                  **{k: v for k, v in kw.items() if k not in ("env", "cwd")})
+        if argv[0] == "./publish":
+            return subprocess.CompletedProcess(argv, 0, "PUBLISHED " + "c" * 40, "")
+        return subprocess.run(argv, **kw)
+
+    def read_then_repair(self, prompt_pad=""):
+        import fresh_read_gemini as G
+        packet = {"commit": self.SHA, "files": {"code.py": "print('one')\n"}, "pad": prompt_pad}
+        finished = {}
+        with patch.object(G, "local_agy", return_value=None), \
+                patch.object(G, "agy_host", return_value="someone@somewhere"), \
+                patch.object(G, "agy_clone", return_value=str(self.src)), \
+                patch.object(G, "ROOM_BASE", str(self.rooms), create=True), \
+                patch.object(B, "check_stops", return_value=None), \
+                patch.object(B, "finish_repair", side_effect=lambda *a: finished.update(args=a) or "REPAIRED"), \
+                patch.dict(os.environ, {"CLAUDE_SESSION_ID": "fixer"}):
+            session, verdict = G.read_with_gemini(Path(self.temp.name), packet, runner=self.runner,
+                                                  model="gemini-4-neon-high")
+            self.assertEqual(verdict["code.py"]["decision"], "TEST GAP")
+            record = {"commit": self.SHA, "session": session, "packet_sha256": B.digest(packet),
+                      "reader": {"provider": "Gemini", "model": "gemini-4-neon-high"}, "decisions": verdict}
+            G.repair_with_gemini(self.root, Path(self.temp.name), [record], runner=self.runner)
+        return finished
+
+    def test_the_resumed_repair_finds_its_room_and_the_checkout_it_is_told_of(self):
+        finished = self.read_then_repair()
+        answer = finished["args"][5]
+        self.assertNotIn("no such directory", answer)
+        self.assertNotIn("does not exist here", answer)
+        self.assertEqual(answer.splitlines()[0], "c" * 40, "the repair landed: %r" % answer)
+        self.assertEqual((self.root / "code.py").read_text(), "print('two')\n")
+        self.assertEqual(sorted(os.listdir(self.rooms)), [], "the rooms are removed after the read and the repair")
+
+    def test_a_brief_too_long_for_the_line_is_found_from_the_room(self):
+        import agy_transport
+        with patch.object(agy_transport, "ARG_PROMPT_MAX", 1000):
+            finished = self.read_then_repair()
+        self.assertEqual(finished["args"][5].splitlines()[0], "c" * 40, finished["args"][5])
+
+
 def main():
     return 0 if unittest.main(module=__name__, exit=False, verbosity=2).result.wasSuccessful() else 1
 

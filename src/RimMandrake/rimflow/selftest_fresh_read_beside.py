@@ -1620,6 +1620,17 @@ def t_the_gemini_reader_runs_where_agy_is():
     return ReaderTests("test_the_gemini_reader_runs_where_agy_is")
 
 
+def t_the_gemini_repair_resumes_in_the_read_room():
+    """The repair's resumed conversation finds the read's room and the checkout its prompt names (the real ssh scripts
+    against an agy that behaves as measured on Archmagi 2026-12-19); the cases live beside the Gemini route's tests."""
+    import sys
+    utils = str(Path(__file__).resolve().parent.parent / "Utils")
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    import selftest_fresh_reader_gemini_route as GR
+    return unittest.defaultTestLoader.loadTestsFromTestCase(GR.GeminiRepairResumesWhereTheReadRan)
+
+
 def t_every_sealed_caller_gets_the_gemini_route():
     return ReaderTests("test_every_sealed_caller_gets_the_gemini_route")
 
@@ -1713,6 +1724,7 @@ def main():
         t_a_sealed_record_names_the_provider_and_model_that_read(),
         t_the_repair_goes_back_to_the_reader_that_sealed(),
         t_the_gemini_reader_runs_where_agy_is(),
+        t_the_gemini_repair_resumes_in_the_read_room(),
         t_every_sealed_caller_gets_the_gemini_route(),
         t_when_codex_and_gemini_cannot_look_claude_reads(),
         t_the_claude_reader_keeps_the_read_blind(),

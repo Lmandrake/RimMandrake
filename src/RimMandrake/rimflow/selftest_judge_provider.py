@@ -354,7 +354,9 @@ class Contract(unittest.TestCase):
             child_env=lambda os_name,home:{'CODEX_HOME':'/door/home','PATH':'/door/bin:/usr/bin','EXTRA':'drop'},
             find_codex=lambda os_name:'/door/bin/codex',
         )
-        with patch.object(DD,'load',return_value=fake_door):
+        # the live Codex leave line is not this contract's subject: at the line (8% left, 2026-12-19) it turned this red
+        # whenever run outside run_selftests' RM_UNDER_SELFTEST (code_review_status check)
+        with patch.object(DD,'load',return_value=fake_door),patch('codex_advice.gate',return_value=0):
             argv,cenv=P.native_command('codex','gpt-6.1-sol','high','/room/.judge_request.md',env={'PATH':'/usr/bin','HOME':'/home/u'},clone='/clone')
             ro_argv,_=P.native_command('codex','gpt-6.1-sol','high','/room/.judge_request.md',env={'PATH':'/usr/bin','HOME':'/home/u'})
         self.assertEqual(argv[0],'/door/bin/codex')

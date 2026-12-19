@@ -40,6 +40,16 @@ def reader_model():
 
 
 from agy_transport import PROMPT_FILE, agy_args, local_agy, prompt_file_instruction, prompt_fits
+# A resumed agy conversation runs its commands in the directory where it began, and fails when that directory is gone
+# (measured on Archmagi 2026-12-19: "Command failed to run: /tmp/rmtest-A: no such directory" until the path existed
+# again; a repair of 9f98120f9d82 ended so, RIMMANDRAKE_FIX_GEMINI_REPAIR_RESUME_LOST_ITS_ROOM). So the read's room has
+# a path the repair can make again: it is named by the sealed packet's digest (the record's packet_sha256).
+ROOM_BASE = "/tmp"                                   # on the agy host, for the read and the repair over ssh
+
+
+def room_path(base, packet_digest):
+    """-> the read room of the packet with this digest under `base`; the repair makes the same path again."""
+    return "%s/rm-gemini-room-%s" % (str(base).rstrip("/"), packet_digest[:32])
 # The caller's run and session variables a repair drops, so the reader is stamped as its own maker.
 CALLER_VARS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
                "CODEX_SESSION_ID", "CODEX_THREAD_ID")
@@ -93,6 +103,18 @@ def run_agy(runner, argv, who, **kw):
         raise CouldNotLook("%s could not start: %s" % (who, error)) from error
 
 
+@contextlib.contextmanager
+def _room(path):
+    """An empty room at `path` (a blind read must find nothing in it), removed when the block ends."""
+    import shutil
+    shutil.rmtree(path, ignore_errors=True)
+    os.makedirs(path, mode=0o700)
+    try:
+        yield str(path)
+    finally:
+        shutil.rmtree(path, ignore_errors=True)
+
+
 def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner=subprocess.run):
     """One blind turn on Gemini. The prompt is the reader brief and one rule; the packet is the one file of an empty
     room (an agy argument cannot hold a packet of a megabyte, and agy reads no prompt from stdin)."""
@@ -108,9 +130,10 @@ def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner
     env = judge.clean_env()
     env["AUGUR_JOB_NAME"] = name or "Fresh reader: Gemini call"
     exe = local_agy()
+    digest = beside.digest(packet)
     if exe:
         store.mkdir(mode=0o700, parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix="gemini-room-", dir=str(store)) as room:
+        with _room(room_path(store, digest)) as room:
             Path(room, PACKET_FILE).write_text(body, encoding="utf-8")
             result = run_agy(runner, [exe, *agy_args(prompt, model)], "Gemini reader (agy)", cwd=room, env=env,
                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=time_budget.JUDGE_S)
@@ -118,8 +141,10 @@ def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner
         host = agy_host()
         if not host:
             raise CouldNotLook("no agy here and no host that holds it (set RM_FRESH_READER_AGY_HOST to its ssh target)")
-        script = ('d=$(mktemp -d) && trap \'rm -rf "$d"\' EXIT && cd "$d" && cat > %s && '
-                  'PATH="$HOME/.local/bin:$PATH" agy %s' % (PACKET_FILE, " ".join(shlex.quote(a) for a in agy_args(prompt, model))))
+        # the room starts empty (a blind read), and goes when the read ends
+        script = ('d=%s; rm -rf "$d" && mkdir -m 700 "$d" || exit 97; trap \'rm -rf "$d"\' EXIT; cd "$d" && cat > %s && '
+                  'PATH="$HOME/.local/bin:$PATH" agy %s' % (shlex.quote(room_path(ROOM_BASE, digest)), PACKET_FILE,
+                                                            " ".join(shlex.quote(a) for a in agy_args(prompt, model))))
         result = run_agy(runner, ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, script],
                          "Gemini reader (agy over ssh to %s)" % host, input=body, capture_output=True, text=True,
                          timeout=time_budget.JUDGE_S)
@@ -133,7 +158,7 @@ PATCH_LAND = ("""This checkout is a throwaway copy of the fix. Do not run ./publ
 flags (code_review_status.py flag) as changes of this checkout; the caller lands them as your repair. Do not start or file
 another reader. In the lines below, `the full published sha` means the word PATCHED.""",
               "Return the word PATCHED after tests pass, with no other words than the lines below.")
-REMOTE_REPAIR = r"""d=$(mktemp -d) || exit 97; trap 'rm -rf "$d"' EXIT
+REMOTE_REPAIR = r"""d=%(room)s; rm -rf "$d"; mkdir -m 700 "$d" || exit 97; trap 'rm -rf "$d"' EXIT
 src=%(src)s; url=$(git -C "$src" remote get-url origin) || exit 98
 key=$(git -C "$src" config core.sshCommand)
 git clone -q --shared --no-checkout "$src" "$d/r" && cd "$d/r" && git remote set-url origin "$url" \
@@ -264,15 +289,19 @@ def patch_back(root, store, record, findings, sha, stops, runner=subprocess.run)
     if not host:
         raise CouldNotLook("no agy here and no host that holds it (set RM_FRESH_READER_AGY_HOST to its ssh target)")
     model = (record.get("reader") or {}).get("model") or reader_model()
-    prompt = beside.repair_prompt(root, sha, findings, stops, land=PATCH_LAND)
+    # the conversation's commands run in the read's room: make it again and check the sealed sha out inside it. A record
+    # with no packet digest (none is known) gets a new room, as before, and its commands cannot run.
+    room = room_path(ROOM_BASE, record["packet_sha256"]) if record.get("packet_sha256") else None
+    prompt = beside.repair_prompt(room + "/r" if room else root, sha, findings, stops, land=PATCH_LAND)
     spill = ""
     stdin = {}
     if not prompt_fits(prompt):
         spill = 'cat > "$d/%s" || exit 97\n' % PROMPT_FILE
         stdin["input"] = prompt
-        prompt = prompt_file_instruction("../" + PROMPT_FILE)
+        prompt = prompt_file_instruction(room + "/" + PROMPT_FILE if room else "../" + PROMPT_FILE)
     args = " ".join(shlex.quote(a) for a in agy_args(prompt, model, resume=record["session"]))
-    script = REMOTE_REPAIR % {"src": shlex.quote(agy_clone()), "sha": shlex.quote(sha), "args": args, "spill": spill}
+    script = REMOTE_REPAIR % {"src": shlex.quote(agy_clone()), "sha": shlex.quote(sha), "args": args, "spill": spill,
+                              "room": shlex.quote(room) if room else "$(mktemp -d)"}
     result = run_agy(runner, ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, script],
                      "Gemini repair (agy over ssh to %s)" % host, capture_output=True, text=True,
                      timeout=time_budget.PUBLISH_S, **stdin)
@@ -311,7 +340,9 @@ def repair_with_gemini(root, store, records, hand=None, runner=subprocess.run):
                AUGUR_JOB_NAME=beside.job_name("Fresh read repair", findings, sha))
     for var in CALLER_VARS:
         env.pop(var, None)
-    with tempfile.TemporaryDirectory(prefix="gemini-repair-") as folder:
+    room = room_path(store, record["packet_sha256"]) if record.get("packet_sha256") else None
+    with tempfile.TemporaryDirectory(prefix="gemini-repair-") as folder, \
+            (_room(room) if room else contextlib.nullcontext()):   # the conversation's commands run in the read's room
         result = run_agy(runner, [exe, *agy_args(prompt, model, resume=record["session"], folder=folder)],
                          "Gemini repair (agy)", cwd=str(root), env=env, stdin=subprocess.DEVNULL,
                          capture_output=True, text=True, timeout=time_budget.PUBLISH_S)

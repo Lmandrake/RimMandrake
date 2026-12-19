@@ -164,6 +164,13 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   the finding stays sealed. Only the contract lines of the reader's answer count (a full sha, `WITHDRAWN <path>:` lines):
   agy's reply holds the narration between its tool calls too. The model is `FRESH_READER_GEMINI_MODEL`, else the
   Gemini lane's default.
+- **the-gemini-repair-resumes-in-the-read-room.** A resumed agy conversation runs its commands in the directory where
+  it began (measured on Archmagi 2026-12-19). So the Gemini read's room is named by the sealed packet's digest
+  (`room_path`: `/tmp/rm-gemini-room-<digest>` on the agy host, the same name under the fresh-read store with agy local),
+  starts empty and goes when the read ends. The repair makes that room again for the length of the call; over ssh it
+  checks the sealed sha out at `<room>/r` and the repair prompt names that checkout. A record with no packet digest gets a
+  new room, as before. `src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py` (GeminiRepairResumesWhereTheReadRan)
+  runs the real ssh scripts against an agy that behaves as measured. Item RIMMANDRAKE_FIX_GEMINI_REPAIR_RESUME_LOST_ITS_ROOM.
 - **every-sealed-caller-gets-the-gemini-route.** `fresh_read_beside.py` itself exposes the sealed providers (`SEALED_PROVIDERS = ("codex", "gemini", "claude")`) through `read_with_gemini`, `repair_with_gemini`, `read_with_claude`, `repair_with_claude`, `read_sealed` and `repair_sealed`, so every caller gets each provider for both the sealed read and the sealed repair. `tweak.py` keeps its own Claude reader (role `tweak-reader`) and sends only Codex and Gemini through `read_sealed`. `fresh_reader.py` routes both reads and repairs through `read_sealed` and `repair_sealed`; `tweak.py` routes both Codex and Gemini snapshot rereads through `read_sealed` and seals the provider on its receipt; `fast_add.py` accepts a Gemini-sealed read (PASS or repaired FIX) to clear the fresh-reader requirement. Item RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX (owner's widening order of 2026-12-09).
 
 ## LIFE CYCLES
