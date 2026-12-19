@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2024-aa2fba13",
+ "record_path": "conversations/2026-11-23-2024-aa2fba13.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:12:28-0800",
+   "seconds": 74.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "28b5dfe791baef95f8f8491f6fa9ab7c4db1f89d2c1b7b91cd856cc6c459013e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"2. **Fix:** `3ca683bf85`, published; the item is closed. Pilot holder launches now record their mod. The tick counts its own un-ended ledger runs as live (an unreadable record is never an end) and refuses a second run at every stage.\",\n      \"line\": 183\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The mutation run hit its own 115 s limit, so `finally` may not have restored the source, and the selftests above may have read a mutated file. I'll check both before trusting any of those results.\",\n      \"line\": 124\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The first tick on the fix ran clean at 1:14 PM: every live mod reads `live`, 0 launched. Closing the item with the timer as its live promise.\",\n      \"line\": 175\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"maturation pipeline dispatch bug\",\n    \"duplicate mod run fencing\",\n    \"holder lease and live checks\",\n    \"acceptance and mutation testing\",\n    \"fresh reader code review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REFUSE_SECOND_HOLDER_WHILE_FIRST_LIVES_FENCED_AGAIN.det (your cwd).\",\n    \"line\": 54\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The red is now exact: token 2 is granted and a second run launched at tick N+1, the same as 12:06–12:07 PM. Next is the fix.\",\n      \"line\": 111\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The mutation run hit its own 115 s limit, so `finally` may not have restored the source, and the selftests above may have read a mutated file. I'll check both before trusting any of those results.\",\n      \"line\": 124\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The first tick on the fix ran clean at 1:14 PM: every live mod reads `live`, 0 launched. Closing the item with the timer as its live promise.\",\n      \"line\": 175\n    }\n  ],\n  \"project_state\": \"The project is operating an automated Maturation Pipeline of detached agent workers and a systemd dispatch service over its RimWorld mods (such as ExplosiveKnockback), and is actively fixing a recurring concurrency defect where Dispatch launched a second run that fenced a live holder.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "982204dd7ecbf32c2990c44e8a8fb0b256b00ba271b56c7b7f2f232c6aa64dab",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. **Fix:** `3ca683bf85`, published; the item is closed. Pilot holder launches now record their mod. The tick counts its own un-ended ledger runs as live (an unreadable record is never an end) and refuses a second run at every stage.",
+    "line": 183
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The mutation run hit its own 115 s limit, so `finally` may not have restored the source, and the selftests above may have read a mutated file. I'll check both before trusting any of those results.",
+    "line": 124
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The first tick on the fix ran clean at 1:14 PM: every live mod reads `live`, 0 launched. Closing the item with the timer as its live promise.",
+    "line": 175
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation pipeline dispatch bug",
+   "duplicate mod run fencing",
+   "holder lease and live checks",
+   "acceptance and mutation testing",
+   "fresh reader code review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REFUSE_SECOND_HOLDER_WHILE_FIRST_LIVES_FENCED_AGAIN.det (your cwd).",
+   "line": 54
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The red is now exact: token 2 is granted and a second run launched at tick N+1, the same as 12:06–12:07 PM. Next is the fix.",
+    "line": 111
+   },
+   {
+    "who": "agent",
+    "text": "The mutation run hit its own 115 s limit, so `finally` may not have restored the source, and the selftests above may have read a mutated file. I'll check both before trusting any of those results.",
+    "line": 124
+   },
+   {
+    "who": "agent",
+    "text": "The first tick on the fix ran clean at 1:14 PM: every live mod reads `live`, 0 launched. Closing the item with the timer as its live promise.",
+    "line": 175
+   }
+  ],
+  "project_state": "The project is operating an automated Maturation Pipeline of detached agent workers and a systemd dispatch service over its RimWorld mods (such as ExplosiveKnockback), and is actively fixing a recurring concurrency defect where Dispatch launched a second run that fenced a live holder."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:12:28-0800",
+ "seconds": 74.4,
+ "state": "good"
+}

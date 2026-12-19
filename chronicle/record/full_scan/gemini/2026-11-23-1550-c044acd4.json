@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1550-c044acd4",
+ "record_path": "conversations/2026-11-23-1550-c044acd4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:46:12-0800",
+   "seconds": 63.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2ba7c78fc35e792c738df020a3fdd5a2d5a5af2e3855b0d6f9bc71809c7166d8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Fix published (`d15dd762b231`). Taking Steve1 again, syncing the new DLL onto it, and running the same ordered-fetch test that was red twice.\", \"line\": 341},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Four timeouts in a row is a stall, not slowness: checking for orphaned child processes from my own earlier timed-out runs that may still hold the build lock.\", \"line\": 314},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the third capture fault is explained, fixed and published, and the item is closed.\", \"line\": 402}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks 4m trench prisoner escape bug\",\n  \"Raider fetch job lifting from rim\",\n  \"Live game test pilot on Steve1\",\n  \"C# selftest and build lock contention\",\n  \"Closing multi-fault pit capture item\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-23 07:48 AM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_HOLD_FLOWWORKS_PIT_PRISONERS_THREE_CAPTURE_FAULTS.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Caught it: in run 18 a raider fell into the 4 m pit at 60,62, read held, and 90 ticks later stood two squares outside it at 62,63, read not held. Reading that trace line by line now.\",\n   \"line\": 251\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Four timeouts in a row is a stall, not slowness: checking for orphaned child processes from my own earlier timed-out runs that may still hold the build lock.\",\n   \"line\": 314\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the third capture fault is explained, fixed and published, and the item is closed.\",\n   \"line\": 402\n  }\n ],\n \"project_state\": \"The project is running an autonomous, multi-machine live-game test-pilot pipeline across concurrent mod visits, with FlowWorks' three pit-prisoner capture faults now fixed, verified, and closed while separate moat-swim and stray-raider items remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "247c3a90fe19331042236eadb1aa0bf4052acc0c1a6a29217b5e5ef8123f7f64",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Fix published (`d15dd762b231`). Taking Steve1 again, syncing the new DLL onto it, and running the same ordered-fetch test that was red twice.",
+    "line": 341
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Four timeouts in a row is a stall, not slowness: checking for orphaned child processes from my own earlier timed-out runs that may still hold the build lock.",
+    "line": 314
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the third capture fault is explained, fixed and published, and the item is closed.",
+    "line": 402
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 55,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 4m trench prisoner escape bug",
+   "Raider fetch job lifting from rim",
+   "Live game test pilot on Steve1",
+   "C# selftest and build lock contention",
+   "Closing multi-fault pit capture item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-23 07:48 AM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_HOLD_FLOWWORKS_PIT_PRISONERS_THREE_CAPTURE_FAULTS.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Caught it: in run 18 a raider fell into the 4 m pit at 60,62, read held, and 90 ticks later stood two squares outside it at 62,63, read not held. Reading that trace line by line now.",
+    "line": 251
+   },
+   {
+    "who": "agent",
+    "text": "Four timeouts in a row is a stall, not slowness: checking for orphaned child processes from my own earlier timed-out runs that may still hold the build lock.",
+    "line": 314
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the third capture fault is explained, fixed and published, and the item is closed.",
+    "line": 402
+   }
+  ],
+  "project_state": "The project is running an autonomous, multi-machine live-game test-pilot pipeline across concurrent mod visits, with FlowWorks' three pit-prisoner capture faults now fixed, verified, and closed while separate moat-swim and stray-raider items remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:46:12-0800",
+ "seconds": 63.4,
+ "state": "good"
+}

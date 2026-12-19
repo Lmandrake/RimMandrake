@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1601-6e833ef9",
+ "record_path": "conversations/2026-11-23-1601-6e833ef9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:48:43-0800",
+   "seconds": 86.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0f653d5de7b1b38499f3c60dd2b25d470ed275a11a295ae83936c94ba3d9c522",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The melee rule and its tests are written. The offline selftest and the Windows build are running, so I'm writing the live test meanwhile.\", \"line\": 137},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- The full C# suite never completed: its file copy timed out at 600 s under machine load, so I ran only the related cases.\", \"line\": 223},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, melee across a pit's edge now follows reach, as you ruled. It is built, published and closed; it has not been seen live.\", \"line\": 198}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks pit melee reach rule\",\n  \"Unifying melee reach with climbing\",\n  \"Body-size depth sweep table\",\n  \"Offline and mutation testing\",\n  \"Manual DLL merge and rebuild\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ENACT_PIT_MELEE_REACH_EQUALS_CLIMB_SIZE_DECIDES.det (your cwd).\",\n  \"line\": 92\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Another run landed on the FlowWorks DLL and that log, so I'm merging by hand and rebuilding.\",\n   \"line\": 182\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, melee across a pit's edge now follows reach, as you ruled. It is built, published and closed; it has not been seen live.\",\n   \"line\": 198\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- The full C# suite never completed: its file copy timed out at 600 s under machine load, so I ran only the related cases.\",\n   \"line\": 223\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in active parallel development across multiple concurrent agent runs, with pit-edge melee now unified with the body-size climb criterion, built, and published offline pending live in-game verification.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bd7c29d6422cc66bc09d5683d50df20af91e26d99d3bf322eaca46d49cd3fe1b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The melee rule and its tests are written. The offline selftest and the Windows build are running, so I'm writing the live test meanwhile.",
+    "line": 137
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The full C# suite never completed: its file copy timed out at 600 s under machine load, so I ran only the related cases.",
+    "line": 223
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, melee across a pit's edge now follows reach, as you ruled. It is built, published and closed; it has not been seen live.",
+    "line": 198
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 45,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks pit melee reach rule",
+   "Unifying melee reach with climbing",
+   "Body-size depth sweep table",
+   "Offline and mutation testing",
+   "Manual DLL merge and rebuild"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ENACT_PIT_MELEE_REACH_EQUALS_CLIMB_SIZE_DECIDES.det (your cwd).",
+   "line": 92
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Another run landed on the FlowWorks DLL and that log, so I'm merging by hand and rebuilding.",
+    "line": 182
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, melee across a pit's edge now follows reach, as you ruled. It is built, published and closed; it has not been seen live.",
+    "line": 198
+   },
+   {
+    "who": "agent",
+    "text": "- The full C# suite never completed: its file copy timed out at 600 s under machine load, so I ran only the related cases.",
+    "line": 223
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in active parallel development across multiple concurrent agent runs, with pit-edge melee now unified with the body-size climb criterion, built, and published offline pending live in-game verification."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:48:43-0800",
+ "seconds": 86.7,
+ "state": "good"
+}

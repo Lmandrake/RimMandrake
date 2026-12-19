@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0053-87372678",
+ "record_path": "conversations/2026-11-24-0053-87372678.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:35:02-0800",
+   "seconds": 134.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fceb1a79a765a32a5ec4b4471e631de815f8cadb0d1f107870467fdbba64579d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"1. **Pick:** a live test stays a Python script, written on one library of ten names instead of 563 bridge tools. C# holds only generic instruments: an exact stop on a condition, recorders, calm, gates, forcing, and one call that does several acts at once.\",\n   \"line\": 277\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Applying GPT's repairs: the tick claim is narrowed, the \\\"player's route\\\" argument is withdrawn, the experiment gets a pause-only arm, and the owner page loses its overclaims.\",\n   \"line\": 244\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"4. **GPT review:** it rejected my first claim as too strong. I took 11 points and refused 3; the tick claim is narrowed and the experiment gained a pause-only control arm.\",\n   \"line\": 282\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Pass three is published at `15b54963b1d9`, and the item is left open for the Conductor with a wait to 2026-11-25.\",\n   \"line\": 275\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"BRIDGE v2.0 design pass three\",\n  \"Python versus C# test placement\",\n  \"Few rich bridge entry points\",\n  \"Experiment A offline script\",\n  \"Sceptical GPT design review\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DESIGN_BRIDGE_TWO_PYTHON_TESTS_FEW_RICH_ENTRY_POINTS.det (your cwd).\",\n  \"line\": 77\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"\\\"Claude does better when it has a small number of very rich entry points into programs with excellent documentation\\\"\",\n   \"line\": 30\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Applying GPT's repairs: the tick claim is narrowed, the \\\"player's route\\\" argument is withdrawn, the experiment gets a pause-only arm, and the owner page loses its overclaims.\",\n   \"line\": 244\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pass three is published at `15b54963b1d9`, and the item is left open for the Conductor with a wait to 2026-11-25. Nothing was measured in a running game: the live experiment that could overturn the pick is written and UNRUN, because every game was held.\",\n   \"line\": 275\n  }\n ],\n \"project_state\": \"BRIDGE v2.0 has published its GPT-reviewed design pass three recommending Python live tests over a ten-entry-point library with generic C# instruments, while the live experiment that could test that pick remains unrun because every game was held.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f9fdcf6d8b29f722e1aa07d56ca8a3d8039db9a29dd9bac03b28c16bf3e5fa8e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "1. **Pick:** a live test stays a Python script, written on one library of ten names instead of 563 bridge tools. C# holds only generic instruments: an exact stop on a condition, recorders, calm, gates, forcing, and one call that does several acts at once.",
+    "line": 277
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Applying GPT's repairs: the tick claim is narrowed, the \"player's route\" argument is withdrawn, the experiment gets a pause-only arm, and the owner page loses its overclaims.",
+    "line": 244
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "4. **GPT review:** it rejected my first claim as too strong. I took 11 points and refused 3; the tick claim is narrowed and the experiment gained a pause-only control arm.",
+    "line": 282
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pass three is published at `15b54963b1d9`, and the item is left open for the Conductor with a wait to 2026-11-25.",
+    "line": 275
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "BRIDGE v2.0 design pass three",
+   "Python versus C# test placement",
+   "Few rich bridge entry points",
+   "Experiment A offline script",
+   "Sceptical GPT design review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DESIGN_BRIDGE_TWO_PYTHON_TESTS_FEW_RICH_ENTRY_POINTS.det (your cwd).",
+   "line": 77
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "\"Claude does better when it has a small number of very rich entry points into programs with excellent documentation\"",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "Applying GPT's repairs: the tick claim is narrowed, the \"player's route\" argument is withdrawn, the experiment gets a pause-only arm, and the owner page loses its overclaims.",
+    "line": 244
+   },
+   {
+    "who": "agent",
+    "text": "Pass three is published at `15b54963b1d9`, and the item is left open for the Conductor with a wait to 2026-11-25. Nothing was measured in a running game: the live experiment that could overturn the pick is written and UNRUN, because every game was held.",
+    "line": 275
+   }
+  ],
+  "project_state": "BRIDGE v2.0 has published its GPT-reviewed design pass three recommending Python live tests over a ten-entry-point library with generic C# instruments, while the live experiment that could test that pick remains unrun because every game was held."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:35:02-0800",
+ "seconds": 134.1,
+ "state": "good"
+}

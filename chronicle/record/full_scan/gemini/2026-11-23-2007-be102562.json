@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2007-be102562",
+ "record_path": "conversations/2026-11-23-2007-be102562.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:10:52-0800",
+   "seconds": 71.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d2e2f12ad65435ce187b20023b7561a37c5dc4c39ab634cd2e68d48911f64c01",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"2. **Check repaired, no mod fault found:** the walk's reload arm now waits for the load's own tick (`fa3f95313d`). My earlier repair had only covered a step ending short. A planted goods-lost-on-reload build FAILs on the full list and the real build PASSes. No check was removed.\", \"line\": 1082},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"17 of 18 rows PASS. The remaining one is the reload row again, so my step repair didn't cover this case; reading why.\", \"line\": 992},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"1. **Exit met** [measured: `maturation.py next` reads \\\"exit met: 56 of 56 in-game checks PASS\\\", build match passing]. Only the steward's confirmation is left. This visit's 4 checks have a PASS as their last row, on ArchBig (`explosiveknockback_visit` tier, 23 mods; full list, 314 mods):\", \"line\": 1078}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback Stage 6 acceptance testing\",\n  \"frame rate probe and benchmark\",\n  \"walk raid reload check repair\",\n  \"planted fault test verification\",\n  \"pipeline rerun relation bug fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both turns are automated ledger packets and detached helper briefs ('You are a DETACHED helper: you run in your own systemd unit, outside any window').\",\n  \"line\": 337\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The restore checker flags the new vsync writes, and fixing that changes the DLL the frame evidence is tied to. I'm stopping my run before it has a reading and fixing it first.\",\n   \"line\": 423\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"17 of 18 rows PASS. The remaining one is the reload row again, so my step repair didn't cover this case; reading why.\",\n   \"line\": 992\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The exit reads met, 56 of 56. Now the checkpoint and close.\",\n   \"line\": 1065\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.1.0 finished Stage 6 in-game acceptance visit 5 with all 56 of 56 checks passing, test-harness and pipeline defects repaired, and the walk save staged, leaving only steward confirmation to advance.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8180a74562a96b7d044b04a155f4ee3dd35bd45554b73cdf2484051da832246a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "2. **Check repaired, no mod fault found:** the walk's reload arm now waits for the load's own tick (`fa3f95313d`). My earlier repair had only covered a step ending short. A planted goods-lost-on-reload build FAILs on the full list and the real build PASSes. No check was removed.",
+    "line": 1082
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "17 of 18 rows PASS. The remaining one is the reload row again, so my step repair didn't cover this case; reading why.",
+    "line": 992
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "1. **Exit met** [measured: `maturation.py next` reads \"exit met: 56 of 56 in-game checks PASS\", build match passing]. Only the steward's confirmation is left. This visit's 4 checks have a PASS as their last row, on ArchBig (`explosiveknockback_visit` tier, 23 mods; full list, 314 mods):",
+    "line": 1078
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback Stage 6 acceptance testing",
+   "frame rate probe and benchmark",
+   "walk raid reload check repair",
+   "planted fault test verification",
+   "pipeline rerun relation bug fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both turns are automated ledger packets and detached helper briefs ('You are a DETACHED helper: you run in your own systemd unit, outside any window').",
+   "line": 337
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The restore checker flags the new vsync writes, and fixing that changes the DLL the frame evidence is tied to. I'm stopping my run before it has a reading and fixing it first.",
+    "line": 423
+   },
+   {
+    "who": "agent",
+    "text": "17 of 18 rows PASS. The remaining one is the reload row again, so my step repair didn't cover this case; reading why.",
+    "line": 992
+   },
+   {
+    "who": "agent",
+    "text": "The exit reads met, 56 of 56. Now the checkpoint and close.",
+    "line": 1065
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 finished Stage 6 in-game acceptance visit 5 with all 56 of 56 checks passing, test-harness and pipeline defects repaired, and the walk save staged, leaving only steward confirmation to advance."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:10:52-0800",
+ "seconds": 71.7,
+ "state": "good"
+}

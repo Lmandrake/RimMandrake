@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0141-b2a7d839",
+ "record_path": "conversations/2026-11-24-0141-b2a7d839.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:39:03-0800",
+   "seconds": 67.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "efeb461c123f2d5c079283707e1b01c2a23d772767a49989498e07ef4173ce60",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- **Held ticket:** keep the scene player held. An act batch alone will not repair this [guess ~90%]. The widen-slice ticket now carries my request for acts done as the game unpauses, or on a named tick.\", \"line\": 101},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Script:** I fixed two result-spoiling faults, one test-first: it always read DIFFER. The other (the pawn died by about trial 4) has no test.\", \"line\": 102},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Vanilla whole state:** undecided. The in-game arm does not repeat itself from one save and seed (48 of 55 pairs differ) [measured].\", \"line\": 98},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Experiment A ran on ArchSmall, with the slice confirmed in the loaded build. The tick is the same; the result is not always the same. The item is closed at `a7074c036d`, and I stopped and released the game.\", \"line\": 95}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"BRIDGE v2.0 Experiment A\",\n  \"Python vs in-game tick acts\",\n  \"FlowWorks paused-frame behavior\",\n  \"experiment script bug fixes\",\n  \"live game testing on ArchSmall\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 45\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Experiment A ran on ArchSmall, with the slice confirmed in the loaded build. The tick is the same; the result is not always the same. The item is closed at `a7074c036d`, and I stopped and released the game.\", \"line\": 95},\n  {\"who\": \"agent\", \"text\": \"- **FlowWorks:** it differs. Digging on the paused game holds the pawn at once (11 of 11); digging on the running game holds nobody at the first read (0 of 21). A pause alone changes nothing [measured]. The running-game dig stood in for an in-tick dig, which the slice cannot do.\", \"line\": 99},\n  {\"who\": \"agent\", \"text\": \"- **Held ticket:** keep the scene player held. An act batch alone will not repair this [guess ~90%]. The widen-slice ticket now carries my request for acts done as the game unpauses, or on a named tick.\", \"line\": 101}\n ],\n \"project_state\": \"The project was using autonomous detached helpers on a rimflow ledger to validate its BRIDGE v2.0 live-game testing harness on ArchSmall, where Experiment A showed paused-game Python acts diverge from running-game acts in FlowWorks and kept the in-game scene player ticket held.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5278a6a90c0c383f7d8380de785f8f088f577e71b1a1f7fcc28d8861d0eec6fe",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Held ticket:** keep the scene player held. An act batch alone will not repair this [guess ~90%]. The widen-slice ticket now carries my request for acts done as the game unpauses, or on a named tick.",
+    "line": 101
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Script:** I fixed two result-spoiling faults, one test-first: it always read DIFFER. The other (the pawn died by about trial 4) has no test.",
+    "line": 102
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Vanilla whole state:** undecided. The in-game arm does not repeat itself from one save and seed (48 of 55 pairs differ) [measured].",
+    "line": 98
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Experiment A ran on ArchSmall, with the slice confirmed in the loaded build. The tick is the same; the result is not always the same. The item is closed at `a7074c036d`, and I stopped and released the game.",
+    "line": 95
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "BRIDGE v2.0 Experiment A",
+   "Python vs in-game tick acts",
+   "FlowWorks paused-frame behavior",
+   "experiment script bug fixes",
+   "live game testing on ArchSmall"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 45
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Experiment A ran on ArchSmall, with the slice confirmed in the loaded build. The tick is the same; the result is not always the same. The item is closed at `a7074c036d`, and I stopped and released the game.",
+    "line": 95
+   },
+   {
+    "who": "agent",
+    "text": "- **FlowWorks:** it differs. Digging on the paused game holds the pawn at once (11 of 11); digging on the running game holds nobody at the first read (0 of 21). A pause alone changes nothing [measured]. The running-game dig stood in for an in-tick dig, which the slice cannot do.",
+    "line": 99
+   },
+   {
+    "who": "agent",
+    "text": "- **Held ticket:** keep the scene player held. An act batch alone will not repair this [guess ~90%]. The widen-slice ticket now carries my request for acts done as the game unpauses, or on a named tick.",
+    "line": 101
+   }
+  ],
+  "project_state": "The project was using autonomous detached helpers on a rimflow ledger to validate its BRIDGE v2.0 live-game testing harness on ArchSmall, where Experiment A showed paused-game Python acts diverge from running-game acts in FlowWorks and kept the in-game scene player ticket held."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:39:03-0800",
+ "seconds": 67.6,
+ "state": "good"
+}

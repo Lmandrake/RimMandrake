@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2344-175725c5",
+ "record_path": "conversations/2026-11-23-2344-175725c5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:30:55-0800",
+   "seconds": 70.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "497118335ee677acbaf05b61bdae424acc44f5b5f05c3a64ed326f68dc55ed6f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Slice:** its C# landed before the stop arrived (`5cebf3567fe1`). 11 of 11 offline checks pass and 14 of 14 planted faults turn red. `jawa/scene_slice` does nothing until called. The shared condition evaluator and probe reads also changed; their 100 test vectors stay byte-identical. [measured]\", \"line\": 187},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **UNRUN:** the five live rows; the command is on the slice ticket. Both Archmagi games were held. The one lane job ran on Steve2 and is no reading: Steve2 loaded an old companion. I cancelled the rerun. [measured]\", \"line\": 189},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Offline is green (11 of 11, 14 plants red). Meeting the hook audit in `TickPost`, then writing the live proof.\", \"line\": 121}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"BRIDGE v2.0 build order tickets\",\n  \"Wiring run core into TickPost\",\n  \"Offline checks and planted faults\",\n  \"Steve2 test lane folder bug\",\n  \"Stop order and handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Only turn is a detached helper launch brief: 'You are a DETACHED helper: you run in your own systemd unit, outside any window'\",\n  \"line\": 43\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Offline is green (11 of 11, 14 plants red). Meeting the hook audit in `TickPost`, then writing the live proof.\", \"line\": 121},\n  {\"who\": \"agent\", \"text\": \"Fixing that lane fault (it also makes every Steve2 result attest Steve1's mods): ticket, red test, fix.\", \"line\": 163},\n  {\"who\": \"agent\", \"text\": \"I stopped on the order (ct_000120); the live proof did not run and everything else is published. [measured]\", \"line\": 184}\n ],\n \"project_state\": \"The project is building BRIDGE v2.0 with a multi-agent workflow and remote test lanes, having just filed 26 build-order tickets, landed the first companion slice offline-green, and fixed a Steve2 test-lane bug before a stop order paused live proof verification.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a5223e07766a3025ec77ff00877449844ffd24c894c70ccb6ba00345d9addfe5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Slice:** its C# landed before the stop arrived (`5cebf3567fe1`). 11 of 11 offline checks pass and 14 of 14 planted faults turn red. `jawa/scene_slice` does nothing until called. The shared condition evaluator and probe reads also changed; their 100 test vectors stay byte-identical. [measured]",
+    "line": 187
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **UNRUN:** the five live rows; the command is on the slice ticket. Both Archmagi games were held. The one lane job ran on Steve2 and is no reading: Steve2 loaded an old companion. I cancelled the rerun. [measured]",
+    "line": 189
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Offline is green (11 of 11, 14 plants red). Meeting the hook audit in `TickPost`, then writing the live proof.",
+    "line": 121
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "BRIDGE v2.0 build order tickets",
+   "Wiring run core into TickPost",
+   "Offline checks and planted faults",
+   "Steve2 test lane folder bug",
+   "Stop order and handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Only turn is a detached helper launch brief: 'You are a DETACHED helper: you run in your own systemd unit, outside any window'",
+   "line": 43
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Offline is green (11 of 11, 14 plants red). Meeting the hook audit in `TickPost`, then writing the live proof.",
+    "line": 121
+   },
+   {
+    "who": "agent",
+    "text": "Fixing that lane fault (it also makes every Steve2 result attest Steve1's mods): ticket, red test, fix.",
+    "line": 163
+   },
+   {
+    "who": "agent",
+    "text": "I stopped on the order (ct_000120); the live proof did not run and everything else is published. [measured]",
+    "line": 184
+   }
+  ],
+  "project_state": "The project is building BRIDGE v2.0 with a multi-agent workflow and remote test lanes, having just filed 26 build-order tickets, landed the first companion slice offline-green, and fixed a Steve2 test-lane bug before a stop order paused live proof verification."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:30:55-0800",
+ "seconds": 70.1,
+ "state": "good"
+}

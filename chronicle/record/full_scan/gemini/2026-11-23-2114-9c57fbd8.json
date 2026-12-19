@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2114-9c57fbd8",
+ "record_path": "conversations/2026-11-23-2114-9c57fbd8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:15:09-0800",
+   "seconds": 61.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "99c8fa11e728bd7c176e5875f32e8bf667722c470b5d3345891bcf92863fd2e3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Both faults are fixed: 240 scenes, 0 plugs away from their lamp, 0 off slope (from 240 and 124). Restoring the clean test file and running the whole offline suite, while I repair the restyle scene.\",\n      \"line\": 947\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The menu closes the instant it opens because the cursor is outside the game window. I'm trying the game's own Restyle button through the bridge's gizmo and context-menu calls.\",\n      \"line\": 998\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, GimmeSomeSlack 0.2.0 in-game visit 1: **206 of 206 checks PASS on their last row, 0 FAIL, 0 UNMEASURED** [measured], on a build I fixed during the visit. The exit still reads not met for one reason: that fix owes its fresh reader, which is the steward run's act (`fix_reviews.jsonl`).\",\n      \"line\": 1115\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 20,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"GimmeSomeSlack 0.2.0 in-game acceptance\",\n    \"Wall lamp plug and slope fix\",\n    \"Live screenshot and UI icon review\",\n    \"Test scene and harness repairs\",\n    \"Full modlist walk save verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief GimmeSomeSlack` at 2026-11-23 1:07 PM PST: the mechanical half, from the mod's own files\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"A real find: on my wall-lamp stand, one cord leaves its wall plate 25° off slope (`offSlope` 1 of 401). Looking at it close, with labels hidden.\",\n      \"line\": 880\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both faults are fixed: 240 scenes, 0 plugs away from their lamp, 0 off slope (from 240 and 124). Restoring the clean test file and running the whole offline suite, while I repair the restyle scene.\",\n      \"line\": 947\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, GimmeSomeSlack 0.2.0 in-game visit 1: **206 of 206 checks PASS on their last row, 0 FAIL, 0 UNMEASURED** [measured], on a build I fixed during the visit. The exit still reads not met for one reason: that fix owes its fresh reader, which is the steward run's act (`fix_reviews.jsonl`).\",\n      \"line\": 1115\n    }\n  ],\n  \"project_state\": \"GimmeSomeSlack 0.2.0 completed Stage 6 in-game acceptance visit 1 with all 206 checks passing on a fixed build (including a 315-mod full-list walk save), waiting only on a fresh steward review of the in-sitting mod fix before advancing toward human review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f3c84f75a20e5032c6ba6be85298a69bb668d13ad90f8816b628cc010668f5e4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both faults are fixed: 240 scenes, 0 plugs away from their lamp, 0 off slope (from 240 and 124). Restoring the clean test file and running the whole offline suite, while I repair the restyle scene.",
+    "line": 947
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The menu closes the instant it opens because the cursor is outside the game window. I'm trying the game's own Restyle button through the bridge's gizmo and context-menu calls.",
+    "line": 998
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, GimmeSomeSlack 0.2.0 in-game visit 1: **206 of 206 checks PASS on their last row, 0 FAIL, 0 UNMEASURED** [measured], on a build I fixed during the visit. The exit still reads not met for one reason: that fix owes its fresh reader, which is the steward run's act (`fix_reviews.jsonl`).",
+    "line": 1115
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 70,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack 0.2.0 in-game acceptance",
+   "Wall lamp plug and slope fix",
+   "Live screenshot and UI icon review",
+   "Test scene and harness repairs",
+   "Full modlist walk save verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief GimmeSomeSlack` at 2026-11-23 1:07 PM PST: the mechanical half, from the mod's own files",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "A real find: on my wall-lamp stand, one cord leaves its wall plate 25° off slope (`offSlope` 1 of 401). Looking at it close, with labels hidden.",
+    "line": 880
+   },
+   {
+    "who": "agent",
+    "text": "Both faults are fixed: 240 scenes, 0 plugs away from their lamp, 0 off slope (from 240 and 124). Restoring the clean test file and running the whole offline suite, while I repair the restyle scene.",
+    "line": 947
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, GimmeSomeSlack 0.2.0 in-game visit 1: **206 of 206 checks PASS on their last row, 0 FAIL, 0 UNMEASURED** [measured], on a build I fixed during the visit. The exit still reads not met for one reason: that fix owes its fresh reader, which is the steward run's act (`fix_reviews.jsonl`).",
+    "line": 1115
+   }
+  ],
+  "project_state": "GimmeSomeSlack 0.2.0 completed Stage 6 in-game acceptance visit 1 with all 206 checks passing on a fixed build (including a 315-mod full-list walk save), waiting only on a fresh steward review of the in-sitting mod fix before advancing toward human review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:15:09-0800",
+ "seconds": 61.6,
+ "state": "good"
+}

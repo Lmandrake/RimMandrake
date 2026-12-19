@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1726-0247e990",
+ "record_path": "conversations/2026-11-23-1726-0247e990.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:58:02-0800",
+   "seconds": 66.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3af072fffc12a6cce5a44d4e5775533e90f6c4f4e87a49adad5e066f0896a7c7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"the build match compared ArchSmall's rows with ArchBig's older mod list and wrongly read \\\"37 to run\\\". The tests were red before the fix and green after; I did not re-run the full `maturation.py next` on it. I also repaired two dead mutants in its selftest.\",\n      \"line\": 186\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Still landing the build-match fix: the first publish hit my own timeout under heavy machine load. I'm checking the second one now.\",\n      \"line\": 170\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Finished: everything is published and this item is closed at `d72aae562c` (9:58 AM PST).\",\n      \"line\": 181\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 70,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands Stage 6 steward triage\",\n    \"routing Pyrelands back to offline_build\",\n    \"pipeline build-match defect fix\",\n    \"burn-line and furnace-roof mod faults\",\n    \"selftest dead mutant repairs\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 100\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Visit 7's evidence is read: both mod faults look real (I viewed the day-end captures). Next I check the harness repair's diff and how the tick picks up the items before I route the mod back.\",\n      \"line\": 145\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Still landing the build-match fix: the first publish hit my own timeout under heavy machine load. I'm checking the second one now.\",\n      \"line\": 170\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. **Move:** Pyrelands is sent back from Stage 6 to `offline_build`. Visit 7's exit is not met, for two real faults in the mod. `sc_walk` still needs ArchBig's full list and stays with the next visit.\",\n      \"line\": 183\n    }\n  ],\n  \"project_state\": \"The Pyrelands mod failed Stage 6 in-game Visit 7 due to two real mod faults (wind-driven burn lines and the furnace-beast holing its barn roof) and was routed back to offline_build with offline tests filed, while an automated steward run also fixed a pipeline build-match defect and two dead selftest mutants.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "86d50f1e56baf52c417ccad9255f37e941ce1677f8c8ffcc3553da3378800f6f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "the build match compared ArchSmall's rows with ArchBig's older mod list and wrongly read \"37 to run\". The tests were red before the fix and green after; I did not re-run the full `maturation.py next` on it. I also repaired two dead mutants in its selftest.",
+    "line": 186
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Still landing the build-match fix: the first publish hit my own timeout under heavy machine load. I'm checking the second one now.",
+    "line": 170
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Finished: everything is published and this item is closed at `d72aae562c` (9:58 AM PST).",
+    "line": 181
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 6 steward triage",
+   "routing Pyrelands back to offline_build",
+   "pipeline build-match defect fix",
+   "burn-line and furnace-roof mod faults",
+   "selftest dead mutant repairs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Visit 7's evidence is read: both mod faults look real (I viewed the day-end captures). Next I check the harness repair's diff and how the tick picks up the items before I route the mod back.",
+    "line": 145
+   },
+   {
+    "who": "agent",
+    "text": "Still landing the build-match fix: the first publish hit my own timeout under heavy machine load. I'm checking the second one now.",
+    "line": 170
+   },
+   {
+    "who": "agent",
+    "text": "1. **Move:** Pyrelands is sent back from Stage 6 to `offline_build`. Visit 7's exit is not met, for two real faults in the mod. `sc_walk` still needs ArchBig's full list and stays with the next visit.",
+    "line": 183
+   }
+  ],
+  "project_state": "The Pyrelands mod failed Stage 6 in-game Visit 7 due to two real mod faults (wind-driven burn lines and the furnace-beast holing its barn roof) and was routed back to offline_build with offline tests filed, while an automated steward run also fixed a pipeline build-match defect and two dead selftest mutants."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:58:02-0800",
+ "seconds": 66.4,
+ "state": "good"
+}

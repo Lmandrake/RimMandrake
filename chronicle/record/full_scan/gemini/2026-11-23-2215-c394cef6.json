@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2215-c394cef6",
+ "record_path": "conversations/2026-11-23-2215-c394cef6.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:22:58-0800",
+   "seconds": 62.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c878d05c373cfcfd32232c47e930297c971adcd8b7d7989fbd95a568ed970213",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The draft passes the style target. Next I'm tightening it, moving old evidence to a history file, and correcting the same false lines in the reference files and the two validators.\",\n      \"line\": 112\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The first reader launch was refused because of its agent type, but it still holds my one helper slot. While that clears, I'm running the tests that read these files.\",\n      \"line\": 125\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"`RIMMANDRAKE_REWRITE_SKILL_IDEOLIGION` is closed at `5be3834258`. The outcome check held in this clone just before that landing; it was not re-run on origin/main afterwards.\",\n      \"line\": 172\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 95,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Ideoligion skill plain-English rewrite\",\n    \"Decompiled RimWorld source fact-checking\",\n    \"Skill reference and validator fixes\",\n    \"Opus reader meaning review passes\",\n    \"Detached work item landing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REWRITE_SKILL_IDEOLIGION.det (your cwd).\",\n    \"line\": 39\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The source contradicts several lines in the skill: forced memes, deity presets, `enabledForNPCFactions` and the \\\"no red error\\\" claim. I'm checking the last few facts before I write.\",\n      \"line\": 98\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The first reader launch was refused because of its agent type, but it still holds my one helper slot. While that clears, I'm running the tests that read these files.\",\n      \"line\": 125\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`RIMMANDRAKE_REWRITE_SKILL_IDEOLIGION` is closed at `5be3834258`. The outcome check held in this clone just before that landing; it was not re-run on origin/main afterwards.\",\n      \"line\": 172\n    }\n  ],\n  \"project_state\": \"The project is running an automated batch of detached curation sessions to rewrite agent skills into plain English and fact-check them against decompiled RimWorld code, with the ideoligion skill and related references and validators now updated and landed while live-game checks and palette regeneration remain unrun.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ffc5fe0f00a56ae1ce4b8a1da768a4cdd108bdaa57c1c6e24d04a3cd75a647b5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The draft passes the style target. Next I'm tightening it, moving old evidence to a history file, and correcting the same false lines in the reference files and the two validators.",
+    "line": 112
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The first reader launch was refused because of its agent type, but it still holds my one helper slot. While that clears, I'm running the tests that read these files.",
+    "line": 125
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`RIMMANDRAKE_REWRITE_SKILL_IDEOLIGION` is closed at `5be3834258`. The outcome check held in this clone just before that landing; it was not re-run on origin/main afterwards.",
+    "line": 172
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ideoligion skill plain-English rewrite",
+   "Decompiled RimWorld source fact-checking",
+   "Skill reference and validator fixes",
+   "Opus reader meaning review passes",
+   "Detached work item landing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REWRITE_SKILL_IDEOLIGION.det (your cwd).",
+   "line": 39
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The source contradicts several lines in the skill: forced memes, deity presets, `enabledForNPCFactions` and the \"no red error\" claim. I'm checking the last few facts before I write.",
+    "line": 98
+   },
+   {
+    "who": "agent",
+    "text": "The first reader launch was refused because of its agent type, but it still holds my one helper slot. While that clears, I'm running the tests that read these files.",
+    "line": 125
+   },
+   {
+    "who": "agent",
+    "text": "`RIMMANDRAKE_REWRITE_SKILL_IDEOLIGION` is closed at `5be3834258`. The outcome check held in this clone just before that landing; it was not re-run on origin/main afterwards.",
+    "line": 172
+   }
+  ],
+  "project_state": "The project is running an automated batch of detached curation sessions to rewrite agent skills into plain English and fact-check them against decompiled RimWorld code, with the ideoligion skill and related references and validators now updated and landed while live-game checks and palette regeneration remain unrun."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:22:58-0800",
+ "seconds": 62.5,
+ "state": "good"
+}

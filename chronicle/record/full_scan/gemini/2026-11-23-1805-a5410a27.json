@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1805-a5410a27",
+ "record_path": "conversations/2026-11-23-1805-a5410a27.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:03:59-0800",
+   "seconds": 95.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "adbda8f092e854eef7533a7b0af9af40b6e44b60a82593fe550672dc57b8d0be",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 3,\n      \"quote\": \"How SHOULD it be designed? Let's stop kluding it forward. Is it time to do a full rebuild/redesign/improvement of the whole thing? We need be slaved by no old code or other people's work. What do we NEED? LEt's design it and upgrade!\",\n      \"line\": 1060\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Our standing rule says a false statement is fixed on sight in any file. I have corrected all three and changed the plan so later rewrite runs do not repeat it.\",\n      \"line\": 652\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"The new MATURATION_NOW.md is horrible! Look at how sleek and elegant the mod aspect of the document is. Then look at the rest of it. I think this is just log-barf from each mod itself. That's not useful to me at all.\",\n      \"line\": 978\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**Gimme Some Slack 0.2.0 passed its blind challenge on the first cycle** `[measured by the run]`: no open problems and no mod fault.\",\n      \"line\": 903\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 3,\n    \"coding_and_implementation\": 8,\n    \"testing_and_debugging\": 18,\n    \"pipeline\": 67,\n    \"hardware\": 4,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Stochastic testing policy and principles\",\n    \"BRIDGE v2.0 and live value tuning\",\n    \"MATURATION_NOW status page redesign\",\n    \"Explosive Knockback walkthrough and mod progress\",\n    \"Pipeline maintenance, phone alerts, and rewrites\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Ok, I am at the keyboard. How can I help?\",\n    \"line\": 180\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"The new MATURATION_NOW.md is horrible! Look at how sleek and elegant the mod aspect of the document is. Then look at the rest of it. I think this is just log-barf from each mod itself. That's not useful to me at all.\",\n      \"line\": 978\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"I also have a question for you. A big one. Is it possible to equip BRIDGE with a sort of \\\"hacking\\\" ability to artificially change values in the game that were loaded by XML?\",\n      \"line\": 1175\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**The page showed me something I had missed.** FlowWorks had been paused for 82 minutes because its in-game stage had reached its spend limit: about 19.8M weighted tokens spent against a 25M limit.\",\n      \"line\": 1289\n    }\n  ],\n  \"project_state\": \"Four mods are active in the pipeline (FlowWorks, Explosive Knockback, and Gimme Some Slack in in-game testing, and Pyrelands in offline build) with SteveDesktop running smoothly at 100 jobs per day, while the team is actively upgrading its testing methodology, status dashboard, and BRIDGE v2.0 architecture to cut token waste and stabilize live-game testing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ca32d0f1eab377770970a265ec5f7529ad498e5827fd42e20cf4dbda357cdb94",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 3,
+    "quote": "How SHOULD it be designed? Let's stop kluding it forward. Is it time to do a full rebuild/redesign/improvement of the whole thing? We need be slaved by no old code or other people's work. What do we NEED? LEt's design it and upgrade!",
+    "line": 1060
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Our standing rule says a false statement is fixed on sight in any file. I have corrected all three and changed the plan so later rewrite runs do not repeat it.",
+    "line": 652
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The new MATURATION_NOW.md is horrible! Look at how sleek and elegant the mod aspect of the document is. Then look at the rest of it. I think this is just log-barf from each mod itself. That's not useful to me at all.",
+    "line": 978
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Gimme Some Slack 0.2.0 passed its blind challenge on the first cycle** `[measured by the run]`: no open problems and no mod fault.",
+    "line": 903
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 3,
+   "coding_and_implementation": 8,
+   "testing_and_debugging": 18,
+   "pipeline": 67,
+   "hardware": 4,
+   "other": 0
+  },
+  "topics": [
+   "Stochastic testing policy and principles",
+   "BRIDGE v2.0 and live value tuning",
+   "MATURATION_NOW status page redesign",
+   "Explosive Knockback walkthrough and mod progress",
+   "Pipeline maintenance, phone alerts, and rewrites"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Ok, I am at the keyboard. How can I help?",
+   "line": 180
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "The new MATURATION_NOW.md is horrible! Look at how sleek and elegant the mod aspect of the document is. Then look at the rest of it. I think this is just log-barf from each mod itself. That's not useful to me at all.",
+    "line": 978
+   },
+   {
+    "who": "user",
+    "text": "I also have a question for you. A big one. Is it possible to equip BRIDGE with a sort of \"hacking\" ability to artificially change values in the game that were loaded by XML?",
+    "line": 1175
+   },
+   {
+    "who": "agent",
+    "text": "**The page showed me something I had missed.** FlowWorks had been paused for 82 minutes because its in-game stage had reached its spend limit: about 19.8M weighted tokens spent against a 25M limit.",
+    "line": 1289
+   }
+  ],
+  "project_state": "Four mods are active in the pipeline (FlowWorks, Explosive Knockback, and Gimme Some Slack in in-game testing, and Pyrelands in offline build) with SteveDesktop running smoothly at 100 jobs per day, while the team is actively upgrading its testing methodology, status dashboard, and BRIDGE v2.0 architecture to cut token waste and stabilize live-game testing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:03:59-0800",
+ "seconds": 95.2,
+ "state": "good"
+}

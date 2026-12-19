@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1549-6b00e1f7",
+ "record_path": "conversations/2026-11-23-1549-6b00e1f7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:45:27-0800",
+   "seconds": 76.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6c2bc05ef64398d03a22107c746d7f21cc120f3e54bc014319db79b31b2c2088",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"**Decision (for the Conductor):** the moat is 4 wide and dug 4 m (read as the bar's D4, so the bar text stands). It holds 3 m of water, with a 20 m drain pit.\", \"line\": 149},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"**Changed:** the scene and its offline fake, the walk notes, and the `scenes.json` test text (re-pinned), at `51e271d211e0`. A capture row now fails if raiders stand un-held in the drained moat.\", \"line\": 153},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Fetch-scene red predates this change (same on the old file). Publishing.\", \"line\": 131},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the flagship moat is decided and the scene matches it. No bar changed, and the live proof is still owed. The three failed visit-8 runs on this bar (two capture, one control) are not re-tested until then.\", \"line\": 142}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 45,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks flagship moat geometry\",\n  \"offline Python parameter sweep\",\n  \"moat raid scene staging\",\n  \"frozen drain false pass fix\",\n  \"acceptance scene offline selftest\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DECIDE_MOAT_RAID_BAR_TEXT_SAYS_D4_SCENE_NEEDS_SIX.det (your cwd).\",\n  \"line\": 72\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the flagship moat is decided and the scene matches it. No bar changed, and the live proof is still owed. The three failed visit-8 runs on this bar (two capture, one control) are not re-tested until then.\",\n   \"line\": 142\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**False pass found and closed:** the old scene drained the moat with bare flow pulses, so 2,000 ticks of draining took no game time and raiders stood still `[measured]`. It now drains while the raid goes on.\",\n   \"line\": 151\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Red/green:** `selftest_moat_scene.py` is red on the old scene (frozen drain), and the old and brim-full geometries never pass capture. It is red on 6 of 6 planted scene faults and green on the new scene `[measured]`.\",\n   \"line\": 155\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in in-game acceptance with the moat raid bar still undecided pending live proof, after an offline physics sweep settled on a 4-wide, 4 m deep flagship moat and landed a fixed, red/green-verified scene and offline fake.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b45c00e4523343492bb5a5d6b59adaad34f536c3143956ad70576c914199af86",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "**Decision (for the Conductor):** the moat is 4 wide and dug 4 m (read as the bar's D4, so the bar text stands). It holds 3 m of water, with a 20 m drain pit.",
+    "line": 149
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**Changed:** the scene and its offline fake, the walk notes, and the `scenes.json` test text (re-pinned), at `51e271d211e0`. A capture row now fails if raiders stand un-held in the drained moat.",
+    "line": 153
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Fetch-scene red predates this change (same on the old file). Publishing.",
+    "line": 131
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the flagship moat is decided and the scene matches it. No bar changed, and the live proof is still owed. The three failed visit-8 runs on this bar (two capture, one control) are not re-tested until then.",
+    "line": 142
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 45,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 50,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks flagship moat geometry",
+   "offline Python parameter sweep",
+   "moat raid scene staging",
+   "frozen drain false pass fix",
+   "acceptance scene offline selftest"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DECIDE_MOAT_RAID_BAR_TEXT_SAYS_D4_SCENE_NEEDS_SIX.det (your cwd).",
+   "line": 72
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the flagship moat is decided and the scene matches it. No bar changed, and the live proof is still owed. The three failed visit-8 runs on this bar (two capture, one control) are not re-tested until then.",
+    "line": 142
+   },
+   {
+    "who": "agent",
+    "text": "**False pass found and closed:** the old scene drained the moat with bare flow pulses, so 2,000 ticks of draining took no game time and raiders stood still `[measured]`. It now drains while the raid goes on.",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "**Red/green:** `selftest_moat_scene.py` is red on the old scene (frozen drain), and the old and brim-full geometries never pass capture. It is red on 6 of 6 planted scene faults and green on the new scene `[measured]`.",
+    "line": 155
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in in-game acceptance with the moat raid bar still undecided pending live proof, after an offline physics sweep settled on a 4-wide, 4 m deep flagship moat and landed a fixed, red/green-verified scene and offline fake."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:45:27-0800",
+ "seconds": 76.3,
+ "state": "good"
+}

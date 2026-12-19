@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2225-5248f8f2",
+ "record_path": "conversations/2026-11-23-2225-5248f8f2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:23:54-0800",
+   "seconds": 55.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "05e6b351103a3cd7f52e498af74fb9f76a5a866453e32e47acca7ead89b1f1c2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Check repairs landed (956fb0c600). Now the mod fix: the two false tooltips, red first.\",\n      \"line\": 301\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Lane 1 runs. One FAIL is my own parse bug (\\\"40\\\" read as 4.0). I'll fix that and commit lane 1 as recorded, with its two tooltip FAILs.\",\n      \"line\": 280\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Pyrelands blind cycle 6 is done. Its exit condition is met, except for the one fresh reader owed on the mod fix `454764adbe`, which is the steward's run.\",\n      \"line\": 327\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands blind challenge cycle 6\",\n    \"Offline kernel and settings testing\",\n    \"Planted fault mutation checks\",\n    \"Tooltip and letter text fixes\",\n    \"Selftest check repairs\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief Pyrelands` at 2026-11-23 2:24 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Lane 1 runs. One FAIL is my own parse bug (\\\"40\\\" read as 4.0). I'll fix that and commit lane 1 as recorded, with its two tooltip FAILs.\",\n      \"line\": 280\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Check repairs landed (956fb0c600). Now the mod fix: the two false tooltips, red first.\",\n      \"line\": 301\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands blind cycle 6 is done. Its exit condition is met, except for the one fresh reader owed on the mod fix `454764adbe`, which is the steward's run.\",\n      \"line\": 327\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 completed blind challenge cycle 6 with all offline bars passing, two weak selftest checks repaired, and two tooltip and letter text faults fixed, leaving only the steward's fresh-reader review of the mod fix before moving on to Stage 6 in-game testing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8a3cad7672e7d45eb8d8c57720f562a57c58b1b1137112e1b8256c90c2589a5c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Check repairs landed (956fb0c600). Now the mod fix: the two false tooltips, red first.",
+    "line": 301
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Lane 1 runs. One FAIL is my own parse bug (\"40\" read as 4.0). I'll fix that and commit lane 1 as recorded, with its two tooltip FAILs.",
+    "line": 280
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands blind cycle 6 is done. Its exit condition is met, except for the one fresh reader owed on the mod fix `454764adbe`, which is the steward's run.",
+    "line": 327
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 75,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands blind challenge cycle 6",
+   "Offline kernel and settings testing",
+   "Planted fault mutation checks",
+   "Tooltip and letter text fixes",
+   "Selftest check repairs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief Pyrelands` at 2026-11-23 2:24 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Lane 1 runs. One FAIL is my own parse bug (\"40\" read as 4.0). I'll fix that and commit lane 1 as recorded, with its two tooltip FAILs.",
+    "line": 280
+   },
+   {
+    "who": "agent",
+    "text": "Check repairs landed (956fb0c600). Now the mod fix: the two false tooltips, red first.",
+    "line": 301
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands blind cycle 6 is done. Its exit condition is met, except for the one fresh reader owed on the mod fix `454764adbe`, which is the steward's run.",
+    "line": 327
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 completed blind challenge cycle 6 with all offline bars passing, two weak selftest checks repaired, and two tooltip and letter text faults fixed, leaving only the steward's fresh-reader review of the mod fix before moving on to Stage 6 in-game testing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:23:54-0800",
+ "seconds": 55.4,
+ "state": "good"
+}

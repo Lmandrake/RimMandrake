@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1610-d5caf856",
+ "record_path": "conversations/2026-11-23-1610-d5caf856.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:50:19-0800",
+   "seconds": 93.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "46c55e4d6b3402c1d7f56f8686ffbd12f928aa2b3363c2e59f01280dd61893ca",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"- It runs after `./publish` lands and after a launch starts. It prints each fault with its repair and refuses nothing.\",\n   \"line\": 154\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Planted breaks:** of 42 in the check and both doors, 40 were caught at first. I added a test for each of the other two. [measured]\",\n   \"line\": 164\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **Model:** coined terms made of ordinary words, and synonyms. One Opus call takes 4 to 13 s. Its 18 planted cases all came out as planted. Sonnet missed `D/F` on your own line, so the reader is Opus. [measured]\",\n   \"line\": 162\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"**The guiding-prose check is live, and the item is closed.** It landed in `d54c7d6bc0` and `1e9299009b`; the close is `72a3237a55`.\",\n   \"line\": 150\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"write-time guiding-prose checker\",\n  \"binding and Simplified Technical English\",\n  \"program versus model prose checks\",\n  \"project lexicon and retired names\",\n  \"false-alarm rate on real commits\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 105\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**The guiding-prose check is live, and the item is closed.** It landed in `d54c7d6bc0` and `1e9299009b`; the close is `72a3237a55`.\",\n   \"line\": 150\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- 37 of the program's 51 faults are bare pronouns. Most stand right after the sentence that holds their noun, so a writer may feel those as noise.\",\n   \"line\": 174\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **First real use:** a 22-file landing at 9:01 AM got 3 faults back. A landing at 9:04 that changed the same rule files got none.\",\n   \"line\": 176\n  }\n ],\n \"project_state\": \"The project's agent pipeline is actively rewriting its rule documents into plain English and has just shipped a live, non-blocking write-time guiding-prose checker and glossary wired into publish and helper-launch hooks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "147664b425ec8c4f974c4634ce18c04b0473da933bf555d669433a9f56742ce9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- It runs after `./publish` lands and after a launch starts. It prints each fault with its repair and refuses nothing.",
+    "line": 154
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Planted breaks:** of 42 in the check and both doors, 40 were caught at first. I added a test for each of the other two. [measured]",
+    "line": 164
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Model:** coined terms made of ordinary words, and synonyms. One Opus call takes 4 to 13 s. Its 18 planted cases all came out as planted. Sonnet missed `D/F` on your own line, so the reader is Opus. [measured]",
+    "line": 162
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**The guiding-prose check is live, and the item is closed.** It landed in `d54c7d6bc0` and `1e9299009b`; the close is `72a3237a55`.",
+    "line": 150
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "write-time guiding-prose checker",
+   "binding and Simplified Technical English",
+   "program versus model prose checks",
+   "project lexicon and retired names",
+   "false-alarm rate on real commits"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 105
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**The guiding-prose check is live, and the item is closed.** It landed in `d54c7d6bc0` and `1e9299009b`; the close is `72a3237a55`.",
+    "line": 150
+   },
+   {
+    "who": "agent",
+    "text": "- 37 of the program's 51 faults are bare pronouns. Most stand right after the sentence that holds their noun, so a writer may feel those as noise.",
+    "line": 174
+   },
+   {
+    "who": "agent",
+    "text": "- **First real use:** a 22-file landing at 9:01 AM got 3 faults back. A landing at 9:04 that changed the same rule files got none.",
+    "line": 176
+   }
+  ],
+  "project_state": "The project's agent pipeline is actively rewriting its rule documents into plain English and has just shipped a live, non-blocking write-time guiding-prose checker and glossary wired into publish and helper-launch hooks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:50:19-0800",
+ "seconds": 93.1,
+ "state": "good"
+}

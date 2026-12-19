@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1919-51379f50",
+ "record_path": "conversations/2026-11-23-1919-51379f50.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:08:03-0800",
+   "seconds": 64.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "160f1669f7b2c1fcb36f04bc9e5f986cefa90a48b118f66c7733df06649d2943",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"2. **Pipeline defect fixed and closed (`4ecd015e866f`):** a full-list identity now lists only installed mods. The real 315-mod list reads 314 and equals the walk save's list [measured].\", \"line\": 443},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I stopped partway because another run now holds ExplosiveKnockback. `RIMMANDRAKE_HOLD_SPARED_CARRIER_IN_BLAST_IT_WALKED_AWAY` is still open, and no mod code has landed.\", \"line\": 842},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"1. **Fresh reader:** I read the pit-cover fix `2590111487` once and found it sound (`dc7550420b`). Its offline test is red on the parent and green on the fix, and descents went from 2 live to 1 [measured]. The visit's test edits weaken no assertion.\", \"line\": 442}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback visit 4 steward review\",\n  \"fresh reader pit-cover fix audit\",\n  \"uninstalled mod list identity fix\",\n  \"sc_spared proof scene repair patch\",\n  \"duplicate holder ledger lease fencing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both ## Lukas turns are automated detached-helper briefs (\\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\").\",\n  \"line\": 363\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Now fixing the pipeline defect behind `koth.isid`: a mod that isn't installed gets counted in the full list. Test first.\",\n   \"line\": 408\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"ExplosiveKnockback is now at in-game visit 5 (`ed2418697333`). Visit 4 did not meet its exit, but every line still open needs the game, so the mod went back no stage. The item is closed at `db8b4f9b71`.\",\n   \"line\": 441\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"My ledger lease has been fenced: run-1795464425 (token 20) now holds the mod. Before I touch the game or publish anything, I'll find out who that run is, read-only.\",\n   \"line\": 831\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.1.0 is in Stage 6 in-game acceptance, advancing from visit 4 (54 of 56 passing) to visit 5 after a sound pit-cover fix review and a full-list identity pipeline fix, while a duplicate-holder dispatch bug fenced the follow-up fixer run before its sc_spared scene repair patch could be tested live or landed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8be06646e5d91c8d21674b14212c5c8aefe4fa851f8d7b67dba25b465eb7ab87",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. **Pipeline defect fixed and closed (`4ecd015e866f`):** a full-list identity now lists only installed mods. The real 315-mod list reads 314 and equals the walk save's list [measured].",
+    "line": 443
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I stopped partway because another run now holds ExplosiveKnockback. `RIMMANDRAKE_HOLD_SPARED_CARRIER_IN_BLAST_IT_WALKED_AWAY` is still open, and no mod code has landed.",
+    "line": 842
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "1. **Fresh reader:** I read the pit-cover fix `2590111487` once and found it sound (`dc7550420b`). Its offline test is red on the parent and green on the fix, and descents went from 2 live to 1 [measured]. The visit's test edits weaken no assertion.",
+    "line": 442
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback visit 4 steward review",
+   "fresh reader pit-cover fix audit",
+   "uninstalled mod list identity fix",
+   "sc_spared proof scene repair patch",
+   "duplicate holder ledger lease fencing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both ## Lukas turns are automated detached-helper briefs (\"You are a DETACHED helper: you run in your own systemd unit, outside any window\").",
+   "line": 363
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Now fixing the pipeline defect behind `koth.isid`: a mod that isn't installed gets counted in the full list. Test first.",
+    "line": 408
+   },
+   {
+    "who": "agent",
+    "text": "ExplosiveKnockback is now at in-game visit 5 (`ed2418697333`). Visit 4 did not meet its exit, but every line still open needs the game, so the mod went back no stage. The item is closed at `db8b4f9b71`.",
+    "line": 441
+   },
+   {
+    "who": "agent",
+    "text": "My ledger lease has been fenced: run-1795464425 (token 20) now holds the mod. Before I touch the game or publish anything, I'll find out who that run is, read-only.",
+    "line": 831
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 is in Stage 6 in-game acceptance, advancing from visit 4 (54 of 56 passing) to visit 5 after a sound pit-cover fix review and a full-list identity pipeline fix, while a duplicate-holder dispatch bug fenced the follow-up fixer run before its sc_spared scene repair patch could be tested live or landed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:08:03-0800",
+ "seconds": 64.7,
+ "state": "good"
+}

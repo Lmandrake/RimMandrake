@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0058-1e045f45",
+ "record_path": "conversations/2026-11-24-0058-1e045f45.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:36:31-0800",
+   "seconds": 88.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1d3e615113fa37360a18035d947178f312a8a515d657eeb79aad43d1befb74f0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The fact checks are done, and several claims in the skill turned out to be stale. I'm now writing the new `SKILL.md`, plus a `references/history.md` for the dates and corrected lines.\", \"line\": 98},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"5. **Not tested.** No live game was driven. `selftest_tidal_lock_guard.py` is UNMEASURED: it did not end in 8 minutes, and only its `runbook` step ran (5 PASS).\", \"line\": 149},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"1. **Done.** The rewrite of `skills/rimworld-world-editing/SKILL.md` landed at `4906216a895a`. The outcome check holds and the item is closed.\", \"line\": 145}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Plain-English skill doc rewrite\",\n  \"World-editing skill fact checking\",\n  \"Meaning read and prose checks\",\n  \"Detached List Pipeline work item\",\n  \"Stale doc and reference fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Work list item RIMMANDRAKE_REWRITE_SKILL_WORLD_EDITING (the List Pipeline's Work stage, run 1 of at most 2).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fact checks are done, and several claims in the skill turned out to be stale. I'm now writing the new `SKILL.md`, plus a `references/history.md` for the dates and corrected lines.\",\n   \"line\": 98\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The rewrite is published. The prose check named 13 small faults in it, so I'm fixing those, plus one false date. The roster file is `world/_organic/_mutator_roster.json`.\",\n   \"line\": 135\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **Done.** The rewrite of `skills/rimworld-world-editing/SKILL.md` landed at `4906216a895a`. The outcome check holds and the item is closed.\",\n   \"line\": 145\n  }\n ],\n \"project_state\": \"The project is running an automated batch of plain-English skill-doc rewrites through its detached List Pipeline, with the world-editing skill fact-checked against game and companion code, repaired after meaning and prose checks, and closed while its full tidal-lock selftest remained unmeasured.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "89ab225458e6349e267d70513fcace0b37e85b4ee25836d6e3766c2d816b5b38",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The fact checks are done, and several claims in the skill turned out to be stale. I'm now writing the new `SKILL.md`, plus a `references/history.md` for the dates and corrected lines.",
+    "line": 98
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "5. **Not tested.** No live game was driven. `selftest_tidal_lock_guard.py` is UNMEASURED: it did not end in 8 minutes, and only its `runbook` step ran (5 PASS).",
+    "line": 149
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "1. **Done.** The rewrite of `skills/rimworld-world-editing/SKILL.md` landed at `4906216a895a`. The outcome check holds and the item is closed.",
+    "line": 145
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Plain-English skill doc rewrite",
+   "World-editing skill fact checking",
+   "Meaning read and prose checks",
+   "Detached List Pipeline work item",
+   "Stale doc and reference fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Work list item RIMMANDRAKE_REWRITE_SKILL_WORLD_EDITING (the List Pipeline's Work stage, run 1 of at most 2).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The fact checks are done, and several claims in the skill turned out to be stale. I'm now writing the new `SKILL.md`, plus a `references/history.md` for the dates and corrected lines.",
+    "line": 98
+   },
+   {
+    "who": "agent",
+    "text": "The rewrite is published. The prose check named 13 small faults in it, so I'm fixing those, plus one false date. The roster file is `world/_organic/_mutator_roster.json`.",
+    "line": 135
+   },
+   {
+    "who": "agent",
+    "text": "1. **Done.** The rewrite of `skills/rimworld-world-editing/SKILL.md` landed at `4906216a895a`. The outcome check holds and the item is closed.",
+    "line": 145
+   }
+  ],
+  "project_state": "The project is running an automated batch of plain-English skill-doc rewrites through its detached List Pipeline, with the world-editing skill fact-checked against game and companion code, repaired after meaning and prose checks, and closed while its full tidal-lock selftest remained unmeasured."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:36:31-0800",
+ "seconds": 88.4,
+ "state": "good"
+}

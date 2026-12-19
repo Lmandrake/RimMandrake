@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0027-7f007e5c",
+ "record_path": "conversations/2026-11-24-0027-7f007e5c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:32:48-0800",
+   "seconds": 64.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5291b8899b74587765c053f351776ee5a54105a071e2e98dcb90b0e83d791459",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"**Not staged.** Today's build still misses some of his 2026-11-03 rulings, so I stopped as briefed. I took no game and made no save or picture.\", \"line\": 110},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 85,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"drawbridge staging pre-check\",\n  \"offline verification against owner rulings\",\n  \"missing drawbridge frame and cable features\",\n  \"drawbridge C# selftest copy timeout\",\n  \"blocking staging ticket on build gaps\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/DRAWBRIDGE_BUILD_MOAT_WITH_MANNERS.det (your cwd).\",\n  \"line\": 46\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The selftest timed out copying to D: before any test ran, so it says nothing about the mod. I'm recording the result on the item now.\",\n   \"line\": 103\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Not staged.** Today's build still misses some of his 2026-11-03 rulings, so I stopped as briefed. I took no game and made no save or picture.\",\n   \"line\": 110\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"`DRAWBRIDGE_BUILD_MOAT_WITH_MANNERS` — blocked on that ticket, waiting until 2026-11-30; NEXT: build those four gaps, then relaunch this staging brief.\",\n   \"line\": 126\n  }\n ],\n \"project_state\": \"The drawbridge mod has implemented some of Lukas's 2026-11-03 rulings (hold angles, rigid single leaf with no plank pile, and see-through open gates), but four required visual and cable behaviors remain unbuilt and the C# selftest timed out copying to D:, leaving the in-game staging review blocked until those gaps are built.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5b7df60c164002fec8d898b696d9ca9715a1a3ccacc0aff90239bb54c35ec0e6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Not staged.** Today's build still misses some of his 2026-11-03 rulings, so I stopped as briefed. I took no game and made no save or picture.",
+    "line": 110
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "drawbridge staging pre-check",
+   "offline verification against owner rulings",
+   "missing drawbridge frame and cable features",
+   "drawbridge C# selftest copy timeout",
+   "blocking staging ticket on build gaps"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/DRAWBRIDGE_BUILD_MOAT_WITH_MANNERS.det (your cwd).",
+   "line": 46
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The selftest timed out copying to D: before any test ran, so it says nothing about the mod. I'm recording the result on the item now.",
+    "line": 103
+   },
+   {
+    "who": "agent",
+    "text": "**Not staged.** Today's build still misses some of his 2026-11-03 rulings, so I stopped as briefed. I took no game and made no save or picture.",
+    "line": 110
+   },
+   {
+    "who": "agent",
+    "text": "`DRAWBRIDGE_BUILD_MOAT_WITH_MANNERS` — blocked on that ticket, waiting until 2026-11-30; NEXT: build those four gaps, then relaunch this staging brief.",
+    "line": 126
+   }
+  ],
+  "project_state": "The drawbridge mod has implemented some of Lukas's 2026-11-03 rulings (hold angles, rigid single leaf with no plank pile, and see-through open gates), but four required visual and cable behaviors remain unbuilt and the C# selftest timed out copying to D:, leaving the in-game staging review blocked until those gaps are built."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:32:48-0800",
+ "seconds": 64.1,
+ "state": "good"
+}

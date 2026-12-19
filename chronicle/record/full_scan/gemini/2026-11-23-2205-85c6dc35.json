@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2205-85c6dc35",
+ "record_path": "conversations/2026-11-23-2205-85c6dc35.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:21:06-0800",
+   "seconds": 73.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5b8d633b7bd866689131bb1e5e240e56b70c0707400f37a43410f075d18f1214",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The scene repairs are in. I'm extending the offline fakes so each repair is shown red on the old scene and green on the new one.\", \"line\": 919},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"FlowWorks visit 9 is finished, and the **exit is not met**. The item is closed at `d9048e05c6`. The bridge is released and ArchSmall is already in another run's hands.\", \"line\": 1021},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Both repairs read red on the old scenes and green on the new ones. Now I'm classing the failed rows and writing the summary.\", \"line\": 1013}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 85,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks in-game acceptance visit 9\",\n  \"Test scene and harness repairs\",\n  \"Moat raid failure and hunt\",\n  \"Mid-visit build reruns on ArchSmall\",\n  \"Modledger lease lapse\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_NINE.det (your cwd).\",\n  \"line\": 834\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Another run landed a FlowWorks art and DLL change (6447d14771) mid-visit. I'm restarting ArchSmall on that build, then I'll rerun only the checks it touches.\",\n   \"line\": 933\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The moat raid failed on \\\"rim wardens not stabbed\\\", so I'm tracing where the raider who hit the warden was standing.\",\n   \"line\": 975\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"FlowWorks visit 9 is finished, and the **exit is not met**. The item is closed at `d9048e05c6`. The bridge is released and ArchSmall is already in another run's hands.\",\n   \"line\": 1021\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in Stage 6 in-game acceptance testing (visit 9) with 27 of 29 checks passing on build f4971d58fa, but its exit remains unmet due to an unresolved moat-raid mod failure (`sc_moat_raid`) and full-list checks (`sc_walk` and `PIT_LOOK_1114_LIVE`) still owed on ArchBig.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b87f8055164b865db6d4169c4650e8d2baefcd2c8a3a76c17199144533461724",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The scene repairs are in. I'm extending the offline fakes so each repair is shown red on the old scene and green on the new one.",
+    "line": 919
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "FlowWorks visit 9 is finished, and the **exit is not met**. The item is closed at `d9048e05c6`. The bridge is released and ArchSmall is already in another run's hands.",
+    "line": 1021
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both repairs read red on the old scenes and green on the new ones. Now I'm classing the failed rows and writing the summary.",
+    "line": 1013
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks in-game acceptance visit 9",
+   "Test scene and harness repairs",
+   "Moat raid failure and hunt",
+   "Mid-visit build reruns on ArchSmall",
+   "Modledger lease lapse"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_NINE.det (your cwd).",
+   "line": 834
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Another run landed a FlowWorks art and DLL change (6447d14771) mid-visit. I'm restarting ArchSmall on that build, then I'll rerun only the checks it touches.",
+    "line": 933
+   },
+   {
+    "who": "agent",
+    "text": "The moat raid failed on \"rim wardens not stabbed\", so I'm tracing where the raider who hit the warden was standing.",
+    "line": 975
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks visit 9 is finished, and the **exit is not met**. The item is closed at `d9048e05c6`. The bridge is released and ArchSmall is already in another run's hands.",
+    "line": 1021
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in Stage 6 in-game acceptance testing (visit 9) with 27 of 29 checks passing on build f4971d58fa, but its exit remains unmet due to an unresolved moat-raid mod failure (`sc_moat_raid`) and full-list checks (`sc_walk` and `PIT_LOOK_1114_LIVE`) still owed on ArchBig."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:21:06-0800",
+ "seconds": 73.3,
+ "state": "good"
+}

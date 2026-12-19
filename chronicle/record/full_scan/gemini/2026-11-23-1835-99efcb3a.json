@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1835-99efcb3a",
+ "record_path": "conversations/2026-11-23-1835-99efcb3a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:05:48-0800",
+   "seconds": 60.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "da2211f71dedbc66de6036d74ee57db48da855108e1cfd5c2f04dfa8081d2b1d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"`RM_BurnKernel.FlankPlan` now opens or closes a burn's edge based on ground noise and how much live fire is beside it. `CarryAge` makes the pace vary with the ground.\", \"line\": 151},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Both branches now exercise (433 opened, 44 shut). Next I'm locking the checksum, running the fuzz and adding the test rows.\", \"line\": 112},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"3. **Fresh reader:** found two real faults. Closing an edge put out a burn's last lane, and grass damaged by a strike burned away before its fire could spread. I fixed both and added test rows; nobody re-read those two fixes.\", \"line\": 153},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The Pyrelands lone-fire fault is fixed offline and the item is closed at `510d96f7b87c`; how it looks in the live game is not yet tested.\", \"line\": 149}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands lone-fire front fix\",\n  \"RM_BurnKernel FlankPlan and CarryAge\",\n  \"Offline burn simulation and fuzzing\",\n  \"Fresh reader fault fixes\",\n  \"Stage 6 live verification deferred\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_WIDEN_PYRE_LONE_FIRE_INTO_A_FRONT.det (your cwd).\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The parameter region is settled: every bar's check holds for front widths 14 to 22, and heads are nearly as ragged as vanilla's. I'm cleaning the model up and writing the C#.\", \"line\": 102},\n  {\"who\": \"agent\", \"text\": \"Both findings come with measured cases, so I'm fixing both. First I'll confirm the second one's premise: does a lightning strike's flame explosion really damage plants?\", \"line\": 135},\n  {\"who\": \"agent\", \"text\": \"The Pyrelands lone-fire fault is fixed offline and the item is closed at `510d96f7b87c`; how it looks in the live game is not yet tested.\", \"line\": 149}\n ],\n \"project_state\": \"An automated detached agent fixed and closed the Pyrelands lone-fire front fault offline with all burn-lane, ecology, wind, and fuzz checks passing, leaving live in-game verification for Stage 6 while five unrelated FlowWorks static-state tests remain failing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6b9e69757f28b0920e106bf5b1cb7af17be7b679592d1742507b9f0cfeee8d76",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "`RM_BurnKernel.FlankPlan` now opens or closes a burn's edge based on ground noise and how much live fire is beside it. `CarryAge` makes the pace vary with the ground.",
+    "line": 151
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both branches now exercise (433 opened, 44 shut). Next I'm locking the checksum, running the fuzz and adding the test rows.",
+    "line": 112
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "3. **Fresh reader:** found two real faults. Closing an edge put out a burn's last lane, and grass damaged by a strike burned away before its fire could spread. I fixed both and added test rows; nobody re-read those two fixes.",
+    "line": 153
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Pyrelands lone-fire fault is fixed offline and the item is closed at `510d96f7b87c`; how it looks in the live game is not yet tested.",
+    "line": 149
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 45,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands lone-fire front fix",
+   "RM_BurnKernel FlankPlan and CarryAge",
+   "Offline burn simulation and fuzzing",
+   "Fresh reader fault fixes",
+   "Stage 6 live verification deferred"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_WIDEN_PYRE_LONE_FIRE_INTO_A_FRONT.det (your cwd).",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The parameter region is settled: every bar's check holds for front widths 14 to 22, and heads are nearly as ragged as vanilla's. I'm cleaning the model up and writing the C#.",
+    "line": 102
+   },
+   {
+    "who": "agent",
+    "text": "Both findings come with measured cases, so I'm fixing both. First I'll confirm the second one's premise: does a lightning strike's flame explosion really damage plants?",
+    "line": 135
+   },
+   {
+    "who": "agent",
+    "text": "The Pyrelands lone-fire fault is fixed offline and the item is closed at `510d96f7b87c`; how it looks in the live game is not yet tested.",
+    "line": 149
+   }
+  ],
+  "project_state": "An automated detached agent fixed and closed the Pyrelands lone-fire front fault offline with all burn-lane, ecology, wind, and fuzz checks passing, leaving live in-game verification for Stage 6 while five unrelated FlowWorks static-state tests remain failing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:05:48-0800",
+ "seconds": 60.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-0224-dcf4cd5d",
+ "record_path": "conversations/2026-11-24-0224-dcf4cd5d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:42:18-0800",
+   "seconds": 47.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bdb33f3aa921e4bce2d6e344f3e0cf00f1c7fbaada57e4452010c6498766e805",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"1. **Fix:** a gas burst now uses the explosion's sight line, in the game code and the map model. Offline rows went red, then green; 31 of 31 planted faults were seen [measured].\",\n      \"line\": 146\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The receipt caught a wrong build: the stop command wants a pid, so the old game was still running. I'm restarting it properly.\",\n      \"line\": 110\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The gas-corner fix is published (`db80fab783`) and the item is closed, but two full-list checks still have to run on ArchBig before his walk.\",\n      \"line\": 144\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 20,\n    \"testing_and_debugging\": 55,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Explosive Knockback gas line-of-sight fix\",\n    \"offline and live ArchSmall verification\",\n    \"in-game small-list check rerun\",\n    \"build receipt verification and restart\",\n    \"deferred ArchBig full-list checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STOP_GAS_SHOVE_PAST_WALL_CORNER_UNSEEN.det (your cwd).\",\n    \"line\": 38\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Watched it fail on today's build: the acceptance case and 3 sibling cases disagree, and the bomb control agrees. Next is the fix.\",\n      \"line\": 96\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The receipt caught a wrong build: the stop command wants a pid, so the old game was still running. I'm restarting it properly.\",\n      \"line\": 110\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The gas-corner fix is published (`db80fab783`) and the item is closed, but two full-list checks still have to run on ArchBig before his walk.\",\n      \"line\": 144\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback is at Stage 7 with the gas-corner line-of-sight fix published and all 54 small-list checks passing, leaving two ArchBig full-list checks owed before the owner's walk while Pyrelands visit 8 holds ArchBig.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4421ebf4826f6b1048be9509c0c63aa25116d1cb64eda9a4946b5d52b0b7ad79",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "1. **Fix:** a gas burst now uses the explosion's sight line, in the game code and the map model. Offline rows went red, then green; 31 of 31 planted faults were seen [measured].",
+    "line": 146
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The receipt caught a wrong build: the stop command wants a pid, so the old game was still running. I'm restarting it properly.",
+    "line": 110
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The gas-corner fix is published (`db80fab783`) and the item is closed, but two full-list checks still have to run on ArchBig before his walk.",
+    "line": 144
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 55,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback gas line-of-sight fix",
+   "offline and live ArchSmall verification",
+   "in-game small-list check rerun",
+   "build receipt verification and restart",
+   "deferred ArchBig full-list checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STOP_GAS_SHOVE_PAST_WALL_CORNER_UNSEEN.det (your cwd).",
+   "line": 38
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Watched it fail on today's build: the acceptance case and 3 sibling cases disagree, and the bomb control agrees. Next is the fix.",
+    "line": 96
+   },
+   {
+    "who": "agent",
+    "text": "The receipt caught a wrong build: the stop command wants a pid, so the old game was still running. I'm restarting it properly.",
+    "line": 110
+   },
+   {
+    "who": "agent",
+    "text": "The gas-corner fix is published (`db80fab783`) and the item is closed, but two full-list checks still have to run on ArchBig before his walk.",
+    "line": 144
+   }
+  ],
+  "project_state": "ExplosiveKnockback is at Stage 7 with the gas-corner line-of-sight fix published and all 54 small-list checks passing, leaving two ArchBig full-list checks owed before the owner's walk while Pyrelands visit 8 holds ArchBig."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:42:18-0800",
+ "seconds": 47.2,
+ "state": "good"
+}

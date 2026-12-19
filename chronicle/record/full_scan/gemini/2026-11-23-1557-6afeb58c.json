@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1557-6afeb58c",
+ "record_path": "conversations/2026-11-23-1557-6afeb58c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:47:40-0800",
+   "seconds": 88.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c522ee52a63b00b3010b67ef170bcad1ce656849b3ab9d11d929fd5f634a040b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- 76 resolved: for 73 the meaning is written where the term stands, and 3 needed no edit.\",\n      \"line\": 183\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"This is disturbing and needs to be resolved.\",\n      \"line\": 18\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Every listed term from the 21 result files now has an outcome, and the item is closed. [measured]\",\n      \"line\": 180\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"resolving undefined rule-doc terms\",\n    \"collecting rule rewrite conflicts\",\n    \"fixing stale rule documentation\",\n    \"running no-loss checks and selftests\",\n    \"fixing red incident selftest\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 79\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"This is disturbing and needs to be resolved.\",\n      \"line\": 18\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Every listed term from the 21 result files now has an outcome, and the item is closed. [measured]\",\n      \"line\": 180\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- 5 resolved in the table only. Four are in `art_judge_brief.md`: an edit there resets its calibration, and its last calibration run cost ≈1.68M weighted tokens (opus). One is in a skill, which is edited only in curation sessions.\",\n      \"line\": 186\n    }\n  ],\n  \"project_state\": \"The project is mid-way through a plain-English rewrite of its agent rule docs with detached helpers running in parallel; this run audited 108 undefined terms across 21 reports, landed 11 doc-edit commits and one selftest fix, collected 102 rule conflicts for another run to settle, and filed 7 remaining undefined terms for the owner and Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0e866167f333978a3166fa8501d0cd53a4ca0f598b6f94b285a5de94da03add6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- 76 resolved: for 73 the meaning is written where the term stands, and 3 needed no edit.",
+    "line": 183
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "This is disturbing and needs to be resolved.",
+    "line": 18
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Every listed term from the 21 result files now has an outcome, and the item is closed. [measured]",
+    "line": 180
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "resolving undefined rule-doc terms",
+   "collecting rule rewrite conflicts",
+   "fixing stale rule documentation",
+   "running no-loss checks and selftests",
+   "fixing red incident selftest"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 79
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "This is disturbing and needs to be resolved.",
+    "line": 18
+   },
+   {
+    "who": "agent",
+    "text": "Every listed term from the 21 result files now has an outcome, and the item is closed. [measured]",
+    "line": 180
+   },
+   {
+    "who": "agent",
+    "text": "- 5 resolved in the table only. Four are in `art_judge_brief.md`: an edit there resets its calibration, and its last calibration run cost ≈1.68M weighted tokens (opus). One is in a skill, which is edited only in curation sessions.",
+    "line": 186
+   }
+  ],
+  "project_state": "The project is mid-way through a plain-English rewrite of its agent rule docs with detached helpers running in parallel; this run audited 108 undefined terms across 21 reports, landed 11 doc-edit commits and one selftest fix, collected 102 rule conflicts for another run to settle, and filed 7 remaining undefined terms for the owner and Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:47:40-0800",
+ "seconds": 88.5,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2137-6f2b0331",
+ "record_path": "conversations/2026-11-23-2137-6f2b0331.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:18:16-0800",
+   "seconds": 67.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "91bc77f415f04cbfec264efeed0543c7c3509d69cd1d6a0ac70b5f4142e1bbc3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"**Shape picked.** A named overlay that the game process holds, built on reflection read and write, with a tuning class per mod. In-game scripting is left out of tuning.\", \"line\": 206},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"GPT's first answer is in; the helper type was refused by a hook, so I'm relaunching the three readers as bounded `Explore` agents.\", \"line\": 153},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Design is published; leaving the final note and a wait on the item so it is not relaunched.\", \"line\": 183}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Bridge v2.0 live tuning design\",\n  \"Runtime def and C# reflection\",\n  \"In-game parameter sweeps\",\n  \"RimWorld engine cache invalidation\",\n  \"Live overlay truth guards\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 102\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"GPT's first answer is in; the helper type was refused by a hook, so I'm relaunching the three readers as bounded `Explore` agents.\", \"line\": 153},\n  {\"who\": \"agent\", \"text\": \"**Shape picked.** A named overlay that the game process holds, built on reflection read and write, with a tuning class per mod. In-game scripting is left out of tuning.\", \"line\": 206},\n  {\"who\": \"agent\", \"text\": \"**Worst danger.** A tuned value counted as the shipped build. Guard: the game stamps every receipt, screenshot and save; a stamped row cannot be PASS; a value counts only after export, an absorbed check and one confirming run in a fresh process.\", \"line\": 215}\n ],\n \"project_state\": \"The project is in the design phase for Bridge v2.0 alongside an approved testing policy and a retired XML hot-reload tool, with this detached pass landing the live-tuning spec (`04_live_tuning.md`) and twelve unrun validation experiments awaiting the Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ee1e828d36a3772bf85a69986aa219ebde3210414edbdb1f0f7181faeab9a26a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "**Shape picked.** A named overlay that the game process holds, built on reflection read and write, with a tuning class per mod. In-game scripting is left out of tuning.",
+    "line": 206
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "GPT's first answer is in; the helper type was refused by a hook, so I'm relaunching the three readers as bounded `Explore` agents.",
+    "line": 153
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Design is published; leaving the final note and a wait on the item so it is not relaunched.",
+    "line": 183
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bridge v2.0 live tuning design",
+   "Runtime def and C# reflection",
+   "In-game parameter sweeps",
+   "RimWorld engine cache invalidation",
+   "Live overlay truth guards"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 102
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "GPT's first answer is in; the helper type was refused by a hook, so I'm relaunching the three readers as bounded `Explore` agents.",
+    "line": 153
+   },
+   {
+    "who": "agent",
+    "text": "**Shape picked.** A named overlay that the game process holds, built on reflection read and write, with a tuning class per mod. In-game scripting is left out of tuning.",
+    "line": 206
+   },
+   {
+    "who": "agent",
+    "text": "**Worst danger.** A tuned value counted as the shipped build. Guard: the game stamps every receipt, screenshot and save; a stamped row cannot be PASS; a value counts only after export, an absorbed check and one confirming run in a fresh process.",
+    "line": 215
+   }
+  ],
+  "project_state": "The project is in the design phase for Bridge v2.0 alongside an approved testing policy and a retired XML hot-reload tool, with this detached pass landing the live-tuning spec (`04_live_tuning.md`) and twelve unrun validation experiments awaiting the Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:18:16-0800",
+ "seconds": 67.9,
+ "state": "good"
+}

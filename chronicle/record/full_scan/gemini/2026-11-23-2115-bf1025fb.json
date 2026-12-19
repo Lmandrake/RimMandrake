@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2115-bf1025fb",
+ "record_path": "conversations/2026-11-23-2115-bf1025fb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:16:03-0800",
+   "seconds": 80.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "60f0f0f63cbb5ed1545d71d3dc2f578ff28c4d18f766982c45812f02d019e2c4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 3, \"quote\": \"Design the capabilities that live testing needs, as completely as we can understand them today.\", \"line\": 23},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Helper launch was refused by a hook (wrong agent type, and a 5-helper allowance); relaunching with the bounded agent types.\", \"line\": 206},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Design is landed (`214b55e`). Leaving the final note and a dated wait on the item so the Conductor reads it first.\", \"line\": 340}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"BRIDGE v2.0 live-testing design\",\n  \"live test environment failure census\",\n  \"RimWorld 1.6 engine internals\",\n  \"in-game telemetry and fast repeats\",\n  \"GPT skeptical design review\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DESIGN_BRIDGE_TWO_WHAT_LIVE_TESTING_NEEDS_FABLE_PASS_ONE.det (your cwd).\",\n  \"line\": 144\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Census helpers are back; RimSage is not reachable from helpers, so I am doing the engine reads myself.\", \"line\": 217},\n  {\"who\": \"agent\", \"text\": \"2. An instrument read wrong: 51 of 73 past FAILs were not mod faults.\", \"line\": 352},\n  {\"who\": \"agent\", \"text\": \"**GPT changed:** a bare tick loop is not play, which led me to read that the camera changes tick timing (a new influence, in no record). It also tightened the classifier, added probe reconciliation, and reordered the ranking.\", \"line\": 378}\n ],\n \"project_state\": \"The multi-mod RimWorld 1.6 project's live testing is heavily bottlenecked by bridge and environment faults—including 51 of 73 past failures caused by wrong instrument reads—and the first-pass census and capability design for BRIDGE v2.0 have just been landed for Conductor review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "14ff2b6364a157bbed3cd029eee3987dd415e179b4fbf8d0abfcfdc82cc9341a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 3,
+    "quote": "Design the capabilities that live testing needs, as completely as we can understand them today.",
+    "line": 23
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Helper launch was refused by a hook (wrong agent type, and a 5-helper allowance); relaunching with the bounded agent types.",
+    "line": 206
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Design is landed (`214b55e`). Leaving the final note and a dated wait on the item so the Conductor reads it first.",
+    "line": 340
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "BRIDGE v2.0 live-testing design",
+   "live test environment failure census",
+   "RimWorld 1.6 engine internals",
+   "in-game telemetry and fast repeats",
+   "GPT skeptical design review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DESIGN_BRIDGE_TWO_WHAT_LIVE_TESTING_NEEDS_FABLE_PASS_ONE.det (your cwd).",
+   "line": 144
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Census helpers are back; RimSage is not reachable from helpers, so I am doing the engine reads myself.",
+    "line": 217
+   },
+   {
+    "who": "agent",
+    "text": "2. An instrument read wrong: 51 of 73 past FAILs were not mod faults.",
+    "line": 352
+   },
+   {
+    "who": "agent",
+    "text": "**GPT changed:** a bare tick loop is not play, which led me to read that the camera changes tick timing (a new influence, in no record). It also tightened the classifier, added probe reconciliation, and reordered the ranking.",
+    "line": 378
+   }
+  ],
+  "project_state": "The multi-mod RimWorld 1.6 project's live testing is heavily bottlenecked by bridge and environment faults—including 51 of 73 past failures caused by wrong instrument reads—and the first-pass census and capability design for BRIDGE v2.0 have just been landed for Conductor review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:16:03-0800",
+ "seconds": 80.8,
+ "state": "good"
+}

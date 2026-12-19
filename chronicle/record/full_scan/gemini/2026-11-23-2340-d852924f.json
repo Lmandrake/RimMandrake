@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2340-d852924f",
+ "record_path": "conversations/2026-11-23-2340-d852924f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:28:35-0800",
+   "seconds": 58.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "88aab63344913b7db5072d3c0f691325114261a24613dff1ef1631b6e1ea63b6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"4. Pyrelands moved from blind challenge to in-game acceptance and is landed in `7b6726b08df0e90e8b59c5016cc23fa82bc013ad`. The item is closed with that sha and the ledger note is written; nothing is owed to the owner or the Conductor.\", \"line\": 158}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands blind challenge cycle 6\",\n  \"Maturation steward fresh reader review\",\n  \"Verifying Pyrelands tooltip mod fixes\",\n  \"Advancing Pyrelands to Stage 6\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_CYCLE_SIX_FAILURES_BACK.det (your cwd).\",\n  \"line\": 98\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both fixes test red on the parent and green on the fix, so I'm checking the DLL stamp and a same-named text key in another mod. After that I write the reviews.\",\n   \"line\": 143\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. I was the one fresh reader of the two blind cycle 6 mod fixes, both in `454764adbe` (the wind tooltip and fire-front letter, and the \\\"Mod enabled\\\" tooltip). Both read **sound** against the kernel and foam code.\",\n   \"line\": 155\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"4. Pyrelands moved from blind challenge to in-game acceptance and is landed in `7b6726b08df0e90e8b59c5016cc23fa82bc013ad`. The item is closed with that sha and the ledger note is written; nothing is owed to the owner or the Conductor.\",\n   \"line\": 158\n  }\n ],\n \"project_state\": \"The Pyrelands mod cleared blind challenge cycle 6 after an automated maturation steward verified two tooltip and text fixes as sound, advancing the mod to Stage 6 in-game acceptance with four bars left to settle in the next visit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e967e2c3658486120f32e08c0b87d5c9d057d31c7dd1480244be707c35938e99",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "4. Pyrelands moved from blind challenge to in-game acceptance and is landed in `7b6726b08df0e90e8b59c5016cc23fa82bc013ad`. The item is closed with that sha and the ledger note is written; nothing is owed to the owner or the Conductor.",
+    "line": 158
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands blind challenge cycle 6",
+   "Maturation steward fresh reader review",
+   "Verifying Pyrelands tooltip mod fixes",
+   "Advancing Pyrelands to Stage 6"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_CYCLE_SIX_FAILURES_BACK.det (your cwd).",
+   "line": 98
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both fixes test red on the parent and green on the fix, so I'm checking the DLL stamp and a same-named text key in another mod. After that I write the reviews.",
+    "line": 143
+   },
+   {
+    "who": "agent",
+    "text": "1. I was the one fresh reader of the two blind cycle 6 mod fixes, both in `454764adbe` (the wind tooltip and fire-front letter, and the \"Mod enabled\" tooltip). Both read **sound** against the kernel and foam code.",
+    "line": 155
+   },
+   {
+    "who": "agent",
+    "text": "4. Pyrelands moved from blind challenge to in-game acceptance and is landed in `7b6726b08df0e90e8b59c5016cc23fa82bc013ad`. The item is closed with that sha and the ledger note is written; nothing is owed to the owner or the Conductor.",
+    "line": 158
+   }
+  ],
+  "project_state": "The Pyrelands mod cleared blind challenge cycle 6 after an automated maturation steward verified two tooltip and text fixes as sound, advancing the mod to Stage 6 in-game acceptance with four bars left to settle in the next visit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:28:35-0800",
+ "seconds": 58.7,
+ "state": "good"
+}

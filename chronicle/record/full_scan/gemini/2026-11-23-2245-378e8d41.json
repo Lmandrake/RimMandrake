@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-2245-378e8d41",
+ "record_path": "conversations/2026-11-23-2245-378e8d41.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:25:29-0800",
+   "seconds": 69.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0c054466e87645aa87c0cf7b357f34993e733c23cee819bab2f9d16429c48825",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Live on Steve1: 39 PASS, 4 FAIL. Two of the fails are planted unhooks that may not have taken, one is my scene (a save made while calm), and one is a real fault in the cap detection. Fixing.\", \"line\": 174},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Confirmed: on Steve2 the worker checks and installs the companion in Steve1's install, so Steve2 keeps its old one. It just spoiled this job, so I'm fixing it here, test first.\", \"line\": 201},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All three tools are built, published and proven live, and the item is closed at `ce2b4d9af0`. They are not wired into visit code; that note is `design/specs/2026-11-23-loaded-receipt/wiring.md`.\", \"line\": 253}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 95,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"bridge live-testing tools\",\n  \"loaded mod build receipt\",\n  \"calm test map controls\",\n  \"first-exception log tap\",\n  \"Steve2 worker companion mismatch\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_BRIDGE_RECEIPT_CALM_AND_TAP_EITHER_WAY.det (your cwd).\",\n  \"line\": 51\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Live on Steve1: 39 PASS, 4 FAIL. Two of the fails are planted unhooks that may not have taken, one is my scene (a save made while calm), and one is a real fault in the cap detection. Fixing.\",\n   \"line\": 174\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Confirmed: on Steve2 the worker checks and installs the companion in Steve1's install, so Steve2 keeps its old one. It just spoiled this job, so I'm fixing it here, test first.\",\n   \"line\": 201\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"ArchSmall: 45 of 45 PASS. The one Steve FAIL is the tap catching a real exception from `RM_Dustveil`. Releasing ArchSmall, then reading that exception.\",\n   \"line\": 241\n  }\n ],\n \"project_state\": \"The project's autonomous multi-host RimWorld testing pipeline is maturing under a bridge v2 effort, with loaded-build receipt, calm-map, and first-exception tap tools now built and proven live against planted faults and real mod/build issues, though not yet wired into visit code or run on the full ArchBig mod list.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "400bdae638d62b47c544ba41cce164c1ea66af15696b3191e3d696d81dcbc8af",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Live on Steve1: 39 PASS, 4 FAIL. Two of the fails are planted unhooks that may not have taken, one is my scene (a save made while calm), and one is a real fault in the cap detection. Fixing.",
+    "line": 174
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Confirmed: on Steve2 the worker checks and installs the companion in Steve1's install, so Steve2 keeps its old one. It just spoiled this job, so I'm fixing it here, test first.",
+    "line": 201
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All three tools are built, published and proven live, and the item is closed at `ce2b4d9af0`. They are not wired into visit code; that note is `design/specs/2026-11-23-loaded-receipt/wiring.md`.",
+    "line": 253
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 95,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "bridge live-testing tools",
+   "loaded mod build receipt",
+   "calm test map controls",
+   "first-exception log tap",
+   "Steve2 worker companion mismatch"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_BRIDGE_RECEIPT_CALM_AND_TAP_EITHER_WAY.det (your cwd).",
+   "line": 51
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Live on Steve1: 39 PASS, 4 FAIL. Two of the fails are planted unhooks that may not have taken, one is my scene (a save made while calm), and one is a real fault in the cap detection. Fixing.",
+    "line": 174
+   },
+   {
+    "who": "agent",
+    "text": "Confirmed: on Steve2 the worker checks and installs the companion in Steve1's install, so Steve2 keeps its old one. It just spoiled this job, so I'm fixing it here, test first.",
+    "line": 201
+   },
+   {
+    "who": "agent",
+    "text": "ArchSmall: 45 of 45 PASS. The one Steve FAIL is the tap catching a real exception from `RM_Dustveil`. Releasing ArchSmall, then reading that exception.",
+    "line": 241
+   }
+  ],
+  "project_state": "The project's autonomous multi-host RimWorld testing pipeline is maturing under a bridge v2 effort, with loaded-build receipt, calm-map, and first-exception tap tools now built and proven live against planted faults and real mod/build issues, though not yet wired into visit code or run on the full ArchBig mod list."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:25:29-0800",
+ "seconds": 69.3,
+ "state": "good"
+}

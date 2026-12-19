@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1803-d258ead5",
+ "record_path": "conversations/2026-11-23-1803-d258ead5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T03:02:22-0800",
+   "seconds": 57.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7e8171fedcaa9b293c1e97f698a1d3ea35dcd728d10d74d0e29858fb49d1bfa9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The fix is written and the first tests pass. Next are the mutation results, the long defs test, and a DLL built from the settled source, since the earlier build may have overlapped the mutation run.\", \"line\": 116},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"1. **The mod was wrong, and it is fixed:** the furnace-beast's own titan wake removed every thin roof cell it walked under. Fix `aca7464fe3` is published and the item is closed.\", \"line\": 130}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands furnace-beast roof destruction bug\",\n  \"Huge Things sparesRoofs titan exemption\",\n  \"Offline testing and mutation verification\",\n  \"Detached road-back fix workflow\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SPARE_PYRE_FURNACE_BARN_ROOF_FROM_TITAN_WAKE.det (your cwd).\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fault is the mod's, not the check's. I'm adding a `sparesRoofs` exemption in Huge Things and setting it on the furnace-beast. I'm reading the existing tests first so they go red before the fix.\",\n   \"line\": 102\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fix is written and the first tests pass. Next are the mutation results, the long defs test, and a DLL built from the settled source, since the earlier build may have overlapped the mutation run.\",\n   \"line\": 116\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **The mod was wrong, and it is fixed:** the furnace-beast's own titan wake removed every thin roof cell it walked under. Fix `aca7464fe3` is published and the item is closed.\",\n   \"line\": 130\n  }\n ],\n \"project_state\": \"The project is running an automated detached-agent fix and verification pipeline across RimWorld mods (Pyrelands, Huge Things, FlowWorks), landing an offline-tested roof-sparing fix for the Pyrelands furnace-beast with its live in-game check queued for Stage 6.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c227db257c4a6fc4ff15ff638fb3497e08f5afa41a734ecad3adc748aa92f325",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The fix is written and the first tests pass. Next are the mutation results, the long defs test, and a DLL built from the settled source, since the earlier build may have overlapped the mutation run.",
+    "line": 116
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "1. **The mod was wrong, and it is fixed:** the furnace-beast's own titan wake removed every thin roof cell it walked under. Fix `aca7464fe3` is published and the item is closed.",
+    "line": 130
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 60,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands furnace-beast roof destruction bug",
+   "Huge Things sparesRoofs titan exemption",
+   "Offline testing and mutation verification",
+   "Detached road-back fix workflow"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SPARE_PYRE_FURNACE_BARN_ROOF_FROM_TITAN_WAKE.det (your cwd).",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The fault is the mod's, not the check's. I'm adding a `sparesRoofs` exemption in Huge Things and setting it on the furnace-beast. I'm reading the existing tests first so they go red before the fix.",
+    "line": 102
+   },
+   {
+    "who": "agent",
+    "text": "The fix is written and the first tests pass. Next are the mutation results, the long defs test, and a DLL built from the settled source, since the earlier build may have overlapped the mutation run.",
+    "line": 116
+   },
+   {
+    "who": "agent",
+    "text": "1. **The mod was wrong, and it is fixed:** the furnace-beast's own titan wake removed every thin roof cell it walked under. Fix `aca7464fe3` is published and the item is closed.",
+    "line": 130
+   }
+  ],
+  "project_state": "The project is running an automated detached-agent fix and verification pipeline across RimWorld mods (Pyrelands, Huge Things, FlowWorks), landing an offline-tested roof-sparing fix for the Pyrelands furnace-beast with its live in-game check queued for Stage 6."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T03:02:22-0800",
+ "seconds": 57.9,
+ "state": "good"
+}
