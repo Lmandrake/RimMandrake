@@ -9,7 +9,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/ShipMemory",
  "params": {
   "context": "Any",
   "maxSimultaneous": "1",

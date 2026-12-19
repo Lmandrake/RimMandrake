@@ -2,14 +2,14 @@
  "cands": [
   "3b5a96353220fe3dfc429eac7a41ef348c7fcd5699e5d1040c7d896ea6efd308"
  ],
- "desc": "[B8 Combat] Vibroblade throaty analog Doppler motor-hum &amp; slash.",
+ "desc": "[B8 Combat] Vibroblade throaty analog Doppler motor-hum & slash.",
  "family": "misc",
  "home": "roster",
  "id": "RSW_Vibroblade_Slash",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "8~40",
   "maxSimultaneous": "4",

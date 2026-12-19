@@ -2,14 +2,14 @@
  "cands": [
   "668278f8daaf0124ae2937e3a909c8b9886e027f6c6ee27b5ceb32aae5b12fb9"
  ],
- "desc": "[B2 Gods] Zizzik (the Spark-Maker — skittering electrical sparks &amp; storm) — pleased state loop.",
+ "desc": "[B2 Gods] Zizzik (the Spark-Maker — skittering electrical sparks & storm) — pleased state loop.",
  "family": "vessel",
  "home": "roster",
  "id": "RUT_God_Zizzik_Pleased",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

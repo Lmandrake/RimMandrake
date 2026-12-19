@@ -2,14 +2,14 @@
  "cands": [
   "1502b945dbf8c69a59c2c6f585f3afc9368e6fa19f3e964e46aa36906f2c7082"
  ],
- "desc": "[A2/B5 Door] Lumi / Star Wars pneumatic blast door close &amp; deadbolt seal.",
+ "desc": "[A2/B5 Door] Lumi / Star Wars pneumatic blast door close & deadbolt seal.",
  "family": "misc",
  "home": "roster",
  "id": "RSW_LumiBlastDoor_Close",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/StarWarsPatches",
  "params": {
   "distRange": "8~40",
   "maxSimultaneous": "4",

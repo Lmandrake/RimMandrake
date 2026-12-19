@@ -2,14 +2,14 @@
  "cands": [
   "5a9ae11f4fd1584cf34c7e7cc44ee4049c34245b62fd73f2d570b7db810dab26"
  ],
- "desc": "[B2 Gods] Rekko (of the Second Hand — antique clockwork memory &amp; mourning) — angered state loop.",
+ "desc": "[B2 Gods] Rekko (of the Second Hand — antique clockwork memory & mourning) — angered state loop.",
  "family": "vessel",
  "home": "roster",
  "id": "RUT_God_Rekko_Angered",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

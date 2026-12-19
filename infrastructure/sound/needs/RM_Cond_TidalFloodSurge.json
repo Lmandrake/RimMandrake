@@ -2,14 +2,14 @@
  "cands": [
   "04979af6d6b3d643c5b72bb3be65370595057fc652ae5d2562886c58bae4b4f8"
  ],
- "desc": "[B6 Condition] RM_SurgeWeather / RM_RoilWeather / tidal flooding surging waves, frothy crests &amp; sloshing splashes.",
+ "desc": "[B6 Condition] RM_SurgeWeather / RM_RoilWeather / tidal flooding surging waves, frothy crests & sloshing splashes.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Cond_TidalFloodSurge",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/TileFeatures",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

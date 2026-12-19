@@ -2,14 +2,14 @@
  "cands": [
   "6ddf63539577457f2ce0d68044bf20a1d68e5fdcd38adf3333677d8ce718ede1"
  ],
- "desc": "[B6 Condition] Dark Aurora eerie nocturnal geomagnetic sky shimmer &amp; ionospheric bow.",
+ "desc": "[B6 Condition] Dark Aurora eerie nocturnal geomagnetic sky shimmer & ionospheric bow.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Cond_DarkAurora",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/WeatherSuite",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

@@ -2,14 +2,14 @@
  "cands": [
   "09284c0e0cddfe058f752f54e442add92b92e371ba622e1bbb6b27585d5ee2de"
  ],
- "desc": "[A1/B7 Medical] Star Wars Bacta medical regeneration tank — submerged pressurized fluid hum, rising oxygen bubble columns &amp; serene vital pulse (Pass 12 new, 7.6/10 blind).",
+ "desc": "[A1/B7 Medical] Star Wars Bacta medical regeneration tank — submerged pressurized fluid hum, rising oxygen bubble columns & serene vital pulse (Pass 12 new, 7.6/10 blind).",
  "family": "misc",
  "home": "roster",
  "id": "RSW_Machine_BactaTank",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Bacta",
  "params": {
   "distRange": "6~30",
   "pitchRange": "0.96~1.04",

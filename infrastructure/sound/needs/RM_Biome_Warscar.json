@@ -2,14 +2,14 @@
  "cands": [
   "aba6484aa0f6c18b7c2d99a461ddcadcafa43ed0420e49514f1242871fe47250"
  ],
- "desc": "[B4/B6 Biome] Warscar scarred battlefield wind &amp; distant humming projector ring.",
+ "desc": "[B4/B6 Biome] Warscar scarred battlefield wind & distant humming projector ring.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Biome_Warscar",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/Scarlands",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

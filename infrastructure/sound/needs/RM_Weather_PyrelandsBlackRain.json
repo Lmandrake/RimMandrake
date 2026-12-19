@@ -2,14 +2,14 @@
  "cands": [
   "da9c7f8e2b85c18aba8fcbf03df7036e5f675eb5d145e4ed8ad590201185b97e"
  ],
- "desc": "[B6 Weather] Pyrelands acidic black rain drumming on hollow salvaged roofs &amp; basalt with post-impact steam puffs.",
+ "desc": "[B6 Weather] Pyrelands acidic black rain drumming on hollow salvaged roofs & basalt with post-impact steam puffs.",
  "family": "ambience",
  "home": "roster",
  "id": "RM_Weather_PyrelandsBlackRain",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/Pyrelands",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

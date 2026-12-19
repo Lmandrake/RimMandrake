@@ -2,14 +2,14 @@
  "cands": [
   "139aa41f27c41c6b162a8e5613fdae9566f12d15bef8d9536d5bab9d210e4f4d"
  ],
- "desc": "[B4 Contagion] Gorekite leathery wingbeats &amp; ragged diseased predatory shriek.",
+ "desc": "[B4 Contagion] Gorekite leathery wingbeats & ragged diseased predatory shriek.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Gorekite_Call",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/Contagion",
  "params": {
   "distRange": "14~65",
   "maxSimultaneous": "2",

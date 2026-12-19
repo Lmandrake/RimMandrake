@@ -2,14 +2,14 @@
  "cands": [
   "5005cb4796662a5b20f637a6324598f819b04038b53ecbe17e2e3bf6f293b983"
  ],
- "desc": "[B4/B6 Biome] The Sump hollow sump resonance, slow derrick creaks &amp; ratchet clicks.",
+ "desc": "[B4/B6 Biome] The Sump hollow sump resonance, slow derrick creaks & ratchet clicks.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Biome_Sump",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/TheSump",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

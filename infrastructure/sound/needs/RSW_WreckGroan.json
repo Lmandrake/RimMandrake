@@ -10,7 +10,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/StructureInjectionsSW",
  "params": {
   "distRange": "12~55",
   "maxSimultaneous": "2",

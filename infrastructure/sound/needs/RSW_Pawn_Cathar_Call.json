@@ -2,14 +2,14 @@
  "cands": [
   "fe3f14e537aeddb6c758f85a6cbeda103dd71f2b894fbedc04e342f1601820fb"
  ],
- "desc": "[B3 Canon] Cathar simmering feline-warrior threat growl &amp; bared-fangs snarl. [replaces RSW_Pawn_Cathar_Call]",
+ "desc": "[B3 Canon] Cathar simmering feline-warrior threat growl & bared-fangs snarl. [replaces RSW_Pawn_Cathar_Call]",
  "family": "creature",
  "home": "roster",
  "id": "RSW_Pawn_Cathar_Call",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/StarWarsRaces",
  "params": {
   "distRange": "10~46",
   "maxSimultaneous": "2",

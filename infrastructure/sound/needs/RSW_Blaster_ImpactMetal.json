@@ -12,14 +12,14 @@
   "ccec0b0ae6b2c3a167afb835202edc6a9f58b60ad7094b2b5a1eea92902892e6",
   "e3a9b58ca2176360ab16dc5a5f64ee70864679b35f4923e75ebec19325dab4af"
  ],
- "desc": "[B8 Combat] Blaster impacts across durasteel, armor, conduits, bulkheads &amp; sandstone (11 non-repeating takes, Pass 8 variety).",
+ "desc": "[B8 Combat] Blaster impacts across durasteel, armor, conduits, bulkheads & sandstone (11 non-repeating takes, Pass 8 variety).",
  "family": "weapon",
  "home": "roster",
  "id": "RSW_Blaster_ImpactMetal",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "12~60",
   "maxSimultaneous": "6",

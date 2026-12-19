@@ -2,7 +2,7 @@
  "cands": [
   "b72727a72d9f1dbf1b9b30776ad046ac49e1cf12ff0d56892863d8f62385e547"
  ],
- "desc": "[B9 UI] Droid low-power (&lt;15%) sagging voltage brownout warning.",
+ "desc": "[B9 UI] Droid low-power (<15%) sagging voltage brownout warning.",
  "family": "droid",
  "home": "roster",
  "id": "RSW_Droid_UI_LowPower",

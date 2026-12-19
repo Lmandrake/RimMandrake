@@ -3,7 +3,7 @@
   "91747088c52ea2044cdfa534cf772d767951f7332870a68b9d6117dad4c2d63e",
   "ae72623e5ed1dc9f18a403bda79f453d200da81afce8413cf075f66ee2d2abf4"
  ],
- "desc": "[B8 Combat] Iconic Wookiee / Salvage Bowcaster shot: tensioned steel crossbow snap-twang fused with explosive plasma-quarrel punch &amp; canyon slapback (Pass 12 new, 8.4/10 blind).",
+ "desc": "[B8 Combat] Iconic Wookiee / Salvage Bowcaster shot: tensioned steel crossbow snap-twang fused with explosive plasma-quarrel punch & canyon slapback (Pass 12 new, 8.4/10 blind).",
  "family": "weapon",
  "home": "roster",
  "id": "RSW_Bowcaster_Shot",
@@ -16,7 +16,7 @@
   "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
   "why": "the owned original that plays as kotorsound_bowcaster1 in Armoury, used as-is"
  },
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "16~85",
   "maxSimultaneous": "4",

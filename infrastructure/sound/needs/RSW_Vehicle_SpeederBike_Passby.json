@@ -2,14 +2,14 @@
  "cands": [
   "f38a36d73c6977eaa89320848ca03904424f8d04aea84c384803535d46c1d1b3"
  ],
- "desc": "[A1/B5 Vehicle] 74-Z Speeder Bike twin-vane repulsor turbine &amp; choppy exhaust canyon Doppler flyby (Pass 12 new, 7.8/10 blind).",
+ "desc": "[A1/B5 Vehicle] 74-Z Speeder Bike twin-vane repulsor turbine & choppy exhaust canyon Doppler flyby (Pass 12 new, 7.8/10 blind).",
  "family": "misc",
  "home": "roster",
  "id": "RSW_Vehicle_SpeederBike_Passby",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "18~95",
   "maxSimultaneous": "2",

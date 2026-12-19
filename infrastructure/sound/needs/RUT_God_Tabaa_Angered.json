@@ -2,14 +2,14 @@
  "cands": [
   "c4ba0a6d49e70dcd1d8330c79784ec64cb12a03605b4c52aec97992a8f7ea0b3"
  ],
- "desc": "[B2 Gods] Tabaa (the Unrooted — upward wind, bright thresholds &amp; flight) — angered state loop.",
+ "desc": "[B2 Gods] Tabaa (the Unrooted — upward wind, bright thresholds & flight) — angered state loop.",
  "family": "vessel",
  "home": "roster",
  "id": "RUT_God_Tabaa_Angered",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

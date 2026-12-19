@@ -3,7 +3,7 @@
   "96b539bdf1336b86c9955fd79ac2e50c4335160f9016b867e337675f7e29c6dc",
   "efb27428aa9ad4cb3a2bf5f5383b39b747204d8ade94955b69af69e1ce6b2674"
  ],
- "desc": "[B8 Combat] Lightsaber hilt click &amp; explosive plasma snap-hiss ignition.",
+ "desc": "[B8 Combat] Lightsaber hilt click & explosive plasma snap-hiss ignition.",
  "family": "weapon",
  "home": "roster",
  "id": "RSW_Lightsaber_Ignite",
@@ -16,7 +16,7 @@
   "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
   "why": "the owned original that plays as kotorsound_lightsaber_on in Armoury, used as-is"
  },
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "12~55",
   "maxSimultaneous": "3",

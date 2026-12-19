@@ -2,14 +2,14 @@
  "cands": [
   "cb676b71f2b838e335533e9ae027eeb43bc58c16bdfab6f02e803101fa0b175c"
  ],
- "desc": "[B7 Diving] Diving bulkhead hatch locking bolts, pneumatic seal &amp; clunk.",
+ "desc": "[B7 Diving] Diving bulkhead hatch locking bolts, pneumatic seal & clunk.",
  "family": "misc",
  "home": "roster",
  "id": "RM_DivingHatch_Cycle",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/DivingInteraction",
  "params": {
   "distRange": "10~48",
   "maxSimultaneous": "2",

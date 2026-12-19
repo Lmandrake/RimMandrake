@@ -9,7 +9,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/FeverWood",
  "params": {
   "distRange": "10~45",
   "maxSimultaneous": "3",

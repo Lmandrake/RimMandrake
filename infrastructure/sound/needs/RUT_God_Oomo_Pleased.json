@@ -2,14 +2,14 @@
  "cands": [
   "52141fb7ae08cafcebab32824a61894243ed8ad188578c393f1ed394a07097f0"
  ],
- "desc": "[B2 Gods] Oomo (the Unspilled — flowing cavern water &amp; bodily pulse) — pleased state loop.",
+ "desc": "[B2 Gods] Oomo (the Unspilled — flowing cavern water & bodily pulse) — pleased state loop.",
  "family": "vessel",
  "home": "roster",
  "id": "RUT_God_Oomo_Pleased",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

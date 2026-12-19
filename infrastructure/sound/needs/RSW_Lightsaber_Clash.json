@@ -4,7 +4,7 @@
   "b50c7ad6ccc949af6e7b9c1e10704f21b6f80822578cf866988294ce7b87f4f3",
   "cc80ed29a38ad3de3da7d57b2f8380d67ce352707d418e922b30755867259e19"
  ],
- "desc": "[B8 Combat] Lightsaber blade-lock explosive arc impact &amp; carbon-arc sizzle.",
+ "desc": "[B8 Combat] Lightsaber blade-lock explosive arc impact & carbon-arc sizzle.",
  "family": "weapon",
  "home": "roster",
  "id": "RSW_Lightsaber_Clash",
@@ -18,7 +18,7 @@
   "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
   "why": "the owned original that plays as kotorsound_lightsaber_hithard in Armoury, used as-is"
  },
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "12~55",
   "maxSimultaneous": "4",

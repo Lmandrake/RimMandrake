@@ -490,23 +490,243 @@ def t_scan_defs_imports():
         fx.done()
 
 
+def fake_decoder(bad=()):
+    """Stands in for the browser: every clip decodes except the sample ids in `bad`."""
+    def dec(store, rels):
+        return {rel: ({"ok": False, "err": "code 4 DEMUXER_ERROR"} if any(b in rel for b in bad)
+                      else {"ok": True, "dur": 0.1}) for rel in rels}
+    return dec
+
+
+def page_files(fx, name="roster"):
+    store = (fx.tmp / "store").resolve()
+    return store, store / f"{name}.html", store / f"{name}.decisions.json", store / f"{name}.prereview.json"
+
+
+def items_of(page):
+    m = re.search(r'<script id="ITEMS" type="application/json">(.*?)</script>', page.read_text(), re.S)
+    return json.loads(m.group(1).replace("<\\/", "</"))
+
+
 def t_page_plays_from_a_file():
     fx = Fx()
+    old = roster.decode_in_browser
     try:
+        roster.decode_in_browser = fake_decoder()
         basic(fx)
         cli("scan-defs", fx.repo / "src/RimTest/ModA")
-        rc, out = cli("page")
-        store = (fx.tmp / "store").resolve()
-        page = store / "pages/roster.html"
-        assert rc == 0 and page.is_file(), out
-        srcs = re.findall(r"<audio[^>]*src='([^']+)'", page.read_text())
+        rc, out = cli("page", "--by", "seat:TEST")
+        store, page, dec, rec = page_files(fx)
+        assert rc == 0 and page.is_file() and dec.is_file() and rec.is_file(), out
+        items = items_of(page)
+        srcs = [it["snd"]["src"] for it in items if it["snd"]["src"]]
         assert len(srcs) == 6, srcs   # RT_New 2 + call_a + m1 + m2 + the layered def's call_a; vanilla has no player
         for s in srcs:
-            assert not s.startswith(("/", "file:")) and ":" not in s, s
-            f = (page.parent / s)
+            assert not s.startswith(("/", "file:", "..")) and ":" not in s, s
+            f = page.parent / s
             assert not f.is_symlink() and f.is_file() and store in f.resolve().parents, s
+        new = [it for it in items if it["id"].startswith("RT_New|")]
+        assert [it["prefill"] for it in new] == ["lock", "pass"] and new[0]["snd"]["locked"], new
+        sys.path.insert(0, str(roster.HERE.parent / "art"))
+        import nonart_sheet
+        import prereview
+        ok, msg = nonart_sheet.verify(page, dec)
+        assert ok, msg
+        ok, msg = prereview.verify(page)
+        assert ok, msg
+        assert any("serve_gated.py" in ln for ln in out), out
     finally:
+        roster.decode_in_browser = old
         fx.done()
+
+
+def _page_drops_what_does_not_play():
+    fx = Fx()
+    old = roster.decode_in_browser
+    try:
+        basic(fx)
+        bad = fx.sha(fx.f2)
+        roster.decode_in_browser = fake_decoder(bad=(bad,))
+        rc, out = cli("page", "--by", "seat:TEST")
+        store, page, dec, rec = page_files(fx)
+        ids = [it["id"] for it in items_of(page)]
+        assert f"RT_New|{bad}" not in ids and f"RT_New|{fx.sha(fx.f1)}" in ids, ids
+        r = json.loads(rec.read_text())
+        assert [d["row"] for d in r["dropped"]] == [f"RT_New|{bad}"] and "DEMUXER" in r["dropped"][0]["why"], r
+        assert "1 dropped" in r["caught"], r["caught"]
+
+        def blind(store, rels):
+            raise RuntimeError("chromium would not start")
+        roster.decode_in_browser = blind
+        (store / "decoded.json").unlink()
+        rec.unlink()
+        rc, out = cli("page", "--by", "seat:TEST")
+        assert rc == 1 and not rec.exists() and any("COULD NOT LOOK" in ln for ln in out), out
+    finally:
+        roster.decode_in_browser = old
+        fx.done()
+
+
+def t_page_is_servable():
+    fx = Fx()
+    old = roster.decode_in_browser
+    try:
+        roster.decode_in_browser = fake_decoder()
+        basic(fx)
+        cli("page", "--by", "seat:TEST")
+        store, page, dec, rec = page_files(fx)
+        doc = json.loads(dec.read_text())
+        a, b = f"RT_New|{fx.sha(fx.f1)}", f"RT_New|{fx.sha(fx.f2)}"
+        doc["decisions"][b]["decision"] = "lock"
+        doc["decisions"][b]["note"] = "the brighter one"
+        doc["decisions"]["RT_Gone|abc"] = {"decision": "lock", "prefill": "pass", "note": ""}
+        dec.write_text(json.dumps(doc))
+        cli("page", "--by", "seat:TEST")
+        d = json.loads(dec.read_text())["decisions"]
+        assert d[b]["decision"] == "lock" and d[b]["note"] == "the brighter one", d
+        assert d[a]["decision"] == "lock" and "RT_Gone|abc" not in d, d
+        cli("lock", "RT_New", fx.sha(fx.f2)[:8], "--why", "t")      # his pick enacted another way: a's pre-fill moves
+        cli("page", "--by", "seat:TEST")
+        d2 = json.loads(dec.read_text())["decisions"]
+        assert d2[a]["decision"] == "pass" and d2[b]["decision"] == "lock", d2
+        sys.path.insert(0, str(roster.HERE.parent / "art"))
+        import nonart_sheet
+        ok, msg = nonart_sheet.verify(page, dec)
+        assert ok, msg
+    finally:
+        roster.decode_in_browser = old
+        fx.done()
+
+
+IMA_STEPS = roster.IMA_STEPS
+IMA_INDEX = [-1, -1, -1, -1, 2, 4, 6, 8]
+
+
+def ima_wav(path: Path, pcm, rate=8000, block=256):
+    """An IMA ADPCM (format 0x11) mono WAV of `pcm`, by a plain reference encoder."""
+    spb = (block - 4) * 2 + 1
+    data, recon = b"", []
+    for k in range(0, len(pcm), spb):
+        chunk = pcm[k:k + spb]
+        pred, idx = chunk[0], 0
+        recon.append(pred)
+        out = struct.pack("<hBB", pred, idx, 0)
+        nibs = []
+        for x in chunk[1:] + [chunk[-1]] * (spb - len(chunk)):
+            step = IMA_STEPS[idx]
+            d, n = x - pred, 0
+            if d < 0:
+                n, d = 8, -d
+            diff = step >> 3
+            if d >= step:
+                n |= 4; d -= step; diff += step
+            if d >= step >> 1:
+                n |= 2; d -= step >> 1; diff += step >> 1
+            if d >= step >> 2:
+                n |= 1; diff += step >> 2
+            pred = max(-32768, min(32767, pred - diff if n & 8 else pred + diff))
+            idx = max(0, min(88, idx + IMA_INDEX[n & 7]))
+            nibs.append(n)
+            recon.append(pred)
+        out += bytes(nibs[i] | (nibs[i + 1] << 4) for i in range(0, len(nibs), 2))
+        data += out
+    fmt = struct.pack("<HHIIHHHH", 0x11, 1, rate, rate * block // spb, block, 4, 2, spb)
+    _riff(path, fmt, data, len(pcm))
+    return recon[:len(pcm)]
+
+
+MS_COEF = [(256, 0), (512, -256), (0, 0), (192, 64), (240, 0), (460, -208), (392, -232)]
+MS_ADAPT = [230, 230, 230, 230, 307, 409, 512, 614, 768, 614, 512, 409, 307, 230, 230, 230]
+
+
+def ms_wav(path: Path, pcm, rate=8000, block=256):
+    """An MS ADPCM (format 2) mono WAV of `pcm`, by a plain reference encoder (predictor 1 throughout)."""
+    spb = (block - 7) * 2 + 2
+    data, recon = b"", []
+    c1, c2 = MS_COEF[1]
+    for k in range(0, len(pcm), spb):
+        chunk = pcm[k:k + spb]
+        chunk = chunk + [chunk[-1]] * (spb - len(chunk))
+        s2, s1, delta = chunk[0], chunk[1], 16
+        out = struct.pack("<Bhhh", 1, delta, s1, s2)
+        recon += [s2, s1]
+        nibs = []
+        for x in chunk[2:]:
+            pred = (s1 * c1 + s2 * c2) >> 8
+            n = max(-8, min(7, round((x - pred) / delta)))
+            new = max(-32768, min(32767, pred + n * delta))
+            s2, s1 = s1, new
+            delta = max(16, (MS_ADAPT[n & 15] * delta) >> 8)
+            nibs.append(n & 15)
+            recon.append(new)
+        out += bytes((nibs[i] << 4) | nibs[i + 1] for i in range(0, len(nibs), 2))
+        data += out
+    ext = struct.pack("<HH", spb, len(MS_COEF)) + b"".join(struct.pack("<hh", a, b) for a, b in MS_COEF)
+    fmt = struct.pack("<HHIIHHH", 2, 1, rate, rate * block // spb, block, 4, len(ext)) + ext
+    _riff(path, fmt, data, len(pcm))
+    return recon[:len(pcm)]
+
+
+def _riff(path, fmt, data, nsamples):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fact = struct.pack("<I", nsamples)
+    body = b"WAVE" + b"fmt " + struct.pack("<I", len(fmt)) + fmt + b"fact" + struct.pack("<I", 4) + fact \
+        + b"data" + struct.pack("<I", len(data)) + data + (b"\0" if len(data) % 2 else b"")
+    path.write_bytes(b"RIFF" + struct.pack("<I", len(body)) + body)
+
+
+def t_listen_copy_decodes_adpcm():
+    tmp = Path(tempfile.mkdtemp(prefix="soundadpcm_"))
+    try:
+        pcm = [int(9000 * math.sin(2 * math.pi * 440 * i / 8000) + 3000 * math.sin(2 * math.pi * 97 * i / 8000))
+               for i in range(3000)]
+        for make in (ima_wav, ms_wav):
+            src, dest = tmp / f"{make.__name__}.wav", tmp / f"{make.__name__}_pcm.wav"
+            recon = make(src, pcm)
+            assert roster.listen_copy(src, dest), make.__name__
+            with wave.open(str(dest)) as w:
+                assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, 8000)
+                got = list(struct.unpack(f"<{w.getnframes()}h", w.readframes(w.getnframes())))
+            assert len(got) == len(pcm), (make.__name__, len(got))
+            assert got == recon, (make.__name__, "decoder differs from the encoder's reconstruction",
+                                  [i for i, (a, b) in enumerate(zip(got, recon)) if a != b][:5])
+            err = math.sqrt(sum((a - b) ** 2 for a, b in zip(got, pcm)) / len(pcm))
+            assert err < 2000, (make.__name__, err)    # the signal's rms is about 6700; a wrong mirror is noise
+        assert not roster.listen_copy(mkwav(tmp / "pcm.wav", 300), tmp / "no.wav"), "PCM needs no listen copy"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _page_plays_adpcm_through_a_listen_copy():
+    fx = Fx()
+    old = roster.decode_in_browser
+    try:
+        pcm = [int(9000 * math.sin(2 * math.pi * 440 * i / 8000)) for i in range(2000)]
+        adp = fx.files / "adpcm.wav"
+        ima_wav(adp, pcm)
+        sid = fx.sha(adp)
+
+        def dec(store, rels):      # the browser: no ADPCM, every PCM file plays
+            return {rel: ({"ok": False, "err": "code 4 "} if rel.startswith(sid[:2] + "/") else {"ok": True, "dur": 0.25})
+                    for rel in rels}
+        roster.decode_in_browser = dec
+        cli("need", "add", "RT_Adpcm", "--mod", "src/RimTest/ModB")
+        cli("add", "RT_Adpcm", adp, "--origin", "owned")
+        rc, out = cli("page", "--by", "seat:TEST")
+        store, page, decp, rec = page_files(fx)
+        it = [i for i in items_of(page) if i["id"] == f"RT_Adpcm|{sid}"]
+        assert rc == 0 and it and it[0]["snd"]["src"] == f"listen/{sid}.wav", (out, it)
+        assert (store / "listen" / f"{sid}.wav").is_file()
+        r = json.loads(rec.read_text())
+        assert "listen copy" in r["rows"][f"RT_Adpcm|{sid}"]["note"] and not r["dropped"], r
+    finally:
+        roster.decode_in_browser = old
+        fx.done()
+
+
+def t_page_looks_before_he_does():
+    _page_drops_what_does_not_play()
+    _page_plays_adpcm_through_a_listen_copy()
 
 
 def t_enact_applies_picks():
@@ -516,15 +736,22 @@ def t_enact_applies_picks():
         cli("need", "add", "RT_Alone"); cli("lock", "RT_Alone", fx.f2, "--origin", "generated", "--why", "keep")
         cli("need", "add", "RT_Omitted"); cli("lock", "RT_Omitted", fx.sha(fx.f1)[:8], "--why", "keep")
         before_alone, before_omitted = fx.need("RT_Alone"), fx.need("RT_Omitted")
-        dec = fx.tmp / "sound_decisions.json"
-        dec.write_text(json.dumps({"page": "t", "picks": {"RT_New": [fx.sha(fx.f2)], "RT_Alone": []}}))
+        s1, s2 = fx.sha(fx.f1), fx.sha(fx.f2)
+        dec = fx.tmp / "roster.decisions.json"
+        dec.write_text(json.dumps({"sheetId": "roster", "decisions": {
+            f"RT_New|{s1}": {"decision": "pass", "prefill": "lock", "note": ""},
+            f"RT_New|{s2}": {"decision": "lock", "prefill": "pass", "note": "brighter"},
+            f"RT_Alone|{s2}": {"decision": "lock", "prefill": "lock", "note": ""},
+            f"RT_Omitted|{s1}": {"decision": "pass", "prefill": "lock", "note": ""}}}))
         rc, out = cli("enact", dec)
         n = fx.need("RT_New")
-        assert rc == 0 and n["lock"] == [fx.sha(fx.f2)], out
+        assert rc == 0 and n["lock"] == [s2], out
         assert n["lock_by"]["sheet"].startswith("infrastructure/sound/decisions/")
         assert (fx.repo / n["lock_by"]["sheet"]).read_bytes() == dec.read_bytes()
-        assert fx.need("RT_Alone") == before_alone
-        assert fx.need("RT_Omitted") == before_omitted
+        assert fx.need("RT_Alone") == before_alone, "an unchanged lock was rewritten"
+        assert fx.need("RT_Omitted") == before_omitted, "a need with no Lock row was unlocked"
+        assert any(ln.startswith("NOTE RT_New") and "brighter" in ln for ln in out), out
+        assert any("LEFT RT_Omitted" in ln for ln in out), out
     finally:
         fx.done()
 
@@ -535,7 +762,8 @@ def main():
              t_status_derived, t_terse_output, t_publish_writes_the_lock, t_publish_patches_hand,
              t_publish_deletes_unowned, t_publish_dry_run_writes_nothing, t_publish_refuses_clash,
              t_no_bytes_named, t_no_media_named, t_check_finds_faults, t_union_duplicate_folds,
-             t_scan_defs_imports, t_page_plays_from_a_file, t_enact_applies_picks]
+             t_scan_defs_imports, t_page_plays_from_a_file, t_page_is_servable, t_page_looks_before_he_does,
+             t_listen_copy_decodes_adpcm, t_enact_applies_picks]
     fails = 0
     for t in tests:
         try:

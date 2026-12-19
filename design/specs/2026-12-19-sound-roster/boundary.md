@@ -41,7 +41,10 @@ git, as every mod's audio is.
 | `infrastructure/sound/needs/<id>.json` | one need: `schema` (1), `id`, `was` (old ids), `family`, `kind` (`oneshot`, `loop` or `song`), `mod` (repo path of the mod folder, or `""`), `home`, `desc`, `ref` (the design line that asks for it), `params` (SoundDef and first-layer fields that differ from the kind's defaults, as `a~b` for a range), `cands`, `lock`, `lock_by` |
 | `infrastructure/sound/samples.jsonl` | one sample per line, sorted by id: `id`, `ext`, `name`, `origin` (`owned`, `remix`, `generated` or `vanilla`), `from` (parent sample ids of a remix), `rights` (a free tag for a later release audit: `ripped`, `donor`, `ours`, `library`, `game`), `source` (where the bytes came from), `dur`, `rate`, `ch`, `bytes`, `note` |
 | `infrastructure/sound/decisions/<sha12>.json` | a copy of each decisions file that `enact` applied; `lock_by.sheet` names it |
-| `<data root>/soundstore/<id[:2]>/<id>.<ext>` | the bytes of each sample (`rmpaths.py`; `$SOUNDSTORE` overrides). Canonical on Archmagi; `./sound sync <host>:<path>` fills another machine's store |
+| `<data root>/soundstore/<id[:2]>/<id>.<ext>` | the bytes of each sample (`rmpaths.py`; `$SOUNDSTORE` overrides). Canonical on Archmagi; `./sound sync <host>:<path>` fills another machine's store (bytes only: pages, their decisions and records stay on the machine that serves them) |
+| `<store>/<name>.html`, `.decisions.json`, `.prereview.json` | a listening sheet, the owner's marks on it, and its pre-review record (`./sound page`) |
+| `<store>/decoded.json` | each sample's result when headless Chromium played it (kept by sample id, so it never goes stale) |
+| `<store>/listen/<id>.wav` | a 16-bit PCM copy of an ADPCM WAV, for the page only; the game always gets the original |
 
 One file per need means two clones that change two needs never conflict. `samples.jsonl` merges with `merge=union`
 (`.gitattributes`); a sample that a union left on two lines is folded into one record (a field filled on either line is
@@ -62,8 +65,11 @@ not yet a candidate and makes it one first. `--publish` writes every mod at once
 mods into the game (`deploy_custom_mods.py --mod <Mod> --apply`; commit first, so a deleted clip leaves the game too).
 Landing stays `./publish <paths>`; publish prints the line to run.
 
-The owner's path without an agent: `./sound page` writes a page; he listens, picks one radio button per need and
-presses "Save decisions"; `./sound enact <file> --publish --deploy` locks and publishes the picks.
+The owner's path: `./sound page [--family F]` writes a listening sheet on the review-sheets template and prints the
+`serve_gated.py` line that serves it (the non-art route; every mark saves into `<name>.decisions.json` as he clicks, and a
+copy opened as a file refuses marks: `sheet_live_guard.py`, owner 2026-10-31). He plays each candidate and marks
+**Lock** or **Not this one**; `./sound enact <store>/<name>.decisions.json --publish --deploy` locks and publishes the
+marks.
 
 **Status** of a need, derived each time and never stored: `EMPTY` no candidate; `OPEN` candidates and no lock;
 `UNPUBLISHED` the mod does not yet hold what publish would write for the lock; `STANDIN` the lock is vanilla clips
@@ -138,11 +144,26 @@ publish prints `SKIP` for them (SongDefs are not written in 0.1.0).
   `DIR/Sounds` (case ignored, in the path and in the grain class; a folder grain gives every file under it) or else to `vanilla:`, and makes or updates the
   need: the clips become candidates. For a `hand` need of that mod with no lock, the lock becomes the clips the def
   plays today. A second scan changes nothing.
-- **page-plays-from-a-file.** `page` writes `soundstore/pages/<name>.html`. Every audio source in it is a relative path
-  to a regular file inside `soundstore/`, so the page plays when opened as a file on Windows or from
-  `\\wsl.localhost`, and when served.
-- **enact-applies-picks.** `enact` copies the decisions file to `infrastructure/sound/decisions/`, locks each need picked
-  in it with `lock_by.sheet` naming that copy, and leaves needs with no pick alone.
+- **page-plays-from-a-file.** `page` writes `<store>/<name>.html`: one row per candidate, grouped by need, the need's
+  status, kind, mod, home and description on its first row, the sample locked today pre-marked Lock and marked LOCKED
+  NOW. Every audio source is a relative path to a regular file inside the store (no symlink, no `..`), so the page
+  plays when served by `serve_gated.py` (which serves the sheet's folder) and when opened as a file on Windows.
+- **page-is-servable.** The page passes `nonart_sheet.py check` with its decisions file, so `serve_gated.py` serves it.
+  `page` makes `<name>.decisions.json` once and merges on every rebuild: a row the owner changed keeps his decision and
+  note, an untouched row follows today's lock, a row no longer on the page goes (`GONE` names any of his that went).
+- **page-looks-before-he-does.** Before writing the page, every candidate with bytes is played once by headless
+  Chromium from a file page in the store. A candidate that does not play is dropped from the page and named in the
+  pre-review record; an MS or IMA ADPCM WAV (which Chromium cannot play) gets a listen copy instead and is played
+  through it. The record (`prereview.py` form; `--by`, else `seat:$RIMFLOW_SEAT`) says every row was played and that
+  nobody listened. When the browser cannot look, `page` writes no record, prints `COULD NOT LOOK`, and exits 1, so the
+  page is not served. Chromium needs `libasound` (Archmagi's WSL has none): it is taken from `$SOUND_BROWSER_LIBS` or
+  `<data root>/browser_libs/usr/lib/x86_64-linux-gnu`.
+- **listen-copy-decodes-adpcm.** `listen_copy` turns an MS ADPCM (format 2) or IMA ADPCM (format 0x11) WAV, mono or
+  stereo, into 16-bit PCM sample for sample, and writes nothing for any other file.
+- **enact-applies-picks.** `enact` copies the decisions file to `infrastructure/sound/decisions/` and, for each need
+  whose rows marked Lock differ from its lock, locks those samples with `lock_by.sheet` naming that copy. A need whose
+  marks equal its lock is not rewritten. A need with no row marked Lock keeps its lock (`LEFT` names it when it had
+  one: a lock comes off only by `unlock`). Every note prints as `NOTE <need> <sample>: <text>`.
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -154,7 +175,11 @@ publish prints `SKIP` for them (SongDefs are not written in 0.1.0).
 - **def-names-outside-src.** `CLASH` looks only at hand-written defs under `src/`; a name that vanilla, a DLC or another
   loaded mod defines is found at game load, not here.
 - **vanilla-on-the-page.** A vanilla clip has no bytes in the store, so the page cannot play it beside its
-  replacements.
+  replacements; its row is flagged in the pre-review record.
+- **empty-needs-on-the-page.** A need with no candidate has nothing to mark and is left off the page (`page` counts
+  them).
+- **more-than-a-thousand-players.** Chromium keeps about 1000 live media players per page; the page uses
+  `preload='none'`, so only the clips he plays make one.
 - **two-clones-deploying.** A clone that has not pulled can deploy older files over newer ones; deploy from a clone at
   origin/main.
 - **store-on-one-machine.** The bytes live in one machine's store. A command that needs bytes another machine holds

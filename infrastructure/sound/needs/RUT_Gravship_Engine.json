@@ -9,7 +9,7 @@
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/GravshipLanding",
  "params": {
   "distRange": "16~75",
   "pitchRange": "0.96~1.04",

@@ -2,14 +2,14 @@
  "cands": [
   "2416c51727069a63eb43c00d8ac6ee0ea18a93bdd0bbcffedd0d756f54e438bc"
  ],
- "desc": "[A1/B5 Vehicle] Colossal Jawa Sandcrawler iron tread-link &amp; salvage diesel loop.",
+ "desc": "[A1/B5 Vehicle] Colossal Jawa Sandcrawler iron tread-link & salvage diesel loop.",
  "family": "misc",
  "home": "roster",
  "id": "RSW_Vehicle_Sandcrawler_Tread",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "18~90",
   "pitchRange": "0.96~1.04",

@@ -8,7 +8,7 @@
   "9ed6cd4a06e733e502486386aef93892fe76ed5131eecbbb68042db881f00805",
   "da0a36ca99acb0d2d1d279cd0ecb36ef426ab8e984071ac3f9cd146ae8b01ad0"
  ],
- "desc": "[B8 Combat] DL-44 style blaster pistol shot with dispersive steel guy-wire twang &amp; 5 Pass 5 variety takes.",
+ "desc": "[B8 Combat] DL-44 style blaster pistol shot with dispersive steel guy-wire twang & 5 Pass 5 variety takes.",
  "family": "weapon",
  "home": "roster",
  "id": "RSW_Blaster_Pistol",
@@ -21,7 +21,7 @@
   "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
   "why": "the owned original that plays as kotorsound_pistol in Armoury, used as-is"
  },
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "16~80",
   "maxSimultaneous": "6",

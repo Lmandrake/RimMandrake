@@ -9,7 +9,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/Miasma",
  "params": {
   "distRange": "16~72",
   "maxSimultaneous": "2",

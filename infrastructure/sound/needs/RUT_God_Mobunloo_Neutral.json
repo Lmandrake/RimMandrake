@@ -2,14 +2,14 @@
  "cands": [
   "de591b5ae13d967ae425dd04f457658968e3f21bb20bab3b3fea85a5e0b77c6c"
  ],
- "desc": "[B2 Gods] Mobunloo (the Ever-Owed — cast bronze/silver coins, trade &amp; debt) — neutral state loop.",
+ "desc": "[B2 Gods] Mobunloo (the Ever-Owed — cast bronze/silver coins, trade & debt) — neutral state loop.",
  "family": "vessel",
  "home": "roster",
  "id": "RUT_God_Mobunloo_Neutral",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

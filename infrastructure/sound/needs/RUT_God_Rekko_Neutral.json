@@ -2,14 +2,14 @@
  "cands": [
   "48415789189c591247ad4d2f96a82e4b4a4647c48c43b88540aeb26b45687ba8"
  ],
- "desc": "[B2 Gods] Rekko (of the Second Hand — antique clockwork memory &amp; mourning) — neutral state loop.",
+ "desc": "[B2 Gods] Rekko (of the Second Hand — antique clockwork memory & mourning) — neutral state loop.",
  "family": "vessel",
  "home": "roster",
  "id": "RUT_God_Rekko_Neutral",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

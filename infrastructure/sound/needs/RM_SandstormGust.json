@@ -21,7 +21,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/TileFeatures",
  "params": {
   "distRange": "18~90",
   "maxSimultaneous": "2",

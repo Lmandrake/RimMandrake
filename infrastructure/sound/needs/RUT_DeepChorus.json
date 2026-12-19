@@ -9,7 +9,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/LanternDeeps",
  "params": {
   "distRange": "18~85",
   "maxSimultaneous": "2",

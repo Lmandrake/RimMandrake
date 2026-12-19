@@ -2,14 +2,14 @@
  "cands": [
   "b3fe01d2c905d9c1e46e11c4f916d9168f4c6ab7607142dfe2ce7fed1f1c8a8a"
  ],
- "desc": "[B7 ColdStorage] Frost-sealed stasis locker unseal &amp; slide open.",
+ "desc": "[B7 ColdStorage] Frost-sealed stasis locker unseal & slide open.",
  "family": "misc",
  "home": "roster",
  "id": "RM_StasisLocker_Open",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/ColdStorage",
  "params": {
   "distRange": "8~38",
   "maxSimultaneous": "3",

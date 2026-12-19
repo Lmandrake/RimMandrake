@@ -2,14 +2,14 @@
  "cands": [
   "a51d9af0c30cc6954afc0fd9a666ba5aa6000e0b2693387831482efca2967143"
  ],
- "desc": "[B6 Condition] Forge Pulse / Settling subterranean tectonic basalt quake &amp; rock-strata grind.",
+ "desc": "[B6 Condition] Forge Pulse / Settling subterranean tectonic basalt quake & rock-strata grind.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Cond_ForgePulse",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/TheForge",
  "params": {
   "context": "Any",
   "maxSimultaneous": "1",

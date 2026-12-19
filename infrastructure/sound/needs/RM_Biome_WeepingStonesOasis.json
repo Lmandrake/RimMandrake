@@ -2,14 +2,14 @@
  "cands": [
   "87d5dc3de3e405284fcc662124a93fb7c6dcd671928c3f52837b8b891879abf9"
  ],
- "desc": "[B4/B6 Biome] Weeping Stones Oasis — wind through carved stone vanes &amp; soft water seepage.",
+ "desc": "[B4/B6 Biome] Weeping Stones Oasis — wind through carved stone vanes & soft water seepage.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Biome_WeepingStonesOasis",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/WeepingStones",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

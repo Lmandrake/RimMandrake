@@ -2,14 +2,14 @@
  "cands": [
   "75d2cc1369986dd02443bbc025bd4af283a8e8aaf34dc3eb0973652e7098263c"
  ],
- "desc": "[B2 Gods] Mobunloo (the Ever-Owed — cast bronze/silver coins, trade &amp; debt) — pleased state loop.",
+ "desc": "[B2 Gods] Mobunloo (the Ever-Owed — cast bronze/silver coins, trade & debt) — pleased state loop.",
  "family": "vessel",
  "home": "roster",
  "id": "RUT_God_Mobunloo_Pleased",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

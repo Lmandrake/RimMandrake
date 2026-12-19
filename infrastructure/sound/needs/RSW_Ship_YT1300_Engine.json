@@ -9,7 +9,7 @@
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "14~70",
   "pitchRange": "0.96~1.04",

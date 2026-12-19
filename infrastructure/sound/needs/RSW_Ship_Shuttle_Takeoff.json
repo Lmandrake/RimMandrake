@@ -2,14 +2,14 @@
  "cands": [
   "9ca6004130df96a4edadaeb998c18611e52834b729ec54086cfa1c7cf382d0f2"
  ],
- "desc": "[B5 Ships] Gozanti / Imperial shuttle boarding-ramp latch, turbine spool &amp; thruster takeoff.",
+ "desc": "[B5 Ships] Gozanti / Imperial shuttle boarding-ramp latch, turbine spool & thruster takeoff.",
  "family": "ship",
  "home": "roster",
  "id": "RSW_Ship_Shuttle_Takeoff",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "24~120",
   "maxSimultaneous": "2",

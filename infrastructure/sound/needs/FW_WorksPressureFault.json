@@ -2,7 +2,7 @@
  "cands": [
   "aecc1bd5e583e521d8d465c1d9414ff95b99ac330887b7b5414330b7843bc9ed"
  ],
- "desc": "[B7 FlowWorks] FlowWorks pipe over-pressure valve chatter &amp; steam fault.",
+ "desc": "[B7 FlowWorks] FlowWorks pipe over-pressure valve chatter & steam fault.",
  "family": "misc",
  "home": "roster",
  "id": "FW_WorksPressureFault",

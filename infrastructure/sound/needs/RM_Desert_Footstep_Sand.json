@@ -11,14 +11,14 @@
   "d697f297bb71314a709510af23db7601dbea364f5534ef12e60ebf170ade357b",
   "d82fd9de67792ed6f6af50ef900dd4135545eef8ae20eb52ff709f4c9f05183e"
  ],
- "desc": "[B4/B6 Foley] Desert sand, crust &amp; scree footsteps (10 Pass 5 biomechanical variety takes).",
+ "desc": "[B4/B6 Foley] Desert sand, crust & scree footsteps (10 Pass 5 biomechanical variety takes).",
  "family": "misc",
  "home": "roster",
  "id": "RM_Desert_Footstep_Sand",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/MandrakePatches",
  "params": {
   "distRange": "4~26",
   "maxSimultaneous": "4",

@@ -9,7 +9,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/EnvironmentalHazards",
  "params": {
   "distRange": "14~65",
   "maxSimultaneous": "2",

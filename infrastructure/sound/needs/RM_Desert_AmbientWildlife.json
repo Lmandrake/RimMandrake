@@ -18,7 +18,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/MandrakePatches",
  "params": {
   "distRange": "16~75",
   "maxSimultaneous": "2",

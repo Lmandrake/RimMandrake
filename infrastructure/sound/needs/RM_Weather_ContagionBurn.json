@@ -2,14 +2,14 @@
  "cands": [
   "f4f19d4c08776e5d8a71fe8a7c57c9cff1fa4ee8aa38209864f5dbfaf3b16041"
  ],
- "desc": "[B6 Weather] RM_ContagionBurn / smoky sky sweeping wildfire convection roar, woody sap pops &amp; timber groans.",
+ "desc": "[B6 Weather] RM_ContagionBurn / smoky sky sweeping wildfire convection roar, woody sap pops & timber groans.",
  "family": "ambience",
  "home": "roster",
  "id": "RM_Weather_ContagionBurn",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/Contagion",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

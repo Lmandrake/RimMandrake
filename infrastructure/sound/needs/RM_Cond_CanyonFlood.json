@@ -9,7 +9,7 @@
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/CrackedLands",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

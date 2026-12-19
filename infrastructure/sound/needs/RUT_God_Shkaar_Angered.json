@@ -2,14 +2,14 @@
  "cands": [
   "f6e3b4d4fc32049bc95dc36193c852fe3b9bcd5d81f882f8c210a18814ee6a9c"
  ],
- "desc": "[B2 Gods] Shkaar (the All-Searing — vast pitiless solar furnace &amp; time) — angered state loop.",
+ "desc": "[B2 Gods] Shkaar (the All-Searing — vast pitiless solar furnace & time) — angered state loop.",
  "family": "vessel",
  "home": "roster",
  "id": "RUT_God_Shkaar_Angered",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

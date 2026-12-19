@@ -2,14 +2,14 @@
  "cands": [
   "2a8a15a1e292d289f44c90c0756115c409cfafc2a15ff18fcb2e8a5f1d0c3861"
  ],
- "desc": "[B7/B8 Combat] KineticArms chest-caving concussive thump cannon &amp; dry gravel scatter.",
+ "desc": "[B7/B8 Combat] KineticArms chest-caving concussive thump cannon & dry gravel scatter.",
  "family": "weapon",
  "home": "roster",
  "id": "RM_KineticThumpCannon",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/KineticArms",
  "params": {
   "distRange": "20~95",
   "maxSimultaneous": "3",

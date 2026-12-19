@@ -2,14 +2,14 @@
  "cands": [
   "ad06a20c96379d3fb54bbfe0decdf5f007151fc58f7b425ffe2b570710727964"
  ],
- "desc": "[B5 Tow] Massive buckling &amp; tearing durasteel hull break.",
+ "desc": "[B5 Tow] Massive buckling & tearing durasteel hull break.",
  "family": "jawa",
  "home": "roster",
  "id": "RUT_JawaReturnTow_HullBreak",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "distRange": "18~85",
   "maxSimultaneous": "2",

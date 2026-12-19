@@ -2,14 +2,14 @@
  "cands": [
   "2fed0b3ada5768821530c5f09f523e5d105d3342ee73891fbe7e3bf86406383b"
  ],
- "desc": "[B8 Combat] Iconic Ben Burtt Seismic Charge: tumbling steel canister -&gt; downward vacuum suck -&gt; dead silence beat -&gt; singing planar metallic BWWAAANG!! &amp; rock shatter (Pass 12 new, 8.2/10 blind).",
+ "desc": "[B8 Combat] Iconic Ben Burtt Seismic Charge: tumbling steel canister -> downward vacuum suck -> dead silence beat -> singing planar metallic BWWAAANG!! & rock shatter (Pass 12 new, 8.2/10 blind).",
  "family": "misc",
  "home": "roster",
  "id": "RSW_SeismicCharge",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "28~150",
   "maxSimultaneous": "1",

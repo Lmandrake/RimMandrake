@@ -2,14 +2,14 @@
  "cands": [
   "81467528f7b64ecdb6af05b06e5f3616e8b960d7e264006e4d5f457b4149e5ba"
  ],
- "desc": "[B8 Combat] Tusken Raider Gaffi Stick heavy melee swing whoosh &amp; forged-iron/wood crunch impact (Pass 11 new, 8.3/10 blind).",
+ "desc": "[B8 Combat] Tusken Raider Gaffi Stick heavy melee swing whoosh & forged-iron/wood crunch impact (Pass 11 new, 8.3/10 blind).",
  "family": "tusken",
  "home": "roster",
  "id": "RSW_TuskenGaffiStick_Strike",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "8~42",
   "maxSimultaneous": "4",

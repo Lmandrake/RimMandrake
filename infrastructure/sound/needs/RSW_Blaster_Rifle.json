@@ -8,7 +8,7 @@
   "c74bbb6a2061205e460666d3c3ae4e87d7f65e86f7ded94da777535ce0e88e53",
   "c8e692188ebecac23e7fbc47af0baad5c4609d366731dbc458daf53f1f0f1874"
  ],
- "desc": "[B8 Combat] E-11 / DLT-19 blaster rifle shot with fierce crack &amp; 5 Pass 5 variety takes.",
+ "desc": "[B8 Combat] E-11 / DLT-19 blaster rifle shot with fierce crack & 5 Pass 5 variety takes.",
  "family": "weapon",
  "home": "roster",
  "id": "RSW_Blaster_Rifle",
@@ -21,7 +21,7 @@
   "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
   "why": "the owned original that plays as kotorsound_rifle in Armoury, used as-is"
  },
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "18~85",
   "maxSimultaneous": "6",

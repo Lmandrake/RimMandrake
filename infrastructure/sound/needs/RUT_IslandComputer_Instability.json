@@ -2,14 +2,14 @@
  "cands": [
   "d75827b4a0733d413094f53a3b081f5221c3f63317ab6c7d4da919c33ebd10c8"
  ],
- "desc": "[B7 IslandComp] Island computer choking stutters, arcs &amp; breaker-trip snap.",
+ "desc": "[B7 IslandComp] Island computer choking stutters, arcs & breaker-trip snap.",
  "family": "misc",
  "home": "roster",
  "id": "RUT_IslandComputer_Instability",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/StructureInjectionsRUT",
  "params": {
   "distRange": "12~55",
   "maxSimultaneous": "2",

@@ -9,7 +9,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/Stillsand",
  "params": {
   "distRange": "20~95",
   "maxSimultaneous": "2",

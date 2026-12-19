@@ -2,14 +2,14 @@
  "cands": [
   "29cb38ea0a65113a8a826ca3a31f31eb68dc6d7b896e6989e0590bf73c0f7a00"
  ],
- "desc": "[B7 IslandComp] RimUtinni island computer warm weighty throb &amp; tactile relay ticks.",
+ "desc": "[B7 IslandComp] RimUtinni island computer warm weighty throb & tactile relay ticks.",
  "family": "misc",
  "home": "roster",
  "id": "RUT_IslandComputer_Throb",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/StructureInjectionsRUT",
  "params": {
   "distRange": "10~48",
   "pitchRange": "0.96~1.04",

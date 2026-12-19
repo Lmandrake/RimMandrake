@@ -2,14 +2,14 @@
  "cands": [
   "e8edaacca1bb65d572e927fe0fad8110c458042eee9e6d4828f040d9fdbefa41"
  ],
- "desc": "[B2 Gods] Oomo (the Unspilled — flowing cavern water &amp; bodily pulse) — angered state loop.",
+ "desc": "[B2 Gods] Oomo (the Unspilled — flowing cavern water & bodily pulse) — angered state loop.",
  "family": "vessel",
  "home": "roster",
  "id": "RUT_God_Oomo_Angered",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

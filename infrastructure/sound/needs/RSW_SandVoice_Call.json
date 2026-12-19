@@ -5,14 +5,14 @@
   "e60a7b181d200e807b0b9b84853ff7821dfbd19a42f78160e388ba8b3c36a2d4",
   "f2742b300c3d3b93d917d42424f556d3bde3730fb1a71744b44bd0b02fe66830"
  ],
- "desc": "[B3 Tusken] Tusken Raider inspiratory bray, war cry &amp; dune call (collision-safe; maps to RSW_SandVoiceGene). [replaces RSW_SandVoice_Call]",
+ "desc": "[B3 Tusken] Tusken Raider inspiratory bray, war cry & dune call (collision-safe; maps to RSW_SandVoiceGene). [replaces RSW_SandVoice_Call]",
  "family": "tusken",
  "home": "roster",
  "id": "RSW_SandVoice_Call",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/StarWarsRaces",
  "params": {
   "distRange": "14~65",
   "maxSimultaneous": "3",

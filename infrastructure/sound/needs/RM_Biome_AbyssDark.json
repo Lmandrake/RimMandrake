@@ -2,14 +2,14 @@
  "cands": [
   "b0a6012b894356b3e0332bdf108f6f316cb0e571410dfcd894aa071efbdb1164"
  ],
- "desc": "[B4/B6 Biome] Abyss Dark muffled subterranean chasm pressure drafts &amp; vast darkness.",
+ "desc": "[B4/B6 Biome] Abyss Dark muffled subterranean chasm pressure drafts & vast darkness.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Biome_AbyssDark",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/Abyss",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

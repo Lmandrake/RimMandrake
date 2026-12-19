@@ -2,14 +2,14 @@
  "cands": [
   "ece18f4728fe793db4e53f03ede9752803c1038a4841ba825f749f50640e57a2"
  ],
- "desc": "[A1/B7 Droidworks] Droidworks assembly bench work sustainer — electronics hum, high-RPM DC micro-driver bursts, discrete solder arcs, tool clicks &amp; diagnostic pings (Pass 12 new, 7.4/10 blind).",
+ "desc": "[A1/B7 Droidworks] Droidworks assembly bench work sustainer — electronics hum, high-RPM DC micro-driver bursts, discrete solder arcs, tool clicks & diagnostic pings (Pass 12 new, 7.4/10 blind).",
  "family": "droid",
  "home": "roster",
  "id": "RUT_Work_DroidFabrication",
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Droidworks",
  "params": {
   "distRange": "6~32",
   "pitchRange": "0.96~1.04",

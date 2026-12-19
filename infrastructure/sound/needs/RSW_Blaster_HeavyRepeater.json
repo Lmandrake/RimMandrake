@@ -5,7 +5,7 @@
   "9253b05f0152b2deff36f7541aaf1c1de4c147cff980b5d9e2ae1f15bfc5404f",
   "c2304971322e760b100ca7e514c3cf5b6b40f0b6ad96487ddf223dc509e425bb"
  ],
- "desc": "[B8 Combat] E-Web heavy repeating blaster roar &amp; overlapping canyon echoes.",
+ "desc": "[B8 Combat] E-Web heavy repeating blaster roar & overlapping canyon echoes.",
  "family": "weapon",
  "home": "roster",
  "id": "RSW_Blaster_HeavyRepeater",
@@ -20,7 +20,7 @@
   "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
   "why": "the owned original that plays as kotorsound_T21repeater in Armoury, used as-is"
  },
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "20~95",
   "maxSimultaneous": "4",

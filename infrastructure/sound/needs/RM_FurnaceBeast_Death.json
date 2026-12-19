@@ -2,14 +2,14 @@
  "cands": [
   "b75608bcb1d52c52d195fb858ef34011bac9d59e752c9c657f6cd31c40a0ccd7"
  ],
- "desc": "[B4 Pyrelands] Furnace-Beast dying kiln collapse &amp; hiss.",
+ "desc": "[B4 Pyrelands] Furnace-Beast dying kiln collapse & hiss.",
  "family": "misc",
  "home": "roster",
  "id": "RM_FurnaceBeast_Death",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/Pyrelands",
  "params": {
   "distRange": "18~80",
   "maxSimultaneous": "2",

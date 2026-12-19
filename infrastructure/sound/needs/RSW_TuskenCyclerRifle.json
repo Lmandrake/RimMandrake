@@ -2,14 +2,14 @@
  "cands": [
   "c422c270a0c12e19974e087734681c57b37dc78db8c949546da2ce4405b295a7"
  ],
- "desc": "[B8 Combat] Tusken Raider desert cycler sniper rifle: frame-0 supersonic whip-crack, black-powder punch, gravel/casing foley &amp; discrete canyon thunder (8.0/10 blind).",
+ "desc": "[B8 Combat] Tusken Raider desert cycler sniper rifle: frame-0 supersonic whip-crack, black-powder punch, gravel/casing foley & discrete canyon thunder (8.0/10 blind).",
  "family": "tusken",
  "home": "roster",
  "id": "RSW_TuskenCyclerRifle",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "14~80",
   "maxSimultaneous": "4",

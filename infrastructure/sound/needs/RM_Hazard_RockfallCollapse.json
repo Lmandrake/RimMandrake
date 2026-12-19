@@ -2,14 +2,14 @@
  "cands": [
   "ad4710a85a0da81e10163a7f72e139c8acef1ac45c5db7a4ce3d9ebf90b3cf02"
  ],
- "desc": "[B7 Hazards] EnvironmentalHazards canyon sandstone cliff crack &amp; boulder avalanche.",
+ "desc": "[B7 Hazards] EnvironmentalHazards canyon sandstone cliff crack & boulder avalanche.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Hazard_RockfallCollapse",
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/EnvironmentalHazards",
  "params": {
   "distRange": "18~90",
   "maxSimultaneous": "2",

@@ -9,7 +9,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimMandrake/Pyrelands",
  "params": {
   "distRange": "16~70",
   "maxSimultaneous": "2",

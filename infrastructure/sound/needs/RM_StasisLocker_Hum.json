@@ -9,7 +9,7 @@
  "kind": "loop",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/ColdStorage",
  "params": {
   "distRange": "6~32",
   "pitchRange": "0.96~1.04",

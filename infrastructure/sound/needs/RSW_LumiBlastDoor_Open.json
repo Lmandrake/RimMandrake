@@ -9,7 +9,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimStarWars/StarWarsPatches",
  "params": {
   "distRange": "8~40",
   "maxSimultaneous": "4",

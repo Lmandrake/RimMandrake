@@ -10,7 +10,7 @@
   "d5186512490cf8296bdc5a24f693ce95a1c849b64ae7a71a2c580d2686189d39",
   "e5d81ef787709eabda8e274b349b39adbf44eb7408d704556632e060cc6d3ac9"
  ],
- "desc": "[B8 Combat] Lightsaber swing / Doppler whoosh: physical heavy-rod air shear, warm projector hum &amp; peak arc crackle (8.0/10 blind).",
+ "desc": "[B8 Combat] Lightsaber swing / Doppler whoosh: physical heavy-rod air shear, warm projector hum & peak arc crackle (8.0/10 blind).",
  "family": "weapon",
  "home": "roster",
  "id": "RSW_Lightsaber_Swing",
@@ -30,7 +30,7 @@
   "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
   "why": "the owned original that plays as kotorsound_lightsaber_swing in Armoury, used as-is"
  },
- "mod": "",
+ "mod": "src/RimStarWars/Armoury",
  "params": {
   "distRange": "8~42",
   "maxSimultaneous": "3",

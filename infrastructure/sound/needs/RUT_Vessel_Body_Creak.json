@@ -10,7 +10,7 @@
  "kind": "oneshot",
  "lock": [],
  "lock_by": {},
- "mod": "",
+ "mod": "src/RimUtinni/UtinniPatches",
  "params": {
   "distRange": "18~80",
   "maxSimultaneous": "2",
