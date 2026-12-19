@@ -325,7 +325,7 @@ try:
         if m and not skip:
             title=m.group(2).strip();low=title.lower()
             kind="polish" if "polish" in low or "minor" in low or "design note" in low else ("mind" if "would mind" in low else "fault")
-            fs.append({"id":m.group(1),"kind":kind,"title":title[:140]})
+            fs.append({"id":m.group(1),"kind":kind,"title":title})
     d["findings"]=fs
 except OSError as e:
     d["findings_why"]="no outbox/findings.md" if e.errno==2 else type(e).__name__
@@ -337,7 +337,7 @@ try:
         if m:ms.append([int(os.path.getmtime(os.path.join(ob,n))),m.group(1)])
     if os.path.exists(os.path.join(rd,"DONE")):
         ms.append([int(os.path.getmtime(os.path.join(rd,"DONE"))),"DONE"])
-        d["done_text"]=open(os.path.join(rd,"DONE"),encoding="utf-8").readline().strip()[:400]
+        d["done_text"]=open(os.path.join(rd,"DONE"),encoding="utf-8").readline().strip()
     d["milestones"]=sorted(ms)
 except OSError as e:
     d["milestones_why"]=type(e).__name__
