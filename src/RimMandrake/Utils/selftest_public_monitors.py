@@ -391,14 +391,18 @@ def t_live_gemini_session_is_read_from_its_stream_file():
 def t_pages_refresh_and_go_stale():
     def run(tmp):
         now, site = test_build(tmp)
+        check(PM.CADENCE_S == 120 and PM.STALE_CADENCES == 3,
+              "cadence is 120 s and STALE fires after 3 cadences: %r, %r" % (PM.CADENCE_S, PM.STALE_CADENCES))
         for key in ("index", "fleet", "solo", "code", "mods", "ops"):
             t = (site / (key + ".html")).read_text()
-            check('http-equiv="refresh" content="%d"' % PM.CADENCE_S in t, "%s: reloads itself at the cadence" % key)
-            check("var G=%d,C=%d,K=%d" % (int(now), PM.CADENCE_S, PM.STALE_CADENCES) in t,
-                  "%s: STALE clock armed" % key)
-            check("Made by a program (no model) at <b>" in t, "%s: states its generation time" % key)
+            check('http-equiv="refresh" content="120"' in t, "%s: reloads itself at the 120 s cadence" % key)
+            check("var G=%d,C=120,K=3" % int(now) in t, "%s: STALE clock armed for 3 x 120 s" % key)
+            check("Made by a program (no model) at <b>Fri Dec 18, 10:53 AM PT</b>" in t,
+                  "%s: states its generation time in Pacific time" % key)
+            check("every 2 min" in t, "%s: states its 2 min cadence" % key)
         st = json.loads((site / "status.json").read_text())
-        check(st["gen"] == int(now), "status.json carries this pass's stamp for the read-back")
+        check(st["gen"] == int(now) and st.get("cadence_s") == 120,
+              "status.json carries this pass's stamp and 120 s cadence for the read-back")
     _in_tmp(run)
 
 
