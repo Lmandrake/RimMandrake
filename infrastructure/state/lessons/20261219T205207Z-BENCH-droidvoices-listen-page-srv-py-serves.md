@@ -1,0 +1,1 @@
+DroidVoices listen page: srv.py serves only the sheet dir (realpath guard refuses symlinks out), so ../refs originals 404'd; fix by copying refs into listen/refs (the run's refs/ subdirs are symlinks to /mnt/d, so hardlinks fail cross-device). Two refs differ only in .WAV vs .wav case.
