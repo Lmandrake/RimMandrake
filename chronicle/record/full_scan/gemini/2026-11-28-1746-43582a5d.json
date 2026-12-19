@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1746-43582a5d",
+ "record_path": "conversations/2026-11-28-1746-43582a5d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:19:32-0800",
+   "seconds": 68.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0e7e9a9cec7ffafb7e91a96c04c40c6fe18e9286bc29c736fad9593b23e3a6af",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- A pipe never takes the spigot. Pipes run along cell centres, half a cell off the spigot's line, so a pipe always joins behind. This differs from the Conductor's design, which said pipes follow the same rule; I took the call myself and logged it on the item.\",\n   \"line\": 483\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Green. Sync, build, publish, then live run 3.\",\n   \"line\": 406\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The planted run fails as it must (hose B uncoupled, no water). The plain run fails again on station 2, the Industrial cargo, now away from the colony, so the cause is that tank. Reading its trace.\",\n   \"line\": 387\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The six new tank pictures are installed and the hose rule works in game. On ArchSmall the live scene passed on the built mod and failed on the planted fault.\",\n   \"line\": 475\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Installing six new tank pictures\",\n  \"Tank spigot hose coupling rule\",\n  \"Tank art port bore detector\",\n  \"Offline and live ArchSmall testing\",\n  \"Debugging Industrial cargo tank failure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All four red on the stub, for the reported reason. Renewing the lease and writing the real rule.\",\n   \"line\": 127\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The planted run fails as it must (hose B uncoupled, no water). The plain run fails again on station 2, the Industrial cargo, now away from the colony, so the cause is that tank. Reading its trace.\",\n   \"line\": 387\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The six new tank pictures are installed and the hose rule works in game. On ArchSmall the live scene passed on the built mod and failed on the planted fault.\",\n   \"line\": 475\n  }\n ],\n \"project_state\": \"The RimMandrake FlowWorks mod was in active autonomous development by concurrent detached helpers, with six new tank graphics installed, tank-spigot hose coupling implemented and passing offline hose suites and live ArchSmall scenes (pending visual review and formal bar sign-off), while 22 unrelated offline test cases remained red.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a1b73126ef7706db50edf88c23010bb56ea1056da357c9d5789b6def3de078ae",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- A pipe never takes the spigot. Pipes run along cell centres, half a cell off the spigot's line, so a pipe always joins behind. This differs from the Conductor's design, which said pipes follow the same rule; I took the call myself and logged it on the item.",
+    "line": 483
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Green. Sync, build, publish, then live run 3.",
+    "line": 406
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The planted run fails as it must (hose B uncoupled, no water). The plain run fails again on station 2, the Industrial cargo, now away from the colony, so the cause is that tank. Reading its trace.",
+    "line": 387
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The six new tank pictures are installed and the hose rule works in game. On ArchSmall the live scene passed on the built mod and failed on the planted fault.",
+    "line": 475
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 45,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Installing six new tank pictures",
+   "Tank spigot hose coupling rule",
+   "Tank art port bore detector",
+   "Offline and live ArchSmall testing",
+   "Debugging Industrial cargo tank failure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All four red on the stub, for the reported reason. Renewing the lease and writing the real rule.",
+    "line": 127
+   },
+   {
+    "who": "agent",
+    "text": "The planted run fails as it must (hose B uncoupled, no water). The plain run fails again on station 2, the Industrial cargo, now away from the colony, so the cause is that tank. Reading its trace.",
+    "line": 387
+   },
+   {
+    "who": "agent",
+    "text": "The six new tank pictures are installed and the hose rule works in game. On ArchSmall the live scene passed on the built mod and failed on the planted fault.",
+    "line": 475
+   }
+  ],
+  "project_state": "The RimMandrake FlowWorks mod was in active autonomous development by concurrent detached helpers, with six new tank graphics installed, tank-spigot hose coupling implemented and passing offline hose suites and live ArchSmall scenes (pending visual review and formal bar sign-off), while 22 unrelated offline test cases remained red."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:19:32-0800",
+ "seconds": 68.6,
+ "state": "good"
+}

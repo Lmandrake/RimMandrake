@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0401-07cdf572",
+ "record_path": "conversations/2026-11-29-0401-07cdf572.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:43:30-0800",
+   "seconds": 47.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8005a7d8b65ce6b7dc840cc0de543c5b33a42c73621408dca8a333651a71b767",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Accounts:** the system account has 13% of the week left, with a runway of 0.10. The fleet stops in 5.58 h, about 1:40 AM PST Sunday (an estimate). Lukas has 1% left. Steven has 40% left, but that is held back by the loan line. Only one alarm is open, RUNWAY_LOW on the system account.\",\n      \"line\": 43\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor 20:00 quick check\",\n    \"system account low runway alarm\",\n    \"fleet account refill reminder\",\n    \"operations digest and queue check\",\n    \"Conductor log status report\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795924877]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I ran the 20:00 quick check, filed nothing and launched nothing. A live Conductor window woke at 8:01 PM PST, one minute before this run started. That window does the scheduled check at the start of its own sitting, so I only read the inputs and wrote the report.\",\n      \"line\": 40\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Accounts:** the system account has 13% of the week left, with a runway of 0.10. The fleet stops in 5.58 h, about 1:40 AM PST Sunday (an estimate). Lukas has 1% left. Steven has 40% left, but that is held back by the loan line. Only one alarm is open, RUNWAY_LOW on the system account.\",\n      \"line\": 43\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The first thing to raise with Mandrake is unchanged: the full refill of the system account before it reaches its 5% stop line. After that, the question card on the three canon redraw sheets, once he says he is ready.\",\n      \"line\": 48\n    }\n  ],\n  \"project_state\": \"The RimFlow agent fleet is running routine automated Conductor checks under an open RUNWAY_LOW alarm—with the system account at 13% weekly quota remaining and an estimated 5.58 hours before stopping—while waiting on Mandrake to refill the system account and later review a question card on three canon redraw sheets.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6bd5e937bfb1bfe60cd4ecd7f3178d915a1094594b44a0ce7bcb312daa3d2cc1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Accounts:** the system account has 13% of the week left, with a runway of 0.10. The fleet stops in 5.58 h, about 1:40 AM PST Sunday (an estimate). Lukas has 1% left. Steven has 40% left, but that is held back by the loan line. Only one alarm is open, RUNWAY_LOW on the system account.",
+    "line": 43
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor 20:00 quick check",
+   "system account low runway alarm",
+   "fleet account refill reminder",
+   "operations digest and queue check",
+   "Conductor log status report"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795924877]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I ran the 20:00 quick check, filed nothing and launched nothing. A live Conductor window woke at 8:01 PM PST, one minute before this run started. That window does the scheduled check at the start of its own sitting, so I only read the inputs and wrote the report.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "- **Accounts:** the system account has 13% of the week left, with a runway of 0.10. The fleet stops in 5.58 h, about 1:40 AM PST Sunday (an estimate). Lukas has 1% left. Steven has 40% left, but that is held back by the loan line. Only one alarm is open, RUNWAY_LOW on the system account.",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "The first thing to raise with Mandrake is unchanged: the full refill of the system account before it reaches its 5% stop line. After that, the question card on the three canon redraw sheets, once he says he is ready.",
+    "line": 48
+   }
+  ],
+  "project_state": "The RimFlow agent fleet is running routine automated Conductor checks under an open RUNWAY_LOW alarm—with the system account at 13% weekly quota remaining and an estimated 5.58 hours before stopping—while waiting on Mandrake to refill the system account and later review a question card on three canon redraw sheets."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:43:30-0800",
+ "seconds": 47.6,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-1021-eca8669a",
+ "record_path": "conversations/2026-11-29-1021-eca8669a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:00:45-0800",
+   "seconds": 42.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "762163bbe9af768d4daef68315f4d9c1386e4eae00c668542102a1cffde6c4cd",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- Either way the stop comes 38 h or more before the Wed Dec 02 12:00 PM PST reset.\", \"line\": 254},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Operations incident run\",\n    \"Account runway and fleet stop\",\n    \"Incident ack and trigger line\",\n    \"Pager triggers check\",\n    \"Ops episode forecast notes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795947685]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm closing out the `accounts-20261123022952` incident run. I've already acked it and set the trigger line, and the note forecasts are filed. I'm confirming the last details now.\",\n      \"line\": 249\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- Either way the stop comes 38 h or more before the Wed Dec 02 12:00 PM PST reset.\",\n      \"line\": 254\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- This is the same state as before, not a new fault. Operations makes no cut here: limits are advisory (owner 2026-11-02), and the pass ends runs cleanly at the 5% line. The Conductor decides any cut of load.\",\n      \"line\": 256\n    }\n  ],\n  \"project_state\": \"The RimFlow operations pipeline is running headless incident monitoring on an ongoing account-runway shortfall where the freshly refilled system account is still projected to hit its 5% stop line at least 38 hours before the Dec 2 reset with no backup account able to take over.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e5f3258fba2d7e6ddd2cab1f408039fd90e6945013e9524f34d58fd1f468183e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Either way the stop comes 38 h or more before the Wed Dec 02 12:00 PM PST reset.",
+    "line": 254
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations incident run",
+   "Account runway and fleet stop",
+   "Incident ack and trigger line",
+   "Pager triggers check",
+   "Ops episode forecast notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795947685]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm closing out the `accounts-20261123022952` incident run. I've already acked it and set the trigger line, and the note forecasts are filed. I'm confirming the last details now.",
+    "line": 249
+   },
+   {
+    "who": "agent",
+    "text": "- Either way the stop comes 38 h or more before the Wed Dec 02 12:00 PM PST reset.",
+    "line": 254
+   },
+   {
+    "who": "agent",
+    "text": "- This is the same state as before, not a new fault. Operations makes no cut here: limits are advisory (owner 2026-11-02), and the pass ends runs cleanly at the 5% line. The Conductor decides any cut of load.",
+    "line": 256
+   }
+  ],
+  "project_state": "The RimFlow operations pipeline is running headless incident monitoring on an ongoing account-runway shortfall where the freshly refilled system account is still projected to hit its 5% stop line at least 38 hours before the Dec 2 reset with no backup account able to take over."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:00:45-0800",
+ "seconds": 42.1,
+ "state": "good"
+}

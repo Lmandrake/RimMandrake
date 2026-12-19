@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1731-3caf7c2b",
+ "record_path": "conversations/2026-11-28-1731-3caf7c2b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:16:10-0800",
+   "seconds": 52.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6c0c25a2f7bb04ce613b47b37a22b9bce827e1bbe1b44bdbd1c9249d91d3bf17",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Fixed the four (my test's two wrong expectations, two source-text pins, and the pump harness case rewritten for the new rule). Rerunning the full C# suite.\",\n      \"line\": 199\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Publish refused: another run landed a FlowWorks DLL and red-seen records first, so three files conflict. Reading the landing skill's sanctioned recovery before touching git.\",\n      \"line\": 366\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The shut-sluice bug is fixed and published (2bf9c06be9). With it, the liquid-rules bundle member is closed: all five of its old defects are now fixed or dropped with a reason.\",\n      \"line\": 446\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 40,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks sluice edge seal fix\",\n    \"Python water engine twin sync\",\n    \"Offline and live RimWorld verification\",\n    \"Static game state scanner fix\",\n    \"Merge conflict recovery and publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red as expected on the old behaviour: in all four rotations the gate square stays at 0 inside a full trench (his exact report). Applying the edge rule now.\",\n      \"line\": 120\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Publish refused: another run landed a FlowWorks DLL and red-seen records first, so three files conflict. Reading the landing skill's sanctioned recovery before touching git.\",\n      \"line\": 366\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The shut-sluice bug is fixed and published (2bf9c06be9). With it, the liquid-rules bundle member is closed: all five of its old defects are now fixed or dropped with a reason.\",\n      \"line\": 446\n    }\n  ],\n  \"project_state\": \"FlowWorks has closed its five-defect liquid-rules bundle with the shut-sluice edge seal fixed, verified offline and live, and published alongside concurrent agent work, leaving two open bundle members for repairing pre-existing harness failures and proving nine remaining live test rows.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f7fefbbbb169e3c397dc8937ec5a0c1bb5b7a322b6e71e55b4a7cf66db7896bf",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Fixed the four (my test's two wrong expectations, two source-text pins, and the pump harness case rewritten for the new rule). Rerunning the full C# suite.",
+    "line": 199
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused: another run landed a FlowWorks DLL and red-seen records first, so three files conflict. Reading the landing skill's sanctioned recovery before touching git.",
+    "line": 366
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The shut-sluice bug is fixed and published (2bf9c06be9). With it, the liquid-rules bundle member is closed: all five of its old defects are now fixed or dropped with a reason.",
+    "line": 446
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 45,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks sluice edge seal fix",
+   "Python water engine twin sync",
+   "Offline and live RimWorld verification",
+   "Static game state scanner fix",
+   "Merge conflict recovery and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red as expected on the old behaviour: in all four rotations the gate square stays at 0 inside a full trench (his exact report). Applying the edge rule now.",
+    "line": 120
+   },
+   {
+    "who": "agent",
+    "text": "Publish refused: another run landed a FlowWorks DLL and red-seen records first, so three files conflict. Reading the landing skill's sanctioned recovery before touching git.",
+    "line": 366
+   },
+   {
+    "who": "agent",
+    "text": "The shut-sluice bug is fixed and published (2bf9c06be9). With it, the liquid-rules bundle member is closed: all five of its old defects are now fixed or dropped with a reason.",
+    "line": 446
+   }
+  ],
+  "project_state": "FlowWorks has closed its five-defect liquid-rules bundle with the shut-sluice edge seal fixed, verified offline and live, and published alongside concurrent agent work, leaving two open bundle members for repairing pre-existing harness failures and proving nine remaining live test rows."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:16:10-0800",
+ "seconds": 52.7,
+ "state": "good"
+}

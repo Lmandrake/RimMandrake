@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-1032-b356cc29",
+ "record_path": "conversations/2026-11-29-1032-b356cc29.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:03:09-0800",
+   "seconds": 71.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ec51b2b545195a4f2a9c372d6a3ca79ddcdadd6cc4af5df089d2178d6a840e9d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Now publishing the scene, item prose and conversion rows, then writing a progress note.\", \"line\": 194},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **A2 (letter fires once per landing):** not tested. The run on ArchSmall stopped during the first flight, and I killed the job to free the game. The scene also needs a fix: its tick stepping aborts once the launch removes the starting map (`map_gone`).\", \"line\": 244},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The note and code landed (`eac6540379`). Killing my scene job so ArchSmall goes back to Pyrelands, and adding the judge's partial findings to the item so they are not lost.\", \"line\": 227}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 45,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Biome arrival letter verification\",\n  \"Gravship landing test scene\",\n  \"Direct Sun letter text audit\",\n  \"Item form and pipeline publishing\",\n  \"Conductor stop order handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All three Archmagi-side games are held right now. I'll write the scene and its offline judge first, then take whichever game is free.\",\n   \"line\": 124\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The red check is another run's lesson file on origin/main, not my change. Repairing that line (fault of form) so publish passes.\",\n   \"line\": 201\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Stopped on the Conductor's stop order. The item is still open. Two stop notes are on it, and ArchSmall is free again.\",\n   \"line\": 234\n  }\n ],\n \"project_state\": \"The RimWorld mod suite is running automated multi-agent verification across shared live game instances under a Conductor pipeline, with biome arrival letters partially audited against recent Direct Sun changes and live gravship landing tests still unfinished after a stop order.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "25826e9657326a43f2c6f8ea91ebc51eeb549cd493e2e7aab01fbca2a03c0aeb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Now publishing the scene, item prose and conversion rows, then writing a progress note.",
+    "line": 194
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **A2 (letter fires once per landing):** not tested. The run on ArchSmall stopped during the first flight, and I killed the job to free the game. The scene also needs a fix: its tick stepping aborts once the launch removes the starting map (`map_gone`).",
+    "line": 244
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The note and code landed (`eac6540379`). Killing my scene job so ArchSmall goes back to Pyrelands, and adding the judge's partial findings to the item so they are not lost.",
+    "line": 227
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 55,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome arrival letter verification",
+   "Gravship landing test scene",
+   "Direct Sun letter text audit",
+   "Item form and pipeline publishing",
+   "Conductor stop order handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All three Archmagi-side games are held right now. I'll write the scene and its offline judge first, then take whichever game is free.",
+    "line": 124
+   },
+   {
+    "who": "agent",
+    "text": "The red check is another run's lesson file on origin/main, not my change. Repairing that line (fault of form) so publish passes.",
+    "line": 201
+   },
+   {
+    "who": "agent",
+    "text": "Stopped on the Conductor's stop order. The item is still open. Two stop notes are on it, and ArchSmall is free again.",
+    "line": 234
+   }
+  ],
+  "project_state": "The RimWorld mod suite is running automated multi-agent verification across shared live game instances under a Conductor pipeline, with biome arrival letters partially audited against recent Direct Sun changes and live gravship landing tests still unfinished after a stop order."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:03:09-0800",
+ "seconds": 71.5,
+ "state": "good"
+}

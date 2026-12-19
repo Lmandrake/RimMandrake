@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1904-55e5d7f7",
+ "record_path": "conversations/2026-11-28-1904-55e5d7f7.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:23:59-0800",
+   "seconds": 73.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b4d28dd8b2d3d72395ebafdfce2c3f15933f8eeb5d0fb68ade720f9309098c33",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Both are done. Now correcting the few lines I found imprecise on re-reading.\",\n      \"line\": 109\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"SteveDesktop had already passed 20 of the 38 checks that evening, but later commits invalidated those results. The pipeline won't start a visit while any FlowWorks run is live, so the 12 old-ticket sessions since 6 PM on 11-27 have kept visit 14 waiting.\",\n      \"line\": 148\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The page is published, and the \\\"61\\\" isn't a count of one test.\",\n      \"line\": 125\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks 0.1.0 status investigation\",\n    \"Stage 6 run counter audit\",\n    \"Visit 14 test rerun blockers\",\n    \"In-game check and bar mapping\",\n    \"Pipeline scheduling and reporting findings\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"**FlowWorks is not stuck on one test.** The page's \\\"Stage 6 has run 51 times\\\" counts every helper the pipeline launched on FlowWorks's in-game stage. There were 52 launches (51 counted, plus 1 the page leaves out as killed or void), and they used 106.9 M weighted tokens.\",\n      \"line\": 127\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"SteveDesktop had already passed 20 of the 38 checks that evening, but later commits invalidated those results. The pipeline won't start a visit while any FlowWorks run is live, so the 12 old-ticket sessions since 6 PM on 11-27 have kept visit 14 waiting.\",\n      \"line\": 148\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- The pipeline also counted this read-only report run as live on FlowWorks, so it delayed visit 14 too until I finished.\",\n      \"line\": 159\n    }\n  ],\n  \"project_state\": \"FlowWorks is still at version 0.1.0 in Stage 6 (having reached the walk stage four times and been walked twice), with one sluice-gate fix live and visit 14 waiting to rerun all 38 in-game checks after recent commits invalidated prior passes and ongoing ticket sessions held the pipeline queue.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2170368f4db18f56af3844009deffc4dc5b653f28ce41a45d388be63d2e303c6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Both are done. Now correcting the few lines I found imprecise on re-reading.",
+    "line": 109
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "SteveDesktop had already passed 20 of the 38 checks that evening, but later commits invalidated those results. The pipeline won't start a visit while any FlowWorks run is live, so the 12 old-ticket sessions since 6 PM on 11-27 have kept visit 14 waiting.",
+    "line": 148
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The page is published, and the \"61\" isn't a count of one test.",
+    "line": 125
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 0.1.0 status investigation",
+   "Stage 6 run counter audit",
+   "Visit 14 test rerun blockers",
+   "In-game check and bar mapping",
+   "Pipeline scheduling and reporting findings"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**FlowWorks is not stuck on one test.** The page's \"Stage 6 has run 51 times\" counts every helper the pipeline launched on FlowWorks's in-game stage. There were 52 launches (51 counted, plus 1 the page leaves out as killed or void), and they used 106.9 M weighted tokens.",
+    "line": 127
+   },
+   {
+    "who": "agent",
+    "text": "SteveDesktop had already passed 20 of the 38 checks that evening, but later commits invalidated those results. The pipeline won't start a visit while any FlowWorks run is live, so the 12 old-ticket sessions since 6 PM on 11-27 have kept visit 14 waiting.",
+    "line": 148
+   },
+   {
+    "who": "agent",
+    "text": "- The pipeline also counted this read-only report run as live on FlowWorks, so it delayed visit 14 too until I finished.",
+    "line": 159
+   }
+  ],
+  "project_state": "FlowWorks is still at version 0.1.0 in Stage 6 (having reached the walk stage four times and been walked twice), with one sluice-gate fix live and visit 14 waiting to rerun all 38 in-game checks after recent commits invalidated prior passes and ongoing ticket sessions held the pipeline queue."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:23:59-0800",
+ "seconds": 73.0,
+ "state": "good"
+}

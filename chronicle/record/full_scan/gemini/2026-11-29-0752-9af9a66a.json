@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0752-9af9a66a",
+ "record_path": "conversations/2026-11-29-0752-9af9a66a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:48:33-0800",
+   "seconds": 73.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c06d21a08bb2e7410259d7bd5fe3e6dd3ca5197ef925505c974eb0588afaf33c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The fix is in `_walk_wildlife_check` in `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\src\\\\RimMandrake\\\\Pyrelands\\\\validation.py`: an unlisted pawn now passes when its own wild-animal death is in the same stop.\", \"line\": 247},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The driver refused: ArchSmall sits at the main menu with the dev log window open. I am checking the startup log for errors, then loading the Pyrelands site fixture.\", \"line\": 123},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The whole `burn_line` chain read PASS 4 of 4 on ArchSmall, off-control included, after burned_share. Reading how far the wind-off arm burned, and the trace.\", \"line\": 180}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands burn_line off-control testing\",\n  \"ArchSmall live mod deployment\",\n  \"validation harness wildlife shield fix\",\n  \"ticket preflight prose file repair\",\n  \"burned-map fire source tracing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Claim and start were refused by the ticket preflight: the item has no `## refs` section and no prose file. That is a fault of form, so I am repairing it and then reading the Pyrelands evidence.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The whole `burn_line` chain read PASS 4 of 4 on ArchSmall, off-control included, after burned_share. Reading how far the wind-off arm burned, and the trace.\",\n   \"line\": 180\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"the first chain run stopped early. A gizka was hurt and then killed by a wild fire-hawk in one stop. The wildlife shield could not find the dead gizka in the pawn list, so the stop stood.\",\n   \"line\": 247\n  }\n ],\n \"project_state\": \"An autonomous RimMandrake helper ran live Pyrelands burn_line validation on ArchSmall against the current composed biomes build, confirmed all four checks pass including the off-control, fixed a wildlife-shield harness bug in validation.py, and closed the investigation ticket at dbb0c4d0de.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dbcae51937d697346f708d3b4dee3d9c74b68057b6b72512a376f27995769a28",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The fix is in `_walk_wildlife_check` in `D:\\Luke\\dev\\RimMandrake\\src\\RimMandrake\\Pyrelands\\validation.py`: an unlisted pawn now passes when its own wild-animal death is in the same stop.",
+    "line": 247
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The driver refused: ArchSmall sits at the main menu with the dev log window open. I am checking the startup log for errors, then loading the Pyrelands site fixture.",
+    "line": 123
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The whole `burn_line` chain read PASS 4 of 4 on ArchSmall, off-control included, after burned_share. Reading how far the wind-off arm burned, and the trace.",
+    "line": 180
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands burn_line off-control testing",
+   "ArchSmall live mod deployment",
+   "validation harness wildlife shield fix",
+   "ticket preflight prose file repair",
+   "burned-map fire source tracing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claim and start were refused by the ticket preflight: the item has no `## refs` section and no prose file. That is a fault of form, so I am repairing it and then reading the Pyrelands evidence.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "The whole `burn_line` chain read PASS 4 of 4 on ArchSmall, off-control included, after burned_share. Reading how far the wind-off arm burned, and the trace.",
+    "line": 180
+   },
+   {
+    "who": "agent",
+    "text": "the first chain run stopped early. A gizka was hurt and then killed by a wild fire-hawk in one stop. The wildlife shield could not find the dead gizka in the pawn list, so the stop stood.",
+    "line": 247
+   }
+  ],
+  "project_state": "An autonomous RimMandrake helper ran live Pyrelands burn_line validation on ArchSmall against the current composed biomes build, confirmed all four checks pass including the off-control, fixed a wildlife-shield harness bug in validation.py, and closed the investigation ticket at dbb0c4d0de."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:48:33-0800",
+ "seconds": 73.5,
+ "state": "good"
+}

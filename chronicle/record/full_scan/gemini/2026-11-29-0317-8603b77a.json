@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0317-8603b77a",
+ "record_path": "conversations/2026-11-29-0317-8603b77a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:38:04-0800",
+   "seconds": 38.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "337cf60f6079f83501e4daa85c2fb3568d2ed5bcc6b64f74ceb9ad6e90fdd493",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The incident is still open and is not fixed. The owner's reset of the system account is the only thing that clears it, and it has not happened yet. The 19:30 running check found no new fault.\",\n      \"line\": 82\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"System account runway incident revisit\",\n    \"Evening scheduled operations running check\",\n    \"Conductor notification log verification\",\n    \"Incident re-acknowledgment and trigger rules\",\n    \"Operations digest flags and forecasts\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795922234]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Running the incident revisit for `accounts-20261123022952` (system week left at 14%). Pager triggers are clear. Next I'm reading the incident's history and the account readings.\",\n      \"line\": 30\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The incident is still open and is not fixed. The owner's reset of the system account is the only thing that clears it, and it has not happened yet. The 19:30 running check found no new fault.\",\n      \"line\": 82\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Was he told at 15%?** The Conductor log has no line about it after its 1:27 PM entry. So his incident line is now the tell. I rewrote it to say he should do the full reset of the system account before about 10:30 PM PST tonight to be safe.\",\n      \"line\": 90\n    }\n  ],\n  \"project_state\": \"The automated RimFlow agent pipeline was running steadily with no new operational faults, though its system account was down to 14% weekly capacity and awaiting a manual owner reset before hitting the 5% fleet stop line.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "98be73652864b17f09246cafd3f1429d57c94088ca8194a32639f7575b84a7b5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The incident is still open and is not fixed. The owner's reset of the system account is the only thing that clears it, and it has not happened yet. The 19:30 running check found no new fault.",
+    "line": 82
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "System account runway incident revisit",
+   "Evening scheduled operations running check",
+   "Conductor notification log verification",
+   "Incident re-acknowledgment and trigger rules",
+   "Operations digest flags and forecasts"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795922234]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Running the incident revisit for `accounts-20261123022952` (system week left at 14%). Pager triggers are clear. Next I'm reading the incident's history and the account readings.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "The incident is still open and is not fixed. The owner's reset of the system account is the only thing that clears it, and it has not happened yet. The 19:30 running check found no new fault.",
+    "line": 82
+   },
+   {
+    "who": "agent",
+    "text": "- **Was he told at 15%?** The Conductor log has no line about it after its 1:27 PM entry. So his incident line is now the tell. I rewrote it to say he should do the full reset of the system account before about 10:30 PM PST tonight to be safe.",
+    "line": 90
+   }
+  ],
+  "project_state": "The automated RimFlow agent pipeline was running steadily with no new operational faults, though its system account was down to 14% weekly capacity and awaiting a manual owner reset before hitting the 5% fleet stop line."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:38:04-0800",
+ "seconds": 38.9,
+ "state": "good"
+}

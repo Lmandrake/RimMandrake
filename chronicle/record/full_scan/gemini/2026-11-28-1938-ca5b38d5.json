@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1938-ca5b38d5",
+ "record_path": "conversations/2026-11-28-1938-ca5b38d5.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:25:42-0800",
+   "seconds": 60.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "336cca21f7fb9c2a628e4aa5eff8b8f2bc2d408102e9916de4c55548ab8a7a72",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"Two findings from the real data: walk results also name next-version tickets, so those wrongly read on-path. Adding a rule: a ticket that the mod's next-version list names is off the path.\", \"line\": 118},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Red as expected (15 integration failures). Saving the red log, then implementing the wiring, starting with the bundle restart gate.\", \"line\": 159},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Three door checks red on my new file. Fixing each: the replay's settle number, a subprocess timeout, and the could-not-look places.\", \"line\": 271},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The item is closed at `293dfd4b87`. The clone is clean and has nothing left to push.\", \"line\": 394}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 0, \"testing_and_debugging\": 0, \"pipeline\": 100, \"hardware\": 0, \"other\": 0},\n \"topics\": [\"visit-first ticket classifier\", \"owed in-game visit scheduling\", \"walk_wait dispatch lane state\", \"read-only run record replay\", \"maturation status page updates\"],\n \"presence\": {\"value\": \"user_away\", \"evidence\": \"The only ## Lukas turn is an automated launcher brief written on the Conductor's order.\", \"line\": 12},\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"All 10 promises green. Writing a PROGRESS note, then the two planted faults.\", \"line\": 196},\n  {\"who\": \"agent\", \"text\": \"Three door checks red on my new file. Fixing each: the replay's settle number, a subprocess timeout, and the could-not-look places.\", \"line\": 271},\n  {\"who\": \"agent\", \"text\": \"Real records now split exactly as the census did: 14 visit drivers, 11 stewards, 10 fixers, 12 ticket sessions, 5 died. Committing and publishing.\", \"line\": 355}\n ],\n \"project_state\": \"The RimMandrake automation pipeline is actively managing FlowWorks 0.1.0—where manual Conductor switches had held the mod while in-game visit 14 waited a day—and now runs the new visit-first scheduling, walk_wait lane gating, and updated maturation page on main, awaiting only switch removal and queued reviews.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3c02e79c6cd26febbecdc6217a8231fe5ddf724eff6154f97d2c3bb6c4700635",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Two findings from the real data: walk results also name next-version tickets, so those wrongly read on-path. Adding a rule: a ticket that the mod's next-version list names is off the path.",
+    "line": 118
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red as expected (15 integration failures). Saving the red log, then implementing the wiring, starting with the bundle restart gate.",
+    "line": 159
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Three door checks red on my new file. Fixing each: the replay's settle number, a subprocess timeout, and the could-not-look places.",
+    "line": 271
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The item is closed at `293dfd4b87`. The clone is clean and has nothing left to push.",
+    "line": 394
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "visit-first ticket classifier",
+   "owed in-game visit scheduling",
+   "walk_wait dispatch lane state",
+   "read-only run record replay",
+   "maturation status page updates"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only ## Lukas turn is an automated launcher brief written on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 10 promises green. Writing a PROGRESS note, then the two planted faults.",
+    "line": 196
+   },
+   {
+    "who": "agent",
+    "text": "Three door checks red on my new file. Fixing each: the replay's settle number, a subprocess timeout, and the could-not-look places.",
+    "line": 271
+   },
+   {
+    "who": "agent",
+    "text": "Real records now split exactly as the census did: 14 visit drivers, 11 stewards, 10 fixers, 12 ticket sessions, 5 died. Committing and publishing.",
+    "line": 355
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is actively managing FlowWorks 0.1.0—where manual Conductor switches had held the mod while in-game visit 14 waited a day—and now runs the new visit-first scheduling, walk_wait lane gating, and updated maturation page on main, awaiting only switch removal and queued reviews."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:25:42-0800",
+ "seconds": 60.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-2145-5bcdadb0",
+ "record_path": "conversations/2026-11-28-2145-5bcdadb0.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:30:03-0800",
+   "seconds": 41.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ed995c66b96b3c0c6a176b6ea46991bcd5771576f555197cc59c77854e86cd84",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Claim refused at first**: the claim gate turned the first ticket away because it had no item file. I wrote one with its spec, test and file list, and the claim then passed.\", \"line\": 75},\n  \"despair_and_frustration\":   {\"level\": 1, \"quote\": \"- **Claim refused at first**: the claim gate turned the first ticket away because it had no item file. I wrote one with its spec, test and file list, and the claim then passed.\", \"line\": 75},\n  \"triumph_and_overcoming\":    {\"level\": 1, \"quote\": \"- **`RIMMANDRAKE_PASS_PILOT_ALIAS_TO_THE_LAUNCH_GATE`**: closed at 80f584b4cc. The Test Pilot sitting now hands the launch gate the short name (`fable`), not the full model id. Its selftest, `selftest_testpilot_model.py`, passed 8/8 today.\", \"line\": 73}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline maturation work bundle\",\n  \"Closing already-fixed pipeline tickets\",\n  \"Test Pilot launch gate alias\",\n  \"Maturation dispatch fixer token cap\",\n  \"Missing ticket item file\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Sorting the two bundle tickets now. The first one looks like it was already fixed by commit 80f584b4cc, so I'm checking that its test passes today.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both tickets in work bundle WB-pipeline-maturation-20261128-214105 turned out to be done already, so I wrote no new code or checks.\",\n   \"line\": 71\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Claim refused at first**: the claim gate turned the first ticket away because it had no item file. I wrote one with its spec, test and file list, and the claim then passed.\",\n   \"line\": 75\n  }\n ],\n \"project_state\": \"The project's RimMandrake maturation pipeline is running unattended detached helper sessions to verify and close queued infrastructure tickets, with both tickets in the current bundle already resolved by earlier commits.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "499ac46d1824cbfc99fb2ef65a7a35dbedb3ab21d5442c19268c9b19fcfe0266",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Claim refused at first**: the claim gate turned the first ticket away because it had no item file. I wrote one with its spec, test and file list, and the claim then passed.",
+    "line": 75
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Claim refused at first**: the claim gate turned the first ticket away because it had no item file. I wrote one with its spec, test and file list, and the claim then passed.",
+    "line": 75
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **`RIMMANDRAKE_PASS_PILOT_ALIAS_TO_THE_LAUNCH_GATE`**: closed at 80f584b4cc. The Test Pilot sitting now hands the launch gate the short name (`fable`), not the full model id. Its selftest, `selftest_testpilot_model.py`, passed 8/8 today.",
+    "line": 73
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline maturation work bundle",
+   "Closing already-fixed pipeline tickets",
+   "Test Pilot launch gate alias",
+   "Maturation dispatch fixer token cap",
+   "Missing ticket item file"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Sorting the two bundle tickets now. The first one looks like it was already fixed by commit 80f584b4cc, so I'm checking that its test passes today.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "Both tickets in work bundle WB-pipeline-maturation-20261128-214105 turned out to be done already, so I wrote no new code or checks.",
+    "line": 71
+   },
+   {
+    "who": "agent",
+    "text": "- **Claim refused at first**: the claim gate turned the first ticket away because it had no item file. I wrote one with its spec, test and file list, and the claim then passed.",
+    "line": 75
+   }
+  ],
+  "project_state": "The project's RimMandrake maturation pipeline is running unattended detached helper sessions to verify and close queued infrastructure tickets, with both tickets in the current bundle already resolved by earlier commits."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:30:03-0800",
+ "seconds": 41.3,
+ "state": "good"
+}

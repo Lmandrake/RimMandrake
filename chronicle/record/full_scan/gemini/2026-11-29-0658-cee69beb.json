@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0658-cee69beb",
+ "record_path": "conversations/2026-11-29-0658-cee69beb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:46:05-0800",
+   "seconds": 61.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f60255a986c8374a67698ccf488da85bedffbc498eb43153cdf61c3a506c6baa",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Tool gap found: the art ledger has no way to release an owner keep by his card without purging the bytes. I'll add one (test first), then install. Writing a progress note.\",\n      \"line\": 48\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Published `764d3fa608` (39 ledger events = 8 installs × 3 + 8 releases + 7 archive records). Filing the fresh reader for the tool fix, then the notes and the close.\",\n      \"line\": 215\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Fixture fault (the fixture's own keep is stamped now, after the test's decision time). Moving the test's decision time ahead.\",\n      \"line\": 73\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All eight pictures Mandrake picked by card are now installed through the art ledger, and the item is closed at `764d3fa608`. The pictures reach a game only at the next deploy of their mods; I did not deploy or take a game.\",\n      \"line\": 278\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Installing canon creature texture redraws\",\n    \"Adding art.py release command\",\n    \"Releasing old art ledger keeps\",\n    \"Running creature facing scale lint\",\n    \"Closing detached helper work item\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"All five Lukas turns are automated: a launcher brief ('You are a detached RimMandrake helper.') and four task-notifications.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Tool gap found: the art ledger has no way to release an owner keep by his card without purging the bytes. I'll add one (test first), then install. Writing a progress note.\",\n      \"line\": 48\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both planted faults go red; real code green. Committing the tool fix.\",\n      \"line\": 102\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All eight pictures Mandrake picked by card are now installed through the art ledger, and the item is closed at `764d3fa608`. The pictures reach a game only at the next deploy of their mods; I did not deploy or take a game.\",\n      \"line\": 278\n    }\n  ],\n  \"project_state\": \"An autonomous detached helper pipeline is actively installing user-approved creature art redraws into the RimWorld mods through a tracked art ledger while patching tooling gaps with test-first commits and follow-up review tickets.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e7ed69a5f5126048c17472c7b34c4889336f6f45f965764428d389539f142412",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Tool gap found: the art ledger has no way to release an owner keep by his card without purging the bytes. I'll add one (test first), then install. Writing a progress note.",
+    "line": 48
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Published `764d3fa608` (39 ledger events = 8 installs × 3 + 8 releases + 7 archive records). Filing the fresh reader for the tool fix, then the notes and the close.",
+    "line": 215
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Fixture fault (the fixture's own keep is stamped now, after the test's decision time). Moving the test's decision time ahead.",
+    "line": 73
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All eight pictures Mandrake picked by card are now installed through the art ledger, and the item is closed at `764d3fa608`. The pictures reach a game only at the next deploy of their mods; I did not deploy or take a game.",
+    "line": 278
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 15,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Installing canon creature texture redraws",
+   "Adding art.py release command",
+   "Releasing old art ledger keeps",
+   "Running creature facing scale lint",
+   "Closing detached helper work item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All five Lukas turns are automated: a launcher brief ('You are a detached RimMandrake helper.') and four task-notifications.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Tool gap found: the art ledger has no way to release an owner keep by his card without purging the bytes. I'll add one (test first), then install. Writing a progress note.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "Both planted faults go red; real code green. Committing the tool fix.",
+    "line": 102
+   },
+   {
+    "who": "agent",
+    "text": "All eight pictures Mandrake picked by card are now installed through the art ledger, and the item is closed at `764d3fa608`. The pictures reach a game only at the next deploy of their mods; I did not deploy or take a game.",
+    "line": 278
+   }
+  ],
+  "project_state": "An autonomous detached helper pipeline is actively installing user-approved creature art redraws into the RimWorld mods through a tracked art ledger while patching tooling gaps with test-first commits and follow-up review tickets."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:46:05-0800",
+ "seconds": 61.9,
+ "state": "good"
+}

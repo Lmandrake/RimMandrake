@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1734-83d30e82",
+ "record_path": "conversations/2026-11-28-1734-83d30e82.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:18:23-0800",
+   "seconds": 74.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3da5e86383878aae580be0cebaebcfc8c67c652b662726e04a967babaa92f9d8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Exam passed 24/24; writing result.json and the read map now.\", \"line\": 627}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 40,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"DirectSun cold reader exam\",\n  \"blind reader and control testing\",\n  \"shade and mountain shadow design\",\n  \"examiner and challenger scenario generation\",\n  \"RimFlow designer stage validation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1795887128]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The DirectSun stage 4 exam passed, and `result.json` is written. `designer_stage.py check` says the launcher would accept it.\",\n   \"line\": 634\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Control:** I removed the bar `colonists_keep_to_shade` from a copy of the tree. The control Reader then accepted e15 and c07, the two scenarios built on that bar. So the scenarios do tell a working design from a broken one.\",\n   \"line\": 638\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The packet's spend figure (5,235,949) was already over the concept's cap (4,000,000) when this run started. The launcher still ran it, and nothing refused.\",\n   \"line\": 643\n  }\n ],\n \"project_state\": \"The DirectSun mod design (covering fixed-sun heat, tree shade, mountain shadows, and shade-reduced light) is advancing through the automated RimFlow Designer pipeline, having just passed its stage 4 Cold Reader exam 24/24 on the way to stage 5 lock.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e882f7707c494606500700c269457efdf96812e99882e333132ab26e0ceee36d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Exam passed 24/24; writing result.json and the read map now.",
+    "line": 627
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "DirectSun cold reader exam",
+   "blind reader and control testing",
+   "shade and mountain shadow design",
+   "examiner and challenger scenario generation",
+   "RimFlow designer stage validation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1795887128]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The DirectSun stage 4 exam passed, and `result.json` is written. `designer_stage.py check` says the launcher would accept it.",
+    "line": 634
+   },
+   {
+    "who": "agent",
+    "text": "- **Control:** I removed the bar `colonists_keep_to_shade` from a copy of the tree. The control Reader then accepted e15 and c07, the two scenarios built on that bar. So the scenarios do tell a working design from a broken one.",
+    "line": 638
+   },
+   {
+    "who": "agent",
+    "text": "The packet's spend figure (5,235,949) was already over the concept's cap (4,000,000) when this run started. The launcher still ran it, and nothing refused.",
+    "line": 643
+   }
+  ],
+  "project_state": "The DirectSun mod design (covering fixed-sun heat, tree shade, mountain shadows, and shade-reduced light) is advancing through the automated RimFlow Designer pipeline, having just passed its stage 4 Cold Reader exam 24/24 on the way to stage 5 lock."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:18:23-0800",
+ "seconds": 74.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-2206-47b22819",
+ "record_path": "conversations/2026-11-28-2206-47b22819.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:31:10-0800",
+   "seconds": 52.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0de53b29b29973ed220b31766b7c585778a0a3f05fb7bc4954dc857781e9ce02",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The last tick spent more than 5 minutes launching the next FlowWorks run. The launch is stuck in `scratch_clone.py`, where `git read-tree` runs at about 1.2 GB against the 1 GB memory limit.\",\n      \"line\": 222\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Operations alarm triage\",\n    \"FlowWorks maturation stall\",\n    \"Slow dispatch ticks\",\n    \"scratch_clone memory limit\",\n    \"Incident acknowledgment and notes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795903562]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Operations alarm run (`maturation.stalled`, FlowWorks) is finished. The stall was real but short-lived, and I made no code or ledger-item changes.\",\n      \"line\": 219\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The last tick spent more than 5 minutes launching the next FlowWorks run. The launch is stuck in `scratch_clone.py`, where `git read-tree` runs at about 1.2 GB against the 1 GB memory limit.\",\n      \"line\": 222\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **State when I stopped:** the reading still showed FlowWorks as stalled, and the launch of `RIMMANDRAKE_CHECK_FLOWWORKS_VISIT_STAGED_TAR_SHEET_IN_FIRE_SCENE` was still running. I did not see the launch complete.\",\n      \"line\": 225\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is running headless operations monitoring for mods like FlowWorks (in-game visit 14), while dealing with slow dispatch ticks caused by `git read-tree` hitting a 1 GB memory limit in `scratch_clone.py` and a separate low-runway account alarm at 0.09.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "92ca474209fea9a25daa2e7697c4a92ab6811b42bc9c7e983fc08279bc909928",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The last tick spent more than 5 minutes launching the next FlowWorks run. The launch is stuck in `scratch_clone.py`, where `git read-tree` runs at about 1.2 GB against the 1 GB memory limit.",
+    "line": 222
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Operations alarm triage",
+   "FlowWorks maturation stall",
+   "Slow dispatch ticks",
+   "scratch_clone memory limit",
+   "Incident acknowledgment and notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795903562]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Operations alarm run (`maturation.stalled`, FlowWorks) is finished. The stall was real but short-lived, and I made no code or ledger-item changes.",
+    "line": 219
+   },
+   {
+    "who": "agent",
+    "text": "The last tick spent more than 5 minutes launching the next FlowWorks run. The launch is stuck in `scratch_clone.py`, where `git read-tree` runs at about 1.2 GB against the 1 GB memory limit.",
+    "line": 222
+   },
+   {
+    "who": "agent",
+    "text": "- **State when I stopped:** the reading still showed FlowWorks as stalled, and the launch of `RIMMANDRAKE_CHECK_FLOWWORKS_VISIT_STAGED_TAR_SHEET_IN_FIRE_SCENE` was still running. I did not see the launch complete.",
+    "line": 225
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running headless operations monitoring for mods like FlowWorks (in-game visit 14), while dealing with slow dispatch ticks caused by `git read-tree` hitting a 1 GB memory limit in `scratch_clone.py` and a separate low-runway account alarm at 0.09."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:31:10-0800",
+ "seconds": 52.5,
+ "state": "good"
+}

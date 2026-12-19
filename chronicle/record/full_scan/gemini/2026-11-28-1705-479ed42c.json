@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1705-479ed42c",
+ "record_path": "conversations/2026-11-28-1705-479ed42c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:15:17-0800",
+   "seconds": 61.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5f93e03635060e588719afdbfacbfe4d1af00f42e6007ecb7b5ae241c52a49ba",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **A creature too heavy for a ladder now tries it anyway.** Before, an elephant never used a ladder at all (too big, no arms), so it could never break one. This has its own switch, on by default. Side effect: big animals that wander near a pit can now break its ladder.\",\n   \"line\": 267\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Offline cases are green (19/19) and red under both planted faults (gear not counted, switch ignored); the mod DLL builds with 0 errors. Next: commit, sync with the hose run, then the live scene.\",\n   \"line\": 85\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- The first live run failed for a staging reason: the \\\"armored\\\" colonist was a teenager, who weighs only 66 kg in that kit. I fixed the staging to make adults.\",\n   \"line\": 274\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The ladder weight limit is built and live-tested, and the item is closed. The default limit is **75 kg**, not 110. The main code commit is `b049a7c95a`.\",\n   \"line\": 248\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks ladder weight limit\",\n  \"Pawn mass threshold calibration\",\n  \"Offline and live ladder tests\",\n  \"Moat scene fault plant fix\",\n  \"FlowWorks bar and test records\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The ladder weight limit is built and live-tested, and the item is closed. The default limit is **75 kg**, not 110. The main code commit is `b049a7c95a`.\",\n   \"line\": 248\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"At 110 kg no armored person broke a ladder, so I moved the default down. The limit is a Mod Setting with an on/off switch, both on by default. One limit covers every FlowWorks ladder. The Star Wars mods' heavy armors weigh 14–18 kg, so they also break a ladder at 75 kg.\",\n   \"line\": 263\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- The first live run failed for a staging reason: the \\\"armored\\\" colonist was a teenager, who weighs only 66 kg in that kit. I fixed the staging to make adults.\",\n   \"line\": 274\n  }\n ],\n \"project_state\": \"FlowWorks is in active automated development with detached helper agents building and live-testing features like the 75 kg ladder weight limit on ArchSmall, though a recent hose change broke compilation of the offline test project on main and Designer version re-pinning remains blocked.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "abdd861b431f6bd120518d67ed8834796031bef5f25a7c847d1803aeddeca196",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **A creature too heavy for a ladder now tries it anyway.** Before, an elephant never used a ladder at all (too big, no arms), so it could never break one. This has its own switch, on by default. Side effect: big animals that wander near a pit can now break its ladder.",
+    "line": 267
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Offline cases are green (19/19) and red under both planted faults (gear not counted, switch ignored); the mod DLL builds with 0 errors. Next: commit, sync with the hose run, then the live scene.",
+    "line": 85
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The first live run failed for a staging reason: the \"armored\" colonist was a teenager, who weighs only 66 kg in that kit. I fixed the staging to make adults.",
+    "line": 274
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The ladder weight limit is built and live-tested, and the item is closed. The default limit is **75 kg**, not 110. The main code commit is `b049a7c95a`.",
+    "line": 248
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 40,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks ladder weight limit",
+   "Pawn mass threshold calibration",
+   "Offline and live ladder tests",
+   "Moat scene fault plant fix",
+   "FlowWorks bar and test records"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The ladder weight limit is built and live-tested, and the item is closed. The default limit is **75 kg**, not 110. The main code commit is `b049a7c95a`.",
+    "line": 248
+   },
+   {
+    "who": "agent",
+    "text": "At 110 kg no armored person broke a ladder, so I moved the default down. The limit is a Mod Setting with an on/off switch, both on by default. One limit covers every FlowWorks ladder. The Star Wars mods' heavy armors weigh 14–18 kg, so they also break a ladder at 75 kg.",
+    "line": 263
+   },
+   {
+    "who": "agent",
+    "text": "- The first live run failed for a staging reason: the \"armored\" colonist was a teenager, who weighs only 66 kg in that kit. I fixed the staging to make adults.",
+    "line": 274
+   }
+  ],
+  "project_state": "FlowWorks is in active automated development with detached helper agents building and live-testing features like the 75 kg ladder weight limit on ArchSmall, though a recent hose change broke compilation of the offline test project on main and Designer version re-pinning remains blocked."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:15:17-0800",
+ "seconds": 61.0,
+ "state": "good"
+}

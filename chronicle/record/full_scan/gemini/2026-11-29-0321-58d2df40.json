@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0321-58d2df40",
+ "record_path": "conversations/2026-11-29-0321-58d2df40.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:38:35-0800",
+   "seconds": 70.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "aec88308e0fcf5a8b40a45791a4dee477e9a4fec1ab8ac91a7c8df852efecab0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Three checks were wrong, not the mod. Each is repaired and shown failing on a planted fault and passing on the real build:**\",\n      \"line\": 712\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"7 of 8 pass. sc_covered_pit FAILs after passing on dabe3e0b12, so I'm reading it now.\",\n      \"line\": 417\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All offline checks are green [measured]: kernel oracle 3000/3000, twin selftests, and C# pins. Loading the landing skill before my first commit, as the brief requires.\",\n      \"line\": 267\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks visit 14 acceptance testing\",\n    \"Pond flow kernel bug fix\",\n    \"In-game test harness check repairs\",\n    \"Planted fault red-run verification\",\n    \"Maturation ledger and ticket filing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red on the parent's return leg [measured]: the leg poured 5000 dL into a pond that held 198. Green with the fix [measured, the earlier run]. Running the full C# suite on the fix now.\",\n      \"line\": 240\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"19 of 19 pass on `64fd1f6230` [measured], sc_hole_prison included. A repaired check counts only once it is also seen red on a planted fault. Checking which plants exist for sc_hole_prison.\",\n      \"line\": 389\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **The pipeline's reader (`maturation.py next FlowWorks`)** refuses the exit on substance only: exit not met, the pond fix's fresh reader has not run, no walk save, PIT_LOOK_1114_LIVE unrun. No form faults were left to repair.\",\n      \"line\": 720\n    }\n  ],\n  \"project_state\": \"FlowWorks is in its 14th in-game acceptance testing visit with 32 of 40 checks passing after fixing a pond mud-level kernel fault and repairing three faulty test checks, leaving 1 Pyrelands-blocked failure and 7 uncounted or unrun checks remaining.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "239253949fa44a28459fc24c40c7b9e391b4f82c28176352d025c325a66d7f4c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Three checks were wrong, not the mod. Each is repaired and shown failing on a planted fault and passing on the real build:**",
+    "line": 712
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "7 of 8 pass. sc_covered_pit FAILs after passing on dabe3e0b12, so I'm reading it now.",
+    "line": 417
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All offline checks are green [measured]: kernel oracle 3000/3000, twin selftests, and C# pins. Loading the landing skill before my first commit, as the brief requires.",
+    "line": 267
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 70,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit 14 acceptance testing",
+   "Pond flow kernel bug fix",
+   "In-game test harness check repairs",
+   "Planted fault red-run verification",
+   "Maturation ledger and ticket filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on the parent's return leg [measured]: the leg poured 5000 dL into a pond that held 198. Green with the fix [measured, the earlier run]. Running the full C# suite on the fix now.",
+    "line": 240
+   },
+   {
+    "who": "agent",
+    "text": "19 of 19 pass on `64fd1f6230` [measured], sc_hole_prison included. A repaired check counts only once it is also seen red on a planted fault. Checking which plants exist for sc_hole_prison.",
+    "line": 389
+   },
+   {
+    "who": "agent",
+    "text": "- **The pipeline's reader (`maturation.py next FlowWorks`)** refuses the exit on substance only: exit not met, the pond fix's fresh reader has not run, no walk save, PIT_LOOK_1114_LIVE unrun. No form faults were left to repair.",
+    "line": 720
+   }
+  ],
+  "project_state": "FlowWorks is in its 14th in-game acceptance testing visit with 32 of 40 checks passing after fixing a pond mud-level kernel fault and repairing three faulty test checks, leaving 1 Pyrelands-blocked failure and 7 uncounted or unrun checks remaining."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:38:35-0800",
+ "seconds": 70.2,
+ "state": "good"
+}

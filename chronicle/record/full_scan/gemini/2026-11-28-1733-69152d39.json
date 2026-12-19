@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1733-69152d39",
+ "record_path": "conversations/2026-11-28-1733-69152d39.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:18:08-0800",
+   "seconds": 63.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8ca3bf4470d0fed60202d1e3635fbbd18f915b8c16ac4524777e63b275ae3316",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- One real fault found on the way: a timed-out offline run under `status --run` was read as a failure instead of \\\"could not look\\\". The new test for it is red on the old behaviour and green on the fix.\", \"line\": 352},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- Publishing was refused twice by repo-wide checks the new selftest does not run. Both were fixed in this run.\", \"line\": 355},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The fast add lane is built and landed (`2b56689279`), and the item is closed. Its tests went from red to green, and the ladder ticket is in the lane as the first fast add.\", \"line\": 329}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"fast add pipeline lane\",\n  \"fast_add.py tool and selftests\",\n  \"worker brief template and rules\",\n  \"maturation page status integration\",\n  \"FlowWorks ladder ticket adoption\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Every case is red on a stub (50 failures, the template case crashes on the missing file). Writing `fast_add.py` now.\", \"line\": 112},\n  {\"who\": \"agent\", \"text\": \"Repairing the 15 prose faults (pronouns, undefined terms, long sentences) in a `polish:` commit.\", \"line\": 265},\n  {\"who\": \"agent\", \"text\": \"The fast add lane is built and landed (`2b56689279`), and the item is closed. Its tests went from red to green, and the ladder ticket is in the lane as the first fast add.\", \"line\": 329}\n ],\n \"project_state\": \"The RimMandrake project is running an autonomous, strictly gated multi-agent pipeline over active mod work such as FlowWorks, and has just built and landed a tested fast add lane (`fast_add.py`) with the live ladder ticket adopted as its first tracked item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e03c35be0ef525c293de39d9839c850aaee4a6c27deb809140a19c4e0b033232",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- One real fault found on the way: a timed-out offline run under `status --run` was read as a failure instead of \"could not look\". The new test for it is red on the old behaviour and green on the fix.",
+    "line": 352
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Publishing was refused twice by repo-wide checks the new selftest does not run. Both were fixed in this run.",
+    "line": 355
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The fast add lane is built and landed (`2b56689279`), and the item is closed. Its tests went from red to green, and the ladder ticket is in the lane as the first fast add.",
+    "line": 329
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "fast add pipeline lane",
+   "fast_add.py tool and selftests",
+   "worker brief template and rules",
+   "maturation page status integration",
+   "FlowWorks ladder ticket adoption"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Every case is red on a stub (50 failures, the template case crashes on the missing file). Writing `fast_add.py` now.",
+    "line": 112
+   },
+   {
+    "who": "agent",
+    "text": "Repairing the 15 prose faults (pronouns, undefined terms, long sentences) in a `polish:` commit.",
+    "line": 265
+   },
+   {
+    "who": "agent",
+    "text": "The fast add lane is built and landed (`2b56689279`), and the item is closed. Its tests went from red to green, and the ladder ticket is in the lane as the first fast add.",
+    "line": 329
+   }
+  ],
+  "project_state": "The RimMandrake project is running an autonomous, strictly gated multi-agent pipeline over active mod work such as FlowWorks, and has just built and landed a tested fast add lane (`fast_add.py`) with the live ladder ticket adopted as its first tracked item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:18:08-0800",
+ "seconds": 63.1,
+ "state": "good"
+}

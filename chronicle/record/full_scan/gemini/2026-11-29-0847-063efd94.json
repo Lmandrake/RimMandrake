@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0847-063efd94",
+ "record_path": "conversations/2026-11-29-0847-063efd94.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:55:16-0800",
+   "seconds": 65.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "253e35cf76bbcab96cd112c390d0d95325e41a20de4dad8d617f78546e8a4861",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **New check `sc_tar_sheet_fire`:** a tar spill beside a strip of dry grass, as the Conductor's call asked; that polish line is now removed. It passed on the real build and failed on DLLs built with each of the two planted fire faults from blind challenge cycle 5 [measured].\",\n      \"line\": 301\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Deployed the Pyrelands ash fix onto ArchBig (the Conductor's deploy had not landed: the DLL was locked by the running game). Now checking the mod list and relaunching ArchBig.\",\n      \"line\": 86\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Checks:** 41 of 41 stage-6 checks pass on ArchBig, 0 fail, 0 unmeasured [measured]. The 41st is new (`sc_tar_sheet_fire`). `build_match.py check` counts all 41 and asks for none to run again.\",\n      \"line\": 296\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks visit 14 acceptance testing\",\n    \"Tank-port scene fixture rewrite\",\n    \"Tar sheet fire acceptance check\",\n    \"Multi-tier in-game test runs\",\n    \"Walk save and maturation review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Deployed the Pyrelands ash fix onto ArchBig (the Conductor's deploy had not landed: the DLL was locked by the running game). Now checking the mod list and relaunching ArchBig.\",\n      \"line\": 86\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"A marble chunk blocked one grass square; the check now clears every thing in its rect (plants, items, filth, buildings) before staging.\",\n      \"line\": 174\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"FlowWorks visit 14 is finished and the item is closed at `cec2120f29`. Every owed check ran and passed, but the stage exit is not met yet: it waits for two review lines that only the steward may write.\",\n      \"line\": 294\n    }\n  ],\n  \"project_state\": \"FlowWorks has completed in-game acceptance visit 14 with all 41 stage-6 checks passing on ArchBig and its 85-station walk save ready, awaiting only two steward fix-review lines to advance to pre_human.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1eb33eea4900e073db94d691cbdede02a452e78a48c38662a621400e84dcbb93",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **New check `sc_tar_sheet_fire`:** a tar spill beside a strip of dry grass, as the Conductor's call asked; that polish line is now removed. It passed on the real build and failed on DLLs built with each of the two planted fire faults from blind challenge cycle 5 [measured].",
+    "line": 301
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Deployed the Pyrelands ash fix onto ArchBig (the Conductor's deploy had not landed: the DLL was locked by the running game). Now checking the mod list and relaunching ArchBig.",
+    "line": 86
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Checks:** 41 of 41 stage-6 checks pass on ArchBig, 0 fail, 0 unmeasured [measured]. The 41st is new (`sc_tar_sheet_fire`). `build_match.py check` counts all 41 and asks for none to run again.",
+    "line": 296
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit 14 acceptance testing",
+   "Tank-port scene fixture rewrite",
+   "Tar sheet fire acceptance check",
+   "Multi-tier in-game test runs",
+   "Walk save and maturation review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Deployed the Pyrelands ash fix onto ArchBig (the Conductor's deploy had not landed: the DLL was locked by the running game). Now checking the mod list and relaunching ArchBig.",
+    "line": 86
+   },
+   {
+    "who": "agent",
+    "text": "A marble chunk blocked one grass square; the check now clears every thing in its rect (plants, items, filth, buildings) before staging.",
+    "line": 174
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks visit 14 is finished and the item is closed at `cec2120f29`. Every owed check ran and passed, but the stage exit is not met yet: it waits for two review lines that only the steward may write.",
+    "line": 294
+   }
+  ],
+  "project_state": "FlowWorks has completed in-game acceptance visit 14 with all 41 stage-6 checks passing on ArchBig and its 85-station walk save ready, awaiting only two steward fix-review lines to advance to pre_human."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:55:16-0800",
+ "seconds": 65.4,
+ "state": "good"
+}

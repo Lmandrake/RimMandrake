@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-2144-fe79ffd0",
+ "record_path": "conversations/2026-11-28-2144-fe79ffd0.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:29:22-0800",
+   "seconds": 78.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "422d2f5136a913ecbfbe23009ad95137d61f22fcc8bdb3f123dee970b20ffb44",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- **New step for the walk tickets:** no layer worked them before, so the worker built one. Just before your walk, each open walk ticket that can start gets one fixer run.\",\n      \"line\": 395\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"**4:11 PM PST. The repair is finished and closed (commits 2e59a935f7, 9a15450d8b). Visit 14 has still not started: its certificate rerun has run 52 minutes and is still working.**\",\n      \"line\": 387\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"**7:30 PM PST. Bad news first: the 29 passes of visit 14 no longer count.** The review worker reverted a FlowWorks kernel change at 7:13 PM PST, six minutes before the visit's session ended. That moved the build. I measured at 7:25 PM PST: 0 of 40 checks count on today's main, 40 to run.\",\n      \"line\": 861\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**FlowWorks in-game visit 14 has started.** Its driver run launched at 5:46 PM PST, after the certificate read OK and the deploy to ArchBig finished. It was owed since Friday 4:48 PM PST.\",\n      \"line\": 705\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks in-game visit 14\",\n    \"visit-first pipeline scheduling repair\",\n    \"FlowWorks offline certificate reruns\",\n    \"review worker invalidating visit results\",\n    \"system account quota tracking\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Every ## Lukas turn is a program-generated seat-restart prompt ('nobody typed this') or a <task-notification>; no turn was typed by the user.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Correction to what I told you: visit 14 did not start when the ladder worker ended.** The new visit-first rule failed its first live test, and I caught it.\",\n      \"line\": 186\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**FlowWorks in-game visit 14 has started.** Its driver run launched at 5:46 PM PST, after the certificate read OK and the deploy to ArchBig finished. It was owed since Friday 4:48 PM PST.\",\n      \"line\": 705\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**7:30 PM PST. Bad news first: the 29 passes of visit 14 no longer count.** The review worker reverted a FlowWorks kernel change at 7:13 PM PST, six minutes before the visit's session ended. That moved the build. I measured at 7:25 PM PST: 0 of 40 checks count on today's main, 40 to run.\",\n      \"line\": 861\n    }\n  ],\n  \"project_state\": \"While Lukas was away, the autonomous RimFlow pipeline repaired its visit-first scheduling rule and finally launched FlowWorks in-game visit 14—fixing a sluice leak and a test proof—before a concurrent review worker's code revert invalidated all 29 passes and forced a second visit session as the system account neared its weekly quota stop line.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e8ed2e951341c4fbf54d4d579be95e7d9d5738f5122420b6d24b7892815f9f49",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **New step for the walk tickets:** no layer worked them before, so the worker built one. Just before your walk, each open walk ticket that can start gets one fixer run.",
+    "line": 395
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**4:11 PM PST. The repair is finished and closed (commits 2e59a935f7, 9a15450d8b). Visit 14 has still not started: its certificate rerun has run 52 minutes and is still working.**",
+    "line": 387
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "**7:30 PM PST. Bad news first: the 29 passes of visit 14 no longer count.** The review worker reverted a FlowWorks kernel change at 7:13 PM PST, six minutes before the visit's session ended. That moved the build. I measured at 7:25 PM PST: 0 of 40 checks count on today's main, 40 to run.",
+    "line": 861
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**FlowWorks in-game visit 14 has started.** Its driver run launched at 5:46 PM PST, after the certificate read OK and the deploy to ArchBig finished. It was owed since Friday 4:48 PM PST.",
+    "line": 705
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 30,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks in-game visit 14",
+   "visit-first pipeline scheduling repair",
+   "FlowWorks offline certificate reruns",
+   "review worker invalidating visit results",
+   "system account quota tracking"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every ## Lukas turn is a program-generated seat-restart prompt ('nobody typed this') or a <task-notification>; no turn was typed by the user.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**Correction to what I told you: visit 14 did not start when the ladder worker ended.** The new visit-first rule failed its first live test, and I caught it.",
+    "line": 186
+   },
+   {
+    "who": "agent",
+    "text": "**FlowWorks in-game visit 14 has started.** Its driver run launched at 5:46 PM PST, after the certificate read OK and the deploy to ArchBig finished. It was owed since Friday 4:48 PM PST.",
+    "line": 705
+   },
+   {
+    "who": "agent",
+    "text": "**7:30 PM PST. Bad news first: the 29 passes of visit 14 no longer count.** The review worker reverted a FlowWorks kernel change at 7:13 PM PST, six minutes before the visit's session ended. That moved the build. I measured at 7:25 PM PST: 0 of 40 checks count on today's main, 40 to run.",
+    "line": 861
+   }
+  ],
+  "project_state": "While Lukas was away, the autonomous RimFlow pipeline repaired its visit-first scheduling rule and finally launched FlowWorks in-game visit 14—fixing a sluice leak and a test proof—before a concurrent review worker's code revert invalidated all 29 passes and forced a second visit session as the system account neared its weekly quota stop line."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:29:22-0800",
+ "seconds": 78.4,
+ "state": "good"
+}

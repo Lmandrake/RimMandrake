@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-2143-8571a966",
+ "record_path": "conversations/2026-11-28-2143-8571a966.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:28:03-0800",
+   "seconds": 60.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1d4e2c61f1ab86322e2ce74ee5e799ab244e7369e4ab01727767b3bfebff70ad",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Landed: revert 14eab9c37a0a, live rows b64cc742a150, test repair 13d96efe9868. Now the items. First the pond-and-canal fault, which survived a real fix attempt:\",\n      \"line\": 628\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Removing it passed every offline test (C# 1518/1518, oracle 3000/3000). In the game the pond then swung between 49 and 445 dL every 9 pulses, so I reverted it. The strengthened live row now reads red on the build, which is the true state.\",\n      \"line\": 708\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All 14 fresh-reader tickets are closed. The reads found five real faults; four are fixed, and the fifth is a kernel fault whose fix I reverted after it misbehaved in the live game. Everything is published, the clone is clean, and ArchBig and ArchSmall are both free.\",\n      \"line\": 697\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Fresh-eyes review of 67 files\",\n    \"FlowWorks live test row repairs\",\n    \"FlowWorks kernel fix and revert\",\n    \"Ladder-weight settings drift fix\",\n    \"Closing 14 fresh-reader tickets\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Splitting the 67 reads across seven parallel Opus readers by subsystem; I keep the record writes and publishing.\",\n      \"line\": 48\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Removing it passed every offline test (C# 1518/1518, oracle 3000/3000). In the game the pond then swung between 49 and 445 dL every 9 pulses, so I reverted it. The strengthened live row now reads red on the build, which is the true state.\",\n      \"line\": 708\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 14 fresh-reader tickets are closed. The reads found five real faults; four are fixed, and the fifth is a kernel fault whose fix I reverted after it misbehaved in the live game. Everything is published, the clone is clean, and ArchBig and ArchSmall are both free.\",\n      \"line\": 697\n    }\n  ],\n  \"project_state\": \"RimMandrake's FlowWorks and related subsystems were undergoing thorough autonomous fresh-eyes code reviews and live in-game verification, closing 14 review tickets and landing four fault fixes while leaving a live-only pond-and-canal kernel oscillation and a few pre-existing test-harness drift issues filed for follow-up.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "11e2b438267cecf6f997358ef0772a686a5bf40d76b0dd405be30c34e05b7430",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Landed: revert 14eab9c37a0a, live rows b64cc742a150, test repair 13d96efe9868. Now the items. First the pond-and-canal fault, which survived a real fix attempt:",
+    "line": 628
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Removing it passed every offline test (C# 1518/1518, oracle 3000/3000). In the game the pond then swung between 49 and 445 dL every 9 pulses, so I reverted it. The strengthened live row now reads red on the build, which is the true state.",
+    "line": 708
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All 14 fresh-reader tickets are closed. The reads found five real faults; four are fixed, and the fifth is a kernel fault whose fix I reverted after it misbehaved in the live game. Everything is published, the clone is clean, and ArchBig and ArchSmall are both free.",
+    "line": 697
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 70,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fresh-eyes review of 67 files",
+   "FlowWorks live test row repairs",
+   "FlowWorks kernel fix and revert",
+   "Ladder-weight settings drift fix",
+   "Closing 14 fresh-reader tickets"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Splitting the 67 reads across seven parallel Opus readers by subsystem; I keep the record writes and publishing.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "Removing it passed every offline test (C# 1518/1518, oracle 3000/3000). In the game the pond then swung between 49 and 445 dL every 9 pulses, so I reverted it. The strengthened live row now reads red on the build, which is the true state.",
+    "line": 708
+   },
+   {
+    "who": "agent",
+    "text": "All 14 fresh-reader tickets are closed. The reads found five real faults; four are fixed, and the fifth is a kernel fault whose fix I reverted after it misbehaved in the live game. Everything is published, the clone is clean, and ArchBig and ArchSmall are both free.",
+    "line": 697
+   }
+  ],
+  "project_state": "RimMandrake's FlowWorks and related subsystems were undergoing thorough autonomous fresh-eyes code reviews and live in-game verification, closing 14 review tickets and landing four fault fixes while leaving a live-only pond-and-canal kernel oscillation and a few pre-existing test-harness drift issues filed for follow-up."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:28:03-0800",
+ "seconds": 60.1,
+ "state": "good"
+}

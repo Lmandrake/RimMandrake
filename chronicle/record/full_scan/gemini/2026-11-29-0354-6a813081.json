@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0354-6a813081",
+ "record_path": "conversations/2026-11-29-0354-6a813081.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:42:43-0800",
+   "seconds": 47.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fd41eb504ed00ecbb1acfab797eb0d8b12f142dca677082c60a78c9c1ab5295c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Each fix has a test that failed before the fix and passes after it, and a planted fault turns it red again. All the affected test suites and the publish checks pass.\", \"line\": 421},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Publish refused because the boundary checker looks for the new tests in `selftest_work_bundle.py`; adding the two delegating wrappers.\", \"line\": 138},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I fixed all four causes. Each fix is live and the item is closed with its live promise on the lane timer. On the live ledger and the 10:11 PM PST lane tick, the graph now counts 5 non-mod tickets waiting, down from 40.\", \"line\": 401}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Idle machine bundle hold fix\",\n  \"Guard-owed tickets entering Shape\",\n  \"Ticket trend graph waiting counts\",\n  \"Idle room lane alarm\",\n  \"Dispatch lane pipeline repairs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both new tests are red on the parent, and the second one exposes a further cause: each bundle member takes its own slot before `group` folds them into one run. Implementing both fixes.\",\n   \"line\": 52\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Publish refused because the boundary checker looks for the new tests in `selftest_work_bundle.py`; adding the two delegating wrappers.\",\n   \"line\": 138\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I fixed all four causes. Each fix is live and the item is closed with its live promise on the lane timer. On the live ledger and the 10:11 PM PST lane tick, the graph now counts 5 non-mod tickets waiting, down from 40.\",\n   \"line\": 401\n  }\n ],\n \"project_state\": \"The project is operating an automated multi-machine RimMandrake dispatch pipeline whose idle-slot scheduling, guard-owed Shape entry, waiting-ticket trend graph, and idle-room alarm were repaired and deployed live, cutting counted non-mod waiting tickets from 40 to 5 while full-list integration and raid tests remain paused.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "abb046c28797d23b53ffb0585484f073b4c3b3e9476b6d0f121d4d6ca7f1ef1d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Each fix has a test that failed before the fix and passes after it, and a planted fault turns it red again. All the affected test suites and the publish checks pass.",
+    "line": 421
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused because the boundary checker looks for the new tests in `selftest_work_bundle.py`; adding the two delegating wrappers.",
+    "line": 138
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I fixed all four causes. Each fix is live and the item is closed with its live promise on the lane timer. On the live ledger and the 10:11 PM PST lane tick, the graph now counts 5 non-mod tickets waiting, down from 40.",
+    "line": 401
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Idle machine bundle hold fix",
+   "Guard-owed tickets entering Shape",
+   "Ticket trend graph waiting counts",
+   "Idle room lane alarm",
+   "Dispatch lane pipeline repairs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both new tests are red on the parent, and the second one exposes a further cause: each bundle member takes its own slot before `group` folds them into one run. Implementing both fixes.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "Publish refused because the boundary checker looks for the new tests in `selftest_work_bundle.py`; adding the two delegating wrappers.",
+    "line": 138
+   },
+   {
+    "who": "agent",
+    "text": "I fixed all four causes. Each fix is live and the item is closed with its live promise on the lane timer. On the live ledger and the 10:11 PM PST lane tick, the graph now counts 5 non-mod tickets waiting, down from 40.",
+    "line": 401
+   }
+  ],
+  "project_state": "The project is operating an automated multi-machine RimMandrake dispatch pipeline whose idle-slot scheduling, guard-owed Shape entry, waiting-ticket trend graph, and idle-room alarm were repaired and deployed live, cutting counted non-mod waiting tickets from 40 to 5 while full-list integration and raid tests remain paused."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:42:43-0800",
+ "seconds": 47.5,
+ "state": "good"
+}

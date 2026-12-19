@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0938-3779d885",
+ "record_path": "conversations/2026-11-29-0938-3779d885.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:58:51-0800",
+   "seconds": 55.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3ace48cfd2e5176d783a5d9247175ac576dd199da22f22c0ae23df3509067a4d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing `scene_one_network` into `concept_scenes.py` now, then a small fake-game selftest for it.\", \"line\": 68},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Claim refused because the item has no prose file; I'm reading the sc_one_network row and scene so I can write that file and shape the item.\", \"line\": 24},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The `sc_one_network` live row now measures litres. The item `RIMMANDRAKE_MEASURE_FLOWWORKS_ONE_NETWORK_LITRES_LIVE` is closed at af880e57d7, and the new scene passed on the build and failed on the planted fault.\", \"line\": 134}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks litre measurement test scene\",\n  \"Offline selftest with planted faults\",\n  \"Live verification on ArchSmall\",\n  \"Switching ArchSmall mod list\",\n  \"Detached helper ticket closure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Claim refused because the item has no prose file; I'm reading the sc_one_network row and scene so I can write that file and shape the item.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Claimed and started. Changing the dropped-hose verdict to read the census's carry state instead of the scene's own staged reply, so the plant must fail on the game's reading.\",\n   \"line\": 84\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The `sc_one_network` live row now measures litres. The item `RIMMANDRAKE_MEASURE_FLOWWORKS_ONE_NETWORK_LITRES_LIVE` is closed at af880e57d7, and the new scene passed on the build and failed on the planted fault.\",\n   \"line\": 134\n  }\n ],\n \"project_state\": \"RimMandrake is running an automated multi-agent pipeline with live RimWorld test benches (ArchSmall and ArchBig) where FlowWorks now has a verified litre-measurement scene (`sc_one_network`) alongside concurrent visit-14 acceptance work and several unrelated failing selftests.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "becb09567720da1a927e2604c40c7f2af4e6bc6ef9bb1daa16f728ca41796cf2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing `scene_one_network` into `concept_scenes.py` now, then a small fake-game selftest for it.",
+    "line": 68
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Claim refused because the item has no prose file; I'm reading the sc_one_network row and scene so I can write that file and shape the item.",
+    "line": 24
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The `sc_one_network` live row now measures litres. The item `RIMMANDRAKE_MEASURE_FLOWWORKS_ONE_NETWORK_LITRES_LIVE` is closed at af880e57d7, and the new scene passed on the build and failed on the planted fault.",
+    "line": 134
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks litre measurement test scene",
+   "Offline selftest with planted faults",
+   "Live verification on ArchSmall",
+   "Switching ArchSmall mod list",
+   "Detached helper ticket closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claim refused because the item has no prose file; I'm reading the sc_one_network row and scene so I can write that file and shape the item.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "Claimed and started. Changing the dropped-hose verdict to read the census's carry state instead of the scene's own staged reply, so the plant must fail on the game's reading.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "The `sc_one_network` live row now measures litres. The item `RIMMANDRAKE_MEASURE_FLOWWORKS_ONE_NETWORK_LITRES_LIVE` is closed at af880e57d7, and the new scene passed on the build and failed on the planted fault.",
+    "line": 134
+   }
+  ],
+  "project_state": "RimMandrake is running an automated multi-agent pipeline with live RimWorld test benches (ArchSmall and ArchBig) where FlowWorks now has a verified litre-measurement scene (`sc_one_network`) alongside concurrent visit-14 acceptance work and several unrelated failing selftests."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:58:51-0800",
+ "seconds": 55.8,
+ "state": "good"
+}

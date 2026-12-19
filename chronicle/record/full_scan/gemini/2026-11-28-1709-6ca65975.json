@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1709-6ca65975",
+ "record_path": "conversations/2026-11-28-1709-6ca65975.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:17:09-0800",
+   "seconds": 111.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7ce424ba2a5f24a6b7e48921f72a2ba555a048e07c40b0923dee70c41da33ffa",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"I need to see the canon next to these images next time... and so do you. You can do your own judging when you make such a sheet before I see it.\",\n   \"line\": 299\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"**FlowWorks hose run:** ended at 9:29 AM PST. Of the six old faults, one is fixed (a hose drawn under a building placed on it), two were already fixed or passing, one was a wrong check and is repaired, and two are dropped with evidence.\",\n   \"line\": 189\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"I want you to use the canon much more than you are to help resolve these issues. That offered creature is SO BAD you shouldn't have even shown it to me. (Image attached)\",\n   \"line\": 299\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"The skinflap butterfly test is a pass. They are flapping around crazily or just crawling along the ground, there are no jumps in size between flight and ground walking. Nice!\",\n   \"line\": 27\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 30,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Creature facing art and canon reviews\",\n  \"Skinflap live flight test pass\",\n  \"FlowWorks tank art and hose ports\",\n  \"FlowWorks stuck 0.1.0 test runs\",\n  \"Conductor pipeline triage and worker launches\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I see A LOT more facing images on my desktop. Are you going to ask about them?\",\n  \"line\": 232\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"The skinflap butterfly test is a pass. They are flapping around crazily or just crawling along the ground, there are no jumps in size between flight and ground walking. Nice! Anything else I should look for in the skinflaps?\",\n   \"line\": 27\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**No third card. I am rebuilding these sheets with canon beside each creature, judged against canon before you see them.** That is now a ticket with your words, and its worker is launching.\",\n   \"line\": 317\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Can you tell me what FlowWorks is actually working on? 61 times it's run that test, and we're still on 0.1.0? This isn't good...\",\n   \"line\": 548\n  }\n ],\n \"project_state\": \"The multi-agent RimWorld mod pipeline is actively landing cleanup, art, and infrastructure milestones—passing the Skinflap flight test, installing approved creature facings, deleting 81 old biome files, and finishing multi-mod walks—while struggling with off-canon creature redraws, misleading ticket-queue status, and FlowWorks stalling on version 0.1.0 across dozens of test runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8d66635e4c7053909db645dc4cf666bba03f90c076010a5e7be0a0fcb1912af1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I need to see the canon next to these images next time... and so do you. You can do your own judging when you make such a sheet before I see it.",
+    "line": 299
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**FlowWorks hose run:** ended at 9:29 AM PST. Of the six old faults, one is fixed (a hose drawn under a building placed on it), two were already fixed or passing, one was a wrong check and is repaired, and two are dropped with evidence.",
+    "line": 189
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "I want you to use the canon much more than you are to help resolve these issues. That offered creature is SO BAD you shouldn't have even shown it to me. (Image attached)",
+    "line": 299
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The skinflap butterfly test is a pass. They are flapping around crazily or just crawling along the ground, there are no jumps in size between flight and ground walking. Nice!",
+    "line": 27
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 15,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Creature facing art and canon reviews",
+   "Skinflap live flight test pass",
+   "FlowWorks tank art and hose ports",
+   "FlowWorks stuck 0.1.0 test runs",
+   "Conductor pipeline triage and worker launches"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I see A LOT more facing images on my desktop. Are you going to ask about them?",
+   "line": 232
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "The skinflap butterfly test is a pass. They are flapping around crazily or just crawling along the ground, there are no jumps in size between flight and ground walking. Nice! Anything else I should look for in the skinflaps?",
+    "line": 27
+   },
+   {
+    "who": "agent",
+    "text": "**No third card. I am rebuilding these sheets with canon beside each creature, judged against canon before you see them.** That is now a ticket with your words, and its worker is launching.",
+    "line": 317
+   },
+   {
+    "who": "user",
+    "text": "Can you tell me what FlowWorks is actually working on? 61 times it's run that test, and we're still on 0.1.0? This isn't good...",
+    "line": 548
+   }
+  ],
+  "project_state": "The multi-agent RimWorld mod pipeline is actively landing cleanup, art, and infrastructure milestones—passing the Skinflap flight test, installing approved creature facings, deleting 81 old biome files, and finishing multi-mod walks—while struggling with off-canon creature redraws, misleading ticket-queue status, and FlowWorks stalling on version 0.1.0 across dozens of test runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:17:09-0800",
+ "seconds": 111.8,
+ "state": "good"
+}

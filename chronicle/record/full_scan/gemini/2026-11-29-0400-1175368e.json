@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0400-1175368e",
+ "record_path": "conversations/2026-11-29-0400-1175368e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:43:37-0800",
+   "seconds": 58.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "35294e325683e516443a938e60ff11bb1378e63013761515a93689cdc2b3bb2e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"Designing the fix now: a \\\"share run\\\" — a second driver on a free game that takes the visit's undecided checks while the first driver works. Checking settings and launch plumbing.\", \"line\": 74},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- While checking the live path I found a second bug: a share's deploy unit would have crashed on its first live run, because `maturation.py game-repair --kind` takes only `visit` or `walk`. That is fixed too, also red before and green after.\", \"line\": 386},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"ArchSmall sat idle because the dispatcher only ever launches one driver per in-game visit. I fixed that, but the fix has not launched anything live yet: FlowWorks is past its Stage 6 spend ceiling, and only the Conductor can release that.\", \"line\": 373},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- A new selftest failed on the old code for tonight's case and passes now; with the fix taken out again, 7 checks failed. The publish door was green both times.\", \"line\": 385}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 0, \"testing_and_debugging\": 0, \"pipeline\": 100, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"Stage 6 visit dispatch sharing\",\n  \"Idle game slots during visits\",\n  \"Share run driver implementation\",\n  \"Steve1 and Steve2 idle diagnosis\",\n  \"Stage 6 token spend ceiling\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The only turn under Lukas is a launcher-written detached helper brief (\\\"written for you by the launcher on the Conductor's order\\\").\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Designing the fix now: a \\\"share run\\\" — a second driver on a free game that takes the visit's undecided checks while the first driver works. Checking settings and launch plumbing.\", \"line\": 74},\n  {\"who\": \"agent\", \"text\": \"Found a live-path bug before it bit: `maturation.py game-repair --kind` accepts only `visit` and `walk`, so a share's deploy unit would die on argparse. Fixing it test first.\", \"line\": 315},\n  {\"who\": \"agent\", \"text\": \"ArchSmall sat idle because the dispatcher only ever launches one driver per in-game visit. I fixed that, but the fix has not launched anything live yet: FlowWorks is past its Stage 6 spend ceiling, and only the Conductor can release that.\", \"line\": 373}\n ],\n \"project_state\": \"The RimMandrake automation pipeline was running Stage 6 in-game maturation visits for FlowWorks across multiple game slots, with a newly built multi-driver share-run feature published but held from running live by a Stage 6 token spend ceiling and with Steve1/Steve2 sharing still open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bd57bfe75dde70b96044a64d063c68093d76d93a6b9a84e60a33e56146ce17ac",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Designing the fix now: a \"share run\" — a second driver on a free game that takes the visit's undecided checks while the first driver works. Checking settings and launch plumbing.",
+    "line": 74
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- While checking the live path I found a second bug: a share's deploy unit would have crashed on its first live run, because `maturation.py game-repair --kind` takes only `visit` or `walk`. That is fixed too, also red before and green after.",
+    "line": 386
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "ArchSmall sat idle because the dispatcher only ever launches one driver per in-game visit. I fixed that, but the fix has not launched anything live yet: FlowWorks is past its Stage 6 spend ceiling, and only the Conductor can release that.",
+    "line": 373
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- A new selftest failed on the old code for tonight's case and passes now; with the fix taken out again, 7 checks failed. The publish door was green both times.",
+    "line": 385
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stage 6 visit dispatch sharing",
+   "Idle game slots during visits",
+   "Share run driver implementation",
+   "Steve1 and Steve2 idle diagnosis",
+   "Stage 6 token spend ceiling"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only turn under Lukas is a launcher-written detached helper brief (\"written for you by the launcher on the Conductor's order\").",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Designing the fix now: a \"share run\" — a second driver on a free game that takes the visit's undecided checks while the first driver works. Checking settings and launch plumbing.",
+    "line": 74
+   },
+   {
+    "who": "agent",
+    "text": "Found a live-path bug before it bit: `maturation.py game-repair --kind` accepts only `visit` and `walk`, so a share's deploy unit would die on argparse. Fixing it test first.",
+    "line": 315
+   },
+   {
+    "who": "agent",
+    "text": "ArchSmall sat idle because the dispatcher only ever launches one driver per in-game visit. I fixed that, but the fix has not launched anything live yet: FlowWorks is past its Stage 6 spend ceiling, and only the Conductor can release that.",
+    "line": 373
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline was running Stage 6 in-game maturation visits for FlowWorks across multiple game slots, with a newly built multi-driver share-run feature published but held from running live by a Stage 6 token spend ceiling and with Steve1/Steve2 sharing still open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:43:37-0800",
+ "seconds": 58.2,
+ "state": "good"
+}

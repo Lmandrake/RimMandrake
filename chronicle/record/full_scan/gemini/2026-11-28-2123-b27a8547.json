@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-2123-b27a8547",
+ "record_path": "conversations/2026-11-28-2123-b27a8547.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:27:03-0800",
+   "seconds": 78.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "63c5ac142ece5ac3900d3d188aa89520abc8e23ceae330b51bf7602432c97ef0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Game up in 129 s. Now writing the fixture: extending `WalkStage.kitted` with a pack load and a bionic arm, and adding the two loaded colonists.\",\n      \"line\": 86\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Updating the test-table row. My JSON rewrite changed the escapes of unrelated rows, so I restore the file and edit only that row's text.\",\n      \"line\": 182\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The ladder-weight test now uses heavy colonists of normal size instead of the elephant, and it passed on ArchSmall. The plain run reads SUCCESS and the run with the planted fault reads MOD FAILURE.\",\n      \"line\": 248\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 90,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"heavy colonist ladder weight test\",\n    \"ArchSmall live and planted-fault runs\",\n    \"walk map station 85 update\",\n    \"RimWorld carrying capacity and encumbrance\",\n    \"FlowWorks test table and selftests\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking whether a vanilla hediff or gene raises carrying capacity, so the fixture can use the existing `pawn_health` add instead of new bridge C#.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Updating the test-table row. My JSON rewrite changed the escapes of unrelated rows, so I restore the file and edit only that row's text.\",\n      \"line\": 182\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The ladder-weight test now uses heavy colonists of normal size instead of the elephant, and it passed on ArchSmall. The plain run reads SUCCESS and the run with the planted fault reads MOD FAILURE.\",\n      \"line\": 248\n    }\n  ],\n  \"project_state\": \"The FlowWorks mod has an automated, Conductor-dispatched testing workflow running live scenes and planted-fault checks on a dedicated RimWorld instance (ArchSmall) alongside an 85-station walk map, where the ladder-weight test now passes with normal-sized heavy colonists while an unrelated review-map selftest remains broken on the base commit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9ac9dfc855f3f023078cd4e0c9d3dd377827038dbfc84fcaf25df8208bd3bf50",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Game up in 129 s. Now writing the fixture: extending `WalkStage.kitted` with a pack load and a bionic arm, and adding the two loaded colonists.",
+    "line": 86
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Updating the test-table row. My JSON rewrite changed the escapes of unrelated rows, so I restore the file and edit only that row's text.",
+    "line": 182
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The ladder-weight test now uses heavy colonists of normal size instead of the elephant, and it passed on ArchSmall. The plain run reads SUCCESS and the run with the planted fault reads MOD FAILURE.",
+    "line": 248
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "heavy colonist ladder weight test",
+   "ArchSmall live and planted-fault runs",
+   "walk map station 85 update",
+   "RimWorld carrying capacity and encumbrance",
+   "FlowWorks test table and selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking whether a vanilla hediff or gene raises carrying capacity, so the fixture can use the existing `pawn_health` add instead of new bridge C#.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "Updating the test-table row. My JSON rewrite changed the escapes of unrelated rows, so I restore the file and edit only that row's text.",
+    "line": 182
+   },
+   {
+    "who": "agent",
+    "text": "The ladder-weight test now uses heavy colonists of normal size instead of the elephant, and it passed on ArchSmall. The plain run reads SUCCESS and the run with the planted fault reads MOD FAILURE.",
+    "line": 248
+   }
+  ],
+  "project_state": "The FlowWorks mod has an automated, Conductor-dispatched testing workflow running live scenes and planted-fault checks on a dedicated RimWorld instance (ArchSmall) alongside an 85-station walk map, where the ladder-weight test now passes with normal-sized heavy colonists while an unrelated review-map selftest remains broken on the base commit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:27:03-0800",
+ "seconds": 78.7,
+ "state": "good"
+}

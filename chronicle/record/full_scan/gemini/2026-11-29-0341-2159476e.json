@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0341-2159476e",
+ "record_path": "conversations/2026-11-29-0341-2159476e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:40:51-0800",
+   "seconds": 74.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "636cb3b11c2c5c8a4e7749806b351afc374623fa628ba8a3b69b2fdbaf65d0ae",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Plus the animal requires training and maintenance. So why ever do it? Because the animals should be exceptional at their tasks. Much faster and start at essentially a very high level compared to colonists. That's the balance.\",\n      \"line\": 389\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Idle machines:** the worker fixed all four causes and they are live. The graph read 5 non-mod tickets waiting at 10:11 PM PST, down from 40 [its measurement]. The new idle alarm is proved offline only.\",\n      \"line\": 449\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Archmagi is underloaded. SteveDesktop isn't even running anything. Conductor, I need you to be much more proactive in keeping the system online and functioning. This feels lacadaisical. Look for anomalies proactively, and when you find them... root cause them and fix them please.\",\n      \"line\": 28\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **The pond check:** the visit's driver found the real cause and published a mod fix; pond and canal now rest within 1 decilitre live. My fallback of loosening the check is not used, so nothing is lost.\",\n      \"line\": 450\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 70,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"idle machines and waiting tickets\",\n    \"FlowWorks visit 14 pond check\",\n    \"canon creature art redraw approvals\",\n    \"Utility Creatures order balance design\",\n    \"enabling two advancing pipeline mods\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Please permit two mods to advance at a time in the Maturation Pipeline. I'm about to reset the account and would like more progress to be made.\",\n    \"line\": 400\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Conductor, I need you to be much more proactive in keeping the system online and functioning. This feels lacadaisical. Look for anomalies proactively, and when you find them... root cause them and fix them please.\",\n      \"line\": 28\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Plus the animal requires training and maintenance. So why ever do it? Because the animals should be exceptional at their tasks. Much faster and start at essentially a very high level compared to colonists. That's the balance.\",\n      \"line\": 389\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Idle machines:** the worker fixed all four causes and they are live. The graph read 5 non-mod tickets waiting at 10:11 PM PST, down from 40 [its measurement]. The new idle alarm is proved offline only.\",\n      \"line\": 449\n    }\n  ],\n  \"project_state\": \"The multi-machine agent pipeline had just fixed its idle-machine and ticket-lane bottlenecks, installed three approved canon creature art redraws, and expanded from one advancing mod (FlowWorks in its 0.1.0 live verification visit) to two by preparing Pyrelands, while awaiting a weekly system account reset before hitting its quota stop line.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5c08af9506191544d30e676633a8b7c30261003445355ce0b72373fe243fab44",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Plus the animal requires training and maintenance. So why ever do it? Because the animals should be exceptional at their tasks. Much faster and start at essentially a very high level compared to colonists. That's the balance.",
+    "line": 389
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Idle machines:** the worker fixed all four causes and they are live. The graph read 5 non-mod tickets waiting at 10:11 PM PST, down from 40 [its measurement]. The new idle alarm is proved offline only.",
+    "line": 449
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Archmagi is underloaded. SteveDesktop isn't even running anything. Conductor, I need you to be much more proactive in keeping the system online and functioning. This feels lacadaisical. Look for anomalies proactively, and when you find them... root cause them and fix them please.",
+    "line": 28
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **The pond check:** the visit's driver found the real cause and published a mod fix; pond and canal now rest within 1 decilitre live. My fallback of loosening the check is not used, so nothing is lost.",
+    "line": 450
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 10,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "idle machines and waiting tickets",
+   "FlowWorks visit 14 pond check",
+   "canon creature art redraw approvals",
+   "Utility Creatures order balance design",
+   "enabling two advancing pipeline mods"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please permit two mods to advance at a time in the Maturation Pipeline. I'm about to reset the account and would like more progress to be made.",
+   "line": 400
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Conductor, I need you to be much more proactive in keeping the system online and functioning. This feels lacadaisical. Look for anomalies proactively, and when you find them... root cause them and fix them please.",
+    "line": 28
+   },
+   {
+    "who": "user",
+    "text": "Plus the animal requires training and maintenance. So why ever do it? Because the animals should be exceptional at their tasks. Much faster and start at essentially a very high level compared to colonists. That's the balance.",
+    "line": 389
+   },
+   {
+    "who": "agent",
+    "text": "- **Idle machines:** the worker fixed all four causes and they are live. The graph read 5 non-mod tickets waiting at 10:11 PM PST, down from 40 [its measurement]. The new idle alarm is proved offline only.",
+    "line": 449
+   }
+  ],
+  "project_state": "The multi-machine agent pipeline had just fixed its idle-machine and ticket-lane bottlenecks, installed three approved canon creature art redraws, and expanded from one advancing mod (FlowWorks in its 0.1.0 live verification visit) to two by preparing Pyrelands, while awaiting a weekly system account reset before hitting its quota stop line."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:40:51-0800",
+ "seconds": 74.3,
+ "state": "good"
+}

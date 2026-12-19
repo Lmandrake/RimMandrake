@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1742-253cbc1c",
+ "record_path": "conversations/2026-11-28-1742-253cbc1c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:19:01-0800",
+   "seconds": 53.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "64dfe2227e10236c480e0918486bbe99a77f6ef18416f6b4b9efabf2ba70febb",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Judgment drafted: 12 blocking coverage gaps, all repairable in scenes.json. Applying the scene repairs now.\",\n      \"line\": 46\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\",\n      \"line\": 63\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Scene repairs applied (scenes.json still passes the showcase check); writing the verdict record now.\",\n      \"line\": 57\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"DirectSun concept coverage judging\",\n    \"repairing gaps in scenes.json\",\n    \"proof-scene contract compliance\",\n    \"refusal record format validation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/DirectSun. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Judgment drafted: 12 blocking coverage gaps, all repairable in scenes.json. Applying the scene repairs now.\",\n      \"line\": 46\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Scene repairs applied (scenes.json still passes the showcase check); writing the verdict record now.\",\n      \"line\": 57\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n      \"line\": 63\n    }\n  ],\n  \"project_state\": \"The DirectSun concept is in automated round-1 coverage judging in the rimflow pipeline, where the judge found and patched 12 blocking test-scene gaps in scenes.json and resubmitted its verdict after a refusal-contract format rejection.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dd9d692c3d0830762f97892128e42f9a21fd309228cb7fd04b13dcae6b756a5d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Judgment drafted: 12 blocking coverage gaps, all repairable in scenes.json. Applying the scene repairs now.",
+    "line": 46
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 63
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Scene repairs applied (scenes.json still passes the showcase check); writing the verdict record now.",
+    "line": 57
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "DirectSun concept coverage judging",
+   "repairing gaps in scenes.json",
+   "proof-scene contract compliance",
+   "refusal record format validation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/DirectSun. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Judgment drafted: 12 blocking coverage gaps, all repairable in scenes.json. Applying the scene repairs now.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "Scene repairs applied (scenes.json still passes the showcase check); writing the verdict record now.",
+    "line": 57
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 63
+   }
+  ],
+  "project_state": "The DirectSun concept is in automated round-1 coverage judging in the rimflow pipeline, where the judge found and patched 12 blocking test-scene gaps in scenes.json and resubmitted its verdict after a refusal-contract format rejection."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:19:01-0800",
+ "seconds": 53.1,
+ "state": "good"
+}

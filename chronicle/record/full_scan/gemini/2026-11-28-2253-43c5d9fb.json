@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-2253-43c5d9fb",
+ "record_path": "conversations/2026-11-28-2253-43c5d9fb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:34:17-0800",
+   "seconds": 48.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "429d73985be246f734ea66b73500d627fbd38c2821b391a4c88bb369941a6701",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow operations incident revisit\",\n  \"Account runway and fleet stop\",\n  \"System account reset reminder\",\n  \"Graded forecast notes\",\n  \"Pager trigger check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795906396]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The incident `accounts-20261123022952` is not fixed. Its plan had run out, so I re-read it and acked it again.\",\n   \"line\": 243\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Cause:** The account-plan timer owns it, and it is working as planned. Steven's account has 40% left and Lukas's has 1%, so neither can take the fleet. I took no act and filed nothing.\",\n   \"line\": 247\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Owner's line:** I rewrote it. It tells him the full reset of the system account is his act, due before about 8:30 PM PST. The reset item `RIMMANDRAKE_TELL_HIM_AT_FIFTEEN_LEFT_HE_HOLDS_RESET` is waiting on that reset.\",\n   \"line\": 249\n  }\n ],\n \"project_state\": \"The automated RimFlow operations pipeline is monitoring an ongoing account-runway incident with a projected fleet stop in 5.67 hours (around 8:30 PM PST), waiting on Lukas to perform a full reset of the system account while the other accounts cannot take over.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "251958fe0b3be020366e1491967d476131c316dc4e55ad49184f303a758f83c7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow operations incident revisit",
+   "Account runway and fleet stop",
+   "System account reset reminder",
+   "Graded forecast notes",
+   "Pager trigger check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795906396]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The incident `accounts-20261123022952` is not fixed. Its plan had run out, so I re-read it and acked it again.",
+    "line": 243
+   },
+   {
+    "who": "agent",
+    "text": "- **Cause:** The account-plan timer owns it, and it is working as planned. Steven's account has 40% left and Lukas's has 1%, so neither can take the fleet. I took no act and filed nothing.",
+    "line": 247
+   },
+   {
+    "who": "agent",
+    "text": "- **Owner's line:** I rewrote it. It tells him the full reset of the system account is his act, due before about 8:30 PM PST. The reset item `RIMMANDRAKE_TELL_HIM_AT_FIFTEEN_LEFT_HE_HOLDS_RESET` is waiting on that reset.",
+    "line": 249
+   }
+  ],
+  "project_state": "The automated RimFlow operations pipeline is monitoring an ongoing account-runway incident with a projected fleet stop in 5.67 hours (around 8:30 PM PST), waiting on Lukas to perform a full reset of the system account while the other accounts cannot take over."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:34:17-0800",
+ "seconds": 48.1,
+ "state": "good"
+}

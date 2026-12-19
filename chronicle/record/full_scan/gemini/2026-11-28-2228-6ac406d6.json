@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-2228-6ac406d6",
+ "record_path": "conversations/2026-11-28-2228-6ac406d6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:32:36-0800",
+   "seconds": 59.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3a74d3db7fb03f4d4ee8d2c5ca768ef5a060feac4fd2fecd696f2fdbc0c16ddb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"**Which layer works the walk tickets:** no layer did this before, so I built one. At Stage 7 (`pre_human`), before the walk-brief reader, each open walk ticket that can start gets one fixer run with the walk-finding brief (`maturation_autonomy._walk_prep`).\",\n   \"line\": 268\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Every planted fault turns its check red. Now the layer for walk tickets after the visit. Reading how `resolve` launches an `aut=fixer` row after `_route`:\",\n   \"line\": 177\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Another run changed the boundary page on origin/main meanwhile. Looking at its change before merging by hand in my own clone.\",\n   \"line\": 221\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The tick no longer puts a fixer in place of an owed visit. At 3:17 PM PST, with your five switches still on, the repaired tick started FlowWorks visit 14's first step: the zero-token certificate rerun `rm-cert-rerun-flowworks-1795907916`.\",\n   \"line\": 261\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"visit-first pipeline dispatch repair\",\n  \"road-back fixer launch bug\",\n  \"narrowing visit_first side rules\",\n  \"Stage 7 walk-prep fixer step\",\n  \"FlowWorks visit 14 unblocking\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found the real launch path (the autonomy layer's road-back fixer, not visit_first). Now checking the five items' ledger fields to build the \\\"cannot start\\\" test.\",\n   \"line\": 68\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"New cases are red on the parent rule and green on the fix. Planting one fault per new check in a scratch copy:\",\n   \"line\": 171\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The tick no longer puts a fixer in place of an owed visit. At 3:17 PM PST, with your five switches still on, the repaired tick started FlowWorks visit 14's first step: the zero-token certificate rerun `rm-cert-rerun-flowworks-1795907916`.\",\n   \"line\": 261\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline is actively running live ticks and detached repair helpers to manage mod visits, with FlowWorks visit 14's certificate rerun now unblocked and running while a separate pre-existing stage-6 selftest failure remains tracked.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "812ce0eaa68cda52220b62219f6227f05f641d773da99ca6d9f5f2c18f4f0f56",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "**Which layer works the walk tickets:** no layer did this before, so I built one. At Stage 7 (`pre_human`), before the walk-brief reader, each open walk ticket that can start gets one fixer run with the walk-finding brief (`maturation_autonomy._walk_prep`).",
+    "line": 268
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Every planted fault turns its check red. Now the layer for walk tickets after the visit. Reading how `resolve` launches an `aut=fixer` row after `_route`:",
+    "line": 177
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Another run changed the boundary page on origin/main meanwhile. Looking at its change before merging by hand in my own clone.",
+    "line": 221
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The tick no longer puts a fixer in place of an owed visit. At 3:17 PM PST, with your five switches still on, the repaired tick started FlowWorks visit 14's first step: the zero-token certificate rerun `rm-cert-rerun-flowworks-1795907916`.",
+    "line": 261
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "visit-first pipeline dispatch repair",
+   "road-back fixer launch bug",
+   "narrowing visit_first side rules",
+   "Stage 7 walk-prep fixer step",
+   "FlowWorks visit 14 unblocking"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found the real launch path (the autonomy layer's road-back fixer, not visit_first). Now checking the five items' ledger fields to build the \"cannot start\" test.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "New cases are red on the parent rule and green on the fix. Planting one fault per new check in a scratch copy:",
+    "line": 171
+   },
+   {
+    "who": "agent",
+    "text": "The tick no longer puts a fixer in place of an owed visit. At 3:17 PM PST, with your five switches still on, the repaired tick started FlowWorks visit 14's first step: the zero-token certificate rerun `rm-cert-rerun-flowworks-1795907916`.",
+    "line": 261
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is actively running live ticks and detached repair helpers to manage mod visits, with FlowWorks visit 14's certificate rerun now unblocked and running while a separate pre-existing stage-6 selftest failure remains tracked."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:32:36-0800",
+ "seconds": 59.8,
+ "state": "good"
+}

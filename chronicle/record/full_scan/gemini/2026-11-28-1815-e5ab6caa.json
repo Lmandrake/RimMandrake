@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1815-e5ab6caa",
+ "record_path": "conversations/2026-11-28-1815-e5ab6caa.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:22:29-0800",
+   "seconds": 86.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "671e6605143d7911a71b5b722d27604f8a372206f5ea9131d7d59e543cea3e05",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Both drawn. Now the round 3 sets: I copy over the views kept from earlier rounds, match the Fambaa back view's colour to its side view by code, then place everything and run the gate.\", \"line\": 369},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **My own fault:** an automatic colour match I applied turned the Fambaa's back view pink, which cost that set its last round. I filed it as a lesson.\", \"line\": 450},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The item is closed. The canon rule is written, the sheet tool now shows canon, three sets passed the judge and have sheets for you, and the other eight stopped after three rounds without a picture good enough to offer. I installed nothing, and none of my commits touch a texture.\", \"line\": 436}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Canon-beside art review rule\",\n  \"Facing set sheet tool\",\n  \"Art judge canon-picture panel\",\n  \"Creature facing sprite redraws\",\n  \"Ysalamir singular name check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red on the old code ([58, 128]), green on the new. Landing both changes: the canon panel for the judge and one scale per sheet.\",\n   \"line\": 257\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The item is closed. The canon rule is written, the sheet tool now shows canon, three sets passed the judge and have sheets for you, and the other eight stopped after three rounds without a picture good enough to offer. I installed nothing, and none of my commits touch a texture.\",\n   \"line\": 436\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **My own fault:** an automatic colour match I applied turned the Fambaa's back view pink, which cost that set its last round. I filed it as a lesson.\",\n   \"line\": 450\n  }\n ],\n \"project_state\": \"The RimStarWars/RimMandrake project ran an automated Conductor-dispatched worker pipeline with sprite generation, multi-judge art evaluation, and lint gates, where canon-beside review rules and tooling had just landed in git, three redrawn creature facing sets awaited Lukas's install decision, and eight sets still failed to pass automated art judging after three rounds.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "703481d3d3b93121e64302e771f371badd6136f6dcce70958b6a95fe115cc1d9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both drawn. Now the round 3 sets: I copy over the views kept from earlier rounds, match the Fambaa back view's colour to its side view by code, then place everything and run the gate.",
+    "line": 369
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **My own fault:** an automatic colour match I applied turned the Fambaa's back view pink, which cost that set its last round. I filed it as a lesson.",
+    "line": 450
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The item is closed. The canon rule is written, the sheet tool now shows canon, three sets passed the judge and have sheets for you, and the other eight stopped after three rounds without a picture good enough to offer. I installed nothing, and none of my commits touch a texture.",
+    "line": 436
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 15,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Canon-beside art review rule",
+   "Facing set sheet tool",
+   "Art judge canon-picture panel",
+   "Creature facing sprite redraws",
+   "Ysalamir singular name check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on the old code ([58, 128]), green on the new. Landing both changes: the canon panel for the judge and one scale per sheet.",
+    "line": 257
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed. The canon rule is written, the sheet tool now shows canon, three sets passed the judge and have sheets for you, and the other eight stopped after three rounds without a picture good enough to offer. I installed nothing, and none of my commits touch a texture.",
+    "line": 436
+   },
+   {
+    "who": "agent",
+    "text": "- **My own fault:** an automatic colour match I applied turned the Fambaa's back view pink, which cost that set its last round. I filed it as a lesson.",
+    "line": 450
+   }
+  ],
+  "project_state": "The RimStarWars/RimMandrake project ran an automated Conductor-dispatched worker pipeline with sprite generation, multi-judge art evaluation, and lint gates, where canon-beside review rules and tooling had just landed in git, three redrawn creature facing sets awaited Lukas's install decision, and eight sets still failed to pass automated art judging after three rounds."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:22:29-0800",
+ "seconds": 86.1,
+ "state": "good"
+}

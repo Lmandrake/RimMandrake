@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0332-53cfa073",
+ "record_path": "conversations/2026-11-29-0332-53cfa073.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:39:43-0800",
+   "seconds": 53.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c0e9c46e9555a4c0eeb22a4ddf5c1cc2e004858f44d8a7f21289943b728bd4fc",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"The two sheet hooks match their page; one test gap found (`--help`/`--selftest` starts untested). Running the selftests, then adding that test.\",\n      \"line\": 36\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I read all eight files in the five fresh-reader tickets and closed all five tickets. No file broke a promise on its page, so none is flagged and no second fresh reader is owed.\",\n      \"line\": 132\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 55,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"fresh-reader code review tickets\",\n    \"sheet server hook selftests\",\n    \"FlowWorks walk map and ladder tests\",\n    \"stale comment polish commits\",\n    \"automated bundle ticket closing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The two sheet hooks match their page; one test gap found (`--help`/`--selftest` starts untested). Running the selftests, then adding that test.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Adding one `risk:` polish line for the walk station's 2 m pit, then marking the five FlowWorks files clean.\",\n      \"line\": 106\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I read all eight files in the five fresh-reader tickets and closed all five tickets. No file broke a promise on its page, so none is flagged and no second fresh reader is owed.\",\n      \"line\": 132\n    }\n  ],\n  \"project_state\": \"An automated RimMandrake pipeline is running detached fresh-reader reviews across agent sheet hooks and FlowWorks mod test scenes, with all five reviewed tickets passing their specs and closing cleanly.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cf018a9a0fd6e0c8460b5180740a10cee8535fff5b6a8f962d8d7bbe30891f1d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The two sheet hooks match their page; one test gap found (`--help`/`--selftest` starts untested). Running the selftests, then adding that test.",
+    "line": 36
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I read all eight files in the five fresh-reader tickets and closed all five tickets. No file broke a promise on its page, so none is flagged and no second fresh reader is owed.",
+    "line": 132
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 45,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "fresh-reader code review tickets",
+   "sheet server hook selftests",
+   "FlowWorks walk map and ladder tests",
+   "stale comment polish commits",
+   "automated bundle ticket closing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The two sheet hooks match their page; one test gap found (`--help`/`--selftest` starts untested). Running the selftests, then adding that test.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "Adding one `risk:` polish line for the walk station's 2 m pit, then marking the five FlowWorks files clean.",
+    "line": 106
+   },
+   {
+    "who": "agent",
+    "text": "I read all eight files in the five fresh-reader tickets and closed all five tickets. No file broke a promise on its page, so none is flagged and no second fresh reader is owed.",
+    "line": 132
+   }
+  ],
+  "project_state": "An automated RimMandrake pipeline is running detached fresh-reader reviews across agent sheet hooks and FlowWorks mod test scenes, with all five reviewed tickets passing their specs and closing cleanly."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:39:43-0800",
+ "seconds": 53.7,
+ "state": "good"
+}

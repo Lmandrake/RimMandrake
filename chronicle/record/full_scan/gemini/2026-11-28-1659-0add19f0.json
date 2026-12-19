@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1659-0add19f0",
+ "record_path": "conversations/2026-11-28-1659-0add19f0.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:14:16-0800",
+   "seconds": 63.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f1690826d84c63ea4a3d34573eb006655a7079e3ebafe73b402c2ea17e5174ff",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Two tools that read a deleted file:** both went red after the deletion and are green after the fix. The mapgen selftest now reads the Deep Desert sheet from git and passes 5/5. The Cauldron trunk-deposits selftest passes, and all 15 of its planted faults still turn it red.\",\n      \"line\": 326\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"A hook refused the commit: an old art review deck (fauna_review_deck.html) needs a gate stamp before any edit. That deck is a past review round, so I'm restoring it and classing it as a record.\",\n      \"line\": 227\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I deleted 81 old biome design files in 22 commits, one per biome, so one revert brings a biome back. Both items are closed at `3d5e607d`. The deletion check passes, and every `./publish` was green.\",\n      \"line\": 309\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 45,\n    \"hardware\": 0,\n    \"other\": 35\n  },\n  \"topics\": [\n    \"Deleting old biome design files\",\n    \"Preserving carried design sections\",\n    \"Repointing live documentation references\",\n    \"Repairing mapgen and Cauldron selftests\",\n    \"Annotating open rimflow items\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"78 s per note would take over an hour for 64 items. Instead I'll write the notes to the ledger shard without landing each one, then land the shard once.\",\n      \"line\": 258\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I deleted 81 old biome design files in 22 commits, one per biome, so one revert brings a biome back. Both items are closed at `3d5e607d`. The deletion check passes, and every `./publish` was green.\",\n      \"line\": 309\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **All per-biome roster JSON files:** they are one shared data set that the roster validator, the roster merge script and about 20 generators read as a whole. Removing some of them would quietly change every derived output. I made this call myself and logged it as delegated.\",\n      \"line\": 320\n    }\n  ],\n  \"project_state\": \"The project has rewritten designs across 22 biomes and runs an elaborate automated agent pipeline with strict publish hooks, selftests, and a 3,011-file canon sweep, now cleaning up obsolete design files while keeping held mods untouched.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "befaa29d77d0ec79f64d7246a78f61b40e863542f1eb7ece98e0188097c1fed3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Two tools that read a deleted file:** both went red after the deletion and are green after the fix. The mapgen selftest now reads the Deep Desert sheet from git and passes 5/5. The Cauldron trunk-deposits selftest passes, and all 15 of its planted faults still turn it red.",
+    "line": 326
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A hook refused the commit: an old art review deck (fauna_review_deck.html) needs a gate stamp before any edit. That deck is a past review round, so I'm restoring it and classing it as a record.",
+    "line": 227
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I deleted 81 old biome design files in 22 commits, one per biome, so one revert brings a biome back. Both items are closed at `3d5e607d`. The deletion check passes, and every `./publish` was green.",
+    "line": 309
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 35
+  },
+  "topics": [
+   "Deleting old biome design files",
+   "Preserving carried design sections",
+   "Repointing live documentation references",
+   "Repairing mapgen and Cauldron selftests",
+   "Annotating open rimflow items"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "78 s per note would take over an hour for 64 items. Instead I'll write the notes to the ledger shard without landing each one, then land the shard once.",
+    "line": 258
+   },
+   {
+    "who": "agent",
+    "text": "I deleted 81 old biome design files in 22 commits, one per biome, so one revert brings a biome back. Both items are closed at `3d5e607d`. The deletion check passes, and every `./publish` was green.",
+    "line": 309
+   },
+   {
+    "who": "agent",
+    "text": "- **All per-biome roster JSON files:** they are one shared data set that the roster validator, the roster merge script and about 20 generators read as a whole. Removing some of them would quietly change every derived output. I made this call myself and logged it as delegated.",
+    "line": 320
+   }
+  ],
+  "project_state": "The project has rewritten designs across 22 biomes and runs an elaborate automated agent pipeline with strict publish hooks, selftests, and a 3,011-file canon sweep, now cleaning up obsolete design files while keeping held mods untouched."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:14:16-0800",
+ "seconds": 63.3,
+ "state": "good"
+}

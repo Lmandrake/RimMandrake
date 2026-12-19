@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0940-7e2e8053",
+ "record_path": "conversations/2026-11-29-0940-7e2e8053.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T12:00:22-0800",
+   "seconds": 90.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8f3913e9f27b6f20cda60e0dafdbdaad060bc46e78c4dedb42e00e906d2d4394",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **False alarm repair (first act):** a role clone folder that does not exist no longer rings the clone-level alarm. The test was red on the old code and is green on the fix.\", \"line\": 69},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **What happened:** a ticket-lane run drew ten pictures and rewired five building defs in four biome mods (Stillsand among them, which is on your hold list) while game work was paused by your orders of November 27 and 28. It spent 1.54 million weighted tokens over 58 minutes.\", \"line\": 328},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**2:37 AM PST. The Operations grill is finished, and Pyrelands is in in-game acceptance. Nothing needs you.**\", \"line\": 272}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 75,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight Conductor pipeline supervision\",\n  \"Operations and Dispatcher pipeline grills\",\n  \"Game-work pause leak containment\",\n  \"Pyrelands advancing to in-game acceptance\",\n  \"Clone-level false alarm fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"All 19 turns under Lukas are automated prompts or task-notifications; line 12 states 'the Dispatcher restarted it; nobody typed this.'\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**1:55 AM PST. Fresh Conductor window; nothing needs you tonight.** You sent nothing after the old window closed. Your order of 12:22 AM PST (keep grilling both pipelines, fix causes in detached workers) is still in force.\",\n   \"line\": 60\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **It is good at what it reads and blind where nothing reads.** Of 12 real failures, Operations saw 2 before a person did. The costliest ones rang no alarm at all: work stopped while every reading stayed green, and you or the Conductor found each one 2 to 23 hours late.\",\n   \"line\": 277\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- The arrival-letters sorting run did not obey my note. At 2:52 AM PST it took ArchSmall for a live test, and Pyrelands' in-game visit read \\\"bridge held\\\" behind it. That is paused game work blocking an advancing mod.\",\n   \"line\": 454\n  }\n ],\n \"project_state\": \"While broader game work is paused, FlowWorks (in-game visit 14) and Pyrelands 0.2.0 (entering Stage 6 in-game acceptance) are advancing as overnight autonomous agents audit and repair the multi-agent pipeline under heavy machine load and a tightening account-quota runway.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a69c64f8183ad13504719508cec13c5036f5d661c266ec4d92ed5b335f67aa10",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **False alarm repair (first act):** a role clone folder that does not exist no longer rings the clone-level alarm. The test was red on the old code and is green on the fix.",
+    "line": 69
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **What happened:** a ticket-lane run drew ten pictures and rewired five building defs in four biome mods (Stillsand among them, which is on your hold list) while game work was paused by your orders of November 27 and 28. It spent 1.54 million weighted tokens over 58 minutes.",
+    "line": 328
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**2:37 AM PST. The Operations grill is finished, and Pyrelands is in in-game acceptance. Nothing needs you.**",
+    "line": 272
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 15,
+   "pipeline": 75,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Overnight Conductor pipeline supervision",
+   "Operations and Dispatcher pipeline grills",
+   "Game-work pause leak containment",
+   "Pyrelands advancing to in-game acceptance",
+   "Clone-level false alarm fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All 19 turns under Lukas are automated prompts or task-notifications; line 12 states 'the Dispatcher restarted it; nobody typed this.'",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**1:55 AM PST. Fresh Conductor window; nothing needs you tonight.** You sent nothing after the old window closed. Your order of 12:22 AM PST (keep grilling both pipelines, fix causes in detached workers) is still in force.",
+    "line": 60
+   },
+   {
+    "who": "agent",
+    "text": "- **It is good at what it reads and blind where nothing reads.** Of 12 real failures, Operations saw 2 before a person did. The costliest ones rang no alarm at all: work stopped while every reading stayed green, and you or the Conductor found each one 2 to 23 hours late.",
+    "line": 277
+   },
+   {
+    "who": "agent",
+    "text": "- The arrival-letters sorting run did not obey my note. At 2:52 AM PST it took ArchSmall for a live test, and Pyrelands' in-game visit read \"bridge held\" behind it. That is paused game work blocking an advancing mod.",
+    "line": 454
+   }
+  ],
+  "project_state": "While broader game work is paused, FlowWorks (in-game visit 14) and Pyrelands 0.2.0 (entering Stage 6 in-game acceptance) are advancing as overnight autonomous agents audit and repair the multi-agent pipeline under heavy machine load and a tightening account-quota runway."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T12:00:22-0800",
+ "seconds": 90.7,
+ "state": "good"
+}

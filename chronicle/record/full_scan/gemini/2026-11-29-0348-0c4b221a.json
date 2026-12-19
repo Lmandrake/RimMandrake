@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0348-0c4b221a",
+ "record_path": "conversations/2026-11-29-0348-0c4b221a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:41:55-0800",
+   "seconds": 68.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1dc43d4b99ae2b228a9993c07088db611ec66fdf9a8122424d7bda03c008444b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All five fresh-read tickets in work bundle WB-pipeline-read-utils-20261129-034726 are closed. The reads found two real bugs and two missing tests; each fix was written test first and seen red, then green. Two things are not tested, listed at the end.\", \"line\": 352},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **The full `selftest_flyer_gate.py` run:** its existing sheet case hit its own 500 s time limit in the art-sheet build, so that case is unmeasured. My new cases ran before it and passed.\", \"line\": 369},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The sweep reads 0 validate errors in 7,600 plans (76 sheets × seeds 1-100, default tile); the reader measured 173 failures in 2,600. Next is the Cauldron selftest's citation fallback.\", \"line\": 254}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Fresh-read reviews of pipeline utilities\",\n  \"Pyrelands bite-latch validation bug fix\",\n  \"Mapgen landform premise validator fix\",\n  \"Cauldron citation fallback mutant test\",\n  \"Flyer gate whole-body selftest coverage\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Reading plan: four fresh Opus readers take the large files in parallel (read-only, findings back to me); I read the two small selftests myself and do all marks, fixes and publishing.\", \"line\": 36},\n  {\"who\": \"agent\", \"text\": \"The sweep reads 0 validate errors in 7,600 plans (76 sheets × seeds 1-100, default tile); the reader measured 173 failures in 2,600. Next is the Cauldron selftest's citation fallback.\", \"line\": 254},\n  {\"who\": \"agent\", \"text\": \"All five fresh-read tickets in work bundle WB-pipeline-read-utils-20261129-034726 are closed. The reads found two real bugs and two missing tests; each fix was written test first and seen red, then green. Two things are not tested, listed at the end.\", \"line\": 352}\n ],\n \"project_state\": \"The project is running an autonomous, multi-agent fresh-read review and test-first hardening pipeline over its RimMandrake validation and utility scripts, while live in-game advancement for Pyrelands remains paused under a one-advancing-mod rule.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "afc13cb3b16032031f97a851953f34da93e595929a726d945444747297ed7a68",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All five fresh-read tickets in work bundle WB-pipeline-read-utils-20261129-034726 are closed. The reads found two real bugs and two missing tests; each fix was written test first and seen red, then green. Two things are not tested, listed at the end.",
+    "line": 352
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **The full `selftest_flyer_gate.py` run:** its existing sheet case hit its own 500 s time limit in the art-sheet build, so that case is unmeasured. My new cases ran before it and passed.",
+    "line": 369
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The sweep reads 0 validate errors in 7,600 plans (76 sheets × seeds 1-100, default tile); the reader measured 173 failures in 2,600. Next is the Cauldron selftest's citation fallback.",
+    "line": 254
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fresh-read reviews of pipeline utilities",
+   "Pyrelands bite-latch validation bug fix",
+   "Mapgen landform premise validator fix",
+   "Cauldron citation fallback mutant test",
+   "Flyer gate whole-body selftest coverage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading plan: four fresh Opus readers take the large files in parallel (read-only, findings back to me); I read the two small selftests myself and do all marks, fixes and publishing.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "The sweep reads 0 validate errors in 7,600 plans (76 sheets × seeds 1-100, default tile); the reader measured 173 failures in 2,600. Next is the Cauldron selftest's citation fallback.",
+    "line": 254
+   },
+   {
+    "who": "agent",
+    "text": "All five fresh-read tickets in work bundle WB-pipeline-read-utils-20261129-034726 are closed. The reads found two real bugs and two missing tests; each fix was written test first and seen red, then green. Two things are not tested, listed at the end.",
+    "line": 352
+   }
+  ],
+  "project_state": "The project is running an autonomous, multi-agent fresh-read review and test-first hardening pipeline over its RimMandrake validation and utility scripts, while live in-game advancement for Pyrelands remains paused under a one-advancing-mod rule."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:41:55-0800",
+ "seconds": 68.2,
+ "state": "good"
+}

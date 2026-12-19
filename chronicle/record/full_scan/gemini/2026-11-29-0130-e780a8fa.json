@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0130-e780a8fa",
+ "record_path": "conversations/2026-11-29-0130-e780a8fa.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:36:27-0800",
+   "seconds": 82.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "677139644eac052988aa3b53cd77e7c7ac927cbf4ff92bd719cebe405a5081d6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I'm making the fix now: the sluice's sealed edge is computed by the same rule that draws it, so it no longer waits for a draw.\", \"line\": 1172},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Two non-passes. sc_sluice says water passed a shut sluice, and sc_pit_reads was cut short by a hostile arrival. First I check that the deployed DLL matches the committed source.\", \"line\": 1123},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I recorded red runs for all three FlowWorks tests, and the certificate no longer refuses on `red_seen`. `maturation.py certificate FlowWorks --to in_game` now reads **OK**.\", \"line\": 52}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks Stage 6 in-game acceptance\",\n  \"Planted-fault red runs for certificate\",\n  \"Sluice seal rotation bug fix\",\n  \"Pit reads test harness repair\",\n  \"Pyrelands blocking vanilla ash debug\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are program-written detached helper briefs (turn 1 written by the launcher on the Conductor's order, turn 2 a resumed mod-ledger holder brief).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"I recorded red runs for all three FlowWorks tests, and the certificate no longer refuses on `red_seen`. `maturation.py certificate FlowWorks --to in_game` now reads **OK**.\", \"line\": 52},\n  {\"who\": \"agent\", \"text\": \"I'm making the fix now: the sluice's sealed edge is computed by the same rule that draws it, so it no longer waits for a draw.\", \"line\": 1172},\n  {\"who\": \"agent\", \"text\": \"The record is in `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\FlowWorks\\\\version\\\\in_game\\\\visit_14\\\\` (SUMMARY.md, rows.jsonl, strange.jsonl). All five strange things are explained or filed. The bridge is released, and ArchBig is left running and healthy.\", \"line\": 1454}\n ],\n \"project_state\": \"FlowWorks 0.1.0 cleared its offline red-run certificate blocker and entered Stage 6 in-game acceptance visit 14 on ArchBig, where 29 of 40 live checks passed, two faults (sluice sealing and pit-reads harness) were fixed, one cross-mod ash failure was traced to Pyrelands and filed, and 10 checks plus the walk savegame remained left open for continuation.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7c63b64a61f92368eb033d9c81a64f8a999548a61b2ef10d8937804e46696573",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I'm making the fix now: the sluice's sealed edge is computed by the same rule that draws it, so it no longer waits for a draw.",
+    "line": 1172
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two non-passes. sc_sluice says water passed a shut sluice, and sc_pit_reads was cut short by a hostile arrival. First I check that the deployed DLL matches the committed source.",
+    "line": 1123
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I recorded red runs for all three FlowWorks tests, and the certificate no longer refuses on `red_seen`. `maturation.py certificate FlowWorks --to in_game` now reads **OK**.",
+    "line": 52
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 70,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks Stage 6 in-game acceptance",
+   "Planted-fault red runs for certificate",
+   "Sluice seal rotation bug fix",
+   "Pit reads test harness repair",
+   "Pyrelands blocking vanilla ash debug"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-written detached helper briefs (turn 1 written by the launcher on the Conductor's order, turn 2 a resumed mod-ledger holder brief).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I recorded red runs for all three FlowWorks tests, and the certificate no longer refuses on `red_seen`. `maturation.py certificate FlowWorks --to in_game` now reads **OK**.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "I'm making the fix now: the sluice's sealed edge is computed by the same rule that draws it, so it no longer waits for a draw.",
+    "line": 1172
+   },
+   {
+    "who": "agent",
+    "text": "The record is in `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\FlowWorks\\version\\in_game\\visit_14\\` (SUMMARY.md, rows.jsonl, strange.jsonl). All five strange things are explained or filed. The bridge is released, and ArchBig is left running and healthy.",
+    "line": 1454
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 cleared its offline red-run certificate blocker and entered Stage 6 in-game acceptance visit 14 on ArchBig, where 29 of 40 live checks passed, two faults (sluice sealing and pit-reads harness) were fixed, one cross-mod ash failure was traced to Pyrelands and filed, and 10 checks plus the walk savegame remained left open for continuation."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:36:27-0800",
+ "seconds": 82.8,
+ "state": "good"
+}

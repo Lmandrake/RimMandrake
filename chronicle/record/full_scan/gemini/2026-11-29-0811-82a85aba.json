@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0811-82a85aba",
+ "record_path": "conversations/2026-11-29-0811-82a85aba.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:50:35-0800",
+   "seconds": 69.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5bdc79d0efde6d6b7dd3c8ed905b6b148c81d38a3660f449b031669eac530c00",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Five plants red as designed; the `run_holds` plant went red by an exception after its FAIL line. Hardening that test's cleanup and re-running that one plant.\", \"line\": 169},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The 24-hour wait is gone, and the live lane is running without it. The item is closed at `a2361996b146`.\", \"line\": 231}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Removing ticket lane grace window\",\n    \"Guarding owed tickets in lane\",\n    \"Preventing two-launch bundle race\",\n    \"Mutation tests and live verification\",\n    \"Census of lane time waits\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fix side green. Now planting faults in copies to confirm the new checks go red for the right reason.\",\n      \"line\": 161\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The live lane ran on the fix: at 1:31 AM it launched a Shape run on a ticket filed 6.2 h ago, read 3 tickets `owed`, and took my 5-minute-old reader ticket into a bundle wait. Closing the item.\",\n      \"line\": 224\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- The brief says a hand launch with `detached_helper.py` takes a lease. It doesn't: it writes a run record, and the helper claims the ticket only when it starts, minutes later. I filed this as a lesson.\",\n      \"line\": 247\n    }\n  ],\n  \"project_state\": \"Game work and code review are paused while an automated RimMandrake agent pipeline with a live ticket lane and 210 pipeline tests is actively running and being hardened, with this session removing the 24-hour ticket grace wait and adding state guards.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "da962cbbbdbfcb64e4176ec51cf564f3b233d1a367e260e871587134bb304334",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Five plants red as designed; the `run_holds` plant went red by an exception after its FAIL line. Hardening that test's cleanup and re-running that one plant.",
+    "line": 169
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The 24-hour wait is gone, and the live lane is running without it. The item is closed at `a2361996b146`.",
+    "line": 231
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Removing ticket lane grace window",
+   "Guarding owed tickets in lane",
+   "Preventing two-launch bundle race",
+   "Mutation tests and live verification",
+   "Census of lane time waits"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fix side green. Now planting faults in copies to confirm the new checks go red for the right reason.",
+    "line": 161
+   },
+   {
+    "who": "agent",
+    "text": "The live lane ran on the fix: at 1:31 AM it launched a Shape run on a ticket filed 6.2 h ago, read 3 tickets `owed`, and took my 5-minute-old reader ticket into a bundle wait. Closing the item.",
+    "line": 224
+   },
+   {
+    "who": "agent",
+    "text": "- The brief says a hand launch with `detached_helper.py` takes a lease. It doesn't: it writes a run record, and the helper claims the ticket only when it starts, minutes later. I filed this as a lesson.",
+    "line": 247
+   }
+  ],
+  "project_state": "Game work and code review are paused while an automated RimMandrake agent pipeline with a live ticket lane and 210 pipeline tests is actively running and being hardened, with this session removing the 24-hour ticket grace wait and adding state guards."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:50:35-0800",
+ "seconds": 69.2,
+ "state": "good"
+}

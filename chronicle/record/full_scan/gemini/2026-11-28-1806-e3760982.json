@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1806-e3760982",
+ "record_path": "conversations/2026-11-28-1806-e3760982.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:21:03-0800",
+   "seconds": 70.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c5a33c751febeb3318051107e4d9e69e65a550c4ac099b76191044d6689beb7a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Checking the last open hole (the sun flare in `sc_sun_stands_still`), then writing the fix.\", \"line\": 79},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 86},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"DirectSun coverage re-judge round 2\",\n    \"proof-scene repair verification\",\n    \"sun flare assertion fix\",\n    \"refusal contract evidence formatting\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both turns are program-written prompts: a coverage-judge re-judge brief and an automated refusal-contract validation retry.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/DirectSun, on a re-judge: round 2. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking the last open hole (the sun flare in `sc_sun_stands_still`), then writing the fix.\",\n      \"line\": 79\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n      \"line\": 86\n    }\n  ],\n  \"project_state\": \"The RimMandrake DirectSun concept has passed its 24-scenario design exam and is in round 2 of automated proof-scene coverage judging, verifying 11 repaired test-scene gaps and adding a remaining sun-flare assertion to sc_sun_stands_still.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c19dbdc97c1d45d7fc18239a4ae046eaa46079700e6cf89990035c53f5e90cf2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Checking the last open hole (the sun flare in `sc_sun_stands_still`), then writing the fix.",
+    "line": 79
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 86
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "DirectSun coverage re-judge round 2",
+   "proof-scene repair verification",
+   "sun flare assertion fix",
+   "refusal contract evidence formatting"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both turns are program-written prompts: a coverage-judge re-judge brief and an automated refusal-contract validation retry.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/DirectSun, on a re-judge: round 2. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Checking the last open hole (the sun flare in `sc_sun_stands_still`), then writing the fix.",
+    "line": 79
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 86
+   }
+  ],
+  "project_state": "The RimMandrake DirectSun concept has passed its 24-scenario design exam and is in round 2 of automated proof-scene coverage judging, verifying 11 repaired test-scene gaps and adding a remaining sun-flare assertion to sc_sun_stands_still."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:21:03-0800",
+ "seconds": 70.0,
+ "state": "good"
+}

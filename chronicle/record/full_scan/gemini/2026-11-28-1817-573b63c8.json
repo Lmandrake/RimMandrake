@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1817-573b63c8",
+ "record_path": "conversations/2026-11-28-1817-573b63c8.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:22:46-0800",
+   "seconds": 56.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8252a65ac1e3e451b1c0d8fe6660df7fa9d32c5e09679826511c82161648f84d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- The lane now records, for each ready ticket, whether SteveDesktop would take it. That record had to cover tickets held for a batch, and be written into the lane's reading file. Both gaps showed up on the live page, and I fixed each one test-first.\", \"line\": 382},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The tick writes a fixed list of fields into `reading.json`, and `host_no` is not on it. My test checked `decide`'s rows, not the written reading. I'll write the test on the reading first.\", \"line\": 329},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The live page at 12:33 PM PST, from the 12:31 tick, shows all groups and the SteveDesktop line. The counts sum to 703. Closing the item.\", \"line\": 356}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Non-mod ticket count discrepancy\",\n  \"Maturation dashboard page grouping\",\n  \"Dispatch lane host_no reporting\",\n  \"Test-first pipeline bug fixes\",\n  \"Live page tick verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Claimed (`00898e5d14`). The trend replay gives non-mod 49 at 9:00 and 47 at 10:00, so the owner's 48 is the trend headline's \\\"tickets waiting … non-mod N\\\". Now reading the section body.\", \"line\": 80},\n  {\"who\": \"agent\", \"text\": \"The tick writes a fixed list of fields into `reading.json`, and `host_no` is not on it. My test checked `decide`'s rows, not the written reading. I'll write the test on the reading first.\", \"line\": 329},\n  {\"who\": \"agent\", \"text\": \"The live page at 12:33 PM PST, from the 12:31 tick, shows all groups and the SteveDesktop line. The counts sum to 703. Closing the item.\", \"line\": 356}\n ],\n \"project_state\": \"The project's automated RimMandrake agent pipeline is actively running under heavy machine load and a game-work pause, tracking 703 open non-mod tickets while detached helpers maintain and test the dispatch and maturation status machinery.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e2bb6dc518fed7b3b8b63ecf4aa58f5015f58970f612bdd11e25ba44803b830b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- The lane now records, for each ready ticket, whether SteveDesktop would take it. That record had to cover tickets held for a batch, and be written into the lane's reading file. Both gaps showed up on the live page, and I fixed each one test-first.",
+    "line": 382
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The tick writes a fixed list of fields into `reading.json`, and `host_no` is not on it. My test checked `decide`'s rows, not the written reading. I'll write the test on the reading first.",
+    "line": 329
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The live page at 12:33 PM PST, from the 12:31 tick, shows all groups and the SteveDesktop line. The counts sum to 703. Closing the item.",
+    "line": 356
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Non-mod ticket count discrepancy",
+   "Maturation dashboard page grouping",
+   "Dispatch lane host_no reporting",
+   "Test-first pipeline bug fixes",
+   "Live page tick verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claimed (`00898e5d14`). The trend replay gives non-mod 49 at 9:00 and 47 at 10:00, so the owner's 48 is the trend headline's \"tickets waiting … non-mod N\". Now reading the section body.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "The tick writes a fixed list of fields into `reading.json`, and `host_no` is not on it. My test checked `decide`'s rows, not the written reading. I'll write the test on the reading first.",
+    "line": 329
+   },
+   {
+    "who": "agent",
+    "text": "The live page at 12:33 PM PST, from the 12:31 tick, shows all groups and the SteveDesktop line. The counts sum to 703. Closing the item.",
+    "line": 356
+   }
+  ],
+  "project_state": "The project's automated RimMandrake agent pipeline is actively running under heavy machine load and a game-work pause, tracking 703 open non-mod tickets while detached helpers maintain and test the dispatch and maturation status machinery."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:22:46-0800",
+ "seconds": 56.6,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-2144-3d540476",
+ "record_path": "conversations/2026-11-28-2144-3d540476.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:28:28-0800",
+   "seconds": 61.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "28014a00dfb3253af9d7e7303ae0c568123e26d9097228f8d1facb85a6d21763",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Writing the item prose with the sections the claim preflight asks for.\",\n      \"line\": 38\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The verify record landed (`1ce7ca9ab7`). The note was cut by the background time limit, so I am checking whether it landed before I write it again.\",\n      \"line\": 79\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The live call on ArchBig already returns `success: true` (set False→True, then restored), so this ticket is done already, by `59228b430c` (2026-11-15). Recording and closing.\",\n      \"line\": 56\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"detached helper ticket verification\",\n    \"bridge tool static settings check\",\n    \"ticket claim preflight refs fix\",\n    \"ledger publish queue timeout recovery\",\n    \"closing already-fixed ticket\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Claim was refused for a missing `## refs` section on the ticket; I am locating the bridge tool source to write the refs, then reading the code.\",\n      \"line\": 24\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The live call on ArchBig already returns `success: true` (set False→True, then restored), so this ticket is done already, by `59228b430c` (2026-11-15). Recording and closing.\",\n      \"line\": 56\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The note and bundle-step command hit the 10-minute background limit while it waited for other runs' publishes. The note was written but had not landed, so I landed it by hand (`6500a36a14`). Nothing was lost. I filed no fresh-reader ticket because no code changed.\",\n      \"line\": 108\n    }\n  ],\n  \"project_state\": \"Autonomous detached helpers are running in parallel against a busy shared publish queue and live test host (ArchBig), with the bridge tool's static-settings fix already landed earlier and tickets being verified and closed through a strict ledger workflow.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8993ab67a11b5979ff238ccc4b8cd7674840c5f207a215533746fb23f02603f9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing the item prose with the sections the claim preflight asks for.",
+    "line": 38
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The verify record landed (`1ce7ca9ab7`). The note was cut by the background time limit, so I am checking whether it landed before I write it again.",
+    "line": 79
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The live call on ArchBig already returns `success: true` (set False→True, then restored), so this ticket is done already, by `59228b430c` (2026-11-15). Recording and closing.",
+    "line": 56
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "detached helper ticket verification",
+   "bridge tool static settings check",
+   "ticket claim preflight refs fix",
+   "ledger publish queue timeout recovery",
+   "closing already-fixed ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claim was refused for a missing `## refs` section on the ticket; I am locating the bridge tool source to write the refs, then reading the code.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "The live call on ArchBig already returns `success: true` (set False→True, then restored), so this ticket is done already, by `59228b430c` (2026-11-15). Recording and closing.",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "The note and bundle-step command hit the 10-minute background limit while it waited for other runs' publishes. The note was written but had not landed, so I landed it by hand (`6500a36a14`). Nothing was lost. I filed no fresh-reader ticket because no code changed.",
+    "line": 108
+   }
+  ],
+  "project_state": "Autonomous detached helpers are running in parallel against a busy shared publish queue and live test host (ArchBig), with the bridge tool's static-settings fix already landed earlier and tickets being verified and closed through a strict ledger workflow."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:28:28-0800",
+ "seconds": 61.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-28-1813-f53cc933",
+ "record_path": "conversations/2026-11-28-1813-f53cc933.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:21:49-0800",
+   "seconds": 57.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9c28e182dc476258ebd0555ee19212143fee3be0bb1974892ccdaa47f77a6c81",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Six installs done; the seventh (Blixus) earlier. Now the Crimson Opee: put his kept back view into TerminalBiomes, then give SWBestiary's `RSW_CrimsonOpee` its own path.\", \"line\": 82},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The facing lint flags three of the sets (Opee, Gorg V_N, Blixus) for a feet-row offset (\\\"reseat\\\"). Checking whether the repo gate counts these and whether they were flagged before my change.\", \"line\": 138},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I installed all seven pictures, one shipper for the Crimson Opee texture is in place, and the item is closed at `19afcf2b79a7`. Three of the pictures make their creature jump up or down when it turns, and that needs Mandrake's yes to fix.\", \"line\": 178}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 60,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Installing picked creature facing textures\",\n  \"Splitting Crimson Opee texture paths\",\n  \"Verifying art hashes and sheets\",\n  \"Facing lint feet-row offset investigation\",\n  \"Filing reseat follow-up work item\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The only Lukas turn is an automated launch brief written by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Plan set: TerminalBiomes (ships `RM_CrimsonOpee`) keeps the path; SWBestiary's `RSW_CrimsonOpee` gets its own path. Checking how the ledger retires a kept picture that is moved.\",\n   \"line\": 61\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The facing lint flags three of the sets (Opee, Gorg V_N, Blixus) for a feet-row offset (\\\"reseat\\\"). Checking whether the repo gate counts these and whether they were flagged before my change.\",\n   \"line\": 138\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I installed all seven pictures, one shipper for the Crimson Opee texture is in place, and the item is closed at `19afcf2b79a7`. Three of the pictures make their creature jump up or down when it turns, and that needs Mandrake's yes to fix.\",\n   \"line\": 178\n  }\n ],\n \"project_state\": \"An autonomous worker pipeline is actively installing and publishing user-picked creature facing redraws with art-ledger, missing-texture, and publish checks passing, while 36 creatures still fail the repo-wide facing-size check and three newly installed textures await user approval for vertical reseating.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4d8aa61f72c5f38f53f6ea47666b5c7fadfcd4c072833c9d9e7412d3cc104187",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Six installs done; the seventh (Blixus) earlier. Now the Crimson Opee: put his kept back view into TerminalBiomes, then give SWBestiary's `RSW_CrimsonOpee` its own path.",
+    "line": 82
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The facing lint flags three of the sets (Opee, Gorg V_N, Blixus) for a feet-row offset (\"reseat\"). Checking whether the repo gate counts these and whether they were flagged before my change.",
+    "line": 138
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I installed all seven pictures, one shipper for the Crimson Opee texture is in place, and the item is closed at `19afcf2b79a7`. Three of the pictures make their creature jump up or down when it turns, and that needs Mandrake's yes to fix.",
+    "line": 178
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 60,
+   "testing_and_debugging": 40,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Installing picked creature facing textures",
+   "Splitting Crimson Opee texture paths",
+   "Verifying art hashes and sheets",
+   "Facing lint feet-row offset investigation",
+   "Filing reseat follow-up work item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is an automated launch brief written by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Plan set: TerminalBiomes (ships `RM_CrimsonOpee`) keeps the path; SWBestiary's `RSW_CrimsonOpee` gets its own path. Checking how the ledger retires a kept picture that is moved.",
+    "line": 61
+   },
+   {
+    "who": "agent",
+    "text": "The facing lint flags three of the sets (Opee, Gorg V_N, Blixus) for a feet-row offset (\"reseat\"). Checking whether the repo gate counts these and whether they were flagged before my change.",
+    "line": 138
+   },
+   {
+    "who": "agent",
+    "text": "I installed all seven pictures, one shipper for the Crimson Opee texture is in place, and the item is closed at `19afcf2b79a7`. Three of the pictures make their creature jump up or down when it turns, and that needs Mandrake's yes to fix.",
+    "line": 178
+   }
+  ],
+  "project_state": "An autonomous worker pipeline is actively installing and publishing user-picked creature facing redraws with art-ledger, missing-texture, and publish checks passing, while 36 creatures still fail the repo-wide facing-size check and three newly installed textures await user approval for vertical reseating."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:21:49-0800",
+ "seconds": 57.6,
+ "state": "good"
+}

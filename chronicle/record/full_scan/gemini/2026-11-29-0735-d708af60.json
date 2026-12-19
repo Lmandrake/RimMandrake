@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-29-0735-d708af60",
+ "record_path": "conversations/2026-11-29-0735-d708af60.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T11:48:10-0800",
+   "seconds": 84.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e2e4b8c9f2aeffa79fcdcf772094544be2c8ca48e816ae517c77402c3c85a640",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- **One ticket filed** so the pipeline raises a spent ceiling by itself when a game sits free, instead of waiting for my hand.\",\n      \"line\": 133\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Eight workers of mine, each told to fix in its own run, tests first, and to file a ticket only when it cannot fix:\",\n      \"line\": 291\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"WE NEED THESE PIPELINES TO WORK PLEASE. Evaluate whether Operations is working properly, and Dispatch. Be critical. Find problems... then realize you are the right one to fix them, likely right now in a detached worker rather than just \\\"filing a ticket.\\\"\",\n      \"line\": 259\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**11:47 PM PST. Pyrelands is on: two mods now advance, as you ordered.**\",\n      \"line\": 101\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 2,\n    \"testing_and_debugging\": 13,\n    \"pipeline\": 82,\n    \"hardware\": 3,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline audits and overnight repair workers\",\n    \"Account reset and token burn rate\",\n    \"Enabling Pyrelands as second advancing mod\",\n    \"Ticket lane delays and deploy faults\",\n    \"Lifting SteveDesktop work restrictions\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Am about to use the reset. Don't panic and don't slow down.\",\n    \"line\": 113\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You said that no ticket filed by this window gets run with 24 hours in a pipeline. I want whatever is causing that fixed. No pauses on crap like that.\",\n      \"line\": 159\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"WE NEED THESE PIPELINES TO WORK PLEASE. Evaluate whether Operations is working properly, and Dispatch. Be critical. Find problems... then realize you are the right one to fix them, likely right now in a detached worker rather than just \\\"filing a ticket.\\\"\",\n      \"line\": 259\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**12:39 AM PST. Order for the night recorded, and both machines are at their load line.**\",\n      \"line\": 285\n    }\n  ],\n  \"project_state\": \"Two mods (FlowWorks and Pyrelands) are actively advancing across Archmagi and a newly unrestricted SteveDesktop after a system account reset, while the Conductor runs an overnight wave of audits and repair workers to fix ticket-lane delays, deploy gaps, spend tracking, and monitoring faults in the automation pipelines.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "589a5f9d2cf6235604716c5f1c3ffe745d431a76f6a533791c48a9aea60712ef",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **One ticket filed** so the pipeline raises a spent ceiling by itself when a game sits free, instead of waiting for my hand.",
+    "line": 133
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Eight workers of mine, each told to fix in its own run, tests first, and to file a ticket only when it cannot fix:",
+    "line": 291
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "WE NEED THESE PIPELINES TO WORK PLEASE. Evaluate whether Operations is working properly, and Dispatch. Be critical. Find problems... then realize you are the right one to fix them, likely right now in a detached worker rather than just \"filing a ticket.\"",
+    "line": 259
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**11:47 PM PST. Pyrelands is on: two mods now advance, as you ordered.**",
+    "line": 101
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 2,
+   "testing_and_debugging": 13,
+   "pipeline": 82,
+   "hardware": 3,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline audits and overnight repair workers",
+   "Account reset and token burn rate",
+   "Enabling Pyrelands as second advancing mod",
+   "Ticket lane delays and deploy faults",
+   "Lifting SteveDesktop work restrictions"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Am about to use the reset. Don't panic and don't slow down.",
+   "line": 113
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You said that no ticket filed by this window gets run with 24 hours in a pipeline. I want whatever is causing that fixed. No pauses on crap like that.",
+    "line": 159
+   },
+   {
+    "who": "user",
+    "text": "WE NEED THESE PIPELINES TO WORK PLEASE. Evaluate whether Operations is working properly, and Dispatch. Be critical. Find problems... then realize you are the right one to fix them, likely right now in a detached worker rather than just \"filing a ticket.\"",
+    "line": 259
+   },
+   {
+    "who": "agent",
+    "text": "**12:39 AM PST. Order for the night recorded, and both machines are at their load line.**",
+    "line": 285
+   }
+  ],
+  "project_state": "Two mods (FlowWorks and Pyrelands) are actively advancing across Archmagi and a newly unrestricted SteveDesktop after a system account reset, while the Conductor runs an overnight wave of audits and repair workers to fix ticket-lane delays, deploy gaps, spend tracking, and monitoring faults in the automation pipelines."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T11:48:10-0800",
+ "seconds": 84.6,
+ "state": "good"
+}
