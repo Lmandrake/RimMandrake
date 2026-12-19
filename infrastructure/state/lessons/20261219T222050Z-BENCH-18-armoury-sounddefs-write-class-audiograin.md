@@ -1,0 +1,1 @@
+18 Armoury SoundDefs write Class="AudioGrain_clip" (lower-case c) and some Armoury defNames hold '-'; a reader of SoundDef grains that matches the class name with case finds no clip for them (./sound read them as EMPTY until fixed 2026-12-19).
