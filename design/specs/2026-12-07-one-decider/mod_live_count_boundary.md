@@ -31,9 +31,11 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
 - **Waiting work** (`maturation_dispatch`'s `reading.json` and `demand_line.json`): live Claude runs on advancing
   mods (`maturation_live`, excluding Codex/Gemini units), advancing mods waiting for a Claude slot
   (`maturation_waiting`: `slots_full` or runnable owed work `build`, `certificate`, `hand step`, `ready to advance`,
-  `cycle`, `resume`, or `run`, excluding `live` rows, non-Claude stage routes via `build_provider`, `blind_provider`,
-  or `in_game_provider` when `decision != "slots_full"`, and non-waiting classes such as `waiting` mods outside
-  `mod_pipeline.mods_at_once`), and waiting non-mod Claude jobs in `demand_line.json` (`other_claude_waiting`).
+  `cycle`, `resume`, `run`, or `fix`, excluding `live` rows, zero-token or non-Claude `launch` rows with
+  `cap_tokens == 0`, non-Claude routes via `steward_provider` for steward owed work `hand step`, `ready to advance`,
+  or `fix`, or via `build_provider`, `blind_provider`, or `in_game_provider` for stage work when
+  `decision != "slots_full"`, and non-waiting classes such as `waiting` mods outside `mod_pipeline.mods_at_once`), and
+  waiting non-mod Claude jobs in `demand_line.json` (`other_claude_waiting`).
 - **Control-store switch and ceiling**: `mod_pipeline.auto_max_live` (boolean, shipped `true`; off with
   `./pipe set mod_pipeline.auto_max_live false --why "<reason>"`), `mod_pipeline.auto_max_live_ceiling` (int in
   `1..12`, shipped `4`), and static fallback `mod_pipeline.max_live`.
@@ -62,14 +64,14 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
 
 ## PROMISES
 
-- **supply_cap_follows_account_runway_and_gate.** When the account decision is `soft`, `stop`, `stopped`, or `switch`,
-  or the 5-hour short window is exhausted, or usable points above the leave line are `<= 0`, `supply_capacity` returns
-  `cap = 0`. In the warning zone it returns `cap = 1`. On an open measured account it takes the pool rate (see
-  `supply_counts_the_whole_claude_pool`), or the larger of that rate and `target_burn_pct_h` when Burn Mode is `on`.
-  `supply_capacity` divides that rate by `DEFAULT_RUN_BURN_PCT_H`, bounds by `MIN_PTS_PER_SLOT`, and clamps to
-  `[1, ceiling]`. On an
-  unmeasured live meter it returns `status = "COULD NOT LOOK"` and `cap = None`. These gates and the warning zone stay
-  as they were; only the pool below them changed.
+- **supply_cap_follows_account_runway_and_gate.** When the account decision is in `account_plan.REFUSES` (`soft`,
+  `stop`, `stopped`, `switch`, or `hold`), or the 5-hour short window is exhausted, or usable points above the leave
+  line are `<= 0`, `supply_capacity` returns `cap = 0`. In the warning zone it returns `cap = 1`. On an open measured
+  account it takes the pool rate (see `supply_counts_the_whole_claude_pool`), or the larger of that rate and
+  `target_burn_pct_h` when Burn Mode is `on`. `supply_capacity` divides that rate by `DEFAULT_RUN_BURN_PCT_H`, bounds
+  by `MIN_PTS_PER_SLOT`, and clamps to `[1, ceiling]`. On an unmeasured live meter it returns
+  `status = "COULD NOT LOOK"` and `cap = None`. These gates and the warning zone stay as they were; only the pool below
+  them changed.
 - **supply_counts_the_whole_claude_pool.** The pool holds every Claude account that a step of the account plan uses
   before its reset. Each account counts at the points above its leave line at its reset (`account_plan.week_ahead`):
   level minus the line from `rule_of` right before reset (a line schedule ends at its last value), else the standing
@@ -103,10 +105,13 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
   Test: `selftest_mod_live_count.py` (runs the tests of `selftest_load_per_cpu.py`).
 - **demand_counts_live_plus_waiting_claude_mod_work.** `demand_summary` counts live Claude runs on advancing mods
   (excluding Codex and Gemini units) plus advancing mods waiting for a Claude slot (`slots_full` or runnable owed
-  work: `build`, `certificate`, `hand step`, `ready to advance`, `cycle`, `resume`, or `run`). Non-Claude stage routes
-  (`build_provider`, `blind_provider`, or `in_game_provider` in `gemini` or `codex` when `decision != "slots_full"`)
-  and non-waiting rows (including `decision = "live"` rows and `waiting` mods outside `mod_pipeline.mods_at_once`
-  with `klass = "planned"`) do not count in `maturation_waiting`. The summary yields
+  work: `build`, `certificate`, `hand step`, `ready to advance`, `cycle`, `resume`, `run`, or `fix`). For `launched`
+  or `would_launch` rows carrying a numeric `launch["cap_tokens"]`, positive `cap_tokens` counts as a Claude slot and
+  `cap_tokens == 0` (zero-token acts, deploy units, certificate reruns, and non-Claude whole jobs) does not. Non-Claude
+  routes (`steward_provider` in `gemini` or `codex` for `hand step`, `ready to advance`, or `fix`; `build_provider`,
+  `blind_provider`, or `in_game_provider` in `gemini` or `codex` for stage work when `decision != "slots_full"`), and
+  non-waiting rows (including `decision = "live"` rows and `waiting` mods outside `mod_pipeline.mods_at_once` with
+  `klass = "planned"`) do not count in `maturation_waiting`. The summary yields
   `demand_slots = max(1, maturation_live + maturation_waiting)`, keeping one ready slot available when supply and load
   allow. When `reading.json` is absent, lacks a numeric timestamp, is older than `READING_STALE_S`, or is future-skewed
   past `FUTURE_SKEW_S`, `demand_summary` returns `status = "COULD NOT LOOK"` and `compute_live_count` never raises above

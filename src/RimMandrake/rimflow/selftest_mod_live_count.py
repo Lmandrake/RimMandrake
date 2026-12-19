@@ -164,14 +164,14 @@ def t_supply_cap_follows_account_runway_and_gate():
     s_stop = MLC.supply_capacity(plan, f_stop, d_stop, bm_stop, now=NOW, ceiling=4)
     assert s_stop["status"] == "MEASURED" and s_stop["cap"] == 0, s_stop
 
-    # 5b. Account decision gate (switch/stop/stopped/soft): cap 0 even when usable points remain in the pool.
+    # 5b. Account decision gate (AP.REFUSES: switch/stop/stopped/soft/hold): cap 0 even when usable points remain.
     f_switch = _make_frame(steven_left=50.0, steven_reset=RESET_15H, system_left=26.0, system_reset=RESET_15H)
     d_switch = AP.decide(plan, f_switch)
     assert d_switch.get("do") == "switch", d_switch
     bm_switch = AP.burn_mode(plan, f_switch)
     s_switch = MLC.supply_capacity(plan, f_switch, d_switch, bm_switch, now=NOW, ceiling=4)
     assert s_switch["status"] == "MEASURED" and s_switch["cap"] == 0, s_switch
-    for gate_do in ("switch", "stop", "stopped", "soft"):
+    for gate_do in ("switch", "stop", "stopped", "soft", "hold"):
         s_gate = MLC.supply_capacity(plan, f_mod, {"do": gate_do}, bm_mod, now=NOW, ceiling=4)
         assert s_gate["status"] == "MEASURED" and s_gate["cap"] == 0, (gate_do, s_gate)
 
@@ -450,12 +450,50 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
             "stage": "in_game", "in_game_provider": "claude", "decision": "stopped",
             "klass": "paused", "owed": "run", "live": [],
         },
+        # Zero-token launches (deploy, autocard, cert rerun) and non-Claude whole-job launches (cap_tokens=0) ->
+        # do NOT count as waiting for a Claude slot.
+        "ZeroDeploy": {
+            "stage": "in_game", "in_game_provider": "claude", "steward_provider": "gemini",
+            "decision": "launched", "owed": "run", "live": [],
+            "launch": {"kind": "game copy deploy", "model": "none (zero tokens)", "cap_tokens": 0},
+        },
+        "ZeroAutoCard": {
+            "stage": "offline_build", "build_provider": "claude", "steward_provider": "claude",
+            "decision": "launched", "owed": "ready to advance", "live": [],
+            "launch": {"kind": "autocard", "model": "none (an act: one landing, no run)", "cap_tokens": 0},
+        },
+        "GemStewardLaunch": {
+            "stage": "in_game", "in_game_provider": "claude", "steward_provider": "gemini",
+            "decision": "would_launch", "owed": "fix", "live": [],
+            "launch": {"kind": "steward (gemini whole job)", "model": "gemini", "cap_tokens": 0},
+        },
+        # Steward-routed owed work (hand step, ready to advance, fix) follows steward_provider, not stage provider.
+        "BatchFixClaude": {
+            "stage": "in_game", "in_game_provider": "gemini", "steward_provider": "claude",
+            "decision": "account_hold", "klass": "wait", "owed": "fix", "live": [],
+        },
+        "BatchFixGem": {
+            "stage": "in_game", "in_game_provider": "claude", "steward_provider": "gemini",
+            "decision": "account_hold", "klass": "wait", "owed": "fix", "live": [],
+        },
+        "StewardGemOnClaudeBuild": {
+            "stage": "offline_build", "build_provider": "claude", "steward_provider": "gemini",
+            "decision": "account_hold", "klass": "wait", "owed": "hand step", "live": [],
+        },
+        "StewardClaudeOnGemBuild": {
+            "stage": "offline_build", "build_provider": "gemini", "steward_provider": "claude",
+            "decision": "account_hold", "klass": "wait", "owed": "hand step", "live": [],
+        },
+        "StewardClaudePlanned": {
+            "stage": "offline_build", "build_provider": "gemini", "steward_provider": "claude",
+            "decision": "waiting", "klass": "planned", "owed": "fix", "live": [],
+        },
     })
     dem = MLC.demand_summary(mat, None, now=NOW)
     assert dem["status"] == "MEASURED", dem
     assert dem["maturation_live"] == 1, dem
-    assert dem["maturation_waiting"] == 5, dem
-    assert dem["demand_slots"] == 6, dem
+    assert dem["maturation_waiting"] == 7, dem
+    assert dem["demand_slots"] == 8, dem
     assert MLC._mod_wants_claude_slot(mat["mods"]["LiveSteward"]) is False
     assert MLC._mod_wants_claude_slot(mat["mods"]["BlindHold"]) is True
     assert MLC._mod_wants_claude_slot(mat["mods"]["BlindResumeHold"]) is True
@@ -464,13 +502,28 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
     assert MLC._mod_wants_claude_slot(mat["mods"]["InGameGemHold"]) is False
     assert MLC._mod_wants_claude_slot(mat["mods"]["InGamePlanned"]) is False
     assert MLC._mod_wants_claude_slot(mat["mods"]["InGamePaused"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["ZeroDeploy"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["ZeroAutoCard"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["GemStewardLaunch"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["BatchFixClaude"]) is True
+    assert MLC._mod_wants_claude_slot(mat["mods"]["BatchFixGem"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["StewardGemOnClaudeBuild"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["StewardClaudeOnGemBuild"]) is True
+    assert MLC._mod_wants_claude_slot(mat["mods"]["StewardClaudePlanned"]) is False
 
-    # Claude offline_build with would_launch stays counted as waiting.
+    # Claude offline_build with would_launch (with or without positive launch cap_tokens) stays counted as waiting.
     claude_build = {
         "stage": "offline_build", "build_provider": "claude", "decision": "would_launch",
-        "owed": "build", "live": [],
+        "owed": "build", "live": [], "launch": {"kind": "builder", "model": "opus", "cap_tokens": 2000000},
     }
     assert MLC._mod_wants_claude_slot(claude_build) is True, claude_build
+    # Claude steward launched on a Gemini blind_challenge mod (positive launch cap_tokens) counts as a Claude slot.
+    claude_steward_on_gem_blind = {
+        "stage": "blind_challenge", "blind_provider": "gemini", "steward_provider": "claude",
+        "decision": "launched", "owed": "exit met", "live": [],
+        "launch": {"kind": "steward", "model": "opus", "cap_tokens": 2000000},
+    }
+    assert MLC._mod_wants_claude_slot(claude_steward_on_gem_blind) is True, claude_steward_on_gem_blind
 
     # Zero active/waiting mods still yields demand_slots=1 (minimum ready floor).
     dem_idle = MLC.demand_summary(_mat_reading({"Graffiti": {"decision": "pipeline_paused", "live": []}}), None, now=NOW)

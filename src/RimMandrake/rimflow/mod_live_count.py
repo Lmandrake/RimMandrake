@@ -83,7 +83,8 @@ DEFAULT_ALARM_PER_CORE = 2.0
 DEFAULT_LOAD_PER_RUN = 2.0
 
 NON_CLAUDE_UNIT_PREFIXES = ("rm-codex-lane-", "rm-codex-job-", "rm-gemini-job-", "whole-job:")
-OWED_KINDS = ("build", "certificate", "hand step", "ready to advance", "cycle", "resume", "run")
+OWED_KINDS = ("build", "certificate", "hand step", "ready to advance", "cycle", "resume", "run", "fix")
+STEWARD_OWED_KINDS = ("hand step", "ready to advance", "fix")
 NON_WAITING_KLASSES = ("paused", "owner", "planned", "held", "rested")
 NON_WAITING_DECISIONS = (
     "live", "pipeline_paused", "owner_hold", "control_off", "whole_job_queued",
@@ -179,8 +180,9 @@ def pool_points(plan: dict, frame: dict, live: str | None, live_line: float | No
     """The Claude pool: every Claude account that the plan uses before its reset, at the points above the leave line
     that the plan's own rule gives at the moment before that reset (the reset event of account_plan.week_ahead).
 
-    A measured account counts its measured level. An estimate (or a stale figure) is a ceiling: ESTIMATE_COUNT_PCT of
-    its points, nothing when older than ESTIMATE_MAX_AGE_H. An account with no step, no reset time or no reading is left
+    A measured account counts its measured level. An estimate (or a stale figure) is a ceiling: 100% of its points when
+    age_min <= ESTIMATE_FRESH_MIN, ESTIMATE_COUNT_PCT when older and <= ESTIMATE_MAX_AGE_H, and nothing when older than
+    ESTIMATE_MAX_AGE_H or missing age_min. An account with no step, no reset time or no reading is left
     out and named with its reason. -> {parts: [{account, pts, level, line, by_h, basis}], left_out: [{account, why}],
     total, rate_pct_h, deadline_h, deadline_account}. rate None when no account has points due in the future."""
     now = float(frame["now"])
@@ -280,8 +282,8 @@ def supply_capacity(plan: dict, frame: dict, decision: dict | None, bm: dict | N
         "why": "",
     }
 
-    # 1. Hard account gates bind immediately.
-    if do_act in ("stop", "stopped", "switch", "soft"):
+    # 1. Hard account gates (account_plan.REFUSES: soft, stop, stopped, switch, hold) bind immediately.
+    if do_act in AP.REFUSES:
         base["cap"] = 0
         base["why"] = "account decision is %s (%s)" % (do_act, d.get("why") or "account gate closed")
         return base
@@ -629,6 +631,20 @@ def _mod_wants_claude_slot(row: dict) -> bool:
         return False
     if _claude_live_count(row) > 0:
         return False
+    launch = row.get("launch")
+    if dec in ("launched", "would_launch") and isinstance(launch, dict):
+        cap_tok = launch.get("cap_tokens")
+        if _is_num(cap_tok):
+            return cap_tok > 0
+    owed = str(row.get("owed") or "")
+    if owed in STEWARD_OWED_KINDS:
+        sp = str(row.get("steward_provider") or "").strip().lower()
+        if sp in ("gemini", "codex"):
+            return False
+        if dec in WAITING_DECISIONS:
+            return True
+        klass = str(row.get("klass") or "")
+        return klass not in NON_WAITING_KLASSES
     bp = str(row.get("build_provider") or "").strip().lower()
     if row.get("stage") == "offline_build" and bp in ("gemini", "codex"):
         return False
@@ -643,7 +659,7 @@ def _mod_wants_claude_slot(row: dict) -> bool:
     klass = str(row.get("klass") or "")
     if klass in NON_WAITING_KLASSES:
         return False
-    return str(row.get("owed") or "") in OWED_KINDS
+    return owed in OWED_KINDS
 
 
 def _other_claude_waits(demand_reading: dict | None) -> int | None:
