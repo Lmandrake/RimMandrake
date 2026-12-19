@@ -32,9 +32,9 @@ def check(name, cond, detail=""):
         FAILS.append(name)
 
 
-def peer_doc(at):
+def peer_doc(at, used=76.0):
     rec = {"account": "system", "source": "MEASURED", "ts": au.iso(at), "measured_at": au.iso(at), "machine": "peer",
-           "week_pct_used": 76.0, "week_resets_at": au.iso(NOW + 3 * 86400), "session_pct_used": None,
+           "week_pct_used": used, "week_resets_at": au.iso(NOW + 3 * 86400), "session_pct_used": None,
            "session_resets_at": None, "other_weeks": {"Fable": {"pct_used": 90.0, "resets_at": au.iso(NOW + 3 * 86400)}}}
     return {"schema": 1, "updated": au.iso(at), "accounts": {"system": rec}}
 
@@ -69,21 +69,32 @@ check("peer asked once, for its latest.json", len(CALLS) == 1 and "latest.json" 
 au.read_now(NOW + 60)
 check("cache: no second ssh inside five minutes", len(CALLS) == 1, CALLS)
 
-# 4. peer down after the cache is old: the cached reading, honestly older (and stale when over 45 min)
+# 4. peer down after the cache is old: re-polls peer; cached reading kept, honestly older (and stale when over 45 min)
 ANSWER.update(rc=255, out="")
 d = au.read_now(NOW + 3600)["accounts"].get("system") or {}
+check("peer down: re-polled peer after cache expired", len(CALLS) == 2, CALLS)
 check("peer down: cached reading kept, aged 70 min and STALE", d.get("age_min") == 70.0 and d.get("stale") is True, d)
 
-# 5. peer sends garbage: the cache stays, nothing invented
+# 5. peer sends garbage after cache expired: re-polls peer; the cache stays, nothing invented
 ANSWER.update(rc=0, out="not json")
 d = au.read_now(NOW + 3600)["accounts"].get("system") or {}
+check("garbage: re-polled peer after cache expired", len(CALLS) == 3, CALLS)
 check("garbage: keeps the last good reading", d.get("age_min") == 70.0, d)
 
-# 6. peer down and no cache: nothing
+# 5b. peer answers with a newer reading after cache expired: replaces the stale cache
+ANSWER.update(rc=0, out=json.dumps(peer_doc(NOW + 3540, used=82.0)))
+d = au.read_now(NOW + 3600)["accounts"].get("system") or {}
+check("refresh: re-polled peer and replaced expired cache",
+      len(CALLS) == 4 and d.get("week_pct_left") == 18.0 and d.get("age_min") == 1.0 and d.get("stale") is False,
+      (len(CALLS), d))
+
+# 6. peer down / garbage / empty and no cache: nothing
 for p in (ROOT / "data").glob("*"):
     p.unlink()
 ANSWER.update(rc=255, out="")
 check("peer down, no cache: no reading (UNMEASURED stays)", au.read_latest() is None)
+ANSWER.update(rc=0, out="not json")
+check("peer sends garbage, no cache: no reading", au.read_latest() is None)
 ANSWER.update(rc=0, out=json.dumps({"schema": 1, "accounts": {}}))
 check("peer answers with no accounts: no reading", au.read_latest() is None)
 
