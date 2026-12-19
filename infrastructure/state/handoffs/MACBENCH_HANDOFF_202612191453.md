@@ -16,8 +16,8 @@ Cards owed when the owner returns: Pyrelands Q5 (Impid dress via Codex? ordinary
 
 <!-- Anything left mid-flight, one bullet each: `- ITEM_OR_TOPIC — state; NEXT: <one imperative action>`. A pointer without a NEXT: measured ~0% pickup; with one, near-100%. -->
 - `PyrelandsReview021-20261219T150641Z` — Archmagi ArchSmall, steven, Opus review of Pyrelands 1.0.1 + Tribes 0.2.1 (builder Pyrelands-20261218T222406Z wrote DONE: F1-F10 fixed, 30/30) running; NEXT: when DONE, send faults a player would mind to a Pyrelands-20261218T222406Z Fable/lukas fix pass, else leave for the walk
-- `MovingDunes-20261219T094706Z` — Archmagi ArchBig, lukas, Fable 0.2.3 fix pass for review 022 (H1 master switch off still buries under ash; polish H5, cheap H3) running; NEXT: when DONE, start a fresh Opus review (md_rev22.sh pattern, steven) with review 022 findings as previous
-- `FlowWorks-20261218T055626Z` — SteveDesktop Steve3, steven, Opus 0.3.5 fix pass for FlowWorksReview034 running; NEXT: when DONE, start a fresh Opus bar-by-bar review on SteveDesktop
+- `MovingDunesReview023-20261219T154715Z` — Archmagi ArchBig, steven, Opus review of Moving Dunes 0.2.3 (builder fixed H1, H3, H5) running; NEXT: when DONE, send faults a player would mind to a MovingDunes-20261219T094706Z Fable/lukas fix pass (md_fix023.sh pattern), else leave for the walk
+- `FlowWorksReview035-20261219T154719Z` — SteveDesktop Steve3, steven, Opus bar-by-bar review of FlowWorks 0.3.5 (builder fixed F1,F3,F5,F7,F8,H7) running; NEXT: when DONE, send faults a player would mind to a FlowWorks-20261218T055626Z fix pass (Opus, steven), else leave for the walk
 
 ## Traps learned
 
