@@ -1,0 +1,24 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0225-77c4b221",
+ "record_path": "conversations/2026-11-22-0225-77c4b221.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 0,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T00:40:08-0800",
+   "seconds": 0.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9ba5f274550980d1d425702b264ad2a9d74a0529cc71656707b85a29da7e5652",
+   "reask": false,
+   "raw": "",
+   "door_error": "already consulted this exact packet on gemini-4-neon-high under 'user_asked'; not re-sending\n"
+  }
+ ],
+ "record_sha256": "af2b29e50921244a31afb87daae5921813060f5f85cd31fd7bd051565b51671a",
+ "state": "door_error"
+}
