@@ -20,7 +20,7 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
 - A run is `runs/<Topic>-<UTC stamp>/`: `LABEL`, `CLAUDE.md` (the brief), `concept/`, `mod/`, `PROGRESS.md`,
   `BAR_STATUS.md`, `inbox/`, `outbox/`, `metrics/`, `run.env` (`HANSOLO_CLAUDE_CONFIG_DIR` sets the account).
 - Pages: `D:\ClaudeWork\hansolo\HANSOLO_NOW.md`, `WALKS_READY.md` (the owed walks, in order), and the `fleet.py`
-  page. Another agent is building `solo.html`, the user's dashboard.
+  page.
 
 ## The cycle
 
@@ -29,9 +29,9 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
    `harness/archmagi_env.sh` first). The run writes `DONE` and `outbox/walk_request.md`.
 3. Review run: `runs/<Mod>ReviewNNN-<stamp>/`, made by hand, with `KIND` set to `review`. A fresh Opus or Sonnet
    reviewer checks every bar live and writes `outbox/findings.md`.
-4. Fix pass: the findings and a fix-pass note go into the builder's `inbox/`. The builder fixes, bumps the version and
-   updates its walk request. Fix a review's findings before any further review, and never start a review
-   automatically after another review.
+4. Fix pass: findings and a fix-pass note go into the builder's `inbox/`. One batch: it fixes EVERY open finding, closes
+   each in `FINDINGS.md`, bumps the version and ends. A review runs only on a closed batch (`hansolo_steward.md`).
+   Enforced by: `~/hansolo/harness/fix_batch.py`.
 5. Walk: the user's verdict is the only check that counts.
    A walk shows the mod's intent and bar-level capabilities, each station a scenario where he sees one happen and
    how it works. No station confirms a fix or ticket (review does that); decide lines ask intent only (SOLOWALK.md).
