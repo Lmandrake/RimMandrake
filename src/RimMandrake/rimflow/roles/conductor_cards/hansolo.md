@@ -33,6 +33,9 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
    updates its walk request. Fix a review's findings before any further review, and never start a review
    automatically after another review.
 5. Walk: the user's verdict is the only check that counts.
+   A walk shows the mod's intent and bar-level capabilities, each station a scenario where he sees one happen and
+   how it works. No station confirms a fix or ticket (review does that); decide lines ask intent only (SOLOWALK.md).
+   Enforcement: none, intent-level is a reading judgement (the walk's fresh reader).
 6. Close: write `RUN_RESULT.md` and restore the games (SETUP §5).
 
 ## Commands (from `~/hansolo`)
