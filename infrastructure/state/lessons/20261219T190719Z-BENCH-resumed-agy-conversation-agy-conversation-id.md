@@ -1,0 +1,1 @@
+A resumed agy conversation (agy --conversation <id>) runs its shell commands in the directory where the conversation began, whatever the process cwd; if that directory is gone every command fails 'Command failed to run: <dir>: no such directory' (measured on Archmagi 2026-12-19). Make the first turn's room a path you can make again (fresh_read_gemini.room_path).
