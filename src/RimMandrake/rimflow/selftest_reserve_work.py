@@ -485,7 +485,27 @@ def t_timer_filing_and_retirement_have_an_explicit_ledger_seat():
     assert seen[-1]=='drop'
 
 
+def t_filing_from_inside_a_helper_run_names_its_program():
+    # Danger (filing_gate.py): a pass that runs inside a helper run (RM_ROLE_UNIT set) was refused at the filing door as
+    # "a helper run files a task ticket with no evidence", so the reserve job never filed (agy incident 2026-12-19).
+    import filing_gate
+    import model
+    job=dict(item=RW.PREFIX+'DOCS_0123456789ABCDEF',title='Read one selected source',provider='codex',entry='docs')
+    envs=[]
+    def command(argv,**kwargs):
+        envs.append(kwargs['env'])
+        return SimpleNamespace(returncode=0)
+    with patch.dict(os.environ,{'RM_ROLE_UNIT':'rm-role-operations-1'},clear=True),patch.object(model,'read',return_value=[]), \
+         patch.object(model,'replay',return_value=SimpleNamespace(items={})),patch.object(RW.subprocess,'run',side_effect=command):
+        RW.file_normal(job)
+    prog=envs[0].get('RM_FILING_PROGRAM')
+    assert prog, envs[0]
+    assert filing_gate.decide('task',envs[0]['RM_ROLE_UNIT'],False,prog,None,None,None).ok
+
+
 def main():
+    t_filing_from_inside_a_helper_run_names_its_program()
+    print("PASS t_filing_from_inside_a_helper_run_names_its_program")
     t_standing_list_generates_small_deduplicated_jobs()
     print("PASS t_standing_list_generates_small_deduplicated_jobs")
     t_burn_mode_starts_only_on_its_pool_after_ready_work()

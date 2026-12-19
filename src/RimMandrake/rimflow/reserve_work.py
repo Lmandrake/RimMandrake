@@ -335,7 +335,8 @@ def file_normal(job):
     import model
     world = model.replay(model.read())
     cmd = [sys.executable,str(HERE/'cli.py')]
-    env = dict(os.environ,RIMFLOW_SEAT='BENCH')
+    # A program files this job, even when the pass runs inside a helper run (filing_gate.py would refuse it there).
+    env = dict(os.environ,RIMFLOW_SEAT='BENCH',RM_FILING_PROGRAM='reserve_work')
     if job['item'] not in world.items:
         subprocess.run(cmd+['file',job['item'],'--for','BENCH','--needs','offline','--provider',job['provider'],
             '--title',job['title'],'--independent','one expendable source revision; no user review',
