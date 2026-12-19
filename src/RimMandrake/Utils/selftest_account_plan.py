@@ -638,6 +638,26 @@ def t_a_rescue_drain_in_flight_goes_on():
         m.close()
 
 
+def t_a_reserved_account_burn_is_not_the_fleets():
+    """An account that the plan holds at a 100% line (runs on its own config folder: the HanSolo reservations of
+    2026-12-18) never takes the fleet and its burn never draws on the fleet's accounts, so it stays out of the fleet's
+    burn (./acct forecast read 87.3 points with no account on 2026-12-19 from that burn alone, the fleet idle)."""
+    n = "a_reserved_account_burn_is_not_the_fleets"
+    rows = {"steven": R(90, 100), "system": R(27, 100), "lukas": R(86, 100)}
+    held = plan(lukas={"leave": 100})
+    f = F("system", rows)
+    check(n + ": lukas held at 100% leaves the fleet's accounts", AP.fleet_accounts(held, f) == {"steven", "system"},
+          AP.fleet_accounts(held, f))
+    check(n + ": with no reservation every account is the fleet's",
+          AP.fleet_accounts(BASE, f) == {"steven", "system", "lukas"}, AP.fleet_accounts(BASE, f))
+    t0 = NOW - 6 * 3600
+    series = [{"account": a, "source": "MEASURED", "measured_at": AP.iso(t0 + k * 3600), "week_pct_used": u0 + k * d,
+               "week_resets_at": rows[a]["week_resets_at"]}
+              for a, u0, d in (("lukas", 10, 1.0), ("system", 73, 0.0)) for k in range(7)]
+    burn = AP.fleet_burn(series, NOW, 24, accounts=AP.fleet_accounts(held, f))
+    check(n + ": the fleet's burn reads system's flat meter (0), not lukas's 1 point an hour", burn == 0.0, burn)
+
+
 def t_an_account_outside_the_plan_is_left_alone():
     n = "an_account_outside_the_plan_is_left_alone"
     rows = {**FAR, "fourth": R(50, 100)}
@@ -3500,7 +3520,7 @@ def main():
               t_a_rescue_drain_in_flight_goes_on, t_an_account_end_drain_ends_at_its_bound,
               t_a_stopped_fleet_switches_when_an_account_refills,
               t_a_failed_switch_off_an_account_above_its_line_stops_nothing,
-              t_an_account_outside_the_plan_is_left_alone, t_a_step_that_is_not_alive_says_so,
+              t_an_account_outside_the_plan_is_left_alone, t_a_reserved_account_burn_is_not_the_fleets, t_a_step_that_is_not_alive_says_so,
               t_one_file_binds_at_the_next_read, t_a_bad_write_keeps_the_old_plan, t_two_writers_lose_no_change,
               t_every_write_has_an_undo, t_a_write_is_never_refused_for_a_missing_flag,
               t_a_hold_needs_an_end_and_ends_by_itself, t_a_request_is_done_by_the_switchers_log, t_whatif_writes_nothing,

@@ -782,6 +782,24 @@ def fleet_burn(rows, now, window_h, accounts=None):
     return total / ((now - first) / 3600)
 
 
+def fleet_accounts(plan, f):
+    """The accounts of the frame whose burn is the fleet's: all but a Claude account that the plan holds at a 100% line
+    now. Such a hold is a reservation for runs on the account's own config folder (the HanSolo reservations of
+    2026-12-18): the fleet is never moved there and that burn never draws on the fleet's accounts. Danger of counting
+    it: on 2026-12-19, with the fleet idle, ./acct forecast read 87.3 points with no account from that burn alone."""
+    accts = set(f.get("rows") or {})
+    if not plan:
+        return accts
+    env = frame_env(f)
+
+    def held(a):
+        if (plan["accounts"].get(a) or {}).get("kind") != "claude":
+            return False
+        r = rule_of(plan, a, env)
+        return bool(r) and r["line"] >= 100
+    return {a for a in accts if not held(a)}
+
+
 def series_rows(tail_bytes=1_200_000, path=None):
     """The tail of the reader's series (about six days), or None when it cannot be read."""
     try:
@@ -881,16 +899,18 @@ def gather(now=None, slow=False, series=None) -> dict:
         for s in plan["steps"]:
             if entry_points(s) is not None:
                 entry[s["use"]] = entry_level(series, sws, s["use"])
-    return {"now": now, "live": live, "live_why": AL.why_of(ans) if not live else "", "runs": runs,
+    f = {"now": now, "live": live, "live_why": AL.why_of(ans) if not live else "", "runs": runs,
             "rows": rows, "burn_live": ACT.burn_now(live, rows, now, cfg, ACT.default_burn) if live else None,
-            "burn_h": fleet_burn(series, now, dig(plan or {}, "numbers.forecast.burn_window_h") or 24,
-                                 accounts=set(rows)),
+            "burn_h": None,
             "switches": sws, "hand": bool(ACT.manual_switch((sws or [None])[-1], markers, live)) if sws else False,
             "draining": draining(ACT),
             "notice": read_json(notice_dir() / "notice.json"), "published": read_json(plan_dir() / "decision.json"),
             "store_rev": plan_store_rev(),
             "markers": markers, "state": ACT.load_state(), "entry": entry, "hold_file": (ACT.OUT / "HOLD").exists(),
             **gather_meters(now, plan, slow=slow)}
+    f["burn_h"] = fleet_burn(series, now, dig(plan or {}, "numbers.forecast.burn_window_h") or 24,
+                             accounts=fleet_accounts(plan, f))
+    return f
 
 
 def entry_level(series, switches, account):
@@ -3434,11 +3454,12 @@ def gather_light(ACT) -> dict:
 def frame_for_pass(ACT, meter, live, now, state, markers, manual, live_runs, burn, plan) -> dict:
     series, sws = series_rows(), ACT.switches()
     entry = {s["use"]: entry_level(series, sws, s["use"]) for s in plan["steps"] if entry_points(s) is not None}
-    return {"now": now, "live": live, "runs": None if live_runs is None else list(live_runs), "rows": meter,
-            "notice": ACT.read_json(ACT.OUT / "notice.json", {}), "burn_live": burn, "burn_h": fleet_burn(series, now, plan["numbers"]["forecast"]["burn_window_h"],
-                                                    accounts=set(meter)),
+    f = {"now": now, "live": live, "runs": None if live_runs is None else list(live_runs), "rows": meter,
+            "notice": ACT.read_json(ACT.OUT / "notice.json", {}), "burn_live": burn, "burn_h": None,
             "switches": sws, "hand": bool(manual), "markers": markers, "state": state, "entry": entry,
             "draining": draining(ACT)}
+    f["burn_h"] = fleet_burn(series, now, plan["numbers"]["forecast"]["burn_window_h"], accounts=fleet_accounts(plan, f))
+    return f
 
 
 def draining(ACT) -> bool:
