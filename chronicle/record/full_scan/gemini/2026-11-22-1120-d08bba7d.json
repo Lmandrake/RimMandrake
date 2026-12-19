@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-1120-d08bba7d",
+ "record_path": "conversations/2026-11-22-1120-d08bba7d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:14:27-0800",
+   "seconds": 58.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f3c13401ef24955076deb0c0696e9f5e2d89c3469abee9104b5e6e329c9c5696",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, this run fixed one more case of \\\"one home for a fact\\\" and deleted the guesser that case made unneeded. The item stays open for its last step, which has to wait for another item.\",\n      \"line\": 234\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The rename item is filed but not started, so (b) still waits on it. Leaving the item open with a dated wait so it isn't relaunched for nothing.\",\n      \"line\": 227\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Tested:** the new test failed on the old code (3 checks) and passes now. Two faults I planted on purpose were both caught. All 91 recorded runs now sit on their recorded stage. 117 pipeline checks passed at publish.\",\n      \"line\": 240\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"generalizing pipeline repairs\",\n    \"reading run stage from launch record\",\n    \"removing prose stage guessers\",\n    \"auditing mod-name readers\",\n    \"detached continuation run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-22 03:19 AM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_GENERALIZE_PIPELINE_REPAIRS_INTO_FEW_PRINCIPLES.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The prose guess matches the recorded stage on 17 of 91 runs (13 wrong, 22 with extra stages, 39 with none) [measured]. Writing the page promise and the red test now.\",\n      \"line\": 130\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Writing the guessed mod onto each item when it is filed.** That would store a guess as a second copy of the fact, which goes stale when the rule improves.\",\n      \"line\": 243\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The rename item is filed but not started, so (b) still waits on it. Leaving the item open with a dated wait so it isn't relaunched for nothing.\",\n      \"line\": 227\n    }\n  ],\n  \"project_state\": \"The project is refactoring its autonomous agent pipeline to replace ad-hoc heuristics with fewer general principles, with detached continuation runs landing tested cleanups—here reading run stages from launch records instead of guessing—while the final game-identity step waits on an unstarted game-rename item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "146728faa429e8621f9d680f9efba9f70027c3cfb3a0e4bca08a095f98a524ad",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, this run fixed one more case of \"one home for a fact\" and deleted the guesser that case made unneeded. The item stays open for its last step, which has to wait for another item.",
+    "line": 234
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The rename item is filed but not started, so (b) still waits on it. Leaving the item open with a dated wait so it isn't relaunched for nothing.",
+    "line": 227
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Tested:** the new test failed on the old code (3 checks) and passes now. Two faults I planted on purpose were both caught. All 91 recorded runs now sit on their recorded stage. 117 pipeline checks passed at publish.",
+    "line": 240
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "generalizing pipeline repairs",
+   "reading run stage from launch record",
+   "removing prose stage guessers",
+   "auditing mod-name readers",
+   "detached continuation run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-22 03:19 AM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_GENERALIZE_PIPELINE_REPAIRS_INTO_FEW_PRINCIPLES.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The prose guess matches the recorded stage on 17 of 91 runs (13 wrong, 22 with extra stages, 39 with none) [measured]. Writing the page promise and the red test now.",
+    "line": 130
+   },
+   {
+    "who": "agent",
+    "text": "- **Writing the guessed mod onto each item when it is filed.** That would store a guess as a second copy of the fact, which goes stale when the rule improves.",
+    "line": 243
+   },
+   {
+    "who": "agent",
+    "text": "The rename item is filed but not started, so (b) still waits on it. Leaving the item open with a dated wait so it isn't relaunched for nothing.",
+    "line": 227
+   }
+  ],
+  "project_state": "The project is refactoring its autonomous agent pipeline to replace ad-hoc heuristics with fewer general principles, with detached continuation runs landing tested cleanups—here reading run stages from launch records instead of guessing—while the final game-identity step waits on an unstarted game-rename item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:14:27-0800",
+ "seconds": 58.8,
+ "state": "good"
+}

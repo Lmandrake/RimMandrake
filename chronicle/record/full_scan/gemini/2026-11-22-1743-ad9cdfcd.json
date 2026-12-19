@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-1743-ad9cdfcd",
+ "record_path": "conversations/2026-11-22-1743-ad9cdfcd.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:24:20-0800",
+   "seconds": 60.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "da85b983f7efb5a15b2abe6d0a714d29f54205dd69f46052d6b2cfa0d434a00b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The probe and `BurnCenterAgo` now both read through one new function that deletes old samples first and counts after (`RM_BurnKernel.IndexAgoPruned`). The probe gets its counts from `RM_BurnKernel.ProbeHistory`, so it reports exactly what play reads.\", \"line\": 224},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the probe fix is landed and the item is closed at `2974096c2e`. The ledger follow-up landed at `b401c1fb61`. The in-game part is still open: Stage 6 has to deploy the DLL and run the live checks.\", \"line\": 221}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands burn history probe fix\",\n  \"RM_BurnKernel prune-before-count helper\",\n  \"offline kernel fuzz regime sweep\",\n  \"planted-fault red-seen test verification\",\n  \"Stage 6 unrun check handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_PYRE_BURN_HISTORY_PROBE_COUNTS_BEFORE_IT_PRUNES.det (your cwd).\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Green: 40000 cases over all four regimes, 0 throws. Now the planted fault (the old count-before-prune order, put into the kernel):\",\n   \"line\": 142\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red for the reported reason (ArgumentOutOfRangeException); the fix is restored. Building the mod DLL:\",\n   \"line\": 179\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the probe fix is landed and the item is closed at `2974096c2e`. The ledger follow-up landed at `b401c1fb61`. The in-game part is still open: Stage 6 has to deploy the DLL and run the live checks.\",\n   \"line\": 221\n  }\n ],\n \"project_state\": \"The Pyrelands mod is in an automated offline road-back fix and verification workflow, where a detached agent repaired a burn-history test probe bug, proved it with offline structural and 40,000-case fuzz tests, rebuilt and published the DLL, and handed the remaining live in-game checks off to Stage 6.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "01e3d6c612559e619357513af0fa340728cb0569e17f2e415ae0947af226f64c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The probe and `BurnCenterAgo` now both read through one new function that deletes old samples first and counts after (`RM_BurnKernel.IndexAgoPruned`). The probe gets its counts from `RM_BurnKernel.ProbeHistory`, so it reports exactly what play reads.",
+    "line": 224
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the probe fix is landed and the item is closed at `2974096c2e`. The ledger follow-up landed at `b401c1fb61`. The in-game part is still open: Stage 6 has to deploy the DLL and run the live checks.",
+    "line": 221
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 65,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands burn history probe fix",
+   "RM_BurnKernel prune-before-count helper",
+   "offline kernel fuzz regime sweep",
+   "planted-fault red-seen test verification",
+   "Stage 6 unrun check handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_PYRE_BURN_HISTORY_PROBE_COUNTS_BEFORE_IT_PRUNES.det (your cwd).",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Green: 40000 cases over all four regimes, 0 throws. Now the planted fault (the old count-before-prune order, put into the kernel):",
+    "line": 142
+   },
+   {
+    "who": "agent",
+    "text": "Red for the reported reason (ArgumentOutOfRangeException); the fix is restored. Building the mod DLL:",
+    "line": 179
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the probe fix is landed and the item is closed at `2974096c2e`. The ledger follow-up landed at `b401c1fb61`. The in-game part is still open: Stage 6 has to deploy the DLL and run the live checks.",
+    "line": 221
+   }
+  ],
+  "project_state": "The Pyrelands mod is in an automated offline road-back fix and verification workflow, where a detached agent repaired a burn-history test probe bug, proved it with offline structural and 40,000-case fuzz tests, rebuilt and published the DLL, and handed the remaining live in-game checks off to Stage 6."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:24:20-0800",
+ "seconds": 60.8,
+ "state": "good"
+}

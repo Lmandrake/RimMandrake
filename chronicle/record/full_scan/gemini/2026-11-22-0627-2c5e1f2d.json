@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0627-2c5e1f2d",
+ "record_path": "conversations/2026-11-22-0627-2c5e1f2d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:03:39-0800",
+   "seconds": 98.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3914e5e62550472affd8bac93b8b89f38d943c500c8c8f077fbc60d19cf2c79b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"the dark between the wells can be pitch, that's fine. But there should still be beautiful glowing colorful shafts of light portrayed somehow that don't quite reach the floor, just an artistic portrayal somehow\", \"line\": 648},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Mandrake, the FlowWorks fix run ended: both mod faults from visit 5 are fixed and closed on their offline tests (`65c45b6e98`, closes `6bd17277d1`). Neither fix has run in the game yet; visit 6 decides them.\", \"line\": 88},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"How should we call the different games on each computer? A and b lower case are very hard to read and recognize. We should also remark them for which computer they are on since stevedesktop can  also run games. Give me several canonical intuitive and precisely clear names to consider.\", \"line\": 498},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, FlowWorks visit 7 met its exit: 30 of 31 in-game checks pass `[measured by the pipeline's own reader]`. The one left out, the owner-look check, decides no bar. FlowWorks now heads to the walk brief, and then to your walk.\", \"line\": 703}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 16,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 27,\n  \"pipeline\": 40,\n  \"hardware\": 7,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks and Pyrelands mod testing\",\n  \"Biome design question cards\",\n  \"Pipeline repairs and rule generalization\",\n  \"Renaming game instances\",\n  \"SteveDesktop sound driver fault check\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"iPhone only still. Anything I can do from here? Any question cards?\",\n  \"line\": 376\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"iPhone only still. Anything I can do from here? Any question cards?\", \"line\": 376},\n  {\"who\": \"user\", \"text\": \"the dark between the wells can be pitch, that's fine. But there should still be beautiful glowing colorful shafts of light portrayed somehow that don't quite reach the floor, just an artistic portrayal somehow\", \"line\": 648},\n  {\"who\": \"agent\", \"text\": \"Mandrake, FlowWorks 0.1.0 is now at your walk (Stage 8, `312bfa5c936c`). Two walks wait for you at the desktop: FlowWorks 0.1.0 and Gimme Some Slack 0.1.1.\", \"line\": 873}\n ],\n \"project_state\": \"Gimme Some Slack 0.1.1 and FlowWorks 0.1.0 are both waiting for the user's desktop walk, Pyrelands is about to start its fifth in-game visit after closing its visit-4 fixes, SteveDesktop has run fault-free since disabling its sound driver, and the pipeline has landed game renames, publish repairs, and partial rule-generalization cleanups while the art queue remains down for interactive sign-in.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6296d789a052c72ebc3145a5f5210fc210a49ba57869eab3ba685e632c6fe512",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "the dark between the wells can be pitch, that's fine. But there should still be beautiful glowing colorful shafts of light portrayed somehow that don't quite reach the floor, just an artistic portrayal somehow",
+    "line": 648
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, the FlowWorks fix run ended: both mod faults from visit 5 are fixed and closed on their offline tests (`65c45b6e98`, closes `6bd17277d1`). Neither fix has run in the game yet; visit 6 decides them.",
+    "line": 88
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "How should we call the different games on each computer? A and b lower case are very hard to read and recognize. We should also remark them for which computer they are on since stevedesktop can  also run games. Give me several canonical intuitive and precisely clear names to consider.",
+    "line": 498
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, FlowWorks visit 7 met its exit: 30 of 31 in-game checks pass `[measured by the pipeline's own reader]`. The one left out, the owner-look check, decides no bar. FlowWorks now heads to the walk brief, and then to your walk.",
+    "line": 703
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 16,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 27,
+   "pipeline": 40,
+   "hardware": 7,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks and Pyrelands mod testing",
+   "Biome design question cards",
+   "Pipeline repairs and rule generalization",
+   "Renaming game instances",
+   "SteveDesktop sound driver fault check"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "iPhone only still. Anything I can do from here? Any question cards?",
+   "line": 376
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "iPhone only still. Anything I can do from here? Any question cards?",
+    "line": 376
+   },
+   {
+    "who": "user",
+    "text": "the dark between the wells can be pitch, that's fine. But there should still be beautiful glowing colorful shafts of light portrayed somehow that don't quite reach the floor, just an artistic portrayal somehow",
+    "line": 648
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, FlowWorks 0.1.0 is now at your walk (Stage 8, `312bfa5c936c`). Two walks wait for you at the desktop: FlowWorks 0.1.0 and Gimme Some Slack 0.1.1.",
+    "line": 873
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.1.1 and FlowWorks 0.1.0 are both waiting for the user's desktop walk, Pyrelands is about to start its fifth in-game visit after closing its visit-4 fixes, SteveDesktop has run fault-free since disabling its sound driver, and the pipeline has landed game renames, publish repairs, and partial rule-generalization cleanups while the art queue remains down for interactive sign-in."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:03:39-0800",
+ "seconds": 98.1,
+ "state": "good"
+}

@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-1133-754f0035",
+ "record_path": "conversations/2026-11-22-1133-754f0035.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:16:37-0800",
+   "seconds": 60.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "28ee897b7d770cdfbb5e58f514692547762fe89ab5b0d8aa4d42ab1f76b02c87",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Writing the two planted faults: an early-firing fire clock in `RM_BurnKernel.cs` and a setting dropped from its group in `RM_PyrelandsMod.cs`.\", \"line\": 81},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Both deciders now have a recorded red run, and `maturation.py certificate Pyrelands --to in_game` reads **OK** where it was REFUSED before [measured].\", \"line\": 99}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands red-seen test verification\",\n  \"planted fault mutation testing\",\n  \"Pyrelands in_game maturation certificate\",\n  \"detached helper ledger bookkeeping\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_PYRELANDS_T_FUZZ_RED_SEEN_OWED.det (your cwd).\",\n  \"line\": 30\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Writing the two planted faults: an early-firing fire clock in `RM_BurnKernel.cs` and a setting dropped from its group in `RM_PyrelandsMod.cs`.\", \"line\": 81},\n  {\"who\": \"agent\", \"text\": \"Both deciders now have a recorded red run, and `maturation.py certificate Pyrelands --to in_game` reads **OK** where it was REFUSED before [measured].\", \"line\": 99},\n  {\"who\": \"agent\", \"text\": \"4. **Pipeline:** I found no pipeline defect and filed no tickets. Both planted faults were caught, so neither test needed a repair.\", \"line\": 104}\n ],\n \"project_state\": \"Pyrelands' offline maturation certificate to in_game now passes after recording red-seen runs for T_FUZZ and T_SETTINGS_SCREENS under the automated detached-helper pipeline, while four non-blocking in-game checks lacking an empty-game adapter remain marked DID NOT RUN.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "de4b1c817799698d8d7a9dd30e725b895aca5baa0d3e8b9c04f9f65f874b5617",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing the two planted faults: an early-firing fire clock in `RM_BurnKernel.cs` and a setting dropped from its group in `RM_PyrelandsMod.cs`.",
+    "line": 81
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both deciders now have a recorded red run, and `maturation.py certificate Pyrelands --to in_game` reads **OK** where it was REFUSED before [measured].",
+    "line": 99
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands red-seen test verification",
+   "planted fault mutation testing",
+   "Pyrelands in_game maturation certificate",
+   "detached helper ledger bookkeeping"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_PYRELANDS_T_FUZZ_RED_SEEN_OWED.det (your cwd).",
+   "line": 30
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the two planted faults: an early-firing fire clock in `RM_BurnKernel.cs` and a setting dropped from its group in `RM_PyrelandsMod.cs`.",
+    "line": 81
+   },
+   {
+    "who": "agent",
+    "text": "Both deciders now have a recorded red run, and `maturation.py certificate Pyrelands --to in_game` reads **OK** where it was REFUSED before [measured].",
+    "line": 99
+   },
+   {
+    "who": "agent",
+    "text": "4. **Pipeline:** I found no pipeline defect and filed no tickets. Both planted faults were caught, so neither test needed a repair.",
+    "line": 104
+   }
+  ],
+  "project_state": "Pyrelands' offline maturation certificate to in_game now passes after recording red-seen runs for T_FUZZ and T_SETTINGS_SCREENS under the automated detached-helper pipeline, while four non-blocking in-game checks lacking an empty-game adapter remain marked DID NOT RUN."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:16:37-0800",
+ "seconds": 60.5,
+ "state": "good"
+}

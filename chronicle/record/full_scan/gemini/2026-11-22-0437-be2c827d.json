@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0437-be2c827d",
+ "record_path": "conversations/2026-11-22-0437-be2c827d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T00:58:26-0800",
+   "seconds": 53.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dbb4f34200a16d24c3abd44fab657f653e0a9b2622ed126bf2c131e3a1ce7a4d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All publish selftests pass (71/71 plus the three others). Publishing both fixes:\", \"line\": 266},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Third refusal, again only the `game_lock` timing rows. Checking why publish picks that test for my change at all:\", \"line\": 209},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Published `e04011d0b2`; the new door rule fired live on that very run (game_lock read FLAKY, not refused). Closing the item:\", \"line\": 289}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"visit wait on cited items\",\n  \"FlowWorks visit 5 gating bug\",\n  \"publish gate flaky test refusal\",\n  \"maturation_advance judge recalibration\",\n  \"detached pipeline bug-fix run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached run launched by the Conductor; its instruction carries the owner's authority. Start no helpers.\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All three planted faults go red; restored code is green. Writing the boundary page and registering the test.\",\n   \"line\": 122\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Third refusal, again only the `game_lock` timing rows. Checking why publish picks that test for my change at all:\",\n   \"line\": 209\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Published `e04011d0b2`; the new door rule fired live on that very run (game_lock read FLAKY, not refused). Closing the item:\",\n   \"line\": 289\n  }\n ],\n \"project_state\": \"The RimMandrake autonomous pipeline is running detached Conductor-launched maintenance sessions under heavy machine load, hardening its own FlowWorks visit-gating logic and publish-gate flake handling so fixes can land reliably.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "89bda875fa00f0b7205437304d6bc383a63d118687793b89b5a89f16b509ff80",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All publish selftests pass (71/71 plus the three others). Publishing both fixes:",
+    "line": 266
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Third refusal, again only the `game_lock` timing rows. Checking why publish picks that test for my change at all:",
+    "line": 209
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Published `e04011d0b2`; the new door rule fired live on that very run (game_lock read FLAKY, not refused). Closing the item:",
+    "line": 289
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "visit wait on cited items",
+   "FlowWorks visit 5 gating bug",
+   "publish gate flaky test refusal",
+   "maturation_advance judge recalibration",
+   "detached pipeline bug-fix run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached run launched by the Conductor; its instruction carries the owner's authority. Start no helpers.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All three planted faults go red; restored code is green. Writing the boundary page and registering the test.",
+    "line": 122
+   },
+   {
+    "who": "agent",
+    "text": "Third refusal, again only the `game_lock` timing rows. Checking why publish picks that test for my change at all:",
+    "line": 209
+   },
+   {
+    "who": "agent",
+    "text": "Published `e04011d0b2`; the new door rule fired live on that very run (game_lock read FLAKY, not refused). Closing the item:",
+    "line": 289
+   }
+  ],
+  "project_state": "The RimMandrake autonomous pipeline is running detached Conductor-launched maintenance sessions under heavy machine load, hardening its own FlowWorks visit-gating logic and publish-gate flake handling so fixes can land reliably."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T00:58:26-0800",
+ "seconds": 53.1,
+ "state": "good"
+}

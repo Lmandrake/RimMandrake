@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0604-0eb19bda",
+ "record_path": "conversations/2026-11-22-0604-0eb19bda.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:02:01-0800",
+   "seconds": 89.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "122c66c3b154f6625fe67b8ac1a1b79a0f3867d80251ccc8add19c38c396a4d9",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Repaired and shown both ways:** `sc_firehawk` (SITE: other hawks lit stray fires): planted FAIL, real PASS. `sc_burn_line_walks` (HARNESS: the off-control could never fail): planted FAIL with 21 fires, real PASS with 0. That closes `RIMMANDRAKE_FIND_PYRE_BURNLINE_OFF_CONTROL_THAT_CAN_FAIL`.\",\n      \"line\": 929\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Origin is still red from the FlowWorks ledger, and it blocks every publisher, not just me. Checking whether a FlowWorks run is live and mid-write.\",\n      \"line\": 810\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Published at `4fff1aa5e7`. Closing `RIMMANDRAKE_FIND_PYRE_BURNLINE_OFF_CONTROL_THAT_CAN_FAIL`: its acceptance test now reads planted FAIL and real PASS.\",\n      \"line\": 823\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands live acceptance visit 4\",\n    \"Test harness and scene repairs\",\n    \"Embergrass and venom failure triage\",\n    \"Walk savegame and screenshot review\",\n    \"Windows bridge release pipeline fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief Pyrelands` at 2026-11-21 9:55 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Those grey domes are ashwallows, six of the eight. So the census shot is framed on its subject; they just look like rocks at that zoom. Explained, not a defect. Checking the runner.\",\n      \"line\": 543\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Visit 4 is not met: 27 of 31 checks pass, 2 fail on mod faults, 2 are not counted [measured, `rows.jsonl`]. It ran on game a, 17-mod `pyrelands` tier, all five DLC, finishing about 30 minutes past the 3-hour bound. The bridge is released and the record is published at `b99d7df504`.\",\n      \"line\": 926\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Pipeline defect fixed:** every bridge release's settings restore crashed under Windows `python.exe` on an `fcntl` import. Fixed test-first and closed at `61e38119d3`. One of my own published edits briefly turned a Pyrelands selftest red; fixed in `aa441a608f`, and all are green now.\",\n      \"line\": 934\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 is in Stage 6 in-game acceptance testing (visit 4), with 27 of 31 checks passing on a minimal mod list, two mod faults filed (firefoam sprayer and slow embergrass growth), two checks still unmeasured (flamefang venom and the full-list seasonal walk), and an autonomous testing pipeline actively self-repairing harness and Windows tooling bugs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "218b4fbe8c4902c57e6df79df02e01551e4dd2465bee9f81adf4fd47891e97dc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Repaired and shown both ways:** `sc_firehawk` (SITE: other hawks lit stray fires): planted FAIL, real PASS. `sc_burn_line_walks` (HARNESS: the off-control could never fail): planted FAIL with 21 fires, real PASS with 0. That closes `RIMMANDRAKE_FIND_PYRE_BURNLINE_OFF_CONTROL_THAT_CAN_FAIL`.",
+    "line": 929
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Origin is still red from the FlowWorks ledger, and it blocks every publisher, not just me. Checking whether a FlowWorks run is live and mid-write.",
+    "line": 810
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Published at `4fff1aa5e7`. Closing `RIMMANDRAKE_FIND_PYRE_BURNLINE_OFF_CONTROL_THAT_CAN_FAIL`: its acceptance test now reads planted FAIL and real PASS.",
+    "line": 823
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands live acceptance visit 4",
+   "Test harness and scene repairs",
+   "Embergrass and venom failure triage",
+   "Walk savegame and screenshot review",
+   "Windows bridge release pipeline fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief Pyrelands` at 2026-11-21 9:55 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Those grey domes are ashwallows, six of the eight. So the census shot is framed on its subject; they just look like rocks at that zoom. Explained, not a defect. Checking the runner.",
+    "line": 543
+   },
+   {
+    "who": "agent",
+    "text": "Visit 4 is not met: 27 of 31 checks pass, 2 fail on mod faults, 2 are not counted [measured, `rows.jsonl`]. It ran on game a, 17-mod `pyrelands` tier, all five DLC, finishing about 30 minutes past the 3-hour bound. The bridge is released and the record is published at `b99d7df504`.",
+    "line": 926
+   },
+   {
+    "who": "agent",
+    "text": "- **Pipeline defect fixed:** every bridge release's settings restore crashed under Windows `python.exe` on an `fcntl` import. Fixed test-first and closed at `61e38119d3`. One of my own published edits briefly turned a Pyrelands selftest red; fixed in `aa441a608f`, and all are green now.",
+    "line": 934
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 is in Stage 6 in-game acceptance testing (visit 4), with 27 of 31 checks passing on a minimal mod list, two mod faults filed (firefoam sprayer and slow embergrass growth), two checks still unmeasured (flamefang venom and the full-list seasonal walk), and an autonomous testing pipeline actively self-repairing harness and Windows tooling bugs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:02:01-0800",
+ "seconds": 89.0,
+ "state": "good"
+}

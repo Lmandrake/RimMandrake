@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-1036-fe78aaa0",
+ "record_path": "conversations/2026-11-22-1036-fe78aaa0.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:11:37-0800",
+   "seconds": 61.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b8c0e243d652eeff1c2c6d77aad7b759fc2b04f74361972d8ca1fd2c872b8343",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All 30 neighbouring selftests pass; the mutation harness is still running. Writing the grep check for rule text now.\", \"line\": 219},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The mutation harness was stopped by the background time limit before it gave a verdict. Restarting it with a 45-minute limit.\", \"line\": 252},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the four games are renamed: everything a person or agent reads now names them ArchBig, ArchSmall, Steve1 and Steve2, and every input takes those names in any letter case. It's published as `883cc71ec8`, and the item is closed (ledger `f2a7efcfd9`).\", \"line\": 326}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"renaming the four live games\",\n  \"game name map with legacy aliases\",\n  \"updating pipeline tools and rule docs\",\n  \"selftests and mutation harness verification\",\n  \"detached helper publish and ledger close\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 41\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Surveying where game names are typed and printed; design is one name map module with aliases, then wire readers and inputs.\",\n   \"line\": 83\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Fixed on the way:** one existing check misread this helper clone's own folder name (it ends in \\\"UNREADABLE\\\") as a failure, so I repaired it and confirmed it still fails on a real fault. The brief text change also needed the advance judge's calibration record refreshed.\",\n   \"line\": 344\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the four games are renamed: everything a person or agent reads now names them ArchBig, ArchSmall, Steve1 and Steve2, and every input takes those names in any letter case. It's published as `883cc71ec8`, and the item is closed (ledger `f2a7efcfd9`).\",\n   \"line\": 326\n  }\n ],\n \"project_state\": \"The project is operating an active multi-game automation pipeline across Archmagi and SteveDesktop with live runs in flight, detached ledger-tracked helpers, and mutation-tested publish gates, and has just standardized all human- and agent-facing game names to ArchBig, ArchSmall, Steve1, and Steve2.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "60fe8866c778cdeb98bbe0d8e4fdd79eb8d008d20c24ed6da4e7f5074e5ca793",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All 30 neighbouring selftests pass; the mutation harness is still running. Writing the grep check for rule text now.",
+    "line": 219
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The mutation harness was stopped by the background time limit before it gave a verdict. Restarting it with a 45-minute limit.",
+    "line": 252
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the four games are renamed: everything a person or agent reads now names them ArchBig, ArchSmall, Steve1 and Steve2, and every input takes those names in any letter case. It's published as `883cc71ec8`, and the item is closed (ledger `f2a7efcfd9`).",
+    "line": 326
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "renaming the four live games",
+   "game name map with legacy aliases",
+   "updating pipeline tools and rule docs",
+   "selftests and mutation harness verification",
+   "detached helper publish and ledger close"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 41
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Surveying where game names are typed and printed; design is one name map module with aliases, then wire readers and inputs.",
+    "line": 83
+   },
+   {
+    "who": "agent",
+    "text": "**Fixed on the way:** one existing check misread this helper clone's own folder name (it ends in \"UNREADABLE\") as a failure, so I repaired it and confirmed it still fails on a real fault. The brief text change also needed the advance judge's calibration record refreshed.",
+    "line": 344
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the four games are renamed: everything a person or agent reads now names them ArchBig, ArchSmall, Steve1 and Steve2, and every input takes those names in any letter case. It's published as `883cc71ec8`, and the item is closed (ledger `f2a7efcfd9`).",
+    "line": 326
+   }
+  ],
+  "project_state": "The project is operating an active multi-game automation pipeline across Archmagi and SteveDesktop with live runs in flight, detached ledger-tracked helpers, and mutation-tested publish gates, and has just standardized all human- and agent-facing game names to ArchBig, ArchSmall, Steve1, and Steve2."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:11:37-0800",
+ "seconds": 61.5,
+ "state": "good"
+}

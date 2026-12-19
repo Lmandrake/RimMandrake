@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0647-13ad1ac0",
+ "record_path": "conversations/2026-11-22-0647-13ad1ac0.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:03:48-0800",
+   "seconds": 72.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "117a9117709dd99023baff9ccfb148a290d203ed57ac1612af7f148d8be0ff29",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Repair: top up the worker's Food and Rest before each ordered fill job, and refuse as HARNESS if the top-up fails. This leaves what the row observes (reach and grounding) unchanged.\", \"line\": 1614},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Visit 6 on game b ran all its checks but did not meet the exit: **6 of 9 PASS, `sc_hung_bridge` FAIL, 2 UNMEASURED** [measured]. FlowWorks was at 65c45b6e98 on the 13-mod tier, which has all five DLC.\", \"line\": 1792},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I recorded a red run for all four FlowWorks deciders, and `certificate FlowWorks --to in_game` now reads **OK**. The fix is published at `0995cb276c` and the closed ledger at `7ef82b5dd6` [measured].\", \"line\": 662}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks decider red-seen runs\",\n  \"FlowWorks Stage 6 in-game acceptance\",\n  \"Debugging hung bridge fill stall\",\n  \"Grate versus solid deck fire\",\n  \"Fixing certificate reads and red-seen\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both '## Lukas' turns are automated mod-ledger packets and detached-helper briefs ('You are a DETACHED helper: you run in your own systemd unit, outside any window').\",\n  \"line\": 560\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"I recorded a red run for all four FlowWorks deciders, and `certificate FlowWorks --to in_game` now reads **OK**. The fix is published at `0995cb276c` and the closed ledger at `7ef82b5dd6` [measured].\", \"line\": 662},\n  {\"who\": \"agent\", \"text\": \"Found a real stall: 30 reads over 15,000 ticks, same job, same square, gravel in hand, no fill. That points at the mod's fill job driver. Reading it.\", \"line\": 1649},\n  {\"who\": \"agent\", \"text\": \"Visit 6 on game b ran all its checks but did not meet the exit: **6 of 9 PASS, `sc_hung_bridge` FAIL, 2 UNMEASURED** [measured]. FlowWorks was at 65c45b6e98 on the 13-mod tier, which has all five DLC.\", \"line\": 1792}\n ],\n \"project_state\": \"FlowWorks 0.1.0 cleared its in-game certificate after recording four owed decider red runs and fixing decider read-set and red-seen pipeline defects, then ran Stage 6 acceptance visit 6 on game b with 6 of 9 checks passing but exit not met due to two filed sc_hung_bridge mod faults and two unmeasured checks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "19917cba4575c2915bb6ee7655cc9580798c9c40170ae2ceae512c33d81c45eb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Repair: top up the worker's Food and Rest before each ordered fill job, and refuse as HARNESS if the top-up fails. This leaves what the row observes (reach and grounding) unchanged.",
+    "line": 1614
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Visit 6 on game b ran all its checks but did not meet the exit: **6 of 9 PASS, `sc_hung_bridge` FAIL, 2 UNMEASURED** [measured]. FlowWorks was at 65c45b6e98 on the 13-mod tier, which has all five DLC.",
+    "line": 1792
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I recorded a red run for all four FlowWorks deciders, and `certificate FlowWorks --to in_game` now reads **OK**. The fix is published at `0995cb276c` and the closed ledger at `7ef82b5dd6` [measured].",
+    "line": 662
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks decider red-seen runs",
+   "FlowWorks Stage 6 in-game acceptance",
+   "Debugging hung bridge fill stall",
+   "Grate versus solid deck fire",
+   "Fixing certificate reads and red-seen"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both '## Lukas' turns are automated mod-ledger packets and detached-helper briefs ('You are a DETACHED helper: you run in your own systemd unit, outside any window').",
+   "line": 560
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I recorded a red run for all four FlowWorks deciders, and `certificate FlowWorks --to in_game` now reads **OK**. The fix is published at `0995cb276c` and the closed ledger at `7ef82b5dd6` [measured].",
+    "line": 662
+   },
+   {
+    "who": "agent",
+    "text": "Found a real stall: 30 reads over 15,000 ticks, same job, same square, gravel in hand, no fill. That points at the mod's fill job driver. Reading it.",
+    "line": 1649
+   },
+   {
+    "who": "agent",
+    "text": "Visit 6 on game b ran all its checks but did not meet the exit: **6 of 9 PASS, `sc_hung_bridge` FAIL, 2 UNMEASURED** [measured]. FlowWorks was at 65c45b6e98 on the 13-mod tier, which has all five DLC.",
+    "line": 1792
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 cleared its in-game certificate after recording four owed decider red runs and fixing decider read-set and red-seen pipeline defects, then ran Stage 6 acceptance visit 6 on game b with 6 of 9 checks passing but exit not met due to two filed sc_hung_bridge mod faults and two unmeasured checks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:03:48-0800",
+ "seconds": 72.7,
+ "state": "good"
+}

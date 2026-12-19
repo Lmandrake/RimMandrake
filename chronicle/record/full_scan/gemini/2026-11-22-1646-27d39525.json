@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-1646-27d39525",
+ "record_path": "conversations/2026-11-22-1646-27d39525.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:22:44-0800",
+   "seconds": 52.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5ab024123bd2e4285fb46d5f611652d8092b31ddab251545647669ce42bd85ae",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Writing the permanent fix (reader takes `owner` too, test first), then checking whether the dispatcher has a command that re-reads this one open road back.\",\n      \"line\": 185\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The publish refused: my change turned `selftest_calibration_rows_current.py` red. Reading why; my waiter is also stopped.\",\n      \"line\": 256\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I sent Pyrelands back to Stage 6 (In-game acceptance) for fixes. Visit 6 launches once the three items below are closed. Everything is published (last publish `da4e081808`) and my item is closed at `4eca75fb66`.\",\n      \"line\": 277\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands visit 5 steward routing\",\n    \"Maturation pipeline owner field bug\",\n    \"Refiling missed grass foil item\",\n    \"Recalibrating maturation_advance brief hash\",\n    \"Auditing Pyrelands in-game acceptance checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_FIVE_FAILURES_BACK.det (your cwd).\",\n    \"line\": 99\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fixing the reader helps visits from now on, but this road back's cited list was read at my launch. Checking how a caused-by link gets read, so the grass item joins this road back too.\",\n      \"line\": 174\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The publish refused: my change turned `selftest_calibration_rows_current.py` red. Reading why; my waiter is also stopped.\",\n      \"line\": 256\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I sent Pyrelands back to Stage 6 (In-game acceptance) for fixes. Visit 6 launches once the three items below are closed. Everything is published (last publish `da4e081808`) and my item is closed at `4eca75fb66`.\",\n      \"line\": 277\n    }\n  ],\n  \"project_state\": \"The Pyrelands mod is in Stage 6 in-game acceptance where visit 5 passed 32 of 35 checks with no mod faults but was routed back for visit 6 over three unmeasured harness or scene items leaving five bars undecided, while an automated steward handled the routing and fixed a pipeline bug where visit routing skipped owner-only items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0c525fb414a5d0f635488df72a584ee546f2c93b7ff90b33d40eada1811b1069",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the permanent fix (reader takes `owner` too, test first), then checking whether the dispatcher has a command that re-reads this one open road back.",
+    "line": 185
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish refused: my change turned `selftest_calibration_rows_current.py` red. Reading why; my waiter is also stopped.",
+    "line": 256
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I sent Pyrelands back to Stage 6 (In-game acceptance) for fixes. Visit 6 launches once the three items below are closed. Everything is published (last publish `da4e081808`) and my item is closed at `4eca75fb66`.",
+    "line": 277
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands visit 5 steward routing",
+   "Maturation pipeline owner field bug",
+   "Refiling missed grass foil item",
+   "Recalibrating maturation_advance brief hash",
+   "Auditing Pyrelands in-game acceptance checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_FIVE_FAILURES_BACK.det (your cwd).",
+   "line": 99
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fixing the reader helps visits from now on, but this road back's cited list was read at my launch. Checking how a caused-by link gets read, so the grass item joins this road back too.",
+    "line": 174
+   },
+   {
+    "who": "agent",
+    "text": "The publish refused: my change turned `selftest_calibration_rows_current.py` red. Reading why; my waiter is also stopped.",
+    "line": 256
+   },
+   {
+    "who": "agent",
+    "text": "I sent Pyrelands back to Stage 6 (In-game acceptance) for fixes. Visit 6 launches once the three items below are closed. Everything is published (last publish `da4e081808`) and my item is closed at `4eca75fb66`.",
+    "line": 277
+   }
+  ],
+  "project_state": "The Pyrelands mod is in Stage 6 in-game acceptance where visit 5 passed 32 of 35 checks with no mod faults but was routed back for visit 6 over three unmeasured harness or scene items leaving five bars undecided, while an automated steward handled the routing and fixed a pipeline bug where visit routing skipped owner-only items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:22:44-0800",
+ "seconds": 52.2,
+ "state": "good"
+}

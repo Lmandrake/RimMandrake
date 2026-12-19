@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-2322-1234f424",
+ "record_path": "conversations/2026-11-22-2322-1234f424.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:42:34-0800",
+   "seconds": 75.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "956ac83a580f7ef42843625a11d072f0f3ce4fe0c65e4c9ab752748c329d2190",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Green. Writing a progress note, then updating the other readers of the old cap (ops_watch, its rules and mutants, scratch_reap sanity, selftest_scratch_clone).\",\n      \"line\": 139\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Found and filed:** Operations' disk check has been killed at its 15 s time limit on every run since 11:02 AM PST. So `disk.pool_breach` has been blind all afternoon (since 1:11 PM PST). Filed as `RIMMANDRAKE_UNBLIND_OPS_DISK_FAMILY_TWENTY_OVERRUNS_STRAIGHT`, with a profile in its note.\",\n      \"line\": 359\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Fix:** reuse now strips those leftovers out. The Pyrelands site and play scripts now write the Saves copy to agent storage, outside the clone. On a real clone grown with real leftovers, reuse brought it from 13.83 GB to 4.5 GB. [measured]\",\n      \"line\": 351\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"clone pool disk cap\",\n    \"reused clone bloat diagnosis\",\n    \"free disk space floor\",\n    \"reaping leftover agent clones\",\n    \"blind ops disk alarm\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Detached pipeline-repair run of the Conductor; the other two turns are background task notifications.\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found the biggest grower: a whole copy of the game's Saves folder (585 `.rws`, 7 GB) written into each clone's `Transient/modcheck/<mod>/sites/saves_backup_1`. Locating the writer.\",\n      \"line\": 79\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All three planted faults go red; restored code passes. Publishing.\",\n      \"line\": 206\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Fix:** reuse now strips those leftovers out. The Pyrelands site and play scripts now write the Saves copy to agent storage, outside the clone. On a real clone grown with real leftovers, reuse brought it from 13.83 GB to 4.5 GB. [measured]\",\n      \"line\": 351\n    }\n  ],\n  \"project_state\": \"The project's automated agent pipeline was running many parallel clones on active RimWorld mod work (such as Pyrelands and Flowworks) when reused-clone bloat tripped its 80 GB pool cap, which this detached run fixed with reuse cleanup and a 210 GB free-disk floor while finding that the Operations disk monitor was timing out.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "09d9de46347ec3ad7696a99837c2dbfc2d9307549e338bcd197260dcd61c3499",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Green. Writing a progress note, then updating the other readers of the old cap (ops_watch, its rules and mutants, scratch_reap sanity, selftest_scratch_clone).",
+    "line": 139
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Found and filed:** Operations' disk check has been killed at its 15 s time limit on every run since 11:02 AM PST. So `disk.pool_breach` has been blind all afternoon (since 1:11 PM PST). Filed as `RIMMANDRAKE_UNBLIND_OPS_DISK_FAMILY_TWENTY_OVERRUNS_STRAIGHT`, with a profile in its note.",
+    "line": 359
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Fix:** reuse now strips those leftovers out. The Pyrelands site and play scripts now write the Saves copy to agent storage, outside the clone. On a real clone grown with real leftovers, reuse brought it from 13.83 GB to 4.5 GB. [measured]",
+    "line": 351
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "clone pool disk cap",
+   "reused clone bloat diagnosis",
+   "free disk space floor",
+   "reaping leftover agent clones",
+   "blind ops disk alarm"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Detached pipeline-repair run of the Conductor; the other two turns are background task notifications.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found the biggest grower: a whole copy of the game's Saves folder (585 `.rws`, 7 GB) written into each clone's `Transient/modcheck/<mod>/sites/saves_backup_1`. Locating the writer.",
+    "line": 79
+   },
+   {
+    "who": "agent",
+    "text": "All three planted faults go red; restored code passes. Publishing.",
+    "line": 206
+   },
+   {
+    "who": "agent",
+    "text": "- **Fix:** reuse now strips those leftovers out. The Pyrelands site and play scripts now write the Saves copy to agent storage, outside the clone. On a real clone grown with real leftovers, reuse brought it from 13.83 GB to 4.5 GB. [measured]",
+    "line": 351
+   }
+  ],
+  "project_state": "The project's automated agent pipeline was running many parallel clones on active RimWorld mod work (such as Pyrelands and Flowworks) when reused-clone bloat tripped its 80 GB pool cap, which this detached run fixed with reuse cleanup and a 210 GB free-disk floor while finding that the Operations disk monitor was timing out."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:42:34-0800",
+ "seconds": 75.5,
+ "state": "good"
+}

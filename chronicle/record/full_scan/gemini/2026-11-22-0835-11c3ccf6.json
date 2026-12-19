@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0835-11c3ccf6",
+ "record_path": "conversations/2026-11-22-0835-11c3ccf6.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:07:28-0800",
+   "seconds": 65.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e40fc0c420d544ff9a019681b2c208b41b2f8c2ec2f9ecc542582108e88b64ec",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red on the planted fault: 0.578 over two checks against the 0.4 bound. Restoring the real rule and wiring both call sites.\", \"line\": 122},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"`./publish` refused my fix twice. It runs its whole-tree checks before it rebases, and my clone was 19 commits behind, so it checked ledger lines that origin had already restored. Its refusal pointed at the ledger, but the real repair was `./sync`.\", \"line\": 203},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the FlowWorks solid-deck fire bug and closed `RIMMANDRAKE_DECIDE_FLOWWORKS_SOLID_DECK_LOW_CHANCE_SATURATES_IN_ONE_BURN` at `496604468f`. Ledger landed at `34a347c80d` (01:00 PST).\", \"line\": 197}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks solid deck fire fix\",\n  \"one roll per burn exposure\",\n  \"offline fire acceptance testing\",\n  \"publish script stale HEAD defect\",\n  \"Stage 6 live check deferral\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DECIDE_FLOWWORKS_SOLID_DECK_LOW_CHANCE_SATURATES_IN_ONE_BURN.det (your cwd).\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"129/129 green: worst solid-deck chance over one burn 0.350 (limit 0.4), 40 cases; grate 1.000. Now the real mod build (the selftest does not compile `RM_LiquidFire.cs`).\",\n   \"line\": 142\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"My clone was 19 commits behind origin, and `./publish` runs its tree check on my own stale HEAD. Syncing the clone first.\",\n   \"line\": 174\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I fixed the FlowWorks solid-deck fire bug and closed `RIMMANDRAKE_DECIDE_FLOWWORKS_SOLID_DECK_LOW_CHANCE_SATURATES_IN_ONE_BURN` at `496604468f`. Ledger landed at `34a347c80d` (01:00 PST).\",\n   \"line\": 197\n  }\n ],\n \"project_state\": \"The FlowWorks mod is undergoing automated road-back bugfixing within an offline-tested, ledger-tracked pipeline, with this solid-deck fire bug fixed and closed offline while its Stage 6 live check remains unrun and a publish-script stale-HEAD defect has been filed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3b452952f08ac2dd3730f9c7ecbde5f045fccc75440ce324a31730a03c5fdfa7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the planted fault: 0.578 over two checks against the 0.4 bound. Restoring the real rule and wiring both call sites.",
+    "line": 122
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`./publish` refused my fix twice. It runs its whole-tree checks before it rebases, and my clone was 19 commits behind, so it checked ledger lines that origin had already restored. Its refusal pointed at the ledger, but the real repair was `./sync`.",
+    "line": 203
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the FlowWorks solid-deck fire bug and closed `RIMMANDRAKE_DECIDE_FLOWWORKS_SOLID_DECK_LOW_CHANCE_SATURATES_IN_ONE_BURN` at `496604468f`. Ledger landed at `34a347c80d` (01:00 PST).",
+    "line": 197
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 40,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks solid deck fire fix",
+   "one roll per burn exposure",
+   "offline fire acceptance testing",
+   "publish script stale HEAD defect",
+   "Stage 6 live check deferral"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DECIDE_FLOWWORKS_SOLID_DECK_LOW_CHANCE_SATURATES_IN_ONE_BURN.det (your cwd).",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "129/129 green: worst solid-deck chance over one burn 0.350 (limit 0.4), 40 cases; grate 1.000. Now the real mod build (the selftest does not compile `RM_LiquidFire.cs`).",
+    "line": 142
+   },
+   {
+    "who": "agent",
+    "text": "My clone was 19 commits behind origin, and `./publish` runs its tree check on my own stale HEAD. Syncing the clone first.",
+    "line": 174
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the FlowWorks solid-deck fire bug and closed `RIMMANDRAKE_DECIDE_FLOWWORKS_SOLID_DECK_LOW_CHANCE_SATURATES_IN_ONE_BURN` at `496604468f`. Ledger landed at `34a347c80d` (01:00 PST).",
+    "line": 197
+   }
+  ],
+  "project_state": "The FlowWorks mod is undergoing automated road-back bugfixing within an offline-tested, ledger-tracked pipeline, with this solid-deck fire bug fixed and closed offline while its Stage 6 live check remains unrun and a publish-script stale-HEAD defect has been filed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:07:28-0800",
+ "seconds": 65.0,
+ "state": "good"
+}

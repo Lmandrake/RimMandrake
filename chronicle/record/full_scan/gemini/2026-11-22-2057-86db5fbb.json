@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-2057-86db5fbb",
+ "record_path": "conversations/2026-11-22-2057-86db5fbb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:33:52-0800",
+   "seconds": 103.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "30ec87bb3f8cca884c6816d9e2235a90d9d6d7a9ec8e2e872aaae62e52a5f5a7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Acceptance test passes 7/7 on the fix, but the 70%-cover row passes with only 0.02 to spare (0.30 against 0.32), so I'm sweeping densely around that worst case before trusting it.\", \"line\": 116},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The DLL was built before my later kernel edits (carried-at grid, bare-passing ray), so I'm rebuilding it now.\", \"line\": 130},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Acceptance test passes 7/7 on the fix, but the 70%-cover row passes with only 0.02 to spare (0.30 against 0.32), so I'm sweeping densely around that worst case before trusting it.\", \"line\": 116}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 5,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands fire trail widening fix\",\n  \"CarryPlan fuzzing and gap measurements\",\n  \"dense sweep of tail cases\",\n  \"Pyrelands mod DLL rebuild\",\n  \"fresh reader review before publishing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_WIDEN_PYRE_FIRE_TRAILS_RUN_AS_RULER_STRAIGHT_LANES.det (your cwd).\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Acceptance test passes 7/7 on the fix, but the 70%-cover row passes with only 0.02 to spare (0.30 against 0.32), so I'm sweeping densely around that worst case before trusting it.\",\n   \"line\": 116\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The DLL was built before my later kernel edits (carried-at grid, bare-passing ray), so I'm rebuilding it now.\",\n   \"line\": 130\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Lessons filed; the Pyrelands changelog has no unreleased section (it tracks `modVersion`), so I'm leaving it alone. Waiting on the fresh reader before publishing.\",\n   \"line\": 150\n  }\n ],\n \"project_state\": \"The Pyrelands mod's ruler-straight fire-trail defect has been fixed offline with kernel edits, fuzzing, dense tail-case sweeps, and a rebuilt DLL, and is waiting on a fresh-reader review before publishing and closing the road-back item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c427668acb719e96120b124c21c77419683cb841114b51a6f0218067fb3b4909",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Acceptance test passes 7/7 on the fix, but the 70%-cover row passes with only 0.02 to spare (0.30 against 0.32), so I'm sweeping densely around that worst case before trusting it.",
+    "line": 116
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The DLL was built before my later kernel edits (carried-at grid, bare-passing ray), so I'm rebuilding it now.",
+    "line": 130
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Acceptance test passes 7/7 on the fix, but the 70%-cover row passes with only 0.02 to spare (0.30 against 0.32), so I'm sweeping densely around that worst case before trusting it.",
+    "line": 116
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 50,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands fire trail widening fix",
+   "CarryPlan fuzzing and gap measurements",
+   "dense sweep of tail cases",
+   "Pyrelands mod DLL rebuild",
+   "fresh reader review before publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_WIDEN_PYRE_FIRE_TRAILS_RUN_AS_RULER_STRAIGHT_LANES.det (your cwd).",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Acceptance test passes 7/7 on the fix, but the 70%-cover row passes with only 0.02 to spare (0.30 against 0.32), so I'm sweeping densely around that worst case before trusting it.",
+    "line": 116
+   },
+   {
+    "who": "agent",
+    "text": "The DLL was built before my later kernel edits (carried-at grid, bare-passing ray), so I'm rebuilding it now.",
+    "line": 130
+   },
+   {
+    "who": "agent",
+    "text": "Lessons filed; the Pyrelands changelog has no unreleased section (it tracks `modVersion`), so I'm leaving it alone. Waiting on the fresh reader before publishing.",
+    "line": 150
+   }
+  ],
+  "project_state": "The Pyrelands mod's ruler-straight fire-trail defect has been fixed offline with kernel edits, fuzzing, dense tail-case sweeps, and a rebuilt DLL, and is waiting on a fresh-reader review before publishing and closing the road-back item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:33:52-0800",
+ "seconds": 103.3,
+ "state": "good"
+}

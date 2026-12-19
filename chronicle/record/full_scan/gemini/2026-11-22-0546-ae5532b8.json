@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0546-ae5532b8",
+ "record_path": "conversations/2026-11-22-0546-ae5532b8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:00:32-0800",
+   "seconds": 65.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1314fe267de41413cc770ce100ca17e46df4a4bbcc44a4b771cdff760181e548",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Certificate was refused only on stale build stamps after the judge's own test edits; reran it, now OK. Next: checking the judge's test diffs for weakened assertions, then advancing.\", \"line\": 134},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, Pyrelands has moved from the blind challenge (Stages 4 and 5) to in-game acceptance (Stage 6). The advance landed as `5c1378f245` and the item is closed (ledger close landed as `0ccfec9b45`).\", \"line\": 150}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands maturation steward run\",\n    \"Blind challenge cycle 5 exit\",\n    \"Pre-judge certificate stale stamps\",\n    \"Judge test diff audit\",\n    \"Advancing Pyrelands to Stage 6\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CONFIRM_PYRELANDS_CYCLE_FIVE_EXIT_MET.det (your cwd).\",\n    \"line\": 94\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Certificate was refused only on stale build stamps after the judge's own test edits; reran it, now OK. Next: checking the judge's test diffs for weakened assertions, then advancing.\",\n      \"line\": 134\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Judge's test edits add checks or scope a decider to its own mod (the bare run is unchanged); none weakened. Advancing.\",\n      \"line\": 141\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, Pyrelands has moved from the blind challenge (Stages 4 and 5) to in-game acceptance (Stage 6). The advance landed as `5c1378f245` and the item is closed (ledger close landed as `0ccfec9b45`).\",\n      \"line\": 150\n    }\n  ],\n  \"project_state\": \"Pyrelands cleared blind challenge cycle 5 with all six offline bars passing and advanced to Stage 6 in-game acceptance, where 17 live bars and three missed ashwallow burrowing faults remain to be checked.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "25b85ae06e077c38d2c7d8c245bab3ac4a3f65891f912876c01eedd2b35affe4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Certificate was refused only on stale build stamps after the judge's own test edits; reran it, now OK. Next: checking the judge's test diffs for weakened assertions, then advancing.",
+    "line": 134
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, Pyrelands has moved from the blind challenge (Stages 4 and 5) to in-game acceptance (Stage 6). The advance landed as `5c1378f245` and the item is closed (ledger close landed as `0ccfec9b45`).",
+    "line": 150
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands maturation steward run",
+   "Blind challenge cycle 5 exit",
+   "Pre-judge certificate stale stamps",
+   "Judge test diff audit",
+   "Advancing Pyrelands to Stage 6"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CONFIRM_PYRELANDS_CYCLE_FIVE_EXIT_MET.det (your cwd).",
+   "line": 94
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Certificate was refused only on stale build stamps after the judge's own test edits; reran it, now OK. Next: checking the judge's test diffs for weakened assertions, then advancing.",
+    "line": 134
+   },
+   {
+    "who": "agent",
+    "text": "Judge's test edits add checks or scope a decider to its own mod (the bare run is unchanged); none weakened. Advancing.",
+    "line": 141
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, Pyrelands has moved from the blind challenge (Stages 4 and 5) to in-game acceptance (Stage 6). The advance landed as `5c1378f245` and the item is closed (ledger close landed as `0ccfec9b45`).",
+    "line": 150
+   }
+  ],
+  "project_state": "Pyrelands cleared blind challenge cycle 5 with all six offline bars passing and advanced to Stage 6 in-game acceptance, where 17 live bars and three missed ashwallow burrowing faults remain to be checked."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:00:32-0800",
+ "seconds": 65.9,
+ "state": "good"
+}

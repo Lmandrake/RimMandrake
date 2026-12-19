@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-2345-e78767ad",
+ "record_path": "conversations/2026-11-22-2345-e78767ad.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:45:23-0800",
+   "seconds": 79.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dd7c09c9cd8055de47e184ba7b9294f7d4de7a1ac3e08a40d3764d525b87529b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"6/6, including the live ledger: the Modern slot now prefills to the shipped white tank. Rebuilding the sheet once more (removing the decisions file first, in its own call).\", \"line\": 457},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The signal came from my own last command. I killed every process whose command line matched `serve_gated`. That matched my own `claude -p` process, because the brief text in its command line names `serve_gated.py`. It was not a system failure. Re-claiming, then recovering the work.\", \"line\": 390},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the seven new tank designs are on the review sheet: real generations, not repaints. The judge kept all seven, and nothing is installed.\", \"line\": 649}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks tank sprite generation\",\n  \"GPT visual judging and redos\",\n  \"art_sheet.py prefill bug fix\",\n  \"self-kill recovery from orphan bundle\",\n  \"review sheet serving and pool clones\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are automated detached-helper briefs (initial launch and exit-143 restart); line 31 states 'You are a DETACHED helper: you run in your own systemd unit, outside any window'.\",\n  \"line\": 31\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The signal came from my own last command. I killed every process whose command line matched `serve_gated`. That matched my own `claude -p` process, because the brief text in its command line names `serve_gated.py`. It was not a system failure. Re-claiming, then recovering the work.\",\n   \"line\": 390\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Still prefilled I. My synthetic test didn't follow the real path: the install keep has an empty `subject_key`, so `subject_rulings()` never passes it to `prefill_for`. Looking at the index.\",\n   \"line\": 443\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the seven new tank designs are on the review sheet: real generations, not repaints. The judge kept all seven, and nothing is installed.\",\n   \"line\": 649\n  }\n ],\n \"project_state\": \"The project has working autonomous sprite-generation, judging, and review-sheet infrastructure—with seven new GPT-approved FlowWorks tank options published and live for owner selection—while still fixing pipeline defects like sheet prefill logic and pool-clone pinning.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b5c9df042a7cc63e64f119a0e4e9bb920a154e763e2843e366c15fa9046c34f7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "6/6, including the live ledger: the Modern slot now prefills to the shipped white tank. Rebuilding the sheet once more (removing the decisions file first, in its own call).",
+    "line": 457
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The signal came from my own last command. I killed every process whose command line matched `serve_gated`. That matched my own `claude -p` process, because the brief text in its command line names `serve_gated.py`. It was not a system failure. Re-claiming, then recovering the work.",
+    "line": 390
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the seven new tank designs are on the review sheet: real generations, not repaints. The judge kept all seven, and nothing is installed.",
+    "line": 649
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 15,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks tank sprite generation",
+   "GPT visual judging and redos",
+   "art_sheet.py prefill bug fix",
+   "self-kill recovery from orphan bundle",
+   "review sheet serving and pool clones"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated detached-helper briefs (initial launch and exit-143 restart); line 31 states 'You are a DETACHED helper: you run in your own systemd unit, outside any window'.",
+   "line": 31
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The signal came from my own last command. I killed every process whose command line matched `serve_gated`. That matched my own `claude -p` process, because the brief text in its command line names `serve_gated.py`. It was not a system failure. Re-claiming, then recovering the work.",
+    "line": 390
+   },
+   {
+    "who": "agent",
+    "text": "Still prefilled I. My synthetic test didn't follow the real path: the install keep has an empty `subject_key`, so `subject_rulings()` never passes it to `prefill_for`. Looking at the index.",
+    "line": 443
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the seven new tank designs are on the review sheet: real generations, not repaints. The judge kept all seven, and nothing is installed.",
+    "line": 649
+   }
+  ],
+  "project_state": "The project has working autonomous sprite-generation, judging, and review-sheet infrastructure—with seven new GPT-approved FlowWorks tank options published and live for owner selection—while still fixing pipeline defects like sheet prefill logic and pool-clone pinning."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:45:23-0800",
+ "seconds": 79.1,
+ "state": "good"
+}

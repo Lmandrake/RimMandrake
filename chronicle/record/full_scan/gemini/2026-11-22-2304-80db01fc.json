@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-2304-80db01fc",
+ "record_path": "conversations/2026-11-22-2304-80db01fc.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:38:36-0800",
+   "seconds": 65.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9986ca3d958c44d13fcdab05df2d4dd0c91958e3bbb5a8f4e62e3a78171ec510",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Clean build, 0 errors. Publishing the code: drawbridge prune, pit rescue, static-cache guard.\", \"line\": 620},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The red run never got a verdict: copying the source to the D: build stage timed out at 600 s (the drive is busy). Retrying it.\", \"line\": 481},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the FlowWorks clean-house is done. Three current-version fixes are built and landed; the rest of the 0.1.0 build list is left open for the next session.\", \"line\": 648}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks open ticket sweep\",\n  \"Bulk ledger triage and merging\",\n  \"Drawbridge one-leaf prune\",\n  \"Stranded colonist pit rescue fix\",\n  \"Raider static-cache clearing on load\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SWEEP_FLOWWORKS_TICKETS_MERGE_TO_MODERN_BUILD_THE_VALUABLE.det (your cwd).\",\n  \"line\": 49\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Let's clean up all this crap. Please do that now. Find. Adjudicate. Eradicate the stale. Merge the modern. Apply/build them RIGHT NOW if they're valuable, after adjudicating if they are part of the current or next version. Clean house on advancing mods please!\",\n   \"line\": 17\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The shell quoting broke on reasons containing parentheses and backticks, so some writes did not run. Switching to a Python runner and re-running whatever is still open.\",\n   \"line\": 296\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the FlowWorks clean-house is done. Three current-version fixes are built and landed; the rest of the 0.1.0 build list is left open for the next session.\",\n   \"line\": 648\n  }\n ],\n \"project_state\": \"FlowWorks had just failed its 2026-11-22 walk amid an unswept backlog of 417 open tickets; this detached run triaged and merged the queue into modern 0.1.0 and 0.2.0 tickets and landed three test-first fixes, leaving the remaining 0.1.0 build list, live-game checks, and eight owner decisions for follow-up.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c845a33bfe88291a410997be520d50043bbc02b7b8fbbe7eaae06394ec209dd9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Clean build, 0 errors. Publishing the code: drawbridge prune, pit rescue, static-cache guard.",
+    "line": 620
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The red run never got a verdict: copying the source to the D: build stage timed out at 600 s (the drive is busy). Retrying it.",
+    "line": 481
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the FlowWorks clean-house is done. Three current-version fixes are built and landed; the rest of the 0.1.0 build list is left open for the next session.",
+    "line": 648
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 20,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks open ticket sweep",
+   "Bulk ledger triage and merging",
+   "Drawbridge one-leaf prune",
+   "Stranded colonist pit rescue fix",
+   "Raider static-cache clearing on load"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SWEEP_FLOWWORKS_TICKETS_MERGE_TO_MODERN_BUILD_THE_VALUABLE.det (your cwd).",
+   "line": 49
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Let's clean up all this crap. Please do that now. Find. Adjudicate. Eradicate the stale. Merge the modern. Apply/build them RIGHT NOW if they're valuable, after adjudicating if they are part of the current or next version. Clean house on advancing mods please!",
+    "line": 17
+   },
+   {
+    "who": "agent",
+    "text": "The shell quoting broke on reasons containing parentheses and backticks, so some writes did not run. Switching to a Python runner and re-running whatever is still open.",
+    "line": 296
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the FlowWorks clean-house is done. Three current-version fixes are built and landed; the rest of the 0.1.0 build list is left open for the next session.",
+    "line": 648
+   }
+  ],
+  "project_state": "FlowWorks had just failed its 2026-11-22 walk amid an unswept backlog of 417 open tickets; this detached run triaged and merged the queue into modern 0.1.0 and 0.2.0 tickets and landed three test-first fixes, leaving the remaining 0.1.0 build list, live-game checks, and eight owner decisions for follow-up."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:38:36-0800",
+ "seconds": 65.6,
+ "state": "good"
+}

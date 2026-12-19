@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-1122-d094adb1",
+ "record_path": "conversations/2026-11-22-1122-d094adb1.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:15:36-0800",
+   "seconds": 116.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "93c05cd80baaefffe4ade35263a8a4aa207994948f2be8eca368e6260376ef8e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The fixer reports red 8 of 17 on the old code and green 17 of 17 on the fix. Checking it myself: the new test at HEAD, and the real command against ArchBig, which should now refuse.\", \"line\": 2066},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A new live run, on ArchBig, for the pit floor tint item. The previous run's three helpers died with it, so I'm first checking what landed and what the item's notes say.\", \"line\": 2035},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"FlowWorks has moved from Stage 6 (in-game acceptance) to Stage 7 (walk brief). I read the visit 7 record myself and it supports the program's \\\"exit met\\\" reading; the move is published as `192f9e1085`, and the item is closed and published as `ad3d86e4ed`.\", \"line\": 713}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks Stage 6 steward sign-off\",\n  \"Advancing FlowWorks to walk brief\",\n  \"Parallel FlowWorks road-back bug fixes\",\n  \"Killed background subagents on exit\",\n  \"Fixing bridge take ignoring pipe off\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"All four Lukas turns are program-generated detached-helper briefs or a task-notification (\\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\").\",\n  \"line\": 623\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"FlowWorks has moved from Stage 6 (in-game acceptance) to Stage 7 (walk brief). I read the visit 7 record myself and it supports the program's \\\"exit met\\\" reading; the move is published as `192f9e1085`, and the item is closed and published as `ad3d86e4ed`.\",\n   \"line\": 713\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A new live run, on ArchBig, for the pit floor tint item. The previous run's three helpers died with it, so I'm first checking what landed and what the item's notes say.\",\n   \"line\": 2035\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I could not run the pit floor tint sitting tonight because no game was free. I fixed a pipeline defect I found on the way: `rimflow bridge take` let me take ArchBig while your hold on it stood.\",\n   \"line\": 2081\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 cleared Stage 6 visit 7 to advance to the Stage 7 walk brief before returning to in-game road-back fixes, where only the MinifiedThing fix landed before the parallel helper run died, live pit-floor-tint testing waited on busy ArchBig (held for a Gimme Some Slack look) and ArchSmall (running Pyrelands visit 6), and a pipeline defect where bridge take ignored pipe-off holds was fixed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3dfe989db9614c3d5dd64938b8a2d4720b3791523ebcd51f3e3d8cdf9391b3ab",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The fixer reports red 8 of 17 on the old code and green 17 of 17 on the fix. Checking it myself: the new test at HEAD, and the real command against ArchBig, which should now refuse.",
+    "line": 2066
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A new live run, on ArchBig, for the pit floor tint item. The previous run's three helpers died with it, so I'm first checking what landed and what the item's notes say.",
+    "line": 2035
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "FlowWorks has moved from Stage 6 (in-game acceptance) to Stage 7 (walk brief). I read the visit 7 record myself and it supports the program's \"exit met\" reading; the move is published as `192f9e1085`, and the item is closed and published as `ad3d86e4ed`.",
+    "line": 713
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 25,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks Stage 6 steward sign-off",
+   "Advancing FlowWorks to walk brief",
+   "Parallel FlowWorks road-back bug fixes",
+   "Killed background subagents on exit",
+   "Fixing bridge take ignoring pipe off"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All four Lukas turns are program-generated detached-helper briefs or a task-notification (\"You are a DETACHED helper: you run in your own systemd unit, outside any window\").",
+   "line": 623
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "FlowWorks has moved from Stage 6 (in-game acceptance) to Stage 7 (walk brief). I read the visit 7 record myself and it supports the program's \"exit met\" reading; the move is published as `192f9e1085`, and the item is closed and published as `ad3d86e4ed`.",
+    "line": 713
+   },
+   {
+    "who": "agent",
+    "text": "A new live run, on ArchBig, for the pit floor tint item. The previous run's three helpers died with it, so I'm first checking what landed and what the item's notes say.",
+    "line": 2035
+   },
+   {
+    "who": "agent",
+    "text": "I could not run the pit floor tint sitting tonight because no game was free. I fixed a pipeline defect I found on the way: `rimflow bridge take` let me take ArchBig while your hold on it stood.",
+    "line": 2081
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 cleared Stage 6 visit 7 to advance to the Stage 7 walk brief before returning to in-game road-back fixes, where only the MinifiedThing fix landed before the parallel helper run died, live pit-floor-tint testing waited on busy ArchBig (held for a Gimme Some Slack look) and ArchSmall (running Pyrelands visit 6), and a pipeline defect where bridge take ignored pipe-off holds was fixed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:15:36-0800",
+ "seconds": 116.6,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-1824-bd1e82ef",
+ "record_path": "conversations/2026-11-22-1824-bd1e82ef.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:25:21-0800",
+   "seconds": 60.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d06da81da22c98bdfc072d669525eb8442979b602353a277359a0e6fe4eda0c5",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**Why it fired again:** A different mod paused. The earlier GimmeSomeSlack pause is still fixed. This time Pyrelands stopped itself: it has used all 20 of its automatic fixer runs, and 20 is the most allowed. The Conductor raised that limit from 12 to 20 on 11-21 at 6:06 PM PST.\",\n      \"line\": 291\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow operations incident triage\",\n    \"Pyrelands automatic fixer-run cap\",\n    \"Conductor limit-raise proposal\",\n    \"Overdue maturation hand acts\",\n    \"Incident re-ack and graded notes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795371851]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands (the one advancing biome mod) is now the paused mod: a cap of 20 automatic fixer runs was hit. Checking whether that's a real stop or a pipeline defect.\",\n      \"line\": 250\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Six of the eight fixer runs since the 11-21 raise closed their items, so this is progress, not churn. I'll send a raise proposal to the Conductor (owner-only route) and re-ack.\",\n      \"line\": 264\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Incident `maturation-20261121225203` is not fixed. It now waits on a decision from the Conductor, not on a code fault.\",\n      \"line\": 289\n    }\n  ],\n  \"project_state\": \"The RimFlow autonomous maturation pipeline is running under green account runway with GimmeSomeSlack unpaused, while the advancing Pyrelands biome mod is paused after exhausting its 20 automatic fixer runs (with 6 of the last 8 closing items) and an open incident awaits Conductor decisions on raising the fixer cap and folding 9 overdue hand acts.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f3f7648c427115781cbc9ca2e5beb6078cb86b491556dbde0bcb1eff9223a89a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Why it fired again:** A different mod paused. The earlier GimmeSomeSlack pause is still fixed. This time Pyrelands stopped itself: it has used all 20 of its automatic fixer runs, and 20 is the most allowed. The Conductor raised that limit from 12 to 20 on 11-21 at 6:06 PM PST.",
+    "line": 291
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow operations incident triage",
+   "Pyrelands automatic fixer-run cap",
+   "Conductor limit-raise proposal",
+   "Overdue maturation hand acts",
+   "Incident re-ack and graded notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795371851]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Pyrelands (the one advancing biome mod) is now the paused mod: a cap of 20 automatic fixer runs was hit. Checking whether that's a real stop or a pipeline defect.",
+    "line": 250
+   },
+   {
+    "who": "agent",
+    "text": "Six of the eight fixer runs since the 11-21 raise closed their items, so this is progress, not churn. I'll send a raise proposal to the Conductor (owner-only route) and re-ack.",
+    "line": 264
+   },
+   {
+    "who": "agent",
+    "text": "Incident `maturation-20261121225203` is not fixed. It now waits on a decision from the Conductor, not on a code fault.",
+    "line": 289
+   }
+  ],
+  "project_state": "The RimFlow autonomous maturation pipeline is running under green account runway with GimmeSomeSlack unpaused, while the advancing Pyrelands biome mod is paused after exhausting its 20 automatic fixer runs (with 6 of the last 8 closing items) and an open incident awaits Conductor decisions on raising the fixer cap and folding 9 overdue hand acts."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:25:21-0800",
+ "seconds": 60.8,
+ "state": "good"
+}

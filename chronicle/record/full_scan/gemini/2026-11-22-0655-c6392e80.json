@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0655-c6392e80",
+ "record_path": "conversations/2026-11-22-0655-c6392e80.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:04:25-0800",
+   "seconds": 45.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7329dc3cfa112a29f4fa2d95802c7c6fe6367b3e0c512324432a0a3e63f07dc9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The visit-6 plan was never wrong, so I changed no code. FlowWorks is switched back on.\", \"line\": 101}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks visit-6 plan investigation\",\n  \"planner change-detection verification\",\n  \"stale tree measurement diagnosis\",\n  \"re-enabling FlowWorks in pipeline\",\n  \"closing RimFlow ledger item\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_VISIT_PLAN_KEEPS_PASS_FOR_CHECK_WHOSE_CODE_CHANGED.det (your cwd).\",\n  \"line\": 36\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"On today's HEAD the plan already lists `sc_hole_prison` (9 checks to run, not 2). I'm now finding which commit changed that after the 10:52 PM reading.\",\n   \"line\": 80\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The visit-6 plan was never wrong, so I changed no code. FlowWorks is switched back on.\",\n   \"line\": 101\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Cause:** the 2-check reading (\\\"sc_hung_bridge, OL_OWNER_LOOK_READS\\\") was made on a tree that did not yet hold the fix commit 65c45b6e98. That commit landed at 10:25 PM. I re-ran the planner's change check against the visit-5 rows at several commits [measured]:\",\n   \"line\": 103\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is at Stage 6 in the automated RimFlow pipeline, newly switched back on so the next tick can launch in-game visit 6 after confirming the visit planner correctly schedules 9 checks including sc_hole_prison.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "92a31e984029c640400a7727114630b5924db6b567e36d4e4fc50daaaf291121",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The visit-6 plan was never wrong, so I changed no code. FlowWorks is switched back on.",
+    "line": 101
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit-6 plan investigation",
+   "planner change-detection verification",
+   "stale tree measurement diagnosis",
+   "re-enabling FlowWorks in pipeline",
+   "closing RimFlow ledger item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_VISIT_PLAN_KEEPS_PASS_FOR_CHECK_WHOSE_CODE_CHANGED.det (your cwd).",
+   "line": 36
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "On today's HEAD the plan already lists `sc_hole_prison` (9 checks to run, not 2). I'm now finding which commit changed that after the 10:52 PM reading.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "The visit-6 plan was never wrong, so I changed no code. FlowWorks is switched back on.",
+    "line": 101
+   },
+   {
+    "who": "agent",
+    "text": "**Cause:** the 2-check reading (\"sc_hung_bridge, OL_OWNER_LOOK_READS\") was made on a tree that did not yet hold the fix commit 65c45b6e98. That commit landed at 10:25 PM. I re-ran the planner's change check against the visit-5 rows at several commits [measured]:",
+    "line": 103
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is at Stage 6 in the automated RimFlow pipeline, newly switched back on so the next tick can launch in-game visit 6 after confirming the visit planner correctly schedules 9 checks including sc_hole_prison."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:04:25-0800",
+ "seconds": 45.6,
+ "state": "good"
+}

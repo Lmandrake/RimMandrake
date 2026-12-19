@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0017-d872312e",
+ "record_path": "conversations/2026-11-23-0017-d872312e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:48:53-0800",
+   "seconds": 58.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9b99597975310b23617eb00d135deaf917241603b69225f9f4774271ca1b3800",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red for the reported reason: the parent's start-up overwrote w0–w3 with w4's sign-in, and the mid-run guard overwrote w1–w4. Now the fix, starting with `codex_image.py`.\", \"line\": 113},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Both background calls hit the 10-minute background limit and were killed. Checking what landed.\", \"line\": 194},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the fix is done and the item is closed (`45184cd2`): no code copies a Codex sign-in between worker homes any more, and a new alarm checks every worker's sign-in every 15 minutes.\", \"line\": 242}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"art worker Codex sign-in isolation\",\n  \"removing auth.json copy sites\",\n  \"dead sign-in ops_watch alarm\",\n  \"test-first verification and boundary page\",\n  \"live artpiped daemon restart\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached helper of the Conductor; this brief carries the owner's authority.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red for the reported reason: the parent's start-up overwrote w0–w3 with w4's sign-in, and the mid-run guard overwrote w1–w4. Now the fix, starting with `codex_image.py`.\", \"line\": 113},\n  {\"who\": \"agent\", \"text\": \"Both background calls hit the 10-minute background limit and were killed. Checking what landed.\", \"line\": 194},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the fix is done and the item is closed (`45184cd2`): no code copies a Codex sign-in between worker homes any more, and a new alarm checks every worker's sign-in every 15 minutes.\", \"line\": 242}\n ],\n \"project_state\": \"The project's art pipeline has been fixed to stop copying Codex sign-in files between worker homes, with a live ops_watch alarm reporting zero bad sign-ins across five intact worker homes after a clean idle daemon restart.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "13f43f39ace24cb76c51f06feadee3d1018cb2ef32b17521763b685471b01185",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red for the reported reason: the parent's start-up overwrote w0–w3 with w4's sign-in, and the mid-run guard overwrote w1–w4. Now the fix, starting with `codex_image.py`.",
+    "line": 113
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both background calls hit the 10-minute background limit and were killed. Checking what landed.",
+    "line": 194
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the fix is done and the item is closed (`45184cd2`): no code copies a Codex sign-in between worker homes any more, and a new alarm checks every worker's sign-in every 15 minutes.",
+    "line": 242
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "art worker Codex sign-in isolation",
+   "removing auth.json copy sites",
+   "dead sign-in ops_watch alarm",
+   "test-first verification and boundary page",
+   "live artpiped daemon restart"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the Conductor; this brief carries the owner's authority.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red for the reported reason: the parent's start-up overwrote w0–w3 with w4's sign-in, and the mid-run guard overwrote w1–w4. Now the fix, starting with `codex_image.py`.",
+    "line": 113
+   },
+   {
+    "who": "agent",
+    "text": "Both background calls hit the 10-minute background limit and were killed. Checking what landed.",
+    "line": 194
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the fix is done and the item is closed (`45184cd2`): no code copies a Codex sign-in between worker homes any more, and a new alarm checks every worker's sign-in every 15 minutes.",
+    "line": 242
+   }
+  ],
+  "project_state": "The project's art pipeline has been fixed to stop copying Codex sign-in files between worker homes, with a live ops_watch alarm reporting zero bad sign-ins across five intact worker homes after a clean idle daemon restart."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:48:53-0800",
+ "seconds": 58.8,
+ "state": "good"
+}

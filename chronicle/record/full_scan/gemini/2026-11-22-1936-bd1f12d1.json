@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-1936-bd1f12d1",
+ "record_path": "conversations/2026-11-22-1936-bd1f12d1.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:27:24-0800",
+   "seconds": 50.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0ebe6d84f55971bc84db58e9c6194e083bcd5de46b89a085fb3356f78a045e43",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Real or not:** the alarm was real at the time. The 18:57Z and 19:17Z readings dropped to ESTIMATE while the login was down.\", \"line\": 204},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I acked the accounts incident `accounts-20261122184714` with a plan. The fix test failed, so I changed no code and filed no item.\", \"line\": 201}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"accounts login-expired incident triage\",\n    \"RimFlow Operations headless alarm run\",\n    \"account runway and burn check\",\n    \"acknowledging recovered ops_watch alarm\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795376194]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Checking the accounts emergency incident, which was opened at 18:47Z with its ack overdue. Its runway reading now looks recovered (2.21, MEASURED). I'm looking for how to acknowledge it.\", \"line\": 183},\n    {\"who\": \"agent\", \"text\": \"I acked the accounts incident `accounts-20261122184714` with a plan. The fix test failed, so I changed no code and filed no item.\", \"line\": 201},\n    {\"who\": \"agent\", \"text\": \"- **Now:** the lukas readings are MEASURED again at 19:33Z. Runway is 2.21 and 86% of the week is left. Burn is 0.52 %/h with 75.4 h to reset, so the fleet is not near its limit.\", \"line\": 205}\n  ],\n  \"project_state\": \"The RimFlow automated multi-role operations pipeline is running on main in the GREEN throttle band with healthy account runway (2.21, 86% of the week left) after a brief two-minute login-expired incident self-cleared.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "72d461324e61e9be0c656e7cfc14d3b1a50fc61af900f0009efec1906252e07f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Real or not:** the alarm was real at the time. The 18:57Z and 19:17Z readings dropped to ESTIMATE while the login was down.",
+    "line": 204
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I acked the accounts incident `accounts-20261122184714` with a plan. The fix test failed, so I changed no code and filed no item.",
+    "line": 201
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "accounts login-expired incident triage",
+   "RimFlow Operations headless alarm run",
+   "account runway and burn check",
+   "acknowledging recovered ops_watch alarm"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795376194]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the accounts emergency incident, which was opened at 18:47Z with its ack overdue. Its runway reading now looks recovered (2.21, MEASURED). I'm looking for how to acknowledge it.",
+    "line": 183
+   },
+   {
+    "who": "agent",
+    "text": "I acked the accounts incident `accounts-20261122184714` with a plan. The fix test failed, so I changed no code and filed no item.",
+    "line": 201
+   },
+   {
+    "who": "agent",
+    "text": "- **Now:** the lukas readings are MEASURED again at 19:33Z. Runway is 2.21 and 86% of the week is left. Burn is 0.52 %/h with 75.4 h to reset, so the fleet is not near its limit.",
+    "line": 205
+   }
+  ],
+  "project_state": "The RimFlow automated multi-role operations pipeline is running on main in the GREEN throttle band with healthy account runway (2.21, 86% of the week left) after a brief two-minute login-expired incident self-cleared."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:27:24-0800",
+ "seconds": 50.4,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0422-9105258d",
+ "record_path": "conversations/2026-11-22-0422-9105258d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T00:58:03-0800",
+   "seconds": 87.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "54248d4d924e6040bb616d7515740a972077c9cf2754560bfeed12f407102fc0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Both fixes are green on their own tests. Now recording the red run for T_PRISON, then one full C# suite over both fixes.\", \"line\": 1428},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Why solid riders burned more than grate riders (13 against 5) is still not proved. These two changes remove both causes I could find. The game run decides it [guess ~70% that it passes now].\", \"line\": 1509},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"1379/1379 green over both fixes. Publishing.\", \"line\": 1489}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks visit 5 steward routing\",\n  \"Grate vs solid deck inferno fix\",\n  \"Standing prisoner skipped meal bug\",\n  \"Offline tests and bridge scene repair\",\n  \"Pipeline item-wait trap and closes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"All four Lukas turns are program-generated detached-helper briefs (\\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\") and monitor task notifications.\",\n  \"line\": 627\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Two lines go back (sc_hung_bridge grate fire, sc_hole_prison earlier FAIL); checking the grate row's criterion against the design before I route them.\",\n   \"line\": 678\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"While the suite runs: repairing the scene so the solid-deck control can't inherit the grate scene's leftover fires (isolated runs read solid 3 vs grate 5; back to back, solid 5 to 13).\",\n   \"line\": 1395\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, both road-back items from FlowWorks visit 5 are fixed and closed on their offline tests. Neither fix has run in the game yet: the next visit decides them. Fixes are in `65c45b6e98`, the closes in `6bd17277d1` (10:28 PM PST).\",\n   \"line\": 1505\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in Stage 6 in-game acceptance after visit 5 failed on two mod bugs; both road-back items have now been fixed and closed on offline tests (1379/1379 C# tests green), awaiting a sixth in-game visit to verify them live.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "800ab0c46f2add1149087df82494c1b0f9efcf1aedb3b11f9a5e701935a01c45",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Both fixes are green on their own tests. Now recording the red run for T_PRISON, then one full C# suite over both fixes.",
+    "line": 1428
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Why solid riders burned more than grate riders (13 against 5) is still not proved. These two changes remove both causes I could find. The game run decides it [guess ~70% that it passes now].",
+    "line": 1509
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "1379/1379 green over both fixes. Publishing.",
+    "line": 1489
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 45,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit 5 steward routing",
+   "Grate vs solid deck inferno fix",
+   "Standing prisoner skipped meal bug",
+   "Offline tests and bridge scene repair",
+   "Pipeline item-wait trap and closes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All four Lukas turns are program-generated detached-helper briefs (\"You are a DETACHED helper: you run in your own systemd unit, outside any window\") and monitor task notifications.",
+   "line": 627
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Two lines go back (sc_hung_bridge grate fire, sc_hole_prison earlier FAIL); checking the grate row's criterion against the design before I route them.",
+    "line": 678
+   },
+   {
+    "who": "agent",
+    "text": "While the suite runs: repairing the scene so the solid-deck control can't inherit the grate scene's leftover fires (isolated runs read solid 3 vs grate 5; back to back, solid 5 to 13).",
+    "line": 1395
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, both road-back items from FlowWorks visit 5 are fixed and closed on their offline tests. Neither fix has run in the game yet: the next visit decides them. Fixes are in `65c45b6e98`, the closes in `6bd17277d1` (10:28 PM PST).",
+    "line": 1505
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in Stage 6 in-game acceptance after visit 5 failed on two mod bugs; both road-back items have now been fixed and closed on offline tests (1379/1379 C# tests green), awaiting a sixth in-game visit to verify them live."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T00:58:03-0800",
+ "seconds": 87.0,
+ "state": "good"
+}

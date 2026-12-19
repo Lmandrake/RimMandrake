@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-1027-05bf2aec",
+ "record_path": "conversations/2026-11-22-1027-05bf2aec.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:09:39-0800",
+   "seconds": 50.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "67e227c539b2359af3d96b0cb34ad7809475b59f2c576db4adeada5c36654572",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Now the scripted game in the staging selftest: vanilla hunger, FleeAndCower for undrafted colonists, positions in `list_pawns` rows, `pawn_need`, and new checks.\",\n      \"line\": 145\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The second edit batch was refused along with the stash, so it never ran. Re-applying it.\",\n      \"line\": 159\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I fixed and closed `RIMMANDRAKE_FEED_PYRE_VENOM_FIXTURES_HUNGER_STOPS_WAITOUT`. The fix is published at `66ae9403727a`, the UNRUN record and lesson at `aa4acdc18c24`, and the close at `de740504dd02`.\",\n      \"line\": 201\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands venom staging fix\",\n    \"Drafted pawn starvation in wait-out\",\n    \"Biter spawn and fleeing patient\",\n    \"Offline scripted-game selftest expansion\",\n    \"Stage 6 UNRUN and ledger close\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 57\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Finding: the starving pawn was the wait-out's own subject (drafted by the bite helper, never eats; the daily top-up skips food ≥ 0.5). Checking the earlier runs to confirm.\",\n      \"line\": 111\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The second edit batch was refused along with the stash, so it never ran. Re-applying it.\",\n      \"line\": 159\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I fixed and closed `RIMMANDRAKE_FEED_PYRE_VENOM_FIXTURES_HUNGER_STOPS_WAITOUT`. The fix is published at `66ae9403727a`, the UNRUN record and lesson at `aa4acdc18c24`, and the close at `de740504dd02`.\",\n      \"line\": 201\n    }\n  ],\n  \"project_state\": \"Pyrelands is undergoing automated road-back validation fixes via detached helper agents, with the flamefang venom staging fixture now repaired and verified offline (36 of 36 checks passing) while its live Stage 6 check remains UNRUN and an unrelated round-6 gaps selftest still has 5 of 18 failing checks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1c2d0d9da3e67be9aff6b003d101a000edad45355d8147475bb72daafe105db3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Now the scripted game in the staging selftest: vanilla hunger, FleeAndCower for undrafted colonists, positions in `list_pawns` rows, `pawn_need`, and new checks.",
+    "line": 145
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The second edit batch was refused along with the stash, so it never ran. Re-applying it.",
+    "line": 159
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed and closed `RIMMANDRAKE_FEED_PYRE_VENOM_FIXTURES_HUNGER_STOPS_WAITOUT`. The fix is published at `66ae9403727a`, the UNRUN record and lesson at `aa4acdc18c24`, and the close at `de740504dd02`.",
+    "line": 201
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands venom staging fix",
+   "Drafted pawn starvation in wait-out",
+   "Biter spawn and fleeing patient",
+   "Offline scripted-game selftest expansion",
+   "Stage 6 UNRUN and ledger close"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Finding: the starving pawn was the wait-out's own subject (drafted by the bite helper, never eats; the daily top-up skips food ≥ 0.5). Checking the earlier runs to confirm.",
+    "line": 111
+   },
+   {
+    "who": "agent",
+    "text": "The second edit batch was refused along with the stash, so it never ran. Re-applying it.",
+    "line": 159
+   },
+   {
+    "who": "agent",
+    "text": "I fixed and closed `RIMMANDRAKE_FEED_PYRE_VENOM_FIXTURES_HUNGER_STOPS_WAITOUT`. The fix is published at `66ae9403727a`, the UNRUN record and lesson at `aa4acdc18c24`, and the close at `de740504dd02`.",
+    "line": 201
+   }
+  ],
+  "project_state": "Pyrelands is undergoing automated road-back validation fixes via detached helper agents, with the flamefang venom staging fixture now repaired and verified offline (36 of 36 checks passing) while its live Stage 6 check remains UNRUN and an unrelated round-6 gaps selftest still has 5 of 18 failing checks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:09:39-0800",
+ "seconds": 50.2,
+ "state": "good"
+}

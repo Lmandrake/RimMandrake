@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-2300-fc2bb44f",
+ "record_path": "conversations/2026-11-22-2300-fc2bb44f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:37:31-0800",
+   "seconds": 68.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "06849c3deeca411aee6dc13be06ffba986d47c37ed939cd90c41de7e4bc53fc6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Plan forming: I'll build a `walk-result` verb (record + road back + gate on re-reaching the walk) and teach the tick to open a road back from it. Checking the tick's in-game road-back path now.\",\n      \"line\": 123\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Mutants caught, restored, green. Now running the existing maturation/autonomy selftests that touch the changed code.\",\n      \"line\": 189\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The publish was refused by `selftest_mod_next_equivalence.py`: FlowWorks' new stage exposes a difference between the old and new `pipe why`. Investigating whether it's the check or the code.\",\n      \"line\": 335\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, FlowWorks 0.1.0 is recorded as **NOT passed** and is back at Stage 6, in-game acceptance [measured on origin/main]. Everything is landed: the pipeline code is `618c2cc810`, the walk record is `0e13ee004c`, and the item close is `3f3e45d87b`.\",\n      \"line\": 366\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks 0.1.0 walk two rejection\",\n    \"Maturation pipeline walk-result verb\",\n    \"Routing findings back to Stage 6\",\n    \"Acceptance bar gaps for Designer\",\n    \"Mod ledger and equivalence test fixes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Item: RIMMANDRAKE_ROUTE_FLOWWORKS_WALK_TWO_FINDINGS_BACK_ELEVEN_FILED. You are a detached steward run of the Conductor. Start no helpers of your own.\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Plan forming: I'll build a `walk-result` verb (record + road back + gate on re-reaching the walk) and teach the tick to open a road back from it. Checking the tick's in-game road-back path now.\",\n      \"line\": 123\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Tests green (121), but origin moved `maturation_autonomy.py` meanwhile; resolving the replay conflict by hand.\",\n      \"line\": 259\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, FlowWorks 0.1.0 is recorded as **NOT passed** and is back at Stage 6, in-game acceptance [measured on origin/main]. Everything is landed: the pipeline code is `618c2cc810`, the walk record is `0e13ee004c`, and the item close is `3f3e45d87b`.\",\n      \"line\": 366\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 failed its second owner walkthrough on the full 315-mod list and was routed back to Stage 6 (in-game acceptance) with grouped code defects queued for automated fixers, design and art picks gating re-entry to the owner's walk, and a newly built maturation pipeline walk-result verb landed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "51297a0dcc9ef7c28ceff4d0ce0d094a587a4dbf6138ed0e9607f58332fa1fd7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Plan forming: I'll build a `walk-result` verb (record + road back + gate on re-reaching the walk) and teach the tick to open a road back from it. Checking the tick's in-game road-back path now.",
+    "line": 123
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Mutants caught, restored, green. Now running the existing maturation/autonomy selftests that touch the changed code.",
+    "line": 189
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish was refused by `selftest_mod_next_equivalence.py`: FlowWorks' new stage exposes a difference between the old and new `pipe why`. Investigating whether it's the check or the code.",
+    "line": 335
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, FlowWorks 0.1.0 is recorded as **NOT passed** and is back at Stage 6, in-game acceptance [measured on origin/main]. Everything is landed: the pipeline code is `618c2cc810`, the walk record is `0e13ee004c`, and the item close is `3f3e45d87b`.",
+    "line": 366
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 0.1.0 walk two rejection",
+   "Maturation pipeline walk-result verb",
+   "Routing findings back to Stage 6",
+   "Acceptance bar gaps for Designer",
+   "Mod ledger and equivalence test fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Item: RIMMANDRAKE_ROUTE_FLOWWORKS_WALK_TWO_FINDINGS_BACK_ELEVEN_FILED. You are a detached steward run of the Conductor. Start no helpers of your own.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Plan forming: I'll build a `walk-result` verb (record + road back + gate on re-reaching the walk) and teach the tick to open a road back from it. Checking the tick's in-game road-back path now.",
+    "line": 123
+   },
+   {
+    "who": "agent",
+    "text": "Tests green (121), but origin moved `maturation_autonomy.py` meanwhile; resolving the replay conflict by hand.",
+    "line": 259
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, FlowWorks 0.1.0 is recorded as **NOT passed** and is back at Stage 6, in-game acceptance [measured on origin/main]. Everything is landed: the pipeline code is `618c2cc810`, the walk record is `0e13ee004c`, and the item close is `3f3e45d87b`.",
+    "line": 366
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 failed its second owner walkthrough on the full 315-mod list and was routed back to Stage 6 (in-game acceptance) with grouped code defects queued for automated fixers, design and art picks gating re-entry to the owner's walk, and a newly built maturation pipeline walk-result verb landed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:37:31-0800",
+ "seconds": 68.7,
+ "state": "good"
+}

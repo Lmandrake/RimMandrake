@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-1213-378f702d",
+ "record_path": "conversations/2026-11-22-1213-378f702d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:18:04-0800",
+   "seconds": 72.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ffddecc4fb7ad7c23bd0390e60a993b4cc04ff9201cf4d78d77d22b885aaf350",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Confirmed in the companion source: overlapping sample rects are read once, so `ruins_scorched` failed on its own count check, not on the mod. Finding that component's code to repair it.\", \"line\": 416},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Pyrelands visit 5 is finished, and its exit is **not met**: 32 of 35 checks pass, none fail, and 3 can't be counted yet. Each of those 3 has a ticket that owns the next step. [measured, `rows.jsonl`]\", \"line\": 546},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"4. **Owed cases:** all met. That includes the lightning check and the venom check (each failed on its planted fault and passed for real), the burn line, wind, herd, foam and grass-rate fixes, and the descriptions and settings fixes.\", \"line\": 557}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 85,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands Stage 6 in-game acceptance\",\n  \"Live RimWorld test suite execution\",\n  \"Test harness and scene repairs\",\n  \"Full mod-list walk save creation\",\n  \"Visual screenshot review and bug filing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief Pyrelands` at 2026-11-22 4:06 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Confirmed in the companion source: overlapping sample rects are read once, so `ruins_scorched` failed on its own count check, not on the mod. Finding that component's code to repair it.\",\n   \"line\": 416\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Full list loaded on ArchBig (13 min). Gate A's two refusals are the expected full-list ones (extra mods; Prepatcher's in-memory assembly rewrite, checking that); building the full-list site now.\",\n   \"line\": 521\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pyrelands visit 5 is finished, and its exit is **not met**: 32 of 35 checks pass, none fail, and 3 can't be counted yet. Each of those 3 has a ticket that owns the next step. [measured, `rows.jsonl`]\",\n   \"line\": 546\n  }\n ],\n \"project_state\": \"Pyrelands 0.1.0 completed its fifth Stage 6 in-game acceptance visit on ArchBig with 32 of 35 checks passing, all owed offline cases verified live, and a full-list walk save ready, but its exit remains unmet pending three ticketed test/scene fixes and two visual/gameplay decisions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a7047b146830f65c371f78c7f9266240ac113ea93b88af1e76fb392afe815c50",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Confirmed in the companion source: overlapping sample rects are read once, so `ruins_scorched` failed on its own count check, not on the mod. Finding that component's code to repair it.",
+    "line": 416
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Pyrelands visit 5 is finished, and its exit is **not met**: 32 of 35 checks pass, none fail, and 3 can't be counted yet. Each of those 3 has a ticket that owns the next step. [measured, `rows.jsonl`]",
+    "line": 546
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "4. **Owed cases:** all met. That includes the lightning check and the venom check (each failed on its planted fault and passed for real), the burn line, wind, herd, foam and grass-rate fixes, and the descriptions and settings fixes.",
+    "line": 557
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 6 in-game acceptance",
+   "Live RimWorld test suite execution",
+   "Test harness and scene repairs",
+   "Full mod-list walk save creation",
+   "Visual screenshot review and bug filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief Pyrelands` at 2026-11-22 4:06 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Confirmed in the companion source: overlapping sample rects are read once, so `ruins_scorched` failed on its own count check, not on the mod. Finding that component's code to repair it.",
+    "line": 416
+   },
+   {
+    "who": "agent",
+    "text": "Full list loaded on ArchBig (13 min). Gate A's two refusals are the expected full-list ones (extra mods; Prepatcher's in-memory assembly rewrite, checking that); building the full-list site now.",
+    "line": 521
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands visit 5 is finished, and its exit is **not met**: 32 of 35 checks pass, none fail, and 3 can't be counted yet. Each of those 3 has a ticket that owns the next step. [measured, `rows.jsonl`]",
+    "line": 546
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 completed its fifth Stage 6 in-game acceptance visit on ArchBig with 32 of 35 checks passing, all owed offline cases verified live, and a full-list walk save ready, but its exit remains unmet pending three ticketed test/scene fixes and two visual/gameplay decisions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:18:04-0800",
+ "seconds": 72.1,
+ "state": "good"
+}

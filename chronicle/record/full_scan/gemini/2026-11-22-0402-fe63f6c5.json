@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-22-0402-fe63f6c5",
+ "record_path": "conversations/2026-11-22-0402-fe63f6c5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T00:57:32-0800",
+   "seconds": 58.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "21493094f149639fd99cc3a1b13df33a693de3c253ad0f7963d4e7c5883614e8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Operations over its budget:** the run at 7:47 PM used 778k weighted tokens against a 480k budget. An item that is already in progress covers this, `RIMMANDRAKE_SLIM_OPERATIONS_START_PACKAGE_HALF_IS_UNRELATED`, so I filed no new one.\", \"line\": 86},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor 20:00 quick check\",\n    \"Account quotas and slot rules\",\n    \"Operations over-budget token escalation\",\n    \"Queue, incident, and canon audit\",\n    \"Pending rescues and enact items\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795320162]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The 20:00 quick check is finished. I filed nothing and changed nothing; the report is in `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md`.\",\n      \"line\": 66\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Operations over its budget:** the run at 7:47 PM used 778k weighted tokens against a 480k budget. An item that is already in progress covers this, `RIMMANDRAKE_SLIM_OPERATIONS_START_PACKAGE_HALF_IS_UNRELATED`, so I filed no new one.\",\n      \"line\": 86\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. FlowWorks 0.1.0 is waiting for your live walk (Stage 8). The walk is your act, so it goes to you on a card.\",\n      \"line\": 89\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline was healthy on a green throttle band with a clean 2,345-file canon sweep and planned coverage for all seven open incidents and an Operations token-budget overrun, while FlowWorks 0.1.0 awaited Lukas's Stage 8 live walk alongside 17 open Fable Rescue proposals and two unlaunched enact items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7d6a92a1c101d412f2004c2fa622f62bc20010e12c419a8ede60075d4b46c45e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Operations over its budget:** the run at 7:47 PM used 778k weighted tokens against a 480k budget. An item that is already in progress covers this, `RIMMANDRAKE_SLIM_OPERATIONS_START_PACKAGE_HALF_IS_UNRELATED`, so I filed no new one.",
+    "line": 86
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor 20:00 quick check",
+   "Account quotas and slot rules",
+   "Operations over-budget token escalation",
+   "Queue, incident, and canon audit",
+   "Pending rescues and enact items"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795320162]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The 20:00 quick check is finished. I filed nothing and changed nothing; the report is in `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md`.",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "- **Operations over its budget:** the run at 7:47 PM used 778k weighted tokens against a 480k budget. An item that is already in progress covers this, `RIMMANDRAKE_SLIM_OPERATIONS_START_PACKAGE_HALF_IS_UNRELATED`, so I filed no new one.",
+    "line": 86
+   },
+   {
+    "who": "agent",
+    "text": "1. FlowWorks 0.1.0 is waiting for your live walk (Stage 8). The walk is your act, so it goes to you on a card.",
+    "line": 89
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline was healthy on a green throttle band with a clean 2,345-file canon sweep and planned coverage for all seven open incidents and an Operations token-budget overrun, while FlowWorks 0.1.0 awaited Lukas's Stage 8 live walk alongside 17 open Fable Rescue proposals and two unlaunched enact items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T00:57:32-0800",
+ "seconds": 58.9,
+ "state": "good"
+}
