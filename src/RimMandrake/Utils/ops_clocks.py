@@ -275,7 +275,7 @@ def landed_within(seconds, root=None, now=None):
     r = subprocess.run(["git", "-C", str(root), "log", "--since=@%d" % int((now or time.time()) - seconds),
                         "--format=", "--name-only", "--", rel], capture_output=True, text=True, timeout=60)
     if r.returncode:
-        raise OSError("git log in %s: exit %d: %s" % (root, r.returncode, r.stderr.strip()[-200:]))
+        raise OSError("git log in %s: exit %d: %s" % (root, r.returncode, r.stderr.strip()[-200:]))  # cut-ok: an error line; git's stderr tail names the cause
     hosts = tuple(d.name + "/" for d in HOST_UNIT_DIRS.values())
     out = set()
     for line in r.stdout.split():
