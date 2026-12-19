@@ -345,14 +345,17 @@ def t_steve_agents_for_augur():
     for block, word in ((None, "probe did not report readable host_rows_json"),
                         (json.dumps({"why": "python3 exited 1: No module named augur.dashboard.host_rows"}), "No module named"),
                         (json.dumps({"out": json.dumps({"unknown": "could not look: Augur stopped writing"})}), "Augur stopped writing"),
-                        (json.dumps({"out": "[]"}), "broken host_rows_json")):
+                        (json.dumps({"out": "[]"}), "broken host_rows_json"),
+                        (json.dumps({"out": "{broken"}), "JSON")):
         e = Fake()
         if block is None:
             e.reading.pop("host_rows_json")
         else:
             e.reading["host_rows_json"] = block
-        a = view_of(e)["agents"]
+        v = view_of(e)
+        a = v["agents"]
         assert list(a) == ["unknown"] and a["unknown"].startswith("could not look:") and word in a["unknown"], (block, a)
+        assert v["machine"]["load1"] == 0.5, "machine reading survives unreadable host_rows_json"
     e = Fake()
     view_of(e)                                  # a good probe, then only failed ones past STEVE_STALE: no old rows sent
     e.fail, e.clock = True, e.clock + R.STEVE_STALE + R.PROBE_EVERY + 1
@@ -401,10 +404,10 @@ else:
             assert payload["module"] == module, (field, payload)
         os.rmdir(d + "/rm/runner")
         got = run()
-        assert all("why" in json.loads(got[k]) for k in ("locks_json", "status_json")) and all("out" in json.loads(got[k]) for k in ("services_json", "unit_jobs_json")), got
+        assert all("why" in json.loads(got[k]) for k in ("locks_json", "status_json")) and all("out" in json.loads(got[k]) for k in ("services_json", "unit_jobs_json", "unit_sessions_json", "host_rows_json")), got
         os.rmdir(d + "/dev/MandrakeWorkflows/augur")
         got = run()
-        assert "why" in json.loads(got["unit_jobs_json"]), got
+        assert all("why" in json.loads(got[k]) for k in ("unit_jobs_json", "unit_sessions_json", "host_rows_json")), got
 
 
 def t_steve_view_for_augur():
