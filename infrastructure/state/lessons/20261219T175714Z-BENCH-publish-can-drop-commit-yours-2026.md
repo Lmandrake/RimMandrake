@@ -1,0 +1,1 @@
+./publish can drop a commit of yours: on 2026-12-19 another agent committed in the BENCH clone (30407f83a0, selftest_public_monitors) after my commit 7118de48f8; publish printed PUBLISHED 85b1f5b8da (theirs) and reset the clone to it, and my commit reached no branch. After PUBLISHED, check that the sha printed is your commit (git branch -r --contains <yours>).

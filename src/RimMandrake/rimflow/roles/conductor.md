@@ -9,6 +9,7 @@
 |---|---|
 | `troubleshooter.md` | the user switched the Troubleshooter mode on: read it first in each new window |
 | `hansolo.md` | every wake: HanSolo runs, their reviews, fix passes and walks |
+| `hansolo_steward.md` | chaining a HanSolo review or fix pass |
 | `walk.md` | the user walks a mod, the agent stages a look, or the page shows an early look |
 | `art_review.md` | the user judges pictures |
 | `design_talk.md` | the user opens a design subject, a scope page or a Pre-Design Concept card |

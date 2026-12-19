@@ -61,3 +61,5 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
 
 - 2026-12-19: one walk ever (Graffiti, 2026-12-17), while reviews ran 020-035. Walks are the bottleneck.
 - 2026-12-19: a game held by a review shows the reviewer's scene, which is not a walk. Name each game's holder.
+- 2026-12-19: the Conductor is the steward now (it was the Work Desktop agent); read `hansolo_steward.md` before
+  a review or fix pass. To let a run finish its phase and start nothing after: `fleet.py stop <machine> <run>`.
