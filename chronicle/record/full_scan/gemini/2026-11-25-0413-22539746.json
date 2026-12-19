@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0413-22539746",
+ "record_path": "conversations/2026-11-25-0413-22539746.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:44:50-0800",
+   "seconds": 85.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "222a2e03afbdc3ee5fc89e546ebe960f320965b9384de022d63179c2991d0ad8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"They fix together, offline test together, then live test together. When they run out of context they save their state, restart, and keep going. It’s the relentless agent in spirit. It works because the correct unit of work is a system not a bug.\",\n   \"line\": 919\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, the second Explosive Knockback builder ended at 10:49 PM PST. Every bar of version 0.2.0 now has a check that runs: bars with no runnable check went from 6 to 0 (source `07a4bca605`, rebuilt DLL `8738677877`).\",\n   \"line\": 1034\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"I never saw a report on SteveDesktop. Its jobs have been running for 3 hours now. Is it out of resources, swapping horribly, or something? Is it productive? Stalled? Please show me a markdown report on SteveDesktop ASAP.\",\n   \"line\": 658\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, Explosive Knockback's offline stage is now complete: its certificate passes, with all 58 bars' offline checks green on this build and each seen red first. The run ended at 11:34 PM PST (`d420ae2e45`).\",\n   \"line\": 1341\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 60,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Work bundle pipeline design\",\n  \"SteveDesktop disk saturation and throttling\",\n  \"Batch worker run comparison\",\n  \"FlowWorks and Explosive Knockback progress\",\n  \"RimWorld tick determinism and jump packs\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"You may wish to look online for references about rimworld time advancement, ticks, reading them, modding, etc.\",\n  \"line\": 252\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"They fix together, offline test together, then live test together. When they run out of context they save their state, restart, and keep going. It’s the relentless agent in spirit. It works because the correct unit of work is a system not a bug.\",\n   \"line\": 919\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"The Utini setting simply doesn't want players researching/building many things, but they could obtain the jump packs and use them anyway. Jawas in jump packs is actually hilarious and highly canon in that way.\",\n   \"line\": 1223\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, you are right that I went quiet: your last four messages arrived while I was mid-turn, and I chased the answers before replying. Here is what I have at about 9:25 PM PST, and what is still being measured.\",\n   \"line\": 421\n  }\n ],\n \"project_state\": \"The project is running a busy multi-machine AI pipeline (Archmagi and SteveDesktop) that has passed Pyrelands 0.1.0, Gimme Some Slack 0.2.0, and Explosive Knockback 0.1.0, completed Explosive Knockback 0.2.0's offline stage, and is running FlowWorks visit 12 while evolving its own machinery toward system-level work bundles, live-test-in-run rules, and disk-throttled publishing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "82013f2da2dbbdac7daee1e02e54a915807be39e75bd4a57de0c7acba53b597a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "They fix together, offline test together, then live test together. When they run out of context they save their state, restart, and keep going. It’s the relentless agent in spirit. It works because the correct unit of work is a system not a bug.",
+    "line": 919
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, the second Explosive Knockback builder ended at 10:49 PM PST. Every bar of version 0.2.0 now has a check that runs: bars with no runnable check went from 6 to 0 (source `07a4bca605`, rebuilt DLL `8738677877`).",
+    "line": 1034
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "I never saw a report on SteveDesktop. Its jobs have been running for 3 hours now. Is it out of resources, swapping horribly, or something? Is it productive? Stalled? Please show me a markdown report on SteveDesktop ASAP.",
+    "line": 658
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, Explosive Knockback's offline stage is now complete: its certificate passes, with all 58 bars' offline checks green on this build and each seen red first. The run ended at 11:34 PM PST (`d420ae2e45`).",
+    "line": 1341
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 15,
+   "pipeline": 60,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Work bundle pipeline design",
+   "SteveDesktop disk saturation and throttling",
+   "Batch worker run comparison",
+   "FlowWorks and Explosive Knockback progress",
+   "RimWorld tick determinism and jump packs"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "You may wish to look online for references about rimworld time advancement, ticks, reading them, modding, etc.",
+   "line": 252
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "They fix together, offline test together, then live test together. When they run out of context they save their state, restart, and keep going. It’s the relentless agent in spirit. It works because the correct unit of work is a system not a bug.",
+    "line": 919
+   },
+   {
+    "who": "user",
+    "text": "The Utini setting simply doesn't want players researching/building many things, but they could obtain the jump packs and use them anyway. Jawas in jump packs is actually hilarious and highly canon in that way.",
+    "line": 1223
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, you are right that I went quiet: your last four messages arrived while I was mid-turn, and I chased the answers before replying. Here is what I have at about 9:25 PM PST, and what is still being measured.",
+    "line": 421
+   }
+  ],
+  "project_state": "The project is running a busy multi-machine AI pipeline (Archmagi and SteveDesktop) that has passed Pyrelands 0.1.0, Gimme Some Slack 0.2.0, and Explosive Knockback 0.1.0, completed Explosive Knockback 0.2.0's offline stage, and is running FlowWorks visit 12 while evolving its own machinery toward system-level work bundles, live-test-in-run rules, and disk-throttled publishing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:44:50-0800",
+ "seconds": 85.8,
+ "state": "good"
+}

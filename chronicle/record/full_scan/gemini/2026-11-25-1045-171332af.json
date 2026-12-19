@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1045-171332af",
+ "record_path": "conversations/2026-11-25-1045-171332af.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:21:43-0800",
+   "seconds": 47.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fc15757d38d0e72ccc1f47e13abceeefaac0ccd91ac64e2abb83eac3bb574eb8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Docs published at `5b458d8a4d`; now dropping the item and leaving a pointer on the sweep-runner item that depended on it.\", \"line\": 237},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"4. **Landed:** the drop itself is at `2abcfb155f` (the note is at `f4fafdb164`). The clone is clean and everything is on origin/main. No game, bridge or live run was touched.\", \"line\": 255}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Bridge v2 def-field overlay ticket\",\n  \"Workshop Pipeline Shape triage\",\n  \"Live tuning consumer check\",\n  \"Dropping ticket without measured need\",\n  \"Releasing dependent sweep-runner ticket\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_DEF_FIELD_OVERLAY_WITH_WRITE_RECIPES.det (your cwd).\",\n  \"line\": 138\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Searching for a measured need (a scene or mod that must write a def field live); so far only settings-field tuning has users.\",\n   \"line\": 226\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, I dropped `RIMMANDRAKE_BUILD_DEF_FIELD_OVERLAY_WITH_WRITE_RECIPES` instead of shaping it, as not worth the touch yet. Nothing was built for it.\",\n   \"line\": 246\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"3. **The ticket that waited on it:** the drop released `RIMMANDRAKE_BUILD_SWEEP_RUNNER_ON_RUN_PLAN_LIST`. Its other predecessor is also done, so it can be picked up again. It carries a note: a sweep over settings needs only the deviation record.\",\n   \"line\": 254\n  }\n ],\n \"project_state\": \"Bridge v2's deviation record for settings-field live tuning had landed, but its companion was not yet deployed and its live tests (E1 and E2) remained unrun, so an automated Workshop Pipeline agent dropped the unmeasured def-field overlay ticket, updated the build-order docs, and unblocked the dependent sweep-runner ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ba4e0a3e708a5ba21a24e29418b3d00f7febdb659cd83ac88237b99e9b76eabf",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Docs published at `5b458d8a4d`; now dropping the item and leaving a pointer on the sweep-runner item that depended on it.",
+    "line": 237
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "4. **Landed:** the drop itself is at `2abcfb155f` (the note is at `f4fafdb164`). The clone is clean and everything is on origin/main. No game, bridge or live run was touched.",
+    "line": 255
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bridge v2 def-field overlay ticket",
+   "Workshop Pipeline Shape triage",
+   "Live tuning consumer check",
+   "Dropping ticket without measured need",
+   "Releasing dependent sweep-runner ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_DEF_FIELD_OVERLAY_WITH_WRITE_RECIPES.det (your cwd).",
+   "line": 138
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Searching for a measured need (a scene or mod that must write a def field live); so far only settings-field tuning has users.",
+    "line": 226
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I dropped `RIMMANDRAKE_BUILD_DEF_FIELD_OVERLAY_WITH_WRITE_RECIPES` instead of shaping it, as not worth the touch yet. Nothing was built for it.",
+    "line": 246
+   },
+   {
+    "who": "agent",
+    "text": "3. **The ticket that waited on it:** the drop released `RIMMANDRAKE_BUILD_SWEEP_RUNNER_ON_RUN_PLAN_LIST`. Its other predecessor is also done, so it can be picked up again. It carries a note: a sweep over settings needs only the deviation record.",
+    "line": 254
+   }
+  ],
+  "project_state": "Bridge v2's deviation record for settings-field live tuning had landed, but its companion was not yet deployed and its live tests (E1 and E2) remained unrun, so an automated Workshop Pipeline agent dropped the unmeasured def-field overlay ticket, updated the build-order docs, and unblocked the dependent sweep-runner ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:21:43-0800",
+ "seconds": 47.9,
+ "state": "good"
+}

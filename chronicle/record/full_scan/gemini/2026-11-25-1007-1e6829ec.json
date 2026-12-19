@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1007-1e6829ec",
+ "record_path": "conversations/2026-11-25-1007-1e6829ec.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:20:09-0800",
+   "seconds": 53.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e62a8cd6b91d4d2938c7620bf985dadf1829d12cffba13db5ed7788167b5bbe3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Mandrake, the gate is built and its tests pass, and the item is shaped. Now I'm landing it with `./publish`.\", \"line\": 200},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the List Pipeline lane now stops launching when this machine is overloaded. The gate is published at `be8d1d9a41` and item RIMMANDRAKE_GATE_LIST_LANE_ON_MACHINE_LOAD_IT_TOOK_A_HAND is closed (2:30 AM PST).\", \"line\": 219}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"machine load gate for list_dispatch\",\n  \"Workshop Pipeline Shape stage\",\n  \"List Pipeline overload protection\",\n  \"selftest and live dry tick\",\n  \"detached agent run and publish\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_GATE_LIST_LANE_ON_MACHINE_LOAD_IT_TOOK_A_HAND.det (your cwd).\",\n  \"line\": 103\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, here's where I am: I've read the List Pipeline lane's gates (list_dispatch.py). Next I write the `machine_load` gate and its selftest row.\",\n   \"line\": 180\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The dry tick ran on the new code and exited 0. It read the live load and core count without a \\\"could not look\\\", and the lane reads `off` right now. I'm waiting for `./publish`.\",\n   \"line\": 207\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the List Pipeline lane now stops launching when this machine is overloaded. The gate is published at `be8d1d9a41` and item RIMMANDRAKE_GATE_LIST_LANE_ON_MACHINE_LOAD_IT_TOOK_A_HAND is closed (2:30 AM PST).\",\n   \"line\": 219\n  }\n ],\n \"project_state\": \"The project is running an automated multi-agent Workshop Pipeline whose List Pipeline lane had been switched off manually after heavy machine load and an SSD clone move, and now has a published machine_load gate blocking launches at 2 or more load per core while the lane remains off.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ba70786710fe6d1b03516516004f9544e9ef96cdde1aa862cd23bf32a95de465",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, the gate is built and its tests pass, and the item is shaped. Now I'm landing it with `./publish`.",
+    "line": 200
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the List Pipeline lane now stops launching when this machine is overloaded. The gate is published at `be8d1d9a41` and item RIMMANDRAKE_GATE_LIST_LANE_ON_MACHINE_LOAD_IT_TOOK_A_HAND is closed (2:30 AM PST).",
+    "line": 219
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "machine load gate for list_dispatch",
+   "Workshop Pipeline Shape stage",
+   "List Pipeline overload protection",
+   "selftest and live dry tick",
+   "detached agent run and publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_GATE_LIST_LANE_ON_MACHINE_LOAD_IT_TOOK_A_HAND.det (your cwd).",
+   "line": 103
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, here's where I am: I've read the List Pipeline lane's gates (list_dispatch.py). Next I write the `machine_load` gate and its selftest row.",
+    "line": 180
+   },
+   {
+    "who": "agent",
+    "text": "The dry tick ran on the new code and exited 0. It read the live load and core count without a \"could not look\", and the lane reads `off` right now. I'm waiting for `./publish`.",
+    "line": 207
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the List Pipeline lane now stops launching when this machine is overloaded. The gate is published at `be8d1d9a41` and item RIMMANDRAKE_GATE_LIST_LANE_ON_MACHINE_LOAD_IT_TOOK_A_HAND is closed (2:30 AM PST).",
+    "line": 219
+   }
+  ],
+  "project_state": "The project is running an automated multi-agent Workshop Pipeline whose List Pipeline lane had been switched off manually after heavy machine load and an SSD clone move, and now has a published machine_load gate blocking launches at 2 or more load per core while the lane remains off."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:20:09-0800",
+ "seconds": 53.2,
+ "state": "good"
+}

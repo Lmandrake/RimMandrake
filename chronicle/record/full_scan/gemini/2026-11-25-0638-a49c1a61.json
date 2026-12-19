@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0638-a49c1a61",
+ "record_path": "conversations/2026-11-25-0638-a49c1a61.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:56:47-0800",
+   "seconds": 69.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6ada04e6fb850303171a8edba0f008ceae13c984b161a17d34f68f7c3c6b02ad",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I built `RIMMANDRAKE_BUILD_INCIDENT_QUEST_MENTAL_GATES_BEFORE_CERTIFICATE` and closed it at `553778993c` (closed 11:04 PM PST). The gates are tested offline only: nothing was deployed or run in the game.\", \"line\": 347},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"9 of 9 pass and all 12 planted faults (including the build order's \\\"fire tick only\\\" case) go red. Writing the boundary page section, then the acceptance run.\", \"line\": 313}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Bridge v2 scene gates implementation\",\n  \"Workshop Pipeline item shaping\",\n  \"Incident, quest and mental gates\",\n  \"Incident queue hold and return\",\n  \"Offline selftest with planted faults\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_INCIDENT_QUEST_MENTAL_GATES_BEFORE_CERTIFICATE.det (your cwd).\",\n  \"line\": 143\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Shaped (3 parts, small). Now reading the engine's incident queue so the gates' hold-and-return is right.\", \"line\": 242},\n  {\"who\": \"agent\", \"text\": \"9 of 9 pass and all 12 planted faults (including the build order's \\\"fire tick only\\\" case) go red. Writing the boundary page section, then the acceptance run.\", \"line\": 313},\n  {\"who\": \"agent\", \"text\": \"I built `RIMMANDRAKE_BUILD_INCIDENT_QUEST_MENTAL_GATES_BEFORE_CERTIFICATE` and closed it at `553778993c` (closed 11:04 PM PST). The gates are tested offline only: nothing was deployed or run in the game.\", \"line\": 347}\n ],\n \"project_state\": \"The project is advancing through its Bridge v2 build order via an automated Workshop Pipeline of detached helpers, having just landed and offline-tested the incident, quest, and mental-state gates ahead of the calm-profile tool call and live tap-certificate tickets.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b5d2fa6c9102b4adf54cffc24c0c82c69272e7590f960790cd148c383448c5ff",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I built `RIMMANDRAKE_BUILD_INCIDENT_QUEST_MENTAL_GATES_BEFORE_CERTIFICATE` and closed it at `553778993c` (closed 11:04 PM PST). The gates are tested offline only: nothing was deployed or run in the game.",
+    "line": 347
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "9 of 9 pass and all 12 planted faults (including the build order's \"fire tick only\" case) go red. Writing the boundary page section, then the acceptance run.",
+    "line": 313
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bridge v2 scene gates implementation",
+   "Workshop Pipeline item shaping",
+   "Incident, quest and mental gates",
+   "Incident queue hold and return",
+   "Offline selftest with planted faults"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_INCIDENT_QUEST_MENTAL_GATES_BEFORE_CERTIFICATE.det (your cwd).",
+   "line": 143
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Shaped (3 parts, small). Now reading the engine's incident queue so the gates' hold-and-return is right.",
+    "line": 242
+   },
+   {
+    "who": "agent",
+    "text": "9 of 9 pass and all 12 planted faults (including the build order's \"fire tick only\" case) go red. Writing the boundary page section, then the acceptance run.",
+    "line": 313
+   },
+   {
+    "who": "agent",
+    "text": "I built `RIMMANDRAKE_BUILD_INCIDENT_QUEST_MENTAL_GATES_BEFORE_CERTIFICATE` and closed it at `553778993c` (closed 11:04 PM PST). The gates are tested offline only: nothing was deployed or run in the game.",
+    "line": 347
+   }
+  ],
+  "project_state": "The project is advancing through its Bridge v2 build order via an automated Workshop Pipeline of detached helpers, having just landed and offline-tested the incident, quest, and mental-state gates ahead of the calm-profile tool call and live tap-certificate tickets."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:56:47-0800",
+ "seconds": 69.2,
+ "state": "good"
+}

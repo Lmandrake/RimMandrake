@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0333-d883358a",
+ "record_path": "conversations/2026-11-25-0333-d883358a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:41:03-0800",
+   "seconds": 61.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8eee4a535e094c385d0b22d1806b0363c2e0161f576f04e35367742d9cba1625",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the outcome check now. It passes per mod when the slider is gone from code, or when the design calls it dropped and a removal row is owed in the conversion list.\", \"line\": 203},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Both planted faults turned the check red, and the selftest passes. Warscar's Designer packet now carries the row; Cauldron's carries it at its next version. Landing the edits:\", \"line\": 245}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 30,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Biome rarity slider worldgen audit\",\n  \"Workshop Pipeline Shape stage run\",\n  \"Worldgen slider outcome check script\",\n  \"Biome mod design document updates\",\n  \"Conversion list removal rows\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CHECK_BIOME_RARITY_SLIDERS_AGAINST_NO_WORLDGEN_RULING.det (your cwd).\",\n  \"line\": 100\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reading which mods' Mod Settings have a biome-rarity slider. The count is past the two the title expected: at least Warscar, TheSump, CrackedLands, Miasma, GelatinousSlime and Cauldron.\",\n   \"line\": 178\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both planted faults turned the check red, and the selftest passes. Warscar's Designer packet now carries the row; Cauldron's carries it at its next version. Landing the edits:\",\n   \"line\": 245\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I shaped the item, did the work in this run, and closed it at `d7219f26c7`. The sliders turned out to be in nine biome mods, not the two the title expected.\",\n   \"line\": 253\n  }\n ],\n \"project_state\": \"The project runs an autonomous Workshop Pipeline of detached agents using ledger-tracked items, outcome checks, and conversion lists to keep a suite of held and idle RimWorld biome mods aligned with standing rulings such as the permanent no-worldgen rule.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ac468f0350c4e2eb2eba63efe83623bb3c161c9851c09a65f558f510f0d9935b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the outcome check now. It passes per mod when the slider is gone from code, or when the design calls it dropped and a removal row is owed in the conversion list.",
+    "line": 203
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both planted faults turned the check red, and the selftest passes. Warscar's Designer packet now carries the row; Cauldron's carries it at its next version. Landing the edits:",
+    "line": 245
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome rarity slider worldgen audit",
+   "Workshop Pipeline Shape stage run",
+   "Worldgen slider outcome check script",
+   "Biome mod design document updates",
+   "Conversion list removal rows"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CHECK_BIOME_RARITY_SLIDERS_AGAINST_NO_WORLDGEN_RULING.det (your cwd).",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading which mods' Mod Settings have a biome-rarity slider. The count is past the two the title expected: at least Warscar, TheSump, CrackedLands, Miasma, GelatinousSlime and Cauldron.",
+    "line": 178
+   },
+   {
+    "who": "agent",
+    "text": "Both planted faults turned the check red, and the selftest passes. Warscar's Designer packet now carries the row; Cauldron's carries it at its next version. Landing the edits:",
+    "line": 245
+   },
+   {
+    "who": "agent",
+    "text": "I shaped the item, did the work in this run, and closed it at `d7219f26c7`. The sliders turned out to be in nine biome mods, not the two the title expected.",
+    "line": 253
+   }
+  ],
+  "project_state": "The project runs an autonomous Workshop Pipeline of detached agents using ledger-tracked items, outcome checks, and conversion lists to keep a suite of held and idle RimWorld biome mods aligned with standing rulings such as the permanent no-worldgen rule."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:41:03-0800",
+ "seconds": 61.4,
+ "state": "good"
+}

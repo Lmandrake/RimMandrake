@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0616-f3794239",
+ "record_path": "conversations/2026-11-25-0616-f3794239.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:55:38-0800",
+   "seconds": 68.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "308be01b48d8d4058b6151e3ceda178203f4371f996d72e79689eeeaa105ba4b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"in every walk save since the gate rebuild, the sluice at station 11 (signed \\\"HELD OPEN\\\") was actually down. The stager pressed a \\\"Hold open\\\" button that sluices no longer have. It now lifts the gate properly, and I re-staged the save; it reads open [measured].\",\n      \"line\": 410\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Two wasted runs, both apparatus faults, both rerun to PASS:**\",\n      \"line\": 407\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Visit 12 of FlowWorks 0.1.0 passed: all 18 checks the brief named PASS [measured], with 0 FAIL and 0 UNMEASURED.\",\n      \"line\": 403\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 85,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks 0.1.0 in-game acceptance\",\n    \"Stage 6 live test verification\",\n    \"Owner walk save staging\",\n    \"Walk-save sluice stager fix\",\n    \"Strange findings and blind-challenge checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief FlowWorks` at 2026-11-24 10:15 PM PST: the mechanical half, from the mod's own files\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"ArchBig is up on the 13-mod list with the deployed build; running the checks one at a time now.\",\n      \"line\": 370\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Visit 12 of FlowWorks 0.1.0 passed: all 18 checks the brief named PASS [measured], with 0 FAIL and 0 UNMEASURED.\",\n      \"line\": 403\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Strange things:** 4 seen, 3 explained, 1 filed. The filed one is `RIMMANDRAKE_DROP_FLOWWORKS_MATERIAL_WORD_STEEL_STEEL_JETTY`: bridge parts read \\\"Steel steel jetty\\\" and \\\"Wooden timber suspension bridge\\\".\",\n      \"line\": 411\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 completed Stage 6 in-game acceptance visit 12 on ArchBig with all 18 required checks, 4 owed live checks, and a 79-station owner walk save passing, meeting its Stage 6 exit pending only the Conductor's steward confirmation.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5a9ac9d4d81da4bf18309790f0a07e522987229d6eddeb6461b23e51e1ed4f5b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "in every walk save since the gate rebuild, the sluice at station 11 (signed \"HELD OPEN\") was actually down. The stager pressed a \"Hold open\" button that sluices no longer have. It now lifts the gate properly, and I re-staged the save; it reads open [measured].",
+    "line": 410
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Two wasted runs, both apparatus faults, both rerun to PASS:**",
+    "line": 407
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Visit 12 of FlowWorks 0.1.0 passed: all 18 checks the brief named PASS [measured], with 0 FAIL and 0 UNMEASURED.",
+    "line": 403
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 0.1.0 in-game acceptance",
+   "Stage 6 live test verification",
+   "Owner walk save staging",
+   "Walk-save sluice stager fix",
+   "Strange findings and blind-challenge checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief FlowWorks` at 2026-11-24 10:15 PM PST: the mechanical half, from the mod's own files",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "ArchBig is up on the 13-mod list with the deployed build; running the checks one at a time now.",
+    "line": 370
+   },
+   {
+    "who": "agent",
+    "text": "Visit 12 of FlowWorks 0.1.0 passed: all 18 checks the brief named PASS [measured], with 0 FAIL and 0 UNMEASURED.",
+    "line": 403
+   },
+   {
+    "who": "agent",
+    "text": "- **Strange things:** 4 seen, 3 explained, 1 filed. The filed one is `RIMMANDRAKE_DROP_FLOWWORKS_MATERIAL_WORD_STEEL_STEEL_JETTY`: bridge parts read \"Steel steel jetty\" and \"Wooden timber suspension bridge\".",
+    "line": 411
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 completed Stage 6 in-game acceptance visit 12 on ArchBig with all 18 required checks, 4 owed live checks, and a 79-station owner walk save passing, meeting its Stage 6 exit pending only the Conductor's steward confirmation."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:55:38-0800",
+ "seconds": 68.8,
+ "state": "good"
+}

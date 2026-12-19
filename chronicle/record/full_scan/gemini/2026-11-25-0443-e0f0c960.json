@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0443-e0f0c960",
+ "record_path": "conversations/2026-11-25-0443-e0f0c960.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:45:39-0800",
+   "seconds": 48.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "61bb423b7440bbfc87840373254552e4ab329f5a6a808e2ac1cbfbb1a550e77f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Status: the fix is green offline and the DLL is rebuilt. I'm working out which stage-6 check id the UNRUN record should name, since no test-table row covers the line look.\",\n      \"line\": 205\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Green: 24/24, and the new case reads 0 throws in 11 starts, both rings at 9 and the diagonal pair at 1. Next I'll rebuild the committed mod DLL so it carries the fix.\",\n      \"line\": 191\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 35,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks line look InvalidCastException fix\",\n    \"Pipe Thing cell graph walk\",\n    \"Offline fake map regression test\",\n    \"Stage 6 UNRUN check recording\",\n    \"Fresh reader review and publish\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_FLOWWORKS_LINE_LOOK_CAST_THROWS_WHEN_TANK_TOUCHES_PIPE.det (your cwd).\",\n    \"line\": 85\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red for the reported reason: all 11 starts throw `InvalidCastException`. Now the fix in the walk.\",\n      \"line\": 184\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Green: 24/24, and the new case reads 0 throws in 11 starts, both rings at 9 and the diagonal pair at 1. Next I'll rebuild the committed mod DLL so it carries the fix.\",\n      \"line\": 191\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I fixed the crash offline and closed the item at `4cc37a7`. The in-game check has not run yet: it is recorded UNRUN for Stage 6.\",\n      \"line\": 227\n    }\n  ],\n  \"project_state\": \"FlowWorks is in Stage 6 in-game acceptance testing (visit 11) with detached agents fixing individual road-back bugs offline, verifying them with fresh-reader reviews, and queuing their live checks as UNRUN.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "867ff640c79e44214437c5a403a2a22aa2dbf7f50a2be12a69a4b27077415312",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Status: the fix is green offline and the DLL is rebuilt. I'm working out which stage-6 check id the UNRUN record should name, since no test-table row covers the line look.",
+    "line": 205
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Green: 24/24, and the new case reads 0 throws in 11 starts, both rings at 9 and the diagonal pair at 1. Next I'll rebuild the committed mod DLL so it carries the fix.",
+    "line": 191
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 50,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks line look InvalidCastException fix",
+   "Pipe Thing cell graph walk",
+   "Offline fake map regression test",
+   "Stage 6 UNRUN check recording",
+   "Fresh reader review and publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_FLOWWORKS_LINE_LOOK_CAST_THROWS_WHEN_TANK_TOUCHES_PIPE.det (your cwd).",
+   "line": 85
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red for the reported reason: all 11 starts throw `InvalidCastException`. Now the fix in the walk.",
+    "line": 184
+   },
+   {
+    "who": "agent",
+    "text": "Green: 24/24, and the new case reads 0 throws in 11 starts, both rings at 9 and the diagonal pair at 1. Next I'll rebuild the committed mod DLL so it carries the fix.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the crash offline and closed the item at `4cc37a7`. The in-game check has not run yet: it is recorded UNRUN for Stage 6.",
+    "line": 227
+   }
+  ],
+  "project_state": "FlowWorks is in Stage 6 in-game acceptance testing (visit 11) with detached agents fixing individual road-back bugs offline, verifying them with fresh-reader reviews, and queuing their live checks as UNRUN."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:45:39-0800",
+ "seconds": 48.8,
+ "state": "good"
+}

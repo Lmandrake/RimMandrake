@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0936-a6388147",
+ "record_path": "conversations/2026-11-25-0936-a6388147.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:14:57-0800",
+   "seconds": 89.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "574d0858b473955ae02299b5e29c61e49eb4e77affc78b2620f5964f8df9461c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"the test table and the one-page report still said \\\"UNRUN\\\", and the report still listed the full-list scene as deciding the bar. I replaced those lines with the real results.\",\n      \"line\": 233\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"WHAT is being actually tested here? Should it even be tested? And if so, what's the MINIMUM test necessary to show it? This seems needlessly ornate and clearly doesn't work.\",\n      \"line\": 89\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the item is closed (`32aadc8130`, ledger `ec0dc50d15`). No live run was needed: both small scenes that now decide the bar had already passed in the game.\",\n      \"line\": 226\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands season walk test split\",\n    \"Workshop Pipeline item shaping\",\n    \"Stale UNRUN test table labels\",\n    \"Oversized scene publish gate checks\",\n    \"Closing ledger item without rerun\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SPLIT_PYRELANDS_SEASON_WALK_TO_MINIMUM_TESTS.det (your cwd).\",\n    \"line\": 124\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Split recorded (`7706e9fba9`). Now I'm correcting the false \\\"UNRUN\\\" text on the two deciding scenes.\",\n      \"line\": 205\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the item is closed (`32aadc8130`, ledger `ec0dc50d15`). No live run was needed: both small scenes that now decide the bar had already passed in the game.\",\n      \"line\": 226\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Lesson filed** (`af3ba559a5`): the \\\"runs today\\\" text in a test table goes stale when someone types \\\"UNRUN\\\" into it by hand. Read the visit results files and the rerun check for the live state.\",\n      \"line\": 235\n    }\n  ],\n  \"project_state\": \"Pyrelands' oversized season-walk test has been replaced by two passing small in-game scenes and an active publish-time scene-size gate, while full-list testing is retired and shrinking oversized scenes in the remaining mods continues under a follow-up item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d6ae65b2e5cf337cbc771b367f13a48f65bbced12d228089f23d80c4a5251507",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "the test table and the one-page report still said \"UNRUN\", and the report still listed the full-list scene as deciding the bar. I replaced those lines with the real results.",
+    "line": 233
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "WHAT is being actually tested here? Should it even be tested? And if so, what's the MINIMUM test necessary to show it? This seems needlessly ornate and clearly doesn't work.",
+    "line": 89
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the item is closed (`32aadc8130`, ledger `ec0dc50d15`). No live run was needed: both small scenes that now decide the bar had already passed in the game.",
+    "line": 226
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands season walk test split",
+   "Workshop Pipeline item shaping",
+   "Stale UNRUN test table labels",
+   "Oversized scene publish gate checks",
+   "Closing ledger item without rerun"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SPLIT_PYRELANDS_SEASON_WALK_TO_MINIMUM_TESTS.det (your cwd).",
+   "line": 124
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Split recorded (`7706e9fba9`). Now I'm correcting the false \"UNRUN\" text on the two deciding scenes.",
+    "line": 205
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the item is closed (`32aadc8130`, ledger `ec0dc50d15`). No live run was needed: both small scenes that now decide the bar had already passed in the game.",
+    "line": 226
+   },
+   {
+    "who": "agent",
+    "text": "- **Lesson filed** (`af3ba559a5`): the \"runs today\" text in a test table goes stale when someone types \"UNRUN\" into it by hand. Read the visit results files and the rerun check for the live state.",
+    "line": 235
+   }
+  ],
+  "project_state": "Pyrelands' oversized season-walk test has been replaced by two passing small in-game scenes and an active publish-time scene-size gate, while full-list testing is retired and shrinking oversized scenes in the remaining mods continues under a follow-up item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:14:57-0800",
+ "seconds": 89.5,
+ "state": "good"
+}

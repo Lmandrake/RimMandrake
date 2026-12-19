@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0406-8835ad77",
+ "record_path": "conversations/2026-11-25-0406-8835ad77.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:43:24-0800",
+   "seconds": 46.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "403fe74f60b0ceb9ec91f3abdf792e6cb65ad8cc3376decea3258678c06298cb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"2. **The fix:** filed and fixed as `RIMMANDRAKE_SPARE_HAND_RUNS_FROM_BUILDER_STOP_REWORD_RAN`, published at `a936cfcd54`. The builder stop now judges only builders the tick launched itself. A stop already written on any other run lifts itself on the next tick.\", \"line\": 247},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Mandrake, the stop on ExplosiveKnockback was a pipeline defect. No builder ever ran, so nothing about the 14 bars was tried and failed.\", \"line\": 244},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Both selftests green (hands 104 PASS, dispatch ALL PASS). Checking the fix against the live ExplosiveKnockback state, read-only.\", \"line\": 214}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback builder stall triage\",\n  \"Maturation dispatch pipeline defect\",\n  \"Exempting hand runs from builder stop\",\n  \"Pipeline selftests and fix publication\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 108\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red on the base: 3 FAIL for the reported reason, the controls pass. Now the fix.\", \"line\": 197},\n  {\"who\": \"agent\", \"text\": \"Both selftests green (hands 104 PASS, dispatch ALL PASS). Checking the fix against the live ExplosiveKnockback state, read-only.\", \"line\": 214},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the stop on ExplosiveKnockback was a pipeline defect. No builder ever ran, so nothing about the 14 bars was tried and failed.\", \"line\": 244}\n ],\n \"project_state\": \"ExplosiveKnockback is at Stage 3 (Offline build) for 0.2.0 with 14 of 73 bars still unbuilt, while an automated maturation pipeline steward just fixed and published a dispatch bug that had falsely stalled its builder on a hand-launched design run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a19e6ea06b32837f348fede83701202b0fdca228de04790d01e8bdb69dc69dd6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. **The fix:** filed and fixed as `RIMMANDRAKE_SPARE_HAND_RUNS_FROM_BUILDER_STOP_REWORD_RAN`, published at `a936cfcd54`. The builder stop now judges only builders the tick launched itself. A stop already written on any other run lifts itself on the next tick.",
+    "line": 247
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the stop on ExplosiveKnockback was a pipeline defect. No builder ever ran, so nothing about the 14 bars was tried and failed.",
+    "line": 244
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both selftests green (hands 104 PASS, dispatch ALL PASS). Checking the fix against the live ExplosiveKnockback state, read-only.",
+    "line": 214
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback builder stall triage",
+   "Maturation dispatch pipeline defect",
+   "Exempting hand runs from builder stop",
+   "Pipeline selftests and fix publication"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 108
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on the base: 3 FAIL for the reported reason, the controls pass. Now the fix.",
+    "line": 197
+   },
+   {
+    "who": "agent",
+    "text": "Both selftests green (hands 104 PASS, dispatch ALL PASS). Checking the fix against the live ExplosiveKnockback state, read-only.",
+    "line": 214
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the stop on ExplosiveKnockback was a pipeline defect. No builder ever ran, so nothing about the 14 bars was tried and failed.",
+    "line": 244
+   }
+  ],
+  "project_state": "ExplosiveKnockback is at Stage 3 (Offline build) for 0.2.0 with 14 of 73 bars still unbuilt, while an automated maturation pipeline steward just fixed and published a dispatch bug that had falsely stalled its builder on a hand-launched design run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:43:24-0800",
+ "seconds": 46.8,
+ "state": "good"
+}

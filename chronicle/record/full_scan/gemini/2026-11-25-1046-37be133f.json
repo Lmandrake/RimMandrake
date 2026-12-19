@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1046-37be133f",
+ "record_path": "conversations/2026-11-25-1046-37be133f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:22:57-0800",
+   "seconds": 74.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "295b84b09b1e9ee4c3d7f4e2a30d6ffbae615145707a8a3bf0fe386487f57518",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Snapshot guard passes. Landing everything now: the offline core, the reviewed Knockback list and the built (unrun) patch switch.\",\n      \"line\": 386\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The offline half of the item is done, and two of its four parts now hold on origin/main. The two live parts are still open, because both Archmagi games were held by other runs at 03:23 PST.\",\n      \"line\": 411\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The first independent review refused two of the three, with evidence. I fixed them, and a second fresh review approved all three. The list now lints with 0 faults.\",\n      \"line\": 415\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Bridge v2 mutation testing\",\n    \"scene.py both-ways runner\",\n    \"Harmony patch switch tool\",\n    \"Explosive Knockback mutant list\",\n    \"Verdict ledger selftest leak fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 145\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Shaping now: four parts (offline rules, Knockback's mutant list, the Harmony patch switch hand, a live both-ways run). I'll hand the C# patch switch to a builder agent while I write the Python core.\",\n      \"line\": 248\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"A selftest wrote fake runs into the real FlowWorks `scene_runs.jsonl`. Checking whether my change caused that or it predates me.\",\n      \"line\": 337\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The offline half of the item is done, and two of its four parts now hold on origin/main. The two live parts are still open, because both Archmagi games were held by other runs at 03:23 PST.\",\n      \"line\": 411\n    }\n  ],\n  \"project_state\": \"The project is actively building its Bridge v2 automated verification pipeline—with multiple autonomous agents running concurrently against two busy RimWorld test instances—having landed the offline half of overlay-based mutation testing while leaving its live game proofs queued.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "df2dde70a28fd27db670c94bfdd8e2faa791d18076c0a2e9539689eb333bfb37",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Snapshot guard passes. Landing everything now: the offline core, the reviewed Knockback list and the built (unrun) patch switch.",
+    "line": 386
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The offline half of the item is done, and two of its four parts now hold on origin/main. The two live parts are still open, because both Archmagi games were held by other runs at 03:23 PST.",
+    "line": 411
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The first independent review refused two of the three, with evidence. I fixed them, and a second fresh review approved all three. The list now lints with 0 faults.",
+    "line": 415
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bridge v2 mutation testing",
+   "scene.py both-ways runner",
+   "Harmony patch switch tool",
+   "Explosive Knockback mutant list",
+   "Verdict ledger selftest leak fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 145
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Shaping now: four parts (offline rules, Knockback's mutant list, the Harmony patch switch hand, a live both-ways run). I'll hand the C# patch switch to a builder agent while I write the Python core.",
+    "line": 248
+   },
+   {
+    "who": "agent",
+    "text": "A selftest wrote fake runs into the real FlowWorks `scene_runs.jsonl`. Checking whether my change caused that or it predates me.",
+    "line": 337
+   },
+   {
+    "who": "agent",
+    "text": "The offline half of the item is done, and two of its four parts now hold on origin/main. The two live parts are still open, because both Archmagi games were held by other runs at 03:23 PST.",
+    "line": 411
+   }
+  ],
+  "project_state": "The project is actively building its Bridge v2 automated verification pipeline—with multiple autonomous agents running concurrently against two busy RimWorld test instances—having landed the offline half of overlay-based mutation testing while leaving its live game proofs queued."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:22:57-0800",
+ "seconds": 74.6,
+ "state": "good"
+}

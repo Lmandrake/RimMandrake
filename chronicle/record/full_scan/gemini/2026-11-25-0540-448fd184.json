@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0540-448fd184",
+ "record_path": "conversations/2026-11-25-0540-448fd184.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:52:23-0800",
+   "seconds": 70.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "acd520270fd42f549c418bd80b0d8ea8964700fdd2c62fa4aa32e9460095f312",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The review fixes landed at `f52ea9665a`, `f609d765a9`, `c525f87ccf` and `86096dded`. I also fixed a red test on main (`1a3ca1df11`). In Dispatch (`8630f63`), a finished Codex job is no longer called failed, and its result file is kept, when Codex recovered from errors along the way.\", \"line\": 734},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish refused the new `timeout=600` on the tar restore: a limit with no named danger. Checking how `make_tar` states its own.\", \"line\": 562},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Measured: the walk of `RimMandrake.Biomes` takes 75 s and 104 s, while the stamp read takes 0.009 s. Landing the ticktwalk rebase.\", \"line\": 378}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Codex builder lane orchestration\",\n  \"Pipeline code reviews and fixes\",\n  \"Measuring Codex review significance accuracy\",\n  \"Dispatch agent error classification fix\",\n  \"Tick walk optimization and ticket cleanup\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 67\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Measured: the walk of `RimMandrake.Biomes` takes 75 s and 104 s, while the stamp read takes 0.009 s. Landing the ticktwalk rebase.\",\n   \"line\": 378\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red for the reported reason. The fix is four lines, less than the cost of a Codex job's clone and read, so I'm writing it myself.\",\n   \"line\": 707\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the lane is paused with a LEFT OPEN note, so a fresh run will carry it on. Codex has 94% of its week left (measured 12:02 AM PST), well above your 25% line.\",\n   \"line\": 723\n  }\n ],\n \"project_state\": \"The project is running an automated multi-agent pipeline in which a detached Claude lane feeds Codex review and build jobs to steadily fix and harden pipeline tooling, while game-facing Lightspeed tickets remain blocked on unbuilt bridge C# and live-game testing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "65aa7ac6fa43145663e6c576d813b5d04e40ff578a367fe16044e7c012ac0f5a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The review fixes landed at `f52ea9665a`, `f609d765a9`, `c525f87ccf` and `86096dded`. I also fixed a red test on main (`1a3ca1df11`). In Dispatch (`8630f63`), a finished Codex job is no longer called failed, and its result file is kept, when Codex recovered from errors along the way.",
+    "line": 734
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish refused the new `timeout=600` on the tar restore: a limit with no named danger. Checking how `make_tar` states its own.",
+    "line": 562
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Measured: the walk of `RimMandrake.Biomes` takes 75 s and 104 s, while the stamp read takes 0.009 s. Landing the ticktwalk rebase.",
+    "line": 378
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Codex builder lane orchestration",
+   "Pipeline code reviews and fixes",
+   "Measuring Codex review significance accuracy",
+   "Dispatch agent error classification fix",
+   "Tick walk optimization and ticket cleanup"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 67
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Measured: the walk of `RimMandrake.Biomes` takes 75 s and 104 s, while the stamp read takes 0.009 s. Landing the ticktwalk rebase.",
+    "line": 378
+   },
+   {
+    "who": "agent",
+    "text": "Red for the reported reason. The fix is four lines, less than the cost of a Codex job's clone and read, so I'm writing it myself.",
+    "line": 707
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the lane is paused with a LEFT OPEN note, so a fresh run will carry it on. Codex has 94% of its week left (measured 12:02 AM PST), well above your 25% line.",
+    "line": 723
+   }
+  ],
+  "project_state": "The project is running an automated multi-agent pipeline in which a detached Claude lane feeds Codex review and build jobs to steadily fix and harden pipeline tooling, while game-facing Lightspeed tickets remain blocked on unbuilt bridge C# and live-game testing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:52:23-0800",
+ "seconds": 70.9,
+ "state": "good"
+}

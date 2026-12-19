@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1136-65f35bbe",
+ "record_path": "conversations/2026-11-25-1136-65f35bbe.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:26:48-0800",
+   "seconds": 57.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8dd8a2b525201979b8003963e3c82f3f8184767c0325220652e2c69fc0ec2dfe",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Installed 19 of 19. Now repointing the XML and removing the uttaqar baby's \\\"TEMP PLACEHOLDER\\\" comment, which is no longer true.\",\n      \"line\": 221\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The planted fault (one StandIn text put back) still read \\\"holds\\\": the census calls that LANDED, not RENDERED. I am adding LANDED 0 to the check and planting the fault again.\",\n      \"line\": 243\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Fifteen of the 16 stand-in texts now draw our own renders, landed as a61963784b75. The item stays open because the 16th, the uttaqar baby (rock troll baby), needs your pick on a review sheet.\",\n      \"line\": 297\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 60,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Installing stand-in replacement art renders\",\n    \"Repointing XML texture paths\",\n    \"Retiring unused stand-in texture copies\",\n    \"Routing owner-kept uttaqar baby render\",\n    \"Strengthening census outcome check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_INSTALL_STANDIN_RENDERS_FINISHED_BUT_NEVER_PLACED.det (your cwd).\",\n    \"line\": 100\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The planted fault (one StandIn text put back) still read \\\"holds\\\": the census calls that LANDED, not RENDERED. I am adding LANDED 0 to the check and planting the fault again.\",\n      \"line\": 243\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Three uttaqar baby stand-ins are owner-kept. Replacing art he kept is one of his five acts, so I am checking that keep before going on.\",\n      \"line\": 263\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fifteen of the 16 stand-in texts now draw our own renders, landed as a61963784b75. The item stays open because the 16th, the uttaqar baby (rock troll baby), needs your pick on a review sheet.\",\n      \"line\": 297\n    }\n  ],\n  \"project_state\": \"An automated Workshop Pipeline of detached helpers is actively retiring donor stand-in textures under strict art-ledger, publish-gate, and owner-review rules, though the hourly render installer is no longer running and these art updates remain untested in game.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c1d55dc2b062c592fabcdea4898df934b9bbcfe9233218212265240289f0bcca",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Installed 19 of 19. Now repointing the XML and removing the uttaqar baby's \"TEMP PLACEHOLDER\" comment, which is no longer true.",
+    "line": 221
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The planted fault (one StandIn text put back) still read \"holds\": the census calls that LANDED, not RENDERED. I am adding LANDED 0 to the check and planting the fault again.",
+    "line": 243
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Fifteen of the 16 stand-in texts now draw our own renders, landed as a61963784b75. The item stays open because the 16th, the uttaqar baby (rock troll baby), needs your pick on a review sheet.",
+    "line": 297
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 60,
+   "testing_and_debugging": 20,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Installing stand-in replacement art renders",
+   "Repointing XML texture paths",
+   "Retiring unused stand-in texture copies",
+   "Routing owner-kept uttaqar baby render",
+   "Strengthening census outcome check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_INSTALL_STANDIN_RENDERS_FINISHED_BUT_NEVER_PLACED.det (your cwd).",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The planted fault (one StandIn text put back) still read \"holds\": the census calls that LANDED, not RENDERED. I am adding LANDED 0 to the check and planting the fault again.",
+    "line": 243
+   },
+   {
+    "who": "agent",
+    "text": "Three uttaqar baby stand-ins are owner-kept. Replacing art he kept is one of his five acts, so I am checking that keep before going on.",
+    "line": 263
+   },
+   {
+    "who": "agent",
+    "text": "Fifteen of the 16 stand-in texts now draw our own renders, landed as a61963784b75. The item stays open because the 16th, the uttaqar baby (rock troll baby), needs your pick on a review sheet.",
+    "line": 297
+   }
+  ],
+  "project_state": "An automated Workshop Pipeline of detached helpers is actively retiring donor stand-in textures under strict art-ledger, publish-gate, and owner-review rules, though the hourly render installer is no longer running and these art updates remain untested in game."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:26:48-0800",
+ "seconds": 57.9,
+ "state": "good"
+}

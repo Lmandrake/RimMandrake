@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0927-974a635c",
+ "record_path": "conversations/2026-11-25-0927-974a635c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:12:29-0800",
+   "seconds": 67.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dda2cc9cee349bdc30510cc88a10de18af8a7e41096d1a8df81a10625937ed63",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Offline check: red on parent, green now, 4/4 planted faults red. Now the matrix check fix (it validated against the pawn's own wrong height).\", \"line\": 226},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Got ArchBig, but `game_instance.stop` refused my own `game_lock run` hold (holder pid seen as another). Reading how the stop checks the holder.\", \"line\": 379},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I closed RIMMANDRAKE_CLASS_DROID_AND_JAWA_GONE_IN_SHALLOW_TAR at `033392ed2de7` (3:36 AM PST). The mod was wrong, and the check was wrong with it.\", \"line\": 478}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks pawn height in shallow tar\",\n  \"Jawa and T3 droid height scaling\",\n  \"Offline selftests and live matrix verification\",\n  \"game_lock run ownership bug fix\",\n  \"Colonist gear wear failure investigation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CLASS_DROID_AND_JAWA_GONE_IN_SHALLOW_TAR.det (your cwd).\",\n  \"line\": 100\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Writing the fix now: a humanlike's height follows its body size (1.75 m × √size) instead of the animal climb bands.\", \"line\": 209},\n  {\"who\": \"agent\", \"text\": \"Got ArchBig, but `game_instance.stop` refused my own `game_lock run` hold (holder pid seen as another). Reading how the stop checks the holder.\", \"line\": 379},\n  {\"who\": \"agent\", \"text\": \"I closed RIMMANDRAKE_CLASS_DROID_AND_JAWA_GONE_IN_SHALLOW_TAR at `033392ed2de7` (3:36 AM PST). The mod was wrong, and the check was wrong with it.\", \"line\": 478}\n ],\n \"project_state\": \"FlowWorks 0.1.0 is under automated detached-agent development and live visual verification on busy test rigs, with humanlike liquid-cut height fixed and verified on ArchBig while 19 baseline C# self-test failures and a newly filed colonist gear-wear bug remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bb81b411618ed75a01d6fc324c00d3e02ea340d79ee8fbc7082fcf5871d7322b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Offline check: red on parent, green now, 4/4 planted faults red. Now the matrix check fix (it validated against the pawn's own wrong height).",
+    "line": 226
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Got ArchBig, but `game_instance.stop` refused my own `game_lock run` hold (holder pid seen as another). Reading how the stop checks the holder.",
+    "line": 379
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I closed RIMMANDRAKE_CLASS_DROID_AND_JAWA_GONE_IN_SHALLOW_TAR at `033392ed2de7` (3:36 AM PST). The mod was wrong, and the check was wrong with it.",
+    "line": 478
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 50,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks pawn height in shallow tar",
+   "Jawa and T3 droid height scaling",
+   "Offline selftests and live matrix verification",
+   "game_lock run ownership bug fix",
+   "Colonist gear wear failure investigation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CLASS_DROID_AND_JAWA_GONE_IN_SHALLOW_TAR.det (your cwd).",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the fix now: a humanlike's height follows its body size (1.75 m × √size) instead of the animal climb bands.",
+    "line": 209
+   },
+   {
+    "who": "agent",
+    "text": "Got ArchBig, but `game_instance.stop` refused my own `game_lock run` hold (holder pid seen as another). Reading how the stop checks the holder.",
+    "line": 379
+   },
+   {
+    "who": "agent",
+    "text": "I closed RIMMANDRAKE_CLASS_DROID_AND_JAWA_GONE_IN_SHALLOW_TAR at `033392ed2de7` (3:36 AM PST). The mod was wrong, and the check was wrong with it.",
+    "line": 478
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is under automated detached-agent development and live visual verification on busy test rigs, with humanlike liquid-cut height fixed and verified on ArchBig while 19 baseline C# self-test failures and a newly filed colonist gear-wear bug remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:12:29-0800",
+ "seconds": 67.3,
+ "state": "good"
+}

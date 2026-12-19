@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0401-f20d8d83",
+ "record_path": "conversations/2026-11-25-0401-f20d8d83.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:42:37-0800",
+   "seconds": 42.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ffe4c2a9562f598f9a9101115f1cdb58844c57cebbde3bf7f8158261fb242631",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Headless Conductor scheduled quick check\",\n    \"Long-helper alarm triage and acknowledgement\",\n    \"Deferring to live Conductor window\",\n    \"Account runway status summary\",\n    \"Conductor log report update\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795579266]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Doing the 20:00 scheduled check: one unacked helper incident to triage, then digest and log.\",\n      \"line\": 30\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"A live Conductor window (bench session, wrote 8:02 PM) holds the seat; reading its latest note so I don't step on it.\",\n      \"line\": 52\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the 20:00 check is done. It found one problem, and that problem had already fixed itself. I filed nothing.\",\n      \"line\": 62\n    }\n  ],\n  \"project_state\": \"The RimFlow pipeline is running automated Conductor checks alongside an active live Conductor bench session that paused new Workshop Pipeline launches, with a recently resolved long-helper alarm, no stuck helpers, and measured account runway at 0.98 with 72% of the week remaining.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e43e727615be78b0b9368619e9bf6e40b075dcab92fdd303b5db2764cd9bbfe4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Headless Conductor scheduled quick check",
+   "Long-helper alarm triage and acknowledgement",
+   "Deferring to live Conductor window",
+   "Account runway status summary",
+   "Conductor log report update"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795579266]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Doing the 20:00 scheduled check: one unacked helper incident to triage, then digest and log.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "A live Conductor window (bench session, wrote 8:02 PM) holds the seat; reading its latest note so I don't step on it.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the 20:00 check is done. It found one problem, and that problem had already fixed itself. I filed nothing.",
+    "line": 62
+   }
+  ],
+  "project_state": "The RimFlow pipeline is running automated Conductor checks alongside an active live Conductor bench session that paused new Workshop Pipeline launches, with a recently resolved long-helper alarm, no stuck helpers, and measured account runway at 0.98 with 72% of the week remaining."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:42:37-0800",
+ "seconds": 42.6,
+ "state": "good"
+}

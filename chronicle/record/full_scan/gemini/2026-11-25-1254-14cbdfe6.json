@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1254-14cbdfe6",
+ "record_path": "conversations/2026-11-25-1254-14cbdfe6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:34:19-0800",
+   "seconds": 56.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a4247d3fa498ec296e274e21017160e5a844d5939bb035fd10c2012b3620c69b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"D1 passes on the real build. Committing the check repair alone (test file only), then planting the fault against it at the fix sha.\", \"line\": 414},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"T_KERNEL read \\\"UNMEASURED: no Windows dotnet.exe / D: staging root\\\" on its first run, but the same command passed a moment later as T_HEAVY_KNOCK_RULE. Reading how it picks its staging root.\", \"line\": 325},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, blind cycle 1 of ExplosiveKnockback 0.2.0 meets its exit. No mod defect turned up; I fixed one gap in the offline tests. The run took 4:54 to 6:15 AM PST, inside the 3-hour bound, and the item is closed.\", \"line\": 476}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback blind challenge cycle 1\",\n  \"Offline kernel and proof-scene testing\",\n  \"Planted fault mutation testing\",\n  \"Proof-gate scene handler check repair\",\n  \"Maturation pipeline Stage 6 readiness\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief ExplosiveKnockback` at 2026-11-25 4:54 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Two FAILs, both my own oracle mistakes (a sandbag back-off legitimately ends \\\"Distance\\\" short; my all-off lane never reached the pit). Fixing the test, not the kernel.\",\n   \"line\": 283\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"D1 passes on the real build. Committing the check repair alone (test file only), then planting the fault against it at the fix sha.\",\n   \"line\": 414\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, blind cycle 1 of ExplosiveKnockback 0.2.0 meets its exit. No mod defect turned up; I fixed one gap in the offline tests. The run took 4:54 to 6:15 AM PST, inside the 3-hour bound, and the item is closed.\",\n   \"line\": 476\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.2.0 passed its offline blind-challenge cycle 1 with no mod defects found and one proof-gate test gap repaired, waiting on the steward to advance it to Stage 6 in-game testing while both Archmagi game instances were busy with other live runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7cbce658b0509c545080ebcef4a30924a6d2da875a3f0458e8cb14d75e8fc5ca",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "D1 passes on the real build. Committing the check repair alone (test file only), then planting the fault against it at the fix sha.",
+    "line": 414
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "T_KERNEL read \"UNMEASURED: no Windows dotnet.exe / D: staging root\" on its first run, but the same command passed a moment later as T_HEAVY_KNOCK_RULE. Reading how it picks its staging root.",
+    "line": 325
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, blind cycle 1 of ExplosiveKnockback 0.2.0 meets its exit. No mod defect turned up; I fixed one gap in the offline tests. The run took 4:54 to 6:15 AM PST, inside the 3-hour bound, and the item is closed.",
+    "line": 476
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback blind challenge cycle 1",
+   "Offline kernel and proof-scene testing",
+   "Planted fault mutation testing",
+   "Proof-gate scene handler check repair",
+   "Maturation pipeline Stage 6 readiness"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief ExplosiveKnockback` at 2026-11-25 4:54 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Two FAILs, both my own oracle mistakes (a sandbag back-off legitimately ends \"Distance\" short; my all-off lane never reached the pit). Fixing the test, not the kernel.",
+    "line": 283
+   },
+   {
+    "who": "agent",
+    "text": "D1 passes on the real build. Committing the check repair alone (test file only), then planting the fault against it at the fix sha.",
+    "line": 414
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, blind cycle 1 of ExplosiveKnockback 0.2.0 meets its exit. No mod defect turned up; I fixed one gap in the offline tests. The run took 4:54 to 6:15 AM PST, inside the 3-hour bound, and the item is closed.",
+    "line": 476
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 passed its offline blind-challenge cycle 1 with no mod defects found and one proof-gate test gap repaired, waiting on the steward to advance it to Stage 6 in-game testing while both Archmagi game instances were busy with other live runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:34:19-0800",
+ "seconds": 56.4,
+ "state": "good"
+}

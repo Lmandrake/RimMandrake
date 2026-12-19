@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0845-21c0bee9",
+ "record_path": "conversations/2026-11-25-0845-21c0bee9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:08:52-0800",
+   "seconds": 68.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "42e201959a06c51a994931c8b93da64a7c9774097307ec21861ad56e94f60a59",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Selftest green, planted fault red. Now replacing the item's acceptance script: its proxy part no longer decides the need, and its \\\"Part 2 not built\\\" header is now false.\", \"line\": 253},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"5. **Numbers that do not match:** the study's 40 calls / 757 s was not reproduced. For the same visit window my reader gives 32 / 614 s. The study did not keep its method as code, so I cannot say which figure is right.\", \"line\": 286},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I closed RIMMANDRAKE_STOP_FLOWWORKS_ORDERS_WAITING_OUT_A_PAUSED_CLOCK at `f4ca3ab75e`. The waits it describes had already stopped before this run started, so this run built the reader that measures them and changed no scene code.\", \"line\": 280}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks paused-clock order waits\",\n  \"bridge and tick telemetry reader\",\n  \"Workshop Pipeline item shaping\",\n  \"verifying prior C# wait fix\",\n  \"retiring obsolete offline proxy check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STOP_FLOWWORKS_ORDERS_WAITING_OUT_A_PAUSED_CLOCK.det (your cwd).\",\n  \"line\": 124\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The reader reads 0 paused waits on 11-24, so a C# fix landed 11-24 01:02 may already have cut them. Checking that against call durations.\",\n   \"line\": 245\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed RIMMANDRAKE_STOP_FLOWWORKS_ORDERS_WAITING_OUT_A_PAUSED_CLOCK at `f4ca3ab75e`. The waits it describes had already stopped before this run started, so this run built the reader that measures them and changed no scene code.\",\n   \"line\": 280\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"5. **Numbers that do not match:** the study's 40 calls / 757 s was not reproduced. For the same visit window my reader gives 32 / 614 s. The study did not keep its method as code, so I cannot say which figure is right.\",\n   \"line\": 286\n  }\n ],\n \"project_state\": \"The RimMandrake project is running an autonomous Workshop Pipeline with detached helpers managing ledger items, telemetry checks, and lessons, while FlowWorks (Design Version 0.1.0) is undergoing test-harness optimization where a prior C# wait fix had already eliminated paused-clock order timeouts.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "efabb762cd8448079a445d8f1205134cf0c766e558bfdd6ce5bda9e45baf413d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Selftest green, planted fault red. Now replacing the item's acceptance script: its proxy part no longer decides the need, and its \"Part 2 not built\" header is now false.",
+    "line": 253
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "5. **Numbers that do not match:** the study's 40 calls / 757 s was not reproduced. For the same visit window my reader gives 32 / 614 s. The study did not keep its method as code, so I cannot say which figure is right.",
+    "line": 286
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I closed RIMMANDRAKE_STOP_FLOWWORKS_ORDERS_WAITING_OUT_A_PAUSED_CLOCK at `f4ca3ab75e`. The waits it describes had already stopped before this run started, so this run built the reader that measures them and changed no scene code.",
+    "line": 280
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks paused-clock order waits",
+   "bridge and tick telemetry reader",
+   "Workshop Pipeline item shaping",
+   "verifying prior C# wait fix",
+   "retiring obsolete offline proxy check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STOP_FLOWWORKS_ORDERS_WAITING_OUT_A_PAUSED_CLOCK.det (your cwd).",
+   "line": 124
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The reader reads 0 paused waits on 11-24, so a C# fix landed 11-24 01:02 may already have cut them. Checking that against call durations.",
+    "line": 245
+   },
+   {
+    "who": "agent",
+    "text": "I closed RIMMANDRAKE_STOP_FLOWWORKS_ORDERS_WAITING_OUT_A_PAUSED_CLOCK at `f4ca3ab75e`. The waits it describes had already stopped before this run started, so this run built the reader that measures them and changed no scene code.",
+    "line": 280
+   },
+   {
+    "who": "agent",
+    "text": "5. **Numbers that do not match:** the study's 40 calls / 757 s was not reproduced. For the same visit window my reader gives 32 / 614 s. The study did not keep its method as code, so I cannot say which figure is right.",
+    "line": 286
+   }
+  ],
+  "project_state": "The RimMandrake project is running an autonomous Workshop Pipeline with detached helpers managing ledger items, telemetry checks, and lessons, while FlowWorks (Design Version 0.1.0) is undergoing test-harness optimization where a prior C# wait fix had already eliminated paused-clock order timeouts."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:08:52-0800",
+ "seconds": 68.8,
+ "state": "good"
+}

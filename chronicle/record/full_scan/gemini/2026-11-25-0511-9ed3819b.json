@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0511-9ed3819b",
+ "record_path": "conversations/2026-11-25-0511-9ed3819b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:50:15-0800",
+   "seconds": 98.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b8c6e22b0224cb1ee6edacd9ba2b5c7de1959494c58774262a08f02d9aba7fdd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**Fixed:** the scenes' own staging and checks, and four pipeline defects: `733ee08237`, `1390c6aba3`, `153b42682f`, `444ae12a51`. Rows: `232982e9db`.\", \"line\": 1221},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the owner's words: \\\"Was a game available? Because it so, that builder should have deployed it and tested it right away in the same context.\\\"\", \"line\": 587},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All six bars now have checks that run: the count of bars not runnable went from 6 to 0 (`maturation.py next` passes `every_bar_has_a_check_that_runs`) [measured]. The work is landed: source in `07a4bca605`, the DLL rebuilt from that commit in `8738677877`, and the item closed at 10:48 PM PST.\", \"line\": 531}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback 0.2.0 offline build\",\n  \"Six live knockback proof scenes\",\n  \"Carried thing and bruise mechanics\",\n  \"Pipeline and companion bug fixes\",\n  \"Near-wall rebound rule conflict\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both turns are automated detached-helper briefs (turn 1 written by maturation.py; turn 2 resumes the detached session quoting the owner in third person).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"the owner's words: \\\"Was a game available? Because it so, that builder should have deployed it and tested it right away in the same context.\\\"\",\n   \"line\": 587\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake: yes, ArchSmall was free, and I left the scenes unrun only because the Stage 3 brief told me to. Running them now. First the claim, sync and lock check.\",\n   \"line\": 669\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All six scenes ran on **ArchSmall**; five pass and the rebound scene fails. ArchSmall is released, everything is pushed, and the item is closed (2:44 AM PST).\",\n   \"line\": 1208\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.2.0 is advancing through an automated maturation pipeline where all 73 bars now have runnable checks and five of six new live scenes pass on ArchSmall, leaving a near-wall rebound rule conflict for the Conductor, ten blast-show bars on an open item, and missing scene-library verbs before live runs count for bars.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a2acf450e2ceda8176f95e8973bac0b6be3b1e2c5e8222005643012b198fd96f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Fixed:** the scenes' own staging and checks, and four pipeline defects: `733ee08237`, `1390c6aba3`, `153b42682f`, `444ae12a51`. Rows: `232982e9db`.",
+    "line": 1221
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the owner's words: \"Was a game available? Because it so, that builder should have deployed it and tested it right away in the same context.\"",
+    "line": 587
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All six bars now have checks that run: the count of bars not runnable went from 6 to 0 (`maturation.py next` passes `every_bar_has_a_check_that_runs`) [measured]. The work is landed: source in `07a4bca605`, the DLL rebuilt from that commit in `8738677877`, and the item closed at 10:48 PM PST.",
+    "line": 531
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 55,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback 0.2.0 offline build",
+   "Six live knockback proof scenes",
+   "Carried thing and bruise mechanics",
+   "Pipeline and companion bug fixes",
+   "Near-wall rebound rule conflict"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both turns are automated detached-helper briefs (turn 1 written by maturation.py; turn 2 resumes the detached session quoting the owner in third person).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "the owner's words: \"Was a game available? Because it so, that builder should have deployed it and tested it right away in the same context.\"",
+    "line": 587
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake: yes, ArchSmall was free, and I left the scenes unrun only because the Stage 3 brief told me to. Running them now. First the claim, sync and lock check.",
+    "line": 669
+   },
+   {
+    "who": "agent",
+    "text": "All six scenes ran on **ArchSmall**; five pass and the rebound scene fails. ArchSmall is released, everything is pushed, and the item is closed (2:44 AM PST).",
+    "line": 1208
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 is advancing through an automated maturation pipeline where all 73 bars now have runnable checks and five of six new live scenes pass on ArchSmall, leaving a near-wall rebound rule conflict for the Conductor, ten blast-show bars on an open item, and missing scene-library verbs before live runs count for bars."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:50:15-0800",
+ "seconds": 98.2,
+ "state": "good"
+}

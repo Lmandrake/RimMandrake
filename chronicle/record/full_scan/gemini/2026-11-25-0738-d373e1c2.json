@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0738-d373e1c2",
+ "record_path": "conversations/2026-11-25-0738-d373e1c2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:00:33-0800",
+   "seconds": 94.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "00892887df18998e69adaef5a69f96eb0c6adec30f7a7c82ad2917600512d2c6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"We need to get an audio pipeline going! We had the idea to borrow from edm and other sources to make a scriptable language to encompass the sound generation. That and visualizations that would allow Claude to \\\"see\\\" the sound in sufficient fidelity to compare them and reason about improvements.\", \"line\": 696},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"**Tests:** the bundle selftest was red before the code and covers 23 of 23 promises; all 49 planted faults turned it red. A fresh reader found two real faults in the restart code, both fixed test first.\", \"line\": 825},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Did you actually kill them? Or did you just send a signal? I still see them\", \"line\": 365},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the work-bundle build is finished: all seven parts have landed and its ticket is closed (`fdd710bff5`).\", \"line\": 817}\n },\n \"work_kind\": {\"design_and_inspiration\": 10, \"coding_and_implementation\": 5, \"testing_and_debugging\": 10, \"pipeline\": 60, \"hardware\": 15, \"other\": 0},\n \"topics\": [\n  \"SteveDesktop slowdown and SSD migration\",\n  \"Work-bundle system build and restarts\",\n  \"Publish checkout reuse performance fix\",\n  \"Droid sound synthesis pipeline design\",\n  \"FlowWorks visit 12 acceptance pass\"\n ],\n \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"When a work bundle builder gets a large context and handoffs... who restarts it?\", \"line\": 22},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"I'm going to bed, AFK. Goodnight, good luck. Keep on that pipeline fixing work. We need our new workbundles, instant pipeline commands, a functional Steve Desktop running on the SSD... get the machine in order please! Modwork is #2 priority until this is done.\", \"line\": 457},\n  {\"who\": \"agent\", \"text\": \"Better, Mandrake, but probably still slow, because I just found the deeper cause: SteveDesktop's whole Linux drive sits on a spinning hard disk.\", \"line\": 251},\n  {\"who\": \"agent\", \"text\": \"**The first real bundle** (the pipeline's judges): 3 of 3 tickets closed in one run, no restarts, 64 minutes, 1,012,508 weighted tokens on Opus. That is about 337k per ticket, against 2.27M per ticket in this week's one-ticket runs.\", \"line\": 827}\n ],\n \"project_state\": \"The project is prioritizing pipeline stabilization over mod work—landing the seven-part work-bundle system and a major publish-copy speedup while winding down SteveDesktop to move its clones from a spinning hard disk to an SSD—while FlowWorks 0.1.0 awaits the owner's walk and an overnight GPT-driven droid audio pipeline has just launched.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "44bcd88a8fce69a57c84aca850e74a8bf4d46c688721c0b41f086fd4ebca78c1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "We need to get an audio pipeline going! We had the idea to borrow from edm and other sources to make a scriptable language to encompass the sound generation. That and visualizations that would allow Claude to \"see\" the sound in sufficient fidelity to compare them and reason about improvements.",
+    "line": 696
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**Tests:** the bundle selftest was red before the code and covers 23 of 23 promises; all 49 planted faults turned it red. A fresh reader found two real faults in the restart code, both fixed test first.",
+    "line": 825
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Did you actually kill them? Or did you just send a signal? I still see them",
+    "line": 365
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the work-bundle build is finished: all seven parts have landed and its ticket is closed (`fdd710bff5`).",
+    "line": 817
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 10,
+   "pipeline": 60,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop slowdown and SSD migration",
+   "Work-bundle system build and restarts",
+   "Publish checkout reuse performance fix",
+   "Droid sound synthesis pipeline design",
+   "FlowWorks visit 12 acceptance pass"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "When a work bundle builder gets a large context and handoffs... who restarts it?",
+   "line": 22
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I'm going to bed, AFK. Goodnight, good luck. Keep on that pipeline fixing work. We need our new workbundles, instant pipeline commands, a functional Steve Desktop running on the SSD... get the machine in order please! Modwork is #2 priority until this is done.",
+    "line": 457
+   },
+   {
+    "who": "agent",
+    "text": "Better, Mandrake, but probably still slow, because I just found the deeper cause: SteveDesktop's whole Linux drive sits on a spinning hard disk.",
+    "line": 251
+   },
+   {
+    "who": "agent",
+    "text": "**The first real bundle** (the pipeline's judges): 3 of 3 tickets closed in one run, no restarts, 64 minutes, 1,012,508 weighted tokens on Opus. That is about 337k per ticket, against 2.27M per ticket in this week's one-ticket runs.",
+    "line": 827
+   }
+  ],
+  "project_state": "The project is prioritizing pipeline stabilization over mod work—landing the seven-part work-bundle system and a major publish-copy speedup while winding down SteveDesktop to move its clones from a spinning hard disk to an SSD—while FlowWorks 0.1.0 awaits the owner's walk and an overnight GPT-driven droid audio pipeline has just launched."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:00:33-0800",
+ "seconds": 94.6,
+ "state": "good"
+}

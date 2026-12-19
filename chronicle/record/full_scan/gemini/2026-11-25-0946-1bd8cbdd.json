@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0946-1bd8cbdd",
+ "record_path": "conversations/2026-11-25-0946-1bd8cbdd.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:18:02-0800",
+   "seconds": 96.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "582881a4dd655d84faf1fd0b868adaf6c562c34fcdff598ea7ff660fecba791c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Rewriting the copy's staging to the dependency's rescue (`jawa/ordered_job Rescue` onto the spot, rescuer drafted), tightening the R2 judge, and adding the digest-difference log.\", \"line\": 391},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"No game was free for 50 minutes (04:30 to 05:20). Recording that, with the holders.\", \"line\": 358},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**PASS**. 20 copies in one session and one run took 90.5 s; 3 single runs took 135.2 s (45.6 + 44.5 + 45.0). All 20 rescues succeeded, all 20 copies gave one station digest, and there was no breach.\", \"line\": 491}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Bridge v2 stamp-again live proof\",\n  \"ordered rescue repeat benchmark\",\n  \"cross-talk breach verification\",\n  \"game lock contention and retries\",\n  \"unrun dirty mod digest row\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Why this bundle: the Workshop Pipeline's ready tickets of item:RIMMANDRAKE_PROVE_STAMP_AGAIN_TWENTY_COPIES_ON_THE_RESCUE (list_dispatch tick, rm-list-dispatch.service)\",\n  \"line\": 24\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"No game was free for 50 minutes (04:30 to 05:20). Recording that, with the holders.\",\n   \"line\": 358\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The pipeline's effect tick already closed the item on the page row (`c6d92875b3`). I'll still tighten R1 and rerun it, so the reading the close rests on is sound.\",\n   \"line\": 446\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I wrote the stamp-again proof (`prove_scene_repeats.py`) and ran it on ArchBig: rows 1 and 2 pass, and row 3 could not run because no mod of ours has a digest hook yet. The pipeline's effect tick closed the item once the reading was on the page.\",\n   \"line\": 487\n  }\n ],\n \"project_state\": \"The project is actively building and live-proving Bridge v2 test infrastructure under heavy autonomous bundle contention across its two RimWorld test games, with 41 project mods loaded (none yet declaring a reset-digest hook) and stamp-again repeats now proven on ArchBig for 20-copy speed and cross-talk detection.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4c89937846058bbebff06f2b37e03f8deceb8b4e489f6b3ce8761366a38333fd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Rewriting the copy's staging to the dependency's rescue (`jawa/ordered_job Rescue` onto the spot, rescuer drafted), tightening the R2 judge, and adding the digest-difference log.",
+    "line": 391
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "No game was free for 50 minutes (04:30 to 05:20). Recording that, with the holders.",
+    "line": 358
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**PASS**. 20 copies in one session and one run took 90.5 s; 3 single runs took 135.2 s (45.6 + 44.5 + 45.0). All 20 rescues succeeded, all 20 copies gave one station digest, and there was no breach.",
+    "line": 491
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bridge v2 stamp-again live proof",
+   "ordered rescue repeat benchmark",
+   "cross-talk breach verification",
+   "game lock contention and retries",
+   "unrun dirty mod digest row"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Why this bundle: the Workshop Pipeline's ready tickets of item:RIMMANDRAKE_PROVE_STAMP_AGAIN_TWENTY_COPIES_ON_THE_RESCUE (list_dispatch tick, rm-list-dispatch.service)",
+   "line": 24
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "No game was free for 50 minutes (04:30 to 05:20). Recording that, with the holders.",
+    "line": 358
+   },
+   {
+    "who": "agent",
+    "text": "The pipeline's effect tick already closed the item on the page row (`c6d92875b3`). I'll still tighten R1 and rerun it, so the reading the close rests on is sound.",
+    "line": 446
+   },
+   {
+    "who": "agent",
+    "text": "I wrote the stamp-again proof (`prove_scene_repeats.py`) and ran it on ArchBig: rows 1 and 2 pass, and row 3 could not run because no mod of ours has a digest hook yet. The pipeline's effect tick closed the item once the reading was on the page.",
+    "line": 487
+   }
+  ],
+  "project_state": "The project is actively building and live-proving Bridge v2 test infrastructure under heavy autonomous bundle contention across its two RimWorld test games, with 41 project mods loaded (none yet declaring a reset-digest hook) and stamp-again repeats now proven on ArchBig for 20-copy speed and cross-talk detection."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:18:02-0800",
+ "seconds": 96.2,
+ "state": "good"
+}

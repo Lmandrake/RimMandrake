@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0522-45922d26",
+ "record_path": "conversations/2026-11-25-0522-45922d26.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:51:12-0800",
+   "seconds": 59.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "43b3c1655b1a54ff39b657495a0ad4cbe828298c9a4499649c895a0b611981ca",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- **Fix:** the scene now gives the colonist the Longjump legs gene (Biotech, not on the cut list) and casts Longjump into the pit. That jump lands through the same vanilla code path as the jump pack, and that path is what FlowWorks reads. The mod and the bar are unchanged.\", \"line\": 340},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the offline acceptance test first: it drives the shipped `g_pit_access` against a fake world that refuses any ship-cut def, as ArchBig's Cherry Picker does.\", \"line\": 251},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Offset bug in my splice (computed indices before an earlier replacement). Restoring the file and redoing it correctly.\", \"line\": 277},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Red on the old code (4 fails), green on the fix. Now running every other test that reads `live_session.py`, including its `--mock` run on FakeGame.\", \"line\": 289}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 0, \"testing_and_debugging\": 80, \"pipeline\": 20, \"hardware\": 0, \"other\": 0},\n \"topics\": [\"FlowWorks test scene repair\", \"Cherry Picker jump pack cut\", \"Biotech Longjump gene substitution\", \"Offline fake-world acceptance test\", \"Raider jump pack design conflict\"],\n \"presence\": {\"value\": \"user_away\", \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\", \"line\": 85},\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Classifying the line: it reads as a site fault, not a mod or check fault. Now checking where Cherry Picker enters the FlowWorks tiers.\", \"line\": 162},\n  {\"who\": \"agent\", \"text\": \"Offset bug in my splice (computed indices before an earlier replacement). Restoring the file and redoing it correctly.\", \"line\": 277},\n  {\"who\": \"agent\", \"text\": \"- **Fix:** the scene now gives the colonist the Longjump legs gene (Biotech, not on the cut list) and casts Longjump into the pit. That jump lands through the same vanilla code path as the jump pack, and that path is what FlowWorks reads. The mod and the bar are unchanged.\", \"line\": 340}\n ],\n \"project_state\": \"FlowWorks is in Stage 6 in-game acceptance testing under an automated detached-agent pipeline, where a broken test scene using a Cherry Picker-cut jump pack was repaired offline to use Biotech's Longjump gene while its live re-run stays UNRUN and a related raider jump-pack conflict was filed for the owner.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f30a203fe0bc222de6f579506065cba720add360523e2c234a3a9c972dec9e0e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Fix:** the scene now gives the colonist the Longjump legs gene (Biotech, not on the cut list) and casts Longjump into the pit. That jump lands through the same vanilla code path as the jump pack, and that path is what FlowWorks reads. The mod and the bar are unchanged.",
+    "line": 340
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the offline acceptance test first: it drives the shipped `g_pit_access` against a fake world that refuses any ship-cut def, as ArchBig's Cherry Picker does.",
+    "line": 251
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Offset bug in my splice (computed indices before an earlier replacement). Restoring the file and redoing it correctly.",
+    "line": 277
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Red on the old code (4 fails), green on the fix. Now running every other test that reads `live_session.py`, including its `--mock` run on FakeGame.",
+    "line": 289
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks test scene repair",
+   "Cherry Picker jump pack cut",
+   "Biotech Longjump gene substitution",
+   "Offline fake-world acceptance test",
+   "Raider jump pack design conflict"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 85
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Classifying the line: it reads as a site fault, not a mod or check fault. Now checking where Cherry Picker enters the FlowWorks tiers.",
+    "line": 162
+   },
+   {
+    "who": "agent",
+    "text": "Offset bug in my splice (computed indices before an earlier replacement). Restoring the file and redoing it correctly.",
+    "line": 277
+   },
+   {
+    "who": "agent",
+    "text": "- **Fix:** the scene now gives the colonist the Longjump legs gene (Biotech, not on the cut list) and casts Longjump into the pit. That jump lands through the same vanilla code path as the jump pack, and that path is what FlowWorks reads. The mod and the bar are unchanged.",
+    "line": 340
+   }
+  ],
+  "project_state": "FlowWorks is in Stage 6 in-game acceptance testing under an automated detached-agent pipeline, where a broken test scene using a Cherry Picker-cut jump pack was repaired offline to use Biotech's Longjump gene while its live re-run stays UNRUN and a related raider jump-pack conflict was filed for the owner."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:51:12-0800",
+ "seconds": 59.2,
+ "state": "good"
+}

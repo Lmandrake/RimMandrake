@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1136-a61bfa3e",
+ "record_path": "conversations/2026-11-25-1136-a61bfa3e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:27:47-0800",
+   "seconds": 80.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "84906c695dcc0d69ef5733448d7551532eeefa0ebf7f3ef7ecda6dd738257602",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"A real fault, fixed: ArchSmall lacked the registered site saves, so Pyrelands could not load its site there. Starting ArchSmall (or any non-default game) now copies in any registered site save it lacks. The new test failed before the fix and passes after it.\",\n      \"line\": 370\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"ArchSmall was taken at 3:50 AM; the loads go through and match the exact list, but my bridge wait reads \\\"no answer\\\" on ArchSmall. Diagnosing that now (it looks like my apparatus, not the mod).\",\n      \"line\": 206\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All four proofs now have a verdict, and my item is closed at 99c476351c. Both games went back as soon as each run stopped; other runs hold them now (8:13 AM PST).\",\n      \"line\": 359\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 55,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks and Pyrelands live re-runs\",\n    \"Archmagi game lock sitting script\",\n    \"Bridge wait WSL Python fix\",\n    \"ArchSmall site save seeding fix\",\n    \"Classifying mod test failures\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Sole prompt is a detached-helper launch brief: \\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\"\",\n    \"line\": 77\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"ArchSmall was taken at 3:50 AM; the loads go through and match the exact list, but my bridge wait reads \\\"no answer\\\" on ArchSmall. Diagnosing that now (it looks like my apparatus, not the mod).\",\n      \"line\": 206\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"A real fault, fixed: ArchSmall lacked the registered site saves, so Pyrelands could not load its site there. Starting ArchSmall (or any non-default game) now copies in any registered site save it lacks. The new test failed before the fix and passes after it.\",\n      \"line\": 370\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All four proofs now have a verdict, and my item is closed at 99c476351c. Both games went back as soon as each run stopped; other runs hold them now (8:13 AM PST).\",\n      \"line\": 359\n    }\n  ],\n  \"project_state\": \"The project is running an automated multi-agent testing and repair pipeline on shared Archmagi RimWorld instances while the SteveDesktop lane is paused, with four pending FlowWorks and Pyrelands harness re-runs now verified and closed alongside a site-save seeding fix and newly filed FlowWorks thirst/crop test failures.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "00831b6f9b3fef5f35dd88f3b29dde4f11e59910801a1b70f662bdad1a181592",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "A real fault, fixed: ArchSmall lacked the registered site saves, so Pyrelands could not load its site there. Starting ArchSmall (or any non-default game) now copies in any registered site save it lacks. The new test failed before the fix and passes after it.",
+    "line": 370
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "ArchSmall was taken at 3:50 AM; the loads go through and match the exact list, but my bridge wait reads \"no answer\" on ArchSmall. Diagnosing that now (it looks like my apparatus, not the mod).",
+    "line": 206
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All four proofs now have a verdict, and my item is closed at 99c476351c. Both games went back as soon as each run stopped; other runs hold them now (8:13 AM PST).",
+    "line": 359
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 45,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks and Pyrelands live re-runs",
+   "Archmagi game lock sitting script",
+   "Bridge wait WSL Python fix",
+   "ArchSmall site save seeding fix",
+   "Classifying mod test failures"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Sole prompt is a detached-helper launch brief: \"You are a DETACHED helper: you run in your own systemd unit, outside any window\"",
+   "line": 77
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "ArchSmall was taken at 3:50 AM; the loads go through and match the exact list, but my bridge wait reads \"no answer\" on ArchSmall. Diagnosing that now (it looks like my apparatus, not the mod).",
+    "line": 206
+   },
+   {
+    "who": "agent",
+    "text": "A real fault, fixed: ArchSmall lacked the registered site saves, so Pyrelands could not load its site there. Starting ArchSmall (or any non-default game) now copies in any registered site save it lacks. The new test failed before the fix and passes after it.",
+    "line": 370
+   },
+   {
+    "who": "agent",
+    "text": "All four proofs now have a verdict, and my item is closed at 99c476351c. Both games went back as soon as each run stopped; other runs hold them now (8:13 AM PST).",
+    "line": 359
+   }
+  ],
+  "project_state": "The project is running an automated multi-agent testing and repair pipeline on shared Archmagi RimWorld instances while the SteveDesktop lane is paused, with four pending FlowWorks and Pyrelands harness re-runs now verified and closed alongside a site-save seeding fix and newly filed FlowWorks thirst/crop test failures."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:27:47-0800",
+ "seconds": 80.9,
+ "state": "good"
+}

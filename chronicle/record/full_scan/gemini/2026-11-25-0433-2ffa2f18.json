@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0433-2ffa2f18",
+ "record_path": "conversations/2026-11-25-0433-2ffa2f18.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:45:46-0800",
+   "seconds": 55.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c98247097838adf64c120bac4b27136167fd269ab6dda753a7c390082478d2f5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Shake, ripple, hook, settings and scar defs pass; fire-and-flash and crater scar are red only on owed art; smoke and soot are later batches. Compiling the mod now.\", \"line\": 296},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Three existing tests went red; reading why before anything else.\", \"line\": 334},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I built the blast show's checks for this batch. Bars not runnable went from 14 to 6 of 73, all five of this batch now have a check that runs, and the item is closed at `12d6c0feab` (the DLL, rebuilt from committed source, is `30ff014a28`).\", \"line\": 440}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback blast show implementation\",\n  \"Offline kernel and generator tests\",\n  \"Live blast show scene authoring\",\n  \"Test table maker pipeline fix\",\n  \"Queuing blast show art assets\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief ExplosiveKnockback` at 2026-11-24 8:32 PM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reading the pipeline spec to settle whether Stage 3 builds the blast-show feature itself or only its checks (the feature is not built yet, and the bars' checks can only go green on it).\",\n   \"line\": 215\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"These are registries of where each saved setting is proven, so the new settings must be registered rather than the checks edited. Reading the sweep's C# side.\",\n   \"line\": 342\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I built the blast show's checks for this batch. Bars not runnable went from 14 to 6 of 73, all five of this batch now have a check that runs, and the item is closed at `12d6c0feab` (the DLL, rebuilt from committed source, is `30ff014a28`).\",\n   \"line\": 440\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.2.0 is in Stage 3 offline maturation with its core blast-show code, defs, offline check, and unrun live scene newly built and landed (dropping non-runnable bars from 14 to 6 of 73), while 22 queued art assets, remaining unbuilt bars such as smoke and soot, and Stage 6 in-game testing remain ahead.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "996422f592fede2812cf5c7aeb19c0d434647fe1b24dfda4a41c029c3982b05b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Shake, ripple, hook, settings and scar defs pass; fire-and-flash and crater scar are red only on owed art; smoke and soot are later batches. Compiling the mod now.",
+    "line": 296
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Three existing tests went red; reading why before anything else.",
+    "line": 334
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I built the blast show's checks for this batch. Bars not runnable went from 14 to 6 of 73, all five of this batch now have a check that runs, and the item is closed at `12d6c0feab` (the DLL, rebuilt from committed source, is `30ff014a28`).",
+    "line": 440
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 35,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback blast show implementation",
+   "Offline kernel and generator tests",
+   "Live blast show scene authoring",
+   "Test table maker pipeline fix",
+   "Queuing blast show art assets"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief ExplosiveKnockback` at 2026-11-24 8:32 PM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the pipeline spec to settle whether Stage 3 builds the blast-show feature itself or only its checks (the feature is not built yet, and the bars' checks can only go green on it).",
+    "line": 215
+   },
+   {
+    "who": "agent",
+    "text": "These are registries of where each saved setting is proven, so the new settings must be registered rather than the checks edited. Reading the sweep's C# side.",
+    "line": 342
+   },
+   {
+    "who": "agent",
+    "text": "I built the blast show's checks for this batch. Bars not runnable went from 14 to 6 of 73, all five of this batch now have a check that runs, and the item is closed at `12d6c0feab` (the DLL, rebuilt from committed source, is `30ff014a28`).",
+    "line": 440
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 is in Stage 3 offline maturation with its core blast-show code, defs, offline check, and unrun live scene newly built and landed (dropping non-runnable bars from 14 to 6 of 73), while 22 queued art assets, remaining unbuilt bars such as smoke and soot, and Stage 6 in-game testing remain ahead."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:45:46-0800",
+ "seconds": 55.2,
+ "state": "good"
+}

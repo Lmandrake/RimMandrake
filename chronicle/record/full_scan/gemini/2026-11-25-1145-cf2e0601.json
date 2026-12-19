@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1145-cf2e0601",
+ "record_path": "conversations/2026-11-25-1145-cf2e0601.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:29:42-0800",
+   "seconds": 66.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fb7c9b0fa70598594b9c6a55753cad1c43b83b496410d68adf2bccd9919fd23e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- A new offline check, `selftest_flowworks_pim_garments_uncut.py`, goes red when a matrix garment is on the cut list. It is red on the old garments and green on the new ones.\",\n      \"line\": 394\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"All candidates wear and read back right. Swapping the three colonist outfits to kept garments (flak jacket + advanced helmet, royal robe + cowboy hat, parka + broadshield pack), keeping the row keys.\",\n      \"line\": 306\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Both games are still held. Meanwhile I'm fixing the instrument: the matrix cut each failing wear reply at 200 characters, which removed the read-back's `wrong` block, the part that names the cause.\",\n      \"line\": 177\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The cause was ArchBig's mod settings, not the companion DLL. It is fixed, the item is closed at 877010b1c7, and its acceptance test is green.\",\n      \"line\": 381\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pawn gear wear failure investigation\",\n    \"Cherry Picker ship cut list\",\n    \"Pawn-in-liquid test matrix fix\",\n    \"Offline garment cut-list selftest\",\n    \"Stale modset swap marker ticket\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Why this bundle: the Workshop Pipeline's ready tickets of item:RIMMANDRAKE_FIND_WHY_PAWN_GEAR_WEAR_KEPT_NONE (list_dispatch tick, rm-list-dispatch.service)\",\n    \"line\": 24\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both games are still held. Meanwhile I'm fixing the instrument: the matrix cut each failing wear reply at 200 characters, which removed the read-back's `wrong` block, the part that names the cause.\",\n      \"line\": 177\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Green: 42 of 42 wear rows pass with the new garments (`pim_stage_20261125T045149.json`). Releasing ArchSmall and publishing.\",\n      \"line\": 329\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The cause was ArchBig's mod settings, not the companion DLL. It is fixed, the item is closed at 877010b1c7, and its acceptance test is green.\",\n      \"line\": 381\n    }\n  ],\n  \"project_state\": \"The FlowWorks mod's pawn-in-liquid visual test matrix is actively being verified across two automated RimWorld instances (ArchBig and ArchSmall) via a detached Workshop Pipeline, with the garment-wear failure now fixed and guarded by an offline cut-list check while a fresh full-grid capture on ArchBig is still needed before owner review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b53a63e96939455a155462240090b7249e88402081d5238def404c378aade2af",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- A new offline check, `selftest_flowworks_pim_garments_uncut.py`, goes red when a matrix garment is on the cut list. It is red on the old garments and green on the new ones.",
+    "line": 394
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All candidates wear and read back right. Swapping the three colonist outfits to kept garments (flak jacket + advanced helmet, royal robe + cowboy hat, parka + broadshield pack), keeping the row keys.",
+    "line": 306
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both games are still held. Meanwhile I'm fixing the instrument: the matrix cut each failing wear reply at 200 characters, which removed the read-back's `wrong` block, the part that names the cause.",
+    "line": 177
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The cause was ArchBig's mod settings, not the companion DLL. It is fixed, the item is closed at 877010b1c7, and its acceptance test is green.",
+    "line": 381
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pawn gear wear failure investigation",
+   "Cherry Picker ship cut list",
+   "Pawn-in-liquid test matrix fix",
+   "Offline garment cut-list selftest",
+   "Stale modset swap marker ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Why this bundle: the Workshop Pipeline's ready tickets of item:RIMMANDRAKE_FIND_WHY_PAWN_GEAR_WEAR_KEPT_NONE (list_dispatch tick, rm-list-dispatch.service)",
+   "line": 24
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both games are still held. Meanwhile I'm fixing the instrument: the matrix cut each failing wear reply at 200 characters, which removed the read-back's `wrong` block, the part that names the cause.",
+    "line": 177
+   },
+   {
+    "who": "agent",
+    "text": "Green: 42 of 42 wear rows pass with the new garments (`pim_stage_20261125T045149.json`). Releasing ArchSmall and publishing.",
+    "line": 329
+   },
+   {
+    "who": "agent",
+    "text": "The cause was ArchBig's mod settings, not the companion DLL. It is fixed, the item is closed at 877010b1c7, and its acceptance test is green.",
+    "line": 381
+   }
+  ],
+  "project_state": "The FlowWorks mod's pawn-in-liquid visual test matrix is actively being verified across two automated RimWorld instances (ArchBig and ArchSmall) via a detached Workshop Pipeline, with the garment-wear failure now fixed and guarded by an offline cut-list check while a fresh full-grid capture on ArchBig is still needed before owner review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:29:42-0800",
+ "seconds": 66.5,
+ "state": "good"
+}

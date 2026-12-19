@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0508-e5af08c0",
+ "record_path": "conversations/2026-11-25-0508-e5af08c0.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:47:41-0800",
+   "seconds": 58.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "516100abcb25dd56998ec3d241e8abbd0e06954351d0bf0b24944b0fccaf2621",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Editing `list_pawns` is done; now I'm fixing one description seam, then building the DLL.\", \"line\": 149},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The fix is in: a mad animal now lists as hostile. The item is closed. The pipeline closed it before my own close, because the check reads holds on origin/main.\", \"line\": 218}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"jawa/list_pawns hostile flag fix\",\n  \"Manhunter animal hostility detection\",\n  \"JawaBench companion DLL live testing\",\n  \"ArchSmall red/green verification run\",\n  \"Workshop Pipeline detached work item\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Work list item RIMMANDRAKE_WIDEN_LIST_PAWNS_HOSTILE_TO_MAD_ANIMALS_ZERO_WHILE_BITING (the Workshop Pipeline's Work stage, run 1 of at most 2).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both games are free. Running the live red/green on ArchSmall myself; first finding the mental-state and quicktest tools.\",\n   \"line\": 169\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red for the reported reason: a started Manhunter reads `hostile=False`. Publishing the test, then stopping ArchSmall to deploy the fix.\",\n   \"line\": 185\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fix is in: a mad animal now lists as hostile. The item is closed. The pipeline closed it before my own close, because the check reads holds on origin/main.\",\n   \"line\": 218\n  }\n ],\n \"project_state\": \"The project has an automated Workshop Pipeline with detached agents and live RimWorld test runners (ArchSmall and ArchBig) capable of fixing, red/green testing, and auto-closing bridge-tool issues autonomously, though ArchBig still runs the older companion DLL and an unrelated DonorPorts VEF exception appears at launch.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "25911e2894025c7b9b8dcf0b3ef159e5f880db12553a023fbc7184a3945b4be9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Editing `list_pawns` is done; now I'm fixing one description seam, then building the DLL.",
+    "line": 149
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The fix is in: a mad animal now lists as hostile. The item is closed. The pipeline closed it before my own close, because the check reads holds on origin/main.",
+    "line": 218
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "jawa/list_pawns hostile flag fix",
+   "Manhunter animal hostility detection",
+   "JawaBench companion DLL live testing",
+   "ArchSmall red/green verification run",
+   "Workshop Pipeline detached work item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Work list item RIMMANDRAKE_WIDEN_LIST_PAWNS_HOSTILE_TO_MAD_ANIMALS_ZERO_WHILE_BITING (the Workshop Pipeline's Work stage, run 1 of at most 2).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both games are free. Running the live red/green on ArchSmall myself; first finding the mental-state and quicktest tools.",
+    "line": 169
+   },
+   {
+    "who": "agent",
+    "text": "Red for the reported reason: a started Manhunter reads `hostile=False`. Publishing the test, then stopping ArchSmall to deploy the fix.",
+    "line": 185
+   },
+   {
+    "who": "agent",
+    "text": "The fix is in: a mad animal now lists as hostile. The item is closed. The pipeline closed it before my own close, because the check reads holds on origin/main.",
+    "line": 218
+   }
+  ],
+  "project_state": "The project has an automated Workshop Pipeline with detached agents and live RimWorld test runners (ArchSmall and ArchBig) capable of fixing, red/green testing, and auto-closing bridge-tool issues autonomously, though ArchBig still runs the older companion DLL and an unrelated DonorPorts VEF exception appears at launch."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:47:41-0800",
+ "seconds": 58.4,
+ "state": "good"
+}

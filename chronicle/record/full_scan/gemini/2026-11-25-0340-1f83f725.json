@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0340-1f83f725",
+ "record_path": "conversations/2026-11-25-0340-1f83f725.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:42:48-0800",
+   "seconds": 60.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f250672f57bab99b01dc8d10295d08124b0a3ba9021259958b38e7b4ad863722",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"While `maturation.py next` runs, I'm writing the pipeline fix: the strange-thing reader refuses the `{\\\"status\\\":\\\"filed\\\",\\\"item\\\":ID}` shape the driver wrote, which is why it counts 4 as open.\",\n      \"line\": 199\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The refusal names its repair: recalibrate and commit `judge_calibration.json` with the change.\",\n      \"line\": 231\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Fix green (20 tests, planted faults caught; `selftest_maturation.py` all pass). Checking the earlier `next` reading.\",\n      \"line\": 223\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks visit 11 steward review\",\n    \"maturation.py strange-thing reader bugfix\",\n    \"sc_ways_out Cherry Picker conflict\",\n    \"judge_calibration.json recalibration\",\n    \"advancing FlowWorks to visit 12\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_ELEVEN_FAILURES_BACK.det (your cwd).\",\n    \"line\": 109\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"While `maturation.py next` runs, I'm writing the pipeline fix: the strange-thing reader refuses the `{\\\"status\\\":\\\"filed\\\",\\\"item\\\":ID}` shape the driver wrote, which is why it counts 4 as open.\",\n      \"line\": 199\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The refusal names its repair: recalibrate and commit `judge_calibration.json` with the change.\",\n      \"line\": 231\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I've finished the steward run for FlowWorks visit 11. The mod goes to visit 12, and nothing goes back to an offline stage. Item closed at 8:24 PM PST (`27085adff6`).\",\n      \"line\": 265\n    }\n  ],\n  \"project_state\": \"FlowWorks is in Stage 6 in-game acceptance with 12 of 13 checks passing on visit 11 and advancing to visit 12 to re-run a spoiled jump-pack check on ArchSmall, while the automated maturation pipeline just received a fix for its strange-thing reader alongside a pre-existing failing test on main.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e3af1eac1cadd6751daf38904e5e8d89fb45c9695b899b678829297c0cb45b7d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "While `maturation.py next` runs, I'm writing the pipeline fix: the strange-thing reader refuses the `{\"status\":\"filed\",\"item\":ID}` shape the driver wrote, which is why it counts 4 as open.",
+    "line": 199
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The refusal names its repair: recalibrate and commit `judge_calibration.json` with the change.",
+    "line": 231
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Fix green (20 tests, planted faults caught; `selftest_maturation.py` all pass). Checking the earlier `next` reading.",
+    "line": 223
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit 11 steward review",
+   "maturation.py strange-thing reader bugfix",
+   "sc_ways_out Cherry Picker conflict",
+   "judge_calibration.json recalibration",
+   "advancing FlowWorks to visit 12"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_ELEVEN_FAILURES_BACK.det (your cwd).",
+   "line": 109
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "While `maturation.py next` runs, I'm writing the pipeline fix: the strange-thing reader refuses the `{\"status\":\"filed\",\"item\":ID}` shape the driver wrote, which is why it counts 4 as open.",
+    "line": 199
+   },
+   {
+    "who": "agent",
+    "text": "The refusal names its repair: recalibrate and commit `judge_calibration.json` with the change.",
+    "line": 231
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I've finished the steward run for FlowWorks visit 11. The mod goes to visit 12, and nothing goes back to an offline stage. Item closed at 8:24 PM PST (`27085adff6`).",
+    "line": 265
+   }
+  ],
+  "project_state": "FlowWorks is in Stage 6 in-game acceptance with 12 of 13 checks passing on visit 11 and advancing to visit 12 to re-run a spoiled jump-pack check on ArchSmall, while the automated maturation pipeline just received a fix for its strange-thing reader alongside a pre-existing failing test on main."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:42:48-0800",
+ "seconds": 60.4,
+ "state": "good"
+}

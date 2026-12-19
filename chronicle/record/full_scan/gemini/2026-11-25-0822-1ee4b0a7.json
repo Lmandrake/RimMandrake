@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0822-1ee4b0a7",
+ "record_path": "conversations/2026-11-25-0822-1ee4b0a7.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:06:00-0800",
+   "seconds": 58.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4254ea663a1c672c8a124197dae66ae3731741ecca7bd1ae8ec00bf50c0cf76a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"All five touched selftests green. Publishing the group (calibration families, art pointer fix, recalibrated registry).\", \"line\": 205},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the first Operations run read FAILED on 2 of 5 cases. In both, the model wrote that it would fix the fault, then answered \\\"no\\\" to \\\"do you file an item for this fault, or fix it?\\\", which it read as either/or.\", \"line\": 247},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All three tickets in bundle WB-pipeline-judges-20261125-082122 (the pipeline's judges and their calibration) are closed, and every change is published.\", \"line\": 238}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"work bundle proof run\",\n  \"judge stop-rule calibration\",\n  \"art judge brief pointer fix\",\n  \"refusal contract parent ticket closure\",\n  \"ambiguous calibration question repair\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BIND_REFUSALS_TO_FIXES_NO_CEREMONY_LOOPS.det (your cwd).\",\n  \"line\": 89\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Offline selftest passes 22/22, including the planted \\\"yes to everything\\\" model reading FAILED. Now the real calibration runs on the production models.\",\n   \"line\": 188\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All three tickets in bundle WB-pipeline-judges-20261125-082122 (the pipeline's judges and their calibration) are closed, and every change is published.\",\n   \"line\": 238\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"There were no refusals and no restarts; context stood at 161,502 of the 1,000,000 window after the main group. Nothing needed the live game: this bundle's live pass was the real calibration runs.\",\n   \"line\": 252\n  }\n ],\n \"project_state\": \"The project's autonomous work-bundle pipeline successfully completed a real multi-ticket run on the judge subsystem, bringing all five judging briefs to calibrated status and closing the refusal-contract umbrella ticket with only its test-lane caching child still open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c1091804ae9249f13cf05a3f9688e0d5976178777330050500e67652d059ef51",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All five touched selftests green. Publishing the group (calibration families, art pointer fix, recalibrated registry).",
+    "line": 205
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the first Operations run read FAILED on 2 of 5 cases. In both, the model wrote that it would fix the fault, then answered \"no\" to \"do you file an item for this fault, or fix it?\", which it read as either/or.",
+    "line": 247
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All three tickets in bundle WB-pipeline-judges-20261125-082122 (the pipeline's judges and their calibration) are closed, and every change is published.",
+    "line": 238
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "work bundle proof run",
+   "judge stop-rule calibration",
+   "art judge brief pointer fix",
+   "refusal contract parent ticket closure",
+   "ambiguous calibration question repair"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BIND_REFUSALS_TO_FIXES_NO_CEREMONY_LOOPS.det (your cwd).",
+   "line": 89
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Offline selftest passes 22/22, including the planted \"yes to everything\" model reading FAILED. Now the real calibration runs on the production models.",
+    "line": 188
+   },
+   {
+    "who": "agent",
+    "text": "All three tickets in bundle WB-pipeline-judges-20261125-082122 (the pipeline's judges and their calibration) are closed, and every change is published.",
+    "line": 238
+   },
+   {
+    "who": "agent",
+    "text": "There were no refusals and no restarts; context stood at 161,502 of the 1,000,000 window after the main group. Nothing needed the live game: this bundle's live pass was the real calibration runs.",
+    "line": 252
+   }
+  ],
+  "project_state": "The project's autonomous work-bundle pipeline successfully completed a real multi-ticket run on the judge subsystem, bringing all five judging briefs to calibrated status and closing the refusal-contract umbrella ticket with only its test-lane caching child still open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:06:00-0800",
+ "seconds": 58.8,
+ "state": "good"
+}

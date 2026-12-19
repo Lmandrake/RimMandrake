@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0805-2724665b",
+ "record_path": "conversations/2026-11-25-0805-2724665b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:04:05-0800",
+   "seconds": 76.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "da61c52b103c5f3a0d4ad8137ded955244f317834819f25662d14c66c1db0061",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"| `sc_pit_fetch` now orders its two hauls, keeps the hauler's needs full, reads its path, and runs 5000 ticks instead of up to a day | 3ac2a9201c86, ea9fe3d72c3d | PASS at 02:11 and 04:14 PST (8 s of game time). A planted build with no main ladder FAILED at 04:09, as it should. |\", \"line\": 510},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Both games were retaken by other runs. Wiring the regeneration control into the driver so it runs on whichever game I take next, then noting progress.\", \"line\": 408},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the Explosive Knockback scene-shrink ticket is done and closed at `ea9fe3d72c3d`. Its acceptance test went from red on its 5 named lines to green, and both changed scenes passed in the live game on ArchBig.\", \"line\": 504}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Explosive Knockback test scene shrinking\",\n  \"Mid-air save scene sc_save_in_air\",\n  \"Ordered pit-fetch hauls in C#\",\n  \"Regenerated map item-ID debugging\",\n  \"Live game runs and lock contention\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SHRINK_KNOCKBACK_SCENES_ONE_SAVE_IN_AIR.det (your cwd).\",\n  \"line\": 55\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both games were retaken by other runs. Wiring the regeneration control into the driver so it runs on whichever game I take next, then noting progress.\",\n   \"line\": 408\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The passing run was on a regenerated map (RM_TheRot to AridShrubland), the very condition that failed before. Now recording the live rows and the red-seen reading, then publishing.\",\n   \"line\": 450\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the Explosive Knockback scene-shrink ticket is done and closed at `ea9fe3d72c3d`. Its acceptance test went from red on its 5 named lines to green, and both changed scenes passed in the live game on ArchBig.\",\n   \"line\": 504\n  }\n ],\n \"project_state\": \"The project is running an automated multi-agent Workshop Pipeline where detached workers contend for shared live RimWorld instances (ArchBig and ArchSmall) to shrink and live-verify oversized mod test scenes, having just closed Explosive Knockback's scene-shrink ticket while leaving a Conductor ruling on its frame-row card and a filed ArchSmall tier-swap gate defect open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "70b9b9cb10f93405fcd6b77bec170eb63c2914301db96f04d5932c3b2c8dc208",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "| `sc_pit_fetch` now orders its two hauls, keeps the hauler's needs full, reads its path, and runs 5000 ticks instead of up to a day | 3ac2a9201c86, ea9fe3d72c3d | PASS at 02:11 and 04:14 PST (8 s of game time). A planted build with no main ladder FAILED at 04:09, as it should. |",
+    "line": 510
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both games were retaken by other runs. Wiring the regeneration control into the driver so it runs on whichever game I take next, then noting progress.",
+    "line": 408
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the Explosive Knockback scene-shrink ticket is done and closed at `ea9fe3d72c3d`. Its acceptance test went from red on its 5 named lines to green, and both changed scenes passed in the live game on ArchBig.",
+    "line": 504
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 60,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback test scene shrinking",
+   "Mid-air save scene sc_save_in_air",
+   "Ordered pit-fetch hauls in C#",
+   "Regenerated map item-ID debugging",
+   "Live game runs and lock contention"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SHRINK_KNOCKBACK_SCENES_ONE_SAVE_IN_AIR.det (your cwd).",
+   "line": 55
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both games were retaken by other runs. Wiring the regeneration control into the driver so it runs on whichever game I take next, then noting progress.",
+    "line": 408
+   },
+   {
+    "who": "agent",
+    "text": "The passing run was on a regenerated map (RM_TheRot to AridShrubland), the very condition that failed before. Now recording the live rows and the red-seen reading, then publishing.",
+    "line": 450
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Explosive Knockback scene-shrink ticket is done and closed at `ea9fe3d72c3d`. Its acceptance test went from red on its 5 named lines to green, and both changed scenes passed in the live game on ArchBig.",
+    "line": 504
+   }
+  ],
+  "project_state": "The project is running an automated multi-agent Workshop Pipeline where detached workers contend for shared live RimWorld instances (ArchBig and ArchSmall) to shrink and live-verify oversized mod test scenes, having just closed Explosive Knockback's scene-shrink ticket while leaving a Conductor ruling on its frame-row card and a filed ArchSmall tier-swap gate defect open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:04:05-0800",
+ "seconds": 76.7,
+ "state": "good"
+}

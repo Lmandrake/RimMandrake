@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0627-3ddc8173",
+ "record_path": "conversations/2026-11-25-0627-3ddc8173.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:55:45-0800",
+   "seconds": 70.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f1d5e3544a2eb8916e429e744d3b2dd1cdf4446b275352caba387f8cbacaa90a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- Tickets need tests to be sorted. 66 of 67 FlowWorks tickets have none, so the sort closes little and the worker's step 1 does most of the work. Make filing require a runnable test.\", \"line\": 773},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**Red and green.** `selftest_work_bundle` was red before the code and covers 23 of 23 page promises. All 49 faults I planted in the code turned it red. 22 touched suites are green [measured]. The first fresh reader found two real faults in my code, both now fixed test first.\", \"line\": 764},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A role file `bundle_worker.md` already came in with my last `./sync` (commit `60ed8da703`), and my Write replaced it unread. Reading theirs before deciding anything.\", \"line\": 401},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, all seven parts of the work-bundle build have landed and the item is closed (`fdd710bff5`). One real bundle ran and ended with all 3 of its tickets closed.\", \"line\": 753}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"work bundles in workshop pipeline\",\n  \"reality sort for stale tickets\",\n  \"context guard and automatic restarts\",\n  \"maturation pipeline road-back bundling\",\n  \"live bundle trial on pipeline:judges\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 90\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"A role file `bundle_worker.md` already came in with my last `./sync` (commit `60ed8da703`), and my Write replaced it unread. Reading theirs before deciding anything.\", \"line\": 401},\n  {\"who\": \"agent\", \"text\": \"The real bundle: one run, 64 min, 1,012,508 weighted tokens (Opus), 3 of 3 members closed, no restarts. Publishing the lesson file, then checking the members' commits and the bundle's state file.\", \"line\": 683},\n  {\"who\": \"agent\", \"text\": \"Mandrake, all seven parts of the work-bundle build have landed and the item is closed (`fdd710bff5`). One real bundle ran and ended with all 3 of its tickets closed.\", \"line\": 753}\n ],\n \"project_state\": \"All seven parts of the work-bundle system have landed and closed across the Workshop and Maturation pipelines, with a first live bundle closing 3 of 3 tickets in one run, while real restarts, mod bundles, and free-game live passes remain untested.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ed2c01388568d414f33a6217083c8abfc4c5622c7d76134331f5149a53dc64af",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- Tickets need tests to be sorted. 66 of 67 FlowWorks tickets have none, so the sort closes little and the worker's step 1 does most of the work. Make filing require a runnable test.",
+    "line": 773
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Red and green.** `selftest_work_bundle` was red before the code and covers 23 of 23 page promises. All 49 faults I planted in the code turned it red. 22 touched suites are green [measured]. The first fresh reader found two real faults in my code, both now fixed test first.",
+    "line": 764
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A role file `bundle_worker.md` already came in with my last `./sync` (commit `60ed8da703`), and my Write replaced it unread. Reading theirs before deciding anything.",
+    "line": 401
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, all seven parts of the work-bundle build have landed and the item is closed (`fdd710bff5`). One real bundle ran and ended with all 3 of its tickets closed.",
+    "line": 753
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "work bundles in workshop pipeline",
+   "reality sort for stale tickets",
+   "context guard and automatic restarts",
+   "maturation pipeline road-back bundling",
+   "live bundle trial on pipeline:judges"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 90
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "A role file `bundle_worker.md` already came in with my last `./sync` (commit `60ed8da703`), and my Write replaced it unread. Reading theirs before deciding anything.",
+    "line": 401
+   },
+   {
+    "who": "agent",
+    "text": "The real bundle: one run, 64 min, 1,012,508 weighted tokens (Opus), 3 of 3 members closed, no restarts. Publishing the lesson file, then checking the members' commits and the bundle's state file.",
+    "line": 683
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, all seven parts of the work-bundle build have landed and the item is closed (`fdd710bff5`). One real bundle ran and ended with all 3 of its tickets closed.",
+    "line": 753
+   }
+  ],
+  "project_state": "All seven parts of the work-bundle system have landed and closed across the Workshop and Maturation pipelines, with a first live bundle closing 3 of 3 tickets in one run, while real restarts, mod bundles, and free-game live passes remain untested."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:55:45-0800",
+ "seconds": 70.2,
+ "state": "good"
+}

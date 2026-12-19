@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0925-b466d69f",
+ "record_path": "conversations/2026-11-25-0925-b466d69f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:11:21-0800",
+   "seconds": 89.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3c26d9481c067ad843f75c3635835bff89566d35e625558b4a8646e629b6031f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"ArchBig is free. Taking it and running the whole sequence under one lock: unfixed build, fixed build, plant build, then restoring the fixed build.\", \"line\": 302},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The same launcher fault again: the process list timed out over WSL interop (`accept4 failed 110`) during ArchSmall's full-list load. Checking whether this fault is already known.\", \"line\": 384},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The ticket's live proof now passes 5 of 5 on ArchBig (03:33 PST). The live game also exposed a fault in the job tap's giver name, which I fixed in the companion code. The item is done; the ledger tick closed it at `33f0c125e4` once its checks held.\", \"line\": 490}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Bridge v2 ordered rescue live proof\",\n  \"Job tap giver naming bug fix\",\n  \"Planted always-raw fault verification\",\n  \"RimWorld 1.6 work giver float menus\",\n  \"Game lock and detached bundle workflow\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER.det (your cwd).\",\n  \"line\": 117\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm checking RimWorld's own job-start code. A float-menu order may reach the job tap labelled with the queue node instead of the work giver, and that would break the live row that compares the two.\",\n   \"line\": 216\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Measured again: the float menu offers no tend order for the downed colonist either, and R2 passed only because nothing was offered at all. Reading the tend giver's conditions in RimSage.\",\n   \"line\": 350\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The ticket's live proof now passes 5 of 5 on ArchBig (03:33 PST). The live game also exposed a fault in the job tap's giver name, which I fixed in the companion code. The item is done; the ledger tick closed it at `33f0c125e4` once its checks held.\",\n   \"line\": 490\n  }\n ],\n \"project_state\": \"The project is actively building and live-proving its Bridge v2 testing infrastructure through autonomous detached workers sharing local Arch game instances while the SteveDesktop test lane is paused, having just fixed a job-tap giver bug and closed the giver-ordered job and force-record ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9fb773a20efe2105d91aef09468655d4c59ad4ec80dd4903571b31be56cb2e8f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "ArchBig is free. Taking it and running the whole sequence under one lock: unfixed build, fixed build, plant build, then restoring the fixed build.",
+    "line": 302
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The same launcher fault again: the process list timed out over WSL interop (`accept4 failed 110`) during ArchSmall's full-list load. Checking whether this fault is already known.",
+    "line": 384
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The ticket's live proof now passes 5 of 5 on ArchBig (03:33 PST). The live game also exposed a fault in the job tap's giver name, which I fixed in the companion code. The item is done; the ledger tick closed it at `33f0c125e4` once its checks held.",
+    "line": 490
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 45,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bridge v2 ordered rescue live proof",
+   "Job tap giver naming bug fix",
+   "Planted always-raw fault verification",
+   "RimWorld 1.6 work giver float menus",
+   "Game lock and detached bundle workflow"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER.det (your cwd).",
+   "line": 117
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm checking RimWorld's own job-start code. A float-menu order may reach the job tap labelled with the queue node instead of the work giver, and that would break the live row that compares the two.",
+    "line": 216
+   },
+   {
+    "who": "agent",
+    "text": "Measured again: the float menu offers no tend order for the downed colonist either, and R2 passed only because nothing was offered at all. Reading the tend giver's conditions in RimSage.",
+    "line": 350
+   },
+   {
+    "who": "agent",
+    "text": "The ticket's live proof now passes 5 of 5 on ArchBig (03:33 PST). The live game also exposed a fault in the job tap's giver name, which I fixed in the companion code. The item is done; the ledger tick closed it at `33f0c125e4` once its checks held.",
+    "line": 490
+   }
+  ],
+  "project_state": "The project is actively building and live-proving its Bridge v2 testing infrastructure through autonomous detached workers sharing local Arch game instances while the SteveDesktop test lane is paused, having just fixed a job-tap giver bug and closed the giver-ordered job and force-record ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:11:21-0800",
+ "seconds": 89.2,
+ "state": "good"
+}

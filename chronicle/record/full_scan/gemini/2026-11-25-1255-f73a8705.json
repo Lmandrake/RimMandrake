@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1255-f73a8705",
+ "record_path": "conversations/2026-11-25-1255-f73a8705.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:35:13-0800",
+   "seconds": 85.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dc5b645bbe05cf4fea3865c340b14a603a50cddaf352c380deff366a29d1d569",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Updating the offline cases to the new signature, and adding a scarce-shade case: six animals on three shade cells must end two to a cell.\",\n   \"line\": 470\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"2. **Why the item's guessed fix (\\\"a free cell of the same patch\\\") was not enough** [measured]: most Pyrelands shade comes in slivers of two or three cells, and one area had only 8 shade cells within the dash cap for about ten animals. Two earlier versions of my fix failed live before this one.\",\n   \"line\": 545\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Red: heaps persist and new ones formed (four ullai on (67,53)). `list_pawns` reports no jobs, so I'm reading the jobs of the heaped animals from the save:\",\n   \"line\": 378\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, the item is done and closed at `a63b0d4d7167`: a herd that dashes out of the sun now spreads over the shade instead of resting in a heap.\",\n   \"line\": 540\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"CreatureBehaviors shade dash animal heaping\",\n  \"Spread landing across shade patches\",\n  \"Live RimWorld testing on Steve1\",\n  \"Offline selftests and planted faults\",\n  \"Workshop Pipeline shaping and closure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SPREAD_SHADE_DASH_SEVEN_ANIMALS_ON_ONE_CELL.det (your cwd).\",\n  \"line\": 121\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I need a trace, not an end state. Adding a per-30-tick job census (`jawa/pawn_census` carries the job) to the live script, and printing the job history of every animal that ends in a heap:\",\n   \"line\": 386\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Better: the old ashwallow heaps broke up. But four ullai still rest on (74,18). Reading that heap's trace:\",\n   \"line\": 442\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the item is done and closed at `a63b0d4d7167`: a herd that dashes out of the sun now spreads over the shade instead of resting in a heap.\",\n   \"line\": 540\n  }\n ],\n \"project_state\": \"The RimMandrake project is running an autonomous Workshop Pipeline across multiple game-test benches (Archmagi and SteveDesktop) to polish Pyrelands 0.1.0 and CreatureBehaviors, with this detached run landing and live-verifying a shade-dash herd-spreading fix while recording minor shared-tooling lessons.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b8879ee05fb156b3512dfff16d780e67d7be2fbacb39e93a57575f34e0b605fb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Updating the offline cases to the new signature, and adding a scarce-shade case: six animals on three shade cells must end two to a cell.",
+    "line": 470
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "2. **Why the item's guessed fix (\"a free cell of the same patch\") was not enough** [measured]: most Pyrelands shade comes in slivers of two or three cells, and one area had only 8 shade cells within the dash cap for about ten animals. Two earlier versions of my fix failed live before this one.",
+    "line": 545
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Red: heaps persist and new ones formed (four ullai on (67,53)). `list_pawns` reports no jobs, so I'm reading the jobs of the heaped animals from the save:",
+    "line": 378
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the item is done and closed at `a63b0d4d7167`: a herd that dashes out of the sun now spreads over the shade instead of resting in a heap.",
+    "line": 540
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 50,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "CreatureBehaviors shade dash animal heaping",
+   "Spread landing across shade patches",
+   "Live RimWorld testing on Steve1",
+   "Offline selftests and planted faults",
+   "Workshop Pipeline shaping and closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SPREAD_SHADE_DASH_SEVEN_ANIMALS_ON_ONE_CELL.det (your cwd).",
+   "line": 121
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I need a trace, not an end state. Adding a per-30-tick job census (`jawa/pawn_census` carries the job) to the live script, and printing the job history of every animal that ends in a heap:",
+    "line": 386
+   },
+   {
+    "who": "agent",
+    "text": "Better: the old ashwallow heaps broke up. But four ullai still rest on (74,18). Reading that heap's trace:",
+    "line": 442
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the item is done and closed at `a63b0d4d7167`: a herd that dashes out of the sun now spreads over the shade instead of resting in a heap.",
+    "line": 540
+   }
+  ],
+  "project_state": "The RimMandrake project is running an autonomous Workshop Pipeline across multiple game-test benches (Archmagi and SteveDesktop) to polish Pyrelands 0.1.0 and CreatureBehaviors, with this detached run landing and live-verifying a shade-dash herd-spreading fix while recording minor shared-tooling lessons."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:35:13-0800",
+ "seconds": 85.8,
+ "state": "good"
+}
