@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0247-885bca7a",
+ "record_path": "conversations/2026-12-03-0247-885bca7a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:39:03-0800",
+   "seconds": 74.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "790edb4c86d8d394136202ea30a6ec9de07ccdd64b607da806d32e7acd8e919a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Mynock and Neebray are done, and FanbackV_C is installed with its revert sheet published. Next: close the last ticket and check for open polish lines.\", \"line\": 171},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The `--res` mode makes an unstamped sheet. I'm rebuilding it with the stamped `--subjects` builder.\", \"line\": 146},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"All three tickets in bundle WB-art-mod-SWBestiary-20261203-024402 have an outcome: two are closed and one is dropped. Each follows the owner's approval of about 6:22 PM PST on 2026-12-02. Each acceptance check failed before the work. The two closed tickets' checks now pass.\", \"line\": 183}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"SWBestiary art facing fixes\",\n  \"Mynock facing alignment shift\",\n  \"Neebray north size waiver\",\n  \"FanbackV_C north view redraw\",\n  \"After-the-fact art review sheet\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Conforming the north redraw so its hind claws, not its tail tip, stand on the east view's feet row. The project already does this for the Karrask rear view, where the tail reaches toward the camera.\", \"line\": 88},\n  {\"who\": \"agent\", \"text\": \"The art ledger's git history was behind; I caught it up, so the old north can show on the sheet. Now I rebuild the sheet.\", \"line\": 126},\n  {\"who\": \"agent\", \"text\": \"All three tickets in bundle WB-art-mod-SWBestiary-20261203-024402 have an outcome: two are closed and one is dropped. Each follows the owner's approval of about 6:22 PM PST on 2026-12-02. Each acceptance check failed before the work. The two closed tickets' checks now pass.\", \"line\": 183}\n ],\n \"project_state\": \"The RimStarWars SWBestiary mod is in automated art-polish maintenance supported by a facing-scale lint, blind-judge, and gated review-sheet pipeline, with a detached agent completing three approved creature-facing tickets offline and publishing a revert sheet ready for Lukas to review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4126f0d9883780f5a27030a51b1eaaaf29990f21b39b7a832dbdf5ce8accd6a2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mynock and Neebray are done, and FanbackV_C is installed with its revert sheet published. Next: close the last ticket and check for open polish lines.",
+    "line": 171
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The `--res` mode makes an unstamped sheet. I'm rebuilding it with the stamped `--subjects` builder.",
+    "line": 146
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "All three tickets in bundle WB-art-mod-SWBestiary-20261203-024402 have an outcome: two are closed and one is dropped. Each follows the owner's approval of about 6:22 PM PST on 2026-12-02. Each acceptance check failed before the work. The two closed tickets' checks now pass.",
+    "line": 183
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 20,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "SWBestiary art facing fixes",
+   "Mynock facing alignment shift",
+   "Neebray north size waiver",
+   "FanbackV_C north view redraw",
+   "After-the-fact art review sheet"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Conforming the north redraw so its hind claws, not its tail tip, stand on the east view's feet row. The project already does this for the Karrask rear view, where the tail reaches toward the camera.",
+    "line": 88
+   },
+   {
+    "who": "agent",
+    "text": "The art ledger's git history was behind; I caught it up, so the old north can show on the sheet. Now I rebuild the sheet.",
+    "line": 126
+   },
+   {
+    "who": "agent",
+    "text": "All three tickets in bundle WB-art-mod-SWBestiary-20261203-024402 have an outcome: two are closed and one is dropped. Each follows the owner's approval of about 6:22 PM PST on 2026-12-02. Each acceptance check failed before the work. The two closed tickets' checks now pass.",
+    "line": 183
+   }
+  ],
+  "project_state": "The RimStarWars SWBestiary mod is in automated art-polish maintenance supported by a facing-scale lint, blind-judge, and gated review-sheet pipeline, with a detached agent completing three approved creature-facing tickets offline and publishing a revert sheet ready for Lukas to review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:39:03-0800",
+ "seconds": 74.2,
+ "state": "good"
+}

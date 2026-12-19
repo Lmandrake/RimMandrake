@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-0744-d257cca2",
+ "record_path": "conversations/2026-12-02-0744-d257cca2.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:08:27-0800",
+   "seconds": 70.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "df900d205ddf8e3385a81a5ee3c082d0577df003ee1bad560807225453e1217b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The fix is to update the fixture. The Conductor's recording move should carry `confirmed.owner_said`, which is how real moves record his words now. The wordless move should stay open as before.\", \"line\": 395},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The first publish call was killed at its time limit, but the publish itself (pid 2271239) kept running. I've reattached with a second `./publish` call and the 2-hour limit. It will notify me when it finishes.\", \"line\": 361},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Published as `4e931d0fd3`. Next are the fresh-reader ticket for the code fix and a note on the alarm item.\", \"line\": 434}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"disk.seat_dirt alarm triage\",\n  \"Landing uncommitted maturation_hands repair\",\n  \"Fixing selftest_maturation_hands fixture\",\n  \"Publish queueing and timeouts\",\n  \"Fresh-reader filing and refusals\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796197433]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The four answers for this alarm are done, but the fix isn't on origin yet. `./publish` is still queued behind two other runs that hold both tree-check slots.\",\n   \"line\": 246\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fix is to update the fixture. The Conductor's recording move should carry `confirmed.owner_said`, which is how real moves record his words now. The wordless move should stay open as before.\",\n   \"line\": 395\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fresh read of `selftest_maturation_hands.py` (commit `4e931d0fd3`) is complete, and the reader repaired its own finding. `--only` with an unknown section name now exits with an error. Before, it printed all PASS and exited 0. That repair is `f9266099ea`, already on origin.\",\n   \"line\": 544\n  }\n ],\n \"project_state\": \"The RimFlow pipeline is running automated headless Operations runs under heavy publish-queue load, with an uncommitted `maturation_hands.py` repair now landed on origin alongside four pre-existing red pipeline checks and a fresh-reader retry quirk.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "00d9146906ea814269c83f85c484a7075215fb75eb7c9e0b7dfe05121c0a0236",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The fix is to update the fixture. The Conductor's recording move should carry `confirmed.owner_said`, which is how real moves record his words now. The wordless move should stay open as before.",
+    "line": 395
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The first publish call was killed at its time limit, but the publish itself (pid 2271239) kept running. I've reattached with a second `./publish` call and the 2-hour limit. It will notify me when it finishes.",
+    "line": 361
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Published as `4e931d0fd3`. Next are the fresh-reader ticket for the code fix and a note on the alarm item.",
+    "line": 434
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "disk.seat_dirt alarm triage",
+   "Landing uncommitted maturation_hands repair",
+   "Fixing selftest_maturation_hands fixture",
+   "Publish queueing and timeouts",
+   "Fresh-reader filing and refusals"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796197433]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The four answers for this alarm are done, but the fix isn't on origin yet. `./publish` is still queued behind two other runs that hold both tree-check slots.",
+    "line": 246
+   },
+   {
+    "who": "agent",
+    "text": "The fix is to update the fixture. The Conductor's recording move should carry `confirmed.owner_said`, which is how real moves record his words now. The wordless move should stay open as before.",
+    "line": 395
+   },
+   {
+    "who": "agent",
+    "text": "The fresh read of `selftest_maturation_hands.py` (commit `4e931d0fd3`) is complete, and the reader repaired its own finding. `--only` with an unknown section name now exits with an error. Before, it printed all PASS and exited 0. That repair is `f9266099ea`, already on origin.",
+    "line": 544
+   }
+  ],
+  "project_state": "The RimFlow pipeline is running automated headless Operations runs under heavy publish-queue load, with an uncommitted `maturation_hands.py` repair now landed on origin alongside four pre-existing red pipeline checks and a fresh-reader retry quirk."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:08:27-0800",
+ "seconds": 70.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-2240-a92e58cb",
+ "record_path": "conversations/2026-12-02-2240-a92e58cb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:29:35-0800",
+   "seconds": 51.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2f198082d50a102f46fb209383dfb32ef18e0dc5f654c0f2aa2f96d7321ed17c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"I installed the moved Brathek north picture, so the creature no longer drops when it turns north. The bundle's one ticket is closed.\",\n      \"line\": 61\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The facing check read FLAG 0.102 before the install and reads ok after it. The ticket's outcome check (`list_shape.py holds`) reads HOLDS.\",\n      \"line\": 65\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 60,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Brathek north sprite reseating\",\n    \"FeverWood mod art installation\",\n    \"facing and outcome checks\",\n    \"Work Bundle ticket closure\",\n    \"art and claim ledger publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The new picture is installed and its facing check now passes. The claim's ledger publish is still running, so I'm waiting for it before I publish the picture.\",\n      \"line\": 44\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I installed the moved Brathek north picture, so the creature no longer drops when it turns north. The bundle's one ticket is closed.\",\n      \"line\": 61\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Not tested in game:** the owner still holds FeverWood, so no live run is allowed; the art install itself is exempt from the hold. No code changed, so no fresh reader or polish is owed.\",\n      \"line\": 69\n    }\n  ],\n  \"project_state\": \"The FeverWood mod is under an owner hold that prevents live in-game runs, while a detached helper agent autonomously installed a repositioned Brathek north sprite, verified its offline facing and outcome checks, published the ledger updates, and closed the bundle's ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dad184d3a9eb161d79f7f43d2abf0d7fed8afe1aac829214b2cfa5e26f570c4d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I installed the moved Brathek north picture, so the creature no longer drops when it turns north. The bundle's one ticket is closed.",
+    "line": 61
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The facing check read FLAG 0.102 before the install and reads ok after it. The ticket's outcome check (`list_shape.py holds`) reads HOLDS.",
+    "line": 65
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 60,
+   "testing_and_debugging": 20,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Brathek north sprite reseating",
+   "FeverWood mod art installation",
+   "facing and outcome checks",
+   "Work Bundle ticket closure",
+   "art and claim ledger publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The new picture is installed and its facing check now passes. The claim's ledger publish is still running, so I'm waiting for it before I publish the picture.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "I installed the moved Brathek north picture, so the creature no longer drops when it turns north. The bundle's one ticket is closed.",
+    "line": 61
+   },
+   {
+    "who": "agent",
+    "text": "- **Not tested in game:** the owner still holds FeverWood, so no live run is allowed; the art install itself is exempt from the hold. No code changed, so no fresh reader or polish is owed.",
+    "line": 69
+   }
+  ],
+  "project_state": "The FeverWood mod is under an owner hold that prevents live in-game runs, while a detached helper agent autonomously installed a repositioned Brathek north sprite, verified its offline facing and outcome checks, published the ledger updates, and closed the bundle's ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:29:35-0800",
+ "seconds": 51.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-1302-1338d83b",
+ "record_path": "conversations/2026-12-02-1302-1338d83b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:12:43-0800",
+   "seconds": 54.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "beee43da018aedd8a309fdc045d2dece3a5d4f383f933b21165bed0b2c1a608a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Ack and his line are written. I'm adding one graded note now, because the first one was refused for a stale reading.\",\n      \"line\": 249\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Operations incident revisit\",\n    \"account runway and fleet stop monitoring\",\n    \"incident ack and trigger line\",\n    \"graded episode notes\",\n    \"codex runway low alarm\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796216523]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I acked `accounts-20261123022952` with a current plan and a trigger line, and I rewrote his line. The incident is not closed. It should close on its readings after the accounts reset.\",\n      \"line\": 255\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Accounts:** Steven is on 21% left. His line is 20% until 14:00Z and 10% after that. At this burn he keeps allowance past his reset at about 22:00Z. The system account has 3% left (ESTIMATE) and resets at about 20:00Z. Lukas has 1% left, held at its line.\",\n      \"line\": 258\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Ack and his line are written. I'm adding one graded note now, because the first one was refused for a stale reading.\",\n      \"line\": 249\n    }\n  ],\n  \"project_state\": \"The project is operating an automated RimFlow multi-agent pipeline under tight account quotas with an open account incident projected to avoid a fleet stop past the evening resets, alongside a separate unowned alarm for Codex runway nearing depletion.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d07ed5c2a093bb4e92d99f7edd1844ae5b96c0a243f4408e58b070cc5a8b48b4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Ack and his line are written. I'm adding one graded note now, because the first one was refused for a stale reading.",
+    "line": 249
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations incident revisit",
+   "account runway and fleet stop monitoring",
+   "incident ack and trigger line",
+   "graded episode notes",
+   "codex runway low alarm"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796216523]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I acked `accounts-20261123022952` with a current plan and a trigger line, and I rewrote his line. The incident is not closed. It should close on its readings after the accounts reset.",
+    "line": 255
+   },
+   {
+    "who": "agent",
+    "text": "- **Accounts:** Steven is on 21% left. His line is 20% until 14:00Z and 10% after that. At this burn he keeps allowance past his reset at about 22:00Z. The system account has 3% left (ESTIMATE) and resets at about 20:00Z. Lukas has 1% left, held at its line.",
+    "line": 258
+   },
+   {
+    "who": "agent",
+    "text": "Ack and his line are written. I'm adding one graded note now, because the first one was refused for a stale reading.",
+    "line": 249
+   }
+  ],
+  "project_state": "The project is operating an automated RimFlow multi-agent pipeline under tight account quotas with an open account incident projected to avoid a fleet stop past the evening resets, alongside a separate unowned alarm for Codex runway nearing depletion."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:12:43-0800",
+ "seconds": 54.0,
+ "state": "good"
+}

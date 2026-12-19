@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-0051-8d60d37e",
+ "record_path": "conversations/2026-12-02-0051-8d60d37e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:59:35-0800",
+   "seconds": 63.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "11f1edb6780c94bd52bc7fe667fe270c71d12ff8920e9881b57fbc80b45fd6cd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"- **First:** stop filing the fresh read of a fix as a ticket and start the reader beside the fixing run. That removes 482 tickets a week (41% of all filed) and keeps the read, which found a real second fault in 141 files this week.\",\n   \"line\": 108\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Final edits to the one page, then publishing both pages and closing the item.\",\n   \"line\": 96\n  },\n  \"despair_and_frustration\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"The blind audit is published and its item is closed: the two pages landed at `ec1e5f0e62c885e99bbf5ef4227ee7d08d252ab5`, and the close at `27f66bcebf`.\",\n   \"line\": 105\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Blind pipeline efficiency audit\",\n  \"Helper run and token accounting\",\n  \"Ticket queue and lead-time modeling\",\n  \"Fresh-reader and gate refusal analysis\",\n  \"Pipeline speedup recommendations\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Only prompt is a launcher brief: \\\"written for you by the launcher on the Conductor's order.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The wall is up and the item is claimed; I'm now reading the ledger and detached-run records to measure lead times and run costs, filtering out the two forbidden items.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Still measuring — fresh-reader tickets turn out to be 41% of all tickets filed this week; now getting run-per-ticket counts, startup cost, publish queue times and per-mod stage times.\",\n   \"line\": 47\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Third:** take run-hours off the machine until it runs near 85%: no shape-only runs, no runs that re-read old tickets, no steward runs, and the wide publish test run at night. The mean queue then falls about ten times.\",\n   \"line\": 110\n  }\n ],\n \"project_state\": \"The RimMandrake agent pipeline is running near saturation (98% utilization across 1,065 weekly runs with 70% of ticket lead time spent waiting in queue), and a detached helper has just completed and published a blind efficiency audit proposing workflow and capacity reforms to speed up tickets and mod versions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cab9562d6f6198b257b78c82bd1f51c53c82e3759255fd3d9ec277e4958a5c8d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **First:** stop filing the fresh read of a fix as a ticket and start the reader beside the fixing run. That removes 482 tickets a week (41% of all filed) and keeps the read, which found a real second fault in 141 files this week.",
+    "line": 108
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Final edits to the one page, then publishing both pages and closing the item.",
+    "line": 96
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The blind audit is published and its item is closed: the two pages landed at `ec1e5f0e62c885e99bbf5ef4227ee7d08d252ab5`, and the close at `27f66bcebf`.",
+    "line": 105
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Blind pipeline efficiency audit",
+   "Helper run and token accounting",
+   "Ticket queue and lead-time modeling",
+   "Fresh-reader and gate refusal analysis",
+   "Pipeline speedup recommendations"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Only prompt is a launcher brief: \"written for you by the launcher on the Conductor's order.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The wall is up and the item is claimed; I'm now reading the ledger and detached-run records to measure lead times and run costs, filtering out the two forbidden items.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "Still measuring — fresh-reader tickets turn out to be 41% of all tickets filed this week; now getting run-per-ticket counts, startup cost, publish queue times and per-mod stage times.",
+    "line": 47
+   },
+   {
+    "who": "agent",
+    "text": "- **Third:** take run-hours off the machine until it runs near 85%: no shape-only runs, no runs that re-read old tickets, no steward runs, and the wide publish test run at night. The mean queue then falls about ten times.",
+    "line": 110
+   }
+  ],
+  "project_state": "The RimMandrake agent pipeline is running near saturation (98% utilization across 1,065 weekly runs with 70% of ticket lead time spent waiting in queue), and a detached helper has just completed and published a blind efficiency audit proposing workflow and capacity reforms to speed up tickets and mod versions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:59:35-0800",
+ "seconds": 63.5,
+ "state": "good"
+}

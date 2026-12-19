@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-2054-d5431f5a",
+ "record_path": "conversations/2026-12-02-2054-d5431f5a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:23:27-0800",
+   "seconds": 47.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "996e4a6c40f6dbf799a9c6b109d831f0c9fe77739a9c85d12949a8695faeb853",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The stop holds them only because they share this item with the Ignition branch. The first one fixes the account plan fault that switched the fleet's account twice today and stopped every Claude process each time.\",\n      \"line\": 36\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"pipeline stop order\",\n    \"Ignition pipe off readiness block\",\n    \"detached helper LEFT OPEN handoff\",\n    \"blocked outside-review pipeline branches\",\n    \"fleet account plan fault fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"A pipeline stop order came in for this run, caused by the `pipe off` on Ignition. I'm waiting for the in-flight claim to finish publishing. Then I'll write the LEFT OPEN note and stop.\",\n      \"line\": 24\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Cause of the stop:** Ignition is switched off in the pipeline (act ct_000498) because its readiness list reads NOT READY. Ignition 0.1.0 sits at Stage 2.\",\n      \"line\": 33\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The stop holds them only because they share this item with the Ignition branch. The first one fixes the account plan fault that switched the fleet's account twice today and stopped every Claude process each time.\",\n      \"line\": 36\n    }\n  ],\n  \"project_state\": \"Ignition 0.1.0 is at Stage 2 and switched off in the pipeline as NOT READY, halting this detached landing run with a LEFT OPEN note while also holding up two bundled non-Ignition pipeline branches, including a fix for an account plan fault that stopped the Claude fleet twice that day.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "22aefde0023e8d04e00dafded868a8b726d8806f9c793321c19386321c12358b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The stop holds them only because they share this item with the Ignition branch. The first one fixes the account plan fault that switched the fleet's account twice today and stopped every Claude process each time.",
+    "line": 36
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "pipeline stop order",
+   "Ignition pipe off readiness block",
+   "detached helper LEFT OPEN handoff",
+   "blocked outside-review pipeline branches",
+   "fleet account plan fault fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "A pipeline stop order came in for this run, caused by the `pipe off` on Ignition. I'm waiting for the in-flight claim to finish publishing. Then I'll write the LEFT OPEN note and stop.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "- **Cause of the stop:** Ignition is switched off in the pipeline (act ct_000498) because its readiness list reads NOT READY. Ignition 0.1.0 sits at Stage 2.",
+    "line": 33
+   },
+   {
+    "who": "agent",
+    "text": "The stop holds them only because they share this item with the Ignition branch. The first one fixes the account plan fault that switched the fleet's account twice today and stopped every Claude process each time.",
+    "line": 36
+   }
+  ],
+  "project_state": "Ignition 0.1.0 is at Stage 2 and switched off in the pipeline as NOT READY, halting this detached landing run with a LEFT OPEN note while also holding up two bundled non-Ignition pipeline branches, including a fix for an account plan fault that stopped the Claude fleet twice that day."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:23:27-0800",
+ "seconds": 47.1,
+ "state": "good"
+}

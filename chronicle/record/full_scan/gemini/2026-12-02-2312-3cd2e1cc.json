@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-2312-3cd2e1cc",
+ "record_path": "conversations/2026-12-02-2312-3cd2e1cc.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:30:42-0800",
+   "seconds": 66.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "01330549521ba68ccb78d8408b733bf8dd8a769d941d5695563127500b83348a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Both pass on the new lint, and the repaired fixture also passes on the old lint. Running the other two tests that import the lint:\", \"line\": 197},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The harness stopped that publish at its background time limit, before it landed. Checking how `./publish` treats a commit that already exists locally:\", \"line\": 272},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The Brathek's back (north) view is now as big as its front, and the item is closed at 2d1ea38b523. The new north view is not in a game yet: the next FeverWood deploy ships it.\", \"line\": 364}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Brathek north sprite enlargement\",\n  \"facing_scale_lint width check fix\",\n  \"true-scale blind art judging\",\n  \"publish queue and lock recovery\",\n  \"flagging narrow back views\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"180 of our pictures would newly flag. A north drawn narrower than the south is a pattern across our elevation art, not a Brathek one-off. Before I widen the lint, I'll check what consumes its flags.\",\n   \"line\": 77\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The original publish is still alive: its child process 3576251 kept running after the wrapper was stopped. Waiting on that child:\",\n   \"line\": 297\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The Brathek's back (north) view is now as big as its front, and the item is closed at 2d1ea38b523. The new north view is not in a game yet: the next FeverWood deploy ships it.\",\n   \"line\": 364\n  }\n ],\n \"project_state\": \"The project is running detached autonomous helper agents through a shared publish queue, blind art judging, and fresh-reader verification to fix FeverWood mod art and tighten art-lint gates, with 153 narrow back views newly flagged for owner review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e7d8f99b433fe29843d8bdbcdfd09c4d6c09b1472c97a981a9f1fbecdcf71d81",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both pass on the new lint, and the repaired fixture also passes on the old lint. Running the other two tests that import the lint:",
+    "line": 197
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The harness stopped that publish at its background time limit, before it landed. Checking how `./publish` treats a commit that already exists locally:",
+    "line": 272
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Brathek's back (north) view is now as big as its front, and the item is closed at 2d1ea38b523. The new north view is not in a game yet: the next FeverWood deploy ships it.",
+    "line": 364
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 15,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Brathek north sprite enlargement",
+   "facing_scale_lint width check fix",
+   "true-scale blind art judging",
+   "publish queue and lock recovery",
+   "flagging narrow back views"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "180 of our pictures would newly flag. A north drawn narrower than the south is a pattern across our elevation art, not a Brathek one-off. Before I widen the lint, I'll check what consumes its flags.",
+    "line": 77
+   },
+   {
+    "who": "agent",
+    "text": "The original publish is still alive: its child process 3576251 kept running after the wrapper was stopped. Waiting on that child:",
+    "line": 297
+   },
+   {
+    "who": "agent",
+    "text": "The Brathek's back (north) view is now as big as its front, and the item is closed at 2d1ea38b523. The new north view is not in a game yet: the next FeverWood deploy ships it.",
+    "line": 364
+   }
+  ],
+  "project_state": "The project is running detached autonomous helper agents through a shared publish queue, blind art judging, and fresh-reader verification to fix FeverWood mod art and tighten art-lint gates, with 153 narrow back views newly flagged for owner review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:30:42-0800",
+ "seconds": 66.8,
+ "state": "good"
+}

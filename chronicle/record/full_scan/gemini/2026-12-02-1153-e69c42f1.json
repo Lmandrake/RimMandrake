@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-1153-e69c42f1",
+ "record_path": "conversations/2026-12-02-1153-e69c42f1.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:11:48-0800",
+   "seconds": 57.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4ec926112a33c6439333523dd87fd8d98725ed8162b8858b35896a0efb66199f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The background run of `run_selftests.py --only selftest_flowworks_stock` was killed at its background time limit. It gave no reading, so I still don't know which check is red.\",\n      \"line\": 184\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks stock selftest failure\",\n    \"pipeline stop orders and handoffs\",\n    \"automated session continuation\",\n    \"HoseFuzz NaN median symptom\",\n    \"killed background selftest run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"All three Lukas turns are program-generated: detached helper brief, left_open_continue.py continuation, and a task-notification.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I stopped on a pipeline stop order before finding or fixing the red. The item `SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ` is still open.\",\n      \"line\": 28\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I stopped again on a second stop order (act ct_000502). The `pipe off` for mod FlowWorks (ct_000395) is the cause. The red is located, but I have not fixed it. The item `SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ` is still open.\",\n      \"line\": 161\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The background run of `run_selftests.py --only selftest_flowworks_stock` was killed at its background time limit. It gave no reading, so I still don't know which check is red.\",\n      \"line\": 184\n    }\n  ],\n  \"project_state\": \"The project has an unresolved nightly selftest failure in the FlowWorks mod (`HoseFuzz.cs`), while a `pipe off` hold on FlowWorks repeatedly stops the automated detached fixer before a test run can identify the failing check.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d7c8cbdace75028c995a50de0b0fffb5f54bec4446604727f162425bfd413a7f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The background run of `run_selftests.py --only selftest_flowworks_stock` was killed at its background time limit. It gave no reading, so I still don't know which check is red.",
+    "line": 184
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks stock selftest failure",
+   "pipeline stop orders and handoffs",
+   "automated session continuation",
+   "HoseFuzz NaN median symptom",
+   "killed background selftest run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All three Lukas turns are program-generated: detached helper brief, left_open_continue.py continuation, and a task-notification.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I stopped on a pipeline stop order before finding or fixing the red. The item `SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ` is still open.",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "I stopped again on a second stop order (act ct_000502). The `pipe off` for mod FlowWorks (ct_000395) is the cause. The red is located, but I have not fixed it. The item `SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ` is still open.",
+    "line": 161
+   },
+   {
+    "who": "agent",
+    "text": "The background run of `run_selftests.py --only selftest_flowworks_stock` was killed at its background time limit. It gave no reading, so I still don't know which check is red.",
+    "line": 184
+   }
+  ],
+  "project_state": "The project has an unresolved nightly selftest failure in the FlowWorks mod (`HoseFuzz.cs`), while a `pipe off` hold on FlowWorks repeatedly stops the automated detached fixer before a test run can identify the failing check."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:11:48-0800",
+ "seconds": 57.7,
+ "state": "good"
+}

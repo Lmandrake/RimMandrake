@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-1341-35f33048",
+ "record_path": "conversations/2026-12-02-1341-35f33048.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:13:52-0800",
+   "seconds": 61.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0295d8cc154945bd37354f36dca35c60f5b41bd64ec0376c090a4c5685c6fde9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- I left the Conductor one plain-words proposal on the parent item: mark the process-share and bridge-hours targets as expected while that throttle stands.\",\n   \"line\": 175\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Both acks got the default one-hour recover_by. That is too short for these incidents to close on their readings. Re-acking with longer windows:\",\n   \"line\": 85\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- The Conductor's 09:15Z decision holds Codex at a 45% line until 20:30Z. After that, the room down to the 25% line lasts the week only at a slow pace. At the last day's burn, Codex would stop at about 03:00Z Thu and stay stopped for about 5.5 days.\",\n   \"line\": 165\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"I handled the fleet-stop incident and did the full 07:30 check and economy pass. Nothing needs the owner. The notes landed as `2bb5cd4e48`.\",\n   \"line\": 151\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"fleet-stop account runway incident\",\n  \"Codex quota burn rate risk\",\n  \"headless Operations role check\",\n  \"incident triage and ledger notes\",\n  \"weekly agent economy forecast\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796218911]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The clone is live work, not debris: an outside agent job (`agy`) is still running in it, on step 6 of the control-store migration, and its last edit was at 13:43Z. Acking the seats incident:\",\n   \"line\": 79\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I handled the fleet-stop incident and did the full 07:30 check and economy pass. Nothing needs the owner. The notes landed as `2bb5cd4e48`.\",\n   \"line\": 151\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- The Conductor's 09:15Z decision holds Codex at a 45% line until 20:30Z. After that, the room down to the 25% line lasts the week only at a slow pace. At the last day's burn, Codex would stop at about 03:00Z Thu and stay stopped for about 5.5 days.\",\n   \"line\": 165\n  }\n ],\n \"project_state\": \"The project's automated agent fleet is running under a one-mod throttle with paused code review, managing a brief planned 18-minute fleet idle gap and a high Codex burn risk while recent test failures are already fixed on main and a helper job continues the control-store migration.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fc27866be7b6ebf0a07210583526ab5ac6d453c5e10f1fad45191494f8eaaae7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- I left the Conductor one plain-words proposal on the parent item: mark the process-share and bridge-hours targets as expected while that throttle stands.",
+    "line": 175
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Both acks got the default one-hour recover_by. That is too short for these incidents to close on their readings. Re-acking with longer windows:",
+    "line": 85
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The Conductor's 09:15Z decision holds Codex at a 45% line until 20:30Z. After that, the room down to the 25% line lasts the week only at a slow pace. At the last day's burn, Codex would stop at about 03:00Z Thu and stay stopped for about 5.5 days.",
+    "line": 165
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I handled the fleet-stop incident and did the full 07:30 check and economy pass. Nothing needs the owner. The notes landed as `2bb5cd4e48`.",
+    "line": 151
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "fleet-stop account runway incident",
+   "Codex quota burn rate risk",
+   "headless Operations role check",
+   "incident triage and ledger notes",
+   "weekly agent economy forecast"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796218911]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The clone is live work, not debris: an outside agent job (`agy`) is still running in it, on step 6 of the control-store migration, and its last edit was at 13:43Z. Acking the seats incident:",
+    "line": 79
+   },
+   {
+    "who": "agent",
+    "text": "I handled the fleet-stop incident and did the full 07:30 check and economy pass. Nothing needs the owner. The notes landed as `2bb5cd4e48`.",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "- The Conductor's 09:15Z decision holds Codex at a 45% line until 20:30Z. After that, the room down to the 25% line lasts the week only at a slow pace. At the last day's burn, Codex would stop at about 03:00Z Thu and stay stopped for about 5.5 days.",
+    "line": 165
+   }
+  ],
+  "project_state": "The project's automated agent fleet is running under a one-mod throttle with paused code review, managing a brief planned 18-minute fleet idle gap and a high Codex burn risk while recent test failures are already fixed on main and a helper job continues the control-store migration."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:13:52-0800",
+ "seconds": 61.8,
+ "state": "good"
+}

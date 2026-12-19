@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-0608-a9cbeb40",
+ "record_path": "conversations/2026-12-02-0608-a9cbeb40.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:06:19-0800",
+   "seconds": 81.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "57f6954d9ad5da42cad6e447e9fe9162c621b21b26a50bbbe00732fd95826df3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"YES, reading the wind! Windsocks, weather vanes... superb. Even wind turbines that turn into the wind. Gusts and lulls absolutely yes. It was always strange the wind in Rimworld was so laminar. Even have some eddies and swirls perhaps in later versions!\",\n   \"line\": 400\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"**Round 1 landed:** the fix for tickets refused because their text names a held mod, queueing in place of refusal, end lines to my log, receipt recovery, a live page, and the trust report. Its offline sweep of 840 states passed.\",\n   \"line\": 685\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Gemini Work Desktop thinks it hit a publish error and so it is saying it wants to record publish_err.log and restart Ticket 3. This is a disaster. It was basically done...\",\n   \"line\": 463\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The first Tweak landed: one polish change on Pyrelands went through the Tweak door at 11:39 PM (`87a9b829b4`), in 162 seconds [the job's own timing].\",\n   \"line\": 716\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 60,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition embers and 0.1.0 scope\",\n  \"Control store migration on Gemini\",\n  \"Router hardening and job naming\",\n  \"Work Desktop publish failure rescue\",\n  \"Overnight pipeline orchestration and tweaks\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Ok, I'm going to bed AFK. Can I trust you to keep the pipeline work going?\",\n  \"line\": 507\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"No! migrate Control store migration now! Get it all in man! We have Gemini now! We can do this!\",\n   \"line\": 188\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Wind turns absolutely! The fire's behavior is the personality of the mod. On our world, it should mostly be in one direction but with a temper, and big fires make their own wind and weather as well. There's our first lock, right there! Click it in.\",\n   \"line\": 400\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"You are right: none of the hash-named jobs is art-pipeline work. They are the jobs I and the work router sent tonight. The router names each unit by a hash, and it writes an empty `item.txt`, which is why the fleet page cannot show a name [measured on both machines].\",\n   \"line\": 287\n  }\n ],\n \"project_state\": \"The project is finalizing its multi-agent pipeline (landing router hardening round 1, art job naming, and the first Pyrelands Tweak polish while running the control store migration and router round 2) as Ignition locks its 0.1.0 scope for a Codex Designer pass and prepares to unblock dependent mods alongside FlowWorks 0.2.0.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9b0dcfd670b6f30a927d40f20ccd7c06959daf27374747e90d8d93645f01a93c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "YES, reading the wind! Windsocks, weather vanes... superb. Even wind turbines that turn into the wind. Gusts and lulls absolutely yes. It was always strange the wind in Rimworld was so laminar. Even have some eddies and swirls perhaps in later versions!",
+    "line": 400
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**Round 1 landed:** the fix for tickets refused because their text names a held mod, queueing in place of refusal, end lines to my log, receipt recovery, a live page, and the trust report. Its offline sweep of 840 states passed.",
+    "line": 685
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Gemini Work Desktop thinks it hit a publish error and so it is saying it wants to record publish_err.log and restart Ticket 3. This is a disaster. It was basically done...",
+    "line": 463
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The first Tweak landed: one polish change on Pyrelands went through the Tweak door at 11:39 PM (`87a9b829b4`), in 162 seconds [the job's own timing].",
+    "line": 716
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 5,
+   "pipeline": 60,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Ignition embers and 0.1.0 scope",
+   "Control store migration on Gemini",
+   "Router hardening and job naming",
+   "Work Desktop publish failure rescue",
+   "Overnight pipeline orchestration and tweaks"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Ok, I'm going to bed AFK. Can I trust you to keep the pipeline work going?",
+   "line": 507
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "No! migrate Control store migration now! Get it all in man! We have Gemini now! We can do this!",
+    "line": 188
+   },
+   {
+    "who": "user",
+    "text": "Wind turns absolutely! The fire's behavior is the personality of the mod. On our world, it should mostly be in one direction but with a temper, and big fires make their own wind and weather as well. There's our first lock, right there! Click it in.",
+    "line": 400
+   },
+   {
+    "who": "agent",
+    "text": "You are right: none of the hash-named jobs is art-pipeline work. They are the jobs I and the work router sent tonight. The router names each unit by a hash, and it writes an empty `item.txt`, which is why the fleet page cannot show a name [measured on both machines].",
+    "line": 287
+   }
+  ],
+  "project_state": "The project is finalizing its multi-agent pipeline (landing router hardening round 1, art job naming, and the first Pyrelands Tweak polish while running the control store migration and router round 2) as Ignition locks its 0.1.0 scope for a Codex Designer pass and prepares to unblock dependent mods alongside FlowWorks 0.2.0."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:06:19-0800",
+ "seconds": 81.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0146-e89864f9",
+ "record_path": "conversations/2026-12-03-0146-e89864f9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:35:24-0800",
+   "seconds": 61.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9a92938647fd178e449aeab34330a2458153413ff364c8f89cc77fd908adda19",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Reading the door's slot selftest to add the three cases; design: over the launch line the door's cap is sized from CPU idle and MemAvailable, alarm line caps at one.\",\n      \"line\": 35\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Checking the reworked test both ways: red on the pre-reader code (the race), green on the repair; then mutants again.\",\n      \"line\": 140\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The harness's background limit killed the read. Checking what it left, then running it again under `waitalive`.\",\n      \"line\": 110\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Landed at `ed4d2d6c5fd0`. Confirming the reader's commit is on main, then closing.\",\n      \"line\": 156\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"publish door slot cap sizing\",\n    \"CPU idle and memory limits\",\n    \"treecheck_slots selftests and mutant testing\",\n    \"fresh reader race condition repair\",\n    \"waitalive timeout lesson for fresh_reader\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading the door's slot selftest to add the three cases; design: over the launch line the door's cap is sized from CPU idle and MemAvailable, alarm line caps at one.\",\n      \"line\": 35\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The reader committed a fix (`406999ab8e3`, a race in the queue head admission) in my clone but was killed before landing it. Reviewing it, then landing it.\",\n      \"line\": 124\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I filed one lesson: run `fresh_reader.py` under `waitalive`. The harness killed my reader after 10 minutes, and its repair sat in my clone until I checked.\",\n      \"line\": 196\n    }\n  ],\n  \"project_state\": \"The project's autonomous RimMandrake pipeline is actively running detached helper agents, with the publish door's load-based check-slot cap and a fresh-reader queue-head race fix now landed on main while the Conductor's 1.25 stopgap remains active pending queue drain and throughput measurement.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6ac898edc966dc9028905ab19103f2fe7deb4c6e6c683ccb9688905132efdc97",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Reading the door's slot selftest to add the three cases; design: over the launch line the door's cap is sized from CPU idle and MemAvailable, alarm line caps at one.",
+    "line": 35
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Checking the reworked test both ways: red on the pre-reader code (the race), green on the repair; then mutants again.",
+    "line": 140
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The harness's background limit killed the read. Checking what it left, then running it again under `waitalive`.",
+    "line": 110
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Landed at `ed4d2d6c5fd0`. Confirming the reader's commit is on main, then closing.",
+    "line": 156
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "publish door slot cap sizing",
+   "CPU idle and memory limits",
+   "treecheck_slots selftests and mutant testing",
+   "fresh reader race condition repair",
+   "waitalive timeout lesson for fresh_reader"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the door's slot selftest to add the three cases; design: over the launch line the door's cap is sized from CPU idle and MemAvailable, alarm line caps at one.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "The reader committed a fix (`406999ab8e3`, a race in the queue head admission) in my clone but was killed before landing it. Reviewing it, then landing it.",
+    "line": 124
+   },
+   {
+    "who": "agent",
+    "text": "I filed one lesson: run `fresh_reader.py` under `waitalive`. The harness killed my reader after 10 minutes, and its repair sat in my clone until I checked.",
+    "line": 196
+   }
+  ],
+  "project_state": "The project's autonomous RimMandrake pipeline is actively running detached helper agents, with the publish door's load-based check-slot cap and a fresh-reader queue-head race fix now landed on main while the Conductor's 1.25 stopgap remains active pending queue drain and throughput measurement."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:35:24-0800",
+ "seconds": 61.2,
+ "state": "good"
+}

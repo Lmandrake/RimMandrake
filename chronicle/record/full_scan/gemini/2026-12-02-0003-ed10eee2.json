@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-0003-ed10eee2",
+ "record_path": "conversations/2026-12-02-0003-ed10eee2.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:58:31-0800",
+   "seconds": 44.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c2e239b3c91d181dee46e61357b1b9725e2eaa1b05583a8261c212d298594710",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- The fleet may idle about 6 h tonight. That costs no allowance and loses no work.\", \"line\": 266},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"account runway incident revisit\",\n  \"fleet stop and idle window\",\n  \"incident ack and trigger line\",\n  \"graded forecast note\",\n  \"pager triggers check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796169814]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I re-acked incident `accounts-20261123022952`, set a trigger line, and rewrote the owner's line. The plan had run out at 2026-12-02T00:00Z. The trigger line is `accounts.fleet_stop_h < 2; after 2026-12-02T14:30Z`. The clerk re-reads that line instead of calling a model revisit.\",\n   \"line\": 256\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- The fleet may idle about 6 h tonight. That costs no allowance and loses no work.\",\n   \"line\": 266\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- I did not read the other four open incidents on this run, and I did not touch any code or game.\",\n   \"line\": 279\n  }\n ],\n \"project_state\": \"The automated RimFlow operations pipeline was running headless incident revisits with five open incidents—including an account-runway emergency leaving the lukas account depleted, the system account at its 3% line, and the agent fleet projected to idle for about six hours overnight while proposal OP-20261201T1925Z awaited the Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "41bde38fea9fbc232ddfca7672033a05e0d5cf0e784dc5719153f2c21d40e318",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The fleet may idle about 6 h tonight. That costs no allowance and loses no work.",
+    "line": 266
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "account runway incident revisit",
+   "fleet stop and idle window",
+   "incident ack and trigger line",
+   "graded forecast note",
+   "pager triggers check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796169814]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I re-acked incident `accounts-20261123022952`, set a trigger line, and rewrote the owner's line. The plan had run out at 2026-12-02T00:00Z. The trigger line is `accounts.fleet_stop_h < 2; after 2026-12-02T14:30Z`. The clerk re-reads that line instead of calling a model revisit.",
+    "line": 256
+   },
+   {
+    "who": "agent",
+    "text": "- The fleet may idle about 6 h tonight. That costs no allowance and loses no work.",
+    "line": 266
+   },
+   {
+    "who": "agent",
+    "text": "- I did not read the other four open incidents on this run, and I did not touch any code or game.",
+    "line": 279
+   }
+  ],
+  "project_state": "The automated RimFlow operations pipeline was running headless incident revisits with five open incidents—including an account-runway emergency leaving the lukas account depleted, the system account at its 3% line, and the agent fleet projected to idle for about six hours overnight while proposal OP-20261201T1925Z awaited the Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:58:31-0800",
+ "seconds": 44.5,
+ "state": "good"
+}

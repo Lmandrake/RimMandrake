@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-2338-e466c8bb",
+ "record_path": "conversations/2026-12-01-2338-e466c8bb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:57:47-0800",
+   "seconds": 90.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "98de24578faac41540750d6cfd021321c37bd140243cb53379d45fec9f01fed4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Yaknow, we could just have Gemini running on Work Desktop as a special perpetual worker who just grabs specially marked tickets and workes through them... it tore through all those code review items...\",\n   \"line\": 301\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Fix:** a small Codex job returns the ended clones now, saving any unlanded work first, and makes both runners return their clone at job end, with tests. I told it to do the clean-up first, so scratch may be back under its 50 GB line before the incident moves up at 4:49 PM.\",\n   \"line\": 145\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"I'm not looking to improve rigor. Quite the opposite. you NEVER get all the bugs out, you NEVER make anything perfect. It's all about what you can afford, and man do we seem to pay heavily right now for questionable gain.\",\n   \"line\": 151\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"I hear 1/3 of spend reduced, 600 fewer tickets. That's all impressive.\",\n   \"line\": 386\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 85,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline efficiency audit and blind review\",\n  \"Work Desktop perpetual Gemini worker plan\",\n  \"Scratch disk incident and clone cleanup\",\n  \"Work router and Codex job recovery\",\n  \"Gimme Some Slack walk pass refusal\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Give me a simple bullet entry for every one of the non-mod 28 tickets showing on my tickets by hour graph\",\n  \"line\": 179\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I'm not looking to improve rigor. Quite the opposite. you NEVER get all the bugs out, you NEVER make anything perfect. It's all about what you can afford, and man do we seem to pay heavily right now for questionable gain.\",\n   \"line\": 151\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **What we pay:** 926 runs spent 1,146M weighted tokens and 787 wall hours. 72% of the week's 1,720 code commits were pipeline machinery working on itself; 28% were mod code.\",\n   \"line\": 323\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"We're not suffering from a lack of quality at the moment, it's efficiency that's killing us. How can we get more efficient without entering the noise limit of ever-growing bugs and tickets? What's the right balance between form, ceremony, review, blindness, efficiency, productivity?\",\n   \"line\": 386\n  }\n ],\n \"project_state\": \"Gimme Some Slack 0.3.0 has Lukas's walk pass while FlowWorks 0.2.0 is held pending an efficiency overhaul, as the multi-machine agent pipeline is heavily bogged down in self-maintenance overhead (72% of weekly commits) and is actively undergoing a Gemini and blind Fable efficiency audit alongside a fast publish-door rebuild and a new Work Desktop perpetual Gemini worker plan.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3d20cc6185f943276c4e8ccd7cdf27d0d9c2483a8cc90cfa13232443ec740e4c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Yaknow, we could just have Gemini running on Work Desktop as a special perpetual worker who just grabs specially marked tickets and workes through them... it tore through all those code review items...",
+    "line": 301
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fix:** a small Codex job returns the ended clones now, saving any unlanded work first, and makes both runners return their clone at job end, with tests. I told it to do the clean-up first, so scratch may be back under its 50 GB line before the incident moves up at 4:49 PM.",
+    "line": 145
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "I'm not looking to improve rigor. Quite the opposite. you NEVER get all the bugs out, you NEVER make anything perfect. It's all about what you can afford, and man do we seem to pay heavily right now for questionable gain.",
+    "line": 151
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I hear 1/3 of spend reduced, 600 fewer tickets. That's all impressive.",
+    "line": 386
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 85,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline efficiency audit and blind review",
+   "Work Desktop perpetual Gemini worker plan",
+   "Scratch disk incident and clone cleanup",
+   "Work router and Codex job recovery",
+   "Gimme Some Slack walk pass refusal"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Give me a simple bullet entry for every one of the non-mod 28 tickets showing on my tickets by hour graph",
+   "line": 179
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I'm not looking to improve rigor. Quite the opposite. you NEVER get all the bugs out, you NEVER make anything perfect. It's all about what you can afford, and man do we seem to pay heavily right now for questionable gain.",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "- **What we pay:** 926 runs spent 1,146M weighted tokens and 787 wall hours. 72% of the week's 1,720 code commits were pipeline machinery working on itself; 28% were mod code.",
+    "line": 323
+   },
+   {
+    "who": "user",
+    "text": "We're not suffering from a lack of quality at the moment, it's efficiency that's killing us. How can we get more efficient without entering the noise limit of ever-growing bugs and tickets? What's the right balance between form, ceremony, review, blindness, efficiency, productivity?",
+    "line": 386
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.3.0 has Lukas's walk pass while FlowWorks 0.2.0 is held pending an efficiency overhaul, as the multi-machine agent pipeline is heavily bogged down in self-maintenance overhead (72% of weekly commits) and is actively undergoing a Gemini and blind Fable efficiency audit alongside a fast publish-door rebuild and a new Work Desktop perpetual Gemini worker plan."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:57:47-0800",
+ "seconds": 90.2,
+ "state": "good"
+}

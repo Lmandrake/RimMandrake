@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-2317-2d723840",
+ "record_path": "conversations/2026-12-02-2317-2d723840.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:32:17-0800",
+   "seconds": 71.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c4fd83fe2017032c37f6b3a3861cab84017bee3d4d78c2fc98e86df4f9731d9b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Please ensure that all of the Pipeline code is scanned by the Gemini worker on Work Desktop. Much of it already has been I've noted, so only ensure that code that it hasn't yet checked is sent there for review. That's a superb use of that resource.\",\n   \"line\": 391\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **What I did:** at 3:23 PM I raised the door's line from 1.0 to 1.5 per core (21), as a stopgap until the queue drains. Within 30 seconds all seven check slots were in use `[measured]`.\",\n   \"line\": 77\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"We're just waiting on code reviews?! that' seems pretty dumb... we could just launch now in parallel, correct?\",\n   \"line\": 484\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"**5:51 PM. Ignition is switched on and its builder is running.** You were right that it did not need to wait.\",\n   \"line\": 516\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 70,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Switching Ignition on in pipeline\",\n  \"Publish door queue and load tuning\",\n  \"Work Desktop security scare and fix\",\n  \"SteveDesktop disk space recovery\",\n  \"Mod art reviews and Heemin pick\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Heemin option A please\",\n  \"line\": 375\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"We're just waiting on code reviews?! that' seems pretty dumb... we could just launch now in parallel, correct?\",\n   \"line\": 484\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Ok, fortunately, we don't need any of this. The security script was flagging a python script of yours that had NOTHING to do with Work Desktop. It was actually for Steve Desktop.\",\n   \"line\": 432\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**5:52 PM. I broke something for nine minutes and have undone it: Ignition's builder is alive and carries no stop order.**\",\n   \"line\": 556\n  }\n ],\n \"project_state\": \"The automated mod-building pipeline has just switched on Ignition with its offline builder running on SteveDesktop, while the Conductor manages publish-door throttling, disk and stop-order bugs, and ongoing mod art updates.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "26228f95e8274319ad849282bb0f7c9828b7b971934b5206e28f3297feb06ea7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Please ensure that all of the Pipeline code is scanned by the Gemini worker on Work Desktop. Much of it already has been I've noted, so only ensure that code that it hasn't yet checked is sent there for review. That's a superb use of that resource.",
+    "line": 391
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **What I did:** at 3:23 PM I raised the door's line from 1.0 to 1.5 per core (21), as a stopgap until the queue drains. Within 30 seconds all seven check slots were in use `[measured]`.",
+    "line": 77
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "We're just waiting on code reviews?! that' seems pretty dumb... we could just launch now in parallel, correct?",
+    "line": 484
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**5:51 PM. Ignition is switched on and its builder is running.** You were right that it did not need to wait.",
+    "line": 516
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 5,
+   "pipeline": 70,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Switching Ignition on in pipeline",
+   "Publish door queue and load tuning",
+   "Work Desktop security scare and fix",
+   "SteveDesktop disk space recovery",
+   "Mod art reviews and Heemin pick"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Heemin option A please",
+   "line": 375
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "We're just waiting on code reviews?! that' seems pretty dumb... we could just launch now in parallel, correct?",
+    "line": 484
+   },
+   {
+    "who": "user",
+    "text": "Ok, fortunately, we don't need any of this. The security script was flagging a python script of yours that had NOTHING to do with Work Desktop. It was actually for Steve Desktop.",
+    "line": 432
+   },
+   {
+    "who": "agent",
+    "text": "**5:52 PM. I broke something for nine minutes and have undone it: Ignition's builder is alive and carries no stop order.**",
+    "line": 556
+   }
+  ],
+  "project_state": "The automated mod-building pipeline has just switched on Ignition with its offline builder running on SteveDesktop, while the Conductor manages publish-door throttling, disk and stop-order bugs, and ongoing mod art updates."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:32:17-0800",
+ "seconds": 71.9,
+ "state": "good"
+}

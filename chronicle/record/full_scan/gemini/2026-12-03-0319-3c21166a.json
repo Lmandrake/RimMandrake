@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0319-3c21166a",
+ "record_path": "conversations/2026-12-03-0319-3c21166a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:39:50-0800",
+   "seconds": 67.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "60aa7dc882fbe5c48ff115790c3dee96542a53967e684044d5859b1fd2bb2683",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"- **A3, bundle by kind across mods:** use it for two kinds only. Installs after his answer, up to 5 per run. Mechanical moves (reseat, rescale, split), up to 3.\",\n   \"line\": 254\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"I corrected the false lines about reseats and restarts in the art-bundles concept file. The measuring scripts are committed in `measure/` beside the page.\",\n   \"line\": 283\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The publish waits in a queue (7 ahead) and its shell will be cut at 10 minutes. I'll stop it and rerun it under `waitalive.py`, as the brief says for long commands.\",\n   \"line\": 227\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"The evaluation is written and landed at `54e4901909c1`, and the item is closed.\",\n   \"line\": 249\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"art and Tweak bundling evaluation\",\n  \"agent run transcript cost analysis\",\n  \"context window and compaction metrics\",\n  \"work bundle lane hold settings\",\n  \"detached helper pipeline spec\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Read 1,411 run transcripts on Archmagi for context size and cost curves; now the same on SteveDesktop.\",\n   \"line\": 71\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Caution: my compaction detector read 0 on a session that is known to hold a `compact_boundary`, so its \\\"0 compactions\\\" is not yet a measurement. Fixing it.\",\n   \"line\": 123\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**What surprised me most:** running out of context is not the limit on bundle size. None of 1,828 finished runs compacted, and the 99th-percentile peak was 593k of a 1M window. The limit is cost: each later message rereads the carried context.\",\n   \"line\": 281\n  }\n ],\n \"project_state\": \"The RimMandrake automated pipeline is actively running detached Claude art runs and Codex Tweak jobs across two machines (Archmagi and SteveDesktop) with over 1,800 completed runs, and is refining its work-bundling rules and lane hold settings based on empirical token-cost measurements.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3a873d7bc7c282f73769dc97f5e67ea4d41a4da56fa4cb3bcee4ec0d1fa87360",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **A3, bundle by kind across mods:** use it for two kinds only. Installs after his answer, up to 5 per run. Mechanical moves (reseat, rescale, split), up to 3.",
+    "line": 254
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I corrected the false lines about reseats and restarts in the art-bundles concept file. The measuring scripts are committed in `measure/` beside the page.",
+    "line": 283
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish waits in a queue (7 ahead) and its shell will be cut at 10 minutes. I'll stop it and rerun it under `waitalive.py`, as the brief says for long commands.",
+    "line": 227
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The evaluation is written and landed at `54e4901909c1`, and the item is closed.",
+    "line": 249
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "art and Tweak bundling evaluation",
+   "agent run transcript cost analysis",
+   "context window and compaction metrics",
+   "work bundle lane hold settings",
+   "detached helper pipeline spec"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Read 1,411 run transcripts on Archmagi for context size and cost curves; now the same on SteveDesktop.",
+    "line": 71
+   },
+   {
+    "who": "agent",
+    "text": "Caution: my compaction detector read 0 on a session that is known to hold a `compact_boundary`, so its \"0 compactions\" is not yet a measurement. Fixing it.",
+    "line": 123
+   },
+   {
+    "who": "agent",
+    "text": "**What surprised me most:** running out of context is not the limit on bundle size. None of 1,828 finished runs compacted, and the 99th-percentile peak was 593k of a 1M window. The limit is cost: each later message rereads the carried context.",
+    "line": 281
+   }
+  ],
+  "project_state": "The RimMandrake automated pipeline is actively running detached Claude art runs and Codex Tweak jobs across two machines (Archmagi and SteveDesktop) with over 1,800 completed runs, and is refining its work-bundling rules and lane hold settings based on empirical token-cost measurements."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:39:50-0800",
+ "seconds": 67.5,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-0327-5dcf5082",
+ "record_path": "conversations/2026-12-02-0327-5dcf5082.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:03:40-0800",
+   "seconds": 104.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6c252408200f30823b1738415c52ad697a17bcceac508e34c2f0e07348734104",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"- It builds a Python simulator with no game in it and runs each candidate engine through the same scenes: calm, hard wind, a wind that turns mid-fire, a firebreak with embers, a wet line with a back-burn, a barn filling with smoke, and twenty fires at once.\",\n      \"line\": 608\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- Two Codex jobs started on Archmagi at 8:32 PM with the files split between them: one wires the live path, the other records your pass from any stage and writes the walk brief by program.\",\n      \"line\": 616\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Shouldn't we have programmed the work desktop gemini diffeerntly? That was frightening to see it sitting at a question for me incidentally... that would have likely gotten stuck, right?\",\n      \"line\": 254\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The door-form housekeeping is on main as `a85d359cca` [measured]. It was this window's first publish through the new door; it passed and printed no refusal, failure or warning lines.\",\n      \"line\": 308\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Slender pipeline job orchestration\",\n    \"Work Desktop Gemini worker upgrades\",\n    \"Ignition fire mod engine design\",\n    \"Ticket triage and ledger housekeeping\",\n    \"In-game delta check narrowing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Work Desktop Gemini asked me \\\"want me to watch it through the first claim and agy session launch or leave it running?\\\"\",\n    \"line\": 131\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Could we upgrade the Work Desktop's Gemini to take more work items than just these limited kinds of tickets? It's a powerful computer... more powerful than Archmagi\",\n      \"line\": 736\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"I think we did a design pass to expand this out, and we got some lovely ideas added to it beyond what you said here... I swear we did...\",\n      \"line\": 672\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**No, the worker would not have gotten stuck, and it is already programmed the way you want.** What you saw waiting was the Gemini chat window that built the worker, not the worker itself.\",\n      \"line\": 269\n    }\n  ],\n  \"project_state\": \"Mod production lanes and in-game testing are paused ahead of a morning pipeline proof and noon system reset while automated Codex and Gemini jobs across Archmagi, SteveDesktop, and a newly proven Work Desktop worker land slender-pipeline infrastructure upgrades and begin offline engine simulation and scope census work for the unstarted Ignition fire mod.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dad7e284c529f0d9393ddffbf8b3053244428cb53384c93e79b9f2d61d8f07d0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- It builds a Python simulator with no game in it and runs each candidate engine through the same scenes: calm, hard wind, a wind that turns mid-fire, a firebreak with embers, a wet line with a back-burn, a barn filling with smoke, and twenty fires at once.",
+    "line": 608
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- Two Codex jobs started on Archmagi at 8:32 PM with the files split between them: one wires the live path, the other records your pass from any stage and writes the walk brief by program.",
+    "line": 616
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Shouldn't we have programmed the work desktop gemini diffeerntly? That was frightening to see it sitting at a question for me incidentally... that would have likely gotten stuck, right?",
+    "line": 254
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The door-form housekeeping is on main as `a85d359cca` [measured]. It was this window's first publish through the new door; it passed and printed no refusal, failure or warning lines.",
+    "line": 308
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Slender pipeline job orchestration",
+   "Work Desktop Gemini worker upgrades",
+   "Ignition fire mod engine design",
+   "Ticket triage and ledger housekeeping",
+   "In-game delta check narrowing"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Work Desktop Gemini asked me \"want me to watch it through the first claim and agy session launch or leave it running?\"",
+   "line": 131
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Could we upgrade the Work Desktop's Gemini to take more work items than just these limited kinds of tickets? It's a powerful computer... more powerful than Archmagi",
+    "line": 736
+   },
+   {
+    "who": "user",
+    "text": "I think we did a design pass to expand this out, and we got some lovely ideas added to it beyond what you said here... I swear we did...",
+    "line": 672
+   },
+   {
+    "who": "agent",
+    "text": "**No, the worker would not have gotten stuck, and it is already programmed the way you want.** What you saw waiting was the Gemini chat window that built the worker, not the worker itself.",
+    "line": 269
+   }
+  ],
+  "project_state": "Mod production lanes and in-game testing are paused ahead of a morning pipeline proof and noon system reset while automated Codex and Gemini jobs across Archmagi, SteveDesktop, and a newly proven Work Desktop worker land slender-pipeline infrastructure upgrades and begin offline engine simulation and scope census work for the unstarted Ignition fire mod."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:03:40-0800",
+ "seconds": 104.2,
+ "state": "good"
+}

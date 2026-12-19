@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-23-1707-b5ebb554",
+ "record_path": "conversations/2026-11-23-1707-b5ebb554.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:46:02-0800",
+   "seconds": 902.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "43b58657a144fd4e1d100f2ad4b930d9ab77b912a2afeada9a5b3299aa07b16b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The meaning reader's findings are repaired. I'll fix two small wordings, then have a fresh reader check only the repaired lines.\", \"line\": 96},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"It's published. The prose check named three terms that still need a plain meaning, so I'm fixing those and landing once more.\", \"line\": 108},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"`RIMMANDRAKE_REWRITE_SKILL_LIVE_DEBUGGING_PROOF_HARNESS` is closed at `30e8c2b3718d`. The check holds [measured], and the clone is clean and level with origin/main.\", \"line\": 118}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Plain-English skill rewrite\",\n    \"Live debugging proof harness\",\n    \"Meaning preservation reviews\",\n    \"Stale documentation corrections\",\n    \"Publication and completion checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is an automated work-stage brief assigning a detached helper.\",\n    \"line\": 39\n  },\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"The check is the judge of \\\"done\\\". The item is done when the check holds on origin/main, and not before.\", \"line\": 18},\n    {\"who\": \"agent\", \"text\": \"The facts are checked, and the old `TryDraw` lead turned out stale too, since FlowWorks fixed that bug. Next I write the new file.\", \"line\": 84},\n    {\"who\": \"agent\", \"text\": \"5. **Not tested:** no agent used the new file in real work, no live game ran, and the bridge timing figures were not measured again.\", \"line\": 129}\n  ],\n  \"project_state\": \"The debugging skill and related references were rewritten, corrected, reviewed and published with passing completion checks, but the revised instructions had not been exercised in real work or a live game.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8c381ee87f5b927ccc28868cb1f2ca476113661646a4dbeff78ac62aa6d80bbc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The meaning reader's findings are repaired. I'll fix two small wordings, then have a fresh reader check only the repaired lines.",
+    "line": 96
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "It's published. The prose check named three terms that still need a plain meaning, so I'm fixing those and landing once more.",
+    "line": 108
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`RIMMANDRAKE_REWRITE_SKILL_LIVE_DEBUGGING_PROOF_HARNESS` is closed at `30e8c2b3718d`. The check holds [measured], and the clone is clean and level with origin/main.",
+    "line": 118
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Plain-English skill rewrite",
+   "Live debugging proof harness",
+   "Meaning preservation reviews",
+   "Stale documentation corrections",
+   "Publication and completion checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is an automated work-stage brief assigning a detached helper.",
+   "line": 39
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "The check is the judge of \"done\". The item is done when the check holds on origin/main, and not before.",
+    "line": 18
+   },
+   {
+    "who": "agent",
+    "text": "The facts are checked, and the old `TryDraw` lead turned out stale too, since FlowWorks fixed that bug. Next I write the new file.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "5. **Not tested:** no agent used the new file in real work, no live game ran, and the bridge timing figures were not measured again.",
+    "line": 129
+   }
+  ],
+  "project_state": "The debugging skill and related references were rewritten, corrected, reviewed and published with passing completion checks, but the revised instructions had not been exercised in real work or a live game."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:46:02-0800",
+ "seconds": 902.7,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-0752-7f72813c",
+ "record_path": "conversations/2026-12-02-0752-7f72813c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:08:56-0800",
+   "seconds": 98.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fde43f8c95bfb87ae4cf58ae760bb4586004a3526c63610a8bf8a4c7f20eee7d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"Recorded as your ruling, word for word, on the repair ticket. The repair now also writes the rule into the standing rulings: art runs on its own schedule, and the game work pause, the one-mod order and a hold on a mod do not hold an art run or its install.\", \"line\": 192},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **SteveDesktop disk:** the cleaner tool does not take young clones, so I removed 11 finished job clones by hand, each checked first for unlanded work and for a process still using it. The work disk went from 6.9 GB to 31 GB free [measured 12:55 AM].\", \"line\": 310},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I already approved all art\", \"line\": 77},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Pyrelands polish list done and closed** (`89984c2f1c`). Three stale entries removed; three true lines landed through the Tweak door in 122 to 154 seconds each. Bars, tests and walk state are unchanged.\", \"line\": 402}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 65,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"Night shift Conductor orchestration\",\n  \"Art pipeline router rule repair\",\n  \"SteveDesktop disk cleanup and reaper\",\n  \"Mod art and polish landings\",\n  \"Codex quota throttling and restart\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I already approved all art\",\n  \"line\": 77\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Fresh window is up and carrying on your night order; nothing needs you right now. You sent nothing after your goodbye.\", \"line\": 30},\n  {\"who\": \"user\", \"text\": \"Nope you got it. Art for arts sake on its own schedule.\", \"line\": 180},\n  {\"who\": \"agent\", \"text\": \"This window has reached its context limit (413k tokens against the 400k line), so the Dispatcher is restarting it. I wrote the full state for the next window into the Conductor log and stopped my watchers so the restart can go. The night order carries on in the fresh window.\", \"line\": 432}\n ],\n \"project_state\": \"During an overnight multi-machine agent run, the Conductor cleared SteveDesktop's full work disk, established art as its own unheld work class, landed several art assets and pipeline fixes, and throttled Codex quota before handing off at its context limit with nine background jobs still running.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "98ee9bb043ff65526153c50f87cac851601a657e41098824fe77a5327c6d3dd7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Recorded as your ruling, word for word, on the repair ticket. The repair now also writes the rule into the standing rulings: art runs on its own schedule, and the game work pause, the one-mod order and a hold on a mod do not hold an art run or its install.",
+    "line": 192
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **SteveDesktop disk:** the cleaner tool does not take young clones, so I removed 11 finished job clones by hand, each checked first for unlanded work and for a process still using it. The work disk went from 6.9 GB to 31 GB free [measured 12:55 AM].",
+    "line": 310
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I already approved all art",
+    "line": 77
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Pyrelands polish list done and closed** (`89984c2f1c`). Three stale entries removed; three true lines landed through the Tweak door in 122 to 154 seconds each. Bars, tests and walk state are unchanged.",
+    "line": 402
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 5,
+   "pipeline": 65,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Night shift Conductor orchestration",
+   "Art pipeline router rule repair",
+   "SteveDesktop disk cleanup and reaper",
+   "Mod art and polish landings",
+   "Codex quota throttling and restart"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I already approved all art",
+   "line": 77
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fresh window is up and carrying on your night order; nothing needs you right now. You sent nothing after your goodbye.",
+    "line": 30
+   },
+   {
+    "who": "user",
+    "text": "Nope you got it. Art for arts sake on its own schedule.",
+    "line": 180
+   },
+   {
+    "who": "agent",
+    "text": "This window has reached its context limit (413k tokens against the 400k line), so the Dispatcher is restarting it. I wrote the full state for the next window into the Conductor log and stopped my watchers so the restart can go. The night order carries on in the fresh window.",
+    "line": 432
+   }
+  ],
+  "project_state": "During an overnight multi-machine agent run, the Conductor cleared SteveDesktop's full work disk, established art as its own unheld work class, landed several art assets and pipeline fixes, and throttled Codex quota before handing off at its context limit with nine background jobs still running."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:08:56-0800",
+ "seconds": 98.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0148-6e5d9b4b",
+ "record_path": "conversations/2026-12-03-0148-6e5d9b4b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:35:49-0800",
+   "seconds": 44.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9e7dd4e479f2ae557ec053d867f806d58ead2f93207498329688f156c9a170a3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing a test-first fix for the same pattern in `launch_permissions.py` (base64-piped Python over SSH to SteveDesktop) while the control-snapshot selftest runs.\", \"line\": 35},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The fresh-reader filing hit the 10-minute background limit and was killed. Checking whether it filed anything, then rerunning it in the foreground under `waitalive`.\", \"line\": 104},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The control-snapshot branch is on main (code commit `67b40e7c00c`, receipt `ecfa10e49b10`). `outside_review_lander.py plan` lists it as `landed`, and the item is closed.\", \"line\": 179}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Landing control-snapshot plain command\",\n  \"Replacing base64 SSH code execution\",\n  \"Test-first fix for launch_permissions.py\",\n  \"Fresh-reader timeout and repair landing\",\n  \"SteveDesktop live push and verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing a test-first fix for the same pattern in `launch_permissions.py` (base64-piped Python over SSH to SteveDesktop) while the control-snapshot selftest runs.\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fresh-reader filing hit the 10-minute background limit and was killed. Checking whether it filed anything, then rerunning it in the foreground under `waitalive`.\",\n   \"line\": 104\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The control-snapshot branch is on main (code commit `67b40e7c00c`, receipt `ecfa10e49b10`). `outside_review_lander.py plan` lists it as `landed`, and the item is closed.\",\n   \"line\": 179\n  }\n ],\n \"project_state\": \"The RimMandrake agent pipeline was running autonomously under heavy machine load, landing plain-text SSH command fixes to replace base64 execution on SteveDesktop with selftest and fresh-reader verification.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "10f0a8568df739212d1dd7c7e82fb5396bfa13ecbec66cd1332d79bdc25adca4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing a test-first fix for the same pattern in `launch_permissions.py` (base64-piped Python over SSH to SteveDesktop) while the control-snapshot selftest runs.",
+    "line": 35
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The fresh-reader filing hit the 10-minute background limit and was killed. Checking whether it filed anything, then rerunning it in the foreground under `waitalive`.",
+    "line": 104
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The control-snapshot branch is on main (code commit `67b40e7c00c`, receipt `ecfa10e49b10`). `outside_review_lander.py plan` lists it as `landed`, and the item is closed.",
+    "line": 179
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Landing control-snapshot plain command",
+   "Replacing base64 SSH code execution",
+   "Test-first fix for launch_permissions.py",
+   "Fresh-reader timeout and repair landing",
+   "SteveDesktop live push and verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing a test-first fix for the same pattern in `launch_permissions.py` (base64-piped Python over SSH to SteveDesktop) while the control-snapshot selftest runs.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "The fresh-reader filing hit the 10-minute background limit and was killed. Checking whether it filed anything, then rerunning it in the foreground under `waitalive`.",
+    "line": 104
+   },
+   {
+    "who": "agent",
+    "text": "The control-snapshot branch is on main (code commit `67b40e7c00c`, receipt `ecfa10e49b10`). `outside_review_lander.py plan` lists it as `landed`, and the item is closed.",
+    "line": 179
+   }
+  ],
+  "project_state": "The RimMandrake agent pipeline was running autonomously under heavy machine load, landing plain-text SSH command fixes to replace base64 execution on SteveDesktop with selftest and fresh-reader verification."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:35:49-0800",
+ "seconds": 44.6,
+ "state": "good"
+}

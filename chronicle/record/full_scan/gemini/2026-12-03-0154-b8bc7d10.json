@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0154-b8bc7d10",
+ "record_path": "conversations/2026-12-03-0154-b8bc7d10.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:36:59-0800",
+   "seconds": 95.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f484fcccc9f2d9674eaa7e0942ed3e2198325f45b88271912cfbb9682afe2138",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"I like it. There should be a similar thing with Work Bundles for Tweaks. Several small Tweaks for different mods might be combined together into a single Work Bundle and a shared modlist on a game made to test all of them at the same time.\",\n   \"line\": 500\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **What I did:** filed the ticket and launched one detached fixer on Archmagi. It finds the read, classes it, repairs the judge machinery test first, and voids the stopped cycle so it spends no look. The wall must not get looser for builder evidence.\",\n   \"line\": 448\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"The moment you find a silly behavior, or  foolish reaper behavior, or an Operations confusion... please start recording these for a clean-up later in Form, not just the moment. We really need smarter tools to clean things. They're so brittle right now.\",\n   \"line\": 613\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Looks like Ignition is running! Well done!\",\n   \"line\": 156\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 70,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor operations and fleet monitoring\",\n  \"Kept-art approvals and sprite installations\",\n  \"Ignition offline build and blockers\",\n  \"Cross-mod art and tweak bundling\",\n  \"Brittle pipeline tools cleanup record\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Approve mynok proposed. FanbackV_C. Neebray. and all the mushrooms. Approved.\",\n  \"line\": 144\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"So you are also showing a build ON steve desktop? Wow... that's a novel approach. It feels like it's going very fast. Is that true?\",\n   \"line\": 262\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Ignition: the build is on SteveDesktop, and the first card was fast, but the game-side mod is not built yet.**\",\n   \"line\": 290\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"The moment you find a silly behavior, or  foolish reaper behavior, or an Operations confusion... please start recording these for a clean-up later in Form, not just the moment. We really need smarter tools to clean things. They're so brittle right now.\",\n   \"line\": 613\n  }\n ],\n \"project_state\": \"The project's multi-machine agent pipeline is actively processing art approvals and advancing Ignition as the sole active mod—finishing its offline test scenes—while grappling with brittle operations tooling, a disk-reaper bug on SteveDesktop, a paused blind cycle, and a blocked runtime build item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "338bc8e2f5554b2c22451fbfc56b9e8a6c595e19cb2217e2c3128b738fc16924",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I like it. There should be a similar thing with Work Bundles for Tweaks. Several small Tweaks for different mods might be combined together into a single Work Bundle and a shared modlist on a game made to test all of them at the same time.",
+    "line": 500
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **What I did:** filed the ticket and launched one detached fixer on Archmagi. It finds the read, classes it, repairs the judge machinery test first, and voids the stopped cycle so it spends no look. The wall must not get looser for builder evidence.",
+    "line": 448
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The moment you find a silly behavior, or  foolish reaper behavior, or an Operations confusion... please start recording these for a clean-up later in Form, not just the moment. We really need smarter tools to clean things. They're so brittle right now.",
+    "line": 613
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Looks like Ignition is running! Well done!",
+    "line": 156
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 5,
+   "pipeline": 70,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Conductor operations and fleet monitoring",
+   "Kept-art approvals and sprite installations",
+   "Ignition offline build and blockers",
+   "Cross-mod art and tweak bundling",
+   "Brittle pipeline tools cleanup record"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Approve mynok proposed. FanbackV_C. Neebray. and all the mushrooms. Approved.",
+   "line": 144
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "So you are also showing a build ON steve desktop? Wow... that's a novel approach. It feels like it's going very fast. Is that true?",
+    "line": 262
+   },
+   {
+    "who": "agent",
+    "text": "**Ignition: the build is on SteveDesktop, and the first card was fast, but the game-side mod is not built yet.**",
+    "line": 290
+   },
+   {
+    "who": "user",
+    "text": "The moment you find a silly behavior, or  foolish reaper behavior, or an Operations confusion... please start recording these for a clean-up later in Form, not just the moment. We really need smarter tools to clean things. They're so brittle right now.",
+    "line": 613
+   }
+  ],
+  "project_state": "The project's multi-machine agent pipeline is actively processing art approvals and advancing Ignition as the sole active mod—finishing its offline test scenes—while grappling with brittle operations tooling, a disk-reaper bug on SteveDesktop, a paused blind cycle, and a blocked runtime build item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:36:59-0800",
+ "seconds": 95.2,
+ "state": "good"
+}

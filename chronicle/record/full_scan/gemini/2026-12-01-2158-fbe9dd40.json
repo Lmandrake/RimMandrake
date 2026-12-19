@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-2158-fbe9dd40",
+ "record_path": "conversations/2026-12-01-2158-fbe9dd40.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:56:25-0800",
+   "seconds": 83.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5ea5a2aceccb3c4ca13b6da8a328aa74a66fb7a4995cd7fa83cc9d467e7ce350",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"We should formally name this Verb/action: I'd like to call it a Tweak process, intended for art changes, parameter tuning, very small bug fixes with very clear code changes (obvious issues that jump out to a reviewer), dropping in one small check/test, etc.\",\n   \"line\": 200\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The station fix is landed on main at `6fba205541f3` [measured, 3:22 PM PST]. It carries the pump cord entry that you passed and the first station 48 fix (Unlink Wire as a click, Link Wire restoring a severed span).\",\n   \"line\": 569\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Unbelievably, NO, the cable is NOT handled right. The one thing that was requested shows NO change at all. So here we are... I want you to launch a fixer as your own sub-agent RIGHT NOW to work this item.\",\n   \"line\": 79\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Angled coords in pumps: [Image #3] PASS!\",\n   \"line\": 466\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Live-fixing Gimme Some Slack bugs\",\n  \"Tweak process and delta publish door\",\n  \"Gemini multi-stage pipeline job launch\",\n  \"Claude account budget and Codex routing\",\n  \"Red publish checks and landing queue\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"First priority: GSS Walk. Station 48. Cut wires. Clicking \\\"unlink all\\\" clears the broken wires.\",\n  \"line\": 79\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Ok, but right now? You and I are pioneering the RIGHT way to handle this. We are not slaves to the pipeline, we are teaching the pipeline how to do this right. Live exploration, live changes, fast learning, no ticketing until we have something more than a problem, ok? Let's get this done.\",\n   \"line\": 104\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"That publish rest suite is lethal. I would rather NOT use any full-test publish route and just get it on the game. Push back if you must, but you CANNOT run hundreds of tests that drive the system to load 7/core every time we want to tweak something, you simply cannot\",\n   \"line\": 416\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm not pushing back: the evidence is on your side right now. At 2:57 PM the machine load was 29 on 14 cores with two publishes running their checks, and my publish of the station fix is still queued behind them.\",\n   \"line\": 425\n  }\n ],\n \"project_state\": \"Gimme Some Slack 0.3.0 is in live walk-and-fix polishing on ArchSmall with station 47 passed and station 48's wire and lone-pole fixes proven and landing, while the multi-agent pipeline recovers from red publish checks, conserves tight Claude token budgets by shifting work to Codex and Gemini, and builds faster single-session, Tweak, and delta-publish workflows.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0fb46a2f0476cab0e32fbc8640a1eecc1fd82f4df4de584bd4ac0c531d9b1638",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "We should formally name this Verb/action: I'd like to call it a Tweak process, intended for art changes, parameter tuning, very small bug fixes with very clear code changes (obvious issues that jump out to a reviewer), dropping in one small check/test, etc.",
+    "line": 200
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The station fix is landed on main at `6fba205541f3` [measured, 3:22 PM PST]. It carries the pump cord entry that you passed and the first station 48 fix (Unlink Wire as a click, Link Wire restoring a severed span).",
+    "line": 569
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Unbelievably, NO, the cable is NOT handled right. The one thing that was requested shows NO change at all. So here we are... I want you to launch a fixer as your own sub-agent RIGHT NOW to work this item.",
+    "line": 79
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Angled coords in pumps: [Image #3] PASS!",
+    "line": 466
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 25,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Live-fixing Gimme Some Slack bugs",
+   "Tweak process and delta publish door",
+   "Gemini multi-stage pipeline job launch",
+   "Claude account budget and Codex routing",
+   "Red publish checks and landing queue"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "First priority: GSS Walk. Station 48. Cut wires. Clicking \"unlink all\" clears the broken wires.",
+   "line": 79
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Ok, but right now? You and I are pioneering the RIGHT way to handle this. We are not slaves to the pipeline, we are teaching the pipeline how to do this right. Live exploration, live changes, fast learning, no ticketing until we have something more than a problem, ok? Let's get this done.",
+    "line": 104
+   },
+   {
+    "who": "user",
+    "text": "That publish rest suite is lethal. I would rather NOT use any full-test publish route and just get it on the game. Push back if you must, but you CANNOT run hundreds of tests that drive the system to load 7/core every time we want to tweak something, you simply cannot",
+    "line": 416
+   },
+   {
+    "who": "agent",
+    "text": "I'm not pushing back: the evidence is on your side right now. At 2:57 PM the machine load was 29 on 14 cores with two publishes running their checks, and my publish of the station fix is still queued behind them.",
+    "line": 425
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.3.0 is in live walk-and-fix polishing on ArchSmall with station 47 passed and station 48's wire and lone-pole fixes proven and landing, while the multi-agent pipeline recovers from red publish checks, conserves tight Claude token budgets by shifting work to Codex and Gemini, and builds faster single-session, Tweak, and delta-publish workflows."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:56:25-0800",
+ "seconds": 83.9,
+ "state": "good"
+}

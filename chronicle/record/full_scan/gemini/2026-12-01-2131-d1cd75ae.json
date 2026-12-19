@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-2131-d1cd75ae",
+ "record_path": "conversations/2026-12-01-2131-d1cd75ae.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:55:07-0800",
+   "seconds": 61.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "193ed65db69e9fa4d7e201c27650d87d3610875fd20006665781da50577f2a52",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Ledger:** three of your typed orders from the old window (the R2-D2 Gemini trial, document it and repeat it with Codex, Codex tasks on SteveDesktop) are now recorded as your words and landed (`f04e875336`).\", \"line\": 58},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Report cards build (the \\\"complete cards in one run\\\" ticket):** stopped partway on the account stop order, with nothing landed on main.\", \"line\": 131},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **SteveDesktop seats alarm:** closed for good at `adb3bbe7cd`.\", \"line\": 132}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 65,\n  \"hardware\": 0,\n  \"other\": 5\n },\n \"topics\": [\n  \"Conductor context-limit seat restart\",\n  \"Gimme Some Slack 0.3.0 walk\",\n  \"Account quota limits and switch\",\n  \"Clone pool and seats alarms\",\n  \"Background pipeline run status updates\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am starting the GSS walk now, list simple bullets of the stations to look at\",\n  \"line\": 72\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I am starting the GSS walk now, list simple bullets of the stations to look at\",\n   \"line\": 72\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, this is the fresh Conductor window after the context restart. You sent nothing to the old window after it closed, and nothing is urgent for you.\",\n   \"line\": 45\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Game:** ArchSmall, held for your walk. **Save:** `GSS_030_SECOND_LOOK_20261201_115620`, framed at station 47, paused. Only two stations are left; you passed 39 to 46 this morning.\",\n   \"line\": 86\n  }\n ],\n \"project_state\": \"The RimMandrake Conductor had just restarted after hitting its context limit while Claude accounts neared exhaustion ahead of an account switch, with Codex jobs finishing, pipeline alarms clearing, and Lukas beginning an in-game visual walk of the final two Gimme Some Slack 0.3.0 stations.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c2d40a5e46ab18bd05a503216236ff9ea84ee79dcfa50db5cd80eeaf558b7364",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Ledger:** three of your typed orders from the old window (the R2-D2 Gemini trial, document it and repeat it with Codex, Codex tasks on SteveDesktop) are now recorded as your words and landed (`f04e875336`).",
+    "line": 58
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Report cards build (the \"complete cards in one run\" ticket):** stopped partway on the account stop order, with nothing landed on main.",
+    "line": 131
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **SteveDesktop seats alarm:** closed for good at `adb3bbe7cd`.",
+    "line": 132
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 5
+  },
+  "topics": [
+   "Conductor context-limit seat restart",
+   "Gimme Some Slack 0.3.0 walk",
+   "Account quota limits and switch",
+   "Clone pool and seats alarms",
+   "Background pipeline run status updates"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am starting the GSS walk now, list simple bullets of the stations to look at",
+   "line": 72
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I am starting the GSS walk now, list simple bullets of the stations to look at",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, this is the fresh Conductor window after the context restart. You sent nothing to the old window after it closed, and nothing is urgent for you.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "**Game:** ArchSmall, held for your walk. **Save:** `GSS_030_SECOND_LOOK_20261201_115620`, framed at station 47, paused. Only two stations are left; you passed 39 to 46 this morning.",
+    "line": 86
+   }
+  ],
+  "project_state": "The RimMandrake Conductor had just restarted after hitting its context limit while Claude accounts neared exhaustion ahead of an account switch, with Codex jobs finishing, pipeline alarms clearing, and Lukas beginning an in-game visual walk of the final two Gimme Some Slack 0.3.0 stations."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:55:07-0800",
+ "seconds": 61.6,
+ "state": "good"
+}

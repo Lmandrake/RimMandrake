@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0227-747944a2",
+ "record_path": "conversations/2026-12-03-0227-747944a2.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:37:49-0800",
+   "seconds": 49.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "121e697bcc4f00b7544d2c77a198da9f46ff05fc8b0ac5782381c137522112bd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"All 19 installed. Now retiring the 16 multi-plant files through the ledger (bytes stay archived in the art store).\", \"line\": 76},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The owner's approval is carried out, and both tickets in the bundle are closed at `ba53bc40`.\", \"line\": 164}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 55,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Installing approved plant art cuts\",\n  \"Retiring multi-plant sheets in ledger\",\n  \"VioletWimple and Rot plant textures\",\n  \"Verifying PNGs and art guard\",\n  \"Updating and closing ticket bundle\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Working out how the art ledger retires a live file (purge refuses live pictures; need the retire path).\",\n   \"line\": 53\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All 19 installed. Now retiring the 16 multi-plant files through the ledger (bytes stay archived in the art store).\",\n   \"line\": 76\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The owner's approval is carried out, and both tickets in the bundle are closed at `ba53bc40`.\",\n   \"line\": 164\n  }\n ],\n \"project_state\": \"An automated RimMandrake agent pipeline is actively managing art assets and ticket bundles for the mod, with 19 approved single-plant art cuts installed in the repository and ledger-verified at `ba53bc40`, though not yet deployed to a Mods folder or tested in-game.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1aea156ea38770a30c384477edc424d37d6b9325f5c51aaf58cd2218ed7c3f93",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All 19 installed. Now retiring the 16 multi-plant files through the ledger (bytes stay archived in the art store).",
+    "line": 76
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The owner's approval is carried out, and both tickets in the bundle are closed at `ba53bc40`.",
+    "line": 164
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 15,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Installing approved plant art cuts",
+   "Retiring multi-plant sheets in ledger",
+   "VioletWimple and Rot plant textures",
+   "Verifying PNGs and art guard",
+   "Updating and closing ticket bundle"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Working out how the art ledger retires a live file (purge refuses live pictures; need the retire path).",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "All 19 installed. Now retiring the 16 multi-plant files through the ledger (bytes stay archived in the art store).",
+    "line": 76
+   },
+   {
+    "who": "agent",
+    "text": "The owner's approval is carried out, and both tickets in the bundle are closed at `ba53bc40`.",
+    "line": 164
+   }
+  ],
+  "project_state": "An automated RimMandrake agent pipeline is actively managing art assets and ticket bundles for the mod, with 19 approved single-plant art cuts installed in the repository and ledger-verified at `ba53bc40`, though not yet deployed to a Mods folder or tested in-game."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:37:49-0800",
+ "seconds": 49.7,
+ "state": "good"
+}

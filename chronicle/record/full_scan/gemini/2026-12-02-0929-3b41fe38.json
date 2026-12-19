@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-0929-3b41fe38",
+ "record_path": "conversations/2026-12-02-0929-3b41fe38.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:10:41-0800",
+   "seconds": 105.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "448b724a01eca7b3eea3d8ff8971188662840184de191687836f302452b3703e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Store, second step:** the migration's second step reached SteveDesktop at about 4:01 AM and broke its settings the same way as the first. I seeded it at 4:06 AM; all 17 settings read there again, with values equal to Archmagi's [measured]. The watcher is armed for the third step.\",\n   \"line\": 285\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The router hardening job really ended this time, and reading its result turned up a real failure: SteveDesktop could not start any new ticket lane job after 1:38 AM PST. I put in a stopgap at 2:56 AM and its lane settings read again.\",\n   \"line\": 175\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- **Now complete:** Fessu, Oovu and Onnik have front and rear views and are wired in. I looked at these three and they read well at game scale; Fessu's front and rear are thin slivers, which is right for a flat fish.\",\n   \"line\": 411\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 70,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight Conductor shift and job triage\",\n  \"SteveDesktop control store migration stopgaps\",\n  \"Overnight pipeline proof and watcher repair\",\n  \"FlowWorks test alarm launch loop\",\n  \"Creature views and extra looks art\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Started by an automated RimFlow seat restart ('nobody typed this'), and all 11 subsequent turns are automated <task-notification> wakeups.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The router hardening job really ended this time, and reading its result turned up a real failure: SteveDesktop could not start any new ticket lane job after 1:38 AM PST. I put in a stopgap at 2:56 AM and its lane settings read again.\",\n   \"line\": 175\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Now complete:** Fessu, Oovu and Onnik have front and rear views and are wired in. I looked at these three and they read well at game scale; Fessu's front and rear are thin slivers, which is right for a flat fish.\",\n   \"line\": 411\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**No more Codex jobs tonight.** Codex is at 57% [measured 5:21 AM], down from 69% at 1:29 AM, and does not reset until Tuesday Dec 8. steven is at 21% against a stop line of 20% until 6 AM.\",\n   \"line\": 424\n  }\n ],\n \"project_state\": \"The RimWorld mod project's multi-machine AI pipeline is running overnight under tight Claude and Codex quota limits while mid-way through a control-store migration, landing partial creature and extra-looks art and pipeline fixes while Ignition 0.1.0, live bridge verification, and remaining test reds wait for the noon account reset.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e1acd8affca7dc0c3b8dbd5c28c883792aacab12b95ab06ac3b145e78ab0b19d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Store, second step:** the migration's second step reached SteveDesktop at about 4:01 AM and broke its settings the same way as the first. I seeded it at 4:06 AM; all 17 settings read there again, with values equal to Archmagi's [measured]. The watcher is armed for the third step.",
+    "line": 285
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The router hardening job really ended this time, and reading its result turned up a real failure: SteveDesktop could not start any new ticket lane job after 1:38 AM PST. I put in a stopgap at 2:56 AM and its lane settings read again.",
+    "line": 175
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Now complete:** Fessu, Oovu and Onnik have front and rear views and are wired in. I looked at these three and they read well at game scale; Fessu's front and rear are thin slivers, which is right for a flat fish.",
+    "line": 411
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 10,
+   "pipeline": 70,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Overnight Conductor shift and job triage",
+   "SteveDesktop control store migration stopgaps",
+   "Overnight pipeline proof and watcher repair",
+   "FlowWorks test alarm launch loop",
+   "Creature views and extra looks art"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Started by an automated RimFlow seat restart ('nobody typed this'), and all 11 subsequent turns are automated <task-notification> wakeups.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The router hardening job really ended this time, and reading its result turned up a real failure: SteveDesktop could not start any new ticket lane job after 1:38 AM PST. I put in a stopgap at 2:56 AM and its lane settings read again.",
+    "line": 175
+   },
+   {
+    "who": "agent",
+    "text": "- **Now complete:** Fessu, Oovu and Onnik have front and rear views and are wired in. I looked at these three and they read well at game scale; Fessu's front and rear are thin slivers, which is right for a flat fish.",
+    "line": 411
+   },
+   {
+    "who": "agent",
+    "text": "**No more Codex jobs tonight.** Codex is at 57% [measured 5:21 AM], down from 69% at 1:29 AM, and does not reset until Tuesday Dec 8. steven is at 21% against a stop line of 20% until 6 AM.",
+    "line": 424
+   }
+  ],
+  "project_state": "The RimWorld mod project's multi-machine AI pipeline is running overnight under tight Claude and Codex quota limits while mid-way through a control-store migration, landing partial creature and extra-looks art and pipeline fixes while Ignition 0.1.0, live bridge verification, and remaining test reds wait for the noon account reset."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:10:41-0800",
+ "seconds": 105.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0359-8b3d5444",
+ "record_path": "conversations/2026-12-03-0359-8b3d5444.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:40:42-0800",
+   "seconds": 51.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a632324873d11fbe9776bd1cef1153fccd2c3c04ec4dcac2c9914ce759754a97",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- Also built: all 63 test fixtures, the 14 shipped defs, the jobs and burning-rag projectile, the Harmony patches, and the DLL. The offline selftest passes 6 of 6.\", \"line\": 694},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The push guard refused the DLL as not matching its source, even after its own rebuild. Looking at how the guard reads the csproj.\", \"line\": 354},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- `sc_turning_wind`: 33 of 33 rows PASS. Its live row is recorded, and with wind switched off as a planted fault it reads 12 FAIL.\", \"line\": 699}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition mod first version build\",\n  \"Wind, fire, and smoke subsystems\",\n  \"Live scene testing on ArchSmall\",\n  \"Pyrelands fire spread conflict fix\",\n  \"Deploy, publish, and stage-map troubleshooting\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'll generate the field declarations from `surface.py` (one source of truth, no typos), and write the behaviour by hand in partial classes.\",\n   \"line\": 92\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pyrelands' \\\"wind carries fire\\\" patch lights one cell downwind per fire on any map: an overlapping spread path. Checking how it lights a cell.\",\n   \"line\": 564\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Ignition now loads cleanly on its small list (the mod list it is tested on) and two bars have live results, but most of the version is still unbuilt. My context filled, so I saved state on the item and left a `LEFT OPEN:` note; the brief relaunches in a fresh session.\",\n   \"line\": 687\n  }\n ],\n \"project_state\": \"The Ignition mod's first-version foundation (map component, wind, fire, smoke, defs, and test fixtures) now builds and loads cleanly with `sc_turning_wind` passing 33/33 and `sc_fire_edge` at 29/30 with its last fix landed, while eight more scenes have baseline red rows recorded and most remaining features and art are still left open for the next session.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "96beaf4e0fcd47a0e0d42d2516c9d49f5d6e6c9a8077575a4dc7c8ccd1531151",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- Also built: all 63 test fixtures, the 14 shipped defs, the jobs and burning-rag projectile, the Harmony patches, and the DLL. The offline selftest passes 6 of 6.",
+    "line": 694
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The push guard refused the DLL as not matching its source, even after its own rebuild. Looking at how the guard reads the csproj.",
+    "line": 354
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- `sc_turning_wind`: 33 of 33 rows PASS. Its live row is recorded, and with wind switched off as a planted fault it reads 12 FAIL.",
+    "line": 699
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 40,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition mod first version build",
+   "Wind, fire, and smoke subsystems",
+   "Live scene testing on ArchSmall",
+   "Pyrelands fire spread conflict fix",
+   "Deploy, publish, and stage-map troubleshooting"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'll generate the field declarations from `surface.py` (one source of truth, no typos), and write the behaviour by hand in partial classes.",
+    "line": 92
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands' \"wind carries fire\" patch lights one cell downwind per fire on any map: an overlapping spread path. Checking how it lights a cell.",
+    "line": 564
+   },
+   {
+    "who": "agent",
+    "text": "Ignition now loads cleanly on its small list (the mod list it is tested on) and two bars have live results, but most of the version is still unbuilt. My context filled, so I saved state on the item and left a `LEFT OPEN:` note; the brief relaunches in a fresh session.",
+    "line": 687
+   }
+  ],
+  "project_state": "The Ignition mod's first-version foundation (map component, wind, fire, smoke, defs, and test fixtures) now builds and loads cleanly with `sc_turning_wind` passing 33/33 and `sc_fire_edge` at 29/30 with its last fix landed, while eight more scenes have baseline red rows recorded and most remaining features and art are still left open for the next session."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:40:42-0800",
+ "seconds": 51.8,
+ "state": "good"
+}

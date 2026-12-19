@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-03-0146-91b816c6",
+ "record_path": "conversations/2026-12-03-0146-91b816c6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:35:05-0800",
+   "seconds": 45.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bf88f023dcd75a053291cdeadccff3709cae6d84ec93e8e95a4cd086df6b74e8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"The earlier note named the wrong sha: the branch's work is on main as `735ce007d90`. I'm closing with that sha.\",\n      \"line\": 26\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Pipeline deadlock:** this run was stopped again, this time because Ignition's Stage 3 spend passed its line. Any run whose item id names a mod gets the stop orders for that mod, including a pipeline-repair run that is not building it.\",\n      \"line\": 39\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"**READY.** Ignition's readiness list reads READY on main at `0df93dda380d`, and Ignition is already switched on at Offline build. No act is left on this item, which I closed at `735ce007d90` (published `284be3a85c5a`).\",\n      \"line\": 32\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Ignition start blocker fix closure\",\n    \"correcting landed commit SHA\",\n    \"Ignition readiness and autobuild launch\",\n    \"pipeline stop order deadlock bug\",\n    \"ledger pilot spend cap rules\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"**READY.** Ignition's readiness list reads READY on main at `0df93dda380d`, and Ignition is already switched on at Offline build. No act is left on this item, which I closed at `735ce007d90` (published `284be3a85c5a`).\",\n      \"line\": 32\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Pipeline deadlock:** this run was stopped again, this time because Ignition's Stage 3 spend passed its line. Any run whose item id names a mod gets the stop orders for that mod, including a pipeline-repair run that is not building it.\",\n      \"line\": 39\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The ticket the brief said to close, `RIMMANDRAKE_LAND_DIRTY_SCAN_BATCHES_FIVE_AND_UP_BY_CODEX_READER`, is another reader's item and is still `proposed`, so I left it open.\",\n      \"line\": 41\n    }\n  ],\n  \"project_state\": \"The RimMandrake pipeline has landed the Ignition start-blocker fixes and launched the Stage 3 autobuild of Ignition's remaining 18 bars, though mod-scoped stop orders can still mistakenly halt pipeline-repair runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2e80b124cbd46cc4b341fcc63c243e71873f168c06388290a8ec9f75ba669668",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The earlier note named the wrong sha: the branch's work is on main as `735ce007d90`. I'm closing with that sha.",
+    "line": 26
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Pipeline deadlock:** this run was stopped again, this time because Ignition's Stage 3 spend passed its line. Any run whose item id names a mod gets the stop orders for that mod, including a pipeline-repair run that is not building it.",
+    "line": 39
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**READY.** Ignition's readiness list reads READY on main at `0df93dda380d`, and Ignition is already switched on at Offline build. No act is left on this item, which I closed at `735ce007d90` (published `284be3a85c5a`).",
+    "line": 32
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition start blocker fix closure",
+   "correcting landed commit SHA",
+   "Ignition readiness and autobuild launch",
+   "pipeline stop order deadlock bug",
+   "ledger pilot spend cap rules"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**READY.** Ignition's readiness list reads READY on main at `0df93dda380d`, and Ignition is already switched on at Offline build. No act is left on this item, which I closed at `735ce007d90` (published `284be3a85c5a`).",
+    "line": 32
+   },
+   {
+    "who": "agent",
+    "text": "- **Pipeline deadlock:** this run was stopped again, this time because Ignition's Stage 3 spend passed its line. Any run whose item id names a mod gets the stop orders for that mod, including a pipeline-repair run that is not building it.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "The ticket the brief said to close, `RIMMANDRAKE_LAND_DIRTY_SCAN_BATCHES_FIVE_AND_UP_BY_CODEX_READER`, is another reader's item and is still `proposed`, so I left it open.",
+    "line": 41
+   }
+  ],
+  "project_state": "The RimMandrake pipeline has landed the Ignition start-blocker fixes and launched the Stage 3 autobuild of Ignition's remaining 18 bars, though mod-scoped stop orders can still mistakenly halt pipeline-repair runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:35:05-0800",
+ "seconds": 45.3,
+ "state": "good"
+}

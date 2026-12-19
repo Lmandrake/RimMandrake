@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-02-1503-cc192395",
+ "record_path": "conversations/2026-12-02-1503-cc192395.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T14:16:22-0800",
+   "seconds": 64.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2486a2e4366fc919bcaf7b5a3c66caf07a77fd9f710f73f11e39f9015343859e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Daily operations incident deep read\",\n    \"Account and Codex runway monitoring\",\n    \"Nightly test failure incident verification\",\n    \"Incident re-acking and owner lines\",\n    \"Graded operations forecast notes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796223819]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Accounts side reads as planned: the fleet is NORMAL, and Codex is guarded by its 45% leave line. Now I'm checking that the testing fixes cover the actual nightly error lines.\",\n      \"line\": 259\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Two notes were refused for form. Repairing them as the refusals direct:\",\n      \"line\": 286\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Daily deep read is done. Neither incident is fixed yet, both are still mine, and neither needs anything from the owner. Nothing in the readings changed since my earlier acks today.\",\n      \"line\": 292\n    }\n  ],\n  \"project_state\": \"The automated RimFlow operations pipeline is running normally with two open incidents under active monitoring—an accounts incident held open by a Codex runway alarm safely capped by a 45% leave line, and a nightly testing incident whose fixes are already on origin/main awaiting Thursday's scheduled reruns—with no repo changes or owner action needed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b9440457a173c66b7527db1ef95d39add30674781cf52ae2d6071edbf5f5bba0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Daily operations incident deep read",
+   "Account and Codex runway monitoring",
+   "Nightly test failure incident verification",
+   "Incident re-acking and owner lines",
+   "Graded operations forecast notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796223819]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Accounts side reads as planned: the fleet is NORMAL, and Codex is guarded by its 45% leave line. Now I'm checking that the testing fixes cover the actual nightly error lines.",
+    "line": 259
+   },
+   {
+    "who": "agent",
+    "text": "Two notes were refused for form. Repairing them as the refusals direct:",
+    "line": 286
+   },
+   {
+    "who": "agent",
+    "text": "Daily deep read is done. Neither incident is fixed yet, both are still mine, and neither needs anything from the owner. Nothing in the readings changed since my earlier acks today.",
+    "line": 292
+   }
+  ],
+  "project_state": "The automated RimFlow operations pipeline is running normally with two open incidents under active monitoring—an accounts incident held open by a Codex runway alarm safely capped by a 45% leave line, and a nightly testing incident whose fixes are already on origin/main awaiting Thursday's scheduled reruns—with no repo changes or owner action needed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T14:16:22-0800",
+ "seconds": 64.0,
+ "state": "good"
+}
