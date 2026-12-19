@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1428-cc9f0c69",
+ "record_path": "conversations/2026-11-26-1428-cc9f0c69.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:18:11-0800",
+   "seconds": 52.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9ad24d47d0e54ef6169cb30020063c8b2643b1156ba079559d02704c9125c6de",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I confirmed that ExplosiveKnockback 0.2.0 met the exit for in-game visit 3 (Stage 6). I moved the mod forward to the Walk brief (Stage 7), published as `f89a615362`.\", \"line\": 44}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback visit 3 exit confirmation\",\n  \"In-game test results review\",\n  \"Repaired bruise-size check audit\",\n  \"Advancing mod to Walk brief\",\n  \"Detached helper queue confirmation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The record bears out the exit. Advancing.\",\n   \"line\": 34\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I confirmed that ExplosiveKnockback 0.2.0 met the exit for in-game visit 3 (Stage 6). I moved the mod forward to the Walk brief (Stage 7), published as `f89a615362`.\",\n   \"line\": 44\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"5. **Filed and closed:** I filed nothing. Nothing needs the owner. I wrote the ledger note and closed the item with sha `f89a615362`.\",\n   \"line\": 50\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.2.0 passed all in-game visit 3 checks, including a previously repaired bruise-size check, and was confirmed and advanced autonomously by a detached helper from Stage 6 to the Stage 7 Walk brief (`f89a615362`) with nothing needing the owner.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b5cd51b000ebf3312d2b582e7dee0cfea2ea12962b6f3ce9ea765f48e69ee247",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I confirmed that ExplosiveKnockback 0.2.0 met the exit for in-game visit 3 (Stage 6). I moved the mod forward to the Walk brief (Stage 7), published as `f89a615362`.",
+    "line": 44
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback visit 3 exit confirmation",
+   "In-game test results review",
+   "Repaired bruise-size check audit",
+   "Advancing mod to Walk brief",
+   "Detached helper queue confirmation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The record bears out the exit. Advancing.",
+    "line": 34
+   },
+   {
+    "who": "agent",
+    "text": "I confirmed that ExplosiveKnockback 0.2.0 met the exit for in-game visit 3 (Stage 6). I moved the mod forward to the Walk brief (Stage 7), published as `f89a615362`.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "5. **Filed and closed:** I filed nothing. Nothing needs the owner. I wrote the ledger note and closed the item with sha `f89a615362`.",
+    "line": 50
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 passed all in-game visit 3 checks, including a previously repaired bruise-size check, and was confirmed and advanced autonomously by a detached helper from Stage 6 to the Stage 7 Walk brief (`f89a615362`) with nothing needing the owner."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:18:11-0800",
+ "seconds": 52.6,
+ "state": "good"
+}

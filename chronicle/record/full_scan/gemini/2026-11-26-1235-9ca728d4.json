@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1235-9ca728d4",
+ "record_path": "conversations/2026-11-26-1235-9ca728d4.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:14:31-0800",
+   "seconds": 51.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0858a6155f3e7d8544300a17a75c07bbe8d0cd191f4531830ed9d9f4bb7afb0e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Red on the parent, 6 failures. Now the fix: any own row that isn't a Shape row holds the ticket out, plus a guard in `execute`.\",\n      \"line\": 206\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I made one slip. I put `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` on that note even though the Conductor gave no instruction, so the ledger logged it under seat OWNER. The note's content is accurate, but the attribution is wrong.\",\n      \"line\": 275\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Real data no longer shows a duplicate row or a row missing `model`. Next I'll commit by explicit path and land with `./publish`.\",\n      \"line\": 219\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Operations alarm run\",\n    \"rm-list-dispatch KeyError model crash\",\n    \"list_dispatch hold-row bug fix\",\n    \"SIGTERM killed Operations run\",\n    \"Incident acknowledgment and ledger note\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795696497]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking the `rm-list-dispatch.service` failure behind the timers alarm. It crashes with `KeyError: 'model'` at `list_dispatch.py:1476`. I'm reading that code now.\",\n      \"line\": 192\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red on the parent, 6 failures. Now the fix: any own row that isn't a Shape row holds the ticket out, plus a guard in `execute`.\",\n      \"line\": 206\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I made one slip. I put `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` on that note even though the Conductor gave no instruction, so the ledger logged it under seat OWNER. The note's content is accurate, but the attribution is wrong.\",\n      \"line\": 275\n    }\n  ],\n  \"project_state\": \"The automated RimFlow operations pipeline was running autonomously with healthy account runway (4.22 measured, 97% week left), recovering from a KeyError crash in rm-list-dispatch.service via a newly published fix awaiting its first dispatch tick while four other out-of-scope alarms remained open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cf5f5e375c35d833a0fb55974f38641b8a3e07e50641e98ee9e72ae01a82652f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the parent, 6 failures. Now the fix: any own row that isn't a Shape row holds the ticket out, plus a guard in `execute`.",
+    "line": 206
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I made one slip. I put `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` on that note even though the Conductor gave no instruction, so the ledger logged it under seat OWNER. The note's content is accurate, but the attribution is wrong.",
+    "line": 275
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Real data no longer shows a duplicate row or a row missing `model`. Next I'll commit by explicit path and land with `./publish`.",
+    "line": 219
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Operations alarm run",
+   "rm-list-dispatch KeyError model crash",
+   "list_dispatch hold-row bug fix",
+   "SIGTERM killed Operations run",
+   "Incident acknowledgment and ledger note"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795696497]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the `rm-list-dispatch.service` failure behind the timers alarm. It crashes with `KeyError: 'model'` at `list_dispatch.py:1476`. I'm reading that code now.",
+    "line": 192
+   },
+   {
+    "who": "agent",
+    "text": "Red on the parent, 6 failures. Now the fix: any own row that isn't a Shape row holds the ticket out, plus a guard in `execute`.",
+    "line": 206
+   },
+   {
+    "who": "agent",
+    "text": "I made one slip. I put `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` on that note even though the Conductor gave no instruction, so the ledger logged it under seat OWNER. The note's content is accurate, but the attribution is wrong.",
+    "line": 275
+   }
+  ],
+  "project_state": "The automated RimFlow operations pipeline was running autonomously with healthy account runway (4.22 measured, 97% week left), recovering from a KeyError crash in rm-list-dispatch.service via a newly published fix awaiting its first dispatch tick while four other out-of-scope alarms remained open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:14:31-0800",
+ "seconds": 51.8,
+ "state": "good"
+}

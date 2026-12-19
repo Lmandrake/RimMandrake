@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1602-73405368",
+ "record_path": "conversations/2026-11-26-1602-73405368.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:24:38-0800",
+   "seconds": 54.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a42e46ae4c32eebb32707a3e723cc79b15efd33ab2b30f9effed995cc81fdf7a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"MATURATION_HAND_ACT: a hand act (a launch only the Conductor does) is overdue.\", \"line\": 74},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Headless Conductor morning quick check\",\n  \"Ops alarms and account runway\",\n  \"Live Conductor window handoff check\",\n  \"Open incidents and canon status\",\n  \"Daily digest and pending decisions\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795708927]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"A live Conductor window (pid 3500127, up 58 min) holds the seat, so digest delivery and owner cards stay with it. Checking canon findings and incidents, then writing the log.\",\n   \"line\": 48\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the 08:00 quick check is done and its report is in `D:\\\\ClaudeWork\\\\rimmandrake\\\\conductor\\\\log.md` (8:05 AM PST). I filed nothing.\",\n   \"line\": 55\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The low runway on lukas sets off the RUNWAY_LOW alarm, but the account plan drains lukas on purpose. The system account takes over about Friday 9 AM PST.\",\n   \"line\": 72\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is running steadily with an active Conductor window, zero canon contradictions, and plans for all five open incidents, while three operational alarms remain open and an Explosive Knockback in-game driver launch and quota-stop policy decision are coming due.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "52ea83cde732647f1b18c712e453cc293d10d29bfaab87a841ca86d2e2a92275",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "MATURATION_HAND_ACT: a hand act (a launch only the Conductor does) is overdue.",
+    "line": 74
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Headless Conductor morning quick check",
+   "Ops alarms and account runway",
+   "Live Conductor window handoff check",
+   "Open incidents and canon status",
+   "Daily digest and pending decisions"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795708927]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "A live Conductor window (pid 3500127, up 58 min) holds the seat, so digest delivery and owner cards stay with it. Checking canon findings and incidents, then writing the log.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the 08:00 quick check is done and its report is in `D:\\ClaudeWork\\rimmandrake\\conductor\\log.md` (8:05 AM PST). I filed nothing.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "The low runway on lukas sets off the RUNWAY_LOW alarm, but the account plan drains lukas on purpose. The system account takes over about Friday 9 AM PST.",
+    "line": 72
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running steadily with an active Conductor window, zero canon contradictions, and plans for all five open incidents, while three operational alarms remain open and an Explosive Knockback in-game driver launch and quota-stop policy decision are coming due."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:24:38-0800",
+ "seconds": 54.3,
+ "state": "good"
+}

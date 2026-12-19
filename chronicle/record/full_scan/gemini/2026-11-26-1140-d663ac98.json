@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1140-d663ac98",
+ "record_path": "conversations/2026-11-26-1140-d663ac98.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:10:37-0800",
+   "seconds": 77.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "457331d51164f5a7ced16463f75946163ff32aba5d6b5c5bc01e555152ba4fdd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- **Three designs (closed, `2f57859563`):** next-version design texts for fluids as thin sheets (it finds why poured tar showed as misty grey squares), tar smoke that drifts on the wind, and the big-blast \\\"whoosh\\\" for Explosive Knockback. They wait for your review of the next version's scope.\", \"line\": 1539},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The DLL is rebuilt on the merged source, the regex is green, and the live-script selftest holds 29/29. I'm publishing the chemfuel work.\", \"line\": 1508},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"ArchSmall actually ran 26 mods (the old list), not FlowWorks's small list, so my row's tier label is wrong. Something undid my list swap. I'm checking whether the game launcher rewrites the mod list.\", \"line\": 261},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the stations 78/79 jetty seam is fixed and the item is closed at `73416d51c1`. All 16 jetties now read as one deck in game, and a blind art judge kept all 16.\", \"line\": 377}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks jetty seam clamp fix\",\n  \"ArchSmall mod-list swap bug\",\n  \"Colonist flammable lighting order\",\n  \"Chemfuel explosion and knockback\",\n  \"Next-version fluid and blast designs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Before the fix the join pixel differed from its neighbours by 14–21%. After the fix it differs by at most 1%. Next I'm building zoomed crops of all 16 jetties for a blind art judge.\", \"line\": 184},\n  {\"who\": \"agent\", \"text\": \"ArchSmall actually ran 26 mods (the old list), not FlowWorks's small list, so my row's tier label is wrong. Something undid my list swap. I'm checking whether the game launcher rewrites the mod list.\", \"line\": 261},\n  {\"who\": \"agent\", \"text\": \"Mandrake, this run closed five of the bundle's seven items and left two open with written next steps. Everything is published, the tree is clean, and both game bridges are free.\", \"line\": 1536}\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in a heavily automated road-back repair and verification phase, where detached agents use live RimWorld instances, blind art judges, and ledger-tracked work bundles to close rendering, gameplay, and design tickets while 178 open findings and two bundle items (chemfuel knockback and Scrapper heavy bridge cable draw order) remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ba4a88e936b25589832cad9579df5264bb658549db5d29f39cc8327a6a16d1c4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Three designs (closed, `2f57859563`):** next-version design texts for fluids as thin sheets (it finds why poured tar showed as misty grey squares), tar smoke that drifts on the wind, and the big-blast \"whoosh\" for Explosive Knockback. They wait for your review of the next version's scope.",
+    "line": 1539
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The DLL is rebuilt on the merged source, the regex is green, and the live-script selftest holds 29/29. I'm publishing the chemfuel work.",
+    "line": 1508
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "ArchSmall actually ran 26 mods (the old list), not FlowWorks's small list, so my row's tier label is wrong. Something undid my list swap. I'm checking whether the game launcher rewrites the mod list.",
+    "line": 261
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the stations 78/79 jetty seam is fixed and the item is closed at `73416d51c1`. All 16 jetties now read as one deck in game, and a blind art judge kept all 16.",
+    "line": 377
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 40,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks jetty seam clamp fix",
+   "ArchSmall mod-list swap bug",
+   "Colonist flammable lighting order",
+   "Chemfuel explosion and knockback",
+   "Next-version fluid and blast designs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Before the fix the join pixel differed from its neighbours by 14–21%. After the fix it differs by at most 1%. Next I'm building zoomed crops of all 16 jetties for a blind art judge.",
+    "line": 184
+   },
+   {
+    "who": "agent",
+    "text": "ArchSmall actually ran 26 mods (the old list), not FlowWorks's small list, so my row's tier label is wrong. Something undid my list swap. I'm checking whether the game launcher rewrites the mod list.",
+    "line": 261
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, this run closed five of the bundle's seven items and left two open with written next steps. Everything is published, the tree is clean, and both game bridges are free.",
+    "line": 1536
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in a heavily automated road-back repair and verification phase, where detached agents use live RimWorld instances, blind art judges, and ledger-tracked work bundles to close rendering, gameplay, and design tickets while 178 open findings and two bundle items (chemfuel knockback and Scrapper heavy bridge cable draw order) remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:10:37-0800",
+ "seconds": 77.1,
+ "state": "good"
+}

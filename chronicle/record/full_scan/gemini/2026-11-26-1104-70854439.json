@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1104-70854439",
+ "record_path": "conversations/2026-11-26-1104-70854439.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:06:46-0800",
+   "seconds": 58.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "954f15c0413e25466a793797e1826666cbc47eaad80f7b2d9efec5061c109d22",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The close refuses on the owed A1 full-list criterion. A standing ruling retired that criterion, which makes this the brief's \\\"stale\\\" class, so I'm dropping the ticket with that reason.\", \"line\": 45},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The bundle's one ticket, `EFFECTIVE_DEF_LINT_WIDEN_PAST_DURASTEEL`, is dropped as stale, so the bundle is finished. A stop order for the account switch arrived during the sort, and I started nothing after it.\", \"line\": 52}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"detached helper ticket sorting\",\n  \"stale def-lint ticket dropped\",\n  \"account switch stop order\",\n  \"rimflow workflow state bookkeeping\",\n  \"effective_def_lint selftest and lint check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Only ## Lukas turn is a launcher brief: \\\"written for you by the launcher on the Conductor's order.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Stop order received. The unit in hand is the Step A sort of this one ticket. I'll finish it with the close it already earned, then stop.\", \"line\": 32},\n  {\"who\": \"agent\", \"text\": \"The close refuses on the owed A1 full-list criterion. A standing ruling retired that criterion, which makes this the brief's \\\"stale\\\" class, so I'm dropping the ticket with that reason.\", \"line\": 45},\n  {\"who\": \"agent\", \"text\": \"The bundle's one ticket, `EFFECTIVE_DEF_LINT_WIDEN_PAST_DURASTEEL`, is dropped as stale, so the bundle is finished. A stop order for the account switch arrived during the sort, and I started nothing after it.\", \"line\": 52}\n ],\n \"project_state\": \"The project is operating an automated Conductor and rimflow pipeline during small-list mod development (with full-list checks deferred until integration), where effective_def_lint.py is on origin/main passing 33/33 selftests—though --src-only flags an unverified TestHook* csproj error—and the detached helper dropped its stale ticket and halted for an account switch.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3b0fc0212cfdaac7937107ad794e5d58dc181d703855b1ff6550a61ef1112655",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The close refuses on the owed A1 full-list criterion. A standing ruling retired that criterion, which makes this the brief's \"stale\" class, so I'm dropping the ticket with that reason.",
+    "line": 45
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The bundle's one ticket, `EFFECTIVE_DEF_LINT_WIDEN_PAST_DURASTEEL`, is dropped as stale, so the bundle is finished. A stop order for the account switch arrived during the sort, and I started nothing after it.",
+    "line": 52
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "detached helper ticket sorting",
+   "stale def-lint ticket dropped",
+   "account switch stop order",
+   "rimflow workflow state bookkeeping",
+   "effective_def_lint selftest and lint check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Only ## Lukas turn is a launcher brief: \"written for you by the launcher on the Conductor's order.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Stop order received. The unit in hand is the Step A sort of this one ticket. I'll finish it with the close it already earned, then stop.",
+    "line": 32
+   },
+   {
+    "who": "agent",
+    "text": "The close refuses on the owed A1 full-list criterion. A standing ruling retired that criterion, which makes this the brief's \"stale\" class, so I'm dropping the ticket with that reason.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "The bundle's one ticket, `EFFECTIVE_DEF_LINT_WIDEN_PAST_DURASTEEL`, is dropped as stale, so the bundle is finished. A stop order for the account switch arrived during the sort, and I started nothing after it.",
+    "line": 52
+   }
+  ],
+  "project_state": "The project is operating an automated Conductor and rimflow pipeline during small-list mod development (with full-list checks deferred until integration), where effective_def_lint.py is on origin/main passing 33/33 selftests—though --src-only flags an unverified TestHook* csproj error—and the detached helper dropped its stale ticket and halted for an account switch."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:06:46-0800",
+ "seconds": 58.0,
+ "state": "good"
+}

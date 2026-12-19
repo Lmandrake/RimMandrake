@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1520-ea3e6340",
+ "record_path": "conversations/2026-11-26-1520-ea3e6340.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:24:04-0800",
+   "seconds": 80.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1d1d0deb3f3f29bafd31261da1238a45c5050721594436a0ca78976b175befd3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Reproduced: 142 of 2000 red with edge sinks forced off, the same count as the ticket. Applying the one-condition fix to the fuzz check and re-running.\",\n      \"line\": 241\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The gate read \\\"Conductor's\\\" in my note as a hand-off to the Conductor. The hold was only context, not a hand-off, so I'm rewording it to name the holding runs instead.\",\n      \"line\": 355\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"This restart gave 22 of the FlowWorks work bundle's open members an outcome, and all of it is published. I stopped before my context line; the bundle starts a fresh context from the state file `infrastructure/bundles/WB-mod-FlowWorks-20261126-113858.md`.\",\n      \"line\": 481\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks work bundle triage\",\n    \"Lake floor preview and verification\",\n    \"Shooting rule and fuzz test fixes\",\n    \"Live RimWorld visual capture checks\",\n    \"Ledger gates and bundle publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Preview rendered: deepest floors go from 2 m on plains to 46 m in chasm country. Sending it to a fresh judge agent, against the owner's own words.\",\n      \"line\": 51\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The gate read \\\"Conductor's\\\" in my note as a hand-off to the Conductor. The hold was only context, not a hand-off, so I'm rewording it to name the holding runs instead.\",\n      \"line\": 355\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"This restart gave 22 of the FlowWorks work bundle's open members an outcome, and all of it is published. I stopped before my context line; the bundle starts a fresh context from the state file `infrastructure/bundles/WB-mod-FlowWorks-20261126-113858.md`.\",\n      \"line\": 481\n    }\n  ],\n  \"project_state\": \"The FlowWorks mod is deep in pre-release verification and backlog triage on a busy multi-agent pipeline, with autonomous helpers closing and dropping most remaining tickets, fixing test-tooling faults, and deferring out-of-scope features to 0.2.0 while shared RimWorld test machines stay heavily contended.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "366ffaa2c82732fa6c59c39a574b3173dcd6638e942fa0bc4cf72c12276a780b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Reproduced: 142 of 2000 red with edge sinks forced off, the same count as the ticket. Applying the one-condition fix to the fuzz check and re-running.",
+    "line": 241
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The gate read \"Conductor's\" in my note as a hand-off to the Conductor. The hold was only context, not a hand-off, so I'm rewording it to name the holding runs instead.",
+    "line": 355
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "This restart gave 22 of the FlowWorks work bundle's open members an outcome, and all of it is published. I stopped before my context line; the bundle starts a fresh context from the state file `infrastructure/bundles/WB-mod-FlowWorks-20261126-113858.md`.",
+    "line": 481
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 65,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks work bundle triage",
+   "Lake floor preview and verification",
+   "Shooting rule and fuzz test fixes",
+   "Live RimWorld visual capture checks",
+   "Ledger gates and bundle publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Preview rendered: deepest floors go from 2 m on plains to 46 m in chasm country. Sending it to a fresh judge agent, against the owner's own words.",
+    "line": 51
+   },
+   {
+    "who": "agent",
+    "text": "The gate read \"Conductor's\" in my note as a hand-off to the Conductor. The hold was only context, not a hand-off, so I'm rewording it to name the holding runs instead.",
+    "line": 355
+   },
+   {
+    "who": "agent",
+    "text": "This restart gave 22 of the FlowWorks work bundle's open members an outcome, and all of it is published. I stopped before my context line; the bundle starts a fresh context from the state file `infrastructure/bundles/WB-mod-FlowWorks-20261126-113858.md`.",
+    "line": 481
+   }
+  ],
+  "project_state": "The FlowWorks mod is deep in pre-release verification and backlog triage on a busy multi-agent pipeline, with autonomous helpers closing and dropping most remaining tickets, fixing test-tooling faults, and deferring out-of-scope features to 0.2.0 while shared RimWorld test machines stay heavily contended."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:24:04-0800",
+ "seconds": 80.6,
+ "state": "good"
+}

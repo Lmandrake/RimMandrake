@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1604-c62f1a58",
+ "record_path": "conversations/2026-11-26-1604-c62f1a58.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:25:21-0800",
+   "seconds": 76.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "68c2ea37f0c68e68bc2859b6d6378c8b63a8be62ca251bb0025e11cf42ccd5bc",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"Now the instrument: an `alias` verb in `flyer_eye_checks.py`. It has its own reference sampler (16 sub-rows), independent of the code under test, and the SQUASH row now honours `\\\"area\\\": true`.\", \"line\": 121},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The committed tool now reproduces the bakes byte for byte. The check is seen both ways: RED on the shipped frames, GREEN on the area bake. Next I add selftests for the new behaviour.\", \"line\": 210},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A selftest (`selftest_flyer_gate`) wrote a test key into the tracked file `Transient/biome_ffar/scale_ground_measured.json`, and that blocked my rebase. Reverting the file, then finding the writer.\", \"line\": 290},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The zoom shows it: before, the squashed wing breaks into purple dashes along its edges and veins; after, the same pose is smooth. Publishing the tool, instrument, page and the seven configs.\", \"line\": 271}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 30, \"testing_and_debugging\": 35,\n               \"pipeline\": 35, \"hardware\": 0, \"other\": 0},\n \"topics\": [\"flight work bundle triage\", \"squashed wing aliasing fix\", \"Porg wing belly rip fix\", \"flyer eye checks and selftests\", \"kept art and mod holds\"],\n \"presence\": {\"value\": \"user_away\", \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\", \"line\": 12},\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The zoom shows it: before, the squashed wing breaks into purple dashes along its edges and veins; after, the same pose is smooth. Publishing the tool, instrument, page and the seven configs.\", \"line\": 271},\n  {\"who\": \"agent\", \"text\": \"A selftest (`selftest_flyer_gate`) wrote a test key into the tracked file `Transient/biome_ffar/scale_ground_measured.json`, and that blocked my rebase. Reverting the file, then finding the writer.\", \"line\": 290},\n  {\"who\": \"agent\", \"text\": \"All 8 tickets in the flight bundle now have an outcome, but none could be closed. Four wait on Mandrake, two on a judge, and three are parked behind his hold on seven biome mods. All code, ledger writes and the state file are published; nothing is left uncommitted.\", \"line\": 578}\n ],\n \"project_state\": \"The RimMandrake project is running an automated detached-agent workflow and art-verification pipeline where the flight bundle's area-sampling and Porg cutout fixes are implemented and tested, while all eight tickets remain open waiting on owner approval for kept art, judge reviews, or an active owner hold on seven biome mods.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3a29fc49f2f04a5c5ab380083672e84172c49a2bbb9793849f82a0c1801d82c3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Now the instrument: an `alias` verb in `flyer_eye_checks.py`. It has its own reference sampler (16 sub-rows), independent of the code under test, and the SQUASH row now honours `\"area\": true`.",
+    "line": 121
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The committed tool now reproduces the bakes byte for byte. The check is seen both ways: RED on the shipped frames, GREEN on the area bake. Next I add selftests for the new behaviour.",
+    "line": 210
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A selftest (`selftest_flyer_gate`) wrote a test key into the tracked file `Transient/biome_ffar/scale_ground_measured.json`, and that blocked my rebase. Reverting the file, then finding the writer.",
+    "line": 290
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The zoom shows it: before, the squashed wing breaks into purple dashes along its edges and veins; after, the same pose is smooth. Publishing the tool, instrument, page and the seven configs.",
+    "line": 271
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 35,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "flight work bundle triage",
+   "squashed wing aliasing fix",
+   "Porg wing belly rip fix",
+   "flyer eye checks and selftests",
+   "kept art and mod holds"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The zoom shows it: before, the squashed wing breaks into purple dashes along its edges and veins; after, the same pose is smooth. Publishing the tool, instrument, page and the seven configs.",
+    "line": 271
+   },
+   {
+    "who": "agent",
+    "text": "A selftest (`selftest_flyer_gate`) wrote a test key into the tracked file `Transient/biome_ffar/scale_ground_measured.json`, and that blocked my rebase. Reverting the file, then finding the writer.",
+    "line": 290
+   },
+   {
+    "who": "agent",
+    "text": "All 8 tickets in the flight bundle now have an outcome, but none could be closed. Four wait on Mandrake, two on a judge, and three are parked behind his hold on seven biome mods. All code, ledger writes and the state file are published; nothing is left uncommitted.",
+    "line": 578
+   }
+  ],
+  "project_state": "The RimMandrake project is running an automated detached-agent workflow and art-verification pipeline where the flight bundle's area-sampling and Porg cutout fixes are implemented and tested, while all eight tickets remain open waiting on owner approval for kept art, judge reviews, or an active owner hold on seven biome mods."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:25:21-0800",
+ "seconds": 76.9,
+ "state": "good"
+}

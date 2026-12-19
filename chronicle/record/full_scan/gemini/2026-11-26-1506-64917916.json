@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1506-64917916",
+ "record_path": "conversations/2026-11-26-1506-64917916.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:22:43-0800",
+   "seconds": 80.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "70ddf831af1b05ae9decc022c2826ea77a7549379bbe882e6023f731dc30e52b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"**The launch-check fix for old tickets is published and closed** (`deeb2222f83d`). Its acceptance test passes in my clone [measured].\", \"line\": 278},\n  \"despair_and_frustration\":   {\"level\": 1, \"quote\": \"**The flyer run showed you nothing, and that was my staging, not the mod.** No bird took off in the 2,500 ticks. Afterwards all eight Skinflaps still stood on the cell where I spawned them, with only waiting jobs, so no job that can start a flight ever began.\", \"line\": 382},\n  \"triumph_and_overcoming\":    {\"level\": 3, \"quote\": \"ALL WALK ITEMS PASS. This is extremely satisfying. Well done!\", \"line\": 464}\n },\n \"work_kind\": {\"design_and_inspiration\": 5, \"coding_and_implementation\": 10, \"testing_and_debugging\": 30,\n               \"pipeline\": 55, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"Explosive Knockback 0.2.0 walkthrough pass\",\n  \"SteveDesktop account-switch pipeline fix\",\n  \"Old game-needs tickets launch fix\",\n  \"Creature art review and installation\",\n  \"Skinflap flyer flight staging failure\"\n ],\n \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"I am at the keyboard.\", \"line\": 100},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"I am at the keyboard. Lift 164 old game-needs tickets ban. Fable absolutely can be a helper for Design purposes or extremely difficult problems. Show me the art pick png. Open the listening station. Ready for joint flyer.\", \"line\": 100},\n  {\"who\": \"agent\", \"text\": \"**The flyer run showed you nothing, and that was my staging, not the mod.** No bird took off in the 2,500 ticks. Afterwards all eight Skinflaps still stood on the cell where I spawned them, with only waiting jobs, so no job that can start a flight ever began.\", \"line\": 382},\n  {\"who\": \"user\", \"text\": \"ALL WALK ITEMS PASS. This is extremely satisfying. Well done!\", \"line\": 464}\n ],\n \"project_state\": \"Explosive Knockback 0.2.0 passed its live walkthrough and was tagged alongside resting passed versions of Gimme Some Slack and Pyrelands, FlowWorks 0.1.0 continued offline build, new creature art was accepted and installed, and the agent pipeline cleared SteveDesktop account-switch and old-ledger launch blockers while a flyer restage, droid audio quiz, and skill moves remained open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c28818b4488117ea28295b42eb729f730cc5a5d15d5126f529fb4369dc779449",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**The launch-check fix for old tickets is published and closed** (`deeb2222f83d`). Its acceptance test passes in my clone [measured].",
+    "line": 278
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**The flyer run showed you nothing, and that was my staging, not the mod.** No bird took off in the 2,500 ticks. Afterwards all eight Skinflaps still stood on the cell where I spawned them, with only waiting jobs, so no job that can start a flight ever began.",
+    "line": 382
+   },
+   "triumph_and_overcoming": {
+    "level": 3,
+    "quote": "ALL WALK ITEMS PASS. This is extremely satisfying. Well done!",
+    "line": 464
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 30,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback 0.2.0 walkthrough pass",
+   "SteveDesktop account-switch pipeline fix",
+   "Old game-needs tickets launch fix",
+   "Creature art review and installation",
+   "Skinflap flyer flight staging failure"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at the keyboard.",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I am at the keyboard. Lift 164 old game-needs tickets ban. Fable absolutely can be a helper for Design purposes or extremely difficult problems. Show me the art pick png. Open the listening station. Ready for joint flyer.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "**The flyer run showed you nothing, and that was my staging, not the mod.** No bird took off in the 2,500 ticks. Afterwards all eight Skinflaps still stood on the cell where I spawned them, with only waiting jobs, so no job that can start a flight ever began.",
+    "line": 382
+   },
+   {
+    "who": "user",
+    "text": "ALL WALK ITEMS PASS. This is extremely satisfying. Well done!",
+    "line": 464
+   }
+  ],
+  "project_state": "Explosive Knockback 0.2.0 passed its live walkthrough and was tagged alongside resting passed versions of Gimme Some Slack and Pyrelands, FlowWorks 0.1.0 continued offline build, new creature art was accepted and installed, and the agent pipeline cleared SteveDesktop account-switch and old-ledger launch blockers while a flyer restage, droid audio quiz, and skill moves remained open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:22:43-0800",
+ "seconds": 80.3,
+ "state": "good"
+}

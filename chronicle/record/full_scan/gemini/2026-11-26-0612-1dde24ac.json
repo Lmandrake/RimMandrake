@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0612-1dde24ac",
+ "record_path": "conversations/2026-11-26-0612-1dde24ac.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:37:42-0800",
+   "seconds": 62.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "db7cc93987e66b7c31fcfcc84b21a347ecfa67a488015cc02d86804d80560f99",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Red on the installed hard cut: Steel Scrapper wrap 1.77, Heavy Scrapper 1.32. The can-fail is caught by both checks. Now scoring the row-fade pieces before I install them.\",\n      \"line\": 1073\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"`art install` refused: it treats my own install of 20 minutes ago as art the owner KEPT, because I logged it under the Conductor ruling. I'm checking how the art ledger decides \\\"kept\\\".\",\n      \"line\": 1083\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"In game, every jetty in all four looks and both directions reads as one continuous deck with its posts and cables, and no frame shows between its two squares. Recording this as the stage-6 row.\",\n      \"line\": 1037\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 35,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks seamless jetty art fix\",\n    \"Scrapper strip plank wrap seam\",\n    \"Live 16-jetty ArchSmall verification\",\n    \"Offline seam selftest and art judge\",\n    \"Art install kept-lock provenance bug\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"WORK BUNDLE RESTART (left_open_continue.py, 2026-11-25 10:10 PM PST): restart 1 of work bundle WB-mod-FlowWorks-20261126-052154, in a fresh context.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"In game, every jetty in all four looks and both directions reads as one continuous deck with its posts and cables, and no frame shows between its two squares. Recording this as the stage-6 row.\",\n      \"line\": 1037\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`art install` refused: it treats my own install of 20 minutes ago as art the owner KEPT, because I logged it under the Conductor ruling. I'm checking how the art ledger decides \\\"kept\\\".\",\n      \"line\": 1083\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the jetties no longer draw a frame between squares in any look, and I checked that in game. Stations 78 and 79 (the default Scrapper look) are not fully clean yet: replacing their last 8 pieces needs your words.\",\n      \"line\": 1126\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 is in its offline_build road-back cycle after failing the 2026-11-25 owner walk: the multi-look jetty seam fix is landed and verified live on ArchSmall, while 8 refined Scrapper jetty pieces wait on owner approval to override an accidental keep lock, and the rope/timber bridge art, pit held-flag, and seven thirst rows remain open in the work bundle.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9189a7ebf7517cf9cb92e04354169c91e882a2496434477550f4e888b85a3b32",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red on the installed hard cut: Steel Scrapper wrap 1.77, Heavy Scrapper 1.32. The can-fail is caught by both checks. Now scoring the row-fade pieces before I install them.",
+    "line": 1073
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`art install` refused: it treats my own install of 20 minutes ago as art the owner KEPT, because I logged it under the Conductor ruling. I'm checking how the art ledger decides \"kept\".",
+    "line": 1083
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "In game, every jetty in all four looks and both directions reads as one continuous deck with its posts and cables, and no frame shows between its two squares. Recording this as the stage-6 row.",
+    "line": 1037
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 45,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks seamless jetty art fix",
+   "Scrapper strip plank wrap seam",
+   "Live 16-jetty ArchSmall verification",
+   "Offline seam selftest and art judge",
+   "Art install kept-lock provenance bug"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "WORK BUNDLE RESTART (left_open_continue.py, 2026-11-25 10:10 PM PST): restart 1 of work bundle WB-mod-FlowWorks-20261126-052154, in a fresh context.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "In game, every jetty in all four looks and both directions reads as one continuous deck with its posts and cables, and no frame shows between its two squares. Recording this as the stage-6 row.",
+    "line": 1037
+   },
+   {
+    "who": "agent",
+    "text": "`art install` refused: it treats my own install of 20 minutes ago as art the owner KEPT, because I logged it under the Conductor ruling. I'm checking how the art ledger decides \"kept\".",
+    "line": 1083
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the jetties no longer draw a frame between squares in any look, and I checked that in game. Stations 78 and 79 (the default Scrapper look) are not fully clean yet: replacing their last 8 pieces needs your words.",
+    "line": 1126
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in its offline_build road-back cycle after failing the 2026-11-25 owner walk: the multi-look jetty seam fix is landed and verified live on ArchSmall, while 8 refined Scrapper jetty pieces wait on owner approval to override an accidental keep lock, and the rope/timber bridge art, pit held-flag, and seven thirst rows remain open in the work bundle."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:37:42-0800",
+ "seconds": 62.9,
+ "state": "good"
+}

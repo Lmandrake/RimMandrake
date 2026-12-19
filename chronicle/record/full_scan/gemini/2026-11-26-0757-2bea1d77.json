@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0757-2bea1d77",
+ "record_path": "conversations/2026-11-26-0757-2bea1d77.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:45:50-0800",
+   "seconds": 71.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dbe997f7c9400ac8a3a056e2cc7bd4909d278a271537ddc2d81e04382be7845b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Template, severity codes, card gate wired. Now adding the head-gate routing step to the runner, then the selftest.\", \"line\": 240},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"`HEAD_TEMPLATE_BUILD_FACES_GET_RUBRICS` is done. The art-eval pipeline can now judge humanlike species heads and head attachments such as montrals and lekku. The work landed at `c6e7a37c70`.\", \"line\": 312}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"art-eval head template\",\n  \"greyscale skin-tint chroma gate\",\n  \"head envelope pre-model check\",\n  \"selftest with planted faults\",\n  \"detached Workshop Pipeline run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/HEAD_TEMPLATE_BUILD_FACES_GET_RUBRICS.det (your cwd).\",\n  \"line\": 100\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Calibrated: vanilla heads chroma ≈0.004, shipped skin-tinted Lasat/Nelvaanian ≤0.07, full-colour Mimbanese/Ortolan ≥0.25. Shaping the item now, then building template + code gate + selftest.\",\n   \"line\": 215\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"34/34 on first run — too clean to trust. Planting faults to watch it go red.\",\n   \"line\": 257\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"`HEAD_TEMPLATE_BUILD_FACES_GET_RUBRICS` is done. The art-eval pipeline can now judge humanlike species heads and head attachments such as montrals and lekku. The work landed at `c6e7a37c70`.\",\n   \"line\": 312\n  }\n ],\n \"project_state\": \"The project is running an automated detached-agent Workshop Pipeline on RimStarWars/RimMandrake, and its art-evaluation pipeline now supports humanlike species heads and head attachments ahead of the first live greyscale species-head redraws.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c5d5e7ae16f39544e5ff0169025dbb4c1745851ad3f3d9c33af8e365ee8ffbf2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Template, severity codes, card gate wired. Now adding the head-gate routing step to the runner, then the selftest.",
+    "line": 240
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`HEAD_TEMPLATE_BUILD_FACES_GET_RUBRICS` is done. The art-eval pipeline can now judge humanlike species heads and head attachments such as montrals and lekku. The work landed at `c6e7a37c70`.",
+    "line": 312
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "art-eval head template",
+   "greyscale skin-tint chroma gate",
+   "head envelope pre-model check",
+   "selftest with planted faults",
+   "detached Workshop Pipeline run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/HEAD_TEMPLATE_BUILD_FACES_GET_RUBRICS.det (your cwd).",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Calibrated: vanilla heads chroma ≈0.004, shipped skin-tinted Lasat/Nelvaanian ≤0.07, full-colour Mimbanese/Ortolan ≥0.25. Shaping the item now, then building template + code gate + selftest.",
+    "line": 215
+   },
+   {
+    "who": "agent",
+    "text": "34/34 on first run — too clean to trust. Planting faults to watch it go red.",
+    "line": 257
+   },
+   {
+    "who": "agent",
+    "text": "`HEAD_TEMPLATE_BUILD_FACES_GET_RUBRICS` is done. The art-eval pipeline can now judge humanlike species heads and head attachments such as montrals and lekku. The work landed at `c6e7a37c70`.",
+    "line": 312
+   }
+  ],
+  "project_state": "The project is running an automated detached-agent Workshop Pipeline on RimStarWars/RimMandrake, and its art-evaluation pipeline now supports humanlike species heads and head attachments ahead of the first live greyscale species-head redraws."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:45:50-0800",
+ "seconds": 71.8,
+ "state": "good"
+}

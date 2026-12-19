@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1404-8efc418d",
+ "record_path": "conversations/2026-11-26-1404-8efc418d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:18:55-0800",
+   "seconds": 96.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5a6b76e3e3574818414dde90ae237717898841c9036219bd670a0d101fe7445b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"This run gave 31 bundle members an outcome: closed, dropped with a reason, or refused for this unit. It fixed two broken test tools along the way, and everything is published. My context reached 446k against the 500k line, so I saved the state and stopped.\", \"line\": 701},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Both are done now. One trap here: `verify` printed PUBLISHED for a pass recorded on a later sha, and it moved nothing, with no warning. I'm filing that as a lesson, then checking my context.\", \"line\": 481},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**`objects_sheet.choose_look` (`ec726992dc`):** it has returned None for every style pick since the 2026-11-25 two-step style menu, because the bridge loses the second menu. Reviews would have staged without their pipe looks. Proven live on ArchSmall.\", \"line\": 713}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks bundle ticket triage\",\n  \"owner-review staging swimmer bug fix\",\n  \"style menu automation fix\",\n  \"art and water look judging\",\n  \"ledger verify and close rules\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The Coupler now reads 0 warm-bright pixels, and the pump 12 of 103,346. A zero needs proof that the instrument can see pink, so I run it on the Coupler as it was when the ticket was filed.\",\n   \"line\": 107\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both are done now. One trap here: `verify` printed PUBLISHED for a pass recorded on a later sha, and it moved nothing, with no warning. I'm filing that as a lesson, then checking my context.\",\n   \"line\": 481\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"This run gave 31 bundle members an outcome: closed, dropped with a reason, or refused for this unit. It fixed two broken test tools along the way, and everything is published. My context reached 446k against the 500k line, so I saved the state and stopped.\",\n   \"line\": 701\n  }\n ],\n \"project_state\": \"The FlowWorks mod is in 0.1.0 pre-release triage and verification, with an automated detached-agent pipeline clearing a ticket bundle, deferring 0.2.0 work, judging visual captures on live RimWorld test hosts, and repairing review-staging and bridge test tools along the way.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ceed681f0da37c7b843711534cc5b41bd2fd35276032268c39fb67163c3f676f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "This run gave 31 bundle members an outcome: closed, dropped with a reason, or refused for this unit. It fixed two broken test tools along the way, and everything is published. My context reached 446k against the 500k line, so I saved the state and stopped.",
+    "line": 701
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both are done now. One trap here: `verify` printed PUBLISHED for a pass recorded on a later sha, and it moved nothing, with no warning. I'm filing that as a lesson, then checking my context.",
+    "line": 481
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**`objects_sheet.choose_look` (`ec726992dc`):** it has returned None for every style pick since the 2026-11-25 two-step style menu, because the bridge loses the second menu. Reviews would have staged without their pipe looks. Proven live on ArchSmall.",
+    "line": 713
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks bundle ticket triage",
+   "owner-review staging swimmer bug fix",
+   "style menu automation fix",
+   "art and water look judging",
+   "ledger verify and close rules"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The Coupler now reads 0 warm-bright pixels, and the pump 12 of 103,346. A zero needs proof that the instrument can see pink, so I run it on the Coupler as it was when the ticket was filed.",
+    "line": 107
+   },
+   {
+    "who": "agent",
+    "text": "Both are done now. One trap here: `verify` printed PUBLISHED for a pass recorded on a later sha, and it moved nothing, with no warning. I'm filing that as a lesson, then checking my context.",
+    "line": 481
+   },
+   {
+    "who": "agent",
+    "text": "This run gave 31 bundle members an outcome: closed, dropped with a reason, or refused for this unit. It fixed two broken test tools along the way, and everything is published. My context reached 446k against the 500k line, so I saved the state and stopped.",
+    "line": 701
+   }
+  ],
+  "project_state": "The FlowWorks mod is in 0.1.0 pre-release triage and verification, with an automated detached-agent pipeline clearing a ticket bundle, deferring 0.2.0 work, judging visual captures on live RimWorld test hosts, and repairing review-staging and bridge test tools along the way."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:18:55-0800",
+ "seconds": 96.8,
+ "state": "good"
+}

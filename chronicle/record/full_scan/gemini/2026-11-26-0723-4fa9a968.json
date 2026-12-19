@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0723-4fa9a968",
+ "record_path": "conversations/2026-11-26-0723-4fa9a968.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:42:07-0800",
+   "seconds": 105.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1d114c6a768a9f286e015d9449344df834036a9b1421a756af1b77a8fbaf5ae2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"MANY of the tickets from before a certain date will not include a custom check already prepade. Propose the right way to onboard those tickets and process them into appropriate work bundles, if we have to write tests then so be it, and start work on them. We HAVE to have a route like this.\",\n      \"line\": 150\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, this answers your 10:58 PM question: SteveDesktop now gets pipeline work first, and it is back on the status page.\",\n      \"line\": 460\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Anything to quickly review or answer? I'm going to go to bed. But I still don't know if we finished all the pipeline improvement work? Why was SteveDesktop not doing anything?\",\n      \"line\": 91\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the route you ordered is built and running: the pipeline started its first by-home run by itself, with no hand naming a ticket.\",\n      \"line\": 610\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 72,\n    \"hardware\": 3,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Automated legacy ticket onboarding route\",\n    \"SteveDesktop idle routing and testing fixes\",\n    \"Explosive Knockback in-game visit and hunt\",\n    \"Art pipeline keep fixes and picks\",\n    \"Overnight Conductor monitoring and probe wakes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"Claude treats Lukas as away from the desk and sends picks to his phone (\\\"Mandrake, three pick images are on your phone for the morning. Answer A or B for each.\\\"), while Lukas messages at bedtime and later replies \\\"Lift ban\\\".\",\n    \"line\": 232\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"MANY of the tickets from before a certain date will not include a custom check already prepade. Propose the right way to onboard those tickets and process them into appropriate work bundles, if we have to write tests then so be it, and start work on them. We HAVE to have a route like this.\",\n      \"line\": 150\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I do not know which ban you mean, and I will not guess at lifting one of your holds. Nothing is changed yet.\",\n      \"line\": 379\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the route you ordered is built and running: the pipeline started its first by-home run by itself, with no hand naming a ticket.\",\n      \"line\": 610\n    }\n  ],\n  \"project_state\": \"The multi-machine RimWorld mod pipeline is running heavily overnight across Archmagi and a newly unblocked SteveDesktop—launching an automated legacy-ticket onboarding route, clearing art-tool keep bugs, redrawing the rope bridge, and isolating a staging fault in Explosive Knockback—while art picks, skill moves, a ban clarification, and an Archmagi drive reseat wait on Lukas.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "edc0e48658dcaf576a813893b7d4e341796296377c07ed72f206fd3a56561aab",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "MANY of the tickets from before a certain date will not include a custom check already prepade. Propose the right way to onboard those tickets and process them into appropriate work bundles, if we have to write tests then so be it, and start work on them. We HAVE to have a route like this.",
+    "line": 150
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, this answers your 10:58 PM question: SteveDesktop now gets pipeline work first, and it is back on the status page.",
+    "line": 460
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Anything to quickly review or answer? I'm going to go to bed. But I still don't know if we finished all the pipeline improvement work? Why was SteveDesktop not doing anything?",
+    "line": 91
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the route you ordered is built and running: the pipeline started its first by-home run by itself, with no hand naming a ticket.",
+    "line": 610
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 15,
+   "pipeline": 72,
+   "hardware": 3,
+   "other": 0
+  },
+  "topics": [
+   "Automated legacy ticket onboarding route",
+   "SteveDesktop idle routing and testing fixes",
+   "Explosive Knockback in-game visit and hunt",
+   "Art pipeline keep fixes and picks",
+   "Overnight Conductor monitoring and probe wakes"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Claude treats Lukas as away from the desk and sends picks to his phone (\"Mandrake, three pick images are on your phone for the morning. Answer A or B for each.\"), while Lukas messages at bedtime and later replies \"Lift ban\".",
+   "line": 232
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "MANY of the tickets from before a certain date will not include a custom check already prepade. Propose the right way to onboard those tickets and process them into appropriate work bundles, if we have to write tests then so be it, and start work on them. We HAVE to have a route like this.",
+    "line": 150
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I do not know which ban you mean, and I will not guess at lifting one of your holds. Nothing is changed yet.",
+    "line": 379
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the route you ordered is built and running: the pipeline started its first by-home run by itself, with no hand naming a ticket.",
+    "line": 610
+   }
+  ],
+  "project_state": "The multi-machine RimWorld mod pipeline is running heavily overnight across Archmagi and a newly unblocked SteveDesktop—launching an automated legacy-ticket onboarding route, clearing art-tool keep bugs, redrawing the rope bridge, and isolating a staging fault in Explosive Knockback—while art picks, skill moves, a ban clarification, and an Archmagi drive reseat wait on Lukas."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:42:07-0800",
+ "seconds": 105.6,
+ "state": "good"
+}

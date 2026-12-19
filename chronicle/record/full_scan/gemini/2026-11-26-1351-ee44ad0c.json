@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1351-ee44ad0c",
+ "record_path": "conversations/2026-11-26-1351-ee44ad0c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:17:18-0800",
+   "seconds": 52.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "901bb6349e34a07e1778508a44b4bc5e0d306536af2b75e343abdb36e1820c67",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"I dropped the work bundle's one ticket, `ART_RESOLUTION_MEASURE_AT_MAX_ZOOM`, as not worth the touch, and moved what it had learned into the sprite skill.\",\n      \"line\": 55\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Claim refusal:** the claim was refused because the ticket has no prose and no `## refs` section. The drop did not need a claim, so I did not repair that.\",\n      \"line\": 61\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Records:** the drop is at c18b2bd07b66, a PROGRESS note on the ticket at e57dd22790cf, and the bundle state file at 881b2bae62e5, which marks the bundle finished. The bundle step is recorded too.\",\n      \"line\": 60\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 75,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Art resolution at max zoom\",\n    \"Dropping stale pipeline ticket\",\n    \"Updating sprite generation skill\",\n    \"Camera mod zoom measurements\",\n    \"Closing art pipeline work bundle\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading the ticket against today's code to sort it (done, stale, or keep) before any claim repair.\",\n      \"line\": 24\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I dropped the work bundle's one ticket, `ART_RESOLUTION_MEASURE_AT_MAX_ZOOM`, as not worth the touch, and moved what it had learned into the sprite skill.\",\n      \"line\": 55\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Claim refusal:** the claim was refused because the ticket has no prose and no `## refs` section. The drop did not need a claim, so I did not repair that.\",\n      \"line\": 61\n    }\n  ],\n  \"project_state\": \"The project is running an automated RimMandrake/rimflow work-bundle pipeline with detached helper agents, keeping its 128 px per cell sprite sizing rule while updating the sprite-generation skill with camera mod zoom limits and closing out unnecessary live-measurement tickets.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5d3e9ef486dd6b9258d55ff6b458f5ca2c70b26d6f229b8a7d33525300f7f66b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I dropped the work bundle's one ticket, `ART_RESOLUTION_MEASURE_AT_MAX_ZOOM`, as not worth the touch, and moved what it had learned into the sprite skill.",
+    "line": 55
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Claim refusal:** the claim was refused because the ticket has no prose and no `## refs` section. The drop did not need a claim, so I did not repair that.",
+    "line": 61
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Records:** the drop is at c18b2bd07b66, a PROGRESS note on the ticket at e57dd22790cf, and the bundle state file at 881b2bae62e5, which marks the bundle finished. The bundle step is recorded too.",
+    "line": 60
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Art resolution at max zoom",
+   "Dropping stale pipeline ticket",
+   "Updating sprite generation skill",
+   "Camera mod zoom measurements",
+   "Closing art pipeline work bundle"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the ticket against today's code to sort it (done, stale, or keep) before any claim repair.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "I dropped the work bundle's one ticket, `ART_RESOLUTION_MEASURE_AT_MAX_ZOOM`, as not worth the touch, and moved what it had learned into the sprite skill.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "- **Claim refusal:** the claim was refused because the ticket has no prose and no `## refs` section. The drop did not need a claim, so I did not repair that.",
+    "line": 61
+   }
+  ],
+  "project_state": "The project is running an automated RimMandrake/rimflow work-bundle pipeline with detached helper agents, keeping its 128 px per cell sprite sizing rule while updating the sprite-generation skill with camera mod zoom limits and closing out unnecessary live-measurement tickets."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:17:18-0800",
+ "seconds": 52.6,
+ "state": "good"
+}

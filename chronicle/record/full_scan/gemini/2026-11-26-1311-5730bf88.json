@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1311-5730bf88",
+ "record_path": "conversations/2026-11-26-1311-5730bf88.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:16:26-0800",
+   "seconds": 65.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2dba5a462b897f6bcaf56d271cfcd0108aebeaec9455162dd8f3e8b3d7d1f5a3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red on the current code, and for the reported reason: it records a false red (exit 3 TREE_NOT_CLEAN). Now the fix in `red_seen`.\", \"line\": 330},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Two of four need diagnosis: `sc_pawn_arc_carried_thing` read COULD NOT LOOK and `sc_pawn_arc_bruise_sizes` read one FAIL (squirrel's hediffs unreadable after). Reading both outputs.\", \"line\": 80},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"ExplosiveKnockback 0.2.0 visit 3 is finished: the exit is met, and the item is closed and published.\", \"line\": 398}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback Stage 6 visit 3\",\n  \"In-game proof scene verification\",\n  \"Walk save staging and visual review\",\n  \"Dead-squirrel check script repair\",\n  \"Pipeline red-seen exit-code bug fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"`scene.py accept` exited 0 on a scene that printed FAIL. Anything that decides by exit code (red-seen, testq) would read that as green. Checking accept's exit logic.\",\n   \"line\": 119\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The mushroom shape sits at a different place in the two frames 300 ticks apart, so it moves: it is probably a creature, not a plant. Listing the stage map's non-colonist pawns.\",\n   \"line\": 313\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"ExplosiveKnockback 0.2.0 visit 3 is finished: the exit is met, and the item is closed and published.\",\n   \"line\": 398\n  }\n ],\n \"project_state\": \"The project had an established autonomous verification and maturation pipeline running live in-game checks on a 26-mod, five-DLC setup, with ExplosiveKnockback 0.2.0 completing Stage 6 visit 3 with all 65 checks passing and no mod faults found, leaving only steward confirmation pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7c2aca0023986a6b9705b2988a7b94f08e64579d9a85e4f86674ea8e5bb23d44",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the current code, and for the reported reason: it records a false red (exit 3 TREE_NOT_CLEAN). Now the fix in `red_seen`.",
+    "line": 330
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two of four need diagnosis: `sc_pawn_arc_carried_thing` read COULD NOT LOOK and `sc_pawn_arc_bruise_sizes` read one FAIL (squirrel's hediffs unreadable after). Reading both outputs.",
+    "line": 80
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "ExplosiveKnockback 0.2.0 visit 3 is finished: the exit is met, and the item is closed and published.",
+    "line": 398
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback Stage 6 visit 3",
+   "In-game proof scene verification",
+   "Walk save staging and visual review",
+   "Dead-squirrel check script repair",
+   "Pipeline red-seen exit-code bug fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "`scene.py accept` exited 0 on a scene that printed FAIL. Anything that decides by exit code (red-seen, testq) would read that as green. Checking accept's exit logic.",
+    "line": 119
+   },
+   {
+    "who": "agent",
+    "text": "The mushroom shape sits at a different place in the two frames 300 ticks apart, so it moves: it is probably a creature, not a plant. Listing the stage map's non-colonist pawns.",
+    "line": 313
+   },
+   {
+    "who": "agent",
+    "text": "ExplosiveKnockback 0.2.0 visit 3 is finished: the exit is met, and the item is closed and published.",
+    "line": 398
+   }
+  ],
+  "project_state": "The project had an established autonomous verification and maturation pipeline running live in-game checks on a 26-mod, five-DLC setup, with ExplosiveKnockback 0.2.0 completing Stage 6 visit 3 with all 65 checks passing and no mod faults found, leaving only steward confirmation pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:16:26-0800",
+ "seconds": 65.1,
+ "state": "good"
+}

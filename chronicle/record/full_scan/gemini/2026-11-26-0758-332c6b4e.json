@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0758-332c6b4e",
+ "record_path": "conversations/2026-11-26-0758-332c6b4e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:45:47-0800",
+   "seconds": 52.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5aa963b204fc59cd2ccde920e958c309ec42eb2eb04aa93a61726507129327af",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"2. **New check for \\\"done\\\":** a recorded test-run pass on this item. It fails now, and it holds when pointed at an item that already has a pass [measured], so it closes the item only once the joint run has passed.\", \"line\": 216},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The check goes red now and green on a known pass. The only part left is his act, so I'll put a dated wait and a state note on the item.\", \"line\": 205}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Workshop Pipeline ticket shaping\",\n  \"Flyer flight joint session routing\",\n  \"Outcome check for test pass\",\n  \"Slim clone texture selftest failure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/FLYERFRAMES_PROVE_JOINT_SESSION.det (your cwd).\",\n  \"line\": 112\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Shaping now: build half marked done (089518f17d), joint live run checked by a recorded verify pass and routed to the owner as his act.\",\n   \"line\": 198\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, `FLYERFRAMES_PROVE_JOINT_SESSION` is shaped, but it stays open: the only part left is your joint flight session, and that is the first of your five acts.\",\n   \"line\": 213\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"4. **One selftest failure, not a fault:** the texture check in `selftest_flight_frames.py` reads FAIL in this clone only because this clone holds no images [measured]. I did not re-run the selftest on a clone that has the images.\",\n   \"line\": 218\n  }\n ],\n \"project_state\": \"The flyer flight probes, judge, and owner-guarded scene are already built, leaving the Bridge conditions T10 joint live flight test shaped, given a verified pass check, and placed on a dated wait until 2026-12-03 for the owner to sit with the running game.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e0a84a8729b6c869415753cc4ae34a286818438a07445262769b7cd4c9853655",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "2. **New check for \"done\":** a recorded test-run pass on this item. It fails now, and it holds when pointed at an item that already has a pass [measured], so it closes the item only once the joint run has passed.",
+    "line": 216
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The check goes red now and green on a known pass. The only part left is his act, so I'll put a dated wait and a state note on the item.",
+    "line": 205
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Workshop Pipeline ticket shaping",
+   "Flyer flight joint session routing",
+   "Outcome check for test pass",
+   "Slim clone texture selftest failure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/FLYERFRAMES_PROVE_JOINT_SESSION.det (your cwd).",
+   "line": 112
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Shaping now: build half marked done (089518f17d), joint live run checked by a recorded verify pass and routed to the owner as his act.",
+    "line": 198
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, `FLYERFRAMES_PROVE_JOINT_SESSION` is shaped, but it stays open: the only part left is your joint flight session, and that is the first of your five acts.",
+    "line": 213
+   },
+   {
+    "who": "agent",
+    "text": "4. **One selftest failure, not a fault:** the texture check in `selftest_flight_frames.py` reads FAIL in this clone only because this clone holds no images [measured]. I did not re-run the selftest on a clone that has the images.",
+    "line": 218
+   }
+  ],
+  "project_state": "The flyer flight probes, judge, and owner-guarded scene are already built, leaving the Bridge conditions T10 joint live flight test shaped, given a verified pass check, and placed on a dated wait until 2026-12-03 for the owner to sit with the running game."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:45:47-0800",
+ "seconds": 52.7,
+ "state": "good"
+}

@@ -1,0 +1,96 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0917-56047204",
+ "record_path": "conversations/2026-11-26-0917-56047204.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:56:00-0800",
+   "seconds": 49.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "86e5e3af48ca9899b42df35bd274cc454ef14e4d4bdacd6a9f4d11674990c3d3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"detached helper launcher test\",\n    \"shared starting context benchmark\",\n    \"helper clone environment check\",\n    \"systemd cgroup seat verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file /home/mandrake/rm/helper.brief.md, which the launcher wrote for you on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The command ran. It exited 1 because `systemctl --user is-system-running` printed `degraded`, which is a non-zero status. Everything before it succeeded.\",\n      \"line\": 21\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"As the brief said, I claimed, noted, filed, closed, published and edited nothing.\",\n      \"line\": 33\n    }\n  ],\n  \"project_state\": \"The project's RimMandrake orchestration pipeline was running automated detached-helper benchmark launches in isolated bind-mounted git clones under systemd user cgroup seats, with a clean repository tree and a degraded systemd user state.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b08799bd675812173e76a0d34ce00556c45e5514a7e70ba91d4561b7f867c770",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "detached helper launcher test",
+   "shared starting context benchmark",
+   "helper clone environment check",
+   "systemd cgroup seat verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file /home/mandrake/rm/helper.brief.md, which the launcher wrote for you on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The command ran. It exited 1 because `systemctl --user is-system-running` printed `degraded`, which is a non-zero status. Everything before it succeeded.",
+    "line": 21
+   },
+   {
+    "who": "agent",
+    "text": "As the brief said, I claimed, noted, filed, closed, published and edited nothing.",
+    "line": 33
+   }
+  ],
+  "project_state": "The project's RimMandrake orchestration pipeline was running automated detached-helper benchmark launches in isolated bind-mounted git clones under systemd user cgroup seats, with a clean repository tree and a degraded systemd user state."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:56:00-0800",
+ "seconds": 49.2,
+ "state": "good"
+}

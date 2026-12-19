@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0721-6650daf1",
+ "record_path": "conversations/2026-11-26-0721-6650daf1.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:41:15-0800",
+   "seconds": 57.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "46c92dfb5b3c117db885670fb82c8b3e016a1352ab8095766caafe70730de890",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- I planted 8 faults in the new code and the selftest caught all of them. Two of the first set survived: one mutant didn't apply, and a `said`-plus-card keep went unchecked. I added a case for the second and re-ran both.\",\n      \"line\": 314\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Both failures read as the slim clone having no PNGs on disk (\\\"read 0\\\"). I'll fetch the media and rerun.\",\n      \"line\": 259\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, an install under a Conductor ruling no longer becomes the owner's keep. The 16 false keeps on the Scrapper jetty strips are released, and the item is closed. The jetty seams selftest exits 0 (worst seam 1.13 of 1.15), and the 8 corrected pieces stay installed.\",\n      \"line\": 301\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"art.py install authority bugfix\",\n    \"correcting 16 false owner keeps\",\n    \"art ledger per-ruling keep audit\",\n    \"art install boundary spec and selftests\",\n    \"FlowWorks Scrapper jetty seams verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_ART_INSTALL_MINTS_OWNER_KEEP_SIXTEEN_FALSE.det (your cwd).\",\n    \"line\": 121\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red as expected: the three behaviour tests and the new command fail, and the six must-stay-refused install cases pass. Now the code.\",\n      \"line\": 221\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, an install under a Conductor ruling no longer becomes the owner's keep. The 16 false keeps on the Scrapper jetty strips are released, and the item is closed. The jetty seams selftest exits 0 (worst seam 1.13 of 1.15), and the 8 corrected pieces stay installed.\",\n      \"line\": 301\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Your call:** 16 of the 32 are the Modern and Futuristic jetty strips of `5f25b21270`. They are the same mistake as the Scrapper keeps. I left them alone because the brief said to change none of the 187. `art.py correct-keep` fixes them if you rule the same way.\",\n      \"line\": 325\n    }\n  ],\n  \"project_state\": \"The project is running an automated multi-agent pipeline with strict art-ledger governance and parallel live-game test runs, and has just fixed an art.py authority bug and released 16 false owner keeps on FlowWorks Scrapper jetty art while leaving 204 other per-ruling keeps audited for owner review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a90d5ca548af508dd8b53282bddf802e7d24da16cc5bb81332f0fce68236698d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- I planted 8 faults in the new code and the selftest caught all of them. Two of the first set survived: one mutant didn't apply, and a `said`-plus-card keep went unchecked. I added a case for the second and re-ran both.",
+    "line": 314
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both failures read as the slim clone having no PNGs on disk (\"read 0\"). I'll fetch the media and rerun.",
+    "line": 259
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, an install under a Conductor ruling no longer becomes the owner's keep. The 16 false keeps on the Scrapper jetty strips are released, and the item is closed. The jetty seams selftest exits 0 (worst seam 1.13 of 1.15), and the 8 corrected pieces stay installed.",
+    "line": 301
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "art.py install authority bugfix",
+   "correcting 16 false owner keeps",
+   "art ledger per-ruling keep audit",
+   "art install boundary spec and selftests",
+   "FlowWorks Scrapper jetty seams verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_ART_INSTALL_MINTS_OWNER_KEEP_SIXTEEN_FALSE.det (your cwd).",
+   "line": 121
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red as expected: the three behaviour tests and the new command fail, and the six must-stay-refused install cases pass. Now the code.",
+    "line": 221
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, an install under a Conductor ruling no longer becomes the owner's keep. The 16 false keeps on the Scrapper jetty strips are released, and the item is closed. The jetty seams selftest exits 0 (worst seam 1.13 of 1.15), and the 8 corrected pieces stay installed.",
+    "line": 301
+   },
+   {
+    "who": "agent",
+    "text": "- **Your call:** 16 of the 32 are the Modern and Futuristic jetty strips of `5f25b21270`. They are the same mistake as the Scrapper keeps. I left them alone because the brief said to change none of the 187. `art.py correct-keep` fixes them if you rule the same way.",
+    "line": 325
+   }
+  ],
+  "project_state": "The project is running an automated multi-agent pipeline with strict art-ledger governance and parallel live-game test runs, and has just fixed an art.py authority bug and released 16 false owner keeps on FlowWorks Scrapper jetty art while leaving 204 other per-ruling keeps audited for owner review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:41:15-0800",
+ "seconds": 57.1,
+ "state": "good"
+}

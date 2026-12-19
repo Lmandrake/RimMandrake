@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1634-4a0b194f",
+ "record_path": "conversations/2026-11-26-1634-4a0b194f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:26:37-0800",
+   "seconds": 69.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "93d5cfa1a864f9b9af58718ef249312f854e2bfe0999debb7ad1ab915e48604d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the fix: the gated XML patch, Mod Settings, and the Harmony postfix that removes the infinite deposits.\", \"line\": 149},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The live setter refuses outside a driver and `tune` is not built. Using a stronger red: write Doctrine's settings file with both switches off, restart, and expect the check to fail on both halves.\", \"line\": 236},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I worked all 7 old tickets of game:dependencies. Five described work that is already done or overtaken by later changes. One was not worth running live. The last one I fixed and checked in game.\", \"line\": 299}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"game:dependencies ticket triage\",\n  \"retiring stale donor mod tickets\",\n  \"Rimefeller and VHGE buildability patch\",\n  \"Jawa Doctrine settings and Harmony patch\",\n  \"offline and live RimWorld verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"PASS live: 40 infinite cells removed, grid 0, six works unbuildable. Now the red side: switching our setting off and generating a new map should make the check fail.\",\n   \"line\": 229\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The live setter refuses outside a driver and `tune` is not built. Using a stronger red: write Doctrine's settings file with both switches off, restart, and expect the check to fail on both halves.\",\n   \"line\": 236\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I worked all 7 old tickets of game:dependencies. Five described work that is already done or overtaken by later changes. One was not worth running live. The last one I fixed and checked in game.\",\n   \"line\": 299\n  }\n ],\n \"project_state\": \"The project has a 315-mod RimWorld setup with an automated detached-agent work-bundle pipeline and live game testing on ArchBig, where old dependency-retirement tickets have been overtaken by newer modlists while biome mods remain on hold and Jawa Doctrine now has a live-verified, settings-gated oil and gas buildability patch awaiting independent code review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "71ea723e91b5956fb1c68e7466db7f0aeb731735da6d60b968fd2f52af6846b6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the fix: the gated XML patch, Mod Settings, and the Harmony postfix that removes the infinite deposits.",
+    "line": 149
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The live setter refuses outside a driver and `tune` is not built. Using a stronger red: write Doctrine's settings file with both switches off, restart, and expect the check to fail on both halves.",
+    "line": 236
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I worked all 7 old tickets of game:dependencies. Five described work that is already done or overtaken by later changes. One was not worth running live. The last one I fixed and checked in game.",
+    "line": 299
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 45,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "game:dependencies ticket triage",
+   "retiring stale donor mod tickets",
+   "Rimefeller and VHGE buildability patch",
+   "Jawa Doctrine settings and Harmony patch",
+   "offline and live RimWorld verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "PASS live: 40 infinite cells removed, grid 0, six works unbuildable. Now the red side: switching our setting off and generating a new map should make the check fail.",
+    "line": 229
+   },
+   {
+    "who": "agent",
+    "text": "The live setter refuses outside a driver and `tune` is not built. Using a stronger red: write Doctrine's settings file with both switches off, restart, and expect the check to fail on both halves.",
+    "line": 236
+   },
+   {
+    "who": "agent",
+    "text": "I worked all 7 old tickets of game:dependencies. Five described work that is already done or overtaken by later changes. One was not worth running live. The last one I fixed and checked in game.",
+    "line": 299
+   }
+  ],
+  "project_state": "The project has a 315-mod RimWorld setup with an automated detached-agent work-bundle pipeline and live game testing on ArchBig, where old dependency-retirement tickets have been overtaken by newer modlists while biome mods remain on hold and Jawa Doctrine now has a live-verified, settings-gated oil and gas buildability patch awaiting independent code review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:26:37-0800",
+ "seconds": 69.4,
+ "state": "good"
+}

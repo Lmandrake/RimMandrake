@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0933-f6d55547",
+ "record_path": "conversations/2026-11-26-0933-f6d55547.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:59:00-0800",
+   "seconds": 83.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b728ab8b3b7e6931921665855f65d16dfdee90fff961687a2d3b5e0419b2a16c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, one more old ticket was fixed and closed, and I filed a gap in the bundle route that three of tonight's runs exposed. Nothing is needed from you.\",\n      \"line\": 436\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the coverage judge did not come back calibrated; one of its 12 planted test cases came out the wrong way. A worker is on it and nothing is needed from you.\",\n      \"line\": 125\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the coverage judge reads calibrated again, with all 12 planted cases as planted [measured on origin at 2:14 AM PST]. Nothing is needed from you.\",\n      \"line\": 151\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Overnight Conductor pipeline orchestration\",\n    \"Coverage judge recalibration and repair\",\n    \"Explosive Knockback test staging fault\",\n    \"Helper prompt caching and pipeline fixes\",\n    \"Old ticket triage and account switch\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Every Lukas turn is automated: turn 1 is a seat restart prompt ('the Dispatcher restarted it; nobody typed this') and turns 2-16 are task-notifications.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, this is the fresh window (1:45 AM PST). Nothing was sent to the old window after it closed, and nothing is urgent.\",\n      \"line\": 53\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**New helpers now read about 80% of their start from the prompt cache** [the worker's measurement, not checked by me]\",\n      \"line\": 185\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the switch from the steven account to lukas has begun, and it will close and reopen this window as a fresh one. Everything of mine is published and the next window's notes are written. Nothing is needed from you.\",\n      \"line\": 468\n    }\n  ],\n  \"project_state\": \"The autonomous overnight RimFlow pipeline is running steadily with Pyrelands passed, Explosive Knockback finishing in-game verification after staging fixes, FlowWorks continuing thirst re-runs with its redrawn timber bridge closed, multiple pipeline and test-guard defects repaired, and active runs draining cleanly for an account switch from steven to lukas while a few owner decisions wait for Lukas.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2648f0d8d1ec018f40a034ce8d6f2bb6dc49dbe764368ac32adf2874e48bd33e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, one more old ticket was fixed and closed, and I filed a gap in the bundle route that three of tonight's runs exposed. Nothing is needed from you.",
+    "line": 436
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the coverage judge did not come back calibrated; one of its 12 planted test cases came out the wrong way. A worker is on it and nothing is needed from you.",
+    "line": 125
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the coverage judge reads calibrated again, with all 12 planted cases as planted [measured on origin at 2:14 AM PST]. Nothing is needed from you.",
+    "line": 151
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 15,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Overnight Conductor pipeline orchestration",
+   "Coverage judge recalibration and repair",
+   "Explosive Knockback test staging fault",
+   "Helper prompt caching and pipeline fixes",
+   "Old ticket triage and account switch"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is automated: turn 1 is a seat restart prompt ('the Dispatcher restarted it; nobody typed this') and turns 2-16 are task-notifications.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, this is the fresh window (1:45 AM PST). Nothing was sent to the old window after it closed, and nothing is urgent.",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "**New helpers now read about 80% of their start from the prompt cache** [the worker's measurement, not checked by me]",
+    "line": 185
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the switch from the steven account to lukas has begun, and it will close and reopen this window as a fresh one. Everything of mine is published and the next window's notes are written. Nothing is needed from you.",
+    "line": 468
+   }
+  ],
+  "project_state": "The autonomous overnight RimFlow pipeline is running steadily with Pyrelands passed, Explosive Knockback finishing in-game verification after staging fixes, FlowWorks continuing thirst re-runs with its redrawn timber bridge closed, multiple pipeline and test-guard defects repaired, and active runs draining cleanly for an account switch from steven to lukas while a few owner decisions wait for Lukas."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:59:00-0800",
+ "seconds": 83.5,
+ "state": "good"
+}

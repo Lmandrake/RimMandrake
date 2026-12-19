@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0546-200749e0",
+ "record_path": "conversations/2026-11-26-0546-200749e0.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:36:39-0800",
+   "seconds": 48.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "79e3fbc97c642214c08d368e2371c072aed49f773abdbde3b206b3c419693a54",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I closed `RIMMANDRAKE_RULE_RAIDER_JUMP_PACKS_THE_SHIP_LIST_CUTS` against commit `b9dc262fd4`. Nothing was left for this run to build, because the design call was already made and recorded.\", \"line\": 188}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Workshop Pipeline Shape stage run\",\n  \"FlowWorks raider jump pack ruling\",\n  \"Star Wars Cherry Picker cut list\",\n  \"Blackstar Mandalorian jetpack assignment\",\n  \"Ledger item check and closure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RULE_RAIDER_JUMP_PACKS_THE_SHIP_LIST_CUTS.det (your cwd).\",\n  \"line\": 103\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The design call is already settled. I'm checking that the item's test passes, then I'll close the item.\",\n   \"line\": 182\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed `RIMMANDRAKE_RULE_RAIDER_JUMP_PACKS_THE_SHIP_LIST_CUTS` against commit `b9dc262fd4`. Nothing was left for this run to build, because the design call was already made and recorded.\",\n   \"line\": 188\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Still untested:** live generation of Blackstar pawns to see the jetpack worn, which needs a cold load, and any live raid, because raid tests are paused.\",\n   \"line\": 194\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in its Stage 3 offline build with raider jump-gear changes deferred to 0.2.0 (whose offline checks still fail as expected), Blackstar Star Wars jetpacks are committed on origin/main but not yet live-tested while raid tests are paused, and detached pipeline helpers are clearing already-settled ledger items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d8c2eca8c92c910d8c73c14b75438dceb4cf66f74c5243cfda55134e9f2b418f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I closed `RIMMANDRAKE_RULE_RAIDER_JUMP_PACKS_THE_SHIP_LIST_CUTS` against commit `b9dc262fd4`. Nothing was left for this run to build, because the design call was already made and recorded.",
+    "line": 188
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Workshop Pipeline Shape stage run",
+   "FlowWorks raider jump pack ruling",
+   "Star Wars Cherry Picker cut list",
+   "Blackstar Mandalorian jetpack assignment",
+   "Ledger item check and closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RULE_RAIDER_JUMP_PACKS_THE_SHIP_LIST_CUTS.det (your cwd).",
+   "line": 103
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The design call is already settled. I'm checking that the item's test passes, then I'll close the item.",
+    "line": 182
+   },
+   {
+    "who": "agent",
+    "text": "I closed `RIMMANDRAKE_RULE_RAIDER_JUMP_PACKS_THE_SHIP_LIST_CUTS` against commit `b9dc262fd4`. Nothing was left for this run to build, because the design call was already made and recorded.",
+    "line": 188
+   },
+   {
+    "who": "agent",
+    "text": "- **Still untested:** live generation of Blackstar pawns to see the jetpack worn, which needs a cold load, and any live raid, because raid tests are paused.",
+    "line": 194
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in its Stage 3 offline build with raider jump-gear changes deferred to 0.2.0 (whose offline checks still fail as expected), Blackstar Star Wars jetpacks are committed on origin/main but not yet live-tested while raid tests are paused, and detached pipeline helpers are clearing already-settled ledger items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:36:39-0800",
+ "seconds": 48.7,
+ "state": "good"
+}

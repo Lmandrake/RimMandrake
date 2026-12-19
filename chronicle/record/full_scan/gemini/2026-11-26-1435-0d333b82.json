@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1435-0d333b82",
+ "record_path": "conversations/2026-11-26-1435-0d333b82.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:19:10-0800",
+   "seconds": 59.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1fed8f0e23f1910168d69449944a68fffca1ef97934da0a06f4b93fcdb927ea2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Brief written; landing it, then advancing the mod to his walk.\", \"line\": 87},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Everything read; filing the one ticket (walk save shows none of 0.2.0's new throws), then writing the brief.\", \"line\": 73},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Explosive Knockback 0.2.0 now has its walk brief and is at Stage 8, His live walk. The item is closed, and everything is published to origin/main.\", \"line\": 98}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Explosive Knockback 0.2.0 walk brief\",\n  \"Stage 8 maturation advance\",\n  \"walk save missing new throws\",\n  \"build match and live file verification\",\n  \"station look-label discrepancy\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found that he walked 0.1.0 on 2026-11-24; checking why the look labels call every station new.\",\n   \"line\": 59\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Explosive Knockback 0.2.0 now has its walk brief and is at Stage 8, His live walk. The item is closed, and everything is published to origin/main.\",\n   \"line\": 98\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I recommend restaging the save on a free game before he is told the walk is ready. This run was not allowed to take the bridge, so I could not do it.\",\n   \"line\": 102\n  }\n ],\n \"project_state\": \"Explosive Knockback 0.2.0 has passed all 65 build-match checks and advanced to Stage 8 (His live walk) with its walk brief published, though its walk save still contains only the 16 stations from 0.1.0 and awaits a Conductor decision on whether to restage it to show the new throws.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5966ebc3475a9be53f9767e838b41200c453e54e6155cacdb997ef84ef16275f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Brief written; landing it, then advancing the mod to his walk.",
+    "line": 87
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Everything read; filing the one ticket (walk save shows none of 0.2.0's new throws), then writing the brief.",
+    "line": 73
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Explosive Knockback 0.2.0 now has its walk brief and is at Stage 8, His live walk. The item is closed, and everything is published to origin/main.",
+    "line": 98
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback 0.2.0 walk brief",
+   "Stage 8 maturation advance",
+   "walk save missing new throws",
+   "build match and live file verification",
+   "station look-label discrepancy"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found that he walked 0.1.0 on 2026-11-24; checking why the look labels call every station new.",
+    "line": 59
+   },
+   {
+    "who": "agent",
+    "text": "Explosive Knockback 0.2.0 now has its walk brief and is at Stage 8, His live walk. The item is closed, and everything is published to origin/main.",
+    "line": 98
+   },
+   {
+    "who": "agent",
+    "text": "I recommend restaging the save on a free game before he is told the walk is ready. This run was not allowed to take the bridge, so I could not do it.",
+    "line": 102
+   }
+  ],
+  "project_state": "Explosive Knockback 0.2.0 has passed all 65 build-match checks and advanced to Stage 8 (His live walk) with its walk brief published, though its walk save still contains only the 16 stations from 0.1.0 and awaits a Conductor decision on whether to restage it to show the new throws."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:19:10-0800",
+ "seconds": 59.2,
+ "state": "good"
+}

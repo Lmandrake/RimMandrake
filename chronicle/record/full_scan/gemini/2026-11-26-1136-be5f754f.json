@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1136-be5f754f",
+ "record_path": "conversations/2026-11-26-1136-be5f754f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:09:19-0800",
+   "seconds": 73.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4b7c8b7f696a51daa17c6deb57e9dc94daf188b03e0b45c5c3a00743decf2f49",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"All ten red runs are recorded again. Still owed: the T_LANDING red run once the census reader is done, then the certificate run. First I check that the plants left no trace in Source:\",\n      \"line\": 915\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The census is still running after about two hours. I'm near the context ceiling, so I'll save state for a fresh segment, which can re-attach to the job by name.\",\n      \"line\": 957\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"ExplosiveKnockback 0.3.0 now passes every Stage 3 exit test: both new bars are built offline and the certificate passes. I'm ending this segment near the context ceiling, and a fresh segment picks up the rest.\",\n      \"line\": 965\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback Stage 3 offline build\",\n    \"rerun_relation.py over-rerun bug fix\",\n    \"Landing impact persistence across reload\",\n    \"Smoke and soot handoff to Ignition\",\n    \"Stage 3 certificate and mutation census\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both Lukas turns are program-written launcher briefs for a detached helper (initial launch brief at line 12 and resumed ledger brief at line 217).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I sent ExplosiveKnockback back to its next in-game visit. Only 16 checks need to rerun there, down from 64. Visit 2 found no mod fault, no bar left undecided, and nothing that needs Mandrake.\",\n      \"line\": 201\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The pre-push art guard refused the texture deletions, because art leaves only through the art ledger. Looking for the ledger's removal verb:\",\n      \"line\": 873\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"ExplosiveKnockback 0.3.0 now passes every Stage 3 exit test: both new bars are built offline and the certificate passes. I'm ending this segment near the context ceiling, and a fresh segment picks up the rest.\",\n      \"line\": 965\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback had its rerun-relation over-trigger fixed to advance past visit 2 and then completed its 0.3.0 Stage 3 offline build and 57-bar certificate, leaving a long-running game-side mutation census and the live test plan for the next resumed segment.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "67f7eccb18795c5ed35a3d63eba16ca38452ba49b3f7f5c32e950567cfb86b3a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All ten red runs are recorded again. Still owed: the T_LANDING red run once the census reader is done, then the certificate run. First I check that the plants left no trace in Source:",
+    "line": 915
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The census is still running after about two hours. I'm near the context ceiling, so I'll save state for a fresh segment, which can re-attach to the job by name.",
+    "line": 957
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "ExplosiveKnockback 0.3.0 now passes every Stage 3 exit test: both new bars are built offline and the certificate passes. I'm ending this segment near the context ceiling, and a fresh segment picks up the rest.",
+    "line": 965
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 35,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback Stage 3 offline build",
+   "rerun_relation.py over-rerun bug fix",
+   "Landing impact persistence across reload",
+   "Smoke and soot handoff to Ignition",
+   "Stage 3 certificate and mutation census"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-written launcher briefs for a detached helper (initial launch brief at line 12 and resumed ledger brief at line 217).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I sent ExplosiveKnockback back to its next in-game visit. Only 16 checks need to rerun there, down from 64. Visit 2 found no mod fault, no bar left undecided, and nothing that needs Mandrake.",
+    "line": 201
+   },
+   {
+    "who": "agent",
+    "text": "The pre-push art guard refused the texture deletions, because art leaves only through the art ledger. Looking for the ledger's removal verb:",
+    "line": 873
+   },
+   {
+    "who": "agent",
+    "text": "ExplosiveKnockback 0.3.0 now passes every Stage 3 exit test: both new bars are built offline and the certificate passes. I'm ending this segment near the context ceiling, and a fresh segment picks up the rest.",
+    "line": 965
+   }
+  ],
+  "project_state": "ExplosiveKnockback had its rerun-relation over-trigger fixed to advance past visit 2 and then completed its 0.3.0 Stage 3 offline build and 57-bar certificate, leaving a long-running game-side mutation census and the live test plan for the next resumed segment."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:09:19-0800",
+ "seconds": 73.6,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0830-f74e0b7e",
+ "record_path": "conversations/2026-11-26-0830-f74e0b7e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:51:02-0800",
+   "seconds": 67.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "43408ddf35212f9a2e6e2fdeef31480459d5a1a4737a35d8dacb89224b5a9a94",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- `Item()` now forbids each scene's good, so free colonists don't haul it. pawn_arc's stack and pit_goods_fetch's two stacks stay haulable, because a haul is what those scenes test.\", \"line\": 300},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A fifth job, `J20261126T095128Z-b3d8ef`, read INVALID DEPLOY (stale companion DLL) and did not run.\", \"line\": 279},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**Cause:** for sightings 1 and 2, a colonist of the stage save picked up the scene's good with a haul job. That is a staging fault, not the mod. `Item()` placed goods unforbidden.\", \"line\": 295}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Explosive Knockback long batch hunt\",\n  \"SteveDesktop test lane execution\",\n  \"colonist hauling staging fault\",\n  \"forbidding staged scene goods\",\n  \"rimflow item wait and publish\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_HUNT_KNOCKBACK_GOOD_UNMOVED_LONG_BATCH_THREE_SIGHTINGS.det (your cwd).\",\n  \"line\": 139\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both Arch games are held by other runs (ArchBig by visit 2, ArchSmall by a rope-bridge look). I'm checking whether the SteveDesktop test lane can take a long batch on the proof build.\",\n   \"line\": 222\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Cause:** for sightings 1 and 2, a colonist of the stage save picked up the scene's good with a haul job. That is a staging fault, not the mod. `Item()` placed goods unforbidden.\",\n   \"line\": 295\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- The fixed batches 3 and 4 had no haul sightings, but only 1 of the 2 unfixed lane batches had any, so that is not proof. I'd put the fix removing the cause at about 65%.\",\n   \"line\": 302\n  }\n ],\n \"project_state\": \"Explosive Knockback 0.2.0 is undergoing automated in-game acceptance testing across multiple game instances and a remote test lane, with an intermittent missing-goods hunt now diagnosed as a scene-staging hauling bug and patched pending Conductor review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "412d5095d2d5924988d13ed6d38773ee3815729b230cc02b4f176f4f5d6bcb73",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- `Item()` now forbids each scene's good, so free colonists don't haul it. pawn_arc's stack and pit_goods_fetch's two stacks stay haulable, because a haul is what those scenes test.",
+    "line": 300
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A fifth job, `J20261126T095128Z-b3d8ef`, read INVALID DEPLOY (stale companion DLL) and did not run.",
+    "line": 279
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Cause:** for sightings 1 and 2, a colonist of the stage save picked up the scene's good with a haul job. That is a staging fault, not the mod. `Item()` placed goods unforbidden.",
+    "line": 295
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 75,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback long batch hunt",
+   "SteveDesktop test lane execution",
+   "colonist hauling staging fault",
+   "forbidding staged scene goods",
+   "rimflow item wait and publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_HUNT_KNOCKBACK_GOOD_UNMOVED_LONG_BATCH_THREE_SIGHTINGS.det (your cwd).",
+   "line": 139
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both Arch games are held by other runs (ArchBig by visit 2, ArchSmall by a rope-bridge look). I'm checking whether the SteveDesktop test lane can take a long batch on the proof build.",
+    "line": 222
+   },
+   {
+    "who": "agent",
+    "text": "**Cause:** for sightings 1 and 2, a colonist of the stage save picked up the scene's good with a haul job. That is a staging fault, not the mod. `Item()` placed goods unforbidden.",
+    "line": 295
+   },
+   {
+    "who": "agent",
+    "text": "- The fixed batches 3 and 4 had no haul sightings, but only 1 of the 2 unfixed lane batches had any, so that is not proof. I'd put the fix removing the cause at about 65%.",
+    "line": 302
+   }
+  ],
+  "project_state": "Explosive Knockback 0.2.0 is undergoing automated in-game acceptance testing across multiple game instances and a remote test lane, with an intermittent missing-goods hunt now diagnosed as a scene-staging hauling bug and patched pending Conductor review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:51:02-0800",
+ "seconds": 67.2,
+ "state": "good"
+}

@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1014-a933ee80",
+ "record_path": "conversations/2026-11-26-1014-a933ee80.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:02:25-0800",
+   "seconds": 58.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a53c124a3a6f0b424ce8daf924c55005aa34b7de846491369a9fdcc8bb378b4b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, this onboarding run of the six old pipeline:bridge tickets is finished. Every ticket has an outcome and none needed new code. Along the way I found and fixed the defect that had sent four of them back to me today.\",\n      \"line\": 109\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Publishing is slow; meanwhile writing the red test for the refusal-clearing defect.\",\n      \"line\": 68\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I wrote the test first and saw it fail before the fix and pass after. The two test files that cover this code pass, and the 223 checks that `./publish` runs passed.\",\n      \"line\": 111\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"pipeline:bridge ticket triage\",\n    \"work bundle refusal defect fix\",\n    \"stale and blocked ticket cleanup\",\n    \"routing check re-level to Conductor\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Step A results: lead ticket is a duplicate of a done item; CONDPROBES_WIDEN is a dead Lightspeed-era ticket; the other four still have the same blockers as yesterday. Applying the outcomes now.\",\n      \"line\": 61\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Publishing is slow; meanwhile writing the red test for the refusal-clearing defect.\",\n      \"line\": 68\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, this onboarding run of the six old pipeline:bridge tickets is finished. Every ticket has an outcome and none needed new code. Along the way I found and fixed the defect that had sent four of them back to me today.\",\n      \"line\": 109\n    }\n  ],\n  \"project_state\": \"The project is running Conductor-dispatched detached helper bundles to triage legacy pipeline:bridge tickets after moving to bridge v2 and retiring Lightspeed, while full-mod-list checks wait for the integration phase and raid tests remain paused.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3e1d25f0a3902da0c68e4d2005161749d7a7d154475e56e0303efd81bb33d7c5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Mandrake, this onboarding run of the six old pipeline:bridge tickets is finished. Every ticket has an outcome and none needed new code. Along the way I found and fixed the defect that had sent four of them back to me today.",
+    "line": 109
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publishing is slow; meanwhile writing the red test for the refusal-clearing defect.",
+    "line": 68
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I wrote the test first and saw it fail before the fix and pass after. The two test files that cover this code pass, and the 223 checks that `./publish` runs passed.",
+    "line": 111
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "pipeline:bridge ticket triage",
+   "work bundle refusal defect fix",
+   "stale and blocked ticket cleanup",
+   "routing check re-level to Conductor"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Step A results: lead ticket is a duplicate of a done item; CONDPROBES_WIDEN is a dead Lightspeed-era ticket; the other four still have the same blockers as yesterday. Applying the outcomes now.",
+    "line": 61
+   },
+   {
+    "who": "agent",
+    "text": "Publishing is slow; meanwhile writing the red test for the refusal-clearing defect.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, this onboarding run of the six old pipeline:bridge tickets is finished. Every ticket has an outcome and none needed new code. Along the way I found and fixed the defect that had sent four of them back to me today.",
+    "line": 109
+   }
+  ],
+  "project_state": "The project is running Conductor-dispatched detached helper bundles to triage legacy pipeline:bridge tickets after moving to bridge v2 and retiring Lightspeed, while full-mod-list checks wait for the integration phase and raid tests remain paused."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:02:25-0800",
+ "seconds": 58.8,
+ "state": "good"
+}

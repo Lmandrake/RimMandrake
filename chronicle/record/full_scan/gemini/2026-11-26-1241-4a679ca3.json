@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1241-4a679ca3",
+ "record_path": "conversations/2026-11-26-1241-4a679ca3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:15:21-0800",
+   "seconds": 49.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e125e33beae4a0806da2e78166e6b08fe07e9e19a98c1b4938210db7e10d2710",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **My duplicate:** I wrote the same fix test-first, with 8 checks red on the parent and green on the fix. `./publish` then hit a conflict with 5e761517ad, so I dropped my local commit on my two paths only. Nothing of mine landed, and the clone is level with origin/main.\",\n      \"line\": 85\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Publish hit a conflict: someone else changed `list_dispatch.py` on origin. Looking at their change.\",\n      \"line\": 56\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Incident `timers-20261126120912` is fixed. The `rm-list-dispatch` tick is running again [measured]: the 04:58 PST tick finished at 05:00 PST with Result=success, and the unit now reads inactive.\",\n      \"line\": 81\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"rm-list-dispatch crash incident\",\n    \"KeyError model on hold rows\",\n    \"duplicate fix and publish conflict\",\n    \"RimFlow Conductor incident response\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795696899]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Working the `rm-list-dispatch` incident: the tick still dies with KeyError 'model' at 04:40 PST, even though the 02:13 fix is in the dispatch clone. I am reproducing it with a dry decide.\",\n      \"line\": 30\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Another run already landed the same fix, more broadly: 5e761517ad at origin, which holds every non-launch row. I drop my duplicate local commit and check the live unit.\",\n      \"line\": 62\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Incident `timers-20261126120912` is fixed. The `rm-list-dispatch` tick is running again [measured]: the 04:58 PST tick finished at 05:00 PST with Result=success, and the unit now reads inactive.\",\n      \"line\": 81\n    }\n  ],\n  \"project_state\": \"The RimFlow agent pipeline's automated list-dispatch timer had been crashing every tick for several hours on a missing model key, until a parallel agent run landed a broader fix that restored clean ticks while the Conductor verified and closed out the incident.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1da1062de3eb6586084c3a51dc326fe4b9ddf5a7a95c8c6af87017a6c44d666f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **My duplicate:** I wrote the same fix test-first, with 8 checks red on the parent and green on the fix. `./publish` then hit a conflict with 5e761517ad, so I dropped my local commit on my two paths only. Nothing of mine landed, and the clone is level with origin/main.",
+    "line": 85
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish hit a conflict: someone else changed `list_dispatch.py` on origin. Looking at their change.",
+    "line": 56
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Incident `timers-20261126120912` is fixed. The `rm-list-dispatch` tick is running again [measured]: the 04:58 PST tick finished at 05:00 PST with Result=success, and the unit now reads inactive.",
+    "line": 81
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "rm-list-dispatch crash incident",
+   "KeyError model on hold rows",
+   "duplicate fix and publish conflict",
+   "RimFlow Conductor incident response"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795696899]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Working the `rm-list-dispatch` incident: the tick still dies with KeyError 'model' at 04:40 PST, even though the 02:13 fix is in the dispatch clone. I am reproducing it with a dry decide.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "Another run already landed the same fix, more broadly: 5e761517ad at origin, which holds every non-launch row. I drop my duplicate local commit and check the live unit.",
+    "line": 62
+   },
+   {
+    "who": "agent",
+    "text": "Incident `timers-20261126120912` is fixed. The `rm-list-dispatch` tick is running again [measured]: the 04:58 PST tick finished at 05:00 PST with Result=success, and the unit now reads inactive.",
+    "line": 81
+   }
+  ],
+  "project_state": "The RimFlow agent pipeline's automated list-dispatch timer had been crashing every tick for several hours on a missing model key, until a parallel agent run landed a broader fix that restored clean ticks while the Conductor verified and closed out the incident."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:15:21-0800",
+ "seconds": 49.6,
+ "state": "good"
+}

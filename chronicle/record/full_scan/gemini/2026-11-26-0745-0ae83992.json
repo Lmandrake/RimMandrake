@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0745-0ae83992",
+ "record_path": "conversations/2026-11-26-0745-0ae83992.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:44:54-0800",
+   "seconds": 73.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fb3cd3c03f8482ee612731a54cd9103b4af77c68fc5752f2d092f3f42b7c66a7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- **Host runs:** on SteveDesktop the run launches with a new `./pipe bundle --onboard` flag. Without it, the existing age filter would leave every old ticket out. The run's own sort and red-check steps do that filtering instead.\",\n      \"line\": 474\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Tests are red on the base (23 failures in the bundle selftest, plus the list-shape one). Recording the red run, then writing the code.\",\n      \"line\": 339\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"`./publish` refused: `selftest_guiding_prose.py` timed out (a 120 s hang guard on a nested publish). Running it here to see if my change or the machine load caused it.\",\n      \"line\": 401\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The route is built and running. The timed lane started the first onboarding run by itself at 12:58 AM PST, and both items are closed at `5fa5ae8a34`.\",\n      \"line\": 458\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Onboarding old tickets by home\",\n    \"Workshop Pipeline work bundles\",\n    \"Automated lane dispatch rules\",\n    \"Planted-fault mutation testing\",\n    \"Live verification on SteveDesktop\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ONBOARD_OLD_TICKETS_BY_HOME_SHAPED_SINGLY_TODAY.det (your cwd).\",\n    \"line\": 192\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 16 planted faults go red. Renewing my lease, then running the neighbouring selftests.\",\n      \"line\": 380\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`./publish` refused: `selftest_guiding_prose.py` timed out (a 120 s hang guard on a nested publish). Running it here to see if my change or the machine load caused it.\",\n      \"line\": 401\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The route is built and running. The timed lane started the first onboarding run by itself at 12:58 AM PST, and both items are closed at `5fa5ae8a34`.\",\n      \"line\": 458\n    }\n  ],\n  \"project_state\": \"The project has a large backlog of older unshaped Rimflow tickets and an active multi-machine Workshop and Maturation Pipeline that now automatically dispatches per-home onboarding work bundles to SteveDesktop, while game-needs homes remain held off and the new mod road-back and restart paths have not yet run live.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "32febaf5fe65efb2e6fffcdc69a31b619742d5e6b686a1f7a1f0deaf5ae65b1f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Host runs:** on SteveDesktop the run launches with a new `./pipe bundle --onboard` flag. Without it, the existing age filter would leave every old ticket out. The run's own sort and red-check steps do that filtering instead.",
+    "line": 474
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Tests are red on the base (23 failures in the bundle selftest, plus the list-shape one). Recording the red run, then writing the code.",
+    "line": 339
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`./publish` refused: `selftest_guiding_prose.py` timed out (a 120 s hang guard on a nested publish). Running it here to see if my change or the machine load caused it.",
+    "line": 401
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The route is built and running. The timed lane started the first onboarding run by itself at 12:58 AM PST, and both items are closed at `5fa5ae8a34`.",
+    "line": 458
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Onboarding old tickets by home",
+   "Workshop Pipeline work bundles",
+   "Automated lane dispatch rules",
+   "Planted-fault mutation testing",
+   "Live verification on SteveDesktop"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ONBOARD_OLD_TICKETS_BY_HOME_SHAPED_SINGLY_TODAY.det (your cwd).",
+   "line": 192
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 16 planted faults go red. Renewing my lease, then running the neighbouring selftests.",
+    "line": 380
+   },
+   {
+    "who": "agent",
+    "text": "`./publish` refused: `selftest_guiding_prose.py` timed out (a 120 s hang guard on a nested publish). Running it here to see if my change or the machine load caused it.",
+    "line": 401
+   },
+   {
+    "who": "agent",
+    "text": "The route is built and running. The timed lane started the first onboarding run by itself at 12:58 AM PST, and both items are closed at `5fa5ae8a34`.",
+    "line": 458
+   }
+  ],
+  "project_state": "The project has a large backlog of older unshaped Rimflow tickets and an active multi-machine Workshop and Maturation Pipeline that now automatically dispatches per-home onboarding work bundles to SteveDesktop, while game-needs homes remain held off and the new mod road-back and restart paths have not yet run live."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:44:54-0800",
+ "seconds": 73.9,
+ "state": "good"
+}
