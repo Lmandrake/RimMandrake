@@ -98,8 +98,13 @@ case(len(quiet) == 48 and not loud and not blind,
      "quiet day 2026-11-12: %d readings, %d alarms, %d not MEASURED" % (len(quiet), len(loud), len(blind)),
      (loud[:3], blind[:3]))
 
-# 5. a reserved account's burn is not the fleet's: reserve the account burning most at 00:10, and the burn drops by it
+# 5. a reserved account's burn is not the fleet's: reserve the account burning most at 00:10, and the burn drops to the
+#    other accounts' rate; reserve every burning account with an idle fleet on system, and neither fleet_stop_h nor
+#    system's moved_runway draws down (and FLEET_STOP_NEAR does not fire)
 _pts, _al, m5 = at(t3)
+ff5 = RULES["fleet_fit"]
+short5 = {"window_h": ff5["short_window_h"], "slope_min_points": ff5["slope_min_points"],
+          "slope_min_span_h": ff5["slope_min_span_h"]}
 slopes = {n: SA.slope(n, r["week_resets_at"], t3, {"fit": RULES["accounts_fit"]})[0] for n, r in m5.items()}
 hot = max((n for n in slopes if slopes[n]), key=lambda n: slopes[n])
 reserved_plan = {**PLAN, "steps": [{"name": hot + ".T99", "use": hot, "leave": 100, "why": "selftest reservation"}]
@@ -107,9 +112,29 @@ reserved_plan = {**PLAN, "steps": [{"name": hot + ".T99", "use": hot, "leave": 1
 base = OW.fleet_readings(m5, LIVE, t3, RULES, SA.slope, PLAN)["accounts.fleet_burn_pct_h"]
 res5 = OW.fleet_readings(m5, LIVE, t3, RULES, SA.slope, reserved_plan)["accounts.fleet_burn_pct_h"]
 how5 = str((res5.get("x") or {}).get("rate_from"))
-case(res5["v"] < base["v"] and "%s %.2f" % (hot, slopes[hot]) not in how5 and "reserved" in how5,
-     "reserved %s (slope %.2f) leaves the fleet burn: %s -> %s" % (hot, slopes[hot], base["v"], res5["v"]),
-     (base, res5))
+exp_res = round(max(
+    sum(b for n, r in m5.items() if n != hot
+        for b in (SA.slope(n, r["week_resets_at"], t3, {"fit": fit})[0],) if b is not None)
+    for fit in (short5, RULES["accounts_fit"])
+), 3)
+burning = [n for n, r in sorted(m5.items()) if n != "system" and any(
+    (SA.slope(n, r["week_resets_at"], t3, {"fit": fit})[0] or 0) > 0 for fit in (short5, RULES["accounts_fit"]))]
+only_res_plan = {**PLAN, "steps": [{"name": n + ".T99", "use": n, "leave": 100, "why": "selftest reservation"}
+                                   for n in burning] + [s for s in PLAN["steps"] if s["use"] not in burning]}
+m_idle = {**m5, "system": {**m5["system"], "week_pct_left": 15.0, "week_pct_used": 85.0}}
+pts5 = OW.fleet_readings(m_idle, "system", t3, RULES, SA.slope, only_res_plan)
+al5 = [f for f in OW.andon(pts5, {}, {}, RULES, t3) if f.get("tag") == "FLEET_STOP_NEAR" and f.get("alarm")]
+burn5, stop5, sys5 = (pts5["accounts.fleet_burn_pct_h"], pts5["accounts.fleet_stop_h"],
+                      pts5["accounts.system.moved_runway"])
+case(res5["m"] == "MEASURED" and res5["v"] < base["v"] and abs(res5["v"] - exp_res) <= 0.002
+     and "%s %.2f" % (hot, slopes[hot]) not in how5 and "reserved" in how5
+     and burn5["m"] == "MEASURED" and burn5["v"] == 0.0
+     and stop5["m"] == "MEASURED" and stop5["v"] == float(ff5["horizon_h"])
+     and sys5["m"] == "MEASURED" and sys5["v"] == 10.0 and not al5,
+     "reserved %s (slope %.2f) leaves the fleet burn (%s -> %s, exp %s) and reserved-only burn leaves idle system "
+     "at stop_h=%s, moved_runway=%s, alarms=%d" % (
+         hot, slopes[hot], base["v"], res5["v"], exp_res, stop5.get("v"), sys5.get("v"), len(al5)),
+     (base, res5, burn5, stop5, sys5, al5))
 
 print("%d of %d" % (sum(RESULTS), len(RESULTS)))
 sys.exit(0 if all(RESULTS) and len(RESULTS) == 5 else 1)
