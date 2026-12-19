@@ -15,6 +15,7 @@ HISTORY = ("design/RimMandrake/mod_audit/", "design/RimMandrake/gpt_reviews/", "
            "infrastructure/state/items/VAULT_DUNGEON_BUILD_1.md", "infrastructure/state/items/ASSAILANT_WARLAB_BUILD_MERGE.md",
            "src/RimMandrake/Utils/warlab_merge_check.py",
            "design/RimMandrake/designer_codex_2026-11-09/", "design/RimMandrake/pipeline_sleepers_census_2026-11-15.tsv",
+           "design/specs/2026-12-09-old-blocked-items/proposal.md",
            "conversations/", "infrastructure/state/handoffs/", "infrastructure/state/reconcile_manifest_2026-10-07.md",
            f"infrastructure/state/items/{OWNER}.md")  # the last only names where its folded build came from
 RECORD = ROOT / "infrastructure/state/delegated/2026-11-01/warlab_merge_gate_order.json"
