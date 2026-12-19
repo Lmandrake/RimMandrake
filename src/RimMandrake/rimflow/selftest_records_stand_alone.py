@@ -61,36 +61,53 @@ def t_fixed_list_field_rejects_coined_value():
         "UNIT: a.py::t_x | checks enum | RED FIRST: maybe" if ln.startswith("UNIT:") else ln
         for ln in BASE_RESULT
     )
-    errs = "\n".join(JR.check_text(bad_result))
+    errs_list = JR.check_text(bad_result)
+    errs = "\n".join(errs_list)
     check("STATUS" in errs and "DONE" in errs and "LEFT OPEN" in errs and "BLOCKED" in errs,
           f"result STATUS coined error missing allowed values: {errs!r}")
     check("FRESH READ" in errs and "SEALED" in errs and "NOT RUN:" in errs,
           f"result FRESH READ coined error missing allowed starts: {errs!r}")
-    check("UNIT" in errs and "RED FIRST" in errs,
-          f"result UNIT RED FIRST coined error missing repair: {errs!r}")
+    unit_errs = [e for e in errs_list if "UNIT" in e]
+    unit_joined = "\n".join(unit_errs)
+    check("RED FIRST" in unit_joined and "yes" in unit_joined and "no," in unit_joined,
+          f"result UNIT RED FIRST coined error missing allowed values: {unit_errs!r}")
     check(JR.check_text("\n".join(BASE_RESULT)) == [], "valid result must stay green")
 
     # handoff: coined writer, kind, outcome, reason, about prefix
-    errs_h = "\n".join(JR.check_record("handoff", {
+    errs_h_list = JR.check_record("handoff", {
         "writer": "made_up_writer", "kind": "made_up_kind", "outcome": "sorta_ok",
         "reason": "made_up_reason", "about": "mystery:1", "ticket": "none",
-    }))
-    for field in ("writer", "kind", "outcome", "reason", "about"):
-        check(field in errs_h.lower(), f"handoff coined {field} not reported: {errs_h!r}")
+    })
+    for field, bad_val, allowed_sample in (
+        ("writer", "made_up_writer", "whole_jobs"),
+        ("kind", "made_up_kind", "job ended: done"),
+        ("outcome", "sorta_ok", "done"),
+        ("reason", "made_up_reason", "fix-unknown"),
+        ("about", "mystery:1", "run"),
+    ):
+        matched = [e for e in errs_h_list if field in e.lower() and bad_val in e]
+        check(bool(matched) and any(allowed_sample in e for e in matched),
+              f"handoff coined {field} missing allowed value {allowed_sample!r}: {errs_h_list!r}")
     ok_h = JR.check_record("handoff", {
         "writer": "whole_jobs", "kind": "job ended: done", "outcome": "done",
         "reason": "-", "about": "run:rm-gemini-job-1", "ticket": "none",
     })
     check(ok_h == [], f"valid handoff must stay green, got {ok_h!r}")
 
-    # end record: coined outcome and ended_by
-    errs_e = "\n".join(JR.check_record("end", {
+    # end record: coined outcome, ended_by, and LEFT OPEN
+    errs_e_list = JR.check_record("end", {
         "writer": "detached_helper", "kind": "run ended: success", "outcome": "goodish",
         "reason": "-", "about": "run:rm-detached-1", "ticket": "none",
         "evidence": "run:rm-detached-1; ended by: cosmic_ray; LEFT OPEN: maybe",
-    }))
-    check("outcome" in errs_e.lower() and "ended by" in errs_e.lower() and "left open" in errs_e.lower(),
-          f"end record coined values not reported: {errs_e!r}")
+    })
+    for field, bad_val, allowed_samples in (
+        ("outcome", "goodish", ("done", "failed")),
+        ("ended by", "cosmic_ray", ("the system", "done")),
+        ("left open", "maybe", ("yes", "no")),
+    ):
+        matched = [e for e in errs_e_list if field in e.lower() and bad_val in e]
+        check(bool(matched) and all(any(s in e for e in matched) for s in allowed_samples),
+              f"end record coined {field} missing allowed values {allowed_samples!r}: {errs_e_list!r}")
 
     # status_line: coined decision/state fails; live list_dispatch decisions, codex_lane/gemini_lane states, and work_router statuses stay green
     for lane, sample in (
@@ -152,6 +169,17 @@ def t_free_text_passes_guiding_prose_at_writer():
         joined = "\n".join(faults).lower()
         check(expected_kind in joined and "repair" in joined,
               f"check_free_text({phrase!r}) must report {expected_kind} with repair, got {faults!r}")
+        for field_label, bad_line in (
+            ("SUMMARY", f"SUMMARY: {phrase}"),
+            ("IF IT BREAKS", f"IF IT BREAKS: {phrase} | LOOK AT: src/RimMandrake/rimflow/job_result.py"),
+        ):
+            bad_doc = "\n".join(
+                bad_line if ln.startswith(f"{field_label}:") else ln for ln in BASE_RESULT
+            )
+            doc_faults = JR.check_text(bad_doc)
+            doc_joined = "\n".join(doc_faults).lower()
+            check(expected_kind in doc_joined and "repair" in doc_joined,
+                  f"check_text({field_label}, {phrase!r}) must report {expected_kind} with repair, got {doc_faults!r}")
 
     good_phrases = [
         "The clone is behind origin/main.",
@@ -161,6 +189,7 @@ def t_free_text_passes_guiding_prose_at_writer():
     for phrase in good_phrases:
         faults = JR.check_free_text(phrase, label="SUMMARY")
         check(faults == [], f"check_free_text({phrase!r}) must stay green, got {faults!r}")
+    check(JR.check_text("\n".join(BASE_RESULT)) == [], "check_text standalone result must stay green")
 
     def component_records(phrase):
         return (
@@ -238,6 +267,17 @@ def t_failed_reading_writes_not_read_with_plain_cause():
     )
     check(any("COULD NOT LOOK" in e for e in JR.check_text(summary_bad)),
           f"COULD NOT LOOK in SUMMARY must fail check_text: {JR.check_text(summary_bad)!r}")
+    empty_nr_result = "\n".join(
+        "CHANGED: NOT READ:" if ln.startswith("CHANGED:") else ln for ln in BASE_RESULT
+    )
+    errs_empty_result = JR.check_text(empty_nr_result)
+    check(any("NOT READ" in e for e in errs_empty_result),
+          f"empty NOT READ: on CHANGED must fail check_text: {errs_empty_result!r}")
+    valid_nr_result = "\n".join(
+        "CHANGED: NOT READ: the clone is behind origin" if ln.startswith("CHANGED:") else ln for ln in BASE_RESULT
+    )
+    check(JR.check_text(valid_nr_result) == [],
+          f"valid NOT READ: on CHANGED must stay green in check_text: {JR.check_text(valid_nr_result)!r}")
 
     # Component record checks reject mid-field COULD NOT LOOK and empty NOT READ:, while valid NOT READ: stays green.
     component_nr_cases = (
