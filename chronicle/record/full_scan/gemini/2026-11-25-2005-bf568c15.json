@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-2005-bf568c15",
+ "record_path": "conversations/2026-11-25-2005-bf568c15.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:00:39-0800",
+   "seconds": 84.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ca8789c3615815facc2f8e2393e4c21330f604d5652855290a1e320c823c3538",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"FlowWorks 0.1.0 is now at his walk (Stage 8). I wrote the walk brief, advanced the mod, and closed the item (published as `0962ae9d42`; it is closed at that commit).\",\n   \"line\": 230\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks Stage 7 walk brief\",\n  \"Advancing FlowWorks to Stage 8\",\n  \"Maturation pipeline steward run\",\n  \"In-game visit 13 evidence audit\",\n  \"ArchBig mod list mismatch\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_FLOWWORKS_PRE_HUMAN_STAGE_RUN_FOUR.det (your cwd).\",\n  \"line\": 108\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing FlowWorks walk brief arrival 4: evidence read (visit 13 met, fix reader sound); now listing open items and checking the save.\",\n   \"line\": 186\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"FlowWorks 0.1.0 is now at his walk (Stage 8). I wrote the walk brief, advanced the mod, and closed the item (published as `0962ae9d42`; it is closed at that commit).\",\n   \"line\": 230\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"There is nothing for Mandrake to decide on a card. The ledger note is published (`17e71200ab`). Next step: run the wrong-list item so ArchBig loads the walk save on `flowworks_list`.\",\n   \"line\": 238\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 has passed all 35 in-game checks in visit 13 and been advanced to Stage 8 (the owner's walk) with walk brief arrival 4 published, though ArchBig still needs to switch back to the 20-mod flowworks_list and 23 open items (including unsorted thirst failures and a pending Conductor decision on a Stage 4 re-pin) remain tracked.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3e398940e94157c51d844b78ca8f405a312b8a71cb73f0f79813294dd5fb0053",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "FlowWorks 0.1.0 is now at his walk (Stage 8). I wrote the walk brief, advanced the mod, and closed the item (published as `0962ae9d42`; it is closed at that commit).",
+    "line": 230
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks Stage 7 walk brief",
+   "Advancing FlowWorks to Stage 8",
+   "Maturation pipeline steward run",
+   "In-game visit 13 evidence audit",
+   "ArchBig mod list mismatch"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_FLOWWORKS_PRE_HUMAN_STAGE_RUN_FOUR.det (your cwd).",
+   "line": 108
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing FlowWorks walk brief arrival 4: evidence read (visit 13 met, fix reader sound); now listing open items and checking the save.",
+    "line": 186
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks 0.1.0 is now at his walk (Stage 8). I wrote the walk brief, advanced the mod, and closed the item (published as `0962ae9d42`; it is closed at that commit).",
+    "line": 230
+   },
+   {
+    "who": "agent",
+    "text": "There is nothing for Mandrake to decide on a card. The ledger note is published (`17e71200ab`). Next step: run the wrong-list item so ArchBig loads the walk save on `flowworks_list`.",
+    "line": 238
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 has passed all 35 in-game checks in visit 13 and been advanced to Stage 8 (the owner's walk) with walk brief arrival 4 published, though ArchBig still needs to switch back to the 20-mod flowworks_list and 23 open items (including unsorted thirst failures and a pending Conductor decision on a Stage 4 re-pin) remain tracked."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:00:39-0800",
+ "seconds": 84.9,
+ "state": "good"
+}

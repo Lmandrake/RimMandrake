@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0238-c95f9ab4",
+ "record_path": "conversations/2026-11-26-0238-c95f9ab4.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:23:22-0800",
+   "seconds": 91.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "26d2ec6f6b8d7fee983ae4e4241ab77bcde9445ca3bd8e554f2c84514601e87e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"We need you to add a new area with many complex surface deformations within a very large pit, to see if we can read complex shapes and relationships properly.\",\n   \"line\": 114\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **How it was checked:** I wrote three new checks first and saw them fail on the old code; they pass on the fix. The publish ran 217 pipeline checks and 25 tree checks, all green.\",\n   \"line\": 382\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"I can't review any more. Please work to significantly enhance this test map to expose as many explicit testing principles as FlowWorks really needs... many of them are old, coded, and strange.\",\n   \"line\": 114\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, Explosive Knockback 0.2.0 moved from the blind challenge into in-game acceptance. Nothing new needs you; your answer on the six skill moves is still open.\",\n   \"line\": 712\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 2,\n  \"coding_and_implementation\": 3,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks walkthrough and test map rebuild\",\n  \"Explosive Knockback blind challenge advancement\",\n  \"RimFlow pipeline repairs and tool fixes\",\n  \"Code-review judge calibration rule\",\n  \"Weekly Crystallize skill and role edits\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"That is end of my walkthrough for now. I must go AFK. Release the walkthrough game.\",\n  \"line\": 114\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I can't review any more. Please work to significantly enhance this test map to expose as many explicit testing principles as FlowWorks really needs... many of them are old, coded, and strange. That is end of my walkthrough for now. I must go AFK. Release the walkthrough game.\",\n   \"line\": 114\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, one run ended with a question that it wrongly sent to you. I decided it, and nothing needs you.\",\n   \"line\": 270\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, this window is at its hard context limit (415k tokens) and restarts now. Nothing is lost: every live run keeps going, and the next window gets a handover note that says what to do at each run's end.\",\n   \"line\": 748\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 failed its third walkthrough and returned to offline builds with active workers fixing water rendering and rebuilding the test map, Explosive Knockback 0.2.0 cleared blind challenges to enter in-game acceptance, and the RimFlow agent pipeline landed multiple tool, calibration, and weekly Crystallize process updates while the Conductor window cycled at its context limit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1117b23224674a19cc0b29cd391bda251b0a15510d4f7e2be5a0d88f2a9a2204",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "We need you to add a new area with many complex surface deformations within a very large pit, to see if we can read complex shapes and relationships properly.",
+    "line": 114
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **How it was checked:** I wrote three new checks first and saw them fail on the old code; they pass on the fix. The publish ran 217 pipeline checks and 25 tree checks, all green.",
+    "line": 382
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I can't review any more. Please work to significantly enhance this test map to expose as many explicit testing principles as FlowWorks really needs... many of them are old, coded, and strange.",
+    "line": 114
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, Explosive Knockback 0.2.0 moved from the blind challenge into in-game acceptance. Nothing new needs you; your answer on the six skill moves is still open.",
+    "line": 712
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 2,
+   "coding_and_implementation": 3,
+   "testing_and_debugging": 20,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks walkthrough and test map rebuild",
+   "Explosive Knockback blind challenge advancement",
+   "RimFlow pipeline repairs and tool fixes",
+   "Code-review judge calibration rule",
+   "Weekly Crystallize skill and role edits"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "That is end of my walkthrough for now. I must go AFK. Release the walkthrough game.",
+   "line": 114
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I can't review any more. Please work to significantly enhance this test map to expose as many explicit testing principles as FlowWorks really needs... many of them are old, coded, and strange. That is end of my walkthrough for now. I must go AFK. Release the walkthrough game.",
+    "line": 114
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, one run ended with a question that it wrongly sent to you. I decided it, and nothing needs you.",
+    "line": 270
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, this window is at its hard context limit (415k tokens) and restarts now. Nothing is lost: every live run keeps going, and the next window gets a handover note that says what to do at each run's end.",
+    "line": 748
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 failed its third walkthrough and returned to offline builds with active workers fixing water rendering and rebuilding the test map, Explosive Knockback 0.2.0 cleared blind challenges to enter in-game acceptance, and the RimFlow agent pipeline landed multiple tool, calibration, and weekly Crystallize process updates while the Conductor window cycled at its context limit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:23:22-0800",
+ "seconds": 91.5,
+ "state": "good"
+}

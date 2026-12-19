@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1926-234b972f",
+ "record_path": "conversations/2026-11-25-1926-234b972f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:57:23-0800",
+   "seconds": 91.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7e5b89c150cc3910a934ba6b13d25f5e8a4b303e8c9dda6e58d63efdc2aede31",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"2. **Tests:** three new selftests failed on the old code and pass now. Each of 8 planted faults turned them red, and `./publish` ran 204 pipeline checks green.\", \"line\": 284},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Wow. I was expecting to wake up to significantly fewer tickets in the Workshop Pipeline. That's... sobering and disappointing. I show Stevedesktop is barely being utilized at all right now.\", \"line\": 84},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The automatic launcher now starts one bundle per home instead of one per ticket. The fix is published at `a2c79ebfab` and the item is closed; SteveDesktop is still not fixed and is filed as the remainder.\", \"line\": 279}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 0, \"testing_and_debugging\": 0, \"pipeline\": 100, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"Work Bundle home grouping bug\",\n  \"Automatic list launcher repair\",\n  \"SteveDesktop idle bundle dispatch\",\n  \"Selftests and planted fault checks\",\n  \"Remote bundle liveness guard\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUNDLE_LIST_TICKETS_BY_HOME_TEN_OF_TWELVE_HELD_ONE.det (your cwd).\",\n  \"line\": 97\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Wow. I was expecting to wake up to significantly fewer tickets in the Workshop Pipeline. That's... sobering and disappointing. I show Stevedesktop is barely being utilized at all right now.\", \"line\": 84},\n  {\"who\": \"agent\", \"text\": \"Red on base, red on each planted fault. Now a real dry tick to time the join and see what the lane would start.\", \"line\": 241},\n  {\"who\": \"agent\", \"text\": \"The automatic launcher now starts one bundle per home instead of one per ticket. The fix is published at `a2c79ebfab` and the item is closed; SteveDesktop is still not fixed and is filed as the remainder.\", \"line\": 279}\n ],\n \"project_state\": \"The project has a large Workshop Pipeline ticket backlog where the newly added Work Bundles launcher has just been repaired to group tickets by home (verified in dry runs and selftests, with live launch awaiting free CPU slots), while automatic bundle dispatch to the idle SteveDesktop machine remains broken and filed as a follow-up ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "42af3ab8127f0e8031f25e95aad7fbee79025dcd0366839100197554a8260185",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "2. **Tests:** three new selftests failed on the old code and pass now. Each of 8 planted faults turned them red, and `./publish` ran 204 pipeline checks green.",
+    "line": 284
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Wow. I was expecting to wake up to significantly fewer tickets in the Workshop Pipeline. That's... sobering and disappointing. I show Stevedesktop is barely being utilized at all right now.",
+    "line": 84
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The automatic launcher now starts one bundle per home instead of one per ticket. The fix is published at `a2c79ebfab` and the item is closed; SteveDesktop is still not fixed and is filed as the remainder.",
+    "line": 279
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Work Bundle home grouping bug",
+   "Automatic list launcher repair",
+   "SteveDesktop idle bundle dispatch",
+   "Selftests and planted fault checks",
+   "Remote bundle liveness guard"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUNDLE_LIST_TICKETS_BY_HOME_TEN_OF_TWELVE_HELD_ONE.det (your cwd).",
+   "line": 97
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Wow. I was expecting to wake up to significantly fewer tickets in the Workshop Pipeline. That's... sobering and disappointing. I show Stevedesktop is barely being utilized at all right now.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "Red on base, red on each planted fault. Now a real dry tick to time the join and see what the lane would start.",
+    "line": 241
+   },
+   {
+    "who": "agent",
+    "text": "The automatic launcher now starts one bundle per home instead of one per ticket. The fix is published at `a2c79ebfab` and the item is closed; SteveDesktop is still not fixed and is filed as the remainder.",
+    "line": 279
+   }
+  ],
+  "project_state": "The project has a large Workshop Pipeline ticket backlog where the newly added Work Bundles launcher has just been repaired to group tickets by home (verified in dry runs and selftests, with live launch awaiting free CPU slots), while automatic bundle dispatch to the idle SteveDesktop machine remains broken and filed as a follow-up ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:57:23-0800",
+ "seconds": 91.1,
+ "state": "good"
+}

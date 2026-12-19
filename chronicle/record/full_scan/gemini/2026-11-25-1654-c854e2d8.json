@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1654-c854e2d8",
+ "record_path": "conversations/2026-11-25-1654-c854e2d8.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:46:20-0800",
+   "seconds": 73.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9c567f0d9e7f0d4004871d5f7cf01ed74d7b7decc22d6489b261fabd7b8bdebd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The repair is in all four scenes (each compiles). On the planted build, I'm running the repaired bruise scene and the rebound-legs scene again.\", \"line\": 720},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The table rewrite reformatted the whole file (9,235 lines changed). I'm reverting it and redoing the change as an exact text replacement.\", \"line\": 789},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The reader's reasons are all substance now (two UNRESOLVED runs, `sc_blast_show` FAIL), with no fault of form left. Publishing the record.\", \"line\": 808}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback Stage 6 acceptance testing\",\n  \"IED blast scar missing investigation\",\n  \"Repairing broken live test scenes\",\n  \"Blind-challenge planted fault verification\",\n  \"Test table and visit record cleanup\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-25 08:53 AM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_ONE.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The calm step forces Clear weather with a rain rate of 0, so a rain wash is unlikely [guess ~85%]. Next I'm reading how a damaged IED detonates, and what lies on its cell when our postfix runs.\",\n   \"line\": 629\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"My notes overstated two counts. Sandbag is 8 of 8 PASS, not 9 of 9, and gas chain is 10 of 10, not 11 of 11. I'm correcting both rows.\",\n   \"line\": 765\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the exit for ExplosiveKnockback 0.2.0's first in-game visit is still not met, and nothing left can be cleared by a helper.\",\n   \"line\": 824\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.2.0 is in Stage 6 in-game acceptance (visit 1) on ArchSmall with all helper-fixable test scenes and record form faults cleared, awaiting the Conductor to route it back for an intermittent IED blast-scar failure while an intermittent goods-fly hunt remains open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2c9864dc0692321943f5a588e4962f44483ec207c009701b46361b2f46d933e7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The repair is in all four scenes (each compiles). On the planted build, I'm running the repaired bruise scene and the rebound-legs scene again.",
+    "line": 720
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The table rewrite reformatted the whole file (9,235 lines changed). I'm reverting it and redoing the change as an exact text replacement.",
+    "line": 789
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The reader's reasons are all substance now (two UNRESOLVED runs, `sc_blast_show` FAIL), with no fault of form left. Publishing the record.",
+    "line": 808
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback Stage 6 acceptance testing",
+   "IED blast scar missing investigation",
+   "Repairing broken live test scenes",
+   "Blind-challenge planted fault verification",
+   "Test table and visit record cleanup"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-25 08:53 AM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_ONE.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The calm step forces Clear weather with a rain rate of 0, so a rain wash is unlikely [guess ~85%]. Next I'm reading how a damaged IED detonates, and what lies on its cell when our postfix runs.",
+    "line": 629
+   },
+   {
+    "who": "agent",
+    "text": "My notes overstated two counts. Sandbag is 8 of 8 PASS, not 9 of 9, and gas chain is 10 of 10, not 11 of 11. I'm correcting both rows.",
+    "line": 765
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the exit for ExplosiveKnockback 0.2.0's first in-game visit is still not met, and nothing left can be cleared by a helper.",
+    "line": 824
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 is in Stage 6 in-game acceptance (visit 1) on ArchSmall with all helper-fixable test scenes and record form faults cleared, awaiting the Conductor to route it back for an intermittent IED blast-scar failure while an intermittent goods-fly hunt remains open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:46:20-0800",
+ "seconds": 73.6,
+ "state": "good"
+}

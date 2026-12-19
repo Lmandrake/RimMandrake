@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0000-c4199632",
+ "record_path": "conversations/2026-11-26-0000-c4199632.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:15:17-0800",
+   "seconds": 60.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "228258645b7241f065773095296e888ff85ff97e8d603f3e8e5ccad44221e399",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Offline tests green. Publishing in three commits (the mod, the scene library repair, the scenes and probe), since `scene.py accept` needs a committed tree.\", \"line\": 419},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Unexpected: 23 of 24 blasts left no scar and no journal record. Reading the full output before drawing anything from it.\", \"line\": 316},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Both tickets in work bundle WB-mod-ExplosiveKnockback-20261126-000018 (Explosive Knockback 0.2.0) are fixed, proven in the game on ArchSmall, and closed. Everything is published and ArchSmall is released.\", \"line\": 574}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback IED scar disappearance debugging\",\n  \"Digit-ending scar ThingDef rename\",\n  \"The Rot biome filth thinning conflict\",\n  \"Scene station unroofing library fix\",\n  \"ArchSmall live acceptance and polish\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The single Lukas turn is a program-generated launch brief: 'You are a DETACHED helper: you run in your own systemd unit, outside any window'\",\n  \"line\": 81\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Unexpected: 23 of 24 blasts left no scar and no journal record. Reading the full output before drawing anything from it.\",\n   \"line\": 316\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Only one biome carries it: The Rot (`RM_TheRot_Biome`), whose mechanic is that outdoor filth thins fast. Reading the live map's biome to confirm the probe ran on it:\",\n   \"line\": 381\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both tickets in work bundle WB-mod-ExplosiveKnockback-20261126-000018 (Explosive Knockback 0.2.0) are fixed, proven in the game on ArchSmall, and closed. Everything is published and ArchSmall is released.\",\n   \"line\": 574\n  }\n ],\n \"project_state\": \"Explosive Knockback 0.2.0 was clearing road-back acceptance tickets from in-game visit 1 on ArchSmall, with this detached bundle resolving digit-ending scar def config errors, isolating blast-show scenes from The Rot biome's filth thinning, and fixing roof removal in the scene-staging library.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5efe5b241480a57df7bd15c564c8c6ee2f2d611ab4a4140cce7c2968f6c30dd8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Offline tests green. Publishing in three commits (the mod, the scene library repair, the scenes and probe), since `scene.py accept` needs a committed tree.",
+    "line": 419
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Unexpected: 23 of 24 blasts left no scar and no journal record. Reading the full output before drawing anything from it.",
+    "line": 316
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Both tickets in work bundle WB-mod-ExplosiveKnockback-20261126-000018 (Explosive Knockback 0.2.0) are fixed, proven in the game on ArchSmall, and closed. Everything is published and ArchSmall is released.",
+    "line": 574
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 55,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback IED scar disappearance debugging",
+   "Digit-ending scar ThingDef rename",
+   "The Rot biome filth thinning conflict",
+   "Scene station unroofing library fix",
+   "ArchSmall live acceptance and polish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The single Lukas turn is a program-generated launch brief: 'You are a DETACHED helper: you run in your own systemd unit, outside any window'",
+   "line": 81
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Unexpected: 23 of 24 blasts left no scar and no journal record. Reading the full output before drawing anything from it.",
+    "line": 316
+   },
+   {
+    "who": "agent",
+    "text": "Only one biome carries it: The Rot (`RM_TheRot_Biome`), whose mechanic is that outdoor filth thins fast. Reading the live map's biome to confirm the probe ran on it:",
+    "line": 381
+   },
+   {
+    "who": "agent",
+    "text": "Both tickets in work bundle WB-mod-ExplosiveKnockback-20261126-000018 (Explosive Knockback 0.2.0) are fixed, proven in the game on ArchSmall, and closed. Everything is published and ArchSmall is released.",
+    "line": 574
+   }
+  ],
+  "project_state": "Explosive Knockback 0.2.0 was clearing road-back acceptance tickets from in-game visit 1 on ArchSmall, with this detached bundle resolving digit-ending scar def config errors, isolating blast-show scenes from The Rot biome's filth thinning, and fixing roof removal in the scene-staging library."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:15:17-0800",
+ "seconds": 60.8,
+ "state": "good"
+}

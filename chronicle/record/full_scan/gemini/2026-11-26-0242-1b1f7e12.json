@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0242-1b1f7e12",
+ "record_path": "conversations/2026-11-26-0242-1b1f7e12.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:24:10-0800",
+   "seconds": 77.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6c1605cbc95221ed7084bc73dfdaf0f3fd5eac1b31b61afcdc9c5d56d3147949",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**Check red on the old build, green now:** `WaterLook_one_sheet_over_the_dry_pit_cut_by_the_line`, recorded on `T_UNDERLIQUID`. Two faults I found on the way also got checks that went red first: east walls that drew dry, and the rim outline lost under the water.\", \"line\": 890},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"the owner's words: \\\"Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...\\\"\", \"line\": 171},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, all three faults are gone on fresh captures at about 82 screen pixels a square, and the item is closed at `049e36e37c`.\", \"line\": 879}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks water rendering bug drill\",\n  \"single water surface geometry rewrite\",\n  \"drained sluice terrain fade fix\",\n  \"RimBridge draw census and live checks\",\n  \"red-first visual verification on ArchSmall\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Item: RIMMANDRAKE_DRILL_FLOWWORKS_WATER_LAYERS_HE_SAW_STACKED_BLUE. This instruction is from the Conductor.\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"the owner's words: \\\"Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...\\\"\", \"line\": 171},\n  {\"who\": \"agent\", \"text\": \"Zero failures on the first run is suspect. Planting faults to see the model's checks go red.\", \"line\": 482},\n  {\"who\": \"agent\", \"text\": \"Mandrake, all three faults are gone on fresh captures at about 82 screen pixels a square, and the item is closed at `049e36e37c`.\", \"line\": 879}\n ],\n \"project_state\": \"FlowWorks 0.1.0 had failed the owner's live walk on ArchBig over three water-rendering faults, and this detached worker run on ArchSmall diagnosed all three, replaced the layered rendering with a single computed water surface verified by red-first offline and live checks, published the fixes, and closed the item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ca1d8f708122f7def75b2037aa1f27927bbe119b100a9159bf0de8a6850effa8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Check red on the old build, green now:** `WaterLook_one_sheet_over_the_dry_pit_cut_by_the_line`, recorded on `T_UNDERLIQUID`. Two faults I found on the way also got checks that went red first: east walls that drew dry, and the rim outline lost under the water.",
+    "line": 890
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "the owner's words: \"Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...\"",
+    "line": 171
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, all three faults are gone on fresh captures at about 82 screen pixels a square, and the item is closed at `049e36e37c`.",
+    "line": 879
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 50,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks water rendering bug drill",
+   "single water surface geometry rewrite",
+   "drained sluice terrain fade fix",
+   "RimBridge draw census and live checks",
+   "red-first visual verification on ArchSmall"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Item: RIMMANDRAKE_DRILL_FLOWWORKS_WATER_LAYERS_HE_SAW_STACKED_BLUE. This instruction is from the Conductor.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "the owner's words: \"Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...\"",
+    "line": 171
+   },
+   {
+    "who": "agent",
+    "text": "Zero failures on the first run is suspect. Planting faults to see the model's checks go red.",
+    "line": 482
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, all three faults are gone on fresh captures at about 82 screen pixels a square, and the item is closed at `049e36e37c`.",
+    "line": 879
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 had failed the owner's live walk on ArchBig over three water-rendering faults, and this detached worker run on ArchSmall diagnosed all three, replaced the layered rendering with a single computed water surface verified by red-first offline and live checks, published the fixes, and closed the item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:24:10-0800",
+ "seconds": 77.4,
+ "state": "good"
+}

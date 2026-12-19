@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0417-74ce8ad3",
+ "record_path": "conversations/2026-11-26-0417-74ce8ad3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:31:06-0800",
+   "seconds": 76.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9826027497d60e98c28670338019beec725cb0f46822553d4063dd3ad0393984",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **The block is lifted (b52da756c2).** The reason it gave no longer holds. The mirrak haze was built at a7163b849. The ash act (the ash pulse and the sand lock, which criteria A4 and A5 cover) was cut on 2026-10-23, so the A5 quicktest is no longer owed.\", \"line\": 306},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Workshop Pipeline Shape stage triage\",\n    \"Unblocking Long Shade bedazzle mechanics\",\n    \"Homing item to LongShade mod\",\n    \"Maturation Pipeline readiness and handoff\",\n    \"Cut ash act and owed quicktests\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/LONGSHADE_BEDAZZLE_MECHANICS_1.det (your cwd).\",\n    \"line\": 214\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Shaping the item: it is the LongShade mod's work, and design.md now holds every feature (the ash act was cut 2026-10-23). Checking the version split, then I'll home it.\",\n      \"line\": 293\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I unblocked `LONGSHADE_BEDAZZLE_MECHANICS_1` and gave it to the LongShade mod (`mod:LongShade`, group `longshade-mechanics`). I wrote no outcome check and closed nothing. The brief says to stop at this point, because the Maturation Pipeline works a mod's items.\",\n      \"line\": 304\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **The block is lifted (b52da756c2).** The reason it gave no longer holds. The mirrak haze was built at a7163b849. The ash act (the ash pulse and the sand lock, which criteria A4 and A5 cover) was cut on 2026-10-23, so the A5 quicktest is no longer owed.\",\n      \"line\": 306\n    }\n  ],\n  \"project_state\": \"The project is operating an automated Workshop and Maturation pipeline where LongShade's bedazzle mechanics are built in code and design docs (with the ash act cut) and awaiting in-game quicktests, though LongShade lacks a version folder or readiness list and Pyrelands remains the only biome mod advancing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b4d12425f2936706d52a335485d887decf6ac762766a0a4ed6490174be8f4135",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **The block is lifted (b52da756c2).** The reason it gave no longer holds. The mirrak haze was built at a7163b849. The ash act (the ash pulse and the sand lock, which criteria A4 and A5 cover) was cut on 2026-10-23, so the A5 quicktest is no longer owed.",
+    "line": 306
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Workshop Pipeline Shape stage triage",
+   "Unblocking Long Shade bedazzle mechanics",
+   "Homing item to LongShade mod",
+   "Maturation Pipeline readiness and handoff",
+   "Cut ash act and owed quicktests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/LONGSHADE_BEDAZZLE_MECHANICS_1.det (your cwd).",
+   "line": 214
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Shaping the item: it is the LongShade mod's work, and design.md now holds every feature (the ash act was cut 2026-10-23). Checking the version split, then I'll home it.",
+    "line": 293
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I unblocked `LONGSHADE_BEDAZZLE_MECHANICS_1` and gave it to the LongShade mod (`mod:LongShade`, group `longshade-mechanics`). I wrote no outcome check and closed nothing. The brief says to stop at this point, because the Maturation Pipeline works a mod's items.",
+    "line": 304
+   },
+   {
+    "who": "agent",
+    "text": "- **The block is lifted (b52da756c2).** The reason it gave no longer holds. The mirrak haze was built at a7163b849. The ash act (the ash pulse and the sand lock, which criteria A4 and A5 cover) was cut on 2026-10-23, so the A5 quicktest is no longer owed.",
+    "line": 306
+   }
+  ],
+  "project_state": "The project is operating an automated Workshop and Maturation pipeline where LongShade's bedazzle mechanics are built in code and design docs (with the ash act cut) and awaiting in-game quicktests, though LongShade lacks a version folder or readiness list and Pyrelands remains the only biome mod advancing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:31:06-0800",
+ "seconds": 76.0,
+ "state": "good"
+}

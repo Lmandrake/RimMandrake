@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0254-2fff7dca",
+ "record_path": "conversations/2026-11-26-0254-2fff7dca.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:26:36-0800",
+   "seconds": 74.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "47f9e5a5da673b583377a0f27b758d0a57a264a9267625948e4e7940db61135b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"It should also make horrible smoke (burning tar produces choking smoke that should blow with the wind). That's a big area likely for the next version of FlowWorks: gas flows in the air with and without wind, sealed in rooms, and the effects they have. What a beast of a mod.\",\n   \"line\": 151\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- The pipeline would have started FlowWorks fix runs on next-version and other-mod tickets, and a second run on the water drill. It now works only the tickets the walk result lists, and counts a run already going as that ticket's run.\",\n   \"line\": 514\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...\",\n   \"line\": 151\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, your FlowWorks walk of 2026-11-25 is fully filed, and FlowWorks is back at Offline build (Stage 3). Everything is published and the route item is closed.\",\n   \"line\": 487\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 75,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks 0.1.0 walk findings triage\",\n  \"Character Editor on small lists\",\n  \"Pipeline road-back tick fix\",\n  \"FlowWorks and Explosive Knockback tickets\",\n  \"Account-plan selftest clock fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The owner is away now, and nobody will answer a question tonight.\",\n  \"line\": 16\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...\",\n   \"line\": 151\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The simulated tick reads the 8 cited items only, books the water drill's live run, and picks the jetty art group first: no second run on the drill. Publishing the walk record.\",\n   \"line\": 433\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, your FlowWorks walk of 2026-11-25 is fully filed, and FlowWorks is back at Offline build (Stage 3). Everything is published and the route item is closed.\",\n   \"line\": 487\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 failed the owner's walk with water, bridge, jetty, fire, and UI defects and was routed back to Stage 3 (Offline build) while a detached agent filed 12 tickets, added Character Editor to all small mod lists, and fixed two pipeline and selftest bugs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1ee71982d20ff44f71e0ee2f7271c8227363cc1109a81e73da3099a0bd5050a8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "It should also make horrible smoke (burning tar produces choking smoke that should blow with the wind). That's a big area likely for the next version of FlowWorks: gas flows in the air with and without wind, sealed in rooms, and the effects they have. What a beast of a mod.",
+    "line": 151
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- The pipeline would have started FlowWorks fix runs on next-version and other-mod tickets, and a second run on the water drill. It now works only the tickets the walk result lists, and counts a run already going as that ticket's run.",
+    "line": 514
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...",
+    "line": 151
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, your FlowWorks walk of 2026-11-25 is fully filed, and FlowWorks is back at Offline build (Stage 3). Everything is published and the route item is closed.",
+    "line": 487
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 75,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks 0.1.0 walk findings triage",
+   "Character Editor on small lists",
+   "Pipeline road-back tick fix",
+   "FlowWorks and Explosive Knockback tickets",
+   "Account-plan selftest clock fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The owner is away now, and nobody will answer a question tonight.",
+   "line": 16
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "The simulated tick reads the 8 cited items only, books the water drill's live run, and picks the jetty art group first: no second run on the drill. Publishing the walk record.",
+    "line": 433
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, your FlowWorks walk of 2026-11-25 is fully filed, and FlowWorks is back at Offline build (Stage 3). Everything is published and the route item is closed.",
+    "line": 487
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 failed the owner's walk with water, bridge, jetty, fire, and UI defects and was routed back to Stage 3 (Offline build) while a detached agent filed 12 tickets, added Character Editor to all small mod lists, and fixed two pipeline and selftest bugs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:26:36-0800",
+ "seconds": 74.7,
+ "state": "good"
+}

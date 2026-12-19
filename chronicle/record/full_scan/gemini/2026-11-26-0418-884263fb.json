@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0418-884263fb",
+ "record_path": "conversations/2026-11-26-0418-884263fb.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:31:39-0800",
+   "seconds": 52.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "31fe7e73fbc46b6071ab040997ae0bfa36b7b490d711bfb35f81c00cf886d799",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Workshop Pipeline ticket shaping\",\n    \"FlowWorks excavation tick spikes\",\n    \"Lifting stale pipeline block\",\n    \"Handing ticket to FlowWorks mod\",\n    \"Stale performance benchmark measurements\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/EXCAVATION_COMPONENT_DIAGNOSE_TICK_SPIKES.det (your cwd).\",\n    \"line\": 148\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Start and claim landed. Now I'm clearing the old block, which is out of date, and handing the item to the FlowWorks mod.\",\n      \"line\": 228\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I handed `EXCAVATION_COMPONENT_DIAGNOSE_TICK_SPIKES` to the FlowWorks mod instead of fixing it in this run. No code changed.\",\n      \"line\": 238\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **The old numbers are out of date:** `RM_MapComponent_Excavation.cs` was rewritten after the 2026-10-27 measurement (commits e2288f4c84 and 2083f92acb). The 0.87 ms/tick average and the 158–172 ms spikes have to be measured again before anyone tries to fix them.\",\n      \"line\": 241\n    }\n  ],\n  \"project_state\": \"The project is running an automated Workshop and Maturation Pipeline over its RimWorld mods, with FlowWorks 0.1.0 carrying no performance bar while its rewritten excavation tick-spike ticket is unblocked and deferred to 0.2.0 for fresh benchmarking.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ff72b00d4ae5ea54ddadf6ab6487ae71012d65da46a864e0a2ad420245647d5f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Workshop Pipeline ticket shaping",
+   "FlowWorks excavation tick spikes",
+   "Lifting stale pipeline block",
+   "Handing ticket to FlowWorks mod",
+   "Stale performance benchmark measurements"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/EXCAVATION_COMPONENT_DIAGNOSE_TICK_SPIKES.det (your cwd).",
+   "line": 148
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Start and claim landed. Now I'm clearing the old block, which is out of date, and handing the item to the FlowWorks mod.",
+    "line": 228
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I handed `EXCAVATION_COMPONENT_DIAGNOSE_TICK_SPIKES` to the FlowWorks mod instead of fixing it in this run. No code changed.",
+    "line": 238
+   },
+   {
+    "who": "agent",
+    "text": "- **The old numbers are out of date:** `RM_MapComponent_Excavation.cs` was rewritten after the 2026-10-27 measurement (commits e2288f4c84 and 2083f92acb). The 0.87 ms/tick average and the 158–172 ms spikes have to be measured again before anyone tries to fix them.",
+    "line": 241
+   }
+  ],
+  "project_state": "The project is running an automated Workshop and Maturation Pipeline over its RimWorld mods, with FlowWorks 0.1.0 carrying no performance bar while its rewritten excavation tick-spike ticket is unblocked and deferred to 0.2.0 for fresh benchmarking."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:31:39-0800",
+ "seconds": 52.5,
+ "state": "good"
+}

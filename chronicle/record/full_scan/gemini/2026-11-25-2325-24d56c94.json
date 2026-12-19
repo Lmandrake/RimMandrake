@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-2325-24d56c94",
+ "record_path": "conversations/2026-11-25-2325-24d56c94.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:14:59-0800",
+   "seconds": 83.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "83236d083d716b6ffad5960ebda42bee52bd48a12683dd886c3023ae43cc3697",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"It should also make horrible smoke (burning tar produces choking smoke that should blow with the wind). That's a big area likely for the next version of FlowWorks: gas flows in the air with and without wind, sealed in rooms, and the effects they have. What a beast of a mod.\",\n      \"line\": 823\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the blind judge fixes are finished and closed. Right after, the pipeline stalled on Explosive Knockback, so I restarted the mod by hand and launched the permanent fix.\",\n      \"line\": 261\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Walk through results: Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...\",\n      \"line\": 823\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Explosive Knockback's ledger passes its readiness test:** 7 of 7, where it failed 2 of 7. The tick's ledger check now reads the mod as ready, so the tick can launch repair bundles on it by itself.\",\n      \"line\": 802\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 55,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Blind judge and pipeline tick fixes\",\n    \"FlowWorks walkthrough and visual bugs\",\n    \"Explosive Knockback testing and ledger repair\",\n    \"Work Bundle Monitor and phone alerts\",\n    \"Disk cleaner runs and account management\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"i am back at keyboard\",\n    \"line\": 440\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"That Temporary Work Bundle Monitor is spamming me with nonsensical log numbers. Please have it summarize the meaningful outcome that a human needs to know, not lists of ticket names. Format it by meaning, not just run-on text.\",\n      \"line\": 456\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **My part:** I spent this session answering runs as they ended, and did not clear my own queue. Work waits behind decisions that are mine.\",\n      \"line\": 705\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Walk through results: Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...\",\n      \"line\": 823\n    }\n  ],\n  \"project_state\": \"The RimMandrake automation pipeline is recovering from stalls with blind judge, tick, ledger-readiness, disk-cleaner, monitor-page, and phone-alert fixes landing, while Explosive Knockback advances through repair bundles and FlowWorks 0.1.0 failed its live walkthrough over water rendering, fire/tar behavior, and bridge art issues.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "29e1a0ff3d2e51b6d69882dcd71b2f54e2870d4171b180c959c948bb37c18805",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "It should also make horrible smoke (burning tar produces choking smoke that should blow with the wind). That's a big area likely for the next version of FlowWorks: gas flows in the air with and without wind, sealed in rooms, and the effects they have. What a beast of a mod.",
+    "line": 823
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, the blind judge fixes are finished and closed. Right after, the pipeline stalled on Explosive Knockback, so I restarted the mod by hand and launched the permanent fix.",
+    "line": 261
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Walk through results: Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...",
+    "line": 823
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Explosive Knockback's ledger passes its readiness test:** 7 of 7, where it failed 2 of 7. The tick's ledger check now reads the mod as ready, so the tick can launch repair bundles on it by itself.",
+    "line": 802
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 20,
+   "pipeline": 55,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Blind judge and pipeline tick fixes",
+   "FlowWorks walkthrough and visual bugs",
+   "Explosive Knockback testing and ledger repair",
+   "Work Bundle Monitor and phone alerts",
+   "Disk cleaner runs and account management"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "i am back at keyboard",
+   "line": 440
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "That Temporary Work Bundle Monitor is spamming me with nonsensical log numbers. Please have it summarize the meaningful outcome that a human needs to know, not lists of ticket names. Format it by meaning, not just run-on text.",
+    "line": 456
+   },
+   {
+    "who": "agent",
+    "text": "- **My part:** I spent this session answering runs as they ended, and did not clear my own queue. Work waits behind decisions that are mine.",
+    "line": 705
+   },
+   {
+    "who": "user",
+    "text": "Walk through results: Station 6 still shows odd pit walls under water. Come on! You can see this yourself! Please put a worker on this item and have them drill it until it goes away...",
+    "line": 823
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is recovering from stalls with blind judge, tick, ledger-readiness, disk-cleaner, monitor-page, and phone-alert fixes landing, while Explosive Knockback advances through repair bundles and FlowWorks 0.1.0 failed its live walkthrough over water rendering, fire/tar behavior, and bridge art issues."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:14:59-0800",
+ "seconds": 83.9,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0002-6db8e6e1",
+ "record_path": "conversations/2026-11-26-0002-6db8e6e1.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:16:25-0800",
+   "seconds": 86.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3b2eb37270fbd0e4117a41b299464bfd9eea9e4cdfbe18211da6eb655962586f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"I've fixed the tick so a mod refused only by its road back now gets its holder bundle. Explosive Knockback still won't get one automatically, because its mod ledger fails the readiness gate. The fix is published at `d74d8667025f` and the tick clone `/home/mandrake/rm/dispatch` holds it.\", \"line\": 415},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Dry tick on real data found a real gap: `pilot_ledger` reads Explosive Knockback as no ready pilot, so the tick would still launch nothing. Finding out why.\", \"line\": 309},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The real tick at 4:34 PM ran the new code with no traceback. Explosive Knockback reads `live` because its bundle run is still going. Every spec line is built, so I'm closing the item.\", \"line\": 409}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation dispatch tick road-back hold\",\n  \"holder bundle item resolution\",\n  \"pipeline selftests and mutation testing\",\n  \"judge calibration hash repair\",\n  \"Explosive Knockback ledger readiness gap\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_LAUNCH_ROAD_BACK_BUNDLE_BY_TICK_READS_BLOCKED.det (your cwd).\",\n  \"line\": 120\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red as expected: 14 new-promise checks fail on the base (decision `blocked`), and the stays-as-they-are checks pass. Recording progress, then the page and the code.\", \"line\": 253},\n  {\"who\": \"agent\", \"text\": \"Dry tick on real data found a real gap: `pilot_ledger` reads Explosive Knockback as no ready pilot, so the tick would still launch nothing. Finding out why.\", \"line\": 309},\n  {\"who\": \"agent\", \"text\": \"The real tick at 4:34 PM ran the new code with no traceback. Explosive Knockback reads `live` because its bundle run is still going. Every spec line is built, so I'm closing the item.\", \"line\": 409}\n ],\n \"project_state\": \"The project is actively stabilizing its new automated maturation pipeline while Explosive Knockback 0.2.0 runs a live offline-build road-back bundle, with the tick dispatch bug now fixed and published though Explosive Knockback's automatic holder launch remains blocked by a failing mod-ledger readiness check.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "28b9c5618ab181f460771527d3815a9b9fa0aa7ca96604eafd54d359dbfc696c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I've fixed the tick so a mod refused only by its road back now gets its holder bundle. Explosive Knockback still won't get one automatically, because its mod ledger fails the readiness gate. The fix is published at `d74d8667025f` and the tick clone `/home/mandrake/rm/dispatch` holds it.",
+    "line": 415
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Dry tick on real data found a real gap: `pilot_ledger` reads Explosive Knockback as no ready pilot, so the tick would still launch nothing. Finding out why.",
+    "line": 309
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The real tick at 4:34 PM ran the new code with no traceback. Explosive Knockback reads `live` because its bundle run is still going. Every spec line is built, so I'm closing the item.",
+    "line": 409
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation dispatch tick road-back hold",
+   "holder bundle item resolution",
+   "pipeline selftests and mutation testing",
+   "judge calibration hash repair",
+   "Explosive Knockback ledger readiness gap"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_LAUNCH_ROAD_BACK_BUNDLE_BY_TICK_READS_BLOCKED.det (your cwd).",
+   "line": 120
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red as expected: 14 new-promise checks fail on the base (decision `blocked`), and the stays-as-they-are checks pass. Recording progress, then the page and the code.",
+    "line": 253
+   },
+   {
+    "who": "agent",
+    "text": "Dry tick on real data found a real gap: `pilot_ledger` reads Explosive Knockback as no ready pilot, so the tick would still launch nothing. Finding out why.",
+    "line": 309
+   },
+   {
+    "who": "agent",
+    "text": "The real tick at 4:34 PM ran the new code with no traceback. Explosive Knockback reads `live` because its bundle run is still going. Every spec line is built, so I'm closing the item.",
+    "line": 409
+   }
+  ],
+  "project_state": "The project is actively stabilizing its new automated maturation pipeline while Explosive Knockback 0.2.0 runs a live offline-build road-back bundle, with the tick dispatch bug now fixed and published though Explosive Knockback's automatic holder launch remains blocked by a failing mod-ledger readiness check."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:16:25-0800",
+ "seconds": 86.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1445-42cbe317",
+ "record_path": "conversations/2026-11-25-1445-42cbe317.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:39:49-0800",
+   "seconds": 77.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "784d4bfeff4988914b99533e9e5b8610cb3597d9b03f15b50dd5560e7e134b6e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"4. **Check repairs:** three scenes were repaired and each was shown both ways (passes on the real build, fails with its planted fault): 0b8588abdf, 74f9cf9092, d81dff8c09 and ea8c6f9601. The mod's code was not changed.\",\n      \"line\": 974\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"ExplosiveKnockback 0.2.0 visit 1: 56 of 59 checks pass, so the exit is **not met** [measured]. One mod fault and one unexplained intermittent fault are open, plus a known-fix fault I left for the continuation run.\",\n      \"line\": 929\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"4. **Not the mod:** `sc_pawn_arc` could not stage at night, because darkness cuts move speed to 0.8. The batch driver now moves the clock to daytime first, and it passes. `sc_save_in_air` was counting leftovers from earlier scenes; it passes all five claims on a fresh map.\",\n      \"line\": 934\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 85,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback Stage 6 acceptance testing\",\n    \"In-game proof scene repairs\",\n    \"Intermittent blast scar and goods bugs\",\n    \"Labelled walk savegame with clean twins\",\n    \"Rimflow filing gate and exit checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief ExplosiveKnockback` at 2026-11-25 6:45 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"50 of 53 runner checks passed. I'm now diagnosing the three that didn't: `sc_pawn_arc` could not stage its walker, `P_goods_fly_wall` failed, and `P_goods_fly_rebound` was INVALID.\",\n      \"line\": 594\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"No tick happened. The bug is mine: `jawa/list_things` returns the def under `def`, not `defName`, so my filter matched nothing. Fixing that and applying it to the current map before re-saving.\",\n      \"line\": 776\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"ExplosiveKnockback 0.2.0 visit 1: 56 of 59 checks pass, so the exit is **not met** [measured]. One mod fault and one unexplained intermittent fault are open, plus a known-fix fault I left for the continuation run.\",\n      \"line\": 929\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback 0.2.0 is in Stage 6 in-game acceptance testing on ArchSmall with 56 of 59 checks passing and a verified 16-station walk save built, but exit is not yet met due to an intermittent missing IED crater scar, an open hunt for intermittent unmoved goods, a scar-def naming config error, and unrecorded red-seen and planted-fault follow-ups.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0151fecb262bf4ea149093b7ca6d63e9445900ca59d0624303aa5367b928af0c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "4. **Check repairs:** three scenes were repaired and each was shown both ways (passes on the real build, fails with its planted fault): 0b8588abdf, 74f9cf9092, d81dff8c09 and ea8c6f9601. The mod's code was not changed.",
+    "line": 974
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "ExplosiveKnockback 0.2.0 visit 1: 56 of 59 checks pass, so the exit is **not met** [measured]. One mod fault and one unexplained intermittent fault are open, plus a known-fix fault I left for the continuation run.",
+    "line": 929
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "4. **Not the mod:** `sc_pawn_arc` could not stage at night, because darkness cuts move speed to 0.8. The batch driver now moves the clock to daytime first, and it passes. `sc_save_in_air` was counting leftovers from earlier scenes; it passes all five claims on a fresh map.",
+    "line": 934
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback Stage 6 acceptance testing",
+   "In-game proof scene repairs",
+   "Intermittent blast scar and goods bugs",
+   "Labelled walk savegame with clean twins",
+   "Rimflow filing gate and exit checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief ExplosiveKnockback` at 2026-11-25 6:45 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "50 of 53 runner checks passed. I'm now diagnosing the three that didn't: `sc_pawn_arc` could not stage its walker, `P_goods_fly_wall` failed, and `P_goods_fly_rebound` was INVALID.",
+    "line": 594
+   },
+   {
+    "who": "agent",
+    "text": "No tick happened. The bug is mine: `jawa/list_things` returns the def under `def`, not `defName`, so my filter matched nothing. Fixing that and applying it to the current map before re-saving.",
+    "line": 776
+   },
+   {
+    "who": "agent",
+    "text": "ExplosiveKnockback 0.2.0 visit 1: 56 of 59 checks pass, so the exit is **not met** [measured]. One mod fault and one unexplained intermittent fault are open, plus a known-fix fault I left for the continuation run.",
+    "line": 929
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 is in Stage 6 in-game acceptance testing on ArchSmall with 56 of 59 checks passing and a verified 16-station walk save built, but exit is not yet met due to an intermittent missing IED crater scar, an open hunt for intermittent unmoved goods, a scar-def naming config error, and unrecorded red-seen and planted-fault follow-ups."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:39:49-0800",
+ "seconds": 77.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0207-c7341005",
+ "record_path": "conversations/2026-11-26-0207-c7341005.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:20:00-0800",
+   "seconds": 70.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "17da40deb5aedfa52645caafbfa614c7329dce60d78754f56e2429e848d54d22",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All touched selftests pass (rerun_relation 114/114, build_match 92/92, declaration_check 55/55, pipeline_pause all, maturation_dispatch both). Publishing the fix.\", \"line\": 450},\n  \"despair_and_frustration\":   {\"level\": 1, \"quote\": \"`maturation_dispatch.py next --within 30m` did not finish in 30 minutes (my hang guard cut it). That is a real failure; finding where it spends the time.\", \"line\": 360},\n  \"triumph_and_overcoming\":    {\"level\": 2, \"quote\": \"From killed-at-30-min to **142 s** (machine load ~30). Running the tests that the changed files touch, then publishing.\", \"line\": 442}\n },\n \"work_kind\": {\"design_and_inspiration\": 5, \"coding_and_implementation\": 0, \"testing_and_debugging\": 0,\n               \"pipeline\": 95, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"Clearing Conductor owed backlog items\",\n  \"Optimizing slow pipeline forecast commands\",\n  \"Fixing one-ticket work bundle bug\",\n  \"Auditing cleaner-held folders and backups\",\n  \"Context-guard handoff for doing items\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SWEEP_SEAT_DOING_ITEMS_SIXTY_NINE_SIT_IN_DOING.det (your cwd).\",\n  \"line\": 119\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"`maturation_dispatch.py next --within 30m` did not finish in 30 minutes (my hang guard cut it). That is a real failure; finding where it spends the time.\", \"line\": 360},\n  {\"who\": \"agent\", \"text\": \"From killed-at-30-min to **142 s** (machine load ~30). Running the tests that the changed files touch, then publishing.\", \"line\": 442},\n  {\"who\": \"agent\", \"text\": \"All 14 owed items now carry an act. My context is near its guard, so before the `doing` part I'm counting those items and writing the state for a fresh session.\", \"line\": 627}\n ],\n \"project_state\": \"The automated RimWorld mod pipeline had accumulated a backlog of Conductor owed items, about 69 stale doing items, slow dispatch commands, and a broken one-ticket bundle launch on SteveDesktop; this detached helper cleared all 14 delegated owed items and landed four pipeline fixes before handing off the doing items at its context guard.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3ab7174c75e014c91fae67d172c8e3bdb99243f3ab28010b4ee60edbaafb0237",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All touched selftests pass (rerun_relation 114/114, build_match 92/92, declaration_check 55/55, pipeline_pause all, maturation_dispatch both). Publishing the fix.",
+    "line": 450
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`maturation_dispatch.py next --within 30m` did not finish in 30 minutes (my hang guard cut it). That is a real failure; finding where it spends the time.",
+    "line": 360
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "From killed-at-30-min to **142 s** (machine load ~30). Running the tests that the changed files touch, then publishing.",
+    "line": 442
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Clearing Conductor owed backlog items",
+   "Optimizing slow pipeline forecast commands",
+   "Fixing one-ticket work bundle bug",
+   "Auditing cleaner-held folders and backups",
+   "Context-guard handoff for doing items"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SWEEP_SEAT_DOING_ITEMS_SIXTY_NINE_SIT_IN_DOING.det (your cwd).",
+   "line": 119
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "`maturation_dispatch.py next --within 30m` did not finish in 30 minutes (my hang guard cut it). That is a real failure; finding where it spends the time.",
+    "line": 360
+   },
+   {
+    "who": "agent",
+    "text": "From killed-at-30-min to **142 s** (machine load ~30). Running the tests that the changed files touch, then publishing.",
+    "line": 442
+   },
+   {
+    "who": "agent",
+    "text": "All 14 owed items now carry an act. My context is near its guard, so before the `doing` part I'm counting those items and writing the state for a fresh session.",
+    "line": 627
+   }
+  ],
+  "project_state": "The automated RimWorld mod pipeline had accumulated a backlog of Conductor owed items, about 69 stale doing items, slow dispatch commands, and a broken one-ticket bundle launch on SteveDesktop; this detached helper cleared all 14 delegated owed items and landed four pipeline fixes before handing off the doing items at its context guard."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:20:00-0800",
+ "seconds": 70.8,
+ "state": "good"
+}

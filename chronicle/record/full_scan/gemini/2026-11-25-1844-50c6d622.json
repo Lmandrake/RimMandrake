@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1844-50c6d622",
+ "record_path": "conversations/2026-11-25-1844-50c6d622.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:54:45-0800",
+   "seconds": 112.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "684d61255a22d4f6e520dc81c0a09c7950f0ca7b1dc0ba022c876405371435e2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"I'm fixing the visit reader in `maturation.py`, test first. Next I look at the existing walk-fix selftest so the new test can reuse its fixture.\",\n      \"line\": 212\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"`./publish` refused: `selftest_calibration_rows_current.py` turned red with my change. I'm running that test now.\",\n      \"line\": 266\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"FlowWorks 0.1.0 has passed in-game acceptance and is now at Walk brief (Stage 7), published at 526cbe8096. The item is closed (12:07 PM PST).\",\n      \"line\": 315\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks Stage 6 acceptance review\",\n    \"Pawn height fix verification\",\n    \"Maturation visit reader bug fix\",\n    \"Judge calibration conflict resolution\",\n    \"Advancing FlowWorks to Walk brief\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_THIRTEEN_FAILURES_BACK.det (your cwd).\",\n    \"line\": 108\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fix 033392ed2d reads sound: its test is red at the parent and green at the fix, and the mutants go red. sc_pawn_height re-passed on a build that contains the fix. Next I write the review row.\",\n      \"line\": 198\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The landing conflicted on `judge_calibration.json`: another run recalibrated at the same time. I'm rebasing, taking origin's file, and recalibrating on top.\",\n      \"line\": 279\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"FlowWorks 0.1.0 has passed in-game acceptance and is now at Walk brief (Stage 7), published at 526cbe8096. The item is closed (12:07 PM PST).\",\n      \"line\": 315\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 passed all 35 in-game acceptance checks and advanced to Walk brief (Stage 7), while the autonomous maturation pipeline required an in-run bug fix to maturation.py and still showed minor concurrency friction from duplicate fresh-reader launches and colliding gate recalibrations.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fb2a832a669a7244e4e84eeb22614ba6bbf4ef016510c5ce43fb27fcd8fb1e72",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I'm fixing the visit reader in `maturation.py`, test first. Next I look at the existing walk-fix selftest so the new test can reuse its fixture.",
+    "line": 212
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`./publish` refused: `selftest_calibration_rows_current.py` turned red with my change. I'm running that test now.",
+    "line": 266
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "FlowWorks 0.1.0 has passed in-game acceptance and is now at Walk brief (Stage 7), published at 526cbe8096. The item is closed (12:07 PM PST).",
+    "line": 315
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks Stage 6 acceptance review",
+   "Pawn height fix verification",
+   "Maturation visit reader bug fix",
+   "Judge calibration conflict resolution",
+   "Advancing FlowWorks to Walk brief"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_THIRTEEN_FAILURES_BACK.det (your cwd).",
+   "line": 108
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fix 033392ed2d reads sound: its test is red at the parent and green at the fix, and the mutants go red. sc_pawn_height re-passed on a build that contains the fix. Next I write the review row.",
+    "line": 198
+   },
+   {
+    "who": "agent",
+    "text": "The landing conflicted on `judge_calibration.json`: another run recalibrated at the same time. I'm rebasing, taking origin's file, and recalibrating on top.",
+    "line": 279
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks 0.1.0 has passed in-game acceptance and is now at Walk brief (Stage 7), published at 526cbe8096. The item is closed (12:07 PM PST).",
+    "line": 315
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 passed all 35 in-game acceptance checks and advanced to Walk brief (Stage 7), while the autonomous maturation pipeline required an in-run bug fix to maturation.py and still showed minor concurrency friction from duplicate fresh-reader launches and colliding gate recalibrations."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:54:45-0800",
+ "seconds": 112.1,
+ "state": "good"
+}

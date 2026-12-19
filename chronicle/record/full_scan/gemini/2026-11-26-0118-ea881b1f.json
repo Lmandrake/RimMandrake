@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0118-ea881b1f",
+ "record_path": "conversations/2026-11-26-0118-ea881b1f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:17:51-0800",
+   "seconds": 60.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "43e43c373d2e5990ec1563c7ef3bb27ab1f296c97580fc9f980c09ee025f9156",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Status: Explosive Knockback's fix is green on 8 of 8 selftests. Now writing the boundary page that the new pipeline code needs, and adding the `bars_total` fix, before I land.\",\n      \"line\": 203\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Status: the recalibration flipped four other judge families from CALIBRATED to UNTESTED. Checking why before I land anything that could change those judges' verdicts.\",\n      \"line\": 284\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Explosive Knockback's mod ledger passes its readiness test again: 7 of 7 on origin/main, where it read FAIL 2 of 7. The tick's ledger check now reads \\\"ExplosiveKnockback's mod ledger is ready\\\", so it can launch the holder on the mod's road back.\",\n      \"line\": 355\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Mod ledger readiness repair\",\n    \"Pipeline bar locking sync\",\n    \"Archived evidence citation lookup\",\n    \"Judge brief recalibration\",\n    \"Cross-mod ledger syncing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 79\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Status: claimed the ticket; the readiness test fails because 0.1.0 evidence files moved to `version/previous/0.1.0/` and the ledger lacks the 0.2.0 bars. Now finding which citations broke.\",\n      \"line\": 159\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Status: the recalibration flipped four other judge families from CALIBRATED to UNTESTED. Checking why before I land anything that could change those judges' verdicts.\",\n      \"line\": 284\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Explosive Knockback's mod ledger passes its readiness test again: 7 of 7 on origin/main, where it read FAIL 2 of 7. The tick's ledger check now reads \\\"ExplosiveKnockback's mod ledger is ready\\\", so it can launch the holder on the mod's road back.\",\n      \"line\": 355\n    }\n  ],\n  \"project_state\": \"The project's automated maturation pipeline was running detached workers to fix pipeline-wide mod-ledger readiness defects blocking Explosive Knockback 0.2.0, unblocking it and FlowWorks while flagging a locked-bar mismatch on Gimme Some Slack 0.2.0.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1487e5fbdba2b192e862332551f0ee3de4ec614a7f200e848171d991975d5bed",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Status: Explosive Knockback's fix is green on 8 of 8 selftests. Now writing the boundary page that the new pipeline code needs, and adding the `bars_total` fix, before I land.",
+    "line": 203
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Status: the recalibration flipped four other judge families from CALIBRATED to UNTESTED. Checking why before I land anything that could change those judges' verdicts.",
+    "line": 284
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Explosive Knockback's mod ledger passes its readiness test again: 7 of 7 on origin/main, where it read FAIL 2 of 7. The tick's ledger check now reads \"ExplosiveKnockback's mod ledger is ready\", so it can launch the holder on the mod's road back.",
+    "line": 355
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Mod ledger readiness repair",
+   "Pipeline bar locking sync",
+   "Archived evidence citation lookup",
+   "Judge brief recalibration",
+   "Cross-mod ledger syncing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 79
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: claimed the ticket; the readiness test fails because 0.1.0 evidence files moved to `version/previous/0.1.0/` and the ledger lacks the 0.2.0 bars. Now finding which citations broke.",
+    "line": 159
+   },
+   {
+    "who": "agent",
+    "text": "Status: the recalibration flipped four other judge families from CALIBRATED to UNTESTED. Checking why before I land anything that could change those judges' verdicts.",
+    "line": 284
+   },
+   {
+    "who": "agent",
+    "text": "Explosive Knockback's mod ledger passes its readiness test again: 7 of 7 on origin/main, where it read FAIL 2 of 7. The tick's ledger check now reads \"ExplosiveKnockback's mod ledger is ready\", so it can launch the holder on the mod's road back.",
+    "line": 355
+   }
+  ],
+  "project_state": "The project's automated maturation pipeline was running detached workers to fix pipeline-wide mod-ledger readiness defects blocking Explosive Knockback 0.2.0, unblocking it and FlowWorks while flagging a locked-bar mismatch on Gimme Some Slack 0.2.0."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:17:51-0800",
+ "seconds": 60.0,
+ "state": "good"
+}

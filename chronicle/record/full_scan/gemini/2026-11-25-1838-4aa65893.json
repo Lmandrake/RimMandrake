@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1838-4aa65893",
+ "record_path": "conversations/2026-11-25-1838-4aa65893.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:53:23-0800",
+   "seconds": 58.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "442a992a55805efa67df91c72fe48591615b29c35c1e6893d9b07fd64ada5eb7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"I read commit 033392ed2d once and found no significant fault, so I wrote the verdict as \\\"sound\\\". The review row is in `design/concepts/FlowWorks/version/in_game/visit_13/fix_reviews.jsonl` (published 6470bcda9d), and the item is closed at that sha.\",\n   \"line\": 166\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks height fix code review\",\n  \"Humanlike body size height formula\",\n  \"FlowWorks Visit 13 acceptance gate\",\n  \"Offline tests and locked bars\",\n  \"Rimflow maturation fresh reader review\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Claimed the item and read the commit. Now checking the consumers of `HeightOf` and running the commit's own test before writing the verdict.\",\n   \"line\": 134\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I read commit 033392ed2d once and found no significant fault, so I wrote the verdict as \\\"sound\\\". The review row is in `design/concepts/FlowWorks/version/in_game/visit_13/fix_reviews.jsonl` (published 6470bcda9d), and the item is closed at that sha.\",\n   \"line\": 166\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **The command:** `maturation.py next FlowWorks` (10:52 AM PST) no longer names a fresh reader or the commit. Visit 13 is now held only by `exit_met false` in the driver's block and the missing steward confirmation. The visit-13 route run is live on it. I wrote this on the item.\",\n   \"line\": 169\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is at Visit 13 of in-game acceptance with all 22 checks passing and the fresh-reader review of its humanlike-height commit cleared as sound, leaving only the driver's exit_met flag and steward confirmation holding stage exit while the automated detached-helper pipeline runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "baad22eaf846cfd37b784fc60a8954afc8222f5e6d06d50caa66beacb69a349e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I read commit 033392ed2d once and found no significant fault, so I wrote the verdict as \"sound\". The review row is in `design/concepts/FlowWorks/version/in_game/visit_13/fix_reviews.jsonl` (published 6470bcda9d), and the item is closed at that sha.",
+    "line": 166
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks height fix code review",
+   "Humanlike body size height formula",
+   "FlowWorks Visit 13 acceptance gate",
+   "Offline tests and locked bars",
+   "Rimflow maturation fresh reader review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claimed the item and read the commit. Now checking the consumers of `HeightOf` and running the commit's own test before writing the verdict.",
+    "line": 134
+   },
+   {
+    "who": "agent",
+    "text": "I read commit 033392ed2d once and found no significant fault, so I wrote the verdict as \"sound\". The review row is in `design/concepts/FlowWorks/version/in_game/visit_13/fix_reviews.jsonl` (published 6470bcda9d), and the item is closed at that sha.",
+    "line": 166
+   },
+   {
+    "who": "agent",
+    "text": "- **The command:** `maturation.py next FlowWorks` (10:52 AM PST) no longer names a fresh reader or the commit. Visit 13 is now held only by `exit_met false` in the driver's block and the missing steward confirmation. The visit-13 route run is live on it. I wrote this on the item.",
+    "line": 169
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is at Visit 13 of in-game acceptance with all 22 checks passing and the fresh-reader review of its humanlike-height commit cleared as sound, leaving only the driver's exit_met flag and steward confirmation holding stage exit while the automated detached-helper pipeline runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:53:23-0800",
+ "seconds": 58.5,
+ "state": "good"
+}

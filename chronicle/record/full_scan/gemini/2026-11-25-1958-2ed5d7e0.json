@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1958-2ed5d7e0",
+ "record_path": "conversations/2026-11-25-1958-2ed5d7e0.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:59:13-0800",
+   "seconds": 58.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e08c58137eaf70a75bf1be989baf08699cb64551a892257e0b14f9a2c0fd32db",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Patched 36 spots. Now the module imports in the rimflow files, the `{effort}` fill in the Terminal profile installer, and removing the hard-coded `high` fallback in `claude_session.sh`.\", \"line\": 366},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The failed write emptied the file. Restoring it from git and re-applying all edits in one script.\", \"line\": 341},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, every launch of ours now states its effort, the stuck-worker ladder is live, and the item is closed at `66512f784dff`. Everything is published; the last landing was `a939788d0a` at 1:43 PM PST.\", \"line\": 619}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"explicit effort flag on Claude launches\",\n  \"stuck-worker effort and model ladder\",\n  \"prompt cache retention on resume\",\n  \"publish-time launch effort lint check\",\n  \"filing gate refusal resolution fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Sole Lukas turn is a Conductor launch brief for a detached helper, not typed by the user.\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The failed write emptied the file. Restoring it from git and re-applying all edits in one script.\", \"line\": 341},\n  {\"who\": \"agent\", \"text\": \"Second case measured: an Opus session with about 67k tokens of context, resumed at xhigh, wrote 45 new cache tokens and read 67,365 from the cache. The cache is kept. Now landing.\", \"line\": 488},\n  {\"who\": \"agent\", \"text\": \"Mandrake, every launch of ours now states its effort, the stuck-worker ladder is live, and the item is closed at `66512f784dff`. Everything is published; the last landing was `a939788d0a` at 1:43 PM PST.\", \"line\": 619}\n ],\n \"project_state\": \"The project runs a mature, heavily automated multi-agent pipeline with Conductor briefs, decision cards, detached systemd helpers, ledger items, and publish-time selftests, and is actively hardening its model-launch effort floor and stuck-worker escalation machinery.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "869e67e64b341857f9dd6aec48baab47701d094f81d1fc270dabda4a3ed3b42f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Patched 36 spots. Now the module imports in the rimflow files, the `{effort}` fill in the Terminal profile installer, and removing the hard-coded `high` fallback in `claude_session.sh`.",
+    "line": 366
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The failed write emptied the file. Restoring it from git and re-applying all edits in one script.",
+    "line": 341
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, every launch of ours now states its effort, the stuck-worker ladder is live, and the item is closed at `66512f784dff`. Everything is published; the last landing was `a939788d0a` at 1:43 PM PST.",
+    "line": 619
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "explicit effort flag on Claude launches",
+   "stuck-worker effort and model ladder",
+   "prompt cache retention on resume",
+   "publish-time launch effort lint check",
+   "filing gate refusal resolution fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Sole Lukas turn is a Conductor launch brief for a detached helper, not typed by the user.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The failed write emptied the file. Restoring it from git and re-applying all edits in one script.",
+    "line": 341
+   },
+   {
+    "who": "agent",
+    "text": "Second case measured: an Opus session with about 67k tokens of context, resumed at xhigh, wrote 45 new cache tokens and read 67,365 from the cache. The cache is kept. Now landing.",
+    "line": 488
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, every launch of ours now states its effort, the stuck-worker ladder is live, and the item is closed at `66512f784dff`. Everything is published; the last landing was `a939788d0a` at 1:43 PM PST.",
+    "line": 619
+   }
+  ],
+  "project_state": "The project runs a mature, heavily automated multi-agent pipeline with Conductor briefs, decision cards, detached systemd helpers, ledger items, and publish-time selftests, and is actively hardening its model-launch effort floor and stuck-worker escalation machinery."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:59:13-0800",
+ "seconds": 58.7,
+ "state": "good"
+}

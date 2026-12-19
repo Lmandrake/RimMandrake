@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-2137-3f5938f6",
+ "record_path": "conversations/2026-11-25-2137-3f5938f6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:06:21-0800",
+   "seconds": 82.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "12cbbf0bbf64869ea396782097f9bd8e6a2107bdd200e1f9767e0d756b87a588",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The promise holds over ssh, and a planted missing reading reads broken. Adding it to the baseline and running the deadman selftests.\",\n      \"line\": 369\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**One harm from my own test:** my first red run ignored the new switch and ran a real cleanup on Archmagi. It removed 43 old build selftest folders (12.9 GB). That is the same rule and act as the daily timer, which was running then. Nothing else was touched; two lessons are filed.\",\n      \"line\": 411\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, SteveDesktop's test-lane screenshots are now pruned on their own: Steve1's folder went from 15 GB to 3.1 GB, and C: went from 21 GB to 33 GB free. The ticket's own check passed at 3:07 PM PST.\",\n      \"line\": 390\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 70,\n    \"hardware\": 30,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"SteveDesktop screenshot disk pruning\",\n    \"family_clean.py screenshots rule\",\n    \"systemd cleanup timer deployment\",\n    \"selftest hang and accidental cleanup\",\n    \"rm-deadman live promise baseline\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PRUNE_STEVE_LANE_SCREENSHOTS_HALF_GIG_A_DAY_ONTO_FULL_C.det (your cwd).\",\n    \"line\": 58\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The tick closed it with no fixing commit and no live promise, so `rm-deadman` would never recheck the SteveDesktop timer. Looking for how a promise can be attached to a done item.\",\n      \"line\": 356\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, SteveDesktop's test-lane screenshots are now pruned on their own: Steve1's folder went from 15 GB to 3.1 GB, and C: went from 21 GB to 33 GB free. The ticket's own check passed at 3:07 PM PST.\",\n      \"line\": 390\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**One harm from my own test:** my first red run ignored the new switch and ran a real cleanup on Archmagi. It removed 43 old build selftest folders (12.9 GB). That is the same rule and act as the daily timer, which was running then. Nothing else was touched; two lessons are filed.\",\n      \"line\": 411\n    }\n  ],\n  \"project_state\": \"The project is running an autonomous Workshop Pipeline with detached systemd workers, fresh-reader reviews, deadman checks, and a remote Windows/WSL test lane on SteveDesktop whose nearly full C: drive was relieved by deploying automated 6-hourly screenshot pruning.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b6f3c2a9da074f58c04e11dadcb9963428f6204d4fcb1f6fbf9d8b0fa63b462a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The promise holds over ssh, and a planted missing reading reads broken. Adding it to the baseline and running the deadman selftests.",
+    "line": 369
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**One harm from my own test:** my first red run ignored the new switch and ran a real cleanup on Archmagi. It removed 43 old build selftest folders (12.9 GB). That is the same rule and act as the daily timer, which was running then. Nothing else was touched; two lessons are filed.",
+    "line": 411
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, SteveDesktop's test-lane screenshots are now pruned on their own: Steve1's folder went from 15 GB to 3.1 GB, and C: went from 21 GB to 33 GB free. The ticket's own check passed at 3:07 PM PST.",
+    "line": 390
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 70,
+   "hardware": 30,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop screenshot disk pruning",
+   "family_clean.py screenshots rule",
+   "systemd cleanup timer deployment",
+   "selftest hang and accidental cleanup",
+   "rm-deadman live promise baseline"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PRUNE_STEVE_LANE_SCREENSHOTS_HALF_GIG_A_DAY_ONTO_FULL_C.det (your cwd).",
+   "line": 58
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The tick closed it with no fixing commit and no live promise, so `rm-deadman` would never recheck the SteveDesktop timer. Looking for how a promise can be attached to a done item.",
+    "line": 356
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, SteveDesktop's test-lane screenshots are now pruned on their own: Steve1's folder went from 15 GB to 3.1 GB, and C: went from 21 GB to 33 GB free. The ticket's own check passed at 3:07 PM PST.",
+    "line": 390
+   },
+   {
+    "who": "agent",
+    "text": "**One harm from my own test:** my first red run ignored the new switch and ran a real cleanup on Archmagi. It removed 43 old build selftest folders (12.9 GB). That is the same rule and act as the daily timer, which was running then. Nothing else was touched; two lessons are filed.",
+    "line": 411
+   }
+  ],
+  "project_state": "The project is running an autonomous Workshop Pipeline with detached systemd workers, fresh-reader reviews, deadman checks, and a remote Windows/WSL test lane on SteveDesktop whose nearly full C: drive was relieved by deploying automated 6-hourly screenshot pruning."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:06:21-0800",
+ "seconds": 82.5,
+ "state": "good"
+}

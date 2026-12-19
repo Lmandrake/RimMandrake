@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0315-1e3ce1c2",
+ "record_path": "conversations/2026-11-26-0315-1e3ce1c2.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:28:44-0800",
+   "seconds": 71.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "36b467cd0ef38c0ca9fc9962d9242b5a8214d501f7107bae53abdf74db142445",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Repaired check: 0 faults, 23 of 23 planted breaks caught. Now the red on a real planted source tree and the green on the real build, both recorded.\", \"line\": 442},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"My analyzer flagged its own function headers as calls; fixing that and the plant's setter list, then retrying the metadata reader (a transient WSL error).\", \"line\": 393},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Blind cycle 2 of ExplosiveKnockback 0.2.0 is judged and closed: the exit is met, I found no fault in the mod, and I repaired two wrong checks. The record is published at b7c8d5d0 and the item closed at 00811cd8 (2026-11-25 8:19 PM PST).\", \"line\": 611}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback blind challenge cycle 2\",\n  \"offline kernel and proof-scene tests\",\n  \"planted fault mutation testing\",\n  \"repairing offline selftest checks\",\n  \"maturation pipeline exit verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief ExplosiveKnockback` at 2026-11-25 7:15 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).\",\n  \"line\": 36\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Three FAILs are my own oracles being too broad (mass ranges, rim rounding), not the mod. Tightening them to what the bars actually say and recording the edges as INFO rows.\",\n   \"line\": 367\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Plant run done [measured]: 50 planted, 21 caught, tree clean. Reading the survivors to class them.\",\n   \"line\": 517\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Blind cycle 2 of ExplosiveKnockback 0.2.0 is judged and closed: the exit is met, I found no fault in the mod, and I repaired two wrong checks. The record is published at b7c8d5d0 and the item closed at 00811cd8 (2026-11-25 8:19 PM PST).\",\n   \"line\": 611\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.2.0 passed blind-challenge cycle 2 with no mod faults found and two offline test checks repaired, leaving its offline bars green and awaiting the Conductor's steward step and decision on advancing to in-game testing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5205232a6fc5f45ca882a9ccf2f671e8c0b07e12b6ff492d8dc4f40694116a50",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Repaired check: 0 faults, 23 of 23 planted breaks caught. Now the red on a real planted source tree and the green on the real build, both recorded.",
+    "line": 442
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My analyzer flagged its own function headers as calls; fixing that and the plant's setter list, then retrying the metadata reader (a transient WSL error).",
+    "line": 393
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Blind cycle 2 of ExplosiveKnockback 0.2.0 is judged and closed: the exit is met, I found no fault in the mod, and I repaired two wrong checks. The record is published at b7c8d5d0 and the item closed at 00811cd8 (2026-11-25 8:19 PM PST).",
+    "line": 611
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback blind challenge cycle 2",
+   "offline kernel and proof-scene tests",
+   "planted fault mutation testing",
+   "repairing offline selftest checks",
+   "maturation pipeline exit verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief ExplosiveKnockback` at 2026-11-25 7:15 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).",
+   "line": 36
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Three FAILs are my own oracles being too broad (mass ranges, rim rounding), not the mod. Tightening them to what the bars actually say and recording the edges as INFO rows.",
+    "line": 367
+   },
+   {
+    "who": "agent",
+    "text": "Plant run done [measured]: 50 planted, 21 caught, tree clean. Reading the survivors to class them.",
+    "line": 517
+   },
+   {
+    "who": "agent",
+    "text": "Blind cycle 2 of ExplosiveKnockback 0.2.0 is judged and closed: the exit is met, I found no fault in the mod, and I repaired two wrong checks. The record is published at b7c8d5d0 and the item closed at 00811cd8 (2026-11-25 8:19 PM PST).",
+    "line": 611
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 passed blind-challenge cycle 2 with no mod faults found and two offline test checks repaired, leaving its offline bars green and awaiting the Conductor's steward step and decision on advancing to in-game testing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:28:44-0800",
+ "seconds": 71.9,
+ "state": "good"
+}

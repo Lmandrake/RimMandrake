@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0255-996ba614",
+ "record_path": "conversations/2026-11-26-0255-996ba614.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:27:32-0800",
+   "seconds": 71.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "045c718e0b87ff5f848a9eeca2b6405c86c10c6994b6ce6a80cf76ddcfb074da",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Adding a `--load SAVE` option to the builder so a saved walk map can be recaptured (useful beyond tonight), then recapturing all 84 stations on the new build.\",\n      \"line\": 621\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Green: 18 of 18, other scene selftests pass. Making the scene refuse to judge when an order is not taken, then publishing and running again (planted, restart, clean).\",\n      \"line\": 685\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Status: the walk-under scene reads red on the real build too, so I'm checking by hand whether my walk order reaches the colonists at all before calling anything a mod fault.\",\n      \"line\": 665\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The walk map is rebuilt and ready for your next look. It now has 84 stations. Of your 79 old ones: 67 kept (every sign rewritten in plain words), 4 rewritten, 4 merged into a neighbour, 4 removed, plus 13 new stations.\",\n      \"line\": 742\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks walk map rebuild\",\n    \"Complex stepped pit test area\",\n    \"Walking under pit covers test\",\n    \"Tar fire under steel bridge\",\n    \"Live-test scene library bug fixes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The owner is away now, and nobody will answer a question tonight.\",\n    \"line\": 15\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Order fix verified offline (numbers stay 1-84 in area order). Before restaging, I'll read the current captures to find any other staging faults, so the restage happens once. Building crop sheets.\",\n      \"line\": 429\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Status: the walk-under scene reads red on the real build too, so I'm checking by hand whether my walk order reaches the colonists at all before calling anything a mod fault.\",\n      \"line\": 665\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The walk map is rebuilt and ready for your next look. It now has 84 stations. Of your 79 old ones: 67 kept (every sign rewritten in plain words), 4 rewritten, 4 merged into a neighbour, 4 removed, plus 13 new stations.\",\n      \"line\": 742\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 is in active pre-release visual and automated testing after failing a manual walkthrough, with its rebuilt 84-station walk map, cover-walk test, and scene-library fixes now landed while several visual and style faults in the mod remain open for separate runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "275d460becb773b301177414fbbc7f65955f2ed26bf9415e8f703a23b78719fc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Adding a `--load SAVE` option to the builder so a saved walk map can be recaptured (useful beyond tonight), then recapturing all 84 stations on the new build.",
+    "line": 621
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Green: 18 of 18, other scene selftests pass. Making the scene refuse to judge when an order is not taken, then publishing and running again (planted, restart, clean).",
+    "line": 685
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Status: the walk-under scene reads red on the real build too, so I'm checking by hand whether my walk order reaches the colonists at all before calling anything a mod fault.",
+    "line": 665
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The walk map is rebuilt and ready for your next look. It now has 84 stations. Of your 79 old ones: 67 kept (every sign rewritten in plain words), 4 rewritten, 4 merged into a neighbour, 4 removed, plus 13 new stations.",
+    "line": 742
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks walk map rebuild",
+   "Complex stepped pit test area",
+   "Walking under pit covers test",
+   "Tar fire under steel bridge",
+   "Live-test scene library bug fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The owner is away now, and nobody will answer a question tonight.",
+   "line": 15
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Order fix verified offline (numbers stay 1-84 in area order). Before restaging, I'll read the current captures to find any other staging faults, so the restage happens once. Building crop sheets.",
+    "line": 429
+   },
+   {
+    "who": "agent",
+    "text": "Status: the walk-under scene reads red on the real build too, so I'm checking by hand whether my walk order reaches the colonists at all before calling anything a mod fault.",
+    "line": 665
+   },
+   {
+    "who": "agent",
+    "text": "The walk map is rebuilt and ready for your next look. It now has 84 stations. Of your 79 old ones: 67 kept (every sign rewritten in plain words), 4 rewritten, 4 merged into a neighbour, 4 removed, plus 13 new stations.",
+    "line": 742
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in active pre-release visual and automated testing after failing a manual walkthrough, with its rebuilt 84-station walk map, cover-walk test, and scene-library fixes now landed while several visual and style faults in the mod remain open for separate runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:27:32-0800",
+ "seconds": 71.1,
+ "state": "good"
+}

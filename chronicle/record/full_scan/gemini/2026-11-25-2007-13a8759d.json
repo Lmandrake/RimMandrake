@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-2007-13a8759d",
+ "record_path": "conversations/2026-11-25-2007-13a8759d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:00:33-0800",
+   "seconds": 79.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8d36619731fbdcc3955fe6ca890d19e5d3531c5f33884923eac123012d411522",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"I'll instrument both scripts, build and deploy the proof DLL on ArchSmall, run the batch, then restore the release DLL. Finding the identity tool that the batch needs.\", \"line\": 342},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The launcher died on a vsock timeout before it started the game this time. Retrying, as the state file says a rerun passes.\", \"line\": 438},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the Explosive Knockback bundle is finished: 6 of its 7 tickets are closed, and the last one, an intermittent hunt for goods that vanish or don't fly, is on a dated wait until 2026-12-02.\", \"line\": 561}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback live test coverage\",\n  \"RimBridge weapon and def-extension tools\",\n  \"lookup source scene and planted faults\",\n  \"intermittent unmoved goods bug hunt\",\n  \"proof build instrumentation and long batches\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"WORK BUNDLE RESTART (left_open_continue.py, 2026-11-25 12:06 PM PST): restart 1 of work bundle WB-mod-ExplosiveKnockback-20261125-180401, in a fresh context.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"No bridge tool adds a def extension at runtime, so I'll build two generic ones (an explosion with weapon/projectile, and a def-extension add/remove). First I'm reading the two bars they must decide.\",\n   \"line\": 181\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A second sighting of the visit 1 kind: `goods_fly_rebound` planned 0 cells at staging, with settings at defaults. The batch also has 3 FAILs. Reading those, and the rebound staging code.\",\n   \"line\": 467\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the Explosive Knockback bundle is finished: 6 of its 7 tickets are closed, and the last one, an intermittent hunt for goods that vanish or don't fly, is on a dated wait until 2026-12-02.\",\n   \"line\": 561\n  }\n ],\n \"project_state\": \"The ExplosiveKnockback 0.2.0 road-back work bundle has finished with 6 of 7 tickets closed—including new RimBridge lookup tools and live planted-fault coverage—while the final intermittent unmoved-goods hunt is instrumented with proof diagnostics and placed on a dated wait until 2026-12-02.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "308beebc216f3e0b00132df7af88fb517856b4817f8abe2be2bed0798d7bd2a2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I'll instrument both scripts, build and deploy the proof DLL on ArchSmall, run the batch, then restore the release DLL. Finding the identity tool that the batch needs.",
+    "line": 342
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The launcher died on a vsock timeout before it started the game this time. Retrying, as the state file says a rerun passes.",
+    "line": 438
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the Explosive Knockback bundle is finished: 6 of its 7 tickets are closed, and the last one, an intermittent hunt for goods that vanish or don't fly, is on a dated wait until 2026-12-02.",
+    "line": 561
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback live test coverage",
+   "RimBridge weapon and def-extension tools",
+   "lookup source scene and planted faults",
+   "intermittent unmoved goods bug hunt",
+   "proof build instrumentation and long batches"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "WORK BUNDLE RESTART (left_open_continue.py, 2026-11-25 12:06 PM PST): restart 1 of work bundle WB-mod-ExplosiveKnockback-20261125-180401, in a fresh context.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "No bridge tool adds a def extension at runtime, so I'll build two generic ones (an explosion with weapon/projectile, and a def-extension add/remove). First I'm reading the two bars they must decide.",
+    "line": 181
+   },
+   {
+    "who": "agent",
+    "text": "A second sighting of the visit 1 kind: `goods_fly_rebound` planned 0 cells at staging, with settings at defaults. The batch also has 3 FAILs. Reading those, and the rebound staging code.",
+    "line": 467
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Explosive Knockback bundle is finished: 6 of its 7 tickets are closed, and the last one, an intermittent hunt for goods that vanish or don't fly, is on a dated wait until 2026-12-02.",
+    "line": 561
+   }
+  ],
+  "project_state": "The ExplosiveKnockback 0.2.0 road-back work bundle has finished with 6 of 7 tickets closed—including new RimBridge lookup tools and live planted-fault coverage—while the final intermittent unmoved-goods hunt is instrumented with proof diagnostics and placed on a dated wait until 2026-12-02."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:00:33-0800",
+ "seconds": 79.2,
+ "state": "good"
+}

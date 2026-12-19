@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0250-52946669",
+ "record_path": "conversations/2026-11-26-0250-52946669.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:25:21-0800",
+   "seconds": 44.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ac9d6ddf9f64485173e1e2e893c3fd2012d15d38843cfb3510f6a76035a20e7c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The fresh reader found one significant case: a site map whose colonists all died would now be excused by the home colony. Fixing it test-first (the re-run is still waiting for a game).\", \"line\": 279},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Status: try 1 of the re-runs ran nothing (an apparatus fault: modcheck's base list names a mod Archmagi lacks). The script now loads each mod's exact tier; re-running all three.\", \"line\": 293},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All three tickets in work bundle WB-pipeline-test-lane-20261126-024244 are closed. Each has its fix published, a live re-run that gives a verdict, and a negative control that still exits 1. Everything is committed and pushed, and ArchSmall is released (10:58 PM PST).\", \"line\": 345}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"test-lane harness repair work bundle\",\n  \"retest stale load cause fix\",\n  \"multi-map colonist validity check fix\",\n  \"direct ArchSmall live modcheck re-runs\",\n  \"FlowWorks and DivingInteraction failure triage\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the worker of work bundle WB-pipeline-test-lane-20261126-024244: all the ready tickets of one system, pipeline:test-lane, in one run.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: all three re-runs hit closed doors (SteveDesktop refuses mod jobs, the Archmagi lane is off). Now classing tickets 2 and 3 from their sightings.\",\n   \"line\": 210\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: try 1 of the re-runs ran nothing (an apparatus fault: modcheck's base list names a mod Archmagi lacks). The script now loads each mod's exact tier; re-running all three.\",\n   \"line\": 293\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All three tickets in work bundle WB-pipeline-test-lane-20261126-024244 are closed. Each has its fix published, a live re-run that gives a verdict, and a negative control that still exits 1. Everything is committed and pushed, and ArchSmall is released (10:58 PM PST).\",\n   \"line\": 345\n  }\n ],\n \"project_state\": \"The project's autonomous pipeline was actively repairing and verifying its own modcheck test harness across multiple hosts, with SteveDesktop restricted to pipeline work, the Archmagi test lane closed to targeted jobs, and live mod re-runs on ArchSmall uncovering remaining FlowWorks and DivingInteraction failures.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7f9e085a68658554249359cfc7c74c2cedbdec91fb9da5b466670854168d7481",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The fresh reader found one significant case: a site map whose colonists all died would now be excused by the home colony. Fixing it test-first (the re-run is still waiting for a game).",
+    "line": 279
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Status: try 1 of the re-runs ran nothing (an apparatus fault: modcheck's base list names a mod Archmagi lacks). The script now loads each mod's exact tier; re-running all three.",
+    "line": 293
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All three tickets in work bundle WB-pipeline-test-lane-20261126-024244 are closed. Each has its fix published, a live re-run that gives a verdict, and a negative control that still exits 1. Everything is committed and pushed, and ArchSmall is released (10:58 PM PST).",
+    "line": 345
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "test-lane harness repair work bundle",
+   "retest stale load cause fix",
+   "multi-map colonist validity check fix",
+   "direct ArchSmall live modcheck re-runs",
+   "FlowWorks and DivingInteraction failure triage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the worker of work bundle WB-pipeline-test-lane-20261126-024244: all the ready tickets of one system, pipeline:test-lane, in one run.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: all three re-runs hit closed doors (SteveDesktop refuses mod jobs, the Archmagi lane is off). Now classing tickets 2 and 3 from their sightings.",
+    "line": 210
+   },
+   {
+    "who": "agent",
+    "text": "Status: try 1 of the re-runs ran nothing (an apparatus fault: modcheck's base list names a mod Archmagi lacks). The script now loads each mod's exact tier; re-running all three.",
+    "line": 293
+   },
+   {
+    "who": "agent",
+    "text": "All three tickets in work bundle WB-pipeline-test-lane-20261126-024244 are closed. Each has its fix published, a live re-run that gives a verdict, and a negative control that still exits 1. Everything is committed and pushed, and ArchSmall is released (10:58 PM PST).",
+    "line": 345
+   }
+  ],
+  "project_state": "The project's autonomous pipeline was actively repairing and verifying its own modcheck test harness across multiple hosts, with SteveDesktop restricted to pipeline work, the Archmagi test lane closed to targeted jobs, and live mod re-runs on ArchSmall uncovering remaining FlowWorks and DivingInteraction failures."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:25:21-0800",
+ "seconds": 44.6,
+ "state": "good"
+}

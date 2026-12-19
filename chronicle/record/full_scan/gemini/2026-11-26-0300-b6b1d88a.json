@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-0300-b6b1d88a",
+ "record_path": "conversations/2026-11-26-0300-b6b1d88a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T07:27:32-0800",
+   "seconds": 56.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "372efd4a154a0bdcc6429f0acb5bbe9bb41e02affbd6d5f9c2220659c0141a74",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"ExplosiveKnockback 0.2.0 has moved from the offline build (Stage 3) to the blind challenge (Stages 4 and 5). The move is published to origin/main as `626fdf6287`.\",\n      \"line\": 477\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback 0.2.0 stage advancement\",\n    \"Maturation pipeline steward run\",\n    \"Stage 3 exit test certification\",\n    \"Entering the blind challenge\",\n    \"Mod ledger checkpoint and publish\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_EXPLOSIVEKN1C15_PAST_OFFLINE_BUILD_RUN_THREE.det (your cwd).\",\n    \"line\": 390\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Certificate reads OK at HEAD; `next` names no fix reader owed and every exit test passes. Advancing.\",\n      \"line\": 467\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"ExplosiveKnockback 0.2.0 has moved from the offline build (Stage 3) to the blind challenge (Stages 4 and 5). The move is published to origin/main as `626fdf6287`.\",\n      \"line\": 477\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Ledger:** a checkpoint is written to the mod ledger. Its next step is to run the blind challenge for 0.2.0, which the Dispatch tick launches.\",\n      \"line\": 480\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback 0.2.0 passed all eight Stage 3 offline-build exit tests with 58 certified bars and was advanced by an automated steward run to the blind challenge (Stages 4 and 5) at commit 626fdf6287, while 43 open findings remain tracked in its mod ledger.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ec4b72bbb12baf8d8faa2cc88c767e27850612d56964198bf2b2c0b09fdd740c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "ExplosiveKnockback 0.2.0 has moved from the offline build (Stage 3) to the blind challenge (Stages 4 and 5). The move is published to origin/main as `626fdf6287`.",
+    "line": 477
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback 0.2.0 stage advancement",
+   "Maturation pipeline steward run",
+   "Stage 3 exit test certification",
+   "Entering the blind challenge",
+   "Mod ledger checkpoint and publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_EXPLOSIVEKN1C15_PAST_OFFLINE_BUILD_RUN_THREE.det (your cwd).",
+   "line": 390
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Certificate reads OK at HEAD; `next` names no fix reader owed and every exit test passes. Advancing.",
+    "line": 467
+   },
+   {
+    "who": "agent",
+    "text": "ExplosiveKnockback 0.2.0 has moved from the offline build (Stage 3) to the blind challenge (Stages 4 and 5). The move is published to origin/main as `626fdf6287`.",
+    "line": 477
+   },
+   {
+    "who": "agent",
+    "text": "- **Ledger:** a checkpoint is written to the mod ledger. Its next step is to run the blind challenge for 0.2.0, which the Dispatch tick launches.",
+    "line": 480
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 passed all eight Stage 3 offline-build exit tests with 58 certified bars and was advanced by an automated steward run to the blind challenge (Stages 4 and 5) at commit 626fdf6287, while 43 open findings remain tracked in its mod ledger."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T07:27:32-0800",
+ "seconds": 56.0,
+ "state": "good"
+}

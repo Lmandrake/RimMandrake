@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1625-20d46981",
+ "record_path": "conversations/2026-11-25-1625-20d46981.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:43:49-0800",
+   "seconds": 61.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "206efb3256863a0a2a26f188858c3df7af3c43dbdbd02fbc97aeac62950cbd48",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Building the fix: a Conductor-window launch gets its brief's prose faults returned before the start (once per brief text). Reading `recheck` first.\",\n      \"line\": 203\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The next six Conductor briefs (9:32–11:36 AM PST on 2026-11-24) started with 2, 3, 6, 8, 5 and 1 faults, and none was checked first. Of the 59 Conductor launches since brief 2, 8 had no faults. So a check the writer has to remember to run before launch does not get run.\",\n      \"line\": 300\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Landed at `d05a434187`. Checking part A on origin/main, then the item's state, a note, and a dated wait for the Conductor's part.\",\n      \"line\": 289\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pre-launch brief prose fault check\",\n    \"Workshop Pipeline item shaping\",\n    \"Simplified Technical English brief trial\",\n    \"Detached helper launch gating\",\n    \"Trial lapse audit and report\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Shape list item RIMMANDRAKE_TRIAL_STE_BRIEFS_CHECK_BEFORE_LAUNCH_NOT_AFTER, and do its work in this same run if it is small (the Workshop Pipeline's Shape stage).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Building the fix: a Conductor-window launch gets its brief's prose faults returned before the start (once per brief text). Reading `recheck` first.\",\n      \"line\": 203\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Real launch returned exit 5 with both faults and started nothing; mutants go red in both the selftest and the recheck. Now the pages.\",\n      \"line\": 237\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've made a launch from the Conductor window hand a faulty brief back before the run starts. The trial itself has stopped after brief 2, and four briefs and the report to Mandrake are still owed.\",\n      \"line\": 296\n    }\n  ],\n  \"project_state\": \"An automated Workshop Pipeline runs detached helper agents that shape, test, and land changes to their own tooling, and it has just landed a pre-launch prose-fault gate for Conductor briefs while a Simplified Technical English brief trial waits on the Conductor after stalling at two of six briefs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c9c6b846f32587159641c3b2dfcf8b304cd126393fc30640ed1d8e960511a322",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Building the fix: a Conductor-window launch gets its brief's prose faults returned before the start (once per brief text). Reading `recheck` first.",
+    "line": 203
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The next six Conductor briefs (9:32–11:36 AM PST on 2026-11-24) started with 2, 3, 6, 8, 5 and 1 faults, and none was checked first. Of the 59 Conductor launches since brief 2, 8 had no faults. So a check the writer has to remember to run before launch does not get run.",
+    "line": 300
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Landed at `d05a434187`. Checking part A on origin/main, then the item's state, a note, and a dated wait for the Conductor's part.",
+    "line": 289
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pre-launch brief prose fault check",
+   "Workshop Pipeline item shaping",
+   "Simplified Technical English brief trial",
+   "Detached helper launch gating",
+   "Trial lapse audit and report"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Shape list item RIMMANDRAKE_TRIAL_STE_BRIEFS_CHECK_BEFORE_LAUNCH_NOT_AFTER, and do its work in this same run if it is small (the Workshop Pipeline's Shape stage).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Building the fix: a Conductor-window launch gets its brief's prose faults returned before the start (once per brief text). Reading `recheck` first.",
+    "line": 203
+   },
+   {
+    "who": "agent",
+    "text": "Real launch returned exit 5 with both faults and started nothing; mutants go red in both the selftest and the recheck. Now the pages.",
+    "line": 237
+   },
+   {
+    "who": "agent",
+    "text": "I've made a launch from the Conductor window hand a faulty brief back before the run starts. The trial itself has stopped after brief 2, and four briefs and the report to Mandrake are still owed.",
+    "line": 296
+   }
+  ],
+  "project_state": "An automated Workshop Pipeline runs detached helper agents that shape, test, and land changes to their own tooling, and it has just landed a pre-launch prose-fault gate for Conductor briefs while a Simplified Technical English brief trial waits on the Conductor after stalling at two of six briefs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:43:49-0800",
+ "seconds": 61.1,
+ "state": "good"
+}

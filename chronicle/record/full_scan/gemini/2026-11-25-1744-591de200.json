@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1744-591de200",
+ "record_path": "conversations/2026-11-25-1744-591de200.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:48:57-0800",
+   "seconds": 108.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d540f380b1967b4195ae1c917bda02fccb1fdc5caded586180eb8c338fc187ed",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"4. **Tests:** each new check was red before its fix and is green now: `selftest_helpers` 59/59, `selftest_suite_setup_records` 2/2. All other modcheck selftests pass.\", \"line\": 827},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"On SteveDesktop, both re-runs' setup records say it found 3 colonists and removed nothing, although every save there has both colonists Sickly. I don't know why.\", \"line\": 542},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I closed `RIMMANDRAKE_READ_WHY_STEVE_SICKLY_SWEEP_FINDS_NONE_SAVES_SAY_TWO` at `2aeeea26b5`, Mandrake. On Steve1, the setup record of re-run `J20261125T204302Z-7ff4d1` reads Immunity −1 (Sickly) removed from Raptor (Human75828) and Dan (Human75831).\", \"line\": 821}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Sickly trait harness failure in Pyrelands\",\n  \"Removing Sickly trait across all maps\",\n  \"SteveDesktop modcheck receipt investigation\",\n  \"Preserving suite setup records\",\n  \"Automated test harness repair\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both ## Lukas turns are automated detached-helper briefs (Workshop Pipeline Shape dispatch and Conductor resume brief).\",\n  \"line\": 143\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, a short status: I found a second vanilla disease path. `Pawn_HealthTracker` rolls a disease for a pawn on its own, outside the storyteller. I'm reading its gate now.\",\n   \"line\": 246\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, `HARNESS_REPAIR_CAUSE_6236AE26_2` is done: two re-runs now give verdicts. But on SteveDesktop the fix has not yet been seen removing the trait from the site's colonists, so the re-runs may have passed by luck.\",\n   \"line\": 537\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The site hold runs before the chain loads the Pyrelands site, so it read a quicktest colony (Human1024, 1029, 1033). The site load's own sweep did the removal, but `suite._record` dropped any record made outside a component, so the sheet never showed it.\",\n   \"line\": 822\n  }\n ],\n \"project_state\": \"The project is running an automated Workshop Pipeline and multi-host RimWorld test queue (ArchBig and SteveDesktop) to validate mods like Pyrelands, with detached autonomous agents actively diagnosing and hardening edge cases in the modcheck test harness.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "86dcec485c90dd768f2049435d3a5e412e821d80509ed28adeb93916fe1b2c98",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "4. **Tests:** each new check was red before its fix and is green now: `selftest_helpers` 59/59, `selftest_suite_setup_records` 2/2. All other modcheck selftests pass.",
+    "line": 827
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "On SteveDesktop, both re-runs' setup records say it found 3 colonists and removed nothing, although every save there has both colonists Sickly. I don't know why.",
+    "line": 542
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I closed `RIMMANDRAKE_READ_WHY_STEVE_SICKLY_SWEEP_FINDS_NONE_SAVES_SAY_TWO` at `2aeeea26b5`, Mandrake. On Steve1, the setup record of re-run `J20261125T204302Z-7ff4d1` reads Immunity −1 (Sickly) removed from Raptor (Human75828) and Dan (Human75831).",
+    "line": 821
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Sickly trait harness failure in Pyrelands",
+   "Removing Sickly trait across all maps",
+   "SteveDesktop modcheck receipt investigation",
+   "Preserving suite setup records",
+   "Automated test harness repair"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both ## Lukas turns are automated detached-helper briefs (Workshop Pipeline Shape dispatch and Conductor resume brief).",
+   "line": 143
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, a short status: I found a second vanilla disease path. `Pawn_HealthTracker` rolls a disease for a pawn on its own, outside the storyteller. I'm reading its gate now.",
+    "line": 246
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, `HARNESS_REPAIR_CAUSE_6236AE26_2` is done: two re-runs now give verdicts. But on SteveDesktop the fix has not yet been seen removing the trait from the site's colonists, so the re-runs may have passed by luck.",
+    "line": 537
+   },
+   {
+    "who": "agent",
+    "text": "The site hold runs before the chain loads the Pyrelands site, so it read a quicktest colony (Human1024, 1029, 1033). The site load's own sweep did the removal, but `suite._record` dropped any record made outside a component, so the sheet never showed it.",
+    "line": 822
+   }
+  ],
+  "project_state": "The project is running an automated Workshop Pipeline and multi-host RimWorld test queue (ArchBig and SteveDesktop) to validate mods like Pyrelands, with detached autonomous agents actively diagnosing and hardening edge cases in the modcheck test harness."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:48:57-0800",
+ "seconds": 108.6,
+ "state": "good"
+}

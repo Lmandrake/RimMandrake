@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-1804-ac70abce",
+ "record_path": "conversations/2026-11-25-1804-ac70abce.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T06:50:52-0800",
+   "seconds": 66.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "65d2d0106426e83bf9a0311a0c6c1c75c7b4d0b94973015bc90803e16f1fb840",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"| Shell kills a colonist | The scene was wrong, not the mod; closed | 608e5aabf2, d172734c75 | With knockback switched off, the 25 vanilla shells still killed a colonist in 2 of 10 runs. Repaired scene: real 4/4 SUCCESS, planted fault FAIL |\",\n   \"line\": 613\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"WSL-to-Windows interop is failing (vsock accept timeouts). Probing whether `python.exe` runs at all.\",\n   \"line\": 374\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Five of the seven Explosive Knockback 0.2.0 members are closed. The state is saved for a restart, which will do the last two. Everything is published, the clone is clean, and ArchSmall is released.\",\n   \"line\": 607\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 15,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Explosive Knockback 0.2.0 work bundle\",\n  \"storeroom-pit colonist death investigation\",\n  \"landing-on-pawn bruise live test scene\",\n  \"EMP pad pale cloud debugging\",\n  \"planted-fault verification on ArchSmall\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BRUISE_KNOCKBACK_LANDING_ON_PAWN.det (your cwd).\",\n  \"line\": 115\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Key reading: with knockback switched **off**, run 0 still left a colonist corpse, so the vanilla blast kills on its own. Fixing the corpse read and repeating the knockback-off arm to confirm.\",\n   \"line\": 318\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"No-bruise plant: 6 rows FAIL as required. Now the blind challenge's own build plant (amounts swapped in `Landed`): building a planted DLL for ArchSmall.\",\n   \"line\": 468\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Five of the seven Explosive Knockback 0.2.0 members are closed. The state is saved for a restart, which will do the last two. Everything is published, the clone is clean, and ArchSmall is released.\",\n   \"line\": 607\n  }\n ],\n \"project_state\": \"Explosive Knockback 0.2.0 had most features already built and was undergoing automated post-visit verification and bug triage on ArchSmall, with five of seven bundle tickets closed and two remaining for a restart pending new bridge testing tools.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d51441af0be490922f0e4f9befe8734562d5312bde24a2a05dfd6db39349f881",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "| Shell kills a colonist | The scene was wrong, not the mod; closed | 608e5aabf2, d172734c75 | With knockback switched off, the 25 vanilla shells still killed a colonist in 2 of 10 runs. Repaired scene: real 4/4 SUCCESS, planted fault FAIL |",
+    "line": 613
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "WSL-to-Windows interop is failing (vsock accept timeouts). Probing whether `python.exe` runs at all.",
+    "line": 374
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Five of the seven Explosive Knockback 0.2.0 members are closed. The state is saved for a restart, which will do the last two. Everything is published, the clone is clean, and ArchSmall is released.",
+    "line": 607
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 15,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback 0.2.0 work bundle",
+   "storeroom-pit colonist death investigation",
+   "landing-on-pawn bruise live test scene",
+   "EMP pad pale cloud debugging",
+   "planted-fault verification on ArchSmall"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BRUISE_KNOCKBACK_LANDING_ON_PAWN.det (your cwd).",
+   "line": 115
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Key reading: with knockback switched **off**, run 0 still left a colonist corpse, so the vanilla blast kills on its own. Fixing the corpse read and repeating the knockback-off arm to confirm.",
+    "line": 318
+   },
+   {
+    "who": "agent",
+    "text": "No-bruise plant: 6 rows FAIL as required. Now the blind challenge's own build plant (amounts swapped in `Landed`): building a planted DLL for ArchSmall.",
+    "line": 468
+   },
+   {
+    "who": "agent",
+    "text": "Five of the seven Explosive Knockback 0.2.0 members are closed. The state is saved for a restart, which will do the last two. Everything is published, the clone is clean, and ArchSmall is released.",
+    "line": 607
+   }
+  ],
+  "project_state": "Explosive Knockback 0.2.0 had most features already built and was undergoing automated post-visit verification and bug triage on ArchSmall, with five of seven bundle tickets closed and two remaining for a restart pending new bridge testing tools."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T06:50:52-0800",
+ "seconds": 66.4,
+ "state": "good"
+}
