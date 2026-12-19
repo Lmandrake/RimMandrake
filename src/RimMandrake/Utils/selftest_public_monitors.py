@@ -169,6 +169,8 @@ def fake_run_json(argv, timeout, cwd=None):
                      live_tokens={"why": "no session store"}),
                 dict(SOLO, run={"name": "GeminiLive-20261219T000004Z"}, state={"key": "running", "model": "gemini-4-neon-high"},
                      tokens=GEMINI_LIVE, live_tokens={"counts": {"input": 594121, "output": 137511, "cache_read": 4780704}}),
+                dict(SOLO, run={"name": "GeminiLiveBlind-20261219T000006Z"}, state={"key": "running", "model": "gemini-4-neon-high"},
+                     tokens=GEMINI_LIVE, live_tokens={"why": "no stream"}),
                 dict(SOLO, run={"name": "GeminiDone-20261219T000005Z"}, state={"key": "done", "model": "gemini-4-neon-high"},
                      tokens=GEMINI_DONE)], None
     return None, "no answer in 120 s"            # the remote solo host: unreachable
@@ -218,6 +220,11 @@ def test_build(tmp):
           and "+ 16.39M cache-read" in rowof.get("GeminiLive-20261219T000004Z", ""),
           "a live Gemini job shows its counted tokens (finished + running) so far, marked unpriced, never unmeasured: %r"
           % rowof.get("GeminiLive-20261219T000004Z"))
+    gblind = rowof.get("GeminiLiveBlind-20261219T000006Z", "")
+    check("1.61M tokens, unpriced" in gblind and "+ 11.61M cache-read" in gblind
+          and "(floor: 1 of 2 sessions unmeasured)" in gblind and "so far" not in gblind,
+          "a live Gemini job whose running session could not be read shows a floor, never 'so far' or unmeasured: %r"
+          % gblind)
     check("1.5K tokens, unpriced" in rowof.get("GeminiDone-20261219T000005Z", "")
           and "unmeasured" not in rowof.get("GeminiDone-20261219T000005Z", ""),
           "a finished Gemini job shows its counted tokens, marked unpriced: %r" % rowof.get("GeminiDone-20261219T000005Z"))
@@ -333,16 +340,19 @@ def t_live_gemini_session_is_read_from_its_stream_file():
         reader = ("def _agy_usage(path):\n"
                   "    return ({'usage':{'input_tokens':7,'output_tokens':5,'cache_read_input_tokens':90}}, None) "
                   "if path=='/x/metrics/T_s002.jsonl' else (None,'wrong path '+path)\n")
-        for text, want in ((reader + base, {"counts": {"input": 7, "output": 5, "cache_read": 90}}),
-                           (base, None)):
+        err_reader = ("def _agy_usage(path):\n"
+                      "    return None, 'stream missing'\n")
+        for text, want, want_why in ((reader + base, {"counts": {"input": 7, "output": 5, "cache_read": 90}}, None),
+                                     (err_reader + base, None, "stream missing"),
+                                     (base, None, "no Gemini stream reader")):
             (h / "now.py").write_text(text)
             r = subprocess.run([sys.executable, "-c", PM.LIVE_TOKENS, "runs/x"], cwd=tmp, capture_output=True, text=True)
             lt = json.loads(r.stdout).get("live_tokens")
             if want:
                 check(lt == want, "a running Gemini session is read from its stream file: %r" % lt)
             else:
-                check(isinstance(lt, dict) and "counts" not in lt and "no Gemini stream reader" in lt.get("why", ""),
-                      "a now.py with no Gemini reader gives a cause, never a number: %r" % lt)
+                check(isinstance(lt, dict) and "counts" not in lt and want_why in lt.get("why", ""),
+                      "an unreadable Gemini stream gives its cause (%s), never a number: %r" % (want_why, lt))
     _in_tmp(run)
 
 
@@ -375,11 +385,15 @@ def test_missing_source(tmp):
     now, augur_home, data = _fixture(tmp)
     (data / "conductor" / "CODEBASE_NOW.json").unlink()
     env = {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs")}
+    site = tmp / "site"
     with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
             patch.object(PM, "run_json", fake_run_json):
-        PM.build(now, str(tmp), str(tmp / "site"))
-    code = (tmp / "site" / "code.html").read_text()
+        res = PM.build(now, str(tmp), str(site))
+    code = (site / "code.html").read_text()
     check("COULD NOT LOOK" in code and "file missing" in code, "a missing source reads COULD NOT LOOK with its cause")
+    check(all(res.get(k) == "made" and (site / (k + ".html")).exists() for k in ("fleet", "solo", "mods", "ops"))
+          and (site / "index.html").exists(),
+          "one missing source does not stop the other pages: %s" % res)
 
 
 def test_leak_withholds_page(tmp):
