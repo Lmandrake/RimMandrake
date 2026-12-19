@@ -9,7 +9,7 @@ Description=RimMandrake SteveDesktop reading for the fleet page, every minute (o
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/steve_reading.py
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/steve_reading.py
 Nice=10
 MemoryMax=512M
 # budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=90.3s (user journal, 14 days to 2026-11-24, of the older, larger program)

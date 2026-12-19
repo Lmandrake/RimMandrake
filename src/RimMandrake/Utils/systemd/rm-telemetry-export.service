@@ -7,7 +7,7 @@ Description=RimMandrake telemetry WSL exporter
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 /home/mandrake/rm/bench/src/RimMandrake/Utils/telemetry/wsl_export.py
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/bench/src/RimMandrake/Utils/telemetry/wsl_export.py
 Nice=10
 MemoryMax=256M
 # budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=5.1s (user journal, 14 days to 2026-11-24)

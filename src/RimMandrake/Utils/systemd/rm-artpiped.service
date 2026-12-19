@@ -20,7 +20,7 @@ Environment=SEAT_SYNC_GIT_TIMEOUT=2700
 TimeoutStartSec=infinity
 ExecStart=/bin/bash -lc 'exec python3 src/RimMandrake/Utils/artpipe/artpiped.py'
 # what it leaves in its clone is published from there however it stops (role_clones.py land)
-ExecStopPost=-/usr/bin/python3 /home/mandrake/rm/roles/artpiped/src/RimMandrake/rimflow/role_clones.py land --clone /home/mandrake/rm/roles/artpiped --seat BENCH
+ExecStopPost=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/roles/artpiped/src/RimMandrake/rimflow/role_clones.py land --clone /home/mandrake/rm/roles/artpiped --seat BENCH
 KillSignal=SIGINT
 TimeoutStopSec=15min
 Restart=on-failure

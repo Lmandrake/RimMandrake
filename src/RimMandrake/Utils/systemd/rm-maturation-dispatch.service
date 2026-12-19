@@ -13,7 +13,7 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/maturation_dispatch.py tick --apply
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/maturation_dispatch.py tick --apply
 Nice=10
 # MemoryMax guards one runaway tick filling the 28 GB WSL VM, where the kernel then kills seats and the bridge (an OOM
 # kill of a 27 GB process is recorded in Archmagi's .wslconfig). Measured: a dry tick reads 204 MB traced, 278 MB RSS

@@ -9,7 +9,7 @@ Description=RimMandrake ops_watch: read the pool, stranded-clone and seat-dirt c
 [Service]
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/ops_watch.py census
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/ops_watch.py census
 Nice=10
 # budget: danger=with no throttle the 26-clone git census charged 7.4 GiB of reclaimable file cache (6.4 GiB) and slab (1.2 GiB) to its cgroup on a 27 GiB host (257 MiB anon, measured 2026-12-15); ends no work: over 2G the kernel reclaims clean cache and slab (OPS_TIMER_COST_OVER_LINE_FHMA)
 MemoryHigh=2G

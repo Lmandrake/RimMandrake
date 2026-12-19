@@ -18,8 +18,8 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-close-check.service
-ExecStart=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/handoff_record.py assess --apply
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/close_check.py run --apply
+ExecStart=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/handoff_record.py assess --apply
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/close_check.py run --apply
 Nice=10
 MemoryMax=3G
 # Hang guard: two ledger replays, two git calls and one rimflow write per finding; the assessment's replay

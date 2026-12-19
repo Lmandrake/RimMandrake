@@ -16,7 +16,7 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-follow-through.service
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/follow_through.py tick --apply
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/follow_through.py tick --apply
 Nice=10
 MemoryMax=2G
 # Hang guard: a ledger replay, two rimflow writes (CLI_TIMEOUT_S each) and one launch (LAUNCH_TIMEOUT_S).

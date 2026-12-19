@@ -14,7 +14,7 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-guiding-prose.service
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/guiding_prose.py recheck
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/guiding_prose.py recheck
 Nice=10
 MemoryMax=2G
 # Hang guard: the two throwaway doors (DOOR_TIMEOUT_S each) and one git log.

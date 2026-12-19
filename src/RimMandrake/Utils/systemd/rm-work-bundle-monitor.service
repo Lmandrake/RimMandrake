@@ -15,4 +15,4 @@ Nice=15
 # budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=672s (the first daily run,
 # budget: 2026-11-25 12:03 PM PST: 34 judge calls and one report call of 267 s)
 TimeoutStartSec=14400
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/work_bundle_monitor.py daily
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/work_bundle_monitor.py daily

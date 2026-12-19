@@ -12,7 +12,7 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=RM_DATA_ROOT=/mnt/d/ClaudeWork/rimmandrake
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/telemetry/pull_games.py
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/telemetry/pull_games.py
 SuccessExitStatus=3
 Nice=10
 # Danger: a hung run blocks every later pull. pull_games.HANG_S (15 min) ends a hung ssh first; the first pull of 136 MB

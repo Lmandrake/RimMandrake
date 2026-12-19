@@ -22,8 +22,8 @@ Environment=RM_PUBLISH_CHECK_SLOT_HELD=rm-verifier.slice
 # check, and a selftest of the door that the tip check runs reads them and goes falsely red (tip_check.main pops them
 # too, but the code here is the pointer's, which can be older than that line)
 UnsetEnvironment=RM_PUBLISH_SKIP_TREE_CHECKS RM_PUBLISH_SKIP_PIPELINE_CHECKS
-ExecStartPre=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/verified_pointer.py sync /home/mandrake/rm/dispatch
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/tip_check.py run
+ExecStartPre=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/verified_pointer.py sync /home/mandrake/rm/dispatch
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/tip_check.py run
 Nice=10
 # budget: danger=a hung check holds this unit, and systemd starts no second run, so the pointer never moves and the door
 # budget: gives back its full checks after POINTER_FRESH_S; longest=786 s measured (254 checks, 2026-12-11); the run's

@@ -10,7 +10,7 @@ Description=RimMandrake order-7 block guard (WSL watermark sysctls)
 [Service]
 # Code from the one Operations deploy (src/RimMandrake/Utils/systemd/ops_clocks.json; ops_clocks.py check)
 Type=oneshot
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/order7_guard.py run
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/order7_guard.py run
 Nice=10
 MemoryMax=128M
 TimeoutStartSec=90s

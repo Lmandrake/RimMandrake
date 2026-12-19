@@ -3,5 +3,5 @@ Description=The account plan: its timed pass (account_plan.py pass; ./acct statu
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/account_plan.py pass
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/account_plan.py pass
 TimeoutStartSec=2700s
