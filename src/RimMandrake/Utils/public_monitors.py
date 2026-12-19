@@ -625,10 +625,10 @@ def render_solo(s, now):
         out.append('<p class="m">No HanSolo loop is live on a machine read.</p>')
     for r in sorted(live, key=lambda r: (r["machine"], r["mod"])):
         out.append('<div class="card" style="--c:%s"><div><b>%s</b> %s &nbsp;<span class="m">%s · %s · %s</span></div>'
-                   '%s<div class="m" style="font-size:12.5px">%s · tokens spent: %s · last commit %s ago</div>%s%s</div>' % (
+                   '%s<div class="m" style="font-size:12.5px">%s · tokens spent: %s · last commit %s</div>%s%s</div>' % (
                        SN_STATE.get(r["state"], SN_STATE["unknown"])[0], T(r["label"] or r["mod"]), sn_chip(r["state"]),
                        T(r["machine"]), T(r["model"]), T(r["run"]), sn_acct(r), T(r.get("title") or r["state"]),
-                       T(r["spend"]), T(age(r["last_commit"])),
+                       T(r["spend"]), T((age(r["last_commit"]) + " ago") if r["last_commit"] is not None else "none yet"),
                        sn_strip(r), ('<div class="m" style="font-size:12.5px">last: %s</div>' % T(r["last_action"]))
                        if r.get("last_action") else ""))
     # one chain per mod: its runs oldest first (a build, its reviews, its fix passes ride in the build run's sessions)
@@ -661,7 +661,8 @@ def render_solo(s, now):
     for r in sorted(rows, key=lambda r: (r["state"] not in ("running", "between"), -(r.get("started") or 0))):
         trs.append([T(r["machine"]), T(r["label"] or "no label recorded"), T(r["run"]), sn_chip(r["state"]),
                     T(r["model"]) + sn_acct(r, why=False), T(r["sessions"]),
-                    T(pac(r["started"])) if r.get("started") else "unknown", T(age(r["last_commit"]) + " ago"),
+                    T(pac(r["started"])) if r.get("started") else "unknown",
+                    T((age(r["last_commit"]) + " ago") if r["last_commit"] is not None else "none yet"),
                     T(r["bars"]), T(r["walk"]), T(r["spend"])])
     out.append('<div style="overflow-x:auto">%s</div>' % table(head, trs) if trs else '<p class="m">No run read.</p>')
     out.append('<p class="m">Tokens spent: weighted tokens (weighted_v2) of the job, read from its own sessions: the '
