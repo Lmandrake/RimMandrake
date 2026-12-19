@@ -1002,6 +1002,8 @@ else:
         os.chdir(room)
         m = re.search(r"Your whole brief is in one file, because it is too long for this line: (\S+)", prompt)
         if m:
+            db["brief_file"] = m.group(1)
+            json.dump(db, open(db_path, "w"))
             prompt = open(m.group(1)).read()
         repo = re.search(r"Repair only your sealed findings now in (\S+?)\.\n", prompt).group(1)
         if not os.path.isfile(os.path.join(repo, "code.py")):
@@ -1048,6 +1050,9 @@ class GeminiRepairResumesWhereTheReadRan(unittest.TestCase):
                        PATH="%s:%s" % (self.bin, os.environ["PATH"]))
             return subprocess.run(["bash", "-c", argv[-1]], env=env, cwd=str(self.home),
                                   **{k: v for k, v in kw.items() if k not in ("env", "cwd")})
+        if argv[0] == str(self.bin / "agy"):
+            env = dict(kw.get("env") or os.environ, FAKE_AGY_DB=str(self.db))
+            return subprocess.run(argv, env=env, **{k: v for k, v in kw.items() if k != "env"})
         if argv[0] == "./publish":
             return subprocess.CompletedProcess(argv, 0, "PUBLISHED " + "c" * 40, "")
         return subprocess.run(argv, **kw)
@@ -1066,6 +1071,7 @@ class GeminiRepairResumesWhereTheReadRan(unittest.TestCase):
             session, verdict = G.read_with_gemini(Path(self.temp.name), packet, runner=self.runner,
                                                   model="gemini-4-neon-high")
             self.assertEqual(verdict["code.py"]["decision"], "TEST GAP")
+            self.assertEqual(sorted(os.listdir(self.rooms)), [], "the read room must be gone before the repair starts")
             record = {"commit": self.SHA, "session": session, "packet_sha256": B.digest(packet),
                       "reader": {"provider": "Gemini", "model": "gemini-4-neon-high"}, "decisions": verdict}
             G.repair_with_gemini(self.root, Path(self.temp.name), [record], runner=self.runner)
@@ -1080,11 +1086,37 @@ class GeminiRepairResumesWhereTheReadRan(unittest.TestCase):
         self.assertEqual((self.root / "code.py").read_text(), "print('two')\n")
         self.assertEqual(sorted(os.listdir(self.rooms)), [], "the rooms are removed after the read and the repair")
 
+    def test_the_local_resumed_repair_recreates_the_read_room_under_the_store(self):
+        import fresh_read_gemini as G
+        packet = {"commit": self.SHA, "files": {"code.py": "print('one')\n"}}
+        expected_room = G.room_path(self.rooms, B.digest(packet))
+        finished = {}
+        with patch.object(G, "local_agy", return_value=str(self.bin / "agy")), \
+                patch.object(B, "check_stops", return_value=None), \
+                patch.object(B, "finish_repair", side_effect=lambda *a: finished.update(args=a) or "REPAIRED"), \
+                patch.dict(os.environ, {"CLAUDE_SESSION_ID": "fixer"}):
+            session, verdict = G.read_with_gemini(self.rooms, packet, runner=self.runner,
+                                                  model="gemini-4-neon-high")
+            self.assertEqual(verdict["code.py"]["decision"], "TEST GAP")
+            self.assertEqual(json.loads(self.db.read_text())[session], expected_room)
+            self.assertEqual(sorted(os.listdir(self.rooms)), [], "the local read room must be gone after the read")
+            record = {"commit": self.SHA, "session": session, "packet_sha256": B.digest(packet),
+                      "reader": {"provider": "Gemini", "model": "gemini-4-neon-high"}, "decisions": verdict}
+            G.repair_with_gemini(self.root, self.rooms, [record], runner=self.runner)
+        answer = finished["args"][5]
+        self.assertNotIn("no such directory", answer)
+        self.assertEqual(answer, "PATCHED")
+        self.assertEqual((self.root / "code.py").read_text(), "print('two')\n")
+        self.assertEqual(sorted(os.listdir(self.rooms)), [], "the local repair room must be removed after the repair")
+
     def test_a_brief_too_long_for_the_line_is_found_from_the_room(self):
         import agy_transport
         with patch.object(agy_transport, "ARG_PROMPT_MAX", 1000):
             finished = self.read_then_repair()
         self.assertEqual(finished["args"][5].splitlines()[0], "c" * 40, finished["args"][5])
+        brief_file = json.loads(self.db.read_text()).get("brief_file")
+        self.assertTrue(brief_file and brief_file.endswith("/" + agy_transport.PROMPT_FILE),
+                        "expected oversized brief to spill to a room file, got %r" % (brief_file,))
 
 
 def main():
