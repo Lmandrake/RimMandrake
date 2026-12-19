@@ -73,9 +73,12 @@ Claude ladder of `design/specs/2026-11-25-effort-ladder/boundary.md` stays as it
   waiting with its reason on its record (`climb_waits`) and writes one line to the Conductor.
 - **the-climb-switch-turns-off-and-an-unreadable-one-is-not-on.** The climb switch lives in `control.db` as
   `ticket_lane.codex_lane.climb` (step `lane-flags` in `control_settings.py`, read with `./pipe settings` and toggled
-  with `./pipe set`). `list_dispatch.load_cfg()` overlays `lane-flags` onto `cfg["codex_lane"]["climb"]`, defaulting
-  to true when absent; `list_dispatch.json` holds no `codex_lane` block or live `"climb"` key. When
-  `codex_lane.climb_reading` cannot read the switch, `climb_reading` returns `could_not_look` with its cause.
+  with `./pipe set`). `list_dispatch.load_cfg()` overlays `lane-flags` onto `cfg["codex_lane"]["climb"]` and raises
+  `control_settings.SettingMissing` when `ticket_lane.codex_lane.climb` is absent from `control.db`;
+  `list_dispatch.json` holds no `codex_lane` block or live `"climb"` key. Only `list_dispatch.climb_enabled(cfg)` and
+  `codex_lane.climb_reading` default to true when an already-loaded `cfg` dict omits `codex_lane.climb` (for example,
+  a custom JSON path passed to `load_cfg(path)` without the `control.db` overlay). When `codex_lane.climb_reading`
+  cannot read the switch (including `SettingMissing`), `climb_reading` returns `could_not_look` with its cause.
   `codex_lane.climb_routed` then returns `act: none` with that cause and leaves the lane record at `whole_returned`
   without writing the cause onto the lane record (`settle_and_climb` writes `climb_waits` only on an unexpected
   exception inside `climb_routed`).
