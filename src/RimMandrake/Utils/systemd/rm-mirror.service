@@ -4,7 +4,7 @@ Description=RimMandrake: sync D:\Luke\dev\RimMandrake mirror to origin/main (git
 [Service]
 Type=oneshot
 # Non-blocking lock: if an on-demand `./mirror sync` is running, this run skips.
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/bench/src/RimMandrake/Utils/mirror.py sync --timer
+ExecStart=/usr/bin/python3 /home/mandrake/rm/bench/src/RimMandrake/Utils/mirror.py sync --timer
 Nice=10
 IOSchedulingClass=idle
 # budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=235s (user journal, 14 days to 2026-11-24)

@@ -17,7 +17,7 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-outside-review-land.service
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/outside_review_lander.py tick --apply
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/outside_review_lander.py tick --apply
 Nice=10
 MemoryMax=2G
 # Hang guard: a beat is two fetches, a few git reads per branch and at most one ./publish (PUBLISH_TIMEOUT_S).

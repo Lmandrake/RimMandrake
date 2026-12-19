@@ -19,7 +19,7 @@ Environment=RM_PUBLIC_MONITORS_SOLO_REMOTES=SteveDesktop=stevedesktop-wsl
 # The upload: the ssh alias `myrandus` (Myrandus README) and the folder the public URL serves.
 Environment=RM_PUBLIC_MONITORS_DEST=myrandus:myrandus.com/monitors/
 Environment=RM_PUBLIC_MONITORS_URL=https://www.myrandus.com/monitors
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/public_monitors.py
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/public_monitors.py
 # Exit 3 = the pages were made but the upload or its read-back failed; the pass says why in last_push.json and the
 # deadman reading (pushed.json) goes stale, which is where the outage is seen. It is not a unit failure.
 SuccessExitStatus=3
@@ -32,4 +32,4 @@ TimeoutStartSec=1800
 
 [Service]
 MemoryAccounting=yes
-ExecStopPost=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/timer_cost.py record %n
+ExecStopPost=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/timer_cost.py record %n

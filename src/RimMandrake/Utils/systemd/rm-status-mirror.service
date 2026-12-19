@@ -14,7 +14,7 @@ Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_STATUS_MIRROR_SOURCES=/mnt/d/ClaudeWork/augur/dashboard/FLEET_NOW.md:/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md:/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.html
 Environment="RM_STATUS_MIRROR_TARGET=G:\\My Drive\\Sync\\RimMandrake_status"
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/status_mirror.py
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/status_mirror.py
 Nice=10
 MemoryMax=256M
 # Danger: a hung PowerShell or Drive call blocks every later copy (systemd starts no second run of a oneshot). The program

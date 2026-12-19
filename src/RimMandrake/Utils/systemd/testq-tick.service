@@ -5,13 +5,13 @@ Description=testq dispatch tick (TESTQ_DISPATCHER_BUILD_SSH_NO_LLM)
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.autoDetach GIT_CONFIG_VALUE_0=false GIT_CONFIG_KEY_1=maintenance.autoDetach GIT_CONFIG_VALUE_1=false
-ExecStartPre=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/verified_pointer.py sync /home/mandrake/rm/dispatch
-ExecStart=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/companion_stage.py run
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py tick
-ExecStart=-/bin/bash -c 'for m in $(/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/coverage.py wired); do /home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py fill "$m"; done'
-ExecStart=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py tick
-ExecStart=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py steward
-ExecStart=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/ingest.py
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/findings_fold.py run
+ExecStartPre=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/verified_pointer.py sync /home/mandrake/rm/dispatch
+ExecStart=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/companion_stage.py run
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py tick
+ExecStart=-/bin/bash -c 'for m in $(/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/coverage.py wired); do /usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py fill "$m"; done'
+ExecStart=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py tick
+ExecStart=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py steward
+ExecStart=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/ingest.py
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/findings_fold.py run
 # budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=1386.2s (user journal, 14 days to 2026-11-24; 4 of 6 reaches cut a live tick)
 TimeoutStartSec=14400

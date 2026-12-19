@@ -16,7 +16,7 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-list-effect.service
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/list_effect.py tick --apply
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/list_effect.py tick --apply
 Nice=10
 MemoryMax=2G
 # Hang guard: a beat is a ledger replay plus each check (CMD_TIMEOUT_S each) and a close per passing item.

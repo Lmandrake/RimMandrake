@@ -14,7 +14,7 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-run-alive.service
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/run_alive.py beat
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/run_alive.py beat
 Nice=10
 MemoryMax=1G
 # Hang guard: a beat is a few reads for each live run and one ledger append for each lease that is due.

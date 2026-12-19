@@ -10,7 +10,7 @@ Description=RimMandrake seat_dirt: land the safe classes in the seat and role cl
 [Service]
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/seat_dirt.py tidy --all --apply
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/seat_dirt.py tidy --all --apply
 Nice=10
 # Hang guard on the unit (one fetch of 120 s and one land.sh of 600 s per clone are seat_dirt's own call guards).
 TimeoutStartSec=1800s

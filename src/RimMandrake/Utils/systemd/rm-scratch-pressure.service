@@ -6,4 +6,4 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Nice=19
 IOSchedulingClass=idle
-ExecStart=/home/mandrake/ClaudeWork/python/py src/RimMandrake/Utils/scratch_reap.py --pressure-check
+ExecStart=/usr/bin/python3 src/RimMandrake/Utils/scratch_reap.py --pressure-check

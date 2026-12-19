@@ -15,7 +15,7 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/detached_helper.py return --all
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/detached_helper.py return --all
 Nice=10
 # budget: danger=a hung publish or git holds this unit, and systemd starts no second run, so no stray clone is returned
 # budget: again; longest=289 s (one whole return, 1151 return units, 14 days to 2026-11-24); 16 clones at most, 10x

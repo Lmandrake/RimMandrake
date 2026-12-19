@@ -15,7 +15,7 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/publish_watchdog.py tick --main-repo /home/mandrake/rm/dispatch
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/publish_watchdog.py tick --main-repo /home/mandrake/rm/dispatch
 Nice=5
 # budget: danger=a hung git or ssh call holds this unit, and systemd starts no second tick, so the line goes unread;
 # budget: evidence=none measured of a hang (each call has its own guard: 60 s ssh, 120 s git); longest=2s (one measured

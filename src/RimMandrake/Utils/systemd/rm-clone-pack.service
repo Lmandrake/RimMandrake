@@ -13,7 +13,7 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/clone_pack.py run --apply
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/clone_pack.py run --apply
 Nice=15
 IOSchedulingClass=idle
 # No MemoryMax: the first run (2026-11-27 1:07 AM PST) peaked at 15.8 G, page cache included (anon about 1.7 G sampled

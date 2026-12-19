@@ -14,7 +14,7 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-idle-assets.service
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/idle_assets_check.py tick
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/idle_assets_check.py tick
 Nice=10
 # budget: danger=a hung reader (a stuck disk under the ledger, a condition command of pipe_off_end) holds this unit, and
 # budget: systemd starts no second firing, so nothing is read; longest=5.4s (one read on SteveDesktop, 2026-12-05 5:19 PM PST)

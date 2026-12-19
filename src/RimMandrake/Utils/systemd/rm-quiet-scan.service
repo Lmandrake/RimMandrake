@@ -15,7 +15,7 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-quiet-scan.service
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/quiet_scan.py tick --apply
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/quiet_scan.py tick --apply
 Nice=10
 # Danger: a runaway tick starves the game machine. The same bound as rm-list-dispatch.service.
 MemoryMax=2G

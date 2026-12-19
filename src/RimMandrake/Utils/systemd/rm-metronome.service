@@ -11,7 +11,7 @@ Description=RimMandrake Operations metronome (one beat)
 [Service]
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/metronome.py beat
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/metronome.py beat
 Nice=10
 MemoryMax=1G
 # Above budget_s of metronome_phases.json: the process-group kills inside a beat end each phase before this.

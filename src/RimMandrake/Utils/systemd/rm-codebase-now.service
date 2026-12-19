@@ -15,7 +15,7 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_DATA_ROOT=/mnt/d/ClaudeWork/rimmandrake
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/codebase_now.py
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/codebase_now.py
 SuccessExitStatus=3
 Nice=10
 # Danger: a runaway run starves the game machine. Measured 2026-11-19: 141 MB peak without tests; a boundary tests file

@@ -17,4 +17,4 @@ TimeoutStartSec=39600
 # budget: heap, 0.54 GB anon with its git children. A/B dry pass on the live tree 2026-12-01: 2G peak in 201 s, none 8.7G
 # budget: in 213 s, same 327 rows (RIMMANDRAKE_SLIM_SCRATCH_REAP_MEMORY_EIGHT_GIG_EVERY_HOUR)
 MemoryHigh=2G
-ExecStart=/home/mandrake/ClaudeWork/python/py src/RimMandrake/Utils/scratch_reap.py --apply
+ExecStart=/usr/bin/python3 src/RimMandrake/Utils/scratch_reap.py --apply

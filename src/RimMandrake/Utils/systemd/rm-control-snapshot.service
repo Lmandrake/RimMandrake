@@ -11,7 +11,7 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/control_snapshot.py push
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/control_snapshot.py push
 Nice=10
 MemoryMax=128M
 # budget: danger=a push that hangs past the code's own send deadline holds the timer; evidence=longest measured ssh push 29.98 s on 2026-12-04 (SteveDesktop at load 20), so control_snapshot.py SEND_DEADLINE_S is 300 s; this outlives it (300 s + 3 s store read + margin) so a slow send ends as UNMEASURED in the code, not as a failed unit (45 s here killed 18 sends in 6 h on 2026-12-06); ends no work: next 1-min tick pushes again

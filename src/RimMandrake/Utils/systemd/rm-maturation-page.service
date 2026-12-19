@@ -13,7 +13,7 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/maturation_now.py
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/maturation_now.py
 Nice=10
 # MemoryMax guards the WSL VM (the games, the tick, the helpers) against a page build that grows without bound, as the
 # tick and page together grew to 1G on 2026-11-23. Measured alone that day: 326 MB peak in its own cgroup, phone images

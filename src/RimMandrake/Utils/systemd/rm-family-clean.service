@@ -14,7 +14,7 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=RM_DATA_ROOT=/mnt/d/ClaudeWork/rimmandrake
 Environment=WINBUILD_ROOT=/mnt/d/ClaudeWork/rimmandrake/build
-ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/family_clean.py --apply
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/family_clean.py --apply
 Nice=19
 IOSchedulingClass=idle
 CPUSchedulingPolicy=batch
