@@ -586,18 +586,19 @@ def t_pinned_publish_keeps_a_peer_commit_made_during_the_move(a, b):
 
 
 def t_inline_publish_keeps_a_peer_commit_made_during_the_move(a, b):
-    """The same race on the inline route (no pin): nothing that did not pass the door is pushed, Y stays on the branch,
-    the refusal names Y and never says the branch did not move, and the next ./publish lands both."""
+    """The same race on the inline route (no pin): an unpinned retry would replay HEAD, Y included, so the publish
+    refuses and pushes nothing; Y stays on the branch over X, the refusal names Y and never says the branch did not
+    move, and the next ./publish lands both."""
     write(a, "x.txt", "foreign X\n")
-    peer_push(b, "z.txt", "origin moved\n")
+    up = peer_push(b, "z.txt", "origin moved\n")
     with _peer_commits_inside_the_move(a, "y.txt", "my Y\n", "Y mine") as made:
         why = refused(P.publish, a, ["x.txt"], "X foreign")
     assert made, "the planted commit never ran"
-    assert "Y mine" in _subjects(a) and "X foreign" in _subjects(a), \
-        "Y went off the clone's branch: %s" % _subjects(a)[:4]
-    assert "Y mine" not in _subjects(a, "origin/main"), "Y did not pass the door and must not be pushed"
-    if why is not None:                                      # Y is named (re-created on the new tip, so by subject)
-        assert "Y mine" in why and "not moved" not in why, why
+    assert why is not None, "the inline publish must refuse: its retry would replay Y, which did not pass the door"
+    assert "Y mine" in why and "NOT LANDED" in why and "not moved" not in why, why
+    sh(a, "fetch", "-q")
+    assert sh(a, "rev-parse", "origin/main") == up, "nothing may be pushed when the publish refuses"
+    assert _subjects(a)[:2] == ["Y mine", "X foreign"], "Y must sit on the branch over X: %s" % _subjects(a)[:4]
     quiet(P.publish, a, [], None)
     assert {"X foreign", "Y mine"} <= set(_subjects(a, "origin/main")), _subjects(a, "origin/main")[:4]
 
