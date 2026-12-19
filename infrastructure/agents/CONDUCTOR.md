@@ -47,7 +47,7 @@ BENCH is your seat's alias; pass `--seat CONDUCTOR`.
 ## Cards
 Read a card when its work starts, from `src/RimMandrake/rimflow/roles/conductor_cards/`:
 - `troubleshooter.md`: off until the user switches it on.
-- `hansolo.md`: every wake; HanSolo.
+- `hansolo.md`: every wake; HanSolo, one agent building one mod (`~/hansolo`).
 - `hansolo_steward.md`: chaining HanSolo runs.
 - `walk.md`: a Maturation walk or early look.
 - `art_review.md`: the user judges pictures.
