@@ -338,12 +338,34 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
         "Graffiti": {"decision": "pipeline_paused", "owed": "build", "pipeline_paused": "paused", "live": []},
         # Non-Claude whole job queued -> does NOT count as Claude mod waiting.
         "DirectSun": {"decision": "whole_job_queued", "owed": "build", "live": []},
+        # Non-Claude offline_build waiting decisions (would_launch, launched, settling) -> do NOT count as Claude waiting.
+        "LeanScrub": {
+            "stage": "offline_build", "build_provider": "gemini", "decision": "would_launch",
+            "owed": "build", "live": [],
+        },
+        "Wrecked": {
+            "stage": "offline_build", "build_provider": "codex", "decision": "settling",
+            "owed": "build", "live": [],
+        },
+        "SandSled": {
+            "stage": "offline_build", "build_provider": "gemini", "decision": "launched",
+            "owed": "build", "live": ["rm-gemini-job-1"], "non_claude_live": ["rm-gemini-job-1"],
+        },
+        # Mod outside mod_pipeline.mods_at_once (decision=waiting, klass=planned) -> does NOT count as waiting.
+        "SaltFlats": {"stage": "offline_build", "decision": "waiting", "klass": "planned", "owed": "build", "live": []},
     })
     dem = MLC.demand_summary(mat, None, now=NOW)
     assert dem["status"] == "MEASURED", dem
     assert dem["maturation_live"] == 1, dem
     assert dem["maturation_waiting"] == 2, dem
     assert dem["demand_slots"] == 3, dem
+
+    # Claude offline_build with would_launch stays counted as waiting.
+    claude_build = {
+        "stage": "offline_build", "build_provider": "claude", "decision": "would_launch",
+        "owed": "build", "live": [],
+    }
+    assert MLC._mod_wants_claude_slot(claude_build) is True, claude_build
 
     # Zero active/waiting mods still yields demand_slots=1 (minimum ready floor).
     dem_idle = MLC.demand_summary(_mat_reading({"Graffiti": {"decision": "pipeline_paused", "live": []}}), None, now=NOW)

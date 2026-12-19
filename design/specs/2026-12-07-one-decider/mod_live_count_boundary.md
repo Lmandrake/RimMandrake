@@ -54,8 +54,11 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
 - **Raising on an unmeasured input.** An unreadable or stale account meter returns `COULD NOT LOOK` (`max_live: None`)
   unless machine load already requires `0`; unreadable load or stale maturation demand never raises above static
   `mod_pipeline.max_live`.
-- **Live slow probes inside `./acct status` or `./acct live-count`.** Both read persisted `mod_live_count.json` (or
-  pure in-memory frame data) and never invoke slow probes or subprocesses.
+- **Live slow probes inside `./acct status` or `./acct live-count`.** `./acct live-count`, `mod_live_count.read_live_count`,
+  and `mod_live_count.status_line` read persisted `mod_live_count.json`, `control.db`, and in-memory frame data with no
+  slow probes or subprocesses. `./acct status` calls `account_plan.gather(now, slow=False)` (which reads local switcher
+  and systemd state when `RM_ACCOUNT_PLAN_FRAME` is unset) and never invokes `slow=True` meter probes or remote SSH
+  `gather_machine_loads`.
 
 ## PROMISES
 

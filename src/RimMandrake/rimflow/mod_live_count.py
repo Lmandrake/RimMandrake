@@ -629,6 +629,9 @@ def _mod_wants_claude_slot(row: dict) -> bool:
         return False
     if _claude_live_count(row) > 0:
         return False
+    bp = str(row.get("build_provider") or "").strip().lower()
+    if row.get("stage") == "offline_build" and bp in ("gemini", "codex"):
+        return False
     blp = str(row.get("blind_provider") or "").strip().lower()
     if row.get("stage") == "blind_challenge" and blp in ("gemini", "codex"):
         return False
@@ -639,9 +642,6 @@ def _mod_wants_claude_slot(row: dict) -> bool:
         return True
     klass = str(row.get("klass") or "")
     if klass in NON_WAITING_KLASSES:
-        return False
-    bp = str(row.get("build_provider") or "").strip().lower()
-    if row.get("stage") == "offline_build" and bp in ("gemini", "codex"):
         return False
     return str(row.get("owed") or "") in OWED_KINDS
 
