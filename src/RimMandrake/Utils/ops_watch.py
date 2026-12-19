@@ -588,12 +588,15 @@ def c_accounts(now, rules, ctx):
 FLEET_KEYS = ("accounts.fleet_burn_pct_h", "accounts.fleet_stop_h")
 
 
-def fleet_rate(meter, now, rules, slope_of):
+def fleet_rate(meter, now, rules, slope_of, reserved=()):
     """The fleet's measured burn: the SUM of every account's meter slope, over the short window (rules
     fleet_fit.short_window_h, "a fast burn inside a few hours") and over the runway's own window (accounts_fit),
     the faster of the two. A sum, not the live account's slope: the fleet moves between accounts, and right after a
     move the new account's slope is mostly its idle hours. It counts every burn on the pool (the owner's own sessions,
-    a lent account's owner), which errs early, never late. -> (rate %/h, how) or (None, why)."""
+    a lent account's owner), which errs early, never late. An account in `reserved` (the plan holds it at a 100% line
+    for runs on its own config folder) is left out: the fleet is never moved there and that burn never draws on the
+    fleet's accounts (fleet_stop_h read 16.6 h on 2026-12-19 from the HanSolo reservations' burn alone, with the fleet
+    idle). -> (rate %/h, how) or (None, why)."""
     ff = rules["fleet_fit"]
     short = {"window_h": ff["short_window_h"], "slope_min_points": ff["slope_min_points"],
              "slope_min_span_h": ff["slope_min_span_h"]}
@@ -601,14 +604,18 @@ def fleet_rate(meter, now, rules, slope_of):
     for fit in (short, rules["accounts_fit"]):
         parts = []
         for n, r in sorted(meter.items()):
+            if n in reserved:
+                continue
             b, k, span = slope_of(n, (r or {}).get("week_resets_at"), now, {"fit": fit})
             if b is not None:
                 parts.append((n, b))
         if parts:
-            got.append((sum(b for _n, b in parts), "the meter slopes over the last %g h, summed: %s" % (
-                fit["window_h"], ", ".join("%s %.2f" % x for x in parts))))
+            got.append((sum(b for _n, b in parts), "the meter slopes over the last %g h, summed: %s%s" % (
+                fit["window_h"], ", ".join("%s %.2f" % x for x in parts),
+                "; reserved, not the fleet's: " + ", ".join(sorted(reserved)) if reserved else "")))
     if not got:
-        return None, "no account's meter has enough readings for a slope"
+        return None, "no account's meter has enough readings for a slope" + (
+            " (reserved, not counted: %s)" % ", ".join(sorted(reserved)) if reserved else "")
     return max(got)
 
 
@@ -664,6 +671,18 @@ def fleet_readings(meter, live, now, rules, slope_of, plan=None):
     rdg = AP.readings_of(f)
     env = AP.Env(now, lambda a: (rdg.get(a) or {}).get("left"), lambda a: (rdg.get(a) or {}).get("reset"), burn=rate)
     rules_now = {a: AP.rule_of(plan, a, env) for a in accts}
+    reserved = sorted(a for a in accts if rules_now.get(a) and rules_now[a]["line"] >= 100)
+    if reserved:
+        rate, how = fleet_rate(meter, now, rules, slope_of, reserved)
+        if rate is None:
+            return {**{k: U("no fleet burn rate: " + how) for k in FLEET_KEYS},
+                    **{"accounts.%s.moved_runway" % n: U("no fleet burn rate: " + how) for n in names}}
+        out["accounts.fleet_burn_pct_h"] = M(round(rate, 3), "% of the weekly quota per h", live=live, rate_from=how)
+        f = {**f, "burn_h": rate}
+        rdg = AP.readings_of(f)
+        env = AP.Env(now, lambda a: (rdg.get(a) or {}).get("left"), lambda a: (rdg.get(a) or {}).get("reset"),
+                     burn=rate)
+        rules_now = {a: AP.rule_of(plan, a, env) for a in accts}
     room = {a: (rdg[a]["left"] - rules_now[a]["line"]) for a in accts
             if rules_now.get(a) and a in rdg and rdg[a]["left"] is not None}
     start = live if live in room else next((a for a in AP.order_now(plan, rules_now) if room.get(a, 0) > 0), None)

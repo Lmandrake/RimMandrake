@@ -9,7 +9,10 @@ account plan's week ahead (the plan pinned in the fixture) and the real ops_watc
   1. the FLEET_STOP_NEAR alarm stands at least an hour before the 03:35 stop;
   2. it stands before the 05:50 stop;
   3. at 00:10 the idle system account's plain runway reads 10 while its fleet-moved runway reads under 1;
-  4. a quiet day (2026-11-12, every 30 min) raises no FLEET_STOP_NEAR, and every fleet_stop_h there is MEASURED.
+  4. a quiet day (2026-11-12, every 30 min) raises no FLEET_STOP_NEAR, and every fleet_stop_h there is MEASURED;
+  5. an account that the plan reserves at a 100% line (its own runs on its own config folder, the HanSolo
+     reservations of 2026-12-18) adds nothing to the fleet's burn: the fleet is never moved there, and that burn
+     never draws on the fleet's accounts (fleet_stop_h read 16.6 h on 2026-12-19 from that burn alone).
 
     python3 src/RimMandrake/Utils/selftest_ops_watch_fleet_runway.py      -> "N of 4"
 """
@@ -95,5 +98,18 @@ case(len(quiet) == 48 and not loud and not blind,
      "quiet day 2026-11-12: %d readings, %d alarms, %d not MEASURED" % (len(quiet), len(loud), len(blind)),
      (loud[:3], blind[:3]))
 
+# 5. a reserved account's burn is not the fleet's: reserve the account burning most at 00:10, and the burn drops by it
+_pts, _al, m5 = at(t3)
+slopes = {n: SA.slope(n, r["week_resets_at"], t3, {"fit": RULES["accounts_fit"]})[0] for n, r in m5.items()}
+hot = max((n for n in slopes if slopes[n]), key=lambda n: slopes[n])
+reserved_plan = {**PLAN, "steps": [{"name": hot + ".T99", "use": hot, "leave": 100, "why": "selftest reservation"}]
+                 + [s for s in PLAN["steps"] if s["use"] != hot]}
+base = OW.fleet_readings(m5, LIVE, t3, RULES, SA.slope, PLAN)["accounts.fleet_burn_pct_h"]
+res5 = OW.fleet_readings(m5, LIVE, t3, RULES, SA.slope, reserved_plan)["accounts.fleet_burn_pct_h"]
+how5 = str((res5.get("x") or {}).get("rate_from"))
+case(res5["v"] < base["v"] and "%s %.2f" % (hot, slopes[hot]) not in how5 and "reserved" in how5,
+     "reserved %s (slope %.2f) leaves the fleet burn: %s -> %s" % (hot, slopes[hot], base["v"], res5["v"]),
+     (base, res5))
+
 print("%d of %d" % (sum(RESULTS), len(RESULTS)))
-sys.exit(0 if all(RESULTS) and len(RESULTS) == 4 else 1)
+sys.exit(0 if all(RESULTS) and len(RESULTS) == 5 else 1)
