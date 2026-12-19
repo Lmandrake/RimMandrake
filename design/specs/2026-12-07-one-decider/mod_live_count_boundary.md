@@ -3,16 +3,18 @@
 Item `RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND`. Design: `design.md` sections 6.5 and 9 beside this
 page, and `demand_line_boundary.md`.
 
-Code: `src/RimMandrake/rimflow/mod_live_count.py` (`supply_capacity`, `pool_points`, `load_capacity`, `demand_summary`,
-`compute_live_count`, `read_live_count`, `timed_pass`, `effective_max_live`, `status_line`, `format_live_count`,
-`main`), `src/RimMandrake/Utils/account_plan.py` (`tick`, `status_text`, `live-count` subcommand),
-`src/RimMandrake/rimflow/maturation_dispatch.py` (`read_auto_max_live`, `resolve_effective_max_live`, `tick`),
-`src/RimMandrake/rimflow/control_settings.py` (`mod-auto-max-live` migration step: `mod_pipeline.auto_max_live`,
-`mod_pipeline.auto_max_live_ceiling`).
+Code: `src/RimMandrake/rimflow/mod_live_count.py` (`supply_capacity`, `pool_points`, `load_capacity`,
+`fleet_load_capacity`, `gather_machine_loads`, `demand_summary`, `compute_live_count`, `read_live_count`, `timed_pass`,
+`effective_max_live`, `status_line`, `format_live_count`, `main`), `src/RimMandrake/Utils/account_plan.py` (`tick`,
+`status_text`, `live-count` subcommand), `src/RimMandrake/rimflow/maturation_dispatch.py` (`read_auto_max_live`,
+`resolve_effective_max_live`, `tick`), `src/RimMandrake/rimflow/control_settings.py` (`mod-auto-max-live` migration
+step: `mod_pipeline.auto_max_live`, `mod_pipeline.auto_max_live_ceiling`).
 Read only: `src/RimMandrake/rimflow/maturation_hands.py` (`observe`), `src/RimMandrake/rimflow/demand_line.py`
-(`read_demand`), `src/RimMandrake/rimflow/machine_line.py` (`line_of`, `alarm_line_of`).
+(`read_demand`), `src/RimMandrake/rimflow/machine_line.py` (`per_cpu`, `per_cpu_text`, `lane_cfg`),
+`src/RimMandrake/rimflow/list_dispatch.py` (`host_load`).
 Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
-`src/RimMandrake/rimflow/selftest_accept_mod_live_count.py` (acceptance scenarios).
+`src/RimMandrake/rimflow/selftest_load_per_cpu.py` (multi-machine load room and load-per-CPU formatting, also run from
+`selftest_mod_live_count.py`), `src/RimMandrake/rimflow/selftest_accept_mod_live_count.py` (acceptance scenarios).
 
 ## ACCEPTS
 
@@ -21,20 +23,24 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
   force, warning zone, 5-hour short-window closure, Burn Mode state and target burn rate; and, for every Claude account
   of the plan, its level (measured, or an estimate read as a ceiling), the leave line that the plan's own rule gives
   at the moment before its reset, and its reset time.
-- **Machine load** (`frame["load"]`, `frame["ncpu"]`, `ticket_lane.machine_load_per_core`,
-  `ticket_lane.alarm_load_per_core`, `ticket_lane.load_per_run`, and current live Claude mod runs): headroom under
-  the machine launch line (`machine_load_per_core * ncpu`) divided by `load_per_run`, plus the live Claude mod runs
-  already reflected in the measured load.
+- **Machine load** (`frame["machine_loads"]` or local `frame["load"]` and `frame["ncpu"]`,
+  `ticket_lane.machine_load_per_core`, `ticket_lane.alarm_load_per_core`, `ticket_lane.load_per_run`, and live Claude
+  mod runs): per-machine headroom under each host's launch line (`machine_load_per_core * ncpu`) divided by
+  `load_per_run`, summed across readable Claude-capable hosts (`Archmagi` plus `list_dispatch.json` hosts read by
+  `gather_machine_loads`), plus live Claude mod runs already reflected in load.
 - **Waiting work** (`maturation_dispatch`'s `reading.json` and `demand_line.json`): live Claude runs on advancing
   mods (`maturation_live`, excluding Codex/Gemini units), advancing mods waiting for a Claude slot
-  (`maturation_waiting`: `slots_full` or runnable owed work), and waiting non-mod Claude jobs in `demand_line.json`
+  (`maturation_waiting`: `slots_full` or runnable owed work, excluding non-Claude stage routes via `build_provider`,
+  `blind_provider`, or `in_game_provider` when `decision != "slots_full"`, and excluding non-waiting classes such as
+  `waiting` mods outside `mod_pipeline.mods_at_once`), and waiting non-mod Claude jobs in `demand_line.json`
   (`other_claude_waiting`).
 - **Control-store switch and ceiling**: `mod_pipeline.auto_max_live` (boolean, shipped `true`; off with
   `./pipe set mod_pipeline.auto_max_live false --why "<reason>"`), `mod_pipeline.auto_max_live_ceiling` (int in
   `1..12`, shipped `4`), and static fallback `mod_pipeline.max_live`.
 - **Commands**: `./acct live-count [--json]` (reads and prints `mod_live_count.json`), `./acct status` (prints one
-  `MOD LIVE COUNT:` summary line without calling slow sources), and
-  `python3 src/RimMandrake/rimflow/mod_live_count.py pass [--dry-run] [--json]` (runs one computation pass).
+  `MOD LIVE COUNT:` summary line without calling slow sources),
+  `python3 src/RimMandrake/rimflow/mod_live_count.py pass [--dry-run] [--json]` (runs one computation pass), and
+  `python3 src/RimMandrake/rimflow/mod_live_count.py show [--json]` (prints persisted `mod_live_count.json`).
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -55,23 +61,25 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
 
 - **supply_cap_follows_account_runway_and_gate.** When the account decision is `soft`, `stop`, `stopped`, or `switch`,
   or the 5-hour short window is exhausted, or usable points above the leave line are `<= 0`, `supply_capacity` returns
-  `cap = 0`. In the warning zone it returns `cap = 1`. On an open measured account it computes sustainable concurrent
-  slots from the pool rate (see `supply_counts_the_whole_claude_pool`) or, when Burn Mode is `on`, the larger of that
-  rate and `target_burn_pct_h`, divided by `DEFAULT_RUN_BURN_PCT_H`, bounded by `MIN_PTS_PER_SLOT`, clamped to
-  `[1, ceiling]`. On an unmeasured live meter it returns `status = "COULD NOT LOOK"` and `cap = None`. These gates
-  and the warning zone stay as they were; only the pool below them changed.
-- **supply_counts_the_whole_claude_pool.** The pool is every Claude account that a step of the account plan uses
-  before that account's reset, counted at the points that the plan's own forecast (`account_plan.week_ahead`, the
-  reset event) says are above its leave line at its reset: its level minus the line that `rule_of` gives at the
-  moment before its reset (a line schedule counts at its end value), else the standing line. A measured account
-  counts at its measured level. An account whose reading is an estimate or stale counts as a ceiling (usage only
-  rises inside a week, so the true level is at or under the figure): `ESTIMATE_COUNT_PCT` of its points, and nothing
-  when the figure is older than `ESTIMATE_MAX_AGE_H`, has no reset time, or its reset has passed with no new reading.
-  An account that no step uses, or that has no reset time, counts nothing and is named with its reason. The rate is the
-  largest, over the accounts in the order of their resets, of the cumulative points divided by the hours to that
-  reset (the points of an account are due at its reset; the allocator's own pool pacing, `account_plan.pool_pace`,
-  has the same shape). `can_now` no longer decides what counts: the account plan decides what it will use. The
-  reported `why` names every account in the pool with its points and basis, and every account left out with its reason.
+  `cap = 0`. In the warning zone it returns `cap = 1`. On an open measured account it takes the pool rate (see
+  `supply_counts_the_whole_claude_pool`), or the larger of that rate and `target_burn_pct_h` when Burn Mode is `on`.
+  `supply_capacity` divides that rate by `DEFAULT_RUN_BURN_PCT_H`, bounds by `MIN_PTS_PER_SLOT`, and clamps to
+  `[1, ceiling]`. On an
+  unmeasured live meter it returns `status = "COULD NOT LOOK"` and `cap = None`. These gates and the warning zone stay
+  as they were; only the pool below them changed.
+- **supply_counts_the_whole_claude_pool.** The pool holds every Claude account that a step of the account plan uses
+  before its reset. Each account counts at the points above its leave line at its reset (`account_plan.week_ahead`):
+  level minus the line from `rule_of` right before reset (a line schedule ends at its last value), else the standing
+  line. A measured account counts at its measured level. An estimate or stale reading acts as a ceiling because usage
+  only rises inside a week. When `age_min` is at most `ESTIMATE_FRESH_MIN`, the estimate counts in full (100% of its
+  points above its line). When `age_min` is over `ESTIMATE_FRESH_MIN` and at most `ESTIMATE_MAX_AGE_H`, the estimate
+  counts `ESTIMATE_COUNT_PCT` of its points. When `age_min` is missing or over `ESTIMATE_MAX_AGE_H`, or no reset time
+  exists, or reset passed with no new reading, the account counts nothing. An account that no step uses, or that has no
+  reset time, counts nothing and is named with its reason. The rate is the largest, over the accounts in the order of
+  their resets, of the cumulative points divided by the hours to that reset (the points of an account are due at its
+  reset; the allocator's own pool pacing, `account_plan.pool_pace`, has the same shape). `can_now` no longer decides
+  what counts: the account plan decides what it will use. The reported `why` names every account in the pool with its
+  points and basis, and every account left out with its reason.
 - **codex_gemini_agy_are_not_in_the_count.** Only Claude accounts (`kind` `claude`) enter the pool; Codex, Gemini and
   agy are not Claude runs and are never counted.
 - **load_cap_bounds_slots_by_machine_headroom.** When machine load is at or above the launch line
@@ -92,9 +100,13 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
   Test: `selftest_mod_live_count.py` (runs the tests of `selftest_load_per_cpu.py`).
 - **demand_counts_live_plus_waiting_claude_mod_work.** `demand_summary` counts live Claude runs on advancing mods
   (excluding Codex and Gemini units) plus advancing mods waiting for a Claude slot (`slots_full` or runnable owed
-  work). The summary yields `demand_slots = max(1, maturation_live + maturation_waiting)`, keeping one ready slot available when
-  supply and load allow. When `reading.json` is absent or stale past `READING_STALE_S`, `demand_summary` returns
-  `status = "COULD NOT LOOK"` and `compute_live_count` never raises above `fallback_max_live`.
+  work). Non-Claude stage routes (`build_provider`, `blind_provider`, or `in_game_provider` in `gemini` or `codex`
+  when `decision != "slots_full"`) and non-waiting rows (including `waiting` mods outside `mod_pipeline.mods_at_once`
+  with `klass = "planned"`) do not count in `maturation_waiting`. The summary yields
+  `demand_slots = max(1, maturation_live + maturation_waiting)`, keeping one ready slot available when supply and load
+  allow. When `reading.json` is absent, lacks a numeric timestamp, is older than `READING_STALE_S`, or is future-skewed
+  past `FUTURE_SKEW_S`, `demand_summary` returns `status = "COULD NOT LOOK"` and `compute_live_count` never raises above
+  `fallback_max_live`.
 - **auto_max_live_never_mutates_plan_or_triggers_hand_act.** Running `mod_live_count.timed_pass` and applying dynamic
   effective `max_live` across multiple values in `maturation_dispatch.tick` never modifies `control.db`, never changes
   the account plan revision, and leaves `shipped["max_live"]` untouched so `maturation_hands.observe` records zero
@@ -136,7 +148,7 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
   account's week, and the count is read again every pass. Evidence for the rule: `account_usage.py` warms a dormant
   account's token at most once an hour and polls every 15 minutes, so each dormant account reads ESTIMATE for up to
   45 minutes of an hour with nothing wrong. At the half count the run cap fell 3 to 2 on 2026-12-11 at 11:00 PM PST
-  (steven an estimate) and again at 11:40 PM PST (lukas an estimate), with three mods at `slots_full` and ArchBig free.
+  (steven an estimate) and at 11:40 PM PST (lukas an estimate). Three mods read `slots_full` while ArchBig stood free.
 - **ESTIMATE_MAX_AGE_H = 12** (hours; an estimate older than this counts nothing). Danger: a figure that has not been
   read for days counted as supply. Evidence: a vault token lives 8 hours (`expiresAt` of lukas, 2026-12-09) and the warm
   of an account that is dormant runs at most once an hour, so a figure older than one full token life plus a missed warm
