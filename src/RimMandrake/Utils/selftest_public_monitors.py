@@ -217,6 +217,10 @@ def t_solo_reads_the_run_each_machine_runs():
     _in_tmp(test_build)
 
 
+def t_solo_shows_token_spend_per_job():
+    _in_tmp(test_build)   # the planted five jobs and their expected cells are checked in test_build
+
+
 def t_live_session_is_read_from_the_account_store_of_its_loop():
     """The wrapper that adds live_tokens must read the store under the CLAUDE_CONFIG_DIR of the loop's own process (the
     store of a HanSolo run lives under its account's directory, not ~/.claude): planted with a fake now.py that gives a
@@ -481,6 +485,7 @@ def main():
     t_pages_are_not_filtered()
     t_untracked_projects_are_never_named()
     t_solo_reads_the_run_each_machine_runs()
+    t_solo_shows_token_spend_per_job()
     t_live_session_is_read_from_the_account_store_of_its_loop()
     t_unreadable_source_reads_could_not_look()
     t_pages_refresh_and_go_stale()
