@@ -171,6 +171,10 @@ def t_lock_adds_candidate():
         rc, out = cli("lock", "RT_New", fx.f2, "--origin", "generated")
         n = fx.need("RT_New")
         assert rc == 0 and n["cands"] == [fx.sha(fx.f2)] and n["lock"] == [fx.sha(fx.f2)], (out, n)
+        cli("need", "add", "RT_New2")
+        rc, out = cli("lock", "RT_New2", fx.sha(fx.f2)[:8])
+        n2 = fx.need("RT_New2")
+        assert rc == 0 and n2["cands"] == [fx.sha(fx.f2)] and n2["lock"] == [fx.sha(fx.f2)], (out, n2)
     finally:
         fx.done()
 
@@ -381,11 +385,13 @@ def t_no_bytes_named():
         m = fx.repo / "src/RimTest/ModB"
         old_clip = m / f"Sounds/SoundRoster/RT_New/RT_New_{sid1[:8]}.wav"
         old_doc = m / "Defs/SoundDefs/SoundRoster/RT_New.xml"
+        old_doc_bytes = old_doc.read_bytes()
         cli("lock", "RT_New", sid2[:8])
         (fx.tmp / "store" / sid2[:2] / f"{sid2}.wav").unlink()
         rc, out = cli("publish", "--apply")
         assert rc == 1 and f"NOBYTES RT_New {sid2[:8]}" in out, out
         assert old_clip.is_file() and old_doc.is_file(), "NOBYTES removed existing published files"
+        assert old_doc.read_bytes() == old_doc_bytes, "NOBYTES overwrote existing published def"
         # Unpublished need with missing bytes -> NOBYTES, nothing written for it
         cli("need", "add", "RT_Unpub", "--mod", "src/RimTest/ModB")
         cli("lock", "RT_Unpub", sid2[:8])
@@ -401,11 +407,17 @@ def t_no_media_named():
     try:
         cli("scan-defs", fx.repo / "src/RimTest/ModA")
         cli("lock", "RT_Hand_Call", fx.f2, "--origin", "generated")
+        assert cli("publish", "--apply")[0] == 0
+        patch = fx.repo / "src/RimTest/ModA/Patches/SoundRoster/RT_Hand_Call.xml"
+        clip = fx.repo / f"src/RimTest/ModA/Sounds/SoundRoster/RT_Hand_Call/RT_Hand_Call_{fx.sha(fx.f2)[:8]}.wav"
+        patch_bytes, clip_bytes = patch.read_bytes(), clip.read_bytes()
+        cli("lock", "RT_Vanilla", fx.sha(fx.f2)[:8])
         (fx.repo / "src/RimTest/ModA/Sounds/Hand/Many/m1.wav").unlink()   # tracked by git, gone from disk
         rc, out = cli("publish", "--apply")
         assert rc == 1 and [x for x in out if x.startswith("NOMEDIA")] == [x for x in out if x.startswith(
             "NOMEDIA src/RimTest/ModA: 1 audio files")] and len([x for x in out if x.startswith("NOMEDIA")]) == 1, out
-        assert not (fx.repo / "src/RimTest/ModA/Patches").exists()
+        assert patch.read_bytes() == patch_bytes and clip.read_bytes() == clip_bytes, "NOMEDIA altered existing hand files"
+        assert sorted(p.name for p in patch.parent.iterdir()) == ["RT_Hand_Call.xml"]
     finally:
         fx.done()
 
@@ -447,10 +459,12 @@ def t_union_duplicate_folds():
         sp = fx.db / "samples.jsonl"
         lines = sp.read_text().splitlines()
         dup = json.loads(lines[0])
+        dup["source"] = ""
         dup["note"] = "from the other clone"
         sp.write_text("\n".join(lines + [json.dumps(dup)]) + "\n")
         r = roster.Roster()
-        assert len(r.samples) == len(lines) and r.samples[dup["id"]]["note"] == "from the other clone"
+        rec = r.samples[dup["id"]]
+        assert len(r.samples) == len(lines) and rec["note"] == "from the other clone" and rec["source"] == "fx", rec
         cli("need", "add", "RT_Touch")
         cli("add", "RT_Touch", dup["id"][:8])
         assert len(sp.read_text().splitlines()) == len(lines)
@@ -499,7 +513,9 @@ def t_enact_applies_picks():
     fx = Fx()
     try:
         basic(fx)
-        cli("need", "add", "RT_Alone"); cli("add", "RT_Alone", fx.f2, "--origin", "generated")
+        cli("need", "add", "RT_Alone"); cli("lock", "RT_Alone", fx.f2, "--origin", "generated", "--why", "keep")
+        cli("need", "add", "RT_Omitted"); cli("lock", "RT_Omitted", fx.sha(fx.f1)[:8], "--why", "keep")
+        before_alone, before_omitted = fx.need("RT_Alone"), fx.need("RT_Omitted")
         dec = fx.tmp / "sound_decisions.json"
         dec.write_text(json.dumps({"page": "t", "picks": {"RT_New": [fx.sha(fx.f2)], "RT_Alone": []}}))
         rc, out = cli("enact", dec)
@@ -507,7 +523,8 @@ def t_enact_applies_picks():
         assert rc == 0 and n["lock"] == [fx.sha(fx.f2)], out
         assert n["lock_by"]["sheet"].startswith("infrastructure/sound/decisions/")
         assert (fx.repo / n["lock_by"]["sheet"]).read_bytes() == dec.read_bytes()
-        assert fx.need("RT_Alone")["lock"] == []
+        assert fx.need("RT_Alone") == before_alone
+        assert fx.need("RT_Omitted") == before_omitted
     finally:
         fx.done()
 
