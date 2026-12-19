@@ -508,3 +508,4 @@
 {"at": "2026-12-19T17:51:07Z", "by": "BENCH", "eid": "S20261219T172639Z-aff7-n", "ev": "noted", "key": "S20261219T172639Z-aff7", "why": "a /model command line, not his words"}
 {"at": "2026-12-19T17:51:11Z", "by": "BENCH", "eid": "S20261219T175041Z-a6ea-n", "ev": "noted", "key": "S20261219T175041Z-a6ea", "why": "enacted: STOP written on MovingDunesReview024, PyrelandsReview021, FlowWorksReview035 (fleet.py stop); steward fact in hansolo card"}
 {"at": "2026-12-19T17:56:14Z", "eid": "S20261219T175614Z-db3b", "ev": "said", "host": "Archmagi", "key": "S20261219T175614Z-db3b", "session": "87804e6c-7009-412c-a7ab-a63de9eadc81", "source": "typed", "words": "Please find your requested file and read it now"}
+{"at": "2026-12-19T17:59:34Z", "by": "BENCH", "eid": "S20261219T175614Z-db3b-n", "ev": "noted", "key": "S20261219T175614Z-db3b", "why": "read D:\\ClaudeWork\\hansolo\\steward_handoff.md; folded into conductor_cards/hansolo_steward.md (origin 2366975711, 7372fc198e)"}
