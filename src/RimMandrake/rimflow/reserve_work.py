@@ -61,6 +61,10 @@ def policy():
     return validate(CS.setting(SETTING))
 
 
+def dormant_entries(cfg):
+    return [e['key'] for e in cfg['entries'] if not e['sources']]
+
+
 def provider(account, snap):
     label = str((snap.get('accounts', {}).get(account) or {}).get('provider') or '').lower()
     return 'codex' if account == 'codex' else 'gemini' if label in ('gemini', 'antigravity') or account.startswith('agy') else 'claude'
@@ -144,7 +148,7 @@ def step(cfg, burn, snap, state, items, now, *, root=REPO, file_job=None, route=
     validate(cfg)
     if not apply:
         state = copy.deepcopy(state)
-    out = dict(at=now, admitted=[], would_admit=[], accounts={})
+    out = dict(at=now, admitted=[], would_admit=[], dormant=dormant_entries(cfg), accounts={})
     if not cfg['enabled']:
         out['why'] = 'reserve work is off'
         return out
@@ -269,9 +273,15 @@ def step(cfg, burn, snap, state, items, now, *, root=REPO, file_job=None, route=
     # A fresh off reading stops signals; unknown or stale readings retain the prior incident.
     burn_at = AP.stamp((burn or {}).get('at'))
     burn_fresh = burn_at is not None and 0 <= now - burn_at <= AP.NOTICE_FRESH_S
-    for account, old in windows.items():
-        if burn_fresh and account not in on and ((burn or {}).get('accounts', {}).get(account) or {}).get('state') == 'off':
+    for account, old in list(windows.items()):
+        if not burn_fresh or account in on:
+            continue
+        row = (burn or {}).get('accounts', {}).get(account)
+        end = AP.stamp(old.get('ends'))
+        if (row or {}).get('state') == 'off':
             old.update(since=now, alarm=False)
+        elif not row and end is not None and end <= now:
+            del windows[account]
     return out
 
 
@@ -311,7 +321,7 @@ def route_guard(offer_row, snap, route):
             return 'reserve bundle crosses account pools', None
         account = accounts.pop()
         return normal_blocker(snap,account,route), account
-    except (OSError,ValueError,KeyError) as exc:
+    except Exception as exc:
         return 'COULD NOT LOOK at reserve work: '+str(exc), None
 
 
@@ -376,8 +386,14 @@ def standing(now):
             return False
         keys = []
         for account, old in state.get('windows',{}).items():
-            row = burn.get('accounts',{}).get(account)
-            if not row or row.get('state') == 'unmeasured':
+            row = (burn.get('accounts') or {}).get(account)
+            end = AP.stamp(old.get('ends'))
+            expired = end is not None and end <= now
+            if row is None:
+                if old.get('alarm') and not expired:
+                    return False
+                continue
+            if row.get('state') == 'unmeasured':
                 return False
             if window(burn,account,now) and old.get('alarm'):
                 keys.append(alarm_key(account,old))
@@ -401,15 +417,16 @@ def pass_once(*, apply=False):
     now = time.time()
     cfg = policy()
     burn = load_json(AP.plan_dir()/'burn_mode.json',{})
+    dormant = dormant_entries(cfg)
     if not cfg['enabled']:
-        return dict(at=now, admitted=[], why='reserve work is off')
+        return dict(at=now, admitted=[], dormant=dormant, why='reserve work is off')
     has_on = any(window(burn,a,now) for a in burn.get('accounts',{}))
     path = state_path()
     peek = load_json(path,{})
     if not has_on and not peek.get('jobs') and not peek.get('windows'):
-        return dict(at=now, admitted=[], why='no fresh measured Burn Mode window')
+        return dict(at=now, admitted=[], dormant=dormant, why='no fresh measured Burn Mode window')
     if CS.setting('router.binds') is not True:
-        return dict(at=now, admitted=[], why='reserve work waits for the binding router')
+        return dict(at=now, admitted=[], dormant=dormant, why='reserve work waits for the binding router')
     lock = None
     try:
         if apply:
@@ -418,7 +435,7 @@ def pass_once(*, apply=False):
             fcntl.flock(lock,fcntl.LOCK_EX)
         state = load_json(path,{})
         if not has_on and not state.get('jobs') and not state.get('windows'):
-            return dict(at=now, admitted=[], why='no fresh measured Burn Mode window')
+            return dict(at=now, admitted=[], dormant=dormant, why='no fresh measured Burn Mode window')
         if has_on:
             items = model.replay(model.read()).items
             snap = WR.collect(scope='plan',reserve=True)
@@ -450,8 +467,11 @@ def main(argv=None):
     parser.add_argument('--apply',action='store_true')
     args=parser.parse_args(argv)
     try:
-        result = (dict(config=policy(),state=load_json(state_path(),{})) if args.command=='status'
-                  else pass_once(apply=args.apply))
+        if args.command == 'status':
+            cfg = policy()
+            result = dict(config=cfg, dormant=dormant_entries(cfg), state=load_json(state_path(), {}))
+        else:
+            result = pass_once(apply=args.apply)
         print(json.dumps(result,indent=2))
         return 0
     except Exception as exc:

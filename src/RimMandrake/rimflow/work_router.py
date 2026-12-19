@@ -1461,11 +1461,17 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     import reserve_work as RW
     if not RW.route_jobs(offer, snapshot):
         return _route_offer_core(offer, snapshot, marks, reservations)
+    if snapshot.get("reserve_work") is None:
+        try:
+            snapshot = dict(snapshot, reserve_work=RW.context())
+        except Exception as exc:
+            return dict(item=offer["item"], provider=None, account=None, machine=None, model=None, effort=None,
+                        why="COULD NOT LOOK at reserve work: " + str(exc))
     why, account = RW.route_guard(offer, snapshot,
         lambda o, ss: _route_offer_core(o, ss, marks, reservations))
     if why:
         return dict(item=offer["item"], provider=None, account=None, machine=None, model=None, effort=None, why=why)
-    data = snapshot.get("reserve_work") or RW.context()
+    data = snapshot["reserve_work"]
     job = data["jobs"][RW.route_jobs(offer, snapshot)[0]]
     metadata = RW.offer(job)
     metadata.pop("item")

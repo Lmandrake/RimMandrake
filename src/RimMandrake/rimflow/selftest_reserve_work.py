@@ -503,9 +503,94 @@ def t_filing_from_inside_a_helper_run_names_its_program():
     assert filing_gate.decide('task',envs[0]['RM_ROLE_UNIT'],False,prog,None,None,None).ok
 
 
+def t_unreadable_control_store_config_reports_could_not_look():
+    # Danger (preview_and_unmeasured_inputs_do_not_mutate): control.Unreadable and control_settings.SettingMissing
+    # do not inherit from (OSError, ValueError, KeyError), so route_guard and work_router._route_offer raised instead
+    # of returning COULD NOT LOOK and starting nothing.
+    import control as C
+    import control_settings as CS
+    iid=RW.PREFIX+'DOCS_0123456789ABCDEF'
+    offer=dict(item=iid, provider_order='codex')
+    snap=snapshot()
+    for exc_cls in (CS.SettingMissing, CS.SettingUnreadable, C.Unreadable):
+        with patch.object(RW, 'policy', side_effect=exc_cls('control store unavailable')):
+            why, acct=RW.route_guard(offer, dict(at=NOW, burn_mode=burn(), offers=[]), route)
+            assert acct is None and 'COULD NOT LOOK' in (why or ''), (exc_cls, why, acct)
+            placed=WR._route_offer(offer, snap)
+            assert placed.get('provider') is None and 'COULD NOT LOOK' in (placed.get('why') or ''), (exc_cls, placed)
+
+
+def t_standing_ignores_non_live_claude_windows_while_holding_active_alarms():
+    # Danger (stalled_reserve_work_rings_operations): account_plan.burn_mode emits only meter accounts and the live
+    # Claude login, so a non-live Claude account kept in state['windows'] poisoned standing(now) to False forever.
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp)
+        state=dict(
+            at=NOW,
+            jobs={},
+            windows={
+                'steven': dict(ends=RW.AP.iso(NOW - 3600), since=NOW - 7200, progress={}, incident=0, alarm=False),
+                'agy': dict(ends=RW.AP.iso(NOW + 3600), since=NOW, progress={}, incident=1, alarm=False),
+            },
+        )
+        bm=dict(at=RW.AP.iso(NOW), accounts={
+            'agy': dict(state='off', at_risk_pts=0, ends=RW.AP.iso(NOW + 3600)),
+            'codex': dict(state='off', at_risk_pts=0, ends=RW.AP.iso(NOW + 7200)),
+            'system': dict(state='off', at_risk_pts=0, ends=RW.AP.iso(NOW + 7200)),
+        })
+        (root/'reserve.json').write_text(json.dumps(state))
+        (root/'burn_mode.json').write_text(json.dumps(bm))
+        with patch.object(RW, 'policy', return_value=config()), patch.object(RW, 'state_path', return_value=root/'reserve.json'), \
+             patch.object(RW.AP, 'plan_dir', return_value=root):
+            assert RW.standing(NOW) == [], RW.standing(NOW)
+            # An unexpired alarming window missing from burn_mode.json must still hold (never assert recovery).
+            state['windows']['steven'] = dict(ends=RW.AP.iso(NOW + 3600), since=NOW - 2000, progress={}, incident=1, alarm=True)
+            (root/'reserve.json').write_text(json.dumps(state))
+            assert RW.standing(NOW) is False, RW.standing(NOW)
+            # Once that omitted account's reset has passed, standing() no longer holds and step() prunes it on fresh burn_mode.
+            state['windows']['steven']['ends'] = RW.AP.iso(NOW - 60)
+            (root/'reserve.json').write_text(json.dumps(state))
+            assert RW.standing(NOW) == [], RW.standing(NOW)
+            RW.step(config(), bm, snapshot(), state, {}, NOW, root=root, file_job=lambda j: None, route=route)
+            assert 'steven' not in state['windows'], state['windows']
+            # An unmeasured reading on a tracked account still returns False.
+            bm_unm=copy.deepcopy(bm); bm_unm['accounts']['agy']['state']='unmeasured'
+            (root/'burn_mode.json').write_text(json.dumps(bm_unm))
+            (root/'reserve.json').write_text(json.dumps(state))
+            assert RW.standing(NOW) is False, RW.standing(NOW)
+
+
+def t_empty_source_entries_are_printed_as_dormant_generators():
+    # Boundary DOES NOT SURVIVE: empty source selections are dormant generators, printed as such.
+    import io
+    from contextlib import redirect_stdout
+    with tempfile.TemporaryDirectory() as tmp:
+        root=setup(tmp)
+        cfg=config()
+        cfg['entries'].append(dict(key='borderline-art', task='Redraw borderline art.', sources=[], providers=['codex'], max_queued=1))
+        cfg['entries'].append(dict(key='paired-trial', task='Run paired trial.', sources=[], providers=['codex', 'gemini', 'claude'], max_queued=1))
+        out=io.StringIO()
+        with patch.object(RW, 'policy', return_value=cfg), patch.object(RW, 'state_path', return_value=root/'missing.json'), \
+             redirect_stdout(out):
+            rc=RW.main(['status'])
+        assert rc == 0, rc
+        status_doc=json.loads(out.getvalue())
+        assert status_doc.get('dormant') == ['borderline-art', 'paired-trial'], status_doc
+        state={}; filed=[]
+        step_out=RW.step(cfg, burn(), snapshot(), state, {}, NOW, root=root, file_job=filed.append, route=route)
+        assert step_out.get('dormant') == ['borderline-art', 'paired-trial'], step_out
+        assert len(filed) == 1 and filed[0]['entry'] == 'docs', filed
+
+
 def main():
     t_filing_from_inside_a_helper_run_names_its_program()
     print("PASS t_filing_from_inside_a_helper_run_names_its_program")
+    t_unreadable_control_store_config_reports_could_not_look()
+    print("PASS t_unreadable_control_store_config_reports_could_not_look")
+    t_standing_ignores_non_live_claude_windows_while_holding_active_alarms()
+    print("PASS t_standing_ignores_non_live_claude_windows_while_holding_active_alarms")
+    t_empty_source_entries_are_printed_as_dormant_generators()
+    print("PASS t_empty_source_entries_are_printed_as_dormant_generators")
     t_standing_list_generates_small_deduplicated_jobs()
     print("PASS t_standing_list_generates_small_deduplicated_jobs")
     t_burn_mode_starts_only_on_its_pool_after_ready_work()
