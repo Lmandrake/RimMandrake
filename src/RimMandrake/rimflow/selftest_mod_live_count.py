@@ -115,6 +115,7 @@ def _mat_reading(mods: dict, *, at=NOW):
 def t_supply_cap_follows_account_runway_and_gate():
     """Promise: supply_cap_follows_account_runway_and_gate."""
     plan = _make_plan(steven_line=52.0, steven_warn=5.0)
+    plan_no_warn = _make_plan(steven_line=52.0)
 
     # 1. Moderate runway: 18% usable (70 - 52) over 15 h -> 1.2 %/h -> cap 2 at 0.5 %/h/run.
     f_mod = _make_frame(steven_left=70.0, steven_reset=RESET_15H, system_reset=RESET_15H)
@@ -123,11 +124,12 @@ def t_supply_cap_follows_account_runway_and_gate():
     s_mod = MLC.supply_capacity(plan, f_mod, d_mod, bm_mod, now=NOW, ceiling=4)
     assert s_mod["status"] == "MEASURED" and s_mod["cap"] == 2, s_mod
 
-    # 2. Tight runway: 4% usable over 48 h -> 0.08 %/h -> cap 1.
+    # 2. Tight runway (outside warning zone): 4% usable over 48 h -> 0.08 %/h -> clamps up to cap 1.
     f_tight = _make_frame(steven_left=56.0, steven_reset=RESET_48H, system_reset=RESET_48H)
-    d_tight = AP.decide(plan, f_tight)
-    bm_tight = AP.burn_mode(plan, f_tight)
-    s_tight = MLC.supply_capacity(plan, f_tight, d_tight, bm_tight, now=NOW, ceiling=4)
+    d_tight = AP.decide(plan_no_warn, f_tight)
+    assert not d_tight.get("warning"), d_tight
+    bm_tight = AP.burn_mode(plan_no_warn, f_tight)
+    s_tight = MLC.supply_capacity(plan_no_warn, f_tight, d_tight, bm_tight, now=NOW, ceiling=4)
     assert s_tight["status"] == "MEASURED" and s_tight["cap"] == 1, s_tight
 
     # 3. Warning zone: 55% left with line 52% and warn 5% (warn_line=57%) -> cap 1 even when pool has headroom for 4.
@@ -191,7 +193,6 @@ def t_supply_cap_follows_account_runway_and_gate():
 
     # 8. Thin runway bounded by MIN_PTS_PER_SLOT: 3% usable over 1 h -> rate 3.0 %/h (6 rate slots),
     #    but floor(3.0 / 2.0) = 1 usable slot -> cap 1.
-    plan_no_warn = _make_plan(steven_line=52.0)
     reset_1h = NOW + 3600.0
     f_thin = _make_frame(steven_left=55.0, steven_reset=reset_1h, system_reset=reset_1h)
     d_thin = AP.decide(plan_no_warn, f_thin)
@@ -420,7 +421,11 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
             "decision": "live", "klass": "wait", "owed": "ready to advance",
             "live": ["rm-gemini-job-2"], "non_claude_live": ["rm-gemini-job-2"],
         },
-        # Claude-routed blind_challenge (owed=cycle/resume) and in_game (owed=run) under account_hold -> count as waiting.
+        # Claude-routed blind_challenge (owed=certificate/cycle/resume) and in_game (owed=run) under account_hold -> count as waiting.
+        "BlindCertHold": {
+            "stage": "blind_challenge", "blind_provider": "claude", "decision": "account_hold",
+            "klass": "wait", "owed": "certificate", "live": [],
+        },
         "BlindHold": {
             "stage": "blind_challenge", "blind_provider": "claude", "decision": "account_hold",
             "klass": "wait", "owed": "cycle", "live": [],
@@ -484,6 +489,10 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
             "stage": "offline_build", "build_provider": "gemini", "steward_provider": "claude",
             "decision": "account_hold", "klass": "wait", "owed": "hand step", "live": [],
         },
+        "StewardReadyClaude": {
+            "stage": "offline_build", "build_provider": "gemini", "steward_provider": "claude",
+            "decision": "account_hold", "klass": "wait", "owed": "ready to advance", "live": [],
+        },
         "StewardClaudePlanned": {
             "stage": "offline_build", "build_provider": "gemini", "steward_provider": "claude",
             "decision": "waiting", "klass": "planned", "owed": "fix", "live": [],
@@ -492,9 +501,10 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
     dem = MLC.demand_summary(mat, None, now=NOW)
     assert dem["status"] == "MEASURED", dem
     assert dem["maturation_live"] == 1, dem
-    assert dem["maturation_waiting"] == 7, dem
-    assert dem["demand_slots"] == 8, dem
+    assert dem["maturation_waiting"] == 9, dem
+    assert dem["demand_slots"] == 10, dem
     assert MLC._mod_wants_claude_slot(mat["mods"]["LiveSteward"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["BlindCertHold"]) is True
     assert MLC._mod_wants_claude_slot(mat["mods"]["BlindHold"]) is True
     assert MLC._mod_wants_claude_slot(mat["mods"]["BlindResumeHold"]) is True
     assert MLC._mod_wants_claude_slot(mat["mods"]["InGameHold"]) is True
@@ -509,6 +519,7 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
     assert MLC._mod_wants_claude_slot(mat["mods"]["BatchFixGem"]) is False
     assert MLC._mod_wants_claude_slot(mat["mods"]["StewardGemOnClaudeBuild"]) is False
     assert MLC._mod_wants_claude_slot(mat["mods"]["StewardClaudeOnGemBuild"]) is True
+    assert MLC._mod_wants_claude_slot(mat["mods"]["StewardReadyClaude"]) is True
     assert MLC._mod_wants_claude_slot(mat["mods"]["StewardClaudePlanned"]) is False
 
     # Claude offline_build with would_launch (with or without positive launch cap_tokens) stays counted as waiting.
