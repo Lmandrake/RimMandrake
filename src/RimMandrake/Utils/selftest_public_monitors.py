@@ -205,8 +205,8 @@ def test_build(tmp):
     check("COULD NOT LOOK" in solo and "SteveDesktop" in solo, "an unreachable solo host reads COULD NOT LOOK")
     check("FlowWorks-20261218T055626Z" in solo and "Graffiti-20261219T000000Z" in solo,
           "every run a machine is running gets its own row")
-    check("1 of 2 passing (1 working)" in solo and "needed" in solo, "solo bars (with the others' states) and walk "
-          "read from their fields")
+    check("1 of 2 passing (1 working)" in solo and "Your walks:" in solo and "FlowWorks</b>" in solo,
+          "solo bars (with the others' states) read from their fields, and a run whose walk is needed is on the walk list")
     rowof = {m.group(1): m.group(2) for m in re.finditer(r"<tr><td>[^<]*</td><td>[^<]*</td><td>([^<]*)</td>(.*?)</tr>", solo)}
     jobs = {m.group(2): m.group(1) for m in re.finditer(r"<tr><td>[^<]*</td><td>([^<]*)</td><td>([^<]*)</td>", solo)}
     check(len(jobs) == 8 and all(re.match(r"^SOLO: \S+ (review|helper)$", j) for j in jobs.values()),
@@ -367,8 +367,39 @@ def t_solo_shows_every_run_with_its_account():
     check('class="acct">account: lukas' in page and 'class="acct">account: steven' in page
           and 'class="acct">account: live login, not recorded which' in page and ".sn .acct{font-size:11px" in page,
           "each run names its account in small type, including an unrecorded finished run")
-    check("#e6be7e" in page and 'class="boxes"' in page and "Each mod's chain of runs" in page,
-          "the page wears MATURATION_NOW's gold headings, count boxes and one chain row per mod")
+    check("#e6be7e" in page and 'class="boxes"' in page and "Each mod over the last 48 hours" in page and "<svg" in page,
+          "the page wears MATURATION_NOW's gold headings, count boxes and a lane picture per mod")
+
+
+def t_solo_names_each_walk_ready_now():
+    """The owner, 2026-12-19: "It also doesn't clearly indicate which runs are ready for a walk right now. That's pretty
+    important." Each build with an open walk request gets its own line with its game, save and state: READY when no
+    review of it runs (GAME FREE, GAME BUSY with the holder, or FAULTS OPEN from its newest review), NOT YET while a
+    review of it runs; the heading names the ready mods."""
+    now = 1797620000.0
+    def build(name, mod, free, why=""):
+        return PM.solo_row("Archmagi", {"run": {"name": name, "label": "SOLO: %s review" % mod},
+                                        "state": {"key": "done", "model": "claude-fable-5-2"},
+                                        "sessions": {"rows": [{"start": now - 9000, "end": now - 7200}]},
+                                        "milestones": [[now - 7200, "DONE"]],
+                                        "walk": {"needed": True, "free": free, "avail_why": why, "game": "G" + mod,
+                                                 "save": "S_" + mod, "needed_why": "walk request open: x, 2.0 h old"}}, now)
+    def review(name, mod, state, findings):
+        return PM.solo_row("Archmagi", {"run": {"name": name, "label": "SOLO: %s review" % mod},
+                                        "state": {"key": state, "model": "claude-opus-5-5"},
+                                        "sessions": {"rows": [{"start": now - 3600, "end": None if state == "running" else now - 60}]},
+                                        "findings": findings}, now)
+    rows = [build("Free-20261219T000000Z", "Free", True),
+            build("Busy-20261219T000000Z", "Busy", False, "lock: HELD by HANSOLO since 09:01 PST (5 min), for: SOLO: X review - y [pid 1 alive]"),
+            build("Fault-20261219T000000Z", "Fault", True), review("FaultReview001-20261219T000001Z", "Fault", "done",
+                                                                   [{"id": "F1", "kind": "mind", "title": "t"}]),
+            build("Rev-20261219T000000Z", "Rev", True), review("RevReview001-20261219T000001Z", "Rev", "running", [])]
+    w = {x["mod"]: x["state"] for x in PM.sn_walks(rows, now)}
+    check(w == {"Free": "free", "Busy": "busy", "Fault": "faults", "Rev": "review"}, "each walk's state: %r" % w)
+    page = PM.render_solo({"rows": rows, "accounts": {}}, now)
+    check("Your walks: 3 ready now (Free, Busy, Fault)" in page, "the heading names the mods ready now")
+    check("READY · GAME FREE" in page and "held by X review since 09:01 PST" in page and "S_Busy" in page
+          and "NOT YET · REVIEW RUNNING" in page, "each walk line shows its state, holder, game and save")
 
 
 def t_solo_reads_the_run_each_machine_runs():
@@ -715,6 +746,7 @@ def main():
     t_solo_reads_the_run_each_machine_runs()
     t_solo_shows_token_spend_per_job()
     t_solo_shows_every_run_with_its_account()
+    t_solo_names_each_walk_ready_now()
     t_label_comes_from_now_or_the_run_label_file()
     t_live_gemini_session_is_read_from_its_stream_file()
     t_live_session_is_read_from_the_account_store_of_its_loop()

@@ -286,6 +286,79 @@ try:
             d["live_tokens"]={"weighted":w} if w is not None else {"why":str(wwhy or cwhy or "no reading")}
 except Exception as e:
     d["live_tokens"]={"why":"live read failed: "+type(e).__name__}
+# What the Solo Now picture draws beside the loop state, each read from the run's own files with no model:
+# bar_history: [[time, passing, failing, working, untested], ...] from each committed version of BAR_STATUS.md (git log);
+# findings: the fault headings of outbox/findings.md (a review run), each marked mind (a player would mind) or polish;
+# milestones: [[time, version], ...] from outbox/DONE_<version>_*.md (a build run's finished fix passes) and DONE;
+# done_text: the DONE file's first line. A read that fails names its cause in <field>_why; it never becomes empty data.
+import re as _re
+_BL=_re.compile(r"^\s*[-*]?\s*(?:bar\s*)?(\d+)(?:\s*[-–]\s*(\d+))?\s*[:.)]\s*\**(passing|failing|working|untested)\b",_re.I)
+def _counts(text):
+    c={"passing":0,"failing":0,"working":0,"untested":0}
+    for ln in text.splitlines():
+        m=_BL.match(ln)
+        if m:
+            a=int(m.group(1));b=int(m.group(2) or a)
+            if 0<=b-a<=500:c[m.group(3).lower()]+=b-a+1
+    return [c["passing"],c["failing"],c["working"],c["untested"]]
+rd=d.get("run",{}).get("dir") or ""
+try:
+    g=subprocess.run(["git","-C",rd,"log","--format=%H %ct","--","BAR_STATUS.md"],capture_output=True,text=True,timeout=60)
+    hist=[]
+    for ln in [x for x in g.stdout.splitlines() if x.strip()][:60]:
+        h,ct=ln.split()
+        s=subprocess.run(["git","-C",rd,"show",h+":./BAR_STATUS.md"],capture_output=True,text=True,timeout=60)
+        if s.returncode==0:hist.append([int(ct)]+_counts(s.stdout))
+    try:
+        hist.append([int(os.path.getmtime(os.path.join(rd,"BAR_STATUS.md")))]+_counts(open(os.path.join(rd,"BAR_STATUS.md"),encoding="utf-8").read()))
+    except OSError:
+        pass
+    d["bar_history"]=sorted(hist)
+except Exception as e:
+    d["bar_history_why"]=type(e).__name__
+try:
+    fs=[];skip=False
+    for ln in open(os.path.join(rd,"outbox","findings.md"),encoding="utf-8"):
+        if ln.startswith("## "):
+            low=ln.lower();skip=("previous" in low or "are they fixed" in low or "status in" in low)
+        m=_re.match(r"^#{2,3}\s+(?:\*\*)?([A-Z]{1,2}\d{1,2})\b[.:)\s]*(.*)$",ln)
+        if m and not skip:
+            title=m.group(2).strip();low=title.lower()
+            kind="polish" if "polish" in low or "minor" in low or "design note" in low else ("mind" if "would mind" in low else "fault")
+            fs.append({"id":m.group(1),"kind":kind,"title":title[:140]})
+    d["findings"]=fs
+except OSError as e:
+    d["findings_why"]="no outbox/findings.md" if e.errno==2 else type(e).__name__
+try:
+    ms=[]
+    ob=os.path.join(rd,"outbox")
+    for n in os.listdir(ob):
+        m=_re.match(r"^DONE_(\d+\.\d+\.\d+)_\d{8}T\d{6}Z\.md$",n)
+        if m:ms.append([int(os.path.getmtime(os.path.join(ob,n))),m.group(1)])
+    if os.path.exists(os.path.join(rd,"DONE")):
+        ms.append([int(os.path.getmtime(os.path.join(rd,"DONE"))),"DONE"])
+        d["done_text"]=open(os.path.join(rd,"DONE"),encoding="utf-8").readline().strip()[:400]
+    d["milestones"]=sorted(ms)
+except OSError as e:
+    d["milestones_why"]=type(e).__name__
+# the version each mod folder of the run declares (About.xml modVersion), and the owner's open questions (numbered
+# items of outbox/questions.md not marked ANSWERED)
+try:
+    vs={}
+    for n in sorted(os.listdir(os.path.join(rd,"mod"))):
+        try:
+            m=_re.search(r"<modVersion>\s*([^<]+?)\s*</modVersion>",open(os.path.join(rd,"mod",n,"About","About.xml"),encoding="utf-8").read())
+            if m:vs[n]=m.group(1)
+        except OSError:
+            pass
+    d["versions"]=vs
+except OSError:
+    d["versions"]={}
+try:
+    q=[ln for ln in open(os.path.join(rd,"outbox","questions.md"),encoding="utf-8") if _re.match(r"^\s*\d+\.\s",ln)]
+    d["questions_open"]=len([ln for ln in q if "ANSWERED" not in ln[:40].upper()])
+except OSError:
+    d["questions_open"]=0
 print(json.dumps(d))"""
 
 
@@ -368,7 +441,14 @@ def gather_solo(now):
                 rows.append({"machine": name, "could_not": "now.py failed on one of its runs"})
                 continue
             rows.append(solo_row(name, d, now))
-    return {"rows": rows}
+    # each account's room, so the page can say how much is left on the account each run draws from
+    root = os.environ.get("RM_DATA_ROOT", "").strip()
+    acc, why = read_json(os.path.join(root, "account_usage", "latest.json")) if root else (None, "RM_DATA_ROOT is not set")
+    accounts = {}
+    for k, v in ((acc or {}).get("accounts") or {}).items():
+        if isinstance(v, dict) and isinstance(v.get("week_pct_used"), (int, float)):
+            accounts[k] = {"left": 100 - v["week_pct_used"], "resets": v.get("week_resets_at"), "at": v.get("measured_at")}
+    return {"rows": rows, "accounts": accounts, "accounts_why": None if accounts else (why or "no account reading")}
 
 
 def run_kind(name):
@@ -415,7 +495,15 @@ def solo_row(name, d, now):
             "account": acct.get("name") or "not read (an older reader)", "account_from": acct.get("from") or "",
             "started": min(starts) if starts else None,
             "ended": max(ends) if ends and st.get("key") not in ("running", "between") else None,
-            "last_action": last, "measured": d.get("now")}
+            "last_action": last, "measured": d.get("now"),
+            "sessions_t": [[s.get("start"), s.get("end"), s.get("state")] for s in sess
+                           if isinstance(s.get("start"), (int, float))],
+            "context": st.get("context"),
+            "bar_history": d.get("bar_history") or [], "findings": d.get("findings") or [],
+            "findings_read": "findings" in d, "milestones": d.get("milestones") or [],
+            "done_text": d.get("done_text"), "versions": d.get("versions") or {},
+            "questions_open": d.get("questions_open") or 0,
+            "walk_d": {k: walk.get(k) for k in ("needed", "needed_why", "free", "avail_why", "game", "save")}}
 
 
 def gather_code(now, state_dir=None):
@@ -563,14 +651,14 @@ SN_BAR = (("passing", "#8aa24a"), ("failing", "#ff8a7a"), ("working", "#c98536")
 SN_CSS = ("<style>.sn h1{color:%s}.sn h2{font-size:17px;letter-spacing:0;color:%s;margin:24px 0 8px}"
           ".sn .boxes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.sn .box{flex:1 1 120px;background:%s;"
           "border-radius:8px;padding:8px 10px;text-align:center;border-bottom:3px solid var(--c)}.sn .box b{display:block;"
-          "font-size:26px;line-height:1.1}.sn .box span{font-size:12px;color:%s}.sn .card{background:%s;border-radius:8px;"
+          "font-size:26px;line-height:1.1}.sn .box span{font-size:12px;color:%s}.sn .acc{font-size:12px;margin:1px 0}.sn .acc .an{font-weight:700;color:#efe7d9}.sn .box.accs span{font-size:12px}.sn .acc .strip{height:6px;margin:2px 0 4px}.sn .card{background:%s;border-radius:8px;"
           "padding:10px 12px;margin:8px 0;border-left:4px solid var(--c)}.sn .chip{display:inline-block;padding:1px 8px;"
           "border-radius:4px;font-weight:600;font-size:12px;white-space:nowrap}.sn .acct{font-size:11px;color:%s}"
           ".sn .strip{display:flex;height:10px;border-radius:3px;overflow:hidden;background:%s;margin:6px 0 2px}"
           ".sn .strip i{display:block;height:100%%}.sn .chain{display:flex;gap:4px;flex-wrap:wrap;align-items:stretch}"
           ".sn .link{background:#2c241c;border-radius:6px;padding:4px 7px;font-size:12px;min-width:92px;border-top:3px "
           "solid var(--c)}.sn .link .k{color:%s;font-size:11px}.sn .arrow{color:%s;align-self:center}"
-          ".sn table{background:%s;border-radius:8px;font-size:13px}.sn th{font-size:11px;text-transform:uppercase;"
+          ".sn table{background:%s;border-radius:8px;font-size:13px}.sn table.walks td{vertical-align:middle}.sn th{font-size:11px;text-transform:uppercase;"
           "letter-spacing:.06em}.sn td.small{font-size:12px;color:%s}.sn .live{animation:snp 2s infinite}"
           "@keyframes snp{50%%{opacity:.55}}</style>"
           % (SN_GOLD, SN_GOLD, SN_CARD, SN_DIM, SN_CARD, SN_FAINT, SN_EDGE, SN_DIM, SN_FAINT, SN_CARD, SN_DIM))
@@ -582,95 +670,340 @@ def sn_chip(state):
         " live" if state == "running" else "", fill, ink, html.escape(word))
 
 
-def sn_strip(r):
-    """-> the bars strip: one segment per bar state, its width the share of the run's bars; with no bar sheet, a line
-    that says so (never an empty strip that reads as zero passing)."""
-    tot = r.get("bars_total")
-    if not tot:
-        return '<div class="acct">bars: not measured (no bar sheet read)</div>'
-    by = r.get("bars_by") or {}
-    segs = "".join('<i style="width:%.2f%%;background:%s" title="%d %s"></i>' % (100.0 * by[k] / tot, c, by[k], k)
-                   for k, c in SN_BAR if by.get(k))
-    return '<div class="strip">%s</div><div class="acct">%s</div>' % (segs, T(r["bars"]))
-
-
 def sn_acct(r, why=True):
     return '<div class="acct">account: %s%s</div>' % (T(r.get("account") or "unknown"), (" (from %s)" % T(
         r["account_from"])) if why and r.get("account_from") else "")
+
+
+# ---- the picture -------------------------------------------------------------------------------------------------
+# What the operator decides from this page, and so all it draws (design pass of 2026-12-19, owner: "what does the
+# human operator NEED to know ... what metrics are increasing/decreasing over a run and between runs"):
+#   1. which mod he can walk now, on which game and save, and what stops the rest (the walk board, first);
+#   2. whether each mod is converging: the bars a run's own sheet calls passing over time (a line on the build lane)
+#      against what each fresh review checked (a dot at the review's end), and the faults each review found
+#      (red: a player would mind; amber: a fault; grey: polish), round after round;
+#   3. what is running now and whether it is moving (live cards: context, last commit, last action);
+#   4. how much room each account has, beside the runs that draw on it.
+SN_MODEL = {"Fable": "#b277d6", "Opus": "#4f97d6", "Sonnet": "#2aa98a", "Gemini": "#e0a100"}
+SN_FIND = (("mind", "#ff6b5a", "a player would mind"), ("fault", "#e0a100", "fault"), ("polish", "#8f8470", "polish"))
+SN_WALK = {"free": ("#8aa24a", SN_INK, "READY · GAME FREE"), "busy": ("#b9c97a", SN_INK, "READY · GAME BUSY"),
+           "unread": ("#b9c97a", SN_INK, "READY · GAME UNREAD"), "faults": ("#e0a100", SN_INK, "READY · FAULTS OPEN"),
+           "review": ("#6d6252", "#efe7d9", "NOT YET · REVIEW RUNNING")}
+SN_READY = ("free", "busy", "unread", "faults")
+
+
+def sn_counts(r):
+    c = {k: 0 for k, _, _ in SN_FIND}
+    for f in r.get("findings") or []:
+        c[f.get("kind") if f.get("kind") in c else "fault"] += 1
+    return c
+
+
+def sn_held_by(why):
+    m = re.search(r"for:\s*(?:SOLO:\s*)?(.*?)(?:\s+-\s+.*)?\s*\[", why or "")
+    s = re.search(r"since\s+([0-9:]+\s*[AP]?M?\s*P[SD]T)", why or "")
+    if m:
+        return "held by %s%s" % (m.group(1).strip(), (" since " + s.group(1)) if s else "")
+    return (why or "lock unread").replace("lock: ", "")
+
+
+def sn_walks(rows, now):
+    """-> one walk line per build run whose own walk request is open: its state, game, save and what it waits on."""
+    out = []
+    for b in [r for r in rows if r["kind"] == "build" and (r.get("walk_d") or {}).get("needed")]:
+        w = b["walk_d"]
+        revs = [r for r in rows if r["mod"] == b["mod"] and r["kind"] == "review"]
+        live = [r for r in revs if r["state"] in ("running", "between")]
+        built = max([m[0] for m in b.get("milestones") or []] or [0])
+        after = [r for r in revs if r["state"] == "done" and (r.get("started") or 0) > built - 600]
+        last = max(after, key=lambda r: r.get("started") or 0) if after else None
+        c = sn_counts(last) if last else None
+        game = ("free" if w.get("free") is True else ("busy: " + sn_held_by(w.get("avail_why"))) if w.get("free") is False
+                else "state unread (%s)" % (w.get("avail_why") or "no lock reading").replace("lock: ", ""))
+        if live:
+            st, why = "review", "a fresh review of this build is running (%s); a fault it finds sends the build back for " \
+                                "a fix pass" % live[0]["run"].split("-")[0]
+        elif last and c["mind"] + c["fault"]:
+            st, why = "faults", "the newest review (%s) found %d a player would mind and %d other faults: walk with them " \
+                                "open, or order a fix pass first; game %s" % (last["run"].split("-")[0], c["mind"],
+                                                                             c["fault"], game)
+        elif w.get("free") is True:
+            st, why = "free", "the game is free: load the save and walk"
+        elif w.get("free") is False:
+            st, why = "busy", "game " + game
+        else:
+            st, why = "unread", "game " + game
+        m = re.search(r",\s*([0-9.]+ ?[hmd]\w*) old", w.get("needed_why") or "")
+        out.append({"mod": b["mod"], "state": st, "why": why, "game": w.get("game"), "save": w.get("save"),
+                    "age": m.group(1) if m else None,
+                    "versions": b.get("versions") or ({"version": [x[1] for x in b.get("milestones") or [] if x[1] != "DONE"][-1]}
+                                                      if [x for x in b.get("milestones") or [] if x[1] != "DONE"] else {}),
+                    "questions": b.get("questions_open") or 0, "machine": b["machine"],
+                    "review": last, "review_counts": c})
+    order = {"free": 0, "busy": 1, "unread": 2, "faults": 3, "review": 4}
+    return sorted(out, key=lambda x: (order[x["state"]], x["mod"]))
+
+
+def sn_walk_html(walks):
+    if not walks:
+        return '<p class="m">No build has an open walk request: nothing waits for your walk.</p>'
+    trs = []
+    for w in walks:
+        fill, ink, word = SN_WALK[w["state"]]
+        vers = ", ".join("%s %s" % kv for kv in sorted(w["versions"].items())) or "version unread"
+        rc = w["review_counts"]
+        rev = ("%s: %s" % (w["review"]["run"].split("-")[0], ", ".join("%d %s" % (rc[k], lab) for k, _, lab in SN_FIND
+                                                                   if rc[k]) or "no faults")) if w["review"] else "no review since this build"
+        trs.append('<tr><td><span class="chip" style="background:%s;color:%s">%s</span></td><td><b>%s</b><div class="acct">'
+                   '%s</div></td><td>%s<div class="acct">save %s</div></td><td>%s</td><td>%s<div class="acct">%s</div></td>'
+                   '<td style="text-align:center">%s</td></tr>' % (
+                       fill, ink, word, T(w["mod"]), T(vers), T(w["game"] or "no game named"),
+                       T(w["save"] or "not named"), T(w["why"]), T(rev),
+                       T(("request open " + w["age"]) if w["age"] else ""), T(w["questions"] or "")))
+    return ('<table class="walks"><tr><th>now</th><th>mod</th><th>game</th><th>why this state</th><th>newest review '
+            'of this build</th><th>open questions</th></tr>%s</table>' % "".join(trs))
+
+
+def sn_lanes(rows, now, hours=48):
+    """-> one SVG: a lane per mod over the last `hours`. Top track: the build run's sessions (a block per session,
+    coloured by model; a tick and label per finished fix pass) with its own sheet's passing share as a dashed line.
+    Bottom track: each review run as a block, a dot at its end for the share it checked passing, and a column of
+    finding squares (red mind, amber fault, grey polish). The right edge is now."""
+    W, LX, RX = 1040, 150, 1028
+    t0 = now - hours * 3600
+    def X(t):
+        return LX + (RX - LX) * (max(t0, min(now, t)) - t0) / (now - t0)
+    mods = {}
+    for r in rows:
+        mods.setdefault(r["mod"], []).append(r)
+    def key(m):
+        rs = mods[m]
+        return (not any(r["state"] in ("running", "between") for r in rs), -max(
+            [s[1] or now for r in rs for s in r.get("sessions_t") or []] or [0]))
+    names = [m for m in sorted(mods, key=key)
+             if any((s[1] or now) > t0 for r in mods[m] for s in r.get("sessions_t") or [])]
+    LH, top = 82, 34
+    H = top + LH * len(names) + 30
+    p = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="100%%" role="img" aria-label="Each mod\'s '
+         'runs over the last %d hours: build sessions, review rounds, bars passing and findings" style="max-width:%dpx;'
+         'font-family:Segoe UI,Helvetica,Arial,sans-serif">' % (W, H, hours, W)]
+    p.append('<rect width="%d" height="%d" rx="10" fill="#171310"/>' % (W, H))
+    # hour grid with Pacific labels
+    first = int(t0 // 21600 + 1) * 21600
+    for g in range(first, int(now), 21600):
+        x = X(g)
+        p.append('<line x1="%.1f" y1="22" x2="%.1f" y2="%d" stroke="#2c241c"/>' % (x, x, H - 22))
+        lab = datetime.fromtimestamp(g, PT).strftime("%a %-I %p")
+        p.append('<text x="%.1f" y="16" font-size="10.5" fill="#8f8470" text-anchor="middle">%s</text>' % (x, lab))
+    p.append('<line x1="%d" y1="22" x2="%d" y2="%d" stroke="#e6be7e" stroke-dasharray="3 3"/>' % (RX, RX, H - 22))
+    p.append('<text x="%d" y="16" font-size="10.5" fill="#e6be7e" text-anchor="end">now</text>' % RX)
+    for i, m in enumerate(names):
+        y = top + i * LH
+        rs = mods[m]
+        live = any(r["state"] in ("running", "between") for r in rs)
+        p.append('<rect x="8" y="%d" width="%d" height="%d" rx="6" fill="%s"/>' % (y, W - 16, LH - 6,
+                                                                                 "#211b16" if live else "#1c1713"))
+        vers = sorted({v for r in rs if r["kind"] == "build" for v in (r.get("versions") or {}).values()})
+        p.append('<text x="16" y="%d" font-size="13" font-weight="700" fill="#efe7d9">%s</text>' % (y + 18, T(m)))
+        p.append('<text x="%d" y="%d" font-size="10.5" fill="#b5a993">%s</text>' % (
+            20 + int(7.6 * len(m)), y + 18, T(("v" + vers[-1]) if vers else "")))
+        rounds = [sn_counts(r) for r in sorted(rs, key=lambda r: r.get("started") or 0)
+                  if r["kind"] == "review" and r["state"] == "done" and r.get("findings_read")]
+        if rounds:
+            p.append('<text x="16" y="%d" font-size="10" fill="#8f8470"><title>faults (a player would mind + other '
+                     'faults) each finished review found, oldest first</title>faults/round %s</text>' % (
+                         y + 32 + (0 if not vers else 0), T(" ".join(str(c["mind"] + c["fault"]) for c in rounds[-6:]))))
+        p.append('<text x="16" y="%d" font-size="10.5" fill="#8f8470">build ▸</text>' % (y + 46))
+        p.append('<text x="16" y="%d" font-size="10.5" fill="#8f8470">reviews ▸</text>' % (y + 62))
+        by, ry = y + 37, y + 53     # build track, review track (block tops)
+        for r in sorted(rs, key=lambda r: r.get("started") or 0):
+            col = SN_MODEL.get(r["model"], "#6d6252")
+            ty = by if r["kind"] == "build" else ry
+            for s0, s1, sst in r.get("sessions_t") or []:
+                e = s1 or now
+                if e < t0:
+                    continue
+                x0, x1 = X(s0), X(e)
+                p.append('<rect x="%.1f" y="%d" width="%.1f" height="11" rx="2" fill="%s" opacity="%s"%s><title>%s'
+                         '</title></rect>' % (x0, ty, max(2.0, x1 - x0), col, "1" if not s1 else ".8",
+                                              ' stroke="#fff" stroke-width="1.2"' if not s1 else "",
+                                              T("%s · %s · %s session, %s to %s" % (r["run"], r["model"], sst or "",
+                                                pac(s0, False), "now" if not s1 else pac(s1, False)))))
+            # the build's own sheet: passing share over time, dashed, over the build track
+            hist = [h for h in r.get("bar_history") or [] if sum(h[1:]) > 0]
+            if r["kind"] == "build" and hist:
+                pts, prev = [], None
+                for h in hist:
+                    share = h[1] / float(sum(h[1:]))
+                    yy = by - 2 - 22 * share
+                    if prev is not None:
+                        pts.append("%.1f,%.1f" % (X(h[0]), prev))
+                    pts.append("%.1f,%.1f" % (X(h[0]), yy))
+                    prev = yy
+                pts.append("%.1f,%.1f" % (X(now if r["state"] in ("running", "between") else hist[-1][0]), prev))
+                p.append('<polyline points="%s" fill="none" stroke="#8aa24a" stroke-width="1.4" stroke-dasharray="4 2"'
+                         ' opacity=".9"/>' % " ".join(pts))
+            lastlab = -99
+            for ms in r.get("milestones") or []:
+                if r["kind"] == "build" and ms[1] != "DONE" and ms[0] > t0:
+                    x = X(ms[0])
+                    if x - lastlab < 30:
+                        p.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#efe7d9" stroke-width="1"/>' % (
+                            x, by - 3, x, by + 13))
+                        continue
+                    lastlab = x
+                    p.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#efe7d9" stroke-width="1"/>' % (
+                        x, by - 3, x, by + 13))
+                    p.append('<text x="%.1f" y="%d" font-size="9.5" fill="#b5a993" text-anchor="middle">%s</text>' % (
+                        x, y + 12, T(ms[1])))
+            # a review: the share it checked passing (a dot above its block), and its findings (a column of squares)
+            if r["kind"] == "review" and r.get("sessions_t"):
+                e = max((s[1] or now) for s in r["sessions_t"])
+                if e < t0:
+                    continue
+                x = X(e)
+                if hist and r["state"] == "done":
+                    share = hist[-1][1] / float(sum(hist[-1][1:]))
+                    yy = by - 2 - 22 * share
+                    p.append('<circle cx="%.1f" cy="%.1f" r="3.4" fill="%s" stroke="#171310"><title>%s</title></circle>'
+                             % (x, yy, "#8aa24a" if share >= 1 else "#ff6b5a",
+                                T("%s checked %d of %d bars passing" % (r["run"], hist[-1][1], sum(hist[-1][1:])))))
+                c = sn_counts(r)
+                k = 0
+                x0 = X(min(s[0] for s in r["sessions_t"]))
+                for kind, colr, lab in SN_FIND:
+                    for _ in range(c[kind]):
+                        p.append('<rect x="%.1f" y="%d" width="4" height="5" fill="%s"><title>%s</title></rect>' % (
+                            x0 + k * 5, ry + 14, colr, T("%s: %d a player would mind, %d faults, %d polish" % (
+                                r["run"].split("-")[0], c["mind"], c["fault"], c["polish"]))))
+                        k += 1
+    # legend
+    ly = H - 10
+    items = [("Fable", SN_MODEL["Fable"]), ("Opus", SN_MODEL["Opus"]), ("Sonnet", SN_MODEL["Sonnet"]),
+             ("Gemini", SN_MODEL["Gemini"])]
+    x = 16
+    for lab, colr in items:
+        p.append('<rect x="%d" y="%d" width="10" height="8" fill="%s"/><text x="%d" y="%d" font-size="10" fill="#b5a993">'
+                 '%s</text>' % (x, ly - 8, colr, x + 14, ly, lab))
+        x += 26 + 6 * len(lab)
+    p.append('<rect x="%d" y="%d" width="10" height="8" fill="none" stroke="#fff"/><text x="%d" y="%d" font-size="10" '
+             'fill="#b5a993">running now</text>' % (x, ly - 8, x + 14, ly))
+    x += 90
+    p.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#8aa24a" stroke-dasharray="4 2"/><text x="%d" y="%d" '
+             'font-size="10" fill="#b5a993">bars the build calls passing (top of lane = all)</text>' % (
+                 x, ly - 4, x + 18, ly - 4, x + 22, ly))
+    x += 262
+    p.append('<circle cx="%d" cy="%d" r="3.4" fill="#ff6b5a"/><text x="%d" y="%d" font-size="10" fill="#b5a993">bars a '
+             'review checked passing</text>' % (x + 4, ly - 4, x + 12, ly))
+    x += 168
+    for kind, colr, lab in SN_FIND:
+        p.append('<rect x="%d" y="%d" width="6" height="6" fill="%s"/><text x="%d" y="%d" font-size="10" fill="#b5a993">'
+                 '%s</text>' % (x, ly - 7, colr, x + 9, ly, lab))
+        x += 18 + 5.6 * len(lab)
+    p.append("</svg>")
+    return "".join(p), len(names), len(mods) - len(names)
+
+
+def sn_spark(r, w=220, h=26):
+    """-> a small SVG of one run's own bar sheet over the run: passing (green), failing (red), working (amber),
+    untested (grey), stacked to the run's bar count, one column per committed version of the sheet."""
+    hist = [x for x in r.get("bar_history") or [] if sum(x[1:]) > 0]
+    if not hist:
+        return '<span class="acct" style="display:inline-block;width:%dpx">no bar sheet written yet</span>' % w
+    s0 = min([s[0] for s in r.get("sessions_t") or []] + [hist[0][0]])
+    e = r.get("measured") or hist[-1][0]
+    span = max(60.0, e - s0)
+    cols = []
+    for i, x in enumerate(hist):
+        a = (x[0] - s0) / span * w
+        b = ((hist[i + 1][0] - s0) / span * w) if i + 1 < len(hist) else w
+        tot, yy = float(sum(x[1:])), h
+        for v, colr in zip(x[1:], ("#8aa24a", "#ff6b5a", "#c98536", "#6d6252")):
+            hh = h * v / tot
+            yy -= hh
+            if hh > 0:
+                cols.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (a, yy, max(1, b - a),
+                                                                                            hh, colr))
+    return ('<svg viewBox="0 0 %d %d" width="%d" height="%d" style="vertical-align:middle;background:#2c241c;'
+            'border-radius:3px">%s</svg>' % (w, h, w, h, "".join(cols)))
 
 
 def render_solo(s, now):
     rows = [r for r in s["rows"] if not r.get("could_not")]
     bad = [cnl("the HanSolo runs on " + r["machine"], r["could_not"]) for r in s["rows"] if r.get("could_not")]
     live = [r for r in rows if r["state"] in ("running", "between")]
-    day = [r for r in rows if r["state"] == "done" and r.get("ended") and now - r["ended"] < 86400]
     stop = [r for r in rows if r["state"] in ("stopped", "dead")]
-    walk = sorted({r["mod"] for r in rows if r["walk"] == "needed"})
+    walks = sn_walks(rows, now)
+    ready = [w for w in walks if w["state"] in SN_READY]
+    nowalk = [w for w in walks if w["state"] == "free"]
     machines = sorted({r["machine"] for r in s["rows"]})
+    accts = s.get("accounts") or {}
     out = [SN_CSS, '<div class="sn">']
-    out.append('<p class="m">Every HanSolo run of each machine, read by HanSolo\'s own <code>now.py --json</code> of each '
-               'run folder whose loop record names that machine. Machines read: %s.</p>' % T(", ".join(
-                   m + ("" if any(r["machine"] == m for r in rows) else " (COULD NOT LOOK)") for m in machines)))
-    boxes = [("running now", len(live), "#8aa24a"), ("done in the last day", len(day), "#3f5a2c"),
-             ("stopped", len(stop), "#7d6f58"), ("runs in all", len(rows), SN_EDGE),
-             ("mods ready for your walk", len(walk), "#c98536")]
-    out.append('<div class="boxes">%s</div>' % "".join('<div class="box" style="--c:%s"><b>%d</b><span>%s</span></div>'
-                                                       % (c, n, html.escape(w)) for w, n, c in boxes))
-    if walk:
-        out.append('<p class="m">Ready for your walk (the run\'s own walk request is open and you gave no verdict after '
-                   'it): %s.</p>' % T(", ".join(walk)))
+    boxes = [("ready for your walk", len(ready), "#8aa24a"), ("waiting on a review", len(walks) - len(ready), "#6d6252"),
+             ("running now", len(live), "#4f97d6"), ("stopped without DONE", len(stop), "#ff6b5a" if stop else SN_EDGE)]
+    bx = ['<div class="box" style="--c:%s"><b>%d</b><span>%s</span></div>' % (c, n, html.escape(w)) for w, n, c in boxes]
+    # each account's week left as a bar, with the runs drawing on it now
+    ab = []
+    for k, v in sorted(accts.items()):
+        on = [r["mod"] for r in live if r.get("account") == k]
+        colr = "#8aa24a" if v["left"] > 30 else "#c98536" if v["left"] > 10 else "#ff6b5a"
+        ab.append('<div class="acc"><div><span class="an">%s</span> <span class="m">%d%% of the week left%s</span></div><div class="strip">'
+                  '<i style="width:%d%%;background:%s"></i></div></div>' % (
+                      T(k), v["left"], T(" · now: " + ", ".join(on)) if on else "", max(0, min(100, v["left"])), colr))
+    out.append('<div class="boxes">%s<div class="box accs" style="--c:%s;flex:2 1 260px;text-align:left">%s</div></div>'
+               % ("".join(bx), SN_EDGE, "".join(ab) or '<span class="m">account room: %s</span>' % T(
+                   s.get("accounts_why") or "unread")))
     out += bad
+    out.append("<h2>Your walks: %d ready now%s</h2>" % (len(ready), (" (%s)" % ", ".join(w["mod"] for w in ready))
+                                                           if ready else ""))
+    out.append('<p class="m">A build is READY when its own walk request is open, you gave no verdict after it, and no '
+               'review of it is still running. READY · GAME BUSY means the save waits on a game another run holds; '
+               'FAULTS OPEN means its newest review found faults and the choice to walk now or fix first is yours.</p>')
+    out.append(sn_walk_html(walks))
     out.append("<h2>Running now (%d)</h2>" % len(live))
     if not live:
         out.append('<p class="m">No HanSolo loop is live on a machine read.</p>')
     for r in sorted(live, key=lambda r: (r["machine"], r["mod"])):
-        out.append('<div class="card" style="--c:%s"><div><b>%s</b> %s &nbsp;<span class="m">%s · %s · %s</span></div>'
-                   '%s<div class="m" style="font-size:12.5px">%s · tokens spent: %s · last commit %s</div>%s%s</div>' % (
-                       SN_STATE.get(r["state"], SN_STATE["unknown"])[0], T(r["label"] or r["mod"]), sn_chip(r["state"]),
-                       T(r["machine"]), T(r["model"]), T(r["run"]), sn_acct(r), T(r.get("title") or r["state"]),
-                       T(r["spend"]), T((age(r["last_commit"]) + " ago") if r["last_commit"] is not None else "none yet"),
-                       sn_strip(r), ('<div class="m" style="font-size:12.5px">last: %s</div>' % T(r["last_action"]))
+        a = accts.get(r.get("account") or "")
+        out.append('<div class="card" style="--c:%s"><div><b>%s</b> %s %s &nbsp;<span class="m">%s · %s · %s</span></div>'
+                   '<div style="display:flex;gap:14px;align-items:center;margin-top:4px">%s<div class="m" '
+                   'style="font-size:12.5px">%s<br>%s · last commit %s · %s spent</div></div>%s%s</div>' % (
+                       SN_MODEL.get(r["model"], SN_EDGE), T(r["mod"]), T(r["kind"]), sn_chip(r["state"]),
+                       T(r["machine"]), T(r["model"]), T(r["run"]), sn_spark(r), T(r["bars"]),
+                       T(r.get("title") or r["state"]),
+                       T((age(r["last_commit"]) + " ago") if r["last_commit"] is not None else "none yet"), T(r["spend"]),
+                       '<div class="acct">account: %s%s</div>' % (T(r.get("account") or "unknown"),
+                                                                   (" · %d%% of its week left" % a["left"]) if a else ""),
+                       ('<div class="m" style="font-size:12.5px">last: %s</div>' % T(r["last_action"]))
                        if r.get("last_action") else ""))
-    # one chain per mod: its runs oldest first (a build, its reviews, its fix passes ride in the build run's sessions)
-    by_mod = {}
-    for r in rows:
-        by_mod.setdefault(r["mod"], []).append(r)
-    order = sorted(by_mod, key=lambda m: (not any(x["state"] in ("running", "between") for x in by_mod[m]),
-                                          -max((x.get("started") or 0) for x in by_mod[m])))
-    out.append("<h2>Each mod's chain of runs (%d mods)</h2>" % len(by_mod))
-    out.append('<p class="m">A build run makes the mod and its fix passes (each pass is a new session of the same run); '
-               'a review run is a fresh reader that checks the bars in the game. Oldest on the left.</p>')
-    for m in order:
-        chain = sorted(by_mod[m], key=lambda x: x.get("started") or 0)
-        links = []
-        for x in chain:
-            links.append('<div class="link" style="--c:%s"><div class="k">%s · %s</div><div>%s</div><div class="k">%s'
-                         '</div><div class="k">%s · %s</div></div>' % (
-                             SN_STATE.get(x["state"], SN_STATE["unknown"])[0], T(x["kind"]), T(x["model"]),
-                             sn_chip(x["state"]), T(("%d/%d bars" % (x["bars_met"], x["bars_total"]))
-                                                    if x.get("bars_total") else "bars not measured"),
-                             T(pac(x.get("started"), day=True) if x.get("started") else "start unknown"),
-                             T(x.get("account") or "unknown")))
-        out.append('<div class="card" style="--c:%s"><b>%s</b> <span class="m">%d runs</span><div class="chain">%s</div>'
-                   '</div>' % ("#8aa24a" if any(x["state"] in ("running", "between") for x in chain) else SN_EDGE,
-                               T(m), len(chain), '<span class="arrow">›</span>'.join(links)))
+    svg, shown, older = sn_lanes(rows, now)
+    out.append("<h2>Each mod over the last 48 hours</h2>")
+    out.append('<p class="m">One lane per mod. Top track: the build run, one block per session (a fix pass is a new '
+               'session), a tick at each finished version, and a dashed line for the share of bars its own sheet calls '
+               'passing. Bottom track: each fresh review, with a dot for the share it checked passing and a square per '
+               'finding. Converging reads as dots that rise to the top and fewer red and amber squares each round.%s</p>'
+               % ((" %d mods with no run in the window are in the table below." % older) if older else ""))
+    out.append('<div style="overflow-x:auto">%s</div>' % svg)
     out.append("<h2>Every run, one line (%d)</h2>" % len(rows))
-    head = ["machine", "job", "run id", "state", "model / account", "sessions", "started", "last commit", "bars",
-            "walk", "tokens spent"]
+    head = ["machine", "job", "run id", "kind", "state", "model / account", "started", "bars", "findings", "tokens spent"]
     trs = []
     for r in sorted(rows, key=lambda r: (r["state"] not in ("running", "between"), -(r.get("started") or 0))):
-        trs.append([T(r["machine"]), T(r["label"] or "no label recorded"), T(r["run"]), sn_chip(r["state"]),
-                    T(r["model"]) + sn_acct(r, why=False), T(r["sessions"]),
-                    T(pac(r["started"])) if r.get("started") else "unknown",
-                    T((age(r["last_commit"]) + " ago") if r["last_commit"] is not None else "none yet"),
-                    T(r["bars"]), T(r["walk"]), T(r["spend"])])
+        c = sn_counts(r)
+        fnd = ", ".join("%d %s" % (c[k], lab) for k, _, lab in SN_FIND if c[k]) if r.get("findings") else (
+            "none" if r.get("findings_read") else "")
+        # the job column is the job's label ("SOLO: <mod or topic> <review|helper>", HanSolo harness/label.py); the run id
+        # is data in its own column. A run with no label reads so; no label is made up here.
+        trs.append([T(r["machine"]), T(r["label"] or "no label recorded"), T(r["run"]), T(r["kind"]), sn_chip(r["state"]),
+                    T(r["model"]) + sn_acct(r, why=False),
+                    T(pac(r["started"])) if r.get("started") else "unknown", T(r["bars"]), T(fnd), T(r["spend"])])
     out.append('<div style="overflow-x:auto">%s</div>' % table(head, trs) if trs else '<p class="m">No run read.</p>')
-    out.append('<p class="m">Tokens spent: weighted tokens (weighted_v2) of the job, read from its own sessions: the '
-               'finished ones and, while it runs, the running session so far. A Gemini job has no per-token price, so it '
-               'shows its counted input plus output tokens marked unpriced, with its cache reads beside them. A session '
-               'with no reading reads a floor; a job with no reading reads unmeasured. Account: the account folder the '
-               'run\'s sessions draw on (its run.env, else its loop\'s environment); "live login" is the machine\'s '
-               'own login.</p>')
+    out.append('<p class="m">Read by HanSolo\'s own <code>now.py --json</code> of each run folder whose loop record names '
+               'the machine (machines read: %s). Findings: the fault headings of a review\'s outbox/findings.md, its own '
+               'marks deciding red (a player would mind) and grey (polish). Tokens spent: weighted tokens (weighted_v2) '
+               'of the job\'s sessions, the running one so far; a Gemini job shows counted tokens marked unpriced; a '
+               'session with no reading makes a floor. Account: the account folder the run draws on (run.env, else the '
+               'loop\'s environment); its week left is the account watch\'s last reading.</p>' % T(", ".join(
+                   m + ("" if any(r["machine"] == m for r in rows) else " (COULD NOT LOOK)") for m in machines)))
     out.append("</div>")
     return "\n".join(out)
 
