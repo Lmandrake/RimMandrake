@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-2039-601b7f1a",
+ "record_path": "conversations/2026-11-24-2039-601b7f1a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:59:57-0800",
+   "seconds": 62.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7cd65a81976a4e736caee25c95a08a40b0a3858ac39fa330f0aabc30c08e3417",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Four Codex groups are building; meanwhile I'm clearing tickets that fail the worth-it test.\", \"line\": 216},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"5. **Codex left:** 99% of the new week at about 1:50 PM PST [measured]. Before the reset it was used only to 11% left, not 3%, because the machine was overloaded (load average up to 41) and I ran at most five jobs at once.\", \"line\": 261},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- `RIMMANDRAKE_MATCH_FLYER_SIZE_TO_STANDING`, commit `798fe6b8e5`. 15 flying sizes were corrected and no flyer fails the check now. Live flight is not tested, because that act is his.\", \"line\": 251}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Codex builder lane batch runs\",\n  \"RimFlow ticket triage and cleanup\",\n  \"List-lane and flyer size fixes\",\n  \"Codex weekly quota and reset\",\n  \"Pipe stop hand-off before landing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FEED_CODEX_GROUPED_TICKETS_HE_SAID_LAUNCH_IT.det (your cwd).\",\n  \"line\": 96\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Four Codex groups are building; meanwhile I'm clearing tickets that fail the worth-it test.\",\n   \"line\": 216\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I stopped at the pipe stop of 1:37 PM PST for the account switch. The item is open with a `LEFT OPEN` note (`549e2e5353`).\",\n   \"line\": 248\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"5. **Codex left:** 99% of the new week at about 1:50 PM PST [measured]. Before the reset it was used only to 11% left, not 3%, because the machine was overloaded (load average up to 41) and I ran at most five jobs at once.\",\n   \"line\": 261\n  }\n ],\n \"project_state\": \"The project was running an automated Codex builder lane to burn down a large backlog of mod and pipeline tickets, landing four fixes and clearing 24 stale or low-value tickets while leaving five Codex patch groups unlanded and one FlowWorks settings test red on main after an account-switch stop under heavy machine load.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "aa86059110b9584f578be474f6c1708a2cde6efcb1b89a1506ffcbe89f856379",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Four Codex groups are building; meanwhile I'm clearing tickets that fail the worth-it test.",
+    "line": 216
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "5. **Codex left:** 99% of the new week at about 1:50 PM PST [measured]. Before the reset it was used only to 11% left, not 3%, because the machine was overloaded (load average up to 41) and I ran at most five jobs at once.",
+    "line": 261
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- `RIMMANDRAKE_MATCH_FLYER_SIZE_TO_STANDING`, commit `798fe6b8e5`. 15 flying sizes were corrected and no flyer fails the check now. Live flight is not tested, because that act is his.",
+    "line": 251
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 20,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Codex builder lane batch runs",
+   "RimFlow ticket triage and cleanup",
+   "List-lane and flyer size fixes",
+   "Codex weekly quota and reset",
+   "Pipe stop hand-off before landing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FEED_CODEX_GROUPED_TICKETS_HE_SAID_LAUNCH_IT.det (your cwd).",
+   "line": 96
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Four Codex groups are building; meanwhile I'm clearing tickets that fail the worth-it test.",
+    "line": 216
+   },
+   {
+    "who": "agent",
+    "text": "I stopped at the pipe stop of 1:37 PM PST for the account switch. The item is open with a `LEFT OPEN` note (`549e2e5353`).",
+    "line": 248
+   },
+   {
+    "who": "agent",
+    "text": "5. **Codex left:** 99% of the new week at about 1:50 PM PST [measured]. Before the reset it was used only to 11% left, not 3%, because the machine was overloaded (load average up to 41) and I ran at most five jobs at once.",
+    "line": 261
+   }
+  ],
+  "project_state": "The project was running an automated Codex builder lane to burn down a large backlog of mod and pipeline tickets, landing four fixes and clearing 24 stale or low-value tickets while leaving five Codex patch groups unlanded and one FlowWorks settings test red on main after an account-switch stop under heavy machine load."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:59:57-0800",
+ "seconds": 62.6,
+ "state": "good"
+}

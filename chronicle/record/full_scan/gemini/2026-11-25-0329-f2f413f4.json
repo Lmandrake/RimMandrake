@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0329-f2f413f4",
+ "record_path": "conversations/2026-11-25-0329-f2f413f4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:38:43-0800",
+   "seconds": 106.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fefc13cc84ee404830c4b6804e9a9974e0be59efbebf896a9e5744f368058553",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"All four planted faults turn the test red, each for its named promise. Now the walk staging calls the step. Wiring it into the Pyrelands walk restage:\",\n      \"line\": 294\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Other commits: the lesson (a large WSL copy of a Saves folder fails; robocopy works) is `10ffbcc0d2`, and the item close is `b6ebaf261a`.\",\n      \"line\": 518\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, all five parts are done and the item is closed at `7be1b50220`.\",\n      \"line\": 497\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 65,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands 0.1.0 post-pass settlement\",\n    \"Pyrelands review save and backups\",\n    \"Generic creature pen walk staging\",\n    \"Art ledger keeps and ticket audit\",\n    \"Next-version issues and VEF def fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SETTLE_PYRE_AFTER_PASS_REVIEW_SAVE_PENS_ART_KEPT.det (your cwd).\",\n    \"line\": 142\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Claimed the item; now doing Part 1 (backups and the review save) and starting two background researchers, one for the art ledger and tickets and one for the log errors.\",\n      \"line\": 219\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Live test passed: 16 of 16 pens hold six, the game stayed paused at tick 677103, and the save is `PYRELANDS_PENS_LIVETEST_20261124.rws`. Reading Part 1's publish result:\",\n      \"line\": 319\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Result: no open item is settled whole by his approval, so I close none. Two open items are settled in part, and each gets a note saying which part:\",\n      \"line\": 434\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 has just passed its owner walkthrough with all 16 creatures' body art approved, and an autonomous detached agent settles the post-pass work by installing the review save, generalizing creature-pen walk staging, updating pipeline rules, protecting approved art, fixing a CrackedLands VEF config error, and logging next-version items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "238e26736f6b4e017c6fade9bd0e152e4425d5326db0d516ccc9384a5f51560b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All four planted faults turn the test red, each for its named promise. Now the walk staging calls the step. Wiring it into the Pyrelands walk restage:",
+    "line": 294
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Other commits: the lesson (a large WSL copy of a Saves folder fails; robocopy works) is `10ffbcc0d2`, and the item close is `b6ebaf261a`.",
+    "line": 518
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, all five parts are done and the item is closed at `7be1b50220`.",
+    "line": 497
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 20,
+   "pipeline": 65,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.1.0 post-pass settlement",
+   "Pyrelands review save and backups",
+   "Generic creature pen walk staging",
+   "Art ledger keeps and ticket audit",
+   "Next-version issues and VEF def fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SETTLE_PYRE_AFTER_PASS_REVIEW_SAVE_PENS_ART_KEPT.det (your cwd).",
+   "line": 142
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claimed the item; now doing Part 1 (backups and the review save) and starting two background researchers, one for the art ledger and tickets and one for the log errors.",
+    "line": 219
+   },
+   {
+    "who": "agent",
+    "text": "Live test passed: 16 of 16 pens hold six, the game stayed paused at tick 677103, and the save is `PYRELANDS_PENS_LIVETEST_20261124.rws`. Reading Part 1's publish result:",
+    "line": 319
+   },
+   {
+    "who": "agent",
+    "text": "Result: no open item is settled whole by his approval, so I close none. Two open items are settled in part, and each gets a note saying which part:",
+    "line": 434
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 has just passed its owner walkthrough with all 16 creatures' body art approved, and an autonomous detached agent settles the post-pass work by installing the review save, generalizing creature-pen walk staging, updating pipeline rules, protecting approved art, fixing a CrackedLands VEF config error, and logging next-version items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:38:43-0800",
+ "seconds": 106.3,
+ "state": "good"
+}

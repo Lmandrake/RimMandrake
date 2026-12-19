@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0105-093963e3",
+ "record_path": "conversations/2026-11-25-0105-093963e3.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:23:13-0800",
+   "seconds": 73.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8c64a964263f380faafd6fc165d4e0c8707bf26ae0e9706a84d2ebe8d2feb271",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the one rule as a small module (`rimflow/mod_work.py`), then wiring it into `list_dispatch`, `list_pipeline.stage_of`, the page and a `list_home.py offer` feed.\", \"line\": 189},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The List Pipeline now leaves mod tickets alone. The fix is published as `92b216ea24` and the item is closed (`56895b96d7`).\", \"line\": 276}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"List Pipeline mod ticket filtering\",\n  \"Codex lane ticket offer feed\",\n  \"mod work classification rule\",\n  \"list_dispatch boundary promise and selftest\",\n  \"HugeThings misrouted tickets incident\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_KEEP_MOD_TICKETS_OFF_LIST_PIPELINE_HUGETHINGS_WENT_TO_CODEX.det (your cwd).\",\n  \"line\": 86\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found no in-repo Codex picker (the lane picked by hand from `list_home` output in a scratch folder). Checking the Conductor docs for the Codex lane brief, then I'll write the one rule.\",\n   \"line\": 177\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red on the parent callers (4 FAILs), green on the fix. Two quick planted faults to be sure the gather and offer checks can see:\",\n   \"line\": 238\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The List Pipeline now leaves mod tickets alone. The fix is published as `92b216ea24` and the item is closed (`56895b96d7`).\",\n   \"line\": 276\n  }\n ],\n \"project_state\": \"The project runs an automated multi-pipeline agent workflow over more than a thousand open tickets across 100 mods, and is actively tightening dispatch boundaries so mod-specific tickets stay in the Maturation Pipeline instead of leaking into the List Pipeline and Codex lane.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "19a078775010224af83dfe5d791ee8833ad59cd7e31d6e1ee38ebb1a7e33611e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the one rule as a small module (`rimflow/mod_work.py`), then wiring it into `list_dispatch`, `list_pipeline.stage_of`, the page and a `list_home.py offer` feed.",
+    "line": 189
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The List Pipeline now leaves mod tickets alone. The fix is published as `92b216ea24` and the item is closed (`56895b96d7`).",
+    "line": 276
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "List Pipeline mod ticket filtering",
+   "Codex lane ticket offer feed",
+   "mod work classification rule",
+   "list_dispatch boundary promise and selftest",
+   "HugeThings misrouted tickets incident"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_KEEP_MOD_TICKETS_OFF_LIST_PIPELINE_HUGETHINGS_WENT_TO_CODEX.det (your cwd).",
+   "line": 86
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found no in-repo Codex picker (the lane picked by hand from `list_home` output in a scratch folder). Checking the Conductor docs for the Codex lane brief, then I'll write the one rule.",
+    "line": 177
+   },
+   {
+    "who": "agent",
+    "text": "Red on the parent callers (4 FAILs), green on the fix. Two quick planted faults to be sure the gather and offer checks can see:",
+    "line": 238
+   },
+   {
+    "who": "agent",
+    "text": "The List Pipeline now leaves mod tickets alone. The fix is published as `92b216ea24` and the item is closed (`56895b96d7`).",
+    "line": 276
+   }
+  ],
+  "project_state": "The project runs an automated multi-pipeline agent workflow over more than a thousand open tickets across 100 mods, and is actively tightening dispatch boundaries so mod-specific tickets stay in the Maturation Pipeline instead of leaking into the List Pipeline and Codex lane."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:23:13-0800",
+ "seconds": 73.4,
+ "state": "good"
+}

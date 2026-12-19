@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1840-30529e63",
+ "record_path": "conversations/2026-11-24-1840-30529e63.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:47:24-0800",
+   "seconds": 92.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "47d27d3a1f2019b0b457c7496771aa8091fa0e7a634d24ed6168ef67acfceafb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The live proof found a real defect: `start_debug_game_ready` answers while the map is still initializing. I'll make the reload poll for the map.\", \"line\": 228},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I published with my own selftest red. The fake test session refuses the start call; the mod code is not at fault. Fixing it now.\", \"line\": 234},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"2. **Live proof `[measured]`:** both cases pass on the SteveDesktop lane. They are a fresh debug map (`J20261124T210552Z-ef32be`) and the registered Pyrelands site with `Human75828` killed on purpose (`J20261124T213310Z-2974a9`, reload in 31.6 s).\", \"line\": 258}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"spoiled test site reload\",\n  \"modcheck runner implementation\",\n  \"live proof on SteveDesktop lane\",\n  \"map initialization polling fix\",\n  \"lane job timeout follow-up\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RELOAD_SITE_AFTER_A_CHAIN_KILLS_ITS_COLONIST.det (your cwd).\",\n  \"line\": 99\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm writing a short live proof for the lane. It kills one colonist on purpose, on a fresh debug map and on the Pyrelands site, and checks that the next chain gets a reloaded site.\",\n   \"line\": 220\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I published with my own selftest red. The fake test session refuses the start call; the mod code is not at fault. Fixing it now.\",\n   \"line\": 234\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"2. **Live proof `[measured]`:** both cases pass on the SteveDesktop lane. They are a fresh debug map (`J20261124T210552Z-ef32be`) and the registered Pyrelands site with `Human75828` killed on purpose (`J20261124T213310Z-2974a9`, reload in 31.6 s).\",\n   \"line\": 258\n  }\n ],\n \"project_state\": \"The project is running an automated work pipeline that dispatches detached helper sessions to harden its RimWorld modcheck test harness and remote SteveDesktop test lane, closing the spoiled-site reload item with live proofs while lane job timeouts and FlowWorks live-driver colonist losses remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ba9c568afa7e41e0fa992022208ebb79e3091ce00feea5b4f53c8e62af906f4d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The live proof found a real defect: `start_debug_game_ready` answers while the map is still initializing. I'll make the reload poll for the map.",
+    "line": 228
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I published with my own selftest red. The fake test session refuses the start call; the mod code is not at fault. Fixing it now.",
+    "line": 234
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "2. **Live proof `[measured]`:** both cases pass on the SteveDesktop lane. They are a fresh debug map (`J20261124T210552Z-ef32be`) and the registered Pyrelands site with `Human75828` killed on purpose (`J20261124T213310Z-2974a9`, reload in 31.6 s).",
+    "line": 258
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "spoiled test site reload",
+   "modcheck runner implementation",
+   "live proof on SteveDesktop lane",
+   "map initialization polling fix",
+   "lane job timeout follow-up"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RELOAD_SITE_AFTER_A_CHAIN_KILLS_ITS_COLONIST.det (your cwd).",
+   "line": 99
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm writing a short live proof for the lane. It kills one colonist on purpose, on a fresh debug map and on the Pyrelands site, and checks that the next chain gets a reloaded site.",
+    "line": 220
+   },
+   {
+    "who": "agent",
+    "text": "I published with my own selftest red. The fake test session refuses the start call; the mod code is not at fault. Fixing it now.",
+    "line": 234
+   },
+   {
+    "who": "agent",
+    "text": "2. **Live proof `[measured]`:** both cases pass on the SteveDesktop lane. They are a fresh debug map (`J20261124T210552Z-ef32be`) and the registered Pyrelands site with `Human75828` killed on purpose (`J20261124T213310Z-2974a9`, reload in 31.6 s).",
+    "line": 258
+   }
+  ],
+  "project_state": "The project is running an automated work pipeline that dispatches detached helper sessions to harden its RimWorld modcheck test harness and remote SteveDesktop test lane, closing the spoiled-site reload item with live proofs while lane job timeouts and FlowWorks live-driver colonist losses remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:47:24-0800",
+ "seconds": 92.5,
+ "state": "good"
+}

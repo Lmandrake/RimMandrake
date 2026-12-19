@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0019-c56bff6d",
+ "record_path": "conversations/2026-11-25-0019-c56bff6d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:16:26-0800",
+   "seconds": 81.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a88479a29316d8642a29d3db3df12b5fec649931449695dd109f11ab645fd518",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"4. **Blast show, ranked 0.2.0 set:** fireball with flash, sparks and thrown dirt; smoke that leans with the wind and does not spin; screen shake with a strength slider; crater scar that weathers; soot on things by Pyrelands' paint method; air ripple; soot on pawns.\",\n      \"line\": 247\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Writing the fourteen new 0.2.0 bars into the mod's record; first matching the file's existing JSON format so the diff stays small.\",\n      \"line\": 197\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Stopped at the account-switch stop order, with the work saved: Explosive Knockback 0.2.0 is open at Preflight and the blast show design is written, but two tickets are not filed and the item is still open. The `LEFT OPEN:` note is published (`987d314535`), so a fresh session carries on from it.\",\n      \"line\": 238\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"1. **0.2.0 is open and locked** with 73 bars [measured]: the 59 of 0.1.0, all kept, plus 14 new ones. Commits: design `c276d1b00e`, version files `752edd57fb`, `next-version` `a691b05c15`.\",\n      \"line\": 240\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 75,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Explosive Knockback 0.2.0 design pass\",\n    \"Blast show creative design study\",\n    \"Thrown pawn collision bruising rules\",\n    \"Dropping third-party explosion visual mods\",\n    \"Account-switch stop order handoff\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 100\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Get a Designer pass on just this aspect itself... let's get creative! How many different game engine aspects can we couple in so that explosions really feel realistic and impressive and enduring?\",\n      \"line\": 84\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"4. **Blast show, ranked 0.2.0 set:** fireball with flash, sparks and thrown dirt; smoke that leans with the wind and does not spin; screen shake with a strength slider; crater scar that weathers; soot on things by Pyrelands' paint method; air ripple; soot on pawns.\",\n      \"line\": 247\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Stopped at the account-switch stop order, with the work saved: Explosive Knockback 0.2.0 is open at Preflight and the blast show design is written, but two tickets are not filed and the item is still open. The `LEFT OPEN:` note is published (`987d314535`), so a fresh session carries on from it.\",\n      \"line\": 238\n    }\n  ],\n  \"project_state\": \"Explosive Knockback 0.1.0 has passed, and version 0.2.0 is now open at Preflight with 73 locked bars and a landed blast show design study, paused by an account-switch stop order with two follow-up tickets and a full Cold Reader exam retake remaining.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e96a17002f89551a52f7c35294eb594ae96ed3dd466d71fe583b7e5a2f1bf49f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "4. **Blast show, ranked 0.2.0 set:** fireball with flash, sparks and thrown dirt; smoke that leans with the wind and does not spin; screen shake with a strength slider; crater scar that weathers; soot on things by Pyrelands' paint method; air ripple; soot on pawns.",
+    "line": 247
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the fourteen new 0.2.0 bars into the mod's record; first matching the file's existing JSON format so the diff stays small.",
+    "line": 197
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Stopped at the account-switch stop order, with the work saved: Explosive Knockback 0.2.0 is open at Preflight and the blast show design is written, but two tickets are not filed and the item is still open. The `LEFT OPEN:` note is published (`987d314535`), so a fresh session carries on from it.",
+    "line": 238
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "1. **0.2.0 is open and locked** with 73 bars [measured]: the 59 of 0.1.0, all kept, plus 14 new ones. Commits: design `c276d1b00e`, version files `752edd57fb`, `next-version` `a691b05c15`.",
+    "line": 240
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 75,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback 0.2.0 design pass",
+   "Blast show creative design study",
+   "Thrown pawn collision bruising rules",
+   "Dropping third-party explosion visual mods",
+   "Account-switch stop order handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Get a Designer pass on just this aspect itself... let's get creative! How many different game engine aspects can we couple in so that explosions really feel realistic and impressive and enduring?",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "4. **Blast show, ranked 0.2.0 set:** fireball with flash, sparks and thrown dirt; smoke that leans with the wind and does not spin; screen shake with a strength slider; crater scar that weathers; soot on things by Pyrelands' paint method; air ripple; soot on pawns.",
+    "line": 247
+   },
+   {
+    "who": "agent",
+    "text": "Stopped at the account-switch stop order, with the work saved: Explosive Knockback 0.2.0 is open at Preflight and the blast show design is written, but two tickets are not filed and the item is still open. The `LEFT OPEN:` note is published (`987d314535`), so a fresh session carries on from it.",
+    "line": 238
+   }
+  ],
+  "project_state": "Explosive Knockback 0.1.0 has passed, and version 0.2.0 is now open at Preflight with 73 locked bars and a landed blast show design study, paused by an account-switch stop order with two follow-up tickets and a full Cold Reader exam retake remaining."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:16:26-0800",
+ "seconds": 81.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1824-41d14b47",
+ "record_path": "conversations/2026-11-24-1824-41d14b47.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:44:04-0800",
+   "seconds": 73.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "25ebcaeda9a62b2baf5aec7fd02735904def383e26e936215b2dcaaae223b495",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"no bar or test-table row names X8c, so I removed it under the wrong-check rule. The edits are in `validation_v2.py`, `validation.py`, `required_checks.json`, the run sheet and one C# test comment, with a line in `polish.md`.\",\n      \"line\": 226\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The worktree hook refused my base comparison, so I am comparing against the parent commit with `git archive` into scratch. I am also running the offline C# case that keeps deciding the walker's draw.\",\n      \"line\": 205\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I retired the X8c check and closed `RIMMANDRAKE_FIX_X8C_LID_WALKER_DRAWN_AT_GROUND_LIVE_FAIL` at `68cd40dd4e4a`. The outcome check holds.\",\n      \"line\": 223\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Retiring faulty X8c lid walker check\",\n    \"FlowWorks validation test debugging\",\n    \"ProofBeneath first-pawn reporting behavior\",\n    \"Offline C# and mock test verification\",\n    \"List pipeline shape and close\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated detached-helper launch brief: \\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\"\",\n    \"line\": 96\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"X8c's two FAILs read the wrong pawn: the X8b occupant's id, not the walker's. I am now checking whether any locked bar needs X8c, because that decides between repairing it and retiring it.\",\n      \"line\": 191\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The worktree hook refused my base comparison, so I am comparing against the parent commit with `git archive` into scratch. I am also running the offline C# case that keeps deciding the walker's draw.\",\n      \"line\": 205\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I retired the X8c check and closed `RIMMANDRAKE_FIX_X8C_LID_WALKER_DRAWN_AT_GROUND_LIVE_FAIL` at `68cd40dd4e4a`. The outcome check holds.\",\n      \"line\": 223\n    }\n  ],\n  \"project_state\": \"The project is running an automated validation and ticket-dispatch pipeline (FlowWorks, RimFlow, and Steve2 test runs) where a recent pit-lid change allowing pawns to walk under lids exposed a faulty X8c test check, which a detached agent retired while noting unrelated validation script drift and staleness issues.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "13d367e1069ebb9cc0003e3c8b59e7b4f1c1dd9fc6da438679a5b143ad3ae8a6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "no bar or test-table row names X8c, so I removed it under the wrong-check rule. The edits are in `validation_v2.py`, `validation.py`, `required_checks.json`, the run sheet and one C# test comment, with a line in `polish.md`.",
+    "line": 226
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The worktree hook refused my base comparison, so I am comparing against the parent commit with `git archive` into scratch. I am also running the offline C# case that keeps deciding the walker's draw.",
+    "line": 205
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I retired the X8c check and closed `RIMMANDRAKE_FIX_X8C_LID_WALKER_DRAWN_AT_GROUND_LIVE_FAIL` at `68cd40dd4e4a`. The outcome check holds.",
+    "line": 223
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Retiring faulty X8c lid walker check",
+   "FlowWorks validation test debugging",
+   "ProofBeneath first-pawn reporting behavior",
+   "Offline C# and mock test verification",
+   "List pipeline shape and close"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated detached-helper launch brief: \"You are a DETACHED helper: you run in your own systemd unit, outside any window\"",
+   "line": 96
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "X8c's two FAILs read the wrong pawn: the X8b occupant's id, not the walker's. I am now checking whether any locked bar needs X8c, because that decides between repairing it and retiring it.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "The worktree hook refused my base comparison, so I am comparing against the parent commit with `git archive` into scratch. I am also running the offline C# case that keeps deciding the walker's draw.",
+    "line": 205
+   },
+   {
+    "who": "agent",
+    "text": "I retired the X8c check and closed `RIMMANDRAKE_FIX_X8C_LID_WALKER_DRAWN_AT_GROUND_LIVE_FAIL` at `68cd40dd4e4a`. The outcome check holds.",
+    "line": 223
+   }
+  ],
+  "project_state": "The project is running an automated validation and ticket-dispatch pipeline (FlowWorks, RimFlow, and Steve2 test runs) where a recent pit-lid change allowing pawns to walk under lids exposed a faulty X8c test check, which a detached agent retired while noting unrelated validation script drift and staleness issues."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:44:04-0800",
+ "seconds": 73.3,
+ "state": "good"
+}

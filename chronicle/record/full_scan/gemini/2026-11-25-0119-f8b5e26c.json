@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0119-f8b5e26c",
+ "record_path": "conversations/2026-11-25-0119-f8b5e26c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:25:18-0800",
+   "seconds": 57.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8e5963f22ee3f9012199d1126c6ac80e579a102835c64a56b3d9ce2c33160a52",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **One check repaired** (`sc_hung_bridge`, `00a965aa56`): a diagnostic call with a wrong argument name meant a real miss under the deck could never read FAIL. After the repair it reads FAIL on a planted fault and PASS on the real build. The owed under-deck loop passed 12 of 12 [measured].\",\n      \"line\": 687\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake: FlowWorks visit 11 ran on ArchBig and does not meet its exit: 12 of 13 checks pass [measured], and one check could not get a valid run on that game.\",\n      \"line\": 683\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Reader result [measured]: 29 of 30 stage-6 checks count on the walk build; 1 to run (`sc_ways_out`, a substance reason, left as it is). No form fault. Publishing the visit record.\",\n      \"line\": 667\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks Stage 6 in-game acceptance\",\n    \"Cherry Picker jump pack conflict\",\n    \"suspension bridge harness repair\",\n    \"labelled walk savegame staging\",\n    \"PipeLook cast bug investigation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief FlowWorks` at 2026-11-24 5:17 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Wrong theory: the jump pack is refused on the walk list too, where no Cherry Picker loads. Correcting the strange-thing record and probing again on this map.\",\n      \"line\": 467\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Stations 69, 74 and 75 hold no deck at all, only the dug pit, and the stager logged nothing about it. Re-running one of those `ProofBuild` calls live to read its reply.\",\n      \"line\": 617\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake: FlowWorks visit 11 ran on ArchBig and does not meet its exit: 12 of 13 checks pass [measured], and one check could not get a valid run on that game.\",\n      \"line\": 683\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 is at Stage 6 in-game acceptance with 29 of 30 checks passing and a 79-station walk savegame staged, leaving only sc_ways_out blocked by a Cherry Picker jump-pack config conflict alongside a newly filed PipeLook cast bug.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4046a17a976919e49300ea05372942ce34b566989ad574cf0ad1b557ed7d0c24",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **One check repaired** (`sc_hung_bridge`, `00a965aa56`): a diagnostic call with a wrong argument name meant a real miss under the deck could never read FAIL. After the repair it reads FAIL on a planted fault and PASS on the real build. The owed under-deck loop passed 12 of 12 [measured].",
+    "line": 687
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake: FlowWorks visit 11 ran on ArchBig and does not meet its exit: 12 of 13 checks pass [measured], and one check could not get a valid run on that game.",
+    "line": 683
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Reader result [measured]: 29 of 30 stage-6 checks count on the walk build; 1 to run (`sc_ways_out`, a substance reason, left as it is). No form fault. Publishing the visit record.",
+    "line": 667
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks Stage 6 in-game acceptance",
+   "Cherry Picker jump pack conflict",
+   "suspension bridge harness repair",
+   "labelled walk savegame staging",
+   "PipeLook cast bug investigation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief FlowWorks` at 2026-11-24 5:17 PM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Wrong theory: the jump pack is refused on the walk list too, where no Cherry Picker loads. Correcting the strange-thing record and probing again on this map.",
+    "line": 467
+   },
+   {
+    "who": "agent",
+    "text": "Stations 69, 74 and 75 hold no deck at all, only the dug pit, and the stager logged nothing about it. Re-running one of those `ProofBuild` calls live to read its reply.",
+    "line": 617
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake: FlowWorks visit 11 ran on ArchBig and does not meet its exit: 12 of 13 checks pass [measured], and one check could not get a valid run on that game.",
+    "line": 683
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is at Stage 6 in-game acceptance with 29 of 30 checks passing and a 79-station walk savegame staged, leaving only sc_ways_out blocked by a Cherry Picker jump-pack config conflict alongside a newly filed PipeLook cast bug."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:25:18-0800",
+ "seconds": 57.8,
+ "state": "good"
+}

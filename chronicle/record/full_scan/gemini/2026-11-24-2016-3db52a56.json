@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-2016-3db52a56",
+ "record_path": "conversations/2026-11-24-2016-3db52a56.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:57:48-0800",
+   "seconds": 55.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "34e6f5747a109e97e933131e7fb377e0513aac3a3fa5a1283cd335011920a6d2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"3. **Driver fixed:** `drv.py install` (`D:\\\\ClaudeWork\\\\rimmandrake\\\\facing_backlog_20261026\\\\batch\\\\drv.py`, not in git) set `done` even when an install was refused. It now leaves the row open and exits 1; I saw the old version fail and the new one pass on a stubbed refusal.\", \"line\": 170},\n  \"despair_and_frustration\":   {\"level\": 1, \"quote\": \"The hook fired on the sheet path in my read-only command, so I'll skip opening the HTML by path and use the gate's own checker.\", \"line\": 157},\n  \"triumph_and_overcoming\":    {\"level\": 1, \"quote\": \"Both facing sets are installed and published at `24b54a3ff3` [measured]. The outcome check reads `holds`. The list tick closed the item before my own close, so my close was refused as a duplicate.\", \"line\": 166}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"installing accepted creature facing sets\",\n  \"fixing drv.py install refusal bug\",\n  \"running facing scale lint check\",\n  \"verifying kept art audit rulings\",\n  \"autonomous list pipeline work run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Work list item RIMMANDRAKE_SETTLE_TWO_ACCEPTED_FACING_SETS_PASS_DIED_BEFORE_INSTALL (the List Pipeline's Work stage, run 1 of at most 2).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The hook fired on the sheet path in my read-only command, so I'll skip opening the HTML by path and use the gate's own checker.\",\n   \"line\": 157\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both facing sets are installed and published at `24b54a3ff3` [measured]. The outcome check reads `holds`. The list tick closed the item before my own close, so my close was refused as a duplicate.\",\n   \"line\": 166\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"3. **Driver fixed:** `drv.py install` (`D:\\\\ClaudeWork\\\\rimmandrake\\\\facing_backlog_20261026\\\\batch\\\\drv.py`, not in git) set `done` even when an install was refused. It now leaves the row open and exits 1; I saw the old version fail and the new one pass on a stubbed refusal.\",\n   \"line\": 170\n  }\n ],\n \"project_state\": \"The project is running an automated work-list pipeline with detached agents clearing an art-facing backlog, where two accepted creature facing sets were installed, linted, and published alongside a fix to `drv.py install`, though the textures await the next live deploy.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "69ae84c493b975af910a9a21630cf5218aefbb1bade4214de2dd7ddd91f01932",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "3. **Driver fixed:** `drv.py install` (`D:\\ClaudeWork\\rimmandrake\\facing_backlog_20261026\\batch\\drv.py`, not in git) set `done` even when an install was refused. It now leaves the row open and exits 1; I saw the old version fail and the new one pass on a stubbed refusal.",
+    "line": 170
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The hook fired on the sheet path in my read-only command, so I'll skip opening the HTML by path and use the gate's own checker.",
+    "line": 157
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both facing sets are installed and published at `24b54a3ff3` [measured]. The outcome check reads `holds`. The list tick closed the item before my own close, so my close was refused as a duplicate.",
+    "line": 166
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 10,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "installing accepted creature facing sets",
+   "fixing drv.py install refusal bug",
+   "running facing scale lint check",
+   "verifying kept art audit rulings",
+   "autonomous list pipeline work run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Work list item RIMMANDRAKE_SETTLE_TWO_ACCEPTED_FACING_SETS_PASS_DIED_BEFORE_INSTALL (the List Pipeline's Work stage, run 1 of at most 2).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The hook fired on the sheet path in my read-only command, so I'll skip opening the HTML by path and use the gate's own checker.",
+    "line": 157
+   },
+   {
+    "who": "agent",
+    "text": "Both facing sets are installed and published at `24b54a3ff3` [measured]. The outcome check reads `holds`. The list tick closed the item before my own close, so my close was refused as a duplicate.",
+    "line": 166
+   },
+   {
+    "who": "agent",
+    "text": "3. **Driver fixed:** `drv.py install` (`D:\\ClaudeWork\\rimmandrake\\facing_backlog_20261026\\batch\\drv.py`, not in git) set `done` even when an install was refused. It now leaves the row open and exits 1; I saw the old version fail and the new one pass on a stubbed refusal.",
+    "line": 170
+   }
+  ],
+  "project_state": "The project is running an automated work-list pipeline with detached agents clearing an art-facing backlog, where two accepted creature facing sets were installed, linted, and published alongside a fix to `drv.py install`, though the textures await the next live deploy."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:57:48-0800",
+ "seconds": 55.7,
+ "state": "good"
+}

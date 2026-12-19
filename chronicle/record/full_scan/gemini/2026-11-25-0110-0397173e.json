@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0110-0397173e",
+ "record_path": "conversations/2026-11-25-0110-0397173e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:24:58-0800",
+   "seconds": 47.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6a0698ed05fec7fec5da0ad955be8ff3017f4fb27acb3f040a8fe0321240b77e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"14 of 14 pass, and the real status line now reads `running on SteveDesktop` [measured]. Running the file's own selftest before landing.\", \"line\": 285},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The harness's background time limit killed the publish. The commit is still local (ahead 1). I'll run it again under `waitalive`, which allows it the full time.\", \"line\": 307},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I've closed `RIMMANDRAKE_SWITCH_STEVEDESKTOP_TO_STEVEN_WORK_PIPELINE_TICKETS_NOT_PYRELANDS`. SteveDesktop is on steven, working pipeline tickets, and the List Pipeline now keeps it fed without a hand.\", \"line\": 369}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 95,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Remote Claude runs on SteveDesktop\",\n  \"Host launch and stop verification\",\n  \"Pipeline status and slot counting fixes\",\n  \"Clearing non-mod pipeline ticket backlog\",\n  \"Augur fleet page visibility\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-24 05:08 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_SWITCH_STEVEDESKTOP_TO_STEVEN_WORK_PIPELINE_TICKETS_NOT_PYRELANDS.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found a defect: Archmagi's `detached_helper.py status` reads the remote run as DEAD, but the unit is active on SteveDesktop [measured]. Reading the status code.\",\n   \"line\": 267\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The harness's background time limit killed the publish. The commit is still local (ahead 1). I'll run it again under `waitalive`, which allows it the full time.\",\n   \"line\": 307\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've closed `RIMMANDRAKE_SWITCH_STEVEDESKTOP_TO_STEVEN_WORK_PIPELINE_TICKETS_NOT_PYRELANDS`. SteveDesktop is on steven, working pipeline tickets, and the List Pipeline now keeps it fed without a hand.\",\n   \"line\": 369\n  }\n ],\n \"project_state\": \"The project is clearing its non-mod pipeline ticket backlog using automated Claude runs on SteveDesktop under the steven account, with cross-host launch, status tracking, and List Pipeline dispatch now working while mod work like Pyrelands waits on owner review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "26f4ea141900cbbf3b5aaca0c24d8c9f2d1a1b65e50c32d0294cf6fd1dddbbe3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "14 of 14 pass, and the real status line now reads `running on SteveDesktop` [measured]. Running the file's own selftest before landing.",
+    "line": 285
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The harness's background time limit killed the publish. The commit is still local (ahead 1). I'll run it again under `waitalive`, which allows it the full time.",
+    "line": 307
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I've closed `RIMMANDRAKE_SWITCH_STEVEDESKTOP_TO_STEVEN_WORK_PIPELINE_TICKETS_NOT_PYRELANDS`. SteveDesktop is on steven, working pipeline tickets, and the List Pipeline now keeps it fed without a hand.",
+    "line": 369
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Remote Claude runs on SteveDesktop",
+   "Host launch and stop verification",
+   "Pipeline status and slot counting fixes",
+   "Clearing non-mod pipeline ticket backlog",
+   "Augur fleet page visibility"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-24 05:08 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_SWITCH_STEVEDESKTOP_TO_STEVEN_WORK_PIPELINE_TICKETS_NOT_PYRELANDS.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found a defect: Archmagi's `detached_helper.py status` reads the remote run as DEAD, but the unit is active on SteveDesktop [measured]. Reading the status code.",
+    "line": 267
+   },
+   {
+    "who": "agent",
+    "text": "The harness's background time limit killed the publish. The commit is still local (ahead 1). I'll run it again under `waitalive`, which allows it the full time.",
+    "line": 307
+   },
+   {
+    "who": "agent",
+    "text": "I've closed `RIMMANDRAKE_SWITCH_STEVEDESKTOP_TO_STEVEN_WORK_PIPELINE_TICKETS_NOT_PYRELANDS`. SteveDesktop is on steven, working pipeline tickets, and the List Pipeline now keeps it fed without a hand.",
+    "line": 369
+   }
+  ],
+  "project_state": "The project is clearing its non-mod pipeline ticket backlog using automated Claude runs on SteveDesktop under the steven account, with cross-host launch, status tracking, and List Pipeline dispatch now working while mod work like Pyrelands waits on owner review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:24:58-0800",
+ "seconds": 47.8,
+ "state": "good"
+}

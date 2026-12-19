@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0056-6f26a88c",
+ "record_path": "conversations/2026-11-25-0056-6f26a88c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:19:28-0800",
+   "seconds": 69.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4ccf6e4a52da4a023d8ce5f18648107e8db4221af7331f14ff589c360a8e15df",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"YES! That's the right call. Anyone writing up a ticket should have to provide evidence why they are the wrong party to fix it right now, else it is REFUSED and they must try again... do we need a hook for this for filing tickets?\",\n   \"line\": 512\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- **Built and tested here** `[measured]`: the promise page, the gate and its wiring into the ticket command. The test failed 22 checks against a gate that lets everything through, and passes on the real one.\",\n   \"line\": 630\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"I think that agent should have just immediately worked that ticket and fixed it right there rather than filing it at all. Wasted context! How can we get agents to start doing work more and writing reports less?\",\n   \"line\": 489\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 3,\n   \"quote\": \"OMG I just got a Firehawk on the map to fly around! It's a PASS! FINALLY! Mark that sucker DONE!!!!! Close tickets! This is a red letter day!\",\n   \"line\": 875\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands 0.1.0 walkthrough and pass\",\n  \"Account burn-down and switch tool\",\n  \"Ticket filing gate and brief rewrite\",\n  \"Publish push-race lock fix\",\n  \"Workshop Pipeline rename and upkeep\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"You need to restart soon, and you have three subagents. I'll stop typing I guess.\",\n  \"line\": 905\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I think that agent should have just immediately worked that ticket and fixed it right there rather than filing it at all. Wasted context! How can we get agents to start doing work more and writing reports less?\",\n   \"line\": 489\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I have to retract one line from my last message: the brief change that tells a first run to do the work is **not** on origin. I read an unpushed local commit as landed. Its second publish was also refused after eight lost push races.\",\n   \"line\": 658\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"OMG I just got a Firehawk on the map to fly around! It's a PASS! FINALLY! Mark that sucker DONE!!!!! Close tickets! This is a red letter day!\",\n   \"line\": 875\n  }\n ],\n \"project_state\": \"Pyrelands 0.1.0 passed its walkthrough and was tagged alongside earlier passes for Gimme Some Slack 0.2.0 and Explosive Knockback 0.1.0, while a heavily loaded multi-machine agent fleet burned through Steven's account, landed major pipeline hardening (account-switch cut-over, filing gate, push-race lock), and left FlowWorks one check from walkthrough and Explosive Knockback 0.2.0 in offline build.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9001efe0e62f15b89519bce2730cc06fea7f5e154da9f8b57a0b88acdd127744",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "YES! That's the right call. Anyone writing up a ticket should have to provide evidence why they are the wrong party to fix it right now, else it is REFUSED and they must try again... do we need a hook for this for filing tickets?",
+    "line": 512
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Built and tested here** `[measured]`: the promise page, the gate and its wiring into the ticket command. The test failed 22 checks against a gate that lets everything through, and passes on the real one.",
+    "line": 630
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "I think that agent should have just immediately worked that ticket and fixed it right there rather than filing it at all. Wasted context! How can we get agents to start doing work more and writing reports less?",
+    "line": 489
+   },
+   "triumph_and_overcoming": {
+    "level": 3,
+    "quote": "OMG I just got a Firehawk on the map to fly around! It's a PASS! FINALLY! Mark that sucker DONE!!!!! Close tickets! This is a red letter day!",
+    "line": 875
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.1.0 walkthrough and pass",
+   "Account burn-down and switch tool",
+   "Ticket filing gate and brief rewrite",
+   "Publish push-race lock fix",
+   "Workshop Pipeline rename and upkeep"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "You need to restart soon, and you have three subagents. I'll stop typing I guess.",
+   "line": 905
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I think that agent should have just immediately worked that ticket and fixed it right there rather than filing it at all. Wasted context! How can we get agents to start doing work more and writing reports less?",
+    "line": 489
+   },
+   {
+    "who": "agent",
+    "text": "I have to retract one line from my last message: the brief change that tells a first run to do the work is **not** on origin. I read an unpushed local commit as landed. Its second publish was also refused after eight lost push races.",
+    "line": 658
+   },
+   {
+    "who": "user",
+    "text": "OMG I just got a Firehawk on the map to fly around! It's a PASS! FINALLY! Mark that sucker DONE!!!!! Close tickets! This is a red letter day!",
+    "line": 875
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 passed its walkthrough and was tagged alongside earlier passes for Gimme Some Slack 0.2.0 and Explosive Knockback 0.1.0, while a heavily loaded multi-machine agent fleet burned through Steven's account, landed major pipeline hardening (account-switch cut-over, filing gate, push-race lock), and left FlowWorks one check from walkthrough and Explosive Knockback 0.2.0 in offline build."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:19:28-0800",
+ "seconds": 69.1,
+ "state": "good"
+}

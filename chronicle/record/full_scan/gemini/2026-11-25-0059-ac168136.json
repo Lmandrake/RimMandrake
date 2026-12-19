@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0059-ac168136",
+ "record_path": "conversations/2026-11-25-0059-ac168136.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:20:35-0800",
+   "seconds": 67.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "191c057d0fb510a12973ab9449e504d08b0341dd9e7ee347878597e8b7c0c70c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"29 of 29 touched suites were run; the one red (`selftest_switching_plan.py`) asserted the old switch at 1.5% and is corrected. Adding a check that the hook says a warning once and ends nothing.\", \"line\": 343},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the owner's words: \\\"hey! You switched at 3% it looks like! You were supposed to continue burn-down to 1%... what would the new system have done? You had it in shadow mode...\\\"\", \"line\": 79},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, both engines now use the live account down to its line. They no longer switch at the warning line. The code is published as `ed3374ce84` and the item is closed (`de094d770b`).\", \"line\": 389}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"account switching burn-to-line fix\",\n  \"warning-line notices without ending runs\",\n  \"old and new account engines\",\n  \"selftests and planted-fault verification\",\n  \"pipeline documentation and rule updates\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BURN_TO_LINE_WARNING_SWITCHED_AT_THREE.det (your cwd).\",\n  \"line\": 92\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"the owner's words: \\\"hey! You switched at 3% it looks like! You were supposed to continue burn-down to 1%... what would the new system have done? You had it in shadow mode...\\\"\",\n   \"line\": 79\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Green after the fix** [measured]: both selftests pass. Planted faults are caught 49 of 49 in the old engine and 74 of 74 in the new one. All 29 test suites the change touches pass; one of them had asserted the old switch at 1.5% and is corrected. `./publish` passed.\",\n   \"line\": 393\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I filed one lesson: a shadow engine that agrees with the old engine on every row proves the two match, not that either is right. Logs are in `D:\\\\ClaudeWork\\\\rimmandrake\\\\scratch\\\\burn_to_line`.\",\n   \"line\": 402\n  }\n ],\n \"project_state\": \"The project's automated agent pipeline was running an old account-switching engine alongside a new single-file engine in shadow mode, and both have now been fixed and published to burn live accounts down to their configured line, though the dispatch clone has not yet synced to the new commit and cutover to the new engine remains with the Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1a5d1999e4163eebc87534d7c77600e600af7e67af15b985090748959b16477e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "29 of 29 touched suites were run; the one red (`selftest_switching_plan.py`) asserted the old switch at 1.5% and is corrected. Adding a check that the hook says a warning once and ends nothing.",
+    "line": 343
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the owner's words: \"hey! You switched at 3% it looks like! You were supposed to continue burn-down to 1%... what would the new system have done? You had it in shadow mode...\"",
+    "line": 79
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, both engines now use the live account down to its line. They no longer switch at the warning line. The code is published as `ed3374ce84` and the item is closed (`de094d770b`).",
+    "line": 389
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "account switching burn-to-line fix",
+   "warning-line notices without ending runs",
+   "old and new account engines",
+   "selftests and planted-fault verification",
+   "pipeline documentation and rule updates"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BURN_TO_LINE_WARNING_SWITCHED_AT_THREE.det (your cwd).",
+   "line": 92
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "the owner's words: \"hey! You switched at 3% it looks like! You were supposed to continue burn-down to 1%... what would the new system have done? You had it in shadow mode...\"",
+    "line": 79
+   },
+   {
+    "who": "agent",
+    "text": "- **Green after the fix** [measured]: both selftests pass. Planted faults are caught 49 of 49 in the old engine and 74 of 74 in the new one. All 29 test suites the change touches pass; one of them had asserted the old switch at 1.5% and is corrected. `./publish` passed.",
+    "line": 393
+   },
+   {
+    "who": "agent",
+    "text": "I filed one lesson: a shadow engine that agrees with the old engine on every row proves the two match, not that either is right. Logs are in `D:\\ClaudeWork\\rimmandrake\\scratch\\burn_to_line`.",
+    "line": 402
+   }
+  ],
+  "project_state": "The project's automated agent pipeline was running an old account-switching engine alongside a new single-file engine in shadow mode, and both have now been fixed and published to burn live accounts down to their configured line, though the dispatch clone has not yet synced to the new commit and cutover to the new engine remains with the Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:20:35-0800",
+ "seconds": 67.0,
+ "state": "good"
+}

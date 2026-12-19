@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0331-422f91bb",
+ "record_path": "conversations/2026-11-25-0331-422f91bb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:38:24-0800",
+   "seconds": 72.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a29e184d843af93a564eb2cb051c4d0f74177cff7d09fdf139c598f3ff6b564e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"the expiry alarm used to fire when the grant file was missing or named no test profile. Without a replacement, `rimflow next` would hold bridge work with no alarm. So I added a new alarm, `companion.grant_test`, which fires when the grant file names no test profile.\",\n   \"line\": 309\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Code done and tests green. Now the docs that state the removed behaviour.\",\n   \"line\": 260\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"One mistake on the way: my edit to the modcheck selftest briefly deleted a neighbouring test. I restored it before publishing, and that suite passes.\",\n   \"line\": 311\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"I closed `RIMMANDRAKE_REMOVE_GRANT_EXPIRY_CHECKS_ONCE_FOUR_COMPANIONS_REDEPLOYED`: the work landed at `f9338491061f` and the close at `14d9bc41e998`.\",\n   \"line\": 302\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"companion grant expiry removal\",\n  \"Workshop Pipeline Shape run\",\n  \"companion handshake deployment check\",\n  \"ops_watch grant test alarm\",\n  \"selftests and reference docs update\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REMOVE_GRANT_EXPIRY_CHECKS_ONCE_FOUR_COMPANIONS_REDEPLOYED.det (your cwd).\",\n  \"line\": 100\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Shaping the expiry-removal item: checking which companion build each of the four games has deployed.\",\n   \"line\": 177\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The wait matched a clone name containing \\\"FAILURES\\\"; waiting again on the real verdict line.\",\n   \"line\": 288\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed `RIMMANDRAKE_REMOVE_GRANT_EXPIRY_CHECKS_ONCE_FOUR_COMPANIONS_REDEPLOYED`: the work landed at `f9338491061f` and the close at `14d9bc41e998`.\",\n   \"line\": 302\n  }\n ],\n \"project_state\": \"The RimMandrake project is running an automated Workshop Pipeline with detached systemd helpers executing ledger items across four deployed RimWorld companion instances (ArchBig, ArchSmall, Steve1, and Steve2), and has cleaned up legacy companion grant-expiry checks now that all four games run post-f3c90ff50c companions on the test profile.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d33875ebb47957c06efe9c861c987469f3fba44f48c102dde46e5d5ff204d803",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "the expiry alarm used to fire when the grant file was missing or named no test profile. Without a replacement, `rimflow next` would hold bridge work with no alarm. So I added a new alarm, `companion.grant_test`, which fires when the grant file names no test profile.",
+    "line": 309
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Code done and tests green. Now the docs that state the removed behaviour.",
+    "line": 260
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "One mistake on the way: my edit to the modcheck selftest briefly deleted a neighbouring test. I restored it before publishing, and that suite passes.",
+    "line": 311
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I closed `RIMMANDRAKE_REMOVE_GRANT_EXPIRY_CHECKS_ONCE_FOUR_COMPANIONS_REDEPLOYED`: the work landed at `f9338491061f` and the close at `14d9bc41e998`.",
+    "line": 302
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "companion grant expiry removal",
+   "Workshop Pipeline Shape run",
+   "companion handshake deployment check",
+   "ops_watch grant test alarm",
+   "selftests and reference docs update"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REMOVE_GRANT_EXPIRY_CHECKS_ONCE_FOUR_COMPANIONS_REDEPLOYED.det (your cwd).",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Shaping the expiry-removal item: checking which companion build each of the four games has deployed.",
+    "line": 177
+   },
+   {
+    "who": "agent",
+    "text": "The wait matched a clone name containing \"FAILURES\"; waiting again on the real verdict line.",
+    "line": 288
+   },
+   {
+    "who": "agent",
+    "text": "I closed `RIMMANDRAKE_REMOVE_GRANT_EXPIRY_CHECKS_ONCE_FOUR_COMPANIONS_REDEPLOYED`: the work landed at `f9338491061f` and the close at `14d9bc41e998`.",
+    "line": 302
+   }
+  ],
+  "project_state": "The RimMandrake project is running an automated Workshop Pipeline with detached systemd helpers executing ledger items across four deployed RimWorld companion instances (ArchBig, ArchSmall, Steve1, and Steve2), and has cleaned up legacy companion grant-expiry checks now that all four games run post-f3c90ff50c companions on the test profile."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:38:24-0800",
+ "seconds": 72.8,
+ "state": "good"
+}

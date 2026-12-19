@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-2310-9e0d4dbb",
+ "record_path": "conversations/2026-11-24-2310-9e0d4dbb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:11:45-0800",
+   "seconds": 41.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7a720694815ba55633ecb4373e78865d347b9f7a6694bcbfc9dbb417b1dac7a9",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Incident `maturation-20261121225203` is acked again until Wed 12:01 PM PST with a new plan, trigger and line for him. Nothing is paused now, but it stays open: two hand acts are overdue and one cleared reading may come back.\",\n      \"line\": 247\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Headless RimFlow operations incident run\",\n    \"Maturation incident revisit and re-ack\",\n    \"Mod pause limits and spend ceiling\",\n    \"Overdue maturation hand acts\",\n    \"Pager triggers and graded ops notes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795561793]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Incident `maturation-20261121225203` is acked again until Wed 12:01 PM PST with a new plan, trigger and line for him. Nothing is paused now, but it stays open: two hand acts are overdue and one cleared reading may come back.\",\n      \"line\": 247\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Next pause risk:** a limit of 13 leaves no spare. A road back on Explosive Knockback, or one more Pyrelands steward run, would pause that mod again.\",\n      \"line\": 258\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Not touched:** I made no code change and did not touch the bridge, a game or a deploy.\",\n      \"line\": 261\n    }\n  ],\n  \"project_state\": \"The project is running an automated multi-mod maturation and operations pipeline where Explosive Knockback, Pyrelands, and FlowWorks are temporarily unpaused under tight steward-run and spend limits while an operations incident remains open with two overdue hand acts.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3863db98c72a7ed46f91717631de6a9176c8e8209a82ad288d260361c4d55585",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Incident `maturation-20261121225203` is acked again until Wed 12:01 PM PST with a new plan, trigger and line for him. Nothing is paused now, but it stays open: two hand acts are overdue and one cleared reading may come back.",
+    "line": 247
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Headless RimFlow operations incident run",
+   "Maturation incident revisit and re-ack",
+   "Mod pause limits and spend ceiling",
+   "Overdue maturation hand acts",
+   "Pager triggers and graded ops notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795561793]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Incident `maturation-20261121225203` is acked again until Wed 12:01 PM PST with a new plan, trigger and line for him. Nothing is paused now, but it stays open: two hand acts are overdue and one cleared reading may come back.",
+    "line": 247
+   },
+   {
+    "who": "agent",
+    "text": "- **Next pause risk:** a limit of 13 leaves no spare. A road back on Explosive Knockback, or one more Pyrelands steward run, would pause that mod again.",
+    "line": 258
+   },
+   {
+    "who": "agent",
+    "text": "- **Not touched:** I made no code change and did not touch the bridge, a game or a deploy.",
+    "line": 261
+   }
+  ],
+  "project_state": "The project is running an automated multi-mod maturation and operations pipeline where Explosive Knockback, Pyrelands, and FlowWorks are temporarily unpaused under tight steward-run and spend limits while an operations incident remains open with two overdue hand acts."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:11:45-0800",
+ "seconds": 41.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0057-58ec7371",
+ "record_path": "conversations/2026-11-25-0057-58ec7371.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:19:49-0800",
+   "seconds": 74.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "365dc2f96f549d809063b6567e3124d135d4b37c4700f6940f27e238e699458f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"`f5e310809f` is not in the fixture's history; the test relied on the live record still being 0.1.0's. Bounding the walk at the 0.1.0 pass commit `102967fb83` instead:\", \"line\": 371},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Still red even with the bound, so my theory was incomplete. Probing the lookup directly.\", \"line\": 365},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"ExplosiveKnockback 0.2.0 passed Preflight (Stage 2) with 0 refusals, and I advanced it to Offline build (Stage 3) at `3487122ea177`. My item is closed and everything is pushed.\", \"line\": 399}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback 0.2.0 preflight\",\n  \"Maturation pipeline steward run\",\n  \"Test table and bar pin repairs\",\n  \"Fixing version lock pin defect\",\n  \"Fixing maturation selftest history bound\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_EXPLOSIVEKNOCKBACK_PREFLIGHT_STAGE.det (your cwd).\",\n  \"line\": 103\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Preflight ran: 18 refusals, of two kinds — the test table lacks the 14 new 0.2.0 bars, and `bars.md` still pins the 0.1.0 blobs. Checking `bars.md` and how the lock recorded the pins.\",\n   \"line\": 191\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Still red even with the bound, so my theory was incomplete. Probing the lookup directly.\",\n   \"line\": 365\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"ExplosiveKnockback 0.2.0 passed Preflight (Stage 2) with 0 refusals, and I advanced it to Offline build (Stage 3) at `3487122ea177`. My item is closed and everything is pushed.\",\n   \"line\": 399\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.2.0 passed Stage 2 preflight and advanced to Stage 3 offline build within an automated maturation pipeline whose steward also repaired two pipeline defects (stale version-lock pins and a failing history-bound selftest) before handing off to the next automated build.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "21644e493b02ea8b3cc31835edc927f3a23408c1771ccf3b9d5b9d9bdc8954f7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "`f5e310809f` is not in the fixture's history; the test relied on the live record still being 0.1.0's. Bounding the walk at the 0.1.0 pass commit `102967fb83` instead:",
+    "line": 371
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Still red even with the bound, so my theory was incomplete. Probing the lookup directly.",
+    "line": 365
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "ExplosiveKnockback 0.2.0 passed Preflight (Stage 2) with 0 refusals, and I advanced it to Offline build (Stage 3) at `3487122ea177`. My item is closed and everything is pushed.",
+    "line": 399
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback 0.2.0 preflight",
+   "Maturation pipeline steward run",
+   "Test table and bar pin repairs",
+   "Fixing version lock pin defect",
+   "Fixing maturation selftest history bound"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_EXPLOSIVEKNOCKBACK_PREFLIGHT_STAGE.det (your cwd).",
+   "line": 103
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Preflight ran: 18 refusals, of two kinds — the test table lacks the 14 new 0.2.0 bars, and `bars.md` still pins the 0.1.0 blobs. Checking `bars.md` and how the lock recorded the pins.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "Still red even with the bound, so my theory was incomplete. Probing the lookup directly.",
+    "line": 365
+   },
+   {
+    "who": "agent",
+    "text": "ExplosiveKnockback 0.2.0 passed Preflight (Stage 2) with 0 refusals, and I advanced it to Offline build (Stage 3) at `3487122ea177`. My item is closed and everything is pushed.",
+    "line": 399
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 passed Stage 2 preflight and advanced to Stage 3 offline build within an automated maturation pipeline whose steward also repaired two pipeline defects (stale version-lock pins and a failing history-bound selftest) before handing off to the next automated build."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:19:49-0800",
+ "seconds": 74.8,
+ "state": "good"
+}

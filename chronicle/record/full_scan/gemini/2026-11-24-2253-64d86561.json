@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-2253-64d86561",
+ "record_path": "conversations/2026-11-24-2253-64d86561.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:11:04-0800",
+   "seconds": 84.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bf95da9188ae2e01d8f45becda7998567373e3fe74fcc60f899875e1b06e67d5",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"1. **Done:** I wrote walk brief arrival 2 and moved Explosive Knockback 0.1.0 to his live walk (Stage 8). It is published at `15f2bad2b1`, and the item is closed. The brief is `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\ExplosiveKnockback\\\\version\\\\walk_brief\\\\arrival_2.md`.\", \"line\": 458}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback walk brief arrival 2\",\n    \"Maturation steward stage 7 advance\",\n    \"Walk save and station verification\",\n    \"Mod list and deploy check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_EXPLOSIVEKNOCKBACK_PRE_HUMAN_STAGE_RUN_TWO.det (your cwd).\",\n    \"line\": 357\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm the fresh reader for the walk brief. The records are read; I'm now checking a few oddities in the save (station 13's survivor, station 10's start twin) before I write it.\",\n      \"line\": 438\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. **Done:** I wrote walk brief arrival 2 and moved Explosive Knockback 0.1.0 to his live walk (Stage 8). It is published at `15f2bad2b1`, and the item is closed. The brief is `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\concepts\\\\ExplosiveKnockback\\\\version\\\\walk_brief\\\\arrival_2.md`.\",\n      \"line\": 458\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"3. **For the Conductor before he walks:** neither game is on the mod's 24-mod list, so put `explosiveknockback_visit` on the game he will use. That game also needs a deploy: FlowWorks on ArchBig, or Gimme Some Slack on ArchSmall, because each differs from the committed build there.\",\n      \"line\": 460\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback 0.1.0 has all 56 in-game checks verified and has been advanced to Stage 8 (his_walk) with walk brief arrival 2 published, awaiting only Lukas's live walk once the 24-mod list is staged and the differing companion mod is deployed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3058902d57be83e1ed717c3e66d9a6eb4d075f330038e76ba7e6e54a31d70601",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "1. **Done:** I wrote walk brief arrival 2 and moved Explosive Knockback 0.1.0 to his live walk (Stage 8). It is published at `15f2bad2b1`, and the item is closed. The brief is `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\ExplosiveKnockback\\version\\walk_brief\\arrival_2.md`.",
+    "line": 458
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback walk brief arrival 2",
+   "Maturation steward stage 7 advance",
+   "Walk save and station verification",
+   "Mod list and deploy check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_EXPLOSIVEKNOCKBACK_PRE_HUMAN_STAGE_RUN_TWO.det (your cwd).",
+   "line": 357
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm the fresh reader for the walk brief. The records are read; I'm now checking a few oddities in the save (station 13's survivor, station 10's start twin) before I write it.",
+    "line": 438
+   },
+   {
+    "who": "agent",
+    "text": "1. **Done:** I wrote walk brief arrival 2 and moved Explosive Knockback 0.1.0 to his live walk (Stage 8). It is published at `15f2bad2b1`, and the item is closed. The brief is `D:\\Luke\\dev\\RimMandrake\\design\\concepts\\ExplosiveKnockback\\version\\walk_brief\\arrival_2.md`.",
+    "line": 458
+   },
+   {
+    "who": "agent",
+    "text": "3. **For the Conductor before he walks:** neither game is on the mod's 24-mod list, so put `explosiveknockback_visit` on the game he will use. That game also needs a deploy: FlowWorks on ArchBig, or Gimme Some Slack on ArchSmall, because each differs from the committed build there.",
+    "line": 460
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 has all 56 in-game checks verified and has been advanced to Stage 8 (his_walk) with walk brief arrival 2 published, awaiting only Lukas's live walk once the 24-mod list is staged and the differing companion mod is deployed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:11:04-0800",
+ "seconds": 84.6,
+ "state": "good"
+}

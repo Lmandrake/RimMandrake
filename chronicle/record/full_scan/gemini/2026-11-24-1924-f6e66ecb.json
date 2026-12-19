@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1924-f6e66ecb",
+ "record_path": "conversations/2026-11-24-1924-f6e66ecb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:52:38-0800",
+   "seconds": 92.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9a97eb67bb96f5e3c369bc49f6ca23185d4196e0c05feae76ec205c90a9abb02",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"The account plan should have enough templated flexibility to be able to handle a significantly conditional plan: use this account until (condition is true) then warn for (this much leeway) until we switch to (next plan) ... and so on.\",\n   \"line\": 809\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Plan order:** changed to system, then lukas, then Steve's account, with your words. Committed as `8806836918`. All four plan selftests pass.\",\n   \"line\": 1432\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Ok, forget GPT. It's reset anyway, so we don't need to keep routing things to it preferentially anymore. Fable, take this project now. Redesign it to avoid ALL the mistakes we keep encountering! This is ridiculous.\",\n   \"line\": 1416\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 3,\n   \"quote\": \"Battery reskin looks great! station 35: pass, good. 36: confirmed pass. 37: confirmed, pass. 38: natural curves, pass. 32-33: pass,good! And the hole is correctly aligned. Rock wall hole: pass cable enters properly. WE DID IT!\",\n   \"line\": 561\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 2,\n  \"coding_and_implementation\": 8,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Account switching plan redesign\",\n  \"Gimme Some Slack walk pass\",\n  \"Time budget census and cleanup\",\n  \"Codex lane and selftest fixes\",\n  \"Pipeline ceremony, waste, and resume\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Lukas typed direct turns throughout and walked the live RimWorld save at his desk (\\\"Battery reskin looks great! station 35: pass, good.\\\").\",\n  \"line\": 561\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Battery reskin looks great! station 35: pass, good. 36: confirmed pass. 37: confirmed, pass. 38: natural curves, pass. 32-33: pass,good! And the hole is correctly aligned. Rock wall hole: pass cable enters properly. WE DID IT!\",\n   \"line\": 561\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Ok, forget GPT. It's reset anyway, so we don't need to keep routing things to it preferentially anymore. Fable, take this project now. Redesign it to avoid ALL the mistakes we keep encountering! This is ridiculous.\",\n   \"line\": 1416\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, lukas is still the live account and no switch happened. I caught one with seconds to spare, and my own stop order caused the near miss.\",\n   \"line\": 1424\n  }\n ],\n \"project_state\": \"Gimme Some Slack 0.2.0 passed its owner walk, Explosive Knockback 0.1.0 and Pyrelands visit 9 cleared their in-game checks, and the RimFlow pipeline landed timeout, art, pager, and selftest fixes while launching a Fable redesign of its glitchy account-switching plan and a Jev model study.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e6503f449c268491a3c3d80c4a61f743efce38eb6f286f7d33e23ea3c5d41d10",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "The account plan should have enough templated flexibility to be able to handle a significantly conditional plan: use this account until (condition is true) then warn for (this much leeway) until we switch to (next plan) ... and so on.",
+    "line": 809
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Plan order:** changed to system, then lukas, then Steve's account, with your words. Committed as `8806836918`. All four plan selftests pass.",
+    "line": 1432
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Ok, forget GPT. It's reset anyway, so we don't need to keep routing things to it preferentially anymore. Fable, take this project now. Redesign it to avoid ALL the mistakes we keep encountering! This is ridiculous.",
+    "line": 1416
+   },
+   "triumph_and_overcoming": {
+    "level": 3,
+    "quote": "Battery reskin looks great! station 35: pass, good. 36: confirmed pass. 37: confirmed, pass. 38: natural curves, pass. 32-33: pass,good! And the hole is correctly aligned. Rock wall hole: pass cable enters properly. WE DID IT!",
+    "line": 561
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 2,
+   "coding_and_implementation": 8,
+   "testing_and_debugging": 20,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Account switching plan redesign",
+   "Gimme Some Slack walk pass",
+   "Time budget census and cleanup",
+   "Codex lane and selftest fixes",
+   "Pipeline ceremony, waste, and resume"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Lukas typed direct turns throughout and walked the live RimWorld save at his desk (\"Battery reskin looks great! station 35: pass, good.\").",
+   "line": 561
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Battery reskin looks great! station 35: pass, good. 36: confirmed pass. 37: confirmed, pass. 38: natural curves, pass. 32-33: pass,good! And the hole is correctly aligned. Rock wall hole: pass cable enters properly. WE DID IT!",
+    "line": 561
+   },
+   {
+    "who": "user",
+    "text": "Ok, forget GPT. It's reset anyway, so we don't need to keep routing things to it preferentially anymore. Fable, take this project now. Redesign it to avoid ALL the mistakes we keep encountering! This is ridiculous.",
+    "line": 1416
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, lukas is still the live account and no switch happened. I caught one with seconds to spare, and my own stop order caused the near miss.",
+    "line": 1424
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.2.0 passed its owner walk, Explosive Knockback 0.1.0 and Pyrelands visit 9 cleared their in-game checks, and the RimFlow pipeline landed timeout, art, pager, and selftest fixes while launching a Fable redesign of its glitchy account-switching plan and a Jev model study."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:52:38-0800",
+ "seconds": 92.7,
+ "state": "good"
+}

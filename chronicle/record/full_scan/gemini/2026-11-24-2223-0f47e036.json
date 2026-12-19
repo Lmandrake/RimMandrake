@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-2223-0f47e036",
+ "record_path": "conversations/2026-11-24-2223-0f47e036.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:05:58-0800",
+   "seconds": 56.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a9f5b61df499949cecde1a73c9e54f75361bbfc5b2291a5f18ff01c42ffc4117",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"3. **Move:** Pyrelands went from In-game acceptance (Stage 6) to Walk brief (Stage 7), published c38b481041. I filed no items.\", \"line\": 218}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands maturation steward run\",\n  \"Fresh review of mod fix\",\n  \"Visit 9 in-game test verification\",\n  \"Advancing Pyrelands to Walk brief\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_NINE_FAILURES_BACK.det (your cwd).\",\n  \"line\": 108\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reading the one owed fix (a6f05380df) as its fresh reader. Next I check the code around its changes and run its before/after test.\",\n   \"line\": 189\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"2. **Visit 9 record:** I found no record gap, criterion flaw or real miss. I read the diff of the tests the visit edited and no assertion was weakened; all 8 strange things are explained. With the review in place, `maturation.py next` reads 39 of 39 in-game checks PASS.\",\n   \"line\": 217\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"3. **Move:** Pyrelands went from In-game acceptance (Stage 6) to Walk brief (Stage 7), published c38b481041. I filed no items.\",\n   \"line\": 218\n  }\n ],\n \"project_state\": \"The RimMandrake automated maturation pipeline is advancing the Pyrelands mod smoothly, with all 39 in-game acceptance checks passing on visit 9 and the mod moving from Stage 6 to Stage 7 (Walk brief) while one older visit 7 control-pad burn investigation remains open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "80bfdb6571a2d3d2d3e328b17990bab5e53c74cedd7153297ad87b33a657813f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "3. **Move:** Pyrelands went from In-game acceptance (Stage 6) to Walk brief (Stage 7), published c38b481041. I filed no items.",
+    "line": 218
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands maturation steward run",
+   "Fresh review of mod fix",
+   "Visit 9 in-game test verification",
+   "Advancing Pyrelands to Walk brief"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_NINE_FAILURES_BACK.det (your cwd).",
+   "line": 108
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the one owed fix (a6f05380df) as its fresh reader. Next I check the code around its changes and run its before/after test.",
+    "line": 189
+   },
+   {
+    "who": "agent",
+    "text": "2. **Visit 9 record:** I found no record gap, criterion flaw or real miss. I read the diff of the tests the visit edited and no assertion was weakened; all 8 strange things are explained. With the review in place, `maturation.py next` reads 39 of 39 in-game checks PASS.",
+    "line": 217
+   },
+   {
+    "who": "agent",
+    "text": "3. **Move:** Pyrelands went from In-game acceptance (Stage 6) to Walk brief (Stage 7), published c38b481041. I filed no items.",
+    "line": 218
+   }
+  ],
+  "project_state": "The RimMandrake automated maturation pipeline is advancing the Pyrelands mod smoothly, with all 39 in-game acceptance checks passing on visit 9 and the mod moving from Stage 6 to Stage 7 (Walk brief) while one older visit 7 control-pad burn investigation remains open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:05:58-0800",
+ "seconds": 56.7,
+ "state": "good"
+}

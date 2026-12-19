@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-2232-51220ea6",
+ "record_path": "conversations/2026-11-24-2232-51220ea6.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:08:48-0800",
+   "seconds": 110.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f54ab67da7a837e36b938bbc99f526c7fb35d2a01cc43e454bbd31473a4d79d3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"Our own blast show YES. They look horrible right now. Let's drop all those mods and replace them with SO MUCH BETTER stuff. Screen shake, bright fiery explosions. Air distortion ripples. Proportional to the damage done. Realistic and wonderful.\", \"line\": 761},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The retired-era check read the run's own service name, which holds the word \\\"relentless\\\" from its ticket title, as a returned retired unit. I added a check for that case, saw it fail, fixed it, and published it in the same commit.\", \"line\": 953},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"The Fleetnow page you generated is old... and terrible. Not human readible. There's been a lot more work done on this page since then. Wrong version\", \"line\": 486},\n  \"triumph_and_overcoming\": {\"level\": 3, \"quote\": \"Explosive Knockback live walkthrough PASS! Great job! Very fun!\", \"line\": 607}\n },\n \"work_kind\": {\"design_and_inspiration\": 10, \"coding_and_implementation\": 2, \"testing_and_debugging\": 23, \"pipeline\": 60, \"hardware\": 5, \"other\": 0},\n \"topics\": [\n  \"Explosive Knockback walkthrough and 0.2.0 design\",\n  \"Gimme Some Slack 0.2.0 pass\",\n  \"Fleet dashboard and monitor cleanup\",\n  \"Account switching and glide management\",\n  \"SteveDesktop setup and pipeline coordination\"\n ],\n \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"Let's do Explosive Knockback walk\", \"line\": 407},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"The Fleetnow page you generated is old... and terrible. Not human readible. There's been a lot more work done on this page since then. Wrong version\", \"line\": 486},\n  {\"who\": \"user\", \"text\": \"Explosive Knockback live walkthrough PASS! Great job! Very fun!\", \"line\": 607},\n  {\"who\": \"agent\", \"text\": \"Lukas is at 3% left `[measured, 4:53 PM PST]`. One run is still live, the test batching, and it has seen its stop order. Both games are free. When it ends, the engine switches Archmagi to Steve's account and this window comes back fresh; the relaunch list is in the Conductor log.\", \"line\": 1317}\n ],\n \"project_state\": \"Gimme Some Slack 0.2.0 and Explosive Knockback 0.1.0 are passed and tagged, Explosive Knockback 0.2.0 is opened with its new blast-show design, Pyrelands and FlowWorks are nearing their next milestones, SteveDesktop is running pipeline tickets on Steve's account alongside a cleaned-up Augur fleet page, and Archmagi is gliding down to 1% on Lukas's account before switching over to Steve's.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9ee2814edb4cbc9150ea4af3a2109e500904782549403d78b630068003a99a89",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Our own blast show YES. They look horrible right now. Let's drop all those mods and replace them with SO MUCH BETTER stuff. Screen shake, bright fiery explosions. Air distortion ripples. Proportional to the damage done. Realistic and wonderful.",
+    "line": 761
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The retired-era check read the run's own service name, which holds the word \"relentless\" from its ticket title, as a returned retired unit. I added a check for that case, saw it fail, fixed it, and published it in the same commit.",
+    "line": 953
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The Fleetnow page you generated is old... and terrible. Not human readible. There's been a lot more work done on this page since then. Wrong version",
+    "line": 486
+   },
+   "triumph_and_overcoming": {
+    "level": 3,
+    "quote": "Explosive Knockback live walkthrough PASS! Great job! Very fun!",
+    "line": 607
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 2,
+   "testing_and_debugging": 23,
+   "pipeline": 60,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback walkthrough and 0.2.0 design",
+   "Gimme Some Slack 0.2.0 pass",
+   "Fleet dashboard and monitor cleanup",
+   "Account switching and glide management",
+   "SteveDesktop setup and pipeline coordination"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Let's do Explosive Knockback walk",
+   "line": 407
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "The Fleetnow page you generated is old... and terrible. Not human readible. There's been a lot more work done on this page since then. Wrong version",
+    "line": 486
+   },
+   {
+    "who": "user",
+    "text": "Explosive Knockback live walkthrough PASS! Great job! Very fun!",
+    "line": 607
+   },
+   {
+    "who": "agent",
+    "text": "Lukas is at 3% left `[measured, 4:53 PM PST]`. One run is still live, the test batching, and it has seen its stop order. Both games are free. When it ends, the engine switches Archmagi to Steve's account and this window comes back fresh; the relaunch list is in the Conductor log.",
+    "line": 1317
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.2.0 and Explosive Knockback 0.1.0 are passed and tagged, Explosive Knockback 0.2.0 is opened with its new blast-show design, Pyrelands and FlowWorks are nearing their next milestones, SteveDesktop is running pipeline tickets on Steve's account alongside a cleaned-up Augur fleet page, and Archmagi is gliding down to 1% on Lukas's account before switching over to Steve's."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:08:48-0800",
+ "seconds": 110.1,
+ "state": "good"
+}

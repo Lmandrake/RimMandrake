@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-2218-8e14a2d6",
+ "record_path": "conversations/2026-11-24-2218-8e14a2d6.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:03:43-0800",
+   "seconds": 67.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1163c78ea43a161c232844b6a931d2e7b4bf0149ceca773cf01e0e24b2274f05",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"2. **Planted fault:** I flipped the shipped default of `pitSteppedReliefEnabled` to false in FlowWorks' C# settings file, in both the field and its Scribe line. The test file was not touched, and the fault is reversed (clone clean).\", \"line\": 146},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"1. **Done:** `RIMMANDRAKE_PROVE_FLOWWORKS_PY_VALIDATION_V2_RED_SEEN_OWED` is closed. The red run is published as `c3d680de1c` and the close as `1d4f2964e3`.\", \"line\": 145}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks red-seen test verification\",\n  \"Planted C# settings fault test\",\n  \"PY_VALIDATION_V2_OFFLINE decider check\",\n  \"FlowWorks in-game maturation certificate\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_FLOWWORKS_PY_VALIDATION_V2_RED_SEEN_OWED.det (your cwd).\",\n  \"line\": 56\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The planted fault is in the mod's own code: one shipped toggle default is flipped in the C# (field and Scribe).\",\n   \"line\": 131\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red, but the recorded last line doesn't show which check failed. I'll confirm the cause.\",\n   \"line\": 137\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"4. **Certificate [measured]:** `maturation.py certificate FlowWorks --to in_game` now reads OK. It still says the empty-game check did not run on 4 in-game tests (no adapter for that harness) and that 117 decider rows are grandfathered. Both lines were there before this run.\",\n   \"line\": 148\n  }\n ],\n \"project_state\": \"An automated maturation pipeline runs detached helper agents against a ledger, and FlowWorks has now cleared its in-game maturation certificate after recording the owed red-seen run for PY_VALIDATION_V2_OFFLINE, though four in-game tests still lack an empty-game harness adapter and 117 decider rows remain grandfathered.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6a682196bf6a1760b92202c73978dbfc1b02dfa9559e8c5cb5a50dd873a74538",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "2. **Planted fault:** I flipped the shipped default of `pitSteppedReliefEnabled` to false in FlowWorks' C# settings file, in both the field and its Scribe line. The test file was not touched, and the fault is reversed (clone clean).",
+    "line": 146
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "1. **Done:** `RIMMANDRAKE_PROVE_FLOWWORKS_PY_VALIDATION_V2_RED_SEEN_OWED` is closed. The red run is published as `c3d680de1c` and the close as `1d4f2964e3`.",
+    "line": 145
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks red-seen test verification",
+   "Planted C# settings fault test",
+   "PY_VALIDATION_V2_OFFLINE decider check",
+   "FlowWorks in-game maturation certificate"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_FLOWWORKS_PY_VALIDATION_V2_RED_SEEN_OWED.det (your cwd).",
+   "line": 56
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The planted fault is in the mod's own code: one shipped toggle default is flipped in the C# (field and Scribe).",
+    "line": 131
+   },
+   {
+    "who": "agent",
+    "text": "Red, but the recorded last line doesn't show which check failed. I'll confirm the cause.",
+    "line": 137
+   },
+   {
+    "who": "agent",
+    "text": "4. **Certificate [measured]:** `maturation.py certificate FlowWorks --to in_game` now reads OK. It still says the empty-game check did not run on 4 in-game tests (no adapter for that harness) and that 117 decider rows are grandfathered. Both lines were there before this run.",
+    "line": 148
+   }
+  ],
+  "project_state": "An automated maturation pipeline runs detached helper agents against a ledger, and FlowWorks has now cleared its in-game maturation certificate after recording the owed red-seen run for PY_VALIDATION_V2_OFFLINE, though four in-game tests still lack an empty-game harness adapter and 117 decider rows remain grandfathered."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:03:43-0800",
+ "seconds": 67.1,
+ "state": "good"
+}

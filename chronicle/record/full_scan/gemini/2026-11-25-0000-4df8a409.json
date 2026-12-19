@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0000-4df8a409",
+ "record_path": "conversations/2026-11-25-0000-4df8a409.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:15:05-0800",
+   "seconds": 64.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2115c2f4fde6cb25ff4cda13f991d100da12a947216959ec0129ae4c9946b91b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Changed:** the storyteller is Cassandra on Peaceful, five signs are in the save, and the camera opens on station 1. No station was touched. Hour 12.8, paused, no hostiles; ArchSmall is released [measured].\", \"line\": 209},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"**LEFT OPEN (stopped by the account-end order).** Both faults in the walk save are repaired and published as `34253291aa`. The item is not closed because `build_match.py check --mod Pyrelands` fails.\", \"line\": 206},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Checks:** the acceptance script exits 0, and `walk_twins.py` exits 0 on the save and with `--mod Pyrelands`.\", \"line\": 211}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands walk save restaging\",\n  \"Tutor storyteller weather pin fix\",\n  \"in-save station signs\",\n  \"ullai grazing and weather simulation\",\n  \"build_match check failure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FREE_PYRE_WALK_SAVE_SKY_TUTOR_PINS_CLEAR.det (your cwd).\",\n  \"line\": 114\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fast enough (1,000 ticks in 3.5 s), so I'm letting it run about three days to read the weather and the grazing. Weather gets reported by name.\",\n   \"line\": 195\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**LEFT OPEN (stopped by the account-end order).** Both faults in the walk save are repaired and published as `34253291aa`. The item is not closed because `build_match.py check --mod Pyrelands` fails.\",\n   \"line\": 206\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Grazing:** there is no massive grazing. At most 4 ullai had an eating job at once, in 47 of 368 samples. The ullai reach station 2's left edge within 500 ticks, so no station shows grazing [measured].\",\n   \"line\": 213\n  }\n ],\n \"project_state\": \"Pyrelands 0.1.0 is in pre-human review staging on an 18-mod small list, with its walk save repaired for Cassandra weather and in-save station signs and passing walk checks, while a build_match.py check failure and minor in-game grazing and Peaceful-mode event anomalies remain.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f205d7f8deb88622b3e112cbde3fe1544037785e2bfd995f9dc5d152d69ecaea",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Changed:** the storyteller is Cassandra on Peaceful, five signs are in the save, and the camera opens on station 1. No station was touched. Hour 12.8, paused, no hostiles; ArchSmall is released [measured].",
+    "line": 209
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**LEFT OPEN (stopped by the account-end order).** Both faults in the walk save are repaired and published as `34253291aa`. The item is not closed because `build_match.py check --mod Pyrelands` fails.",
+    "line": 206
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Checks:** the acceptance script exits 0, and `walk_twins.py` exits 0 on the save and with `--mod Pyrelands`.",
+    "line": 211
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands walk save restaging",
+   "Tutor storyteller weather pin fix",
+   "in-save station signs",
+   "ullai grazing and weather simulation",
+   "build_match check failure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FREE_PYRE_WALK_SAVE_SKY_TUTOR_PINS_CLEAR.det (your cwd).",
+   "line": 114
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fast enough (1,000 ticks in 3.5 s), so I'm letting it run about three days to read the weather and the grazing. Weather gets reported by name.",
+    "line": 195
+   },
+   {
+    "who": "agent",
+    "text": "**LEFT OPEN (stopped by the account-end order).** Both faults in the walk save are repaired and published as `34253291aa`. The item is not closed because `build_match.py check --mod Pyrelands` fails.",
+    "line": 206
+   },
+   {
+    "who": "agent",
+    "text": "- **Grazing:** there is no massive grazing. At most 4 ullai had an eating job at once, in 47 of 368 samples. The ullai reach station 2's left edge within 500 ticks, so no station shows grazing [measured].",
+    "line": 213
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 is in pre-human review staging on an 18-mod small list, with its walk save repaired for Cassandra weather and in-save station signs and passing walk checks, while a build_match.py check failure and minor in-game grazing and Peaceful-mode event anomalies remain."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:15:05-0800",
+ "seconds": 64.1,
+ "state": "good"
+}

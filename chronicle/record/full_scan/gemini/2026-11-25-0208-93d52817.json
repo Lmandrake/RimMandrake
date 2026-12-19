@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0208-93d52817",
+ "record_path": "conversations/2026-11-25-0208-93d52817.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:30:51-0800",
+   "seconds": 59.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6c810d858b29dba08467e26b5bc5dfafdba50699c6fe153ea260c8a07d912ebb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The first publish of the shape was refused because origin/main kept moving (8 rejections in a row)\", \"line\": 252},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"1. **Started and shaped.** The start landed at `465b673842` and the shape at `7012a037b9`. The first publish of the shape was refused because origin/main kept moving (8 rejections in a row); the retry it named landed it.\", \"line\": 252}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"List Pipeline Shape stage\",\n  \"Bridge v2 cast tracks ticket\",\n  \"Job and reservation Harmony taps\",\n  \"Outcome checks and large sizing\",\n  \"Ledger publish contention and retry\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 145\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I split the item into three checked parts and sized it **large**, so I built nothing in this run. The lane will give it its own Work runs.\",\n   \"line\": 250\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **Started and shaped.** The start landed at `465b673842` and the shape at `7012a037b9`. The first publish of the shape was refused because origin/main kept moving (8 rejections in a row); the retry it named landed it.\",\n   \"line\": 252\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The ledger recorded my start and shape events under seat CONDUCTOR, although I passed `--seat BENCH` [measured]; I did not look into why.\",\n   \"line\": 261\n  }\n ],\n \"project_state\": \"Bridge v2 is actively progressing through an automated, high-traffic List Pipeline where the instruments ticket is done, jawa/run_plan is in progress, and the unblocked cast-tracks and job/reservation taps ticket is now shaped as large with three failing checks awaiting its own Work run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d6b0e0a1f342868a001cf699275eaf0c560276b4e753462ae4bbb590f69f2463",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The first publish of the shape was refused because origin/main kept moving (8 rejections in a row)",
+    "line": 252
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "1. **Started and shaped.** The start landed at `465b673842` and the shape at `7012a037b9`. The first publish of the shape was refused because origin/main kept moving (8 rejections in a row); the retry it named landed it.",
+    "line": 252
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "List Pipeline Shape stage",
+   "Bridge v2 cast tracks ticket",
+   "Job and reservation Harmony taps",
+   "Outcome checks and large sizing",
+   "Ledger publish contention and retry"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 145
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I split the item into three checked parts and sized it **large**, so I built nothing in this run. The lane will give it its own Work runs.",
+    "line": 250
+   },
+   {
+    "who": "agent",
+    "text": "1. **Started and shaped.** The start landed at `465b673842` and the shape at `7012a037b9`. The first publish of the shape was refused because origin/main kept moving (8 rejections in a row); the retry it named landed it.",
+    "line": 252
+   },
+   {
+    "who": "agent",
+    "text": "The ledger recorded my start and shape events under seat CONDUCTOR, although I passed `--seat BENCH` [measured]; I did not look into why.",
+    "line": 261
+   }
+  ],
+  "project_state": "Bridge v2 is actively progressing through an automated, high-traffic List Pipeline where the instruments ticket is done, jawa/run_plan is in progress, and the unblocked cast-tracks and job/reservation taps ticket is now shaped as large with three failing checks awaiting its own Work run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:30:51-0800",
+ "seconds": 59.2,
+ "state": "good"
+}

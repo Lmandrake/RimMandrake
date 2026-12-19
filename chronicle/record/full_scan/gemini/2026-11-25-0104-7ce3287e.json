@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0104-7ce3287e",
+ "record_path": "conversations/2026-11-25-0104-7ce3287e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:21:59-0800",
+   "seconds": 62.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "70e04eed438167e149b5c1ed49760478d48d312791be2076d5b045b2b5d4c6f3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Mandrake: the tools all respect the ArchSmall environment. I'm publishing the plant fix, then I'll claim ArchSmall and run the build, deploy and proof as one block.\", \"line\": 243},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The quicktest failed to start again, even though I tried to close the log window first. I'm reading the UI state.\", \"line\": 313},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake: RIMMANDRAKE_HARDEN_RUN_LIFE_CYCLE_KILL_CANCEL_THROWN_TICK is closed at `d753a2ce8f`, and its outcome check holds on origin/main [measured].\", \"line\": 366}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Bridge v2 run life cycle\",\n  \"Live proof on ArchSmall\",\n  \"Offline selftest planted fault fix\",\n  \"Quicktest startup and lock debugging\",\n  \"Closing work list item\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Work list item RIMMANDRAKE_HARDEN_RUN_LIFE_CYCLE_KILL_CANCEL_THROWN_TICK (the List Pipeline's Work stage, run 2 of at most 2).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake: the companion and the PROOF build are deployed, and ArchSmall loaded READY in 81 s. The proof then stopped at its first step, \\\"no quicktest map\\\". I'm looking into why.\",\n   \"line\": 285\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake: published `d753a2ce8f`. Before I close, I'm looking at the harness defect that cost two 400 s runs: `await_lifecycle` calls the start only once.\",\n   \"line\": 339\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake: RIMMANDRAKE_HARDEN_RUN_LIFE_CYCLE_KILL_CANCEL_THROWN_TICK is closed at `d753a2ce8f`, and its outcome check holds on origin/main [measured].\",\n   \"line\": 366\n  }\n ],\n \"project_state\": \"Autonomous detached agents are building and live-testing Bridge v2's run life cycle on shared RimWorld test instances, with this ticket now closed and verified on origin/main while event taps remain for a follow-up item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2eda58fa344898f5c4c196d07d455e8da041f09677cb1cd3b6a3ed8c5982e521",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake: the tools all respect the ArchSmall environment. I'm publishing the plant fix, then I'll claim ArchSmall and run the build, deploy and proof as one block.",
+    "line": 243
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The quicktest failed to start again, even though I tried to close the log window first. I'm reading the UI state.",
+    "line": 313
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake: RIMMANDRAKE_HARDEN_RUN_LIFE_CYCLE_KILL_CANCEL_THROWN_TICK is closed at `d753a2ce8f`, and its outcome check holds on origin/main [measured].",
+    "line": 366
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bridge v2 run life cycle",
+   "Live proof on ArchSmall",
+   "Offline selftest planted fault fix",
+   "Quicktest startup and lock debugging",
+   "Closing work list item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Work list item RIMMANDRAKE_HARDEN_RUN_LIFE_CYCLE_KILL_CANCEL_THROWN_TICK (the List Pipeline's Work stage, run 2 of at most 2).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake: the companion and the PROOF build are deployed, and ArchSmall loaded READY in 81 s. The proof then stopped at its first step, \"no quicktest map\". I'm looking into why.",
+    "line": 285
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake: published `d753a2ce8f`. Before I close, I'm looking at the harness defect that cost two 400 s runs: `await_lifecycle` calls the start only once.",
+    "line": 339
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake: RIMMANDRAKE_HARDEN_RUN_LIFE_CYCLE_KILL_CANCEL_THROWN_TICK is closed at `d753a2ce8f`, and its outcome check holds on origin/main [measured].",
+    "line": 366
+   }
+  ],
+  "project_state": "Autonomous detached agents are building and live-testing Bridge v2's run life cycle on shared RimWorld test instances, with this ticket now closed and verified on origin/main while event taps remain for a follow-up item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:21:59-0800",
+ "seconds": 62.8,
+ "state": "good"
+}

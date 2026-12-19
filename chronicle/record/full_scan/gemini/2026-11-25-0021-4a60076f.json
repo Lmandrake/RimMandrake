@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0021-4a60076f",
+ "record_path": "conversations/2026-11-25-0021-4a60076f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:16:33-0800",
+   "seconds": 66.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ad1f4e59fc8ee065ceae7b3e0f20c02c2d2554634f3318295ca6ba08fa852fd8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"the first attempt was lost with the old clone, so I redid it. The `visit_5` folder is now archived under `version/previous/0.1.0/`, so I put the new `check_verdict` and the shared-process loop in the latest driver, `visit_6/scripts/batch.py`.\", \"line\": 314},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The work is done offline but not landed, and the item is still open. `./publish` stopped on a conflict, and the account-switch stop order arrived before I could redo the change. A `LEFT OPEN:` note is published on the item (`320100e0c3`).\", \"line\": 168},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Processes:** 55 before, 17 after. The acceptance script exits 0, with 0 of the 80 scenes missing [measured].\", \"line\": 311}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Explosive Knockback test batching\",\n  \"per-scene verdict parsing\",\n  \"offline planted-failure harness selftest\",\n  \"publish gate and merge conflict\",\n  \"detached helper automatic continuation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 69\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The peer's unit blocks the whole-tree gate until that helper ends. I'll wait for the unit to exit, then publish.\",\n   \"line\": 159\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The work is done offline but not landed, and the item is still open. `./publish` stopped on a conflict, and the account-switch stop order arrived before I could redo the change. A `LEFT OPEN:` note is published on the item (`320100e0c3`).\",\n   \"line\": 168\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Seconds saved:** UNRUN. ArchBig and ArchSmall were held when I last checked. Both read FREE when I looked just before closing, after I had already recorded the live test as UNRUN. I did not run it.\",\n   \"line\": 313\n  }\n ],\n \"project_state\": \"Explosive Knockback 0.1.0 had passed its tests and moved past visit 5 while a busy autonomous multi-agent pipeline optimized test-harness speed alongside concurrent work on Pyrelands and game-watcher proofs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "aa4e39411b722916f61f36c6c9e4e990bd22f61c4becaaf80762afc40f58c7c0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "the first attempt was lost with the old clone, so I redid it. The `visit_5` folder is now archived under `version/previous/0.1.0/`, so I put the new `check_verdict` and the shared-process loop in the latest driver, `visit_6/scripts/batch.py`.",
+    "line": 314
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The work is done offline but not landed, and the item is still open. `./publish` stopped on a conflict, and the account-switch stop order arrived before I could redo the change. A `LEFT OPEN:` note is published on the item (`320100e0c3`).",
+    "line": 168
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Processes:** 55 before, 17 after. The acceptance script exits 0, with 0 of the 80 scenes missing [measured].",
+    "line": 311
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback test batching",
+   "per-scene verdict parsing",
+   "offline planted-failure harness selftest",
+   "publish gate and merge conflict",
+   "detached helper automatic continuation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 69
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The peer's unit blocks the whole-tree gate until that helper ends. I'll wait for the unit to exit, then publish.",
+    "line": 159
+   },
+   {
+    "who": "agent",
+    "text": "The work is done offline but not landed, and the item is still open. `./publish` stopped on a conflict, and the account-switch stop order arrived before I could redo the change. A `LEFT OPEN:` note is published on the item (`320100e0c3`).",
+    "line": 168
+   },
+   {
+    "who": "agent",
+    "text": "- **Seconds saved:** UNRUN. ArchBig and ArchSmall were held when I last checked. Both read FREE when I looked just before closing, after I had already recorded the live test as UNRUN. I did not run it.",
+    "line": 313
+   }
+  ],
+  "project_state": "Explosive Knockback 0.1.0 had passed its tests and moved past visit 5 while a busy autonomous multi-agent pipeline optimized test-harness speed alongside concurrent work on Pyrelands and game-watcher proofs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:16:33-0800",
+ "seconds": 66.9,
+ "state": "good"
+}

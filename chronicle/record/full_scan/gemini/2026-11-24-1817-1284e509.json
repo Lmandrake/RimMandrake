@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1817-1284e509",
+ "record_path": "conversations/2026-11-24-1817-1284e509.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:43:26-0800",
+   "seconds": 48.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ce6e2e720839524fc167d7fc0adca86619bd08f811f897f48a9fcd3567f56beb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"3. I ran the settings comparison that L2_tier_live makes, offline. The parent of `3f9fd194ee` is missing exactly that toggle and fails. This clone has no gap across 264 toggles and passes. [measured] `selftest_flowworks_northstar.py` ends with 0 failures.\", \"line\": 189}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks L2_tier_live settings table check\",\n  \"pitLipMeleeDeniedEnabled toggle already fixed\",\n  \"closing redundant List Pipeline ticket\",\n  \"offline verification against parent commit\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 96\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The check is red on the parent of 3f9fd194ee and green now, so other work already fixed this. I'm closing the item with that sha.\",\n   \"line\": 181\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. I closed `RIMMANDRAKE_FIX_SETTINGS_TABLE_MISSES_PITLIPMELEEDENIED_TOGGLE` at `3f9fd194ee` without shaping it, because that commit had already done the work. The close landed as `4a1f3ebbd2`.\",\n   \"line\": 187\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"5. The same class of failure hit twice in two days: `pitSteppedReliefEnabled` on SteveDesktop, then this toggle on Steve2. The offline check O2 catches it (red on the parent), so no new check or ticket was filed. No code was touched and nothing is left open.\",\n   \"line\": 191\n  }\n ],\n \"project_state\": \"The project is operating an automated List Pipeline and FlowWorks test harness across 264 mod settings toggles, with the missing pitLipMeleeDeniedEnabled toggle already fixed in site_spec.py and offline selftests passing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6c1b6b06eb5a79f256c020d61418f204c3e6832ad1bd2dbc91d2d0960fa90362",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "3. I ran the settings comparison that L2_tier_live makes, offline. The parent of `3f9fd194ee` is missing exactly that toggle and fails. This clone has no gap across 264 toggles and passes. [measured] `selftest_flowworks_northstar.py` ends with 0 failures.",
+    "line": 189
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks L2_tier_live settings table check",
+   "pitLipMeleeDeniedEnabled toggle already fixed",
+   "closing redundant List Pipeline ticket",
+   "offline verification against parent commit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 96
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The check is red on the parent of 3f9fd194ee and green now, so other work already fixed this. I'm closing the item with that sha.",
+    "line": 181
+   },
+   {
+    "who": "agent",
+    "text": "1. I closed `RIMMANDRAKE_FIX_SETTINGS_TABLE_MISSES_PITLIPMELEEDENIED_TOGGLE` at `3f9fd194ee` without shaping it, because that commit had already done the work. The close landed as `4a1f3ebbd2`.",
+    "line": 187
+   },
+   {
+    "who": "agent",
+    "text": "5. The same class of failure hit twice in two days: `pitSteppedReliefEnabled` on SteveDesktop, then this toggle on Steve2. The offline check O2 catches it (red on the parent), so no new check or ticket was filed. No code was touched and nothing is left open.",
+    "line": 191
+   }
+  ],
+  "project_state": "The project is operating an automated List Pipeline and FlowWorks test harness across 264 mod settings toggles, with the missing pitLipMeleeDeniedEnabled toggle already fixed in site_spec.py and offline selftests passing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:43:26-0800",
+ "seconds": 48.6,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0331-b995b3e3",
+ "record_path": "conversations/2026-11-25-0331-b995b3e3.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:39:49-0800",
+   "seconds": 85.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "905bd7e809171cc04444da2ab4f7a2a372e8ba46f3c3d00a17b20dd1451dddfc",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Fixing the shared quicktest helper: go to the main menu first and treat a failed start as no map.\", \"line\": 206},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"My path mangling was silly; passing the plain UNC path.\", \"line\": 198},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the canonical-save guard is now proven on a live game, and the item is closed.\", \"line\": 232}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"canonical-save guard live proof\",\n  \"Workshop Pipeline Shape run\",\n  \"quicktest new-game helper bugfix\",\n  \"planted-fault test verification\",\n  \"companion save-state load race\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_CANONICAL_GUARD_LIVE_AFTER_NEXT_DEPLOY.det (your cwd).\",\n  \"line\": 100\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"My path mangling was silly; passing the plain UNC path.\", \"line\": 198},\n  {\"who\": \"agent\", \"text\": \"Red on the planted fault (exit 1), green on the real build (exit 0). Updating the boundary page and checking the item check.\", \"line\": 215},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the canonical-save guard is now proven on a live game, and the item is closed.\", \"line\": 232}\n ],\n \"project_state\": \"The project is running an automated detached-agent Workshop Pipeline with live RimWorld test instances (ArchSmall) and a deployed companion build whose canonical-save guard has now been proven live and closed on origin/main.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5d44465c5236f8403987d63b5560c4c6adfce749826205f9f3803129ca2129b5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Fixing the shared quicktest helper: go to the main menu first and treat a failed start as no map.",
+    "line": 206
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My path mangling was silly; passing the plain UNC path.",
+    "line": 198
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the canonical-save guard is now proven on a live game, and the item is closed.",
+    "line": 232
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "canonical-save guard live proof",
+   "Workshop Pipeline Shape run",
+   "quicktest new-game helper bugfix",
+   "planted-fault test verification",
+   "companion save-state load race"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_CANONICAL_GUARD_LIVE_AFTER_NEXT_DEPLOY.det (your cwd).",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "My path mangling was silly; passing the plain UNC path.",
+    "line": 198
+   },
+   {
+    "who": "agent",
+    "text": "Red on the planted fault (exit 1), green on the real build (exit 0). Updating the boundary page and checking the item check.",
+    "line": 215
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the canonical-save guard is now proven on a live game, and the item is closed.",
+    "line": 232
+   }
+  ],
+  "project_state": "The project is running an automated detached-agent Workshop Pipeline with live RimWorld test instances (ArchSmall) and a deployed companion build whose canonical-save guard has now been proven live and closed on origin/main."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:39:49-0800",
+ "seconds": 85.4,
+ "state": "good"
+}

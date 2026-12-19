@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0108-f07dda5f",
+ "record_path": "conversations/2026-11-25-0108-f07dda5f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:24:21-0800",
+   "seconds": 67.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8cf9f147bd3456ec5f9d1faec38551e60c0735b55a480d48443db515430a1ae6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Item closed and published (`1dfbd29a16`); nothing is left for this run. The report the brief asked for:\", \"line\": 209}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 50,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 50,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Explosive Knockback 0.2.0 closure\",\n  \"Blast show design report\",\n  \"Automated continuation run\",\n  \"Scope ticket verification\",\n  \"Dropping explosion visual mods\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-24 05:06 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_OPEN_KNOCKBACK_ZERO_TWO_BLAST_SHOW_HE_SAID_GET_CREATIVE.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Claiming the item and checking whether the two tickets are already filed; the first command ran past two minutes and is still going in the background.\",\n   \"line\": 197\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Item closed and published (`1dfbd29a16`); nothing is left for this run. The report the brief asked for:\",\n   \"line\": 209\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"12. **Tickets:** both scope tickets were already filed by the preflight steward on 2026-11-24 at 5:04 PM PST, so this run filed nothing. The three polish bars are built under `RIMMANDRAKE_FOLD_KNOCKBACK_POLISH_LINES_INTO_ZERO_TWO_THREE_JUDGED_IN`.\",\n   \"line\": 230\n  }\n ],\n \"project_state\": \"Explosive Knockback 0.1.0 had passed and version 0.2.0 was newly opened and locked at Preflight with 73 bars and a completed blast-show design study, with both follow-up tickets already filed and the opening ledger item now closed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a53269a19ef504f9ed6cabd4eb4dd830d778f2819881cdcf41987276bcc80c97",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Item closed and published (`1dfbd29a16`); nothing is left for this run. The report the brief asked for:",
+    "line": 209
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 50,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback 0.2.0 closure",
+   "Blast show design report",
+   "Automated continuation run",
+   "Scope ticket verification",
+   "Dropping explosion visual mods"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-24 05:06 PM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_OPEN_KNOCKBACK_ZERO_TWO_BLAST_SHOW_HE_SAID_GET_CREATIVE.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claiming the item and checking whether the two tickets are already filed; the first command ran past two minutes and is still going in the background.",
+    "line": 197
+   },
+   {
+    "who": "agent",
+    "text": "Item closed and published (`1dfbd29a16`); nothing is left for this run. The report the brief asked for:",
+    "line": 209
+   },
+   {
+    "who": "agent",
+    "text": "12. **Tickets:** both scope tickets were already filed by the preflight steward on 2026-11-24 at 5:04 PM PST, so this run filed nothing. The three polish bars are built under `RIMMANDRAKE_FOLD_KNOCKBACK_POLISH_LINES_INTO_ZERO_TWO_THREE_JUDGED_IN`.",
+    "line": 230
+   }
+  ],
+  "project_state": "Explosive Knockback 0.1.0 had passed and version 0.2.0 was newly opened and locked at Preflight with 73 bars and a completed blast-show design study, with both follow-up tickets already filed and the opening ledger item now closed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:24:21-0800",
+ "seconds": 67.3,
+ "state": "good"
+}

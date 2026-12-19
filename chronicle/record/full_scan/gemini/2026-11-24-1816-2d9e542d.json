@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1816-2d9e542d",
+ "record_path": "conversations/2026-11-24-1816-2d9e542d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:42:50-0800",
+   "seconds": 72.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6162a6a0e82deadc3578e0fada4eedf0196b10af98dd1720e587cca21d535ab7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"on the full list, an uninstalled mod is now a NOTE unless it is ours, the bridge or Harmony, or a listed mod needs it. L04 follows the same rule. O06 now gives a NOTE when a mod of ours is off the list; it also said NO-GO before. An `--only` run no longer overwrites `last_preflight.json`.\", \"line\": 187},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"5. **Not proven:** a whole full-list preflight reading GREEN, and L04 on a running game, because Pyrelands visit 9 holds ArchBig. `kutte.stairs` is now uninstalled too, so 313 of the 315 would load; that is part 18 of `RIMMANDRAKE_CLEAR_CONDUCTOR_PROMISES_FROM_NOV_24_RUN_END_WAKES`.\", \"line\": 189},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The fix holds: 74 of 74 tests pass, all eight planted faults were caught, and these two checks now read GREEN on the real full list. I'm filing the lesson, publishing, and closing the item.\", \"line\": 178}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"preflight false NO-GO fix\",\n  \"uninstalled mod handling in preflight\",\n  \"launch before preflight verdict\",\n  \"list pipeline Shape-and-do run\",\n  \"preflight bridge selftests and rules\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STOP_LAUNCH_ON_PREFLIGHT_NO_GO_KOTH_RAN_ANYWAY.det (your cwd).\",\n  \"line\": 97\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The fix holds: 74 of 74 tests pass, all eight planted faults were caught, and these two checks now read GREEN on the real full list. I'm filing the lesson, publishing, and closing the item.\", \"line\": 178},\n  {\"who\": \"agent\", \"text\": \"The NO-GO was wrong. `preflight_bridge.py` check O05 refused `koth.isid`, but the game drops a listed mod that isn't installed, and that run loaded the other 314.\", \"line\": 185},\n  {\"who\": \"agent\", \"text\": \"5. **Not proven:** a whole full-list preflight reading GREEN, and L04 on a running game, because Pyrelands visit 9 holds ArchBig. `kutte.stairs` is now uninstalled too, so 313 of the 315 would load; that is part 18 of `RIMMANDRAKE_CLEAR_CONDUCTOR_PROMISES_FROM_NOV_24_RUN_END_WAKES`.\", \"line\": 189}\n ],\n \"project_state\": \"The project's autonomous multi-agent pipeline is running detached maintenance tasks to harden its preflight and launch tooling while live mod test runs like Pyrelands visit 9 occupy ArchBig on a 315-mod list.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0ba6a4351a85f549e2494ec8f5fd9d2ec8737dc12781ba138361a5ed09ff422d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "on the full list, an uninstalled mod is now a NOTE unless it is ours, the bridge or Harmony, or a listed mod needs it. L04 follows the same rule. O06 now gives a NOTE when a mod of ours is off the list; it also said NO-GO before. An `--only` run no longer overwrites `last_preflight.json`.",
+    "line": 187
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "5. **Not proven:** a whole full-list preflight reading GREEN, and L04 on a running game, because Pyrelands visit 9 holds ArchBig. `kutte.stairs` is now uninstalled too, so 313 of the 315 would load; that is part 18 of `RIMMANDRAKE_CLEAR_CONDUCTOR_PROMISES_FROM_NOV_24_RUN_END_WAKES`.",
+    "line": 189
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The fix holds: 74 of 74 tests pass, all eight planted faults were caught, and these two checks now read GREEN on the real full list. I'm filing the lesson, publishing, and closing the item.",
+    "line": 178
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "preflight false NO-GO fix",
+   "uninstalled mod handling in preflight",
+   "launch before preflight verdict",
+   "list pipeline Shape-and-do run",
+   "preflight bridge selftests and rules"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STOP_LAUNCH_ON_PREFLIGHT_NO_GO_KOTH_RAN_ANYWAY.det (your cwd).",
+   "line": 97
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The fix holds: 74 of 74 tests pass, all eight planted faults were caught, and these two checks now read GREEN on the real full list. I'm filing the lesson, publishing, and closing the item.",
+    "line": 178
+   },
+   {
+    "who": "agent",
+    "text": "The NO-GO was wrong. `preflight_bridge.py` check O05 refused `koth.isid`, but the game drops a listed mod that isn't installed, and that run loaded the other 314.",
+    "line": 185
+   },
+   {
+    "who": "agent",
+    "text": "5. **Not proven:** a whole full-list preflight reading GREEN, and L04 on a running game, because Pyrelands visit 9 holds ArchBig. `kutte.stairs` is now uninstalled too, so 313 of the 315 would load; that is part 18 of `RIMMANDRAKE_CLEAR_CONDUCTOR_PROMISES_FROM_NOV_24_RUN_END_WAKES`.",
+    "line": 189
+   }
+  ],
+  "project_state": "The project's autonomous multi-agent pipeline is running detached maintenance tasks to harden its preflight and launch tooling while live mod test runs like Pyrelands visit 9 occupy ArchBig on a 315-mod list."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:42:50-0800",
+ "seconds": 72.7,
+ "state": "good"
+}

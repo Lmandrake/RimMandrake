@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1839-da09cb5a",
+ "record_path": "conversations/2026-11-24-1839-da09cb5a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:47:13-0800",
+   "seconds": 91.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e36070ed7fa9b59d5588677bae4432dd4cd0f805cae572527ce6f83e81cdd8d2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"3. I repaired the other four: a dead page path, the 8:22 PM review stop still named as standing after his card of 2026-11-23 ended it, an ambiguous owner-hold line, and an \\\"Owed\\\" bullet with no item. Session four had already fixed the stale line from the maturation-spec rewrite.\", \"line\": 213},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"4. All 13 tests whose code names the file pass [measured]. Two had failed, and their causes are fixed: `selftest_conductor_authority.py` and `case_four_rules_two_looks.py`. `whole_read_check.py` is new, and its seven planted cases pass.\", \"line\": 214}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"standing_rulings.md rewrite audit\",\n  \"standing rules discrepancy repairs\",\n  \"rule-doc selftest fixes\",\n  \"whole-read outcome check script\",\n  \"List Pipeline detached Shape run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The only ## Lukas turn is an automated launch brief: \\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\"\",\n  \"line\": 96\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I am reading the finished file against its parent, one section at a time. The tests that read the file have run once: 19 pass and 4 fail.\",\n   \"line\": 177\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The reading is done: every owner quote survives. Now I am fixing the dead pointers, the stale lines and the red tests.\",\n   \"line\": 191\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. `RIMMANDRAKE_READ_STANDING_RULINGS_ONCE_WHOLE_AFTER_FIVE_REWRITES` was shaped into 4 parts (small), done and closed at `736da5318645`. The item's outcome check holds [measured].\",\n   \"line\": 211\n  }\n ],\n \"project_state\": \"The project's autonomous List Pipeline is actively auditing and repairing its own rules documentation after a five-session rewrite of standing_rulings.md—whose full comparison table, repairs, and 13 code-referencing tests now pass—while some unrelated calibration tests remain red and no agent has yet been tested working from the new text.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "11c85b4bb07f5e82e65f62aef6f54f81847f70b3ab62277585fdf2ec8f56dd98",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "3. I repaired the other four: a dead page path, the 8:22 PM review stop still named as standing after his card of 2026-11-23 ended it, an ambiguous owner-hold line, and an \"Owed\" bullet with no item. Session four had already fixed the stale line from the maturation-spec rewrite.",
+    "line": 213
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "4. All 13 tests whose code names the file pass [measured]. Two had failed, and their causes are fixed: `selftest_conductor_authority.py` and `case_four_rules_two_looks.py`. `whole_read_check.py` is new, and its seven planted cases pass.",
+    "line": 214
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "standing_rulings.md rewrite audit",
+   "standing rules discrepancy repairs",
+   "rule-doc selftest fixes",
+   "whole-read outcome check script",
+   "List Pipeline detached Shape run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only ## Lukas turn is an automated launch brief: \"You are a DETACHED helper: you run in your own systemd unit, outside any window\"",
+   "line": 96
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I am reading the finished file against its parent, one section at a time. The tests that read the file have run once: 19 pass and 4 fail.",
+    "line": 177
+   },
+   {
+    "who": "agent",
+    "text": "The reading is done: every owner quote survives. Now I am fixing the dead pointers, the stale lines and the red tests.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "1. `RIMMANDRAKE_READ_STANDING_RULINGS_ONCE_WHOLE_AFTER_FIVE_REWRITES` was shaped into 4 parts (small), done and closed at `736da5318645`. The item's outcome check holds [measured].",
+    "line": 211
+   }
+  ],
+  "project_state": "The project's autonomous List Pipeline is actively auditing and repairing its own rules documentation after a five-session rewrite of standing_rulings.md—whose full comparison table, repairs, and 13 code-referencing tests now pass—while some unrelated calibration tests remain red and no agent has yet been tested working from the new text."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:47:13-0800",
+ "seconds": 91.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-2225-66268086",
+ "record_path": "conversations/2026-11-24-2225-66268086.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:06:58-0800",
+   "seconds": 60.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5b2cfb0cfd95bdd5108204719575a0b675e46c25b2f1de31a1b18257c0bfeb94",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"4. **Corrected:** visit 7's `rows.jsonl`, `strange.jsonl` and `SUMMARY.md`, plus the walk brief. The scene code is unchanged, because the bar is already decided by later passes. A one-line note on reading pad C earlier is on `polish.md`.\", \"line\": 208},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A leftover background search was stopped at its time limit.\", \"line\": 224},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The item is closed at `cf9f5c640b8a`, and its outcome check holds. I used the recorded evidence, the site save and the code, and ran no live game.\", \"line\": 203}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands control pad burn investigation\",\n  \"visit 7 apparatus fault classification\",\n  \"List Pipeline Shape run\",\n  \"lone fire switches code check\",\n  \"missing weather lock lesson\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are program-generated: a detached List Pipeline Shape brief and a background task-notification.\",\n  \"line\": 96\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Start has landed. I'm now tracing what could have lit pad C at tick 413443: the first row's code, the save it ran on, and the later visits' runs.\",\n   \"line\": 177\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **Class:** the visit 7 run is APPARATUS FAULT, written as `classed` on its row. `live_kinds` now reads `sc_burn_compounds` as passing with nothing held. [measured] Pad C's stamp (tick 413443) is about 68,000 ticks older than the row's staging. The scene never fenced pad C or read it first.\",\n   \"line\": 205\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"That search also scanned from `/`, which your rules say not to do; I should have limited it to the known save folders.\",\n   \"line\": 224\n  }\n ],\n \"project_state\": \"The RimMandrake project is running an automated List Pipeline with detached helper agents auditing in-game Pyrelands test evidence, and visit 7's unresolved control-pad burn anomaly has been classed as an apparatus fault so sc_burn_compounds now reads as passing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c8b75e63cacfb45fa308696553b50bf342357d6fa4406dd6fd8736730c371e4a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "4. **Corrected:** visit 7's `rows.jsonl`, `strange.jsonl` and `SUMMARY.md`, plus the walk brief. The scene code is unchanged, because the bar is already decided by later passes. A one-line note on reading pad C earlier is on `polish.md`.",
+    "line": 208
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A leftover background search was stopped at its time limit.",
+    "line": 224
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The item is closed at `cf9f5c640b8a`, and its outcome check holds. I used the recorded evidence, the site save and the code, and ran no live game.",
+    "line": 203
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands control pad burn investigation",
+   "visit 7 apparatus fault classification",
+   "List Pipeline Shape run",
+   "lone fire switches code check",
+   "missing weather lock lesson"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-generated: a detached List Pipeline Shape brief and a background task-notification.",
+   "line": 96
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Start has landed. I'm now tracing what could have lit pad C at tick 413443: the first row's code, the save it ran on, and the later visits' runs.",
+    "line": 177
+   },
+   {
+    "who": "agent",
+    "text": "1. **Class:** the visit 7 run is APPARATUS FAULT, written as `classed` on its row. `live_kinds` now reads `sc_burn_compounds` as passing with nothing held. [measured] Pad C's stamp (tick 413443) is about 68,000 ticks older than the row's staging. The scene never fenced pad C or read it first.",
+    "line": 205
+   },
+   {
+    "who": "agent",
+    "text": "That search also scanned from `/`, which your rules say not to do; I should have limited it to the known save folders.",
+    "line": 224
+   }
+  ],
+  "project_state": "The RimMandrake project is running an automated List Pipeline with detached helper agents auditing in-game Pyrelands test evidence, and visit 7's unresolved control-pad burn anomaly has been classed as an apparatus fault so sc_burn_compounds now reads as passing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:06:58-0800",
+ "seconds": 60.1,
+ "state": "good"
+}

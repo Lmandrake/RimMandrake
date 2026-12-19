@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-25-0126-e7a32edf",
+ "record_path": "conversations/2026-11-25-0126-e7a32edf.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T05:25:51-0800",
+   "seconds": 53.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "153a7b588808a0ca24d599b4b1feccd6b2cf255eafd04f4d470b4614d4949b1c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Fixed the item's stale dependency lines; now landing that and writing the three-part split.\",\n      \"line\": 245\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"4. **Open snag:** the instruments ticket that blocked this item is done, but the start check still reads its block note as open. It doesn't stop anything yet. I found no verb that clears an item's block (`cli.py unblock` does something else), so I recorded it in the state note.\",\n      \"line\": 263\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"5. **Published:** the shape at `7c168e65a3` and the state note at `1c723f113a`. Next, a Work run builds the random-state write-back and the step mode in C#, then the comparison tool and its selftest, then runs the 20 live runs on a free game.\",\n      \"line\": 264\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Shaping Bridge v2 comparison ticket\",\n    \"PLAY speeds versus paused STEP\",\n    \"Random-state write-back gap\",\n    \"Fixing stale ticket dependency prose\",\n    \"Unresolved ledger block snag\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_MEASURE_PLAY_AGAINST_PAUSED_STEP_NEVER_COMPARED.det (your cwd).\",\n    \"line\": 157\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I shaped `RIMMANDRAKE_MEASURE_PLAY_AGAINST_PAUSED_STEP_NEVER_COMPARED` as **large**, so I did not build it in this run. The lane will give it its own Work runs.\",\n      \"line\": 255\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"4. **Open snag:** the instruments ticket that blocked this item is done, but the start check still reads its block note as open. It doesn't stop anything yet. I found no verb that clears an item's block (`cli.py unblock` does something else), so I recorded it in the state note.\",\n      \"line\": 263\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"5. **Published:** the shape at `7c168e65a3` and the state note at `1c723f113a`. Next, a Work run builds the random-state write-back and the step mode in C#, then the comparison tool and its selftest, then runs the 20 live runs on a free game.\",\n      \"line\": 264\n    }\n  ],\n  \"project_state\": \"Bridge v2 has finished its instruments ticket and is running an automated Shape pipeline that has just split the PLAY-vs-STEP measurement ticket into three outcome-checked parts ready for Work runs, with C# random-state write-back, paused step mode, and 20 live runs still to be built and executed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8228194a012ee084b173bc1f59d0c128d12c26d33aa05c44fa5fbbc7e0986e75",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Fixed the item's stale dependency lines; now landing that and writing the three-part split.",
+    "line": 245
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "4. **Open snag:** the instruments ticket that blocked this item is done, but the start check still reads its block note as open. It doesn't stop anything yet. I found no verb that clears an item's block (`cli.py unblock` does something else), so I recorded it in the state note.",
+    "line": 263
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "5. **Published:** the shape at `7c168e65a3` and the state note at `1c723f113a`. Next, a Work run builds the random-state write-back and the step mode in C#, then the comparison tool and its selftest, then runs the 20 live runs on a free game.",
+    "line": 264
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Shaping Bridge v2 comparison ticket",
+   "PLAY speeds versus paused STEP",
+   "Random-state write-back gap",
+   "Fixing stale ticket dependency prose",
+   "Unresolved ledger block snag"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_MEASURE_PLAY_AGAINST_PAUSED_STEP_NEVER_COMPARED.det (your cwd).",
+   "line": 157
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I shaped `RIMMANDRAKE_MEASURE_PLAY_AGAINST_PAUSED_STEP_NEVER_COMPARED` as **large**, so I did not build it in this run. The lane will give it its own Work runs.",
+    "line": 255
+   },
+   {
+    "who": "agent",
+    "text": "4. **Open snag:** the instruments ticket that blocked this item is done, but the start check still reads its block note as open. It doesn't stop anything yet. I found no verb that clears an item's block (`cli.py unblock` does something else), so I recorded it in the state note.",
+    "line": 263
+   },
+   {
+    "who": "agent",
+    "text": "5. **Published:** the shape at `7c168e65a3` and the state note at `1c723f113a`. Next, a Work run builds the random-state write-back and the step mode in C#, then the comparison tool and its selftest, then runs the 20 live runs on a free game.",
+    "line": 264
+   }
+  ],
+  "project_state": "Bridge v2 has finished its instruments ticket and is running an automated Shape pipeline that has just split the PLAY-vs-STEP measurement ticket into three outcome-checked parts ready for Work runs, with C# random-state write-back, paused step mode, and 20 live runs still to be built and executed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T05:25:51-0800",
+ "seconds": 53.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-24-1952-04c0094c",
+ "record_path": "conversations/2026-11-24-1952-04c0094c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T04:56:20-0800",
+   "seconds": 58.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f48eb38eb6c28e62277158a726e6de8dabb000ef41c130b3c4342b77c674e4ce",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"ExplosiveKnockback reached Walk brief (Stage 7) at 11:41 AM PST. Its next run, the fresh reader who writes the second walk brief, is refused because the mod has used 12 of 12 steward runs at 0.1.0.\",\n      \"line\": 255\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Operations incident revisit\",\n    \"Maturation pause on steward run limit\",\n    \"ExplosiveKnockback and Pyrelands steward caps\",\n    \"Conductor proposal to raise run limit\",\n    \"Incident ack and trigger line update\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795549909]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"`status.json` and the tick both still read paused 1, so that \\\"now 0\\\" was an older reading. Next I'll set the ack's recovery time to match the plan and publish the ledger note.\",\n      \"line\": 246\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The incident `maturation-20261121225203` is not fixed. I acked it until 6:00 AM PST Wed with a new plan and trigger line, and rewrote the owner's line.\",\n      \"line\": 253\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Handed up:** raising the limit is a loosening, so it goes to the Conductor. The proposal is `OP-20261124T1954Z`, an owner-only file, with a note on `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`. It also says that the settings name no danger for this limit. The obvious answer is the raise.\",\n      \"line\": 257\n    }\n  ],\n  \"project_state\": \"The automated RimFlow maturation pipeline is paused on ExplosiveKnockback (with Pyrelands one run away from pausing) after hitting its 12-run steward limit, two overdue Conductor hand-acts remain open, and Operations has re-acked the incident while escalating a proposal to raise the limit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e447c19ca0f2bcee82caaf4368710efe608da690d5578c195f3a074ec2c4f716",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "ExplosiveKnockback reached Walk brief (Stage 7) at 11:41 AM PST. Its next run, the fresh reader who writes the second walk brief, is refused because the mod has used 12 of 12 steward runs at 0.1.0.",
+    "line": 255
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations incident revisit",
+   "Maturation pause on steward run limit",
+   "ExplosiveKnockback and Pyrelands steward caps",
+   "Conductor proposal to raise run limit",
+   "Incident ack and trigger line update"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795549909]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "`status.json` and the tick both still read paused 1, so that \"now 0\" was an older reading. Next I'll set the ack's recovery time to match the plan and publish the ledger note.",
+    "line": 246
+   },
+   {
+    "who": "agent",
+    "text": "The incident `maturation-20261121225203` is not fixed. I acked it until 6:00 AM PST Wed with a new plan and trigger line, and rewrote the owner's line.",
+    "line": 253
+   },
+   {
+    "who": "agent",
+    "text": "- **Handed up:** raising the limit is a loosening, so it goes to the Conductor. The proposal is `OP-20261124T1954Z`, an owner-only file, with a note on `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`. It also says that the settings name no danger for this limit. The obvious answer is the raise.",
+    "line": 257
+   }
+  ],
+  "project_state": "The automated RimFlow maturation pipeline is paused on ExplosiveKnockback (with Pyrelands one run away from pausing) after hitting its 12-run steward limit, two overdue Conductor hand-acts remain open, and Operations has re-acked the incident while escalating a proposal to raise the limit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T04:56:20-0800",
+ "seconds": 58.2,
+ "state": "good"
+}
