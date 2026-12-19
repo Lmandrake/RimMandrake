@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import wave
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -46,6 +47,7 @@ HAND_XML = """<?xml version="1.0" encoding="utf-8"?>
       <li><grains><li Class="AudioGrain_Clip"><clipPath>Pawn/Tail</clipPath></li></grains></li></subSounds>
   </SoundDef>
   <SoundDef Abstract="True"><defName>RT_Base</defName></SoundDef>
+  <!-- <SoundDef><defName>RT_Commented</defName></SoundDef> -->
 </Defs>
 """
 
@@ -263,16 +265,25 @@ def t_publish_writes_the_lock():
     fx = Fx()
     try:
         basic(fx)
+        rc, out = cli("need", "add", "RT_Slash", "--mod", "src/RimTest/ModB/", "--desc", "blaster -- heavy")
+        assert rc == 0 and fx.need("RT_Slash")["mod"] == "src/RimTest/ModB", (rc, out)
+        rc, out = cli("lock", "RT_Slash", fx.sha(fx.f2)[:8], "--why", "test")
+        assert rc == 0, out
         rc, out = cli("publish", "--apply")
         sid = fx.sha(fx.f1)
         m = fx.repo / "src/RimTest/ModB"
         clip = m / f"Sounds/SoundRoster/RT_New/RT_New_{sid[:8]}.wav"
         doc = m / "Defs/SoundDefs/SoundRoster/RT_New.xml"
-        assert rc == 0 and clip.is_file() and fx.sha(clip) == sid and doc.is_file(), out
+        doc_slash = m / "Defs/SoundDefs/SoundRoster/RT_Slash.xml"
+        assert rc == 0 and clip.is_file() and fx.sha(clip) == sid and doc.is_file() and doc_slash.is_file(), out
+        assert ET.parse(doc).findtext("SoundDef/defName") == "RT_New"
+        assert ET.parse(doc_slash).findtext("SoundDef/defName") == "RT_Slash"
         t = doc.read_text()
         assert "<defName>RT_New</defName>" in t and f"<clipPath>SoundRoster/RT_New/RT_New_{sid[:8]}</clipPath>" in t
         rc, out = cli("publish", "--apply")
-        assert rc == 0 and out[-1].startswith("publish: 0 file(s)"), out
+        assert rc == 0 and out[-1].startswith("publish: 0 file(s)") and doc_slash.is_file(), out
+        rc, out = cli("need", "set", "RT_Slash", "mod=/tmp")
+        assert rc == 2 and "NO MOD" in out[0], out
     finally:
         fx.done()
 
@@ -341,11 +352,17 @@ def t_publish_refuses_clash():
         basic(fx)
         cli("need", "add", "RT_Hand_Call", "--mod", "src/RimTest/ModB")
         cli("lock", "RT_Hand_Call", fx.f2, "--origin", "generated")
+        for ok_id in ("RT_Base", "RT_Commented"):
+            cli("need", "add", ok_id, "--mod", "src/RimTest/ModB")
+            cli("lock", ok_id, fx.sha(fx.f2)[:8])
         rc, out = cli("publish", "--apply")
         assert rc == 1 and any(x.startswith("CLASH RT_Hand_Call src/RimTest/ModA/Defs/SoundDefs/Hand.xml") for x in out)
+        assert not any("CLASH RT_Base" in x or "CLASH RT_Commented" in x for x in out), out
         b = fx.repo / "src/RimTest/ModB"
         assert not (b / "Defs/SoundDefs/SoundRoster/RT_Hand_Call.xml").exists()
         assert (b / "Defs/SoundDefs/SoundRoster/RT_New.xml").is_file()
+        assert (b / "Defs/SoundDefs/SoundRoster/RT_Base.xml").is_file()
+        assert (b / "Defs/SoundDefs/SoundRoster/RT_Commented.xml").is_file()
     finally:
         fx.done()
 
@@ -354,11 +371,27 @@ def t_no_bytes_named():
     fx = Fx()
     try:
         basic(fx)
-        sid = fx.sha(fx.f1)
-        (fx.tmp / "store" / sid[:2] / f"{sid}.wav").unlink()
+        sid1, sid2 = fx.sha(fx.f1), fx.sha(fx.f2)
+        assert cli("publish", "--apply")[0] == 0
+        # Bytes missing from store, still in the mod's published file -> publish succeeds
+        (fx.tmp / "store" / sid1[:2] / f"{sid1}.wav").unlink()
         rc, out = cli("publish", "--apply")
-        assert rc == 1 and f"NOBYTES RT_New {sid[:8]}" in out, out
-        assert not (fx.repo / "src/RimTest/ModB/Sounds/SoundRoster").exists()
+        assert rc == 0 and not any(x.startswith("NOBYTES") for x in out), out
+        # Lock to another sample whose bytes are missing -> NOBYTES, existing published files stay intact
+        m = fx.repo / "src/RimTest/ModB"
+        old_clip = m / f"Sounds/SoundRoster/RT_New/RT_New_{sid1[:8]}.wav"
+        old_doc = m / "Defs/SoundDefs/SoundRoster/RT_New.xml"
+        cli("lock", "RT_New", sid2[:8])
+        (fx.tmp / "store" / sid2[:2] / f"{sid2}.wav").unlink()
+        rc, out = cli("publish", "--apply")
+        assert rc == 1 and f"NOBYTES RT_New {sid2[:8]}" in out, out
+        assert old_clip.is_file() and old_doc.is_file(), "NOBYTES removed existing published files"
+        # Unpublished need with missing bytes -> NOBYTES, nothing written for it
+        cli("need", "add", "RT_Unpub", "--mod", "src/RimTest/ModB")
+        cli("lock", "RT_Unpub", sid2[:8])
+        rc, out = cli("publish", "--apply")
+        assert rc == 1 and f"NOBYTES RT_Unpub {sid2[:8]}" in out, out
+        assert not (m / "Defs/SoundDefs/SoundRoster/RT_Unpub.xml").exists()
     finally:
         fx.done()
 
@@ -383,17 +416,24 @@ def t_check_finds_faults():
         rc, out = cli("check")
         assert rc == 1 and any(x.startswith("UNPUBLISHED src/RimTest/ModB/") for x in out), out
         cli("publish", "--apply")
+        # Unlocked sample without store bytes is counted, not listed as a fault
+        sid2 = fx.sha(fx.f2)
+        (fx.tmp / "store" / sid2[:2] / f"{sid2}.wav").unlink()
         rc, out = cli("check")
-        assert rc == 0 and out[-1].startswith("check: 0 fault(s)"), out
+        assert rc == 0 and out[-1].startswith("check: 0 fault(s)") and "1 without bytes" in out[-1], out
         stray = fx.repo / "src/RimTest/ModB/Patches/SoundRoster/RT_X.xml"
         stray.parent.mkdir(parents=True)
         stray.write_text("<Patch/>")
         p = fx.db / "needs/RT_New.json"
         n = json.loads(p.read_text())
+        n["cands"].append("1" * 64)
         n["lock"] = ["0" * 64]
         p.write_text(json.dumps(n))
+        p.rename(fx.db / "needs/RT_WrongName.json")
         rc, out = cli("check")
         assert rc == 1 and any(x.startswith("LOCK NOT CAND RT_New 00000000") for x in out), out
+        assert any(x.startswith("NO SAMPLE RT_New 11111111") for x in out), out
+        assert any(x.startswith("FILE NAME RT_WrongName.json holds id RT_New") for x in out), out
         assert any(x.startswith("STRAY src/RimTest/ModB/Patches/SoundRoster/RT_X.xml") for x in out), out
     finally:
         fx.done()

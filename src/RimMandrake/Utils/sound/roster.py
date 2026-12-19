@@ -353,13 +353,26 @@ class Roster:
         self.touch(nid)
         return n
 
+    def _norm_mod(self, mod: str) -> str:
+        if not mod:
+            return ""
+        repo = self.repo.resolve()
+        p = (self.repo / mod.replace("\\", "/")).resolve()
+        try:
+            rel = p.relative_to(repo).as_posix()
+        except ValueError:
+            rel = ""
+        if not rel or rel == "." or not p.is_dir():
+            raise Refused(f"NO MOD {mod} (a repo path such as src/RimStarWars/Droidworks)")
+        return rel
+
     def _check_fields(self, n):
         if n["kind"] not in KINDS:
             raise Refused(f"BAD KIND {n['kind']} ({' '.join(KINDS)})")
         if n["home"] not in HOMES:
             raise Refused(f"BAD HOME {n['home']} ({' '.join(HOMES)})")
-        if n["mod"] and not (self.repo / n["mod"]).is_dir():
-            raise Refused(f"NO MOD {n['mod']} (a repo path such as src/RimStarWars/Droidworks)")
+        if n["mod"]:
+            n["mod"] = self._norm_mod(n["mod"])
 
     def need_set(self, nid, pairs):
         n = self.need(nid)
@@ -437,7 +450,7 @@ class Roster:
     def hand_index(self) -> dict:
         """defName -> repo path of every hand-written SoundDef under src/ (roster output excluded)."""
         if self._hand_index is None:
-            idx, rx = {}, re.compile(r"<SoundDef\b[^>]*>(.*?)</SoundDef>", re.S)
+            idx = {}
             for p in sorted((self.repo / "src").glob("*/*/Defs/**/*.xml")):
                 if p.parent.name == GEN:
                     continue
@@ -445,11 +458,18 @@ class Roster:
                     t = p.read_text(encoding="utf-8", errors="replace")
                 except OSError:
                     continue
-                if "<SoundDef" in t:
-                    for m in rx.finditer(t):
-                        d = re.search(r"<defName>\s*([^<\s]+)\s*</defName>", m.group(1))
-                        if d:
-                            idx.setdefault(d.group(1), str(p.relative_to(self.repo)))
+                if "<SoundDef" not in t:
+                    continue
+                try:
+                    root = ET.fromstring(t)
+                except ET.ParseError:
+                    continue
+                for el in root:
+                    if el.tag != "SoundDef" or el.get("Abstract", "").lower() == "true":
+                        continue
+                    name = (el.findtext("defName") or "").strip()
+                    if name:
+                        idx.setdefault(name, p.relative_to(self.repo).as_posix())
             self._hand_index = idx
         return self._hand_index
 
@@ -498,7 +518,7 @@ class Roster:
         sub = {k: v for k, v in p.items() if k not in SOUNDDEF_FIELDS}
         e = html.escape
         lines = ['<?xml version="1.0" encoding="utf-8"?>', HEADER, "<Defs>"]
-        lines += [f"  <!-- {e(n['desc'])} -->"] if n.get("desc") else []
+        lines += [f"  <!-- {re.sub(r'-{2,}', '-', e(n['desc']))} -->"] if n.get("desc") else []
         lines += ["  <SoundDef>", f"    <defName>{n['id']}</defName>"]
         lines += [f"    <{k}>{e(str(top[k]))}</{k}>" for k in sorted(top)]
         lines += ["    <subSounds>", "      <li>", "        <grains>"] + self.grains_xml(n, 10) + ["        </grains>"]
@@ -678,10 +698,12 @@ class Roster:
         """Import every SoundDef under d/Defs; -> (lines, counts)."""
         d = Path(d).resolve()
         try:
-            in_repo = str(d.relative_to(self.repo.resolve()))
+            in_repo = d.relative_to(self.repo.resolve()).as_posix()
+            if in_repo == ".":
+                in_repo = None
         except ValueError:
             in_repo = None
-        mod_rel = mod if mod is not None else (in_repo or "")
+        mod_rel = self._norm_mod(mod) if mod is not None else (in_repo or "")
         home = home or ("hand" if in_repo else "roster")
         label = source_label or in_repo or str(d)
         counts = dict(defs=0, new_needs=0, new_cands=0, locks=0, vanilla=0)
