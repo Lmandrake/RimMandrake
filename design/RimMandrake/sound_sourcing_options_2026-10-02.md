@@ -2,6 +2,13 @@
 
 # Sound sourcing options (SOUND_SOURCING_ROUTE_1) — 2026-10-02
 
+**Ruled 2026-12-19 1:22 PM PST (owner, typed): "The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is. We would only generate new ones if we need more than we currently have. We should also allow the generators to remix the authentic samples as part of their generation. We don't have to generate from scratch. This is particularly important for the Jawa and Tusken Raider noises where the generators aren't up to snuff yet. Please rewrite those instructions to make it explicitly clear that it IS ok to use any of the sound samples we own in the generation of new ones."** So it IS ok to use any
+sound sample we own in making new sounds: `D:\Luke\sounds`, the droid reference sets, the Armoury blasters, Sonniss
+and Kenney material, cut, layered, remixed or whole. An original sample that does the job is used as-is; a sound is
+generated only where we need more than we have. Every "reference only", "never copy" and "never ship" line below that
+names a sample we own is replaced by this ruling. Whether a public Workshop release may carry ripped or commercial clips
+is not part of the ruling: it is the open question in `design/SOUND_ARCHIVE_LUKE_SOUNDS.md`.
+
 **Ruled 2026-10-03 (owner, typed): vanilla sounds ship as final for now, no retuning; sound work has not
 started.** No audio item is stalled on sourcing (`SOUND_SOURCING_ROUTE_1` dropped; `infrastructure/agents/FOUNDRY.md`
 "Audio"). The research below is for when sound work begins.
@@ -52,8 +59,8 @@ starting one.
 | `codex.exe` (Windows, sandbox-bin) | features list has `image_generation` only; **no audio generation** |
 | Gemini CLI | **not installed** |
 | `src/RimMandrake/Utils/` | `extract_mlie_sounds.py` (UnityPy donor extraction), `selftest_sound_paths.py` (clipPath guard), `build_jawavoice.py` + `jawavoice/` (Jawa speech, not SFX) |
-| `D:\Luke\sounds\` | owner's personal collection, ~10.5k files (inventory in MandrakeAudio `research/local_collection_inventory.md`): commercial music and ripped game audio (AVP, Stargate, Mass Effect …). ⛔ **Reference only — not redistributable** |
-| `MandrakeAudio\library\droid_sources\`, `reference\` | copyrighted R2-D2 / film reference clips. ⛔ **Reference only** |
+| `D:\Luke\sounds\` | owner's personal collection, ~10.5k files (inventory in MandrakeAudio `research/local_collection_inventory.md`): commercial music and ripped game audio (AVP, Stargate, Mass Effect …). Usable as-is and in generation (ruling of 2026-12-19); public-release licence open |
+| `MandrakeAudio\library\droid_sources\`, `reference\` | copyrighted R2-D2 / film reference clips. Usable as-is and in generation (ruling of 2026-12-19) |
 
 ⚠️ Risks to flag, not run: Stable Audio Open inference is local GPU ML. Heavy ML inside this seat's
 cgroup has killed the window before (memory note `heavy-ml-in-seat-cgroup-kills-window`), and the
@@ -92,7 +99,7 @@ needs a reason.
     as they come (although … may be sold as incorporated into the licensee project)", and the licence
     has a **NO AI TRAINING OR USAGE** clause. Fit: **good but not CC0.** Shipping a clip inside a mod is
     "incorporated", and the mod is free. The grey edge is Valve's re-licence grant on a loose `.ogg`.
-    ⇒ **Ship Sonniss material processed or layered, never byte-identical**, and never feed it to an AI
+    ⇒ Sonniss material may ship as-is or remixed (ruling of 2026-12-19); its licence still bars feeding it to an AI
     model (no Stable Audio audio-to-audio on Sonniss input).
   - **Kenney audio**, **already on disk** (786 files). CC0 1.0 (https://kenney.nl/assets/category:Audio).
     Fit: perfect. Thin on creature and ambient material, strong on impacts, UI and sci-fi blips.
@@ -191,8 +198,9 @@ exactly this), with one AI route admitted only for creature calls.**
 4. **Provenance is part of the deliverable:** each mod with owned audio ships a `Sounds/CREDITS.md`
    (clip → sources → licence → URL). CC0 and Sonniss need no credit, but recording them is how we
    answer a takedown. CC BY sources are credited in the mod description.
-5. ⛔ Never ship: a ripped Ludeon clip, anything from `D:\Luke\sounds\`, the droid reference sets,
-   AudioCraft output, free-tier ElevenLabs output, or an unprocessed Sonniss file.
+5. Reference a vanilla Ludeon clip by its `clipPath`; never extract a packed one into a mod folder. Never ship
+   AudioCraft output or free-tier ElevenLabs output. Samples we own (`D:\Luke\sounds\`, the droid reference sets,
+   Sonniss) may be used as-is or remixed (ruling of 2026-12-19).
 
 This answers the four-option Q1 in the Cauldron spec. It is that spec's option 4 ("build a small sound
 pipeline once"), and it turns out to be about half built already.

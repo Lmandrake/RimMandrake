@@ -35,9 +35,14 @@ XML unless a line says otherwise. Nothing here was heard: "has sound" means a de
   voices, ambient scifi settings, alien landscapes, and if at all possible... Jawa chatter!). But at first we're
   focusing on the droid voices." (`~/dev/MandrakeAudio/research/2026-11-09_gpt_ten_experiments_prompt.md:9-12`)
 - 2026-11-09, canon Star Wars audio may be a reference and may ship in the Star Wars tiers
-  (`~/dev/MandrakeAudio/research/2026-11-09_gpt_review_prompt.md:25-27`). The sourcing page's hard rules still hold:
-  loose `.ogg` must be redistributable on the Workshop, packed vanilla clips are never extracted, and the owner's
-  `D:\Luke\sounds` collection and the droid corpus are reference only (`design/RimMandrake/sound_sourcing_options_2026-10-02.md`).
+  (`~/dev/MandrakeAudio/research/2026-11-09_gpt_review_prompt.md:25-27`). A packed vanilla clip is referenced by its
+  `clipPath`, never extracted (`design/RimMandrake/sound_sourcing_options_2026-10-02.md`).
+- 2026-12-19 1:22 PM PST, the owner: "The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is. We would only generate new ones if we need more than we currently have. We should also allow the generators to remix the authentic samples as part of their generation. We don't have to generate from scratch. This is particularly important for the Jawa and Tusken Raider noises where the generators aren't up to snuff yet. Please rewrite those instructions to make it explicitly clear that it IS ok to use any of the sound samples we own in the generation of new ones." So it IS ok to use any sound sample we own (the
+  `D:\Luke\sounds` archive, the droid corpus, the Armoury blasters, his voice takes) in making new sounds, cut,
+  layered, remixed or whole; an original sample that does the job is used as-is, and a sound is generated only where
+  we need more than we have. This replaces the sourcing page's old "reference only" rule for the archive and the
+  droid corpus. Whether a public Workshop release may carry ripped or commercial clips is not part of this ruling: it
+  is the open question in `design/SOUND_ARCHIVE_LUKE_SOUNDS.md`.
 - 2026-12-01 18:41Z, droids first sound like Star Wars droids, "LONG before we make any emotional language or agreed upon
   meanings".
 - 2026-12-07 18:34Z: "Gemini is uniquely able to interact with audio files. It has the ability to natively LISTEN to
@@ -292,7 +297,9 @@ Other creature wishes: the Ikee pet "a tiny, wrong sound" (`design/V2_DREAMS.md:
 ### B8. Combat
 
 - Blasters, lightsabers and ship weapons exist in the Armoury donor set (KotOR, staged for retirement). Owner goal:
-  "weapons, explosions". No owned weapon sound exists.
+  "weapons, explosions". By the owner's ruling of 2026-12-19 these original weapon samples are used as-is ("The
+  original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is."); a new weapon
+  sound is generated only where we need more than we have, and may remix them. No weapon sound of our own making exists.
 - RimMandrake weapons and explosions are all vanilla; ExplosiveKnockback's whoosh is the one designed blast sound.
 - Droid combat barks and target-lock ping: see B1.
 

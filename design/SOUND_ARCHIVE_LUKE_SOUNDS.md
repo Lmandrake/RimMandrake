@@ -6,7 +6,7 @@ A resource document, separate from the needs list (`design/SOUND_NEEDS_MASTER.md
 
 2026-12-17, the owner: "I want you to also scan archmagi's master sound archive (d:\Luke\sounds) a quite exhaustive collection of sound effects we may also draw from freely. These too should be archived and described seperately a resource."
 
-Sourcing status: the needs list (Rulings section) cites `design/RimMandrake/sound_sourcing_options_2026-10-02.md` as saying this archive is reference only. The owner's words today say "draw from freely". That page is now out of date on this point; this document does not rewrite it.
+Sourcing status: the owner ruled at 1:22 PM PST 2026-12-19: "The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is. We would only generate new ones if we need more than we currently have. We should also allow the generators to remix the authentic samples as part of their generation. We don't have to generate from scratch. This is particularly important for the Jawa and Tusken Raider noises where the generators aren't up to snuff yet. Please rewrite those instructions to make it explicitly clear that it IS ok to use any of the sound samples we own in the generation of new ones." So every sample in this archive may be used as-is and in making new sounds (cut, layered, remixed). The needs list and the sourcing page now say so.
 
 ## What the archive is
 
@@ -129,7 +129,7 @@ Weak spots: no collection is organised around droid servo or motor sound, Jawa-l
 
 ## Open question for the owner
 
-Does ripped game audio (Aliens vs Predator, Baldur's Gate, Mass Effect, Overlord 2, Neverwinter Nights, Stargate) go into a public Workshop release? The reason it is open: each rip carries the licence of its publisher, and none of those licences is recorded in the archive. The Series 10.000 library is a commercial CD set with its own licence, and the Star Trek and Stargate material is from TV and film licensors. Only `luke imitations` is certain to be the owner's own. I have decided nothing; until it is answered, the safe use of rips and commercial clips is as source to rework, and for reference.
+Does ripped game audio (Aliens vs Predator, Baldur's Gate, Mass Effect, Overlord 2, Neverwinter Nights, Stargate) go into a public Workshop release? The reason it is open: each rip carries the licence of its publisher, and none of those licences is recorded in the archive. The Series 10.000 library is a commercial CD set with its own licence, and the Star Trek and Stargate material is from TV and film licensors. Only `luke imitations` is certain to be the owner's own. The owner's ruling of 2026-12-19 settles their use in making the game's sounds (as-is and remixed); this question is only about what a public Workshop release may carry.
 
 ## How to search
 
