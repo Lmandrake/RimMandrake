@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1100-30beef99",
+ "record_path": "conversations/2026-11-23-1100-30beef99.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:21:07-0800",
+   "seconds": 44.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "440014238fffb8499430809327d19951a1c530ee64a50286004c2bf13b7f0096",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Mast fix (927580657dda) and line-restyle check (e05790f67ec9) are landed. Now the look icons and wall lamp looks builder.\",\n      \"line\": 160\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mast fix (927580657dda) and line-restyle check (e05790f67ec9) are landed. Now the look icons and wall lamp looks builder.\",\n      \"line\": 160\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 50,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"GimmeSomeSlack Stage 3 offline build\",\n    \"Missing offline bar checks\",\n    \"Mast reverse-case fix and check\",\n    \"Line restyle offline check\",\n    \"Look icons and wall lamp looks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief GimmeSomeSlack` at 2026-11-23 2:59 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Claimed the item; now checking whether the four checks already exist and the table is just stale.\",\n      \"line\": 137\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Recon done: none of the four checks exist yet, and two need new features (look icons, wall lamp looks) plus art installs. Launching builders now.\",\n      \"line\": 150\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mast fix (927580657dda) and line-restyle check (e05790f67ec9) are landed. Now the look icons and wall lamp looks builder.\",\n      \"line\": 160\n    }\n  ],\n  \"project_state\": \"GimmeSomeSlack 0.2.0 is in Stage 3 offline build with 4 of 57 bars still lacking runnable checks, and a detached agent has landed the mast reverse-case fix and line-restyle check while launching a builder for the remaining look icons and wall lamp looks features.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a20b306078761b8e40ae2b6c4388fbb715ffbde9b6af632354eed780f3a54354",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mast fix (927580657dda) and line-restyle check (e05790f67ec9) are landed. Now the look icons and wall lamp looks builder.",
+    "line": 160
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mast fix (927580657dda) and line-restyle check (e05790f67ec9) are landed. Now the look icons and wall lamp looks builder.",
+    "line": 160
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 50,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack Stage 3 offline build",
+   "Missing offline bar checks",
+   "Mast reverse-case fix and check",
+   "Line restyle offline check",
+   "Look icons and wall lamp looks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief GimmeSomeSlack` at 2026-11-23 2:59 AM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claimed the item; now checking whether the four checks already exist and the table is just stale.",
+    "line": 137
+   },
+   {
+    "who": "agent",
+    "text": "Recon done: none of the four checks exist yet, and two need new features (look icons, wall lamp looks) plus art installs. Launching builders now.",
+    "line": 150
+   },
+   {
+    "who": "agent",
+    "text": "Mast fix (927580657dda) and line-restyle check (e05790f67ec9) are landed. Now the look icons and wall lamp looks builder.",
+    "line": 160
+   }
+  ],
+  "project_state": "GimmeSomeSlack 0.2.0 is in Stage 3 offline build with 4 of 57 bars still lacking runnable checks, and a detached agent has landed the mast reverse-case fix and line-restyle check while launching a builder for the remaining look icons and wall lamp looks features."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:21:07-0800",
+ "seconds": 44.0,
+ "state": "good"
+}

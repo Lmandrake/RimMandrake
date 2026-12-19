@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1011-1f05564c",
+ "record_path": "conversations/2026-11-23-1011-1f05564c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:18:19-0800",
+   "seconds": 64.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1858b201490263ae393eb26ff262f4e88848f102e3a1fbf1167ac2cfdbb680cc",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Red on the parent: unscoped command rc=1 (855/856, the failing row is FlowWorks'). Green on the fix: `--mod ExplosiveKnockback` rc=0 (7/7). Publishing the table fix.\",\n      \"line\": 158\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"My wait matched my own session's process by mistake and burned 10 minutes; the close itself has finished. Reading its result.\",\n      \"line\": 264\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, Explosive Knockback is switched on and the pipeline has started moving it. It's now waiting for a free run slot, not for a fix.\",\n      \"line\": 305\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Resuming Explosive Knockback maturation pipeline\",\n    \"Pipeline readiness audit and verification\",\n    \"Scoping settings screen certificate test\",\n    \"Stale red decider dispatch fix\",\n    \"High-load publish contention and queueing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RESUME_KNOCKBACK_HE_WANTS_IT_FINISHED_OFF_SINCE_NOV_EIGHTEEN.det (your cwd).\",\n    \"line\": 23\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red on the parent: unscoped command rc=1 (855/856, the failing row is FlowWorks'). Green on the fix: `--mod ExplosiveKnockback` rc=0 (7/7). Publishing the table fix.\",\n      \"line\": 158\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My wait matched my own session's process by mistake and burned 10 minutes; the close itself has finished. Reading its result.\",\n      \"line\": 264\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, Explosive Knockback is switched on and the pipeline has started moving it. It's now waiting for a free run slot, not for a fix.\",\n      \"line\": 305\n    }\n  ],\n  \"project_state\": \"The RimMandrake automated maturation pipeline is actively running FlowWorks, Pyrelands, and Gimme Some Slack at full concurrency while Explosive Knockback has been audited, repaired for two test and dispatch defects, switched back on, and queued for its proof run and blind cycle 6 with Graffiti still held.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d336e903b7206d71717eb91f0864b49c3cce34e18a6f262fbf4932e0ecc94f1e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the parent: unscoped command rc=1 (855/856, the failing row is FlowWorks'). Green on the fix: `--mod ExplosiveKnockback` rc=0 (7/7). Publishing the table fix.",
+    "line": 158
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My wait matched my own session's process by mistake and burned 10 minutes; the close itself has finished. Reading its result.",
+    "line": 264
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, Explosive Knockback is switched on and the pipeline has started moving it. It's now waiting for a free run slot, not for a fix.",
+    "line": 305
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Resuming Explosive Knockback maturation pipeline",
+   "Pipeline readiness audit and verification",
+   "Scoping settings screen certificate test",
+   "Stale red decider dispatch fix",
+   "High-load publish contention and queueing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RESUME_KNOCKBACK_HE_WANTS_IT_FINISHED_OFF_SINCE_NOV_EIGHTEEN.det (your cwd).",
+   "line": 23
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on the parent: unscoped command rc=1 (855/856, the failing row is FlowWorks'). Green on the fix: `--mod ExplosiveKnockback` rc=0 (7/7). Publishing the table fix.",
+    "line": 158
+   },
+   {
+    "who": "agent",
+    "text": "My wait matched my own session's process by mistake and burned 10 minutes; the close itself has finished. Reading its result.",
+    "line": 264
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, Explosive Knockback is switched on and the pipeline has started moving it. It's now waiting for a free run slot, not for a fix.",
+    "line": 305
+   }
+  ],
+  "project_state": "The RimMandrake automated maturation pipeline is actively running FlowWorks, Pyrelands, and Gimme Some Slack at full concurrency while Explosive Knockback has been audited, repaired for two test and dispatch defects, switched back on, and queued for its proof run and blind cycle 6 with Graffiti still held."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:18:19-0800",
+ "seconds": 64.3,
+ "state": "good"
+}

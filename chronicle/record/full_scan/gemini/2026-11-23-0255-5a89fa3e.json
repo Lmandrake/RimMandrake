@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0255-5a89fa3e",
+ "record_path": "conversations/2026-11-23-0255-5a89fa3e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:58:36-0800",
+   "seconds": 58.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "459ecbf3ad8d60ac57d0935a0d8d39f67681d9339ddb10fa7aa9587ce5ac8775",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"**Fixed:** the look script's walk took no shots, so the cable question was undecided. It now places a colonist on each deck. I added default-look stations, tested both live, and landed them in `917d3ab915`.\",\n      \"line\": 326\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Two fixes: footer text runs off the edge, and the heavy-jetty pick panel has a wolf and hurt colonists over the jetty. Swapping in the clean north-pointing heavy jetty and wrapping the footers.\",\n      \"line\": 266\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The new on-deck capture works live: four shots, a colonist on each deck [measured]. Landing the script change.\",\n      \"line\": 302\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Live in-game art review\",\n    \"Pyrelands thin-outline ullai check\",\n    \"FlowWorks jetty and bridge picks\",\n    \"Scrapper default-look art gap\",\n    \"Look script on-deck capture fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DEPLOY_THIN_OUTLINE_ULLAI_INSTALLED_BUT_NO_GAME_HAS_IT.det (your cwd).\",\n    \"line\": 32\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Back view: pale body with a thin dark outline stands out on the ember grass, and the legs are thin black stalks [measured: crop above]. All face north, so I need a side view. Finding a rotate tool.\",\n      \"line\": 190\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Two fixes: footer text runs off the edge, and the heavy-jetty pick panel has a wolf and hurt colonists over the jetty. Swapping in the clean north-pointing heavy jetty and wrapping the footers.\",\n      \"line\": 266\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Default-look gap, confirmed [measured]:** a player who never picks a look gets Scrapper. In Scrapper, the heavy bridge and both jetties draw the **old art**. Only the steel bridge shows your pick (Scrapper C).\",\n      \"line\": 324\n    }\n  ],\n  \"project_state\": \"Pyrelands' thin-outline ullai and FlowWorks' jetty/bridge art installs are deployed and visually verified live on ArchBig with no mod faults found, leaving both items open for the owner's in-game look and a decision on the confirmed Scrapper default-look art gap.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fe14b162c4b30842d5f14433c63e020598431b3321e97f9a20220075fa2011b5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "**Fixed:** the look script's walk took no shots, so the cable question was undecided. It now places a colonist on each deck. I added default-look stations, tested both live, and landed them in `917d3ab915`.",
+    "line": 326
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two fixes: footer text runs off the edge, and the heavy-jetty pick panel has a wolf and hurt colonists over the jetty. Swapping in the clean north-pointing heavy jetty and wrapping the footers.",
+    "line": 266
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The new on-deck capture works live: four shots, a colonist on each deck [measured]. Landing the script change.",
+    "line": 302
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Live in-game art review",
+   "Pyrelands thin-outline ullai check",
+   "FlowWorks jetty and bridge picks",
+   "Scrapper default-look art gap",
+   "Look script on-deck capture fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DEPLOY_THIN_OUTLINE_ULLAI_INSTALLED_BUT_NO_GAME_HAS_IT.det (your cwd).",
+   "line": 32
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Back view: pale body with a thin dark outline stands out on the ember grass, and the legs are thin black stalks [measured: crop above]. All face north, so I need a side view. Finding a rotate tool.",
+    "line": 190
+   },
+   {
+    "who": "agent",
+    "text": "Two fixes: footer text runs off the edge, and the heavy-jetty pick panel has a wolf and hurt colonists over the jetty. Swapping in the clean north-pointing heavy jetty and wrapping the footers.",
+    "line": 266
+   },
+   {
+    "who": "agent",
+    "text": "- **Default-look gap, confirmed [measured]:** a player who never picks a look gets Scrapper. In Scrapper, the heavy bridge and both jetties draw the **old art**. Only the steel bridge shows your pick (Scrapper C).",
+    "line": 324
+   }
+  ],
+  "project_state": "Pyrelands' thin-outline ullai and FlowWorks' jetty/bridge art installs are deployed and visually verified live on ArchBig with no mod faults found, leaving both items open for the owner's in-game look and a decision on the confirmed Scrapper default-look art gap."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:58:36-0800",
+ "seconds": 58.7,
+ "state": "good"
+}

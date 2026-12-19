@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1001-4919b9d7",
+ "record_path": "conversations/2026-11-23-1001-4919b9d7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:17:00-0800",
+   "seconds": 41.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6d9f8136e02de46271a636d7977327cb1b1cb9363357e611c24f00a84d6fbc71",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the tick was not wrong, so I changed no code and dropped the item with the measurements. Times are Pacific.\", \"line\": 103}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation_dispatch tick live status\",\n  \"FlowWorks certificate rerun investigation\",\n  \"false lease hypothesis disproved\",\n  \"non-defect rimflow item dropped\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 41\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Progress: the measured window shows the tick launched a second FlowWorks unit (a certificate rerun) at 09:16Z, and that unit really ran until 09:51Z. Checking what it did.\",\n   \"line\": 82\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the tick was not wrong, so I changed no code and dropped the item with the measurements. Times are Pacific.\",\n   \"line\": 103\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"5. **Not measured:** where the certificate rerun's 33 minutes went. About 85% of its wall time was off the CPU, and the rerun records no per-test times. Nothing failed, so per the brief this is one line here and not a ticket.\",\n   \"line\": 109\n  }\n ],\n \"project_state\": \"The project is running an automated multi-mod maturation pipeline with detached systemd helpers and certificate reruns—currently with Pyrelands visit 6 and a FlowWorks fix run in flight after 4 of 32 selftests failed—while dispatcher behavior is verified as working as designed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e0b35a426cf01d57f7d64020ebb3c167880720d4b837b0bb366f3b7a021bb872",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the tick was not wrong, so I changed no code and dropped the item with the measurements. Times are Pacific.",
+    "line": 103
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation_dispatch tick live status",
+   "FlowWorks certificate rerun investigation",
+   "false lease hypothesis disproved",
+   "non-defect rimflow item dropped"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 41
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Progress: the measured window shows the tick launched a second FlowWorks unit (a certificate rerun) at 09:16Z, and that unit really ran until 09:51Z. Checking what it did.",
+    "line": 82
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the tick was not wrong, so I changed no code and dropped the item with the measurements. Times are Pacific.",
+    "line": 103
+   },
+   {
+    "who": "agent",
+    "text": "5. **Not measured:** where the certificate rerun's 33 minutes went. About 85% of its wall time was off the CPU, and the rerun records no per-test times. Nothing failed, so per the brief this is one line here and not a ticket.",
+    "line": 109
+   }
+  ],
+  "project_state": "The project is running an automated multi-mod maturation pipeline with detached systemd helpers and certificate reruns—currently with Pyrelands visit 6 and a FlowWorks fix run in flight after 4 of 32 selftests failed—while dispatcher behavior is verified as working as designed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:17:00-0800",
+ "seconds": 41.8,
+ "state": "good"
+}

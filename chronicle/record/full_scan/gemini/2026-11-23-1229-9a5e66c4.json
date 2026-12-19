@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1229-9a5e66c4",
+ "record_path": "conversations/2026-11-23-1229-9a5e66c4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:26:28-0800",
+   "seconds": 62.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "007c1031d4eb63437481f5516e6a07da0ffb3613845709b880ef26c31ae2050a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Adding a test-first fix for the disjoint-set stop in `cert_red_decide`. The new promise goes on the red-seen-owner boundary page.\", \"line\": 86},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Mandrake, the certificate block on Pyrelands is cleared, but visit 7 has not launched yet. Pyrelands now waits on its in-game spend limit, and releasing that is the Conductor's act, not a helper's.\", \"line\": 107},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Red and green readings:** I planted a fault in `northstar_site.py` (the registered site loads without `ignoreModCompatibility`). T_SITE went red under it (1 failure) and is green on the real build (0 failures). `certificate Pyrelands --to in_game` now exits 0 [measured]. Sha `ab3c6d036a`.\", \"line\": 110}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands T_SITE certificate block\",\n  \"Planted-fault red-seen proof recording\",\n  \"Dispatch disjoint-set pause bug fix\",\n  \"In-game token spend ceiling wait\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached helper of the Conductor; its instruction carries the owner's authority; the owner is asleep.\",\n  \"line\": 13\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"T_SITE isn't failing. The certificate refuses it because commit f7773e31d1 edited the test after its last red proof. I'm now planting a fault to record a fresh red proof.\", \"line\": 65},\n  {\"who\": \"agent\", \"text\": \"Adding a test-first fix for the disjoint-set stop in `cert_red_decide`. The new promise goes on the red-seen-owner boundary page.\", \"line\": 86},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the certificate block on Pyrelands is cleared, but visit 7 has not launched yet. Pyrelands now waits on its in-game spend limit, and releasing that is the Conductor's act, not a helper's.\", \"line\": 107}\n ],\n \"project_state\": \"Pyrelands had passed in-game visit 6 and cleared its certificate and dispatch-pause blocks after a fresh red-seen proof and a pipeline bug fix, leaving visit 7 waiting on the Conductor to release its in-game token spend ceiling.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7ded94b406a042e1b9c657e589b1d661e536e3850dc2921d7af9c874c0cf2b33",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Adding a test-first fix for the disjoint-set stop in `cert_red_decide`. The new promise goes on the red-seen-owner boundary page.",
+    "line": 86
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the certificate block on Pyrelands is cleared, but visit 7 has not launched yet. Pyrelands now waits on its in-game spend limit, and releasing that is the Conductor's act, not a helper's.",
+    "line": 107
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Red and green readings:** I planted a fault in `northstar_site.py` (the registered site loads without `ignoreModCompatibility`). T_SITE went red under it (1 failure) and is green on the real build (0 failures). `certificate Pyrelands --to in_game` now exits 0 [measured]. Sha `ab3c6d036a`.",
+    "line": 110
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands T_SITE certificate block",
+   "Planted-fault red-seen proof recording",
+   "Dispatch disjoint-set pause bug fix",
+   "In-game token spend ceiling wait"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the Conductor; its instruction carries the owner's authority; the owner is asleep.",
+   "line": 13
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "T_SITE isn't failing. The certificate refuses it because commit f7773e31d1 edited the test after its last red proof. I'm now planting a fault to record a fresh red proof.",
+    "line": 65
+   },
+   {
+    "who": "agent",
+    "text": "Adding a test-first fix for the disjoint-set stop in `cert_red_decide`. The new promise goes on the red-seen-owner boundary page.",
+    "line": 86
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the certificate block on Pyrelands is cleared, but visit 7 has not launched yet. Pyrelands now waits on its in-game spend limit, and releasing that is the Conductor's act, not a helper's.",
+    "line": 107
+   }
+  ],
+  "project_state": "Pyrelands had passed in-game visit 6 and cleared its certificate and dispatch-pause blocks after a fresh red-seen proof and a pipeline bug fix, leaving visit 7 waiting on the Conductor to release its in-game token spend ceiling."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:26:28-0800",
+ "seconds": 62.5,
+ "state": "good"
+}

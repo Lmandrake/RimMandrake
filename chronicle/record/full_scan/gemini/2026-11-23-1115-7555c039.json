@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1115-7555c039",
+ "record_path": "conversations/2026-11-23-1115-7555c039.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:22:15-0800",
+   "seconds": 62.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "65d6ef76e7e051660f41edfd5641a0550d990c774bc4c79e1b60f049079156c7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"1. **Installed:** all 16 pictures (4 look icons and 12 wall lamps) went in through `art install`. The first attempt was refused for form: `rel` must be the path under `Textures/`. I repaired that and installed again. The file-exists check prints `MISSING 0`.\", \"line\": 89},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"2. **Sha:** `dcccd7fe4a7b` landed via `./publish`. The first publish failed on an out-of-memory error in an unrelated selftest, and the retry was green. The item is still open, so I haven't closed it.\", \"line\": 90},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Installed:** all 16 pictures, landed at `dcccd7fe4a7b`.\", \"line\": 109}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 60,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Gimme Some Slack art installation\",\n  \"look icons and wall lamp sprites\",\n  \"art install path form repair\",\n  \"stub art census selftest failure\",\n  \"detached helper handoff to builder\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached helper of the Conductor; its instruction carries the owner's authority; the owner is asleep.\",\n  \"line\": 13\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **Installed:** all 16 pictures (4 look icons and 12 wall lamps) went in through `art install`. The first attempt was refused for form: `rel` must be the path under `Textures/`. I repaired that and installed again. The file-exists check prints `MISSING 0`.\",\n   \"line\": 89\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"2. **Sha:** `dcccd7fe4a7b` landed via `./publish`. The first publish failed on an out-of-memory error in an unrelated selftest, and the retry was green. The item is still open, so I haven't closed it.\",\n   \"line\": 90\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Left:** `selftest_gss_stub_art_census.py` is red until the builder adds census rows in `Source/Core/StubJoinAudit.cs` (C#). The item has a `LEFT OPEN:` note and a wait until 2026-11-25.\",\n   \"line\": 110\n  }\n ],\n \"project_state\": \"Gimme Some Slack 0.2.0 is in active automated development with a concurrent builder run editing its code and tests; its 16 pre-judged art assets (4 look icons and 12 wall lamps) are now installed and landed at `dcccd7fe4a7b`, leaving `selftest_gss_stub_art_census.py` red until the builder updates `Source/Core/StubJoinAudit.cs` and rebuilds the DLL.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "38e23b9f2c6177d6ea207fb5a23376a6a96c9415749c7ebfd65b7f8fed3e1d6c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "1. **Installed:** all 16 pictures (4 look icons and 12 wall lamps) went in through `art install`. The first attempt was refused for form: `rel` must be the path under `Textures/`. I repaired that and installed again. The file-exists check prints `MISSING 0`.",
+    "line": 89
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "2. **Sha:** `dcccd7fe4a7b` landed via `./publish`. The first publish failed on an out-of-memory error in an unrelated selftest, and the retry was green. The item is still open, so I haven't closed it.",
+    "line": 90
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Installed:** all 16 pictures, landed at `dcccd7fe4a7b`.",
+    "line": 109
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 60,
+   "testing_and_debugging": 25,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack art installation",
+   "look icons and wall lamp sprites",
+   "art install path form repair",
+   "stub art census selftest failure",
+   "detached helper handoff to builder"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper of the Conductor; its instruction carries the owner's authority; the owner is asleep.",
+   "line": 13
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "1. **Installed:** all 16 pictures (4 look icons and 12 wall lamps) went in through `art install`. The first attempt was refused for form: `rel` must be the path under `Textures/`. I repaired that and installed again. The file-exists check prints `MISSING 0`.",
+    "line": 89
+   },
+   {
+    "who": "agent",
+    "text": "2. **Sha:** `dcccd7fe4a7b` landed via `./publish`. The first publish failed on an out-of-memory error in an unrelated selftest, and the retry was green. The item is still open, so I haven't closed it.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "- **Left:** `selftest_gss_stub_art_census.py` is red until the builder adds census rows in `Source/Core/StubJoinAudit.cs` (C#). The item has a `LEFT OPEN:` note and a wait until 2026-11-25.",
+    "line": 110
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.2.0 is in active automated development with a concurrent builder run editing its code and tests; its 16 pre-judged art assets (4 look icons and 12 wall lamps) are now installed and landed at `dcccd7fe4a7b`, leaving `selftest_gss_stub_art_census.py` red until the builder updates `Source/Core/StubJoinAudit.cs` and rebuilds the DLL."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:22:15-0800",
+ "seconds": 62.2,
+ "state": "good"
+}

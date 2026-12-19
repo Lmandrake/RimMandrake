@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1325-0d1f1803",
+ "record_path": "conversations/2026-11-23-1325-0d1f1803.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:32:42-0800",
+   "seconds": 52.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3ff705c14b234de9be3633eb2a202f831071aa3191f6e19ab0ce5159f9cf8c9b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Cause found: two stale pre-ruling \\\"launch never started\\\" faults (booked 2026-11-18, before the 2026-11-21 form rule) still count toward the fault loop. Writing the red test now.\", \"line\": 96},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The fault loop (OPS_MATURATION_SYSTEM_FAULT_LOOP) tripped on ExplosiveKnockback: faults of substance (runs that died, machine or account failures) repeated. The evidence:\", \"line\": 14},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the fault-loop trip on ExplosiveKnockback. The fix is published as `72d37b67279d` and the item is closed.\", \"line\": 133}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback fault loop repair\",\n    \"stale pre-ruling launch faults\",\n    \"run_void fault counting fix\",\n    \"maturation dispatcher evidence filtering\",\n    \"red-green selftest verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REPAIR_EXPLOSIVEKNOCKBACK_FAULT_LOOP_AT_THE_GATE.det (your cwd).\",\n    \"line\": 44\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Cause found: two stale pre-ruling \\\"launch never started\\\" faults (booked 2026-11-18, before the 2026-11-21 form rule) still count toward the fault loop. Writing the red test now.\", \"line\": 96},\n    {\"who\": \"agent\", \"text\": \"The timeout is already owned by a live run on `RIMMANDRAKE_STOP_KILLING_WORKING_JUDGE_AT_FORTY_FIVE_MIN`, so I leave it alone. Publishing:\", \"line\": 124},\n    {\"who\": \"agent\", \"text\": \"I fixed the fault-loop trip on ExplosiveKnockback. The fix is published as `72d37b67279d` and the item is closed.\", \"line\": 133}\n  ],\n  \"project_state\": \"The project's autonomous RimMandrake maturation pipeline is running detached repair helpers under standing rulings, here fixing stale pre-ruling fault counting on ExplosiveKnockback while another live run addresses a 45-minute judge timeout.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "313960d6cf27768318288a77e506b045c6fc28513409d304e48b40bf58ee7a14",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Cause found: two stale pre-ruling \"launch never started\" faults (booked 2026-11-18, before the 2026-11-21 form rule) still count toward the fault loop. Writing the red test now.",
+    "line": 96
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The fault loop (OPS_MATURATION_SYSTEM_FAULT_LOOP) tripped on ExplosiveKnockback: faults of substance (runs that died, machine or account failures) repeated. The evidence:",
+    "line": 14
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the fault-loop trip on ExplosiveKnockback. The fix is published as `72d37b67279d` and the item is closed.",
+    "line": 133
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback fault loop repair",
+   "stale pre-ruling launch faults",
+   "run_void fault counting fix",
+   "maturation dispatcher evidence filtering",
+   "red-green selftest verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REPAIR_EXPLOSIVEKNOCKBACK_FAULT_LOOP_AT_THE_GATE.det (your cwd).",
+   "line": 44
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Cause found: two stale pre-ruling \"launch never started\" faults (booked 2026-11-18, before the 2026-11-21 form rule) still count toward the fault loop. Writing the red test now.",
+    "line": 96
+   },
+   {
+    "who": "agent",
+    "text": "The timeout is already owned by a live run on `RIMMANDRAKE_STOP_KILLING_WORKING_JUDGE_AT_FORTY_FIVE_MIN`, so I leave it alone. Publishing:",
+    "line": 124
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the fault-loop trip on ExplosiveKnockback. The fix is published as `72d37b67279d` and the item is closed.",
+    "line": 133
+   }
+  ],
+  "project_state": "The project's autonomous RimMandrake maturation pipeline is running detached repair helpers under standing rulings, here fixing stale pre-ruling fault counting on ExplosiveKnockback while another live run addresses a 45-minute judge timeout."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:32:42-0800",
+ "seconds": 52.0,
+ "state": "good"
+}

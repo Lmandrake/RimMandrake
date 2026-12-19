@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0206-4d9da8ee",
+ "record_path": "conversations/2026-11-23-0206-4d9da8ee.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:55:09-0800",
+   "seconds": 71.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "91e3c55a06a9f0e1a6e370ce4ef7209e7bff14c5f187b20fdc771f51bd31c069",
+   "reask": false,
+   "raw": "```json\n{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Three old checks were wrong for the new rule; I repaired each one and saw it fail on a planted fault and pass on the build. Another run had changed the same walls file meanwhile, so I merged by hand and rebuilt the DLL from the merged code.\", \"line\": 442},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Nothing has been checked in game yet: ArchSmall was held by another bench run from 16:19 until at least 19:13 PST, and ArchBig is off-limits under the brief.\", \"line\": 428},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Green on merged source: 1397/1397 C# cases, hose 188/188.\", \"line\": 421}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks stepped pit C# implementation\",\n  \"Golden-parity and C# selftests\",\n  \"Pit relief Mod Setting and rendering\",\n  \"Merge conflict resolution and DLL rebuild\",\n  \"Blocked ArchSmall in-game staging\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Automated continuation prompt from left_open_continue.py, followed only by six <task-notification> turns.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing the test first: extending the offline twin with a point-shadow function, then a C# golden-parity check that must go red before the build.\",\n   \"line\": 120\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Someone landed a change to `RM_ExcavationWalls.cs` meanwhile. Rebasing my commit and resolving by hand.\",\n   \"line\": 331\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Option B of the stepped pit is now built into FlowWorks and published at `ea50968f56`. Nothing has been checked in game yet: ArchSmall was held by another bench run from 16:19 until at least 19:13 PST, and ArchBig is off-limits under the brief.\",\n   \"line\": 428\n  }\n ],\n \"project_state\": \"Option B of the FlowWorks stepped-pit rendering and Mod Setting has been implemented, merged with main, built into the DLL, verified offline (1397/1397 C# checks), and published at ea50968f56, but in-game staging and visual verification remain blocked while another bench run holds the ArchSmall test game.\"\n}\n```\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0d33b09fb88c2a4e4efef2a57fe08825c41257e3b79b949bec5d6bf4321d8097",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Three old checks were wrong for the new rule; I repaired each one and saw it fail on a planted fault and pass on the build. Another run had changed the same walls file meanwhile, so I merged by hand and rebuilt the DLL from the merged code.",
+    "line": 442
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Nothing has been checked in game yet: ArchSmall was held by another bench run from 16:19 until at least 19:13 PST, and ArchBig is off-limits under the brief.",
+    "line": 428
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Green on merged source: 1397/1397 C# cases, hose 188/188.",
+    "line": 421
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 55,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks stepped pit C# implementation",
+   "Golden-parity and C# selftests",
+   "Pit relief Mod Setting and rendering",
+   "Merge conflict resolution and DLL rebuild",
+   "Blocked ArchSmall in-game staging"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated continuation prompt from left_open_continue.py, followed only by six <task-notification> turns.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the test first: extending the offline twin with a point-shadow function, then a C# golden-parity check that must go red before the build.",
+    "line": 120
+   },
+   {
+    "who": "agent",
+    "text": "Someone landed a change to `RM_ExcavationWalls.cs` meanwhile. Rebasing my commit and resolving by hand.",
+    "line": 331
+   },
+   {
+    "who": "agent",
+    "text": "Option B of the stepped pit is now built into FlowWorks and published at `ea50968f56`. Nothing has been checked in game yet: ArchSmall was held by another bench run from 16:19 until at least 19:13 PST, and ArchBig is off-limits under the brief.",
+    "line": 428
+   }
+  ],
+  "project_state": "Option B of the FlowWorks stepped-pit rendering and Mod Setting has been implemented, merged with main, built into the DLL, verified offline (1397/1397 C# checks), and published at ea50968f56, but in-game staging and visual verification remain blocked while another bench run holds the ArchSmall test game."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:55:09-0800",
+ "seconds": 71.1,
+ "state": "good"
+}

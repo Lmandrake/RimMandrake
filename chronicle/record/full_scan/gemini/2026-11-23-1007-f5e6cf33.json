@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1007-f5e6cf33",
+ "record_path": "conversations/2026-11-23-1007-f5e6cf33.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:18:30-0800",
+   "seconds": 75.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9bab341ec4c145405c33f9cb64cd6f2d80f692c56b6cae757e182e2525040488",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the fix: the re-lay check takes the best of up to 3 tries, as the cold-build check beside it does.\", \"line\": 276},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The red-seen run was killed by the background time limit before it finished. Checking whether it left the planted fault in the tree.\", \"line\": 338},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Gimme Some Slack 0.2.0 is open and locked, and the tick is already running it: the automatic preflight run moved it on to Offline build (Stage 3), where the builder will write the checks for the new bars.\", \"line\": 392}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Gimme Some Slack 0.2.0 opening\",\n  \"version scope and experience bars\",\n  \"maturation pipeline readiness check\",\n  \"flaky offline speed test fix\",\n  \"ledger triage and art ticket\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 61\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Plan settled: three new bars (whole-line restyle, look icons, wall lamp), carried tasks, battery re-homed to Machine Looks. Now editing the test-table generator.\", \"line\": 164},\n  {\"who\": \"agent\", \"text\": \"The red-seen run was killed by the background time limit before it finished. Checking whether it left the planted fault in the tree.\", \"line\": 338},\n  {\"who\": \"agent\", \"text\": \"Gimme Some Slack 0.2.0 is open and locked, and the tick is already running it: the automatic preflight run moved it on to Offline build (Stage 3), where the builder will write the checks for the new bars.\", \"line\": 392}\n ],\n \"project_state\": \"Gimme Some Slack had passed its 0.1.1 owner walk and now has version 0.2.0 opened, locked with three new experience bars, cleared of a flaky offline test that was blocking main, and running live in Offline build (Stage 3) of the automated maturation pipeline.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "85981cf8943703afc5c76e563e156042d03f9a73ecb3c1b804597a86eaa273fb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the fix: the re-lay check takes the best of up to 3 tries, as the cold-build check beside it does.",
+    "line": 276
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The red-seen run was killed by the background time limit before it finished. Checking whether it left the planted fault in the tree.",
+    "line": 338
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Gimme Some Slack 0.2.0 is open and locked, and the tick is already running it: the automatic preflight run moved it on to Offline build (Stage 3), where the builder will write the checks for the new bars.",
+    "line": 392
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 35,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack 0.2.0 opening",
+   "version scope and experience bars",
+   "maturation pipeline readiness check",
+   "flaky offline speed test fix",
+   "ledger triage and art ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 61
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Plan settled: three new bars (whole-line restyle, look icons, wall lamp), carried tasks, battery re-homed to Machine Looks. Now editing the test-table generator.",
+    "line": 164
+   },
+   {
+    "who": "agent",
+    "text": "The red-seen run was killed by the background time limit before it finished. Checking whether it left the planted fault in the tree.",
+    "line": 338
+   },
+   {
+    "who": "agent",
+    "text": "Gimme Some Slack 0.2.0 is open and locked, and the tick is already running it: the automatic preflight run moved it on to Offline build (Stage 3), where the builder will write the checks for the new bars.",
+    "line": 392
+   }
+  ],
+  "project_state": "Gimme Some Slack had passed its 0.1.1 owner walk and now has version 0.2.0 opened, locked with three new experience bars, cleared of a flaky offline test that was blocking main, and running live in Offline build (Stage 3) of the automated maturation pipeline."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:18:30-0800",
+ "seconds": 75.0,
+ "state": "good"
+}

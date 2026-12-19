@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0407-ae056628",
+ "record_path": "conversations/2026-11-23-0407-ae056628.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:01:25-0800",
+   "seconds": 55.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4595b9d79562de97962caa4aa74a1084b6dfc64ddb490610ba5a8c858dd1eeac",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"the 8:03 PM PST status reading still shows one limit crossed. The longest stall (time with no game ticks) was 38.55 s, against a limit of 30 s `[measured]`.\",\n      \"line\": 42\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 70,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor TPS incident triage\",\n    \"ArchBig game tick stall analysis\",\n    \"FlowWorks review map load hitch\",\n    \"Incident recovery deadline and escalation\",\n    \"Headless ops status telemetry check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795406809]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the ArchBig stall incident `tps-20261123032835` is now acknowledged by the Conductor, and your line for it is written. Nothing needed a commit, because the incident record is kept outside the repo.\",\n      \"line\": 40\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Cause:** most likely a hitch while loading the biggest map, not a mod regression `[guess ~70%]`. I am not making a fix now.\",\n      \"line\": 43\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Your line:** \\\"ArchBig had one 38.55 s stall (limit 30) in tonight's full-list session that loaded the 250x250 FlowWorks review map. The current window reads 0 stalls. Likely a load hitch [guess ~70%], not a mod fault. No action from you; Mon's 7 AM PST deep read checks it.\\\"\",\n      \"line\": 46\n    }\n  ],\n  \"project_state\": \"The project is running an automated headless RimFlow operations pipeline under a RED account-runway throttle band (0.22 runway, 60% of the week left), monitoring live full-list ArchBig test sessions including a 250x250 FlowWorks owner-review map where a single 38.55 s stall incident was triaged as a likely map-load hitch rather than a mod regression.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fbeee3e6afb7fe826e3a71b307e5d88af1fc8043aa4078cb8cc90dd3b6767bdb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the 8:03 PM PST status reading still shows one limit crossed. The longest stall (time with no game ticks) was 38.55 s, against a limit of 30 s `[measured]`.",
+    "line": 42
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor TPS incident triage",
+   "ArchBig game tick stall analysis",
+   "FlowWorks review map load hitch",
+   "Incident recovery deadline and escalation",
+   "Headless ops status telemetry check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795406809]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the ArchBig stall incident `tps-20261123032835` is now acknowledged by the Conductor, and your line for it is written. Nothing needed a commit, because the incident record is kept outside the repo.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "- **Cause:** most likely a hitch while loading the biggest map, not a mod regression `[guess ~70%]`. I am not making a fix now.",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "- **Your line:** \"ArchBig had one 38.55 s stall (limit 30) in tonight's full-list session that loaded the 250x250 FlowWorks review map. The current window reads 0 stalls. Likely a load hitch [guess ~70%], not a mod fault. No action from you; Mon's 7 AM PST deep read checks it.\"",
+    "line": 46
+   }
+  ],
+  "project_state": "The project is running an automated headless RimFlow operations pipeline under a RED account-runway throttle band (0.22 runway, 60% of the week left), monitoring live full-list ArchBig test sessions including a 250x250 FlowWorks owner-review map where a single 38.55 s stall incident was triaged as a likely map-load hitch rather than a mod regression."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:01:25-0800",
+ "seconds": 55.8,
+ "state": "good"
+}

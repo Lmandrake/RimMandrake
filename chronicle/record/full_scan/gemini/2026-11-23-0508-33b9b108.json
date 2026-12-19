@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0508-33b9b108",
+ "record_path": "conversations/2026-11-23-0508-33b9b108.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:03:50-0800",
+   "seconds": 55.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "62aa0bc708dad1ba4deb0277258e3cac47f9b5f3843f9795a3aa1053913f4e18",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Writing the fix now: `deploy_repair` holds the game's driver lock across stop → rebuild → deploy → launch, and `build.py` treats a lock held by its own caller's take as no hold.\",\n      \"line\": 77\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Publish refused with its repair named: my `maturation.py` edit moved the hash of the `maturation_advance` brief, so its calibration row must be recorded again. Running that repair.\",\n      \"line\": 170\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the Pyrelands refusal is fixed and published in `4e42c9e8ab`. The item is closed (ledger `b87c9d38c7`).\",\n      \"line\": 189\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands pipeline refusal repair\",\n    \"ArchBig game driver lock race\",\n    \"deploy_repair and build.py lock handling\",\n    \"brief calibration hash publish repair\",\n    \"detached helper ledger item closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both Lukas turns are program-generated: turn 1 is a detached-helper launch brief ('You are a DETACHED helper: you run in your own systemd unit, outside any window') and turn 2 is a <task-notification>.\",\n    \"line\": 32\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Writing the fix now: `deploy_repair` holds the game's driver lock across stop → rebuild → deploy → launch, and `build.py` treats a lock held by its own caller's take as no hold.\",\n      \"line\": 77\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Publish refused with its repair named: my `maturation.py` edit moved the hash of the `maturation_advance` brief, so its calibration row must be recorded again. Running that repair.\",\n      \"line\": 170\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the Pyrelands refusal is fixed and published in `4e42c9e8ab`. The item is closed (ledger `b87c9d38c7`).\",\n      \"line\": 189\n    }\n  ],\n  \"project_state\": \"The project is operating an autonomous multi-agent pipeline with self-repairing gates and shared live-game locks to drive in-game acceptance runs like Pyrelands visit 6 alongside concurrent staging runs, with a companion-rebuild lock race just fixed on main while two pre-existing game-lock selftest failures remain.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1680f9c81c01205da164781d8a991e90de9513638a72ef6788f50fe55ecf94ce",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the fix now: `deploy_repair` holds the game's driver lock across stop → rebuild → deploy → launch, and `build.py` treats a lock held by its own caller's take as no hold.",
+    "line": 77
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused with its repair named: my `maturation.py` edit moved the hash of the `maturation_advance` brief, so its calibration row must be recorded again. Running that repair.",
+    "line": 170
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the Pyrelands refusal is fixed and published in `4e42c9e8ab`. The item is closed (ledger `b87c9d38c7`).",
+    "line": 189
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands pipeline refusal repair",
+   "ArchBig game driver lock race",
+   "deploy_repair and build.py lock handling",
+   "brief calibration hash publish repair",
+   "detached helper ledger item closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-generated: turn 1 is a detached-helper launch brief ('You are a DETACHED helper: you run in your own systemd unit, outside any window') and turn 2 is a <task-notification>.",
+   "line": 32
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the fix now: `deploy_repair` holds the game's driver lock across stop → rebuild → deploy → launch, and `build.py` treats a lock held by its own caller's take as no hold.",
+    "line": 77
+   },
+   {
+    "who": "agent",
+    "text": "Publish refused with its repair named: my `maturation.py` edit moved the hash of the `maturation_advance` brief, so its calibration row must be recorded again. Running that repair.",
+    "line": 170
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Pyrelands refusal is fixed and published in `4e42c9e8ab`. The item is closed (ledger `b87c9d38c7`).",
+    "line": 189
+   }
+  ],
+  "project_state": "The project is operating an autonomous multi-agent pipeline with self-repairing gates and shared live-game locks to drive in-game acceptance runs like Pyrelands visit 6 alongside concurrent staging runs, with a companion-rebuild lock race just fixed on main while two pre-existing game-lock selftest failures remain."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:03:50-0800",
+ "seconds": 55.5,
+ "state": "good"
+}

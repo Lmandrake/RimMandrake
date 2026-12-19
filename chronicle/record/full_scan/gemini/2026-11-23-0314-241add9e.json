@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0314-241add9e",
+ "record_path": "conversations/2026-11-23-0314-241add9e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:59:42-0800",
+   "seconds": 89.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f245fb1c3ba573c2e1ffec0a17126684a0abc735947d2d6a30ed8adeb179d57d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 3,\n   \"quote\": \"**The name:** the List Pipeline (it works the one list). I weighed \\\"Upkeep Pipeline\\\" and \\\"Factory Pipeline\\\"; the name is yours to change. Today the only working part is `red_dispatch.py` for nightly test failures; every other step is the Conductor's hand.\",\n   \"line\": 569\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"The four tests fail today for the stated reason and can pass with a throwaway reference; one planted-fault reading looked wrong, so re-checking it before I trust the test.\",\n   \"line\": 376\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Otherwise how can it get tracked? And then no one can STOP working an item they pick up until it's reconciled with its record... either closed, or updated and left open. I had simply assumed this is the way, how else could it be? I'm a bit stunned it isn't.\",\n   \"line\": 19\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Let's make it as formalized as the mod-based pipeline. I think we've found it. Push back if needed of course. Let's really get this right.\",\n   \"line\": 458\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Trapped state and dropped work\",\n  \"Multi-agent coordination research\",\n  \"GPT design consults and teardowns\",\n  \"Formalizing the List Pipeline stages\",\n  \"Build tickets and acceptance tests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"All three turns are Conductor-issued detached helper briefs (\\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\"), quoting the owner's words indirectly.\",\n  \"line\": 48\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Otherwise how can it get tracked? And then no one can STOP working an item they pick up until it's reconciled with its record... either closed, or updated and left open. I had simply assumed this is the way, how else could it be? I'm a bit stunned it isn't.\",\n   \"line\": 19\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Diagnosis:** debts are mostly written down already; they drop because one restarting Conductor window is the only thing that acts on them.\",\n   \"line\": 204\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**The name:** the List Pipeline (it works the one list). I weighed \\\"Upkeep Pipeline\\\" and \\\"Factory Pipeline\\\"; the name is yours to change. Today the only working part is `red_dispatch.py` for nightly test failures; every other step is the Conductor's hand.\",\n   \"line\": 569\n  }\n ],\n \"project_state\": \"The project has an active multi-agent Maturation Pipeline for mods, but non-mod work and conversation-born debts are scattered across 24 stores and frequently dropped by a single bottlenecked Conductor window; this session converges on a formalized List Pipeline plan with standing rulings, five build tickets, and six failing acceptance tests ready to implement.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "19f1a76cd42126aaa5be3e88abffa763f5b2bf652770f753177f96c158bc53a4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 3,
+    "quote": "**The name:** the List Pipeline (it works the one list). I weighed \"Upkeep Pipeline\" and \"Factory Pipeline\"; the name is yours to change. Today the only working part is `red_dispatch.py` for nightly test failures; every other step is the Conductor's hand.",
+    "line": 569
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The four tests fail today for the stated reason and can pass with a throwaway reference; one planted-fault reading looked wrong, so re-checking it before I trust the test.",
+    "line": 376
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Otherwise how can it get tracked? And then no one can STOP working an item they pick up until it's reconciled with its record... either closed, or updated and left open. I had simply assumed this is the way, how else could it be? I'm a bit stunned it isn't.",
+    "line": 19
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Let's make it as formalized as the mod-based pipeline. I think we've found it. Push back if needed of course. Let's really get this right.",
+    "line": 458
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Trapped state and dropped work",
+   "Multi-agent coordination research",
+   "GPT design consults and teardowns",
+   "Formalizing the List Pipeline stages",
+   "Build tickets and acceptance tests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All three turns are Conductor-issued detached helper briefs (\"You are a DETACHED helper: you run in your own systemd unit, outside any window\"), quoting the owner's words indirectly.",
+   "line": 48
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Otherwise how can it get tracked? And then no one can STOP working an item they pick up until it's reconciled with its record... either closed, or updated and left open. I had simply assumed this is the way, how else could it be? I'm a bit stunned it isn't.",
+    "line": 19
+   },
+   {
+    "who": "agent",
+    "text": "**Diagnosis:** debts are mostly written down already; they drop because one restarting Conductor window is the only thing that acts on them.",
+    "line": 204
+   },
+   {
+    "who": "agent",
+    "text": "**The name:** the List Pipeline (it works the one list). I weighed \"Upkeep Pipeline\" and \"Factory Pipeline\"; the name is yours to change. Today the only working part is `red_dispatch.py` for nightly test failures; every other step is the Conductor's hand.",
+    "line": 569
+   }
+  ],
+  "project_state": "The project has an active multi-agent Maturation Pipeline for mods, but non-mod work and conversation-born debts are scattered across 24 stores and frequently dropped by a single bottlenecked Conductor window; this session converges on a formalized List Pipeline plan with standing rulings, five build tickets, and six failing acceptance tests ready to implement."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:59:42-0800",
+ "seconds": 89.1,
+ "state": "good"
+}

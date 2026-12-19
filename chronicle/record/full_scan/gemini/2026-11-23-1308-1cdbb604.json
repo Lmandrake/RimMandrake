@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1308-1cdbb604",
+ "record_path": "conversations/2026-11-23-1308-1cdbb604.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:30:53-0800",
+   "seconds": 56.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "89fb877739157bc98445fcc3fccfddc81ca28765b0049021ea0755a60e34c984",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"once a failing test has raised its alarm, only the next nightly run clears it. Rerunning the test does not. The automatic rerun check had only 119 s for a test that needs about 540 s, so it gave no result [measured].\",\n      \"line\": 59\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I acknowledged incident `testing-20261123113530` and wrote your line for it. There is nothing for you to do. The alarm will stay up until tomorrow's nightly test run.\",\n      \"line\": 56\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 80,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor incident triage\",\n    \"nightly red alarm clearing logic\",\n    \"selftest failure under heavy load\",\n    \"automatic rerun timeout limitation\",\n    \"filing pipeline alarm-clearing ticket\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795439297]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading: the alarm holds until the nightly reads the test again. Checking whether the catchup timer can clear it sooner.\",\n      \"line\": 41\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I acknowledged incident `testing-20261123113530` and wrote your line for it. There is nothing for you to do. The alarm will stay up until tomorrow's nightly test run.\",\n      \"line\": 56\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"As it works now, a one-off failure that is already fixed still escalates to you for a day. The ticket has no acceptance test yet, because how such an alarm should clear is still undecided.\",\n      \"line\": 62\n    }\n  ],\n  \"project_state\": \"The project is running an automated RimFlow agent pipeline in RED throttle band, where a nightly selftest failed once under heavy machine load and already passed on rerun, while a pipeline gap leaves its red alarm active until the next nightly run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a9d6a2cdbfb90a0e5c91ec0fa2a032f932823e3a7acc38624d5a7ccd8162c263",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "once a failing test has raised its alarm, only the next nightly run clears it. Rerunning the test does not. The automatic rerun check had only 119 s for a test that needs about 540 s, so it gave no result [measured].",
+    "line": 59
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I acknowledged incident `testing-20261123113530` and wrote your line for it. There is nothing for you to do. The alarm will stay up until tomorrow's nightly test run.",
+    "line": 56
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 80,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "nightly red alarm clearing logic",
+   "selftest failure under heavy load",
+   "automatic rerun timeout limitation",
+   "filing pipeline alarm-clearing ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795439297]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading: the alarm holds until the nightly reads the test again. Checking whether the catchup timer can clear it sooner.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "I acknowledged incident `testing-20261123113530` and wrote your line for it. There is nothing for you to do. The alarm will stay up until tomorrow's nightly test run.",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "As it works now, a one-off failure that is already fixed still escalates to you for a day. The ticket has no acceptance test yet, because how such an alarm should clear is still undecided.",
+    "line": 62
+   }
+  ],
+  "project_state": "The project is running an automated RimFlow agent pipeline in RED throttle band, where a nightly selftest failed once under heavy machine load and already passed on rerun, while a pipeline gap leaves its red alarm active until the next nightly run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:30:53-0800",
+ "seconds": 56.1,
+ "state": "good"
+}

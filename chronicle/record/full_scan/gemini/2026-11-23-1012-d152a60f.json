@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1012-d152a60f",
+ "record_path": "conversations/2026-11-23-1012-d152a60f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:19:11-0800",
+   "seconds": 41.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f82a6352d85e9fab9dcd1d0a291c351541d7cbccdf66b741eda4bb2a1f91e6b8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Building the fix test-first: a new selftest for the dense per-mod blocks and for a passed mod not reading as waiting, then the builder change.\", \"line\": 63},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"His words (2026-11-23, about 2:10 AM PST): \\\"Every mod, one line is ridiculously formatted in Typora MATURATION_NOW file... narrow columns and large fonts make it absurdly sparse\\\"\", \"line\": 13},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the \\\"Every mod, one line\\\" section of `MATURATION_NOW.md` is now a short list of compact blocks instead of a table. It landed as `48268443d91a`, and the item is closed.\", \"line\": 110}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 0, \"testing_and_debugging\": 0, \"pipeline\": 100, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"MATURATION_NOW.md Typora formatting fix\",\n  \"compact per-mod status blocks\",\n  \"passed mod resting wording\",\n  \"builder selftest and boundary promise\",\n  \"before and after Typora screenshots\"\n ],\n \"presence\": {\"value\": \"user_away\", \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\", \"line\": 22},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"His words (2026-11-23, about 2:10 AM PST): \\\"Every mod, one line is ridiculously formatted in Typora MATURATION_NOW file... narrow columns and large fonts make it absurdly sparse\\\"\", \"line\": 13},\n  {\"who\": \"agent\", \"text\": \"Building the fix test-first: a new selftest for the dense per-mod blocks and for a passed mod not reading as waiting, then the builder change.\", \"line\": 63},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the \\\"Every mod, one line\\\" section of `MATURATION_NOW.md` is now a short list of compact blocks instead of a table. It landed as `48268443d91a`, and the item is closed.\", \"line\": 110}\n ],\n \"project_state\": \"The project is running an autonomous overnight maturation pipeline with detached helpers, boundary-tested status builders, and automated publishing while Lukas sleeps, tracking advancing, passed, and held mods on MATURATION_NOW.md.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dc5aa1881cd517737cbe8486ee86a3e689ce5c06e7132fc0b449c7a49b97fca4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Building the fix test-first: a new selftest for the dense per-mod blocks and for a passed mod not reading as waiting, then the builder change.",
+    "line": 63
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "His words (2026-11-23, about 2:10 AM PST): \"Every mod, one line is ridiculously formatted in Typora MATURATION_NOW file... narrow columns and large fonts make it absurdly sparse\"",
+    "line": 13
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the \"Every mod, one line\" section of `MATURATION_NOW.md` is now a short list of compact blocks instead of a table. It landed as `48268443d91a`, and the item is closed.",
+    "line": 110
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "MATURATION_NOW.md Typora formatting fix",
+   "compact per-mod status blocks",
+   "passed mod resting wording",
+   "builder selftest and boundary promise",
+   "before and after Typora screenshots"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 22
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "His words (2026-11-23, about 2:10 AM PST): \"Every mod, one line is ridiculously formatted in Typora MATURATION_NOW file... narrow columns and large fonts make it absurdly sparse\"",
+    "line": 13
+   },
+   {
+    "who": "agent",
+    "text": "Building the fix test-first: a new selftest for the dense per-mod blocks and for a passed mod not reading as waiting, then the builder change.",
+    "line": 63
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the \"Every mod, one line\" section of `MATURATION_NOW.md` is now a short list of compact blocks instead of a table. It landed as `48268443d91a`, and the item is closed.",
+    "line": 110
+   }
+  ],
+  "project_state": "The project is running an autonomous overnight maturation pipeline with detached helpers, boundary-tested status builders, and automated publishing while Lukas sleeps, tracking advancing, passed, and held mods on MATURATION_NOW.md."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:19:11-0800",
+ "seconds": 41.4,
+ "state": "good"
+}

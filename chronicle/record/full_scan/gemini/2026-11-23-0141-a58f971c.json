@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0141-a58f971c",
+ "record_path": "conversations/2026-11-23-0141-a58f971c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:53:03-0800",
+   "seconds": 67.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "637897f3a40fc025258f4872d97e0e2f2be98261ba8198798b2fbdfba3542ad9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"2. The inner cliff's top edge meets each side wall part way down, at the shallow floor's depth, never at the ground rim. The side wall runs on unbroken above it.\", \"line\": 180},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The pick image's layout works, but the ground texture's pebbles repeat onto the pit walls and floors as floating blobs. Swapping in a pebble-free patch of the real ground texture.\", \"line\": 122},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I see comparison.png now. Oh boy. These all have issues I'm afraid. Today, A, B look like very thin pale walls standing on in a pit, not that either side is higher or lower.\", \"line\": 14},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"His L now reads clearly too: a lighter L-shaped shelf over a much darker 8 m floor, at both zooms. Updating the spec page with the judge's verdict and the recommendation, then publishing.\", \"line\": 168}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 45,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Stepped pit rendering geometry\",\n  \"FlowWorks mod art mock-ups\",\n  \"Pit wall and shadow rules\",\n  \"Offline visual sweep and review\",\n  \"In-game build planning\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 38\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"The inner \\\"cliff\\\" should only go part way up the side walls. It's all about the side wall interactions. They need to extend deeper into the pit where it is deeper, and the cliff edge within the pit needs to only come up as far as it should to make it clear what it is.\",\n   \"line\": 14\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The pick image's layout works, but the ground texture's pebbles repeat onto the pit walls and floors as floating blobs. Swapping in a pebble-free patch of the real ground texture.\",\n   \"line\": 122\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I drew the new pit rule offline and one fresh judge passed it, but nothing is built in the mod yet. A fresh session will build it, relaunched by the `LEFT OPEN:` note.\",\n   \"line\": 176\n  }\n ],\n \"project_state\": \"The FlowWorks mod's stepped-pit visuals had all prior mock-ups rejected for looking like standing walls, and a detached agent has now designed, swept offline, and judge-passed a new recessed-cliff rendering rule with a pick image ready for Lukas while leaving the in-game C# build and ArchSmall staging to a follow-up session.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ea6849f2933c78cab8ae259244c0f0add084e2b6a5d9e56917507383c49d1364",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "2. The inner cliff's top edge meets each side wall part way down, at the shallow floor's depth, never at the ground rim. The side wall runs on unbroken above it.",
+    "line": 180
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The pick image's layout works, but the ground texture's pebbles repeat onto the pit walls and floors as floating blobs. Swapping in a pebble-free patch of the real ground texture.",
+    "line": 122
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I see comparison.png now. Oh boy. These all have issues I'm afraid. Today, A, B look like very thin pale walls standing on in a pit, not that either side is higher or lower.",
+    "line": 14
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "His L now reads clearly too: a lighter L-shaped shelf over a much darker 8 m floor, at both zooms. Updating the spec page with the judge's verdict and the recommendation, then publishing.",
+    "line": 168
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 45,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 25,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stepped pit rendering geometry",
+   "FlowWorks mod art mock-ups",
+   "Pit wall and shadow rules",
+   "Offline visual sweep and review",
+   "In-game build planning"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 38
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "The inner \"cliff\" should only go part way up the side walls. It's all about the side wall interactions. They need to extend deeper into the pit where it is deeper, and the cliff edge within the pit needs to only come up as far as it should to make it clear what it is.",
+    "line": 14
+   },
+   {
+    "who": "agent",
+    "text": "The pick image's layout works, but the ground texture's pebbles repeat onto the pit walls and floors as floating blobs. Swapping in a pebble-free patch of the real ground texture.",
+    "line": 122
+   },
+   {
+    "who": "agent",
+    "text": "I drew the new pit rule offline and one fresh judge passed it, but nothing is built in the mod yet. A fresh session will build it, relaunched by the `LEFT OPEN:` note.",
+    "line": 176
+   }
+  ],
+  "project_state": "The FlowWorks mod's stepped-pit visuals had all prior mock-ups rejected for looking like standing walls, and a detached agent has now designed, swept offline, and judge-passed a new recessed-cliff rendering rule with a pick image ready for Lukas while leaving the in-game C# build and ArchSmall staging to a follow-up session."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:53:03-0800",
+ "seconds": 67.6,
+ "state": "good"
+}

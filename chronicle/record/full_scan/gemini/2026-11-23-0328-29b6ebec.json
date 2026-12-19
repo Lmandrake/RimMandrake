@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0328-29b6ebec",
+ "record_path": "conversations/2026-11-23-0328-29b6ebec.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:00:29-0800",
+   "seconds": 46.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "20fa1f9cda2874f85da082de76fa2ab2e063becc5316a9a92cac234fdf5262f1",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ops_watch TPS health breach alarm\",\n  \"headless RimFlow Operations alarm triage\",\n  \"map-load stall during mod walks\",\n  \"game health check report analysis\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795404515]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Alarm `GAME_HEALTH:tps.health_breaches`: no fix, no item filed.**\",\n   \"line\": 180\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **Real?** Yes, the instrument sees it. The newest full-list session (2026-11-22T19:49Z, 434 min, 315 mods) recorded `tps.stall_max_s` = 38.55 s against a limit of 30 s. That is the only crossing. Managed memory peaked at 4157 MB and TPS ratio decay was −1.3%, with no other breach.\",\n   \"line\": 182\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The alarm is still `PENDING`. It will clear when a fresh session reports 0 breaches. The other open alarms in the digest are not part of this run.\",\n   \"line\": 187\n  }\n ],\n \"project_state\": \"The project is running an automated RimFlow operations pipeline under a RED account-runway throttle band (0.23 measured with 62% of the week left) while 315-mod RimWorld walk sessions run stably over 7-hour stretches with only a single benign 38.55 s map-load stall triggering an ops_watch alarm.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6be982a50ce45f5e2ab1ae429dbd51c19b9215a1abe4dff24559fb34aae34d32",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ops_watch TPS health breach alarm",
+   "headless RimFlow Operations alarm triage",
+   "map-load stall during mod walks",
+   "game health check report analysis"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795404515]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**Alarm `GAME_HEALTH:tps.health_breaches`: no fix, no item filed.**",
+    "line": 180
+   },
+   {
+    "who": "agent",
+    "text": "1. **Real?** Yes, the instrument sees it. The newest full-list session (2026-11-22T19:49Z, 434 min, 315 mods) recorded `tps.stall_max_s` = 38.55 s against a limit of 30 s. That is the only crossing. Managed memory peaked at 4157 MB and TPS ratio decay was −1.3%, with no other breach.",
+    "line": 182
+   },
+   {
+    "who": "agent",
+    "text": "The alarm is still `PENDING`. It will clear when a fresh session reports 0 breaches. The other open alarms in the digest are not part of this run.",
+    "line": 187
+   }
+  ],
+  "project_state": "The project is running an automated RimFlow operations pipeline under a RED account-runway throttle band (0.23 measured with 62% of the week left) while 315-mod RimWorld walk sessions run stably over 7-hour stretches with only a single benign 38.55 s map-load stall triggering an ops_watch alarm."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:00:29-0800",
+ "seconds": 46.7,
+ "state": "good"
+}

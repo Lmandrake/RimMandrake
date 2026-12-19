@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1405-e371c411",
+ "record_path": "conversations/2026-11-23-1405-e371c411.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:37:50-0800",
+   "seconds": 81.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "02b9adbf074b5de58778b7a941f5185d5815e40462619f74a617f4dbcdb0a759",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Question for you: should the flagship moat be wider than 2 squares? At 2, raiders cross before they tire and before the sluice opens, which is what keeps the scene from passing reliably.\",\n   \"line\": 350\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Rebuilt with the patch file compiled in; selftest 11/11. Restarting ArchBig a second time to load the melee rule (reload rule first).\",\n   \"line\": 259\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Mandrake, two of the three capture faults are explained, fixed and published; the third is untraced and the moat scene did not pass three counted runs in a row, so the item stays open with a `LEFT OPEN:` note.\",\n   \"line\": 337\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"5. **After the fix** `[measured]`: the raider out of touch became a prisoner at 180 ticks, and wardens on the rim took 0 hits in 600 ticks. With the switch off the stab returns. Over six scene runs the capture row passed 2 of 2 measurable, with 0 failures and 0 wardens downed.\",\n   \"line\": 343\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks pit prisoner capture stalls\",\n  \"Held raiders meleeing rim wardens\",\n  \"Live RimWorld moat raid experiments\",\n  \"Pit capture and melee-blocking fix\",\n  \"Moat swimmer and harness bugs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_HOLD_FLOWWORKS_PIT_PRISONERS_THREE_CAPTURE_FAULTS.det (your cwd).\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Cause is pinned for both faults; now checking the locked bar text before designing the fix (capture from the lip without touching, and no melee across a pit-room lip, each behind a settings switch).\",\n   \"line\": 178\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Rebuilt with the patch file compiled in; selftest 11/11. Restarting ArchBig a second time to load the melee rule (reload rule first).\",\n   \"line\": 259\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, two of the three capture faults are explained, fixed and published; the third is untraced and the moat scene did not pass three counted runs in a row, so the item stays open with a `LEFT OPEN:` note.\",\n   \"line\": 337\n  }\n ],\n \"project_state\": \"FlowWorks's pit-prisoner capture and rim-melee faults were diagnosed, fixed, verified live in RimWorld, and published by an autonomous detached test-pilot agent, though the moat-raid item stayed open because an untraced capture case and separate moat-swimmer faults kept the full scene from passing three runs in a row.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "90cff1f3b80453afded7fe949da38965906aea9159a923ad7e07c219f8fe9975",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Question for you: should the flagship moat be wider than 2 squares? At 2, raiders cross before they tire and before the sluice opens, which is what keeps the scene from passing reliably.",
+    "line": 350
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Rebuilt with the patch file compiled in; selftest 11/11. Restarting ArchBig a second time to load the melee rule (reload rule first).",
+    "line": 259
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, two of the three capture faults are explained, fixed and published; the third is untraced and the moat scene did not pass three counted runs in a row, so the item stays open with a `LEFT OPEN:` note.",
+    "line": 337
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "5. **After the fix** `[measured]`: the raider out of touch became a prisoner at 180 ticks, and wardens on the rim took 0 hits in 600 ticks. With the switch off the stab returns. Over six scene runs the capture row passed 2 of 2 measurable, with 0 failures and 0 wardens downed.",
+    "line": 343
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 55,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks pit prisoner capture stalls",
+   "Held raiders meleeing rim wardens",
+   "Live RimWorld moat raid experiments",
+   "Pit capture and melee-blocking fix",
+   "Moat swimmer and harness bugs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_HOLD_FLOWWORKS_PIT_PRISONERS_THREE_CAPTURE_FAULTS.det (your cwd).",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Cause is pinned for both faults; now checking the locked bar text before designing the fix (capture from the lip without touching, and no melee across a pit-room lip, each behind a settings switch).",
+    "line": 178
+   },
+   {
+    "who": "agent",
+    "text": "Rebuilt with the patch file compiled in; selftest 11/11. Restarting ArchBig a second time to load the melee rule (reload rule first).",
+    "line": 259
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, two of the three capture faults are explained, fixed and published; the third is untraced and the moat scene did not pass three counted runs in a row, so the item stays open with a `LEFT OPEN:` note.",
+    "line": 337
+   }
+  ],
+  "project_state": "FlowWorks's pit-prisoner capture and rim-melee faults were diagnosed, fixed, verified live in RimWorld, and published by an autonomous detached test-pilot agent, though the moat-raid item stayed open because an untraced capture case and separate moat-swimmer faults kept the full scene from passing three runs in a row."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:37:50-0800",
+ "seconds": 81.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1323-a1c2a785",
+ "record_path": "conversations/2026-11-23-1323-a1c2a785.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:31:04-0800",
+   "seconds": 67.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ffeebacb0d5cadeb03e9264ce6385c4f8b05b62a455ea0d16003fac239c172a7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"O7 repaired: PASS on the real tree, FAIL on both planted faults (map side drops the connection; the rule ignores it). Landing it.\",\n      \"line\": 457\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**Lost work, recovered:** the clone was reset while my session was stopped. My uncommitted work from before the stop was lost: the three planted-fault patches, the CHANGELOG lines and the lesson. I re-made all three and landed them in `2661852c21`.\",\n      \"line\": 534\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The item is closed at `0c1b68c195`: all four refused bars of Gimme Some Slack 0.2.0 now have checks that run, and both acceptance commands exit 0. The three in-game scenes are written but not run; they wait for Stage 6.\",\n      \"line\": 518\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Gimme Some Slack look icons\",\n    \"Wall lamp look support\",\n    \"Offline checks and fake-game scenes\",\n    \"Test table and red-seen verification\",\n    \"Recovering work after session stop\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"All three Lukas turns are automated prompts: a detached-helper launch brief, a task-notification, and a resume brief.\",\n    \"line\": 57\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The scene scripts now pass on a good fake game, go red on all 8 planted faults, and never read PASS when blind. Next I'm building the mod DLL.\",\n      \"line\": 247\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The item is closed at `0c1b68c195`: all four refused bars of Gimme Some Slack 0.2.0 now have checks that run, and both acceptance commands exit 0. The three in-game scenes are written but not run; they wait for Stage 6.\",\n      \"line\": 518\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Lost work, recovered:** the clone was reset while my session was stopped. My uncommitted work from before the stop was lost: the three planted-fault patches, the CHANGELOG lines and the lesson. I re-made all three and landed them in `2661852c21`.\",\n      \"line\": 534\n    }\n  ],\n  \"project_state\": \"Gimme Some Slack 0.2.0 is in automated detached-agent maturation with all 57 bars covered by 45 passing offline tests and recorded red runs, leaving only stale-build certificate reruns and three Stage 6 in-game scenes waiting to run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6ae05803015f59fb93d02034a813e28da7ce09d9df62330c6893c178b05c779d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "O7 repaired: PASS on the real tree, FAIL on both planted faults (map side drops the connection; the rule ignores it). Landing it.",
+    "line": 457
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Lost work, recovered:** the clone was reset while my session was stopped. My uncommitted work from before the stop was lost: the three planted-fault patches, the CHANGELOG lines and the lesson. I re-made all three and landed them in `2661852c21`.",
+    "line": 534
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The item is closed at `0c1b68c195`: all four refused bars of Gimme Some Slack 0.2.0 now have checks that run, and both acceptance commands exit 0. The three in-game scenes are written but not run; they wait for Stage 6.",
+    "line": 518
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 60,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack look icons",
+   "Wall lamp look support",
+   "Offline checks and fake-game scenes",
+   "Test table and red-seen verification",
+   "Recovering work after session stop"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All three Lukas turns are automated prompts: a detached-helper launch brief, a task-notification, and a resume brief.",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The scene scripts now pass on a good fake game, go red on all 8 planted faults, and never read PASS when blind. Next I'm building the mod DLL.",
+    "line": 247
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed at `0c1b68c195`: all four refused bars of Gimme Some Slack 0.2.0 now have checks that run, and both acceptance commands exit 0. The three in-game scenes are written but not run; they wait for Stage 6.",
+    "line": 518
+   },
+   {
+    "who": "agent",
+    "text": "**Lost work, recovered:** the clone was reset while my session was stopped. My uncommitted work from before the stop was lost: the three planted-fault patches, the CHANGELOG lines and the lesson. I re-made all three and landed them in `2661852c21`.",
+    "line": 534
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.2.0 is in automated detached-agent maturation with all 57 bars covered by 45 passing offline tests and recorded red runs, leaving only stale-build certificate reruns and three Stage 6 in-game scenes waiting to run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:31:04-0800",
+ "seconds": 67.4,
+ "state": "good"
+}

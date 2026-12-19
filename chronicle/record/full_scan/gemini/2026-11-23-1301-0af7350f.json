@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1301-0af7350f",
+ "record_path": "conversations/2026-11-23-1301-0af7350f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:29:17-0800",
+   "seconds": 68.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b14dc2a37e70d21092c1c6ec5e688bb3e453e3ee8e413c73d0586ce5ebc79548",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"5. **Venom check repaired (HARNESS)** in `5e888e1af2`: selftest 85/86 on the parent, 86/86 now; real run 5/5 PASS, planted wrong tend FAIL [measured]. Its ticket, `RIMMANDRAKE_RESUME_FIXTURE_ARRIVAL_PAST_UNASKED_BITE`, is closed, but `clockgate.py` still has no boundary page.\",\n   \"line\": 691\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"2. **Caveat:** FlowWorks and MandrakePatches were stale on ArchSmall all visit [measured]. I skipped visit 6's per-mod sync check. The missing changes look like drawing code, so I expect no row to move [guess ~85%]; build match cannot see this.\",\n   \"line\": 688\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"Venom 5/5 PASS on the repaired clockgate. Waiting for the planted wrong-tend run and the lane probe.\",\n   \"line\": 527\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands Stage 6 in-game acceptance\",\n  \"Furnace room roof holing bug\",\n  \"Straight one-cell burn line lanes\",\n  \"Clockgate harness fix for venom\",\n  \"Stale tier mod deploy drift\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief Pyrelands` at 2026-11-23 4:52 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Burn line's own numbers pass, but its first real whole-map captures show lanes. Looking for a per-cell burn reader so the lane defect gets a live acceptance test, not just a picture.\",\n   \"line\": 486\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"3. **`P_furnace_room` FAIL, MOD, not fixed.** Huge Things holes the roof of the furnace-beast's own pen. With its roof holing on, the room is +0.3 °C over the control; off, +24.8 °C [measured]. The fix is a design choice. Filed `RIMMANDRAKE_SPARE_PYRE_FURNACE_BARN_ROOF_FROM_TITAN_WAKE`.\",\n   \"line\": 689\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"2. **Caveat:** FlowWorks and MandrakePatches were stale on ArchSmall all visit [measured]. I skipped visit 6's per-mod sync check. The missing changes look like drawing code, so I expect no row to move [guess ~85%]; build match cannot see this.\",\n   \"line\": 688\n  }\n ],\n \"project_state\": \"Pyrelands 0.1.0 is in Stage 6 in-game acceptance with visit 7 closed as exit not met: 35 of 38 checks pass on ArchSmall's 18-mod tier list, two filed mod faults remain (Huge Things holing the furnace-beast's roof and lone fires walking in straight lanes), sc_walk still awaits ArchBig's full mod list, and FlowWorks and MandrakePatches were found stale on ArchSmall.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "db73228b57bd9dfb2ec7f1c9f4bdd26ab869ac72392a0c26021ba530a746271a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "5. **Venom check repaired (HARNESS)** in `5e888e1af2`: selftest 85/86 on the parent, 86/86 now; real run 5/5 PASS, planted wrong tend FAIL [measured]. Its ticket, `RIMMANDRAKE_RESUME_FIXTURE_ARRIVAL_PAST_UNASKED_BITE`, is closed, but `clockgate.py` still has no boundary page.",
+    "line": 691
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "2. **Caveat:** FlowWorks and MandrakePatches were stale on ArchSmall all visit [measured]. I skipped visit 6's per-mod sync check. The missing changes look like drawing code, so I expect no row to move [guess ~85%]; build match cannot see this.",
+    "line": 688
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Venom 5/5 PASS on the repaired clockgate. Waiting for the planted wrong-tend run and the lane probe.",
+    "line": 527
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 6 in-game acceptance",
+   "Furnace room roof holing bug",
+   "Straight one-cell burn line lanes",
+   "Clockgate harness fix for venom",
+   "Stale tier mod deploy drift"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief Pyrelands` at 2026-11-23 4:52 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Burn line's own numbers pass, but its first real whole-map captures show lanes. Looking for a per-cell burn reader so the lane defect gets a live acceptance test, not just a picture.",
+    "line": 486
+   },
+   {
+    "who": "agent",
+    "text": "3. **`P_furnace_room` FAIL, MOD, not fixed.** Huge Things holes the roof of the furnace-beast's own pen. With its roof holing on, the room is +0.3 °C over the control; off, +24.8 °C [measured]. The fix is a design choice. Filed `RIMMANDRAKE_SPARE_PYRE_FURNACE_BARN_ROOF_FROM_TITAN_WAKE`.",
+    "line": 689
+   },
+   {
+    "who": "agent",
+    "text": "2. **Caveat:** FlowWorks and MandrakePatches were stale on ArchSmall all visit [measured]. I skipped visit 6's per-mod sync check. The missing changes look like drawing code, so I expect no row to move [guess ~85%]; build match cannot see this.",
+    "line": 688
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 is in Stage 6 in-game acceptance with visit 7 closed as exit not met: 35 of 38 checks pass on ArchSmall's 18-mod tier list, two filed mod faults remain (Huge Things holing the furnace-beast's roof and lone fires walking in straight lanes), sc_walk still awaits ArchBig's full mod list, and FlowWorks and MandrakePatches were found stale on ArchSmall."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:29:17-0800",
+ "seconds": 68.5,
+ "state": "good"
+}

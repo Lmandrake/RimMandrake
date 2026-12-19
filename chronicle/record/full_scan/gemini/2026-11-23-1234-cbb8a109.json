@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1234-cbb8a109",
+ "record_path": "conversations/2026-11-23-1234-cbb8a109.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:26:19-0800",
+   "seconds": 53.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "21580fa72d65dcb20e09e78a6e9ffadc28da15feb947a1129b2cca662188c882",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The stale failed scope is cleared (0 failed units now). Checking whether the tick memory fix actually holds before I ack.\", \"line\": 34},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **The real problem:** the tick-memory fix is incomplete. After the fix landed at 3:41 AM, 3 of 28 pipeline ticks still reached the 1 GB memory limit (4:17 AM took 5 min 39 s, plus 4:26 and 4:33) `[measured, from the journal]`.\", \"line\": 58},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I've handled incident timers-20261123113757 and acknowledged it. Neither failed unit was a live fault, but checking them turned up one real problem.\", \"line\": 54}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Conductor incident triage\",\n  \"Failed systemd timer investigation\",\n  \"Incomplete pipeline tick memory fix\",\n  \"Reopening item under Conductor authority\",\n  \"Stale deadman broken promise check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795437228]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The stale failed scope is cleared (0 failed units now). Checking whether the tick memory fix actually holds before I ack.\",\n   \"line\": 34\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've handled incident timers-20261123113757 and acknowledged it. Neither failed unit was a live fault, but checking them turned up one real problem.\",\n   \"line\": 54\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **The real problem:** the tick-memory fix is incomplete. After the fix landed at 3:41 AM, 3 of 28 pipeline ticks still reached the 1 GB memory limit (4:17 AM took 5 min 39 s, plus 4:26 and 4:33) `[measured, from the journal]`.\",\n   \"line\": 58\n  }\n ],\n \"project_state\": \"The autonomous RimFlow pipeline was operating in RED throttle band with zero currently failed systemd units after clearing a stale selftest scope, while an incomplete pipeline tick-memory fix that still hit 1 GB on 3 of 28 ticks was reopened for further work and a stale deadman promise check remained unaddressed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fa786475265bb5954b5f00f23c44579fffaed02953331cfc22319967d366070c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The stale failed scope is cleared (0 failed units now). Checking whether the tick memory fix actually holds before I ack.",
+    "line": 34
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **The real problem:** the tick-memory fix is incomplete. After the fix landed at 3:41 AM, 3 of 28 pipeline ticks still reached the 1 GB memory limit (4:17 AM took 5 min 39 s, plus 4:26 and 4:33) `[measured, from the journal]`.",
+    "line": 58
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've handled incident timers-20261123113757 and acknowledged it. Neither failed unit was a live fault, but checking them turned up one real problem.",
+    "line": 54
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "Failed systemd timer investigation",
+   "Incomplete pipeline tick memory fix",
+   "Reopening item under Conductor authority",
+   "Stale deadman broken promise check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795437228]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The stale failed scope is cleared (0 failed units now). Checking whether the tick memory fix actually holds before I ack.",
+    "line": 34
+   },
+   {
+    "who": "agent",
+    "text": "I've handled incident timers-20261123113757 and acknowledged it. Neither failed unit was a live fault, but checking them turned up one real problem.",
+    "line": 54
+   },
+   {
+    "who": "agent",
+    "text": "- **The real problem:** the tick-memory fix is incomplete. After the fix landed at 3:41 AM, 3 of 28 pipeline ticks still reached the 1 GB memory limit (4:17 AM took 5 min 39 s, plus 4:26 and 4:33) `[measured, from the journal]`.",
+    "line": 58
+   }
+  ],
+  "project_state": "The autonomous RimFlow pipeline was operating in RED throttle band with zero currently failed systemd units after clearing a stale selftest scope, while an incomplete pipeline tick-memory fix that still hit 1 GB on 3 of 28 ticks was reopened for further work and a stale deadman promise check remained unaddressed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:26:19-0800",
+ "seconds": 53.5,
+ "state": "good"
+}

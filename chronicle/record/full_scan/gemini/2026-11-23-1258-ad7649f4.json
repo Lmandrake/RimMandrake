@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1258-ad7649f4",
+ "record_path": "conversations/2026-11-23-1258-ad7649f4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:28:35-0800",
+   "seconds": 56.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f3c9e171a194678b4f59ff60b347e0c35ffaeaedec94ca20b8d663eb93a281ad",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Adding a warden-job trace to the moat capture loop so the next live run shows why a capture stalls.\",\n      \"line\": 900\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, visit 8 is finished, but it does not pass. 28 of 30 checks pass, 1 fails (sc_moat_raid) and 1 can't be measured (OL_OWNER_LOOK_READS) [measured]. The record is published (`a6b4308`), the item is closed, and ArchBig is free as of 05:42 PST.\",\n      \"line\": 1090\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"PIT_LOOK_1114_LIVE PASS (19/19, same row set as visit 5, pour labels read). Now OL_OWNER_LOOK_READS: staging the big pit as visit 4 did.\",\n      \"line\": 975\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 85,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks visit 8 in-game acceptance\",\n    \"moat raid capture failure trace\",\n    \"PIT_LOOK and owner look checks\",\n    \"corpse wounds floating on tar\",\n    \"closing visit record and tickets\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"CONTINUED BY ITSELF (left_open_continue.py, 2026-11-23 04:57 AM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_EIGHT.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The reader rightly refuses: a MOD FAIL on the same build is not hidden by later passes. Checking the traced runs for held raiders meleeing wardens at the rim (the likely mod fault).\",\n      \"line\": 995\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"No blood filth in that pit [measured]: the red marks are the two corpses' wound overlays drawn over opaque tar. Reading the overlay reroute to name the cause.\",\n      \"line\": 1029\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, visit 8 is finished, but it does not pass. 28 of 30 checks pass, 1 fails (sc_moat_raid) and 1 can't be measured (OL_OWNER_LOOK_READS) [measured]. The record is published (`a6b4308`), the item is closed, and ArchBig is free as of 05:42 PST.\",\n      \"line\": 1090\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 finished Stage 6 in-game acceptance visit 8 without passing—28 of 30 checks passed, one was blocked on an unfunded reader, and sc_moat_raid remained an unfixed mod failure tied to known capture faults—while screenshot inspection uncovered and filed a new visual bug where corpse wound overlays render over opaque tar.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3730faa781ca9d321a7ef106707824e50e2b6298d0c9a1e77a88731279a5f53c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Adding a warden-job trace to the moat capture loop so the next live run shows why a capture stalls.",
+    "line": 900
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, visit 8 is finished, but it does not pass. 28 of 30 checks pass, 1 fails (sc_moat_raid) and 1 can't be measured (OL_OWNER_LOOK_READS) [measured]. The record is published (`a6b4308`), the item is closed, and ArchBig is free as of 05:42 PST.",
+    "line": 1090
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "PIT_LOOK_1114_LIVE PASS (19/19, same row set as visit 5, pour labels read). Now OL_OWNER_LOOK_READS: staging the big pit as visit 4 did.",
+    "line": 975
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit 8 in-game acceptance",
+   "moat raid capture failure trace",
+   "PIT_LOOK and owner look checks",
+   "corpse wounds floating on tar",
+   "closing visit record and tickets"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "CONTINUED BY ITSELF (left_open_continue.py, 2026-11-23 04:57 AM PST): continuation 1 of at most 3 a day for RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_EIGHT.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The reader rightly refuses: a MOD FAIL on the same build is not hidden by later passes. Checking the traced runs for held raiders meleeing wardens at the rim (the likely mod fault).",
+    "line": 995
+   },
+   {
+    "who": "agent",
+    "text": "No blood filth in that pit [measured]: the red marks are the two corpses' wound overlays drawn over opaque tar. Reading the overlay reroute to name the cause.",
+    "line": 1029
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, visit 8 is finished, but it does not pass. 28 of 30 checks pass, 1 fails (sc_moat_raid) and 1 can't be measured (OL_OWNER_LOOK_READS) [measured]. The record is published (`a6b4308`), the item is closed, and ArchBig is free as of 05:42 PST.",
+    "line": 1090
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 finished Stage 6 in-game acceptance visit 8 without passing—28 of 30 checks passed, one was blocked on an unfunded reader, and sc_moat_raid remained an unfixed mod failure tied to known capture faults—while screenshot inspection uncovered and filed a new visual bug where corpse wound overlays render over opaque tar."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:28:35-0800",
+ "seconds": 56.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1351-54fdbf58",
+ "record_path": "conversations/2026-11-23-1351-54fdbf58.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:34:20-0800",
+   "seconds": 80.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "68a6a612655a61b592e1fedfbaa65f142903ea321494e76f13bf20cf20fe159d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Green on the new staging, red on the old. Now the second item: removing the blind row from the OL check, and its polish record.\", \"line\": 1420},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"1. **What blocks the exit:** the moat raid scene failed 3 of 9 counted runs on build `6b52871479` [measured]. Two runs had a capture that never finished; in one of them a warden still stood. In the third, a raider swam the moat with the drawbridge down.\", \"line\": 717},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All three FlowWorks road-back items are ended, and the mod's code did not change. The check and scene fixes landed at `32766479e06a`. The moat fix is proven offline only, and visit 9 has to confirm it live.\", \"line\": 1447}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks visit 8 steward triage\",\n  \"Moat raid capture and swim failures\",\n  \"Tar corpse blood splash diagnosis\",\n  \"Offline pathfinder crowding simulation\",\n  \"Moat scene and look check fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are automated detached-helper launch briefs (a steward run and a road-back fix run), with no text typed by Lukas.\",\n  \"line\": 630\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Items filed and the capture item retagged game-only; now landing the new item's prose and moving the mod back to the next visit.\", \"line\": 704},\n  {\"who\": \"agent\", \"text\": \"Strong lead: the true wounds (dark red gashes) are tinted or hidden in every copy. The bright splotches look like vanilla BloodSplash flecks from the scene's own killing blow. Testing that offline.\", \"line\": 1371},\n  {\"who\": \"agent\", \"text\": \"All three FlowWorks road-back items are ended, and the mod's code did not change. The check and scene fixes landed at `32766479e06a`. The moat fix is proven offline only, and visit 9 has to confirm it live.\", \"line\": 1447}\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in stage 6 in-game acceptance, sent back from visit 8 after moat raid failures and now awaiting visit 9 live confirmation after three road-back items were resolved through scene and check fixes without modifying mod code.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ad7266a66ce66d4b1908a33463d0aeb0bebca0e660691834587c7ace4779e65f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Green on the new staging, red on the old. Now the second item: removing the blind row from the OL check, and its polish record.",
+    "line": 1420
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "1. **What blocks the exit:** the moat raid scene failed 3 of 9 counted runs on build `6b52871479` [measured]. Two runs had a capture that never finished; in one of them a warden still stood. In the third, a raider swam the moat with the drawbridge down.",
+    "line": 717
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All three FlowWorks road-back items are ended, and the mod's code did not change. The check and scene fixes landed at `32766479e06a`. The moat fix is proven offline only, and visit 9 has to confirm it live.",
+    "line": 1447
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit 8 steward triage",
+   "Moat raid capture and swim failures",
+   "Tar corpse blood splash diagnosis",
+   "Offline pathfinder crowding simulation",
+   "Moat scene and look check fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated detached-helper launch briefs (a steward run and a road-back fix run), with no text typed by Lukas.",
+   "line": 630
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Items filed and the capture item retagged game-only; now landing the new item's prose and moving the mod back to the next visit.",
+    "line": 704
+   },
+   {
+    "who": "agent",
+    "text": "Strong lead: the true wounds (dark red gashes) are tinted or hidden in every copy. The bright splotches look like vanilla BloodSplash flecks from the scene's own killing blow. Testing that offline.",
+    "line": 1371
+   },
+   {
+    "who": "agent",
+    "text": "All three FlowWorks road-back items are ended, and the mod's code did not change. The check and scene fixes landed at `32766479e06a`. The moat fix is proven offline only, and visit 9 has to confirm it live.",
+    "line": 1447
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in stage 6 in-game acceptance, sent back from visit 8 after moat raid failures and now awaiting visit 9 live confirmation after three road-back items were resolved through scene and check fixes without modifying mod code."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:34:20-0800",
+ "seconds": 80.0,
+ "state": "good"
+}

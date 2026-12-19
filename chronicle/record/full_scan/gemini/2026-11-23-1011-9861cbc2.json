@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1011-9861cbc2",
+ "record_path": "conversations/2026-11-23-1011-9861cbc2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:19:29-0800",
+   "seconds": 69.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8ae18c78be4fdeba1d622efb27cf9011cbc1d7db0d7b70dad6f44f163d4e38d9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- The new selftest failed 17 of 22 checks on the old code and passes 27 of 27 now. The related existing selftests pass.\", \"line\": 406},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The second publish was stopped at the 10-minute background limit, and the progress note after the first one exited 4 (written, not landed). Checking the clone's state before anything else.\", \"line\": 292},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, SteveDesktop now runs two test games at once. Steve2 takes jobs from the queue beside Steve1, and both have been busy together since 3:04 AM PST.\", \"line\": 395}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 75,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"Two concurrent RimWorld test instances\",\n  \"SteveDesktop test queue multi-lane support\",\n  \"Steve2 install and site saves\",\n  \"Rot giants live proof debugging\",\n  \"Proof crash handling and ops monitoring\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 24\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Memory is not the limit (106 GB free on SteveDesktop). Next I'm reading the worker-side pieces (rw_game.sh, companion staging, site saves, ingest) that assume one Steve game.\",\n   \"line\": 91\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The second publish was stopped at the 10-minute background limit, and the progress note after the first one exited 4 (written, not landed). Checking the clone's state before anything else.\",\n   \"line\": 292\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, SteveDesktop now runs two test games at once. Steve2 takes jobs from the queue beside Steve1, and both have been busy together since 3:04 AM PST.\",\n   \"line\": 395\n  }\n ],\n \"project_state\": \"The project's automated testing infrastructure on SteveDesktop now runs two live RimWorld instances concurrently with passing pipeline selftests and active ops monitoring, while Gimme Some Slack awaits blind review and the Rot giants click test still needs a fix for its click probe finding no drawn picture.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ce538565c2f1e1ea91768412553213a47d0e8174196066df0432c4245a4460b1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- The new selftest failed 17 of 22 checks on the old code and passes 27 of 27 now. The related existing selftests pass.",
+    "line": 406
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The second publish was stopped at the 10-minute background limit, and the progress note after the first one exited 4 (written, not landed). Checking the clone's state before anything else.",
+    "line": 292
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, SteveDesktop now runs two test games at once. Steve2 takes jobs from the queue beside Steve1, and both have been busy together since 3:04 AM PST.",
+    "line": 395
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 75,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Two concurrent RimWorld test instances",
+   "SteveDesktop test queue multi-lane support",
+   "Steve2 install and site saves",
+   "Rot giants live proof debugging",
+   "Proof crash handling and ops monitoring"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 24
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Memory is not the limit (106 GB free on SteveDesktop). Next I'm reading the worker-side pieces (rw_game.sh, companion staging, site saves, ingest) that assume one Steve game.",
+    "line": 91
+   },
+   {
+    "who": "agent",
+    "text": "The second publish was stopped at the 10-minute background limit, and the progress note after the first one exited 4 (written, not landed). Checking the clone's state before anything else.",
+    "line": 292
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, SteveDesktop now runs two test games at once. Steve2 takes jobs from the queue beside Steve1, and both have been busy together since 3:04 AM PST.",
+    "line": 395
+   }
+  ],
+  "project_state": "The project's automated testing infrastructure on SteveDesktop now runs two live RimWorld instances concurrently with passing pipeline selftests and active ops monitoring, while Gimme Some Slack awaits blind review and the Rot giants click test still needs a fix for its click probe finding no drawn picture."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:19:29-0800",
+ "seconds": 69.5,
+ "state": "good"
+}

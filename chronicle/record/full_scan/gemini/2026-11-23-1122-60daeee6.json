@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1122-60daeee6",
+ "record_path": "conversations/2026-11-23-1122-60daeee6.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:23:07-0800",
+   "seconds": 70.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0882b2869f94aa01c2f3a73472fef63e0239ce4ed7bbfb64d38c25e88069b858",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Filed. Publishing fix, test, boundary page, item and ledger.\", \"line\": 233},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A timing check (game_lock query under 100 ms) went red from machine load, unrelated to my change. Running the dispatch selftest that the door left UNMEASURED, then republishing.\", \"line\": 243},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Dispatch selftest ALL PASS on the fix. Publish is landing.\", \"line\": 252}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands visit 6 steward routing\",\n  \"ArchBig game picker defect fix\",\n  \"Judge-the-judge test diff review\",\n  \"Unmeasured sc_walk check rerun\",\n  \"Maturation pipeline dispatch selftest\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Only turn is an automated brief: \\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\"\",\n  \"line\": 100\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Judge-the-judge read done: the seven harness/site repairs tighten or correctly re-class; none weakens an observation. Waiting on the two slow readings.\",\n   \"line\": 173\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A timing check (game_lock query under 100 ms) went red from machine load, unrelated to my change. Running the dispatch selftest that the door left UNMEASURED, then republishing.\",\n   \"line\": 243\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've sent Pyrelands back to Stage 6 (In-game acceptance) so sc_walk can run on ArchBig, and I closed this item at `d6b9500f7e`.\",\n   \"line\": 274\n  }\n ],\n \"project_state\": \"Pyrelands passed 34 of 35 in-game acceptance checks in visit 6 with no mod faults found, leaving only the full-mod-list sc_walk check unmeasured on ArchSmall, so the detached steward fixed a pipeline game-picker bug that misrouted walk-only visits away from ArchBig and returned Pyrelands to Stage 6 for visit 7.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5b50638af79547f30c1b953e0dfed400ca0928747fbab09404ffa900a6531ccb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Filed. Publishing fix, test, boundary page, item and ledger.",
+    "line": 233
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A timing check (game_lock query under 100 ms) went red from machine load, unrelated to my change. Running the dispatch selftest that the door left UNMEASURED, then republishing.",
+    "line": 243
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Dispatch selftest ALL PASS on the fix. Publish is landing.",
+    "line": 252
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands visit 6 steward routing",
+   "ArchBig game picker defect fix",
+   "Judge-the-judge test diff review",
+   "Unmeasured sc_walk check rerun",
+   "Maturation pipeline dispatch selftest"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Only turn is an automated brief: \"You are a DETACHED helper: you run in your own systemd unit, outside any window\"",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Judge-the-judge read done: the seven harness/site repairs tighten or correctly re-class; none weakens an observation. Waiting on the two slow readings.",
+    "line": 173
+   },
+   {
+    "who": "agent",
+    "text": "A timing check (game_lock query under 100 ms) went red from machine load, unrelated to my change. Running the dispatch selftest that the door left UNMEASURED, then republishing.",
+    "line": 243
+   },
+   {
+    "who": "agent",
+    "text": "I've sent Pyrelands back to Stage 6 (In-game acceptance) so sc_walk can run on ArchBig, and I closed this item at `d6b9500f7e`.",
+    "line": 274
+   }
+  ],
+  "project_state": "Pyrelands passed 34 of 35 in-game acceptance checks in visit 6 with no mod faults found, leaving only the full-mod-list sc_walk check unmeasured on ArchSmall, so the detached steward fixed a pipeline game-picker bug that misrouted walk-only visits away from ArchBig and returned Pyrelands to Stage 6 for visit 7."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:23:07-0800",
+ "seconds": 70.3,
+ "state": "good"
+}

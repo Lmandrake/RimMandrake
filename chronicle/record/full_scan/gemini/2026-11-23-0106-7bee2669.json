@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0106-7bee2669",
+ "record_path": "conversations/2026-11-23-0106-7bee2669.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:49:51-0800",
+   "seconds": 58.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3e3486e60a628a1d7e4dc9ada9188b0afc4518442f0a888b77e552dee408c335",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Why it blocks:** ArchBig is under his walk hold. Visit 6 on ArchSmall would record `sc_walk` UNMEASURED and end with its exit unmet, as visit 5 did.\", \"line\": 113},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Selftests:** 9/9 of today's commits pass, as do the autonomy selftest and the road-back test.\", \"line\": 116}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands visit 6 readiness audit\",\n  \"pipeline component ticket triage\",\n  \"pipeline commit selftests verification\",\n  \"ArchBig walk hold blocker\",\n  \"stage token ceiling release gate\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 31\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Repair per the refusal: record the L0 pass, then close.\", \"line\": 100},\n  {\"who\": \"agent\", \"text\": \"**Pyrelands is NOT READY for the visit 6 ceiling release.** One row is left.\", \"line\": 110},\n  {\"who\": \"agent\", \"text\": \"- **Why it blocks:** ArchBig is under his walk hold. Visit 6 on ArchSmall would record `sc_walk` UNMEASURED and end with its exit unmet, as visit 5 did.\", \"line\": 113}\n ],\n \"project_state\": \"Pyrelands is paused at its 25.0M token ceiling in Stage 6 (in-game acceptance) before visit 6, with recent pipeline selftests passing (9/9) but the ceiling release blocked because ArchBig is under the owner's walk hold and is required to run `sc_walk` on the full mod list.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "483cd214feddffddf36ef3fdccd42cb3c5abb768a1a18ea5dc91c0eb545543fe",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Why it blocks:** ArchBig is under his walk hold. Visit 6 on ArchSmall would record `sc_walk` UNMEASURED and end with its exit unmet, as visit 5 did.",
+    "line": 113
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Selftests:** 9/9 of today's commits pass, as do the autonomy selftest and the road-back test.",
+    "line": 116
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands visit 6 readiness audit",
+   "pipeline component ticket triage",
+   "pipeline commit selftests verification",
+   "ArchBig walk hold blocker",
+   "stage token ceiling release gate"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 31
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Repair per the refusal: record the L0 pass, then close.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "**Pyrelands is NOT READY for the visit 6 ceiling release.** One row is left.",
+    "line": 110
+   },
+   {
+    "who": "agent",
+    "text": "- **Why it blocks:** ArchBig is under his walk hold. Visit 6 on ArchSmall would record `sc_walk` UNMEASURED and end with its exit unmet, as visit 5 did.",
+    "line": 113
+   }
+  ],
+  "project_state": "Pyrelands is paused at its 25.0M token ceiling in Stage 6 (in-game acceptance) before visit 6, with recent pipeline selftests passing (9/9) but the ceiling release blocked because ArchBig is under the owner's walk hold and is required to run `sc_walk` on the full mod list."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:49:51-0800",
+ "seconds": 58.5,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0534-90dff51a",
+ "record_path": "conversations/2026-11-23-0534-90dff51a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:04:35-0800",
+   "seconds": 44.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "88beae00589de6c10ffb43bfd710641d15640eec27d202975584cb6d63fbfc69",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **What it was:** a real fault. Before the 05:02Z (9:02 PM PST) alarm, SteveDesktop ran only filler jobs for more than 30 minutes. Meanwhile 34 checks from in-game visits were waiting for it: 25 Pyrelands and 9 FlowWorks.\",\n      \"line\": 42\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor incident triage\",\n    \"SteveDesktop idle alarm investigation\",\n    \"Filler jobs starving visit checks\",\n    \"Red throttle band launch hold\",\n    \"Incident acknowledgment and escalation schedule\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795412079]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I acknowledged the SteveDesktop incident `steve-20261123050210` and wrote your line for it. It's 9:35 PM PST Sunday.\",\n      \"line\": 40\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **What it was:** a real fault. Before the 05:02Z (9:02 PM PST) alarm, SteveDesktop ran only filler jobs for more than 30 minutes. Meanwhile 34 checks from in-game visits were waiting for it: 25 Pyrelands and 9 FlowWorks.\",\n      \"line\": 42\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Why I didn't launch the fix:** account usage is in the red band (runway 0.28) [measured].\",\n      \"line\": 45\n    }\n  ],\n  \"project_state\": \"The RimFlow automation pipeline is operating under a red account-usage throttle band (runway 0.28) while a known job-routing bug allows filler jobs to starve waiting Pyrelands and FlowWorks visit checks on SteveDesktop, delaying launch of the already-filed fix until the next scheduled review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cbfd87014b13e3d3a3570164e5484deb9440a1324c20c63891a7c6b3b1967fbb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **What it was:** a real fault. Before the 05:02Z (9:02 PM PST) alarm, SteveDesktop ran only filler jobs for more than 30 minutes. Meanwhile 34 checks from in-game visits were waiting for it: 25 Pyrelands and 9 FlowWorks.",
+    "line": 42
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "SteveDesktop idle alarm investigation",
+   "Filler jobs starving visit checks",
+   "Red throttle band launch hold",
+   "Incident acknowledgment and escalation schedule"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1795412079]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, I acknowledged the SteveDesktop incident `steve-20261123050210` and wrote your line for it. It's 9:35 PM PST Sunday.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "- **What it was:** a real fault. Before the 05:02Z (9:02 PM PST) alarm, SteveDesktop ran only filler jobs for more than 30 minutes. Meanwhile 34 checks from in-game visits were waiting for it: 25 Pyrelands and 9 FlowWorks.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "- **Why I didn't launch the fix:** account usage is in the red band (runway 0.28) [measured].",
+    "line": 45
+   }
+  ],
+  "project_state": "The RimFlow automation pipeline is operating under a red account-usage throttle band (runway 0.28) while a known job-routing bug allows filler jobs to starve waiting Pyrelands and FlowWorks visit checks on SteveDesktop, delaying launch of the already-filed fix until the next scheduled review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:04:35-0800",
+ "seconds": 44.8,
+ "state": "good"
+}

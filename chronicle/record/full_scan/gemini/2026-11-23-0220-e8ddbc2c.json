@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0220-e8ddbc2c",
+ "record_path": "conversations/2026-11-23-0220-e8ddbc2c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:56:48-0800",
+   "seconds": 97.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9cd8807ff3934c4f8bde5e26d366a4d0d85a5fdd9a07548ae29983251ba766ab",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"When we say \\\"the pipeline should be repaired,\\\" it is the smaller pipeline that processes that request, as it is not mod work, if I understand it. Let's make it as formalized as the mod-based pipeline. I think we've found it.\",\n   \"line\": 1723\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **A crash, now fixed:** at 17:00 game time every pit lost its whole drawing. At a low sun the shadow code read past its own area and failed. The run wrote a test, watched it fail with the same crash, then fixed it (`c27bc10311`).\",\n   \"line\": 1313\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Where did you even get 15 seconds? That's apretty important number to arbitrarily decide on what should kill a job...\",\n   \"line\": 1508\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"GSS walk full pass. Looks great!\",\n   \"line\": 1483\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 7,\n  \"coding_and_implementation\": 12,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 56,\n  \"hardware\": 4,\n  \"other\": 1\n },\n \"topics\": [\n  \"Non-mod pipeline and coordination redesign\",\n  \"Ops watch 15-second overrun fix\",\n  \"SteveDesktop health and job routing\",\n  \"Gimme Some Slack walk pass\",\n  \"FlowWorks, Pyrelands, and Rot checks\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Why were any of them being killed? I'm starting the GSS look now\",\n  \"line\": 1445\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **The rule already exists and is not enforced.** My instructions say every debt is filed the moment the sentence that creates it is written. The hook that checks it only prints a note that says \\\"nothing blocked\\\". It has nagged me on most turns tonight, and I ignored it most times.\",\n   \"line\": 476\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"GSS walk full pass. Looks great!\",\n   \"line\": 1483\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"And I agree, the Conductor should NOT be constantly required just to keep a pipeline running... that means we DO have things that still need fixing. The conductor monitors, works with us, and rescues/repairs what MUST be done... but if we're always in that mode, the pipeline is incomplete.\",\n   \"line\": 1733\n  }\n ],\n \"project_state\": \"Gimme Some Slack passed its owner walk and FlowWorks and Pyrelands landed steady visual and gameplay fixes while SteveDesktop ran fault-free for 31 hours, even as an audit exposed dropped Conductor debts, blind ops alarms, and live-game bottlenecks that prompted formalizing a second pipeline for non-mod work.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "686d616362d67c760e59b6e66598fad0ab2852bea7b09107ad78f7135de67d8d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "When we say \"the pipeline should be repaired,\" it is the smaller pipeline that processes that request, as it is not mod work, if I understand it. Let's make it as formalized as the mod-based pipeline. I think we've found it.",
+    "line": 1723
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **A crash, now fixed:** at 17:00 game time every pit lost its whole drawing. At a low sun the shadow code read past its own area and failed. The run wrote a test, watched it fail with the same crash, then fixed it (`c27bc10311`).",
+    "line": 1313
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Where did you even get 15 seconds? That's apretty important number to arbitrarily decide on what should kill a job...",
+    "line": 1508
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "GSS walk full pass. Looks great!",
+    "line": 1483
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 7,
+   "coding_and_implementation": 12,
+   "testing_and_debugging": 20,
+   "pipeline": 56,
+   "hardware": 4,
+   "other": 1
+  },
+  "topics": [
+   "Non-mod pipeline and coordination redesign",
+   "Ops watch 15-second overrun fix",
+   "SteveDesktop health and job routing",
+   "Gimme Some Slack walk pass",
+   "FlowWorks, Pyrelands, and Rot checks"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Why were any of them being killed? I'm starting the GSS look now",
+   "line": 1445
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "- **The rule already exists and is not enforced.** My instructions say every debt is filed the moment the sentence that creates it is written. The hook that checks it only prints a note that says \"nothing blocked\". It has nagged me on most turns tonight, and I ignored it most times.",
+    "line": 476
+   },
+   {
+    "who": "user",
+    "text": "GSS walk full pass. Looks great!",
+    "line": 1483
+   },
+   {
+    "who": "user",
+    "text": "And I agree, the Conductor should NOT be constantly required just to keep a pipeline running... that means we DO have things that still need fixing. The conductor monitors, works with us, and rescues/repairs what MUST be done... but if we're always in that mode, the pipeline is incomplete.",
+    "line": 1733
+   }
+  ],
+  "project_state": "Gimme Some Slack passed its owner walk and FlowWorks and Pyrelands landed steady visual and gameplay fixes while SteveDesktop ran fault-free for 31 hours, even as an audit exposed dropped Conductor debts, blind ops alarms, and live-game bottlenecks that prompted formalizing a second pipeline for non-mod work."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:56:48-0800",
+ "seconds": 97.9,
+ "state": "good"
+}

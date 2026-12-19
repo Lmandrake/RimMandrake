@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0609-6e28a597",
+ "record_path": "conversations/2026-11-23-0609-6e28a597.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:07:30-0800",
+   "seconds": 65.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b3cc6ce50263b69508b5e08eb53e6734a4d45d4eeab3acc0e236a8c80ec1b3cd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"The owner (2026-11-22, 10:07 PM PST): \\\"What's SteveDesktop doing? Could we run a live game there and get some of this work done there? We seem to be bottlenecked on live game, as it should be really.\\\"\", \"line\": 18},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Status: race fixed and its test green (red first, as shown). Re-running `selftest_testq.py` since `cmd_tick` changed, then landing.\", \"line\": 317},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Status: the Pyrelands visit job finished; Steve's Player.log shows no \\\"Loading game\\\" line at all, so the load never began. Reading the job's row detail.\", \"line\": 242},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, SteveDesktop now takes the advancing mods' in-game checks ahead of filler, and Pyrelands returns real rows there for the first time.\", \"line\": 357}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 80,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop testq visit job routing\",\n  \"Pyrelands site save sync and loading\",\n  \"Rot spore-emitter performance A/B job\",\n  \"Tailscale bridge probe for interactive sittings\",\n  \"Mutation testing pipeline queue selftests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_VISIT_TESTQ_CHECKS_AHEAD_OF_FILLER.det (your cwd).\",\n  \"line\": 31\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"All 8 planted faults now go red; the real code is green [measured]. Dry-running the feed against the live queue before landing.\", \"line\": 123},\n  {\"who\": \"agent\", \"text\": \"Status: the Pyrelands visit job finished; Steve's Player.log shows no \\\"Loading game\\\" line at all, so the load never began. Reading the job's row detail.\", \"line\": 242},\n  {\"who\": \"agent\", \"text\": \"Mandrake, SteveDesktop now takes the advancing mods' in-game checks ahead of filler, and Pyrelands returns real rows there for the first time.\", \"line\": 357}\n ],\n \"project_state\": \"The RimMandrake project is actively developing multiple RimWorld mods bottlenecked on live-game testing and just upgraded its automated SteveDesktop testq lane to route active visit checks ahead of filler and load Pyrelands site saves, while leaving Rot script fixes, Gimme Some Slack testq tagging, and potential interactive remote driving as follow-up work.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f70fdfc6745cd761a99dee51b0fcd1944a2e46467e9bb7c598ffce3cbf82b1e6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The owner (2026-11-22, 10:07 PM PST): \"What's SteveDesktop doing? Could we run a live game there and get some of this work done there? We seem to be bottlenecked on live game, as it should be really.\"",
+    "line": 18
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Status: race fixed and its test green (red first, as shown). Re-running `selftest_testq.py` since `cmd_tick` changed, then landing.",
+    "line": 317
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Status: the Pyrelands visit job finished; Steve's Player.log shows no \"Loading game\" line at all, so the load never began. Reading the job's row detail.",
+    "line": 242
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, SteveDesktop now takes the advancing mods' in-game checks ahead of filler, and Pyrelands returns real rows there for the first time.",
+    "line": 357
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 80,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop testq visit job routing",
+   "Pyrelands site save sync and loading",
+   "Rot spore-emitter performance A/B job",
+   "Tailscale bridge probe for interactive sittings",
+   "Mutation testing pipeline queue selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_VISIT_TESTQ_CHECKS_AHEAD_OF_FILLER.det (your cwd).",
+   "line": 31
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 8 planted faults now go red; the real code is green [measured]. Dry-running the feed against the live queue before landing.",
+    "line": 123
+   },
+   {
+    "who": "agent",
+    "text": "Status: the Pyrelands visit job finished; Steve's Player.log shows no \"Loading game\" line at all, so the load never began. Reading the job's row detail.",
+    "line": 242
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, SteveDesktop now takes the advancing mods' in-game checks ahead of filler, and Pyrelands returns real rows there for the first time.",
+    "line": 357
+   }
+  ],
+  "project_state": "The RimMandrake project is actively developing multiple RimWorld mods bottlenecked on live-game testing and just upgraded its automated SteveDesktop testq lane to route active visit checks ahead of filler and load Pyrelands site saves, while leaving Rot script fixes, Gimme Some Slack testq tagging, and potential interactive remote driving as follow-up work."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:07:30-0800",
+ "seconds": 65.8,
+ "state": "good"
+}

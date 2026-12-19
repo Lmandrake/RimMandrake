@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1355-950be88c",
+ "record_path": "conversations/2026-11-23-1355-950be88c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:37:19-0800",
+   "seconds": 99.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "770415a75c760032391fc145a4b308e32a6d9ef0f431be38fd78f0ae42fd0a4e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"3. **Checks repaired:** sc_cauldron_gas (`cabe962231`), and sc_pit_fall and sc_pawn_hits_pawn (`092b2e358b`). Each was seen to FAIL on a planted fault and PASS on the real build. Of 12 owed planted faults, 7 were caught. Of the other 5, 3 were run and missed and 2 were judged only by reading.\", \"line\": 1334},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- My planting script reverted my own uncommitted fix once. A `git checkout` then wiped the uncommitted fixed-build rows, so I reran the checks rather than reconstruct them.\", \"line\": 1342},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"ExplosiveKnockback 0.1.0 has advanced to In-game acceptance (Stage 6), published `dff4b4a47c`. My item is closed against that commit; no new mod items were needed and nothing needs your decision.\", \"line\": 467}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback blind cycle 6 steward review\",\n  \"Maturation pipeline exit reader fix\",\n  \"Stage 6 in-game acceptance visit 4\",\n  \"Covered pit double-fall mod bug fix\",\n  \"Planted fault checks and walk save\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both ## Lukas turns are automated detached-helper launch briefs with mod ledger packets; no turn was typed by Lukas.\",\n  \"line\": 353\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"ExplosiveKnockback 0.1.0 has advanced to In-game acceptance (Stage 6), published `dff4b4a47c`. My item is closed against that commit; no new mod items were needed and nothing needs your decision.\",\n   \"line\": 467\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"ExplosiveKnockback visit 4 is recorded (`df9c139b8714`) and the exit is **not met**. The item is closed, the bridge is free, and ArchBig is closed with the release DLL back. I ran past the 3-hour bound (10:52), to 11:11 PST.\",\n   \"line\": 1327\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- My planting script reverted my own uncommitted fix once. A `git checkout` then wiped the uncommitted fixed-build rows, so I reran the checks rather than reconstruct them.\",\n   \"line\": 1342\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.1.0 cleared blind challenge cycle 6 and advanced to Stage 6 in-game acceptance, where visit 4 passed 54 of 56 checks and landed a covered-pit double-fall fix but ended exit not met due to a failing sc_spared run, an unmeasured walk raid, and an uninstalled mod (koth.isid) blocking full-list build matching.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a8f2ef40c05b73c53bc5d164b096aed8ca9d1c8b01d22f3b7cafd928e5a11a8b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "3. **Checks repaired:** sc_cauldron_gas (`cabe962231`), and sc_pit_fall and sc_pawn_hits_pawn (`092b2e358b`). Each was seen to FAIL on a planted fault and PASS on the real build. Of 12 owed planted faults, 7 were caught. Of the other 5, 3 were run and missed and 2 were judged only by reading.",
+    "line": 1334
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- My planting script reverted my own uncommitted fix once. A `git checkout` then wiped the uncommitted fixed-build rows, so I reran the checks rather than reconstruct them.",
+    "line": 1342
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "ExplosiveKnockback 0.1.0 has advanced to In-game acceptance (Stage 6), published `dff4b4a47c`. My item is closed against that commit; no new mod items were needed and nothing needs your decision.",
+    "line": 467
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 65,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback blind cycle 6 steward review",
+   "Maturation pipeline exit reader fix",
+   "Stage 6 in-game acceptance visit 4",
+   "Covered pit double-fall mod bug fix",
+   "Planted fault checks and walk save"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both ## Lukas turns are automated detached-helper launch briefs with mod ledger packets; no turn was typed by Lukas.",
+   "line": 353
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "ExplosiveKnockback 0.1.0 has advanced to In-game acceptance (Stage 6), published `dff4b4a47c`. My item is closed against that commit; no new mod items were needed and nothing needs your decision.",
+    "line": 467
+   },
+   {
+    "who": "agent",
+    "text": "ExplosiveKnockback visit 4 is recorded (`df9c139b8714`) and the exit is **not met**. The item is closed, the bridge is free, and ArchBig is closed with the release DLL back. I ran past the 3-hour bound (10:52), to 11:11 PST.",
+    "line": 1327
+   },
+   {
+    "who": "agent",
+    "text": "- My planting script reverted my own uncommitted fix once. A `git checkout` then wiped the uncommitted fixed-build rows, so I reran the checks rather than reconstruct them.",
+    "line": 1342
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 cleared blind challenge cycle 6 and advanced to Stage 6 in-game acceptance, where visit 4 passed 54 of 56 checks and landed a covered-pit double-fall fix but ended exit not met due to a failing sc_spared run, an unmeasured walk raid, and an uninstalled mod (koth.isid) blocking full-list build matching."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:37:19-0800",
+ "seconds": 99.5,
+ "state": "good"
+}

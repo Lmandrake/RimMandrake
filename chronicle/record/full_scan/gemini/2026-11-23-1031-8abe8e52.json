@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1031-8abe8e52",
+ "record_path": "conversations/2026-11-23-1031-8abe8e52.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:20:23-0800",
+   "seconds": 53.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "75913a3546b06063504f2fb2d2c0bc0f898d287ff5881248366facb08b79bc1b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"T_GATE's red was stale: the O7 D9 pin (a check-wording fault) was repaired at `9004eb0a49` after that run, and today's rerun is green. Recording the fresh measurement in the table.\",\n   \"line\": 161\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Memory error reading the def dump (machine-level, not the mod). Retrying.\",\n   \"line\": 169\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"I ran GimmeSomeSlack's Stage 2 preflight for 0.2.0 and moved the mod to Offline build (Stage 3), published at `3046fd5974`; the item is closed.\",\n   \"line\": 185\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack 0.2.0 Stage 2 preflight\",\n  \"Maturation pipeline steward run\",\n  \"Stale offline gate T_GATE refusal\",\n  \"Advancing mod to offline build\",\n  \"Transient def dump memory error\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE_RUN_TWO.det (your cwd).\",\n  \"line\": 94\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"T_GATE's red was stale: the O7 D9 pin (a check-wording fault) was repaired at `9004eb0a49` after that run, and today's rerun is green. Recording the fresh measurement in the table.\",\n   \"line\": 161\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Memory error reading the def dump (machine-level, not the mod). Retrying.\",\n   \"line\": 169\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I ran GimmeSomeSlack's Stage 2 preflight for 0.2.0 and moved the mod to Offline build (Stage 3), published at `3046fd5974`; the item is closed.\",\n   \"line\": 185\n  }\n ],\n \"project_state\": \"The automated maturation pipeline is advancing mods via detached steward runs, and GimmeSomeSlack 0.2.0 has passed Stage 2 Preflight with a green offline gate and moved to Stage 3 (Offline build) to implement its new scenes and offline tests.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "50d33b7250fce5a9ebcfd3bd49c1be294087759a5f3ec76bf6ee5311540fcd6c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "T_GATE's red was stale: the O7 D9 pin (a check-wording fault) was repaired at `9004eb0a49` after that run, and today's rerun is green. Recording the fresh measurement in the table.",
+    "line": 161
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Memory error reading the def dump (machine-level, not the mod). Retrying.",
+    "line": 169
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I ran GimmeSomeSlack's Stage 2 preflight for 0.2.0 and moved the mod to Offline build (Stage 3), published at `3046fd5974`; the item is closed.",
+    "line": 185
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack 0.2.0 Stage 2 preflight",
+   "Maturation pipeline steward run",
+   "Stale offline gate T_GATE refusal",
+   "Advancing mod to offline build",
+   "Transient def dump memory error"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE_RUN_TWO.det (your cwd).",
+   "line": 94
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "T_GATE's red was stale: the O7 D9 pin (a check-wording fault) was repaired at `9004eb0a49` after that run, and today's rerun is green. Recording the fresh measurement in the table.",
+    "line": 161
+   },
+   {
+    "who": "agent",
+    "text": "Memory error reading the def dump (machine-level, not the mod). Retrying.",
+    "line": 169
+   },
+   {
+    "who": "agent",
+    "text": "I ran GimmeSomeSlack's Stage 2 preflight for 0.2.0 and moved the mod to Offline build (Stage 3), published at `3046fd5974`; the item is closed.",
+    "line": 185
+   }
+  ],
+  "project_state": "The automated maturation pipeline is advancing mods via detached steward runs, and GimmeSomeSlack 0.2.0 has passed Stage 2 Preflight with a green offline gate and moved to Stage 3 (Offline build) to implement its new scenes and offline tests."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:20:23-0800",
+ "seconds": 53.9,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-1302-30086451",
+ "record_path": "conversations/2026-11-23-1302-30086451.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:29:56-0800",
+   "seconds": 81.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1812bd8e1779c90b589f7da615b1c0206e99c19b89e027f65cbedc205402e9d5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"**The insight worth keeping:** a weaker reader shows a clarity difference that a strong reader hides. Opus reads a muddled rule correctly anyway, so it scores near the top on both texts and the comparison shows nothing. That part is clever and, as far as I know, new here.\",\n   \"line\": 1584\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Four runs are now editing rule files at once: this one, the term resolver, the second reader, and the quote checker. Each is told to sync before each file, commit small, and merge by hand. I will check their reports for collisions.\",\n   \"line\": 1003\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Those are old v3 roles we retired! V3 and relentless was supposed to be retired. Get those out if active rules. The codex versions of modern roles though are valuable for when we need to burn their tokens instead.\",\n   \"line\": 1166\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, the second read of the rewrite repairs is done. The rewrites held their meaning far better than I feared.\",\n   \"line\": 1146\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 6,\n  \"coding_and_implementation\": 7,\n  \"testing_and_debugging\": 12,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Plain-English rule rewrites\",\n  \"Retiring legacy roles and rules\",\n  \"Guiding prose check and clarity trial\",\n  \"Mod test visits and FlowWorks fixes\",\n  \"List Pipeline completion and pipeline fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"I fixed one phone typo, \\\"Do a very large creature\\\" to \\\"So\\\".\",\n  \"line\": 838\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"This is disturbing and needs to be resolved. I quote: Three terms could not be resolved: \\\"the D/F primitive\\\", \\\"the belt\\\", and the pit item's \\\"build in progress\\\".\",\n   \"line\": 735\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, four runs reported at once. The short version: every listed conflict is settled with none left for you, the write-time check is live, Pyrelands visit 7 did not pass, and the retire census found 29 things to retire and 5 promised things that are silently not happening.\",\n   \"line\": 1368\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I have a question. Would it be useful to ask a sonnet agent to judge whether the meaning between the old and new rules are the same? Not because they are better at it, but because they are worse.\",\n   \"line\": 1571\n  }\n ],\n \"project_state\": \"Four RimWorld mods are moving through automated offline and in-game maturation stages while the List Pipeline finishes building and a top-priority audit rewrites, clarifies, and purges stale rules and retired roles across the agent infrastructure.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e7eda987a6fe45c4fb5f20fcb6576a7b261aa207012143c2fea15f00efbe9fa5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "**The insight worth keeping:** a weaker reader shows a clarity difference that a strong reader hides. Opus reads a muddled rule correctly anyway, so it scores near the top on both texts and the comparison shows nothing. That part is clever and, as far as I know, new here.",
+    "line": 1584
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Four runs are now editing rule files at once: this one, the term resolver, the second reader, and the quote checker. Each is told to sync before each file, commit small, and merge by hand. I will check their reports for collisions.",
+    "line": 1003
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Those are old v3 roles we retired! V3 and relentless was supposed to be retired. Get those out if active rules. The codex versions of modern roles though are valuable for when we need to burn their tokens instead.",
+    "line": 1166
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the second read of the rewrite repairs is done. The rewrites held their meaning far better than I feared.",
+    "line": 1146
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 6,
+   "coding_and_implementation": 7,
+   "testing_and_debugging": 12,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Plain-English rule rewrites",
+   "Retiring legacy roles and rules",
+   "Guiding prose check and clarity trial",
+   "Mod test visits and FlowWorks fixes",
+   "List Pipeline completion and pipeline fixes"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I fixed one phone typo, \"Do a very large creature\" to \"So\".",
+   "line": 838
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "This is disturbing and needs to be resolved. I quote: Three terms could not be resolved: \"the D/F primitive\", \"the belt\", and the pit item's \"build in progress\".",
+    "line": 735
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, four runs reported at once. The short version: every listed conflict is settled with none left for you, the write-time check is live, Pyrelands visit 7 did not pass, and the retire census found 29 things to retire and 5 promised things that are silently not happening.",
+    "line": 1368
+   },
+   {
+    "who": "user",
+    "text": "I have a question. Would it be useful to ask a sonnet agent to judge whether the meaning between the old and new rules are the same? Not because they are better at it, but because they are worse.",
+    "line": 1571
+   }
+  ],
+  "project_state": "Four RimWorld mods are moving through automated offline and in-game maturation stages while the List Pipeline finishes building and a top-priority audit rewrites, clarifies, and purges stale rules and retired roles across the agent infrastructure."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:29:56-0800",
+ "seconds": 81.5,
+ "state": "good"
+}

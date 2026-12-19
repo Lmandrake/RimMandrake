@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0632-917451e6",
+ "record_path": "conversations/2026-11-23-0632-917451e6.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:07:54-0800",
+   "seconds": 67.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "98f5c8a881816de9c6e9437996c87e90a9c8006149895c107e96ddeda92c8f73",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"A is the current build (live captures), B darkens twice as fast (mock), C adds a cool blue-grey cast that grows with depth (mock).\", \"line\": 786},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Wiring the ladder check into FlowWorks' functional script (validation.py) so its rows count; then build, selftest, and the live run on ArchBig.\", \"line\": 678},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"None of the three cleanly separates 3 m from 4 m. The real limit may be how dark the 2 m floor already is.\", \"line\": 787},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Landed in `34f56e0d5e`:** the depth shade is now pure black, not dark brown (10, 8, 7). A new offline C# check (that the floor draws as dark as the depth rule promises) passes.\", \"line\": 779}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks pit floor tint fix\",\n  \"centre-square ladder test harness\",\n  \"live verification on ArchBig\",\n  \"pit depth readability visual options\",\n  \"detached Test Pilot resume session\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 626\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both ways live on the new build: real ladder 4/4 PASS, planted flat 4/4 FAIL. The result's DLL stamp came back empty, so I'm checking that next.\",\n   \"line\": 742\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the measurement fix and the colour fix are both landed. Choosing a look that makes neighbouring depths readable is still open on the item, waiting for an art judge.\",\n   \"line\": 777\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"None of the three cleanly separates 3 m from 4 m. The real limit may be how dark the 2 m floor already is.\",\n   \"line\": 787\n  }\n ],\n \"project_state\": \"FlowWorks is in its in-game verification stage with 178 open ledger findings, and this detached session landed and live-verified the pure-black pit-floor tint fix and centre-square ladder check (34f56e0d5e) while leaving the final depth-readability look open for an art judge.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e3015125bcd4c40065cd1b95a46ae4d3dc77016cfa0098550a75ef98b2d3e4fb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "A is the current build (live captures), B darkens twice as fast (mock), C adds a cool blue-grey cast that grows with depth (mock).",
+    "line": 786
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Wiring the ladder check into FlowWorks' functional script (validation.py) so its rows count; then build, selftest, and the live run on ArchBig.",
+    "line": 678
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "None of the three cleanly separates 3 m from 4 m. The real limit may be how dark the 2 m floor already is.",
+    "line": 787
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Landed in `34f56e0d5e`:** the depth shade is now pure black, not dark brown (10, 8, 7). A new offline C# check (that the floor draws as dark as the depth rule promises) passes.",
+    "line": 779
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 55,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks pit floor tint fix",
+   "centre-square ladder test harness",
+   "live verification on ArchBig",
+   "pit depth readability visual options",
+   "detached Test Pilot resume session"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 626
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both ways live on the new build: real ladder 4/4 PASS, planted flat 4/4 FAIL. The result's DLL stamp came back empty, so I'm checking that next.",
+    "line": 742
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the measurement fix and the colour fix are both landed. Choosing a look that makes neighbouring depths readable is still open on the item, waiting for an art judge.",
+    "line": 777
+   },
+   {
+    "who": "agent",
+    "text": "None of the three cleanly separates 3 m from 4 m. The real limit may be how dark the 2 m floor already is.",
+    "line": 787
+   }
+  ],
+  "project_state": "FlowWorks is in its in-game verification stage with 178 open ledger findings, and this detached session landed and live-verified the pure-black pit-floor tint fix and centre-square ladder check (34f56e0d5e) while leaving the final depth-readability look open for an art judge."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:07:54-0800",
+ "seconds": 67.6,
+ "state": "good"
+}

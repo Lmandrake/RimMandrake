@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0136-ce691a96",
+ "record_path": "conversations/2026-11-23-0136-ce691a96.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T01:52:53-0800",
+   "seconds": 58.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b9ee19d8a66a48bd6642aa57d9a52537be66308b48f4e1c6ee16f207d5b4f12f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Still held. Meanwhile, rendering my C# geometry offline in Python (a port of `RM_DeckArt`) to compare against his pick images before any game time is spent.\",\n      \"line\": 246\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Art installed (39 files). Now writing the C# draw code: deck pieces by position, then posts and cables from the anchors.\",\n      \"line\": 135\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, your seven picks are installed and the game code to draw them is published. Nobody has seen them in the game yet: ArchSmall was held by another run for the whole hour I waited, so the live look is UNRUN.\",\n      \"line\": 291\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"All five pass. Adding a small state-read proof (which piece each deck square draws, whether cables hang) for the live look.\",\n      \"line\": 180\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 60,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks jetty and bridge art\",\n    \"C# deck and cable drawing\",\n    \"Offline deck strip self-tests\",\n    \"Python offline visual verification\",\n    \"Blocked ArchSmall live game review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 32\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Art installed (39 files). Now writing the C# draw code: deck pieces by position, then posts and cables from the anchors.\",\n      \"line\": 135\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Still held. Meanwhile, rendering my C# geometry offline in Python (a port of `RM_DeckArt`) to compare against his pick images before any game time is spent.\",\n      \"line\": 246\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, your seven picks are installed and the game code to draw them is published. Nobody has seen them in the game yet: ArchSmall was held by another run for the whole hour I waited, so the live look is UNRUN.\",\n      \"line\": 291\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 is in post-walk acceptance with parallel detached runs landing fixes and art, and the seven picked jetty and bridge art sets plus their C# drawing code are now installed, offline-tested, and published while awaiting an unrun in-game check on ArchSmall.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3ed569ab3f87d88159d07d509fda44bbf657b700b34b39ccde15c2cabc7db6b0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Still held. Meanwhile, rendering my C# geometry offline in Python (a port of `RM_DeckArt`) to compare against his pick images before any game time is spent.",
+    "line": 246
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Art installed (39 files). Now writing the C# draw code: deck pieces by position, then posts and cables from the anchors.",
+    "line": 135
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, your seven picks are installed and the game code to draw them is published. Nobody has seen them in the game yet: ArchSmall was held by another run for the whole hour I waited, so the live look is UNRUN.",
+    "line": 291
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "All five pass. Adding a small state-read proof (which piece each deck square draws, whether cables hang) for the live look.",
+    "line": 180
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 60,
+   "testing_and_debugging": 40,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks jetty and bridge art",
+   "C# deck and cable drawing",
+   "Offline deck strip self-tests",
+   "Python offline visual verification",
+   "Blocked ArchSmall live game review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 32
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Art installed (39 files). Now writing the C# draw code: deck pieces by position, then posts and cables from the anchors.",
+    "line": 135
+   },
+   {
+    "who": "agent",
+    "text": "Still held. Meanwhile, rendering my C# geometry offline in Python (a port of `RM_DeckArt`) to compare against his pick images before any game time is spent.",
+    "line": 246
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, your seven picks are installed and the game code to draw them is published. Nobody has seen them in the game yet: ArchSmall was held by another run for the whole hour I waited, so the live look is UNRUN.",
+    "line": 291
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in post-walk acceptance with parallel detached runs landing fixes and art, and the seven picked jetty and bridge art sets plus their C# drawing code are now installed, offline-tested, and published while awaiting an unrun in-game check on ArchSmall."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T01:52:53-0800",
+ "seconds": 58.9,
+ "state": "good"
+}

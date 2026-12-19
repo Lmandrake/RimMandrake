@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-23-0538-43381157",
+ "record_path": "conversations/2026-11-23-0538-43381157.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T02:05:28-0800",
+   "seconds": 52.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0440865c0e050f7e7d414ee8e47fb2aa1d5f478394fa8cdf1483df6a4cffc54c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Mandrake, the Conductor's write-now stop order halted this run before any measurement, so there is still no verdict on your spore-mushroom hunch.\", \"line\": 110},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Rot spore mushroom performance test\",\n  \"RimWorld live game lock conflict\",\n  \"Conductor stop order and handoff\",\n  \"retired Rot save compatibility check\",\n  \"staged look lock trap\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Only ## Lukas turn is a program-generated detached helper brief: \\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\"\",\n  \"line\": 29\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Stop order received. Releasing ArchBig now (I made only read calls; his staged look is untouched), then writing the handoff note.\",\n   \"line\": 103\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the Conductor's write-now stop order halted this run before any measurement, so there is still no verdict on your spore-mushroom hunch.\",\n   \"line\": 110\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **The trap:** after a stager leaves a look ready, that game's lock reads FREE even though the game is waiting for you. The Conductor has the account; I didn't file it as a lesson because the stop said start no new work.\",\n   \"line\": 119\n  }\n ],\n \"project_state\": \"An automated detached-agent pipeline is testing The Rot mod (bundled inside a 314-mod composed biomes build alongside Gimme Some Slack staged looks) across two RimWorld instances, though a game-lock gap caused this spore-mushroom performance check to abort before measuring.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7e4e90b25b00f9c785e602dfb8a57e7c6c4a48c321583c4ec341c8bccc1833e7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the Conductor's write-now stop order halted this run before any measurement, so there is still no verdict on your spore-mushroom hunch.",
+    "line": 110
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Rot spore mushroom performance test",
+   "RimWorld live game lock conflict",
+   "Conductor stop order and handoff",
+   "retired Rot save compatibility check",
+   "staged look lock trap"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Only ## Lukas turn is a program-generated detached helper brief: \"You are a DETACHED helper: you run in your own systemd unit, outside any window\"",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Stop order received. Releasing ArchBig now (I made only read calls; his staged look is untouched), then writing the handoff note.",
+    "line": 103
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Conductor's write-now stop order halted this run before any measurement, so there is still no verdict on your spore-mushroom hunch.",
+    "line": 110
+   },
+   {
+    "who": "agent",
+    "text": "- **The trap:** after a stager leaves a look ready, that game's lock reads FREE even though the game is waiting for you. The Conductor has the account; I didn't file it as a lesson because the stop said start no new work.",
+    "line": 119
+   }
+  ],
+  "project_state": "An automated detached-agent pipeline is testing The Rot mod (bundled inside a 314-mod composed biomes build alongside Gimme Some Slack staged looks) across two RimWorld instances, though a game-lock gap caused this spore-mushroom performance check to abort before measuring."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T02:05:28-0800",
+ "seconds": 52.9,
+ "state": "good"
+}
