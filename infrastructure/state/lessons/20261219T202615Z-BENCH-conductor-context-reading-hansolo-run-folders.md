@@ -1,0 +1,1 @@
+Conductor context: reading HanSolo run folders, findings and briefs whole in the Conductor window drove it past 400k tokens in ~1h (owner 2026-12-19). Send a run's reading (findings, DONE, walk requests, steward script assembly) to a detached helper that returns one line; read only DONE first lines and fleet.py rows here.
