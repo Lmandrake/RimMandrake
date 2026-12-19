@@ -122,7 +122,8 @@ def _fixture(root):
     return now, augur.parent, data
 
 
-SOLO = {"state": {"key": "running", "model": "claude-fable-5-2"}, "run": {"name": "FlowWorks-20261218T055626Z"},
+SOLO = {"state": {"key": "running", "model": "claude-fable-5-2"},
+        "run": {"name": "FlowWorks-20261218T055626Z", "label": "SOLO: FlowWorks review"},
         "commit": {"time": 1797619000, "subject": "plain commit sentinel\nhis words: secret plan"},
         "sessions": {"rows": [{}, {}]}, "bars": {"rows": [{"state": "passing"}, {"state": "working"}]},
         "walk": {"needed": True},
@@ -162,16 +163,16 @@ def fake_run_json(argv, timeout, cwd=None):
         return MATS, None
     if "now.py" in joined and "ssh" not in joined:
         return [dict(SOLO, tokens=SPEND_LIVE, live_tokens={"weighted": 250000}),
-                dict(SOLO, run={"name": "Graffiti-20261219T000000Z"}, tokens=SPEND_DONE),
-                dict(SOLO, run={"name": "Floor-20261219T000001Z"}, tokens=SPEND_FLOOR),
-                dict(SOLO, run={"name": "Blind-20261219T000002Z"}, tokens=SPEND_NONE),
-                dict(SOLO, run={"name": "LiveBlind-20261219T000003Z"}, tokens=SPEND_LIVE,
+                dict(SOLO, run={"name": "Graffiti-20261219T000000Z", "label": "SOLO: Graffiti review"}, tokens=SPEND_DONE),
+                dict(SOLO, run={"name": "Floor-20261219T000001Z", "label": "SOLO: Floor review"}, tokens=SPEND_FLOOR),
+                dict(SOLO, run={"name": "Blind-20261219T000002Z", "label": "SOLO: Blind review"}, tokens=SPEND_NONE),
+                dict(SOLO, run={"name": "LiveBlind-20261219T000003Z", "label": "SOLO: LiveBlind review"}, tokens=SPEND_LIVE,
                      live_tokens={"why": "no session store"}),
-                dict(SOLO, run={"name": "GeminiLive-20261219T000004Z"}, state={"key": "running", "model": "gemini-4-neon-high"},
+                dict(SOLO, run={"name": "GeminiLive-20261219T000004Z", "label": "SOLO: GeminiLive helper"}, state={"key": "running", "model": "gemini-4-neon-high"},
                      tokens=GEMINI_LIVE, live_tokens={"counts": {"input": 594121, "output": 137511, "cache_read": 4780704}}),
-                dict(SOLO, run={"name": "GeminiLiveBlind-20261219T000006Z"}, state={"key": "running", "model": "gemini-4-neon-high"},
+                dict(SOLO, run={"name": "GeminiLiveBlind-20261219T000006Z", "label": "SOLO: GeminiLiveBlind helper"}, state={"key": "running", "model": "gemini-4-neon-high"},
                      tokens=GEMINI_LIVE, live_tokens={"why": "no stream"}),
-                dict(SOLO, run={"name": "GeminiDone-20261219T000005Z"}, state={"key": "done", "model": "gemini-4-neon-high"},
+                dict(SOLO, run={"name": "GeminiDone-20261219T000005Z", "label": "SOLO: GeminiDone helper"}, state={"key": "done", "model": "gemini-4-neon-high"},
                      tokens=GEMINI_DONE)], None
     return None, "no answer in 120 s"            # the remote solo host: unreachable
 
@@ -206,7 +207,13 @@ def test_build(tmp):
           "every run a machine is running gets its own row")
     check("1 of 2 passing (1 working)" in solo and "needed" in solo, "solo bars (with the others' states) and walk "
           "read from their fields")
-    rowof = {m.group(1): m.group(2) for m in re.finditer(r"<tr><td>[^<]*</td><td>([^<]*)</td>(.*?)</tr>", solo)}
+    rowof = {m.group(1): m.group(2) for m in re.finditer(r"<tr><td>[^<]*</td><td>[^<]*</td><td>([^<]*)</td>(.*?)</tr>", solo)}
+    jobs = {m.group(2): m.group(1) for m in re.finditer(r"<tr><td>[^<]*</td><td>([^<]*)</td><td>([^<]*)</td>", solo)}
+    check(len(jobs) == 8 and all(re.match(r"^SOLO: \S+ (review|helper)$", j) for j in jobs.values()),
+          "every Solo Now row names its job by the label, SOLO: <mod or topic> <review|helper>: %r" % jobs)
+    check(jobs.get("FlowWorks-20261218T055626Z") == "SOLO: FlowWorks review" and jobs.get("GeminiLive-20261219T000004Z")
+          == "SOLO: GeminiLive helper", "the run id stays in its own column, apart from the label: %r" % jobs)
+    check(all(r not in j for r, j in jobs.items()), "no label holds its run id or a session number")
     check("1.75M so far" in rowof.get("FlowWorks-20261218T055626Z", ""), "a live job shows its spend so far "
           "(finished sessions plus the running session's own read): %r" % rowof.get("FlowWorks-20261218T055626Z"))
     check("<td>900</td>" in rowof.get("Graffiti-20261219T000000Z", ""), "a finished job shows its measured spend")
@@ -291,6 +298,31 @@ def t_solo_reads_the_run_each_machine_runs():
 
 def t_solo_shows_token_spend_per_job():
     _in_tmp(test_build)   # the planted five jobs and their expected cells are checked in test_build
+
+
+def t_label_comes_from_now_or_the_run_label_file():
+    """A job's label is now.py's run.label; a now.py older than the label rule has none, and the wrapper then reads RUN/LABEL
+    (HanSolo harness/label.py writes it). With neither, the row says no label was recorded and makes none up."""
+    import subprocess
+    def run(tmp):
+        h = tmp / "harness"
+        h.mkdir()
+        (tmp / "runs" / "x").mkdir(parents=True)
+        (h / "now.py").write_text("import json,sys\nif __name__=='__main__':\n    print(json.dumps({'run':{'dir':sys.argv[-1].replace('runs/','%s/runs/')}," % tmp
+                                  + "'state':{},'sessions':{'rows':[]}}))\n")
+        for text, want in (("SOLO: x helper\n", "SOLO: x helper"), (None, None)):
+            lf = tmp / "runs" / "x" / "LABEL"
+            if text:
+                lf.write_text(text)
+            elif lf.exists():
+                lf.unlink()
+            r = subprocess.run([sys.executable, "-c", PM.LIVE_TOKENS, "runs/x"], cwd=tmp, capture_output=True, text=True)
+            lab = json.loads(r.stdout)["run"].get("label")
+            check(lab == want, "the label is read from RUN/LABEL when now.py has none: %r (want %r)" % (lab, want))
+    _in_tmp(run)
+    row = PM.solo_row("M", {"run": {"name": "Old-20261218T000000Z"}, "state": {"key": "done"}}, 1797620000.0)
+    check(row["label"] is None and "no label recorded" in PM.render_solo({"rows": [row]}, 1797620000.0),
+          "a run with no label reads 'no label recorded', never a made-up one")
 
 
 def t_live_session_is_read_from_the_account_store_of_its_loop():
@@ -592,6 +624,7 @@ def main():
     t_untracked_projects_are_never_named()
     t_solo_reads_the_run_each_machine_runs()
     t_solo_shows_token_spend_per_job()
+    t_label_comes_from_now_or_the_run_label_file()
     t_live_gemini_session_is_read_from_its_stream_file()
     t_live_session_is_read_from_the_account_store_of_its_loop()
     t_unreadable_source_reads_could_not_look()

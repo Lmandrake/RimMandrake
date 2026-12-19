@@ -208,6 +208,12 @@ if p.returncode:
     sys.stderr.write(p.stderr);sys.exit(p.returncode)
 d=json.loads(p.stdout)
 try:
+    # the job's label (HanSolo harness/label.py: RUN/LABEL); a now.py older than the label rule has no run.label
+    if not d["run"].get("label"):
+        d["run"]["label"]=open(os.path.join(d["run"]["dir"],"LABEL"),encoding="utf-8").read().strip()
+except Exception:
+    pass
+try:
     rs=[s for s in d["sessions"]["rows"] if s.get("state")=="running"]
     if rs:
         sys.path.insert(0,"harness");import now
@@ -335,7 +341,7 @@ def solo_row(name, d, now):
             by[str(b.get("state") or "unknown").lower()] = by.get(str(b.get("state") or "unknown").lower(), 0) + 1
         rest = ", ".join("%d %s" % (by[k], k) for k in ("failing", "working", "untested", "unknown") if by.get(k))
         walk = d.get("walk") or {}
-        return {"machine": name, "run": run.get("name") or "none", "state": st.get("key") or "unknown",
+        return {"machine": name, "label": run.get("label") or None, "run": run.get("name") or "none", "state": st.get("key") or "unknown",
                      "model": model_family(st.get("model")), "sessions": len(sess),
                      "last_commit": (now - commit["time"]) if commit.get("time") else None,
                      "bars": ("%d of %d passing%s" % (met, len(brows), (" (" + rest + ")") if rest else ""))
@@ -473,9 +479,11 @@ def render_solo(s, now):
         if r.get("could_not"):
             bad.append(cnl("the HanSolo run on " + r["machine"], r["could_not"]))
             continue
-        rows.append([T(r["machine"]), T(r["run"]), T(r["state"]), T(r["model"]), T(r["sessions"]),
+        # the job column is the job's label ("SOLO: <mod or topic> <review|helper>", HanSolo harness/label.py); the run id
+        # (the run folder's name) is data in its own column. A run with no label reads so; no label is made up here.
+        rows.append([T(r["machine"]), T(r["label"] or "no label recorded"), T(r["run"]), T(r["state"]), T(r["model"]), T(r["sessions"]),
                      T(age(r["last_commit"]) + " ago"), T(r["bars"]), T(r["walk"]), T(r["spend"])])
-    head = ["machine", "run", "state", "model", "sessions", "last commit", "bars", "owner's walk", "tokens spent"]
+    head = ["machine", "job", "run id", "state", "model", "sessions", "last commit", "bars", "owner's walk", "tokens spent"]
     note = ('<p class="m">Tokens spent: weighted tokens (weighted_v2) of the job, read from its own sessions: the finished '
             'ones and, while it runs, the running session so far. A Gemini job has no per-token price, so it shows its '
             'counted input plus output tokens marked unpriced, with its cache reads beside them. A session with no '
