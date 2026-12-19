@@ -44,7 +44,7 @@ git, as every mod's audio is.
 | `<data root>/soundstore/<id[:2]>/<id>.<ext>` | the bytes of each sample (`rmpaths.py`; `$SOUNDSTORE` overrides). Canonical on Archmagi; `./sound sync <host>:<path>` fills another machine's store (bytes only: pages, their decisions and records stay on the machine that serves them) |
 | `<store>/<name>.html`, `.decisions.json`, `.prereview.json` | a listening sheet, the owner's marks on it, and its pre-review record (`./sound page`) |
 | `<store>/decoded.json` | each sample's result when headless Chromium played it (kept by sample id, so it never goes stale) |
-| `<store>/listen/<id>.wav` | a 16-bit PCM copy of an ADPCM WAV, for the page only; the game always gets the original |
+| `<store>/listen/<id>.wav`, `<store>/listen/vanilla/` | a 16-bit PCM copy of an ADPCM WAV, and copies of the game's vanilla clips, for the page only; the game always plays the original |
 
 One file per need means two clones that change two needs never conflict. `samples.jsonl` merges with `merge=union`
 (`.gitattributes`); a sample that a union left on two lines is folded into one record (a field filled on either line is
@@ -148,6 +148,17 @@ publish prints `SKIP` for them (SongDefs are not written in 0.1.0).
   status, kind, mod, home and description on its first row, the sample locked today pre-marked Lock and marked LOCKED
   NOW. Every audio source is a relative path to a regular file inside the store (no symlink, no `..`), so the page
   plays when served by `serve_gated.py` (which serves the sheet's folder) and when opened as a file on Windows.
+- **page-plays-vanilla-from-the-game.** A vanilla candidate plays from a copy of the game's own file, taken from the
+  packs of the install (`$SOUND_GAME`, else `$RM_STEAMAPPS/common/RimWorld`): Core `Assets.zip` under
+  `Resources/Sounds/`, then each DLC's `Data/<DLC>/Assets.zip` under `Sounds/`, the later pack winning, case ignored.
+  The copy goes to `<store>/listen/vanilla/`. A folder sample gets one player per file (at most 12); a folder path
+  that names one file is that file (1.7 Core's own `Tick_Tiny` is the folder grain `UI/TickTiny` over the single
+  `UI/TickTiny.ogg`). A clip that no pack holds keeps no player and is flagged in the pre-review record.
+- **page-says-what-plays-it.** A need with no `desc` shows on the page what under `src/` names it: `Played by
+  <DefType> <defName> (<field>)` for each def or patch, `Played from C#: <file>` for a string or identifier in C# (a
+  `DefOf` field), or a line that nothing under `src/` names it (vanilla or DLC code may play it by name). Its own
+  `<defName>` and the roster's generated folders do not count. The line is derived each time and never written into the
+  record.
 - **page-is-servable.** The page passes `nonart_sheet.py check` with its decisions file, so `serve_gated.py` serves it.
   `page` makes `<name>.decisions.json` once and merges on every rebuild: a row the owner changed keeps his decision and
   note, an untouched row follows today's lock, a row no longer on the page goes (`GONE` names any of his that went).
@@ -174,8 +185,6 @@ publish prints `SKIP` for them (SongDefs are not written in 0.1.0).
 - **inheritance.** `ParentName` inheritance and patches made by other files are not followed when reading a hand def.
 - **def-names-outside-src.** `CLASH` looks only at hand-written defs under `src/`; a name that vanilla, a DLC or another
   loaded mod defines is found at game load, not here.
-- **vanilla-on-the-page.** A vanilla clip has no bytes in the store, so the page cannot play it beside its
-  replacements; its row is flagged in the pre-review record.
 - **empty-needs-on-the-page.** A need with no candidate has nothing to mark and is left off the page (`page` counts
   them).
 - **more-than-a-thousand-players.** Chromium keeps about 1000 live media players per page; the page uses

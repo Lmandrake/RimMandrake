@@ -782,7 +782,7 @@ OPTIONS = [
     {"key": "pass", "label": "Not this one", "hotkey": "2", "color": "#9a9a9a", "counts": "out"},
 ]
 PAGE_CSS = ("<style>.sndneed{font-size:13px;margin:2px 0 6px;padding:4px 8px;border-left:3px solid #888}"
-            ".sndrow{display:flex;gap:10px;align-items:center;margin:4px 0}.sndrow audio{height:30px}"
+            ".sndrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0}.sndrow audio{height:30px}"
             ".sndlk{background:#1d6b33;color:#fff;font:bold 12px sans-serif;padding:2px 7px;border-radius:3px}"
             ".sndnone{color:#999;font-size:12px}</style>\n")
 RENDER_JS = r"""<script id="RENDER">
@@ -790,7 +790,9 @@ window.itemBody = it => {
   const e = window.esc, s = it.snd || {}, n = s.need;
   const head = n ? `<div class="sndneed"><b>${e(n.status)}</b> &middot; ${e(n.kind)} &middot; ${e(n.mod || 'no mod')}`
     + ` &middot; ${e(n.home)}${n.desc ? `<div>${e(n.desc)}</div>` : ''}</div>` : '';
-  const player = s.src ? `<audio controls preload="none" src="${e(s.src)}"></audio>` : `<span class="sndnone">${e(s.none || '')}</span>`;
+  const one = src => `<audio controls preload="none" src="${e(src)}"></audio>`;
+  const player = s.src ? one(s.src) + (s.alt || []).map(one).join('') + (s.none ? `<span class="sndnone">${e(s.none)}</span>` : '')
+    : `<span class="sndnone">${e(s.none || '')}</span>`;
   return head + `<div class="sndrow">${player}${s.locked ? '<span class="sndlk">LOCKED NOW</span>' : ''}</div>`
     + `<div class="effect">${e(it.effect || '')}</div>`;
 };
@@ -927,6 +929,61 @@ def listen_copy(src: Path, dest: Path) -> bool:
     return True
 
 
+# Vanilla clips: RimWorld 1.7 keeps the game's sounds as plain files in its packs (Core <game>/Assets.zip under
+# Resources/Sounds/, each DLC <game>/Data/<DLC>/Assets.zip under Sounds/; measured 2026-12-19 on Archmagi). The page
+# plays a copy of each in <store>/listen/vanilla/; the game plays its own.
+VANILLA_DLC = ("Royalty", "Ideology", "Biotech", "Anomaly", "Odyssey")   # the game's load order, as vanilla_art.py
+VANILLA_FOLDER_MAX = 12      # a folder grain can hold dozens of clips; the page shows this many players for it
+
+
+def game_dir() -> Path:
+    if os.environ.get("SOUND_GAME"):
+        return Path(os.environ["SOUND_GAME"])
+    return Path(os.environ.get("RM_STEAMAPPS") or "/mnt/c/Program Files (x86)/Steam/steamapps") / "common" / "RimWorld"
+
+
+def vanilla_entries(sid: str, game: Path) -> list:
+    """[(zip path, entry)] of the game files a vanilla sample plays, the later pack winning a clip, as in the game.
+    [] when no pack is found or none holds it. Case is ignored, as the game ignores it."""
+    import zipfile
+    kind, ref = sid.split(":", 2)[1:]
+    ref = ref.strip("/").lower()
+    found = {}
+    for zp, prefix in [(game / "Assets.zip", "resources/sounds/")] + \
+            [(game / "Data" / d / "Assets.zip", "sounds/") for d in VANILLA_DLC]:
+        if not zp.is_file():
+            continue
+        try:
+            names = zipfile.ZipFile(zp).namelist()
+        except (OSError, zipfile.BadZipFile):
+            continue
+        for e in names:
+            low = e.lower()
+            if not low.startswith(prefix) or not low.endswith(AUDIO_EXTS):
+                continue
+            rel = low[len(prefix):].rsplit(".", 1)[0]
+            # a folder path that names one file plays that file: 1.7 Core's own Tick_Tiny is the folder grain
+            # UI/TickTiny over the single Resources/Sounds/UI/TickTiny.ogg (measured 2026-12-19)
+            if rel == ref or (kind == "folder" and rel.startswith(ref + "/")):
+                found[rel] = (zp, e)
+    return [found[k] for k in sorted(found)][:VANILLA_FOLDER_MAX]
+
+
+def vanilla_listen(store: Path, sid: str, game: Path) -> list:
+    """Copy the game files of a vanilla sample to <store>/listen/vanilla/<key>/ and return their store paths."""
+    import zipfile
+    out = []
+    key = hashlib.sha256(sid.encode()).hexdigest()[:16]
+    for i, (zp, e) in enumerate(vanilla_entries(sid, game)):
+        name = re.sub(r"[^A-Za-z0-9_.-]+", "_", e.rsplit("/", 1)[-1])
+        dest = store / "listen" / "vanilla" / key / f"{i:02d}_{name}"
+        if not dest.is_file():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(zipfile.ZipFile(zp).read(e))
+        out.append(dest.relative_to(store).as_posix())
+    return out
+
+
 def browser_libs() -> str:
     """Extra shared libraries for headless Chromium (Archmagi's WSL lacks libasound), or "" when none are kept."""
     if os.environ.get("SOUND_BROWSER_LIBS"):
@@ -979,18 +1036,32 @@ def audit(r: Roster, needs) -> tuple:
         cache = json.loads(cache_p.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         cache = {}
-    want = {}
+    want, vanilla, game = {}, {}, game_dir()
     for n in needs:
         for sid in n["cands"]:
+            if sid in cache or sid in want or sid in vanilla:
+                continue
+            if is_vanilla(sid):
+                rels = vanilla_listen(r.store, sid, game)
+                if rels:
+                    vanilla[sid] = rels
+                continue
             sp = r.store_path(sid)
-            if sid not in cache and sp and sp.is_file() and not sp.is_symlink():
+            if sp and sp.is_file() and not sp.is_symlink():
                 want[sid] = f"{sid[:2]}/{sp.name}"
-    if not want:
+    if not want and not vanilla:
         return cache, ""
     try:
-        res = decode_in_browser(r.store, sorted(want.values()))
+        res = decode_in_browser(r.store, sorted(set(want.values()) | {x for v in vanilla.values() for x in v}))
     except RuntimeError as e:
         return cache, str(e)
+    for sid, rels in vanilla.items():
+        vs = [res.get(x) for x in rels]
+        if all(v and v.get("ok") for v in vs):
+            cache[sid] = {"ok": True, "dur": vs[0].get("dur"), "listen": rels}
+        elif all(v for v in vs) and not any(v.get("err") == "no answer" for v in vs):
+            bad = next(v for v in vs if not v.get("ok"))
+            cache[sid] = {"ok": False, "err": bad.get("err")}
     listen = {}
     for sid, rel in want.items():
         v = res.get(rel)
@@ -1012,19 +1083,89 @@ def audit(r: Roster, needs) -> tuple:
     return cache, (f"{silent} clip(s) gave no answer in {CLIP_WAIT_MS // 1000} s" if silent else "")
 
 
+USE_RX = re.compile(r"<(\w+)(?:\s[^>]*)?>\s*([A-Za-z0-9_-]+)\s*</\1>")
+CS_RX = re.compile(r'"([A-Za-z0-9_-]+)"|\b([A-Za-z_]\w*)\b')   # a string literal, or an identifier (a DefOf field)
+SKIP_DIRS = {".git", "obj", "bin", GEN}
+
+
+def sound_users(repo: Path, ids) -> dict:
+    """{need id: ["ThingDef RT_Gun (soundCast)", "patch X.xml (soundCast)", "C# <path>", ...]}: what under src/ names
+    each sound. A def's own <defName> and the roster's generated folders do not count. Pure reads."""
+    ids, out = set(ids), {}
+    src = repo / "src"
+    for p in sorted(src.rglob("*.xml")) + sorted(src.rglob("*.cs")):
+        if SKIP_DIRS & set(p.relative_to(src).parts):
+            continue
+        try:
+            text = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if p.suffix == ".cs":
+            for nid in sorted({m.group(1) or m.group(2) for m in CS_RX.finditer(text)} & ids):
+                out.setdefault(nid, []).append(f"C#: {p.relative_to(repo).as_posix()}")
+            continue
+        if not any(m.group(2) in ids and m.group(1) != "defName" for m in USE_RX.finditer(text)):
+            continue
+        try:
+            root = ET.fromstring(text)
+        except ET.ParseError:
+            root = None
+        if root is None:
+            for m in USE_RX.finditer(text):
+                if m.group(2) in ids and m.group(1) != "defName":
+                    out.setdefault(m.group(2), []).append(f"{p.name} ({m.group(1)})")
+            continue
+        for top in root:
+            if not isinstance(top.tag, str):
+                continue
+            who = (f"{top.tag} {top.findtext('defName') or top.get('Name') or '?'}" if root.tag == "Defs"
+                   else f"patch {p.name}")
+            for el in top.iter():
+                v = (el.text or "").strip()
+                if v in ids and el.tag != "defName" and isinstance(el.tag, str):
+                    out.setdefault(v, []).append(f"{who} ({el.tag})")
+    return out
+
+
+def used_line(users: list) -> str:
+    """The page's line for a need with no description: what plays it, from sound_users."""
+    if not users:
+        return ("Nothing under src/ names this sound (no def, patch or C#): vanilla or DLC code may play it by this "
+                "name, or nothing plays it.")
+    xml = sorted(dict.fromkeys(u for u in users if not u.startswith("C#: ")))
+    cs = sorted(dict.fromkeys(u[4:] for u in users if u.startswith("C#: ")))
+    parts = (["Played by " + "; ".join(xml[:3]) + (f"; and {len(xml) - 3} more" if len(xml) > 3 else "")] if xml else []) \
+        + (["Played from C#: " + ", ".join(cs[:3]) + (f" and {len(cs) - 3} more" if len(cs) > 3 else "")] if cs else [])
+    return ". ".join(parts)
+
+
 def page_items(r: Roster, needs, decoded: dict) -> tuple:
     """(items, looks, dropped): one row per candidate of each need, grouped by need; a row that cannot play is dropped
     and named. looks[row] is the pre-review verdict, None where nothing has looked."""
     items, looks, dropped = [], {}, []
+    users = sound_users(r.repo, [n["id"] for n in needs if not n["desc"].strip()])
     for n in sorted(needs, key=lambda n: (n["family"], n["id"])):
-        head = {"status": r.status(n), "kind": n["kind"], "mod": n["mod"], "home": n["home"], "desc": n["desc"]}
+        head = {"status": r.status(n), "kind": n["kind"], "mod": n["mod"], "home": n["home"],
+                "desc": n["desc"].strip() or used_line(users.get(n["id"], []))}
         for sid in sorted(n["cands"], key=lambda s: (s not in n["lock"], r.samples.get(s, {}).get("name", s), s)):
             s = r.samples.get(sid, {})
             rid = f"{n['id']}|{sid}"
             snd = {"src": "", "locked": sid in n["lock"]}
             if is_vanilla(sid):
-                snd["none"] = "vanilla clip: packed in the game, so it plays there and not here"
-                look = {"verdict": "FLAG", "note": "vanilla clip: the page cannot play it; it plays in the game"}
+                d = decoded.get(sid) or {}
+                rels = [x for x in d.get("listen") or [] if (r.store / x).is_file()]
+                if d.get("ok") and rels:
+                    snd["src"], snd["alt"] = rels[0], rels[1:]
+                    snd["none"] = "vanilla: a copy of the game's own file" + (
+                        f"s ({len(rels)} players: the game picks one at random)" if len(rels) > 1 else "")
+                    look = {"verdict": "OK", "note": f"vanilla: {len(rels)} file(s) copied from the game's packs, "
+                                                    f"each plays in Chromium"}
+                elif d and not d.get("ok"):
+                    dropped.append({"row": rid, "why": f"the game's file does not play in Chromium: {d.get('err')}"})
+                    continue
+                else:
+                    snd["none"] = "vanilla clip: not found in the game's packs here, so it plays only in the game"
+                    look = {"verdict": "FLAG", "note": f"vanilla clip not found in the packs under {game_dir()}"}
             else:
                 sp = r.store_path(sid)
                 if not sp or not sp.is_file():
@@ -1113,7 +1254,8 @@ def write_page(r: Roster, needs, name: str, by: str = "") -> tuple:
             "<p>A block with no row marked Lock keeps its lock as it is; to take a lock off, say so in a note. When you "
             "are done, tell the Conductor; <code>./sound enact " + html.escape(rmpaths.to_win(dec)) + " --publish "
             "--deploy</code> locks your picks and puts them in the game.</p>"
-            "<p>A vanilla clip has no player here: it is packed in the game's files.</p>"),
+            "<p>A vanilla candidate plays from a copy of the game's own file; several players on one row are a "
+            "folder, of which the game picks one at random each time.</p>"),
         "criterion": "Needs by family, then by name; in each need the sample locked today first, then by name.",
         "invented": ["Pre-fill: each sample locked today is pre-marked Lock; every other candidate is pre-marked "
                      "Not this one."],
@@ -1156,8 +1298,9 @@ def write_page(r: Roster, needs, name: str, by: str = "") -> tuple:
     else:
         n_ok = sum(1 for v in looks.values() if v["verdict"] == "OK")
         caught = (f"every candidate was played once in headless Chromium from this folder: {n_ok} play, "
-                  f"{len(looks) - n_ok} vanilla (no bytes; they play in the game), {len(dropped)} dropped as broken "
-                  f"(listed under dropped). Nobody listened: how they sound is yours to judge.")
+                  f"{len(looks) - n_ok} flagged (vanilla clips not found in the game's packs here), "
+                  f"{len(dropped)} dropped as broken (listed under dropped). Nobody listened: how they sound is yours "
+                  f"to judge.")
         rec = {"sheet": page.name, "looked_by": by, "when": now_iso(), "caught": caught,
                "criteria": list(prereview.CRITERIA),
                "rows": {it["id"]: dict(looks[it["id"]], fp=prereview.fingerprint(it)) for it in items},

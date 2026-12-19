@@ -17,6 +17,7 @@ import sys
 import tempfile
 import wave
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -85,7 +86,8 @@ class Fx:
         subprocess.run(git + ["add", "-A"], check=True)
         subprocess.run(git + ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "fx"], check=True)
         os.environ.update(SOUND_REPO=str(self.repo), SOUND_DB=str(self.repo / "infrastructure/sound"),
-                          SOUNDSTORE=str(self.tmp / "store"), SOUND_NOW="2026-12-19T00:00:00-0800")
+                          SOUNDSTORE=str(self.tmp / "store"), SOUND_NOW="2026-12-19T00:00:00-0800",
+                          SOUND_GAME=str(self.tmp / "no_game"))   # never the real install
 
     @property
     def db(self):
@@ -752,6 +754,81 @@ def t_page_looks_before_he_does():
     _page_plays_adpcm_through_a_listen_copy()
 
 
+def t_page_says_what_plays_it():
+    fx = Fx()
+    old = roster.decode_in_browser
+    try:
+        roster.decode_in_browser = fake_decoder()
+        basic(fx)
+        b = fx.repo / "src/RimTest/ModB"
+        (b / "Defs/ThingDefs").mkdir(parents=True)
+        (b / "Defs/ThingDefs/Gun.xml").write_text(
+            "<Defs><ThingDef><defName>RT_Gun</defName><verbs><li><soundCast>RT_New</soundCast></li></verbs>"
+            "</ThingDef></Defs>", encoding="utf-8")
+        (b / "Source").mkdir()
+        (b / "Source/Bang.cs").write_text('var s = DefDatabase<SoundDef>.GetNamed("RT_Quiet");', encoding="utf-8")
+        (b / "Source/DefOf.cs").write_text("public static SoundDef RT_Hush; // RT_Hush2 in a comment is a word too",
+                                           encoding="utf-8")
+        cli("need", "add", "RT_Hush"); cli("add", "RT_Hush", fx.f2, "--origin", "generated")
+        cli("need", "add", "RT_Quiet"); cli("add", "RT_Quiet", fx.f2, "--origin", "generated")
+        cli("need", "add", "RT_Lone"); cli("add", "RT_Lone", fx.f1, "--origin", "generated")
+        cli("need", "set", "RT_Lone", "desc=its own words")
+        cli("need", "add", "RT_Unused"); cli("add", "RT_Unused", fx.f1, "--origin", "generated")
+        cli("page", "--by", "seat:TEST")
+        store, page, dec, rec = page_files(fx)
+        heads = {it["group"]: it["snd"]["need"]["desc"] for it in items_of(page) if "need" in it["snd"]}
+        assert heads["RT_New"] == "Played by ThingDef RT_Gun (soundCast)", heads
+        assert heads["RT_Quiet"] == "Played from C#: src/RimTest/ModB/Source/Bang.cs", heads
+        assert heads["RT_Hush"] == "Played from C#: src/RimTest/ModB/Source/DefOf.cs", heads
+        assert heads["RT_Lone"] == "its own words", heads
+        assert heads["RT_Unused"].startswith("Nothing under src/ names this sound") and "vanilla" in heads["RT_Unused"], heads
+        assert fx.need("RT_New")["desc"] == "", "the page wrote its derived line into the record"
+    finally:
+        roster.decode_in_browser = old
+        fx.done()
+
+
+def t_page_plays_vanilla_from_the_game():
+    fx = Fx()
+    old = roster.decode_in_browser
+    try:
+        roster.decode_in_browser = fake_decoder()
+        game = fx.tmp / "game"
+        (game / "Data/Royalty").mkdir(parents=True)
+        one, two = fx.f1.read_bytes(), fx.f2.read_bytes()
+        with zipfile.ZipFile(game / "Assets.zip", "w") as z:
+            z.writestr("Resources/Sounds/Pawn/Thing.ogg", one)
+            z.writestr("Resources/Sounds/Pawn/Tail.ogg", one)
+        with zipfile.ZipFile(game / "Data/Royalty/Assets.zip", "w") as z:
+            z.writestr("Sounds/Pawn/Tail.ogg", two)                    # a later pack wins, as in the game
+            z.writestr("Sounds/Hand/Many/a.ogg", one)
+            z.writestr("Sounds/Hand/Many/Deeper/b.ogg", two)
+        os.environ["SOUND_GAME"] = str(game)
+        cli("scan-defs", fx.repo / "src/RimTest/ModA")
+        cli("need", "add", "RT_VFolder"); cli("add", "RT_VFolder", "vanilla:folder:Hand/Many")
+        cli("need", "add", "RT_VMissing"); cli("add", "RT_VMissing", "vanilla:clip:Not/There")
+        cli("need", "add", "RT_VOne"); cli("add", "RT_VOne", "vanilla:folder:Pawn/Thing")   # 1.7 Core Tick_Tiny
+        rc, out = cli("page", "--by", "seat:TEST")
+        store, page, dec, rec = page_files(fx)
+        it = {i["id"]: i for i in items_of(page)}
+        r = json.loads(rec.read_text())
+        thing = it["RT_Vanilla|vanilla:clip:Pawn/Thing"]["snd"]
+        assert thing["src"].startswith("listen/vanilla/") and (store / thing["src"]).read_bytes() == one, thing
+        tail = it["RT_Layered|vanilla:clip:Pawn/Tail"]["snd"]
+        assert (store / tail["src"]).read_bytes() == two, "the later pack must win"
+        many = it["RT_VFolder|vanilla:folder:Hand/Many"]["snd"]
+        assert many["src"] and len(many["alt"]) == 1, many
+        assert (store / it["RT_VOne|vanilla:folder:Pawn/Thing"]["snd"]["src"]).read_bytes() == one, \
+            "a folder path that names one file is that file, as the game's own Tick_Tiny def plays it"
+        assert r["rows"]["RT_Vanilla|vanilla:clip:Pawn/Thing"]["verdict"] == "OK", r["rows"]
+        miss = it["RT_VMissing|vanilla:clip:Not/There"]["snd"]
+        assert not miss["src"] and r["rows"]["RT_VMissing|vanilla:clip:Not/There"]["verdict"] == "FLAG", miss
+        assert rc == 0, out
+    finally:
+        roster.decode_in_browser = old
+        fx.done()
+
+
 def t_enact_applies_picks():
     fx = Fx()
     try:
@@ -786,7 +863,8 @@ def main():
              t_publish_deletes_unowned, t_publish_dry_run_writes_nothing, t_publish_refuses_clash,
              t_no_bytes_named, t_no_media_named, t_check_finds_faults, t_union_duplicate_folds,
              t_scan_defs_imports, t_page_plays_from_a_file, t_page_is_servable, t_page_looks_before_he_does,
-             t_listen_copy_decodes_adpcm, t_enact_applies_picks]
+             t_listen_copy_decodes_adpcm, t_page_says_what_plays_it,
+             t_page_plays_vanilla_from_the_game, t_enact_applies_picks]
     fails = 0
     for t in tests:
         try:
