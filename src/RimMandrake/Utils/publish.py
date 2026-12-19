@@ -223,6 +223,12 @@ class Stranded(Refuse):
         self.tip = tip
 
 
+class Carried(Stranded):
+    """The replay at `tip` is good and the branch moved past it: a commit another writer made in this clone during the
+    move was put back on top of `tip` (seat_sync._reapply_displaced). Land `tip` only; the commit on top did not pass
+    this publish's door, so it stays on the branch, unlanded, and the line names it."""
+
+
 HOOKED = ("commit", "push")                              # git calls that run this repo's hooks
 
 
@@ -616,10 +622,28 @@ def rebase(top, pinned=None):
             raise Refuse(msg)
         raise Stranded(msg, tip)
     except seat_sync.Refused as e:
+        now = run(top, "rev-parse", "HEAD", check=False).stdout.strip()
+        if isinstance(e, seat_sync.Displaced) or now != head:
+            # the branch DID move: never say "nothing was lost" here (BENCH 2026-12-19: it said so while a peer's commit
+            # sat only on a rescue ref; RIMMANDRAKE_FIX_PUBLISH_DROPPING_A_SEAT_S_OWN_LOCAL_COMMIT)
+            raise Refuse("NOT LANDED: nothing was pushed. This clone's branch moved from %s to %s, and %s"
+                         % (head[:12], now[:12], e))
         raise Refuse("the branch was not moved. Your commit is intact on HEAD and nothing was lost; re-run ./publish.\n"
                      "%s%s" % (blockers(top, head, tip), e))
     if note:
         print("moved the branch: %s" % note)
+    now = out(top, "rev-parse", "HEAD")
+    if now != tip:
+        # a commit made in this clone during the move was put back on top of the replay (seat_sync._reapply_displaced)
+        on_top = [ln[:12] + ln[40:] for ln in out(top, "log", "--format=%H %s", "%s..%s" % (tip, now)).splitlines()]
+        msg = ("%d commit(s) made in this clone while this publish moved the branch, now on top of this publish's replay %s: "
+               "%s. They did not pass this publish's door; run ./publish to land them."
+               % (len(on_top), tip[:12], "; ".join(on_top)))
+        if rebuilt or pinned is None:
+            # a DLL rebuild commits on HEAD, and an unpinned retry replays HEAD: either would land the commits on top
+            # unchecked, so nothing is pushed
+            raise Refuse("NOT LANDED: nothing was pushed. " + msg + " This run's commit is on the branch under them.")
+        raise Carried(msg, tip)
     return rebuilt
 
 
@@ -959,7 +983,9 @@ def guard_dlls(err):
 
 
 def warn_stranded(stranded):
-    if stranded:
+    if isinstance(stranded, Carried):
+        print("LANDED; LEFT ON THIS CLONE'S BRANCH, NOT LANDED: %s" % stranded)
+    elif stranded:
         print("LANDED, CLONE NOT MOVED: %s" % stranded)
 
 

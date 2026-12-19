@@ -533,6 +533,95 @@ def t_commit_displaced_by_the_move_is_pinned_and_named(a, b):
     assert sh(a, "rev-parse", "refs/rm-rescued/" + late) == late
 
 
+@contextlib.contextmanager
+def _peer_commits_inside_the_move(a, path, text, msg):
+    """A peer's plain `git commit` lands after the publish's last HEAD check and before git reads HEAD for the move.
+    No lock covers a plain commit, so the move must cope (BENCH 2026-12-19 09:51:02 PST: 7118de48f8 went off the branch).
+    -> a list that holds the peer commit's sha once the move ran."""
+    import seat_sync as S
+    real, made = S._reset_worktree, []
+
+    def commit_then_move(g, head, target, protected):
+        if not made:
+            write(a, path, text)
+            sh(a, "add", "--", path)
+            sh(a, "commit", "-qm", msg, "--", path)
+            made.append(sh(a, "rev-parse", "HEAD"))
+        return real(g, head, target, protected)
+    S._reset_worktree = commit_then_move
+    try:
+        yield made
+    finally:
+        S._reset_worktree = real
+
+
+def _subjects(a, rev="HEAD"):
+    return sh(a, "log", "--format=%s", rev).splitlines()
+
+
+def t_pinned_publish_keeps_a_peer_commit_made_during_the_move(a, b):
+    """RIMMANDRAKE_FIX_PUBLISH_DROPPING_A_SEAT_S_OWN_LOCAL_COMMIT, the job route (pinned to the asked commit). Two local
+    commits, one foreign: X was asked, Y was made by another writer while X's publish moved the branch. X lands; Y stays
+    on the clone's branch, unpushed, and the next ./publish lands it. Before the fix Y was off the branch (only a rescue
+    ref held it), the publish refused, and the next ./publish printed PUBLISHED for X alone."""
+    write(a, "x.txt", "foreign X\n")
+    sh(a, "add", "x.txt")
+    sh(a, "commit", "-qm", "X foreign", "--", "x.txt")
+    x = sh(a, "rev-parse", "HEAD")
+    peer_push(b, "z.txt", "origin moved\n")                 # a replay is owed, so the branch moves
+    with _peer_commits_inside_the_move(a, "y.txt", "my Y\n", "Y mine") as made:
+        try:
+            sha, log = quiet(lambda: P.publish(a, [], None, pinned=x))
+        except P.Refuse as e:
+            raise AssertionError("the publish of X refused: %s" % e)
+    assert made, "the planted commit never ran"
+    assert "X foreign" in _subjects(a, "origin/main") and "Y mine" not in _subjects(a, "origin/main"), \
+        "origin must hold X and not Y (Y did not pass the door): %s" % _subjects(a, "origin/main")[:4]
+    assert "Y mine" in _subjects(a) and "X foreign" in _subjects(a), \
+        "Y went off the clone's branch: %s" % _subjects(a)[:4]
+    assert open(os.path.join(a, "y.txt")).read() == "my Y\n" and not sh(a, "status", "--porcelain", "--", "y.txt")
+    assert made[0][:12] in log, "the output must name the commit it did not land: %s" % log
+    quiet(P.publish, a, [], None)                            # the next ./publish lands Y
+    assert "Y mine" in _subjects(a, "origin/main"), _subjects(a, "origin/main")[:4]
+
+
+def t_inline_publish_keeps_a_peer_commit_made_during_the_move(a, b):
+    """The same race on the inline route (no pin): nothing that did not pass the door is pushed, Y stays on the branch,
+    the refusal names Y and never says the branch did not move, and the next ./publish lands both."""
+    write(a, "x.txt", "foreign X\n")
+    peer_push(b, "z.txt", "origin moved\n")
+    with _peer_commits_inside_the_move(a, "y.txt", "my Y\n", "Y mine") as made:
+        why = refused(P.publish, a, ["x.txt"], "X foreign")
+    assert made, "the planted commit never ran"
+    assert "Y mine" in _subjects(a) and "X foreign" in _subjects(a), \
+        "Y went off the clone's branch: %s" % _subjects(a)[:4]
+    assert "Y mine" not in _subjects(a, "origin/main"), "Y did not pass the door and must not be pushed"
+    if why is not None:                                      # Y is named (re-created on the new tip, so by subject)
+        assert "Y mine" in why and "not moved" not in why, why
+    quiet(P.publish, a, [], None)
+    assert {"X foreign", "Y mine"} <= set(_subjects(a, "origin/main")), _subjects(a, "origin/main")[:4]
+
+
+def t_peer_commit_that_conflicts_with_origin_stays_rescued_and_named(a, b):
+    """When the displaced commit cannot be put back (it conflicts with what origin brought), it stays pinned on its
+    rescue ref, nothing is pushed, and the refusal says the branch moved: never "nothing was lost"."""
+    write(a, "x.txt", "foreign X\n")
+    sh(a, "add", "x.txt")
+    sh(a, "commit", "-qm", "X foreign", "--", "x.txt")
+    x = sh(a, "rev-parse", "HEAD")
+    peer_push(b, "f.txt", LINES.replace("line 4", "ORIGIN 4"))
+    with _peer_commits_inside_the_move(a, "f.txt", LINES.replace("line 4", "MINE 4"), "Y mine") as made:
+        try:
+            quiet(lambda: P.publish(a, [], None, pinned=x))
+        except P.Refuse as e:
+            why = str(e)
+        else:
+            raise AssertionError("a displaced commit that cannot be put back must refuse")
+    assert made and sh(a, "rev-parse", "refs/rm-rescued/" + made[0]) == made[0]
+    assert made[0][:12] in why and "NOT LANDED" in why and "nothing was lost" not in why, why
+    assert "X foreign" not in _subjects(a, "origin/main"), "nothing is pushed when a commit is off the branch"
+
+
 def t_save_in_the_swap_gap_survives(a, b):
     """The editor saves after the last compare: the swap displaces it, the proof sees it, it goes back and merges."""
     import seat_sync as Q

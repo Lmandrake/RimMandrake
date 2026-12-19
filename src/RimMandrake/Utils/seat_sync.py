@@ -397,6 +397,14 @@ def _drop_park_if_restored(g: Git, park: Path, moved: list[str]) -> str:
     return f"{len(moved)} untracked file(s) already identical to upstream's were parked past the move"
 
 
+class Displaced(Refused):
+    """The move replaced `orig`, not the `head` it was asked to replace: a peer's commit landed inside the move. The
+    branch is at `target`; `orig` is pinned at refs/rm-rescued/<orig>. reset_merging puts it back when it can."""
+    def __init__(self, msg: str, orig: str, head: str, target: str):
+        super().__init__(msg)
+        self.orig, self.head, self.target = orig, head, target
+
+
 def _check_displaced(g: Git, head: str, target: str) -> None:
     """After `reset --keep`: proof it replaced the commit we meant to replace. A peer's bare `git commit` can land between
     any check and git reading HEAD, and no lock here covers it, so the branch would silently lose that commit. ORIG_HEAD
@@ -404,8 +412,67 @@ def _check_displaced(g: Git, head: str, target: str) -> None:
     orig = g.run("rev-parse", "-q", "--verify", "ORIG_HEAD", check=False).strip()
     if orig and orig != head and orig != target:
         _run_lock_retry(g, "update-ref", f"refs/rm-rescued/{orig}", orig)
-        raise Refused(f"a commit landed during the move: {orig[:12]} is no longer on the branch but is kept at "
-                      f"refs/rm-rescued/{orig}. Run `git cherry-pick {orig[:12]}`, then re-run.")
+        raise Displaced(f"a commit landed during the move: {orig[:12]} is no longer on the branch but is kept at "
+                        f"refs/rm-rescued/{orig}. Run `git cherry-pick {orig[:12]}`, then re-run.", orig, head, target)
+
+
+def _reapply_displaced(g: Git, d: Displaced) -> str:
+    """Put the commits a move displaced back on the branch: re-create head..orig on the new HEAD (`target`) by plumbing
+    (merge-tree + commit-tree, as publish.replay does) and move the branch there. A peer's plain `git commit` made inside
+    a move is the peer's work; leaving it on a rescue ref only lost it in practice: BENCH 2026-12-19 09:51:02 PST, a
+    publish moved past 7118de48f8 and the next ./publish printed PUBLISHED without it
+    (RIMMANDRAKE_FIX_PUBLISH_DROPPING_A_SEAT_S_OWN_LOCAL_COMMIT). -> the note for the caller. Raises `d` (with the
+    reason it could not) when the displaced commits are not on top of `head`, hold a merge, or conflict with `target`;
+    the rescue ref then stays the only copy, as before."""
+    orig, head, target = d.orig, d.head, d.target
+
+    def refuse(why: str):
+        d.args = (f"{d.args[0]} (not put back: {why})",)
+        return d
+    if g.run("rev-parse", "HEAD", check=False).strip() != target:
+        raise refuse("HEAD is no longer the move's target")
+    if not g.ok("merge-base", "--is-ancestor", head, orig):
+        raise refuse(f"{orig[:12]} is not on top of {head[:12]}")
+    if g.run("rev-list", "--merges", f"{head}..{orig}").strip():
+        raise refuse("it holds a merge")
+    tip = target
+    for c in g.lines("rev-list", "--reverse", f"{head}..{orig}"):
+        r = _run_group(["git", "-C", g.repo, "merge-tree", "--write-tree", "--name-only", f"--merge-base={c}^", tip, c],
+                       text=True, errors="surrogateescape", env=_git_env())
+        if r.returncode:
+            raise refuse(f"replaying {c[:12]} onto {target[:12]} conflicts in "
+                         + ", ".join(r.stdout.split("\n\n", 1)[0].splitlines()[1:][:8]))
+        tree = r.stdout.split("\n", 1)[0].strip()
+        if tree == g.run("rev-parse", f"{tip}^{{tree}}").strip():
+            continue
+        an, ae, ad = g.run("show", "-s", "--format=%an%x00%ae%x00%aI", c).strip("\n").split("\0")
+        env = {**_git_env(), "GIT_AUTHOR_NAME": an, "GIT_AUTHOR_EMAIL": ae, "GIT_AUTHOR_DATE": ad}
+        r = _run_group(["git", "-C", g.repo, "commit-tree", tree, "-p", tip, "-F", "-"],
+                       inp=g.run("show", "-s", "--format=%B", c), text=True, errors="surrogateescape", env=env)
+        if r.returncode:
+            raise refuse(f"git commit-tree failed: {(r.stderr or r.stdout).strip()}")
+        tip = r.stdout.strip()
+    if tip == target:
+        note = ""
+    else:
+        try:
+            note = reset_merging(g, target, tip)
+        except Refused as e:
+            raise refuse(f"moving the branch onto the replay {tip[:12]} refused: {e}") from e
+    g.run("update-ref", "-d", f"refs/rm-rescued/{orig}", orig, check=False)
+    put = f"a commit made in this clone during the move ({orig[:12]}) was put back on top of {target[:12]} as {tip[:12]}"
+    return f"{put}; {note}" if note else put
+
+
+def _reset_putting_back(reset, g: Git, head: str, target: str, keep, protected) -> str:
+    """reset(); when a peer's commit landed inside the move, put it back on top (not under a runner's protected overlay:
+    that overlay was planned for head -> target only, so there the refusal and the rescue ref stand)."""
+    try:
+        return reset(g, head, target, keep)
+    except Displaced as d:
+        if protected:
+            raise
+        return _reapply_displaced(g, d)
 
 
 def reset_keep(g: Git, head: str, target: str, keep: list[str] | None = None, protected=()) -> str:
@@ -1038,7 +1105,7 @@ def reset_merging(g: Git, head: str, target: str, keep: list[str] | None = None,
     if stuck:
         raise DirtyConflict(stuck)
     if not items:
-        return reset(g, head, target, keep)
+        return _reset_putting_back(reset, g, head, target, keep, protected)
     parks = Path(g.run("rev-parse", "--absolute-git-dir").strip()) / PARK_DIR
     left = sorted(d.name for d in parks.iterdir()) if parks.is_dir() else []    # a run that died: its originals stay
     torn = sorted(str(f) for f in parks.glob(f"*/{REORDER_PARK}/*.jsonl")) if parks.is_dir() else []
@@ -1067,7 +1134,7 @@ def reset_merging(g: Git, head: str, target: str, keep: list[str] | None = None,
         _run_lock_retry(g, "update-index", "-z", "--index-info",
                         inp="".join(f"{it['mode']} {it['blob']}\t{it['path']}\0" for it in items))
         try:
-            note = reset(g, head, target, keep)
+            note = _reset_putting_back(reset, g, head, target, keep, protected)
         except Refused as re_err:
             if g.run("rev-parse", "HEAD").strip() == head:   # only the old HEAD owns the pre-carry index
                 back = "".join((f"{it['index'].split()[0]} {it['index'].split()[1]}\t{it['path']}\0" if it["index"]
