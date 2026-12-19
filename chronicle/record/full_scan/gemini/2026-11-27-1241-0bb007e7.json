@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1241-0bb007e7",
+ "record_path": "conversations/2026-11-27-1241-0bb007e7.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:52:27-0800",
+   "seconds": 47.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c0356cf39d3ca988b9f3884f96a315dde03bc9a1a0625753d2bc0bf34df07085",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"headless operations incident revisit\",\n  \"account runway and fleet stop\",\n  \"planned lukas to system switch\",\n  \"pager triggers and incident ack\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795783259]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Incident `accounts-20261123022952` is acked, and no act is owed by you. The pager triggers read clean: 5 of 5 on, none failed to read, no page left unsent.\",\n   \"line\": 246\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Why it isn't a new fault:** it is the planned draw-down, and the owner already decided it. His card of 2026-11-26 (`OPS DECISION OP-20261125T1405Z`) accepts the early end of the week's room.\",\n   \"line\": 249\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Next step:** `./acct forecast` still switches lukas to system at 11:11 AM PST today (19:11Z). Lukas has 23% of the week left and burns about 4.3 %/h. System has 100% left.\",\n   \"line\": 250\n  }\n ],\n \"project_state\": \"The project is running an automated RimFlow operations pipeline with open incidents across accounts, roles, maturation, testing, and helpers, while the lukas account is on a pre-approved draw-down (23% weekly allowance left, fleet stop at 23.92 h) scheduled to switch to the full system account at 19:11Z.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1b8b431c078250eaed9dd3a3b71444703c62b296d4495479022e01f1484dfe20",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "headless operations incident revisit",
+   "account runway and fleet stop",
+   "planned lukas to system switch",
+   "pager triggers and incident ack"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795783259]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Incident `accounts-20261123022952` is acked, and no act is owed by you. The pager triggers read clean: 5 of 5 on, none failed to read, no page left unsent.",
+    "line": 246
+   },
+   {
+    "who": "agent",
+    "text": "- **Why it isn't a new fault:** it is the planned draw-down, and the owner already decided it. His card of 2026-11-26 (`OPS DECISION OP-20261125T1405Z`) accepts the early end of the week's room.",
+    "line": 249
+   },
+   {
+    "who": "agent",
+    "text": "- **Next step:** `./acct forecast` still switches lukas to system at 11:11 AM PST today (19:11Z). Lukas has 23% of the week left and burns about 4.3 %/h. System has 100% left.",
+    "line": 250
+   }
+  ],
+  "project_state": "The project is running an automated RimFlow operations pipeline with open incidents across accounts, roles, maturation, testing, and helpers, while the lukas account is on a pre-approved draw-down (23% weekly allowance left, fleet stop at 23.92 h) scheduled to switch to the full system account at 19:11Z."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:52:27-0800",
+ "seconds": 47.0,
+ "state": "good"
+}

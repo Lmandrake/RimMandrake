@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1129-ec38b5aa",
+ "record_path": "conversations/2026-11-27-1129-ec38b5aa.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:44:34-0800",
+   "seconds": 77.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6e8ef9ce8a8ba73c81536348b4eaca59def19e02c5363de7f0c30d5ebb19a2a1",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"The two raid cases now need no raid: a wall owned by the Mechanoid faction stands in for the mech cluster, and one hostile pawn put down far away stands in for the raid.\", \"line\": 279},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the edits to the proof script now: the threat clear in `fresh_map()`, the two cheaper stand-in cases, a new hostile-colonist case, and a RimPulse alarm read.\", \"line\": 136},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Five rows passed and two failed. The mech-cluster case was refused by the raid-test pause. Reading the full output and the script to class each failure.\", \"line\": 78},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The colony vitals alarm passed its live run, and TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO is closed (`done`). All 18 rows of `prove_vitals_governor.py` passed on ArchBig, on the 12-mod gimmesomeslack list with all five expansions.\", \"line\": 273}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Colony vitals telemetry live proof\",\n  \"Repairing prove_vitals_governor.py test script\",\n  \"Game lock contention with Pyrelands\",\n  \"Telemetryd red alarm verification\",\n  \"Item queue verification and closeout\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Five rows passed and two failed. The mech-cluster case was refused by the raid-test pause. Reading the full output and the script to class each failure.\", \"line\": 78},\n  {\"who\": \"agent\", \"text\": \"The holder is a live Pyrelands detached run (10 h old, with a python child working). Pyrelands is the mod that advances, so I do not cut it. Waiting once more for ArchBig.\", \"line\": 184},\n  {\"who\": \"agent\", \"text\": \"The colony vitals alarm passed its live run, and TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO is closed (`done`). All 18 rows of `prove_vitals_governor.py` passed on ArchBig, on the 12-mod gimmesomeslack list with all five expansions.\", \"line\": 273}\n ],\n \"project_state\": \"The project was running concurrent detached AI agents through the RimMandrake pipeline, with a Pyrelands 0.2.0 live check occupying game instances while another helper repaired the colony-vitals telemetry proof script, verified all 18 rows and red alerts on ArchBig with the 12-mod Gimme Some Slack list, and closed the item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "64b36968d9f337b8061155a85d0f7a10daf69d024b86f7b09dd90d9a71754362",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The two raid cases now need no raid: a wall owned by the Mechanoid faction stands in for the mech cluster, and one hostile pawn put down far away stands in for the raid.",
+    "line": 279
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the edits to the proof script now: the threat clear in `fresh_map()`, the two cheaper stand-in cases, a new hostile-colonist case, and a RimPulse alarm read.",
+    "line": 136
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Five rows passed and two failed. The mech-cluster case was refused by the raid-test pause. Reading the full output and the script to class each failure.",
+    "line": 78
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The colony vitals alarm passed its live run, and TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO is closed (`done`). All 18 rows of `prove_vitals_governor.py` passed on ArchBig, on the 12-mod gimmesomeslack list with all five expansions.",
+    "line": 273
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Colony vitals telemetry live proof",
+   "Repairing prove_vitals_governor.py test script",
+   "Game lock contention with Pyrelands",
+   "Telemetryd red alarm verification",
+   "Item queue verification and closeout"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Five rows passed and two failed. The mech-cluster case was refused by the raid-test pause. Reading the full output and the script to class each failure.",
+    "line": 78
+   },
+   {
+    "who": "agent",
+    "text": "The holder is a live Pyrelands detached run (10 h old, with a python child working). Pyrelands is the mod that advances, so I do not cut it. Waiting once more for ArchBig.",
+    "line": 184
+   },
+   {
+    "who": "agent",
+    "text": "The colony vitals alarm passed its live run, and TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO is closed (`done`). All 18 rows of `prove_vitals_governor.py` passed on ArchBig, on the 12-mod gimmesomeslack list with all five expansions.",
+    "line": 273
+   }
+  ],
+  "project_state": "The project was running concurrent detached AI agents through the RimMandrake pipeline, with a Pyrelands 0.2.0 live check occupying game instances while another helper repaired the colony-vitals telemetry proof script, verified all 18 rows and red alerts on ArchBig with the 12-mod Gimme Some Slack list, and closed the item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:44:34-0800",
+ "seconds": 77.8,
+ "state": "good"
+}

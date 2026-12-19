@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1045-6d418c70",
+ "record_path": "conversations/2026-11-27-1045-6d418c70.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:38:22-0800",
+   "seconds": 55.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "15f032028fad9835e08f1db8229fc3e2f349430e8368a774ec11e374931fbe88",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **One fresh reader (Opus) read the whole design.** All 18 quotes under \\\"his words\\\" on the sheet are word for word in their ledger events. It found four significant faults, all fixed here; no bar's `says` changed and no bar was added:\",\n      \"line\": 893\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The previous run had written the whole design and died on an API 529 before writing its result. This run finished what it owed:\",\n      \"line\": 889\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Stage 3 (Write) of WreckedMachines is closed with outcome `done`: `result.json` is written, and the launcher's check, the door lint and the showcase check all accept it [measured].\",\n      \"line\": 887\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 65,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"WreckedMachines stage 3 design completion\",\n    \"API 529 stall recovery\",\n    \"Fresh reader design audit fixes\",\n    \"Next-version tickets and proof script item\",\n    \"Ground affordance and lift rules\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1795776308]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Build item filed with its acceptance test seen red (23 entry points missing). Now writing its item prose and the next-version list while the fresh reader works.\",\n      \"line\": 836\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **One fresh reader (Opus) read the whole design.** All 18 quotes under \\\"his words\\\" on the sheet are word for word in their ledger events. It found four significant faults, all fixed here; no bar's `says` changed and no bar was added:\",\n      \"line\": 893\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Stage 3 (Write) of WreckedMachines is closed with outcome `done`: `result.json` is written, and the launcher's check, the door lint and the showcase check all accept it [measured].\",\n      \"line\": 887\n    }\n  ],\n  \"project_state\": \"The WreckedMachines generic mod design has finished Stage 3 (Write) after recovering from an API 529 stall, passing all lint, showcase, and launcher checks with its next-version tickets and proof-script build item filed, while study on a building remains untested in play and owner feedback on the first-look captures is still pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "220163350f5d7139cbd96644c16bb75d72112b78f353e385fce043cb51e82cbf",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **One fresh reader (Opus) read the whole design.** All 18 quotes under \"his words\" on the sheet are word for word in their ledger events. It found four significant faults, all fixed here; no bar's `says` changed and no bar was added:",
+    "line": 893
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The previous run had written the whole design and died on an API 529 before writing its result. This run finished what it owed:",
+    "line": 889
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Stage 3 (Write) of WreckedMachines is closed with outcome `done`: `result.json` is written, and the launcher's check, the door lint and the showcase check all accept it [measured].",
+    "line": 887
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 65,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines stage 3 design completion",
+   "API 529 stall recovery",
+   "Fresh reader design audit fixes",
+   "Next-version tickets and proof script item",
+   "Ground affordance and lift rules"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1795776308]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Build item filed with its acceptance test seen red (23 entry points missing). Now writing its item prose and the next-version list while the fresh reader works.",
+    "line": 836
+   },
+   {
+    "who": "agent",
+    "text": "- **One fresh reader (Opus) read the whole design.** All 18 quotes under \"his words\" on the sheet are word for word in their ledger events. It found four significant faults, all fixed here; no bar's `says` changed and no bar was added:",
+    "line": 893
+   },
+   {
+    "who": "agent",
+    "text": "Stage 3 (Write) of WreckedMachines is closed with outcome `done`: `result.json` is written, and the launcher's check, the door lint and the showcase check all accept it [measured].",
+    "line": 887
+   }
+  ],
+  "project_state": "The WreckedMachines generic mod design has finished Stage 3 (Write) after recovering from an API 529 stall, passing all lint, showcase, and launcher checks with its next-version tickets and proof-script build item filed, while study on a building remains untested in play and owner feedback on the first-look captures is still pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:38:22-0800",
+ "seconds": 55.9,
+ "state": "good"
+}

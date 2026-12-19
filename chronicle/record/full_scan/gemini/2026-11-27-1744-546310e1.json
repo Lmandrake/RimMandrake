@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1744-546310e1",
+ "record_path": "conversations/2026-11-27-1744-546310e1.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:17:02-0800",
+   "seconds": 68.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7178d8464c39f6c91e92bcbd991e5b4c823cc4efeb7afe93d3ea3e1b84a52e7a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- **Pipeline defect, fixed at `1db2ef6670`:** the certificate tool was recording the three unbuilt tests as FAILED instead of \\\"not run\\\". Its new acceptance test fails 3 of 8 on the old code and passes 8 of 8 on the fix. All 199 affected pipeline checks passed at publish.\", \"line\": 626},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish gate refused: `selftest_calibration_rows_current.py` turned red with this change. Running it.\", \"line\": 558},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Blind cycle 1 of Pyrelands 0.2.0 is finished and its exit is met. No fault in the mod itself was found. It now waits only for the Conductor's steward confirmation to advance to Stage 6.\", \"line\": 614}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands 0.2.0 blind challenge\",\n  \"Offline kernel and mutant testing\",\n  \"Mod selftest gap repairs\",\n  \"Certificate runner pipeline bugfix\",\n  \"Gate refusal contract recalibration\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are program-written briefs: the launcher prompt on line 12 and the maturation.py resume brief on lines 101-112.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"A stop order arrived (Pipeline: Pyrelands stops at an easy spot). I'll record where lane 1 stands, publish the skeleton, leave a handoff note, and end.\",\n   \"line\": 80\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fixing the certificate runner, which stamps a test whose file is missing as FAIL. Writing its acceptance test first and watching it fail on the base.\",\n   \"line\": 526\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Blind cycle 1 of Pyrelands 0.2.0 is finished and its exit is met. No fault in the mod itself was found. It now waits only for the Conductor's steward confirmation to advance to Stage 6.\",\n   \"line\": 614\n  }\n ],\n \"project_state\": \"Pyrelands 0.2.0 completed blind challenge cycle 1 with no mod faults found, two offline test gaps and a pipeline certificate-runner defect fixed, and now awaits only the Conductor's steward confirmation to advance to Stage 6.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "45fd5e3a755a00f5220886e3628a3ab558cc675502a1e0758329d7021b25d6b5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Pipeline defect, fixed at `1db2ef6670`:** the certificate tool was recording the three unbuilt tests as FAILED instead of \"not run\". Its new acceptance test fails 3 of 8 on the old code and passes 8 of 8 on the fix. All 199 affected pipeline checks passed at publish.",
+    "line": 626
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish gate refused: `selftest_calibration_rows_current.py` turned red with this change. Running it.",
+    "line": 558
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Blind cycle 1 of Pyrelands 0.2.0 is finished and its exit is met. No fault in the mod itself was found. It now waits only for the Conductor's steward confirmation to advance to Stage 6.",
+    "line": 614
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.2.0 blind challenge",
+   "Offline kernel and mutant testing",
+   "Mod selftest gap repairs",
+   "Certificate runner pipeline bugfix",
+   "Gate refusal contract recalibration"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-written briefs: the launcher prompt on line 12 and the maturation.py resume brief on lines 101-112.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "A stop order arrived (Pipeline: Pyrelands stops at an easy spot). I'll record where lane 1 stands, publish the skeleton, leave a handoff note, and end.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "Fixing the certificate runner, which stamps a test whose file is missing as FAIL. Writing its acceptance test first and watching it fail on the base.",
+    "line": 526
+   },
+   {
+    "who": "agent",
+    "text": "Blind cycle 1 of Pyrelands 0.2.0 is finished and its exit is met. No fault in the mod itself was found. It now waits only for the Conductor's steward confirmation to advance to Stage 6.",
+    "line": 614
+   }
+  ],
+  "project_state": "Pyrelands 0.2.0 completed blind challenge cycle 1 with no mod faults found, two offline test gaps and a pipeline certificate-runner defect fixed, and now awaits only the Conductor's steward confirmation to advance to Stage 6."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:17:02-0800",
+ "seconds": 68.2,
+ "state": "good"
+}

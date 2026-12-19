@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0824-97a5e669",
+ "record_path": "conversations/2026-11-27-0824-97a5e669.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:25:39-0800",
+   "seconds": 109.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ff1c0f8ec3c36ef0444accf78ee72912836322cf3b1956793ca07757b00d11b7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"One patch on it can choose by the pawn's coat number, which the game already exposes (`pawn.GetGraphicIndex()`). Coats that look the same may share one set of flight frames.\",\n   \"line\": 108\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Writing the shape (verdict check + build route), then the verdict file.\",\n   \"line\": 67\n  },\n  \"despair_and_frustration\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"I re-shaped it into two parts. The verdict part's check holds.\",\n   \"line\": 113\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 60,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Murrelith alternate coat flight animations\",\n  \"Art judge verdict on coats\",\n  \"RimWorld 1.6 flight decompile check\",\n  \"Harmony patch for coat flying\",\n  \"FeverWood owner hold dated wait\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I picked option (b): each Murrelith coat gets its own flight look, swapped in by a small Harmony patch. A coat that changes look on take-off is a flaw the player would see. The item stays open because the build can't start until the FeverWood owner hold is lifted.\",\n   \"line\": 100\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"They differ in body shape and ribbon colour, not just shade. Under (a), V_H would lose its grey-silver ribbons in the air, and the slim heron-like coats would become the stocky crested base bird.\",\n   \"line\": 105\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A dated wait runs to 2026-12-11 and names the act that frees it: you or the Conductor lifting the FeverWood hold. My closing note, which starts `LEFT OPEN:`, is at f3928d8686.\",\n   \"line\": 113\n  }\n ],\n \"project_state\": \"The RimMandrake project is using detached automated agents on RimWorld 1.6 to make and record art-direction verdicts like per-coat Murrelith flight animations, while FeverWood implementation work remains paused behind an owner hold.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b2d07803587c6512b0669f409b4ce87eed76c041760ccfe7021ea429336f7ee4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "One patch on it can choose by the pawn's coat number, which the game already exposes (`pawn.GetGraphicIndex()`). Coats that look the same may share one set of flight frames.",
+    "line": 108
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing the shape (verdict check + build route), then the verdict file.",
+    "line": 67
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I re-shaped it into two parts. The verdict part's check holds.",
+    "line": 113
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 60,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 10,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Murrelith alternate coat flight animations",
+   "Art judge verdict on coats",
+   "RimWorld 1.6 flight decompile check",
+   "Harmony patch for coat flying",
+   "FeverWood owner hold dated wait"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I picked option (b): each Murrelith coat gets its own flight look, swapped in by a small Harmony patch. A coat that changes look on take-off is a flaw the player would see. The item stays open because the build can't start until the FeverWood owner hold is lifted.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "They differ in body shape and ribbon colour, not just shade. Under (a), V_H would lose its grey-silver ribbons in the air, and the slim heron-like coats would become the stocky crested base bird.",
+    "line": 105
+   },
+   {
+    "who": "agent",
+    "text": "A dated wait runs to 2026-12-11 and names the act that frees it: you or the Conductor lifting the FeverWood hold. My closing note, which starts `LEFT OPEN:`, is at f3928d8686.",
+    "line": 113
+   }
+  ],
+  "project_state": "The RimMandrake project is using detached automated agents on RimWorld 1.6 to make and record art-direction verdicts like per-coat Murrelith flight animations, while FeverWood implementation work remains paused behind an owner hold."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:25:39-0800",
+ "seconds": 109.5,
+ "state": "good"
+}

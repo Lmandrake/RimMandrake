@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1125-76f181c9",
+ "record_path": "conversations/2026-11-27-1125-76f181c9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:42:19-0800",
+   "seconds": 52.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b97e9632a5a1f21e1ece9239aa106a3a352282614a1dd7fd40eee8b456ee5371",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"coverage judge refusal second-reader check\",\n  \"WreckedMachines acceptance test scene gaps\",\n  \"grading refusal criteria against bar rule\",\n  \"wreck study, repair, and caravan coverage\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The single turn is a programmatic second-reader prompt feeding JSON refusals for StructuredOutput.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Answer `grades`, exactly one per refusal, in order.\",\n   \"line\": 169\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- `StructuredOutput`\",\n   \"line\": 173\n  }\n ],\n \"project_state\": \"The WreckedMachines mod had core mechanics and settings partly built—with 17 additional factory machines, world wreck placement, and Ancient Component sources still unimplemented—while an automated second-reader pass graded eight coverage-judge refusals against its acceptance test scenes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "768475c37eb9c8a348951a12584dbc003d908170d66285ebd78c66b81af26f89",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "coverage judge refusal second-reader check",
+   "WreckedMachines acceptance test scene gaps",
+   "grading refusal criteria against bar rule",
+   "wreck study, repair, and caravan coverage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The single turn is a programmatic second-reader prompt feeding JSON refusals for StructuredOutput.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a second reader of a RimMandrake coverage judge's refusals. You did not write the concept and you did not judge it.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "Answer `grades`, exactly one per refusal, in order.",
+    "line": 169
+   },
+   {
+    "who": "agent",
+    "text": "- `StructuredOutput`",
+    "line": 173
+   }
+  ],
+  "project_state": "The WreckedMachines mod had core mechanics and settings partly built—with 17 additional factory machines, world wreck placement, and Ancient Component sources still unimplemented—while an automated second-reader pass graded eight coverage-judge refusals against its acceptance test scenes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:42:19-0800",
+ "seconds": 52.3,
+ "state": "good"
+}

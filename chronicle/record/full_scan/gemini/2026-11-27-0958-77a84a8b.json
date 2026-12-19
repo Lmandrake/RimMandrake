@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0958-77a84a8b",
+ "record_path": "conversations/2026-11-27-0958-77a84a8b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:34:03-0800",
+   "seconds": 65.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d3af08a28c69babbae8f120b88bd92d7878239069c02cdc158ef9cbf45e083ea",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Scenes are drafted. Folding one missed line (level names) into the tree, then the record, floor and plan.\",\n      \"line\": 884\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Lint (Gate A) passes on the tree and sheet. Now recording the three stage-3 calls on the ledger for his digest, then scenes, floor and plan.\",\n      \"line\": 874\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 70,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Wrecked Machines stage 3 specification\",\n    \"Six-part bars and concept tree\",\n    \"Proof scenes and showcase set\",\n    \"Floor applicability and plan drafting\",\n    \"Designer launcher E2BIG fix verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1795773471]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading the stage-3 tooling (tree writer, lint, scene and floor checks) before writing the Wrecked Machines sheet, bars, plan and scenes. Continuing.\",\n      \"line\": 831\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Drafting the twelve bars now; one fact check on the factory mod's floor requirement first, since it decides where a carried wreck can be set down.\",\n      \"line\": 853\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Lint (Gate A) passes on the tree and sheet. Now recording the three stage-3 calls on the ledger for his digest, then scenes, floor and plan.\",\n      \"line\": 874\n    }\n  ],\n  \"project_state\": \"Following a fix to the Designer role's E2BIG launch fault, a headless Designer run for the Wrecked Machines 0.1.0 design progressed through stage 3 by drafting twelve six-part bars, passing Gate A lint on the tree and sheet, and writing the models, scenes, floor, record updates, and plan.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0079bb10f98c3a474863bd224f90710ca0235b70f3a4ba2617528b8d0cf0c226",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Scenes are drafted. Folding one missed line (level names) into the tree, then the record, floor and plan.",
+    "line": 884
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Lint (Gate A) passes on the tree and sheet. Now recording the three stage-3 calls on the ledger for his digest, then scenes, floor and plan.",
+    "line": 874
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 70,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wrecked Machines stage 3 specification",
+   "Six-part bars and concept tree",
+   "Proof scenes and showcase set",
+   "Floor applicability and plan drafting",
+   "Designer launcher E2BIG fix verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1795773471]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the stage-3 tooling (tree writer, lint, scene and floor checks) before writing the Wrecked Machines sheet, bars, plan and scenes. Continuing.",
+    "line": 831
+   },
+   {
+    "who": "agent",
+    "text": "Drafting the twelve bars now; one fact check on the factory mod's floor requirement first, since it decides where a carried wreck can be set down.",
+    "line": 853
+   },
+   {
+    "who": "agent",
+    "text": "Lint (Gate A) passes on the tree and sheet. Now recording the three stage-3 calls on the ledger for his digest, then scenes, floor and plan.",
+    "line": 874
+   }
+  ],
+  "project_state": "Following a fix to the Designer role's E2BIG launch fault, a headless Designer run for the Wrecked Machines 0.1.0 design progressed through stage 3 by drafting twelve six-part bars, passing Gate A lint on the tree and sheet, and writing the models, scenes, floor, record updates, and plan."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:34:03-0800",
+ "seconds": 65.4,
+ "state": "good"
+}

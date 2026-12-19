@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1128-a28cb36e",
+ "record_path": "conversations/2026-11-27-1128-a28cb36e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:43:07-0800",
+   "seconds": 48.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5f3096be232f3eeba51f1f37ad5b5a2756f029e47f56989d3d50a9ab6e1fcacb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red on the base for the right reasons: the lane runs stay open and the control cases pass. Now the fix.\", \"line\": 35},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Lint:** `could_not_look_lint` refused the first publish over an `or set()`. I replaced it with an explicit check on the unreadable case.\", \"line\": 82},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"`maturation_hands` now treats a run the Workshop lane launched as a program's launch, not a hand act. It is published as `b015d99f7570`, and the item is closed.\", \"line\": 72}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation_hands lane-launched run folding\",\n  \"failed-before-reads boundary promise and test\",\n  \"live state open act folding\",\n  \"could_not_look_lint publish refusal fix\",\n  \"closing item and fresh reader\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red on the base for the right reasons: the lane runs stay open and the control cases pass. Now the fix.\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The lint objects to `or set()`. Unreadable already means \\\"fold nothing\\\", so I'll make that explicit with `None`.\",\n   \"line\": 56\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"`maturation_hands` now treats a run the Workshop lane launched as a program's launch, not a hand act. It is published as `b015d99f7570`, and the item is closed.\",\n   \"line\": 72\n  }\n ],\n \"project_state\": \"The project's autonomous agent pipeline (RimMandrake/rimflow) was running detached helpers under a Conductor and Workshop lane with boundary specs, selftests, lint gates, and fresh-reader reviews, and this session fixed maturation_hands so lane-launched runs are no longer flagged as unfolded hand acts.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "228e949a7a02e09eafb3545162bbb2ee2f1a93571c91fce92fae5088024eb410",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the base for the right reasons: the lane runs stay open and the control cases pass. Now the fix.",
+    "line": 35
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Lint:** `could_not_look_lint` refused the first publish over an `or set()`. I replaced it with an explicit check on the unreadable case.",
+    "line": 82
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`maturation_hands` now treats a run the Workshop lane launched as a program's launch, not a hand act. It is published as `b015d99f7570`, and the item is closed.",
+    "line": 72
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation_hands lane-launched run folding",
+   "failed-before-reads boundary promise and test",
+   "live state open act folding",
+   "could_not_look_lint publish refusal fix",
+   "closing item and fresh reader"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on the base for the right reasons: the lane runs stay open and the control cases pass. Now the fix.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "The lint objects to `or set()`. Unreadable already means \"fold nothing\", so I'll make that explicit with `None`.",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "`maturation_hands` now treats a run the Workshop lane launched as a program's launch, not a hand act. It is published as `b015d99f7570`, and the item is closed.",
+    "line": 72
+   }
+  ],
+  "project_state": "The project's autonomous agent pipeline (RimMandrake/rimflow) was running detached helpers under a Conductor and Workshop lane with boundary specs, selftests, lint gates, and fresh-reader reviews, and this session fixed maturation_hands so lane-launched runs are no longer flagged as unfolded hand acts."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:43:07-0800",
+ "seconds": 48.1,
+ "state": "good"
+}

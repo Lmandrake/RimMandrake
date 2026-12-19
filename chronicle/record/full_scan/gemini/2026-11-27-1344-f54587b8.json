@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1344-f54587b8",
+ "record_path": "conversations/2026-11-27-1344-f54587b8.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:57:43-0800",
+   "seconds": 38.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e8daf41f9aa9be9b92e6d804cc4481fbd269394aae823994031cddf36f287880",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RUNWAY_LOW alarm triage\",\n    \"Agent fleet account quota monitoring\",\n    \"Automatic account switching to system\",\n    \"RimFlow Operations alarm note\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795787039]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The RUNWAY_LOW alarm on lukas is real, and I made no fix. The account plan already handles it.\",\n      \"line\": 204\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **What happens next:** the plan switches by itself. At 1% no new run starts and live runs save and end. The switch to `system` (100% left) goes when the last run ends. `stevedesktop` is also on lukas, and the same pass switches it.\",\n      \"line\": 208\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I did not look at the two NIGHTLY_RED alarms. They are outside this run's scope.\",\n      \"line\": 215\n    }\n  ],\n  \"project_state\": \"The automated RimFlow agent fleet is running heavily on the lukas account (down to 14% weekly quota with automatic failover to system and ample reserve capacity on other accounts), while two out-of-scope NIGHTLY_RED alarms remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "71bf4dfb78f42228389bb4d320bf9323f3f30a6c3626d0c542f45566108d2fd6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RUNWAY_LOW alarm triage",
+   "Agent fleet account quota monitoring",
+   "Automatic account switching to system",
+   "RimFlow Operations alarm note"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795787039]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The RUNWAY_LOW alarm on lukas is real, and I made no fix. The account plan already handles it.",
+    "line": 204
+   },
+   {
+    "who": "agent",
+    "text": "- **What happens next:** the plan switches by itself. At 1% no new run starts and live runs save and end. The switch to `system` (100% left) goes when the last run ends. `stevedesktop` is also on lukas, and the same pass switches it.",
+    "line": 208
+   },
+   {
+    "who": "agent",
+    "text": "I did not look at the two NIGHTLY_RED alarms. They are outside this run's scope.",
+    "line": 215
+   }
+  ],
+  "project_state": "The automated RimFlow agent fleet is running heavily on the lukas account (down to 14% weekly quota with automatic failover to system and ample reserve capacity on other accounts), while two out-of-scope NIGHTLY_RED alarms remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:57:43-0800",
+ "seconds": 38.5,
+ "state": "good"
+}

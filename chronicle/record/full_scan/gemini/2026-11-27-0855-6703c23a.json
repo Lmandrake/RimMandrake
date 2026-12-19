@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0855-6703c23a",
+ "record_path": "conversations/2026-11-27-0855-6703c23a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:30:04-0800",
+   "seconds": 130.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "05de08e680f60d62a101a6190b0b96365bbdbef3fca71ca7a6e307a3daf8aa2e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- **Repair on the machine:** a repair is ordered and made on the machine, which stays in sight at its lower level until the work is complete. A cancelled repair never costs the colony the machine, and no level of an onboarded machine is in the build menu.\", \"line\": 747},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Corrections applied; sending the changed parts for a second read before anything goes to Mandrake.\", \"line\": 718},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- The published commit's subject line came out as the body paragraph instead of the intended subject; the content is intact.\", \"line\": 761},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Stage 2 of Wrecked Machines is done: `result.json` reads `done`, the launcher check accepts it, and the work is published at `292b87687d`. No question waits for Mandrake.\", \"line\": 736}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 80,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Wrecked Machines design stage 2\",\n  \"Alloy forge plasteel and gravlite\",\n  \"Repairing machines in place\",\n  \"Blocking working original machines\",\n  \"First-look findings and peer review\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1795769705]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Taking in his answer \\\"1: b.\\\" (plasteel comes with the Refurbished forge) and checking what the factory mod's forge actually makes, so the reading holds in a game without the Armoury.\",\n   \"line\": 675\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"My first draft left the base game's cell in the world; a fresh Opus reader struck that on his own words \\\"used only for comparison\\\", and I reversed it. A second reader passed the corrected page.\",\n   \"line\": 751\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Stage 2 of Wrecked Machines is done: `result.json` reads `done`, the launcher check accepts it, and the work is published at `292b87687d`. No question waits for Mandrake.\",\n   \"line\": 736\n  }\n ],\n \"project_state\": \"The Wrecked Machines mod has completed Stage 2 of its generic RimMandrake design pass—incorporating the owner's plasteel ruling, first-look findings on the partially built mod, and three peer-reviewed design calls—and is published and ready to enter Stage 3 to write the sheet, bars, plan, and scenes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f604b236a0c0fc4c43a10d62bbb05cdc7fc800d276701a1891562fa134e66516",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Repair on the machine:** a repair is ordered and made on the machine, which stays in sight at its lower level until the work is complete. A cancelled repair never costs the colony the machine, and no level of an onboarded machine is in the build menu.",
+    "line": 747
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Corrections applied; sending the changed parts for a second read before anything goes to Mandrake.",
+    "line": 718
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The published commit's subject line came out as the body paragraph instead of the intended subject; the content is intact.",
+    "line": 761
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Stage 2 of Wrecked Machines is done: `result.json` reads `done`, the launcher check accepts it, and the work is published at `292b87687d`. No question waits for Mandrake.",
+    "line": 736
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 80,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wrecked Machines design stage 2",
+   "Alloy forge plasteel and gravlite",
+   "Repairing machines in place",
+   "Blocking working original machines",
+   "First-look findings and peer review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1795769705]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Taking in his answer \"1: b.\" (plasteel comes with the Refurbished forge) and checking what the factory mod's forge actually makes, so the reading holds in a game without the Armoury.",
+    "line": 675
+   },
+   {
+    "who": "agent",
+    "text": "My first draft left the base game's cell in the world; a fresh Opus reader struck that on his own words \"used only for comparison\", and I reversed it. A second reader passed the corrected page.",
+    "line": 751
+   },
+   {
+    "who": "agent",
+    "text": "Stage 2 of Wrecked Machines is done: `result.json` reads `done`, the launcher check accepts it, and the work is published at `292b87687d`. No question waits for Mandrake.",
+    "line": 736
+   }
+  ],
+  "project_state": "The Wrecked Machines mod has completed Stage 2 of its generic RimMandrake design pass—incorporating the owner's plasteel ruling, first-look findings on the partially built mod, and three peer-reviewed design calls—and is published and ready to enter Stage 3 to write the sheet, bars, plan, and scenes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:30:04-0800",
+ "seconds": 130.8,
+ "state": "good"
+}

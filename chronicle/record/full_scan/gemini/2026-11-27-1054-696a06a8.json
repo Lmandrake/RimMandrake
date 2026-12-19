@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1054-696a06a8",
+ "record_path": "conversations/2026-11-27-1054-696a06a8.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:39:10-0800",
+   "seconds": 81.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c515986a375e507055f476cbbe1e68284a2d1eb0187f27d176a72e1ded57eaa1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- **My ruling:** the sixth take, already running, finishes. After it, no more 0.1.0 swaps. The baseline is read on the current build with the fire-pace setting at its 0.1.0 value, in the same session and on the same site as the reading at the shipped pace.\",\n      \"line\": 781\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Fix (published b9b7c121bb):** such a run is now recorded as the judge's look. It adds nothing to the failure count, and the stage restarts for the act the verdict names: a fresh judge after the judge's own repair, or the Designer's fix after a plain refusal.\",\n      \"line\": 428\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **ArchBig is not.** The time went to one baseline number: how fast fire walked in 0.1.0. Each take stops the game, lays the whole 0.1.0 build over it, relaunches, and reverses that afterwards. Six takes so far; five were spoiled by test faults or made invalid by a repair of the scene.\",\n      \"line\": 780\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"FlowWorks 0.1.0 moved from its offline build to the blind challenge at 4:59 AM PST (published e38d3123e1). All 8 exit tests of the build stage pass, and all 53 bars have an offline test that ran green and was seen failing on a planted fault. The tick launches the blind challenge run itself.\",\n      \"line\": 728\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Overnight Conductor pipeline supervision\",\n    \"FlowWorks advancement and bridge cable\",\n    \"Pyrelands fire pace test rulings\",\n    \"Wrecked Machines scenes and Preflight\",\n    \"Pipeline defects and Operations alarms\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Every ## Lukas turn is automated: a seat restart prompt ('nobody typed this') followed exclusively by <task-notification> events.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, this is the fresh Conductor window, awake at 2:55 AM PST. You sent nothing after the old window closed, and nothing needs you tonight.\",\n      \"line\": 70\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The alarm I closed at 4:33 AM PST rang true six minutes later, so that close was premature.\",\n      \"line\": 588\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the Dispatcher asked to restart this window and was held by my log watch. I wrote the state for the next window into the Conductor log and stopped the watch at 5:36 AM PST, so this window now restarts fresh. Nothing needs you this morning before you choose to sit down.\",\n      \"line\": 813\n    }\n  ],\n  \"project_state\": \"The RimMandrake multi-mod pipeline was running autonomously overnight with FlowWorks 0.1.0 advancing to its blind challenge, Wrecked Machines 0.1.0 entering Preflight with 30 locked bars, Pyrelands 0.2.0 occupying both Archmagi games for live checks, and the lukas weekly quota falling from 32% to 15% while several art and design decisions awaited Lukas's next sitting.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dc9d1ae3fa682d40a5d159984668b848abccdd5ed8e7e8364fb3291e5f5df2ce",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **My ruling:** the sixth take, already running, finishes. After it, no more 0.1.0 swaps. The baseline is read on the current build with the fire-pace setting at its 0.1.0 value, in the same session and on the same site as the reading at the shipped pace.",
+    "line": 781
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fix (published b9b7c121bb):** such a run is now recorded as the judge's look. It adds nothing to the failure count, and the stage restarts for the act the verdict names: a fresh judge after the judge's own repair, or the Designer's fix after a plain refusal.",
+    "line": 428
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **ArchBig is not.** The time went to one baseline number: how fast fire walked in 0.1.0. Each take stops the game, lays the whole 0.1.0 build over it, relaunches, and reverses that afterwards. Six takes so far; five were spoiled by test faults or made invalid by a repair of the scene.",
+    "line": 780
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "FlowWorks 0.1.0 moved from its offline build to the blind challenge at 4:59 AM PST (published e38d3123e1). All 8 exit tests of the build stage pass, and all 53 bars have an offline test that ran green and was seen failing on a planted fault. The tick launches the blind challenge run itself.",
+    "line": 728
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 30,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Overnight Conductor pipeline supervision",
+   "FlowWorks advancement and bridge cable",
+   "Pyrelands fire pace test rulings",
+   "Wrecked Machines scenes and Preflight",
+   "Pipeline defects and Operations alarms"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every ## Lukas turn is automated: a seat restart prompt ('nobody typed this') followed exclusively by <task-notification> events.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, this is the fresh Conductor window, awake at 2:55 AM PST. You sent nothing after the old window closed, and nothing needs you tonight.",
+    "line": 70
+   },
+   {
+    "who": "agent",
+    "text": "The alarm I closed at 4:33 AM PST rang true six minutes later, so that close was premature.",
+    "line": 588
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Dispatcher asked to restart this window and was held by my log watch. I wrote the state for the next window into the Conductor log and stopped the watch at 5:36 AM PST, so this window now restarts fresh. Nothing needs you this morning before you choose to sit down.",
+    "line": 813
+   }
+  ],
+  "project_state": "The RimMandrake multi-mod pipeline was running autonomously overnight with FlowWorks 0.1.0 advancing to its blind challenge, Wrecked Machines 0.1.0 entering Preflight with 30 locked bars, Pyrelands 0.2.0 occupying both Archmagi games for live checks, and the lukas weekly quota falling from 32% to 15% while several art and design decisions awaited Lukas's next sitting."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:39:10-0800",
+ "seconds": 81.1,
+ "state": "good"
+}

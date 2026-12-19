@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1141-f7ef97b9",
+ "record_path": "conversations/2026-11-27-1141-f7ef97b9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:46:25-0800",
+   "seconds": 67.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2ee07692748cbac98ebc91d155a95529fa82c4b83fea9b4173c227590f502a33",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The forecast also lists 306 points of burn that find no account, which is the open week risk the Conductor already holds in `OP-20261125T1405Z`.\", \"line\": 219},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"All five alarms are covered. Nothing needed a code change from me.\", \"line\": 212}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow operations alarm triage\",\n  \"Pyrelands nightly red selftests\",\n  \"Account runway low forecast\",\n  \"Testing incident verification\",\n  \"Pager trigger check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795779699]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Status: all three red tests pass at HEAD, and I'm now checking the runway alarm against the account plan's forecast.\", \"line\": 196},\n  {\"who\": \"agent\", \"text\": \"Form fault: the text goes in as a positional argument. I'm repeating the notes that way.\", \"line\": 206},\n  {\"who\": \"agent\", \"text\": \"All five alarms are covered. Nothing needed a code change from me.\", \"line\": 212}\n ],\n \"project_state\": \"The RimMandrake/Pyrelands project's three nightly selftest failures are already fixed and passing offline at HEAD while its automated RimFlow operations pipeline manages a real low-runway state on the Lukas account (with an automatic account switch scheduled and 306 points of uncovered weekly burn still an open risk).\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5e33a81329b65d38721b953e8d9823ab0311b5835a9c443d70902eb15005e783",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The forecast also lists 306 points of burn that find no account, which is the open week risk the Conductor already holds in `OP-20261125T1405Z`.",
+    "line": 219
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "All five alarms are covered. Nothing needed a code change from me.",
+    "line": 212
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow operations alarm triage",
+   "Pyrelands nightly red selftests",
+   "Account runway low forecast",
+   "Testing incident verification",
+   "Pager trigger check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795779699]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: all three red tests pass at HEAD, and I'm now checking the runway alarm against the account plan's forecast.",
+    "line": 196
+   },
+   {
+    "who": "agent",
+    "text": "Form fault: the text goes in as a positional argument. I'm repeating the notes that way.",
+    "line": 206
+   },
+   {
+    "who": "agent",
+    "text": "All five alarms are covered. Nothing needed a code change from me.",
+    "line": 212
+   }
+  ],
+  "project_state": "The RimMandrake/Pyrelands project's three nightly selftest failures are already fixed and passing offline at HEAD while its automated RimFlow operations pipeline manages a real low-runway state on the Lukas account (with an automatic account switch scheduled and 306 points of uncovered weekly burn still an open risk)."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:46:25-0800",
+ "seconds": 67.3,
+ "state": "good"
+}

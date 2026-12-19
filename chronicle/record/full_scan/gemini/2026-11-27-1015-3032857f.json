@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1015-3032857f",
+ "record_path": "conversations/2026-11-27-1015-3032857f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:35:38-0800",
+   "seconds": 75.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "11f4051c9cf7d6515b85e96f9a37d98584ae4ae53732492d99df2cf7c7834f80",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Selftest: red on the parent (no `squatters`), 31/31 green on the change. Next, the live run. Checking whether the EK journal ships in the release DLL now on ArchBig, or only in the proof build.\", \"line\": 59},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The same fault shows after the change: the north hanger drops onto the scalp. First theory to test: the game did not load the new DLL. Comparing the deployed DLL with the one I built.\", \"line\": 267},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Shown both ways:** I planted two leftover colonists. The old scene failed exactly as before, and the fixed scene passed on the same site. A run with the mod's blast switch off fails on every row.\", \"line\": 317}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks work bundle detached run\",\n  \"chemfuel blast knockback live test\",\n  \"leftover pawn site cleanup fix\",\n  \"Scrapper bridge cable draw order\",\n  \"ArchBig and ArchSmall live runs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The parent reproduces the 01:14 failure exactly: A1 \\\"blocked\\\" by the planted pawn, and A3 shifted one square off the shared square. Now the repaired script on the same dirty site (planting two more).\",\n   \"line\": 106\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The same fault shows after the change: the north hanger drops onto the scalp. First theory to test: the game did not load the new DLL. Comparing the deployed DLL with the one I built.\",\n   \"line\": 267\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed the chemfuel knockback item, which was the bundle's last open member. Its live test passes on all four rows. The other member, the Scrapper bridge cable drawn over a colonist's head, is still open: my fix had no visible effect in game and I did not land it.\",\n   \"line\": 309\n  }\n ],\n \"project_state\": \"FlowWorks is in live in-game verification across two RimWorld test instances run by detached agents, with its lit chemfuel knockback proof now passing and closed while a Scrapper heavy-bridge cable overlap bug remains open and routed for a Test Pilot sitting.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d5ac0d9cec9e798b4569ba0769ad07ba5d2273e390ea8a3df3601c53234efbac",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Selftest: red on the parent (no `squatters`), 31/31 green on the change. Next, the live run. Checking whether the EK journal ships in the release DLL now on ArchBig, or only in the proof build.",
+    "line": 59
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The same fault shows after the change: the north hanger drops onto the scalp. First theory to test: the game did not load the new DLL. Comparing the deployed DLL with the one I built.",
+    "line": 267
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Shown both ways:** I planted two leftover colonists. The old scene failed exactly as before, and the fixed scene passed on the same site. A run with the mod's blast switch off fails on every row.",
+    "line": 317
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 65,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks work bundle detached run",
+   "chemfuel blast knockback live test",
+   "leftover pawn site cleanup fix",
+   "Scrapper bridge cable draw order",
+   "ArchBig and ArchSmall live runs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The parent reproduces the 01:14 failure exactly: A1 \"blocked\" by the planted pawn, and A3 shifted one square off the shared square. Now the repaired script on the same dirty site (planting two more).",
+    "line": 106
+   },
+   {
+    "who": "agent",
+    "text": "The same fault shows after the change: the north hanger drops onto the scalp. First theory to test: the game did not load the new DLL. Comparing the deployed DLL with the one I built.",
+    "line": 267
+   },
+   {
+    "who": "agent",
+    "text": "I closed the chemfuel knockback item, which was the bundle's last open member. Its live test passes on all four rows. The other member, the Scrapper bridge cable drawn over a colonist's head, is still open: my fix had no visible effect in game and I did not land it.",
+    "line": 309
+   }
+  ],
+  "project_state": "FlowWorks is in live in-game verification across two RimWorld test instances run by detached agents, with its lit chemfuel knockback proof now passing and closed while a Scrapper heavy-bridge cable overlap bug remains open and routed for a Test Pilot sitting."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:35:38-0800",
+ "seconds": 75.4,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0825-cd61baf9",
+ "record_path": "conversations/2026-11-27-0825-cd61baf9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:26:30-0800",
+   "seconds": 49.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4442cbe176f4761c8a9f2ddc13ccb6326ec7a4f5793da9547be56d73e431e320",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Admitted now:** a flight word that sits only inside an item name such as `UTINNI_WORLDMAP_FLIGHT_ICON_1`, and a purpose that names a gravship or a world-map icon with no creature word. A claim for `UTINNI_WORLDMAP_FLIGHT_ICON_1` on a test lock path returned rc=0.\",\n   \"line\": 73\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The publish was killed at the 10-minute background limit. I'm rerunning it in the foreground with the longest timeout.\",\n   \"line\": 62\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"The flight guard now refuses creature flyers only. The icon item's wait is ended, and I closed this item at `6f180070217b`.\",\n   \"line\": 71\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"game lock flight guard fix\",\n  \"gravship world-map icon routing\",\n  \"rimflow selftests and spec update\",\n  \"builder and judge brief wording\",\n  \"publish timeout and rerun\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Now I'll add the test, then check it is red on the parent code.\",\n   \"line\": 33\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The publish was killed at the 10-minute background limit. I'm rerunning it in the foreground with the longest timeout.\",\n   \"line\": 62\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The flight guard now refuses creature flyers only. The icon item's wait is ended, and I closed this item at `6f180070217b`.\",\n   \"line\": 71\n  }\n ],\n \"project_state\": \"The automated RimMandrake agent pipeline was running detached workers under heavy machine load, refining its one-game-lock flight guard and role rules so gravship world-map icon judging could proceed without false creature-flyer blocks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6febe87fe88fa4d82b687282ec4b990d373d9dff32cb02e25d225430ba3c4419",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Admitted now:** a flight word that sits only inside an item name such as `UTINNI_WORLDMAP_FLIGHT_ICON_1`, and a purpose that names a gravship or a world-map icon with no creature word. A claim for `UTINNI_WORLDMAP_FLIGHT_ICON_1` on a test lock path returned rc=0.",
+    "line": 73
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish was killed at the 10-minute background limit. I'm rerunning it in the foreground with the longest timeout.",
+    "line": 62
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The flight guard now refuses creature flyers only. The icon item's wait is ended, and I closed this item at `6f180070217b`.",
+    "line": 71
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "game lock flight guard fix",
+   "gravship world-map icon routing",
+   "rimflow selftests and spec update",
+   "builder and judge brief wording",
+   "publish timeout and rerun"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Now I'll add the test, then check it is red on the parent code.",
+    "line": 33
+   },
+   {
+    "who": "agent",
+    "text": "The publish was killed at the 10-minute background limit. I'm rerunning it in the foreground with the longest timeout.",
+    "line": 62
+   },
+   {
+    "who": "agent",
+    "text": "The flight guard now refuses creature flyers only. The icon item's wait is ended, and I closed this item at `6f180070217b`.",
+    "line": 71
+   }
+  ],
+  "project_state": "The automated RimMandrake agent pipeline was running detached workers under heavy machine load, refining its one-game-lock flight guard and role rules so gravship world-map icon judging could proceed without false creature-flyer blocks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:26:30-0800",
+ "seconds": 49.9,
+ "state": "good"
+}

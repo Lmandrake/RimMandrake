@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1603-3a60df85",
+ "record_path": "conversations/2026-11-27-1603-3a60df85.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:11:39-0800",
+   "seconds": 72.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5710e51d430639277580ca72f2300b21d69caff9fc3c992dab69321df7a7fabf",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red for the reported reason: the call asks for 180 s, and the client cuts it at 30 s. Now the fix: up to nine orders of 20 s each, each ending when the colonists arrive.\", \"line\": 82},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The live run came back RED. One bridge call timed out at 30 s, and I'm finding which call it was.\", \"line\": 56},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The Utinni's own icon now draws on the world map in flight. The item `UTINNI_WORLDMAP_FLIGHT_ICON_1` is closed (done at 8c24a0ab30, nothing owed).\", \"line\": 232}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Utinni worldmap flight icon verification\",\n  \"Bridge order_pawn timeout test fix\",\n  \"Live RimWorld capture and art judging\",\n  \"ArchBig and ArchSmall game lock contention\",\n  \"Item closure and criterion re-levelling\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red for the reported reason: the call asks for 180 s, and the client cuts it at 30 s. Now the fix: up to nine orders of 20 s each, each ending when the colonists arrive.\", \"line\": 82},\n  {\"who\": \"agent\", \"text\": \"KEEP on both A2 and A3. I'm checking the verdict files, then I'll publish and close.\", \"line\": 198},\n  {\"who\": \"agent\", \"text\": \"The Utinni's own icon now draws on the world map in flight. The item `UTINNI_WORLDMAP_FLIGHT_ICON_1` is closed (done at 8c24a0ab30, nothing owed).\", \"line\": 232}\n ],\n \"project_state\": \"The project is actively running concurrent autonomous agents against shared live RimWorld instances (ArchBig and ArchSmall) via the RimMandrake pipeline, and the RimUtinni gravship's custom worldmap flight icon (UTINNI_WORLDMAP_FLIGHT_ICON_1) passed live verification and art review and was closed as done.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "05bd04c185fcb57965e7a6252115215cfd5a3b708e204852a763c965618b5cb2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red for the reported reason: the call asks for 180 s, and the client cuts it at 30 s. Now the fix: up to nine orders of 20 s each, each ending when the colonists arrive.",
+    "line": 82
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The live run came back RED. One bridge call timed out at 30 s, and I'm finding which call it was.",
+    "line": 56
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Utinni's own icon now draws on the world map in flight. The item `UTINNI_WORLDMAP_FLIGHT_ICON_1` is closed (done at 8c24a0ab30, nothing owed).",
+    "line": 232
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Utinni worldmap flight icon verification",
+   "Bridge order_pawn timeout test fix",
+   "Live RimWorld capture and art judging",
+   "ArchBig and ArchSmall game lock contention",
+   "Item closure and criterion re-levelling"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red for the reported reason: the call asks for 180 s, and the client cuts it at 30 s. Now the fix: up to nine orders of 20 s each, each ending when the colonists arrive.",
+    "line": 82
+   },
+   {
+    "who": "agent",
+    "text": "KEEP on both A2 and A3. I'm checking the verdict files, then I'll publish and close.",
+    "line": 198
+   },
+   {
+    "who": "agent",
+    "text": "The Utinni's own icon now draws on the world map in flight. The item `UTINNI_WORLDMAP_FLIGHT_ICON_1` is closed (done at 8c24a0ab30, nothing owed).",
+    "line": 232
+   }
+  ],
+  "project_state": "The project is actively running concurrent autonomous agents against shared live RimWorld instances (ArchBig and ArchSmall) via the RimMandrake pipeline, and the RimUtinni gravship's custom worldmap flight icon (UTINNI_WORLDMAP_FLIGHT_ICON_1) passed live verification and art review and was closed as done."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:11:39-0800",
+ "seconds": 72.1,
+ "state": "good"
+}

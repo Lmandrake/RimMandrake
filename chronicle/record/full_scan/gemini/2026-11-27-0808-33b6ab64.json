@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0808-33b6ab64",
+ "record_path": "conversations/2026-11-27-0808-33b6ab64.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:23:50-0800",
+   "seconds": 58.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "221827bb0c715d42234ac1ac8b2ce0da7fecf084146f312caf4fc48ef6e57004",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"4. **Form repair:** the claim gate refused the item until it had spec, verify and refs sections. I added them.\", \"line\": 176},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Status: claim was refused by a form gate (missing `## refs`/`## spec`/`## verify` on the item). I'm running the old-work filter first, then I'll repair the item's form and judge.\", \"line\": 24},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Progress: the verdict, the re-shape and the test-run record are all landed. Writing the closing dated wait and the state note.\", \"line\": 133}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"World mountain peaks visual review\",\n  \"In-game screenshot capture on ArchBig\",\n  \"Refusal verdict and ticket superseding\",\n  \"Item form repair and pipeline gates\",\n  \"Live screenshot tool bridge flag bug\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: claim was refused by a form gate (missing `## refs`/`## spec`/`## verify` on the item). I'm running the old-work filter first, then I'll repair the item's form and judge.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The gate says the call is mine to take. I'm taking the recommended one: supersede this item by MOUNTAINS_REDRAW_BIG_NOT_LITTLE_PICS, logged as delegated.\",\n   \"line\": 140\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I refused the mountains at A3, the owner's look at Dew Horn and the night-side Crags. In game, the peaks read as small pictures of mountains, not big mountains.\",\n   \"line\": 167\n  }\n ],\n \"project_state\": \"The RimMandrake project runs an automated Conductor and detached-agent pipeline with form gates and an untested art-judge brief against a 20-mod Ash'karr world on ArchBig, where the Biomes mod's 17,497 world-map mountain peaks still render as small stippled icons and await a redraw under MOUNTAINS_REDRAW_BIG_NOT_LITTLE_PICS.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8f6c39fb8650860e1aeb1ee4d99b6b539f6e9df06a5984cb90d6ae7e07a72dc0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "4. **Form repair:** the claim gate refused the item until it had spec, verify and refs sections. I added them.",
+    "line": 176
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Status: claim was refused by a form gate (missing `## refs`/`## spec`/`## verify` on the item). I'm running the old-work filter first, then I'll repair the item's form and judge.",
+    "line": 24
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Progress: the verdict, the re-shape and the test-run record are all landed. Writing the closing dated wait and the state note.",
+    "line": 133
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 45,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "World mountain peaks visual review",
+   "In-game screenshot capture on ArchBig",
+   "Refusal verdict and ticket superseding",
+   "Item form repair and pipeline gates",
+   "Live screenshot tool bridge flag bug"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: claim was refused by a form gate (missing `## refs`/`## spec`/`## verify` on the item). I'm running the old-work filter first, then I'll repair the item's form and judge.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "The gate says the call is mine to take. I'm taking the recommended one: supersede this item by MOUNTAINS_REDRAW_BIG_NOT_LITTLE_PICS, logged as delegated.",
+    "line": 140
+   },
+   {
+    "who": "agent",
+    "text": "I refused the mountains at A3, the owner's look at Dew Horn and the night-side Crags. In game, the peaks read as small pictures of mountains, not big mountains.",
+    "line": 167
+   }
+  ],
+  "project_state": "The RimMandrake project runs an automated Conductor and detached-agent pipeline with form gates and an untested art-judge brief against a 20-mod Ash'karr world on ArchBig, where the Biomes mod's 17,497 world-map mountain peaks still render as small stippled icons and await a redraw under MOUNTAINS_REDRAW_BIG_NOT_LITTLE_PICS."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:23:50-0800",
+ "seconds": 58.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1602-41869a5e",
+ "record_path": "conversations/2026-11-27-1602-41869a5e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:11:07-0800",
+   "seconds": 65.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9d500a8eae54e70a8a1ff910772fc15e2b54e10e526e20bdd62c6d64e2448faa",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 1, \"quote\": \"Making the maker stamp each run with its build, as the certificate does, and reuse a green run whose build has not changed (only touched checks run again).\", \"line\": 146},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- **Table:** I remade the test table at 0.2.0 with its maker. The maker had been overwriting commands and text that later runs wrote into the table, and it missed the new in-game scenes, so I fixed it first (landed at `2d45c52faf`). All 33 built offline tests pass, and the certificate reads OK.\", \"line\": 270},\n  \"despair_and_frustration\":   {\"level\": 1, \"quote\": \"The maker overwrote commands and text that later runs wrote straight into the table. I am changing it so that the previous table wins on every key except the measured ones.\", \"line\": 211},\n  \"triumph_and_overcoming\":    {\"level\": 2, \"quote\": \"Pyrelands 0.2.0's Stage 3 build work is done: all 50 bars now have checks that run (6 did not before this run), and every Stage 3 exit test passes. I did not advance the stage; that is the Conductor's move.\", \"line\": 268}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 10, \"testing_and_debugging\": 60,\n               \"pipeline\": 30, \"hardware\": 0, \"other\": 0},\n \"topics\": [\"Pyrelands 0.2.0 Stage 3 completion\", \"Test table maker fixes\", \"Live fire, wind, grass tests\", \"Offline checks and maturation certificates\", \"Grass texture review and duplicates\"],\n \"presence\": {\"value\": \"user_away\", \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\", \"line\": 12},\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Three helpers now run: the roofed-grass rerun, the wind-row repair and the fire-scene baseline. I am waiting on the six offline deciders that I started.\", \"line\": 90},\n  {\"who\": \"agent\", \"text\": \"The maker overwrote commands and text that later runs wrote straight into the table. I am changing it so that the previous table wins on every key except the measured ones.\", \"line\": 211},\n  {\"who\": \"agent\", \"text\": \"Pyrelands 0.2.0's Stage 3 build work is done: all 50 bars now have checks that run (6 did not before this run), and every Stage 3 exit test passes. I did not advance the stage; that is the Conductor's move.\", \"line\": 268}\n ],\n \"project_state\": \"Pyrelands 0.2.0 has finished its Stage 3 build and verification work—with all 50 bars runnable, all 33 offline tests and in-game scenes passing, and the changes landed—awaiting the Conductor to advance the stage and the owner to review a duplicate quickgrass texture.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d1e60340a7dacd20de962c388fc316915aa1889b08e78187ee835a9b4424a53c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Making the maker stamp each run with its build, as the certificate does, and reuse a green run whose build has not changed (only touched checks run again).",
+    "line": 146
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Table:** I remade the test table at 0.2.0 with its maker. The maker had been overwriting commands and text that later runs wrote into the table, and it missed the new in-game scenes, so I fixed it first (landed at `2d45c52faf`). All 33 built offline tests pass, and the certificate reads OK.",
+    "line": 270
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The maker overwrote commands and text that later runs wrote straight into the table. I am changing it so that the previous table wins on every key except the measured ones.",
+    "line": 211
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands 0.2.0's Stage 3 build work is done: all 50 bars now have checks that run (6 did not before this run), and every Stage 3 exit test passes. I did not advance the stage; that is the Conductor's move.",
+    "line": 268
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 60,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.2.0 Stage 3 completion",
+   "Test table maker fixes",
+   "Live fire, wind, grass tests",
+   "Offline checks and maturation certificates",
+   "Grass texture review and duplicates"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Three helpers now run: the roofed-grass rerun, the wind-row repair and the fire-scene baseline. I am waiting on the six offline deciders that I started.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "The maker overwrote commands and text that later runs wrote straight into the table. I am changing it so that the previous table wins on every key except the measured ones.",
+    "line": 211
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands 0.2.0's Stage 3 build work is done: all 50 bars now have checks that run (6 did not before this run), and every Stage 3 exit test passes. I did not advance the stage; that is the Conductor's move.",
+    "line": 268
+   }
+  ],
+  "project_state": "Pyrelands 0.2.0 has finished its Stage 3 build and verification work—with all 50 bars runnable, all 33 offline tests and in-game scenes passing, and the changes landed—awaiting the Conductor to advance the stage and the owner to review a duplicate quickgrass texture."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:11:07-0800",
+ "seconds": 65.8,
+ "state": "good"
+}

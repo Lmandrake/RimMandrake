@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0825-f361dc83",
+ "record_path": "conversations/2026-11-27-0825-f361dc83.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:26:51-0800",
+   "seconds": 71.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "63bb407d87444ef283a0a529a42977e84b224ac236106d58c6caf9b12019f379",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Verdict published (8e76904df8). Now re-shaping the item so its routed part reads the verdict, then a dated wait on the Stillsand hold.\",\n      \"line\": 76\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist. The Soorrak art config still bakes the east frames at falloff 120 with no leg protection.\",\n      \"line\": 93\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 55,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Soorrak east sprite art review\",\n    \"Owner keep rule E3 enforcement\",\n    \"Wing tip shear visual inspection\",\n    \"Stillsand hold blocking re-bake\",\n    \"Work item reshaping and deferral\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"No re-bake exists, and the current east frame 3 is owner-protected (keep ruling f47e6f1f71f7). Fetching the current frames so I can judge what exists.\",\n      \"line\": 54\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist. The Soorrak art config still bakes the east frames at falloff 120 with no leg protection.\",\n      \"line\": 93\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"3. **That keep may have been recorded by mistake.** The words attached to it are an order to keep bodies still while the wings flap, not a pick of this frame. Whether to release it with `art.py correct-keep` is the Conductor's call. Otherwise, replacing the frame needs Mandrake's own pick.\",\n      \"line\": 97\n    }\n  ],\n  \"project_state\": \"An automated dispatcher and delegated art-judging pipeline is auditing Soorrak flying sprites, where a confirmed wing-tip flaw in east frame 3 cannot yet be re-baked or replaced due to an active Stillsand hold and an owner-keep ruling that may have been recorded by mistake.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c637826fabce1a5d64e7e4e2649df1fcd837be6a22f979fa187c46d716b64a1a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Verdict published (8e76904df8). Now re-shaping the item so its routed part reads the verdict, then a dated wait on the Stillsand hold.",
+    "line": 76
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist. The Soorrak art config still bakes the east frames at falloff 120 with no leg protection.",
+    "line": 93
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 45,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Soorrak east sprite art review",
+   "Owner keep rule E3 enforcement",
+   "Wing tip shear visual inspection",
+   "Stillsand hold blocking re-bake",
+   "Work item reshaping and deferral"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "No re-bake exists, and the current east frame 3 is owner-protected (keep ruling f47e6f1f71f7). Fetching the current frames so I can judge what exists.",
+    "line": 54
+   },
+   {
+    "who": "agent",
+    "text": "I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist. The Soorrak art config still bakes the east frames at falloff 120 with no leg protection.",
+    "line": 93
+   },
+   {
+    "who": "agent",
+    "text": "3. **That keep may have been recorded by mistake.** The words attached to it are an order to keep bodies still while the wings flap, not a pick of this frame. Whether to release it with `art.py correct-keep` is the Conductor's call. Otherwise, replacing the frame needs Mandrake's own pick.",
+    "line": 97
+   }
+  ],
+  "project_state": "An automated dispatcher and delegated art-judging pipeline is auditing Soorrak flying sprites, where a confirmed wing-tip flaw in east frame 3 cannot yet be re-baked or replaced due to an active Stillsand hold and an owner-keep ruling that may have been recorded by mistake."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:26:51-0800",
+ "seconds": 71.8,
+ "state": "good"
+}

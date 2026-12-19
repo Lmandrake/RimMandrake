@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0847-7c4c69aa",
+ "record_path": "conversations/2026-11-27-0847-7c4c69aa.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:27:53-0800",
+   "seconds": 61.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d2442b3355ddcc6defaa13d0a094a71c2a1279501004018e1bbc7e8dd227e754",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Now the def: per-life-stage colour keys (so the engine sizes each stage separately), the 1.75 multiplier for the 448 canvas, 12 frames at 3 ticks each.\",\n   \"line\": 100\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"The tests and gates pass, and the plan row is correct. Landing the code, art and def changes now.\",\n   \"line\": 122\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The lock claim was refused because the purpose text says \\\"flight\\\". An earlier run filed a lesson on the guard's allowed wording for a paused state read, so I'm looking that up.\",\n   \"line\": 163\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The Skinflap now flies with a whole-body butterfly flutter and is one size on the ground and in the air. Everything is published, and the item waits until 2026-12-04 for your look.\",\n   \"line\": 346\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Skinflap butterfly flutter flight redraw\",\n  \"RimWorld baby flight size bug\",\n  \"Live RimWorld verification on ArchSmall\",\n  \"Game lock purpose guard fix\",\n  \"Mod flyer size census audit\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found the engine cause of the size gap (the flight frames take the baby life stage's draw size). Now checking how vanilla Chicken avoids it.\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Another run already landed the same fix (f9c76aae20, \\\"RIMMANDRAKE_ item IDs ... admitted\\\"). I'll drop my duplicate commit and confirm their fix admits my purpose text.\",\n   \"line\": 201\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The Skinflap now flies with a whole-body butterfly flutter and is one size on the ground and in the air. Everything is published, and the item waits until 2026-12-04 for your look.\",\n   \"line\": 346\n  }\n ],\n \"project_state\": \"The RimMandrake mod suite was being actively developed and verified by concurrent autonomous agents through a rimflow pipeline with shared RimWorld instances, with the Skinflap flutter redraw and flight-sizing fix published and queued for user review while 20 other flyers with the same engine sizing bug were filed as a follow-up item.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3a77908fa936c9485715fefdb55ef940251b281d14ef7054caee441a449af8d5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Now the def: per-life-stage colour keys (so the engine sizes each stage separately), the 1.75 multiplier for the 448 canvas, 12 frames at 3 ticks each.",
+    "line": 100
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The tests and gates pass, and the plan row is correct. Landing the code, art and def changes now.",
+    "line": 122
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The lock claim was refused because the purpose text says \"flight\". An earlier run filed a lesson on the guard's allowed wording for a paused state read, so I'm looking that up.",
+    "line": 163
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Skinflap now flies with a whole-body butterfly flutter and is one size on the ground and in the air. Everything is published, and the item waits until 2026-12-04 for your look.",
+    "line": 346
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 35,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Skinflap butterfly flutter flight redraw",
+   "RimWorld baby flight size bug",
+   "Live RimWorld verification on ArchSmall",
+   "Game lock purpose guard fix",
+   "Mod flyer size census audit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found the engine cause of the size gap (the flight frames take the baby life stage's draw size). Now checking how vanilla Chicken avoids it.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "Another run already landed the same fix (f9c76aae20, \"RIMMANDRAKE_ item IDs ... admitted\"). I'll drop my duplicate commit and confirm their fix admits my purpose text.",
+    "line": 201
+   },
+   {
+    "who": "agent",
+    "text": "The Skinflap now flies with a whole-body butterfly flutter and is one size on the ground and in the air. Everything is published, and the item waits until 2026-12-04 for your look.",
+    "line": 346
+   }
+  ],
+  "project_state": "The RimMandrake mod suite was being actively developed and verified by concurrent autonomous agents through a rimflow pipeline with shared RimWorld instances, with the Skinflap flutter redraw and flight-sizing fix published and queued for user review while 20 other flyers with the same engine sizing bug were filed as a follow-up item."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:27:53-0800",
+ "seconds": 61.4,
+ "state": "good"
+}

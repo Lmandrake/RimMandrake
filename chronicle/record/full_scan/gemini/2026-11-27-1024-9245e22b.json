@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1024-9245e22b",
+ "record_path": "conversations/2026-11-27-1024-9245e22b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:36:18-0800",
+   "seconds": 39.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "75ed2214bf277f65d070ff4e2d4330b2430ef2c32495fa7c980510b3f9637065",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Tests pass on a fresh build (16/16). Adding my one nit to the mod's polish list, then marking the three files clean.\", \"line\": 90}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks fire code review\",\n  \"Chemfuel ignition blast verification\",\n  \"Offline fire test suite\",\n  \"Fresh-reader clean sign-off\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Tests pass on a fresh build (16/16). Adding my one nit to the mod's polish list, then marking the three files clean.\",\n   \"line\": 90\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I read all three fixed files once and found nothing significant, so I marked them clean and closed the item.\",\n   \"line\": 100\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"When a channel or spill checks whether its chemfuel body is \\\"already alight\\\", it counts a burning neighbour of any liquid. So a burning tar or oil spill that lights chemfuel next to it makes no blast. This needs two liquids side by side, and no 0.1.0 bar names the blast.\",\n   \"line\": 109\n  }\n ],\n \"project_state\": \"The FlowWorks mod's fire and chemfuel ignition-blast fix passed a detached fresh-eyes review and offline fire tests (16/16), leaving all three reviewed fire files marked clean for 0.1.0 with only one minor edge-case note logged in polish.md.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ff372a9f92274ca1a4540669140ddcc4ec859325ede928eb99f8bda96b78acec",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Tests pass on a fresh build (16/16). Adding my one nit to the mod's polish list, then marking the three files clean.",
+    "line": 90
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks fire code review",
+   "Chemfuel ignition blast verification",
+   "Offline fire test suite",
+   "Fresh-reader clean sign-off"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Tests pass on a fresh build (16/16). Adding my one nit to the mod's polish list, then marking the three files clean.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "I read all three fixed files once and found nothing significant, so I marked them clean and closed the item.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "When a channel or spill checks whether its chemfuel body is \"already alight\", it counts a burning neighbour of any liquid. So a burning tar or oil spill that lights chemfuel next to it makes no blast. This needs two liquids side by side, and no 0.1.0 bar names the blast.",
+    "line": 109
+   }
+  ],
+  "project_state": "The FlowWorks mod's fire and chemfuel ignition-blast fix passed a detached fresh-eyes review and offline fire tests (16/16), leaving all three reviewed fire files marked clean for 0.1.0 with only one minor edge-case note logged in polish.md."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:36:18-0800",
+ "seconds": 39.7,
+ "state": "good"
+}

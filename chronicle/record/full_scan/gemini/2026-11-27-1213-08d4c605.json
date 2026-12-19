@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1213-08d4c605",
+ "record_path": "conversations/2026-11-27-1213-08d4c605.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:49:40-0800",
+   "seconds": 62.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "01ae1dbe07594b3446659826d5878b10376e724d9ef724efdce7d856f91cfa04",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 25,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"WreckedMachines coverage re-judge round 2\",\n    \"Acceptance scene gap repair verification\",\n    \"Proof-scene contract and scene diffs\",\n    \"Onboarded factory machines test coverage\",\n    \"Carried design exam scenarios\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/WreckedMachines, on a re-judge: round 2.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/WreckedMachines, on a re-judge: round 2. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"This is a later round, and the open search was round 1's: do not hunt for new gaps elsewhere. Answer `covered` only when every gap listed above is repaired and no repair broke anything.\",\n      \"line\": 53\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- `Bash — Diff the three edited scenes; find the onboarding list`\",\n      \"line\": 65\n    }\n  ],\n  \"project_state\": \"The WreckedMachines concept has a carried 20-of-20 design exam and is undergoing a round-2 automated coverage re-judge to verify seven self-repaired acceptance-scene gaps in scenes.json while another run implements the new scenes' validation entry points.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7a324ffb58b210aaff1a2bb692df76eacca49aef8d0966cbdedfa9ffbb0ac001",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines coverage re-judge round 2",
+   "Acceptance scene gap repair verification",
+   "Proof-scene contract and scene diffs",
+   "Onboarded factory machines test coverage",
+   "Carried design exam scenarios"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/WreckedMachines, on a re-judge: round 2.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/WreckedMachines, on a re-judge: round 2. A previous judge listed its gaps; the Designer, or that judge itself, says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "This is a later round, and the open search was round 1's: do not hunt for new gaps elsewhere. Answer `covered` only when every gap listed above is repaired and no repair broke anything.",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "- `Bash — Diff the three edited scenes; find the onboarding list`",
+    "line": 65
+   }
+  ],
+  "project_state": "The WreckedMachines concept has a carried 20-of-20 design exam and is undergoing a round-2 automated coverage re-judge to verify seven self-repaired acceptance-scene gaps in scenes.json while another run implements the new scenes' validation entry points."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:49:40-0800",
+ "seconds": 62.4,
+ "state": "good"
+}

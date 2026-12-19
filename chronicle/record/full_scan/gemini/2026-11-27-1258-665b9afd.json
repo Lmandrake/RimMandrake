@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1258-665b9afd",
+ "record_path": "conversations/2026-11-27-1258-665b9afd.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:55:05-0800",
+   "seconds": 66.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dfaa743376c590d1c0b12272abd5d00cfeffa1d16ff2a87a21b53c9115b50465",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The test table is made. Writing the preflight program now; then I plant faults in a copy of the table to see each check refuse before I trust its verdict.\", \"line\": 66},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The scene size gate refused 12 in-game scenes at the first publish. I wrote a `cheaper_why` for each from its row and script; the Stage 4 challenger judges those reasons.\", \"line\": 130},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"1. Preflight (Stage 2) for WreckedMachines 0.1.0 is done and the mod is advanced to Offline build (Stage 3). The work is published as `0633800c7b82` and the item `RIMMANDRAKE_STEWARD_WRECKEDMACHINES_PREFLIGHT_STAGE` is closed (5:49 AM PST).\", \"line\": 122}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"WreckedMachines Stage 2 preflight\",\n  \"test table and preflight scripts\",\n  \"planted-fault preflight verification\",\n  \"scene size gate refusals\",\n  \"advancing mod to offline build\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The test table is made. Writing the preflight program now; then I plant faults in a copy of the table to see each check refuse before I trust its verdict.\",\n   \"line\": 66\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All 29 planted faults were refused by the right check. One more by hand (the pinned-files check reads files, not the table), then I write the real record, the journal line and advance.\",\n   \"line\": 75\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. Preflight (Stage 2) for WreckedMachines 0.1.0 is done and the mod is advanced to Offline build (Stage 3). The work is published as `0633800c7b82` and the item `RIMMANDRAKE_STEWARD_WRECKEDMACHINES_PREFLIGHT_STAGE` is closed (5:49 AM PST).\",\n   \"line\": 122\n  }\n ],\n \"project_state\": \"The RimMandrake multi-stage agent pipeline is running autonomous detached steward helpers, and the WreckedMachines 0.1.0 mod has just completed Stage 2 preflight—with eight of nine offline tests passing and three Stage 3 build refusals logged—and advanced to Stage 3 (offline build).\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e1a6378c36795461b4f3f3da66bcfb1ed57806becc4d763915adf38b833a0b02",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The test table is made. Writing the preflight program now; then I plant faults in a copy of the table to see each check refuse before I trust its verdict.",
+    "line": 66
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The scene size gate refused 12 in-game scenes at the first publish. I wrote a `cheaper_why` for each from its row and script; the Stage 4 challenger judges those reasons.",
+    "line": 130
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "1. Preflight (Stage 2) for WreckedMachines 0.1.0 is done and the mod is advanced to Offline build (Stage 3). The work is published as `0633800c7b82` and the item `RIMMANDRAKE_STEWARD_WRECKEDMACHINES_PREFLIGHT_STAGE` is closed (5:49 AM PST).",
+    "line": 122
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines Stage 2 preflight",
+   "test table and preflight scripts",
+   "planted-fault preflight verification",
+   "scene size gate refusals",
+   "advancing mod to offline build"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The test table is made. Writing the preflight program now; then I plant faults in a copy of the table to see each check refuse before I trust its verdict.",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "All 29 planted faults were refused by the right check. One more by hand (the pinned-files check reads files, not the table), then I write the real record, the journal line and advance.",
+    "line": 75
+   },
+   {
+    "who": "agent",
+    "text": "1. Preflight (Stage 2) for WreckedMachines 0.1.0 is done and the mod is advanced to Offline build (Stage 3). The work is published as `0633800c7b82` and the item `RIMMANDRAKE_STEWARD_WRECKEDMACHINES_PREFLIGHT_STAGE` is closed (5:49 AM PST).",
+    "line": 122
+   }
+  ],
+  "project_state": "The RimMandrake multi-stage agent pipeline is running autonomous detached steward helpers, and the WreckedMachines 0.1.0 mod has just completed Stage 2 preflight—with eight of nine offline tests passing and three Stage 3 build refusals logged—and advanced to Stage 3 (offline build)."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:55:05-0800",
+ "seconds": 66.1,
+ "state": "good"
+}

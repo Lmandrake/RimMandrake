@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1040-cac9e011",
+ "record_path": "conversations/2026-11-27-1040-cac9e011.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:36:58-0800",
+   "seconds": 64.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cf6c101d8c99ea30d241269e42c17e4ab389a08e1b51c742ed3def7523dc2f4a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"I fixed the first. `account_death` now reads `api_error_type` (`4f6c3feade`, published). I wrote the test first: `selftest_role_resume_account` failed on the parent and passes now, and the 3 touched selftests are green.\",\n      \"line\": 242\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The Designer launch that the argv-length fix unblocked ran 24 minutes. It then died on an API 529 Overloaded. Two things then kept it stuck:\",\n      \"line\": 238\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I wrote the test first: `selftest_role_resume_account` failed on the parent and passes now, and the 3 touched selftests are green.\",\n      \"line\": 242\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Operations alarm run\",\n    \"Stalled WreckedMachines Designer role\",\n    \"API 529 error handling fix\",\n    \"Dispatcher void_held sweep hold\",\n    \"Manual Designer relaunch\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795776024]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Status: the Designer run for WreckedMachines (launched after the argv fix) ended at 02:22 PST with API 529 Overloaded. I'm now checking whether the tick will relaunch it.\",\n      \"line\": 191\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I fixed the first. `account_death` now reads `api_error_type` (`4f6c3feade`, published). I wrote the test first: `selftest_role_resume_account` failed on the parent and passes now, and the 3 touched selftests are green.\",\n      \"line\": 242\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"That run costs roughly what the last one did (about 3.5M weighted tokens). It starts while the lukas account runway reads 0.06 (RUNWAY_LOW is open). I judged the owner's standing go on the mod, and the pipeline's own sweep, as covering it.\",\n      \"line\": 246\n    }\n  ],\n  \"project_state\": \"The automated RimFlow mod-maturation pipeline is operating unattended on very low account runway (0.06, RUNWAY_LOW open); after an API 529 Overloaded error and prior failed launches stalled the WreckedMachines Designer role, Operations patched 529 detection in role_launch.py and manually relaunched the Designer.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1dbfd3bc8fabfd70206b1e9cdcd0a74ffcfb52ee0b0de93431d6f7b248e62578",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I fixed the first. `account_death` now reads `api_error_type` (`4f6c3feade`, published). I wrote the test first: `selftest_role_resume_account` failed on the parent and passes now, and the 3 touched selftests are green.",
+    "line": 242
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The Designer launch that the argv-length fix unblocked ran 24 minutes. It then died on an API 529 Overloaded. Two things then kept it stuck:",
+    "line": 238
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I wrote the test first: `selftest_role_resume_account` failed on the parent and passes now, and the 3 touched selftests are green.",
+    "line": 242
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations alarm run",
+   "Stalled WreckedMachines Designer role",
+   "API 529 error handling fix",
+   "Dispatcher void_held sweep hold",
+   "Manual Designer relaunch"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795776024]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: the Designer run for WreckedMachines (launched after the argv fix) ended at 02:22 PST with API 529 Overloaded. I'm now checking whether the tick will relaunch it.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the first. `account_death` now reads `api_error_type` (`4f6c3feade`, published). I wrote the test first: `selftest_role_resume_account` failed on the parent and passes now, and the 3 touched selftests are green.",
+    "line": 242
+   },
+   {
+    "who": "agent",
+    "text": "That run costs roughly what the last one did (about 3.5M weighted tokens). It starts while the lukas account runway reads 0.06 (RUNWAY_LOW is open). I judged the owner's standing go on the mod, and the pipeline's own sweep, as covering it.",
+    "line": 246
+   }
+  ],
+  "project_state": "The automated RimFlow mod-maturation pipeline is operating unattended on very low account runway (0.06, RUNWAY_LOW open); after an API 529 Overloaded error and prior failed launches stalled the WreckedMachines Designer role, Operations patched 529 detection in role_launch.py and manually relaunched the Designer."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:36:58-0800",
+ "seconds": 64.4,
+ "state": "good"
+}

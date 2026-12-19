@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1550-b165fcb3",
+ "record_path": "conversations/2026-11-27-1550-b165fcb3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:06:10-0800",
+   "seconds": 84.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2c927c1f1576a6b5c75016382522c82d85b08be23020f9b5447c5fcc8b1d24cf",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **A real gap behind it:** the line also named a C# bridge file that the named commit did not change. That file changed in an earlier commit of the same bundle and had no fresh reader. I filed one (`RIMMANDRAKE_READ_FIX_FA9A5F4176_WITH_FRESH_EYES`, published `54d388b75ada`).\", \"line\": 393},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **No result file:** the run ran 13.9 hours and wrote no final message. Its last progress note at 3:32 AM PST lists nine landed pieces. I have not checked whether any unpublished work was left in its clone.\", \"line\": 161},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**Pyrelands 0.2.0 finished its offline build and is now in the blind challenge.**\", \"line\": 438}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Fleet account switch and burn tracking\",\n  \"Pyrelands 0.2.0 offline build milestone\",\n  \"Throttling game mods for infrastructure work\",\n  \"Pipeline ticket cleanup and sweep workers\",\n  \"Fable versus Opus build cost comparison\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"We have the ability to do a full usage reset of the the.mandrake.system account and will use it when needed\",\n  \"line\": 422\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Update, 8:09 AM PST:** everything the account switch stopped is running again on system, and nothing needs you.\",\n   \"line\": 120\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"We need to complete all currently scheduled infrastructure at max speed to that we can truly test the system as intended. Do not lose any work. Park only at natural pipeline breakpoints.\",\n   \"line\": 497\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The Fable build of Wrecked Machines has cost about 3 to 5 times a finished Opus offline build so far, on a bigger job that is not finished. Whether it is worth it is not shown yet, because nothing ran the same work both ways.\",\n   \"line\": 590\n  }\n ],\n \"project_state\": \"The autonomous agent fleet recovered on a resettable system account with Pyrelands 0.2.0 finishing its offline build and Gimme Some Slack and Utinni's flight icon closing, while Lukas throttled mod development down to FlowWorks so the fleet can finish all scheduled pipeline infrastructure at full speed and evaluate Fable's higher token cost.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d594c12555ec038eae7ff850a7f9ebcb9592ea184487e27c1b866098581e2e32",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **A real gap behind it:** the line also named a C# bridge file that the named commit did not change. That file changed in an earlier commit of the same bundle and had no fresh reader. I filed one (`RIMMANDRAKE_READ_FIX_FA9A5F4176_WITH_FRESH_EYES`, published `54d388b75ada`).",
+    "line": 393
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **No result file:** the run ran 13.9 hours and wrote no final message. Its last progress note at 3:32 AM PST lists nine landed pieces. I have not checked whether any unpublished work was left in its clone.",
+    "line": 161
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Pyrelands 0.2.0 finished its offline build and is now in the blind challenge.**",
+    "line": 438
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 20,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fleet account switch and burn tracking",
+   "Pyrelands 0.2.0 offline build milestone",
+   "Throttling game mods for infrastructure work",
+   "Pipeline ticket cleanup and sweep workers",
+   "Fable versus Opus build cost comparison"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "We have the ability to do a full usage reset of the the.mandrake.system account and will use it when needed",
+   "line": 422
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**Update, 8:09 AM PST:** everything the account switch stopped is running again on system, and nothing needs you.",
+    "line": 120
+   },
+   {
+    "who": "user",
+    "text": "We need to complete all currently scheduled infrastructure at max speed to that we can truly test the system as intended. Do not lose any work. Park only at natural pipeline breakpoints.",
+    "line": 497
+   },
+   {
+    "who": "agent",
+    "text": "The Fable build of Wrecked Machines has cost about 3 to 5 times a finished Opus offline build so far, on a bigger job that is not finished. Whether it is worth it is not shown yet, because nothing ran the same work both ways.",
+    "line": 590
+   }
+  ],
+  "project_state": "The autonomous agent fleet recovered on a resettable system account with Pyrelands 0.2.0 finishing its offline build and Gimme Some Slack and Utinni's flight icon closing, while Lukas throttled mod development down to FlowWorks so the fleet can finish all scheduled pipeline infrastructure at full speed and evaluate Fable's higher token cost."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:06:10-0800",
+ "seconds": 84.2,
+ "state": "good"
+}

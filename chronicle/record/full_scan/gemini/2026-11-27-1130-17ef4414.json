@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1130-17ef4414",
+ "record_path": "conversations/2026-11-27-1130-17ef4414.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:44:09-0800",
+   "seconds": 53.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "75c6095f47896008286efcf7e5311aa9d10c00122cd96c5b900c3e262b301f93",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Editing the live scene and its selftest to pin the fire pace.\",\n      \"line\": 63\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The nightly red in `selftest_pyrelands_wind_burn_rows.py` is fixed: the test is GREEN, 29 of 29, at `a805d11c2b`, and the item is closed. I changed the scene's setup, not the code or any row's limit.\",\n      \"line\": 90\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 85,\n    \"pipeline\": 5,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands wind burn selftest\",\n    \"Fire pace regression bisect\",\n    \"Live scene pace calibration\",\n    \"Planted fault verification\",\n    \"Fresh-reader review ticket\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Root cause found (the 2026-11-27 fire-pace change doubled the carry rate); now deciding whether the code or the scene's calibration is wrong.\",\n      \"line\": 52\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Green. Now the planted fault (the scene's pin removed) must go red, then the registered runner.\",\n      \"line\": 70\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The nightly red in `selftest_pyrelands_wind_burn_rows.py` is fixed: the test is GREEN, 29 of 29, at `a805d11c2b`, and the item is closed. I changed the scene's setup, not the code or any row's limit.\",\n      \"line\": 90\n    }\n  ],\n  \"project_state\": \"The Pyrelands wind-burn nightly selftest is green again (29 of 29) after pinning the test scene's fire pace to 0.1.0 calibration, though the live scene still needs an in-game run and the fix awaits fresh-reader review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "63bf69b133dcdddcc2ba365c8dd867f1bb198b78c4384b721b48696d9396e3ba",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Editing the live scene and its selftest to pin the fire pace.",
+    "line": 63
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The nightly red in `selftest_pyrelands_wind_burn_rows.py` is fixed: the test is GREEN, 29 of 29, at `a805d11c2b`, and the item is closed. I changed the scene's setup, not the code or any row's limit.",
+    "line": 90
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 85,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands wind burn selftest",
+   "Fire pace regression bisect",
+   "Live scene pace calibration",
+   "Planted fault verification",
+   "Fresh-reader review ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Root cause found (the 2026-11-27 fire-pace change doubled the carry rate); now deciding whether the code or the scene's calibration is wrong.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "Green. Now the planted fault (the scene's pin removed) must go red, then the registered runner.",
+    "line": 70
+   },
+   {
+    "who": "agent",
+    "text": "The nightly red in `selftest_pyrelands_wind_burn_rows.py` is fixed: the test is GREEN, 29 of 29, at `a805d11c2b`, and the item is closed. I changed the scene's setup, not the code or any row's limit.",
+    "line": 90
+   }
+  ],
+  "project_state": "The Pyrelands wind-burn nightly selftest is green again (29 of 29) after pinning the test scene's fire pace to 0.1.0 calibration, though the live scene still needs an in-game run and the fix awaits fresh-reader review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:44:09-0800",
+ "seconds": 53.4,
+ "state": "good"
+}

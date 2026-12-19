@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1557-95529c9b",
+ "record_path": "conversations/2026-11-27-1557-95529c9b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:09:10-0800",
+   "seconds": 54.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "865a4c870fb515676aecdc1d313289267dd3e778ceeaaea0f0ff5165e6e4ccca",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I did not run the claim command first, as the brief asks, because the stopped run's claim was refused by its preflight check.\", \"line\": 37},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"orphan bundle recovery check\",\n  \"published bridge rope depth verdict\",\n  \"LEFT OPEN ledger state note\",\n  \"detached helper queue handling\",\n  \"Scrapper jetty bridge art status\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Writing the state note on the item. The publish step is slow, so I'm checking its output.\", \"line\": 24},\n  {\"who\": \"agent\", \"text\": \"I didn't redo the judging, because the stopped run had already finished and published it before the stop.\", \"line\": 32},\n  {\"who\": \"agent\", \"text\": \"I added a `LEFT OPEN:` note saying the work was already published and nothing was restored (PUBLISHED 22aac3c817).\", \"line\": 37}\n ],\n \"project_state\": \"The heavy Scrapper bridge rope-depth fix has passed its in-game visual verdict, and an automated detached helper confirmed no orphan work needed restoration while leaving the queue item open for Scrapper jetty art and follow-up test reruns on the Conductor's next build run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8c93bc225babe0152527ba52d6d35063c6ed2dd2bcc44b45afe4fef68325f4fa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I did not run the claim command first, as the brief asks, because the stopped run's claim was refused by its preflight check.",
+    "line": 37
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "orphan bundle recovery check",
+   "published bridge rope depth verdict",
+   "LEFT OPEN ledger state note",
+   "detached helper queue handling",
+   "Scrapper jetty bridge art status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the state note on the item. The publish step is slow, so I'm checking its output.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "I didn't redo the judging, because the stopped run had already finished and published it before the stop.",
+    "line": 32
+   },
+   {
+    "who": "agent",
+    "text": "I added a `LEFT OPEN:` note saying the work was already published and nothing was restored (PUBLISHED 22aac3c817).",
+    "line": 37
+   }
+  ],
+  "project_state": "The heavy Scrapper bridge rope-depth fix has passed its in-game visual verdict, and an automated detached helper confirmed no orphan work needed restoration while leaving the queue item open for Scrapper jetty art and follow-up test reruns on the Conductor's next build run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:09:10-0800",
+ "seconds": 54.8,
+ "state": "good"
+}

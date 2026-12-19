@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1503-f4676cc0",
+ "record_path": "conversations/2026-11-27-1503-f4676cc0.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:02:01-0800",
+   "seconds": 59.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0d16f054ed1aa226c838f3514e677e2fdfe4e77a550fb99dce925b2a60e218c1",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations daily deep read\",\n  \"account runway and fleet stop\",\n  \"automatic account switch timer\",\n  \"incident acknowledgement and trigger line\",\n  \"graded operational forecast notes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795791821]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Deep daily read of the accounts incident: lukas is at 5% left, and the plan switches it to system about 8:04 AM PST. I'm checking why the fleet-stop reading says system has only 5 points.\",\n   \"line\": 242\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The accounts incident (accounts-20261123022952) is real but not new, and it is not fixed. It stays open until its readings recover. Neither you nor I owe an act on it. I re-acked it, rewrote the owner's line and left four graded notes.\",\n   \"line\": 266\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The stop is earlier than the \\\"Saturday evening\\\" that the owner accepted by card on 2026-11-26. It is still inside the Friday night to Saturday morning range that the 14:35Z run reported. So the deep read found no new fact.\",\n   \"line\": 277\n  }\n ],\n \"project_state\": \"The automated RimFlow operations pipeline is actively monitoring an open low-runway accounts incident with an automatic switch from lukas to system scheduled and a projected Friday evening fleet stop awaiting a Conductor decision on throttling levers.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cc78c75a956b7661e1b1b9bdc977c41914717aa55b09fe462c3dd03a9c61c7ca",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations daily deep read",
+   "account runway and fleet stop",
+   "automatic account switch timer",
+   "incident acknowledgement and trigger line",
+   "graded operational forecast notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795791821]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Deep daily read of the accounts incident: lukas is at 5% left, and the plan switches it to system about 8:04 AM PST. I'm checking why the fleet-stop reading says system has only 5 points.",
+    "line": 242
+   },
+   {
+    "who": "agent",
+    "text": "The accounts incident (accounts-20261123022952) is real but not new, and it is not fixed. It stays open until its readings recover. Neither you nor I owe an act on it. I re-acked it, rewrote the owner's line and left four graded notes.",
+    "line": 266
+   },
+   {
+    "who": "agent",
+    "text": "The stop is earlier than the \"Saturday evening\" that the owner accepted by card on 2026-11-26. It is still inside the Friday night to Saturday morning range that the 14:35Z run reported. So the deep read found no new fact.",
+    "line": 277
+   }
+  ],
+  "project_state": "The automated RimFlow operations pipeline is actively monitoring an open low-runway accounts incident with an automatic switch from lukas to system scheduled and a projected Friday evening fleet stop awaiting a Conductor decision on throttling levers."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:02:01-0800",
+ "seconds": 59.0,
+ "state": "good"
+}

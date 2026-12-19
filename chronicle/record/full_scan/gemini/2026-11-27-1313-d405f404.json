@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1313-d405f404",
+ "record_path": "conversations/2026-11-27-1313-d405f404.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:55:58-0800",
+   "seconds": 53.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2a6dcdafa7af7681bd9393d9e4a8019e316fab49a401aacb6a933dfefee2b224",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The fresh read of fix `50b17bd053` is done and the item is closed. The fix is correct, and I found one hole in its tests and filled it.\", \"line\": 101},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Published `bf6c282cdc`. Now the review records: the two code files read clean, the fixed selftest flagged.\", \"line\": 88}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Fresh-eyes review of pipeline fix\",\n  \"Design Version lock boundary check\",\n  \"Selftest coverage for locked files\",\n  \"Publishing tests and review records\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red on the planted fault (8 locked files missed), green on the real code. Landing the test.\",\n   \"line\": 56\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fresh read of fix `50b17bd053` is done and the item is closed. The fix is correct, and I found one hole in its tests and filled it.\",\n   \"line\": 101\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline was running detached helper agents for fresh-reader reviews and had just verified its Design Version lock fix and landed a stronger selftest with 152 publish pipeline checks passing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7df4ffc653bcf5432c71a79dcd9adc0c402a11441bd52be014407e5edf42e89d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The fresh read of fix `50b17bd053` is done and the item is closed. The fix is correct, and I found one hole in its tests and filled it.",
+    "line": 101
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Published `bf6c282cdc`. Now the review records: the two code files read clean, the fixed selftest flagged.",
+    "line": 88
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fresh-eyes review of pipeline fix",
+   "Design Version lock boundary check",
+   "Selftest coverage for locked files",
+   "Publishing tests and review records"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Red on the planted fault (8 locked files missed), green on the real code. Landing the test.",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "The fresh read of fix `50b17bd053` is done and the item is closed. The fix is correct, and I found one hole in its tests and filled it.",
+    "line": 101
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline was running detached helper agents for fresh-reader reviews and had just verified its Design Version lock fix and landed a stronger selftest with 152 publish pipeline checks passing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:55:58-0800",
+ "seconds": 53.6,
+ "state": "good"
+}

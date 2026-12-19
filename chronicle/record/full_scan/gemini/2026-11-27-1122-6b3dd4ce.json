@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1122-6b3dd4ce",
+ "record_path": "conversations/2026-11-27-1122-6b3dd4ce.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:42:23-0800",
+   "seconds": 85.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dff6f9f52f3f00b6b41ddbe386418f41d64cdef44e25b68182e1908efbe4339a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"The redraws now take the adult's picture as a reference, and a variant's other views are drawn from its new east view.\", \"line\": 764},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**What blocked the work and had no ticket (fixed, each test failing before and passing after):**\", \"line\": 766},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Found a fault: the daemon's scratch pruning deleted 229 of 470 finished commissioned renders before anything installed them. Checking whether the art store kept a copy.\", \"line\": 108},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Neither ticket is closed yet; both now have a dated wait until 11:30 AM PST today (2026-11-27T19:30Z), so the art daemon can finish redrawing. 49 of the 173 looks it has rendered so far are installed and wired, and 4 of the 12 creatures with only one picture now turn.\", \"line\": 757}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 65,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Wiring commissioned creature art looks\",\n  \"Redrawing missing creature facing sprites\",\n  \"Debugging art pipeline gates and guards\",\n  \"Automated art judging and render rescue\",\n  \"Recovering pruned renders from art store\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Found a fault: the daemon's scratch pruning deleted 229 of 470 finished commissioned renders before anything installed them. Checking whether the art store kept a copy.\", \"line\": 108},\n  {\"who\": \"agent\", \"text\": \"The edit is right. One risk to check: if the pack overlay path is derived from the body texPath, a young pack animal would look for a `UvakYoungPack` texture that does not exist.\", \"line\": 386},\n  {\"who\": \"agent\", \"text\": \"Neither ticket is closed yet; both now have a dated wait until 11:30 AM PST today (2026-11-27T19:30Z), so the art daemon can finish redrawing. 49 of the 173 looks it has rendered so far are installed and wired, and 4 of the 12 creatures with only one picture now turn.\", \"line\": 757}\n ],\n \"project_state\": \"An autonomous detached agent is running the art-generation, judging, and wiring pipeline to add alternate creature looks and turning facings—leaving 49 of 173 rendered looks wired, 4 of 12 single-picture creatures turning, five pipeline blockers fixed, and about 300 redraws queued after high art-judge rejection rates.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "89bfe78af5394c940573e7a5652f622bd8b647548ed101b1c5a98efdc6b36be2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The redraws now take the adult's picture as a reference, and a variant's other views are drawn from its new east view.",
+    "line": 764
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**What blocked the work and had no ticket (fixed, each test failing before and passing after):**",
+    "line": 766
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Found a fault: the daemon's scratch pruning deleted 229 of 470 finished commissioned renders before anything installed them. Checking whether the art store kept a copy.",
+    "line": 108
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Neither ticket is closed yet; both now have a dated wait until 11:30 AM PST today (2026-11-27T19:30Z), so the art daemon can finish redrawing. 49 of the 173 looks it has rendered so far are installed and wired, and 4 of the 12 creatures with only one picture now turn.",
+    "line": 757
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 10,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wiring commissioned creature art looks",
+   "Redrawing missing creature facing sprites",
+   "Debugging art pipeline gates and guards",
+   "Automated art judging and render rescue",
+   "Recovering pruned renders from art store"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found a fault: the daemon's scratch pruning deleted 229 of 470 finished commissioned renders before anything installed them. Checking whether the art store kept a copy.",
+    "line": 108
+   },
+   {
+    "who": "agent",
+    "text": "The edit is right. One risk to check: if the pack overlay path is derived from the body texPath, a young pack animal would look for a `UvakYoungPack` texture that does not exist.",
+    "line": 386
+   },
+   {
+    "who": "agent",
+    "text": "Neither ticket is closed yet; both now have a dated wait until 11:30 AM PST today (2026-11-27T19:30Z), so the art daemon can finish redrawing. 49 of the 173 looks it has rendered so far are installed and wired, and 4 of the 12 creatures with only one picture now turn.",
+    "line": 757
+   }
+  ],
+  "project_state": "An autonomous detached agent is running the art-generation, judging, and wiring pipeline to add alternate creature looks and turning facings—leaving 49 of 173 rendered looks wired, 4 of 12 single-picture creatures turning, five pipeline blockers fixed, and about 300 redraws queued after high art-judge rejection rates."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:42:23-0800",
+ "seconds": 85.2,
+ "state": "good"
+}

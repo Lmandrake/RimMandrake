@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1204-f4bf8b75",
+ "record_path": "conversations/2026-11-27-1204-f4bf8b75.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:48:12-0800",
+   "seconds": 45.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dc854cb75bec63855136908b27c660c2b1c3c744c70a7d89f7cfa7b786f9bdab",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"- **Offline test:** the selftest passed 29 of 29. It refuses every planted wrong reading, passes all 40 seeds, refuses the 3 planted model faults on every seed, and passes the 288-case bearing range.\",\n   \"line\": 41\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands wind-burn fix review\",\n  \"Offline selftest verification\",\n  \"Fresh reader code review\",\n  \"Pace pin alignment check\",\n  \"Ledger closure and review status\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I found nothing significant in either file, changed no code, and closed the item.\",\n   \"line\": 38\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Left over:** no polish lines and no remainder. `code_review_status.py check` reads UNREADABLE for these files because the mod's test table is still version 0.1.0's while the mod is at 0.2.0. That is outside this fix.\",\n   \"line\": 45\n  }\n ],\n \"project_state\": \"An automated RimMandrake pipeline is running detached fresh-reader reviews on version 0.2.0 of the Pyrelands mod, where the wind-burn fix passes all offline selftests cleanly though its live scene still needs rerunning at the new pace and the mod's test table remains on version 0.1.0.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "16fe46fd51ca39fb593896a7ca2af4870d322297b89025b9e18f8118138b1db8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Offline test:** the selftest passed 29 of 29. It refuses every planted wrong reading, passes all 40 seeds, refuses the 3 planted model faults on every seed, and passes the 288-case bearing range.",
+    "line": 41
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands wind-burn fix review",
+   "Offline selftest verification",
+   "Fresh reader code review",
+   "Pace pin alignment check",
+   "Ledger closure and review status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I found nothing significant in either file, changed no code, and closed the item.",
+    "line": 38
+   },
+   {
+    "who": "agent",
+    "text": "- **Left over:** no polish lines and no remainder. `code_review_status.py check` reads UNREADABLE for these files because the mod's test table is still version 0.1.0's while the mod is at 0.2.0. That is outside this fix.",
+    "line": 45
+   }
+  ],
+  "project_state": "An automated RimMandrake pipeline is running detached fresh-reader reviews on version 0.2.0 of the Pyrelands mod, where the wind-burn fix passes all offline selftests cleanly though its live scene still needs rerunning at the new pace and the mod's test table remains on version 0.1.0."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:48:12-0800",
+ "seconds": 45.1,
+ "state": "good"
+}

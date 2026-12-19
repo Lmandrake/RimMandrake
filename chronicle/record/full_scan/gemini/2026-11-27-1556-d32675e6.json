@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1556-d32675e6",
+ "record_path": "conversations/2026-11-27-1556-d32675e6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:07:03-0800",
+   "seconds": 53.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "66132f87cf0a77c6eabac592fd82525c2b1f1907e761ababbd22fed9795a0425",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I closed `RIMMANDRAKE_FIX_STAGE_MAKE_WHEN_TERRAIN_DOES_NOT_READ_BACK_ON_NEW_TILE` (close published at 1f83e79fde). Its check holds: both parts pass.\",\n      \"line\": 45\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimMandrake stage_map live verification\",\n    \"empty_map clearOverlays terrain readback\",\n    \"ArchSmall SeaIce settlement stage test\",\n    \"ledger pass and ticket closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fix already published (70846ff57a); both games are now free, so I'm running the live make on ArchSmall to verify.\",\n      \"line\": 24\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I closed `RIMMANDRAKE_FIX_STAGE_MAKE_WHEN_TERRAIN_DOES_NOT_READ_BACK_ON_NEW_TILE` (close published at 1f83e79fde). Its check holds: both parts pass.\",\n      \"line\": 45\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **The live test:** both Arch games were free this time. `stage_map.py make ArchSmall --kind settlement` exited 0 on a fresh tile, 90632 (SeaIce, so it covers the ice case). All 10000 cells read back (`ok=True`) and it printed `MADE settlement stage` [measured].\",\n      \"line\": 48\n    }\n  ],\n  \"project_state\": \"The RimMandrake automation pipeline is running detached helper agents to verify fixes against live RimWorld instances, having just verified and closed the clearOverlays terrain-readback fix in stage_map.py on ArchSmall with a fresh-reader review ticket already filed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d2a7dbf88c2b061a11b71ad66c8f8d2597cc62f965c87dda8c64bff017600c4f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I closed `RIMMANDRAKE_FIX_STAGE_MAKE_WHEN_TERRAIN_DOES_NOT_READ_BACK_ON_NEW_TILE` (close published at 1f83e79fde). Its check holds: both parts pass.",
+    "line": 45
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimMandrake stage_map live verification",
+   "empty_map clearOverlays terrain readback",
+   "ArchSmall SeaIce settlement stage test",
+   "ledger pass and ticket closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fix already published (70846ff57a); both games are now free, so I'm running the live make on ArchSmall to verify.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "I closed `RIMMANDRAKE_FIX_STAGE_MAKE_WHEN_TERRAIN_DOES_NOT_READ_BACK_ON_NEW_TILE` (close published at 1f83e79fde). Its check holds: both parts pass.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "- **The live test:** both Arch games were free this time. `stage_map.py make ArchSmall --kind settlement` exited 0 on a fresh tile, 90632 (SeaIce, so it covers the ice case). All 10000 cells read back (`ok=True`) and it printed `MADE settlement stage` [measured].",
+    "line": 48
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is running detached helper agents to verify fixes against live RimWorld instances, having just verified and closed the clearOverlays terrain-readback fix in stage_map.py on ArchSmall with a fresh-reader review ticket already filed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:07:03-0800",
+ "seconds": 53.2,
+ "state": "good"
+}

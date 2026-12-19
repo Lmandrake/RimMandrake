@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1008-869d9836",
+ "record_path": "conversations/2026-11-27-1008-869d9836.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:35:54-0800",
+   "seconds": 91.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ec5d71c5c4bcccf77e66ff0a6d7d186bb95d65c7630e359117f0805318c8fb63",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing a new promise and its test, so that each named game gets ArchBig's def-shaping mod settings (Cherry Picker). The test goes red first.\", \"line\": 114},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The cause was our own setup: ArchSmall had no Cherry Picker settings file. I fixed that and published it, and the item is closed.\", \"line\": 172}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Save-load research project errors\",\n  \"Cherry Picker config sync\",\n  \"ArchSmall and ArchBig instance parity\",\n  \"Shade-hop think-node warnings\",\n  \"Startup error classification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are program-generated: a detached helper launcher brief (line 12) and an expired monitor task-notification (line 189).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've found the cause of the research errors: Cherry Picker strips exactly those research projects from the database. Now I'm checking the save and the think-node keys.\",\n   \"line\": 36\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Green. Now planting a fault (copy only when the file is missing) to show that the replace check can go red.\",\n   \"line\": 127\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The cause was our own setup: ArchSmall had no Cherry Picker settings file. I fixed that and published it, and the item is closed.\",\n   \"line\": 172\n  }\n ],\n \"project_state\": \"The project is running an automated multi-instance RimWorld testing and publishing pipeline (166 checks) while verifying Direct Sun and shade-hop behaviors with faction work parked under a hold, having just fixed a Cherry Picker config-sync gap between ArchBig and ArchSmall.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "67e158bcc6ec3b266221c5e8e8ac1620ce231b94262b211789237699286886ae",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing a new promise and its test, so that each named game gets ArchBig's def-shaping mod settings (Cherry Picker). The test goes red first.",
+    "line": 114
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The cause was our own setup: ArchSmall had no Cherry Picker settings file. I fixed that and published it, and the item is closed.",
+    "line": 172
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Save-load research project errors",
+   "Cherry Picker config sync",
+   "ArchSmall and ArchBig instance parity",
+   "Shade-hop think-node warnings",
+   "Startup error classification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-generated: a detached helper launcher brief (line 12) and an expired monitor task-notification (line 189).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I've found the cause of the research errors: Cherry Picker strips exactly those research projects from the database. Now I'm checking the save and the think-node keys.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "Green. Now planting a fault (copy only when the file is missing) to show that the replace check can go red.",
+    "line": 127
+   },
+   {
+    "who": "agent",
+    "text": "The cause was our own setup: ArchSmall had no Cherry Picker settings file. I fixed that and published it, and the item is closed.",
+    "line": 172
+   }
+  ],
+  "project_state": "The project is running an automated multi-instance RimWorld testing and publishing pipeline (166 checks) while verifying Direct Sun and shade-hop behaviors with faction work parked under a hold, having just fixed a Cherry Picker config-sync gap between ArchBig and ArchSmall."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:35:54-0800",
+ "seconds": 91.0,
+ "state": "good"
+}

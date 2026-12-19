@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1713-3c9a7eb4",
+ "record_path": "conversations/2026-11-27-1713-3c9a7eb4.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:14:22-0800",
+   "seconds": 57.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0558fb7242d94e41253dfa846490f37d842f2c515e4c3c1cf423417d6654e13c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Read complete: no Problem. Writing one polish line on a naming assumption, then the clean mark.\", \"line\": 94},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I read `src/RimMandrake/Pyrelands/Source/CompWithersUnderRoof.cs` at 29a624db2c with fresh eyes and found nothing significant. The file is now marked clean, and the ticket `RIMMANDRAKE_READ_FIX_29A624DB2C_WITH_FRESH_EYES` is closed at 7329d811a5.\", \"line\": 108}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands roofed grass withering review\",\n  \"CompWithersUnderRoof.cs fresh-eyes audit\",\n  \"RimWorld vanilla plant damage checks\",\n  \"Offline roof-wither selftest verification\",\n  \"Texture sort order polish note\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Damage path is clean (Rotting harms health, plant factor 1, no sound). Now the def, the baked textures and the offline test.\",\n   \"line\": 58\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The polish line claims a sort order that depends on Mono's culture comparer, which I have not measured. Rewording it so it is true.\",\n   \"line\": 100\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I read `src/RimMandrake/Pyrelands/Source/CompWithersUnderRoof.cs` at 29a624db2c with fresh eyes and found nothing significant. The file is now marked clean, and the ticket `RIMMANDRAKE_READ_FIX_29A624DB2C_WITH_FRESH_EYES` is closed at 7329d811a5.\",\n   \"line\": 108\n  }\n ],\n \"project_state\": \"The Pyrelands mod's roofed-grass withering fix in CompWithersUnderRoof.cs has passed fresh-eyes code review and offline testing under the automated RimMandrake pipeline, with only the Stage 6 in-game visual scene still awaiting verification.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "05d28c7eae94187bd649e3dce97b42e3d33f858356889afe5dac4c9c25c1f783",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Read complete: no Problem. Writing one polish line on a naming assumption, then the clean mark.",
+    "line": 94
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I read `src/RimMandrake/Pyrelands/Source/CompWithersUnderRoof.cs` at 29a624db2c with fresh eyes and found nothing significant. The file is now marked clean, and the ticket `RIMMANDRAKE_READ_FIX_29A624DB2C_WITH_FRESH_EYES` is closed at 7329d811a5.",
+    "line": 108
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands roofed grass withering review",
+   "CompWithersUnderRoof.cs fresh-eyes audit",
+   "RimWorld vanilla plant damage checks",
+   "Offline roof-wither selftest verification",
+   "Texture sort order polish note"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Damage path is clean (Rotting harms health, plant factor 1, no sound). Now the def, the baked textures and the offline test.",
+    "line": 58
+   },
+   {
+    "who": "agent",
+    "text": "The polish line claims a sort order that depends on Mono's culture comparer, which I have not measured. Rewording it so it is true.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "I read `src/RimMandrake/Pyrelands/Source/CompWithersUnderRoof.cs` at 29a624db2c with fresh eyes and found nothing significant. The file is now marked clean, and the ticket `RIMMANDRAKE_READ_FIX_29A624DB2C_WITH_FRESH_EYES` is closed at 7329d811a5.",
+    "line": 108
+   }
+  ],
+  "project_state": "The Pyrelands mod's roofed-grass withering fix in CompWithersUnderRoof.cs has passed fresh-eyes code review and offline testing under the automated RimMandrake pipeline, with only the Stage 6 in-game visual scene still awaiting verification."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:14:22-0800",
+ "seconds": 57.3,
+ "state": "good"
+}

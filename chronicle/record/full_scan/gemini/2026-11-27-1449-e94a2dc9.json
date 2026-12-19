@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1449-e94a2dc9",
+ "record_path": "conversations/2026-11-27-1449-e94a2dc9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:01:26-0800",
+   "seconds": 70.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "75290fbc19ab7d6b718b463b3937b93c3e8c3e6f8be8cc73ba75f4800d4fc388",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"2. **Red and green:** On the base the new list_dispatch selftest cases gave 7 FAIL; after the fix they pass. The two other new checks (the `no_bundle` hint and the lead row's reason) also failed first, then passed. The 12 touched selftests are 12/12 green, and the step-2 acceptance test is 20/20.\", \"line\": 196},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The claim was refused because the ticket's item file is missing; I'm writing it (refs, spec, verify, criteria) and then I'll claim again.\", \"line\": 24},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"A Conductor `clear` now lets one run past the lane's chain stop, and the item is closed.\", \"line\": 188}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor clear lifting chain stop\",\n  \"list_dispatch chain gate bug fixes\",\n  \"no_bundle stop hint fix\",\n  \"hermetic fix for pin selftest\",\n  \"boundary pages and mutation testing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The claim was refused because the ticket's item file is missing; I'm writing it (refs, spec, verify, criteria) and then I'll claim again.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The dry tick now passes all three tickets through the chain gate (one would Shape, two wait on `slots_full`). Checking whether the pre-existing red `selftest_mod_model_pin.py` is already filed.\",\n   \"line\": 143\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Near the end the control hook warned that the `lukas` account had 2% of its week left.\",\n   \"line\": 211\n  }\n ],\n \"project_state\": \"The project's RimMandrake automation pipeline is running near machine capacity (load 27.6 of 28) and weekly account quota (2% left), with this detached helper fixing the `clear` chain-gate bypass, the `no_bundle` stop hint, and a pre-existing non-hermetic pin selftest to unblock three queued tickets.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "49ac148123f1a13d0bbd766fe2c52cf6cf1e67094ec08a6ee724b563115abdf0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. **Red and green:** On the base the new list_dispatch selftest cases gave 7 FAIL; after the fix they pass. The two other new checks (the `no_bundle` hint and the lead row's reason) also failed first, then passed. The 12 touched selftests are 12/12 green, and the step-2 acceptance test is 20/20.",
+    "line": 196
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The claim was refused because the ticket's item file is missing; I'm writing it (refs, spec, verify, criteria) and then I'll claim again.",
+    "line": 24
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "A Conductor `clear` now lets one run past the lane's chain stop, and the item is closed.",
+    "line": 188
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor clear lifting chain stop",
+   "list_dispatch chain gate bug fixes",
+   "no_bundle stop hint fix",
+   "hermetic fix for pin selftest",
+   "boundary pages and mutation testing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The claim was refused because the ticket's item file is missing; I'm writing it (refs, spec, verify, criteria) and then I'll claim again.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "The dry tick now passes all three tickets through the chain gate (one would Shape, two wait on `slots_full`). Checking whether the pre-existing red `selftest_mod_model_pin.py` is already filed.",
+    "line": 143
+   },
+   {
+    "who": "agent",
+    "text": "Near the end the control hook warned that the `lukas` account had 2% of its week left.",
+    "line": 211
+   }
+  ],
+  "project_state": "The project's RimMandrake automation pipeline is running near machine capacity (load 27.6 of 28) and weekly account quota (2% left), with this detached helper fixing the `clear` chain-gate bypass, the `no_bundle` stop hint, and a pre-existing non-hermetic pin selftest to unblock three queued tickets."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:01:26-0800",
+ "seconds": 70.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-1559-b3026c81",
+ "record_path": "conversations/2026-11-27-1559-b3026c81.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T10:09:17-0800",
+   "seconds": 61.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e66bf9fe722f6fd0a1957047de39ad776d08a48b19cf50242e1fbff9b4364857",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"2. **Lines:** 17 of 20 machines are on the onboarding table, 14 added this run, each with 8 pictures that an art judge who did not make them kept. The alloy forge's old gates left with its line, and `T_FORGE_GATES_GONE` is green.\",\n      \"line\": 477\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The publish was refused by the scene-size check (my longer wait ceilings pushed one scene over its size). Looking at which scene and by how much.\",\n      \"line\": 434\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All three repair scenes pass now. Landing the machining bay and ammo press (judge kept all 16), then publishing.\",\n      \"line\": 441\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 45,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Wrecked Machines art generation and judging\",\n    \"Onboarding machine lines onto main\",\n    \"Live RimWorld load and repair scenes\",\n    \"Alloy forge gates and process fixes\",\n    \"Test lane live-mod pipeline fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Starting the first wave of six picture helpers (autoloom finish, alloy forge, drill, cannery, masonry saw, mincer); while they draw I'll work on the first live load.\",\n      \"line\": 68\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Every research project reads finished in this game, including ones no scene finished, which explains the \\\"research\\\" control row. Reading how the scenes' start step resets research.\",\n      \"line\": 413\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Stopped at an easy spot on the 9:48 AM PST order (Wrecked Machines off); the item stays open with a `LEFT OPEN: STOPPED` note that a fresh run can carry on from.\",\n      \"line\": 474\n    }\n  ],\n  \"project_state\": \"The Wrecked Machines mod reached 17 of 20 onboarded machine lines with judged art, a clean live RimWorld load, and three passing repair scenes, leaving 7 of 30 test bars unrunnable and the remaining three machines, power cell, and emanator work open when the run stopped.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9e7766153008831e0228489271d91dbae1144c1bdf926451f3afa10c02d66b92",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "2. **Lines:** 17 of 20 machines are on the onboarding table, 14 added this run, each with 8 pictures that an art judge who did not make them kept. The alloy forge's old gates left with its line, and `T_FORGE_GATES_GONE` is green.",
+    "line": 477
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish was refused by the scene-size check (my longer wait ceilings pushed one scene over its size). Looking at which scene and by how much.",
+    "line": 434
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All three repair scenes pass now. Landing the machining bay and ammo press (judge kept all 16), then publishing.",
+    "line": 441
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 35,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wrecked Machines art generation and judging",
+   "Onboarding machine lines onto main",
+   "Live RimWorld load and repair scenes",
+   "Alloy forge gates and process fixes",
+   "Test lane live-mod pipeline fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Starting the first wave of six picture helpers (autoloom finish, alloy forge, drill, cannery, masonry saw, mincer); while they draw I'll work on the first live load.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "Every research project reads finished in this game, including ones no scene finished, which explains the \"research\" control row. Reading how the scenes' start step resets research.",
+    "line": 413
+   },
+   {
+    "who": "agent",
+    "text": "Stopped at an easy spot on the 9:48 AM PST order (Wrecked Machines off); the item stays open with a `LEFT OPEN: STOPPED` note that a fresh run can carry on from.",
+    "line": 474
+   }
+  ],
+  "project_state": "The Wrecked Machines mod reached 17 of 20 onboarded machine lines with judged art, a clean live RimWorld load, and three passing repair scenes, leaving 7 of 30 test bars unrunnable and the remaining three machines, power cell, and emanator work open when the run stopped."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T10:09:17-0800",
+ "seconds": 61.9,
+ "state": "good"
+}
