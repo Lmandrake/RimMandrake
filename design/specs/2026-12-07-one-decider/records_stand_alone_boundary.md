@@ -64,8 +64,9 @@ None. Writer checks run at the writer and return repairs; readers never refuse a
 
 - **fixed_list_field_rejects_coined_value.** For each record kind (`result`, `done`, `handoff`, `end`, `status_line`,
   `wait_reason`), a templated field with a fixed set of values fails the writer check when given a coined value outside
-  its list, and the error names the field and its allowed values; live lane decisions (`list_dispatch.py`) and router
-  statuses (`work_router.py`) stay green.
+  its list, and the error names the field and its allowed values; live lane decisions (`list_dispatch.py`, including
+  merged `codex_lane.py` and `work_bundle.py` rows), Codex/Gemini lane states (`codex_lane.py`), and router statuses
+  (`work_router.py`) stay green.
 - **free_text_passes_guiding_prose_at_writer.** Free text in each record kind passes through
   `src/RimMandrake/Utils/guiding_prose.py` at the writer check; a bare pronoun, `should`, or retired name returns a
   fault with `guiding_prose.py`'s repair, while standalone plain text stays green.

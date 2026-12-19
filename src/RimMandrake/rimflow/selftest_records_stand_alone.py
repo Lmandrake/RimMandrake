@@ -92,17 +92,39 @@ def t_fixed_list_field_rejects_coined_value():
     check("outcome" in errs_e.lower() and "ended by" in errs_e.lower() and "left open" in errs_e.lower(),
           f"end record coined values not reported: {errs_e!r}")
 
-    # status_line: coined decision/state fails; live list_dispatch decisions and work_router statuses stay green
-    errs_s = "\n".join(JR.check_record("status_line", {
-        "item": ITEM, "lane": "codex_lane", "status": "floating", "why": "The job is queued on Archmagi.",
-    }))
-    check("floating" in errs_s and "queued" in errs_s and "sent" in errs_s,
-          f"status_line coined state missing allowed list: {errs_s!r}")
-    for decision in ("climb_tried", "climb_waits", "pool_wait"):
+    # status_line: coined decision/state fails; live list_dispatch decisions, codex_lane/gemini_lane states, and work_router statuses stay green
+    for lane, sample in (
+        ("codex_lane", "queued"),
+        ("gemini_lane", "sent"),
+        ("list_dispatch", "waits_game"),
+        ("work_router", "running"),
+    ):
+        errs_s = "\n".join(JR.check_record("status_line", {
+            "item": ITEM, "lane": lane, "status": "floating", "why": "The job is queued on Archmagi.",
+        }))
+        check("floating" in errs_s and sample in errs_s,
+              f"status_line coined state on {lane} missing allowed list: {errs_s!r}")
+    for decision in (
+        "climb_tried", "climb_waits", "pool_wait", "waits_game", "codex_live",
+        "rehomed", "would_launch", "would_close", "would_adopt", "would_judge",
+        "host_refused", "no_bundle", "codex_land", "codex_order_waits",
+        "codex_parked", "codex_return_to_claude", "codex_returned",
+        "codex_returned_to_claude", "codex_send", "codex_stopped", "codex_void",
+        "line_freeze", "line_freeze_blind", "line_freeze_failed",
+        "line_hold_blind", "line_thaw", "line_thaw_failed", "line_thaw_gone",
+        "unknown", "would_codex", "would_gemini", "would_land",
+        "would_return_to_claude",
+    ):
         errs_ld = JR.check_record("status_line", {
             "item": ITEM, "lane": "list_dispatch", "status": decision, "why": "The lane waits for the route.",
         })
         check(errs_ld == [], f"live list_dispatch decision {decision!r} must stay green, got {errs_ld!r}")
+    for lane in ("codex_lane", "gemini_lane"):
+        for state in ("built", "stopped", "unknown"):
+            errs_cl = JR.check_record("status_line", {
+                "item": ITEM, "lane": lane, "status": state, "why": "The lane tracks the item state.",
+            })
+            check(errs_cl == [], f"live {lane} state {state!r} must stay green, got {errs_cl!r}")
     for status in ("launching", "ended", "recorded live", "reported", "whole_returned", "built", "refused", "judging"):
         errs_wr = JR.check_record("status_line", {
             "item": ITEM, "lane": "work_router", "status": status, "why": "The router tracks the run.",
