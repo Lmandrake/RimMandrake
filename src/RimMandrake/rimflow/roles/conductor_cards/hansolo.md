@@ -37,13 +37,13 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
 
 ## Commands (from `~/hansolo`)
 
-- All runs: `python3 harness/fleet.py --text`. One run: `python3 harness/now.py --text <run>`.
+- All runs: `~/hansolo/harness/fleet.py --text`. One run: `~/hansolo/harness/now.py --text <run>`.
 - Start or stop on any machine: `fleet.py start|stop <machine> <run>`. Stop here: `harness/stop_run.sh runs/<run>`
   (it stops after the current session).
 - Tell a run something: write the user's words, word for word, to `runs/<run>/inbox/<UTC stamp>_<name>.md`.
 - Walk: run `walk.py status <run>`, then `walk.py begin <run> --words "..."`, then
   `walk.py end <run> --verdict "<exact words>"`.
-- A walk made on SteveDesktop: `python3 harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
+- A walk made on SteveDesktop: `~/hansolo/harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
   game; for a manual restore, use `walk_port.py status` and `restore <game>`.
 - Locks: `game_lock.py query all` (bench).
 
