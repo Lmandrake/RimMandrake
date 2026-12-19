@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-19-sound-roster/boundary.md",
+  "tests": "src/RimMandrake/Utils/sound/selftest_sound_roster.py"
+}

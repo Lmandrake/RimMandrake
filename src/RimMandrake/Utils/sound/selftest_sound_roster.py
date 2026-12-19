@@ -1,0 +1,494 @@
+#!/usr/bin/env python3
+"""selftest_sound_roster.py — one test per promise of design/specs/2026-12-19-sound-roster/boundary.md.
+
+Each test builds a throwaway git repo with two mods and a byte store under a temp dir and drives the CLI
+(`roster.main`) the way an agent does. No network, no game, no real store.
+"""
+import contextlib
+import io
+import json
+import math
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import wave
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import roster  # noqa: E402
+
+HAND_XML = """<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- the hand call -->
+  <SoundDef>
+    <defName>RT_Hand_Call</defName>
+    <context>MapOnly</context>
+    <subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>Hand/CALL_A</clipPath></li></grains>
+      <volumeRange><min>25</min><max>30</max></volumeRange></li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RT_Vanilla</defName>
+    <subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>Pawn/Thing</clipPath></li></grains></li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RT_Folder</defName>
+    <subSounds><li><grains><li Class="AudioGrain_Folder"><clipFolderPath>Hand/Many</clipFolderPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>RT_Layered</defName>
+    <subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>Hand/call_a</clipPath></li></grains></li>
+      <li><grains><li Class="AudioGrain_Clip"><clipPath>Pawn/Tail</clipPath></li></grains></li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="True"><defName>RT_Base</defName></SoundDef>
+</Defs>
+"""
+
+
+def mkwav(path: Path, freq: float, n=800):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000)
+        w.writeframes(b"".join(struct.pack("<h", int(8000 * math.sin(2 * math.pi * freq * i / 8000)))
+                               for i in range(n)))
+    return path
+
+
+class Fx:
+    """A fixture repo: src/RimTest/ModA (hand-written defs and clips), src/RimTest/ModB (empty), a store, files."""
+
+    def __init__(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="soundroster_"))
+        self.repo = self.tmp / "repo"
+        a = self.repo / "src/RimTest/ModA"
+        (a / "Defs/SoundDefs").mkdir(parents=True)
+        (a / "Defs/SoundDefs/Hand.xml").write_text(HAND_XML, encoding="utf-8")
+        mkwav(a / "Sounds/Hand/call_a.wav", 440)
+        mkwav(a / "Sounds/Hand/Many/m1.wav", 300)
+        mkwav(a / "Sounds/Hand/Many/m2.wav", 310)
+        (self.repo / "src/RimTest/ModB/About").mkdir(parents=True)
+        (self.repo / "src/RimTest/ModB/About/About.xml").write_text("<ModMetaData/>", encoding="utf-8")
+        self.files = self.tmp / "in"
+        self.f1 = mkwav(self.files / "one.wav", 500)
+        self.f2 = mkwav(self.files / "two.wav", 600)
+        self.f1copy = self.files / "one_copy.wav"
+        shutil.copyfile(self.f1, self.f1copy)
+        git = ["git", "-C", str(self.repo)]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "fx"], check=True)
+        os.environ.update(SOUND_REPO=str(self.repo), SOUND_DB=str(self.repo / "infrastructure/sound"),
+                          SOUNDSTORE=str(self.tmp / "store"), SOUND_NOW="2026-12-19T00:00:00-0800")
+
+    @property
+    def db(self):
+        return self.repo / "infrastructure/sound"
+
+    def need(self, nid):
+        return json.loads((self.db / "needs" / f"{nid}.json").read_text(encoding="utf-8"))
+
+    def sha(self, p):
+        return roster.sha_file(Path(p))
+
+    def tree(self, root=None):
+        root = Path(root or self.repo)
+        return {str(p.relative_to(root)): p.read_bytes() for p in sorted(root.glob("**/*"))
+                if p.is_file() and ".git" not in p.parts}
+
+    def done(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+def cli(*args):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = roster.main([str(a) for a in args])
+    return rc, buf.getvalue().splitlines()
+
+
+def basic(fx):
+    """A roster need in ModB with two candidates, one locked."""
+    assert cli("need", "add", "RT_New", "--family", "droid", "--mod", "src/RimTest/ModB")[0] == 0
+    assert cli("add", "RT_New", fx.f1, fx.f2, "--origin", "generated", "--source", "fx")[0] == 0
+    assert cli("lock", "RT_New", fx.sha(fx.f1)[:8], "--why", "test")[0] == 0
+
+
+# ---- one test per promise ------------------------------------------------------------------------------------------
+def t_deterministic_record():
+    outs = []
+    for _ in range(2):
+        fx = Fx()
+        try:
+            basic(fx)
+            cli("scan-defs", fx.repo / "src/RimTest/ModA")
+            outs.append(fx.tree(fx.db))
+        finally:
+            fx.done()
+    assert outs[0] == outs[1], "same commands gave different record files"
+    n = json.loads(outs[0]["needs/RT_New.json"])
+    assert list(n) == sorted(n) and n["cands"] == sorted(n["cands"])
+    lines = outs[0]["samples.jsonl"].decode().splitlines()
+    assert [json.loads(x)["id"] for x in lines] == sorted(json.loads(x)["id"] for x in lines)
+
+
+def t_content_addressed():
+    fx = Fx()
+    try:
+        cli("need", "add", "RT_New")
+        rc, out = cli("add", "RT_New", fx.f1, fx.f1copy, "--origin", "owned")
+        assert rc == 0
+        sid = fx.sha(fx.f1)
+        assert fx.need("RT_New")["cands"] == [sid]
+        assert len((fx.db / "samples.jsonl").read_text().splitlines()) == 1
+        assert (fx.tmp / "store" / sid[:2] / f"{sid}.wav").is_file()
+    finally:
+        fx.done()
+
+
+def t_new_file_names_origin():
+    fx = Fx()
+    try:
+        cli("need", "add", "RT_New")
+        before = fx.tree(fx.tmp)
+        rc, out = cli("add", "RT_New", fx.f1)
+        assert rc == 2 and len(out) == 1 and out[0].startswith("REFUSED ORIGIN?") and "--origin" in out[0], out
+        assert fx.tree(fx.tmp) == before, "a refused add wrote something"
+    finally:
+        fx.done()
+
+
+def t_lock_adds_candidate():
+    fx = Fx()
+    try:
+        cli("need", "add", "RT_New")
+        rc, out = cli("lock", "RT_New", fx.f2, "--origin", "generated")
+        n = fx.need("RT_New")
+        assert rc == 0 and n["cands"] == [fx.sha(fx.f2)] and n["lock"] == [fx.sha(fx.f2)], (out, n)
+    finally:
+        fx.done()
+
+
+def t_lock_records_authority():
+    fx = Fx()
+    try:
+        basic(fx)
+        cli("lock", "RT_New", fx.sha(fx.f2)[:8], "--per-ruling", "RULE_X", "--why", "fits")
+        lb = fx.need("RT_New")["lock_by"]
+        assert lb == {"per_ruling": "RULE_X", "why": "fits", "at": "2026-12-19T00:00:00-0800"}, lb
+        rc, _ = cli("lock", "RT_New", fx.sha(fx.f1)[:8])
+        assert rc == 0 and fx.need("RT_New")["lock_by"] == {"why": "none given", "at": "2026-12-19T00:00:00-0800"}
+    finally:
+        fx.done()
+
+
+def t_rm_keeps_sample():
+    fx = Fx()
+    try:
+        basic(fx)
+        cli("need", "add", "RT_Other")
+        cli("add", "RT_Other", fx.sha(fx.f1)[:8])
+        sid = fx.sha(fx.f1)
+        rc, out = cli("rm", "RT_New", sid[:8])
+        n = fx.need("RT_New")
+        assert rc == 0 and sid not in n["cands"] and n["lock"] == [] and "lock changed" in out[0], (out, n)
+        assert sid in (fx.db / "samples.jsonl").read_text()
+        assert (fx.tmp / "store" / sid[:2] / f"{sid}.wav").is_file()
+        assert fx.need("RT_Other")["cands"] == [sid]
+    finally:
+        fx.done()
+
+
+def t_mv_keeps_history():
+    fx = Fx()
+    try:
+        basic(fx)
+        rc, out = cli("need", "mv", "RT_New", "RT_Renamed")
+        assert rc == 0 and not (fx.db / "needs/RT_New.json").exists()
+        assert fx.need("RT_Renamed")["was"] == ["RT_New"]
+        rc, out = cli("show", "RT_New")
+        assert rc == 0 and "RT_Renamed" in out[0], out
+    finally:
+        fx.done()
+
+
+def t_case_clash_refused():
+    fx = Fx()
+    try:
+        cli("need", "add", "RT_New")
+        rc, out = cli("need", "add", "rt_new")
+        assert rc == 2 and "CASE CLASH" in out[0], out
+        assert not (fx.db / "needs/rt_new.json").exists()
+    finally:
+        fx.done()
+
+
+def t_status_derived():
+    fx = Fx()
+    try:
+        cli("need", "add", "RT_Empty")
+        cli("need", "add", "RT_Open"); cli("add", "RT_Open", fx.f2, "--origin", "generated")
+        basic(fx)
+        cli("need", "add", "RT_Stand", "--mod", "src/RimTest/ModB")
+        cli("lock", "RT_Stand", "vanilla:clip:Pawn/Thing")
+        st = lambda: {ln.split()[1]: ln.split()[0] for ln in cli("ls")[1][:-1]}  # noqa: E731
+        assert st() == {"RT_Empty": "EMPTY", "RT_Open": "OPEN", "RT_New": "UNPUBLISHED", "RT_Stand": "UNPUBLISHED"}
+        cli("publish", "--apply")
+        assert st() == {"RT_Empty": "EMPTY", "RT_Open": "OPEN", "RT_New": "LOCKED", "RT_Stand": "STANDIN"}
+        assert all("status" not in fx.need(n) for n in ("RT_Empty", "RT_New"))
+    finally:
+        fx.done()
+
+
+def t_terse_output():
+    fx = Fx()
+    try:
+        basic(fx)
+        cli("need", "add", "RT_Two")
+        rc, out = cli("ls")
+        assert len(out) == 3 and out[-1].startswith("needs 2:"), out
+        rc, out = cli("show", "RT_New")
+        assert len(out) == 3 and out[1].startswith("* "), out
+        rc, out = cli("lock", "RT_New", fx.sha(fx.f2)[:8])
+        assert len(out) == 1, out
+    finally:
+        fx.done()
+
+
+def t_publish_writes_the_lock():
+    fx = Fx()
+    try:
+        basic(fx)
+        rc, out = cli("publish", "--apply")
+        sid = fx.sha(fx.f1)
+        m = fx.repo / "src/RimTest/ModB"
+        clip = m / f"Sounds/SoundRoster/RT_New/RT_New_{sid[:8]}.wav"
+        doc = m / "Defs/SoundDefs/SoundRoster/RT_New.xml"
+        assert rc == 0 and clip.is_file() and fx.sha(clip) == sid and doc.is_file(), out
+        t = doc.read_text()
+        assert "<defName>RT_New</defName>" in t and f"<clipPath>SoundRoster/RT_New/RT_New_{sid[:8]}</clipPath>" in t
+        rc, out = cli("publish", "--apply")
+        assert rc == 0 and out[-1].startswith("publish: 0 file(s)"), out
+    finally:
+        fx.done()
+
+
+def t_publish_patches_hand():
+    fx = Fx()
+    try:
+        cli("scan-defs", fx.repo / "src/RimTest/ModA")
+        hand = fx.repo / "src/RimTest/ModA/Defs/SoundDefs/Hand.xml"
+        before = hand.read_bytes()
+        old = fx.need("RT_Hand_Call")["lock"]
+        assert cli("publish", "--apply")[1][-1].startswith("publish: 0 file(s)")
+        cli("lock", "RT_Hand_Call", fx.f2, "--origin", "generated")
+        rc, out = cli("publish", "--apply")
+        patch = fx.repo / "src/RimTest/ModA/Patches/SoundRoster/RT_Hand_Call.xml"
+        assert rc == 0 and patch.is_file(), out
+        assert 'Defs/SoundDef[defName="RT_Hand_Call"]/subSounds/li/grains' in patch.read_text()
+        assert (fx.repo / f"src/RimTest/ModA/Sounds/SoundRoster/RT_Hand_Call/RT_Hand_Call_{fx.sha(fx.f2)[:8]}.wav").is_file()
+        assert hand.read_bytes() == before
+        cli("lock", "RT_Hand_Call", *old)
+        rc, out = cli("publish", "--apply")
+        assert rc == 0 and not patch.exists() and not (fx.repo / "src/RimTest/ModA/Sounds/SoundRoster").exists(), out
+        assert hand.read_bytes() == before
+    finally:
+        fx.done()
+
+
+def t_publish_deletes_unowned():
+    fx = Fx()
+    try:
+        basic(fx)
+        cli("publish", "--apply")
+        b = fx.repo / "src/RimTest/ModB"
+        stray = b / "Sounds/SoundRoster/RT_Gone/x.wav"
+        mkwav(stray, 100)
+        keep = b / "Sounds/Other/keep.wav"
+        mkwav(keep, 120)
+        rc, out = cli("publish", "--apply")
+        assert not stray.exists() and keep.exists(), out
+        cli("need", "mv", "RT_New", "RT_Moved")
+        cli("need", "set", "RT_Moved", "mod=src/RimTest/ModA")
+        rc, out = cli("publish", "--apply")
+        assert rc == 0 and not (b / "Sounds/SoundRoster").exists() and not (b / "Defs/SoundDefs/SoundRoster").exists()
+        assert (fx.repo / "src/RimTest/ModA/Defs/SoundDefs/SoundRoster/RT_Moved.xml").is_file()
+        cli("need", "rm", "RT_Moved")
+        cli("publish", "--apply")
+        assert not (fx.repo / "src/RimTest/ModA/Defs/SoundDefs/SoundRoster").exists() and keep.exists()
+    finally:
+        fx.done()
+
+
+def t_publish_dry_run_writes_nothing():
+    fx = Fx()
+    try:
+        basic(fx)
+        before = fx.tree()
+        rc, out = cli("publish")
+        assert fx.tree() == before and any(x.startswith("WOULD WRITE") for x in out), out
+    finally:
+        fx.done()
+
+
+def t_publish_refuses_clash():
+    fx = Fx()
+    try:
+        basic(fx)
+        cli("need", "add", "RT_Hand_Call", "--mod", "src/RimTest/ModB")
+        cli("lock", "RT_Hand_Call", fx.f2, "--origin", "generated")
+        rc, out = cli("publish", "--apply")
+        assert rc == 1 and any(x.startswith("CLASH RT_Hand_Call src/RimTest/ModA/Defs/SoundDefs/Hand.xml") for x in out)
+        b = fx.repo / "src/RimTest/ModB"
+        assert not (b / "Defs/SoundDefs/SoundRoster/RT_Hand_Call.xml").exists()
+        assert (b / "Defs/SoundDefs/SoundRoster/RT_New.xml").is_file()
+    finally:
+        fx.done()
+
+
+def t_no_bytes_named():
+    fx = Fx()
+    try:
+        basic(fx)
+        sid = fx.sha(fx.f1)
+        (fx.tmp / "store" / sid[:2] / f"{sid}.wav").unlink()
+        rc, out = cli("publish", "--apply")
+        assert rc == 1 and f"NOBYTES RT_New {sid[:8]}" in out, out
+        assert not (fx.repo / "src/RimTest/ModB/Sounds/SoundRoster").exists()
+    finally:
+        fx.done()
+
+
+def t_no_media_named():
+    fx = Fx()
+    try:
+        cli("scan-defs", fx.repo / "src/RimTest/ModA")
+        cli("lock", "RT_Hand_Call", fx.f2, "--origin", "generated")
+        (fx.repo / "src/RimTest/ModA/Sounds/Hand/Many/m1.wav").unlink()   # tracked by git, gone from disk
+        rc, out = cli("publish", "--apply")
+        assert rc == 1 and any(x.startswith("NOMEDIA RT_Hand_Call") for x in out), out
+        assert not (fx.repo / "src/RimTest/ModA/Patches").exists()
+    finally:
+        fx.done()
+
+
+def t_check_finds_faults():
+    fx = Fx()
+    try:
+        basic(fx)
+        rc, out = cli("check")
+        assert rc == 1 and any(x.startswith("UNPUBLISHED src/RimTest/ModB/") for x in out), out
+        cli("publish", "--apply")
+        rc, out = cli("check")
+        assert rc == 0 and out[-1].startswith("check: 0 fault(s)"), out
+        stray = fx.repo / "src/RimTest/ModB/Patches/SoundRoster/RT_X.xml"
+        stray.parent.mkdir(parents=True)
+        stray.write_text("<Patch/>")
+        p = fx.db / "needs/RT_New.json"
+        n = json.loads(p.read_text())
+        n["lock"] = ["0" * 64]
+        p.write_text(json.dumps(n))
+        rc, out = cli("check")
+        assert rc == 1 and any(x.startswith("LOCK NOT CAND RT_New 00000000") for x in out), out
+        assert any(x.startswith("STRAY src/RimTest/ModB/Patches/SoundRoster/RT_X.xml") for x in out), out
+    finally:
+        fx.done()
+
+
+def t_union_duplicate_folds():
+    fx = Fx()
+    try:
+        basic(fx)
+        sp = fx.db / "samples.jsonl"
+        lines = sp.read_text().splitlines()
+        dup = json.loads(lines[0])
+        dup["note"] = "from the other clone"
+        sp.write_text("\n".join(lines + [json.dumps(dup)]) + "\n")
+        r = roster.Roster()
+        assert len(r.samples) == len(lines) and r.samples[dup["id"]]["note"] == "from the other clone"
+        cli("need", "add", "RT_Touch")
+        cli("add", "RT_Touch", dup["id"][:8])
+        assert len(sp.read_text().splitlines()) == len(lines)
+    finally:
+        fx.done()
+
+
+def t_scan_defs_imports():
+    fx = Fx()
+    try:
+        rc, out = cli("scan-defs", fx.repo / "src/RimTest/ModA")
+        assert rc == 0 and "4 defs, 4 new needs" in out[-1], out
+        a = fx.repo / "src/RimTest/ModA/Sounds/Hand"
+        n = fx.need("RT_Hand_Call")
+        assert n["home"] == "hand" and n["lock"] == [fx.sha(a / "call_a.wav")], n   # CALL_A matched without case
+        assert fx.need("RT_Vanilla")["lock"] == ["vanilla:clip:Pawn/Thing"]
+        assert fx.need("RT_Folder")["lock"] == sorted([fx.sha(a / "Many/m1.wav"), fx.sha(a / "Many/m2.wav")])
+        assert not (fx.db / "needs/RT_Base.json").exists()
+        before = fx.tree(fx.db)
+        rc, out = cli("scan-defs", fx.repo / "src/RimTest/ModA")
+        assert fx.tree(fx.db) == before and "0 new needs, 0 new candidates, 0 locks" in out[-1], out
+    finally:
+        fx.done()
+
+
+def t_page_plays_from_a_file():
+    fx = Fx()
+    try:
+        basic(fx)
+        cli("scan-defs", fx.repo / "src/RimTest/ModA")
+        rc, out = cli("page")
+        store = (fx.tmp / "store").resolve()
+        page = store / "pages/roster.html"
+        assert rc == 0 and page.is_file(), out
+        srcs = re.findall(r"<audio[^>]*src='([^']+)'", page.read_text())
+        assert len(srcs) == 6, srcs   # RT_New 2 + call_a + m1 + m2 + the layered def's call_a; vanilla has no player
+        for s in srcs:
+            assert not s.startswith(("/", "file:")) and ":" not in s, s
+            f = (page.parent / s)
+            assert not f.is_symlink() and f.is_file() and store in f.resolve().parents, s
+    finally:
+        fx.done()
+
+
+def t_enact_applies_picks():
+    fx = Fx()
+    try:
+        basic(fx)
+        cli("need", "add", "RT_Alone"); cli("add", "RT_Alone", fx.f2, "--origin", "generated")
+        dec = fx.tmp / "sound_decisions.json"
+        dec.write_text(json.dumps({"page": "t", "picks": {"RT_New": [fx.sha(fx.f2)], "RT_Alone": []}}))
+        rc, out = cli("enact", dec)
+        n = fx.need("RT_New")
+        assert rc == 0 and n["lock"] == [fx.sha(fx.f2)], out
+        assert n["lock_by"]["sheet"].startswith("infrastructure/sound/decisions/")
+        assert (fx.repo / n["lock_by"]["sheet"]).read_bytes() == dec.read_bytes()
+        assert fx.need("RT_Alone")["lock"] == []
+    finally:
+        fx.done()
+
+
+def main():
+    tests = [t_deterministic_record, t_content_addressed, t_new_file_names_origin, t_lock_adds_candidate,
+             t_lock_records_authority, t_rm_keeps_sample, t_mv_keeps_history, t_case_clash_refused,
+             t_status_derived, t_terse_output, t_publish_writes_the_lock, t_publish_patches_hand,
+             t_publish_deletes_unowned, t_publish_dry_run_writes_nothing, t_publish_refuses_clash,
+             t_no_bytes_named, t_no_media_named, t_check_finds_faults, t_union_duplicate_folds,
+             t_scan_defs_imports, t_page_plays_from_a_file, t_enact_applies_picks]
+    fails = 0
+    for t in tests:
+        try:
+            t()
+            print(f"PASS {t.__name__}")
+        except Exception as e:   # noqa: BLE001 - every failure is printed and counted
+            fails += 1
+            print(f"FAIL {t.__name__}: {type(e).__name__}: {e}")
+    print(f"{len(tests) - fails}/{len(tests)} passed")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

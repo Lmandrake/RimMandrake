@@ -27,3 +27,7 @@ infrastructure/state/gemini_worker/claims.jsonl merge=union
 
 # His words (rimflow/said.py): append-only, one event per line; readers merge by eid.
 infrastructure/state/said/*.jsonl merge=union
+
+# The sound roster (design/specs/2026-12-19-sound-roster/boundary.md): one sample per line; the reader folds a
+# sample a union merge left on two lines.
+infrastructure/sound/samples.jsonl merge=union

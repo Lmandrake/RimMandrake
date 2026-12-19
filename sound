@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# sound — the sound roster: needs, candidates, the locked official sound, publish; see src/RimMandrake/Utils/sound/roster.py
+exec python3 "$(dirname "$(readlink -f "$0")")/src/RimMandrake/Utils/sound/roster.py" "$@"
