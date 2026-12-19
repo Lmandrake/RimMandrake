@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0756-6b748356",
+ "record_path": "conversations/2026-11-27-0756-6b748356.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:19:41-0800",
+   "seconds": 42.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d26f97b621158ae58b9464062154e89e9919ab4e31a120b93a8a9b76d8f00046",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"headless RimFlow operations incident revisit\",\n  \"account runway and switch forecast\",\n  \"incident acknowledgment with trigger line\",\n  \"pager triggers health check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795766195]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking the account plan forecast for the lukas incident. The plan still switches lukas to system at 12:57 PM PST with no fleet stop, so I'm about to ack with a trigger line.\",\n   \"line\": 243\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I acked the lukas runway incident `accounts-20261123022952`. Its plan ran out, but the runway reading is still real, so the incident stays open.\",\n   \"line\": 250\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The pager triggers read 5 of 5 on, with none firing and no page left unsent. The other open incidents already carry current plans, so I left them as they are.\",\n   \"line\": 260\n  }\n ],\n \"project_state\": \"The automated RimFlow operations pipeline is actively monitoring agent account usage, with Lukas's account in a planned runway draw-down scheduled to switch to the system account without a 24-hour fleet stop, while a separate unallocated weekly burn risk remains pending for the Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "578c3fe9a1e8f8e1dfa3eef32b9108c177c5887d5669e6929d6bc5a2a326c244",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "headless RimFlow operations incident revisit",
+   "account runway and switch forecast",
+   "incident acknowledgment with trigger line",
+   "pager triggers health check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795766195]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the account plan forecast for the lukas incident. The plan still switches lukas to system at 12:57 PM PST with no fleet stop, so I'm about to ack with a trigger line.",
+    "line": 243
+   },
+   {
+    "who": "agent",
+    "text": "I acked the lukas runway incident `accounts-20261123022952`. Its plan ran out, but the runway reading is still real, so the incident stays open.",
+    "line": 250
+   },
+   {
+    "who": "agent",
+    "text": "The pager triggers read 5 of 5 on, with none firing and no page left unsent. The other open incidents already carry current plans, so I left them as they are.",
+    "line": 260
+   }
+  ],
+  "project_state": "The automated RimFlow operations pipeline is actively monitoring agent account usage, with Lukas's account in a planned runway draw-down scheduled to switch to the system account without a 24-hour fleet stop, while a separate unallocated weekly burn risk remains pending for the Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:19:41-0800",
+ "seconds": 42.1,
+ "state": "good"
+}

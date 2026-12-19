@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0716-04087190",
+ "record_path": "conversations/2026-11-27-0716-04087190.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:17:55-0800",
+   "seconds": 74.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "eaec7d3cd5d521d69c9ced67fb47bbcd6e029184fff3be59de85eacf0bfa566e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Fixing the L1 scene's child-removal call (red seen live: `destroy_batch` refuses pawns; green seen live: `vanish` removed 2 of 2).\",\n      \"line\": 180\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The `--per-ruling` take put the lock under seat OWNER, so my own stop is refused as \\\"his hold\\\". Re-taking it under seat BENCH.\",\n      \"line\": 90\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Both of your sittings on ArchBig are now saved as keeper saves, and I read both files back from the Saves folder. No flight was started and no picture of flight was taken.\",\n      \"line\": 223\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Flyer sitting keeper save\",\n    \"Direct Sun live test staging\",\n    \"Direct Sun tuning settings lookup\",\n    \"L1 scene child-removal script fix\",\n    \"ArchBig bridge lock and item parking\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The `--per-ruling` take put the lock under seat OWNER, so my own stop is refused as \\\"his hold\\\". Re-taking it under seat BENCH.\",\n      \"line\": 90\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 15 colonists staged and read live: open +17.3 °C, roof 0, tent +2.6, parasol +4.3, lee 0. Paused, 0 hostiles. Now capturing the rows.\",\n      \"line\": 144\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both of your sittings on ArchBig are now saved as keeper saves, and I read both files back from the Saves folder. No flight was started and no picture of flight was taken.\",\n      \"line\": 223\n    }\n  ],\n  \"project_state\": \"The Flyer and Direct Sun mods have paused keeper saves staged and live-verified on ArchBig with Direct Sun's tuning settings documented and its test-scene child-removal script fixed, leaving both items open and waiting for Lukas's in-game sitting while the Fever Wood mod remains on hold.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "aedc80d92769c003118df2a6b3209ce0a50acc7309965829f7ce1a671b3ce5e7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Fixing the L1 scene's child-removal call (red seen live: `destroy_batch` refuses pawns; green seen live: `vanish` removed 2 of 2).",
+    "line": 180
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The `--per-ruling` take put the lock under seat OWNER, so my own stop is refused as \"his hold\". Re-taking it under seat BENCH.",
+    "line": 90
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Both of your sittings on ArchBig are now saved as keeper saves, and I read both files back from the Saves folder. No flight was started and no picture of flight was taken.",
+    "line": 223
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Flyer sitting keeper save",
+   "Direct Sun live test staging",
+   "Direct Sun tuning settings lookup",
+   "L1 scene child-removal script fix",
+   "ArchBig bridge lock and item parking"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The `--per-ruling` take put the lock under seat OWNER, so my own stop is refused as \"his hold\". Re-taking it under seat BENCH.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "All 15 colonists staged and read live: open +17.3 °C, roof 0, tent +2.6, parasol +4.3, lee 0. Paused, 0 hostiles. Now capturing the rows.",
+    "line": 144
+   },
+   {
+    "who": "agent",
+    "text": "Both of your sittings on ArchBig are now saved as keeper saves, and I read both files back from the Saves folder. No flight was started and no picture of flight was taken.",
+    "line": 223
+   }
+  ],
+  "project_state": "The Flyer and Direct Sun mods have paused keeper saves staged and live-verified on ArchBig with Direct Sun's tuning settings documented and its test-scene child-removal script fixed, leaving both items open and waiting for Lukas's in-game sitting while the Fever Wood mod remains on hold."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:17:55-0800",
+ "seconds": 74.8,
+ "state": "good"
+}

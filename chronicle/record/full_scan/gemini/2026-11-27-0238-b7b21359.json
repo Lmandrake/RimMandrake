@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0238-b7b21359",
+ "record_path": "conversations/2026-11-27-0238-b7b21359.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:01:15-0800",
+   "seconds": 52.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b31d9a03773ccaa01140398fc9f4a22317d3ab2b80450f7e69b9138575514b94",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red on the parent: the lane has no reading of the host's own gate. Now the fix in `run_host.py` and `list_dispatch.py`.\", \"line\": 143},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I fixed the cause that still stands, but part 3 is not done: after the repair, no pipeline or machine home has enough ready old tickets for the program to launch a 5-member onboarding run.\", \"line\": 231},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The new test was red before the fix and red on a planted fault, and is green on the fix. The neighbouring suites pass, and `./publish` ran 197 pipeline checks green. Published as `bd590ba35f`.\", \"line\": 234}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"onboarding bundle launch failures\",\n  \"remote host account gate check\",\n  \"ticket lane host room repair\",\n  \"bundle record UTC timestamp lesson\",\n  \"blocked onboarding tickets left open\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Red on the parent: the lane has no reading of the host's own gate. Now the fix in `run_host.py` and `list_dispatch.py`.\", \"line\": 143},\n  {\"who\": \"agent\", \"text\": \"I file the trap I hit as a lesson: bundle record ids carry UTC times.\", \"line\": 224},\n  {\"who\": \"agent\", \"text\": \"I fixed the cause that still stands, but part 3 is not done: after the repair, no pipeline or machine home has enough ready old tickets for the program to launch a 5-member onboarding run.\", \"line\": 231}\n ],\n \"project_state\": \"The RimMandrake automated pipeline was running multi-host work bundles across Archmagi and SteveDesktop, where an agent just fixed a remote account-gate launch failure loop while Archmagi sat over its load brake and pipeline homes lacked unparked tickets for new onboarding bundles.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "21f502ecea77bedd107e366d32305fb2ea42de7445346184860352b015c9c528",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the parent: the lane has no reading of the host's own gate. Now the fix in `run_host.py` and `list_dispatch.py`.",
+    "line": 143
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I fixed the cause that still stands, but part 3 is not done: after the repair, no pipeline or machine home has enough ready old tickets for the program to launch a 5-member onboarding run.",
+    "line": 231
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The new test was red before the fix and red on a planted fault, and is green on the fix. The neighbouring suites pass, and `./publish` ran 197 pipeline checks green. Published as `bd590ba35f`.",
+    "line": 234
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "onboarding bundle launch failures",
+   "remote host account gate check",
+   "ticket lane host room repair",
+   "bundle record UTC timestamp lesson",
+   "blocked onboarding tickets left open"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red on the parent: the lane has no reading of the host's own gate. Now the fix in `run_host.py` and `list_dispatch.py`.",
+    "line": 143
+   },
+   {
+    "who": "agent",
+    "text": "I file the trap I hit as a lesson: bundle record ids carry UTC times.",
+    "line": 224
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the cause that still stands, but part 3 is not done: after the repair, no pipeline or machine home has enough ready old tickets for the program to launch a 5-member onboarding run.",
+    "line": 231
+   }
+  ],
+  "project_state": "The RimMandrake automated pipeline was running multi-host work bundles across Archmagi and SteveDesktop, where an agent just fixed a remote account-gate launch failure loop while Archmagi sat over its load brake and pipeline homes lacked unparked tickets for new onboarding bundles."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:01:15-0800",
+ "seconds": 52.8,
+ "state": "good"
+}

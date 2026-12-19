@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0654-674ce997",
+ "record_path": "conversations/2026-11-27-0654-674ce997.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:15:12-0800",
+   "seconds": 66.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5960fec63507517a1deaedf4d36ba1dae833978710590ab12a04352ee27cad46",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"The take passed with the guard's allowed wording for a paused flyer state read, and I filed a lesson so later briefs use it (published 3e128fe05c).\",\n      \"line\": 138\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Bridge take refused by the flight-word guard; using the admitted \\\"paused flyer state read\\\" wording, which matches what this run does.\",\n      \"line\": 36\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"ArchBig is staged for the flight sitting. The save is loaded and paused, and I started no flight.\",\n      \"line\": 130\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Staging ArchBig flight test sitting\",\n    \"Switching ArchBig to 26-mod save\",\n    \"Verifying RM_Skinflap birds and map\",\n    \"Bridge flight-word guard workaround\",\n    \"Preparing live flight test commands\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Bridge take refused by the flight-word guard; using the admitted \\\"paused flyer state read\\\" wording, which matches what this run does.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Hostiles dead (3 killed, 0 left), all 8 birds spawned, no roof over any. Probing that the roof read can see a roof, then moving the camera.\",\n      \"line\": 101\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"ArchBig is staged for the flight sitting. The save is loaded and paused, and I started no flight.\",\n      \"line\": 130\n    }\n  ],\n  \"project_state\": \"The RimWorld mod project has flight fix 15b98dd078 built into ArchBig's companion DLL and is staged on a paused 26-mod save with 8 RM_Skinflap birds ready for a live joint flight-test sitting with Lukas.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "326875ca8e29e6442396c32bb467687d9acbf9405ff80ccfa446a210ced01865",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The take passed with the guard's allowed wording for a paused flyer state read, and I filed a lesson so later briefs use it (published 3e128fe05c).",
+    "line": 138
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Bridge take refused by the flight-word guard; using the admitted \"paused flyer state read\" wording, which matches what this run does.",
+    "line": 36
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "ArchBig is staged for the flight sitting. The save is loaded and paused, and I started no flight.",
+    "line": 130
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Staging ArchBig flight test sitting",
+   "Switching ArchBig to 26-mod save",
+   "Verifying RM_Skinflap birds and map",
+   "Bridge flight-word guard workaround",
+   "Preparing live flight test commands"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Bridge take refused by the flight-word guard; using the admitted \"paused flyer state read\" wording, which matches what this run does.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "Hostiles dead (3 killed, 0 left), all 8 birds spawned, no roof over any. Probing that the roof read can see a roof, then moving the camera.",
+    "line": 101
+   },
+   {
+    "who": "agent",
+    "text": "ArchBig is staged for the flight sitting. The save is loaded and paused, and I started no flight.",
+    "line": 130
+   }
+  ],
+  "project_state": "The RimWorld mod project has flight fix 15b98dd078 built into ArchBig's companion DLL and is staged on a paused 26-mod save with 8 RM_Skinflap birds ready for a live joint flight-test sitting with Lukas."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:15:12-0800",
+ "seconds": 66.2,
+ "state": "good"
+}

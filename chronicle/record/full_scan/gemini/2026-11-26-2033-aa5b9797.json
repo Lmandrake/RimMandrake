@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2033-aa5b9797",
+ "record_path": "conversations/2026-11-26-2033-aa5b9797.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:46:54-0800",
+   "seconds": 49.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9aa46ef8b6c15b2ccdf645ed6241bfa8e66e2adad8bbd463b961c8a75b297b02",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Program side is green. Now the rule text: CLAUDE.md, standing_rulings.md, designer.md, conductor.md, the boundary page and the spec.\",\n      \"line\": 107\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"A brief hash moved (the maturation_advance refusal brief reads my changed fix text). The named repair is to recalibrate; doing it.\",\n      \"line\": 123\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"A mod's next Design Version now opens only on Mandrake's recorded answer to its scope. The rule is written in the four named files, and `maturation.py next-version` refuses to open a next version without that answer. The item is closed and the ledger write landed as `0b2e1d251a`.\",\n      \"line\": 154\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Next Design Version scope gate\",\n    \"Maturation pipeline code and selftests\",\n    \"Agent role and standing rules\",\n    \"Refusal contract judge calibration\",\n    \"Detached helper publish and close\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Green: all 51 checks pass with the fix; 6 red on the parent. Now the other tests that call next-version.\",\n      \"line\": 83\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Published `b945318f3e`. The prose reader returned wording repairs (pronouns, two undefined terms); doing them now and publishing again.\",\n      \"line\": 140\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"A mod's next Design Version now opens only on Mandrake's recorded answer to its scope. The rule is written in the four named files, and `maturation.py next-version` refuses to open a next version without that answer. The item is closed and the ledger write landed as `0b2e1d251a`.\",\n      \"line\": 154\n    }\n  ],\n  \"project_state\": \"The project's autonomous RimMandrake pipeline is actively running detached helper agents with automated selftests, judge calibration, and prose-checked publishing, and has just been gated to require the owner's recorded scope approval before opening any mod's next Design Version while Pyrelands already has a 0.2.0 scope proposal on disk.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7c8a31dceb85c9eebe780122a44eac82ef45139e63bef2f9f76f4f9973db4b88",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Program side is green. Now the rule text: CLAUDE.md, standing_rulings.md, designer.md, conductor.md, the boundary page and the spec.",
+    "line": 107
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A brief hash moved (the maturation_advance refusal brief reads my changed fix text). The named repair is to recalibrate; doing it.",
+    "line": 123
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "A mod's next Design Version now opens only on Mandrake's recorded answer to its scope. The rule is written in the four named files, and `maturation.py next-version` refuses to open a next version without that answer. The item is closed and the ledger write landed as `0b2e1d251a`.",
+    "line": 154
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Next Design Version scope gate",
+   "Maturation pipeline code and selftests",
+   "Agent role and standing rules",
+   "Refusal contract judge calibration",
+   "Detached helper publish and close"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Green: all 51 checks pass with the fix; 6 red on the parent. Now the other tests that call next-version.",
+    "line": 83
+   },
+   {
+    "who": "agent",
+    "text": "Published `b945318f3e`. The prose reader returned wording repairs (pronouns, two undefined terms); doing them now and publishing again.",
+    "line": 140
+   },
+   {
+    "who": "agent",
+    "text": "A mod's next Design Version now opens only on Mandrake's recorded answer to its scope. The rule is written in the four named files, and `maturation.py next-version` refuses to open a next version without that answer. The item is closed and the ledger write landed as `0b2e1d251a`.",
+    "line": 154
+   }
+  ],
+  "project_state": "The project's autonomous RimMandrake pipeline is actively running detached helper agents with automated selftests, judge calibration, and prose-checked publishing, and has just been gated to require the owner's recorded scope approval before opening any mod's next Design Version while Pyrelands already has a 0.2.0 scope proposal on disk."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:46:54-0800",
+ "seconds": 49.0,
+ "state": "good"
+}

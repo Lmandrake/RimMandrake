@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1720-491ce94b",
+ "record_path": "conversations/2026-11-26-1720-491ce94b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:31:22-0800",
+   "seconds": 70.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1621f7bd2d0e7c16e453c67f7e2ea0efe6fba8fc37cade42c16c870d7bc3d970",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"I added a new kind for the exostrider parts, \\\"a fallen assault walker\\\", with new labels such as \\\"fallen walker head\\\", and kept the crate. This was my delegated design call, logged for your digest.\", \"line\": 720},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The exostrider step is a `GenStep_ScatterLayout`, which the census does not parse. Writing the tests first: the pinned live reading, the census's layout reader, and a selftest check over the pin.\", \"line\": 647},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish passed all 227 pipeline checks, but someone else changed `worker.py` and its tier selftest on origin at the same time. I am looking at their change.\", \"line\": 519},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I finished the onboarding run for game:dungeons-and-wreckage. Two of the four tickets are done, one waits on a judge, and one went back to FlowWorks. Everything is published; the last commit is 6af249610e at 1:44 PM PST, and nothing is uncommitted.\", \"line\": 709}\n },\n \"work_kind\": {\"design_and_inspiration\": 5, \"coding_and_implementation\": 20, \"testing_and_debugging\": 40, \"pipeline\": 35, \"hardware\": 0, \"other\": 0},\n \"topics\": [\"Dungeons and wreckage bundle onboarding\", \"Live proofs on SteveDesktop\", \"Hutt slave pit hoist bug fix\", \"Junk roster exostrider wreck gap\", \"Test queue worker default site fix\"],\n \"presence\": {\"value\": \"user_away\", \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\", \"line\": 12},\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The publish passed all 227 pipeline checks, but someone else changed `worker.py` and its tier selftest on origin at the same time. I am looking at their change.\", \"line\": 519},\n  {\"who\": \"agent\", \"text\": \"- **Hutt pit fault:** in the game, a slave counts as a colonist, so the hoist treated it as a rider. An awake slave could not be picked in the dialog and was never sold. Your words in the design doc say any slave sells (\\\"You can sell any slave to the pit\\\"), so I fixed it at d57de9a370.\", \"line\": 719},\n  {\"who\": \"agent\", \"text\": \"I finished the onboarding run for game:dungeons-and-wreckage. Two of the four tickets are done, one waits on a judge, and one went back to FlowWorks. Everything is published; the last commit is 6af249610e at 1:44 PM PST, and nothing is uncommitted.\", \"line\": 709}\n ],\n \"project_state\": \"The project is running a busy, heavily automated multi-agent pipeline with RimFlow, SteveDesktop live test queues, and 227 publish checks that autonomously onboards, tests, and fixes old RimWorld mod tickets while Lukas holds ArchBig and ArchSmall for his own sittings.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5eb95373a4c3c4fe6e42e9ba94f7be1d2a926a5274effebfb54ef615cd1a25aa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I added a new kind for the exostrider parts, \"a fallen assault walker\", with new labels such as \"fallen walker head\", and kept the crate. This was my delegated design call, logged for your digest.",
+    "line": 720
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The exostrider step is a `GenStep_ScatterLayout`, which the census does not parse. Writing the tests first: the pinned live reading, the census's layout reader, and a selftest check over the pin.",
+    "line": 647
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish passed all 227 pipeline checks, but someone else changed `worker.py` and its tier selftest on origin at the same time. I am looking at their change.",
+    "line": 519
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I finished the onboarding run for game:dungeons-and-wreckage. Two of the four tickets are done, one waits on a judge, and one went back to FlowWorks. Everything is published; the last commit is 6af249610e at 1:44 PM PST, and nothing is uncommitted.",
+    "line": 709
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 40,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Dungeons and wreckage bundle onboarding",
+   "Live proofs on SteveDesktop",
+   "Hutt slave pit hoist bug fix",
+   "Junk roster exostrider wreck gap",
+   "Test queue worker default site fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The publish passed all 227 pipeline checks, but someone else changed `worker.py` and its tier selftest on origin at the same time. I am looking at their change.",
+    "line": 519
+   },
+   {
+    "who": "agent",
+    "text": "- **Hutt pit fault:** in the game, a slave counts as a colonist, so the hoist treated it as a rider. An awake slave could not be picked in the dialog and was never sold. Your words in the design doc say any slave sells (\"You can sell any slave to the pit\"), so I fixed it at d57de9a370.",
+    "line": 719
+   },
+   {
+    "who": "agent",
+    "text": "I finished the onboarding run for game:dungeons-and-wreckage. Two of the four tickets are done, one waits on a judge, and one went back to FlowWorks. Everything is published; the last commit is 6af249610e at 1:44 PM PST, and nothing is uncommitted.",
+    "line": 709
+   }
+  ],
+  "project_state": "The project is running a busy, heavily automated multi-agent pipeline with RimFlow, SteveDesktop live test queues, and 227 publish checks that autonomously onboards, tests, and fixes old RimWorld mod tickets while Lukas holds ArchBig and ArchSmall for his own sittings."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:31:22-0800",
+ "seconds": 70.2,
+ "state": "good"
+}

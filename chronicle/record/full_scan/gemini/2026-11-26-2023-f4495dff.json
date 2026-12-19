@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2023-f4495dff",
+ "record_path": "conversations/2026-11-26-2023-f4495dff.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:44:18-0800",
+   "seconds": 70.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "851c3528e609971fcd44359bc30caae37309a60c7dad0dfebebb6a2b9e109ec7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- `CANON_DRAIN_1` group 1 is done: all 14 superseded lore docs were drained and 19 false lines in `reconciled_lore` were fixed.\",\n      \"line\": 400\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Batch 2a's publish is still running; it has fetched 41 new commits and keeps retrying. Writing batch 2b's record and pointers meanwhile.\",\n      \"line\": 288\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I finished two of the three tickets and the first of three groups of the canon drain. The drain stays open on purpose, and a fresh run picks it up from the bundle's state file.\",\n      \"line\": 371\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 60,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Lore canon drain and reconciliation\",\n    \"Ticket bundle triage and drops\",\n    \"Two-auditor canon fact checking\",\n    \"Publish queue stall and waitalive\",\n    \"Pipeline checks and ticket reshaping\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I folded \\\"the nightside must never become farmable\\\" into `01`, but only arm 1 named it. Under the method it belongs in Disputed, so I'm taking it back out. Also fixing a wording slip in `08`.\",\n      \"line\": 250\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Batch 2a's publish is still running; it has fetched 41 new commits and keeps retrying. Writing batch 2b's record and pointers meanwhile.\",\n      \"line\": 288\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I finished two of the three tickets and the first of three groups of the canon drain. The drain stays open on purpose, and a fresh run picks it up from the bundle's state file.\",\n      \"line\": 371\n    }\n  ],\n  \"project_state\": \"A busy multi-agent pipeline had already folded 48 art-override mods into creature mods and delegated art taste calls to a judge agent, and was actively reconciling superseded Jawa lore docs into reconciled_lore with group 1 completed and groups 2 and 3 queued for subsequent runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1512602ef5fd5e21f0d98ec9fae87e2d0cad2149445e30580f2e4e51d0794a07",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- `CANON_DRAIN_1` group 1 is done: all 14 superseded lore docs were drained and 19 false lines in `reconciled_lore` were fixed.",
+    "line": 400
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Batch 2a's publish is still running; it has fetched 41 new commits and keeps retrying. Writing batch 2b's record and pointers meanwhile.",
+    "line": 288
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I finished two of the three tickets and the first of three groups of the canon drain. The drain stays open on purpose, and a fresh run picks it up from the bundle's state file.",
+    "line": 371
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 60,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Lore canon drain and reconciliation",
+   "Ticket bundle triage and drops",
+   "Two-auditor canon fact checking",
+   "Publish queue stall and waitalive",
+   "Pipeline checks and ticket reshaping"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I folded \"the nightside must never become farmable\" into `01`, but only arm 1 named it. Under the method it belongs in Disputed, so I'm taking it back out. Also fixing a wording slip in `08`.",
+    "line": 250
+   },
+   {
+    "who": "agent",
+    "text": "Batch 2a's publish is still running; it has fetched 41 new commits and keeps retrying. Writing batch 2b's record and pointers meanwhile.",
+    "line": 288
+   },
+   {
+    "who": "agent",
+    "text": "I finished two of the three tickets and the first of three groups of the canon drain. The drain stays open on purpose, and a fresh run picks it up from the bundle's state file.",
+    "line": 371
+   }
+  ],
+  "project_state": "A busy multi-agent pipeline had already folded 48 art-override mods into creature mods and delegated art taste calls to a judge agent, and was actively reconciling superseded Jawa lore docs into reconciled_lore with group 1 completed and groups 2 and 3 queued for subsequent runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:44:18-0800",
+ "seconds": 70.4,
+ "state": "good"
+}

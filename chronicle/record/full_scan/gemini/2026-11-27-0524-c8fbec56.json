@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0524-c8fbec56",
+ "record_path": "conversations/2026-11-27-0524-c8fbec56.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:08:55-0800",
+   "seconds": 96.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d53b3ba8e90a0382d2fa66bd7b7c7fc40269194044a4c3541ded6f5124260b27",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"Mandrake, the form-level fix is this: a stop that a program sets on a fault must carry its own test for \\\"the fault is gone\\\", and the pipeline runs that test itself. Then nobody has to remember that work is waiting.\", \"line\": 513},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Mandrake, the stuck-items repair run ended at 10:39 PM PST. Seven of its eight parts are built and published; the last one (the ticket lane starting the judge itself) is left open with a note for a fresh run.\", \"line\": 356},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"You've been adding a \\\"light anything\\\" ability to colonists for 19 hours?!\", \"line\": 539},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**The big repaint finished at 11:12 PM PST, and it changed which save is the canonical dev start.**\", \"line\": 615}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 50,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow pipeline orchestration and repairs\",\n  \"Wrecked Machines design decisions\",\n  \"Staging and saving in-game sittings\",\n  \"False check-time metric bug fix\",\n  \"Biome repaint and donor mod retirement\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I have to go AFK now, unfortunately. Please save the looks as a savegame so it's faster next time, ok?\",\n  \"line\": 592\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"You've been adding a \\\"light anything\\\" ability to colonists for 19 hours?!\", \"line\": 539},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the form-level fix is this: a stop that a program sets on a fault must carry its own test for \\\"the fault is gone\\\", and the pipeline runs that test itself. Then nobody has to remember that work is waiting.\", \"line\": 513},\n  {\"who\": \"user\", \"text\": \"This is an example of a biome mechanic present everywhere but critical ti one biome due to its geometry, evolution, and contents. But the mechanic lives everywhere.\", \"line\": 684}\n ],\n \"project_state\": \"The RimWorld mod project is running a busy multi-agent pipeline across dozens of mods—actively advancing the Wrecked Machines design, retiring donor biome mods with a repainted canonical dev save, fixing pipeline reporting and stall defects, and staging savegames for live in-game tuning and review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3c34ea08dc6733a2690da520a627d3371c00dafadb81502270e3e47ada461bec",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Mandrake, the form-level fix is this: a stop that a program sets on a fault must carry its own test for \"the fault is gone\", and the pipeline runs that test itself. Then nobody has to remember that work is waiting.",
+    "line": 513
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, the stuck-items repair run ended at 10:39 PM PST. Seven of its eight parts are built and published; the last one (the ticket lane starting the judge itself) is left open with a note for a fresh run.",
+    "line": 356
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "You've been adding a \"light anything\" ability to colonists for 19 hours?!",
+    "line": 539
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**The big repaint finished at 11:12 PM PST, and it changed which save is the canonical dev start.**",
+    "line": 615
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 15,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow pipeline orchestration and repairs",
+   "Wrecked Machines design decisions",
+   "Staging and saving in-game sittings",
+   "False check-time metric bug fix",
+   "Biome repaint and donor mod retirement"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I have to go AFK now, unfortunately. Please save the looks as a savegame so it's faster next time, ok?",
+   "line": 592
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You've been adding a \"light anything\" ability to colonists for 19 hours?!",
+    "line": 539
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the form-level fix is this: a stop that a program sets on a fault must carry its own test for \"the fault is gone\", and the pipeline runs that test itself. Then nobody has to remember that work is waiting.",
+    "line": 513
+   },
+   {
+    "who": "user",
+    "text": "This is an example of a biome mechanic present everywhere but critical ti one biome due to its geometry, evolution, and contents. But the mechanic lives everywhere.",
+    "line": 684
+   }
+  ],
+  "project_state": "The RimWorld mod project is running a busy multi-agent pipeline across dozens of mods—actively advancing the Wrecked Machines design, retiring donor biome mods with a repainted canonical dev save, fixing pipeline reporting and stall defects, and staging savegames for live in-game tuning and review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:08:55-0800",
+ "seconds": 96.4,
+ "state": "good"
+}

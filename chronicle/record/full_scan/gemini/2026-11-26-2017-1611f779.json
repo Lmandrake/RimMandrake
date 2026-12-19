@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2017-1611f779",
+ "record_path": "conversations/2026-11-26-2017-1611f779.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:43:07-0800",
+   "seconds": 63.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5411bfa5d5eb59da880d23ae2424d55820b7408a0b3028e24654a9570864b687",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- I fixed the tool so its check now counts these corpse names. It reads FOUND 282 on R3, the same count the load logged, and its selftest passes. This landed at 9222d54e42c1.\", \"line\": 246},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish was killed by the harness time limit before it printed. Checking what state it left.\", \"line\": 208},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The edited canonical start save R3 loads clean of the edit. I loaded it once on its own 325-mod list on ArchBig at 1:03 PM PST and did not save. It reached the map in about 30 seconds, with all 12 colonists on it.\", \"line\": 234}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 45,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Canonical save R3 load verification\",\n  \"Memory contention between game instances\",\n  \"Missing implied corpse def checks\",\n  \"Fixing save_ghost_defs tool and selftest\",\n  \"Rimflow lock wait and publish\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"ArchSmall is on a 315-mod list for another run; two full lists don't fit. I'll hold ArchBig and wait in the foreground for ArchSmall to free, then take it, stop it and load R3 on ArchBig.\",\n   \"line\": 68\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The edited canonical start save R3 loads clean of the edit. I loaded it once on its own 325-mod list on ArchBig at 1:03 PM PST and did not save. It reached the map in about 30 seconds, with all 12 colonists on it.\",\n   \"line\": 234\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- I fixed the tool so its check now counts these corpse names. It reads FOUND 282 on R3, the same count the load logged, and its selftest passes. This landed at 9222d54e42c1.\",\n   \"line\": 246\n  }\n ],\n \"project_state\": \"The project is running detached autonomous agents over a rimflow and rimbridge pipeline across two RAM-constrained 300+-mod RimWorld instances; the pruned canonical start save R3 loads cleanly of its 131 deleted defs, and the ghost-def checker has been fixed to detect 282 remaining implied corpse rows filed for a follow-up strip.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f71a2be99f7d302736e8af2ca01a60cc51a53778e5413ee913f1a98de2220731",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- I fixed the tool so its check now counts these corpse names. It reads FOUND 282 on R3, the same count the load logged, and its selftest passes. This landed at 9222d54e42c1.",
+    "line": 246
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish was killed by the harness time limit before it printed. Checking what state it left.",
+    "line": 208
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The edited canonical start save R3 loads clean of the edit. I loaded it once on its own 325-mod list on ArchBig at 1:03 PM PST and did not save. It reached the map in about 30 seconds, with all 12 colonists on it.",
+    "line": 234
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 45,
+   "pipeline": 45,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Canonical save R3 load verification",
+   "Memory contention between game instances",
+   "Missing implied corpse def checks",
+   "Fixing save_ghost_defs tool and selftest",
+   "Rimflow lock wait and publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "ArchSmall is on a 315-mod list for another run; two full lists don't fit. I'll hold ArchBig and wait in the foreground for ArchSmall to free, then take it, stop it and load R3 on ArchBig.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "The edited canonical start save R3 loads clean of the edit. I loaded it once on its own 325-mod list on ArchBig at 1:03 PM PST and did not save. It reached the map in about 30 seconds, with all 12 colonists on it.",
+    "line": 234
+   },
+   {
+    "who": "agent",
+    "text": "- I fixed the tool so its check now counts these corpse names. It reads FOUND 282 on R3, the same count the load logged, and its selftest passes. This landed at 9222d54e42c1.",
+    "line": 246
+   }
+  ],
+  "project_state": "The project is running detached autonomous agents over a rimflow and rimbridge pipeline across two RAM-constrained 300+-mod RimWorld instances; the pruned canonical start save R3 loads cleanly of its 131 deleted defs, and the ghost-def checker has been fixed to detect 282 remaining implied corpse rows filed for a follow-up strip."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:43:07-0800",
+ "seconds": 63.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2227-3dba8898",
+ "record_path": "conversations/2026-11-26-2227-3dba8898.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:54:03-0800",
+   "seconds": 71.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a8c8462851518867f04dce00aa8860ad0c3c47ebaf4fc37481794a3033b59050",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Now the module `door_reads.py`: parse a record, store it with the blobs it read, and decide per test \\\"touched\\\", \\\"not touched\\\" or \\\"unknown\\\".\",\n      \"line\": 194\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Before committing fix 7, one hooked run of all 243 tests with the final hook, to confirm it breaks no test (a hook fault would refuse every publish).\",\n      \"line\": 282\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Memory is fine (12 GB free); the error was the `/mnt/d` drive refusing a folder listing, a known flake there. Moving the plant harness to the local disk.\",\n      \"line\": 230\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the publish door is unjammed and the item is closed.\",\n      \"line\": 356\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 95,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Unjamming the publish door queue\",\n    \"Fixing four red pipeline tests\",\n    \"Door-free ledger close publishes\",\n    \"Test selection via file read records\",\n    \"Speeding up slowest authority selftest\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Measuring the live line now: two publishes hold the slots (one for 31 min), three wait; one \\\"ledger\\\" publish carries earlier unlanded code commits. Next I find each holder's log to time its steps.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My publish took a slot after 2785 s (46 min wait); its tree checks were 28 green in 25.4 s, and the pipeline checks are running now. Looking at the page's measuring script for fix 9.\",\n      \"line\": 268\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the publish door is unjammed and the item is closed.\",\n      \"line\": 356\n    }\n  ],\n  \"project_state\": \"The RimMandrake automated pipeline is running under heavy concurrent agent load with long publish queues, and this session unjammed the publish door by fixing four broken pipeline tests, letting ledger close publishes bypass slots, speeding up the slowest selftest, and introducing read-record test selection.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "722194d8f74cf3b4257db6610c010f969cd6975b31357731532af65f5c9c7b81",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Now the module `door_reads.py`: parse a record, store it with the blobs it read, and decide per test \"touched\", \"not touched\" or \"unknown\".",
+    "line": 194
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Before committing fix 7, one hooked run of all 243 tests with the final hook, to confirm it breaks no test (a hook fault would refuse every publish).",
+    "line": 282
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Memory is fine (12 GB free); the error was the `/mnt/d` drive refusing a folder listing, a known flake there. Moving the plant harness to the local disk.",
+    "line": 230
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the publish door is unjammed and the item is closed.",
+    "line": 356
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Unjamming the publish door queue",
+   "Fixing four red pipeline tests",
+   "Door-free ledger close publishes",
+   "Test selection via file read records",
+   "Speeding up slowest authority selftest"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Measuring the live line now: two publishes hold the slots (one for 31 min), three wait; one \"ledger\" publish carries earlier unlanded code commits. Next I find each holder's log to time its steps.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "My publish took a slot after 2785 s (46 min wait); its tree checks were 28 green in 25.4 s, and the pipeline checks are running now. Looking at the page's measuring script for fix 9.",
+    "line": 268
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the publish door is unjammed and the item is closed.",
+    "line": 356
+   }
+  ],
+  "project_state": "The RimMandrake automated pipeline is running under heavy concurrent agent load with long publish queues, and this session unjammed the publish door by fixing four broken pipeline tests, letting ledger close publishes bypass slots, speeding up the slowest selftest, and introducing read-record test selection."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:54:03-0800",
+ "seconds": 71.5,
+ "state": "good"
+}

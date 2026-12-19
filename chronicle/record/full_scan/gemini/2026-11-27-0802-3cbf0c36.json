@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0802-3cbf0c36",
+ "record_path": "conversations/2026-11-27-0802-3cbf0c36.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:21:49-0800",
+   "seconds": 68.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0d08b146ae7f29bce709e27854b89e4ff8e2668598e41b32a210affa0088f323",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"You may want to decide at the sitting whether the slider above 100% should lift that cap.\",\n   \"line\": 152\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"ArchBig was busy with another run, so I built it on ArchSmall with the same 20-mod list and copied it to ArchBig at 12:52 AM (identical copy).\",\n   \"line\": 149\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"8. **A failed first attempt:** on my first attempt, the Forge's boiling rain arrived about 7000 ticks after the load and downed 11 of 15 colonists, one of whom died. I threw that state away and rebuilt from the original save, using only 3531 ticks of clock.\",\n   \"line\": 156\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, the new keeper save has animals that dash between shade patches, and I watched them do it. It replaces `DIRECT_SUN_TUNING_SITTING_20261126` for your tuning sitting.\",\n   \"line\": 145\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"shade-dashing animals in tuning save\",\n  \"direct-sun dash field and slider\",\n  \"ArchSmall mod deployment and save staging\",\n  \"Bulloo homing versus shade-hop bug\",\n  \"boiling rain rebuild and live verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the new keeper save has animals that dash between shade patches, and I watched them do it. It replaces `DIRECT_SUN_TUNING_SITTING_20261126` for your tuning sitting.\",\n   \"line\": 145\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"2. **The dash I read, from each animal's current job and cell:** Dromedary60349 started a shade dash at tick 17588 from rock shade at (170,76). It landed in the shade tent at (182,70) at tick 17837. Two iguanas made the reverse dash at ticks 18258–18797.\",\n   \"line\": 148\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"8. **A failed first attempt:** on my first attempt, the Forge's boiling rain arrived about 7000 ticks after the load and downed 11 of 15 colonists, one of whom died. I threw that state away and rebuilt from the original save, using only 3531 ticks of clock.\",\n   \"line\": 156\n  }\n ],\n \"project_state\": \"The direct-sun shade-dashing mechanic is working in live RimWorld gameplay and a new keeper save with a multi-gap dash field is ready for Lukas's tuning sitting, with a Bulloo homing-versus-shade-hop bug filed and an open question on whether slider settings above 100% should lift the 24-cell dash cap.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c1e9e194afc0e8194c882d9c5c73c1bec30a0e8f2ba38a14ed742f9394e01d3e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "You may want to decide at the sitting whether the slider above 100% should lift that cap.",
+    "line": 152
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "ArchBig was busy with another run, so I built it on ArchSmall with the same 20-mod list and copied it to ArchBig at 12:52 AM (identical copy).",
+    "line": 149
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "8. **A failed first attempt:** on my first attempt, the Forge's boiling rain arrived about 7000 ticks after the load and downed 11 of 15 colonists, one of whom died. I threw that state away and rebuilt from the original save, using only 3531 ticks of clock.",
+    "line": 156
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the new keeper save has animals that dash between shade patches, and I watched them do it. It replaces `DIRECT_SUN_TUNING_SITTING_20261126` for your tuning sitting.",
+    "line": 145
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "shade-dashing animals in tuning save",
+   "direct-sun dash field and slider",
+   "ArchSmall mod deployment and save staging",
+   "Bulloo homing versus shade-hop bug",
+   "boiling rain rebuild and live verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the new keeper save has animals that dash between shade patches, and I watched them do it. It replaces `DIRECT_SUN_TUNING_SITTING_20261126` for your tuning sitting.",
+    "line": 145
+   },
+   {
+    "who": "agent",
+    "text": "2. **The dash I read, from each animal's current job and cell:** Dromedary60349 started a shade dash at tick 17588 from rock shade at (170,76). It landed in the shade tent at (182,70) at tick 17837. Two iguanas made the reverse dash at ticks 18258–18797.",
+    "line": 148
+   },
+   {
+    "who": "agent",
+    "text": "8. **A failed first attempt:** on my first attempt, the Forge's boiling rain arrived about 7000 ticks after the load and downed 11 of 15 colonists, one of whom died. I threw that state away and rebuilt from the original save, using only 3531 ticks of clock.",
+    "line": 156
+   }
+  ],
+  "project_state": "The direct-sun shade-dashing mechanic is working in live RimWorld gameplay and a new keeper save with a multi-gap dash field is ready for Lukas's tuning sitting, with a Bulloo homing-versus-shade-hop bug filed and an open question on whether slider settings above 100% should lift the 24-cell dash cap."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:21:49-0800",
+ "seconds": 68.5,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1823-65b68e9e",
+ "record_path": "conversations/2026-11-26-1823-65b68e9e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:37:15-0800",
+   "seconds": 64.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "753bbf57917558dc22eaa383ec03efadd823c1b96e9b4f9f150094f20fb9fbdf",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Stillsand is held by the owner, so I recorded it in the Stillsand design (commit 3fcf029038), not in the defs.\", \"line\": 79},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Running the label-collision check for the second ticket; the default dump is stale, so I'm locating a current one.\", \"line\": 35},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The run is done: both tickets in the naming bundle had already been settled or overtaken by later work, so I fixed nothing. One ticket is closed and one is dropped, and every step is published.\", \"line\": 75}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"shipping name candidates audit\",\n  \"creature label collision check\",\n  \"def database rebuild from dump\",\n  \"stale ticket triage and closure\",\n  \"design doc notes and bundle publish\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Running the label-collision check for the second ticket; the default dump is stale, so I'm locating a current one.\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The run is done: both tickets in the naming bundle had already been settled or overtaken by later work, so I fixed nothing. One ticket is closed and one is dropped, and every step is published.\",\n   \"line\": 75\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The lesson: a later def move can undo an owner's label ruling without anyone seeing it, so run the collision check before you move or rename a cast creature.\",\n   \"line\": 84\n  }\n ],\n \"project_state\": \"The project's autonomous detached-helper pipeline is auditing and cleaning up older naming tickets against prior owner rulings and current def dumps, finding that most label collisions are already resolved while four remaining creature-label duplicates need targeted follow-up under biome ownership rules.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d8fc122537b6e64aece321fad0a2a8d83ac72ca72f4b4e3d234c631f3b1d9797",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Stillsand is held by the owner, so I recorded it in the Stillsand design (commit 3fcf029038), not in the defs.",
+    "line": 79
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Running the label-collision check for the second ticket; the default dump is stale, so I'm locating a current one.",
+    "line": 35
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The run is done: both tickets in the naming bundle had already been settled or overtaken by later work, so I fixed nothing. One ticket is closed and one is dropped, and every step is published.",
+    "line": 75
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 55,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "shipping name candidates audit",
+   "creature label collision check",
+   "def database rebuild from dump",
+   "stale ticket triage and closure",
+   "design doc notes and bundle publish"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Running the label-collision check for the second ticket; the default dump is stale, so I'm locating a current one.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "The run is done: both tickets in the naming bundle had already been settled or overtaken by later work, so I fixed nothing. One ticket is closed and one is dropped, and every step is published.",
+    "line": 75
+   },
+   {
+    "who": "agent",
+    "text": "The lesson: a later def move can undo an owner's label ruling without anyone seeing it, so run the collision check before you move or rename a cast creature.",
+    "line": 84
+   }
+  ],
+  "project_state": "The project's autonomous detached-helper pipeline is auditing and cleaning up older naming tickets against prior owner rulings and current def dumps, finding that most label collisions are already resolved while four remaining creature-label duplicates need targeted follow-up under biome ownership rules."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:37:15-0800",
+ "seconds": 64.7,
+ "state": "good"
+}

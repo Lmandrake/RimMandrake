@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0643-93e83f9e",
+ "record_path": "conversations/2026-11-27-0643-93e83f9e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:15:08-0800",
+   "seconds": 64.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cb25cc247a2afb5124254a414c383b6e6f59a2510f9d1bf9de0501186cbb874d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"E's frame got finished while the builders were undrafted during the long run. Rebuilding E: fresh wreck, blueprint, half-build, then freeze.\", \"line\": 220},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A fire broke out and the frame got finished again. Pausing to find the fire and why drafts don't hold.\", \"line\": 235},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I staged the Wrecked Machines first look on ArchSmall. All six stations are built and captured, I looked at every capture, and the keeper save is written. The item has the `READY TO SHOW:` note and waits until 2026-12-03.\", \"line\": 323}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Wrecked Machines live-review staging\",\n  \"in-game mod testing on ArchSmall\",\n  \"RimBridge automation and off-screen captures\",\n  \"Research Reinvented wreck study testing\",\n  \"keeper save and staging lessons\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The wreck's right-click says: \\\"Cannot analyse wrecked automated smelter: Need a research kit capable of analysis\\\". Finding the Research Reinvented kit to give the researcher.\", \"line\": 195},\n  {\"who\": \"agent\", \"text\": \"A fire broke out and the frame got finished again. Pausing to find the fire and why drafts don't hold.\", \"line\": 235},\n  {\"who\": \"agent\", \"text\": \"I staged the Wrecked Machines first look on ArchSmall. All six stations are built and captured, I looked at every capture, and the keeper save is written. The item has the `READY TO SHOW:` note and waits until 2026-12-03.\", \"line\": 323}\n ],\n \"project_state\": \"The Wrecked Machines mod loads without exceptions on a 16-mod test list and now has a staged first-look save and 18 captures ready for Lukas to review, with several art, power-icon, and build-menu faults noted alongside a working detached staging pipeline.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e2982c555a9db2abf98106e8e8f0f79e916ac77f8f2a6c4db8cbf5193bbbe7c7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "E's frame got finished while the builders were undrafted during the long run. Rebuilding E: fresh wreck, blueprint, half-build, then freeze.",
+    "line": 220
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A fire broke out and the frame got finished again. Pausing to find the fire and why drafts don't hold.",
+    "line": 235
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I staged the Wrecked Machines first look on ArchSmall. All six stations are built and captured, I looked at every capture, and the keeper save is written. The item has the `READY TO SHOW:` note and waits until 2026-12-03.",
+    "line": 323
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wrecked Machines live-review staging",
+   "in-game mod testing on ArchSmall",
+   "RimBridge automation and off-screen captures",
+   "Research Reinvented wreck study testing",
+   "keeper save and staging lessons"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The wreck's right-click says: \"Cannot analyse wrecked automated smelter: Need a research kit capable of analysis\". Finding the Research Reinvented kit to give the researcher.",
+    "line": 195
+   },
+   {
+    "who": "agent",
+    "text": "A fire broke out and the frame got finished again. Pausing to find the fire and why drafts don't hold.",
+    "line": 235
+   },
+   {
+    "who": "agent",
+    "text": "I staged the Wrecked Machines first look on ArchSmall. All six stations are built and captured, I looked at every capture, and the keeper save is written. The item has the `READY TO SHOW:` note and waits until 2026-12-03.",
+    "line": 323
+   }
+  ],
+  "project_state": "The Wrecked Machines mod loads without exceptions on a 16-mod test list and now has a staged first-look save and 18 captures ready for Lukas to review, with several art, power-icon, and build-menu faults noted alongside a working detached staging pipeline."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:15:08-0800",
+ "seconds": 64.1,
+ "state": "good"
+}

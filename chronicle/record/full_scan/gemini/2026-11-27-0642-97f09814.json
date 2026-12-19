@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0642-97f09814",
+ "record_path": "conversations/2026-11-27-0642-97f09814.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:14:06-0800",
+   "seconds": 62.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a19a66dae0d8200a2859e16f0712eb04a3205fb133b739cdfa7ffa3bb693492d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Building part 2 now: the judge-route launch in the ticket lane, with a program old-work pre-check. Checking how a Shape split is written.\", \"line\": 36},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Two refusals: the could-not-look lint flags `_games` returning `None` from an `except`, and another run changed `selftest_list_dispatch.py` on origin/main in the meantime. Fixing both.\", \"line\": 113},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The item is closed at `b01a519b77`: all eight parts are published, and the ticket lane now starts a judge by itself. The close was refused once, because `rm-list-dispatch.timer` had not fired since my commit. It passed after the timer ran.\", \"line\": 168}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ticket lane judge launcher\",\n  \"Pipeline selftests and mutation checks\",\n  \"Publish lint and merge fixes\",\n  \"Real-state tick verification\",\n  \"Closing pipeline repair item\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Green (all promises pass). Planting two faults to confirm the new checks can go red.\",\n   \"line\": 71\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Two refusals: the could-not-look lint flags `_games` returning `None` from an `except`, and another run changed `selftest_list_dispatch.py` on origin/main in the meantime. Fixing both.\",\n   \"line\": 113\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The item is closed at `b01a519b77`: all eight parts are published, and the ticket lane now starts a judge by itself. The close was refused once, because `rm-list-dispatch.timer` had not fired since my commit. It passed after the timer ran.\",\n   \"line\": 168\n  }\n ],\n \"project_state\": \"The RimMandrake automation pipeline is running under heavy machine load with multiple concurrent jobs, has just closed an eight-part repair item enabling automatic judge launches on real tickets, and still has 11 open asks waiting on the owner plus several standing offs without end conditions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "533109985197a76e5669499b1ac515f10c2f67d9d3c3f64656e7b6e7b8342ce7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Building part 2 now: the judge-route launch in the ticket lane, with a program old-work pre-check. Checking how a Shape split is written.",
+    "line": 36
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two refusals: the could-not-look lint flags `_games` returning `None` from an `except`, and another run changed `selftest_list_dispatch.py` on origin/main in the meantime. Fixing both.",
+    "line": 113
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The item is closed at `b01a519b77`: all eight parts are published, and the ticket lane now starts a judge by itself. The close was refused once, because `rm-list-dispatch.timer` had not fired since my commit. It passed after the timer ran.",
+    "line": 168
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ticket lane judge launcher",
+   "Pipeline selftests and mutation checks",
+   "Publish lint and merge fixes",
+   "Real-state tick verification",
+   "Closing pipeline repair item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Green (all promises pass). Planting two faults to confirm the new checks can go red.",
+    "line": 71
+   },
+   {
+    "who": "agent",
+    "text": "Two refusals: the could-not-look lint flags `_games` returning `None` from an `except`, and another run changed `selftest_list_dispatch.py` on origin/main in the meantime. Fixing both.",
+    "line": 113
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed at `b01a519b77`: all eight parts are published, and the ticket lane now starts a judge by itself. The close was refused once, because `rm-list-dispatch.timer` had not fired since my commit. It passed after the timer ran.",
+    "line": 168
+   }
+  ],
+  "project_state": "The RimMandrake automation pipeline is running under heavy machine load with multiple concurrent jobs, has just closed an eight-part repair item enabling automatic judge launches on real tickets, and still has 11 open asks waiting on the owner plus several standing offs without end conditions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:14:06-0800",
+ "seconds": 62.4,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2050-b6b5d709",
+ "record_path": "conversations/2026-11-26-2050-b6b5d709.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:50:54-0800",
+   "seconds": 66.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fda2637aa121d80d15ec6c9db4259f2a189e94050a68464b6de882c61170c930",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Published `345d6d4a83`. This exposed a pipeline fault: in a slim helper clone, `next-version` sets aside the old evidence but leaves its media behind. Writing a test first, then the fix.\",\n      \"line\": 262\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The selftest pushed a fake lease onto Gimme Some Slack's real mod ledger on origin/main. Someone fixed this once already (`ca4c2668a2`); checking whether my clone predated that fix.\",\n      \"line\": 338\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, Pyrelands 0.2.0 is open and locked on your two scope cards, and the pipeline has taken it at Preflight. I closed the item; everything is on origin/main and the clone has nothing left uncommitted.\",\n      \"line\": 416\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Opening Pyrelands 0.2.0 version\",\n    \"Pyrelands 0.2.0 scope and bars\",\n    \"Slim clone next-version media bugfix\",\n    \"Reverting selftest fake ledger lease\",\n    \"Pyrelands 0.2.0 Preflight readiness check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Published `345d6d4a83`. This exposed a pipeline fault: in a slim helper clone, `next-version` sets aside the old evidence but leaves its media behind. Writing a test first, then the fix.\",\n      \"line\": 262\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The selftest pushed a fake lease onto Gimme Some Slack's real mod ledger on origin/main. Someone fixed this once already (`ca4c2668a2`); checking whether my clone predated that fix.\",\n      \"line\": 338\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, Pyrelands 0.2.0 is open and locked on your two scope cards, and the pipeline has taken it at Preflight. I closed the item; everything is on origin/main and the clone has nothing left uncommitted.\",\n      \"line\": 416\n    }\n  ],\n  \"project_state\": \"Pyrelands has moved from 0.1.0 to 0.2.0 at Preflight (Stage 2) with its scope locked on Lukas's two cards and readiness marked READY, while an autonomous multi-agent pipeline operates under heavy publish-queue load alongside other mods like Gimme Some Slack and FlowWorks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "31eafed0c5251e59c02945c2547023f6ea7c659665dfdb0795bcb57da0e47e4c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Published `345d6d4a83`. This exposed a pipeline fault: in a slim helper clone, `next-version` sets aside the old evidence but leaves its media behind. Writing a test first, then the fix.",
+    "line": 262
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The selftest pushed a fake lease onto Gimme Some Slack's real mod ledger on origin/main. Someone fixed this once already (`ca4c2668a2`); checking whether my clone predated that fix.",
+    "line": 338
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, Pyrelands 0.2.0 is open and locked on your two scope cards, and the pipeline has taken it at Preflight. I closed the item; everything is on origin/main and the clone has nothing left uncommitted.",
+    "line": 416
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Opening Pyrelands 0.2.0 version",
+   "Pyrelands 0.2.0 scope and bars",
+   "Slim clone next-version media bugfix",
+   "Reverting selftest fake ledger lease",
+   "Pyrelands 0.2.0 Preflight readiness check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Published `345d6d4a83`. This exposed a pipeline fault: in a slim helper clone, `next-version` sets aside the old evidence but leaves its media behind. Writing a test first, then the fix.",
+    "line": 262
+   },
+   {
+    "who": "agent",
+    "text": "The selftest pushed a fake lease onto Gimme Some Slack's real mod ledger on origin/main. Someone fixed this once already (`ca4c2668a2`); checking whether my clone predated that fix.",
+    "line": 338
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, Pyrelands 0.2.0 is open and locked on your two scope cards, and the pipeline has taken it at Preflight. I closed the item; everything is on origin/main and the clone has nothing left uncommitted.",
+    "line": 416
+   }
+  ],
+  "project_state": "Pyrelands has moved from 0.1.0 to 0.2.0 at Preflight (Stage 2) with its scope locked on Lukas's two cards and readiness marked READY, while an autonomous multi-agent pipeline operates under heavy publish-queue load alongside other mods like Gimme Some Slack and FlowWorks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:50:54-0800",
+ "seconds": 66.9,
+ "state": "good"
+}

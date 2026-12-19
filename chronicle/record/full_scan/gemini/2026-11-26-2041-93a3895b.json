@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2041-93a3895b",
+ "record_path": "conversations/2026-11-26-2041-93a3895b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:48:51-0800",
+   "seconds": 66.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ae19341e8ae40b34255299003ecb8c29688e9c7f843aee92013708aa53d4d7ec",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"Writing the staged proof mode now (paint, two zooms, restore, record), plus a `--verdict` reader the ticket's outcome check can run safely offline.\", \"line\": 62},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"All three planted faults turn the selftest red. Now I'm removing the older duplicate proof `live_world_decals.py`, fixing the doc pointers to it, and updating the criteria text.\", \"line\": 86},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish queue is long, and my 25-minute timeout cut the publish while it waited. Running it again under `waitalive`.\", \"line\": 278},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The world-decals ticket, the bundle's only member, is now closed as done. Its last open criterion, the live check A1, passed on ArchBig at commit `879fe8115e`.\", \"line\": 298}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"world decals staged live proof\",\n  \"Baroque Biomes mod deployment\",\n  \"Codex code review fix\",\n  \"ArchSmall and ArchBig game locks\",\n  \"ticket closure and publish queue\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Writing the staged proof mode now (paint, two zooms, restore, record), plus a `--verdict` reader the ticket's outcome check can run safely offline.\", \"line\": 62},\n  {\"who\": \"agent\", \"text\": \"Both holders are other bundles' live runs. I'll wait in the foreground for the ArchSmall holder to end, up to 50 minutes. That limit is a hang guard against a holder that never ends.\", \"line\": 254},\n  {\"who\": \"agent\", \"text\": \"The world-decals ticket, the bundle's only member, is now closed as done. Its last open criterion, the live check A1, passed on ArchBig at commit `879fe8115e`.\", \"line\": 298}\n ],\n \"project_state\": \"Multiple detached agent bundles were running concurrently against shared RimWorld test instances and a busy publish queue, while the world-decals feature was already built in the Baroque Biomes mod and this session added its staged live proof to pass criterion A1 and close the ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "16cb744ec653b78598b90216996a66307be6b82600e879c857379ca38f730726",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Writing the staged proof mode now (paint, two zooms, restore, record), plus a `--verdict` reader the ticket's outcome check can run safely offline.",
+    "line": 62
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All three planted faults turn the selftest red. Now I'm removing the older duplicate proof `live_world_decals.py`, fixing the doc pointers to it, and updating the criteria text.",
+    "line": 86
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish queue is long, and my 25-minute timeout cut the publish while it waited. Running it again under `waitalive`.",
+    "line": 278
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The world-decals ticket, the bundle's only member, is now closed as done. Its last open criterion, the live check A1, passed on ArchBig at commit `879fe8115e`.",
+    "line": 298
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "world decals staged live proof",
+   "Baroque Biomes mod deployment",
+   "Codex code review fix",
+   "ArchSmall and ArchBig game locks",
+   "ticket closure and publish queue"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the staged proof mode now (paint, two zooms, restore, record), plus a `--verdict` reader the ticket's outcome check can run safely offline.",
+    "line": 62
+   },
+   {
+    "who": "agent",
+    "text": "Both holders are other bundles' live runs. I'll wait in the foreground for the ArchSmall holder to end, up to 50 minutes. That limit is a hang guard against a holder that never ends.",
+    "line": 254
+   },
+   {
+    "who": "agent",
+    "text": "The world-decals ticket, the bundle's only member, is now closed as done. Its last open criterion, the live check A1, passed on ArchBig at commit `879fe8115e`.",
+    "line": 298
+   }
+  ],
+  "project_state": "Multiple detached agent bundles were running concurrently against shared RimWorld test instances and a busy publish queue, while the world-decals feature was already built in the Baroque Biomes mod and this session added its staged live proof to pass criterion A1 and close the ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:48:51-0800",
+ "seconds": 66.6,
+ "state": "good"
+}

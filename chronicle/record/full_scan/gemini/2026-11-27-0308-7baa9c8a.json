@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0308-7baa9c8a",
+ "record_path": "conversations/2026-11-27-0308-7baa9c8a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:04:14-0800",
+   "seconds": 65.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bfdac3dcc23094ad1cee999994599d23209c940150221ec4ad8f6ab647f65322",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Record written; fixing two counts I got wrong, then validating it with the launcher's own check.\",\n   \"line\": 753\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- My first publish had a 10-minute limit and was stopped while still queued at the publish door. The second, with a 2-hour limit, landed after about 12 minutes.\",\n   \"line\": 811\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"Stage 0 (Read) of the WreckedMachines concept is done and landed: `PUBLISHED d67be9f9cc`, and `designer_stage.py check` reads `result.json would be accepted` [measured, 7:47 PM PST].\",\n   \"line\": 786\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 55,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"WreckedMachines stage 0 grounding\",\n  \"mod capability inventory and audit\",\n  \"owner rulings ledger recording\",\n  \"vanilla study mechanism feasibility\",\n  \"publish door retry and landing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1795748853]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Stage 0 (Read) of the WreckedMachines concept is done and landed: `PUBLISHED d67be9f9cc`, and `designer_stage.py check` reads `result.json would be accepted` [measured, 7:47 PM PST].\",\n   \"line\": 786\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. There is no way in: nothing places a wreck and nothing yields an Ancient Component, so the ladder starts only at a menu-built \\\"wreck\\\" for 30 steel and stops at Kludged.\",\n   \"line\": 798\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- My first publish had a 10-minute limit and was stopped while still queued at the publish door. The second, with a 2-hour limit, landed after about 12 minutes.\",\n   \"line\": 811\n  }\n ],\n \"project_state\": \"The RimFlow automated Designer pipeline completed and published Stage 0 grounding for the WreckedMachines mod—inventorying 12 built and 6 unbuilt capabilities, recording 12 older owner rulings, and drafting asks and failure modes—leaving the concept ready for Stages 1 and 2.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f39d4356a8ea39606a42f485bd124edc935f866b6d84450dbebd2ddc46ed3a59",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Record written; fixing two counts I got wrong, then validating it with the launcher's own check.",
+    "line": 753
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- My first publish had a 10-minute limit and was stopped while still queued at the publish door. The second, with a 2-hour limit, landed after about 12 minutes.",
+    "line": 811
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Stage 0 (Read) of the WreckedMachines concept is done and landed: `PUBLISHED d67be9f9cc`, and `designer_stage.py check` reads `result.json would be accepted` [measured, 7:47 PM PST].",
+    "line": 786
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 55,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines stage 0 grounding",
+   "mod capability inventory and audit",
+   "owner rulings ledger recording",
+   "vanilla study mechanism feasibility",
+   "publish door retry and landing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1795748853]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Stage 0 (Read) of the WreckedMachines concept is done and landed: `PUBLISHED d67be9f9cc`, and `designer_stage.py check` reads `result.json would be accepted` [measured, 7:47 PM PST].",
+    "line": 786
+   },
+   {
+    "who": "agent",
+    "text": "1. There is no way in: nothing places a wreck and nothing yields an Ancient Component, so the ladder starts only at a menu-built \"wreck\" for 30 steel and stops at Kludged.",
+    "line": 798
+   },
+   {
+    "who": "agent",
+    "text": "- My first publish had a 10-minute limit and was stopped while still queued at the publish door. The second, with a 2-hour limit, landed after about 12 minutes.",
+    "line": 811
+   }
+  ],
+  "project_state": "The RimFlow automated Designer pipeline completed and published Stage 0 grounding for the WreckedMachines mod—inventorying 12 built and 6 unbuilt capabilities, recording 12 older owner rulings, and drafting asks and failure modes—leaving the concept ready for Stages 1 and 2."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:04:14-0800",
+ "seconds": 65.4,
+ "state": "good"
+}

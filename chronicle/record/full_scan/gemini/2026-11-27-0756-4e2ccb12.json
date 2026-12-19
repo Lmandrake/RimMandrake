@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0756-4e2ccb12",
+ "record_path": "conversations/2026-11-27-0756-4e2ccb12.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:20:06-0800",
+   "seconds": 92.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d45dd4630734f2752de3c42ec77886bd1a41892b8feef2e5a3fbc9e1692100a2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"There is a chaotic butterfly flying effect that is likely a much better fit to what such a creature would do than an orderly flapping motion. Try that please.\",\n      \"line\": 276\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **What I did by hand at 12:51 AM PST:** I switched automatic repacking off in that clone and killed the repack process. The tick's memory fell from 1 GB to 92 MB at once.\",\n      \"line\": 426\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Most of the graphic stays precisely the same. It's... absolutely bizarre. I think I need to help you with this one, since the creature doesn't resemble anything with wings at all.\",\n      \"line\": 276\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- The last four ticks took 19 to 27 seconds each, with no swap. Before tonight's stall they took 0.5 to 2.6 minutes.\",\n      \"line\": 929\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor overnight pipeline operations\",\n    \"Skinflap flight test and butterfly flutter\",\n    \"Direct Sun shade-dashing tuning save\",\n    \"Pipeline tick repack stall fix\",\n    \"Designer launch failure and alarm fixes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I am back at the keyboard for another 20 minutes or so. Are there any walks we could complete together soon?\",\n    \"line\": 146\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"It's... absolutely bizarre. I think I need to help you with this one, since the creature doesn't resemble anything with wings at all. There is a chaotic butterfly flying effect that is likely a much better fit to what such a creature would do than an orderly flapping motion.\",\n      \"line\": 276\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **That explanation is wrong.** I parsed the list myself: all five expansions are active on it. [measured] So why a Royalty research project fails to resolve is unknown.\",\n      \"line\": 804\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the Dispatcher asked to restart this window and was held by my log watch. I wrote the state for the next window, stopped the watch at 2:50 AM PST, and this window now restarts fresh. Nothing needs you tonight.\",\n      \"line\": 980\n    }\n  ],\n  \"project_state\": \"The RimWorld mod project was running an active multi-agent overnight pipeline across two test games (ArchBig and ArchSmall), resolving several operational pipeline and sync faults while iterating on creature flight animations, Direct Sun shade-dashing saves, FlowWorks features, world-map art, and Wrecked Machines design for Lukas's upcoming review sittings.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "91abf2bca6b127689c767cd11ba62e4e83a7b9fa78f29769f4ae039a1e094c21",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "There is a chaotic butterfly flying effect that is likely a much better fit to what such a creature would do than an orderly flapping motion. Try that please.",
+    "line": 276
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **What I did by hand at 12:51 AM PST:** I switched automatic repacking off in that clone and killed the repack process. The tick's memory fell from 1 GB to 92 MB at once.",
+    "line": 426
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Most of the graphic stays precisely the same. It's... absolutely bizarre. I think I need to help you with this one, since the creature doesn't resemble anything with wings at all.",
+    "line": 276
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- The last four ticks took 19 to 27 seconds each, with no swap. Before tonight's stall they took 0.5 to 2.6 minutes.",
+    "line": 929
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 30,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor overnight pipeline operations",
+   "Skinflap flight test and butterfly flutter",
+   "Direct Sun shade-dashing tuning save",
+   "Pipeline tick repack stall fix",
+   "Designer launch failure and alarm fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am back at the keyboard for another 20 minutes or so. Are there any walks we could complete together soon?",
+   "line": 146
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "It's... absolutely bizarre. I think I need to help you with this one, since the creature doesn't resemble anything with wings at all. There is a chaotic butterfly flying effect that is likely a much better fit to what such a creature would do than an orderly flapping motion.",
+    "line": 276
+   },
+   {
+    "who": "agent",
+    "text": "- **That explanation is wrong.** I parsed the list myself: all five expansions are active on it. [measured] So why a Royalty research project fails to resolve is unknown.",
+    "line": 804
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Dispatcher asked to restart this window and was held by my log watch. I wrote the state for the next window, stopped the watch at 2:50 AM PST, and this window now restarts fresh. Nothing needs you tonight.",
+    "line": 980
+   }
+  ],
+  "project_state": "The RimWorld mod project was running an active multi-agent overnight pipeline across two test games (ArchBig and ArchSmall), resolving several operational pipeline and sync faults while iterating on creature flight animations, Direct Sun shade-dashing saves, FlowWorks features, world-map art, and Wrecked Machines design for Lukas's upcoming review sittings."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:20:06-0800",
+ "seconds": 92.7,
+ "state": "good"
+}

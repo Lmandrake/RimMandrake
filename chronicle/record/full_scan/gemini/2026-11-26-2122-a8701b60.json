@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2122-a8701b60",
+ "record_path": "conversations/2026-11-26-2122-a8701b60.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:52:52-0800",
+   "seconds": 68.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1cf22a3fd5ab622081c0ca643123ff11c4a3a577fbe0f3df0c492d029a482e29",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The work of the first, stopped run was lost when the clone was recreated, so I rebuilt all of it. I also fixed a stray old page name in a code comment that had been failing one test.\", \"line\": 555},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The clone was recreated: my earlier commits are gone, so I rebuild from scratch on the new brief. Claiming first.\", \"line\": 338},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the Pre-Design Concepts store is built, published, and the item is closed.\", \"line\": 537}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pre-Design Concepts store\",\n  \"Maturation Pipeline status page\",\n  \"Weekly Conductor sweep\",\n  \"Detached worker rebuild after stop\",\n  \"Selftests and mutation checks\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are automated briefs from the launcher and Conductor, starting with 'You are a detached RimMandrake helper.'\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The clone was recreated: my earlier commits are gone, so I rebuild from scratch on the new brief. Claiming first.\", \"line\": 338},\n  {\"who\": \"agent\", \"text\": \"The publish is queued behind two other runs' tree checks (55 min so far, still alive); waiting on it again.\", \"line\": 466},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the Pre-Design Concepts store is built, published, and the item is closed.\", \"line\": 537}\n ],\n \"project_state\": \"The RimMandrake multi-agent pipeline (with Conductor, detached workers, rimflow ledger, status page, and weekly timers) is actively operating with about 787 open tickets and has just added the Pre-Design Concepts store and weekly review sweep ahead of a follow-up ticket scan.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3252da6d7b2ab34278e5d4695c197969ad15357104f11b3fc77c1176838bab4e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The work of the first, stopped run was lost when the clone was recreated, so I rebuilt all of it. I also fixed a stray old page name in a code comment that had been failing one test.",
+    "line": 555
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The clone was recreated: my earlier commits are gone, so I rebuild from scratch on the new brief. Claiming first.",
+    "line": 338
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the Pre-Design Concepts store is built, published, and the item is closed.",
+    "line": 537
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pre-Design Concepts store",
+   "Maturation Pipeline status page",
+   "Weekly Conductor sweep",
+   "Detached worker rebuild after stop",
+   "Selftests and mutation checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated briefs from the launcher and Conductor, starting with 'You are a detached RimMandrake helper.'",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The clone was recreated: my earlier commits are gone, so I rebuild from scratch on the new brief. Claiming first.",
+    "line": 338
+   },
+   {
+    "who": "agent",
+    "text": "The publish is queued behind two other runs' tree checks (55 min so far, still alive); waiting on it again.",
+    "line": 466
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Pre-Design Concepts store is built, published, and the item is closed.",
+    "line": 537
+   }
+  ],
+  "project_state": "The RimMandrake multi-agent pipeline (with Conductor, detached workers, rimflow ledger, status page, and weekly timers) is actively operating with about 787 open tickets and has just added the Pre-Design Concepts store and weekly review sweep ahead of a follow-up ticket scan."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:52:52-0800",
+ "seconds": 68.2,
+ "state": "good"
+}

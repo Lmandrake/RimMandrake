@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1719-0e67cffd",
+ "record_path": "conversations/2026-11-26-1719-0e67cffd.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:31:07-0800",
+   "seconds": 75.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cdf181130f0abd5d9daaf6ec7fbea09e922a504ef3100ab18749d99c96c3bfe4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Everything compiles (CB, Solar Mirrors, Long Shade, Forge, Terminal Biomes, Greentide, bridge). Now the mod tests that still assert the old heat kinds.\", \"line\": 151},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Both Archmagi games are now held by other runs; I'll record the live check as UNRUN with its command and retry later. First, spec 8: player-facing text must say \\\"Direct Sun\\\", never \\\"sun heat\\\".\", \"line\": 272},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"This run built Direct Sun as one model for every map, as the owner ruled on 2026-10-19: a pure function of the sun's geometry, with no per-biome sun. Three of the five tickets are closed, and the two tree-shade tickets go to the next run.\", \"line\": 306}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Direct Sun unified geometry model\",\n  \"biome hot air and plant tolerance\",\n  \"C# selftest rewrite and speedup\",\n  \"Direct Sun mod settings\",\n  \"detached ticket bundle handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The C# selftest now builds in under 2 minutes (was 14). One case was wrong in the test (the 70 °C cap hit it); fixing that.\", \"line\": 107},\n  {\"who\": \"agent\", \"text\": \"Context says SAVE AND RESTART. Writing the bundle state file for the next run, which takes the tree-shade group.\", \"line\": 298},\n  {\"who\": \"agent\", \"text\": \"This run built Direct Sun as one model for every map, as the owner ruled on 2026-10-19: a pure function of the sun's geometry, with no per-biome sun. Three of the five tickets are closed, and the two tree-shade tickets go to the next run.\", \"line\": 306}\n ],\n \"project_state\": \"The RimMandrake mod suite had just migrated to a unified geometry-based Direct Sun model across seven assemblies with passing offline and C# selftests, while live game verification, held-biome cleanups, and the two tree-shade tickets remained for subsequent automated runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f617e1606d4827a384ec9884c9a28ca2fa7ac3cbcea701741afc19a60f33fad9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Everything compiles (CB, Solar Mirrors, Long Shade, Forge, Terminal Biomes, Greentide, bridge). Now the mod tests that still assert the old heat kinds.",
+    "line": 151
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both Archmagi games are now held by other runs; I'll record the live check as UNRUN with its command and retry later. First, spec 8: player-facing text must say \"Direct Sun\", never \"sun heat\".",
+    "line": 272
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "This run built Direct Sun as one model for every map, as the owner ruled on 2026-10-19: a pure function of the sun's geometry, with no per-biome sun. Three of the five tickets are closed, and the two tree-shade tickets go to the next run.",
+    "line": 306
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 45,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Direct Sun unified geometry model",
+   "biome hot air and plant tolerance",
+   "C# selftest rewrite and speedup",
+   "Direct Sun mod settings",
+   "detached ticket bundle handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The C# selftest now builds in under 2 minutes (was 14). One case was wrong in the test (the 70 °C cap hit it); fixing that.",
+    "line": 107
+   },
+   {
+    "who": "agent",
+    "text": "Context says SAVE AND RESTART. Writing the bundle state file for the next run, which takes the tree-shade group.",
+    "line": 298
+   },
+   {
+    "who": "agent",
+    "text": "This run built Direct Sun as one model for every map, as the owner ruled on 2026-10-19: a pure function of the sun's geometry, with no per-biome sun. Three of the five tickets are closed, and the two tree-shade tickets go to the next run.",
+    "line": 306
+   }
+  ],
+  "project_state": "The RimMandrake mod suite had just migrated to a unified geometry-based Direct Sun model across seven assemblies with passing offline and C# selftests, while live game verification, held-biome cleanups, and the two tree-shade tickets remained for subsequent automated runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:31:07-0800",
+ "seconds": 75.0,
+ "state": "good"
+}

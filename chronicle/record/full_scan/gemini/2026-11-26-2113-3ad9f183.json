@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2113-3ad9f183",
+ "record_path": "conversations/2026-11-26-2113-3ad9f183.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:51:43-0800",
+   "seconds": 49.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5ee7209e544501a90d506e93954028714edbe6a158a49e78487fe8a7e5572861",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Red on the parent for exactly the reported reason (5 of 5 cancel checks; the keep-sha and Steve2 checks green). Now the fix.\", \"line\": 92},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The publish was killed by the harness's background limit before it printed anything. Checking what state it left.\", \"line\": 170},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Both SteveDesktop alarm tickets in work bundle WB-machine-SteveDesktop-20261126-210654 are closed, and everything is published (origin/main `787046537e`, 5:33 PM PST).\", \"line\": 260}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop alarm ticket triage\",\n  \"stale companion DLL job cancellation\",\n  \"testq fill_rank_declared polish fix\",\n  \"broken maturation dispatch selftest fix\",\n  \"publish guard verification and ticket closure\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The 11-25 ring was mostly our own delivery faults (stale companion DLL, ModsConfig refusals), not the host. Looking at why jobs still run with a stale companion.\",\n   \"line\": 58\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The publish was killed by the harness's background limit before it printed anything. Checking what state it left.\",\n   \"line\": 170\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both SteveDesktop alarm tickets in work bundle WB-machine-SteveDesktop-20261126-210654 are closed, and everything is published (origin/main `787046537e`, 5:33 PM PST).\",\n   \"line\": 260\n  }\n ],\n \"project_state\": \"The project is running an autonomous agent and test-queue pipeline (rimflow, testq, ops_watch, work bundles, and self-tested publish gates) against a SteveDesktop test host, with detached maintenance closing both SteveDesktop alarm tickets and landing fixes for stale companion delivery, filler polish, and a live-state selftest on main.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1abee58d4bedd73a88a18928ce289409ca3192f46e127ff5505f0607a76fbd46",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red on the parent for exactly the reported reason (5 of 5 cancel checks; the keep-sha and Steve2 checks green). Now the fix.",
+    "line": 92
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish was killed by the harness's background limit before it printed anything. Checking what state it left.",
+    "line": 170
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Both SteveDesktop alarm tickets in work bundle WB-machine-SteveDesktop-20261126-210654 are closed, and everything is published (origin/main `787046537e`, 5:33 PM PST).",
+    "line": 260
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop alarm ticket triage",
+   "stale companion DLL job cancellation",
+   "testq fill_rank_declared polish fix",
+   "broken maturation dispatch selftest fix",
+   "publish guard verification and ticket closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The 11-25 ring was mostly our own delivery faults (stale companion DLL, ModsConfig refusals), not the host. Looking at why jobs still run with a stale companion.",
+    "line": 58
+   },
+   {
+    "who": "agent",
+    "text": "The publish was killed by the harness's background limit before it printed anything. Checking what state it left.",
+    "line": 170
+   },
+   {
+    "who": "agent",
+    "text": "Both SteveDesktop alarm tickets in work bundle WB-machine-SteveDesktop-20261126-210654 are closed, and everything is published (origin/main `787046537e`, 5:33 PM PST).",
+    "line": 260
+   }
+  ],
+  "project_state": "The project is running an autonomous agent and test-queue pipeline (rimflow, testq, ops_watch, work bundles, and self-tested publish gates) against a SteveDesktop test host, with detached maintenance closing both SteveDesktop alarm tickets and landing fixes for stale companion delivery, filler polish, and a live-state selftest on main."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:51:43-0800",
+ "seconds": 49.6,
+ "state": "good"
+}

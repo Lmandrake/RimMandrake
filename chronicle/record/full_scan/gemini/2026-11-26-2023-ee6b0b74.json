@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2023-ee6b0b74",
+ "record_path": "conversations/2026-11-26-2023-ee6b0b74.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:43:50-0800",
+   "seconds": 77.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a8aa914d3a365352d0dd53b901149d8a96b3739c42f0268a60d6a3cf55f62f6a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Red seen (4 rows). Implementing the clamp, the refusal reason, and the phase timing.\", \"line\": 341},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The same three rows fail at the door twice while passing in this clone, so this is not a flake. Looking at what differs at the door.\", \"line\": 269},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"One Python command now stages a mod's walk on a named game with no model call. It is `src/RimMandrake/Utils/walk_stage.py`, and Gimme Some Slack's walk staged in 151 s on ArchSmall. The item is done: the pipeline closed it at `df77157b05` when its check held.\", \"line\": 397}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"one-call walk staging script\",\n  \"removing model calls from staging\",\n  \"live acceptance testing on ArchSmall\",\n  \"publish gate and selftest debugging\",\n  \"station capture map-edge clamping\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The only Lukas turn is a launcher brief written on the Conductor's order directing a detached helper to read RM_BRIEF.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Selftest green. Planting three faults in the stager to see the selftest go red.\", \"line\": 162},\n  {\"who\": \"agent\", \"text\": \"The same three rows fail at the door twice while passing in this clone, so this is not a flake. Looking at what differs at the door.\", \"line\": 269},\n  {\"who\": \"agent\", \"text\": \"One Python command now stages a mod's walk on a named game with no model call. It is `src/RimMandrake/Utils/walk_stage.py`, and Gimme Some Slack's walk staged in 151 s on ArchSmall. The item is done: the pipeline closed it at `df77157b05` when its check held.\", \"line\": 397}\n ],\n \"project_state\": \"The project runs a mature multi-agent RimMandrake pipeline with automated dispatch, publish gates, and live RimWorld test instances like ArchSmall for Gimme Some Slack, and has now landed a deterministic one-call Python walk stager that replaces slow model-driven staging.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fef0e184f8835e0d45bd22bffca519888e7999d2604e9aee2fb7da7a4ef753e7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Red seen (4 rows). Implementing the clamp, the refusal reason, and the phase timing.",
+    "line": 341
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The same three rows fail at the door twice while passing in this clone, so this is not a flake. Looking at what differs at the door.",
+    "line": 269
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "One Python command now stages a mod's walk on a named game with no model call. It is `src/RimMandrake/Utils/walk_stage.py`, and Gimme Some Slack's walk staged in 151 s on ArchSmall. The item is done: the pipeline closed it at `df77157b05` when its check held.",
+    "line": 397
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "one-call walk staging script",
+   "removing model calls from staging",
+   "live acceptance testing on ArchSmall",
+   "publish gate and selftest debugging",
+   "station capture map-edge clamping"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher brief written on the Conductor's order directing a detached helper to read RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Selftest green. Planting three faults in the stager to see the selftest go red.",
+    "line": 162
+   },
+   {
+    "who": "agent",
+    "text": "The same three rows fail at the door twice while passing in this clone, so this is not a flake. Looking at what differs at the door.",
+    "line": 269
+   },
+   {
+    "who": "agent",
+    "text": "One Python command now stages a mod's walk on a named game with no model call. It is `src/RimMandrake/Utils/walk_stage.py`, and Gimme Some Slack's walk staged in 151 s on ArchSmall. The item is done: the pipeline closed it at `df77157b05` when its check held.",
+    "line": 397
+   }
+  ],
+  "project_state": "The project runs a mature multi-agent RimMandrake pipeline with automated dispatch, publish gates, and live RimWorld test instances like ArchSmall for Gimme Some Slack, and has now landed a deterministic one-call Python walk stager that replaces slow model-driven staging."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:43:50-0800",
+ "seconds": 77.2,
+ "state": "good"
+}

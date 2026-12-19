@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1915-b1ae27df",
+ "record_path": "conversations/2026-11-26-1915-b1ae27df.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:39:20-0800",
+   "seconds": 72.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e5572a0ee02f0ea9d863880f7a2c2cd4d238f07e1833fed8d94104c7930561fd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Faster fire:** in 0.2.0, medium. A spark in grass takes hold, becomes a front you must answer the same day, and walks downwind faster than 0.1.0's. It stays a line, never a flood. A \\\"Fire pace\\\" slider goes in Mod Settings.\",\n   \"line\": 111\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Now marking the four draft bars in `record.json` as open questions, so no stage takes them as work before the owner answers.\",\n   \"line\": 68\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The claim is publishing (the queue is slow today). Meanwhile I'm reading the next-version list and the conversion list.\",\n   \"line\": 44\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"Mandrake, the Pyrelands 0.2.0 scope proposal is written and published at `ecd0ec65e0`. Nothing is opened or locked: Pyrelands stays at 0.1.0 until you answer. The item waits for the Conductor to bring you the page.\",\n   \"line\": 108\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 50,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands 0.2.0 scope proposal\",\n  \"Faster fire and roofed grass\",\n  \"Condition-based mechanic toggles\",\n  \"Killed run draft bar cleanup\",\n  \"Pipeline bar and wait gates\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The claim is publishing (the queue is slow today). Meanwhile I'm reading the next-version list and the conversion list.\",\n   \"line\": 44\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The wait gate wants the reason to name the owner's act or hold. His own words set a review hold on opening the version, so I'm restating the reason with that.\",\n   \"line\": 101\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the Pyrelands 0.2.0 scope proposal is written and published at `ecd0ec65e0`. Nothing is opened or locked: Pyrelands stays at 0.1.0 until you answer. The item waits for the Conductor to bring you the page.\",\n   \"line\": 108\n  }\n ],\n \"project_state\": \"Pyrelands 0.1.0 has passed and remains the active version while a detached pipeline agent has published a 0.2.0 scope proposal covering faster fire, visible roofed-grass death, smoke weather, and condition-based toggles, parked awaiting the owner's review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cc70a66ba0beced65d5401567090c8e2f2b6fad91cd9f7e2a53a2807b4b78b04",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Faster fire:** in 0.2.0, medium. A spark in grass takes hold, becomes a front you must answer the same day, and walks downwind faster than 0.1.0's. It stays a line, never a flood. A \"Fire pace\" slider goes in Mod Settings.",
+    "line": 111
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Now marking the four draft bars in `record.json` as open questions, so no stage takes them as work before the owner answers.",
+    "line": 68
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The claim is publishing (the queue is slow today). Meanwhile I'm reading the next-version list and the conversion list.",
+    "line": 44
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the Pyrelands 0.2.0 scope proposal is written and published at `ecd0ec65e0`. Nothing is opened or locked: Pyrelands stays at 0.1.0 until you answer. The item waits for the Conductor to bring you the page.",
+    "line": 108
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 50,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.2.0 scope proposal",
+   "Faster fire and roofed grass",
+   "Condition-based mechanic toggles",
+   "Killed run draft bar cleanup",
+   "Pipeline bar and wait gates"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The claim is publishing (the queue is slow today). Meanwhile I'm reading the next-version list and the conversion list.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "The wait gate wants the reason to name the owner's act or hold. His own words set a review hold on opening the version, so I'm restating the reason with that.",
+    "line": 101
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Pyrelands 0.2.0 scope proposal is written and published at `ecd0ec65e0`. Nothing is opened or locked: Pyrelands stays at 0.1.0 until you answer. The item waits for the Conductor to bring you the page.",
+    "line": 108
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 has passed and remains the active version while a detached pipeline agent has published a 0.2.0 scope proposal covering faster fire, visible roofed-grass death, smoke weather, and condition-based toggles, parked awaiting the owner's review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:39:20-0800",
+ "seconds": 72.1,
+ "state": "good"
+}

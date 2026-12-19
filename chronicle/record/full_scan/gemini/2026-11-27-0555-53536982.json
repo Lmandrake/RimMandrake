@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0555-53536982",
+ "record_path": "conversations/2026-11-27-0555-53536982.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:11:05-0800",
+   "seconds": 66.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7bc318a9b2f07d56f2b48967bc492b9a959991c72b243a51748c6ae952e96d78",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The home is set (published 7480ce3a). Last steps: a state note on the item and a lesson about the false temperature theory.\", \"line\": 52},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I gave SEA_DIVE_FLOOR_TERRAIN_1 to the DivingInteraction mod as its home and lifted its block.\", \"line\": 59}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"SEA_DIVE_FLOOR_TERRAIN_1 item triage\",\n    \"Pocket map temperature engine check\",\n    \"Lifting false dive test block\",\n    \"Assigning DivingInteraction mod home\",\n    \"Unexplained zero sea-floor plants\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The block is lifted (published ca323ef6). Now I'll give the item its mod's home, DivingInteraction.\",\n      \"line\": 43\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The engine source says otherwise (`Verse/MapTemperature.cs` lines 35 and 51): a pocket map takes its temperature from its generator's `pocketMapProperties.temperature`. So every dive floor is at 55 °C (Scald) or -110 °C (Chill), whatever tile the ship is on. I lifted the block (ca323ef629).\",\n      \"line\": 61\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Still open:** the zero plants seen on 2026-09-30 now have no known cause. The next step is to rerun `prove_sea_dive_floor.py TheScald TheChill` on any free game.\",\n      \"line\": 63\n    }\n  ],\n  \"project_state\": \"An automated detached helper triaged the SEA_DIVE_FLOOR_TERRAIN_1 work item into the DivingInteraction mod and lifted its false temperature block after checking RimWorld's pocket-map temperature code, leaving the unexplained zero sea-floor plants issue open for a live retest.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "67762f86bf422fe8f8e247fc2e62d72002c6c805ab8c645b23e8a4ee0f7e05b9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The home is set (published 7480ce3a). Last steps: a state note on the item and a lesson about the false temperature theory.",
+    "line": 52
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I gave SEA_DIVE_FLOOR_TERRAIN_1 to the DivingInteraction mod as its home and lifted its block.",
+    "line": 59
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "SEA_DIVE_FLOOR_TERRAIN_1 item triage",
+   "Pocket map temperature engine check",
+   "Lifting false dive test block",
+   "Assigning DivingInteraction mod home",
+   "Unexplained zero sea-floor plants"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The block is lifted (published ca323ef6). Now I'll give the item its mod's home, DivingInteraction.",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "The engine source says otherwise (`Verse/MapTemperature.cs` lines 35 and 51): a pocket map takes its temperature from its generator's `pocketMapProperties.temperature`. So every dive floor is at 55 °C (Scald) or -110 °C (Chill), whatever tile the ship is on. I lifted the block (ca323ef629).",
+    "line": 61
+   },
+   {
+    "who": "agent",
+    "text": "- **Still open:** the zero plants seen on 2026-09-30 now have no known cause. The next step is to rerun `prove_sea_dive_floor.py TheScald TheChill` on any free game.",
+    "line": 63
+   }
+  ],
+  "project_state": "An automated detached helper triaged the SEA_DIVE_FLOOR_TERRAIN_1 work item into the DivingInteraction mod and lifted its false temperature block after checking RimWorld's pocket-map temperature code, leaving the unexplained zero sea-floor plants issue open for a live retest."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:11:05-0800",
+ "seconds": 66.5,
+ "state": "good"
+}

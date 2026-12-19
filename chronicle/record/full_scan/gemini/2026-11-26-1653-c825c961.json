@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1653-c825c961",
+ "record_path": "conversations/2026-11-26-1653-c825c961.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:28:40-0800",
+   "seconds": 91.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6d63d5f065a22be949219c2b6bee320249b233dce1389c1e83f57d9d257a9391",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Items only, so a third generic primitive is needed: put an existing pawn into a holder through the engine's own accept path. Checking my context before committing to three bridge additions.\",\n   \"line\": 885\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- The new live check failed on the old build at 12:34 PST and the hook passed on the fix (`d29d149a00`) at 12:46. On that run the chunk moved one cell per interval from 133 to 127 and stopped beside the winch.\",\n   \"line\": 914\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"This run ends with two refusals still open. Both are my own set-down filings for `LAUNCH_HELD_COLONIST_WARNING_1` and `UTINNI_WORLDMAP_FLIGHT_ICON_1`. None of the three ways to resolve them is honest right now:\",\n   \"line\": 974\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"All five `ores_and_smelts` rows PASS, including the three smelt processes that could only read UNMEASURED on the old list. Pinning both reports so the outcome checks can read them in any clone.\",\n   \"line\": 610\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 50,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"game:ship ticket bundle triage\",\n  \"modcheck closure list fixes\",\n  \"ArchSmall live mod verification\",\n  \"salvage winch targeting bug fix\",\n  \"bridge targeter tool and filing gate\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All five `ores_and_smelts` rows PASS, including the three smelt processes that could only read UNMEASURED on the old list. Pinning both reports so the outcome checks can read them in any clone.\",\n   \"line\": 610\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Likely a real mod fault: for items, `CanTarget` also requires `def.isAutoAttackableMapObject` unless `mapObjectTargetsMustBeAutoAttackable` is false. Checking that field's default.\",\n   \"line\": 790\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"This run ends with two refusals still open. Both are my own set-down filings for `LAUNCH_HELD_COLONIST_WARNING_1` and `UTINNI_WORLDMAP_FLIGHT_ICON_1`. None of the three ways to resolve them is honest right now:\",\n   \"line\": 974\n  }\n ],\n \"project_state\": \"The project is running an automated multi-agent pipeline with live RimWorld test instances to burn down ship-related mod tickets, closing verified items and fixing real mod and harness faults while handing off unfinished work cleanly at context limits.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "412521091f73f326b8c4e5b44ec2fc5e6beb7ef5368eadc3c9521dc2c75e6000",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Items only, so a third generic primitive is needed: put an existing pawn into a holder through the engine's own accept path. Checking my context before committing to three bridge additions.",
+    "line": 885
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- The new live check failed on the old build at 12:34 PST and the hook passed on the fix (`d29d149a00`) at 12:46. On that run the chunk moved one cell per interval from 133 to 127 and stopped beside the winch.",
+    "line": 914
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "This run ends with two refusals still open. Both are my own set-down filings for `LAUNCH_HELD_COLONIST_WARNING_1` and `UTINNI_WORLDMAP_FLIGHT_ICON_1`. None of the three ways to resolve them is honest right now:",
+    "line": 974
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All five `ores_and_smelts` rows PASS, including the three smelt processes that could only read UNMEASURED on the old list. Pinning both reports so the outcome checks can read them in any clone.",
+    "line": 610
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 40,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "game:ship ticket bundle triage",
+   "modcheck closure list fixes",
+   "ArchSmall live mod verification",
+   "salvage winch targeting bug fix",
+   "bridge targeter tool and filing gate"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All five `ores_and_smelts` rows PASS, including the three smelt processes that could only read UNMEASURED on the old list. Pinning both reports so the outcome checks can read them in any clone.",
+    "line": 610
+   },
+   {
+    "who": "agent",
+    "text": "Likely a real mod fault: for items, `CanTarget` also requires `def.isAutoAttackableMapObject` unless `mapObjectTargetsMustBeAutoAttackable` is false. Checking that field's default.",
+    "line": 790
+   },
+   {
+    "who": "agent",
+    "text": "This run ends with two refusals still open. Both are my own set-down filings for `LAUNCH_HELD_COLONIST_WARNING_1` and `UTINNI_WORLDMAP_FLIGHT_ICON_1`. None of the three ways to resolve them is honest right now:",
+    "line": 974
+   }
+  ],
+  "project_state": "The project is running an automated multi-agent pipeline with live RimWorld test instances to burn down ship-related mod tickets, closing verified items and fixing real mod and harness faults while handing off unfinished work cleanly at context limits."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:28:40-0800",
+ "seconds": 91.3,
+ "state": "good"
+}

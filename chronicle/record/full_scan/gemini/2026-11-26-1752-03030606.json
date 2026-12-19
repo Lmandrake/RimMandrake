@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1752-03030606",
+ "record_path": "conversations/2026-11-26-1752-03030606.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:33:14-0800",
+   "seconds": 79.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "849c045b6abb586285b3b24f5645fd051db2279803488fe3c3e9d0f7ca15da48",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"- **Use the quiz format as the approval tool.** One clip plays, you press the intent you hear, the next plays. A clip is approved when you name its intent blind; one more key marks \\\"sounds bad\\\". No notes to write.\",\n      \"line\": 533\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **The fix:** every dispatch step now syncs its own clone first and lands any ledger lines left behind. A landing that another clone's write refuses now syncs and tries again. The journal now prints the clone's state on every step; before, the guard saw the problem but printed nothing.\",\n      \"line\": 424\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"If we're opening 0.2.0 for Pyrelands, I want to review what we might put into it, ok? That's not an automatic decision\",\n      \"line\": 260\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the dispatch clone jam is fixed for good and the fix is running live (`69f0e3e153`). Nothing needs you.\",\n      \"line\": 420\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 25,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 55,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline triage and stuck-items study\",\n    \"Pyrelands 0.2.0 scope review\",\n    \"Dispatch clone jam fix\",\n    \"Droid quiz and approval tool\",\n    \"Flyer staging and canonical save load\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"We are away o. Our phone so cannot do the walkthrough right now.\",\n    \"line\": 543\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"If we're opening 0.2.0 for Pyrelands, I want to review what we might put into it, ok? That's not an automatic decision\",\n      \"line\": 260\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"It seems like we are still suffering from a lot of \\\"why is this item still stuck at this step\\\" issues. Is that true? Are items getting stuck in the pipeline and depending on the conductor to unstick them? Or is it working well and I simply can't tell?\",\n      \"line\": 641\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, yes, it is true [measured, 11:42 AM PST]. Items do get stuck, and most stops wait for a person. What has improved is that each ticket now carries a named reason; what has not is that nothing drains those reasons without a hand.\",\n      \"line\": 653\n    }\n  ],\n  \"project_state\": \"Several mods (Pyrelands 0.1.0, Gimme Some Slack 0.2.0, and Explosive Knockback 0.2.0) have passed while FlowWorks and Pyrelands 0.2.0 scoping advance under heavy machine load, with an increasingly automated multi-agent pipeline that handles most moves on its own but still leaves visibility gaps and unowned stops requiring Conductor or owner intervention.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "919322b73c3021dca71fc1f58a907dfd04582915d4cd56a7315ecb5f2f08c9f7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **Use the quiz format as the approval tool.** One clip plays, you press the intent you hear, the next plays. A clip is approved when you name its intent blind; one more key marks \"sounds bad\". No notes to write.",
+    "line": 533
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **The fix:** every dispatch step now syncs its own clone first and lands any ledger lines left behind. A landing that another clone's write refuses now syncs and tries again. The journal now prints the clone's state on every step; before, the guard saw the problem but printed nothing.",
+    "line": 424
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "If we're opening 0.2.0 for Pyrelands, I want to review what we might put into it, ok? That's not an automatic decision",
+    "line": 260
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the dispatch clone jam is fixed for good and the fix is running live (`69f0e3e153`). Nothing needs you.",
+    "line": 420
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 15,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline triage and stuck-items study",
+   "Pyrelands 0.2.0 scope review",
+   "Dispatch clone jam fix",
+   "Droid quiz and approval tool",
+   "Flyer staging and canonical save load"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "We are away o. Our phone so cannot do the walkthrough right now.",
+   "line": 543
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "If we're opening 0.2.0 for Pyrelands, I want to review what we might put into it, ok? That's not an automatic decision",
+    "line": 260
+   },
+   {
+    "who": "user",
+    "text": "It seems like we are still suffering from a lot of \"why is this item still stuck at this step\" issues. Is that true? Are items getting stuck in the pipeline and depending on the conductor to unstick them? Or is it working well and I simply can't tell?",
+    "line": 641
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, yes, it is true [measured, 11:42 AM PST]. Items do get stuck, and most stops wait for a person. What has improved is that each ticket now carries a named reason; what has not is that nothing drains those reasons without a hand.",
+    "line": 653
+   }
+  ],
+  "project_state": "Several mods (Pyrelands 0.1.0, Gimme Some Slack 0.2.0, and Explosive Knockback 0.2.0) have passed while FlowWorks and Pyrelands 0.2.0 scoping advance under heavy machine load, with an increasingly automated multi-agent pipeline that handles most moves on its own but still leaves visibility gaps and unowned stops requiring Conductor or owner intervention."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:33:14-0800",
+ "seconds": 79.2,
+ "state": "good"
+}

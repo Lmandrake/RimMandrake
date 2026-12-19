@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1710-8d5a8ef8",
+ "record_path": "conversations/2026-11-26-1710-8d5a8ef8.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:30:12-0800",
+   "seconds": 60.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c08ca97e5be36795d16524a61b78f0b473a59bb04382729991895491c23e4aee",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"My recommendation is to admit it as a \\\"Temples\\\" mod after the biome queue, with the Temple of the Nine as its 0.1.0.\",\n   \"line\": 144\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Step A decided (two design items stale under per-mod design, stones moves to each biome's design, temple waits at Intake). Writing the ruling propagation now.\",\n   \"line\": 72\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Repairing the four prose faults the gate returned.\",\n   \"line\": 90\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"All four tickets in work bundle WB-game-map-generation-20261126-170518 are resolved: two closed, one dropped, one handed to the Conductor. None was kept, so steps B and C had no work. Everything is published and the working tree is clean.\",\n   \"line\": 140\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 40,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Biome map generation ticket triage\",\n  \"Biome rulings and design documentation\",\n  \"Closing stale map and stone tickets\",\n  \"Routing Temple of the Nine\",\n  \"Work bundle ledger publishing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Step A decided (two design items stale under per-mod design, stones moves to each biome's design, temple waits at Intake). Writing the ruling propagation now.\",\n   \"line\": 72\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Repairing the four prose faults the gate returned.\",\n   \"line\": 90\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All four tickets in work bundle WB-game-map-generation-20261126-170518 are resolved: two closed, one dropped, one handed to the Conductor. None was kept, so steps B and C had no work. Everything is published and the working tree is clean.\",\n   \"line\": 140\n  }\n ],\n \"project_state\": \"The project is running an automated Conductor-dispatched work-bundle pipeline where detached helpers triage backlog tickets and propagate design rulings, with all biome mod work except Pyrelands paused and unstarted ideas like the Temple of the Nine queued at pipeline Intake.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "24bc21004094f87b2ab87a27e13de98e51c543c28ffddd55e70a55ccb49f47ab",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "My recommendation is to admit it as a \"Temples\" mod after the biome queue, with the Temple of the Nine as its 0.1.0.",
+    "line": 144
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Step A decided (two design items stale under per-mod design, stones moves to each biome's design, temple waits at Intake). Writing the ruling propagation now.",
+    "line": 72
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Repairing the four prose faults the gate returned.",
+    "line": 90
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "All four tickets in work bundle WB-game-map-generation-20261126-170518 are resolved: two closed, one dropped, one handed to the Conductor. None was kept, so steps B and C had no work. Everything is published and the working tree is clean.",
+    "line": 140
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome map generation ticket triage",
+   "Biome rulings and design documentation",
+   "Closing stale map and stone tickets",
+   "Routing Temple of the Nine",
+   "Work bundle ledger publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Step A decided (two design items stale under per-mod design, stones moves to each biome's design, temple waits at Intake). Writing the ruling propagation now.",
+    "line": 72
+   },
+   {
+    "who": "agent",
+    "text": "Repairing the four prose faults the gate returned.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "All four tickets in work bundle WB-game-map-generation-20261126-170518 are resolved: two closed, one dropped, one handed to the Conductor. None was kept, so steps B and C had no work. Everything is published and the working tree is clean.",
+    "line": 140
+   }
+  ],
+  "project_state": "The project is running an automated Conductor-dispatched work-bundle pipeline where detached helpers triage backlog tickets and propagate design rulings, with all biome mod work except Pyrelands paused and unstarted ideas like the Temple of the Nine queued at pipeline Intake."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:30:12-0800",
+ "seconds": 60.4,
+ "state": "good"
+}

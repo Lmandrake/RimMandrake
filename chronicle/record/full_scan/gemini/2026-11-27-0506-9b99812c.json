@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0506-9b99812c",
+ "record_path": "conversations/2026-11-27-0506-9b99812c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:07:18-0800",
+   "seconds": 70.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "71b9ae55f19d1ae5daed8aa03771776b65f52f3783ffecca982200f12318198c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"All 22 acts hold on the ledger. Finishing the table with the remaining homes, the counts and the Conductor calls.\", \"line\": 258},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The wording fix missed (wrong folder) and the table published without it. Applying the fix and publishing again.\", \"line\": 272},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Published:** the table is `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\specs\\\\2026-11-26-parked-pipeline-tickets\\\\table.md` at `e12bfb8f53`, and the item closed at `7962a3b566`. I also filed one lesson: the \\\"offered\\\" count in `list_home.py offer` includes bundle-refused tickets that the lane leaves out.\", \"line\": 310}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"parked pipeline and machine tickets\",\n  \"rimflow queue triage and unparking\",\n  \"bundle refusals and offered counts\",\n  \"SteveDesktop warm timer check\",\n  \"publishing ticket audit table\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Bridge home classed: 1 DONE, 13 stay parked (full-list hold, raid pause, owner flight act, L4 bar calls for the Conductor). Closing the DONE one.\",\n   \"line\": 77\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"SteveDesktop is reachable and has no user unit named \\\"warm\\\". Checking system units before I call `WARMTIMER_HARDEN_SPARE_LIVE` dead.\",\n   \"line\": 195\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I read all 53 parked tickets on the `pipeline:` and `machine:` homes. Even after the acts below, no home has 5 ready old tickets, so the item's acceptance test passes only on its second branch: the table says why no home can get there.\",\n   \"line\": 287\n  }\n ],\n \"project_state\": \"The project was running an automated multi-machine agent pipeline (RimMandrake/rimflow) in a pre-integration phase where most parked pipeline and machine tickets remained blocked on the full mod list, raid-test pauses, or owner actions, leaving no home with five ready old tickets even after over twenty items were closed, dropped, or unparked.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e29a264b6eb419f0a3a9f8f4598f1cd9a485f0d8476e11463bb55b5fb97fac18",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "All 22 acts hold on the ledger. Finishing the table with the remaining homes, the counts and the Conductor calls.",
+    "line": 258
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The wording fix missed (wrong folder) and the table published without it. Applying the fix and publishing again.",
+    "line": 272
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Published:** the table is `D:\\Luke\\dev\\RimMandrake\\design\\specs\\2026-11-26-parked-pipeline-tickets\\table.md` at `e12bfb8f53`, and the item closed at `7962a3b566`. I also filed one lesson: the \"offered\" count in `list_home.py offer` includes bundle-refused tickets that the lane leaves out.",
+    "line": 310
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "parked pipeline and machine tickets",
+   "rimflow queue triage and unparking",
+   "bundle refusals and offered counts",
+   "SteveDesktop warm timer check",
+   "publishing ticket audit table"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Bridge home classed: 1 DONE, 13 stay parked (full-list hold, raid pause, owner flight act, L4 bar calls for the Conductor). Closing the DONE one.",
+    "line": 77
+   },
+   {
+    "who": "agent",
+    "text": "SteveDesktop is reachable and has no user unit named \"warm\". Checking system units before I call `WARMTIMER_HARDEN_SPARE_LIVE` dead.",
+    "line": 195
+   },
+   {
+    "who": "agent",
+    "text": "I read all 53 parked tickets on the `pipeline:` and `machine:` homes. Even after the acts below, no home has 5 ready old tickets, so the item's acceptance test passes only on its second branch: the table says why no home can get there.",
+    "line": 287
+   }
+  ],
+  "project_state": "The project was running an automated multi-machine agent pipeline (RimMandrake/rimflow) in a pre-integration phase where most parked pipeline and machine tickets remained blocked on the full mod list, raid-test pauses, or owner actions, leaving no home with five ready old tickets even after over twenty items were closed, dropped, or unparked."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:07:18-0800",
+ "seconds": 70.1,
+ "state": "good"
+}

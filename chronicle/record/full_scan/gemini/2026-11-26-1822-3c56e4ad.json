@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1822-3c56e4ad",
+ "record_path": "conversations/2026-11-26-1822-3c56e4ad.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:36:10-0800",
+   "seconds": 60.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1bbceb0a4788bee47251fc1bca6ee697406d942e4311c591a37042790981f29e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Step C: adding the per-frame end to both CreatureBehaviors components, following the Cathedral fix.\",\n      \"line\": 174\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The publish ran past my 15-minute cutoff and was killed. Checking what state it left, then I'll rerun it under the brief's waitalive wrapper.\",\n      \"line\": 135\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I sorted the three game:audio tickets and fixed the one that was still real. Each has its outcome on the ledger, and all commits are published.\",\n      \"line\": 253\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 20,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"audio bundle ticket triage\",\n    \"paused map-switch soundscape hum leaks\",\n    \"offline sustainer selftest\",\n    \"rimflow ledger refusals and lessons\",\n    \"shared fleet publish lock delays\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The leak is real in two of the four classes: the heat bed and the Thalquith hum have no pause-mute. The storm whine and Forge voices are already muted while paused. Checking the claim result.\",\n      \"line\": 114\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All three tickets have their outcomes. One fault showed up on the way: the brief says to put a dated wait for a hold, but `cli.py wait` refuses built items. Looking at the refusal code.\",\n      \"line\": 243\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I sorted the three game:audio tickets and fixed the one that was still real. Each has its outcome on the ledger, and all commits are published.\",\n      \"line\": 253\n    }\n  ],\n  \"project_state\": \"A fleet of automated agents is triaging and fixing RimWorld mod tickets through the rimflow ledger and a contested shared publish lock, with both live-test game instances busy and FeverWood on owner hold.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "744015850ccc6d6af691399dbea10702f979f34d8bd67f059cd156020d125c9d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Step C: adding the per-frame end to both CreatureBehaviors components, following the Cathedral fix.",
+    "line": 174
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish ran past my 15-minute cutoff and was killed. Checking what state it left, then I'll rerun it under the brief's waitalive wrapper.",
+    "line": 135
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I sorted the three game:audio tickets and fixed the one that was still real. Each has its outcome on the ledger, and all commits are published.",
+    "line": 253
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 40,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "audio bundle ticket triage",
+   "paused map-switch soundscape hum leaks",
+   "offline sustainer selftest",
+   "rimflow ledger refusals and lessons",
+   "shared fleet publish lock delays"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The leak is real in two of the four classes: the heat bed and the Thalquith hum have no pause-mute. The storm whine and Forge voices are already muted while paused. Checking the claim result.",
+    "line": 114
+   },
+   {
+    "who": "agent",
+    "text": "All three tickets have their outcomes. One fault showed up on the way: the brief says to put a dated wait for a hold, but `cli.py wait` refuses built items. Looking at the refusal code.",
+    "line": 243
+   },
+   {
+    "who": "agent",
+    "text": "I sorted the three game:audio tickets and fixed the one that was still real. Each has its outcome on the ledger, and all commits are published.",
+    "line": 253
+   }
+  ],
+  "project_state": "A fleet of automated agents is triaging and fixing RimWorld mod tickets through the rimflow ledger and a contested shared publish lock, with both live-test game instances busy and FeverWood on owner hold."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:36:10-0800",
+ "seconds": 60.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2314-aba7072f",
+ "record_path": "conversations/2026-11-26-2314-aba7072f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:56:54-0800",
+   "seconds": 95.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "da865b2509849282c8a1f3d7b4d694d1eeefcb57a4ad75e3787708da5411b1a1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Then let's have conductor have two distinct modes. One is Interactive: prefer faster responses even though it may increase token and context fost. The other is Nominal: some responses may take awhile as they arrive when as complete as they require without penalty for 10-15 mins of delay.\",\n      \"line\": 496\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"**Running now for you:** the onboarding repair, the blind code review, the slow-actions study, the simulation census, the stuck-item repairs, the fast-ruling build, the idea-ticket scan, and the Wrecked Machines prepare run.\",\n      \"line\": 760\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"How can a worker last 1.5 hours just to say \\\"the tribes sleep?\\\" That feels absolutely out of proportion. Is there a form error here? Is some kind of semi automated python script needed to expedite requests if this type?\",\n      \"line\": 218\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Speed:** it staged the Gimme Some Slack walk on ArchSmall in 151 seconds. The same staging on November 24 took 42 minutes.\",\n      \"line\": 572\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 7,\n    \"coding_and_implementation\": 3,\n    \"testing_and_debugging\": 8,\n    \"pipeline\": 77,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Interactive and Nominal Conductor modes\",\n    \"Stuck ticket and publish door repairs\",\n    \"Python scripts replacing LLM pipeline work\",\n    \"Work bundle sizing and onboarding repairs\",\n    \"Pipeline speed, code reviews, and simulations\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"3. The droid approval pages and the flyer session need you at the desktop; nothing to do from the phone.\",\n    \"line\": 63\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"This is taking an extraordinarily long time. I would like to chat with you. Is there a way to reconfigure yourself to be more responsive to me while you fire off items into the background to complete instead? Or is the systems load simply too great to respond?\",\n      \"line\": 173\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Your instinct is right: about half of that hour and a half was pure waiting, and part of the rest was my choice of scope.\",\n      \"line\": 226\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"And how can we prioritize more of this pipeline ticket backlog? I noticed the work bundles were only around 2 tickets in average. I was thinking of them being more like ten at a time to be honest. We may not be making them big enough to benefit.\",\n      \"line\": 643\n    }\n  ],\n  \"project_state\": \"Several RimWorld mods are advancing—with Pyrelands 0.2.0 entering offline build, Tree Crown Shade built, and Wrecked Machines switched on for design—while Lukas and the Conductor focus heavily on unclogging, scripting, reviewing, and scaling up a congested multi-agent pipeline.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "36ee51744387c512aeafcb87785504ed10223fa36ee8384f62c7b9d5a426a00e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Then let's have conductor have two distinct modes. One is Interactive: prefer faster responses even though it may increase token and context fost. The other is Nominal: some responses may take awhile as they arrive when as complete as they require without penalty for 10-15 mins of delay.",
+    "line": 496
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**Running now for you:** the onboarding repair, the blind code review, the slow-actions study, the simulation census, the stuck-item repairs, the fast-ruling build, the idea-ticket scan, and the Wrecked Machines prepare run.",
+    "line": 760
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "How can a worker last 1.5 hours just to say \"the tribes sleep?\" That feels absolutely out of proportion. Is there a form error here? Is some kind of semi automated python script needed to expedite requests if this type?",
+    "line": 218
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Speed:** it staged the Gimme Some Slack walk on ArchSmall in 151 seconds. The same staging on November 24 took 42 minutes.",
+    "line": 572
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 7,
+   "coding_and_implementation": 3,
+   "testing_and_debugging": 8,
+   "pipeline": 77,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Interactive and Nominal Conductor modes",
+   "Stuck ticket and publish door repairs",
+   "Python scripts replacing LLM pipeline work",
+   "Work bundle sizing and onboarding repairs",
+   "Pipeline speed, code reviews, and simulations"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "3. The droid approval pages and the flyer session need you at the desktop; nothing to do from the phone.",
+   "line": 63
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "This is taking an extraordinarily long time. I would like to chat with you. Is there a way to reconfigure yourself to be more responsive to me while you fire off items into the background to complete instead? Or is the systems load simply too great to respond?",
+    "line": 173
+   },
+   {
+    "who": "agent",
+    "text": "Your instinct is right: about half of that hour and a half was pure waiting, and part of the rest was my choice of scope.",
+    "line": 226
+   },
+   {
+    "who": "user",
+    "text": "And how can we prioritize more of this pipeline ticket backlog? I noticed the work bundles were only around 2 tickets in average. I was thinking of them being more like ten at a time to be honest. We may not be making them big enough to benefit.",
+    "line": 643
+   }
+  ],
+  "project_state": "Several RimWorld mods are advancing—with Pyrelands 0.2.0 entering offline build, Tree Crown Shade built, and Wrecked Machines switched on for design—while Lukas and the Conductor focus heavily on unclogging, scripting, reviewing, and scaling up a congested multi-agent pipeline."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:56:54-0800",
+ "seconds": 95.8,
+ "state": "good"
+}

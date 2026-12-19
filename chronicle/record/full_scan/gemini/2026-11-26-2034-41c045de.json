@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2034-41c045de",
+ "record_path": "conversations/2026-11-26-2034-41c045de.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:47:47-0800",
+   "seconds": 62.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "242b15f96fd3c8629e20a128e81c862db65534f1f0d1793ad85a1b22ee0d1f81",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**What was built:** Every plant drawn 1.5 cells or bigger now has a crown that shades the ground like a parasol, moved down-sun by the crown height × cot E, capped at 16 cells. It is published as `693dda633a92`, with fixes at `45f4a5e62727` and `3819a1186915`.\", \"line\": 519},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Same mistake again: a short timeout around `./publish`. Using waitalive and filing the lesson.\", \"line\": 465},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Live, on ArchSmall:** under a giant tree, 69 of 69 cells read crown shade and named the species. All 69 cleared within 60 ticks of felling. Player.log has no errors.\", \"line\": 529}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"tree crown shade implementation\",\n  \"offline and mutant selftests\",\n  \"live verification on ArchSmall\",\n  \"biome canopy shade census\",\n  \"publish queue timeouts and ledger closeout\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"69 of 69 disc cells shaded live with the veluthar's measured factors, all cleared within 60 ticks of felling. Checking the log for errors.\", \"line\": 333},\n  {\"who\": \"agent\", \"text\": \"Same mistake again: a short timeout around `./publish`. Using waitalive and filing the lesson.\", \"line\": 465},\n  {\"who\": \"agent\", \"text\": \"I built the tree crown shade. One live finding goes against the design's adopt test: in the Miasma, crowns shade only 27% of open ground, below the design's 60% bar. I filed that to the Conductor, since loosening a bar is the Conductor's call.\", \"line\": 517}\n ],\n \"project_state\": \"The Direct Sun tree crown shade feature and its selftests are implemented, verified offline and live on ArchSmall, and published—closing all five members of the bundle—while follow-up items remain filed for a Miasma canopy threshold ruling, a rendered-shadow experiment, and two held biomes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b203df969efa10faeb9854d45c8469bae6f21c9dee687d96dbb239decb384055",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**What was built:** Every plant drawn 1.5 cells or bigger now has a crown that shades the ground like a parasol, moved down-sun by the crown height × cot E, capped at 16 cells. It is published as `693dda633a92`, with fixes at `45f4a5e62727` and `3819a1186915`.",
+    "line": 519
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Same mistake again: a short timeout around `./publish`. Using waitalive and filing the lesson.",
+    "line": 465
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Live, on ArchSmall:** under a giant tree, 69 of 69 cells read crown shade and named the species. All 69 cleared within 60 ticks of felling. Player.log has no errors.",
+    "line": 529
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 45,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "tree crown shade implementation",
+   "offline and mutant selftests",
+   "live verification on ArchSmall",
+   "biome canopy shade census",
+   "publish queue timeouts and ledger closeout"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "69 of 69 disc cells shaded live with the veluthar's measured factors, all cleared within 60 ticks of felling. Checking the log for errors.",
+    "line": 333
+   },
+   {
+    "who": "agent",
+    "text": "Same mistake again: a short timeout around `./publish`. Using waitalive and filing the lesson.",
+    "line": 465
+   },
+   {
+    "who": "agent",
+    "text": "I built the tree crown shade. One live finding goes against the design's adopt test: in the Miasma, crowns shade only 27% of open ground, below the design's 60% bar. I filed that to the Conductor, since loosening a bar is the Conductor's call.",
+    "line": 517
+   }
+  ],
+  "project_state": "The Direct Sun tree crown shade feature and its selftests are implemented, verified offline and live on ArchSmall, and published—closing all five members of the bundle—while follow-up items remain filed for a Miasma canopy threshold ruling, a rendered-shadow experiment, and two held biomes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:47:47-0800",
+ "seconds": 62.9,
+ "state": "good"
+}

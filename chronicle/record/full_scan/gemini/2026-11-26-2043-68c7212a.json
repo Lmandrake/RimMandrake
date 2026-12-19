@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2043-68c7212a",
+ "record_path": "conversations/2026-11-26-2043-68c7212a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:49:47-0800",
+   "seconds": 55.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e9bab5d9d410abdc94e9b237c360faa434dcb84d8633de71fa4b43dd6796c888",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Fault of form:** the claim was first refused because the item had no refs or verify section. I added both sections (fb0d11e539) and claimed again.\", \"line\": 85},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Fault of form:** the claim was first refused because the item had no refs or verify section. I added both sections (fb0d11e539) and claimed again.\", \"line\": 85},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the onboarding bundle WB-game-mod-settings-20261126-203653 is finished. Its one ticket, `DEAD_OR_INERT_SETTINGS_1`, is dropped as stale (9e280d60ac). Nothing is left open and nothing needs you.\", \"line\": 81}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"detached helper onboarding bundle\",\n  \"dead or inert mod settings\",\n  \"settings lint checks\",\n  \"item file fault of form\",\n  \"dropping stale ticket\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are program-generated: a detached helper launch brief from the launcher and a background task notification.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fault of form; I'll repair the item file. First, look at the current code.\",\n   \"line\": 23\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm waiting for the item-file publish to give its verdict. Once it lands, I write the PROGRESS note and drop the ticket.\",\n   \"line\": 54\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the onboarding bundle WB-game-mod-settings-20261126-203653 is finished. Its one ticket, `DEAD_OR_INERT_SETTINGS_1`, is dropped as stale (9e280d60ac). Nothing is left open and nothing needs you.\",\n   \"line\": 81\n  }\n ],\n \"project_state\": \"An automated detached-helper pipeline is auditing mod settings across Scarlands, EmpirePursuit, Wasteland, and TerminalBiomes, where settings lints pass and the remaining inert settings are already resolved by earlier commits or 2026-11-21 design rulings, allowing the stale ticket and onboarding bundle to be closed without mod code changes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9ac222da295ed0f1bafb7da245b0c086f4da4d6aa5147cce6ffba7caa64b3a57",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Fault of form:** the claim was first refused because the item had no refs or verify section. I added both sections (fb0d11e539) and claimed again.",
+    "line": 85
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Fault of form:** the claim was first refused because the item had no refs or verify section. I added both sections (fb0d11e539) and claimed again.",
+    "line": 85
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the onboarding bundle WB-game-mod-settings-20261126-203653 is finished. Its one ticket, `DEAD_OR_INERT_SETTINGS_1`, is dropped as stale (9e280d60ac). Nothing is left open and nothing needs you.",
+    "line": 81
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "detached helper onboarding bundle",
+   "dead or inert mod settings",
+   "settings lint checks",
+   "item file fault of form",
+   "dropping stale ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-generated: a detached helper launch brief from the launcher and a background task notification.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fault of form; I'll repair the item file. First, look at the current code.",
+    "line": 23
+   },
+   {
+    "who": "agent",
+    "text": "I'm waiting for the item-file publish to give its verdict. Once it lands, I write the PROGRESS note and drop the ticket.",
+    "line": 54
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the onboarding bundle WB-game-mod-settings-20261126-203653 is finished. Its one ticket, `DEAD_OR_INERT_SETTINGS_1`, is dropped as stale (9e280d60ac). Nothing is left open and nothing needs you.",
+    "line": 81
+   }
+  ],
+  "project_state": "An automated detached-helper pipeline is auditing mod settings across Scarlands, EmpirePursuit, Wasteland, and TerminalBiomes, where settings lints pass and the remaining inert settings are already resolved by earlier commits or 2026-11-21 design rulings, allowing the stale ticket and onboarding bundle to be closed without mod code changes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:49:47-0800",
+ "seconds": 55.8,
+ "state": "good"
+}

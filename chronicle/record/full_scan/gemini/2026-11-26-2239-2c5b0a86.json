@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2239-2c5b0a86",
+ "record_path": "conversations/2026-11-26-2239-2c5b0a86.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:55:18-0800",
+   "seconds": 74.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "52afb6103d0ac2602908cec4fd662ebc481edca7c8be57786e371078588a841e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Published:** 623c58bee6, 643b9425cc, ab5b15ee3c, 6927b20e7b, b484baf972, 1b92f0c445, cd1ec76fc8, 446867fbf1. The publish door made one landing wait 47 minutes, but nothing failed.\",\n      \"line\": 572\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Publish refused once more: my edit moved the hash of a calibrated gate brief (`maturation_advance`). Checking what `calibrate` does before running it.\",\n      \"line\": 239\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the go is done. The Fable 5.2 Designer is now running on Wrecked Machines.\",\n      \"line\": 559\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"WreckedMachines pipeline readiness and admission\",\n    \"Fable subagent fan-out brief update\",\n    \"Designer role clone sync fix\",\n    \"Ledger filing gate repair\",\n    \"Launching Fable 5.2 Designer\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"All three planted faults went red (6, 6 and 1 failed checks); the real code is green. Running the neighbouring selftests the change touches.\",\n      \"line\": 154\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Tree checks passed, but the landing hit a conflict: someone else recalibrated `judge_calibration.json` on origin meanwhile. Resolving it.\",\n      \"line\": 294\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the go is done. The Fable 5.2 Designer is now running on Wrecked Machines.\",\n      \"line\": 559\n    }\n  ],\n  \"project_state\": \"WreckedMachines 0.1.0 has been admitted to the RimMandrake pipeline and switched on with its Fable 5.2 Designer running after four blocking pipeline faults were fixed, while the build and in-game stages remain unready until the Designer locks 0.1.0 and in-game check counts can be measured.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "99f920132ca90e59bcb95e6538effadb184fe890ec24bd46b3572d18f11cce26",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Published:** 623c58bee6, 643b9425cc, ab5b15ee3c, 6927b20e7b, b484baf972, 1b92f0c445, cd1ec76fc8, 446867fbf1. The publish door made one landing wait 47 minutes, but nothing failed.",
+    "line": 572
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused once more: my edit moved the hash of a calibrated gate brief (`maturation_advance`). Checking what `calibrate` does before running it.",
+    "line": 239
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the go is done. The Fable 5.2 Designer is now running on Wrecked Machines.",
+    "line": 559
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "WreckedMachines pipeline readiness and admission",
+   "Fable subagent fan-out brief update",
+   "Designer role clone sync fix",
+   "Ledger filing gate repair",
+   "Launching Fable 5.2 Designer"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All three planted faults went red (6, 6 and 1 failed checks); the real code is green. Running the neighbouring selftests the change touches.",
+    "line": 154
+   },
+   {
+    "who": "agent",
+    "text": "Tree checks passed, but the landing hit a conflict: someone else recalibrated `judge_calibration.json` on origin meanwhile. Resolving it.",
+    "line": 294
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the go is done. The Fable 5.2 Designer is now running on Wrecked Machines.",
+    "line": 559
+   }
+  ],
+  "project_state": "WreckedMachines 0.1.0 has been admitted to the RimMandrake pipeline and switched on with its Fable 5.2 Designer running after four blocking pipeline faults were fixed, while the build and in-game stages remain unready until the Designer locks 0.1.0 and in-game check counts can be measured."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:55:18-0800",
+ "seconds": 74.5,
+ "state": "good"
+}

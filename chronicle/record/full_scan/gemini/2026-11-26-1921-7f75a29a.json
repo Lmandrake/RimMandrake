@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1921-7f75a29a",
+ "record_path": "conversations/2026-11-26-1921-7f75a29a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:39:26-0800",
+   "seconds": 63.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2c323269f952fa3f3896fa28eea34aa1cab61442bc72870fe5ae6ee17c3d8435",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Offline, the repaired row passes on the fake, and both planted mod faults (film drowns, crop never dies) still go red. Publishing, then the live re-run.\", \"line\": 149},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The background limit killed the state-file publish before it landed. I'm checking where it stood.\", \"line\": 242},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I closed my item, `RIMMANDRAKE_CLASS_SEVEN_THIRST_FAILS_SITE_FULL_OF_PATIENTS`, and two more bundle members. Everything is published, and ArchBig and ArchSmall are free.\", \"line\": 476}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks bundle detached worker run\",\n  \"Crop drowning test scene repair\",\n  \"Reverted false SyncParams mod fix\",\n  \"Slowing rain fill rate for pits\",\n  \"Publish queue delays and stale items\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Restart 4 of the FlowWorks work bundle. I've read the brief and the bundle state file. Next: `RIMMANDRAKE_CLASS_SEVEN_THIRST_FAILS_SITE_FULL_OF_PATIENTS`, which is first on the list.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fresh reader says my \\\"mod fault\\\" was not real: `Ensure()` already ends with `SyncParams()`. I'm checking that claim.\",\n   \"line\": 193\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed my item, `RIMMANDRAKE_CLASS_SEVEN_THIRST_FAILS_SITE_FULL_OF_PATIENTS`, and two more bundle members. Everything is published, and ArchBig and ArchSmall are free.\",\n   \"line\": 476\n  }\n ],\n \"project_state\": \"The FlowWorks mod is in 0.1.0 bug-fixing and test-verification mode, driven by autonomous detached agents sharing live game runners, fresh-reader reviews, and a heavily contended single-lock publish queue.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8e578bf128c5cadae18c51b305210d224d661e711ce8ea879c485a2865133916",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Offline, the repaired row passes on the fake, and both planted mod faults (film drowns, crop never dies) still go red. Publishing, then the live re-run.",
+    "line": 149
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The background limit killed the state-file publish before it landed. I'm checking where it stood.",
+    "line": 242
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I closed my item, `RIMMANDRAKE_CLASS_SEVEN_THIRST_FAILS_SITE_FULL_OF_PATIENTS`, and two more bundle members. Everything is published, and ArchBig and ArchSmall are free.",
+    "line": 476
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 60,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks bundle detached worker run",
+   "Crop drowning test scene repair",
+   "Reverted false SyncParams mod fix",
+   "Slowing rain fill rate for pits",
+   "Publish queue delays and stale items"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Restart 4 of the FlowWorks work bundle. I've read the brief and the bundle state file. Next: `RIMMANDRAKE_CLASS_SEVEN_THIRST_FAILS_SITE_FULL_OF_PATIENTS`, which is first on the list.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "The fresh reader says my \"mod fault\" was not real: `Ensure()` already ends with `SyncParams()`. I'm checking that claim.",
+    "line": 193
+   },
+   {
+    "who": "agent",
+    "text": "I closed my item, `RIMMANDRAKE_CLASS_SEVEN_THIRST_FAILS_SITE_FULL_OF_PATIENTS`, and two more bundle members. Everything is published, and ArchBig and ArchSmall are free.",
+    "line": 476
+   }
+  ],
+  "project_state": "The FlowWorks mod is in 0.1.0 bug-fixing and test-verification mode, driven by autonomous detached agents sharing live game runners, fresh-reader reviews, and a heavily contended single-lock publish queue."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:39:26-0800",
+ "seconds": 63.5,
+ "state": "good"
+}

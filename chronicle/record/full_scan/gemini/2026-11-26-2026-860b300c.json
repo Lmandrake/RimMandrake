@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-2026-860b300c",
+ "record_path": "conversations/2026-11-26-2026-860b300c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:46:04-0800",
+   "seconds": 106.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6a13f25e6ce0688d94a8100b7b34c91f87c64b0115c9c24e48978ccf585ca83d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Please scan for other tickets that are entirely ideas for new mods or new capabilities for a mod that does not clearly yet exist. Add them to the new pre-design concepts (that is what that new reservoir should be called and used for).\",\n      \"line\": 424\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- Launched a repair worker at 2:27 PM PST. It finds the red tests and fixes them, measures the door per step, and lets a ledger-only publish pass without waiting behind a full test run.\",\n      \"line\": 590\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"It seems like maybe the machine is a bit overloaded. You are answering extremely slowly.\",\n      \"line\": 123\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Wreckage run ended:** the tile structures and the Hutt slave pit both passed live on SteveDesktop. The pit needed a mod fix: an awake slave could not be sold, against your words \\\"You can sell any slave to the pit\\\".\",\n      \"line\": 473\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 70,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands 0.2.0 scope decisions\",\n    \"Publish door jam diagnosis\",\n    \"Pre-Design Concepts idea reservoir\",\n    \"Wrecked Machines Fable experiment\",\n    \"Conductor pipeline and ticket triage\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"I have not looked at the pictures yet. I look first, then send them to your phone as single images.\",\n    \"line\": 201\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"I do like both of those ideas still utility creatures and shared interaction spot. Is there a designation or safe place for good mod ideas we haven't designed out yet?\",\n      \"line\": 286\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I found what is really slowing the machine. It is the publish door, not raw load, and a repair worker is on it.\",\n      \"line\": 575\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"I authorize you to do an all fable experiment on wrecked machines. We can afford it. Let's see how it goes. Gather all those tickets together as a bundle, design run for it to clarify and put needed bars and tests, then let's see how fable 5.2 does. Hopefully beautifully.\",\n      \"line\": 648\n    }\n  ],\n  \"project_state\": \"RimMandrake is running a heavily automated multi-agent pipeline across many mods—opening Pyrelands 0.2.0, preparing an all-Fable experiment on Wrecked Machines, verifying saves and live mod passes, and building a Pre-Design Concepts store—while fighting a severe publish-door test jam and clone-pool saturation.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8ea5ffb04660bcc601726330188a0272ae8b96436a41fd7873df0b2d00a773c1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Please scan for other tickets that are entirely ideas for new mods or new capabilities for a mod that does not clearly yet exist. Add them to the new pre-design concepts (that is what that new reservoir should be called and used for).",
+    "line": 424
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- Launched a repair worker at 2:27 PM PST. It finds the red tests and fixes them, measures the door per step, and lets a ledger-only publish pass without waiting behind a full test run.",
+    "line": 590
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "It seems like maybe the machine is a bit overloaded. You are answering extremely slowly.",
+    "line": 123
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Wreckage run ended:** the tile structures and the Hutt slave pit both passed live on SteveDesktop. The pit needed a mod fix: an awake slave could not be sold, against your words \"You can sell any slave to the pit\".",
+    "line": 473
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 70,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.2.0 scope decisions",
+   "Publish door jam diagnosis",
+   "Pre-Design Concepts idea reservoir",
+   "Wrecked Machines Fable experiment",
+   "Conductor pipeline and ticket triage"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I have not looked at the pictures yet. I look first, then send them to your phone as single images.",
+   "line": 201
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I do like both of those ideas still utility creatures and shared interaction spot. Is there a designation or safe place for good mod ideas we haven't designed out yet?",
+    "line": 286
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I found what is really slowing the machine. It is the publish door, not raw load, and a repair worker is on it.",
+    "line": 575
+   },
+   {
+    "who": "user",
+    "text": "I authorize you to do an all fable experiment on wrecked machines. We can afford it. Let's see how it goes. Gather all those tickets together as a bundle, design run for it to clarify and put needed bars and tests, then let's see how fable 5.2 does. Hopefully beautifully.",
+    "line": 648
+   }
+  ],
+  "project_state": "RimMandrake is running a heavily automated multi-agent pipeline across many mods—opening Pyrelands 0.2.0, preparing an all-Fable experiment on Wrecked Machines, verifying saves and live mod passes, and building a Pre-Design Concepts store—while fighting a severe publish-door test jam and clone-pool saturation."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:46:04-0800",
+ "seconds": 106.5,
+ "state": "good"
+}

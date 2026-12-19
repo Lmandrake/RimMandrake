@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1810-540ae4a4",
+ "record_path": "conversations/2026-11-26-1810-540ae4a4.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:35:09-0800",
+   "seconds": 70.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "afc8aa7fd3890d5bea55ca5030623928f54bfae4750420f96a20b991619a8673",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"My survey treated grass and bushes as obstacles, so it found no ground. Plants don't block walking: I'll count only non-plant solids and rerun, in the foreground this time.\", \"line\": 159},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Run 1's map is gone from ArchSmall (it restarted at 9:58 and again at 10:14). Looking for run 1's recorded trace instead.\", \"line\": 100},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Real: five birds took off on their own during the walk (state reads show `TakingOff`/`Flying`). I started no flight. The game is paused at tick 19365. Saving the scene now.\", \"line\": 172}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Restaging Skinflaps on open ground\",\n  \"Debugging run 1 spawn stacking\",\n  \"Bridge game locks and ArchBig\",\n  \"Verifying bird wandering and takeoff\",\n  \"Saving flyer joint session scene\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The take guard refuses any purpose with a flight word; my act is a walk-only staging (no flight started), so I state that purpose truthfully.\",\n   \"line\": 46\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"My survey treated grass and bushes as obstacles, so it found no ground. Plants don't block walking: I'll count only non-plant solids and rerun, in the foreground this time.\",\n   \"line\": 159\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Real: five birds took off on their own during the walk (state reads show `TakingOff`/`Flying`). I started no flight. The game is paused at tick 19365. Saving the scene now.\",\n   \"line\": 172\n  }\n ],\n \"project_state\": \"The project is running automated multi-instance RimWorld mod work through its rimflow and bridge pipeline, and has just restaged eight wandering and spontaneously flying Skinflaps onto open ground in a saved scene ready for a joint flight review session.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7ae667ea5c2ddd4045c5a3ec64d447c9291321507844fc7d930a9e7514fa2c8a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "My survey treated grass and bushes as obstacles, so it found no ground. Plants don't block walking: I'll count only non-plant solids and rerun, in the foreground this time.",
+    "line": 159
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Run 1's map is gone from ArchSmall (it restarted at 9:58 and again at 10:14). Looking for run 1's recorded trace instead.",
+    "line": 100
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Real: five birds took off on their own during the walk (state reads show `TakingOff`/`Flying`). I started no flight. The game is paused at tick 19365. Saving the scene now.",
+    "line": 172
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 45,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Restaging Skinflaps on open ground",
+   "Debugging run 1 spawn stacking",
+   "Bridge game locks and ArchBig",
+   "Verifying bird wandering and takeoff",
+   "Saving flyer joint session scene"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The take guard refuses any purpose with a flight word; my act is a walk-only staging (no flight started), so I state that purpose truthfully.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "My survey treated grass and bushes as obstacles, so it found no ground. Plants don't block walking: I'll count only non-plant solids and rerun, in the foreground this time.",
+    "line": 159
+   },
+   {
+    "who": "agent",
+    "text": "Real: five birds took off on their own during the walk (state reads show `TakingOff`/`Flying`). I started no flight. The game is paused at tick 19365. Saving the scene now.",
+    "line": 172
+   }
+  ],
+  "project_state": "The project is running automated multi-instance RimWorld mod work through its rimflow and bridge pipeline, and has just restaged eight wandering and spontaneously flying Skinflaps onto open ground in a saved scene ready for a joint flight review session."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:35:09-0800",
+ "seconds": 70.8,
+ "state": "good"
+}

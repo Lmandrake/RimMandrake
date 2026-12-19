@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0219-b21bcf99",
+ "record_path": "conversations/2026-11-27-0219-b21bcf99.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:58:30-0800",
+   "seconds": 49.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "692e3ec42e304fd224e0191667a065e37ef4857c017e0240ccff372d13bd63cf",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All four C# units have landed (conversion, fire pace, roof wither, smoke weather). Now I'm fixing two checks the version move and new settings left red, then the live runs.\", \"line\": 92},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"All four C# units have landed (conversion, fire pace, roof wither, smoke weather). Now I'm fixing two checks the version move and new settings left red, then the live runs.\", \"line\": 92},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Roofed-grass real run passed 7/7 live; its blind judge is next. Still waiting on that helper.\", \"line\": 127}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands 0.2.0 feature implementation\",\n  \"fire pace and smoke weather\",\n  \"roof wither and grass depth\",\n  \"live in-game acceptance testing\",\n  \"test table maker updates\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reading the specs of Pyrelands' six new 0.2.0 bars and their deciding tests; the bars need real features built, not just checks.\",\n   \"line\": 36\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All four C# units have landed (conversion, fire pace, roof wither, smoke weather). Now I'm fixing two checks the version move and new settings left red, then the live runs.\",\n   \"line\": 92\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Roofed-grass real run passed 7/7 live; its blind judge is next. Still waiting on that helper.\",\n   \"line\": 127\n  }\n ],\n \"project_state\": \"The Pyrelands mod was advancing from 0.1.0 to 0.2.0 through an autonomous multi-agent pipeline, with all four C# feature units landed, offline checks repaired, and live in-game verification runs underway.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bf2677bbd88f1315918cf3385c7a336411a6118bfae6390c46a1e8b5b5469426",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All four C# units have landed (conversion, fire pace, roof wither, smoke weather). Now I'm fixing two checks the version move and new settings left red, then the live runs.",
+    "line": 92
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "All four C# units have landed (conversion, fire pace, roof wither, smoke weather). Now I'm fixing two checks the version move and new settings left red, then the live runs.",
+    "line": 92
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Roofed-grass real run passed 7/7 live; its blind judge is next. Still waiting on that helper.",
+    "line": 127
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 35,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands 0.2.0 feature implementation",
+   "fire pace and smoke weather",
+   "roof wither and grass depth",
+   "live in-game acceptance testing",
+   "test table maker updates"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the specs of Pyrelands' six new 0.2.0 bars and their deciding tests; the bars need real features built, not just checks.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "All four C# units have landed (conversion, fire pace, roof wither, smoke weather). Now I'm fixing two checks the version move and new settings left red, then the live runs.",
+    "line": 92
+   },
+   {
+    "who": "agent",
+    "text": "Roofed-grass real run passed 7/7 live; its blind judge is next. Still waiting on that helper.",
+    "line": 127
+   }
+  ],
+  "project_state": "The Pyrelands mod was advancing from 0.1.0 to 0.2.0 through an autonomous multi-agent pipeline, with all four C# feature units landed, offline checks repaired, and live in-game verification runs underway."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:58:30-0800",
+ "seconds": 49.0,
+ "state": "good"
+}

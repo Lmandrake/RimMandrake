@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-26-1701-381e000f",
+ "record_path": "conversations/2026-11-26-1701-381e000f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T08:29:12-0800",
+   "seconds": 56.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "19bcdcb40717af07dee98349c93afaf93e658e2b640cb3a75276bef70517a124",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Writing the owner's 2026-10-01 \\\"GPT five ideas\\\" standing ruling into the biome rules file. The Designer reads that file, so the ruling survives once the umbrella ticket goes.\", \"line\": 62},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The wait was refused because both items are still `proposed`. Following the repair the tool printed: claim, wait, release.\", \"line\": 75},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the onboarding run for game:biome-cast is finished. All 5 old tickets now have an outcome, and none needed new code, so steps B and C had nothing to work on.\", \"line\": 97}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 75,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"game:biome-cast ticket onboarding triage\",\n  \"verifying biome twin deletion\",\n  \"closing and dropping stale tickets\",\n  \"preserving Designer GPT ideas ruling\",\n  \"updating work bundle run state\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The twin deletion is done and holds: the selftest passes today, and the deployed mods hold no twin names. I'm closing that ticket as done already, then I'll sort the other three.\",\n   \"line\": 48\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The wait was refused because both items are still `proposed`. Following the repair the tool printed: claim, wait, release.\",\n   \"line\": 75\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the onboarding run for game:biome-cast is finished. All 5 old tickets now have an outcome, and none needed new code, so steps B and C had nothing to work on.\",\n   \"line\": 97\n  }\n ],\n \"project_state\": \"The project is running automated RimFlow backlog onboarding for game:biome-cast, where the 25 twin biome deletions are complete and verified, six biome mods remain on owner hold alongside an unbuilt Sump pilot, and all five legacy tickets are now resolved without requiring new code.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0cf669e4b852e9146839afb6bc973cb6eedaafe9cbe68e9241c2290ce123d852",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing the owner's 2026-10-01 \"GPT five ideas\" standing ruling into the biome rules file. The Designer reads that file, so the ruling survives once the umbrella ticket goes.",
+    "line": 62
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The wait was refused because both items are still `proposed`. Following the repair the tool printed: claim, wait, release.",
+    "line": 75
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the onboarding run for game:biome-cast is finished. All 5 old tickets now have an outcome, and none needed new code, so steps B and C had nothing to work on.",
+    "line": 97
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "game:biome-cast ticket onboarding triage",
+   "verifying biome twin deletion",
+   "closing and dropping stale tickets",
+   "preserving Designer GPT ideas ruling",
+   "updating work bundle run state"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The twin deletion is done and holds: the selftest passes today, and the deployed mods hold no twin names. I'm closing that ticket as done already, then I'll sort the other three.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "The wait was refused because both items are still `proposed`. Following the repair the tool printed: claim, wait, release.",
+    "line": 75
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the onboarding run for game:biome-cast is finished. All 5 old tickets now have an outcome, and none needed new code, so steps B and C had nothing to work on.",
+    "line": 97
+   }
+  ],
+  "project_state": "The project is running automated RimFlow backlog onboarding for game:biome-cast, where the 25 twin biome deletions are complete and verified, six biome mods remain on owner hold alongside an unbuilt Sump pilot, and all five legacy tickets are now resolved without requiring new code."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T08:29:12-0800",
+ "seconds": 56.6,
+ "state": "good"
+}

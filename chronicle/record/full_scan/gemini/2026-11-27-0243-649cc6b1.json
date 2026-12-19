@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-27-0243-649cc6b1",
+ "record_path": "conversations/2026-11-27-0243-649cc6b1.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T09:01:39-0800",
+   "seconds": 61.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "351952a04d83d84ee1d961711527b242a5ca616754044e27f4b1b11e94d03365",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Tool fix:** the concept check treated the table file as a broken concept. A `moved_*.md` page is now not a concept. I wrote the test first and saw it fail, then fixed it. `selftest_pre_design_concepts.py` passes 5 of 5.\", \"line\": 119},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Flaky checks:** `publish` saw two unrelated checks fail once and pass on rerun: `selftest_treecheck_slots.py` and `selftest_waitalive.py`. I filed nothing.\", \"line\": 121},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Published:** `2d74f1cc1f7b`; the five tickets and this item are closed. The table is `design/pre_design_concepts/moved_2026-11-26.md`.\", \"line\": 120}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Idea ticket backlog triage\",\n  \"Pre-design concept doc migration\",\n  \"FlowWorks and Webwork next-version lists\",\n  \"Concept check tool fix\",\n  \"Flaky publish selftest checks\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, few tickets turned out to be pure ideas, so the scan moved five. I classed all 778 open tickets by id, kind, state and title, and read the 79 idea-shaped ones, about 30 in full.\",\n   \"line\": 112\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Tool fix:** the concept check treated the table file as a broken concept. A `moved_*.md` page is now not a concept. I wrote the test first and saw it fail, then fixed it. `selftest_pre_design_concepts.py` passes 5 of 5.\",\n   \"line\": 119\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Flaky checks:** `publish` saw two unrelated checks fail once and pass on rerun: `selftest_treecheck_slots.py` and `selftest_waitalive.py`. I filed nothing.\",\n   \"line\": 121\n  }\n ],\n \"project_state\": \"The project has a large, active RimWorld mod backlog of 778 open tickets managed by an automated RimMandrake agent pipeline—mostly concrete build, fix, and test work on existing mods—with detached helpers handling queue hygiene like migrating idea tickets into pre-design concepts and next-version lists.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3b49eda22865bbad8cd5a1c7a9df3e6d8d61481d14312f5729bd35cc2d9615d1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Tool fix:** the concept check treated the table file as a broken concept. A `moved_*.md` page is now not a concept. I wrote the test first and saw it fail, then fixed it. `selftest_pre_design_concepts.py` passes 5 of 5.",
+    "line": 119
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Flaky checks:** `publish` saw two unrelated checks fail once and pass on rerun: `selftest_treecheck_slots.py` and `selftest_waitalive.py`. I filed nothing.",
+    "line": 121
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Published:** `2d74f1cc1f7b`; the five tickets and this item are closed. The table is `design/pre_design_concepts/moved_2026-11-26.md`.",
+    "line": 120
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Idea ticket backlog triage",
+   "Pre-design concept doc migration",
+   "FlowWorks and Webwork next-version lists",
+   "Concept check tool fix",
+   "Flaky publish selftest checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, few tickets turned out to be pure ideas, so the scan moved five. I classed all 778 open tickets by id, kind, state and title, and read the 79 idea-shaped ones, about 30 in full.",
+    "line": 112
+   },
+   {
+    "who": "agent",
+    "text": "- **Tool fix:** the concept check treated the table file as a broken concept. A `moved_*.md` page is now not a concept. I wrote the test first and saw it fail, then fixed it. `selftest_pre_design_concepts.py` passes 5 of 5.",
+    "line": 119
+   },
+   {
+    "who": "agent",
+    "text": "- **Flaky checks:** `publish` saw two unrelated checks fail once and pass on rerun: `selftest_treecheck_slots.py` and `selftest_waitalive.py`. I filed nothing.",
+    "line": 121
+   }
+  ],
+  "project_state": "The project has a large, active RimWorld mod backlog of 778 open tickets managed by an automated RimMandrake agent pipeline—mostly concrete build, fix, and test work on existing mods—with detached helpers handling queue hygiene like migrating idea tickets into pre-design concepts and next-version lists."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T09:01:39-0800",
+ "seconds": 61.5,
+ "state": "good"
+}
