@@ -1045,14 +1045,22 @@ def t_every_account_is_listed_as_left():
     fw = lambda p, h: {"Fable": {"pct_left": p, "hours_to_reset": h, "resets_at": None if h is None else AP.iso(NOW + h * 3600)}}
     rows = {"system": {**R(25, 96), "model_weeks": fw(10, 96)}, "lukas": {**R(85, 99), "model_weeks": fw(None, None)},
             "steven": {**R(86, 98, stale=True), "model_weeks": fw(98, 98)}}
-    rc, text = acct("readings", frame=F("system", rows, codex=codex))
-    ln = {a: next((x for x in text.splitlines() if x.strip().startswith(a)), "") for a in rows}
-    check(n + ": a measured Fable meter prints as left with its Pacific reset",
-          re.search(r"25% left.*\]  Fable week 10% left, resets .*(PST|PDT) \(in 96 h\)  step", ln["system"]), ln["system"])
-    check(n + ": a Fable meter whose window reset since is UNMEASURED by name, never full or empty",
-          "Fable week UNMEASURED: its window reset since the reading" in ln["lukas"], ln["lukas"])
-    check(n + ": a Fable meter of a stale reading is UNMEASURED now, at most its last level",
-          "Fable week UNMEASURED now (STALE): at most 98% left" in ln["steven"] and "used" not in text, ln["steven"])
+    est_rows = {**rows, "steven": {**R(86, 98, src="ESTIMATE"), "model_weeks": fw(98, 98)}}
+    for cmd in ("status", "readings"):
+        rc, text = acct(cmd, frame=F("system", rows, codex=codex))
+        body = text.split("ACCOUNTS (what is LEFT)")[1]
+        ln = {a: next((x for x in body.splitlines() if x.strip().startswith(a)), "") for a in rows}
+        check("%s: %s: a measured Fable meter prints as left with its Pacific reset" % (n, cmd),
+              re.search(r"25% left.*\]  Fable week 10% left, resets .*(PST|PDT) \(in 96 h\)  step", ln["system"]), ln["system"])
+        check("%s: %s: a Fable meter whose window reset since is UNMEASURED by name, never full or empty" % (n, cmd),
+              "Fable week UNMEASURED: its window reset since the reading" in ln["lukas"], ln["lukas"])
+        check("%s: %s: a Fable meter of a stale reading is UNMEASURED now, at most its last level" % (n, cmd),
+              "Fable week UNMEASURED now (STALE): at most 98% left" in ln["steven"] and "used" not in body, ln["steven"])
+        rc_e, text_e = acct(cmd, frame=F("system", est_rows, codex=codex))
+        body_e = text_e.split("ACCOUNTS (what is LEFT)")[1]
+        st_e = next((x for x in body_e.splitlines() if x.strip().startswith("steven")), "")
+        check("%s: %s: a Fable meter of a non-MEASURED (ESTIMATE) reading is UNMEASURED, never measured" % (n, cmd),
+              "Fable week UNMEASURED now (ESTIMATE): at most 98% left" in st_e and "Fable week 98% left" not in st_e, st_e)
 
 
 def t_status_reads_no_slow_source():
