@@ -27,6 +27,8 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   `design/specs/2026-11-27-account-line-schedule/boundary.md`); every reader takes it from `line_of_step`.
 - **the-meter.** `account_usage.read_now()` rows, the MEASURED lines of its `series.jsonl`, `read_codex_points()` and
   `read_genai_status()`. No other reader of a level.
+  A machine that polls no meters (SteveDesktop) reads a peer's `latest.json` over ssh (conf `readings_from`), keeping the peer's
+  own times so age and STALE stay honest; tested by `selftest_account_usage_peer_readings.py`.
 - **the-live-account.** `account_live` (the switcher's status), and the switcher's own `log.jsonl` for past switches.
 - **the-live-runs.** The live `rm-detached-*` units, or None when systemd cannot be read.
 - **the-actuator.** `account_actuator.check` and `account_end.py`. Its notice (`notice.json`, built by

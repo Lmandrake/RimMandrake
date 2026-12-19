@@ -518,7 +518,7 @@ def poll(now: float | None = None) -> dict:
     if not reg:  # read, and names no account: publishing {} would wipe every good reading (RIMMANDRAKE_GUARD_USAGE_POLL_WIPES_LATEST_ON_EMPTY_REGISTRY)
         raise RegistryEmpty(f"switcher registry {ACCOUNTS_DIR / 'accounts.tsv'} names no account")
     cfg, here = config(), machine_name()
-    prev = (read_latest() or {}).get("accounts") or {}
+    prev = (_own_latest() or {}).get("accounts") or {}
     got, why = {}, {n: [] for n in reg}
     by_email = {e: n for n, e in reg.items()}
     # 1. live here
@@ -617,7 +617,7 @@ def write(recs: dict, now: float) -> None:
     updated = iso(now)
     with (DATA_DIR / ".latest.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        latest = (read_latest() or {}).get("updated")
+        latest = (_own_latest() or {}).get("updated")
         latest_at = epoch(latest)
         if latest_at is not None and latest_at > epoch(updated):
             return
@@ -626,11 +626,61 @@ def write(recs: dict, now: float) -> None:
         tmp.replace(DATA_DIR / "latest.json")
 
 
-def read_latest() -> dict | None:
+PEER_TTL = 5 * 60   # a carried-over reading is asked for again after this long (the peer polls every 15 min)
+
+
+def _own_latest() -> dict | None:
     try:
         return json.loads((DATA_DIR / "latest.json").read_text())
     except (OSError, ValueError):
         return None
+
+
+def _peer_latest(now: float) -> dict | None:
+    """A machine that polls no meters of its own (SteveDesktop) reads the latest.json of a machine that does
+    (conf `readings_from`: ssh targets, tried in order). Meters belong to the account, not the machine, so the peer's
+    record is the account's reading; its own ts / measured_at are kept, so its age and staleness stay honest. Each
+    record gets `carried_from`. The answer is cached in DATA_DIR/peer_latest.json for PEER_TTL; a peer that does not
+    answer (or answers garbage / no accounts) leaves the cache standing, with its age growing; no cache -> None
+    (UNMEASURED by name downstream, never a made-up row)."""
+    hosts = config().get("readings_from")
+    if not isinstance(hosts, list):
+        return None
+    cache = DATA_DIR / "peer_latest.json"
+    try:
+        got = json.loads(cache.read_text())
+    except (OSError, ValueError):
+        got = None
+    fetched = epoch((got or {}).get("fetched_at"))
+    if got is not None and fetched is not None and 0 <= now - fetched < PEER_TTL:
+        return got["latest"]
+    for host in hosts:
+        if not (isinstance(host, str) and host):
+            continue
+        rc, out = _ssh(host, f"cat {shlex.quote(str(DATA_DIR / 'latest.json'))}", timeout=30)
+        try:
+            lat = json.loads(out) if rc == 0 else None
+        except ValueError:
+            lat = None
+        accs = lat.get("accounts") if isinstance(lat, dict) else None
+        if not (isinstance(accs, dict) and accs and all(isinstance(r, dict) for r in accs.values())):
+            continue
+        for r in accs.values():
+            r["carried_from"] = host
+        try:
+            DATA_DIR.mkdir(parents=True, exist_ok=True)
+            tmp = DATA_DIR / f"peer_latest.json.{os.getpid()}.tmp"
+            tmp.write_text(json.dumps({"fetched_at": iso(now), "latest": lat}, indent=1, sort_keys=True))
+            tmp.replace(cache)
+        except OSError:
+            pass   # no room to cache: the reading still stands for this call
+        return lat
+    return got["latest"] if isinstance(got, dict) and isinstance(got.get("latest"), dict) else None
+
+
+def read_latest(now: float | None = None) -> dict | None:
+    """This machine's own latest.json; none (a machine that never polls) -> the peer's, carried over (`_peer_latest`)."""
+    return _own_latest() or _peer_latest(now or time.time())
 
 
 def read_now(now: float | None = None) -> dict:
@@ -638,7 +688,7 @@ def read_now(now: float | None = None) -> dict:
     ESTIMATE it is an upper bound on what is left); hours_to_*_reset from now; age_min since the measurement
     the figures come from; stale when the poll itself is older than 45 min (the timer stopped)."""
     now = now or time.time()
-    lat = read_latest() or {}
+    lat = read_latest(now) or {}
     return {"schema": SCHEMA, "updated": lat.get("updated"),
             "accounts": {name: derive_record(r, now) for name, r in (lat.get("accounts") or {}).items()}}
 
