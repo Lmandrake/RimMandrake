@@ -386,12 +386,56 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
         },
         # Mod outside mod_pipeline.mods_at_once (decision=waiting, klass=planned) -> does NOT count as waiting.
         "SaltFlats": {"stage": "offline_build", "decision": "waiting", "klass": "planned", "owed": "build", "live": []},
+        # Non-Claude live unit with decision=live while build_provider=claude -> does NOT count as waiting.
+        "LiveSteward": {
+            "stage": "offline_build", "build_provider": "claude", "steward_provider": "gemini",
+            "decision": "live", "klass": "wait", "owed": "ready to advance",
+            "live": ["rm-gemini-job-2"], "non_claude_live": ["rm-gemini-job-2"],
+        },
+        # Claude-routed blind_challenge (owed=cycle/resume) and in_game (owed=run) under account_hold -> count as waiting.
+        "BlindHold": {
+            "stage": "blind_challenge", "blind_provider": "claude", "decision": "account_hold",
+            "klass": "wait", "owed": "cycle", "live": [],
+        },
+        "BlindResumeHold": {
+            "stage": "blind_challenge", "blind_provider": "claude", "decision": "account_hold",
+            "klass": "wait", "owed": "resume", "live": [],
+        },
+        "InGameHold": {
+            "stage": "in_game", "in_game_provider": "claude", "decision": "account_hold",
+            "klass": "wait", "owed": "run", "live": [],
+        },
+        # Non-Claude blind_challenge/in_game under account_hold and planned/paused in_game -> do NOT count as waiting.
+        "BlindGemHold": {
+            "stage": "blind_challenge", "blind_provider": "gemini", "decision": "account_hold",
+            "klass": "wait", "owed": "cycle", "live": [],
+        },
+        "InGameGemHold": {
+            "stage": "in_game", "in_game_provider": "gemini", "decision": "account_hold",
+            "klass": "wait", "owed": "run", "live": [],
+        },
+        "InGamePlanned": {
+            "stage": "in_game", "in_game_provider": "claude", "decision": "waiting",
+            "klass": "planned", "owed": "run", "live": [],
+        },
+        "InGamePaused": {
+            "stage": "in_game", "in_game_provider": "claude", "decision": "stopped",
+            "klass": "paused", "owed": "run", "live": [],
+        },
     })
     dem = MLC.demand_summary(mat, None, now=NOW)
     assert dem["status"] == "MEASURED", dem
     assert dem["maturation_live"] == 1, dem
-    assert dem["maturation_waiting"] == 2, dem
-    assert dem["demand_slots"] == 3, dem
+    assert dem["maturation_waiting"] == 5, dem
+    assert dem["demand_slots"] == 6, dem
+    assert MLC._mod_wants_claude_slot(mat["mods"]["LiveSteward"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["BlindHold"]) is True
+    assert MLC._mod_wants_claude_slot(mat["mods"]["BlindResumeHold"]) is True
+    assert MLC._mod_wants_claude_slot(mat["mods"]["InGameHold"]) is True
+    assert MLC._mod_wants_claude_slot(mat["mods"]["BlindGemHold"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["InGameGemHold"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["InGamePlanned"]) is False
+    assert MLC._mod_wants_claude_slot(mat["mods"]["InGamePaused"]) is False
 
     # Claude offline_build with would_launch stays counted as waiting.
     claude_build = {

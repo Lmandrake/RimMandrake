@@ -30,10 +30,10 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
   `gather_machine_loads`), plus live Claude mod runs already reflected in load.
 - **Waiting work** (`maturation_dispatch`'s `reading.json` and `demand_line.json`): live Claude runs on advancing
   mods (`maturation_live`, excluding Codex/Gemini units), advancing mods waiting for a Claude slot
-  (`maturation_waiting`: `slots_full` or runnable owed work, excluding non-Claude stage routes via `build_provider`,
-  `blind_provider`, or `in_game_provider` when `decision != "slots_full"`, and excluding non-waiting classes such as
-  `waiting` mods outside `mod_pipeline.mods_at_once`), and waiting non-mod Claude jobs in `demand_line.json`
-  (`other_claude_waiting`).
+  (`maturation_waiting`: `slots_full` or runnable owed work `build`, `certificate`, `hand step`, `ready to advance`,
+  `cycle`, `resume`, or `run`, excluding `live` rows, non-Claude stage routes via `build_provider`, `blind_provider`,
+  or `in_game_provider` when `decision != "slots_full"`, and non-waiting classes such as `waiting` mods outside
+  `mod_pipeline.mods_at_once`), and waiting non-mod Claude jobs in `demand_line.json` (`other_claude_waiting`).
 - **Control-store switch and ceiling**: `mod_pipeline.auto_max_live` (boolean, shipped `true`; off with
   `./pipe set mod_pipeline.auto_max_live false --why "<reason>"`), `mod_pipeline.auto_max_live_ceiling` (int in
   `1..12`, shipped `4`), and static fallback `mod_pipeline.max_live`.
@@ -103,8 +103,9 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
   Test: `selftest_mod_live_count.py` (runs the tests of `selftest_load_per_cpu.py`).
 - **demand_counts_live_plus_waiting_claude_mod_work.** `demand_summary` counts live Claude runs on advancing mods
   (excluding Codex and Gemini units) plus advancing mods waiting for a Claude slot (`slots_full` or runnable owed
-  work). Non-Claude stage routes (`build_provider`, `blind_provider`, or `in_game_provider` in `gemini` or `codex`
-  when `decision != "slots_full"`) and non-waiting rows (including `waiting` mods outside `mod_pipeline.mods_at_once`
+  work: `build`, `certificate`, `hand step`, `ready to advance`, `cycle`, `resume`, or `run`). Non-Claude stage routes
+  (`build_provider`, `blind_provider`, or `in_game_provider` in `gemini` or `codex` when `decision != "slots_full"`)
+  and non-waiting rows (including `decision = "live"` rows and `waiting` mods outside `mod_pipeline.mods_at_once`
   with `klass = "planned"`) do not count in `maturation_waiting`. The summary yields
   `demand_slots = max(1, maturation_live + maturation_waiting)`, keeping one ready slot available when supply and load
   allow. When `reading.json` is absent, lacks a numeric timestamp, is older than `READING_STALE_S`, or is future-skewed

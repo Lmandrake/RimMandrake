@@ -83,10 +83,10 @@ DEFAULT_ALARM_PER_CORE = 2.0
 DEFAULT_LOAD_PER_RUN = 2.0
 
 NON_CLAUDE_UNIT_PREFIXES = ("rm-codex-lane-", "rm-codex-job-", "rm-gemini-job-", "whole-job:")
-OWED_KINDS = ("build", "certificate", "hand step", "ready to advance")
+OWED_KINDS = ("build", "certificate", "hand step", "ready to advance", "cycle", "resume", "run")
 NON_WAITING_KLASSES = ("paused", "owner", "planned", "held", "rested")
 NON_WAITING_DECISIONS = (
-    "pipeline_paused", "owner_hold", "control_off", "whole_job_queued",
+    "live", "pipeline_paused", "owner_hold", "control_off", "whole_job_queued",
     "disabled", "paused", "held", "passed", "rested",
 )
 WAITING_DECISIONS = ("slots_full", "launched", "would_launch", "settling")
