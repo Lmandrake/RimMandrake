@@ -242,7 +242,20 @@ def t_incident_standing_holds_on_unknown_and_clears_on_progress():
             assert RW.standing(NOW+1300) is False
             st={};D.stand(st,'reserve-work',RW.standing(NOW+1300),NOW+1300)
             assert I.standing_of(st['standing'],key,NOW+1300,2700)=='stale'
+            # Missing, stale, or corrupt reserve/burn_mode readings must hold (False), never assert recovery ([]).
+            stale_t=NOW+1300+RW.AP.NOTICE_FRESH_S+1
+            (root/'burn_mode.json').write_text(json.dumps(burn(NOW-10000,state='off')))
+            assert RW.standing(NOW+1300) is False
+            (root/'burn_mode.json').unlink()
+            assert RW.standing(NOW+1300) is False
+            (root/'burn_mode.json').write_text(json.dumps(burn(stale_t,state='off')))
+            assert RW.standing(stale_t) is False
             (root/'burn_mode.json').write_text(json.dumps(burn(NOW+1300,state='off')))
+            (root/'reserve.json').write_text('{not json')
+            assert RW.standing(NOW+1300) is False
+            (root/'reserve.json').unlink()
+            assert RW.standing(NOW+1300) is False
+            (root/'reserve.json').write_text(json.dumps(state))
             assert RW.standing(NOW+1300)==[]
             # While Burn Mode remains on, recovery by admission or recorded job progress clears the alarm and standing.
             items={}; admitted=[]
@@ -315,6 +328,7 @@ def t_expired_unclaimed_jobs_are_retired_without_touching_running_work():
              patch.object(model,'read',return_value=[]), patch.object(model,'replay',return_value=SimpleNamespace(items=off_items)), \
              patch.object(WR,'collect',return_value=snapshot()), \
              patch.object(RW,'retire_normal',side_effect=lambda j:retired_live.append(j['item'])):
+            assert RW.standing(after_window) is False, RW.standing(after_window)
             RW.pass_once(apply=True)
             assert retired_live==[iid], retired_live
             assert RW.standing(after_window)==[], RW.standing(after_window)
@@ -505,19 +519,42 @@ def t_filing_from_inside_a_helper_run_names_its_program():
 
 def t_unreadable_control_store_config_reports_could_not_look():
     # Danger (preview_and_unmeasured_inputs_do_not_mutate): control.Unreadable and control_settings.SettingMissing
-    # do not inherit from (OSError, ValueError, KeyError), so route_guard and work_router._route_offer raised instead
-    # of returning COULD NOT LOOK and starting nothing.
+    # do not inherit from (OSError, ValueError, KeyError), so route_guard, work_router._route_offer, list_home.offer,
+    # and main('pass') must report COULD NOT LOOK and start nothing rather than raising.
+    import io
+    from contextlib import redirect_stderr
     import control as C
     import control_settings as CS
+    import list_home as LH
     iid=RW.PREFIX+'DOCS_0123456789ABCDEF'
     offer=dict(item=iid, provider_order='codex')
     snap=snapshot()
-    for exc_cls in (CS.SettingMissing, CS.SettingUnreadable, C.Unreadable):
-        with patch.object(RW, 'policy', side_effect=exc_cls('control store unavailable')):
-            why, acct=RW.route_guard(offer, dict(at=NOW, burn_mode=burn(), offers=[]), route)
-            assert acct is None and 'COULD NOT LOOK' in (why or ''), (exc_cls, why, acct)
-            placed=WR._route_offer(offer, snap)
-            assert placed.get('provider') is None and 'COULD NOT LOOK' in (placed.get('why') or ''), (exc_cls, placed)
+    it=SimpleNamespace(id=iid, state='ready', provider='codex', kind='review', title='Reserve read',
+                       home=dict(home='pipeline:reserve-'+iid[-16:].lower(), group='reserve-work',
+                                 flag='LOOKS CURRENT', reason='reserve'),
+                       effect=None, live=None, live_broken=None, blocked=None, wait_until=None,
+                       waits_on=[], history=[], direct=None, owner=None, seat=None)
+    items={iid: it}
+    read_fn=lambda x: dict(mod=None, home=x.home['home'])
+    with tempfile.TemporaryDirectory() as tmp:
+        plan=Path(tmp)/'plan'; plan.mkdir()
+        job=dict(item=iid, provider='codex', account='codex', ends=burn()['accounts']['codex']['ends'])
+        (plan/'reserve_work.json').write_text(json.dumps(dict(at=NOW, jobs={iid: job}, windows={})))
+        (plan/'burn_mode.json').write_text(json.dumps(burn()))
+        for exc_cls in (CS.SettingMissing, CS.SettingUnreadable, C.Unreadable):
+            with patch.object(RW.AP, 'plan_dir', return_value=plan), patch.object(RW.time, 'time', return_value=NOW), \
+                 patch.object(CS, 'setting', return_value=True), \
+                 patch.object(RW, 'policy', side_effect=exc_cls('control store unavailable')):
+                why, acct=RW.route_guard(offer, dict(at=NOW, burn_mode=burn(), offers=[]), route)
+                assert acct is None and 'COULD NOT LOOK' in (why or ''), (exc_cls, why, acct)
+                placed=WR._route_offer(offer, snap)
+                assert placed.get('provider') is None and 'COULD NOT LOOK' in (placed.get('why') or ''), (exc_cls, placed)
+                o_bad=LH.offer(items, [iid], set(), reading=read_fn, now=NOW, any_provider=True, game_pause={'on': False})
+                assert iid not in o_bad['offer'] and 'COULD NOT LOOK' in o_bad['parked'].get(iid, ''), (exc_cls, o_bad)
+                err=io.StringIO()
+                with redirect_stderr(err):
+                    rc=RW.main(['pass'])
+                assert rc==2 and 'COULD NOT LOOK' in err.getvalue(), (exc_cls, rc, err.getvalue())
 
 
 def t_standing_ignores_non_live_claude_windows_while_holding_active_alarms():
