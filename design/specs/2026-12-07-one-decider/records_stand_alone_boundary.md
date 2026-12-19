@@ -42,9 +42,12 @@ and temporary files; no state machine simulation is needed.
 ## DOES NOT SURVIVE
 
 - An environment where `src/RimMandrake/Utils/guiding_prose.py` or `clarify.py` cannot be imported:
-  `job_result.check_free_text` reports `NOT READ (<label>): binding-language check could not run (<cause>)` (and
-  `handoff_record._language_notes` records `binding-language: NOT READ: binding-language check failed (<cause>)`) rather
-  than silently passing; readers still proceed without refusing.
+  `job_result.check_free_text` reports `NOT READ (<label>): binding-language check could not run (<cause>)` rather than
+  silently passing. `handoff_record._language_notes` records the propagated
+  `binding-language: NOT READ (<field>): binding-language check could not run (<cause>)` note for `next_act` and
+  `text`; `handoff_record._language_notes` records `binding-language: NOT READ: binding-language check failed (<cause>)`
+  only when `job_result.py` cannot be imported or raises an unexpected exception. Readers still proceed without
+  refusing.
 - Semantic or factual correctness of free text (whether a claimed commit SHA truly fixes a bug): the binding-language
   check validates standalone legibility, fixed-list membership, and plain failed-reading phrasing, not semantic truth.
 
