@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0818-66a4d9d3",
+ "record_path": "conversations/2026-12-01-0818-66a4d9d3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:33:35-0800",
+   "seconds": 76.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7998ab5d1cf670b291f1f99d06ce783fd3c8b21f747b411f72dd8ee0edc5a9ca",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- The three measuring scripts are in `D:\\\\ClaudeWork\\\\scratch\\\\reportcards`, so the Fable run can start from them.\", \"line\": 220},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- One fault is not filed: the ledger note gate refused my first stop notes because they named the Conductor or the owner, or described the window that issued the stop. A stop note is not a hand-off of work, so the gate should accept it.\", \"line\": 224},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Maturation Pipeline stage move measurement\",\n  \"Stages as report cards redesign\",\n  \"Run interrupted by stop orders\",\n  \"Ledger note gate refusal fault\",\n  \"Auto continuation and Fable handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both ## Lukas turns were written by programs: a detached helper launch prompt (line 12) and left_open_continue.py (line 36).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The second stop order (stop act ct_000410) arrived partway through step 1, the measurement, so I stopped. That order gives the design to the Fable run and ends this work. Nothing was written to the repo except two ledger notes, and the item stays open.\",\n   \"line\": 207\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Runs that only read and moved the mod:** Gimme Some Slack 7 runs (2.7 h, 4.0M weighted tokens), Pyrelands 4 runs (5.5 h, 3.0M), FlowWorks 23 runs (15.7 h, 19.9M).\",\n   \"line\": 211\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- One fault is not filed: the ledger note gate refused my first stop notes because they named the Conductor or the owner, or described the window that issued the stop. A stop note is not a hand-off of work, so the gate should accept it.\",\n   \"line\": 224\n  }\n ],\n \"project_state\": \"The project has three RimWorld mods (Gimme Some Slack, Pyrelands, and FlowWorks) moving through an automated Maturation Pipeline that ends and restarts runs at stage boundaries, and efforts are underway to measure that overhead and redesign stages as single-run report cards with rewound blind judges, with this design task now handed off to the Fable run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "56515acfa2930446f8b900403a36a08cc56c62e938a40d251e6df9d4c2d06fcf",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- The three measuring scripts are in `D:\\ClaudeWork\\scratch\\reportcards`, so the Fable run can start from them.",
+    "line": 220
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- One fault is not filed: the ledger note gate refused my first stop notes because they named the Conductor or the owner, or described the window that issued the stop. A stop note is not a hand-off of work, so the gate should accept it.",
+    "line": 224
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Maturation Pipeline stage move measurement",
+   "Stages as report cards redesign",
+   "Run interrupted by stop orders",
+   "Ledger note gate refusal fault",
+   "Auto continuation and Fable handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both ## Lukas turns were written by programs: a detached helper launch prompt (line 12) and left_open_continue.py (line 36).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The second stop order (stop act ct_000410) arrived partway through step 1, the measurement, so I stopped. That order gives the design to the Fable run and ends this work. Nothing was written to the repo except two ledger notes, and the item stays open.",
+    "line": 207
+   },
+   {
+    "who": "agent",
+    "text": "- **Runs that only read and moved the mod:** Gimme Some Slack 7 runs (2.7 h, 4.0M weighted tokens), Pyrelands 4 runs (5.5 h, 3.0M), FlowWorks 23 runs (15.7 h, 19.9M).",
+    "line": 211
+   },
+   {
+    "who": "agent",
+    "text": "- One fault is not filed: the ledger note gate refused my first stop notes because they named the Conductor or the owner, or described the window that issued the stop. A stop note is not a hand-off of work, so the gate should accept it.",
+    "line": 224
+   }
+  ],
+  "project_state": "The project has three RimWorld mods (Gimme Some Slack, Pyrelands, and FlowWorks) moving through an automated Maturation Pipeline that ends and restarts runs at stage boundaries, and efforts are underway to measure that overhead and redesign stages as single-run report cards with rewound blind judges, with this design task now handed off to the Fable run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:33:35-0800",
+ "seconds": 76.7,
+ "state": "good"
+}

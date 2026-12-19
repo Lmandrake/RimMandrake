@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-1531-d30db942",
+ "record_path": "conversations/2026-12-01-1531-d30db942.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:45:39-0800",
+   "seconds": 97.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "74bba4c69c4eed3daefb0c0a1b2298a994b5d873923b015b80dc655f816c080b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Add3: connection with FlowWorks: make sure all flowworks fluids have Conductivity as a property alongside their color, viscosity, mass, opacity. Then ensure leaving a live wire sitting in conductive liquid can zap at a distance, and that this is displayed. Cut the power, George!\",\n   \"line\": 211\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"**\\\"Set fire to\\\" is done.** The entry now shows only for a drafted colonist; an undrafted colonist gets no entry and no greyed twin. The offline cases were red before and green after, and all 6 in-game rows passed on ArchSmall (commit `58b76837de1d`).\",\n   \"line\": 336\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"If they're ONLY little polish changes, it's no good. The pipeline is total waste and overkill.\",\n   \"line\": 633\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Your three card answers are enacted, and the fleet no longer goes dark tonight.\",\n   \"line\": 468\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 50,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Gimme Some Slack 0.3.0 walk\",\n  \"Account quotas and Codex burn\",\n  \"Work router and Gemini expansion\",\n  \"Report-cards pipeline and slim path\",\n  \"Art approvals and rulings census\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am in the GSS walk now. Tell me what to hit so we can clear this thing.\",\n  \"line\": 146\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"For CODEX, BURN BABY BURN! We should have been using it harder. Let's eat it up! Max priority!\",\n   \"line\": 444\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Yes, question card for the one-Page about report cards. I think we already did work on Ignition did we not? Show me the join rings. Kinetic blast is not for right now. Tar look... WTF? I think this should be added to the next FlowWorks live walk, right? Evak wings reskin, show me.\",\n   \"line\": 592\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **On ceremony, your complaint stands.** About 280 lines of gameplay code do not justify 16 million tokens. The worst ratio was the last run: 3.9 million tokens and 142 minutes for the two shock-switch bars.\",\n   \"line\": 112\n  }\n ],\n \"project_state\": \"Gimme Some Slack 0.3.0 passed eight of nine walk stations with its remaining two fixes nearly ready for a final look, smelter, join-ring, and uvak art were approved, seven contradicted lore rulings were fixed, and the project adjusted account quotas, expanded Gemini's role, and defined a slim polish path and a multi-provider work router to cut pipeline overhead.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a879957e684a9eacfbcc9b45fc72ce44029d61eb02a8840d755d676ad5e16b7a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Add3: connection with FlowWorks: make sure all flowworks fluids have Conductivity as a property alongside their color, viscosity, mass, opacity. Then ensure leaving a live wire sitting in conductive liquid can zap at a distance, and that this is displayed. Cut the power, George!",
+    "line": 211
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**\"Set fire to\" is done.** The entry now shows only for a drafted colonist; an undrafted colonist gets no entry and no greyed twin. The offline cases were red before and green after, and all 6 in-game rows passed on ArchSmall (commit `58b76837de1d`).",
+    "line": 336
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "If they're ONLY little polish changes, it's no good. The pipeline is total waste and overkill.",
+    "line": 633
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Your three card answers are enacted, and the fleet no longer goes dark tonight.",
+    "line": 468
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 20,
+   "pipeline": 50,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack 0.3.0 walk",
+   "Account quotas and Codex burn",
+   "Work router and Gemini expansion",
+   "Report-cards pipeline and slim path",
+   "Art approvals and rulings census"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am in the GSS walk now. Tell me what to hit so we can clear this thing.",
+   "line": 146
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "For CODEX, BURN BABY BURN! We should have been using it harder. Let's eat it up! Max priority!",
+    "line": 444
+   },
+   {
+    "who": "user",
+    "text": "Yes, question card for the one-Page about report cards. I think we already did work on Ignition did we not? Show me the join rings. Kinetic blast is not for right now. Tar look... WTF? I think this should be added to the next FlowWorks live walk, right? Evak wings reskin, show me.",
+    "line": 592
+   },
+   {
+    "who": "agent",
+    "text": "- **On ceremony, your complaint stands.** About 280 lines of gameplay code do not justify 16 million tokens. The worst ratio was the last run: 3.9 million tokens and 142 minutes for the two shock-switch bars.",
+    "line": 112
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.3.0 passed eight of nine walk stations with its remaining two fixes nearly ready for a final look, smelter, join-ring, and uvak art were approved, seven contradicted lore rulings were fixed, and the project adjusted account quotas, expanded Gemini's role, and defined a slim polish path and a multi-provider work router to cut pipeline overhead."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:45:39-0800",
+ "seconds": 97.4,
+ "state": "good"
+}

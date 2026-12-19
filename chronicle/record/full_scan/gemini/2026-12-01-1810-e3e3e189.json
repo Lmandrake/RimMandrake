@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-1810-e3e3e189",
+ "record_path": "conversations/2026-12-01-1810-e3e3e189.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:48:40-0800",
+   "seconds": 71.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fbeee4695443e2a46057c8a9597bebf64f2542f7c22861ad4a5a6a51a59306d4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Do this analysis for real Star Wars droids, then the sounds we produced, and see if it can visually classify them. If so, now it has a visual target to try and hit. That may be MUCH easier at least initially to reproduce Star Wars authentic sounds, right? Let's try it.\",\n   \"line\": 221\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"**What I changed:** all four tickets are now switched off for the Claude lane. From here on I switch a ticket off in the same command that files it, whenever the work is going to Codex or Gemini.\",\n   \"line\": 408\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"You put more Claude workers on the sound on stevedesktop!!!\",\n   \"line\": 385\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **Fitting to the picture helped:** on the R2-D2 high sweep the score went from 82.1 to 96.3 after the plot showed a missing bright band. I looked at that pair's plot; the shapes match closely.\",\n   \"line\": 527\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 60,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Work router design and builds\",\n  \"Stray Claude runs on SteveDesktop\",\n  \"Older owner rulings lore contradictions\",\n  \"Star Wars droid waveform calibration\",\n  \"Gemini login and wide-open permissions\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Question card me on all outstanding lore contradictions in the Older Owner Rulings. We want to clear these up. Then resolve them using CODEX please.\",\n  \"line\": 27\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"We desperately need this new account router, like NOW. Where is the design? Who is working it?\",\n   \"line\": 428\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I want first to calibrate the kinds of noises we can even make to sound like Star Wars droids at all, LONG before we make any emotional language or agreed upon meanings. First let's practice basic waveforms. What's being offered to me now sounds... strange.\",\n   \"line\": 221\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All three readings of the router are in, and two builds are running on it now. This window restarts for context at the end of this reply; the next one picks up from the log.\",\n   \"line\": 559\n  }\n ],\n \"project_state\": \"The project is juggling multi-agent orchestration across Claude, Codex, and Gemini on multiple machines while low on Claude system quota, urgently building a work router to stop stray Claude runs alongside resolving 14 lore contradictions and calibrating Star Wars droid waveforms.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5bacd76cdea9638ccf014076983d9d9eba610eb2fb3a3e703c37c5197295ce04",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Do this analysis for real Star Wars droids, then the sounds we produced, and see if it can visually classify them. If so, now it has a visual target to try and hit. That may be MUCH easier at least initially to reproduce Star Wars authentic sounds, right? Let's try it.",
+    "line": 221
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**What I changed:** all four tickets are now switched off for the Claude lane. From here on I switch a ticket off in the same command that files it, whenever the work is going to Codex or Gemini.",
+    "line": 408
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "You put more Claude workers on the sound on stevedesktop!!!",
+    "line": 385
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Fitting to the picture helped:** on the R2-D2 high sweep the score went from 82.1 to 96.3 after the plot showed a missing bright band. I looked at that pair's plot; the shapes match closely.",
+    "line": 527
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 5,
+   "pipeline": 60,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Work router design and builds",
+   "Stray Claude runs on SteveDesktop",
+   "Older owner rulings lore contradictions",
+   "Star Wars droid waveform calibration",
+   "Gemini login and wide-open permissions"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Question card me on all outstanding lore contradictions in the Older Owner Rulings. We want to clear these up. Then resolve them using CODEX please.",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "We desperately need this new account router, like NOW. Where is the design? Who is working it?",
+    "line": 428
+   },
+   {
+    "who": "user",
+    "text": "I want first to calibrate the kinds of noises we can even make to sound like Star Wars droids at all, LONG before we make any emotional language or agreed upon meanings. First let's practice basic waveforms. What's being offered to me now sounds... strange.",
+    "line": 221
+   },
+   {
+    "who": "agent",
+    "text": "All three readings of the router are in, and two builds are running on it now. This window restarts for context at the end of this reply; the next one picks up from the log.",
+    "line": 559
+   }
+  ],
+  "project_state": "The project is juggling multi-agent orchestration across Claude, Codex, and Gemini on multiple machines while low on Claude system quota, urgently building a work router to stop stray Claude runs alongside resolving 14 lore contradictions and calibrating Star Wars droid waveforms."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:48:40-0800",
+ "seconds": 71.2,
+ "state": "good"
+}

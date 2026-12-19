@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0954-effa7fd3",
+ "record_path": "conversations/2026-12-01-0954-effa7fd3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:38:08-0800",
+   "seconds": 38.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5521aab852665f8daa79f0dbd701d61e294abc5af07a19904eac802ea99715e4",
+   "reask": false,
+   "raw": "```json\n{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Repairing the item's missing prose sections (a fault of form that blocks the claim), then shaping it as game work held by the pause.\", \"line\": 24},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the item had no prose, and the pickup check refused the claim because of it.\", \"line\": 65},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Claimed and started. Now giving the item its home (mod:ColdStorage, game work held by the pause).\", \"line\": 54}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"shaping ColdStorage research layout item\",\n  \"unblocking pipeline item claim\",\n  \"writing missing item specification prose\",\n  \"game work pause handling\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Repairing the item's missing prose sections (a fault of form that blocks the claim), then shaping it as game work held by the pause.\", \"line\": 24},\n  {\"who\": \"agent\", \"text\": \"I shaped the item, but the research-tab check itself has not been done: the game work pause holds it, so it stays open.\", \"line\": 63},\n  {\"who\": \"agent\", \"text\": \"- **What I did not touch:** no def, code or art, and the pause was not lifted.\", \"line\": 69}\n ],\n \"project_state\": \"Game work is currently under a pause—with the ColdStorage mod's pipeline switch off and not permitted to advance—while detached pipeline helpers repair and shape queued work items so they are ready once the pause lifts.\"\n}\n```\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "51f67b5c714fef943e93cc27e0b3de7f25e49fb637c9a62f7125271ab6d45463",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Repairing the item's missing prose sections (a fault of form that blocks the claim), then shaping it as game work held by the pause.",
+    "line": 24
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the item had no prose, and the pickup check refused the claim because of it.",
+    "line": 65
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Claimed and started. Now giving the item its home (mod:ColdStorage, game work held by the pause).",
+    "line": 54
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "shaping ColdStorage research layout item",
+   "unblocking pipeline item claim",
+   "writing missing item specification prose",
+   "game work pause handling"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Repairing the item's missing prose sections (a fault of form that blocks the claim), then shaping it as game work held by the pause.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "I shaped the item, but the research-tab check itself has not been done: the game work pause holds it, so it stays open.",
+    "line": 63
+   },
+   {
+    "who": "agent",
+    "text": "- **What I did not touch:** no def, code or art, and the pause was not lifted.",
+    "line": 69
+   }
+  ],
+  "project_state": "Game work is currently under a pause—with the ColdStorage mod's pipeline switch off and not permitted to advance—while detached pipeline helpers repair and shape queued work items so they are ready once the pause lifts."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:38:08-0800",
+ "seconds": 38.4,
+ "state": "good"
+}

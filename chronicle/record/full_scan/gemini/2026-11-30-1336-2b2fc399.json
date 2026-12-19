@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1336-2b2fc399",
+ "record_path": "conversations/2026-11-30-1336-2b2fc399.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:04:05-0800",
+   "seconds": 63.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "57381c9affde6816d7e1dd80f64f0b9589736ad195987db63da3fe3115e1699a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The second edit is still running. Landing the finished work now (Part 1 script, Part 2 redraws and measurement, judge records, README entries) so it is durable while I wait.\", \"line\": 340},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"All four refused at the new site (\\\"start the drag on a landing\\\"): the pit was likely not dug there. Checking the dig reply.\", \"line\": 126},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"On the steel bridges, the south railing now stands on the deck edge and covers the pawn's lower body. The pawn stands where the game will draw it after the fix. The old railings started 26–29 px below the deck; the new ones start on it. The judge kept all four and prefers Industrial.\", \"line\": 414}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"In-game steel bridge pawn alignment\",\n  \"Steel bridge south railing redraws\",\n  \"Installing approved FlowWorks art picks\",\n  \"Modern hose reel deployment repair\",\n  \"ArchSmall GimmeSomeSlack stale build fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Staged and captured all four looks. The first diff numbers look wrong (the diff catches more than the pawn), so I'm checking the pictures by eye.\", \"line\": 138},\n  {\"who\": \"agent\", \"text\": \"The back panel hides the pipe's end behind the reel, as he described. Sending it to the judge as the one repair check.\", \"line\": 353},\n  {\"who\": \"agent\", \"text\": \"**Part 1: yes, the pawn hangs below the deck in the game too.** It is not only a pre-render artifact. On ArchSmall with FlowWorks' small list, a colonist on an east-west steel bridge draws its feet below the deck picture's south edge in every look. Rows below the edge, at 60 px a cell:\", \"line\": 394}\n ],\n \"project_state\": \"FlowWorks is in active art refinement and in-game verification for its next version, with eleven approved textures installed, steel-bridge railing and Modern hose reel redraws prepared for selection, and a pawn-offset fix documented while the railing C#, fountain animation, and next walk remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "eb4868de38128ef87d90e6780ce33c1f5a5602b03844540260c63abdf776460c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The second edit is still running. Landing the finished work now (Part 1 script, Part 2 redraws and measurement, judge records, README entries) so it is durable while I wait.",
+    "line": 340
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "All four refused at the new site (\"start the drag on a landing\"): the pit was likely not dug there. Checking the dig reply.",
+    "line": 126
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "On the steel bridges, the south railing now stands on the deck edge and covers the pawn's lower body. The pawn stands where the game will draw it after the fix. The old railings started 26–29 px below the deck; the new ones start on it. The judge kept all four and prefers Industrial.",
+    "line": 414
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 45,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "In-game steel bridge pawn alignment",
+   "Steel bridge south railing redraws",
+   "Installing approved FlowWorks art picks",
+   "Modern hose reel deployment repair",
+   "ArchSmall GimmeSomeSlack stale build fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Staged and captured all four looks. The first diff numbers look wrong (the diff catches more than the pawn), so I'm checking the pictures by eye.",
+    "line": 138
+   },
+   {
+    "who": "agent",
+    "text": "The back panel hides the pipe's end behind the reel, as he described. Sending it to the judge as the one repair check.",
+    "line": 353
+   },
+   {
+    "who": "agent",
+    "text": "**Part 1: yes, the pawn hangs below the deck in the game too.** It is not only a pre-render artifact. On ArchSmall with FlowWorks' small list, a colonist on an east-west steel bridge draws its feet below the deck picture's south edge in every look. Rows below the edge, at 60 px a cell:",
+    "line": 394
+   }
+  ],
+  "project_state": "FlowWorks is in active art refinement and in-game verification for its next version, with eleven approved textures installed, steel-bridge railing and Modern hose reel redraws prepared for selection, and a pawn-offset fix documented while the railing C#, fountain animation, and next walk remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:04:05-0800",
+ "seconds": 63.8,
+ "state": "good"
+}

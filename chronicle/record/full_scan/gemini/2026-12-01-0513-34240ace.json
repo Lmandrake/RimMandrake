@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0513-34240ace",
+ "record_path": "conversations/2026-12-01-0513-34240ace.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:22:41-0800",
+   "seconds": 97.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dc3818812dea0e0a6e5f5e88bd72e30ee86ec6c5f02fd6257aacfcb23fb38de8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"The Smelter art should be redone as well, based on the pristine Smelter. I'd like to see what our modern graphics pipeline can do for it instead of my old CODEX based experiments.\",\n      \"line\": 40\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Both outside-review branches are on main, and each changed test was run on Archmagi before it landed. The reader run did this; I did not re-check its readings.\",\n      \"line\": 383\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"There are still so few tickets being worked, it seems odd and slow.\",\n      \"line\": 28\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"FlowWorks 0.2.0 is being locked in now and is held off, and Gimme Some Slack 0.3.0 is open.\",\n      \"line\": 466\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 30,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Next version scoping for four mods\",\n    \"Wrecked Machines smelter and clamp art\",\n    \"Saving sprite degradation art method\",\n    \"Outside review fixes and significant findings\",\n    \"Pipeline pauses and duplicate run faults\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Ok, go ahead and do whatever you'd like to do with the game, I'm done with the live portion. You can walk it now if you like? Or not.\",\n    \"line\": 48\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"For Pyrelands, most of what the next wave was going to be was about fire and wind, and that all seems like it belongs in Ignition now. Similar for Explosive Knockback needs Ignition too. I pick C Graphite & copper for Wrecked Machines smelter.\",\n      \"line\": 260\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The art technique is saved, and the order the tar refinery runs really used differs from your sentence in one way: the turning came before the wear, not after.\",\n      \"line\": 349\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work.\",\n      \"line\": 436\n    }\n  ],\n  \"project_state\": \"The project is running an active multi-mod AI pipeline under temporary owner pauses while opening Gimme Some Slack 0.3.0, locking a non-Ignition FlowWorks 0.2.0 held until GSS and pipeline work finish, routing Pyrelands and Explosive Knockback fire-and-wind work to Ignition, advancing Wrecked Machines sprite workflows, and resolving minor pipeline faults.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "60e28f5bc802a0c59c0d35f651e119b9428d25101d409b834e1e957e76889faa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The Smelter art should be redone as well, based on the pristine Smelter. I'd like to see what our modern graphics pipeline can do for it instead of my old CODEX based experiments.",
+    "line": 40
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Both outside-review branches are on main, and each changed test was run on Archmagi before it landed. The reader run did this; I did not re-check its readings.",
+    "line": 383
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "There are still so few tickets being worked, it seems odd and slow.",
+    "line": 28
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "FlowWorks 0.2.0 is being locked in now and is held off, and Gimme Some Slack 0.3.0 is open.",
+    "line": 466
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 10,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Next version scoping for four mods",
+   "Wrecked Machines smelter and clamp art",
+   "Saving sprite degradation art method",
+   "Outside review fixes and significant findings",
+   "Pipeline pauses and duplicate run faults"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Ok, go ahead and do whatever you'd like to do with the game, I'm done with the live portion. You can walk it now if you like? Or not.",
+   "line": 48
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "For Pyrelands, most of what the next wave was going to be was about fire and wind, and that all seems like it belongs in Ignition now. Similar for Explosive Knockback needs Ignition too. I pick C Graphite & copper for Wrecked Machines smelter.",
+    "line": 260
+   },
+   {
+    "who": "agent",
+    "text": "The art technique is saved, and the order the tar refinery runs really used differs from your sentence in one way: the turning came before the wear, not after.",
+    "line": 349
+   },
+   {
+    "who": "user",
+    "text": "We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work.",
+    "line": 436
+   }
+  ],
+  "project_state": "The project is running an active multi-mod AI pipeline under temporary owner pauses while opening Gimme Some Slack 0.3.0, locking a non-Ignition FlowWorks 0.2.0 held until GSS and pipeline work finish, routing Pyrelands and Explosive Knockback fire-and-wind work to Ignition, advancing Wrecked Machines sprite workflows, and resolving minor pipeline faults."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:22:41-0800",
+ "seconds": 97.3,
+ "state": "good"
+}

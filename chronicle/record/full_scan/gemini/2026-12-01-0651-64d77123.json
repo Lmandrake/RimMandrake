@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0651-64d77123",
+ "record_path": "conversations/2026-12-01-0651-64d77123.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:29:29-0800",
+   "seconds": 76.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fac94f4feba4b08cba0aabcda19314d9436c05b602e1fc5d5cb8ccc29d6344ae",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Status: the carry fix is in and tested (red on parent, green on fix). Now tracing why 187 of 214 read \\\"touched\\\": it could be the real change, or the Python relation reaching too far.\", \"line\": 96},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Publish refused on three lints (two unlabelled timeouts and two new could-not-look places). Repairing those.\", \"line\": 226},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The fix landed in `924630a91e`, and the item is closed with that sha. On main, Gimme Some Slack 0.3.0's Stage 6 would now run 199 checks, down from all 214 of the old table (221 since checks were added today). The rest are not cut because of the C# change in 0.3.0.\", \"line\": 244}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"carry in-game rows across versions\",\n  \"rerun relation Python over-reach\",\n  \"texture byte change rerun rule\",\n  \"new version stage delta audit\",\n  \"pipeline selftests and publish lints\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: the carry fix is in and tested (red on parent, green on fix). Now tracing why 187 of 214 read \\\"touched\\\": it could be the real change, or the Python relation reaching too far.\",\n   \"line\": 96\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fix landed in `924630a91e`, and the item is closed with that sha. On main, Gimme Some Slack 0.3.0's Stage 6 would now run 199 checks, down from all 214 of the old table (221 since checks were added today). The rest are not cut because of the C# change in 0.3.0.\",\n   \"line\": 244\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"New starts of the in-game stage are still off (`./pipe off stage:in_game`). I did not turn them back on; that is yours.\",\n   \"line\": 288\n  }\n ],\n \"project_state\": \"The RimMandrake pipeline is running detached helper agents to refine cross-version delta reruns and media/Python dependency tracking, while Gimme Some Slack 0.3.0 has new in-game stage starts paused pending these fixes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a785c3cdf803bb7529ad568f315faec4435a9a847b989abae698c675e72d3039",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Status: the carry fix is in and tested (red on parent, green on fix). Now tracing why 187 of 214 read \"touched\": it could be the real change, or the Python relation reaching too far.",
+    "line": 96
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish refused on three lints (two unlabelled timeouts and two new could-not-look places). Repairing those.",
+    "line": 226
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The fix landed in `924630a91e`, and the item is closed with that sha. On main, Gimme Some Slack 0.3.0's Stage 6 would now run 199 checks, down from all 214 of the old table (221 since checks were added today). The rest are not cut because of the C# change in 0.3.0.",
+    "line": 244
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "carry in-game rows across versions",
+   "rerun relation Python over-reach",
+   "texture byte change rerun rule",
+   "new version stage delta audit",
+   "pipeline selftests and publish lints"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: the carry fix is in and tested (red on parent, green on fix). Now tracing why 187 of 214 read \"touched\": it could be the real change, or the Python relation reaching too far.",
+    "line": 96
+   },
+   {
+    "who": "agent",
+    "text": "The fix landed in `924630a91e`, and the item is closed with that sha. On main, Gimme Some Slack 0.3.0's Stage 6 would now run 199 checks, down from all 214 of the old table (221 since checks were added today). The rest are not cut because of the C# change in 0.3.0.",
+    "line": 244
+   },
+   {
+    "who": "agent",
+    "text": "New starts of the in-game stage are still off (`./pipe off stage:in_game`). I did not turn them back on; that is yours.",
+    "line": 288
+   }
+  ],
+  "project_state": "The RimMandrake pipeline is running detached helper agents to refine cross-version delta reruns and media/Python dependency tracking, while Gimme Some Slack 0.3.0 has new in-game stage starts paused pending these fixes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:29:29-0800",
+ "seconds": 76.6,
+ "state": "good"
+}

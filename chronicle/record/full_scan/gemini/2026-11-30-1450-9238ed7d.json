@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1450-9238ed7d",
+ "record_path": "conversations/2026-11-30-1450-9238ed7d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:08:55-0800",
+   "seconds": 39.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "70b223772b5eb4cb08dfde9e54e550957e216709f40f03f648b27d7bab4e331c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The fleet's burn doubled within an hour, from 1.41 to 2.90 %/h. The plan now projects a stop at about 8:17 PM PST tonight.\",\n   \"line\": 203\n  },\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RUNWAY_LOW account burn alarm\",\n  \"RimFlow Operations headless triage\",\n  \"Fleet token burn rate spike\",\n  \"Owner runway proposal escalation\",\n  \"Pager trigger health check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796050206]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"RUNWAY_LOW on `system` is real. I changed no account line, order, pin or throttle.\",\n   \"line\": 200\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fleet's burn doubled within an hour, from 1.41 to 2.90 %/h. The plan now projects a stop at about 8:17 PM PST tonight.\",\n   \"line\": 203\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The pager triggers ran clean: 5 of 5 on, no page failed to leave. This run is enough for the alarm, so I stopped there.\",\n   \"line\": 215\n  }\n ],\n \"project_state\": \"The automated RimFlow agent fleet was running headlessly under a verified RUNWAY_LOW quota alarm after burn doubled to 2.90 %/h with no backup account available, leaving Operations to escalate a proposal to cut fleet work, buy a refill, or accept a 26 to 40 hour dark period.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a1e1d10434a552e554bbf46a1ec8e5cb34f1459d3ec4b7a9877bd86e850e7b03",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The fleet's burn doubled within an hour, from 1.41 to 2.90 %/h. The plan now projects a stop at about 8:17 PM PST tonight.",
+    "line": 203
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RUNWAY_LOW account burn alarm",
+   "RimFlow Operations headless triage",
+   "Fleet token burn rate spike",
+   "Owner runway proposal escalation",
+   "Pager trigger health check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796050206]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "RUNWAY_LOW on `system` is real. I changed no account line, order, pin or throttle.",
+    "line": 200
+   },
+   {
+    "who": "agent",
+    "text": "The fleet's burn doubled within an hour, from 1.41 to 2.90 %/h. The plan now projects a stop at about 8:17 PM PST tonight.",
+    "line": 203
+   },
+   {
+    "who": "agent",
+    "text": "The pager triggers ran clean: 5 of 5 on, no page failed to leave. This run is enough for the alarm, so I stopped there.",
+    "line": 215
+   }
+  ],
+  "project_state": "The automated RimFlow agent fleet was running headlessly under a verified RUNWAY_LOW quota alarm after burn doubled to 2.90 %/h with no backup account available, leaving Operations to escalate a proposal to cut fleet work, buy a refill, or accept a 26 to 40 hour dark period."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:08:55-0800",
+ "seconds": 39.6,
+ "state": "good"
+}

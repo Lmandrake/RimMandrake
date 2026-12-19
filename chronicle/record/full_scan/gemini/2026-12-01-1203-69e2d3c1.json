@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-1203-69e2d3c1",
+ "record_path": "conversations/2026-12-01-1203-69e2d3c1.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:41:16-0800",
+   "seconds": 96.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a71ab0b21148cd16fab3e3836e27c103741f43b3272d39b6503ade322ae1747a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Status: the main item is built, tested offline and passed live. I'm marking a stale polish finding as already fixed, at `8c13ce0390`, and then turning to the bundle's two old tickets.\", \"line\": 1042},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The bridge answers from Windows: the WSL check was blind, which cost 40 minutes. I'll file that as a lesson. Loading the calm site now:\", \"line\": 992},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I built GimmeSomeSlack's plain \\\"Live wires can shock\\\" switch. Both remaining bars, `shock_switch_plain` and `shock_reach_setting`, now have checks that run, so 0 of 66 bars read not runnable [measured].\", \"line\": 1133}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline stall rule bug fix\",\n  \"GimmeSomeSlack plain shock switch\",\n  \"Offline checks and planted faults\",\n  \"Live in-game shock scene verification\",\n  \"Triaging stale pipeline bundle tickets\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are automated launcher briefs: \\\"written for you by the launcher on the Conductor's order.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The GimmeSomeSlack builder did not stall. The stop came from a defect in the pipeline's progress rule. I fixed that rule and filed the last two bars for a fixer.\",\n   \"line\": 94\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The bridge answers from Windows: the WSL check was blind, which cost 40 minutes. I'll file that as a lesson. Loading the calm site now:\",\n   \"line\": 992\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I built GimmeSomeSlack's plain \\\"Live wires can shock\\\" switch. Both remaining bars, `shock_switch_plain` and `shock_reach_setting`, now have checks that run, so 0 of 66 bars read not runnable [measured].\",\n   \"line\": 1133\n  }\n ],\n \"project_state\": \"GimmeSomeSlack 0.3.0 is in Stage 3 (offline_build) of an automated maturation pipeline, where the dispatch stall bug is fixed and all 66 bars now have runnable checks after building and live-testing the plain shock switch, but stage exit remains blocked on a separate judge certificate refusing 41 bars.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b13911b2139d74453639cc672ed8ded4a5a6c23c9d9dab840051057ce5e6f0b9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Status: the main item is built, tested offline and passed live. I'm marking a stale polish finding as already fixed, at `8c13ce0390`, and then turning to the bundle's two old tickets.",
+    "line": 1042
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The bridge answers from Windows: the WSL check was blind, which cost 40 minutes. I'll file that as a lesson. Loading the calm site now:",
+    "line": 992
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I built GimmeSomeSlack's plain \"Live wires can shock\" switch. Both remaining bars, `shock_switch_plain` and `shock_reach_setting`, now have checks that run, so 0 of 66 bars read not runnable [measured].",
+    "line": 1133
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 40,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline stall rule bug fix",
+   "GimmeSomeSlack plain shock switch",
+   "Offline checks and planted faults",
+   "Live in-game shock scene verification",
+   "Triaging stale pipeline bundle tickets"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated launcher briefs: \"written for you by the launcher on the Conductor's order.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The GimmeSomeSlack builder did not stall. The stop came from a defect in the pipeline's progress rule. I fixed that rule and filed the last two bars for a fixer.",
+    "line": 94
+   },
+   {
+    "who": "agent",
+    "text": "The bridge answers from Windows: the WSL check was blind, which cost 40 minutes. I'll file that as a lesson. Loading the calm site now:",
+    "line": 992
+   },
+   {
+    "who": "agent",
+    "text": "I built GimmeSomeSlack's plain \"Live wires can shock\" switch. Both remaining bars, `shock_switch_plain` and `shock_reach_setting`, now have checks that run, so 0 of 66 bars read not runnable [measured].",
+    "line": 1133
+   }
+  ],
+  "project_state": "GimmeSomeSlack 0.3.0 is in Stage 3 (offline_build) of an automated maturation pipeline, where the dispatch stall bug is fixed and all 66 bars now have runnable checks after building and live-testing the plain shock switch, but stage exit remains blocked on a separate judge certificate refusing 41 bars."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:41:16-0800",
+ "seconds": 96.6,
+ "state": "good"
+}

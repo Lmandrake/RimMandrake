@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0557-9e0fff9b",
+ "record_path": "conversations/2026-12-01-0557-9e0fff9b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:24:51-0800",
+   "seconds": 71.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f953db3635e1ad872d86d7f4bba359090a062ea575754aa376f20947e04efb8d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Design landed at `285afbd29e`. Now VERSION.json 0.3.0 (locked from that commit), the 0.2.0 files kept in `previous/0.2.0`, then lock-bars.\",\n      \"line\": 136\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The mod ledger's readiness test fails one row: the ledger still reads stage `passed` while the record reads `preflight`. Looking for what levels it.\",\n      \"line\": 168\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Gimme Some Slack 0.3.0 is open, as one small version that holds everything on the scope page that still had work. `maturation.py next-version` accepted it, and the mod now sits at Preflight. The item is closed at `813fdf2147`.\",\n      \"line\": 190\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 40,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 45,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Opening Gimme Some Slack 0.3.0\",\n    \"Authoring version bars and test table\",\n    \"Verifying 0.2.0 close-out code findings\",\n    \"Running maturation next-version pipeline\",\n    \"Checking mod ledger readiness failure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The Pyrelands opening is the template: three commits (design, lock, next-version). Let me see the design commit's shape.\",\n      \"line\": 35\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The mod ledger's readiness test fails one row: the ledger still reads stage `passed` while the record reads `preflight`. Looking for what levels it.\",\n      \"line\": 168\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Gimme Some Slack 0.3.0 is open, as one small version that holds everything on the scope page that still had work. `maturation.py next-version` accepted it, and the mod now sits at Preflight. The item is closed at `813fdf2147`.\",\n      \"line\": 190\n    }\n  ],\n  \"project_state\": \"Gimme Some Slack has passed 0.2.0 and just had its small 0.3.0 version designed, bar-locked, and moved into Preflight in the RimMandrake pipeline, with a stale readiness list on disk and one lagging mod-ledger stage check noted for after Preflight.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1dce42527e9cc0b59e0e552363a189848d9237aacae3fe6bf23ca673365de322",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Design landed at `285afbd29e`. Now VERSION.json 0.3.0 (locked from that commit), the 0.2.0 files kept in `previous/0.2.0`, then lock-bars.",
+    "line": 136
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The mod ledger's readiness test fails one row: the ledger still reads stage `passed` while the record reads `preflight`. Looking for what levels it.",
+    "line": 168
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Gimme Some Slack 0.3.0 is open, as one small version that holds everything on the scope page that still had work. `maturation.py next-version` accepted it, and the mod now sits at Preflight. The item is closed at `813fdf2147`.",
+    "line": 190
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Opening Gimme Some Slack 0.3.0",
+   "Authoring version bars and test table",
+   "Verifying 0.2.0 close-out code findings",
+   "Running maturation next-version pipeline",
+   "Checking mod ledger readiness failure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The Pyrelands opening is the template: three commits (design, lock, next-version). Let me see the design commit's shape.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "The mod ledger's readiness test fails one row: the ledger still reads stage `passed` while the record reads `preflight`. Looking for what levels it.",
+    "line": 168
+   },
+   {
+    "who": "agent",
+    "text": "Gimme Some Slack 0.3.0 is open, as one small version that holds everything on the scope page that still had work. `maturation.py next-version` accepted it, and the mod now sits at Preflight. The item is closed at `813fdf2147`.",
+    "line": 190
+   }
+  ],
+  "project_state": "Gimme Some Slack has passed 0.2.0 and just had its small 0.3.0 version designed, bar-locked, and moved into Preflight in the RimMandrake pipeline, with a stale readiness list on disk and one lagging mod-ledger stage check noted for after Preflight."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:24:51-0800",
+ "seconds": 71.2,
+ "state": "good"
+}

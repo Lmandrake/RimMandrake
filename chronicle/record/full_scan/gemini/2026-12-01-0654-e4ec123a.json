@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0654-e4ec123a",
+ "record_path": "conversations/2026-12-01-0654-e4ec123a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:30:35-0800",
+   "seconds": 66.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "91dced6f51bead82623e1406069928140b2ed21621cfdc477ff51948f8610af0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Checking the last few pixels that miss the rebuild tolerance, then running all twelve pairs.\",\n      \"line\": 88\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Kludged north is darkened; Kludged east's strips are a paler blue that my cyan test missed, so I'm sampling their actual colours.\",\n      \"line\": 102\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The smelter work is done and the item is closed. The fire is now a separate layer, not part of the permanent picture, and the pick image and animation are ready for your look.\",\n      \"line\": 200\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 45,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"splitting smelter fire layer from art\",\n    \"Kludged smelter cold and working sprites\",\n    \"fire flicker animation and pick sheet\",\n    \"tar refinery lit lights check\",\n    \"updating art skill and method rules\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Kludged north is darkened; Kludged east's strips are a paler blue that my cyan test missed, so I'm sampling their actual colours.\",\n      \"line\": 102\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Kludged flickers clearly (flame pixels swing about 100 levels). The Refurbished pulse is too faint (36), so I'm strengthening it.\",\n      \"line\": 142\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The smelter work is done and the item is closed. The fire is now a separate layer, not part of the permanent picture, and the pick image and animation are ready for your look.\",\n      \"line\": 200\n    }\n  ],\n  \"project_state\": \"Wrecked Machines 0.2.0 is in active art development using an automated detached-agent pipeline, with the smelter's fire layer separated, verified, and staged for review (not yet installed in the mod), updated art rules published, and the tar refinery confirmed to still have lit lights baked into its permanent art.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ec8f5ab1bf788c85e063f509b688830ec64ad4ebd9664ae16f63ec4c178118ec",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Checking the last few pixels that miss the rebuild tolerance, then running all twelve pairs.",
+    "line": 88
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Kludged north is darkened; Kludged east's strips are a paler blue that my cyan test missed, so I'm sampling their actual colours.",
+    "line": 102
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The smelter work is done and the item is closed. The fire is now a separate layer, not part of the permanent picture, and the pick image and animation are ready for your look.",
+    "line": 200
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 30,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "splitting smelter fire layer from art",
+   "Kludged smelter cold and working sprites",
+   "fire flicker animation and pick sheet",
+   "tar refinery lit lights check",
+   "updating art skill and method rules"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Kludged north is darkened; Kludged east's strips are a paler blue that my cyan test missed, so I'm sampling their actual colours.",
+    "line": 102
+   },
+   {
+    "who": "agent",
+    "text": "Kludged flickers clearly (flame pixels swing about 100 levels). The Refurbished pulse is too faint (36), so I'm strengthening it.",
+    "line": 142
+   },
+   {
+    "who": "agent",
+    "text": "The smelter work is done and the item is closed. The fire is now a separate layer, not part of the permanent picture, and the pick image and animation are ready for your look.",
+    "line": 200
+   }
+  ],
+  "project_state": "Wrecked Machines 0.2.0 is in active art development using an automated detached-agent pipeline, with the smelter's fire layer separated, verified, and staged for review (not yet installed in the mod), updated art rules published, and the tar refinery confirmed to still have lit lights baked into its permanent art."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:30:35-0800",
+ "seconds": 66.2,
+ "state": "good"
+}

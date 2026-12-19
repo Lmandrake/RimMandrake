@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0954-359112ea",
+ "record_path": "conversations/2026-12-01-0954-359112ea.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:37:29-0800",
+   "seconds": 51.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "994cfa7ad0bef34585be30848394ca4543acc184fa2b9592b8c1565cc8ed17d6",
+   "reask": false,
+   "raw": "```json\n{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Published `62f00a529f`. Next I'm adding a polish line for the frame-hook guard, then dropping the item.\",\n   \"line\": 38\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The item's claim and start were refused by the ticket preflight (it had no `## refs` section). Because I dropped the item instead of working it, I didn't repair that and set no home. Nothing is left open.\",\n   \"line\": 73\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"I dropped `MONO_ALLOC_MEASURE_PER_TICK_ON_GAME` as not worth the touch, and it is published at `8f77d6527f`. Its three live criteria were either already answered, met another way, or out of scope for now:\",\n   \"line\": 66\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Mono allocation benchmark ticket triage\",\n  \"Dropping obsolete queue item\",\n  \"Diagnosing frame hook NullReferenceException\",\n  \"Updating hose algorithms advisory\",\n  \"Filing bridge polish and lesson\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm checking whether the frame hook's NRE comes from `Find.TickManager` when no game is loaded. That would be a site fault (the lane staged no colony), with a small guard owed in the tool.\",\n   \"line\": 28\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I dropped `MONO_ALLOC_MEASURE_PER_TICK_ON_GAME` as not worth the touch, and it is published at `8f77d6527f`. Its three live criteria were either already answered, met another way, or out of scope for now:\",\n   \"line\": 66\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The item's claim and start were refused by the ticket preflight (it had no `## refs` section). Because I dropped the item instead of working it, I didn't repair that and set no home. Nothing is left open.\",\n   \"line\": 73\n  }\n ],\n \"project_state\": \"RimMandrake is running automated detached helper agents with offline CoreCLR allocation checks already in place, bridge-v2 tooling receiving polish items, and full-mod-list performance testing deferred until about version 0.3.0.\"\n}\n```\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "675bd919b6b7e4068b6deecf514664841d10d81ff325469722036735948572df",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Published `62f00a529f`. Next I'm adding a polish line for the frame-hook guard, then dropping the item.",
+    "line": 38
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The item's claim and start were refused by the ticket preflight (it had no `## refs` section). Because I dropped the item instead of working it, I didn't repair that and set no home. Nothing is left open.",
+    "line": 73
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I dropped `MONO_ALLOC_MEASURE_PER_TICK_ON_GAME` as not worth the touch, and it is published at `8f77d6527f`. Its three live criteria were either already answered, met another way, or out of scope for now:",
+    "line": 66
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Mono allocation benchmark ticket triage",
+   "Dropping obsolete queue item",
+   "Diagnosing frame hook NullReferenceException",
+   "Updating hose algorithms advisory",
+   "Filing bridge polish and lesson"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm checking whether the frame hook's NRE comes from `Find.TickManager` when no game is loaded. That would be a site fault (the lane staged no colony), with a small guard owed in the tool.",
+    "line": 28
+   },
+   {
+    "who": "agent",
+    "text": "I dropped `MONO_ALLOC_MEASURE_PER_TICK_ON_GAME` as not worth the touch, and it is published at `8f77d6527f`. Its three live criteria were either already answered, met another way, or out of scope for now:",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "The item's claim and start were refused by the ticket preflight (it had no `## refs` section). Because I dropped the item instead of working it, I didn't repair that and set no home. Nothing is left open.",
+    "line": 73
+   }
+  ],
+  "project_state": "RimMandrake is running automated detached helper agents with offline CoreCLR allocation checks already in place, bridge-v2 tooling receiving polish items, and full-mod-list performance testing deferred until about version 0.3.0."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:37:29-0800",
+ "seconds": 51.0,
+ "state": "good"
+}

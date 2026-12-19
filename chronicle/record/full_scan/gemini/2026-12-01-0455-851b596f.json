@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0455-851b596f",
+ "record_path": "conversations/2026-12-01-0455-851b596f.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:20:08-0800",
+   "seconds": 60.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b997abc2d882e48f870b83691d0c163fff5ec48da8af83695ca3b24fc390dff6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"East and west now pass both checks; north's clamp still reads \\\"flat\\\" to the blind judge. Recording progress, then one repair edit of the north picture only.\", \"line\": 66},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Mandrake's words of about 9:08 PM change what a clamp must show: it clamps two things together under pressure. This run drew to the old work order, so its pictures may not meet that, and a new run with his words replaces it.\", \"line\": 105},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The pick image reads right: no red frames, all four checks pass. Writing the result page.\", \"line\": 97}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 55,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"tar refinery clamp sprite fix\",\n  \"repaired state three facings art\",\n  \"blind judge sprite verification\",\n  \"north facing clamp repair\",\n  \"conductor stop order before landing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"East and west now pass both checks; north's clamp still reads \\\"flat\\\" to the blind judge. Recording progress, then one repair edit of the north picture only.\",\n   \"line\": 66\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The pick image reads right: no red frames, all four checks pass. Writing the result page.\",\n   \"line\": 97\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I stopped on the Conductor's write-now stop order (9:07 PM PST 2026-11-30). Mandrake's words of about 9:08 PM change what a clamp must show: it clamps two things together under pressure.\",\n   \"line\": 105\n  }\n ],\n \"project_state\": \"Detached helper agents are iteratively refining and blind-judge-verifying sprite facings for the Flowworks tar refinery's Repaired state under Conductor orchestration, with this clamp-grip fix run passing all old-spec checks before being stopped unlanded for an updated clamp requirement.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1be9d59ba9cce921db17d77fc53589a249b9fd85f776ff2e3a7a6b565277038c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "East and west now pass both checks; north's clamp still reads \"flat\" to the blind judge. Recording progress, then one repair edit of the north picture only.",
+    "line": 66
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake's words of about 9:08 PM change what a clamp must show: it clamps two things together under pressure. This run drew to the old work order, so its pictures may not meet that, and a new run with his words replaces it.",
+    "line": 105
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The pick image reads right: no red frames, all four checks pass. Writing the result page.",
+    "line": 97
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 35,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "tar refinery clamp sprite fix",
+   "repaired state three facings art",
+   "blind judge sprite verification",
+   "north facing clamp repair",
+   "conductor stop order before landing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "East and west now pass both checks; north's clamp still reads \"flat\" to the blind judge. Recording progress, then one repair edit of the north picture only.",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "The pick image reads right: no red frames, all four checks pass. Writing the result page.",
+    "line": 97
+   },
+   {
+    "who": "agent",
+    "text": "I stopped on the Conductor's write-now stop order (9:07 PM PST 2026-11-30). Mandrake's words of about 9:08 PM change what a clamp must show: it clamps two things together under pressure.",
+    "line": 105
+   }
+  ],
+  "project_state": "Detached helper agents are iteratively refining and blind-judge-verifying sprite facings for the Flowworks tar refinery's Repaired state under Conductor orchestration, with this clamp-grip fix run passing all old-spec checks before being stopped unlanded for an updated clamp requirement."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:20:08-0800",
+ "seconds": 60.8,
+ "state": "good"
+}

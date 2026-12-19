@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0857-1f70a8aa",
+ "record_path": "conversations/2026-12-01-0857-1f70a8aa.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:35:54-0800",
+   "seconds": 91.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0bcac34ef0e82c7bc5653e40c83306088b6c98e887549089cda0870b4b6361ad",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"**The shortcut I propose: a sitting lane for an increment on a mod that already passed a version.**\",\n   \"line\": 1110\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"**Geometry tool: fixed and tested; the landing is still queued.** The hose-reel geometry tool now writes its file only when told to (`--write`, or `--out` to another path). Run with `--help`, no argument, or an unknown argument, it prints its usage and writes nothing.\",\n   \"line\": 1066\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Fix the stupid geometry file that overwrites geometry. That's a bad surprising action. Then delete the lesson. I am horrified that such small changes in gimme some slack seem to have caused testing issues, unnecessary bars, and is even still going?\",\n   \"line\": 1040\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"**Pipeline repairs complete.** The three repair tickets of 2026-11-27 are done, and the lane tick of 4:22 AM PST today shows no pipeline or machine ticket live, ready or stopped. That is the pipeline's own reading; you asked to be told when this happened, and I have recorded that I told you.\",\n   \"line\": 726\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 65,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"overnight Conductor monitoring and triage\",\n  \"report-cards pipeline design and review\",\n  \"Gimme Some Slack 0.3.0 build\",\n  \"FlowWorks nightly and geometry fixes\",\n  \"pipeline ceremony and sitting-lane shortcut\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Fix the stupid geometry file that overwrites geometry. That's a bad surprising action. Then delete the lesson. I am horrified that such small changes in gimme some slack seem to have caused testing issues, unnecessary bars, and is even still going?\",\n  \"line\": 1040\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Fix the stupid geometry file that overwrites geometry. That's a bad surprising action. Then delete the lesson. I am horrified that such small changes in gimme some slack seem to have caused testing issues, unnecessary bars, and is even still going?\",\n   \"line\": 1040\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"And now the floored judge idea plus repair in place is in question too. There has to be a way to shortcut this ridiculous ceremony! It I were working with conductor it would have taken us an hour or two at most to clear these changes I suspect.\",\n   \"line\": 1091\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"You are probably right, and the numbers back you: for an increment like this, most of what was spent was ceremony around the work, not the work.\",\n   \"line\": 1099\n  }\n ],\n \"project_state\": \"The overnight agent fleet finished pipeline repair tickets, five FlowWorks nightly-red fixes, and all 66 runnable bars for Gimme Some Slack 0.3.0 while the system quota fell to 12%, prompting Lukas to push back on the heavy pipeline ceremony and launch a fast sitting-lane walk trial for Gimme Some Slack 0.3.0.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f861dd18d83a40226680d7a49d6945a22688feb6922054b4762211c6d826f919",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "**The shortcut I propose: a sitting lane for an increment on a mod that already passed a version.**",
+    "line": 1110
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**Geometry tool: fixed and tested; the landing is still queued.** The hose-reel geometry tool now writes its file only when told to (`--write`, or `--out` to another path). Run with `--help`, no argument, or an unknown argument, it prints its usage and writes nothing.",
+    "line": 1066
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Fix the stupid geometry file that overwrites geometry. That's a bad surprising action. Then delete the lesson. I am horrified that such small changes in gimme some slack seem to have caused testing issues, unnecessary bars, and is even still going?",
+    "line": 1040
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Pipeline repairs complete.** The three repair tickets of 2026-11-27 are done, and the lane tick of 4:22 AM PST today shows no pipeline or machine ticket live, ready or stopped. That is the pipeline's own reading; you asked to be told when this happened, and I have recorded that I told you.",
+    "line": 726
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 20,
+   "pipeline": 65,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "overnight Conductor monitoring and triage",
+   "report-cards pipeline design and review",
+   "Gimme Some Slack 0.3.0 build",
+   "FlowWorks nightly and geometry fixes",
+   "pipeline ceremony and sitting-lane shortcut"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Fix the stupid geometry file that overwrites geometry. That's a bad surprising action. Then delete the lesson. I am horrified that such small changes in gimme some slack seem to have caused testing issues, unnecessary bars, and is even still going?",
+   "line": 1040
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Fix the stupid geometry file that overwrites geometry. That's a bad surprising action. Then delete the lesson. I am horrified that such small changes in gimme some slack seem to have caused testing issues, unnecessary bars, and is even still going?",
+    "line": 1040
+   },
+   {
+    "who": "user",
+    "text": "And now the floored judge idea plus repair in place is in question too. There has to be a way to shortcut this ridiculous ceremony! It I were working with conductor it would have taken us an hour or two at most to clear these changes I suspect.",
+    "line": 1091
+   },
+   {
+    "who": "agent",
+    "text": "You are probably right, and the numbers back you: for an increment like this, most of what was spent was ceremony around the work, not the work.",
+    "line": 1099
+   }
+  ],
+  "project_state": "The overnight agent fleet finished pipeline repair tickets, five FlowWorks nightly-red fixes, and all 66 runnable bars for Gimme Some Slack 0.3.0 while the system quota fell to 12%, prompting Lukas to push back on the heavy pipeline ceremony and launch a fast sitting-lane walk trial for Gimme Some Slack 0.3.0."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:35:54-0800",
+ "seconds": 91.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1434-fa3376d3",
+ "record_path": "conversations/2026-11-30-1434-fa3376d3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:08:15-0800",
+   "seconds": 94.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "495fe4621c9085df1d421be9f7c6816962c5f8727c22062bf92c887276dfeff4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks.\",\n   \"line\": 300\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **The lane takes it only with a program check, so I wrote one.** It passes only when every row names a real file and line that holds your quoted words, every ruling-list file has rows, and the page's count of files read matches the files in scope.\",\n   \"line\": 587\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Yet again I see SteveDesktop is running Scarlands guard; chains chotrix. WHY?!\",\n   \"line\": 28\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **Blocks are now enforced, not requested.** Every launcher reads blocks and dated waits through one shared check, and the eight private copies are deleted. Before, the claim and start commands only warned, and a hand launch read no block at all.\",\n   \"line\": 792\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 40,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 47,\n  \"hardware\": 3,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop test filler pause bug\",\n  \"Ignition fire mod design decisions\",\n  \"Planetary wind canon and rulings census\",\n  \"FlowWorks multi-liquid networks and pumps\",\n  \"Pipeline control store and worker updates\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Yet again I see SteveDesktop is running Scarlands guard; chains chotrix. WHY?!\",\n  \"line\": 28\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Yet again I see SteveDesktop is running Scarlands guard; chains chotrix. WHY?!\",\n   \"line\": 28\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"YES the bubbles from a sunk geyser now look much better. Will SteveDesktop filler be connected into the \\\"one authority\\\" system we're building so that our decisions will be honored by such automated systems?\",\n   \"line\": 152\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- The control store gives each decision one home, but nothing in the design made a program read a decision. The migration rule even says each step keeps every launch decision as it was, so a program that ignores a pause today would ignore it after the move.\",\n   \"line\": 188\n  }\n ],\n \"project_state\": \"The RimWorld mod suite is mid-development with FlowWorks and Pyrelands advancing under a game-work pause while Ignition's scope and old worldbuilding canon are being formalized, alongside active pipeline hardening constrained by tight Claude token reserves until Wednesday's reset.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f767b94e7fbc52a7dca5d2ee268d6b7f5f599635ce6ef4f9abdbcb185678bbaa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks.",
+    "line": 300
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **The lane takes it only with a program check, so I wrote one.** It passes only when every row names a real file and line that holds your quoted words, every ruling-list file has rows, and the page's count of files read matches the files in scope.",
+    "line": 587
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Yet again I see SteveDesktop is running Scarlands guard; chains chotrix. WHY?!",
+    "line": 28
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Blocks are now enforced, not requested.** Every launcher reads blocks and dated waits through one shared check, and the eight private copies are deleted. Before, the claim and start commands only warned, and a hand launch read no block at all.",
+    "line": 792
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 5,
+   "pipeline": 47,
+   "hardware": 3,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop test filler pause bug",
+   "Ignition fire mod design decisions",
+   "Planetary wind canon and rulings census",
+   "FlowWorks multi-liquid networks and pumps",
+   "Pipeline control store and worker updates"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Yet again I see SteveDesktop is running Scarlands guard; chains chotrix. WHY?!",
+   "line": 28
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Yet again I see SteveDesktop is running Scarlands guard; chains chotrix. WHY?!",
+    "line": 28
+   },
+   {
+    "who": "user",
+    "text": "YES the bubbles from a sunk geyser now look much better. Will SteveDesktop filler be connected into the \"one authority\" system we're building so that our decisions will be honored by such automated systems?",
+    "line": 152
+   },
+   {
+    "who": "agent",
+    "text": "- The control store gives each decision one home, but nothing in the design made a program read a decision. The migration rule even says each step keeps every launch decision as it was, so a program that ignores a pause today would ignore it after the move.",
+    "line": 188
+   }
+  ],
+  "project_state": "The RimWorld mod suite is mid-development with FlowWorks and Pyrelands advancing under a game-work pause while Ignition's scope and old worldbuilding canon are being formalized, alongside active pipeline hardening constrained by tight Claude token reserves until Wednesday's reset."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:08:15-0800",
+ "seconds": 94.5,
+ "state": "good"
+}

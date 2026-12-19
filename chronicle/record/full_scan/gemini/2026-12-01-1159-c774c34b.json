@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-1159-c774c34b",
+ "record_path": "conversations/2026-12-01-1159-c774c34b.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:40:37-0800",
+   "seconds": 59.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "349a0280c2985a3514741a762f46129f9e1b3dde3692f800adb09ef8aef7f0dd",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Hose reds are fixed and the DLL is rebuilt. Next I'm looking at the review-map red, which comes from a texture missing from the coverage page.\", \"line\": 206},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **`SELFTEST_FIX_SWIM_SHORE_REACH_QNSJ`:** `selftest_swim_shore_reach.py` runs past 300 s, matching the nightly timeout. I haven't found the cause. The fixer needs to check whether it waits on the game or loops.\", \"line\": 243},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **`SELFTEST_FIX_HOSE_PORTS_IIHA`:** `ReelIntakeGeometry.cs` was stale against the installed Modern reel art. I regenerated it with `reel_intake_geometry.py`, rebuilt the FlowWorks DLL and its `.srchash`, and `selftest_hose_ports` now passes. The item is closed.\", \"line\": 234}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"nightly selftest alarm triage\",\n  \"FlowWorks reel intake geometry rebuild\",\n  \"review map texture coverage fix\",\n  \"unfixed FlowWorks and walk map reds\",\n  \"RimFlow operations alarm reporting\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796126359]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: all five reds reproduce on main. I'm now trying the two mechanical ones, the reel geometry and the review-map coverage page. The other three get their cause noted.\",\n   \"line\": 195\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I fixed two of the five alarms and published the fix. The other three are real reds, and each now has a cause note on its item. I didn't fix those three.\",\n   \"line\": 229\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"None of this needed the Conductor, the bridge or a deploy.\",\n   \"line\": 245\n  }\n ],\n \"project_state\": \"The project is running an automated RimFlow operations pipeline (with 14% weekly account quota and 0.19 runway remaining) where five nightly FlowWorks and walk-map selftests were failing on main; this headless run fixed and published two mechanical regressions while leaving three real reds (vent-bubble alpha threshold, unmapped walk-map bars, and a 300 s swim-shore-reach timeout) annotated for follow-up.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7a7e51cf924a3b8f7dbd94f9cee311b5dc1eaa34f3abacd8c1e66430ef98d264",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Hose reds are fixed and the DLL is rebuilt. Next I'm looking at the review-map red, which comes from a texture missing from the coverage page.",
+    "line": 206
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **`SELFTEST_FIX_SWIM_SHORE_REACH_QNSJ`:** `selftest_swim_shore_reach.py` runs past 300 s, matching the nightly timeout. I haven't found the cause. The fixer needs to check whether it waits on the game or loops.",
+    "line": 243
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **`SELFTEST_FIX_HOSE_PORTS_IIHA`:** `ReelIntakeGeometry.cs` was stale against the installed Modern reel art. I regenerated it with `reel_intake_geometry.py`, rebuilt the FlowWorks DLL and its `.srchash`, and `selftest_hose_ports` now passes. The item is closed.",
+    "line": 234
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 50,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "nightly selftest alarm triage",
+   "FlowWorks reel intake geometry rebuild",
+   "review map texture coverage fix",
+   "unfixed FlowWorks and walk map reds",
+   "RimFlow operations alarm reporting"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796126359]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: all five reds reproduce on main. I'm now trying the two mechanical ones, the reel geometry and the review-map coverage page. The other three get their cause noted.",
+    "line": 195
+   },
+   {
+    "who": "agent",
+    "text": "I fixed two of the five alarms and published the fix. The other three are real reds, and each now has a cause note on its item. I didn't fix those three.",
+    "line": 229
+   },
+   {
+    "who": "agent",
+    "text": "None of this needed the Conductor, the bridge or a deploy.",
+    "line": 245
+   }
+  ],
+  "project_state": "The project is running an automated RimFlow operations pipeline (with 14% weekly account quota and 0.19 runway remaining) where five nightly FlowWorks and walk-map selftests were failing on main; this headless run fixed and published two mechanical regressions while leaving three real reds (vent-bubble alpha threshold, unmapped walk-map bars, and a 300 s swim-shore-reach timeout) annotated for follow-up."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:40:37-0800",
+ "seconds": 59.3,
+ "state": "good"
+}

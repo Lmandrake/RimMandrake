@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0558-e53e934a",
+ "record_path": "conversations/2026-12-01-0558-e53e934a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:25:59-0800",
+   "seconds": 67.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d0910881b68f9c04ff5e1bda7f16668b6e531f71b54add02aaf6a31eae2c74b1",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"South A is the better tie repair: each rope now ties a plank to a rail, and the cloth cinches round a visible housing. I'm accepting it and drawing the other three facings from it.\", \"line\": 105},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Judge setup:** in the first round the judge was not given the real-alpha texture or the panel beside a human, so it answered \\\"not sure\\\" on 7 pictures. I gave it every input and ran it again.\", \"line\": 164},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**Checks:** judges that drew nothing passed the turning check for all three grades with no flaw. Each wound and its mend sit in the same place across the grades and facings. 10 of the 12 new pictures passed the per-facing check.\", \"line\": 155}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 55,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Wrecked, Kludged, Refurbished smelter art\",\n  \"Four-facing sprite sheet generation\",\n  \"Blind judge art quality checks\",\n  \"Kludged arrow and tie repairs\",\n  \"Detached run publishing and lessons\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The sheets look right: each wound turns with the machine. One flaw I can see myself: the painted arrow on Kludged north points out of the machine. I'm cutting the sheets and then looking closer.\", \"line\": 82},\n  {\"who\": \"agent\", \"text\": \"The smelter now has Wrecked, Kludged and Refurbished in all four facings, drawn from your Pristine pick C. Two of the 12 new pictures failed their second judge check and are framed red on the pick image. Nothing is installed in the mod; your look decides.\", \"line\": 140},\n  {\"who\": \"agent\", \"text\": \"The run's rule allows no third look, so I did not redraw them. The fix is one small edit per picture; it is on the result page if you want it.\", \"line\": 161}\n ],\n \"project_state\": \"The RimMandrake WreckedMachines mod is in art production for its next version using an automated detached-agent and blind-judge pipeline, with all four facings of the Wrecked, Kludged, and Refurbished smelter grades drawn from Pristine pick C and published for Lukas's review before installation.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "035027ba40fa679a6c0d3ee76403bab460d385bddc841d524688c46ee59b235f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "South A is the better tie repair: each rope now ties a plank to a rail, and the cloth cinches round a visible housing. I'm accepting it and drawing the other three facings from it.",
+    "line": 105
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Judge setup:** in the first round the judge was not given the real-alpha texture or the panel beside a human, so it answered \"not sure\" on 7 pictures. I gave it every input and ran it again.",
+    "line": 164
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Checks:** judges that drew nothing passed the turning check for all three grades with no flaw. Each wound and its mend sit in the same place across the grades and facings. 10 of the 12 new pictures passed the per-facing check.",
+    "line": 155
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 25,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wrecked, Kludged, Refurbished smelter art",
+   "Four-facing sprite sheet generation",
+   "Blind judge art quality checks",
+   "Kludged arrow and tie repairs",
+   "Detached run publishing and lessons"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The sheets look right: each wound turns with the machine. One flaw I can see myself: the painted arrow on Kludged north points out of the machine. I'm cutting the sheets and then looking closer.",
+    "line": 82
+   },
+   {
+    "who": "agent",
+    "text": "The smelter now has Wrecked, Kludged and Refurbished in all four facings, drawn from your Pristine pick C. Two of the 12 new pictures failed their second judge check and are framed red on the pick image. Nothing is installed in the mod; your look decides.",
+    "line": 140
+   },
+   {
+    "who": "agent",
+    "text": "The run's rule allows no third look, so I did not redraw them. The fix is one small edit per picture; it is on the result page if you want it.",
+    "line": 161
+   }
+  ],
+  "project_state": "The RimMandrake WreckedMachines mod is in art production for its next version using an automated detached-agent and blind-judge pipeline, with all four facings of the Wrecked, Kludged, and Refurbished smelter grades drawn from Pristine pick C and published for Lukas's review before installation."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:25:59-0800",
+ "seconds": 67.6,
+ "state": "good"
+}

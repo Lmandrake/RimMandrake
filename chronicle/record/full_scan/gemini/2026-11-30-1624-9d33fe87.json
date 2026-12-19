@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1624-9d33fe87",
+ "record_path": "conversations/2026-11-30-1624-9d33fe87.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:13:27-0800",
+   "seconds": 65.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3d281cb5aa2e0d4dc80d5971f26744cb1c08bcf4f526d29ddf4ef6228364cb48",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Repairing the ticket's missing prose sections (a fault of form) so the claim passes.\", \"line\": 25},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Shot is fresh but shows no bubbles though 101 were thrown. Trying the full-window screenshot (the old capture was a full-window 2566×1604 frame) instead of the cell-rect render.\", \"line\": 111},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The image is good. Next: the paused keeper save.\", \"line\": 167}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"geyser bubble visual verification\",\n  \"FlowWorks quicktest map staging\",\n  \"in-game screenshot comparison sheet\",\n  \"paused keeper save creation\",\n  \"ticket prose repair and lesson update\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The plume is only thrown while G2 is inside the camera view, and the camera sat elsewhere during the ticks. Moving the camera onto G2 before running time.\",\n   \"line\": 103\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Old capture is 88.3 px per cell and the new close shot is 81.3, so I'll scale the old one by 0.921 to match. Building the comparison image.\",\n   \"line\": 152\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Bubble A is easy to see at the ordinary play zoom, not faint. At close zoom it reads as a tight cluster of small, sharp bubbles with highlights inside a soft froth ring, over the vent. The old bubble showed as large, washed-out ghost circles.\",\n   \"line\": 186\n  }\n ],\n \"project_state\": \"The FlowWorks mod set loads cleanly on a 21-mod test instance (aside from one missing TruffleMole texture and an unreachable slime pit), with an automated agent pipeline staging and capturing in-game visual comparisons of new geyser bubble art for review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a565dde8ce27903caf2bf4be67f1eb28e35bdfbf3d9f7970bf61fd603f359f20",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Repairing the ticket's missing prose sections (a fault of form) so the claim passes.",
+    "line": 25
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Shot is fresh but shows no bubbles though 101 were thrown. Trying the full-window screenshot (the old capture was a full-window 2566×1604 frame) instead of the cell-rect render.",
+    "line": 111
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The image is good. Next: the paused keeper save.",
+    "line": 167
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "geyser bubble visual verification",
+   "FlowWorks quicktest map staging",
+   "in-game screenshot comparison sheet",
+   "paused keeper save creation",
+   "ticket prose repair and lesson update"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The plume is only thrown while G2 is inside the camera view, and the camera sat elsewhere during the ticks. Moving the camera onto G2 before running time.",
+    "line": 103
+   },
+   {
+    "who": "agent",
+    "text": "Old capture is 88.3 px per cell and the new close shot is 81.3, so I'll scale the old one by 0.921 to match. Building the comparison image.",
+    "line": 152
+   },
+   {
+    "who": "agent",
+    "text": "Bubble A is easy to see at the ordinary play zoom, not faint. At close zoom it reads as a tight cluster of small, sharp bubbles with highlights inside a soft froth ring, over the vent. The old bubble showed as large, washed-out ghost circles.",
+    "line": 186
+   }
+  ],
+  "project_state": "The FlowWorks mod set loads cleanly on a 21-mod test instance (aside from one missing TruffleMole texture and an unreachable slime pit), with an automated agent pipeline staging and capturing in-game visual comparisons of new geyser bubble art for review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:13:27-0800",
+ "seconds": 65.1,
+ "state": "good"
+}

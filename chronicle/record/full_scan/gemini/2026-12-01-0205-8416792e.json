@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0205-8416792e",
+ "record_path": "conversations/2026-12-01-0205-8416792e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:16:10-0800",
+   "seconds": 66.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e4ac20c8f6b0deec5055b2ae68361aec856f4c0e7e569b014ef0dc4f03cc8dec",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I picked Kludged sheet B and Repaired sheet A, and cut each into its three new facings. Next I record a progress note and run the blind check and the turning check.\", \"line\": 63},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"All six new pictures are drawn and both checks ran on each. Kludged passes everything. The Repaired C-clamp failed the clamp check in all three new facings.\", \"line\": 145},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"**Kludged: the sheet method held.** One edit of one 2 × 2 sheet drew all four facings. The turning check found every wound and fix in its place, with no flaw.\", \"line\": 149}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 55,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Tar refinery art facing sheets\",\n  \"Kludged and Repaired damage states\",\n  \"Blind and turning image checks\",\n  \"Repaired clamp follow-up ticket\",\n  \"FlowWorks pick image and emitters\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Claimed the ticket; the clone is now full and Codex has 59% left. Next I'll read the draw helpers and the passed pictures, then draw the Kludged and Repaired sheets.\", \"line\": 25},\n  {\"who\": \"agent\", \"text\": \"One fault of form: the header lines run off the right edge. I'm wrapping them, then I'll look once more.\", \"line\": 97},\n  {\"who\": \"agent\", \"text\": \"All six new pictures are drawn and both checks ran on each. Kludged passes everything. The Repaired C-clamp failed the clamp check in all three new facings.\", \"line\": 145}\n ],\n \"project_state\": \"An automated detached-helper pipeline is actively generating and judge-checking multi-facing RimWorld mod art for FlowWorks' tar refinery, with Kludged facings passing all checks and Repaired facings needing a focused follow-up fix on the C-clamp.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1ff7eabc441cbb931c7223a6ac6d02114f604addb76293139e5928c3b646ff1a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I picked Kludged sheet B and Repaired sheet A, and cut each into its three new facings. Next I record a progress note and run the blind check and the turning check.",
+    "line": 63
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "All six new pictures are drawn and both checks ran on each. Kludged passes everything. The Repaired C-clamp failed the clamp check in all three new facings.",
+    "line": 145
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**Kludged: the sheet method held.** One edit of one 2 × 2 sheet drew all four facings. The turning check found every wound and fix in its place, with no flaw.",
+    "line": 149
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 25,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Tar refinery art facing sheets",
+   "Kludged and Repaired damage states",
+   "Blind and turning image checks",
+   "Repaired clamp follow-up ticket",
+   "FlowWorks pick image and emitters"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claimed the ticket; the clone is now full and Codex has 59% left. Next I'll read the draw helpers and the passed pictures, then draw the Kludged and Repaired sheets.",
+    "line": 25
+   },
+   {
+    "who": "agent",
+    "text": "One fault of form: the header lines run off the right edge. I'm wrapping them, then I'll look once more.",
+    "line": 97
+   },
+   {
+    "who": "agent",
+    "text": "All six new pictures are drawn and both checks ran on each. Kludged passes everything. The Repaired C-clamp failed the clamp check in all three new facings.",
+    "line": 145
+   }
+  ],
+  "project_state": "An automated detached-helper pipeline is actively generating and judge-checking multi-facing RimWorld mod art for FlowWorks' tar refinery, with Kludged facings passing all checks and Repaired facings needing a focused follow-up fix on the C-clamp."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:16:10-0800",
+ "seconds": 66.1,
+ "state": "good"
+}

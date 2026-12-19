@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0456-6ce83811",
+ "record_path": "conversations/2026-12-01-0456-6ce83811.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:21:04-0800",
+   "seconds": 55.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d09dfe97563a8df227c469246713e6c3cedad4a000a25c5cf566bf2c70dd5c27",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Two pieces of the save no longer exist in today's build (the Original smelter grade and the kludge frame at station E). Putting a wreck at E so he can try today's repair on it.\", \"line\": 68},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The half-built kludge at station E did not load and threw an error during the load. Today's build has no build-menu version of the Kludged smelter, because the repair is now done on the machine itself. So E was empty.\", \"line\": 88},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The Wrecked Machines look is set up on ArchSmall and ready for you and Mandrake. Today's build lost two things that were in the 11-26 save.\", \"line\": 82}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 90,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 10\n },\n \"topics\": [\n  \"Wrecked Machines first-look staging\",\n  \"ArchSmall mod deployment and launch\",\n  \"Old save compatibility log check\",\n  \"Station E wrecked smelter replacement\",\n  \"Detached helper task handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Claimed ArchSmall; now switching it to the Wrecked Machines small list and deploying today's build.\", \"line\": 24},\n  {\"who\": \"agent\", \"text\": \"Two pieces of the save no longer exist in today's build (the Original smelter grade and the kludge frame at station E). Putting a wreck at E so he can try today's repair on it.\", \"line\": 68},\n  {\"who\": \"agent\", \"text\": \"The Wrecked Machines look is set up on ArchSmall and ready for you and Mandrake. Today's build lost two things that were in the 11-26 save.\", \"line\": 82}\n ],\n \"project_state\": \"The Wrecked Machines mod had a fresh main-branch build (a01f92ddeb7) that loaded cleanly on a 22-mod list and was staged on ArchSmall for Lukas's first-look review, though recent smelter-repair changes had removed two entities from the 11-26 preview save.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f874a26c4bed9d5b062b36881d95ec3fa1186abb45f2b8c3d245a52269fa4ae9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Two pieces of the save no longer exist in today's build (the Original smelter grade and the kludge frame at station E). Putting a wreck at E so he can try today's repair on it.",
+    "line": 68
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The half-built kludge at station E did not load and threw an error during the load. Today's build has no build-menu version of the Kludged smelter, because the repair is now done on the machine itself. So E was empty.",
+    "line": 88
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The Wrecked Machines look is set up on ArchSmall and ready for you and Mandrake. Today's build lost two things that were in the 11-26 save.",
+    "line": 82
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 10
+  },
+  "topics": [
+   "Wrecked Machines first-look staging",
+   "ArchSmall mod deployment and launch",
+   "Old save compatibility log check",
+   "Station E wrecked smelter replacement",
+   "Detached helper task handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claimed ArchSmall; now switching it to the Wrecked Machines small list and deploying today's build.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "Two pieces of the save no longer exist in today's build (the Original smelter grade and the kludge frame at station E). Putting a wreck at E so he can try today's repair on it.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "The Wrecked Machines look is set up on ArchSmall and ready for you and Mandrake. Today's build lost two things that were in the 11-26 save.",
+    "line": 82
+   }
+  ],
+  "project_state": "The Wrecked Machines mod had a fresh main-branch build (a01f92ddeb7) that loaded cleanly on a 22-mod list and was staged on ArchSmall for Lukas's first-look review, though recent smelter-repair changes had removed two entities from the 11-26 preview save."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:21:04-0800",
+ "seconds": 55.8,
+ "state": "good"
+}

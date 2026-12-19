@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0532-a95d8fab",
+ "record_path": "conversations/2026-12-01-0532-a95d8fab.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:23:40-0800",
+   "seconds": 58.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4bfdda2f8ab93f6df7188520cd42fb9c92215725846c0d8ac6fc0adb8bf06c20",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"IoU 0.99 against the VFE silhouette for all three. Drawing east, north and west for each candidate (9 edits).\",\n      \"line\": 66\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The pick image overflows its width: west and the play-zoom strip are cut off. I'm fixing the layout (a wider page, large rows at 140 px a cell).\",\n      \"line\": 99\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I drew three Pristine smelter candidates (A, B, C), each in all four facings. A blind judge passed all three and picks C. Nothing is installed in the mod; your pick decides.\",\n      \"line\": 118\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 65,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 5,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Automated smelter pristine sprite redraw\",\n    \"VFE smelter donor silhouette matching\",\n    \"Blind Opus art judge evaluation\",\n    \"Sprite validation and pick sheet\",\n    \"WreckedMachines art pipeline delivery\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"IoU 0.99 against the VFE silhouette for all three. Drawing east, north and west for each candidate (9 edits).\",\n      \"line\": 66\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The pick image overflows its width: west and the play-zoom strip are cut off. I'm fixing the layout (a wider page, large rows at 140 px a cell).\",\n      \"line\": 99\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I drew three Pristine smelter candidates (A, B, C), each in all four facings. A blind judge passed all three and picks C. Nothing is installed in the mod; your pick decides.\",\n      \"line\": 118\n    }\n  ],\n  \"project_state\": \"An automated detached helper is redrawing WreckedMachines art using the modern Codex and blind Opus judge pipeline, and has completed and published three validated Pristine AutomatedSmelter candidates (favoring C) awaiting Lukas's pick before starting the Wrecked, Kludged, and Refurbished tiers.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0bb309a9e27d0a2afe0131c173f3f807117f0ef23f972208ca056935cd92606c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "IoU 0.99 against the VFE silhouette for all three. Drawing east, north and west for each candidate (9 edits).",
+    "line": 66
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The pick image overflows its width: west and the play-zoom strip are cut off. I'm fixing the layout (a wider page, large rows at 140 px a cell).",
+    "line": 99
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I drew three Pristine smelter candidates (A, B, C), each in all four facings. A blind judge passed all three and picks C. Nothing is installed in the mod; your pick decides.",
+    "line": 118
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 65,
+   "testing_and_debugging": 20,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Automated smelter pristine sprite redraw",
+   "VFE smelter donor silhouette matching",
+   "Blind Opus art judge evaluation",
+   "Sprite validation and pick sheet",
+   "WreckedMachines art pipeline delivery"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "IoU 0.99 against the VFE silhouette for all three. Drawing east, north and west for each candidate (9 edits).",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "The pick image overflows its width: west and the play-zoom strip are cut off. I'm fixing the layout (a wider page, large rows at 140 px a cell).",
+    "line": 99
+   },
+   {
+    "who": "agent",
+    "text": "I drew three Pristine smelter candidates (A, B, C), each in all four facings. A blind judge passed all three and picks C. Nothing is installed in the mod; your pick decides.",
+    "line": 118
+   }
+  ],
+  "project_state": "An automated detached helper is redrawing WreckedMachines art using the modern Codex and blind Opus judge pipeline, and has completed and published three validated Pristine AutomatedSmelter candidates (favoring C) awaiting Lukas's pick before starting the Wrecked, Kludged, and Refurbished tiers."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:23:40-0800",
+ "seconds": 58.4,
+ "state": "good"
+}

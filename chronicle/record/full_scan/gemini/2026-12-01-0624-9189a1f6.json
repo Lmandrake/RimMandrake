@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0624-9189a1f6",
+ "record_path": "conversations/2026-12-01-0624-9189a1f6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:28:12-0800",
+   "seconds": 82.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fd0e544d9d4427650b537defd5142f4bc8edf7f41192313fdc9613dfacccc6bb",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"One might even imagine asking the judge to simply rewind their conversation to a previous time earlier just before checking the mod. Then proceeding anew without even needing to reload all the context and spin up a new Claude session.\",\n      \"line\": 806\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The review lander is repaired and both tickets are closed, including the timer-repair ticket that rang every 30 minutes.\",\n      \"line\": 638\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Why is gss running 199 checks? Come on!\",\n      \"line\": 699\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Step 1 of the central control store is done and on main. The census found three more programs that were ignoring your decisions, and all three are fixed.\",\n      \"line\": 436\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 65,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Continuous pipeline and rewound blind judges\",\n    \"Delta checks and narrowing 199 tests\",\n    \"Smelter unlit art and fire layers\",\n    \"RimFlow fixes and control store census\",\n    \"FlowWorks 0.2.0 and GSS 0.3.0\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Going afk. Goodnight. Tomorrow there will likely be some Steven account for us to use. Don't worry.\",\n    \"line\": 966\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Please ensure we are ONLY grabbing images from art changes rather than validating whole bars, and only about things that actually changed, correct? DELTA passing evidence gathering only. Don't burn my tokens on things we already knew. I mean it. Monitor!\",\n      \"line\": 302\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"No more sleeping and waking of mod phases. Phases are report cards you can complete, not contracts to die and be reborn for every phase. That's needless ceremony rather than rigor.\",\n      \"line\": 765\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"So a judge can be prepared once (its brief, the bar, the rules, the references, and nothing of the mod) and every judgement forks from that point. Each fork holds the preparation and nothing of an earlier fork. That is your rewind.\",\n      \"line\": 821\n    }\n  ],\n  \"project_state\": \"Gimme Some Slack 0.3.0 is in its Offline build stage, FlowWorks 0.2.0 is locked and paused, and smelter cold/fire art layers await review, while RimFlow is landing core control, stability, and delta-verification fixes and launching a Fable design for continuous runs with forked blind judges under tight Claude quota (21% left).\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "164aeeb4784837fde7e9258940c8f7e29e447c4254a0d3f97a7b1d5a3bf152d5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "One might even imagine asking the judge to simply rewind their conversation to a previous time earlier just before checking the mod. Then proceeding anew without even needing to reload all the context and spin up a new Claude session.",
+    "line": 806
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The review lander is repaired and both tickets are closed, including the timer-repair ticket that rang every 30 minutes.",
+    "line": 638
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Why is gss running 199 checks? Come on!",
+    "line": 699
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Step 1 of the central control store is done and on main. The census found three more programs that were ignoring your decisions, and all three are fixed.",
+    "line": 436
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 5,
+   "pipeline": 65,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Continuous pipeline and rewound blind judges",
+   "Delta checks and narrowing 199 tests",
+   "Smelter unlit art and fire layers",
+   "RimFlow fixes and control store census",
+   "FlowWorks 0.2.0 and GSS 0.3.0"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Going afk. Goodnight. Tomorrow there will likely be some Steven account for us to use. Don't worry.",
+   "line": 966
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please ensure we are ONLY grabbing images from art changes rather than validating whole bars, and only about things that actually changed, correct? DELTA passing evidence gathering only. Don't burn my tokens on things we already knew. I mean it. Monitor!",
+    "line": 302
+   },
+   {
+    "who": "user",
+    "text": "No more sleeping and waking of mod phases. Phases are report cards you can complete, not contracts to die and be reborn for every phase. That's needless ceremony rather than rigor.",
+    "line": 765
+   },
+   {
+    "who": "agent",
+    "text": "So a judge can be prepared once (its brief, the bar, the rules, the references, and nothing of the mod) and every judgement forks from that point. Each fork holds the preparation and nothing of an earlier fork. That is your rewind.",
+    "line": 821
+   }
+  ],
+  "project_state": "Gimme Some Slack 0.3.0 is in its Offline build stage, FlowWorks 0.2.0 is locked and paused, and smelter cold/fire art layers await review, while RimFlow is landing core control, stability, and delta-verification fixes and launching a Fable design for continuous runs with forked blind judges under tight Claude quota (21% left)."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:28:12-0800",
+ "seconds": 82.5,
+ "state": "good"
+}

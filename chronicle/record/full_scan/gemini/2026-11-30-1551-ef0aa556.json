@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1551-ef0aa556",
+ "record_path": "conversations/2026-11-30-1551-ef0aa556.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:11:23-0800",
+   "seconds": 103.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "09d81fefb8b12294fe575a86d2c1c26bef4eb2953db5208c8e09107a2530e5a0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Then we must face the dragon of doing this with rotations: you may need to generate all the rotations of the Pristine building first, then attempt to degrade all of them at the same time to get consistent effects.\",\n   \"line\": 92\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"a pipeline selftest (`selftest_rule_homes_in_briefs.py`) was red on origin since the weekly Crystallize pass reworded a CLAUDE.md line. I fixed the test, saw it go from red to green, and committed it (`06c2d3fa47`).\",\n   \"line\": 50\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Or were these just mock-ups? The \\\"sheets\\\" of solid water beneath the drops don't look good either. Help me know how to review these... they're a bit disappointing.\",\n   \"line\": 100\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"**Your rotation method holds.** The four Pristine facings were degraded to Wrecked in one edit of a single 2×2 sheet, and the wounds sit in the right place from every side. It took 3 image calls, against 7 for three facings drawn one by one.\",\n   \"line\": 277\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Tar refinery art refinement and rotations\",\n  \"Geyser bubble in-game art test\",\n  \"Fountain motion mock-ups review\",\n  \"Old design rulings census on Codex\",\n  \"Conductor pipeline repairs and ticket ordering\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"For tar refinery, MUCH closer artwork. You're using clamps really wrong, they look terrible: C-clamps that aren't clamping anything but just adhered to the outside flat, or even half-clamps for no reason.\",\n  \"line\": 92\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"For tar refinery, MUCH closer artwork. You're using clamps really wrong, they look terrible: C-clamps that aren't clamping anything but just adhered to the outside flat, or even half-clamps for no reason. The tied-together cloth fasteners are excellent.\",\n   \"line\": 92\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Or were these just mock-ups? The \\\"sheets\\\" of solid water beneath the drops don't look good either. Help me know how to review these... they're a bit disappointing.\",\n   \"line\": 100\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The census of your old rulings is done and landed. Codex built it in about 15 minutes, and no Claude run did any census work.\",\n   \"line\": 231\n  }\n ],\n \"project_state\": \"The RimMandrake project is actively refining FlowWorks art assets (tar refinery four-level rotations, in-game geyser bubbles, and fountain motion mock-ups) while conserving Claude tokens before a Wednesday account reset by offloading a 521-ruling design census to Codex and landing multiple automated agent-pipeline fixes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "071dcc39c8a736fd03285f45a8fff35cdc8c1c0a4e3ec54079ddfd56b40c716b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Then we must face the dragon of doing this with rotations: you may need to generate all the rotations of the Pristine building first, then attempt to degrade all of them at the same time to get consistent effects.",
+    "line": 92
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "a pipeline selftest (`selftest_rule_homes_in_briefs.py`) was red on origin since the weekly Crystallize pass reworded a CLAUDE.md line. I fixed the test, saw it go from red to green, and committed it (`06c2d3fa47`).",
+    "line": 50
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Or were these just mock-ups? The \"sheets\" of solid water beneath the drops don't look good either. Help me know how to review these... they're a bit disappointing.",
+    "line": 100
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Your rotation method holds.** The four Pristine facings were degraded to Wrecked in one edit of a single 2×2 sheet, and the wounds sit in the right place from every side. It took 3 image calls, against 7 for three facings drawn one by one.",
+    "line": 277
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 10,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Tar refinery art refinement and rotations",
+   "Geyser bubble in-game art test",
+   "Fountain motion mock-ups review",
+   "Old design rulings census on Codex",
+   "Conductor pipeline repairs and ticket ordering"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "For tar refinery, MUCH closer artwork. You're using clamps really wrong, they look terrible: C-clamps that aren't clamping anything but just adhered to the outside flat, or even half-clamps for no reason.",
+   "line": 92
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "For tar refinery, MUCH closer artwork. You're using clamps really wrong, they look terrible: C-clamps that aren't clamping anything but just adhered to the outside flat, or even half-clamps for no reason. The tied-together cloth fasteners are excellent.",
+    "line": 92
+   },
+   {
+    "who": "user",
+    "text": "Or were these just mock-ups? The \"sheets\" of solid water beneath the drops don't look good either. Help me know how to review these... they're a bit disappointing.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "The census of your old rulings is done and landed. Codex built it in about 15 minutes, and no Claude run did any census work.",
+    "line": 231
+   }
+  ],
+  "project_state": "The RimMandrake project is actively refining FlowWorks art assets (tar refinery four-level rotations, in-game geyser bubbles, and fountain motion mock-ups) while conserving Claude tokens before a Wednesday account reset by offloading a 521-ruling design census to Codex and landing multiple automated agent-pipeline fixes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:11:23-0800",
+ "seconds": 103.8,
+ "state": "good"
+}

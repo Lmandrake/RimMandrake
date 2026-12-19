@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0255-bb9e8350",
+ "record_path": "conversations/2026-12-01-0255-bb9e8350.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:17:33-0800",
+   "seconds": 82.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d1f38619dd50f438ef717aed29a1783c76d5f2cfc95ed09d1da028fefca3222f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"The wind should be able to flow VERY hard: we are going to make wind a real presence in the fire/air mod, much stronger and more powerful than we normally encounter in Rimworld, and the fountain is a showpiece to help people read that without looking at a MPH meter somewhere.\",\n   \"line\": 559\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The publish of results twelve to fifteen was refused, and I have repaired the cause and published again; that second publish is still running.\",\n   \"line\": 332\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Just please make sure the Clamps are actually applying useful pressure to clamp two things together: clamp something shut, clamp two objects together. That's what they're for. They are not adhered on the side of a box like an ornament. Do that clamp item with this understanding.\",\n   \"line\": 792\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Fountains are a pass/go. Fantastic work!\",\n   \"line\": 691\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Landing Gemini outside code reviews\",\n  \"Painterly fountain renders and feedback\",\n  \"Relentless cleanup and pipeline repairs\",\n  \"FlowWorks and Ignition naming design\",\n  \"Refinery clamps and Wrecked Machines\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Since I'm here, are there any walks, or design work, or other highly interactive user experiences like that we can benefit from now?\",\n  \"line\": 570\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**2. Two runs are live that you did not order; I caused them by filing tickets.** You told me this morning to launch only what you order. I filed two tickets tonight without a wait, and the ticket lane started a run on each:\",\n   \"line\": 500\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"It would be hilarious to have a massive fountain shooting up from a huge pump... and we likely want to set a \\\"maximum head\\\" you can choose so your fountain doesn't go ballistic in powerful colony networks.\",\n   \"line\": 559\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Just please make sure the Clamps are actually applying useful pressure to clamp two things together: clamp something shut, clamp two objects together. That's what they're for. They are not adhered on the side of a box like an ornament.\",\n   \"line\": 792\n  }\n ],\n \"project_state\": \"Four passed mods await next-version scoping (now running on Codex) while game and review work remain paused for Wednesday's token reset, Gemini is clearing the code-review backlog with a newly automated branch lander, the Relentless cleanup and painterly fountain tools have landed on main, and Wrecked Machines is staged for a live look alongside a restarted refinery-clamp redraw.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e90e1fd3db59ad6163080e1decf86e46896c532a2398b5048021991117e372e8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "The wind should be able to flow VERY hard: we are going to make wind a real presence in the fire/air mod, much stronger and more powerful than we normally encounter in Rimworld, and the fountain is a showpiece to help people read that without looking at a MPH meter somewhere.",
+    "line": 559
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The publish of results twelve to fifteen was refused, and I have repaired the cause and published again; that second publish is still running.",
+    "line": 332
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Just please make sure the Clamps are actually applying useful pressure to clamp two things together: clamp something shut, clamp two objects together. That's what they're for. They are not adhered on the side of a box like an ornament. Do that clamp item with this understanding.",
+    "line": 792
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Fountains are a pass/go. Fantastic work!",
+    "line": 691
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 10,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Landing Gemini outside code reviews",
+   "Painterly fountain renders and feedback",
+   "Relentless cleanup and pipeline repairs",
+   "FlowWorks and Ignition naming design",
+   "Refinery clamps and Wrecked Machines"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Since I'm here, are there any walks, or design work, or other highly interactive user experiences like that we can benefit from now?",
+   "line": 570
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**2. Two runs are live that you did not order; I caused them by filing tickets.** You told me this morning to launch only what you order. I filed two tickets tonight without a wait, and the ticket lane started a run on each:",
+    "line": 500
+   },
+   {
+    "who": "user",
+    "text": "It would be hilarious to have a massive fountain shooting up from a huge pump... and we likely want to set a \"maximum head\" you can choose so your fountain doesn't go ballistic in powerful colony networks.",
+    "line": 559
+   },
+   {
+    "who": "user",
+    "text": "Just please make sure the Clamps are actually applying useful pressure to clamp two things together: clamp something shut, clamp two objects together. That's what they're for. They are not adhered on the side of a box like an ornament.",
+    "line": 792
+   }
+  ],
+  "project_state": "Four passed mods await next-version scoping (now running on Codex) while game and review work remain paused for Wednesday's token reset, Gemini is clearing the code-review backlog with a newly automated branch lander, the Relentless cleanup and painterly fountain tools have landed on main, and Wrecked Machines is staged for a live look alongside a restarted refinery-clamp redraw."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:17:33-0800",
+ "seconds": 82.5,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1718-b5d3d4d9",
+ "record_path": "conversations/2026-11-30-1718-b5d3d4d9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:15:23-0800",
+   "seconds": 95.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ee54df8602e429b6a75ef6ba3c8740e09b831853575d879613a193aebb818e08",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"I have Gemini on standby in RimMandrake on Work Desktop. I would like it to perform code review tickets. Please write an agent, role, ticket, script... whatever would allow it to conduct our code reviews as needed.\",\n   \"line\": 784\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Yes, you can start it right now with instructions alone; nothing more must be built first. I wrote the one missing piece, a role page, and it is on origin/main (`d192ab7eea`):\",\n   \"line\": 817\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Please retire anything about relentless that isn't still used for Maturation and Workbench pipelines... then rename them to be part of our modern pipelines formally so it absolutely isn't relentless anymore, ok? No more confusing Relentless verbiage.\",\n   \"line\": 586\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Wow. That tar refinery refine round looks superb. Well done.\",\n   \"line\": 523\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 60,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor pipeline monitoring and status\",\n  \"FlowWorks and Ignition design decisions\",\n  \"FlowWorks art and fountain reviews\",\n  \"Gemini outside code reviewer setup\",\n  \"Publish check, Codex, and Relentless cleanup\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Why does my screen background now have some kind of alien pawn animal?\",\n  \"line\": 550\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Wow. That tar refinery refine round looks superb. Well done.\",\n   \"line\": 523\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Please retire anything about relentless that isn't still used for Maturation and Workbench pipelines... then rename them to be part of our modern pipelines formally so it absolutely isn't relentless anymore, ok? No more confusing Relentless verbiage.\",\n   \"line\": 586\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"You are right, and my plan leaned on Codex too much. Our own rule says it: Codex calls rare inputs Problems, so whoever reads a Codex review must judge each Problem by the rule itself.\",\n   \"line\": 865\n  }\n ],\n \"project_state\": \"Four mods (Pyrelands, FlowWorks, Explosive Knockback, and Gimme Some Slack) are at passed status with routine game work and code review paused to conserve Claude tokens until Wednesday's reset, while pipeline repairs are complete and active work focuses on FlowWorks and Ignition design rulings, FlowWorks art and fountain passes, pipeline cleanup, and onboarding Gemini on Work Desktop for code reviews.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ae3f079bcc61a7c1e2cf3bd95dd04e6cd9ee5e16f4fea8553d3a4ddfab9c7e48",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I have Gemini on standby in RimMandrake on Work Desktop. I would like it to perform code review tickets. Please write an agent, role, ticket, script... whatever would allow it to conduct our code reviews as needed.",
+    "line": 784
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Yes, you can start it right now with instructions alone; nothing more must be built first. I wrote the one missing piece, a role page, and it is on origin/main (`d192ab7eea`):",
+    "line": 817
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Please retire anything about relentless that isn't still used for Maturation and Workbench pipelines... then rename them to be part of our modern pipelines formally so it absolutely isn't relentless anymore, ok? No more confusing Relentless verbiage.",
+    "line": 586
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Wow. That tar refinery refine round looks superb. Well done.",
+    "line": 523
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 5,
+   "pipeline": 60,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Conductor pipeline monitoring and status",
+   "FlowWorks and Ignition design decisions",
+   "FlowWorks art and fountain reviews",
+   "Gemini outside code reviewer setup",
+   "Publish check, Codex, and Relentless cleanup"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Why does my screen background now have some kind of alien pawn animal?",
+   "line": 550
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Wow. That tar refinery refine round looks superb. Well done.",
+    "line": 523
+   },
+   {
+    "who": "user",
+    "text": "Please retire anything about relentless that isn't still used for Maturation and Workbench pipelines... then rename them to be part of our modern pipelines formally so it absolutely isn't relentless anymore, ok? No more confusing Relentless verbiage.",
+    "line": 586
+   },
+   {
+    "who": "agent",
+    "text": "You are right, and my plan leaned on Codex too much. Our own rule says it: Codex calls rare inputs Problems, so whoever reads a Codex review must judge each Problem by the rule itself.",
+    "line": 865
+   }
+  ],
+  "project_state": "Four mods (Pyrelands, FlowWorks, Explosive Knockback, and Gimme Some Slack) are at passed status with routine game work and code review paused to conserve Claude tokens until Wednesday's reset, while pipeline repairs are complete and active work focuses on FlowWorks and Ignition design rulings, FlowWorks art and fountain passes, pipeline cleanup, and onboarding Gemini on Work Desktop for code reviews."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:15:23-0800",
+ "seconds": 95.0,
+ "state": "good"
+}

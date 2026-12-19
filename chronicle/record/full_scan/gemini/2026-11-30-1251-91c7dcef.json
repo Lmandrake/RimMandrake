@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1251-91c7dcef",
+ "record_path": "conversations/2026-11-30-1251-91c7dcef.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:01:32-0800",
+   "seconds": 56.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4e21d776b8100bf3f5963163c52051a44508de15e6bfc5f308bad13ad3f3ebe0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Fix:** the expected total now includes `V.OFF_CONTROL_SPARK_SETTLE_TICKS`. No check was weakened. Published as `e1d7f30232fb250f5596f7c3bb01d27a43b0a1ad`.\", \"line\": 43},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"GREEN, and a planted longer wait still turns the check red. Publishing.\", \"line\": 33}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 100,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands nightly selftest fix\",\n    \"burn-line spark settle ticks\",\n    \"stale tick expectation diagnosis\",\n    \"planted fault check verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Reproduced the red; now diagnosing which part of the \\\"unlit\\\" check fails (verdict vs tick arithmetic).\", \"line\": 24},\n    {\"who\": \"agent\", \"text\": \"GREEN, and a planted longer wait still turns the check red. Publishing.\", \"line\": 33},\n    {\"who\": \"agent\", \"text\": \"The nightly red in `selftest_pyrelands_round6_parts.py` is fixed. The test was stale; `validation.py` is unchanged.\", \"line\": 40}\n  ],\n  \"project_state\": \"The RimMandrake project is running an automated dispatcher and nightly selftest suite for Pyrelands, where a detached helper cleanly fixed a stale tick-count expectation after a recent burn-line spark-settle change, passed all publish tree checks, and filed a fresh-eyes review ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "83d83c7f44ec596167fb8df18005b872ec0f00229819801613962173494e38ed",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Fix:** the expected total now includes `V.OFF_CONTROL_SPARK_SETTLE_TICKS`. No check was weakened. Published as `e1d7f30232fb250f5596f7c3bb01d27a43b0a1ad`.",
+    "line": 43
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "GREEN, and a planted longer wait still turns the check red. Publishing.",
+    "line": 33
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands nightly selftest fix",
+   "burn-line spark settle ticks",
+   "stale tick expectation diagnosis",
+   "planted fault check verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reproduced the red; now diagnosing which part of the \"unlit\" check fails (verdict vs tick arithmetic).",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "GREEN, and a planted longer wait still turns the check red. Publishing.",
+    "line": 33
+   },
+   {
+    "who": "agent",
+    "text": "The nightly red in `selftest_pyrelands_round6_parts.py` is fixed. The test was stale; `validation.py` is unchanged.",
+    "line": 40
+   }
+  ],
+  "project_state": "The RimMandrake project is running an automated dispatcher and nightly selftest suite for Pyrelands, where a detached helper cleanly fixed a stale tick-count expectation after a recent burn-line spark-settle change, passed all publish tree checks, and filed a fresh-eyes review ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:01:32-0800",
+ "seconds": 56.3,
+ "state": "good"
+}

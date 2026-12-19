@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0542-ecf5b58e",
+ "record_path": "conversations/2026-12-01-0542-ecf5b58e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:24:00-0800",
+   "seconds": 75.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "661a1ddb356abe67abeca61d67d42da3f423257d7553d4cba23192c199bcddf3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Read-through done; fixed four gaps it found. Publishing the six files.\", \"line\": 123},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The technique is now written down in the art skill and in the Wrecked Machines design. The item is closed at `747c8915`.\", \"line\": 142}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 25,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 75,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Sprite wear and facings documentation\",\n    \"Tar refinery art workflow analysis\",\n    \"Wrecked Machines art method page\",\n    \"Updating sprite and facings skills\",\n    \"Fixing false status table entries\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found a false status table in the Wrecked Machines MACHINES.md (it says 18 machines are \\\"not started\\\", but their pictures landed). Checking the art judge records, then I write the files.\",\n      \"line\": 82\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Read-through done; fixed four gaps it found. Publishing the six files.\",\n      \"line\": 123\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The technique is now written down in the art skill and in the Wrecked Machines design. The item is closed at `747c8915`.\",\n      \"line\": 142\n    }\n  ],\n  \"project_state\": \"The project has proven its multi-grade, four-facing sprite workflow on the tar refinery, has art-judge-approved Wrecked and Kludged sprites for 18 Wrecked Machines with a smelter Pristine run underway, and now has the technique documented across its sprite skills and mod design pages.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0f13f259ca268c17d0935ee8bac0cb5a11dc37e587aa0b5eef43f0e0336d1767",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Read-through done; fixed four gaps it found. Publishing the six files.",
+    "line": 123
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The technique is now written down in the art skill and in the Wrecked Machines design. The item is closed at `747c8915`.",
+    "line": 142
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Sprite wear and facings documentation",
+   "Tar refinery art workflow analysis",
+   "Wrecked Machines art method page",
+   "Updating sprite and facings skills",
+   "Fixing false status table entries"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found a false status table in the Wrecked Machines MACHINES.md (it says 18 machines are \"not started\", but their pictures landed). Checking the art judge records, then I write the files.",
+    "line": 82
+   },
+   {
+    "who": "agent",
+    "text": "Read-through done; fixed four gaps it found. Publishing the six files.",
+    "line": 123
+   },
+   {
+    "who": "agent",
+    "text": "The technique is now written down in the art skill and in the Wrecked Machines design. The item is closed at `747c8915`.",
+    "line": 142
+   }
+  ],
+  "project_state": "The project has proven its multi-grade, four-facing sprite workflow on the tar refinery, has art-judge-approved Wrecked and Kludged sprites for 18 Wrecked Machines with a smelter Pristine run underway, and now has the technique documented across its sprite skills and mod design pages."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:24:00-0800",
+ "seconds": 75.2,
+ "state": "good"
+}

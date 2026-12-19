@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0218-92fb9550",
+ "record_path": "conversations/2026-12-01-0218-92fb9550.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:17:04-0800",
+   "seconds": 53.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9142fa60cce680867680068e0b37fed5c78e27f33179a8751684e53e71d6eab3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- **How much said it:** 204 live hits in 74 files, plus host things on Archmagi and SteveDesktop. The result page groups them into 27 things: 12 deleted, 10 renamed or reworded, 5 kept.\",\n   \"line\": 663\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Landing #1 was cut off by the 10-minute background limit while it waited on the loaded machine. Checking the clone state, then re-landing it under `waitalive.py` as the brief asks.\",\n   \"line\": 186\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The word is gone from every live thing: no live name, setting, unit, printed line or page says it now, and two guards refuse its return. Ticket `RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES` is closed at `52c2b2b7ac`.\",\n   \"line\": 661\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 95,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Retiring relentless pipeline names\",\n  \"Writing publish and deadman guards\",\n  \"Cleaning up retired host units\",\n  \"Removing obsolete Pipeline fleet window\",\n  \"Updating pipeline docs and lexicon\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Plan set: a new guard first (red on today's tree), then the deletions and renames in small commits. Writing the guard now.\",\n   \"line\": 57\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Landing #1 was cut off by the 10-minute background limit while it waited on the loaded machine. Checking the clone state, then re-landing it under `waitalive.py` as the brief asks.\",\n   \"line\": 186\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The word is gone from every live thing: no live name, setting, unit, printed line or page says it now, and two guards refuse its return. Ticket `RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES` is closed at `52c2b2b7ac`.\",\n   \"line\": 661\n  }\n ],\n \"project_state\": \"The project was running an autonomous, multi-host agent pipeline with automated publish checks, deadman monitoring, and detached helpers while systematically retiring and guarding against the last code, config, and host remnants of its older relentless pipeline era.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7d1ff92600f11e57ce9c84f3ce2f3dfad9556e97205d39e90d8b1663bbc47a81",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **How much said it:** 204 live hits in 74 files, plus host things on Archmagi and SteveDesktop. The result page groups them into 27 things: 12 deleted, 10 renamed or reworded, 5 kept.",
+    "line": 663
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Landing #1 was cut off by the 10-minute background limit while it waited on the loaded machine. Checking the clone state, then re-landing it under `waitalive.py` as the brief asks.",
+    "line": 186
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The word is gone from every live thing: no live name, setting, unit, printed line or page says it now, and two guards refuse its return. Ticket `RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES` is closed at `52c2b2b7ac`.",
+    "line": 661
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Retiring relentless pipeline names",
+   "Writing publish and deadman guards",
+   "Cleaning up retired host units",
+   "Removing obsolete Pipeline fleet window",
+   "Updating pipeline docs and lexicon"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Plan set: a new guard first (red on today's tree), then the deletions and renames in small commits. Writing the guard now.",
+    "line": 57
+   },
+   {
+    "who": "agent",
+    "text": "Landing #1 was cut off by the 10-minute background limit while it waited on the loaded machine. Checking the clone state, then re-landing it under `waitalive.py` as the brief asks.",
+    "line": 186
+   },
+   {
+    "who": "agent",
+    "text": "The word is gone from every live thing: no live name, setting, unit, printed line or page says it now, and two guards refuse its return. Ticket `RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES` is closed at `52c2b2b7ac`.",
+    "line": 661
+   }
+  ],
+  "project_state": "The project was running an autonomous, multi-host agent pipeline with automated publish checks, deadman monitoring, and detached helpers while systematically retiring and guarding against the last code, config, and host remnants of its older relentless pipeline era."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:17:04-0800",
+ "seconds": 53.7,
+ "state": "good"
+}

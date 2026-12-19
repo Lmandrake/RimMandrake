@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-1924-fdc1d036",
+ "record_path": "conversations/2026-12-01-1924-fdc1d036.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:51:15-0800",
+   "seconds": 57.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d5f9e38f8de2fda414b30e9960938b5515762ce4e3087bb9f10f530f954ed8e1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **What changed:** `accounts.fleet_stop_h` fell from 24 h to 11.33 h. The burn rose from 0.89%/h at 17:30Z to 1.77%/h. This is a real reading, not an instrument fault.\",\n      \"line\": 256\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow operations incident revisit\",\n    \"account runway and burn rate\",\n    \"projected overnight fleet idle stop\",\n    \"Conductor proposal on account hold\",\n    \"incident ack and graded notes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796153058]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The incident is still open. I acked it with a new plan, rewrote the owner's line, and sent a proposal to the Conductor.\",\n      \"line\": 254\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **What changed:** `accounts.fleet_stop_h` fell from 24 h to 11.33 h. The burn rose from 0.89%/h at 17:30Z to 1.77%/h. This is a real reading, not an instrument fault.\",\n      \"line\": 256\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Plan outlook:** Steven's account is held at 20% until Wed 6 AM PST. If the burn holds, the plan stops the fleet at Tue 10:39 PM PST. That leaves about 7 h idle until Steven's line drops to 10%. An idle night costs no allowance and loses no work, and the burn may fall by itself.\",\n      \"line\": 257\n    }\n  ],\n  \"project_state\": \"The project is running an automated RimFlow agent fleet with three open operational incidents—including an emergency account-runway incident where rising burn threatens a roughly 7-hour overnight fleet idle—while the Operations agent handles monitoring, acks, and Conductor proposals autonomously.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "892e0da7e65f20cfaa4e5826fb747a6cdbdf773434a95bf5ab05f19219cdc750",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **What changed:** `accounts.fleet_stop_h` fell from 24 h to 11.33 h. The burn rose from 0.89%/h at 17:30Z to 1.77%/h. This is a real reading, not an instrument fault.",
+    "line": 256
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow operations incident revisit",
+   "account runway and burn rate",
+   "projected overnight fleet idle stop",
+   "Conductor proposal on account hold",
+   "incident ack and graded notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1796153058]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The incident is still open. I acked it with a new plan, rewrote the owner's line, and sent a proposal to the Conductor.",
+    "line": 254
+   },
+   {
+    "who": "agent",
+    "text": "- **What changed:** `accounts.fleet_stop_h` fell from 24 h to 11.33 h. The burn rose from 0.89%/h at 17:30Z to 1.77%/h. This is a real reading, not an instrument fault.",
+    "line": 256
+   },
+   {
+    "who": "agent",
+    "text": "- **Plan outlook:** Steven's account is held at 20% until Wed 6 AM PST. If the burn holds, the plan stops the fleet at Tue 10:39 PM PST. That leaves about 7 h idle until Steven's line drops to 10%. An idle night costs no allowance and loses no work, and the burn may fall by itself.",
+    "line": 257
+   }
+  ],
+  "project_state": "The project is running an automated RimFlow agent fleet with three open operational incidents—including an emergency account-runway incident where rising burn threatens a roughly 7-hour overnight fleet idle—while the Operations agent handles monitoring, acks, and Conductor proposals autonomously."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:51:15-0800",
+ "seconds": 57.2,
+ "state": "good"
+}

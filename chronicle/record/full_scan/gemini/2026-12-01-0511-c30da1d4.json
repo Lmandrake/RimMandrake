@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-01-0511-c30da1d4",
+ "record_path": "conversations/2026-12-01-0511-c30da1d4.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:21:43-0800",
+   "seconds": 52.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ac0e94628312d1fbb6bf23a701bed1063a80ac0929ac8800fe08806286fc62fe",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I've restored the previous run's tools and pictures into this clone. Now I'm reading the judge code in `refine.py` so I can change the clamp question, test first.\", \"line\": 37},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I'm claiming the item. The dead previous run still holds a lease on it, so next I'm checking how much time that lease has left. Then I'll start on the clamp art.\", \"line\": 24},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I redrew the refinery's Repaired clamp in all four facings, and the pick image for your look is ready. Nothing is installed in the mod. A judge that drew nothing checked every picture, and every check passed.\", \"line\": 80}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Tar refinery clamp art redraw\",\n  \"Art judge clamp check update\",\n  \"Orphan run lease recovery\",\n  \"Pick image layout fix\",\n  \"FlowWorks art review publishing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm claiming the item. The dead previous run still holds a lease on it, so next I'm checking how much time that lease has left. Then I'll start on the clamp art.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I redrew the refinery's Repaired clamp in all four facings, and the pick image for your look is ready. Nothing is installed in the mod. A judge that drew nothing checked every picture, and every check passed.\",\n   \"line\": 80\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**The clamp check:** the judge must now name the two things between the jaws, or the clamp fails. The question before (\\\"does it grip an edge?\\\") passed the clamp that you refused.\",\n   \"line\": 105\n  }\n ],\n \"project_state\": \"An automated agent pipeline was refining and verifying FlowWorks tar refinery art assets—fixing the Repaired clamp across all four facings and tightening the automated judge check—with a pick image ready for review before installing anything in the mod.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8a679de91d5cfce8e1e379a52e9dfd42fda50572c038fce32a9f8c522a650e02",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I've restored the previous run's tools and pictures into this clone. Now I'm reading the judge code in `refine.py` so I can change the clamp question, test first.",
+    "line": 37
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I'm claiming the item. The dead previous run still holds a lease on it, so next I'm checking how much time that lease has left. Then I'll start on the clamp art.",
+    "line": 24
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I redrew the refinery's Repaired clamp in all four facings, and the pick image for your look is ready. Nothing is installed in the mod. A judge that drew nothing checked every picture, and every check passed.",
+    "line": 80
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 20,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Tar refinery clamp art redraw",
+   "Art judge clamp check update",
+   "Orphan run lease recovery",
+   "Pick image layout fix",
+   "FlowWorks art review publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm claiming the item. The dead previous run still holds a lease on it, so next I'm checking how much time that lease has left. Then I'll start on the clamp art.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "I redrew the refinery's Repaired clamp in all four facings, and the pick image for your look is ready. Nothing is installed in the mod. A judge that drew nothing checked every picture, and every check passed.",
+    "line": 80
+   },
+   {
+    "who": "agent",
+    "text": "**The clamp check:** the judge must now name the two things between the jaws, or the clamp fails. The question before (\"does it grip an edge?\") passed the clamp that you refused.",
+    "line": 105
+   }
+  ],
+  "project_state": "An automated agent pipeline was refining and verifying FlowWorks tar refinery art assets—fixing the Repaired clamp across all four facings and tightening the automated judge check—with a pick image ready for review before installing anything in the mod."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:21:43-0800",
+ "seconds": 52.9,
+ "state": "good"
+}

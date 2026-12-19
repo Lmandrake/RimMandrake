@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-30-1447-9c603a8a",
+ "record_path": "conversations/2026-11-30-1447-9c603a8a.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T13:08:43-0800",
+   "seconds": 70.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "64b41aeb02d1c791cc23deeabc982bcda1937dec23e3230773fe0f4a139f8f2a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- **Size:** I added rules that keep each picture the same size as the pristine one. The image tool otherwise drew the machine up to 25% larger at each step.\",\n      \"line\": 249\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The item is closed on the commit that landed it (`21d2b9b`). The run used 29 Codex calls and 31 judge calls.\",\n      \"line\": 255\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"**What failed:** Kludged east shows open, glowing holes on the column and the receiver where those wounds should be hidden from that side. It was drawn twice and checked twice, and the brief allows no third check, so it stays on the pick image framed in red.\",\n      \"line\": 251\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I redrew the tar refinery at all four levels. A blind judge named every level right, and none of Wrecked, Kludged or Repaired can pass for Pristine. One picture, Kludged east, still has a flaw and is marked as failed.\",\n      \"line\": 232\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 50,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Tar refinery four-level sprite redraw\",\n    \"FlowWorks damage state art prompts\",\n    \"Sprite silhouette size-hold fitting\",\n    \"Blind judge art quality evaluation\",\n    \"Detached agent art pipeline run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Candidate C (held by the pristine picture) sits inside the pristine outline (IoU 0.84, was 0.70) and stays loud. Accepting C; drawing Repaired south again from it, with the same size holder.\",\n      \"line\": 98\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The slim clone's sparse rules refuse PNG paths. The brief names the repair: shape the clone full, then publish again.\",\n      \"line\": 206\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I redrew the tar refinery at all four levels. A blind judge named every level right, and none of Wrecked, Kludged or Repaired can pass for Pristine. One picture, Kludged east, still has a flaw and is marked as failed.\",\n      \"line\": 232\n    }\n  ],\n  \"project_state\": \"The FlowWorks tar refinery's four-level damage art sheet has been redrawn, blind-evaluated (with one remaining flaw in Kludged east), and landed for user review, while the other three FlowWorks machines wait on that verdict and their own part maps and pristine art.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "84c390f077517fdd1b8a7c63848b32ac6bc05cc8131c1326a056afbc16802ad5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Size:** I added rules that keep each picture the same size as the pristine one. The image tool otherwise drew the machine up to 25% larger at each step.",
+    "line": 249
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The item is closed on the commit that landed it (`21d2b9b`). The run used 29 Codex calls and 31 judge calls.",
+    "line": 255
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**What failed:** Kludged east shows open, glowing holes on the column and the receiver where those wounds should be hidden from that side. It was drawn twice and checked twice, and the brief allows no third check, so it stays on the pick image framed in red.",
+    "line": 251
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I redrew the tar refinery at all four levels. A blind judge named every level right, and none of Wrecked, Kludged or Repaired can pass for Pristine. One picture, Kludged east, still has a flaw and is marked as failed.",
+    "line": 232
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 25,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Tar refinery four-level sprite redraw",
+   "FlowWorks damage state art prompts",
+   "Sprite silhouette size-hold fitting",
+   "Blind judge art quality evaluation",
+   "Detached agent art pipeline run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Candidate C (held by the pristine picture) sits inside the pristine outline (IoU 0.84, was 0.70) and stays loud. Accepting C; drawing Repaired south again from it, with the same size holder.",
+    "line": 98
+   },
+   {
+    "who": "agent",
+    "text": "The slim clone's sparse rules refuse PNG paths. The brief names the repair: shape the clone full, then publish again.",
+    "line": 206
+   },
+   {
+    "who": "agent",
+    "text": "I redrew the tar refinery at all four levels. A blind judge named every level right, and none of Wrecked, Kludged or Repaired can pass for Pristine. One picture, Kludged east, still has a flaw and is marked as failed.",
+    "line": 232
+   }
+  ],
+  "project_state": "The FlowWorks tar refinery's four-level damage art sheet has been redrawn, blind-evaluated (with one remaining flaw in Kludged east), and landed for user review, while the other three FlowWorks machines wait on that verdict and their own part maps and pristine art."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T13:08:43-0800",
+ "seconds": 70.6,
+ "state": "good"
+}
