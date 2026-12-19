@@ -6,7 +6,8 @@ pass rechecks (1) every `live` line on the ledger, (2) rimflow/live_baseline.txt
 (3) each arm's LAST-RUN STAMP (DISPATCHER_BUILD_OUTSIDE_DEADMAN_HEARTBEAT: an arm cannot report its own death),
 (4) that the retired Relentless/Artisan/Whittle loops stay off (retired_loops_check.py; arm `retired_loops`, item
 LIVE_RESTORE_RETIRED_LOOPS; Archmagi only), (5) that every unit text of ours has its one home and is what systemd has
-installed (ops_clocks.units_problems; arm `units`, item LIVE_RESTORE_UNITS; reading ops_watch/units.json).
+installed (ops_clocks.units_problems; arm `units`, item LIVE_RESTORE_UNITS; reading ops_watch/units.json; a text
+that landed within two rm-deploy-update periods waits for that installer, listed under `waiting`).
 
 On failure it reopens the SAME item (`rimflow live --result broken`), filing LIVE_RESTORE_<NAME> first if the promise
 has no item. One outage files one ticket (hosts_of; page design/specs/2026-11-19-one-fault-one-ticket/boundary.md): one
@@ -209,7 +210,21 @@ def retired_loops_arm(measurer=None, now=None):
     return {"retired_loops": RL.arm_reason(res)}
 
 
-def units_arm(measurer=None, now=None):
+UNIT_WAITS = ("installed text differs from the folder", "in the folder, not installed")
+
+
+def _landed_recently(now=None):
+    """The folder names whose text landed within two deployer periods (ops_clocks.deployer_period_s): the Dispatch tick
+    moves this clone every minute, but only rm-deploy-update installs, so a just-landed text differs until its next
+    pass. Raises ValueError when the folder states no period."""
+    import ops_clocks as OC
+    period = OC.deployer_period_s()
+    if not period:
+        raise ValueError("%s states no OnUnitActiveSec" % OC.DEPLOYER_TIMER)
+    return OC.landed_within(2 * period, now=now)
+
+
+def units_arm(measurer=None, now=None, fresh=None):
     """Every unit text of ours has its one home (ops_clocks.units_problems; page
     design/specs/2026-11-22-units-one-folder/boundary.md): -> {"units": None | reason}. A broken arm files the one fixed
     item LIVE_RESTORE_UNITS (its successor once that item is retired: arm_id). The reading (ops_watch/units.json) is rewritten every pass; the item's `live` promise
@@ -221,6 +236,15 @@ def units_arm(measurer=None, now=None):
         probs = list(ans.value)
     else:
         probs = ["units: %s" % ans]
+    waiting, unread = [], None
+    drift = [p for p in probs if any(w in p for w in UNIT_WAITS)]
+    if drift:
+        try:
+            recent = (fresh or (lambda: _landed_recently(now)))()
+        except (OSError, ValueError, subprocess.SubprocessError) as e:
+            recent, unread = set(), "could not read the landing times, so nothing waits: %s" % e
+        waiting = [p for p in drift if p.split(": ", 1)[0] in recent]
+        probs = [p for p in probs if p not in waiting]
     line = ("%d unit text(s) out of their one home: %s" % (len(probs), "; ".join(probs[:3])
                                                           + (" ..." if len(probs) > 3 else ""))) if probs else None
     try:
@@ -228,7 +252,7 @@ def units_arm(measurer=None, now=None):
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = Path(str(path) + ".tmp")
         tmp.write_text(json.dumps({"t": now or time.time(), "status": "alarm" if probs else "ok",
-                                   "problems": probs}, indent=1), encoding="utf-8")
+                                   "problems": probs, "waiting": waiting, "wait_unread": unread}, indent=1), encoding="utf-8")
         os.replace(tmp, path)
     except OSError:
         pass          # the reading is a witness; the alarm does not depend on it

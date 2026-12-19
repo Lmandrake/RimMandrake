@@ -11,6 +11,7 @@ import re
 import socket
 import sys
 import tempfile
+import time
 import types
 from pathlib import Path
 
@@ -198,20 +199,6 @@ def t_refresh_survives_a_test_oom_kill():
           "the refresh stays running when the slice OOM-kills a test", policy or "systemd default")
 
 
-def _span_s(v):
-    """A systemd time span ("90", "15min", "2h 30min", "infinity") -> seconds; None for one this does not parse."""
-    v = v.strip().lower()
-    if v == "infinity":
-        return float("inf")
-    mult = {"": 1, "s": 1, "sec": 1, "min": 60, "m": 60, "h": 3600, "hr": 3600}
-    total = 0.0
-    for num, unit in re.findall(r"(\d+(?:\.\d+)?)\s*([a-z]*)", v):
-        if unit not in mult:
-            return None
-        total += float(num) * mult[unit]
-    return total if total or v == "0" else None
-
-
 def t_a_sync_at_start_outlasts_its_git_guard():
     """rm-artpiped (2026-12-04): systemd's 90 s start default killed `./sync` in its git fetch 27 times in a row (a
     10-day catch-up fetch measured 243 s), leaving 22 GB of tmp packs, while seat_sync's own per-call guard waits
@@ -225,7 +212,7 @@ def t_a_sync_at_start_outlasts_its_git_guard():
         if "./sync" not in pre and "seat_sync.py" not in pre:
             continue
         seen.append(name)
-        start = _span_s((eff.get("TimeoutStartSec") or ["90"])[-1])
+        start = OC.span_s((eff.get("TimeoutStartSec") or ["90"])[-1])
         env = dict(e.split("=", 1) for v in eff.get("Environment", []) for e in v.split() if "=" in e)
         guard = float(env.get("SEAT_SYNC_GIT_TIMEOUT", "300"))
         check(start is not None and start > guard,
@@ -254,12 +241,61 @@ def t_deadman_rechecks_units_every_pass():
     def boom():
         raise OSError("disk gone")
     r = DM.units_arm(boom)
-    check(r["units"] and "could not look" in r["units"], "a measurer that fails is a broken arm, never clean", r)
+    check(r["units"] and "could not look" in r["units"].lower(), "a measurer that fails is a broken arm, never clean", r)
     rows = [x for x in DM.sweep(0, None, {}, [], r, checker=lambda *a: (True, ""), sees=True)["broken"]
             if x["item"] == "LIVE_RESTORE_UNITS"]
     check(len(rows) == 1, "the broken arm is the one fixed item LIVE_RESTORE_UNITS", rows)
     src = (HERE / "deadman_check.py").read_text(encoding="utf-8")
     check("arms.update(units_arm())" in src, "every `run` pass calls the arm")
+
+
+def t_a_just_landed_unit_text_waits_one_deployer_cycle():
+    """2026-12-19 23:48Z: 05901b197b changed 65 unit texts; the Dispatch tick moved its clone to it at 23:47:52Z, the
+    deadman read the folder at 23:48:24Z, before rm-deploy-update's next pass (every 10 min) installed anything, and
+    filed LIVE_RESTORE_UNITS_5B47353D (a fixer run) for drift that no one could have repaired sooner. A text that
+    landed within two deployer periods waits; an older one, or one that is wrong in another way, still alarms."""
+    import json
+    import deadman_check as DM
+    d = Path(tempfile.mkdtemp(prefix="units_"))
+    os.environ["RM_OPS_WATCH_DIR"] = str(d)
+    probs = ["rm-x.timer: installed text differs from the folder: ops_clocks.py install rm-x.timer --apply",
+             "rm-y.service: in the folder, not installed: ops_clocks.py install rm-y.service --apply",
+             "rm-z.service: installed only on this machine: its text belongs in src/RimMandrake/Utils/systemd"]
+    r = DM.units_arm(lambda: probs[:2], fresh=lambda: {"rm-x.timer", "rm-y.service"})
+    rd = json.loads((d / "units.json").read_text())
+    check(r == {"units": None} and rd["status"] == "ok" and len(rd["waiting"]) == 2,
+          "a text that just landed waits for the deployer: no fault, the reading names it waiting", (r, rd))
+    r = DM.units_arm(lambda: probs, fresh=lambda: {"rm-x.timer", "rm-y.service", "rm-z.service"})
+    check(r["units"] and r["units"].startswith("1 unit") and "rm-z.service" in r["units"],
+          "a unit installed only here alarms even when its name just landed", r)
+    r = DM.units_arm(lambda: probs[:2], fresh=lambda: {"rm-y.service"})
+    check(r["units"] and "rm-x.timer" in r["units"], "a drift older than the wait alarms", r)
+
+    def blind():
+        raise OSError("git gone")
+    r = DM.units_arm(lambda: probs[:1], fresh=blind)
+    check(r["units"] and "rm-x.timer" in r["units"], "when the landing times cannot be read, nothing waits", r)
+    root = Path(tempfile.mkdtemp(prefix="units_repo_"))
+    sysd = root / "src/RimMandrake/Utils/systemd"
+    sysd.mkdir(parents=True)
+    (sysd / "rm-deploy-update.timer").write_text("[Timer]\nOnUnitActiveSec=10min\n", encoding="utf-8")
+    (sysd / "rm-old.timer").write_text(TIMER, encoding="utf-8")
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+               GIT_COMMITTER_EMAIL="t@t")
+    import subprocess
+    git = lambda *a, **kw: subprocess.run(["git", "-C", str(root)] + list(a), check=True, capture_output=True,
+                                          env=dict(env, **kw))
+    git("init", "-q")
+    git("add", "-A")
+    old = "@%d +0000" % (time.time() - 3 * 3600)
+    git("commit", "-qm", "old", GIT_AUTHOR_DATE=old, GIT_COMMITTER_DATE=old)
+    (sysd / "rm-new.service.d").mkdir()
+    (sysd / "rm-new.service.d/a.conf").write_text(DROPIN, encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-qm", "new")
+    check(OC.deployer_period_s(OC.folder_units(sysd)) == 600, "the wait is read from the deployer's own timer")
+    got = OC.landed_within(1200, root=root)
+    check(got == {"rm-new.service.d/a.conf"}, "only the folder files of a recent landing wait", got)
 
 
 def main():
@@ -276,6 +312,7 @@ def main():
     t_a_sync_at_start_outlasts_its_git_guard()
     t_test_throwaway_units_are_not_judged()
     t_deadman_rechecks_units_every_pass()
+    t_a_just_landed_unit_text_waits_one_deployer_cycle()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 

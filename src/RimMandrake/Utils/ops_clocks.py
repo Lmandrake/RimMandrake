@@ -240,6 +240,50 @@ def install(names=(), apply=False, enable=False, folder_dir=None, dest=None, sc=
     return 0
 
 
+DEPLOYER_TIMER = "rm-deploy-update.timer"     # the clock whose pass installs every changed folder text (deploy_update)
+
+
+def span_s(v):
+    """A systemd time span ("90", "15min", "2h 30min", "infinity") -> seconds; None for one this does not parse."""
+    v = v.strip().lower()
+    if v == "infinity":
+        return float("inf")
+    mult = {"": 1, "s": 1, "sec": 1, "min": 60, "m": 60, "h": 3600, "hr": 3600}
+    total = 0.0
+    for num, unit in re.findall(r"(\d+(?:\.\d+)?)\s*([a-z]*)", v):
+        if unit not in mult:
+            return None
+        total += float(num) * mult[unit]
+    return total if total or v == "0" else None
+
+
+def deployer_period_s(folder=None):
+    """The deployer's period in seconds: OnUnitActiveSec of rm-deploy-update.timer in the folder; None when the folder
+    has no such timer or its span does not parse."""
+    text = (folder if folder is not None else host_folder_units()).get(DEPLOYER_TIMER)
+    vals = effective(text).get("OnUnitActiveSec", []) if text else []
+    return span_s(vals[-1]) if vals else None
+
+
+def landed_within(seconds, root=None, now=None):
+    """-> {installed name} of the folder files that a commit reachable from the clone's HEAD changed in the last
+    `seconds` (committer time, which a landing's rebase sets to the landing). Raises OSError when git cannot answer,
+    so a caller never reads "nothing landed" from a git that did not look."""
+    root = Path(root or HERE.parents[1].parent)
+    rel = "src/RimMandrake/Utils/systemd/"
+    # 60 s: the danger is a hung git holding the deadman pass; a log over this folder measured under 1 s on Archmagi.
+    r = subprocess.run(["git", "-C", str(root), "log", "--since=@%d" % int((now or time.time()) - seconds),
+                        "--format=", "--name-only", "--", rel], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        raise OSError("git log in %s: exit %d: %s" % (root, r.returncode, r.stderr.strip()[-200:]))
+    hosts = tuple(d.name + "/" for d in HOST_UNIT_DIRS.values())
+    out = set()
+    for line in r.stdout.split():
+        if line.startswith(rel):
+            n = line[len(rel):]
+            out.add(n[len(next((h for h in hosts if n.startswith(h)), "")):])
+    return out
+
 def effective(unit_text):
     """systemctl cat text (unit + drop-ins, in order) -> {key: [values]} as systemd applies them: a later list entry
     appends, an empty assignment (`ExecStart=`) clears what came before. Comments and section headers are dropped."""

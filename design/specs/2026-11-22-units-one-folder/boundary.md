@@ -69,3 +69,10 @@ was installed, so nothing could see drift.
 - **deadman-rechecks-units-every-pass.** `deadman_check.py run` runs the units clause as arm `units` on every pass: a
   problem files the one fixed item `LIVE_RESTORE_UNITS` (its successor once that item is retired: `arm_id`), and the
   reading `ops_watch/units.json` is rewritten each pass.
+- **a-just-landed-unit-text-waits-one-deployer-cycle.** The Dispatch tick moves the deadman's clone every minute, but
+  only `rm-deploy-update` installs (every `OnUnitActiveSec` of `rm-deploy-update.timer`, 10 min), so a text that just
+  landed differs until its next pass. The `units` arm counts a "differs" or "not installed" problem as waiting, not as a
+  fault, when a commit changed that folder file within two deployer periods (`ops_clocks.landed_within`, committer
+  time); the reading lists it under `waiting`. Every other problem, an older drift, and every drift when git cannot
+  give the landing times (`wait_unread`) still alarm. Why: on 2026-12-19 a commit changing 65 unit texts filed
+  `LIVE_RESTORE_UNITS_5B47353D` 32 s after the clone moved, a fixer run for drift that no one could repair sooner.
