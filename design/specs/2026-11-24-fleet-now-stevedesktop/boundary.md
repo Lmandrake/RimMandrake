@@ -14,7 +14,8 @@ of its name in `src/RimMandrake/Utils/selftest_steve_reading.py`.
 
 - **the-probe.** One ssh to SteveDesktop's WSL, at most every `PROBE_EVERY` (180 s). It reads the machine figures, the
   game and driver readings, the running services, the job units (`augur.dashboard.unit_jobs`, which lists
-  `rm-codex-host-*` units with the item of their `job.json`) and the unit sessions (`augur.dashboard.unit_sessions`).
+  `rm-codex-host-*` units with the item of their `job.json`), the unit sessions (`augur.dashboard.unit_sessions`) and
+  the host's own agent rows (`augur.dashboard.host_rows`).
 - **the-test-lane-folder.** `testq/running/` and `testq/pending/` on Archmagi, written by the lane.
 
 ## DOES NOT SURVIVE (not promised)
@@ -41,6 +42,12 @@ of its name in `src/RimMandrake/Utils/selftest_steve_reading.py`.
   (`python3 -m augur.dashboard.unit_sessions`, in the same ssh probe). A session with no write yet, and a unit with no
   Augur session, name that in `active_why`. A session reading that could not be taken puts `could not look: <cause>`
   in `active_why` on each row. The time and the context are then null, never 0.
+- **steve-agents-for-augur.** The view's `agents` block is SteveDesktop's own Augur reading of every agent process there
+  (`python3 -m augur.dashboard.host_rows`, in the same ssh probe): each Claude session, HANSOLO run, detached run,
+  seat window, Codex and agy job, which the fleet page draws as rows like Archmagi's own. The owner, 2026-12-18
+  7:22 PM PST: *"Why don't I see any processes on SteveDesktip that could be driving HanSolo? I see the driving note
+  listed, but not the process itself, just like Archmagi used to have a problem with. Fix it everywhere please!"* A
+  reading that could not be taken is `{"unknown": "could not look: <cause>"}`, never an empty list.
 - **steve-every-reading-has-its-time.** The write, the machine figures, the games and the jobs each carry the time of
   their reading.
 - **steve-unread-is-unknown-with-cause.** A missing, broken or old source is `{"unknown": cause}`, a null list with its

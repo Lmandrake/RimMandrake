@@ -3,7 +3,8 @@
 
 The reader of that file is Augur's fleet page (`D:\\ClaudeWork\\augur\\dashboard\\FLEET_NOW.md`, config `remote_hosts`): the file's
 `view` block (schema augur.remote_host/1) holds SteveDesktop's machine figures, its games (every one the game registry lists for it) with their drivers, and the
-test-lane jobs by name, and each detached Claude run with its activity and context. One ssh each time, no model, no tokens; it never calls the game bridge. A source that cannot be
+test-lane jobs by name, each detached Claude run with its activity and context, and SteveDesktop's own Augur reading of
+every agent process there ("agents": sessions, HANSOLO runs, seat windows, Codex and agy jobs). One ssh each time, no model, no tokens; it never calls the game bridge. A source that cannot be
 read is {"unknown": cause} or a null list with its cause, never 0 or empty. Run by rm-steve-reading.timer each minute;
 a run inside PROBE_EVERY of the last probe does nothing.
 Promises: design/specs/2026-11-24-fleet-now-stevedesktop/boundary.md.
@@ -57,7 +58,8 @@ for key, argv, cwd in (
     ('status_json', ['python3', 'src/RimMandrake/Utils/game_instance.py', 'status'], runner),
     ('services_json', ['systemctl', '--user', 'list-units', '--type=service', '--state=running', '--no-pager', '--plain', '--no-legend'], None),
     ('unit_jobs_json', ['python3', '-m', 'augur.dashboard.unit_jobs', '--jobs-root', jobs_root], augur),
-    ('unit_sessions_json', ['python3', '-m', 'augur.dashboard.unit_sessions'], augur)):
+    ('unit_sessions_json', ['python3', '-m', 'augur.dashboard.unit_sessions'], augur),
+    ('host_rows_json', ['python3', '-m', 'augur.dashboard.host_rows'], augur)):
     try:
         r = subprocess.run(argv, cwd=cwd, capture_output=True, text=True)
         d = {'out': r.stdout} if r.returncode == 0 else {'why': '%s exited %s: %s' % (argv[0], r.returncode, (r.stderr or r.stdout).strip())}
@@ -230,6 +232,7 @@ def steve_view_block(env, cache, now):
         keep = [r for r in rows if (str(r["host"]).startswith("stevedesktop") if folder == "running" else r["lane"] in ("stevedesktop", "any", None))]    # no lane: shown as "lane UNMEASURED", not hidden
         return [{"name": r["desc"], "where": r["where"], "since": r["since"], "id": r["id"]} for r in keep]
     return {"schema": VIEW_SCHEMA, "host": "SteveDesktop", "written_at": now, "machine": machine, "games": games,
+            "agents": g["agents"],
             "services": g["services"], "services_why": g["services_why"],      # by unit name, without the lane's own jobs and dbus
             "claude_runs": ({"unknown": g["machine_why"]} if g["machine_why"] else
                             {"unknown": g["services_why"] or "no service list"} if g["claude_runs"] is None else
@@ -410,6 +413,19 @@ def collect_steve_games(cache, now, jobs):
         if not isinstance(rows, list):
             raise Unmeasured("broken unit_jobs_json: missing rows")
         return {"observed_at": cache["good_t"], "rows": rows}
+
+    def agents_block():
+        d = json.loads(read("host_rows_json"))
+        if not isinstance(d, dict) or not (d.get("unknown") or isinstance(d.get("snapshot"), dict)):
+            raise Unmeasured("broken host_rows_json: expected an object with a snapshot or unknown")
+        return d
+
+    ag, ag_why = guarded(agents_block)
+    if ag is not None and not ag.get("unknown"):
+        out["agents"] = ag
+    else:
+        why = str(ag["unknown"]) if ag is not None else ag_why
+        out["agents"] = {"unknown": why if why.lower().startswith("could not look") else "could not look: %s" % why}
 
     uj, uj_why = guarded(unit_jobs_block)
     if uj is not None:

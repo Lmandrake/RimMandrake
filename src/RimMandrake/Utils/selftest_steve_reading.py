@@ -35,7 +35,13 @@ def good():
             "services_json": json.dumps({"out": "testq-J-run0_a1.service loaded active running lane\ndbus.service loaded active running dbus\n"
                                                 "list-item-FlowWorks.service loaded active running item\n"}),
             "unit_jobs_json": json.dumps({"out": json.dumps({"observed_at": NOW, "rows": []})}),
-            "unit_sessions_json": json.dumps({"out": json.dumps({"observed_at": NOW, "rows": []})})}
+            "unit_sessions_json": json.dumps({"out": json.dumps({"observed_at": NOW, "rows": []})}),
+            "host_rows_json": json.dumps({"out": json.dumps(AGENTS)})}
+
+
+AGENTS = {"observed_at": NOW - 3, "snapshot": {"written_at": NOW - 3, "fleet": {"sessions": {"observed_at": NOW - 3, "rows": [
+    {"id": "s-hs", "pid": 1816755, "status": "busy", "kind": "session", "context": 104065, "replies": True,
+     "hansolo_run": "FlowWorks-20261218T055626Z"}]}}}, "detail": {"detail": {"names": {"sessions": {"s-hs": "HANSOLO FlowWorks s27"}}}}}
 
 
 def job(i, **kw):
@@ -331,6 +337,29 @@ def t_steve_claude_runs_carry_activity_and_context():
         assert row["active_at"] is None and row["context"] is None and row["active_why"].startswith("could not look"), (block, row)
 
 
+def t_steve_agents_for_augur():
+    """The view carries SteveDesktop's own Augur agent rows (augur.dashboard.host_rows) as "agents"; a reading that
+    could not be taken is could-not-look with its cause, never an empty list (owner 2026-12-18 7:22 PM PST)."""
+    e = Fake()
+    assert view_of(e)["agents"] == AGENTS
+    for block, word in ((None, "probe did not report readable host_rows_json"),
+                        (json.dumps({"why": "python3 exited 1: No module named augur.dashboard.host_rows"}), "No module named"),
+                        (json.dumps({"out": json.dumps({"unknown": "could not look: Augur stopped writing"})}), "Augur stopped writing"),
+                        (json.dumps({"out": "[]"}), "broken host_rows_json")):
+        e = Fake()
+        if block is None:
+            e.reading.pop("host_rows_json")
+        else:
+            e.reading["host_rows_json"] = block
+        a = view_of(e)["agents"]
+        assert list(a) == ["unknown"] and a["unknown"].startswith("could not look:") and word in a["unknown"], (block, a)
+    e = Fake()
+    view_of(e)                                  # a good probe, then only failed ones past STEVE_STALE: no old rows sent
+    e.fail, e.clock = True, e.clock + R.STEVE_STALE + R.PROBE_EVERY + 1
+    a = view_of(e)["agents"]
+    assert list(a) == ["unknown"] and "STEVE_STALE" in a["unknown"], a
+
+
 def t_steve_one_ssh_per_probe():
     e = Fake()
     R.probe_steve(e)
@@ -341,7 +370,7 @@ def t_steve_one_ssh_per_probe():
     R.probe_steve(e)
     assert e.calls == ["ssh", "ssh"], e.calls
     assert not re.search(r"^\s*ssh\b", R.STEVE_SCRIPT, re.M), "the probe opens no further ssh"
-    assert all(w in R.STEVE_SCRIPT for w in ("game_lock.py", "game_instance.py", "services_json", "unit_jobs_json", "unit_sessions_json", "game_process_json", "RM_HOST", "~/rm/runner"))
+    assert all(w in R.STEVE_SCRIPT for w in ("game_lock.py", "game_instance.py", "services_json", "unit_jobs_json", "unit_sessions_json", "game_process_json", "host_rows_json", "RM_HOST", "~/rm/runner"))
     # the Python body of the probe, run here with fixture programs on PATH
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(d + "/rm/runner")
@@ -366,7 +395,8 @@ else:
         got = run()
         assert all("out" in json.loads(got.get(k, "{}")) for k in ("locks_json", "status_json", "services_json", "unit_jobs_json", "unit_sessions_json")), got
         for field, module in (("unit_jobs_json", "augur.dashboard.unit_jobs"),
-                              ("unit_sessions_json", "augur.dashboard.unit_sessions")):
+                              ("unit_sessions_json", "augur.dashboard.unit_sessions"),
+                              ("host_rows_json", "augur.dashboard.host_rows")):
             payload = json.loads(json.loads(got[field])["out"])
             assert payload["module"] == module, (field, payload)
         os.rmdir(d + "/rm/runner")
@@ -438,7 +468,7 @@ def t_steve_check_tells_old_unread_and_decoded_apart():
 def main():
     bad = 0
     tests = [t_steve_games_up_and_driver, t_steve_third_game_is_read_and_shown, t_steve_jobs_by_name, t_steve_services_in_view, t_steve_claude_runs_by_unit_and_item,
-             t_steve_claude_runs_carry_activity_and_context,
+             t_steve_claude_runs_carry_activity_and_context, t_steve_agents_for_augur,
              t_steve_unit_jobs_with_detail, t_steve_every_reading_has_its_time,
              t_steve_unread_is_unknown_with_cause, t_steve_one_ssh_per_probe, t_steve_view_for_augur,
              t_steve_check_tells_old_unread_and_decoded_apart]
