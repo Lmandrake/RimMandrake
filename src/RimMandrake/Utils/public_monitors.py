@@ -69,14 +69,18 @@ def scrub(text):
     2026-12-18 ~4:30 PM PT: "DO NOT FILTER ANYTHING IN THESE WEB PAGES! Nobody is going to discover them. NO
     FILTERING/CHANGES." The one rule kept is the standing global rule that never names an untracked project."""
     unt = _untracked_mod()
-    return "\n".join("[withheld]" if unt.is_untracked_text(line) else line
-                      for line in str(text if text is not None else "").split("\n"))
+    text = str(text if text is not None else "")
+    if not unt.is_untracked_text(text):   # one read of the whole text; line by line only when it names one
+        return text
+    return "\n".join("[withheld]" if unt.is_untracked_text(line) else line for line in text.split("\n"))
 
 
 def leaks(page):
     """-> [(line number, "untracked project")] for each line of the page that names an untracked project. Nothing else
     is read (the owner's order of 2026-12-18: no filtering)."""
     unt = _untracked_mod()
+    if not unt.is_untracked_text(re.sub(r"<[^>]+>", " ", page)):   # the whole page once (14 MB treemap: per line took minutes)
+        return []
     return [(i, "untracked project") for i, line in enumerate(page.split("\n"), 1)
             if unt.is_untracked_text(re.sub(r"<[^>]+>", " ", line))]
 
@@ -84,6 +88,8 @@ def leaks(page):
 def scrub_markup(fragment):
     """A copied page, unchanged except that a text node or attribute naming an untracked project is withheld."""
     unt = _untracked_mod()
+    if not unt.is_untracked_text(html.unescape(re.sub(r"<[^>]+>", " ", fragment)) + " " + html.unescape(fragment)):
+        return fragment   # nothing to withhold: one read of the whole card, not one per node
     out = re.sub(r">([^<]+)<", lambda m: ">[withheld]<" if unt.is_untracked_text(html.unescape(m.group(1)))
                  else m.group(0), fragment)
     return re.sub(r'([\w:-]+)="([^"]*)"', lambda m: '%s="[withheld]"' % m.group(1)
