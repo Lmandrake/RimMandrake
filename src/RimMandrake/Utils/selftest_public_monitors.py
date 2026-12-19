@@ -294,34 +294,57 @@ def test_solo_picks_this_machines_run(tmp):
 def t_solo_shows_every_run_with_its_account():
     """Solo Now lists the finished runs beside the running ones (the owner's order of 2026-12-19: "shows the running
     status of all Solo runs as well as the finished ones"), in the MATURATION_NOW look, and each run names in small type
-    the account it draws from: run.env's HANSOLO_CLAUDE_CONFIG_DIR first (the loop rewrites it on an account move), a
-    Gemini run its agy login, and a run with no record says so instead of a guessed name."""
-    import subprocess
+    the account it draws from: run.env's HANSOLO_CLAUDE_CONFIG_DIR first (the loop rewrites it on an account move), else
+    the loop's own environment, a Gemini run its agy login, a live loop with neither the machine's live login, and a
+    finished run with no record says so instead of a guessed name."""
     def run(tmp):
         h = tmp / "harness"
         h.mkdir()
+        fake_home = tmp / "home"
+        (fake_home / ".claude-accounts").mkdir(parents=True)
+        (fake_home / ".claude-accounts" / "live.json").write_text(json.dumps({"account": "plantedlive"}))
         (h / "now.py").write_text(
             "import json,os,sys\n"
             "if __name__=='__main__':\n"
             "    r=sys.argv[-1];n=os.path.basename(r)\n"
             "    m='gemini-4-neon-high' if n.startswith('Gem') else 'claude-opus-5-5'\n"
+            "    st={'key':'done','model':m}\n"
+            "    if n.startswith('LiveEnv'): st={'key':'running','model':m,'pid':int(os.environ['ENV_PID'])}\n"
+            "    elif n.startswith('LiveDefault'): st={'key':'running','model':m,'pid':int(os.environ['BARE_PID'])}\n"
             "    print(json.dumps({'run':{'name':n,'dir':os.path.abspath(r),'label':'SOLO: X review'},\n"
-            "      'state':{'key':'done','model':m},'sessions':{'rows':[]}}))\n")
-        for n, env in (("XReview001-20261219T000000Z", "HANSOLO_CLAUDE_CONFIG_DIR=~/.claude-accounts/lukas\n"
-                        "HANSOLO_CLAUDE_CONFIG_DIR=~/.claude-accounts/steven\n"),
-                       ("Gem-20261219T000001Z", None), ("Old-20261219T000002Z", None)):
+            "      'state':st,'sessions':{'rows':[]}}))\n")
+        runs = (("XReview001-20261219T000000Z", "HANSOLO_CLAUDE_CONFIG_DIR=~/.claude-accounts/lukas\n"
+                 "HANSOLO_CLAUDE_CONFIG_DIR=~/.claude-accounts/steven\n"),
+                ("Gem-20261219T000001Z", None), ("Old-20261219T000002Z", None),
+                ("LiveEnv-20261219T000003Z", None), ("LiveDefault-20261219T000004Z", None))
+        for n, env_txt in runs:
             (tmp / "runs" / n).mkdir(parents=True)
-            if env:
-                (tmp / "runs" / n / "run.env").write_text(env)
-        got = {}
-        for n in ("XReview001-20261219T000000Z", "Gem-20261219T000001Z", "Old-20261219T000002Z"):
-            r = subprocess.run([sys.executable, "-c", PM.LIVE_TOKENS, "runs/" + n], cwd=tmp, capture_output=True, text=True)
-            got[n] = json.loads(r.stdout).get("account")
+            if env_txt:
+                (tmp / "runs" / n / "run.env").write_text(env_txt)
+        bare_env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CONFIG_DIR"}
+        env_child = subprocess.Popen(["sleep", "20"], env=dict(bare_env, CLAUDE_CONFIG_DIR="/planted/.claude-accounts/envacct"))
+        bare_child = subprocess.Popen(["sleep", "20"], env=bare_env)
+        try:
+            sub_env = dict(bare_env, HOME=str(fake_home), ENV_PID=str(env_child.pid), BARE_PID=str(bare_child.pid))
+            got = {}
+            for n, _ in runs:
+                r = subprocess.run([sys.executable, "-c", PM.LIVE_TOKENS, "runs/" + n], cwd=tmp,
+                                   capture_output=True, text=True, env=sub_env)
+                got[n] = json.loads(r.stdout).get("account")
+        finally:
+            for c in (env_child, bare_child):
+                c.kill()
+                c.wait()
         check(got["XReview001-20261219T000000Z"] == {"name": "steven", "from": "run.env"},
               "run.env's last account line names the account (the loop appends on a move): %r" % got)
+        check(got["LiveEnv-20261219T000003Z"] == {"name": "envacct", "from": "the loop's environment"},
+              "a live loop with no run.env names its account from the loop's own environment: %r" % got)
+        check(got["LiveDefault-20261219T000004Z"] == {"name": "live login (plantedlive)", "from": "the machine's live login"},
+              "a live loop with neither run.env nor process CLAUDE_CONFIG_DIR names the machine's live login: %r" % got)
         check(got["Gem-20261219T000001Z"]["name"] == "Gemini (agy login)", "a Gemini run names its agy login: %r" % got)
-        check("not recorded" in got["Old-20261219T000002Z"]["name"],
-              "a finished run with no account record says so, never a guessed name: %r" % got)
+        check("not recorded" in got["Old-20261219T000002Z"]["name"]
+              and "plantedlive" not in got["Old-20261219T000002Z"]["name"],
+              "a finished run with no account record says so even when a machine live login exists: %r" % got)
     _in_tmp(run)
     now = 1797620000.0
     rows = [PM.solo_row("Archmagi", {"run": {"name": "Mod-20261219T000000Z", "label": "SOLO: Mod review"},
@@ -331,14 +354,19 @@ def t_solo_shows_every_run_with_its_account():
             PM.solo_row("Archmagi", {"run": {"name": "ModReview001-20261219T000001Z", "label": "SOLO: Mod review"},
                                      "state": {"key": "done", "model": "claude-opus-5-5"},
                                      "sessions": {"rows": [{"start": now - 300, "end": now - 60}]},
-                                     "account": {"name": "steven", "from": "run.env"}}, now)]
+                                     "account": {"name": "steven", "from": "run.env"}}, now),
+            PM.solo_row("Archmagi", {"run": {"name": "ModReview002-20261219T000002Z", "label": "SOLO: Mod review"},
+                                     "state": {"key": "done", "model": "claude-opus-5-5"},
+                                     "sessions": {"rows": [{"start": now - 900, "end": now - 700}]},
+                                     "account": {"name": "live login, not recorded which", "from": "no account recorded"}}, now)]
     page = PM.render_solo({"rows": rows}, now)
-    check("Running now (1)" in page and "Every run, one line (2)" in page and "ModReview001-20261219T000001Z" in page,
+    check("Running now (1)" in page and "Every run, one line (3)" in page and "ModReview001-20261219T000001Z" in page,
           "the finished run is listed beside the running one")
     check(rows[0]["kind"] == "build" and rows[1]["kind"] == "review" and rows[1]["mod"] == "Mod",
           "a run's kind comes from its folder name, its mod from the label: %r" % [(r["kind"], r["mod"]) for r in rows])
-    check('class="acct">account: lukas' in page and 'class="acct">account: steven' in page and ".sn .acct{font-size:11px" in page,
-          "each run names its account in small type")
+    check('class="acct">account: lukas' in page and 'class="acct">account: steven' in page
+          and 'class="acct">account: live login, not recorded which' in page and ".sn .acct{font-size:11px" in page,
+          "each run names its account in small type, including an unrecorded finished run")
     check("#e6be7e" in page and 'class="boxes"' in page and "Each mod's chain of runs" in page,
           "the page wears MATURATION_NOW's gold headings, count boxes and one chain row per mod")
 
@@ -452,8 +480,12 @@ def t_pages_refresh_and_go_stale():
             check("Made by a program (no model) at <b>Fri Dec 18, 10:53 AM PT</b>" in t,
                   "%s: states its generation time in Pacific time" % key)
             check("every 2 min" in t, "%s: states its 2 min cadence" % key)
-            check("visibilitychange" in t and "location.reload()" in t,
-                  "%s: a tab brought to the front reloads at once when its copy is older than one remake" % key)
+            check(bool(re.search(r"addEventListener\(\s*['\"]visibilitychange['\"]", t)
+                       and re.search(r"addEventListener\(\s*['\"]focus['\"]", t)
+                       and re.search(r"addEventListener\(\s*['\"]pageshow['\"]", t)) and "persisted" in t,
+                  "%s: a tab brought to the front, focused, or restored from bfcache listens to reload" % key)
+            check(bool(re.search(r"Date\.now\(\)\s*/\s*1000\s*-\s*G\s*>\s*C\)\s*\{?\s*location\.reload\(\)", t)),
+                  "%s: reload on show is gated on elapsed age exceeding one cadence (C)" % key)
         st = json.loads((site / "status.json").read_text())
         check(st["gen"] == int(now) and st.get("cadence_s") == 120,
               "status.json carries this pass's stamp and 120 s cadence for the read-back")
