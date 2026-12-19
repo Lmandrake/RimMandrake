@@ -225,6 +225,8 @@ def test_build(tmp):
           "the page names the unit (weighted tokens) and the job table holds no money sign")
     ops = (site / "ops.html").read_text()
     check("DISK_LOW" in ops and "RUNWAY_LOW" in ops and "spend.daily_usd" in ops, "Ops Now shows every alarm and reading")
+    check("disk.load5_here" in ops and "seen at 10.0.0.5:22" in ops and "accounts.stevenacct.runway" in ops,
+          "Ops Now shows every flag with its key and its detail as the digest wrote it (no filter)")
     return now, site
 
 
