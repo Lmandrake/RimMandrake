@@ -143,6 +143,15 @@ SPEND_LIVE = {"of": 2, "per": {"1": {"weighted": 1500000}, "2": {"why": "running
 SPEND_DONE = {"of": 1, "per": {"1": {"weighted": 900}}}
 SPEND_FLOOR = {"of": 2, "per": {"1": {"weighted": 2000}, "2": {"why": "no result row"}}}
 SPEND_NONE = {"of": 1, "per": {"1": {"why": "no session store at x"}}}
+# A Gemini (agy) job: now.py reads its counts from the stream file and cannot weigh them (no per-token price).
+# GEMINI_LIVE: s1 finished (1,440,290 + 167,720 counted, 11,611,577 cache-read) and s2 running with its own live counts
+# (594,121 + 137,511, 4,780,704 cache-read): 2.34M counted so far, 16.39M cache-read. GEMINI_DONE: one finished session.
+_GW = "no per-token price for gemini-4-neon-high (free grant; models.json prices: null)"
+GEMINI_LIVE = {"of": 2, "per": {"1": {"basis": "agy", "input": 1440290, "output": 167720, "cache_read": 11611577,
+                                      "cache_write": 0, "weighted": None, "weighted_why": _GW},
+                                "2": {"why": "running"}}}
+GEMINI_DONE = {"of": 1, "per": {"1": {"basis": "agy", "input": 1000, "output": 500, "cache_read": 20000, "cache_write": 0,
+                                      "weighted": None, "weighted_why": _GW}}}
 
 
 def fake_run_json(argv, timeout, cwd=None):
@@ -157,7 +166,11 @@ def fake_run_json(argv, timeout, cwd=None):
                 dict(SOLO, run={"name": "Floor-20261219T000001Z"}, tokens=SPEND_FLOOR),
                 dict(SOLO, run={"name": "Blind-20261219T000002Z"}, tokens=SPEND_NONE),
                 dict(SOLO, run={"name": "LiveBlind-20261219T000003Z"}, tokens=SPEND_LIVE,
-                     live_tokens={"why": "no session store"})], None
+                     live_tokens={"why": "no session store"}),
+                dict(SOLO, run={"name": "GeminiLive-20261219T000004Z"}, state={"key": "running", "model": "gemini-4-neon-high"},
+                     tokens=GEMINI_LIVE, live_tokens={"counts": {"input": 594121, "output": 137511, "cache_read": 4780704}}),
+                dict(SOLO, run={"name": "GeminiDone-20261219T000005Z"}, state={"key": "done", "model": "gemini-4-neon-high"},
+                     tokens=GEMINI_DONE)], None
     return None, "no answer in 120 s"            # the remote solo host: unreachable
 
 
@@ -201,6 +214,13 @@ def test_build(tmp):
     check("<td>0</td>" not in rowof.get("Blind-20261219T000002Z", ""), "a job with no reading never shows 0")
     check("1.50M (floor: 1 of 2 sessions unmeasured)" in rowof.get("LiveBlind-20261219T000003Z", ""),
           "a live job whose running session could not be read shows a floor, never a full count")
+    check("2.34M tokens so far, unpriced" in rowof.get("GeminiLive-20261219T000004Z", "")
+          and "+ 16.39M cache-read" in rowof.get("GeminiLive-20261219T000004Z", ""),
+          "a live Gemini job shows its counted tokens (finished + running) so far, marked unpriced, never unmeasured: %r"
+          % rowof.get("GeminiLive-20261219T000004Z"))
+    check("1.5K tokens, unpriced" in rowof.get("GeminiDone-20261219T000005Z", "")
+          and "unmeasured" not in rowof.get("GeminiDone-20261219T000005Z", ""),
+          "a finished Gemini job shows its counted tokens, marked unpriced: %r" % rowof.get("GeminiDone-20261219T000005Z"))
     check("weighted tokens" in solo and "$" not in solo.split("</h2>")[1].split("</table>")[0],
           "the page names the unit (weighted tokens) and the job table holds no money sign")
     ops = (site / "ops.html").read_text()
@@ -294,6 +314,33 @@ def t_live_session_is_read_from_the_account_store_of_its_loop():
             else:
                 check(isinstance(lt, dict) and "weighted" not in lt and lt.get("why"),
                       "a store that cannot be read gives a cause, never a number: %r" % lt)
+    _in_tmp(run)
+
+
+def t_live_gemini_session_is_read_from_its_stream_file():
+    """A running Gemini (agy) session has no session id and no Claude store: the wrapper reads its counts from the stream
+    file through now._agy_usage and adds live_tokens.counts; a now.py without that reader gives a cause, never 0."""
+    import subprocess
+    def run(tmp):
+        h = tmp / "harness"
+        h.mkdir()
+        base = ("import json,os,sys\n"
+                "if __name__=='__main__':\n"
+                "    print(json.dumps({'run':{'dir':'/x'},'state':{'pid':1,'model':'gemini-4-neon-high'},\n"
+                "      'sessions':{'rows':[{'state':'running','session_id':None,'tag':'T_s002'}]}}))\n")
+        reader = ("def _agy_usage(path):\n"
+                  "    return ({'usage':{'input_tokens':7,'output_tokens':5,'cache_read_input_tokens':90}}, None) "
+                  "if path=='/x/metrics/T_s002.jsonl' else (None,'wrong path '+path)\n")
+        for text, want in ((reader + base, {"counts": {"input": 7, "output": 5, "cache_read": 90}}),
+                           (base, None)):
+            (h / "now.py").write_text(text)
+            r = subprocess.run([sys.executable, "-c", PM.LIVE_TOKENS, "runs/x"], cwd=tmp, capture_output=True, text=True)
+            lt = json.loads(r.stdout).get("live_tokens")
+            if want:
+                check(lt == want, "a running Gemini session is read from its stream file: %r" % lt)
+            else:
+                check(isinstance(lt, dict) and "counts" not in lt and "no Gemini stream reader" in lt.get("why", ""),
+                      "a now.py with no Gemini reader gives a cause, never a number: %r" % lt)
     _in_tmp(run)
 
 
@@ -529,6 +576,7 @@ def main():
     t_untracked_projects_are_never_named()
     t_solo_reads_the_run_each_machine_runs()
     t_solo_shows_token_spend_per_job()
+    t_live_gemini_session_is_read_from_its_stream_file()
     t_live_session_is_read_from_the_account_store_of_its_loop()
     t_unreadable_source_reads_could_not_look()
     t_pages_refresh_and_go_stale()

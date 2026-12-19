@@ -196,10 +196,12 @@ print("\n".join(os.path.join("runs",n) for _,n in pick))"""
 
 
 # now.py counts a session's tokens only when the session ends ("s1 counts when it ends"), so a live job would show
-# nothing. This wrapper runs now.py --json and adds live_tokens: the weighted_v2 count of the RUNNING session, read
-# from Claude Code's own session store by now.py's own functions (the same reading it makes of a finished session).
-# A read that fails says why ({"why": ...}); it never becomes 0. The store lives under the CLAUDE_CONFIG_DIR of the
-# account the loop runs as, so the wrapper takes that directory from the loop's own process environment first.
+# nothing. This wrapper runs now.py --json and adds live_tokens: the count of the RUNNING session, read by now.py's own
+# functions (the same reading it makes of a finished session). A Claude session: {"weighted": n} (weighted_v2) from
+# Claude Code's own session store, which lives under the CLAUDE_CONFIG_DIR of the account the loop runs as, so the
+# wrapper takes that directory from the loop's own process environment first. A Gemini (agy) session has no store and
+# no price: {"counts": {input, output, cache_read}} from its own stream file (now._agy_usage; a floor while it runs).
+# A read that fails says why ({"why": ...}); it never becomes 0.
 LIVE_TOKENS = r"""import glob,json,os,subprocess,sys
 p=subprocess.run([sys.executable,"harness/now.py","--json",sys.argv[1]],capture_output=True,text=True)
 if p.returncode:
@@ -208,10 +210,21 @@ d=json.loads(p.stdout)
 try:
     rs=[s for s in d["sessions"]["rows"] if s.get("state")=="running"]
     if rs:
-        if not rs[0].get("session_id"):
+        sys.path.insert(0,"harness");import now
+        agy=None
+        if not rs[0].get("session_id") and rs[0].get("tag"):
+            if not hasattr(now,"_agy_usage"):
+                agy=(None,"now.py on this machine has no Gemini stream reader")
+            else:
+                agy=now._agy_usage(os.path.join(d["run"]["dir"],"metrics",rs[0]["tag"]+".jsonl"))
+        if agy and agy[0] is not None:
+            u=agy[0]["usage"]
+            d["live_tokens"]={"counts":{"input":u["input_tokens"],"output":u["output_tokens"],"cache_read":u["cache_read_input_tokens"]}}
+        elif agy and agy[1]!="no agy usage rows":
+            d["live_tokens"]={"why":str(agy[1])}
+        elif not rs[0].get("session_id"):
             d["live_tokens"]={"why":"the running session has no session id yet"}
         else:
-            sys.path.insert(0,"harness");import now
             try:
                 env=open("/proc/%s/environ"%d["state"]["pid"],"rb").read().split(b"\0")
                 cfg=[e.split(b"=",1)[1].decode() for e in env if e.startswith(b"CLAUDE_CONFIG_DIR=")]
@@ -239,31 +252,51 @@ def tok_text(n):
     return str(int(n)) if n < 1000 else ("%.1fK" % (n / 1e3) if n < 1e6 else "%.2fM" % (n / 1e6))
 
 
+def _whole(v):
+    return isinstance(v, int) and not isinstance(v, bool) and v >= 0
+
+
 def solo_spend(d):
-    """-> the job's token spend in weighted_v2 tokens, from its own measured readings, never an estimate: the finished
-    sessions' counts (now.py tokens.per) plus, for a running session, the live read (live_tokens). A session with no
-    reading makes the figure a floor that names the gap; no reading at all reads 'unmeasured', never 0."""
+    """-> the job's token spend from its own measured readings, never an estimate: the finished sessions' counts
+    (now.py tokens.per) plus, for a running session, the live read (live_tokens). A Claude job reads in weighted_v2
+    tokens. A Gemini job has no per-token price (a free grant; models.json prices: null), so its counted tokens
+    (input + output, cache reads beside them) read marked 'unpriced', never weighed by an invented price. A session
+    with no reading makes the figure a floor that names the gap; no reading at all reads 'unmeasured', never 0."""
     t = d.get("tokens")
     per = t.get("per") if isinstance(t, dict) else None
     if not isinstance(per, dict) or not per:
         return "unmeasured"
-    total, missing, live = 0, 0, False
+    total, raw, cache, missing, live = 0, 0, 0, 0, False
     lt = d.get("live_tokens") if isinstance(d.get("live_tokens"), dict) else {}
     for v in per.values():
         v = v if isinstance(v, dict) else {}
-        if isinstance(v.get("weighted"), int) and not isinstance(v.get("weighted"), bool):
+        if _whole(v.get("weighted")):
             total += v["weighted"]
         elif v.get("why") == "running":
             live = True
-            if isinstance(lt.get("weighted"), int):
+            lc = lt.get("counts") if isinstance(lt.get("counts"), dict) else {}
+            if _whole(lt.get("weighted")):
                 total += lt["weighted"]
+            elif _whole(lc.get("input")) and _whole(lc.get("output")):
+                raw += lc["input"] + lc["output"]
+                cache += lc["cache_read"] if _whole(lc.get("cache_read")) else 0
             else:
                 missing += 1
+        elif v.get("basis") == "agy" and _whole(v.get("input")) and _whole(v.get("output")):
+            raw += v["input"] + v["output"]
+            cache += v["cache_read"] if _whole(v.get("cache_read")) else 0
         else:
             missing += 1
     if missing == len(per):
         return "unmeasured"
-    text = tok_text(total) + (" so far" if live and not missing else "")
+    sofar = " so far" if live and not missing else ""
+    parts = []
+    if total or not raw:
+        parts.append(tok_text(total) + ("" if raw else sofar))
+    if raw:
+        parts.append(tok_text(raw) + " tokens" + sofar + ", unpriced (no per-token price: not weighted_v2), + "
+                     + tok_text(cache) + " cache-read")
+    text = " and ".join(parts)
     if missing:
         text += " (floor: %d of %d sessions unmeasured)" % (missing, len(per))
     return text
@@ -444,8 +477,9 @@ def render_solo(s, now):
                      T(age(r["last_commit"]) + " ago"), T(r["bars"]), T(r["walk"]), T(r["spend"])])
     head = ["machine", "run", "state", "model", "sessions", "last commit", "bars", "owner's walk", "tokens spent"]
     note = ('<p class="m">Tokens spent: weighted tokens (weighted_v2) of the job, read from its own sessions: the finished '
-            'ones and, while it runs, the running session so far. A session with no reading reads a floor; a job with '
-            'no reading reads unmeasured.</p>')
+            'ones and, while it runs, the running session so far. A Gemini job has no per-token price, so it shows its '
+            'counted input plus output tokens marked unpriced, with its cache reads beside them. A session with no '
+            'reading reads a floor; a job with no reading reads unmeasured.</p>')
     return "\n".join(["<h2>SOLO RUNS (every run each machine is running; its newest when none runs)</h2>",
                       (table(head, rows) + note) if rows else '<p class="m">No run read.</p>'] + bad)
 
