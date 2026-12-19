@@ -9,9 +9,9 @@ Order: the user's, 2026-12-18 (item RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS
 | page | address | what it answers |
 |---|---|---|
 | index | https://www.myrandus.com/monitors/index.html | the list of the pages below and whether this pass made each |
-| Fleet Now | https://www.myrandus.com/monitors/fleet.html | machines, sessions, games, model pools (no account names) |
-| Solo Now | https://www.myrandus.com/monitors/solo.html | the newest HanSolo run on each machine: state, sessions, bars, walk |
-| Code Status Now | https://www.myrandus.com/monitors/code.html | how much of the RimMandrake code is read clean (the CODEBASE_NOW census) |
+| Fleet Now | https://www.myrandus.com/monitors/fleet.html | Augur's FLEET_NOW card as drawn on Archmagi (account names, plan, other projects, pids and ids taken out) |
+| Solo Now | https://www.myrandus.com/monitors/solo.html | the HanSolo run each machine is running: state, sessions, bars by state, walk |
+| Code Status Now | https://www.myrandus.com/monitors/code.html | CODEBASE_NOW's clean/dirty treemap, click to zoom (reason texts scrubbed) |
 | Mods Now | https://www.myrandus.com/monitors/mods.html | each mod's version, stage, status and bars met |
 | Ops Now | https://www.myrandus.com/monitors/ops.html | open alarms, flags and readings of the ops watch (no per-account rows) |
 

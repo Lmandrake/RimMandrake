@@ -111,6 +111,16 @@ def _fixture(root):
                   "codex": {"left_pct": 8.0, "plan": "prolite-secret-plan"},
                   "antigravity": {"rows": [{"pool": "Gemini Models", "window": "Weekly", "left_pct": 25.0}]},
                   "codex_jobs": {"count": 0}, "agy_jobs": {"count": 0}}}))
+    (root / "augur" / "dashboard").mkdir(parents=True)
+    (root / "augur" / "dashboard" / "FLEET_NOW.md").write_text(
+        '<div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><g data-tile-account="lukasprime">'
+        '<text x="1" y="1">lukasprime</text><text x="1" y="2">LIVE HERE 34% left</text></g>'
+        '<text x="1" y="3">stevenacct 96% left</text><text x="1" y="4">codex prolite-secret-plan · week</text>'
+        '<text x="1" y="5">Zebracornia</text><text x="1" y="6">process: pid 4242 · alive</text>'
+        '<text x="1" y="7">command: claude -p x --session-id 2b75ddd2-40ce-4d07-9a1b-0123456789ab --model m</text>'
+        '<text x="1" y="8">wrote /home/mandrake/hansolo/runs/X</text><text x="1" y="9">RimMandrake CONDUCTOR</text>'
+        '<g><title>ssh to iad1-shared.dreamhost.com</title><text>Steven asked</text></g>'
+        '<text>JPL GenAI could not look</text></svg></div>\n<small><a href="file:///D:/x.md">x</a></small>\n')
     data = root / "data"
     (data / "conductor").mkdir(parents=True)
     (data / "ops_watch").mkdir(parents=True)
@@ -121,11 +131,25 @@ def _fixture(root):
                             "for": "Steven's look at /home/mandrake/x", "process": {"pid": 42}}]},
         "claude_runs": {"rows": [{"item": "RIMMANDRAKE_FIX_THING", "model": "claude-opus-5-5", "status": "busy",
                                   "active_at": now - 5}]}}}))
+    def cf(path, loc, state, why, flag=None):
+        return {"path": path, "loc": loc, "state": state, "why": why, "page_state": "CLEAN" if flag else None,
+                "page_detail": "design/specs/x/boundary.md: covered" if flag else None, "flagged": bool(flag),
+                "flag_why": flag}
     (data / "conductor" / "CODEBASE_NOW.json").write_text(json.dumps({
-        "built": now - 3600, "totals": {"read-clean": {"files": 2, "lines": 30}},
-        "pages": {"CLEAN": {"files": 1, "lines": 10}},
-        "files": [{"path": "src/RimMandrake/Utils/a.py", "loc": 10, "state": "read-clean"},
-                  {"path": "src/RimMandrake/Utils/b.py", "loc": 20, "state": "dirty"}]}))
+        "built": now - 3600, "built_local": "Fri Dec 18, 6:00 AM PST", "root": "/home/mandrake/rm/dispatch",
+        "causes": [], "head": {"sha": "abc", "time": "x"}, "fetch_age_s": 20, "newest_record": "x",
+        "totals": {"read-clean": {"files": 1, "lines": 10}, "dirty": {"files": 2, "lines": 50},
+                   "never-read": {"files": 1, "lines": 5}, "unmeasured": {"files": 0, "lines": 0},
+                   "all": {"files": 4, "lines": 65}},
+        "pages": {"CLEAN": {"files": 1, "lines": 20}, "DIRTY": {"files": 0, "lines": 0},
+                  "UNREADABLE": {"files": 0, "lines": 0}},
+        "flagged": {"state": "MEASURED", "files": 1, "lines": 20}, "excluded": [{"tree": "vendor/", "files": 9}],
+        "blind_pages": [], "tests_ages_s": {"t.py": 1.0},
+        "files": [cf("src/RimMandrake/Utils/codemapsentinel_a.py", 10, "read-clean", "clean at abc on 2026-12-01"),
+                  cf("src/RimMandrake/Utils/b.py", 20, "dirty", "changed since its mark",
+                     "BENCH: Steven saw it at /mnt/d/secret on 10.0.0.5"),
+                  cf("src/RimMandrake/said/c.py", 30, "dirty", "reopened"),
+                  cf("src/Zebracornia/d.py", 5, "never-read", "no review record names it")]}))
     (data / "ops_watch" / "digest.json").write_text(json.dumps({
         "t": now - 60, "headline": "runway lukasprime 10 owner@example.com",
         "alarms": {"RUNWAY_LOW:accounts.lukasprime.runway": {"state": "OPEN", "since": "2026-12-18T04:52:54Z"},
@@ -181,12 +205,22 @@ def test_build(tmp):
                 "spend.daily_usd", "cost.tokens", "99999"]:
         check(bad not in allpages, "planted %r is on no page" % bad)
     fleet = (site / "fleet.html").read_text()
-    check("another project" in fleet and "RimMandrake" in fleet, "a project not RimMandrake/HanSolo reads 'another "
-                                                                  "project'")
-    check("34%" in fleet and "96%" in fleet, "pool quota shows without names")
+    check("<svg" in fleet and "RimMandrake CONDUCTOR" in fleet and "LIVE HERE 34% left" in fleet,
+          "Fleet Now is Augur's FLEET_NOW card as drawn")
+    check("an account" in fleet and "a plan" in fleet and "--session-id [id]" in fleet and "pid 4242" not in fleet,
+          "the card's account names, plan, session id and pid are scrubbed in text and attributes")
+    check("file:///" not in fleet, "the card's local links are left off")
+    code = (site / "code.html").read_text()
+    check("<svg" in code and 'class="map"' in code and "codemapsentinel_a.py" in code,
+          "Code Status Now is CODEBASE_NOW's treemap with the public repo's file paths")
+    check("src/Zebracornia" not in code and "Steven" not in code and "the dispatch clone" in code,
+          "an untracked tree is dropped, reason texts are scrubbed, the clone path is not shown")
+    check("src/RimMandrake/said/c.py" in code or '"said"' in code,
+          "a public repo path with a withheld word in it (said/) is kept, not withheld")
     solo = (site / "solo.html").read_text()
     check("COULD NOT LOOK" in solo and "SteveDesktop" in solo, "an unreachable solo host reads COULD NOT LOOK")
-    check("1 of 2 passing" in solo and "needed" in solo, "solo bars and walk read from their fields")
+    check("1 of 2 passing (1 working)" in solo and "needed" in solo, "solo bars (with the others' states) and walk "
+          "read from their fields")
     ops = (site / "ops.html").read_text()
     check("DISK_LOW" in ops and "RUNWAY_LOW" not in ops, "a per-account alarm is left off, a machine alarm shown")
     check("runway" not in ops and "rising" not in ops and "an account" not in ops,
@@ -255,6 +289,12 @@ def test_leak_withholds_page(tmp):
     check(res.get("ops", "").startswith("withheld") and "/mnt/d/secret" not in ops,
           "with the scrub off, the page holding a planted path is withheld: %s" % res.get("ops"))
     check("COULD NOT LOOK" in ops, "the withheld page says COULD NOT LOOK and why")
+    code = (tmp / "site" / "code.html").read_text()
+    check(res.get("code", "").startswith("withheld") and "10.0.0.5" not in code and "Steven" not in code,
+          "with the scrub off, the treemap holding a planted reason text is withheld: %s" % res.get("code"))
+    fleet = (tmp / "site" / "fleet.html").read_text()
+    check(res.get("fleet", "").startswith("withheld") and "lukasprime" not in fleet,
+          "with the scrub off, the fleet card holding an account name is withheld: %s" % res.get("fleet"))
 
 
 def test_index_leak_writes_nothing(tmp):
