@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8c83653cba698bd488a1a8d7d516a24e73bbc99bef4eedb3017a391ec2b0a4d5"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Blarth_Death",
+ "kind": "oneshot",
+ "lock": [
+  "8c83653cba698bd488a1a8d7d516a24e73bbc99bef4eedb3017a391ec2b0a4d5"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

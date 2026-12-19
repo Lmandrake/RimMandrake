@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "3888fc9c24aa521c23ee2300fea991afbd2321683601891350f66297394c3117"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_iongrenade",
+ "kind": "oneshot",
+ "lock": [
+  "3888fc9c24aa521c23ee2300fea991afbd2321683601891350f66297394c3117"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Grenades.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

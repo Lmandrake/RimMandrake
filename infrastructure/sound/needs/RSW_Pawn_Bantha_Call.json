@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "886c5e7bb904d7bcafcadcca95855cfbe70d67f87428a839e98004bab8a4c1b3",
+  "c40f52ab47ef45018bf6df97e9c2ab0c76b20c0b67d44e10713f27937d077928"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Bantha_Call",
+ "kind": "oneshot",
+ "lock": [
+  "886c5e7bb904d7bcafcadcca95855cfbe70d67f87428a839e98004bab8a4c1b3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

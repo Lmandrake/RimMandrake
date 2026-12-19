@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b0b1ca2e24983be4c26a85b3b899eeecd0642c40fb479ba2064dcba365c2daaa"
+ ],
+ "desc": "[B4 Lantern Deeps] Lantern Deeps stone answering a half-beat late (collision-safe replacement for RUT_DeepChorus stand-in). [replaces RUT_DeepChorus]",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_DeepChorus",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "18~85",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

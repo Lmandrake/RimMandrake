@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d8d52a1f91fbe1d64c968034ab6ee961412cf8da91dc3efdbac3d97a7b1a0a1b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_ChrysalideRancor_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "d8d52a1f91fbe1d64c968034ab6ee961412cf8da91dc3efdbac3d97a7b1a0a1b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

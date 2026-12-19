@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "9039c8024314a4e667d9fb9eacdc6dd9b65cded671f1fdbf77d270e68ab73edb",
+  "f8434f92de5a94d9b847b6f19b3a6e9f684fa373549277565c62c6d2e0778bd5"
+ ],
+ "desc": "angry and combat: raspier, lower astromech (T3-M4, Salvage Assist)",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_AstromechGrumpy_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

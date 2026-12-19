@@ -1,0 +1,20 @@
+{
+ "cands": [
+  "2f88f0a283b449420db3644caf0968566b55414bbf80cf215a47a045580dfcbb",
+  "6654df442b1be773ef2dc38eb60510935858566a115d0c63441eec6e43ee535d",
+  "8f47b4e97b0928e816889a0ccf25369e31fd69b67772bb6da9a98e1c502d9468",
+  "f5606b262a8f2147c3c5cf78d52889b07171f71ce1ed1ce63fd3ac93240646fc"
+ ],
+ "desc": "happy / social positive: MSE-6: two harmonic stacks, quack-barks",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Mouse_Happy",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "59187eb10041da50d1bc85abd61f0a730dc2d4b202007b02c3c5ce4b378e8672"
+ ],
+ "desc": "[B4 The Chill] Krellik glassy under-ice clicks into dark cavernous sub-moan.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Krellik_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~75",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

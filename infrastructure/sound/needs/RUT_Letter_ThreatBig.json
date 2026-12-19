@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "c62e99d104a049981cbe51aa37d407c47737a0a7783dcb063345a5118cff0c13"
+ ],
+ "desc": "[B9 Letters] Major threat letter — weighty resonant cast-bronze gong strike.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_Letter_ThreatBig",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~72"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

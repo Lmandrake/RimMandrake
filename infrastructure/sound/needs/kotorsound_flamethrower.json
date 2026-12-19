@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9fd56ca41a457aea14eb27dd2d33ba551a18d27bbd4737ee12da81c426830c6d"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_flamethrower",
+ "kind": "oneshot",
+ "lock": [
+  "9fd56ca41a457aea14eb27dd2d33ba551a18d27bbd4737ee12da81c426830c6d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Beams.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

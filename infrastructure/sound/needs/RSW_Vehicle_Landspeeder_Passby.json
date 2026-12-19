@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "eb5edb872b3d6d68dbb92abeb1794f85f4b2d87056e592101239d5a1d432e875"
+ ],
+ "desc": "[A1/B5 Vehicle] Tatooine landspeeder Doppler canyon flyby.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_Vehicle_Landspeeder_Passby",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~80",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

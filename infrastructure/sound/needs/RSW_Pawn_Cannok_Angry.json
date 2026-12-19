@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a65cdb17ee97276e6e0cf01dd1a9d77ab140c31878eeb7f0a3d5ac27d4bb5376"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Cannok_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "a65cdb17ee97276e6e0cf01dd1a9d77ab140c31878eeb7f0a3d5ac27d4bb5376"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

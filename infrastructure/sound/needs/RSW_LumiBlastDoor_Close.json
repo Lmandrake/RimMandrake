@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "1502b945dbf8c69a59c2c6f585f3afc9368e6fa19f3e964e46aa36906f2c7082"
+ ],
+ "desc": "[A2/B5 Door] Lumi / Star Wars pneumatic blast door close &amp; deadbolt seal.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_LumiBlastDoor_Close",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "4",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

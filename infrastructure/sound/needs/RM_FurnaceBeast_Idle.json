@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "599bfdc721cc0009a35123aeed99da69aa69f20b688d3a65c83f76b78691bb28"
+ ],
+ "desc": "[B4 Pyrelands] Furnace-Beast irregular living-kiln breathing idle loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_FurnaceBeast_Idle",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "10~45",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

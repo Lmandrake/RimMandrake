@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a8d52837811e68ba1c11a4f23ee344a0a68b39e135f18ddca6da7e96cfadccc0"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_12-blaster-pistol-sound-effect",
+ "kind": "oneshot",
+ "lock": [
+  "a8d52837811e68ba1c11a4f23ee344a0a68b39e135f18ddca6da7e96cfadccc0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

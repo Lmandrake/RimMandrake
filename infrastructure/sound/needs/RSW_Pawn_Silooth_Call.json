@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "df24a64571342a7b2be475f4d6665b8860c7f0fd9b6347e8e7f49f65bb5c2baa"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Silooth_Call",
+ "kind": "oneshot",
+ "lock": [
+  "df24a64571342a7b2be475f4d6665b8860c7f0fd9b6347e8e7f49f65bb5c2baa"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

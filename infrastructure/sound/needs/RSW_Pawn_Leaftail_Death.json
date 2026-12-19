@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "bfd02c2b7d8e93751ed55c3f6572f031e952aa17b24e43aa657b6ac9a65bd84a"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Leaftail_Death",
+ "kind": "oneshot",
+ "lock": [
+  "bfd02c2b7d8e93751ed55c3f6572f031e952aa17b24e43aa657b6ac9a65bd84a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

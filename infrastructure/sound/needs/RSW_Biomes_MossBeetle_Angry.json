@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2f1165fdc8e3eac5764ad57cd8a2e061105de48aa6379ef56e874b983458d238"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_MossBeetle_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "2f1165fdc8e3eac5764ad57cd8a2e061105de48aa6379ef56e874b983458d238"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a16fa43439fdfeb148d06d7bfcc24f0a123da935a62d33578144b144fcc14769"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gualaar_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "a16fa43439fdfeb148d06d7bfcc24f0a123da935a62d33578144b144fcc14769"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "418b589dca1d7495843ab083c8805c498709da00523d91a63a0bb97edea96bec",
+  "72332a1b253f0982ee5b24b1da45de244736960303e857b5c5bc07b89a7b3063"
+ ],
+ "desc": "[B2 L3] Utinni vessel one-shot giant bronze flank settling clanks.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_Body_Clank",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "18~80",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

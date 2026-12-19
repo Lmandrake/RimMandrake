@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "01d2f3d9608f27b4d38ee435ab28e6213955ff8b411c7e09fafb3468c8060358"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Vulptex_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "01d2f3d9608f27b4d38ee435ab28e6213955ff8b411c7e09fafb3468c8060358"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

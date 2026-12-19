@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "43fa904399484fb397e3d550290da239d444737907e9bdda76030d354b1ec112"
+ ],
+ "desc": "[B8 Combat] Thermal detonator accelerating arming chimes -&gt; vacuum pull -&gt; seismic blast.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_ThermalDetonator",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "24~120",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

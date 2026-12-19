@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "81ae2ecd398a842fe8ef94a5be86f4176bc98d6d3e83c683f238fdf47f528600"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Bolotaur_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "81ae2ecd398a842fe8ef94a5be86f4176bc98d6d3e83c683f238fdf47f528600"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

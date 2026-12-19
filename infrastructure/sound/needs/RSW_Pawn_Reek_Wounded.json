@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "721a6115982d8ece2424050f07fd64eedc1c3831af763479e381b9b7ce17565e"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Reek_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "721a6115982d8ece2424050f07fd64eedc1c3831af763479e381b9b7ce17565e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

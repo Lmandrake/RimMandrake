@@ -1,0 +1,26 @@
+{
+ "cands": [
+  "7ff0e59cfd891af6cf2d579c529fbe3720c77d5e6f235139bdd7c902db1ee3bb",
+  "81b16142f377b7f4dae4a93e6dac9d5572a3b8dff895eff49a464dea914ca02e",
+  "9ddade13cd3fa7c9cf018a33e578bfcfe553b886a451392ac926d44ac102c333"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_SubtleRepComMetalCreaking",
+ "kind": "oneshot",
+ "lock": [
+  "7ff0e59cfd891af6cf2d579c529fbe3720c77d5e6f235139bdd7c902db1ee3bb",
+  "81b16142f377b7f4dae4a93e6dac9d5572a3b8dff895eff49a464dea914ca02e",
+  "9ddade13cd3fa7c9cf018a33e578bfcfe553b886a451392ac926d44ac102c333"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_RandomAmbienceNoises.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

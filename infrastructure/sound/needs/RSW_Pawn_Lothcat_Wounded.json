@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "081587b43f1877e7f6a1a3ab62c735ebfb1a49ac6b44d41f02b594f029fe1be0"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Lothcat_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "081587b43f1877e7f6a1a3ab62c735ebfb1a49ac6b44d41f02b594f029fe1be0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

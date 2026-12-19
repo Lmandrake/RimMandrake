@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e6714092c480c86b819cdd9699eef064771e387aa149052563060e79f2d0f663"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_enginehum_TIEBomber",
+ "kind": "loop",
+ "lock": [
+  "e6714092c480c86b819cdd9699eef064771e387aa149052563060e79f2d0f663"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

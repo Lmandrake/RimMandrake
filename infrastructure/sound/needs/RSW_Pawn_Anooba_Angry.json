@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a37b36f935511ee177237c640f162973e93504c4398a3d4328ad20b1220b32b0"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Anooba_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "a37b36f935511ee177237c640f162973e93504c4398a3d4328ad20b1220b32b0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

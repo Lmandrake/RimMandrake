@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "40cd3a12042de6e6e9cc434118b83c4bf7cbf57a76305382579c7a2d40c6dd24"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Dactillion_Death",
+ "kind": "oneshot",
+ "lock": [
+  "40cd3a12042de6e6e9cc434118b83c4bf7cbf57a76305382579c7a2d40c6dd24"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

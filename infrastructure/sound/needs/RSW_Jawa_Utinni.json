@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "4047b3fe6ddc6cbed35d0245acb4079e3faecd453b5f74bf64e0f71d8f726cf2",
+  "45232258c7c1ed78b645f428517708712f34981f34cf96b1951a33d5284e3c49",
+  "5af3568828462dbc1458905f005899320ceba4b97901aa1c0b6cf92b43ff5fda",
+  "6c0ee3affa5bdbfc45ad63a4c5fe60af74d627c0ed5e18ee03b463aaa3d5a59c",
+  "81933293ed71358494b5d4ecc2cde43ddc2b39efabeb516ac66785ea6acc9ba9",
+  "a1b73d5249fe07009227f404cfbb8812a3e8b0a8c021c47422d3aa2689c8e7dd",
+  "baeed5b316dc4d4160ce321e5dfaa954d20d5ecd984316ca518b39ef6e547030",
+  "ca1516e54b76ce254159259b8ed1c0a429548bae3f1774136eaffa943a67d5f6",
+  "cf1e7a83490a04c0b48984e0a2959d48d3685399480e1d4ad46720458860536a",
+  "f62e157fca537f91c004b670b011dccb9b2d97516cfd6753b68844b19a1860a0",
+  "fedb24ba14b00cc2c14f036a987fa376dbbe4afe084887370004adcb9be78371"
+ ],
+ "desc": "[B3 Jawa] Signature Jawa rallying cry \"Utinni!\" across sizes &amp; distances.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Utinni",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "12~60",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "78~90"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0f843dad203c01faae6d0585a1ce6bddef80e49b56bd51c56fa63d598c5dfa1a"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Bogwing_Death",
+ "kind": "oneshot",
+ "lock": [
+  "0f843dad203c01faae6d0585a1ce6bddef80e49b56bd51c56fa63d598c5dfa1a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

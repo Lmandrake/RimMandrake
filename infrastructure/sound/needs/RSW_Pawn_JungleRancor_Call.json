@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "20f3d7c1a8300df06c5e9c59d49d82fdbbfa1a52eb9e618616347d8e69eb05e3"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_JungleRancor_Call",
+ "kind": "oneshot",
+ "lock": [
+  "20f3d7c1a8300df06c5e9c59d49d82fdbbfa1a52eb9e618616347d8e69eb05e3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

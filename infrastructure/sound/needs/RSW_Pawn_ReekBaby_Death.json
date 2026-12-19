@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "25cd9f694a2dfe28c9b62cfe836e7b4848a9f0c96f02410b5f416ac82f54edf8"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_ReekBaby_Death",
+ "kind": "oneshot",
+ "lock": [
+  "25cd9f694a2dfe28c9b62cfe836e7b4848a9f0c96f02410b5f416ac82f54edf8"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

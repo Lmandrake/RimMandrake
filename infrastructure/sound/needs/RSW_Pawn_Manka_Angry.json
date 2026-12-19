@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "3249b3d8bb1615ab80b9bcd6c23e66a0633ce0ca51adade7d2087d3505fd828e"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Manka_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "3249b3d8bb1615ab80b9bcd6c23e66a0633ce0ca51adade7d2087d3505fd828e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b8862198daeb740d5032036b1a7a370602754d813f43c8e556310b1adb32e854"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Dragonsnake_Death",
+ "kind": "oneshot",
+ "lock": [
+  "b8862198daeb740d5032036b1a7a370602754d813f43c8e556310b1adb32e854"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f3ab2e936a3cbd1bf05a2f3290c13d81ea8af17144cccbbe8c5adaabc572d659"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_FeralGrazer_Death",
+ "kind": "oneshot",
+ "lock": [
+  "f3ab2e936a3cbd1bf05a2f3290c13d81ea8af17144cccbbe8c5adaabc572d659"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

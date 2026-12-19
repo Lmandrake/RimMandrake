@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "1b3c5ad8a7adcafc93f0b931ee0df9c45b8ff0233c66234d1659aeb728a02708"
+ ],
+ "desc": "[B5 Wrecks] Colossal buckling durasteel fall-line wreck impact.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_FallWreckIncoming_Impact",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimUtinni/FallLineArrivals",
+ "params": {
+  "distRange": "24~120",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

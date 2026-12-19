@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Building/MechanoidRelayIdle_A"
+ ],
+ "desc": "RUST_CATHEDRAL_MECHANICS_1 §1 — the three layered hum tones.\n\n    🔴 PLACEHOLDER AUDIO. No audio pipeline exists anywhere in this repo (no\n    prior mod ships a custom .ogg/.wav; confirmed by search before writing\n    this file) — authoring real hum tones is out of this pass's reach the\n    same way ",
+ "family": "rustcathedral",
+ "home": "hand",
+ "id": "RM_HumLayerDrone",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Building/MechanoidRelayIdle_A"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_HumLayers.xml plays these"
+ },
+ "mod": "src/RimMandrake/RustCathedral",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

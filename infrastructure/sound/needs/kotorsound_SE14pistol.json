@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "33789c84bf76d14e792fb169d8596b4a6cdd78c3fb30e83f18e2e34ca264e658",
+  "35b5dbb4afe8f251066abb0360fc08db28a72a7dd04e46660d077ada36d95b4c",
+  "3e1338d256affacf7c48eb8f57f92cada4f365c5fe0129b5613629e5a5ab7049",
+  "a01cc41a01a18ea5822859a8ec15f5e0ec710dc5dc9ef72edfcdb875d998a4e1",
+  "a247668e1a0c46450483a15e9442c329b62ee5b13a26ecbf12376166bed148b7",
+  "cd588d0a976b2f1ef661015e7b265c7fd68e405f1789561d7aba708f972456da"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_SE14pistol",
+ "kind": "oneshot",
+ "lock": [
+  "33789c84bf76d14e792fb169d8596b4a6cdd78c3fb30e83f18e2e34ca264e658",
+  "35b5dbb4afe8f251066abb0360fc08db28a72a7dd04e46660d077ada36d95b4c",
+  "3e1338d256affacf7c48eb8f57f92cada4f365c5fe0129b5613629e5a5ab7049",
+  "a01cc41a01a18ea5822859a8ec15f5e0ec710dc5dc9ef72edfcdb875d998a4e1",
+  "a247668e1a0c46450483a15e9442c329b62ee5b13a26ecbf12376166bed148b7",
+  "cd588d0a976b2f1ef661015e7b265c7fd68e405f1789561d7aba708f972456da"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

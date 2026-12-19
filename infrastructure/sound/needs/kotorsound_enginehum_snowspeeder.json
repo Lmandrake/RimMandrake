@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "db8a87728178df2d54b642eb6812f56a8466dbd400ea77f4612f077080679b84"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_enginehum_snowspeeder",
+ "kind": "loop",
+ "lock": [
+  "db8a87728178df2d54b642eb6812f56a8466dbd400ea77f4612f077080679b84"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

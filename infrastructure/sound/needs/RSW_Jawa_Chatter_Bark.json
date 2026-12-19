@@ -1,0 +1,42 @@
+{
+ "cands": [
+  "0128603ae2ec61de2719c3bb55c59c9022e12b7eb44a5076c115583e057ea64c",
+  "09dadd689ca76f289b58f5a23f56174fa2e04f46874257441c095e973695b5bc",
+  "0f98702870e3343e1b421b9c3cd5b88f3facd87937ed0ddad98e4fecf49d4412",
+  "10af1da1682bf5d68b65f94ff042a17b38066e1f34f0db3df415ed1aada75f92",
+  "113ee3312299922747fa7ebc4412ff89588f199e68dc3ded57f2f98db46c09d2",
+  "2437b87d3102e6d77f524d1f908053519140ae9b0297ab1445f88deba4e7484a",
+  "276070daf9fdd2ebf374cdbf758025c9b7dfb8acd2670a837f461fcbb178e8a9",
+  "31d0db1ec5055a05b071f2a9c1548f990502baca0bd7cfa068b0eddaa1d32c11",
+  "5d8ad9d098aa23fed12b8fb6333fc4f7787bf8c5ab0bf7b10b6c7b5d2edb4687",
+  "7ac4918bbc18f37a128fea1837a4e5b3649f55d6c4884d48ff6dd490ff3413dc",
+  "931876077e63cf22de93bb36fa1ab37591eea08b3e73c15b1495283d0acba1e9",
+  "ad7e5f2da762c7af2ba0d2c097065f3f955973ac9506f8f19824f97cc87ddd66",
+  "af9288f66a65e8f584d367595268a044c0011bc390e375a2e1643a00434442e5",
+  "bd950829a988ec3f91843e3938b13011c604796d91c99db6b0ebd7c45b4a5202",
+  "bf642f0335184f7d61fe54f20d419eb6449d9cb35fa940ad02e6b14e21f22b53",
+  "c0e4b0e639c67ec8880e81ef35ef23194aeef80732c4e1257276396e5992e319",
+  "c2af7a3a8130a7cf5bff4dffb47ea72df78b2467ff10c1e3dc95177fee7f3892",
+  "c3b22c5e1cff4b856bb553a8027a9fbe6a979408d92acefe188d9818dde12e7c",
+  "d4e2fcd4b22161f95e9c09295451edaeaffd0b17312c60f649fd462ce3601e83",
+  "d6191887bdeaf3ca1818fe40bf71890c176e3a967415b64945dc165778405d2b",
+  "ea3bcc3496db2f2b9fb44571c8ea4ca2a4b6847fa387e19986239a4e6e6c054e"
+ ],
+ "desc": "[B3 Jawa] High-frequency colony Jawa short chatter barks (10 non-repeating Pass 5 variety takes, zero English).",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Chatter_Bark",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~42",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.93~1.08",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

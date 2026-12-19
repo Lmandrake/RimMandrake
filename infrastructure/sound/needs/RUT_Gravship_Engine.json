@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "9509a155b5ecf2c3ddec9cd91cb25458a758eec7bb1a1705b2cf32556a7b0e83"
+ ],
+ "desc": "[B5 Gravship] Gravship deep harmonic antigrav engine loop (Pass 5 rebuilt).",
+ "family": "ship",
+ "home": "roster",
+ "id": "RUT_Gravship_Engine",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~75",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

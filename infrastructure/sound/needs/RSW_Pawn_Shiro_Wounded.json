@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e41ce3e8a2124e00c4d0a967bb2914ca4fe388fdcdcf16d2dd5019b1d8c8b65e"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Shiro_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "e41ce3e8a2124e00c4d0a967bb2914ca4fe388fdcdcf16d2dd5019b1d8c8b65e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

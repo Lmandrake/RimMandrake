@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "5323f0c215593a38617117565c3a5604faa5f5a5c90d94366c5a4a97130b91c7",
+  "685ed82bf0d9734741031a6805690767fd8d625886208e83aa77e100bee3d80c"
+ ],
+ "desc": "[B5/B7 Wrecks] Rusted sand-fouled steel girders settling groan.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_WreckGroan",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "12~55",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:folder:Interact/Work/Construct/Trees/Tree_Felled"
+ ],
+ "desc": "",
+ "family": "explosivegrowth",
+ "home": "hand",
+ "id": "RM_EG_Split",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Interact/Work/Construct/Trees/Tree_Felled"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_ExplosiveGrowth_Sounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/ExplosiveGrowth",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

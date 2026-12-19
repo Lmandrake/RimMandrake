@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9022d419cd5d85339e5a76984dc8a8f7116a907cf6d8277df65093663d8309c6"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Dewback_Death",
+ "kind": "oneshot",
+ "lock": [
+  "9022d419cd5d85339e5a76984dc8a8f7116a907cf6d8277df65093663d8309c6"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

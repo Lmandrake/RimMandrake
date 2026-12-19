@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4a6ae4e1cb54501ca4cd1dd7539b1295d9cc14dd5a6ee8944c1a20a4ce1ee984"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Thranta_Death",
+ "kind": "oneshot",
+ "lock": [
+  "4a6ae4e1cb54501ca4cd1dd7539b1295d9cc14dd5a6ee8944c1a20a4ce1ee984"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

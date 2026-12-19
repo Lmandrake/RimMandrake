@@ -1,0 +1,15 @@
+{
+ "cands": [],
+ "desc": "angry and combat: FX-7, KM1, GE3 and Imperial labour: clinical telemetry beeps, pneumatic hiss",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_MedicalLabor_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

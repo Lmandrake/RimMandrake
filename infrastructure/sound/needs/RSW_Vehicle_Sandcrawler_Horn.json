@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0a4e844e4a431b2e076f6374a9ed3375d61446c03dbafe531507a89e24c46dc4"
+ ],
+ "desc": "[A1/B5 Vehicle] Colossal Jawa Sandcrawler rusted-steel twin-chamber approach foghorn echoing across desert canyons (Pass 11 new, 7.8/10 blind).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_Vehicle_Sandcrawler_Horn",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "28~140",
+  "maxSimultaneous": "1",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

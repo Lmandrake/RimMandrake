@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:folder:Interact/Work/Grow"
+ ],
+ "desc": "",
+ "family": "abyss",
+ "home": "hand",
+ "id": "RM_AbyssGillRustle",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Interact/Work/Grow"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_AbyssSoundscape.xml plays these"
+ },
+ "mod": "src/RimMandrake/Abyss",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

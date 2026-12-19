@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "afab2b140414daf2a50054fd44b68dff99dc0fdf702bbfee7a49796ff168ebb0"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gullipud_Call",
+ "kind": "oneshot",
+ "lock": [
+  "afab2b140414daf2a50054fd44b68dff99dc0fdf702bbfee7a49796ff168ebb0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

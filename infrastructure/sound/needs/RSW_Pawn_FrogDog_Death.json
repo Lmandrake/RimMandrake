@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "04eb572d59e429e03528deabc8490ac715fd9f0e650d658e2fbf2f0d3f0b8553"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_FrogDog_Death",
+ "kind": "oneshot",
+ "lock": [
+  "04eb572d59e429e03528deabc8490ac715fd9f0e650d658e2fbf2f0d3f0b8553"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

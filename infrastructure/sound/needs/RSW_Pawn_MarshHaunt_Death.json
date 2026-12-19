@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "5f0b5063c791ae83fa48c2a7001138631e14d07aff6c2b7e969e14c510aba2b3"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_MarshHaunt_Death",
+ "kind": "oneshot",
+ "lock": [
+  "5f0b5063c791ae83fa48c2a7001138631e14d07aff6c2b7e969e14c510aba2b3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

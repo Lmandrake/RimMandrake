@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "33da1a37ae48fa0c22066d6d240c301977ede6607dc2bfd54db1a3910c7503c0"
+ ],
+ "desc": "[B9 Letters] Neutral event letter — crisp grounded bronze tap.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_Letter_Neutral",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

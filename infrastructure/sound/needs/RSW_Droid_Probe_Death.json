@@ -1,0 +1,19 @@
+{
+ "cands": [
+  "685b38f1b31c9e29b4d63e1e7a6081a1127a3ea90c3e03a9810979a9b1cf1ce5",
+  "8c5774163ffd11d910ef0e2bfff1d4cff399dc01768a0983be0b91171e987c79",
+  "e7b327dfbce3100bf355d59384f615b980c99bd5715fa6c7936e59c5ddbeb5c2"
+ ],
+ "desc": "death and shutdown: KX-12, G0-T0: radio rasp, scan sweep, repulsor hum",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Probe_Death",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

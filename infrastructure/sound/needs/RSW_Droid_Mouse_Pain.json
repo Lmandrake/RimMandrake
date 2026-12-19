@@ -1,0 +1,20 @@
+{
+ "cands": [
+  "26c5dea6f26b55eb55771bdf128242b1adf5b941b9c5cbd0402f1d5088b1cab2",
+  "73802b74f9b39017c4fdec844ed9c7a0eeed77b77bd832087895d6d8b91d76ca",
+  "90944626a45a300fb023e8fac3900a237dbf3a1e70c28765f0eaa597503e6e3f",
+  "f61b4b7ae99c81dae8aefce7f519e7ff4115acbf9b02e007cc6f7810d62039f7"
+ ],
+ "desc": "pain (also the ion-stun stutter): MSE-6: two harmonic stacks, quack-barks",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Mouse_Pain",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

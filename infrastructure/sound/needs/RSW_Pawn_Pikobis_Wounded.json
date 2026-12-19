@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d8afd9de934a748cf688b6fc609759ee6c8570c1cc30595ffed4974202c583d7"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Pikobis_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "d8afd9de934a748cf688b6fc609759ee6c8570c1cc30595ffed4974202c583d7"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

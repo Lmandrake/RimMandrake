@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "398d82cf295ec93b342089d0bdcc6ec751c1a06e2cbcc5c7b32a4733ce7dc0f2"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_DC-17_Blaster_Pistol_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "398d82cf295ec93b342089d0bdcc6ec751c1a06e2cbcc5c7b32a4733ce7dc0f2"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

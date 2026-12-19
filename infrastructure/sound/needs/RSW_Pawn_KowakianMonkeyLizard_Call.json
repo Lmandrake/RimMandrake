@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2964c50256d70e205965f9bb061d53268162cfa14517d45e69a63d9060257f3a"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_KowakianMonkeyLizard_Call",
+ "kind": "oneshot",
+ "lock": [
+  "2964c50256d70e205965f9bb061d53268162cfa14517d45e69a63d9060257f3a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

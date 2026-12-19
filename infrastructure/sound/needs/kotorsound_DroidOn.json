@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "5511801dd51ff1ee9f35344fb65f4ba93142239d3ae9e7e254c296b9d38e0f14"
+ ],
+ "desc": "",
+ "family": "droid",
+ "home": "hand",
+ "id": "kotorsound_DroidOn",
+ "kind": "oneshot",
+ "lock": [
+  "5511801dd51ff1ee9f35344fb65f4ba93142239d3ae9e7e254c296b9d38e0f14"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:22-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

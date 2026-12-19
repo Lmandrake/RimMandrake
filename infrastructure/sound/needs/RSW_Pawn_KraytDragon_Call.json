@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "6e85c1aa856d9cb7772e19a756a00519a43de799cafdad8d004fcea836f82a10",
+  "d73f3f8e17917c04bd0b7b3495b0fa563c8bcc87d3be1cbdf01d6dbc42cde1e9"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_KraytDragon_Call",
+ "kind": "oneshot",
+ "lock": [
+  "6e85c1aa856d9cb7772e19a756a00519a43de799cafdad8d004fcea836f82a10"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

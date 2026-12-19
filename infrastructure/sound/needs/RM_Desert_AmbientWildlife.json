@@ -1,0 +1,31 @@
+{
+ "cands": [
+  "16dd12c1ebd259ab40987a9568681f97dd33a7ca435779c1a4215b5905e19099",
+  "7fe1eac114f3ff7ab1fec97c2efb17c240f1be46fe8fda5415ff94cd0a8b6723",
+  "8a0610002d55dd12168a1a5f10cab82c9fba7a2cec4f5b2117bd8b18a7f27b8e",
+  "b97306d5908835b416ed20ae5da1c2ffc9ed61957c918683be514242ade6b414",
+  "bebfb8903b8532e027ff080a17709816a19cc42670a766c765a1e328d16c31b2",
+  "c319fbafdb5d7ddf731595133bacaea74acac3867ecfe5852413d66d7aa95602",
+  "cccc6d37d7f42fb05ada54441ccfd5c08da1b490b83c71406402124ec32b8111",
+  "d0e309e84fede262f7dc4a501e22fae0a33b719dbb499da6b570b7e0bc8f6e63",
+  "d71e6d4b9c267790fab7ee5d7bd9205d0bf8519c09c70f2cd1b8f9ae354435e3",
+  "e9dd20c58b98b9b936c243da409052e53980494d2e5fceb8329ffb12f4fe13ad"
+ ],
+ "desc": "[B4/B6 Foley] Ambient distant desert wildlife micro-calls (10 distinct Pass 5 desert species).",
+ "family": "ambience",
+ "home": "roster",
+ "id": "RM_Desert_AmbientWildlife",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~75",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "40~56"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

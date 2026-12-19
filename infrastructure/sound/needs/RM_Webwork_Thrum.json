@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Building/VoidNode/VoidNode_Ambience_Loop_A"
+ ],
+ "desc": "",
+ "family": "webwork",
+ "home": "hand",
+ "id": "RM_Webwork_Thrum",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:clip:Building/VoidNode/VoidNode_Ambience_Loop_A"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_WebworkSoundscape.xml plays these"
+ },
+ "mod": "src/RimMandrake/Webwork",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

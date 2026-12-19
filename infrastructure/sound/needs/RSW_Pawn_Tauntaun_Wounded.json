@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "46e2d1931b42559ed08a6316197e59523acc1fd0b1e1609363364b4776b2edd4"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Tauntaun_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "46e2d1931b42559ed08a6316197e59523acc1fd0b1e1609363364b4776b2edd4"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

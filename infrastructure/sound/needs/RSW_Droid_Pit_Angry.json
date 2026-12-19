@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "3c85856d072e387f7932253eb1d944925cbe4125430b6550e7ef349eff1a4942",
+  "54d8ec144bc4c95bddb066131868897b2dfa4b390233928e174be37c2befba0d"
+ ],
+ "desc": "angry and combat: DUM pit, G2 repair, Junker: clipped nasal chatter, servo clank, Jawa frantic comic timing",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Pit_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

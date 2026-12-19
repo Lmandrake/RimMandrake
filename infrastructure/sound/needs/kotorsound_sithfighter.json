@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "98b4903f354cd6e90c409ef519d24723dc965ff069e9309554a87a1f9a1e9d1f"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_sithfighter",
+ "kind": "oneshot",
+ "lock": [
+  "98b4903f354cd6e90c409ef519d24723dc965ff069e9309554a87a1f9a1e9d1f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

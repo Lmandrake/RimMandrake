@@ -1,0 +1,27 @@
+{
+ "cands": [
+  "4a33d79d881f2da8929acae00ae9b7c3af14be59c91300ee39ab5efc3458d211",
+  "590bd363f0232872ec4b478018974bb7f3371034c0c1b91b63f9d6947a391111",
+  "f853d86b5914e2391563d30cd8cdf1987a79a4d2ff2b5c08c1cd2a9600ccfd8a"
+ ],
+ "desc": "[B2 L2] Utinni vessel slow resting bronze-lung breath loop.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_Breath_Slow",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "0.99~1.01",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

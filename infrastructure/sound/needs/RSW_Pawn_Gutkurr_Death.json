@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "464f048ceed3f36d01ff81fbc360f4eb6378cd8ff52dd944ed983db352e81986"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gutkurr_Death",
+ "kind": "oneshot",
+ "lock": [
+  "464f048ceed3f36d01ff81fbc360f4eb6378cd8ff52dd944ed983db352e81986"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

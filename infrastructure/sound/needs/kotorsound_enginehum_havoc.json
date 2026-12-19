@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9f94580533132edb81cba6011035b893c6d699940bea659fc967fc62f8243023"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_enginehum_havoc",
+ "kind": "loop",
+ "lock": [
+  "9f94580533132edb81cba6011035b893c6d699940bea659fc967fc62f8243023"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

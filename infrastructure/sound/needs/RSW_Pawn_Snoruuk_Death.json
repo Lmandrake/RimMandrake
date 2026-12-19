@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2b8b0f38e547c711c2d0f58e4afb0820da7e5a36a995c5827b7c13c81da651c3"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Snoruuk_Death",
+ "kind": "oneshot",
+ "lock": [
+  "2b8b0f38e547c711c2d0f58e4afb0820da7e5a36a995c5827b7c13c81da651c3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

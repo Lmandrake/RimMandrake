@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ac7f06e369428e52c5c8ee23aa5c4de217aeacbd5f475342cd713bb5a3547e93"
+ ],
+ "desc": "[B7 ExpGrowth] ExplosiveGrowth fibrous trunk creak, splinter snap &amp; hydraulic sap rupture.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_ExplosiveGrowth_TreeRupture",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/ExplosiveGrowth",
+ "params": {
+  "distRange": "12~55",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "dafb6767f9c15d89452aec374436421612ab729067a7d1c75d56864be9c97642",
+  "vanilla:clip:Building/MechanoidRelayIdle_A"
+ ],
+ "desc": "",
+ "family": "rustcathedral",
+ "home": "hand",
+ "id": "RM_LineCycleRoll",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Building/MechanoidRelayIdle_A"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_LineCycleSounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/RustCathedral",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

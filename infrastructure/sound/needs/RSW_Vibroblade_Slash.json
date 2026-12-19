@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "3b5a96353220fe3dfc429eac7a41ef348c7fcd5699e5d1040c7d896ea6efd308"
+ ],
+ "desc": "[B8 Combat] Vibroblade throaty analog Doppler motor-hum &amp; slash.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_Vibroblade_Slash",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "4",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

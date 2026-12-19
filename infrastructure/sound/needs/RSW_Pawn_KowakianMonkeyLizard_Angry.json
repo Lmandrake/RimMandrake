@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "12ed6ea12a6bd21281ed265739b017233dbbc77fcff3d4005a46d4dfdd00816e"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_KowakianMonkeyLizard_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "12ed6ea12a6bd21281ed265739b017233dbbc77fcff3d4005a46d4dfdd00816e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

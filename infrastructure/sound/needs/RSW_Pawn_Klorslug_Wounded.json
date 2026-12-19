@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "985319124754d8f0c3d534cbc54eee5abc46cb5bf37611147489df32e9993b80"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Klorslug_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "985319124754d8f0c3d534cbc54eee5abc46cb5bf37611147489df32e9993b80"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

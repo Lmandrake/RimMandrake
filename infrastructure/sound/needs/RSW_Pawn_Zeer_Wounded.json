@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7f7da929ed3caa41a9c59be813218dfde67855997f70fc55e77582cdbfff0a72"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Zeer_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "7f7da929ed3caa41a9c59be813218dfde67855997f70fc55e77582cdbfff0a72"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

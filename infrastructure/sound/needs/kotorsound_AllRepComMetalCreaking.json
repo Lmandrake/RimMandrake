@@ -1,0 +1,36 @@
+{
+ "cands": [
+  "56aef0fe5ac233a2e6e8547000a47b8e073886d2597a8a24508e08ef320b3cc2",
+  "6d1cdb11246240a91bac1ab3f874b6a580440b5cfb87a7fb63f0661493c6a95c",
+  "705f4dd1082749515f280f76d1c3dcc6b6a5e579499e21f0560cd13d2bc74daf",
+  "71231765b71e04b5840d932023cdba7867863b9f429de32a125872eb93dad84d",
+  "7ff0e59cfd891af6cf2d579c529fbe3720c77d5e6f235139bdd7c902db1ee3bb",
+  "81b16142f377b7f4dae4a93e6dac9d5572a3b8dff895eff49a464dea914ca02e",
+  "8760104d008741b8ec62d5eab084f382957a79ba38f258811419c5b08b009e2f",
+  "9ddade13cd3fa7c9cf018a33e578bfcfe553b886a451392ac926d44ac102c333"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_AllRepComMetalCreaking",
+ "kind": "oneshot",
+ "lock": [
+  "56aef0fe5ac233a2e6e8547000a47b8e073886d2597a8a24508e08ef320b3cc2",
+  "6d1cdb11246240a91bac1ab3f874b6a580440b5cfb87a7fb63f0661493c6a95c",
+  "705f4dd1082749515f280f76d1c3dcc6b6a5e579499e21f0560cd13d2bc74daf",
+  "71231765b71e04b5840d932023cdba7867863b9f429de32a125872eb93dad84d",
+  "7ff0e59cfd891af6cf2d579c529fbe3720c77d5e6f235139bdd7c902db1ee3bb",
+  "81b16142f377b7f4dae4a93e6dac9d5572a3b8dff895eff49a464dea914ca02e",
+  "8760104d008741b8ec62d5eab084f382957a79ba38f258811419c5b08b009e2f",
+  "9ddade13cd3fa7c9cf018a33e578bfcfe553b886a451392ac926d44ac102c333"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_RandomAmbienceNoises.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

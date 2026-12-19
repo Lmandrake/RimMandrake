@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "170a9d9ef378c119a1e56cc3d1cce2b63cc88a7057d760de54da220d3a4711ad",
+  "3dfa02d41f9ca40eac1a3c0325ec4c0d9071c69ce2f88ae15ab77d10640d83e0",
+  "e60a7b181d200e807b0b9b84853ff7821dfbd19a42f78160e388ba8b3c36a2d4",
+  "f2742b300c3d3b93d917d42424f556d3bde3730fb1a71744b44bd0b02fe66830"
+ ],
+ "desc": "[B3 Tusken] Tusken Raider inspiratory bray, war cry &amp; dune call (collision-safe; maps to RSW_SandVoiceGene). [replaces RSW_SandVoice_Call]",
+ "family": "tusken",
+ "home": "roster",
+ "id": "RSW_SandVoice_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "14~65",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

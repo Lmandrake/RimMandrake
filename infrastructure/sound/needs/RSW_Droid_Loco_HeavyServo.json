@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "faaedaf5ae896681e3bb7127a3c0f7c71062490436a8f95b7e3ac04d3365af48"
+ ],
+ "desc": "[B1 Loco] Heavy Assault / Droideka geared leg-servo hydraulic stomp loop.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Loco_HeavyServo",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "distRange": "10~48",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

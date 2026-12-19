@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "404f928d591e4525597f5c1069444415455b280d39afddc391a391ab11fdf382"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Qormot_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "404f928d591e4525597f5c1069444415455b280d39afddc391a391ab11fdf382"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

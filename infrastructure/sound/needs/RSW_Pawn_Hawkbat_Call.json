@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b36c9d91a84f3e4740e06abadfa6090eab116651b15719e660b7beb7e3696ba3"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Hawkbat_Call",
+ "kind": "oneshot",
+ "lock": [
+  "b36c9d91a84f3e4740e06abadfa6090eab116651b15719e660b7beb7e3696ba3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "47722156e33e16a11e0b9a56d4566f528009f7e1ae990c7f15db80219eb212c6",
+  "8197dcc141f39752d057313576134d9cd312272908d0f852d970555642f5305d"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_SonarRabbit_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "47722156e33e16a11e0b9a56d4566f528009f7e1ae990c7f15db80219eb212c6",
+  "8197dcc141f39752d057313576134d9cd312272908d0f852d970555642f5305d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

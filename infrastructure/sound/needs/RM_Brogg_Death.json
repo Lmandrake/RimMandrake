@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "5fd3ccb82b3b309838abc6297c117b137f73fe294727d6a940d7798f3eb21ac2"
+ ],
+ "desc": "",
+ "family": "therot",
+ "home": "hand",
+ "id": "RM_Brogg_Death",
+ "kind": "oneshot",
+ "lock": [
+  "5fd3ccb82b3b309838abc6297c117b137f73fe294727d6a940d7798f3eb21ac2"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_TheRot_Fauna_SoundDefs.xml plays these"
+ },
+ "mod": "src/RimMandrake/TheRot",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

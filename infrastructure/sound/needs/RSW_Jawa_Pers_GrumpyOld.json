@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "6f56e2c0fac847b25733958c1217f9f737d57bd2aaa21334b732a965b4fc391f",
+  "b76e564e458b763a8a841ab0b1f6cfb8568a3c46b6b32507a6ae8e5506a3512d",
+  "c9de601432d27084e3df8686f85c04ae4e105c34b03e8e95525c92220f2010e3",
+  "cb54584133fba0df66387b4beaec8eaf0785b98766c23784c1e03681ace2aaae"
+ ],
+ "desc": "[B3 Jawa] Grumpy elder Jawa personality lines.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Pers_GrumpyOld",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

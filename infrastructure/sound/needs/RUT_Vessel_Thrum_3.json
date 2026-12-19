@@ -1,0 +1,26 @@
+{
+ "cands": [
+  "174836beb5dfeba53c34b1fc0001a51a12700c2e469fbfad9c2b5b47bc9f26cc",
+  "a859e864cf24a314229cf84f3ac8d21837672ee167d9b7cf8702b9be5d416a4b"
+ ],
+ "desc": "[B2 L1] Utinni vessel keel-thrum energy step 3 (60 BPM, phase-locked 31 Hz).",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_Thrum_3",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "45~62"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

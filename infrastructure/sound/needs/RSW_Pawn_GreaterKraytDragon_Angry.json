@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "01a294381b2e43f2ea9cdb84c2a654e3e393392692a08ccf8904ac27ebb4731d"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_GreaterKraytDragon_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "01a294381b2e43f2ea9cdb84c2a654e3e393392692a08ccf8904ac27ebb4731d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

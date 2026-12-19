@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4e9ebfd28dc8a1f7738974efb4bc3f1ad7f71661ddade10b89c5e6dabd727a9a"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_disbeam",
+ "kind": "loop",
+ "lock": [
+  "4e9ebfd28dc8a1f7738974efb4bc3f1ad7f71661ddade10b89c5e6dabd727a9a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Beams.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "45ee77e9fd4b441016080e798fe3d0ec1e5bbba19a009a057c72de006336af22"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_T2BGun",
+ "kind": "oneshot",
+ "lock": [
+  "45ee77e9fd4b441016080e798fe3d0ec1e5bbba19a009a057c72de006336af22"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

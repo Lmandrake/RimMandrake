@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "0c9d0caacd75c63893eb9fd4c24aa379ea64490c9a99869396d8801ff4a387a3",
+  "f898e4cbc23a09cd082beceaea9c7f95532f8e5e4f771ce4ad85492c33c704c9"
+ ],
+ "desc": "death and shutdown: Pistoeka buzz, Muckraker crab, DSD1 spider: metallic saw, chitter, drill",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_InsectBuzz_Death",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "3e85fbd7df6c34e477c2f2112686b9e60537832fd3836599a42ae72dfa77186d"
+ ],
+ "desc": "[B1 Loco] DSD1 Spider / Buzz Droid multi-legged metallic insectoid scurry loop.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Loco_Spider",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "distRange": "8~38",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

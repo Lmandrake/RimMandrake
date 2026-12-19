@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:folder:Impact/PunchHitBuilding/Wood"
+ ],
+ "desc": "ROT_STILL_ALIVE_SWALLOW_1: knocking from inside, played as one-shots by RM_CompGutSwallow (louder and faster\n       early). PLACEHOLDER AUDIO: vanilla clip folders pitched down (wood punch = knocking, small scratch =\n       an animal scrabbling) until authored knocking/voice audio lands.",
+ "family": "therot",
+ "home": "hand",
+ "id": "RM_GutKnocking",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Impact/PunchHitBuilding/Wood"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_Hwelgrue.xml plays these"
+ },
+ "mod": "src/RimMandrake/TheRot",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

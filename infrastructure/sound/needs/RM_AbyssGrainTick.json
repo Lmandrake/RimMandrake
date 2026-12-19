@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:folder:Interact/Work/Construct/Stone/Stone_Chunk_Light"
+ ],
+ "desc": "",
+ "family": "ambience",
+ "home": "hand",
+ "id": "RM_AbyssGrainTick",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Interact/Work/Construct/Stone/Stone_Chunk_Light"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_AbyssSoundscape.xml plays these"
+ },
+ "mod": "src/RimMandrake/Abyss",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

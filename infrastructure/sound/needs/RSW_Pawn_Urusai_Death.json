@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b998281b523de9992784c6c0dfb48cb0aeb4a3dc9a81aec803e4269862a7958b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Urusai_Death",
+ "kind": "oneshot",
+ "lock": [
+  "b998281b523de9992784c6c0dfb48cb0aeb4a3dc9a81aec803e4269862a7958b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

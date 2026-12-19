@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "179c90c60ca3373e65bbeee2fbef1cb8eebba0f5ff4c43e8620cf4a9eae3b6ef",
+  "654782641da845b22ef2026e8b0bb37d6b41ea0b59a6319743a07fe7f7089566",
+  "a283ee08f010730788baf26ef040e12aefcb2ee88ed084fe4292b402de951f07",
+  "ca0a6593ad3a8572c64c0e43eacfc8d1d56443ddab06e247ebd3c39b13627ecf"
+ ],
+ "desc": "[B3 Jawa] Greedy trader Jawa personality lines.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Pers_Trader",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

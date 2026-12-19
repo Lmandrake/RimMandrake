@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "e716781959d927ad29f9d99295959aed0cad26240b24c3f333d456a58836235a"
+ ],
+ "desc": "[B4/B6 Biome] Stillsand desert wind &amp; distant breathy bone-harp ambience.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Biome_Stillsand",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

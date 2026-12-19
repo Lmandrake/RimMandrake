@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f067b373597d9e20f7c09e9d1e42ec8ef7366ce70ac4956e65d65ba7aecb71bc"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_E5blaster",
+ "kind": "oneshot",
+ "lock": [
+  "f067b373597d9e20f7c09e9d1e42ec8ef7366ce70ac4956e65d65ba7aecb71bc"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

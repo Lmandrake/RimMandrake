@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9453aedb7e8375d3a296a69a5b06b9403b6f9717073097eefde78cb2f0051d29"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_DLT18rifle",
+ "kind": "oneshot",
+ "lock": [
+  "9453aedb7e8375d3a296a69a5b06b9403b6f9717073097eefde78cb2f0051d29"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

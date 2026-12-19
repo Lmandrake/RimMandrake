@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Ambience/Wind/Amb_Wind_Altitude1_Loop"
+ ],
+ "desc": "",
+ "family": "stillsand",
+ "home": "hand",
+ "id": "RM_BoneHarp",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Ambience/Wind/Amb_Wind_Altitude1_Loop"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_BoneHarp.xml plays these"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7b1952ae5d46f4e8a5db09f39ae88e70b22c857028495a1d4650a019008f1460"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_rifle",
+ "kind": "oneshot",
+ "lock": [
+  "7b1952ae5d46f4e8a5db09f39ae88e70b22c857028495a1d4650a019008f1460"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Basic.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Misc/Steam_Geyser/SteamGeyser_Venting"
+ ],
+ "desc": "VENTFLASH_REWIRE_SPRAY_ONESHOT. The off-camera spray RM_WeatherEvent_VentFlash (EnvironmentalHazards)\n  plays when a big vent lets go somewhere beyond the frame. It used to play vanilla's GeyserSpray, which is a\n  map-positioned SUSTAINER with no on-camera subSound: PlayOneShotOnCamera logged two re",
+ "family": "terminalbiomes",
+ "home": "hand",
+ "id": "RM_VentFlashSpray",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:clip:Misc/Steam_Geyser/SteamGeyser_Venting"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_VentFlashSpray.xml plays these"
+ },
+ "mod": "src/RimMandrake/TerminalBiomes",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

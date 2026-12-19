@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "1dc5bc7e9957fcea29f32398b40c4c225adee514a304add92cb196d87272ab5c"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gizka_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "1dc5bc7e9957fcea29f32398b40c4c225adee514a304add92cb196d87272ab5c"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

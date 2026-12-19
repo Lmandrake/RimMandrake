@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "5784bbb493cd94d9ba11c41f269988dbef046748a6263b30cb662cb45b12562d"
+ ],
+ "desc": "[B3 Canon] Kowakian monkey-lizard manic mischievous cackle &amp; gasp (Pass 5 rebuilt). [replaces RSW_Pawn_Kowakian_Call]",
+ "family": "creature",
+ "home": "roster",
+ "id": "RSW_Pawn_Kowakian_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

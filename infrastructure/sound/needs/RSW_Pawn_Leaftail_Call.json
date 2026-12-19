@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "fa2120feb70ac3267c906844d27719236ccb9036e5e41f6180d3c4c188a5934f"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Leaftail_Call",
+ "kind": "oneshot",
+ "lock": [
+  "fa2120feb70ac3267c906844d27719236ccb9036e5e41f6180d3c4c188a5934f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

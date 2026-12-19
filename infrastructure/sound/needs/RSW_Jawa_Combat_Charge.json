@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "16f59ae95421e1acc794fddf48505bec2421ebc19827c9e509e673aabed865c4",
+  "de613447876ae4a9f4186dbb104c69057c432ae9448330c4364d05421030cdd8"
+ ],
+ "desc": "[B3 Jawa] Jawa combat raid charge &amp; battle shout.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Combat_Charge",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~52",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

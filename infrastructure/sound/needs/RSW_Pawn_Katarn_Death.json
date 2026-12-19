@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d4f756d94e8fb785c23cdd41133470ef9efcac99558050e8d03fe7cbb4a60ab0"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Katarn_Death",
+ "kind": "oneshot",
+ "lock": [
+  "d4f756d94e8fb785c23cdd41133470ef9efcac99558050e8d03fe7cbb4a60ab0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

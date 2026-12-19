@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "5e8ea059b3dc3bb606eaab5a14a91e967d00bb3fdc233317670245745cf0a5cb"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_HarvesterBeetle_Death",
+ "kind": "oneshot",
+ "lock": [
+  "5e8ea059b3dc3bb606eaab5a14a91e967d00bb3fdc233317670245745cf0a5cb"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "2c3e04b88d6cbbe231519ce970ea92eace5314da21df2ccfebda1d385033bc1f",
+  "78472b150f394c4d8b3d2d633679debb296a9c85d3277f1a1041b3768002f6bd",
+  "8969edb63121964c0da3d6af7e2f0bb0d2ce68b035fb92e5b910c8cb953e83e7",
+  "e8c15ee0ac333eafe56995bd1e1b674b2f176302ab6b317ec7cccd95ff0f6d8b"
+ ],
+ "desc": "[B3 Jawa] Excitable youngster Jawa personality lines.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Pers_Youngster",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4c0d351ffe93cb849eca6303741d3455dd35bc6b35ce068498acd077808bf93f"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_KwazelMaw_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "4c0d351ffe93cb849eca6303741d3455dd35bc6b35ce068498acd077808bf93f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

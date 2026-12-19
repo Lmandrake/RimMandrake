@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "31a0b2379672015c16c51c32775542f06ae214884869243f9c8c799ec504ab94"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Behemoth_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "31a0b2379672015c16c51c32775542f06ae214884869243f9c8c799ec504ab94"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c1e1236b10f1eebc50eb455deb68da673e192084b8f2cedb4981a5f3f26f055e"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_LylekBaby_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "c1e1236b10f1eebc50eb455deb68da673e192084b8f2cedb4981a5f3f26f055e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

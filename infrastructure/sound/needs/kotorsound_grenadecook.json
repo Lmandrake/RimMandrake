@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "942170c192d0b2c4ce9a241343b17a859bc0841235a6391d16b9c1ab8f5dcea2"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_grenadecook",
+ "kind": "loop",
+ "lock": [
+  "942170c192d0b2c4ce9a241343b17a859bc0841235a6391d16b9c1ab8f5dcea2"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Grenades.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

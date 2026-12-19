@@ -1,0 +1,26 @@
+{
+ "cands": [
+  "2949884a568b737a1c1591d8632ae322c869d49d4d912f1897c3a497845a357a",
+  "57ad154790e83b891c6c0dc6c1ddabb0fb7c5b3071968a289cdf24b34b633b7c",
+  "729e62b0b71634c52b487c1a6c635aed2ee18447f561c87768714d46623287dd"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_DL21pistol_trishot",
+ "kind": "oneshot",
+ "lock": [
+  "2949884a568b737a1c1591d8632ae322c869d49d4d912f1897c3a497845a357a",
+  "57ad154790e83b891c6c0dc6c1ddabb0fb7c5b3071968a289cdf24b34b633b7c",
+  "729e62b0b71634c52b487c1a6c635aed2ee18447f561c87768714d46623287dd"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

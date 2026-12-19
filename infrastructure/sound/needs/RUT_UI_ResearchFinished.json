@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "791ea2da2db3a6c52a87d13b8889bd2582cd251b79b261c18094e7cddb719f23"
+ ],
+ "desc": "[B9 UI] Ancient blueprint / research unlocked — crystalline holocron cascade blooming into major-9th cast-bronze discovery swell (Pass 12 new, 7.9/10 blind).",
+ "family": "ui",
+ "home": "roster",
+ "id": "RUT_UI_ResearchFinished",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "1",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

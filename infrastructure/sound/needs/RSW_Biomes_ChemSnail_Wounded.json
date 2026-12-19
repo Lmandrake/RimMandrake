@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "73638f8928c8c4f5da9e3543c3f9c7a46d7fd123ce0b544c7f1bd377e1b9ae58"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_ChemSnail_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "73638f8928c8c4f5da9e3543c3f9c7a46d7fd123ce0b544c7f1bd377e1b9ae58"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

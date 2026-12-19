@@ -1,0 +1,31 @@
+{
+ "cands": [
+  "1e45871ea25816838269d83f7d62ebe1888515b4cc12a196ffdce6ac4b9049f7",
+  "2c53bcb2a2cbfec832d84431cbaab4a5656aabe3a9ab253f6628e5be43d22737",
+  "47b61a61462b9909684b8803acd79f14738d31f79aa5e2449dd1c5967b2af858",
+  "5d746a79cee758730180cdcf190872a7ce6b4ef5bfe08ba8c0caa3b454f10a87",
+  "657420e3a3e473229231e71a2c7be523c8887ff1c7d054130eb054c46dc3007a",
+  "6d1a39a5ac89f9e7c38289d514a23fa97d479b207cfef18f6c5014a5ee200c44",
+  "a82d23668e7f26f444b307e882b18ee40ebd257eb53e78362ae240b1936a10d4",
+  "ae853c3f8d65e5e61d84655caa69b2bd80f39f3fb72c6fd99fc55756e42aa164",
+  "d697f297bb71314a709510af23db7601dbea364f5534ef12e60ebf170ade357b",
+  "d82fd9de67792ed6f6af50ef900dd4135545eef8ae20eb52ff709f4c9f05183e"
+ ],
+ "desc": "[B4/B6 Foley] Desert sand, crust &amp; scree footsteps (10 Pass 5 biomechanical variety takes).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Desert_Footstep_Sand",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "4~26",
+  "maxSimultaneous": "4",
+  "pitchRange": "0.93~1.07",
+  "volumeRange": "40~56"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

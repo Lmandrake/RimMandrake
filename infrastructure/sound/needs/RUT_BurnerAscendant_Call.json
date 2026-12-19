@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "db783f5c9fa68871478dfd22800266c74ebdd0603c2c1a4a84eac9c8d1eb3858"
+ ],
+ "desc": "[B4 Umbra] Umbra apex RUT_BurnerAscendant terrifying presence roar (Pass 5 rebuilt).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_BurnerAscendant_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "20~95",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

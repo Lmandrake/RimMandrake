@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0bf56519be41fcd0dc7aff57f7206b3481f7c402758b03dc1cf4c55a81b09c14"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_DL18pistol_snipe",
+ "kind": "oneshot",
+ "lock": [
+  "0bf56519be41fcd0dc7aff57f7206b3481f7c402758b03dc1cf4c55a81b09c14"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

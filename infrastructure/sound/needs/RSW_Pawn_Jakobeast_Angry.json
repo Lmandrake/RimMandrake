@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2e953ff842236c2356610263b43d04bfa70702ba7321cad9351eadb71c4ba92f"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Jakobeast_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "2e953ff842236c2356610263b43d04bfa70702ba7321cad9351eadb71c4ba92f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

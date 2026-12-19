@@ -91,7 +91,7 @@ publish prints `SKIP` for them (SongDefs are not written in 0.1.0).
 
 - **one-writer-per-clone.** One `./sound` command at a time in one clone. Two clones may write at once.
 - **audio-files.** `.wav`, `.ogg` and `.mp3` (what RimWorld loads as a clip). Other files are refused by name.
-- **plain-need-ids.** A need id is a defName: letters, digits and `_`.
+- **plain-need-ids.** A need id is a defName: letters, digits, `_` and `-` (Armoury ships defNames with `-`).
 - **ffprobe-or-wave.** `dur`, `rate` and `ch` come from `ffprobe` when it is on PATH, else from Python's `wave` for a
   `.wav`; otherwise they are `null` (not read), never 0.
 
@@ -134,7 +134,7 @@ publish prints `SKIP` for them (SongDefs are not written in 0.1.0).
 - **union-duplicate-folds.** A sample id on two lines of `samples.jsonl` (a union merge) reads as one record, and the
   next write keeps one line.
 - **scan-defs-imports.** `scan-defs DIR` reads every SoundDef under `DIR/Defs`, resolves each clip to a file under
-  `DIR/Sounds` (case ignored; a folder grain gives every file under it) or else to `vanilla:`, and makes or updates the
+  `DIR/Sounds` (case ignored, in the path and in the grain class; a folder grain gives every file under it) or else to `vanilla:`, and makes or updates the
   need: the clips become candidates. For a `hand` need of that mod with no lock, the lock becomes the clips the def
   plays today. A second scan changes nothing.
 - **page-plays-from-a-file.** `page` writes `soundstore/pages/<name>.html`. Every audio source in it is a relative path

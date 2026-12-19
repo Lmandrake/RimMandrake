@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ccdf2c3c96ed81693e500e70a858aa1554288e460a2f42bc53fcda148c08a10b"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_PressurizedDoor",
+ "kind": "oneshot",
+ "lock": [
+  "ccdf2c3c96ed81693e500e70a858aa1554288e460a2f42bc53fcda148c08a10b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Doors.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

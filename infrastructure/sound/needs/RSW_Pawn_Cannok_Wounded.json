@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "25773381aca6c89dac2a96b6dd2067deb9e4b73796d82d4326d9a2f8959d6282"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Cannok_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "25773381aca6c89dac2a96b6dd2067deb9e4b73796d82d4326d9a2f8959d6282"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "dcabeb1b48befcc02db3a1919e3102727c546436bb24b9d08f12b3cc12bec812"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Kinrath_Death",
+ "kind": "oneshot",
+ "lock": [
+  "dcabeb1b48befcc02db3a1919e3102727c546436bb24b9d08f12b3cc12bec812"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

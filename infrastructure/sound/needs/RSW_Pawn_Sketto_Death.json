@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "47499f02032ffab6375e96ef8d4e08e2566a76a6bfe64b8eeb9b7bd81b6295b2"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Sketto_Death",
+ "kind": "oneshot",
+ "lock": [
+  "47499f02032ffab6375e96ef8d4e08e2566a76a6bfe64b8eeb9b7bd81b6295b2"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

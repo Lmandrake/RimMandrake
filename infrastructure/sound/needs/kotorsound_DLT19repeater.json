@@ -1,0 +1,26 @@
+{
+ "cands": [
+  "2c064388aed3d142a2d19de6ea5346072589a405e8d9e3d0ced8d8cc3e30a2a5",
+  "65ded958f055d8a5ac70c757287cf75a11fb8dd8cbdeca33b4ea884247336902",
+  "90f55344ab429f7b5eb263c188782d6f9ec2eb39081e2b48dce62cfe213fb9df"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_DLT19repeater",
+ "kind": "oneshot",
+ "lock": [
+  "2c064388aed3d142a2d19de6ea5346072589a405e8d9e3d0ced8d8cc3e30a2a5",
+  "65ded958f055d8a5ac70c757287cf75a11fb8dd8cbdeca33b4ea884247336902",
+  "90f55344ab429f7b5eb263c188782d6f9ec2eb39081e2b48dce62cfe213fb9df"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

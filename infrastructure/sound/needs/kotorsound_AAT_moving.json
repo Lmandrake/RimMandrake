@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b2e55a5580a7ebe2fa05c9d48b7aefce6e7bb0ce38f5e97fbc35a126743a246d"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_AAT_moving",
+ "kind": "loop",
+ "lock": [
+  "b2e55a5580a7ebe2fa05c9d48b7aefce6e7bb0ce38f5e97fbc35a126743a246d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "3d33cb2f884d814a9f51c62c7f290b7aaa391304fa43baa4c89f0f8f69f5d088"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_scrappile_open",
+ "kind": "oneshot",
+ "lock": [
+  "3d33cb2f884d814a9f51c62c7f290b7aaa391304fa43baa4c89f0f8f69f5d088"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Containers.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

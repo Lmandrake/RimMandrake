@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "1aa18cacb255a633cd3cb6f260757a8296e071607a87fc4755e3d228df2d248c"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_180Blaster_Pistol_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "1aa18cacb255a633cd3cb6f260757a8296e071607a87fc4755e3d228df2d248c"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

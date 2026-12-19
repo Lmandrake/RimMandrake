@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "9c6cc696087654037cc4d577f9d502c5ced9e5da882d737dee262375fa2b49fa"
+ ],
+ "desc": "[B9 Letters] Negative event letter — tense low weathered bronze warning.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_Letter_Negative",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,20 @@
+{
+ "cands": [
+  "9689f9aba5430452d6f57fbfe5df5f9d449dce6a8ccdf146322a008bba59545a",
+  "9ab553c54ac2db03dddf2680c66e2274af98375a2bc9791bef4db0f3fba28a5c",
+  "b4030c0090a3ca4cd12bc558bd7e79196c18fb03bd28ad4a8d02fbb2f4d74613",
+  "b53cf609bfbacc15af650b5f63d3d9773f44fe92991fe91f2c9b0e885a782586"
+ ],
+ "desc": "death and shutdown: MSE-6: two harmonic stacks, quack-barks",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Mouse_Death",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

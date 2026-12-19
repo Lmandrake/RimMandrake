@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "b0a6012b894356b3e0332bdf108f6f316cb0e571410dfcd894aa071efbdb1164"
+ ],
+ "desc": "[B4/B6 Biome] Abyss Dark muffled subterranean chasm pressure drafts &amp; vast darkness.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Biome_AbyssDark",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

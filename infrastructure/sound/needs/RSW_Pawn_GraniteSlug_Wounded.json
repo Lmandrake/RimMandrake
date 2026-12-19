@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "11710c57d6cc18095d21b196e8efb8eefd3e679436ea7ecc5ba16c982fd897a9"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_GraniteSlug_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "11710c57d6cc18095d21b196e8efb8eefd3e679436ea7ecc5ba16c982fd897a9"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

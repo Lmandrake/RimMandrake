@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f974ab9e3870f31ee13d9c1b8ab0a4b4b3925889a00aafe1806f628093c58177"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_Z6_Rotary_Blaster_Cannon_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "f974ab9e3870f31ee13d9c1b8ab0a4b4b3925889a00aafe1806f628093c58177"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

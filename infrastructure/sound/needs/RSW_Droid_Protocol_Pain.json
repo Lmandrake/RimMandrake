@@ -1,0 +1,20 @@
+{
+ "cands": [
+  "213d873ddedfa4bf38d7e74d149bbf3d7a4a9a772de917c82bc68814f786338c",
+  "235c291cca1a341285d1db145f599b007618ee1d6c5700247f976ae7df011bda",
+  "304f68c9944cfffbcf366ec76bf9eb3ae83b4b8bbcb40893f5aafde0340a3f6f",
+  "882206a6bb0fc05e9f1db40434c4bda8fdd4ae3a1037f77b4b921d93a0bd33d7"
+ ],
+ "desc": "pain (also the ion-stun stutter): Protocol, Tactical, HK, KX security, MagnaGuard, B2: the 'Oh dear' register",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Protocol_Pain",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

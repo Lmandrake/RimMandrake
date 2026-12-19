@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d912613805e052e3d3e250792460a940da930ff9240d32c103d4cae2b5e2d1eb"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_MossBeetle_Death",
+ "kind": "oneshot",
+ "lock": [
+  "d912613805e052e3d3e250792460a940da930ff9240d32c103d4cae2b5e2d1eb"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

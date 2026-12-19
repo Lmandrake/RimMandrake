@@ -1,0 +1,28 @@
+{
+ "cands": [
+  "54564a8340344792aaf42be7177272104402e2ea94dc87c540ab15e436b2ff5a",
+  "691e26dd592dc6f992ac03b6428ad9713b9f666c73f8eb6cd7aa211e432d826d",
+  "6ed6011e8cf9fcb3f41f5f2ea750972148baa469e1251905adc7843ec953e2ab",
+  "adabda0a24d741a9130d1d06fce39e433aaa73cb1853c259f5a1c09a8851ee8d",
+  "b1374abef1a0240eea32476276d489d725665c0166a1f50470d47b9574ff6b71",
+  "db57cfec2bd5bcfeb50ff391c2530f1b58f65de6d222c7285b36d8c3d56a7894",
+  "f11afd8cfb9ce0dfbd076f48db551a7bede07c809802ff24c10ae1a3689deb3f"
+ ],
+ "desc": "[B3 Jawa] Startled frightened Jawa yelp (Pass 5 rebuilt)",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_React_Fear",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.94~1.06",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

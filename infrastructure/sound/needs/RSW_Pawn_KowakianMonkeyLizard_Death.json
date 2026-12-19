@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9bc855873eb8b470af9de54c4276a196a8eb6dce10bc21b5621815a0c372f061"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_KowakianMonkeyLizard_Death",
+ "kind": "oneshot",
+ "lock": [
+  "9bc855873eb8b470af9de54c4276a196a8eb6dce10bc21b5621815a0c372f061"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Misc/AncientVent_A"
+ ],
+ "desc": "",
+ "family": "rustcathedral",
+ "home": "hand",
+ "id": "RM_HumLayerAlarm",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Misc/AncientVent_A"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_HumLayers.xml plays these"
+ },
+ "mod": "src/RimMandrake/RustCathedral",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

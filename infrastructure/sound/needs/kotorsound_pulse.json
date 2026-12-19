@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "bdc68184487ca83e3232cc88737112902ee9589559bcc9d185d505fefb843d62"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_pulse",
+ "kind": "oneshot",
+ "lock": [
+  "bdc68184487ca83e3232cc88737112902ee9589559bcc9d185d505fefb843d62"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Special.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f0603f7dcfe93fceee755e0226a315e0293e041e228af279c32445ba4d12b23d"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RM_Pawn_Mantis_Call",
+ "kind": "oneshot",
+ "lock": [
+  "f0603f7dcfe93fceee755e0226a315e0293e041e228af279c32445ba4d12b23d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_TheRot_Fauna_SoundDefs.xml plays these"
+ },
+ "mod": "src/RimMandrake/TheRot",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

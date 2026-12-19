@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9ba22ffba62aad32122c1ee45ef1812d85857f5f2eaf0c9aa6ad349e2b85414c"
+ ],
+ "desc": "[B3 Canon] Herglic wet blowhole puff flowing into warm cetacean baritone. [replaces RSW_Pawn_Herglic_Call]",
+ "family": "creature",
+ "home": "roster",
+ "id": "RSW_Pawn_Herglic_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "12~55",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

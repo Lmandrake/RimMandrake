@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ce97ee6a6800551df80f365fe18bcaceeca3916e91b2f805d919ccc640754193"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Boarwolf_Death",
+ "kind": "oneshot",
+ "lock": [
+  "ce97ee6a6800551df80f365fe18bcaceeca3916e91b2f805d919ccc640754193"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

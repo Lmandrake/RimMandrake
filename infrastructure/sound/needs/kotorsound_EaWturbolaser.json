@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "38bae265ad2401b471afec6fbc44d6d91d0975e2c891c61d01d770ccec13411e",
+  "7f4abb14da373e795c6a31d590d8bcb280a0068e679c834e2d5ebd5a8d68efce"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_EaWturbolaser",
+ "kind": "oneshot",
+ "lock": [
+  "38bae265ad2401b471afec6fbc44d6d91d0975e2c891c61d01d770ccec13411e",
+  "7f4abb14da373e795c6a31d590d8bcb280a0068e679c834e2d5ebd5a8d68efce"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Cannons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

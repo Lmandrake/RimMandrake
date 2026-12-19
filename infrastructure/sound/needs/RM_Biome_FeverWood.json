@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "0af999d896935745770891f42750dc1ad5c3e213f9f855f4b35b79cb7a2ad7a9"
+ ],
+ "desc": "[B4/B6 Biome] Fever Wood sentinel crown low living hum loop (Pass 5 rebuilt).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Biome_FeverWood",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

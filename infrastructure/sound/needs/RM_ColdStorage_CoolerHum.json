@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "39298e38b4136e6af18c303cabfc9456d9a9906fa6452e49bd1a9c99841cb40d"
+ ],
+ "desc": "[B7 ColdStorage] ColdStorage unit low-fatigue compressor hum loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_ColdStorage_CoolerHum",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/ColdStorage",
+ "params": {
+  "distRange": "6~32",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

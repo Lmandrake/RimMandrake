@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c73d57ffad27511260934d7c6e34f79d3ea93dee17a347f1367bce0ffaf8e355"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Mudhorn_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "c73d57ffad27511260934d7c6e34f79d3ea93dee17a347f1367bce0ffaf8e355"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

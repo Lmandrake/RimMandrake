@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "1cda5297d6ca0b736b92a99760609139db370e72ab84ef5212b9c475fdec66e5",
+  "2c7689d86a44735926b7daf5bbc73f63dcff884b514dbbc73601da8e2420ad0d",
+  "2e937616bb6ef7b76459915bccd1174c85d8fa338e37007b227230462b61a0cf",
+  "317bb5d3acc0d3b07ac8d5b94bce470282337af9093064595cdb4048b04129b7",
+  "3c27167b50ad901489e8f5849ba54df0db730654e45e3426b83c429ba5ea282e",
+  "63d350ac5c245ca099fe93b25fa670d485f80e74e76dd9789304bb3ca21b8b72",
+  "b84f5d7cb8f731a65459a1cb813c8718a75499571461a3d475f640ecf6db70ac",
+  "c6125bf67436fa0fcae5afed7f8c394e42a68155b1dbcad60cdf088a001fa8bb"
+ ],
+ "desc": "warning and alarm: DUM pit, G2 repair, Junker: clipped nasal chatter, servo clank, Jawa frantic comic timing",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Pit_Alarm",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

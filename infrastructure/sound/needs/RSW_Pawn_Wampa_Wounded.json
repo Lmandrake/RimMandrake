@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b18f56fd3846e1bf4c89b2a444afe4c7106e4646ad8b06d0730b3a2e4c27bd86"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Wampa_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "b18f56fd3846e1bf4c89b2a444afe4c7106e4646ad8b06d0730b3a2e4c27bd86"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

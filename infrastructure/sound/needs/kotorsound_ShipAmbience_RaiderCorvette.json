@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c01cd8ba5aa1e153497277517a6907446935a653d5fcb9c90d8ff247dc246a1f"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_ShipAmbience_RaiderCorvette",
+ "kind": "loop",
+ "lock": [
+  "c01cd8ba5aa1e153497277517a6907446935a653d5fcb9c90d8ff247dc246a1f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_ShipAmbience.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4125ae49880e0b5a2445b4cfaa57c0c007e0b506d42400fb3f61575ce8562008"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_telemetry_ClassicWarble",
+ "kind": "loop",
+ "lock": [
+  "4125ae49880e0b5a2445b4cfaa57c0c007e0b506d42400fb3f61575ce8562008"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Ambience.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

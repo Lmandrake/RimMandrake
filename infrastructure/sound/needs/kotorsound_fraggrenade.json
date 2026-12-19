@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f0314f0580a2f4722bb533408af67f3d7b3a43466ed551a3af281376ea9c30eb"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_fraggrenade",
+ "kind": "oneshot",
+ "lock": [
+  "f0314f0580a2f4722bb533408af67f3d7b3a43466ed551a3af281376ea9c30eb"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Grenades.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a6918fb4259eb8170eec48fbbc8127fa7a16a49549e42adc615378e445992426"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Orray_Call",
+ "kind": "oneshot",
+ "lock": [
+  "a6918fb4259eb8170eec48fbbc8127fa7a16a49549e42adc615378e445992426"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

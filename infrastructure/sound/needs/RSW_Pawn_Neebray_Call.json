@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "af3f9666e5c3c60253616d896cabbe6508c96870b3c882e23db11a532511f5c1"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Neebray_Call",
+ "kind": "oneshot",
+ "lock": [
+  "af3f9666e5c3c60253616d896cabbe6508c96870b3c882e23db11a532511f5c1"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

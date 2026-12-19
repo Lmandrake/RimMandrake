@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "88d57c1b06520c45e92f9b63c330386d0e4ad3c7629f5b0f7e31d101d26553d8",
+  "c62615e5895df8cc99de13641ce997cfeca1052119a13537fc9284856ce5ccd2"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_TIEgun",
+ "kind": "oneshot",
+ "lock": [
+  "88d57c1b06520c45e92f9b63c330386d0e4ad3c7629f5b0f7e31d101d26553d8",
+  "c62615e5895df8cc99de13641ce997cfeca1052119a13537fc9284856ce5ccd2"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "29973f1bda85e7a5c0e36c39083c974997a76a365c0d1003e9b0fd9a7c99c561"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gutkurr_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "29973f1bda85e7a5c0e36c39083c974997a76a365c0d1003e9b0fd9a7c99c561"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

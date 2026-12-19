@@ -1,0 +1,29 @@
+{
+ "cands": [
+  "575da05ccc9d916eb3b7c466c0f97a258e1f954c2d7715b205fbc1db76e7a8e8",
+  "8731395a3ca3a0e9e17200ddc7d4855a4342417d4f796de76a585482c7202dd0"
+ ],
+ "desc": "[B8 Combat] Lightsaber blade power-down: tactile hilt latch, saturated twin-motor spool-down &amp; inward plasma collapse (7.9/10 blind).",
+ "family": "weapon",
+ "home": "roster",
+ "id": "RSW_Lightsaber_Retract",
+ "kind": "oneshot",
+ "lock": [
+  "8731395a3ca3a0e9e17200ddc7d4855a4342417d4f796de76a585482c7202dd0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:50:03-0800",
+  "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
+  "why": "the owned original that plays as kotorsound_lightsaber_off in Armoury, used as-is"
+ },
+ "mod": "",
+ "params": {
+  "distRange": "8~42",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

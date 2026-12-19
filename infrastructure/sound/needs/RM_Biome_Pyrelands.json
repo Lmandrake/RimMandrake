@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "e041180f82c8f36f0455650d4cd00d5372de53c11b642f0572e7cd6782d6ca81"
+ ],
+ "desc": "[B4/B6 Biome] Pyrelands heat draft &amp; stochastic ember/brush crackle bed.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Biome_Pyrelands",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/Pyrelands",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

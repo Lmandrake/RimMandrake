@@ -1,0 +1,28 @@
+{
+ "cands": [
+  "08384548d72d07fa42bf4fcd9e267304f955e0c188b388977d5a8eb1995b0ba2",
+  "c59c638ba937fe4682d752a05a9b1059764fc5b298bd9cbf56fe053575a9da90",
+  "d8fdaa2964dd2e5908ddbcd38507d8452c638359bc9baea0bfacefd215dcd6f0",
+  "e0cbb3a3008a6288c618127efe5a30fe8aedaa2484f6fbb16bc4d60e64466749"
+ ],
+ "desc": "[B6 Biome] Desert daytime ambient bed (4 non-repeating 24s seamless desert beds).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Biome_DesertDay",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

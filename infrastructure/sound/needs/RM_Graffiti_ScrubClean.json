@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "64c8f12eacd08601d6c6ac5b14cd5d5d42dd3e880e552632094755a5d11b438d"
+ ],
+ "desc": "[B7 Graffiti] Graffiti stiff-bristle brush scraping wet grit on stone/metal.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Graffiti_ScrubClean",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/Graffiti",
+ "params": {
+  "distRange": "6~28",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "1cf42866baec5013d46ee1d43483b78d4c30f073cf17ae33f64c0415c049e76c"
+ ],
+ "desc": "[B9 Plot] ScavengerEvents incident announcement — ascending cast-bronze desert motif.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_Announce_ScavengerEvent",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "1",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "64~70"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "435635c837bc3d98fe5badf7155bf3393adc8b0bbf88806b187a3c0ff5eed643"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_B-2_Wrist_Blaster_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "435635c837bc3d98fe5badf7155bf3393adc8b0bbf88806b187a3c0ff5eed643"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

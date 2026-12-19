@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6975f0a7db33a5e76c5c18fa3d0cb326d06f027350edf0f3597bda6f53cfabd3"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_WompRat_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "6975f0a7db33a5e76c5c18fa3d0cb326d06f027350edf0f3597bda6f53cfabd3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

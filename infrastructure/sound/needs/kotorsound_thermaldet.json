@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "130b3c2e3de5ae9a083d4c4c2557827fa5c3742c5432faf537203518302df5f5"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_thermaldet",
+ "kind": "oneshot",
+ "lock": [
+  "130b3c2e3de5ae9a083d4c4c2557827fa5c3742c5432faf537203518302df5f5"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Grenades.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

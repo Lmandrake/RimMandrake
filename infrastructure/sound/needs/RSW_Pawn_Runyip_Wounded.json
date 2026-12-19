@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6634ffcc5acc67384a46a60e306554144d5a209b3ed811a3cd67c8a0ef03bc86"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Runyip_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "6634ffcc5acc67384a46a60e306554144d5a209b3ed811a3cd67c8a0ef03bc86"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

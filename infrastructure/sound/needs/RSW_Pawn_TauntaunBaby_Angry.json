@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "969ad9a2bd3158467fce4a62ae53f7192899ee977f571f936be10576094fc33b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_TauntaunBaby_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "969ad9a2bd3158467fce4a62ae53f7192899ee977f571f936be10576094fc33b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

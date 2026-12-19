@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "23547c89d9ec0a509cefd7073cbe5d63208e6ab7c4c462ba4e9d7552d22a36cb"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_Jellypot_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "23547c89d9ec0a509cefd7073cbe5d63208e6ab7c4c462ba4e9d7552d22a36cb"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

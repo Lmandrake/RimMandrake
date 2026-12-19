@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Misc/RockCollapse"
+ ],
+ "desc": "",
+ "family": "stillsand",
+ "home": "hand",
+ "id": "RM_SandSwimBreach",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:clip:Misc/RockCollapse"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_SandListening.xml plays these"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

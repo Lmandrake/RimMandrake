@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ce6c29d604217f5ab22fb30cb95fb0c77cb35dca8304392a891dfb812dd86c66"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Bantha_Death",
+ "kind": "oneshot",
+ "lock": [
+  "ce6c29d604217f5ab22fb30cb95fb0c77cb35dca8304392a891dfb812dd86c66"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

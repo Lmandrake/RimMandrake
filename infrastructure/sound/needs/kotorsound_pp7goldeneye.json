@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e266160b09329a754eaa504707ee34e8df864710e5862385cbde49aaa224d105"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_pp7goldeneye",
+ "kind": "oneshot",
+ "lock": [
+  "e266160b09329a754eaa504707ee34e8df864710e5862385cbde49aaa224d105"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Special.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

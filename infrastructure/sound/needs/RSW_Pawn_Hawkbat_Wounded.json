@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2f850ebb300f4c039e4b568605db34a178ee38b11e78741c51030d5e7687090c"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Hawkbat_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "2f850ebb300f4c039e4b568605db34a178ee38b11e78741c51030d5e7687090c"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

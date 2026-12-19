@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "1c066b2dd907783ad80142a003ee96289831ffc7d38d5ac116b25654fb7140f5",
+  "9d2b7280ce4aeb8365b5abb60c95ed54e335cf7c50502192f69a7593855fd40f"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_GALAARrifle",
+ "kind": "oneshot",
+ "lock": [
+  "1c066b2dd907783ad80142a003ee96289831ffc7d38d5ac116b25654fb7140f5",
+  "9d2b7280ce4aeb8365b5abb60c95ed54e335cf7c50502192f69a7593855fd40f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

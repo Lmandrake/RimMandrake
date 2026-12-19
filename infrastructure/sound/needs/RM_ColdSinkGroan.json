@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:folder:Ambience/Undercave/Collapsing/Rumble"
+ ],
+ "desc": "§1 the cold rack settling as its blocks melt (Anomaly's undercave\n       collapse rumble, pitched up and small).",
+ "family": "bluedesert",
+ "home": "hand",
+ "id": "RM_ColdSinkGroan",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Ambience/Undercave/Collapsing/Rumble"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_BlueDesertSounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/BlueDesert",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

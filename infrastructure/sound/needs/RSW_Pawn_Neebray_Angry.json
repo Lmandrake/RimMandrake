@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "74c1edfa70fe59f2ae60ae4b8a24a2f618c78e563d6b802cc35695b848cc9492"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Neebray_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "74c1edfa70fe59f2ae60ae4b8a24a2f618c78e563d6b802cc35695b848cc9492"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e4297dab082ccca61d05833f80169908980c7e137b811aa22e0560ff61bb9ed0"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Shaak_Death",
+ "kind": "oneshot",
+ "lock": [
+  "e4297dab082ccca61d05833f80169908980c7e137b811aa22e0560ff61bb9ed0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

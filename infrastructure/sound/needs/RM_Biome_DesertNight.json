@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "65460725718d09d0864e79ef2c48036c3f24dcad55d0550d305f0f0e4f0b60f9"
+ ],
+ "desc": "[B6 Biome] Desert nighttime hushed air &amp; distant night life 24s bed.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Biome_DesertNight",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

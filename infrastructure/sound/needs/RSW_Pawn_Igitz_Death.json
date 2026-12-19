@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0febdd2993a1085d770a47c70df7a8e33c9d258636260a06e1ff40baf42427b6"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Igitz_Death",
+ "kind": "oneshot",
+ "lock": [
+  "0febdd2993a1085d770a47c70df7a8e33c9d258636260a06e1ff40baf42427b6"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

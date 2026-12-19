@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "fe19bf8d97781603f3abcdafb75c6743b8043b93c525e9bdfed58300ed2577a5"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Mastmot_Call",
+ "kind": "oneshot",
+ "lock": [
+  "fe19bf8d97781603f3abcdafb75c6743b8043b93c525e9bdfed58300ed2577a5"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

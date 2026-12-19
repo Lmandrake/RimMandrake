@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "1ed9d082689207e700fe3ba2bd27ec5a4d7d68911f122baf7320d702ed9fffe4"
+ ],
+ "desc": "[B1 Loco] MSE-6 Mouse Droid high-RPM electric caster zip &amp; deck-seam ticks.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Loco_Mouse",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "distRange": "6~32",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

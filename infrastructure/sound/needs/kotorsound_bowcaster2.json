@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ab1bf7f3e835a5c6a49c310ab3d55e056185ea8a38f0afc3efa51cd8203184e5"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_bowcaster2",
+ "kind": "oneshot",
+ "lock": [
+  "ab1bf7f3e835a5c6a49c310ab3d55e056185ea8a38f0afc3efa51cd8203184e5"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Special.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

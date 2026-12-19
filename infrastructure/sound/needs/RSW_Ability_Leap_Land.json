@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a66fe557ce4cfac75e7cca8a3e097f213ee472c56f27992806201a70c8577b1f"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Ability_Leap_Land",
+ "kind": "oneshot",
+ "lock": [
+  "a66fe557ce4cfac75e7cca8a3e097f213ee472c56f27992806201a70c8577b1f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

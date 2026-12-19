@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7dd22f46e8357d30e2ba6d1535bd957fce13703b66328a2c4da1f3af0e3a2003"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Bolotaur_Call",
+ "kind": "oneshot",
+ "lock": [
+  "7dd22f46e8357d30e2ba6d1535bd957fce13703b66328a2c4da1f3af0e3a2003"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

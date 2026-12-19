@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f57a7ff57f4f302ffba5f906d0d18a7eda8569ca637699d0aaafd25ae4ae7ffc"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Blarth_Call",
+ "kind": "oneshot",
+ "lock": [
+  "f57a7ff57f4f302ffba5f906d0d18a7eda8569ca637699d0aaafd25ae4ae7ffc"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "79db243f08b03634cffb6a8a4598fd104dc0bc12e747b6d6b1fb30e794fecd2a"
+ ],
+ "desc": "[B7 FlowWorks] FlowWorks heavy industrial water pump &amp; check-valve loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "FW_PumpHeavy",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/FlowWorks",
+ "params": {
+  "distRange": "10~48",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

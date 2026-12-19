@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c0224d0a33ea50bcc62e129d7e345967079f722b902c3d3b8dcafffc5afd6169"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Vapaad_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "c0224d0a33ea50bcc62e129d7e345967079f722b902c3d3b8dcafffc5afd6169"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "8aaef70709c126eb4854990da787d7fb3d3808e7eed5427014e2ce1634d6b723",
+  "e659826ce9311ee29c3234a28b325ecb92e118a245ec8c49e201b04edc0ef1a9"
+ ],
+ "desc": "death and shutdown: GNK: the gonk honk, baritone formant, power-cell thrum",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Gonk_Death",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a4ea1cf435dfc96432d37eeb78f09659756ad5a19e4c4b4cea0c721055183211"
+ ],
+ "desc": "[B3 Tusken] Tusken Raider muffled mask pain grunt (collision-safe; maps to RSW_SandVoiceGene). [replaces RSW_SandVoice_Wounded]",
+ "family": "tusken",
+ "home": "roster",
+ "id": "RSW_SandVoice_Wounded",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

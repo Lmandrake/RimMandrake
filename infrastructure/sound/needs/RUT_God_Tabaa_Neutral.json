@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "98755500037c1df97c4d301d82ee9def397731c16b181772644b5e2e7213edce"
+ ],
+ "desc": "[B2 Gods] Tabaa (the Unrooted — upward wind, bright thresholds &amp; flight) — neutral state loop.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_God_Tabaa_Neutral",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "1.5",
+  "sustainFadeoutTime": "1.8",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

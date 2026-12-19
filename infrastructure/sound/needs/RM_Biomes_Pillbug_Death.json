@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c25170c0a221fac4d6008be584b0fdc264e2f38581575d3aaaa17931759ae399"
+ ],
+ "desc": "",
+ "family": "lanterndeeps",
+ "home": "hand",
+ "id": "RM_Biomes_Pillbug_Death",
+ "kind": "oneshot",
+ "lock": [
+  "c25170c0a221fac4d6008be584b0fdc264e2f38581575d3aaaa17931759ae399"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_LanternDeeps_Fauna_SoundDefs.xml plays these"
+ },
+ "mod": "src/RimMandrake/LanternDeeps",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

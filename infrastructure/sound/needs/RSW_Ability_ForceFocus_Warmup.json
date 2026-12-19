@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2e3d44fbd41a5e974c152624ea527a9c53dd659b334dc3e8a6f9ec4f4cdd73ea"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Ability_ForceFocus_Warmup",
+ "kind": "oneshot",
+ "lock": [
+  "2e3d44fbd41a5e974c152624ea527a9c53dd659b334dc3e8a6f9ec4f4cdd73ea"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

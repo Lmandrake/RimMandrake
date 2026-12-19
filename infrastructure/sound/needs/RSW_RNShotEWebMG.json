@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "30b6f7a0a27cf780fe46ca1daee306633bddfb3137c83e7fd64a3294f5f66a53"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_RNShotEWebMG",
+ "kind": "oneshot",
+ "lock": [
+  "30b6f7a0a27cf780fe46ca1daee306633bddfb3137c83e7fd64a3294f5f66a53"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_Eweb_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

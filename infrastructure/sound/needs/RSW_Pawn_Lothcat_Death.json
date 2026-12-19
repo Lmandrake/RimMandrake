@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ce6519c5021b4123e927772d1bcc26e070c0f9eddbdb091db910a4302e5af886"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Lothcat_Death",
+ "kind": "oneshot",
+ "lock": [
+  "ce6519c5021b4123e927772d1bcc26e070c0f9eddbdb091db910a4302e5af886"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

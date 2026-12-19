@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "43078dcf207352443692e0943178b63d02fc6b0e5c1d5c2e1b2ef99cc5757873"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Eopie_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "43078dcf207352443692e0943178b63d02fc6b0e5c1d5c2e1b2ef99cc5757873"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

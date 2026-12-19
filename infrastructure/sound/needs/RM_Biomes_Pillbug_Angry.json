@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "af02409a33c32e4eb498bd781b1eed5d8e8b112862353ad015bc96893dd95910"
+ ],
+ "desc": "",
+ "family": "lanterndeeps",
+ "home": "hand",
+ "id": "RM_Biomes_Pillbug_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "af02409a33c32e4eb498bd781b1eed5d8e8b112862353ad015bc96893dd95910"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_LanternDeeps_Fauna_SoundDefs.xml plays these"
+ },
+ "mod": "src/RimMandrake/LanternDeeps",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "052aa8a967ac46ffb49a9acb42465044565a7199d4fe80b54f252037aa513c97"
+ ],
+ "desc": "[B7 FlowWorks] FlowWorks light-tier agricultural desert cistern pump with mechanical suction draw &amp; wet glugs/droplets (Pass 12 rebuilt 7.3 vs 5.9).",
+ "family": "misc",
+ "home": "roster",
+ "id": "FW_PumpLight",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/FlowWorks",
+ "params": {
+  "distRange": "8~38",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

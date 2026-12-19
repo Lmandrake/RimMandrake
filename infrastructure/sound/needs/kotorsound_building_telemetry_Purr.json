@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "815b75caf2718ef61b4b1b242c0b8991677a8cd29a1197e92e9427272664b506"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_telemetry_Purr",
+ "kind": "loop",
+ "lock": [
+  "815b75caf2718ef61b4b1b242c0b8991677a8cd29a1197e92e9427272664b506"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Ambience.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

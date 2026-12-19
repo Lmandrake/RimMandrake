@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "65528bc0c2714accd8ed12b64a532829e725aa059e9e7939690cc92adf23536e"
+ ],
+ "desc": "[B7 Hazards] Thermal vent sudden pressurized flash-eruption.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Hazard_VentFlash",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "14~65",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

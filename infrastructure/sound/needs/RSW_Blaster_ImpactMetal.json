@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "01448c880c745a0ad57d0dd1cec2bb54cb51b1eaa641f6e0e00801acb985612e",
+  "1dc308c92374ddad4d5ed9beab5f86130fa20161e8152368f2efd204f31042fd",
+  "2b86e20634bfd45180ccae81b1665282df14df7a5b11d2d1eb2c52b2e887452d",
+  "3d5f7bf122957322de8508266499c63c6aa52b1ce164026faa7369bba0e41024",
+  "5c27bfe04983b8634f28d36ee5ea460f60a7a3ed0ee2c86a9f2eddcc2ad89854",
+  "6d81987d94dad96cd3642675481d103aa613842aea6ea239f722584a37a40f0a",
+  "92f4c1731bea7abaaefb7f2f6d3d719ffe5d1f30033152881d8988cb703d988f",
+  "9e544693be61e1b206ef10523a40b20bf6d40bbdc91e8d4a182af2bc2d7cdc08",
+  "a290257a4938f963f181300043694d094769752e704660b706776793b31cb30c",
+  "ccec0b0ae6b2c3a167afb835202edc6a9f58b60ad7094b2b5a1eea92902892e6",
+  "e3a9b58ca2176360ab16dc5a5f64ee70864679b35f4923e75ebec19325dab4af"
+ ],
+ "desc": "[B8 Combat] Blaster impacts across durasteel, armor, conduits, bulkheads &amp; sandstone (11 non-repeating takes, Pass 8 variety).",
+ "family": "weapon",
+ "home": "roster",
+ "id": "RSW_Blaster_ImpactMetal",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "12~60",
+  "maxSimultaneous": "6",
+  "pitchRange": "0.92~1.08",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

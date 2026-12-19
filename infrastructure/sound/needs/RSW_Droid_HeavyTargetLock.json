@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ba63327fabb04b68d66222bff2008365a3c93dc3a98fc9f4ee1cb0ff0058d07c"
+ ],
+ "desc": "[B1 Event] Heavy Assault / Droideka optical iris focus &amp; twin menacing target-lock pings.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_HeavyTargetLock",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "distRange": "12~55",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

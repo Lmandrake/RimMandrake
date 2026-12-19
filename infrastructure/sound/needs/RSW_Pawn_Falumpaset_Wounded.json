@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "08a0f5d6fe8f22ec69440609ded052af105503ffb39c47019eb456cefd576c6d"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Falumpaset_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "08a0f5d6fe8f22ec69440609ded052af105503ffb39c47019eb456cefd576c6d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "44e9ec7835a488f5e1d75d031e441bb4cccae99ce23c3371e822211cac7e00ed"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Behemoth_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "44e9ec7835a488f5e1d75d031e441bb4cccae99ce23c3371e822211cac7e00ed"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

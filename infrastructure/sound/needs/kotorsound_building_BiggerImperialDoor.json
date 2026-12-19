@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f7db31dc10afae89cb54a10aa13398d8ff8af87be52f7f5bf89febd6b92d7892"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_BiggerImperialDoor",
+ "kind": "oneshot",
+ "lock": [
+  "f7db31dc10afae89cb54a10aa13398d8ff8af87be52f7f5bf89febd6b92d7892"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Doors.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

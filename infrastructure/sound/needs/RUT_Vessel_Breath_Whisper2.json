@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "7a96323bd60fbcbaaefea20a89e0d6609263e4cca4b18b93b54360ea79179941"
+ ],
+ "desc": "[B2 L2] Utinni vessel haunted breath with closer whispered almost-voices.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_Breath_Whisper2",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "0.99~1.01",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

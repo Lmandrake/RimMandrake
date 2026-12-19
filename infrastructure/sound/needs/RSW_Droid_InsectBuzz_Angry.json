@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "9ff749c595375468889e062e4b5f5b8f8ed2852a340b02dd50945acde6a198a3",
+  "eac5adce20c24a7d218cd59f0cf031b44408f0db792fd3e3f5c1ee574424c0fc"
+ ],
+ "desc": "angry and combat: Pistoeka buzz, Muckraker crab, DSD1 spider: metallic saw, chitter, drill",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_InsectBuzz_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

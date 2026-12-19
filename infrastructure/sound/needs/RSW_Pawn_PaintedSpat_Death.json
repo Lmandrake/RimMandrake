@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8a01904d6428bfe910664957cec4f9941045fdb0a313bc15df3fca51e1684872"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_PaintedSpat_Death",
+ "kind": "oneshot",
+ "lock": [
+  "8a01904d6428bfe910664957cec4f9941045fdb0a313bc15df3fca51e1684872"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

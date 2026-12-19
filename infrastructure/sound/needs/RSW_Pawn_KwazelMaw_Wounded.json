@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f6ec88a2b150c620408524b9e25ff7cc672a0aaccd554b99fa771b376193e29f"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_KwazelMaw_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "f6ec88a2b150c620408524b9e25ff7cc672a0aaccd554b99fa771b376193e29f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

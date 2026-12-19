@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0293e195b1ec6d239b597d9897f7d6ce6c0839f6d0e0a90dea26be705d5ace2a"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Ingest_Glitterstim",
+ "kind": "oneshot",
+ "lock": [
+  "0293e195b1ec6d239b597d9897f7d6ce6c0839f6d0e0a90dea26be705d5ace2a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

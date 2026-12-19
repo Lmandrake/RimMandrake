@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "73a6721520e0562b6d177cb0e6e328755be23c962343e1abbcd7c908567a8105"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_DC-15S_Blaster_Carbine_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "73a6721520e0562b6d177cb0e6e328755be23c962343e1abbcd7c908567a8105"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "1074b83ccb3147f1b8d82327b0f43d48c1914f1055632dee1c3e7b0418dd19ff",
+  "2abb1ce18a02049d361363008475927e5764e8ead69ac6119176cbc22ffcbda2",
+  "37961992ebd90c7b6485efe3ae7b2206bba854f3faa389a22c76608233e3acfc",
+  "6c34fd46176314a4c907681e33d06e03e76cc7e1ea30f17f4d7f7fd0f04fed9d",
+  "b7673d5d243849937f86003e8f5ca9af50d660850628341e37be46222c9db03e"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_TruffleMole_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "1074b83ccb3147f1b8d82327b0f43d48c1914f1055632dee1c3e7b0418dd19ff",
+  "2abb1ce18a02049d361363008475927e5764e8ead69ac6119176cbc22ffcbda2",
+  "37961992ebd90c7b6485efe3ae7b2206bba854f3faa389a22c76608233e3acfc",
+  "6c34fd46176314a4c907681e33d06e03e76cc7e1ea30f17f4d7f7fd0f04fed9d",
+  "b7673d5d243849937f86003e8f5ca9af50d660850628341e37be46222c9db03e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

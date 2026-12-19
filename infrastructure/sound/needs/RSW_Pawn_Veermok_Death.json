@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "bfbf11c1d0c5f5f94d888f388002469496b1c0f66406e312663b0d27f9ed1673"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Veermok_Death",
+ "kind": "oneshot",
+ "lock": [
+  "bfbf11c1d0c5f5f94d888f388002469496b1c0f66406e312663b0d27f9ed1673"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

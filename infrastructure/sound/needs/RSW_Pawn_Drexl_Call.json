@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f2fced4cc2232a7c0ba888de34f5a126c7ad9e5ffeb870ab282c9d01259fc0c9"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Drexl_Call",
+ "kind": "oneshot",
+ "lock": [
+  "f2fced4cc2232a7c0ba888de34f5a126c7ad9e5ffeb870ab282c9d01259fc0c9"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

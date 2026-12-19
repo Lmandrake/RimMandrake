@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "3a18ddb2b28a83fd3dd93b5297a4c64e605442f8bb7165d95af3ef07e5e0c721",
+  "64d729aa5e8704bde12fba4908eb7dd651d00dc31fe42528d4a777b93f797672",
+  "802eb1b4dd7e488b394c8d26b591a6987eb235eb61c4c1a1a86f4f72b9c70b48",
+  "94d5c360bdfdd4586b1800752230253457ee989bf92de94f3501c260ec9e5256",
+  "9bdf9c06b305dc0ce39e908883b12fddb49ee50bb1c1c5df0ce80861036c4a0b",
+  "c6fb5faf92b509ba9cba9d9ace0198a0fc336e3f267401560660b1262517b969",
+  "e96be7e84cf0ce4ddacd6ac435710499e72671bbbc689f60c554b7034ad47555",
+  "ff5f6c2bb9b2d14e3b94df7ba6032b0f01a55a6479446ceeb6bb6aa05e517774"
+ ],
+ "desc": "warning and alarm: raspier, lower astromech (T3-M4, Salvage Assist)",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_AstromechGrumpy_Alarm",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

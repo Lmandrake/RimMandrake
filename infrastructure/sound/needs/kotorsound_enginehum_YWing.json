@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6b216958e4c9ce2ca55bcee7f1f5731c8d12f12f46f26e0358378030e99eaf11"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_enginehum_YWing",
+ "kind": "loop",
+ "lock": [
+  "6b216958e4c9ce2ca55bcee7f1f5731c8d12f12f46f26e0358378030e99eaf11"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

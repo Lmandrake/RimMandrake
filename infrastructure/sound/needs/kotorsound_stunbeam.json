@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "eeda9dff11ca0637d85d2e05f21ce78bd4707589e8fea77bf58f5dac710a04d8"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_stunbeam",
+ "kind": "loop",
+ "lock": [
+  "eeda9dff11ca0637d85d2e05f21ce78bd4707589e8fea77bf58f5dac710a04d8"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Beams.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

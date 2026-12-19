@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "dac12fe0373b1ca0c0fe58136fa7676790c2f65b131e7fef72454dec0a575a45"
+ ],
+ "desc": "[B2 Gods] Rekko (of the Second Hand — antique clockwork memory &amp; mourning) — pleased state loop.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_God_Rekko_Pleased",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "1.5",
+  "sustainFadeoutTime": "1.8",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

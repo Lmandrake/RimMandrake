@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b829b2118ed836a7f5414bb8a037ac88d98c44da2a41cf26debcff2245f0812e"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_38x-targeting-rifle-sound-effects-battlefront-ii",
+ "kind": "oneshot",
+ "lock": [
+  "b829b2118ed836a7f5414bb8a037ac88d98c44da2a41cf26debcff2245f0812e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

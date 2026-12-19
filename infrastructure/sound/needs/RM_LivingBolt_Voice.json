@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7991d7b994fd683fa223a74a55bdd944618d455f1fc52f1f58c30bb5cbfbeee9"
+ ],
+ "desc": "[B1/B4 Rust Cathedral] Living Bolt twitchy mechanical click-chatter creature voice.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_LivingBolt_Voice",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

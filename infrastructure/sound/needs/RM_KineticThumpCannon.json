@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2a8a15a1e292d289f44c90c0756115c409cfafc2a15ff18fcb2e8a5f1d0c3861"
+ ],
+ "desc": "[B7/B8 Combat] KineticArms chest-caving concussive thump cannon &amp; dry gravel scatter.",
+ "family": "weapon",
+ "home": "roster",
+ "id": "RM_KineticThumpCannon",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "20~95",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

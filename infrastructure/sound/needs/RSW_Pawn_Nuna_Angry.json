@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c93a5f09e4e0aaeb815b81cbcf56f6ffbf4fc35b7d28b55eca355613b05a047a"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Nuna_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "c93a5f09e4e0aaeb815b81cbcf56f6ffbf4fc35b7d28b55eca355613b05a047a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

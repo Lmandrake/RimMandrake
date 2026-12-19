@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "05cc7892f91c346caab832c8b2aafae5d6eb393a0cfedca9091f178b1441f313"
+ ],
+ "desc": "[B7 DeepDrill] DeepDrill heavy hydraulic spin-up start.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_DeepDrill_Start",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/DeepDrill",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

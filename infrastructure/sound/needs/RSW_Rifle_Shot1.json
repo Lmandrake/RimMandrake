@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9b93c484d79d6bb69cc6cec8f709fd532073f230fd3eadab30a17fb049ae54cc"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_Rifle_Shot1",
+ "kind": "oneshot",
+ "lock": [
+  "9b93c484d79d6bb69cc6cec8f709fd532073f230fd3eadab30a17fb049ae54cc"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

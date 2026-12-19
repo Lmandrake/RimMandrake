@@ -1,0 +1,42 @@
+{
+ "cands": [
+  "199508377260822e69f1a694ded05efd0a0eca8513445fc311259e0830f84757",
+  "35d2168ab7118674eb9c486eca26d2f572236d46b0718c98e905afa5f6e5f41d",
+  "3f7bffd66651b5d288076f76031cf9e0d8b23d764c4b4d9d0e9b536665decec5",
+  "50147682407dcfffbcfbc3fe3e42715f9f5984e0a8b17c4816dd4607816c63f9",
+  "afde29e92c17f34d880cfb90982cc8106e9ab6cb2a4da87d3fca1dda0c5af31c",
+  "bcca6b972749a1ac4e07d4372c0c709387046d410f3fb66dacdfca2b1d51f76a",
+  "c761f7c1e36739a2443fec620703a23505b4ede1aa5ea968c52bea18e52cfa27",
+  "ce366e029e1fe6c76b46605eabfdbba06a2d0dc9a8d4f85cdc9843d60ffa15bb",
+  "cec200163edc3943942082588c4fb810647de60f1f010a54fc62e1cfe296c8c1",
+  "d5409738e27b2bd4cfc0a996a2e678f26c027de57f6a24570933baea85531081",
+  "db8607564b5737d689bcceac5b653be2230ec83b2b6ca040daada1d9604cd895"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_KotORUIBoopsMix",
+ "kind": "oneshot",
+ "lock": [
+  "199508377260822e69f1a694ded05efd0a0eca8513445fc311259e0830f84757",
+  "35d2168ab7118674eb9c486eca26d2f572236d46b0718c98e905afa5f6e5f41d",
+  "3f7bffd66651b5d288076f76031cf9e0d8b23d764c4b4d9d0e9b536665decec5",
+  "50147682407dcfffbcfbc3fe3e42715f9f5984e0a8b17c4816dd4607816c63f9",
+  "afde29e92c17f34d880cfb90982cc8106e9ab6cb2a4da87d3fca1dda0c5af31c",
+  "bcca6b972749a1ac4e07d4372c0c709387046d410f3fb66dacdfca2b1d51f76a",
+  "c761f7c1e36739a2443fec620703a23505b4ede1aa5ea968c52bea18e52cfa27",
+  "ce366e029e1fe6c76b46605eabfdbba06a2d0dc9a8d4f85cdc9843d60ffa15bb",
+  "cec200163edc3943942082588c4fb810647de60f1f010a54fc62e1cfe296c8c1",
+  "d5409738e27b2bd4cfc0a996a2e678f26c027de57f6a24570933baea85531081",
+  "db8607564b5737d689bcceac5b653be2230ec83b2b6ca040daada1d9604cd895"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

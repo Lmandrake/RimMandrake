@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4c575f3313e864fd01f2ce2dd8535a9bd918c90fc5844762a0489b3dc6370e30"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_speedergun",
+ "kind": "oneshot",
+ "lock": [
+  "4c575f3313e864fd01f2ce2dd8535a9bd918c90fc5844762a0489b3dc6370e30"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Cannons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

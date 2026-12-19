@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "db3fb67cffc31f6bd3a048b2fe558d8f8d60a88cf996846bd4d2469d81fae4d6",
+  "ed3aa88d180738a23ef3050c70edc7633a07d3cf3fa6b79d708e0c793ce7346f"
+ ],
+ "desc": "happy / social positive: KX-12, G0-T0: radio rasp, scan sweep, repulsor hum",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Probe_Happy",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

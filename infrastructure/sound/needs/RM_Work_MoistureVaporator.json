@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "30405eef425b3cbabe169aa4b158b981bfa7ed713f8051f09265812b7e69df1d"
+ ],
+ "desc": "[B7 Tatooine Colony] GX-8 Moisture Vaporator electromechanical condenser hum, slow piston/shutter cycle &amp; sparse realistic metallic tank drops (Pass 12 new, 8.1/10 blind).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Work_MoistureVaporator",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "8~42",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

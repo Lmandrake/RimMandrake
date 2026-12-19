@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d0a4cbd08e3dafc3763ae5238ffcd628887479f7c31bb411e7bd25bade0060ae"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_ATSTsteppy",
+ "kind": "loop",
+ "lock": [
+  "d0a4cbd08e3dafc3763ae5238ffcd628887479f7c31bb411e7bd25bade0060ae"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

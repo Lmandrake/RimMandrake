@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b08295e4ef280172c8663cff12eae524f97aecf96d15da46276d4132e5430c00"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_Jellypot_Call",
+ "kind": "oneshot",
+ "lock": [
+  "b08295e4ef280172c8663cff12eae524f97aecf96d15da46276d4132e5430c00"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

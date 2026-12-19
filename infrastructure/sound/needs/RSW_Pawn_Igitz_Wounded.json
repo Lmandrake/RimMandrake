@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "40835ba0846720a3e6e3fa9ccd51a23b2904a97dfd87d84314c79d3a0843b386"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Igitz_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "40835ba0846720a3e6e3fa9ccd51a23b2904a97dfd87d84314c79d3a0843b386"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b26fd1996bc69d4dfc6fff7e42140d6b25a2e016d13e86fbf7c439e0de4f53c6"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_hovertankheavy_moving",
+ "kind": "loop",
+ "lock": [
+  "b26fd1996bc69d4dfc6fff7e42140d6b25a2e016d13e86fbf7c439e0de4f53c6"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

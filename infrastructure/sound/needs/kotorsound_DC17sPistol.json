@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "1a5f1f4871ae75722340d07c66d545026c2ada82b8b1b3cc6669245c0aae9691"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_DC17sPistol",
+ "kind": "oneshot",
+ "lock": [
+  "1a5f1f4871ae75722340d07c66d545026c2ada82b8b1b3cc6669245c0aae9691"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

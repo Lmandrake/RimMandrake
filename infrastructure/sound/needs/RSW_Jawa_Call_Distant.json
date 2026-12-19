@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "2f150896c4594884e47ef92176ce4b0e11c9adaca4905fb4d89fd987a717919c",
+  "addb90d60278ca87c9074b3b63507bdbcadde60fdb7d7b0981de8ffe817cbae0",
+  "f62e157fca537f91c004b670b011dccb9b2d97516cfd6753b68844b19a1860a0"
+ ],
+ "desc": "[B3 Jawa] Distant Jawa calls echoing across desert dunes.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Call_Distant",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "15~70",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7799f57281d84c39a26501771d2680e8b0524454cbb66aca30c333c37cbaf6cf"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_EnergySpider_Death",
+ "kind": "oneshot",
+ "lock": [
+  "7799f57281d84c39a26501771d2680e8b0524454cbb66aca30c333c37cbaf6cf"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Building/VoidNode/VoidNode_Ambience_Loop_A"
+ ],
+ "desc": "",
+ "family": "lanterndeeps",
+ "home": "hand",
+ "id": "RM_DeepChorus",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Building/VoidNode/VoidNode_Ambience_Loop_A"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_DeepAmbience.xml plays these"
+ },
+ "mod": "src/RimMandrake/LanternDeeps",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

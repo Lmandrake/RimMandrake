@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "2143a5dbda802479a5690a4b8e0278dc037b40686acea34efab19138435959e3",
+  "2a0f6c06af6f327d5c040292ec976f6840a5372a3835aaa617609dbb430af119",
+  "2ea897adfe2deb7e595187a062864ff142cd10dd806c4f424cc8e3e2a319ac9f",
+  "473a7eb2e3854b879277f1e9a5233b4331c6f83b689acfff0dfd6faf2915ffec",
+  "6c5d8f083c9461e3b8261a358381cfb89edccb3a25d09e009a8c67420479bff7",
+  "a98e0ea7cd891742ebb39cb0d7ff9a522a6ebc90409f4f8b18a32ac1e36181f7",
+  "b5e1ea3f988d698c5851feb34c0ccf78120823f94c4c8d73396807ac51b0fcbc",
+  "fb5c70e84f05a49d72509af05dd422f7aaefbbd614ad01d25292f9a90d450735"
+ ],
+ "desc": "pain (also the ion-stun stutter): R2 and BB-8 style whistles, ring-mod chirps, 35-55 Hz burbles (Astromech, R-8009, 3C, IT)",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Astromech_Pain",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

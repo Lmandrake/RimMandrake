@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "73887ab2abfac5ceef593165ea3b93e1b5b604d91aea09caf343376e16e6631e"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Scurrier_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "73887ab2abfac5ceef593165ea3b93e1b5b604d91aea09caf343376e16e6631e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

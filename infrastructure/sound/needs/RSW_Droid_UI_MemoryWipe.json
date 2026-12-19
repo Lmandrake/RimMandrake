@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "11faddcd71159afea11249c6333b17fa944fec68174331f7262625d5595edcb3",
+  "3a3909b6014519241e90ac6902cbe9ccd19637c54cec04f225beea291ca0bf14"
+ ],
+ "desc": "[B1/B9 UI] Droid memory wipe sweeping erase &amp; blown-speaker vocoder glitch settle (2 takes).",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_UI_MemoryWipe",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "1",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

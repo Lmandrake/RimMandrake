@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "c0cd0e6be9a270a311986d78f463bc2670b64a2f0595894f29651bc6acdbfeb6"
+ ],
+ "desc": "[B6 Weather] Dry stinging SW_DrySandstorm weather ambient loop. [replaces RSW_SW_DrySandstorm ambient]",
+ "family": "ambience",
+ "home": "roster",
+ "id": "Weather_DrySandstorm_Amb",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

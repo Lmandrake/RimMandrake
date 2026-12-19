@@ -1,0 +1,20 @@
+{
+ "cands": [
+  "09a5b89fde21d873058bc32bbb81cc35f71a932faf57001b034e55ae566412c9",
+  "465b4ca4d4f2bca183a1f8968d6a8072b4023df3c1928184bbc333c14b78873d",
+  "9bc6fb0821c0b15012554a7f4d3ac1cb40f44d319545d62b9378758532ca7014",
+  "f7564ded43d34f0ce5a13be77c4c1c7eff7dc992ff4b6daad9c0c7280961ef84"
+ ],
+ "desc": "angry and combat: MSE-6: two harmonic stacks, quack-barks",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Mouse_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

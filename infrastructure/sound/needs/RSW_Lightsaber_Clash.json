@@ -1,0 +1,31 @@
+{
+ "cands": [
+  "84f8a5ca0d6c7f974e9a7129f27b04c74b2baed6a2f3f54ec48949588c421aa0",
+  "b50c7ad6ccc949af6e7b9c1e10704f21b6f80822578cf866988294ce7b87f4f3",
+  "cc80ed29a38ad3de3da7d57b2f8380d67ce352707d418e922b30755867259e19"
+ ],
+ "desc": "[B8 Combat] Lightsaber blade-lock explosive arc impact &amp; carbon-arc sizzle.",
+ "family": "weapon",
+ "home": "roster",
+ "id": "RSW_Lightsaber_Clash",
+ "kind": "oneshot",
+ "lock": [
+  "84f8a5ca0d6c7f974e9a7129f27b04c74b2baed6a2f3f54ec48949588c421aa0",
+  "cc80ed29a38ad3de3da7d57b2f8380d67ce352707d418e922b30755867259e19"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:50:03-0800",
+  "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
+  "why": "the owned original that plays as kotorsound_lightsaber_hithard in Armoury, used as-is"
+ },
+ "mod": "",
+ "params": {
+  "distRange": "12~55",
+  "maxSimultaneous": "4",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

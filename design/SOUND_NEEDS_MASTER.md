@@ -1,5 +1,9 @@
 # Sound needs: the master list (2026-12-17)
 
+The live record of every need, its candidate samples and its locked official sound is now the sound roster
+(`./sound ls`, `./sound page`; `design/specs/2026-12-19-sound-roster/boundary.md`), seeded 2026-12-19 from this page,
+our mods' SoundDefs and the generator runs. This page stays as the 2026-12-17 inventory and its reasons.
+
 The owner asked on 2026-12-17: "make one big master sounds need document please and save it in the design docs area as a
 markdown", and then: "That sound spec doc should also take inventory of the sounds the game and these mods already
 come with".

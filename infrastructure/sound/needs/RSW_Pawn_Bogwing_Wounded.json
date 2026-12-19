@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c0810ee08116cfd1cee7cce092e34b36ba3f0f8080f074c788dcb10c97ddd4db"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Bogwing_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "c0810ee08116cfd1cee7cce092e34b36ba3f0f8080f074c788dcb10c97ddd4db"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

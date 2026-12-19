@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6f982e209befcf15a44a547a9ac15bead8099683f80cea67a021b5b06b88dc16"
+ ],
+ "desc": "[B3 Jawa] Jawa heavy combat wound cry.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Combat_PainHeavy",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

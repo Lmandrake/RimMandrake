@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ca119c73a225686c148afa93ff508f73344ae1bc97485dd67a7a3a74c8e2f2b5"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Yobshrimp_Call",
+ "kind": "oneshot",
+ "lock": [
+  "ca119c73a225686c148afa93ff508f73344ae1bc97485dd67a7a3a74c8e2f2b5"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

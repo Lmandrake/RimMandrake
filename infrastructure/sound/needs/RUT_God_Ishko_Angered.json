@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "9dd55ee16c4af2cf51d3bcc427ffc12d7ccb2e97f3341e07f0eb61ff8593209e"
+ ],
+ "desc": "[B2 Gods] Ishko (the Unmaskable — dark stillness, being watched) — angered state loop.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_God_Ishko_Angered",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "1.5",
+  "sustainFadeoutTime": "1.8",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

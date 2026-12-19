@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "32c74bf0470e021c68edbf8f150a83eae72036c409f063e949cc147781a8aae5"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Katarn_Call",
+ "kind": "oneshot",
+ "lock": [
+  "32c74bf0470e021c68edbf8f150a83eae72036c409f063e949cc147781a8aae5"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

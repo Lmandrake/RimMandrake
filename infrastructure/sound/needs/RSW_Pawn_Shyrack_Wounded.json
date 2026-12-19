@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c0ea440723e93b1a18dc17e2586732d364bf1030027878d4242c0d2262a97b23"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Shyrack_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "c0ea440723e93b1a18dc17e2586732d364bf1030027878d4242c0d2262a97b23"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

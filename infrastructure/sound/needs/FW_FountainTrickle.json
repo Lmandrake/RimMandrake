@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "52a4e7c62261511818a78f06a279d22068c5f75a015d9f513631f718be0119b9"
+ ],
+ "desc": "[B7 FlowWorks] FlowWorks fountain clustered wet splash trickle loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "FW_FountainTrickle",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/FlowWorks",
+ "params": {
+  "distRange": "6~30",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

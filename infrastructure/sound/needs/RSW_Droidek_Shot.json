@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "dd9421bd518184ccc697910172c04e92ddf7fe508d6b6f7e8ff3ac6959e6fc7f"
+ ],
+ "desc": "",
+ "family": "droid",
+ "home": "hand",
+ "id": "RSW_Droidek_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "dd9421bd518184ccc697910172c04e92ddf7fe508d6b6f7e8ff3ac6959e6fc7f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "cef7b3b43f4a5bfb4114928b4f19379ec0cd62716f4d0ff5b40a9f3b5fc64070"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Blurrg_Death",
+ "kind": "oneshot",
+ "lock": [
+  "cef7b3b43f4a5bfb4114928b4f19379ec0cd62716f4d0ff5b40a9f3b5fc64070"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

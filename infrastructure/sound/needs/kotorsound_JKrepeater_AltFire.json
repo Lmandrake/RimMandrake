@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "29526484a24a600efd665c5d41350adf9151a90ba2bc9a6d28d41856f41b0cbf"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_JKrepeater_AltFire",
+ "kind": "oneshot",
+ "lock": [
+  "29526484a24a600efd665c5d41350adf9151a90ba2bc9a6d28d41856f41b0cbf"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

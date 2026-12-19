@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Interact/Work/Scanner/LongRangeMineral/ScannerLongRangeMineral_Ambience_Start"
+ ],
+ "desc": "PLACEHOLDER AUDIO: vanilla long-range mineral scanner start/stop clips pitched; authored ping owed.",
+ "family": "therot",
+ "home": "hand",
+ "id": "RM_CorePing",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:clip:Interact/Work/Scanner/LongRangeMineral/ScannerLongRangeMineral_Ambience_Start"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/ThingDefs_Buildings/RM_SwallowedDriveCore.xml plays these"
+ },
+ "mod": "src/RimMandrake/TheRot",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "d42199abc41bfc539d4793719dca08e60d24f5667c2d424cad2b2ada2fea8fb7",
+  "ddf8426b3d1ae231b4d78111b52613fe57f60d6790acd8bf8ea87a7b376d0d14"
+ ],
+ "desc": "happy / social positive: GNK: the gonk honk, baritone formant, power-cell thrum",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Gonk_Happy",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

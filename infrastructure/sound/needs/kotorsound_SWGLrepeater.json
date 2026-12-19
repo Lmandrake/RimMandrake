@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "dc09c9486ab82c742d2f92275510a7974a3d573ea12538e5c4390ce8b1a703a2"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_SWGLrepeater",
+ "kind": "oneshot",
+ "lock": [
+  "dc09c9486ab82c742d2f92275510a7974a3d573ea12538e5c4390ce8b1a703a2"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

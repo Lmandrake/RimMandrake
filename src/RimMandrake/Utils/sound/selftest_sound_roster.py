@@ -28,7 +28,7 @@ HAND_XML = """<?xml version="1.0" encoding="utf-8"?>
   <SoundDef>
     <defName>RT_Hand_Call</defName>
     <context>MapOnly</context>
-    <subSounds><li><grains><li Class="AudioGrain_Clip"><clipPath>Hand/CALL_A</clipPath></li></grains>
+    <subSounds><li><grains><li Class="AudioGrain_clip"><clipPath>Hand/CALL_A</clipPath></li></grains>
       <volumeRange><min>25</min><max>30</max></volumeRange></li></subSounds>
   </SoundDef>
   <SoundDef>

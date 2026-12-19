@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b0616a5674dafdbfd63f41352c7112fecc822bd5f97792ea315289cdcba5f72f"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_starfighter_malfunction",
+ "kind": "oneshot",
+ "lock": [
+  "b0616a5674dafdbfd63f41352c7112fecc822bd5f97792ea315289cdcba5f72f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

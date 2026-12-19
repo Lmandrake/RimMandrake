@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "94c1bb91d0e26dae682a1c71a0f335c313ac2511c48b3a6e59140970c33d3541"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_protorp2",
+ "kind": "oneshot",
+ "lock": [
+  "94c1bb91d0e26dae682a1c71a0f335c313ac2511c48b3a6e59140970c33d3541"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

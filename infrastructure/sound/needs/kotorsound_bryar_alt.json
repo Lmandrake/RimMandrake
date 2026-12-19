@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "cefacfa210fa9e068fd84fd02061bbabc50826da2cd91ab17752fe957b10e711"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_bryar_alt",
+ "kind": "oneshot",
+ "lock": [
+  "cefacfa210fa9e068fd84fd02061bbabc50826da2cd91ab17752fe957b10e711"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

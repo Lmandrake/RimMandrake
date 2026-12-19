@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4b63b8997c1c7f9c077622ab7f9d8e84968e76859cc3b58ac52251c62e5d1832"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Tooke_Death",
+ "kind": "oneshot",
+ "lock": [
+  "4b63b8997c1c7f9c077622ab7f9d8e84968e76859cc3b58ac52251c62e5d1832"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

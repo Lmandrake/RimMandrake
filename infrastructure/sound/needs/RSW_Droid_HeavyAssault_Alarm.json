@@ -1,0 +1,15 @@
+{
+ "cands": [],
+ "desc": "warning and alarm: Droideka, Destroyer, Assault, Sentinel, LR-57: sub-bass servo groan, target-lock ping",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_HeavyAssault_Alarm",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

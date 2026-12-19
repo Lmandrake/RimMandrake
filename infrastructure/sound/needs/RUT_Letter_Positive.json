@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "e92c146982fdd9c7c82382d0f72ed5ce6da11fea2f37745af3f4877169daf935"
+ ],
+ "desc": "[B9 Letters] Positive event letter — warm cast-bronze desert chime.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_Letter_Positive",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

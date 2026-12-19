@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c8907658642d59271869208c6d7b152b6c7be5ada04da63038828ee54daaa0f4"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_PekoPeko_Death",
+ "kind": "oneshot",
+ "lock": [
+  "c8907658642d59271869208c6d7b152b6c7be5ada04da63038828ee54daaa0f4"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

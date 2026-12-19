@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c5d4dc727b9af53b55f012c9747a86618a3fa3e71681bdb9e6e419ed653c8c0c"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_MossBeetle_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "c5d4dc727b9af53b55f012c9747a86618a3fa3e71681bdb9e6e419ed653c8c0c"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

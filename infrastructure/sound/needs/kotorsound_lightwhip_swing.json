@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "212a92de421764712f268eda6f90e11b3c4b124b4d542c6622a2a94d9b99b412",
+  "5cb2ec5b70b40796819addd24c32e4373106bed291349ad237f4b61c0ee51afc",
+  "681d062497b2234ba813ef5d1d55cb2cb66c9272e0985293986b8f2176eeaed4",
+  "6e32da4c95e0b72ec0de68a9e0f827818450a7e25c70902913b70227354cd0ca",
+  "9916ad61506ace0946aef7b593c3895b9c9a6ddefc1d0ea14ec2dff8fd4312e7"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_lightwhip_swing",
+ "kind": "oneshot",
+ "lock": [
+  "212a92de421764712f268eda6f90e11b3c4b124b4d542c6622a2a94d9b99b412",
+  "5cb2ec5b70b40796819addd24c32e4373106bed291349ad237f4b61c0ee51afc",
+  "681d062497b2234ba813ef5d1d55cb2cb66c9272e0985293986b8f2176eeaed4",
+  "6e32da4c95e0b72ec0de68a9e0f827818450a7e25c70902913b70227354cd0ca",
+  "9916ad61506ace0946aef7b593c3895b9c9a6ddefc1d0ea14ec2dff8fd4312e7"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:22-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Lightsaber.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

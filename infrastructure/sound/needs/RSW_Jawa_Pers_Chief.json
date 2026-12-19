@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "1394961882030fcacfb97a90fd183c8b60b2e9ac6372bdabbf6feb717d2722ba",
+  "143d4d8f7cc1d81a627417bed0ac14544f7f79457724143df067da081dc049b6",
+  "8f531c8d6ee1028e3c693240d30fb2d4bd56e3baad2e1b6ca885089f6d20f0c4",
+  "aef51c05b0f53028a2582c789ae9b9e60983fe348d3dbc44cbb847dafb2b93f0"
+ ],
+ "desc": "[B3 Jawa] Bossy chief Jawa personality lines.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Pers_Chief",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~42",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

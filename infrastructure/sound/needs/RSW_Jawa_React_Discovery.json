@@ -1,0 +1,27 @@
+{
+ "cands": [
+  "19faf8d3eb61aae085164f061ac398c937737acf67b514aff04aa20092e92d8d",
+  "206afaa6a74369d21399c8bc83ae1b8b7b8311b91f2355ae9ab1eaea0bfb9051",
+  "2db7cc5d10d25b46045194683bbc0a13e06b9cda4ef1c7d835852d4c7a739e9c",
+  "a3fbf8ee7eb3840451f32aa164a71e8d378fc5f37a7a1264fffef7bb54e620d1",
+  "a48efb5da52308f830f16ce1a060f910a619ad4b218b13e126eeae4aea730c2b",
+  "ce65a1c732df2d3b98f67fa96bf34a5a695493bff75f9691502e41d850934a4d"
+ ],
+ "desc": "[B3 Jawa] Excited scavenger discovery reaction (Pass 5 rebuilt)",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_React_Discovery",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.94~1.06",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9379476c1c4d1ca0893d79533f36245aaf37beca662b0d67eee3f3ec306fab53"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gorg_Death",
+ "kind": "oneshot",
+ "lock": [
+  "9379476c1c4d1ca0893d79533f36245aaf37beca662b0d67eee3f3ec306fab53"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f5e3446467b200d4b7938e6ee39319634bd859c6b552e01961fed30c1696f44a"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Kreetle_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "f5e3446467b200d4b7938e6ee39319634bd859c6b552e01961fed30c1696f44a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "5d42d00566590ecd214309934b2275470f6fdd6d0eeea3b6a3acea0ce2ef743a"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Acklay_Death",
+ "kind": "oneshot",
+ "lock": [
+  "5d42d00566590ecd214309934b2275470f6fdd6d0eeea3b6a3acea0ce2ef743a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

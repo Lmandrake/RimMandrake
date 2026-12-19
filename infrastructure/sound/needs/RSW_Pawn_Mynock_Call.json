@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e426d64d6ba621fbb86272a282e6a8eb70fc884bb1710910ece437eca4b751c4"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Mynock_Call",
+ "kind": "oneshot",
+ "lock": [
+  "e426d64d6ba621fbb86272a282e6a8eb70fc884bb1710910ece437eca4b751c4"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

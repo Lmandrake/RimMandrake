@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "76cdfcb72c95fae274ae2783323a6c841e6b1ffd61f3d97927279e8dd5989c66",
+  "82571408c223db36f676efe1eacea47f9a9373cac1568332781278a597f5fd45"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_CanCell_Call",
+ "kind": "oneshot",
+ "lock": [
+  "82571408c223db36f676efe1eacea47f9a9373cac1568332781278a597f5fd45"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

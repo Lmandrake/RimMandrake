@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "39455f5777963cc1ea32a9209fb347c34452c8f83fea2a8daf27ce6ac19472db"
+ ],
+ "desc": "[B4 Sleeping Ice] Zhissa collapsing ice-creature death.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Zhissa_Death",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~75",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

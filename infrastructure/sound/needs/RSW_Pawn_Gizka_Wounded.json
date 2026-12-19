@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0e541f6b6e71b0fc1d1429aa99bdb6c07ee98e123ee660ee895f8ff655e1204a"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gizka_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "0e541f6b6e71b0fc1d1429aa99bdb6c07ee98e123ee660ee895f8ff655e1204a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

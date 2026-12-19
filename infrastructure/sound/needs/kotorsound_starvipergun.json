@@ -1,0 +1,26 @@
+{
+ "cands": [
+  "73ba85c434c201dc49271db2015a2a3168afd29ed170240c01447b0cf4dc7afd",
+  "bbd28adf1aa273ea0688c03389e2561a9af36dd1eb7a705d149c816d2a7ddf6b",
+  "cf6f0ced3372d9e219eca856ac4d2ff1851e254f015d654288773e0dc4853964"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_starvipergun",
+ "kind": "oneshot",
+ "lock": [
+  "73ba85c434c201dc49271db2015a2a3168afd29ed170240c01447b0cf4dc7afd",
+  "bbd28adf1aa273ea0688c03389e2561a9af36dd1eb7a705d149c816d2a7ddf6b",
+  "cf6f0ced3372d9e219eca856ac4d2ff1851e254f015d654288773e0dc4853964"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

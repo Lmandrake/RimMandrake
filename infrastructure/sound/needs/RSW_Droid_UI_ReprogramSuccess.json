@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "ce056daea6ee47b6fda90bdf3c02c7073ca7b9f323524fe3ce46ef4c1f705118"
+ ],
+ "desc": "[B9 UI] Droid reprogram success telemetry ticks into warm cast-bronze fifth.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_UI_ReprogramSuccess",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

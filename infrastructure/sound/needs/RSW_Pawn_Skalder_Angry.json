@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ecd873395842375ef4e97ae2ecc8815b488cdfe7597ee1198986149cac13977c"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Skalder_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "ecd873395842375ef4e97ae2ecc8815b488cdfe7597ee1198986149cac13977c"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

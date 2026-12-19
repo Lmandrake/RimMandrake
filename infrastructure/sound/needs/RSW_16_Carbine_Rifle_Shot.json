@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "1f848b0a9852a83cff4902004f1d4599b8f4f25a5b56015afeaf7664b18996eb"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_16_Carbine_Rifle_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "1f848b0a9852a83cff4902004f1d4599b8f4f25a5b56015afeaf7664b18996eb"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

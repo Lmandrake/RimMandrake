@@ -1,0 +1,28 @@
+{
+ "cands": [
+  "041a16471fd2df3fbad7560519d0c4d2d0d4479df86c2461c9cf8785435bea72",
+  "40f8cd12a0baeeb679dca5d3e87e7bbfc8eb0f6b40d5af49bcc9482cf52153f7",
+  "550bad072e7e3b4a22f5d46c91d1f39068c1307e4fb9db0714412bf8e270c165",
+  "70f9e75554a3873bbd90424bd29e72449df44b7c2c4f5ae0536466e95c51f433"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_RT97Crepeater",
+ "kind": "oneshot",
+ "lock": [
+  "041a16471fd2df3fbad7560519d0c4d2d0d4479df86c2461c9cf8785435bea72",
+  "40f8cd12a0baeeb679dca5d3e87e7bbfc8eb0f6b40d5af49bcc9482cf52153f7",
+  "550bad072e7e3b4a22f5d46c91d1f39068c1307e4fb9db0714412bf8e270c165",
+  "70f9e75554a3873bbd90424bd29e72449df44b7c2c4f5ae0536466e95c51f433"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

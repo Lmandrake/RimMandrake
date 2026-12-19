@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "a51d9af0c30cc6954afc0fd9a666ba5aa6000e0b2693387831482efca2967143"
+ ],
+ "desc": "[B6 Condition] Forge Pulse / Settling subterranean tectonic basalt quake &amp; rock-strata grind.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Cond_ForgePulse",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "1",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "80~90"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

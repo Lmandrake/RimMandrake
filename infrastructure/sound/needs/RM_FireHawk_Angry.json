@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "1e5a675fc7b789c810ed3a10009e1e945c3f1a41adb99413c5ffffed805a38df"
+ ],
+ "desc": "[B4 Pyrelands] Fire-Hawk aggressive scorching shriek.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_FireHawk_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "14~65",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

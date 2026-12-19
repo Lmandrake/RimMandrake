@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "185440de19be2fe2b32abae11df1c9205893a4e25579c6b0a9e4ccf8328b6b7b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Taozin_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "185440de19be2fe2b32abae11df1c9205893a4e25579c6b0a9e4ccf8328b6b7b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

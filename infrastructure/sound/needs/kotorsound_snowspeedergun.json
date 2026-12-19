@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "17dcd5d7ad066af0501d04909e036e507bbb8e32d8636d926b725286a0bcb6f6"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_snowspeedergun",
+ "kind": "oneshot",
+ "lock": [
+  "17dcd5d7ad066af0501d04909e036e507bbb8e32d8636d926b725286a0bcb6f6"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

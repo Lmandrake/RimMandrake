@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0ee4eceb195617d1374121ba6c62a9388102e6d5418a693e4290c223598707ad"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_reloadlauncher",
+ "kind": "oneshot",
+ "lock": [
+  "0ee4eceb195617d1374121ba6c62a9388102e6d5418a693e4290c223598707ad"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

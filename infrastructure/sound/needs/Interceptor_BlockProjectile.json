@@ -1,0 +1,15 @@
+{
+ "cands": [],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "Interceptor_BlockProjectile",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

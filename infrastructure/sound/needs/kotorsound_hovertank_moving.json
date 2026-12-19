@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d02b5529653129208194c1fc0d109f27b1296c01cab8b85153b5821464c2bd5e"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_hovertank_moving",
+ "kind": "loop",
+ "lock": [
+  "d02b5529653129208194c1fc0d109f27b1296c01cab8b85153b5821464c2bd5e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

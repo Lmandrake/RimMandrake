@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2e82243c5796187890fcd9e5cff646455a9c5e7e38ce92c1d4f72f9e8c6f3680"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Skalder_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "2e82243c5796187890fcd9e5cff646455a9c5e7e38ce92c1d4f72f9e8c6f3680"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

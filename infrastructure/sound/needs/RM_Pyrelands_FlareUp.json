@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c12bb6f26802ac348601763c39f6d25689153bf40ee3226f0a92a3f283a7a2c7"
+ ],
+ "desc": "[B4 Pyrelands] Pyrelands sudden wildfire flare-up whoosh.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Pyrelands_FlareUp",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/Pyrelands",
+ "params": {
+  "distRange": "16~75",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

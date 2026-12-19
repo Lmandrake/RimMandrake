@@ -1,0 +1,34 @@
+{
+ "cands": [
+  "6f74fbe697d8e1793b6498542a8e8a2c1a325ab3aac9d1fb5364e914b8457fcf",
+  "7b1952ae5d46f4e8a5db09f39ae88e70b22c857028495a1d4650a019008f1460",
+  "86377d38aa1e0f06a79b4254d218cd08acdf8d8679bd555600e88fb5b6976383",
+  "98cf48508c5f79f601b3f1d17d60d8045a59211814a23c552c3ec9d1f84cf8ef",
+  "a8a3af8dbd5a1a1c08ea5f3b168f1b0c411fc2baa13e8e51475716bb183242fc",
+  "c74bbb6a2061205e460666d3c3ae4e87d7f65e86f7ded94da777535ce0e88e53",
+  "c8e692188ebecac23e7fbc47af0baad5c4609d366731dbc458daf53f1f0f1874"
+ ],
+ "desc": "[B8 Combat] E-11 / DLT-19 blaster rifle shot with fierce crack &amp; 5 Pass 5 variety takes.",
+ "family": "weapon",
+ "home": "roster",
+ "id": "RSW_Blaster_Rifle",
+ "kind": "oneshot",
+ "lock": [
+  "7b1952ae5d46f4e8a5db09f39ae88e70b22c857028495a1d4650a019008f1460"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:50:03-0800",
+  "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
+  "why": "the owned original that plays as kotorsound_rifle in Armoury, used as-is"
+ },
+ "mod": "",
+ "params": {
+  "distRange": "18~85",
+  "maxSimultaneous": "6",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

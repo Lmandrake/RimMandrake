@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f6808408153539cac62e70c695b613d6bbd3f763585f059687c32861d5c12afa"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Ability_SwarmCall",
+ "kind": "oneshot",
+ "lock": [
+  "f6808408153539cac62e70c695b613d6bbd3f763585f059687c32861d5c12afa"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

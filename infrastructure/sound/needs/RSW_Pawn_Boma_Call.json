@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ba32d10452bb9d93bdd142afa4a85341244d4433193635cd83ed918ad58393ff"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Boma_Call",
+ "kind": "oneshot",
+ "lock": [
+  "ba32d10452bb9d93bdd142afa4a85341244d4433193635cd83ed918ad58393ff"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

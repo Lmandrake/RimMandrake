@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "84f8a5ca0d6c7f974e9a7129f27b04c74b2baed6a2f3f54ec48949588c421aa0",
+  "cc80ed29a38ad3de3da7d57b2f8380d67ce352707d418e922b30755867259e19"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_lightsaber_hithard",
+ "kind": "oneshot",
+ "lock": [
+  "84f8a5ca0d6c7f974e9a7129f27b04c74b2baed6a2f3f54ec48949588c421aa0",
+  "cc80ed29a38ad3de3da7d57b2f8380d67ce352707d418e922b30755867259e19"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Lightsaber.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

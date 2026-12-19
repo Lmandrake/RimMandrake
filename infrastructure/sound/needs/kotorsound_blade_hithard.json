@@ -1,0 +1,26 @@
+{
+ "cands": [
+  "79c896ad05b98c16507de5abac1bc1d711250532c0ab9663f2ce204c1b2c0558",
+  "9ebe402f5d4e8b17c6f84ebcde11f1aeeae39dd73c14bceae30142c0f058ede0",
+  "b931d92cff2153d82fea6d97a6e0d252af69023541b4c3ca2c484e6821d0b4bf"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_blade_hithard",
+ "kind": "oneshot",
+ "lock": [
+  "79c896ad05b98c16507de5abac1bc1d711250532c0ab9663f2ce204c1b2c0558",
+  "9ebe402f5d4e8b17c6f84ebcde11f1aeeae39dd73c14bceae30142c0f058ede0",
+  "b931d92cff2153d82fea6d97a6e0d252af69023541b4c3ca2c484e6821d0b4bf"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Melee.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0be94103296af72d7cf4fe385dc83bd1420ee582434b2afb27215348c36f9ab0"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Thranta_Call",
+ "kind": "oneshot",
+ "lock": [
+  "0be94103296af72d7cf4fe385dc83bd1420ee582434b2afb27215348c36f9ab0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

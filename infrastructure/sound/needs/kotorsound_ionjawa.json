@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a23e89d620ff7deb43d55bccfc64242d1384c751dfe19a6a9950712c78986dba"
+ ],
+ "desc": "",
+ "family": "jawa",
+ "home": "hand",
+ "id": "kotorsound_ionjawa",
+ "kind": "oneshot",
+ "lock": [
+  "a23e89d620ff7deb43d55bccfc64242d1384c751dfe19a6a9950712c78986dba"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Special.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

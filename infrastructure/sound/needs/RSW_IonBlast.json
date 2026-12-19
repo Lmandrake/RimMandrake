@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6207c1adf90842ef195c36a8af4f94cf3d34b71587f502ba94dcadddc4157b15"
+ ],
+ "desc": "[B8 Combat] Ion cannon / grenade discharge blast.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_IonBlast",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~80",
+  "maxSimultaneous": "4",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

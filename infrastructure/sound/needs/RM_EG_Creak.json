@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:folder:Interact/Work/Construct/Trees/Tree_Chop"
+ ],
+ "desc": "EXPLOSIVE_PLANT_GROWTH_1 — the sound half of the tell ladder and the tops.\n    No new audio: vanilla's own tree clip folders (verified via RimSage against\n    SoundDefs Harvest_Tree / Harvest_Tree_Finish: Interact/Work/Construct/Trees/\n    Tree_Chop and Tree_Felled), re-pitched. The creak is low and",
+ "family": "explosivegrowth",
+ "home": "hand",
+ "id": "RM_EG_Creak",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Interact/Work/Construct/Trees/Tree_Chop"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_ExplosiveGrowth_Sounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/ExplosiveGrowth",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

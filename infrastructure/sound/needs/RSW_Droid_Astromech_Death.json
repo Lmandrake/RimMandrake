@@ -1,0 +1,20 @@
+{
+ "cands": [
+  "4d42e952bc14cc5a4afa8ba1d10b2f367a4a0914236c6e2f76ea35894da06bbd",
+  "576df0ff5f3176748903e5a1cbabc9ff6cf38df0e9897b750649a5575b4d94ae",
+  "8499cae8fe008f8bda89e1578010c4a1bdc89c1bfbab8349ad4543613cc55171",
+  "e66301e1f8c33247816703cea41134c7c253d77dfc40761375357ef2355599bd"
+ ],
+ "desc": "death and shutdown: R2 and BB-8 style whistles, ring-mod chirps, 35-55 Hz burbles (Astromech, R-8009, 3C, IT)",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Astromech_Death",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

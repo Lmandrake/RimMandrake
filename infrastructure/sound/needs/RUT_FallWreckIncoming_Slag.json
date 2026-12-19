@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "8f7cf0eafae79e2666a73e8f17ae3085b22c7b0f74d3425c497c39a88d3c4c0e"
+ ],
+ "desc": "[B5 Wrecks] Viscous molten slag &amp; thermal crackle loop around fresh wreckage.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_FallWreckIncoming_Slag",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimUtinni/FallLineArrivals",
+ "params": {
+  "distRange": "10~45",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "73905dd1a33644ae7275054664e329b0531c188f89600f2a0c61553e25b5655d",
+  "d2faf93c1ced207145ec4c1d5ddd05d7cbb141b04a08c98f613ee0ad42f1688c"
+ ],
+ "desc": "happy / social positive: DUM pit, G2 repair, Junker: clipped nasal chatter, servo clank, Jawa frantic comic timing",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Pit_Happy",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

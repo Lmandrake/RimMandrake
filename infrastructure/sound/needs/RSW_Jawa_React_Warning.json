@@ -1,0 +1,27 @@
+{
+ "cands": [
+  "4868c5d8a64280889ebdf6ce70e4eb89fa2270e57e2372f26dcfd24de73a5ad5",
+  "6c5cadd9bd35e33a9c6362fd85e3b79e58e46d4c9f55d107450986b3fbfc6bde",
+  "7400d6664e47fd14a3a66b9d471416cf8bb50304017e617b3fc95fbb5f3fc32f",
+  "75a03f8419330efee867ef955a540d3d675a40dc07e60d66c87328967ae099d3",
+  "b5d199026183b34f964b1a3a8bdd4b46be0e2abc0982a9dd56aee9c8007cc172",
+  "db0065605c85c1b6e494bd36bce5355b57d63f42fe8497d3e1b04053d2a5ae71"
+ ],
+ "desc": "[B3 Jawa] Urgent Jawa danger warning bark (Pass 5 rebuilt)",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_React_Warning",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.94~1.06",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

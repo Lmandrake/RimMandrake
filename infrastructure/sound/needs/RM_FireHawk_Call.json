@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "ad85f209aa906ef931b815b7be03d3826f6e0aa7014248f2b7d5a611d03cc92e",
+  "ff768de07cc2574277386c70fc5a8ca6e5ee1c1a2a31605c147a98d70caec01a"
+ ],
+ "desc": "[B4 Pyrelands] Fire-Hawk chaotic dual-syrinx raptor call.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_FireHawk_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "14~65",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

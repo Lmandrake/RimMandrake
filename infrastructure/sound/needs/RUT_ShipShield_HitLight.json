@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "29d8b8329af898c6119bae37be02e350ec7b3a30b3d90c8e8f1b711a61af9d01"
+ ],
+ "desc": "[B5 Shield] Ship shield light deflecting HV arc impact.",
+ "family": "ship",
+ "home": "roster",
+ "id": "RUT_ShipShield_HitLight",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimUtinni/ShipShields",
+ "params": {
+  "distRange": "14~65",
+  "maxSimultaneous": "4",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

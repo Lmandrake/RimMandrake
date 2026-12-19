@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "68c7f51d0ef3ac001d7a5e85dd480127d416b483ff35f44ac9f7f1dcb7d98bae"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_LylekBaby_Call",
+ "kind": "oneshot",
+ "lock": [
+  "68c7f51d0ef3ac001d7a5e85dd480127d416b483ff35f44ac9f7f1dcb7d98bae"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:folder:Pawn/Animal/Melee_Small/Hit_Pawn"
+ ],
+ "desc": "",
+ "family": "therot",
+ "home": "hand",
+ "id": "RM_GutScrabbling",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Pawn/Animal/Melee_Small/Hit_Pawn"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_Hwelgrue.xml plays these"
+ },
+ "mod": "src/RimMandrake/TheRot",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

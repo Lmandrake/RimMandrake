@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ac07e988d24a9d224684c458b887a678ee05e434431ebadca09d4f9a8091b110"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Sarlacc_Eat",
+ "kind": "oneshot",
+ "lock": [
+  "ac07e988d24a9d224684c458b887a678ee05e434431ebadca09d4f9a8091b110"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

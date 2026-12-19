@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "42573a457e38c9c45a6201c3b025b3300a238e300295460d9c69e11a1d479216"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Warbird_Death",
+ "kind": "oneshot",
+ "lock": [
+  "42573a457e38c9c45a6201c3b025b3300a238e300295460d9c69e11a1d479216"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f25da6fe7e06fbea59d9bfc92317b17da85f2042de0b80cd18cf791e8112621d"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_empirepistol",
+ "kind": "oneshot",
+ "lock": [
+  "f25da6fe7e06fbea59d9bfc92317b17da85f2042de0b80cd18cf791e8112621d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

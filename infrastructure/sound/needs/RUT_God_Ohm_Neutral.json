@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "43cba3201c2581c7ab205f7f0783b92f5cefb56c9215ff395820a85db208561d"
+ ],
+ "desc": "[B2 Gods] Ohm (the All-Current — warm electric living machine) — neutral state loop.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_God_Ohm_Neutral",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "1.5",
+  "sustainFadeoutTime": "1.8",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

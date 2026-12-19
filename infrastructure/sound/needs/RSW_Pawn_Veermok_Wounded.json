@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "932e182a04cd180a60e793699997acc177baca53131b51e16052438a67f9ad19"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Veermok_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "932e182a04cd180a60e793699997acc177baca53131b51e16052438a67f9ad19"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

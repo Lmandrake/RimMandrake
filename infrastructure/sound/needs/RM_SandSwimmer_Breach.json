@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6ac8f106434e50441113ee156229bc4a42e338454d97c684712c181bed3d8a5b"
+ ],
+ "desc": "[B4 Stillsand] Sand-Swimmer concussive sand-eruption breach.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_SandSwimmer_Breach",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "20~95",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

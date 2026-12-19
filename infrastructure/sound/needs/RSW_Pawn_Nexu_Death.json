@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e4867189084dfe90ca986d488ed06931a64fb78c84cf7869d3421837d27c7865"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Nexu_Death",
+ "kind": "oneshot",
+ "lock": [
+  "e4867189084dfe90ca986d488ed06931a64fb78c84cf7869d3421837d27c7865"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

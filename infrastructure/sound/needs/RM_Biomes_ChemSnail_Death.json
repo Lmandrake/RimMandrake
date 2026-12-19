@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6fb1b8a442f5814713158e3923b1f3d64f80d29047036b6a657d562b72cb0281"
+ ],
+ "desc": "",
+ "family": "lanterndeeps",
+ "home": "hand",
+ "id": "RM_Biomes_ChemSnail_Death",
+ "kind": "oneshot",
+ "lock": [
+  "6fb1b8a442f5814713158e3923b1f3d64f80d29047036b6a657d562b72cb0281"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_LanternDeeps_Fauna_SoundDefs.xml plays these"
+ },
+ "mod": "src/RimMandrake/LanternDeeps",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

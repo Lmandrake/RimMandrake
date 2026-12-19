@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c537092f7b59e283cb4627dd1a45a24ecc4e6eda9199adceb878f6b4a8b8439a"
+ ],
+ "desc": "[B4 Twilight Sea] Niim submerged echolocation clicks into cetacean song.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Niim_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "14~65",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

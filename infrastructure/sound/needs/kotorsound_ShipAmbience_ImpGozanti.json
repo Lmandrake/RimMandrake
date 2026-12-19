@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "dccc3230c977ed0b8937e7ca316265d05934a2d917bbd71e28f8d1cfd22da642"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_ShipAmbience_ImpGozanti",
+ "kind": "loop",
+ "lock": [
+  "dccc3230c977ed0b8937e7ca316265d05934a2d917bbd71e28f8d1cfd22da642"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_ShipAmbience.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

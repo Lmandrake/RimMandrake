@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9f2860e39eee70b3a5d2e9ae49905b7b6a4625f64fc78d62007ed57e3c45caec"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Bogwing_Call",
+ "kind": "oneshot",
+ "lock": [
+  "9f2860e39eee70b3a5d2e9ae49905b7b6a4625f64fc78d62007ed57e3c45caec"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

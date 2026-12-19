@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9ca6004130df96a4edadaeb998c18611e52834b729ec54086cfa1c7cf382d0f2"
+ ],
+ "desc": "[B5 Ships] Gozanti / Imperial shuttle boarding-ramp latch, turbine spool &amp; thruster takeoff.",
+ "family": "ship",
+ "home": "roster",
+ "id": "RSW_Ship_Shuttle_Takeoff",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "24~120",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

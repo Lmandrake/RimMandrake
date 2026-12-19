@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "434424427d87e59376f186806775f325ac81c8b4444f38795b655c3e3087a40b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Vornskyr_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "434424427d87e59376f186806775f325ac81c8b4444f38795b655c3e3087a40b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b823955007c88e2fdec4a0dcb0122400ca9cd368a4a7deaaeb07ab18541e4417"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Ronto_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "b823955007c88e2fdec4a0dcb0122400ca9cd368a4a7deaaeb07ab18541e4417"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

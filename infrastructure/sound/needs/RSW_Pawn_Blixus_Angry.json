@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9943de51e1ca2955ecf1fc7c52260c5bfcd97e4247bff91e8fa464d3c6f524b9"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Blixus_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "9943de51e1ca2955ecf1fc7c52260c5bfcd97e4247bff91e8fa464d3c6f524b9"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

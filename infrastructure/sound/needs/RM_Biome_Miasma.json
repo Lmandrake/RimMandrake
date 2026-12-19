@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "b88a2ddf7920c51305a5a3a11fe97f32bf3e4122d8931d7d50ed2a0a56e8b16d"
+ ],
+ "desc": "[B4/B6 Biome] Miasma humid chitinous arthropod floor skitter bed.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Biome_Miasma",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/Miasma",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

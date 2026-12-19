@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "1cd82037bed728994cc47bdea5a1ab0993bf7db0eb5ab55e762ecb1bc7daf89d",
+  "527a418d2cf1848134e58919b777d37b32b77633b253dc66c1b41366346759f0"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_massdrivergun",
+ "kind": "oneshot",
+ "lock": [
+  "1cd82037bed728994cc47bdea5a1ab0993bf7db0eb5ab55e762ecb1bc7daf89d",
+  "527a418d2cf1848134e58919b777d37b32b77633b253dc66c1b41366346759f0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Cannons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

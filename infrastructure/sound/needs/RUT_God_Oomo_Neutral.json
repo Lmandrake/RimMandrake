@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "a04872c529b235df148cb80b5cd5475b682edc356896ee708f926941958fc8d8"
+ ],
+ "desc": "[B2 Gods] Oomo (the Unspilled — flowing cavern water &amp; bodily pulse) — neutral state loop.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_God_Oomo_Neutral",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "1.5",
+  "sustainFadeoutTime": "1.8",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

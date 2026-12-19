@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "90034714dee4d156cfaef4e3a7f0392ce3889a27b8eccbb4a82b6ccbdc9d5915"
+ ],
+ "desc": "[B1 Event] Scomp-link spinning data-spike shaft &amp; salvage telemetry hack loop.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_DataSpikeHack",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "distRange": "6~34",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

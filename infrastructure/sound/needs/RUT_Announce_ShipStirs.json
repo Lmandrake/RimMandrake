@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "6669ac7a875d8b53c5cd1cec6ce662b841f09fb947ec006817c50624bf561833"
+ ],
+ "desc": "[B9 Plot] GameComponent_ShipMemory.Reveal() — dormant ancient bronze vessel stirring.",
+ "family": "ship",
+ "home": "roster",
+ "id": "RUT_Announce_ShipStirs",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "1",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "68~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

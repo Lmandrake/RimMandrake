@@ -1,0 +1,26 @@
+{
+ "cands": [
+  "57868b8e9ae1678b15505bd9db020bc876c9f0a4d21a89e07c4b6598c5f5519e",
+  "d7329ad24b19262c570198893785600d1f67d9b72aa0388dddb7ccd5ef963dfd"
+ ],
+ "desc": "[B2 L2] Utinni vessel deep labouring bronze-lung breath loop.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_Breath_Heavy",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "0.99~1.01",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ae160f30524a8ad4b89222d33e68ae6500fd98f60964c4b76e50c895b3c9bede"
+ ],
+ "desc": "[B4 Wish] Ikee pet signature tiny, endearingly wrong sound.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_IkeePet_WrongSound",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "6~32",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

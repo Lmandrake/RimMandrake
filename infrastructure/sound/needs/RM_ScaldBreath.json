@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2abc1e26614b495b01d10b2a4737fe6532f3dbdd0d4e7209ba99316961075183"
+ ],
+ "desc": "SCALD_STEAM_WEATHER_DESIGN_1 step 9: \"the boil's breath\", the Scald's own steam loop, replacing the borrowed\n  Ambient_Wind_Fog on RM_ScaldSteam. A copy of that vanilla def (same sustainer shape, same fade with music and\n  camera altitude) with our clip. The clip is synthesised: src/RimMandrake/Util",
+ "family": "terminalbiomes",
+ "home": "hand",
+ "id": "RM_ScaldBreath",
+ "kind": "loop",
+ "lock": [
+  "2abc1e26614b495b01d10b2a4737fe6532f3dbdd0d4e7209ba99316961075183"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_ScaldBreath.xml plays these"
+ },
+ "mod": "src/RimMandrake/TerminalBiomes",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

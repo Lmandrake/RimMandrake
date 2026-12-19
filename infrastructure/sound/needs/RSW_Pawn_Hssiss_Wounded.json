@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "200fbe77810ef635e8411faa927874e17eb550350b416425e00ae6cdcb122131"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Hssiss_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "200fbe77810ef635e8411faa927874e17eb550350b416425e00ae6cdcb122131"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

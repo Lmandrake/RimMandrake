@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2d88df51a0278acb7935cd14f16c34eb2811c72892ade7e17dd6c0c081f2a17c"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Fambaa_Call",
+ "kind": "oneshot",
+ "lock": [
+  "2d88df51a0278acb7935cd14f16c34eb2811c72892ade7e17dd6c0c081f2a17c"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

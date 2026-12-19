@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6b43b81f1a681158b7bf4d2e5d0e23b4802369aad14f34eeb10b12935e3ff7c8"
+ ],
+ "desc": "Generated once by port_fauna.py (ROT_RM_CAST_MIGRATION_1) from SWBestiary BiomesTeamPort/SoundDefs: RSW prefix to RM prefix, hybrid descriptions, redrawn art. Hand-owned: the generator and its BiomesTeamPort sources were deleted (BIOMES_PORT_PRUNE_FORTY_TWO_HITCHHIKERS).",
+ "family": "therot",
+ "home": "hand",
+ "id": "RM_Brogg_Call",
+ "kind": "oneshot",
+ "lock": [
+  "6b43b81f1a681158b7bf4d2e5d0e23b4802369aad14f34eeb10b12935e3ff7c8"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_TheRot_Fauna_SoundDefs.xml plays these"
+ },
+ "mod": "src/RimMandrake/TheRot",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

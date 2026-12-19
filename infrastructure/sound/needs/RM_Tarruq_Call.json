@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "081ae4d660b54a4bf47fb6fd56bbd54c0dcef6b4fcd84bb4f447b0f1d7061902"
+ ],
+ "desc": "[B4 Cracked Lands] Tarruq long low canyon-carried cranial-horn call.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Tarruq_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "20~95",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

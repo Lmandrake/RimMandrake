@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "7442dcf2918d72a7c5728e5a5ca443b7f0ff7c38a8ccb7c16223aff6f1916442",
+  "e73e5c3182df928aa0c237221c4121fc2147c47022fc7ba63a6dfb522342bf18"
+ ],
+ "desc": "[B3 Jawa] Jawa combat death cries.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Combat_Death",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~50",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

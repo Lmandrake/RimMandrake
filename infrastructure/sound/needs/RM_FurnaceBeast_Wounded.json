@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8af50f04ba071d7389805c7ff7cf4a47363296ff26cc79abb6a7417ebe7c137f"
+ ],
+ "desc": "[B4 Pyrelands] Furnace-Beast wounded bellows groan.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_FurnaceBeast_Wounded",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~70",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

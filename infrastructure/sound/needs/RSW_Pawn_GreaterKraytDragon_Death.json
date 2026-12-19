@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0e8bb90915855c12110cd27d18f737de7901939414330b95e4845e7a271b38f7"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_GreaterKraytDragon_Death",
+ "kind": "oneshot",
+ "lock": [
+  "0e8bb90915855c12110cd27d18f737de7901939414330b95e4845e7a271b38f7"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

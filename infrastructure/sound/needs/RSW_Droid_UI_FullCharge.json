@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "c32cd64af0f3f4c91948acb238ff0f0a0f12643802df18640f3a96c15ad29569"
+ ],
+ "desc": "[B9 UI] Droid full-charge vintage capacitor cutoff into warm bronze bell.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_UI_FullCharge",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

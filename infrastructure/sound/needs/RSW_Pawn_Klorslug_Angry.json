@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b5b54174b8bca5fbd7b490f472f4d9e18aa7c5fcb9c69403962fe1bfa0802abf"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Klorslug_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "b5b54174b8bca5fbd7b490f472f4d9e18aa7c5fcb9c69403962fe1bfa0802abf"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

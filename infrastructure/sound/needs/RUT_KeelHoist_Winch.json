@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "475b5a0420bb86c243b456561131fc2dc084ace34f475a38b0a0d9b8c2b37046"
+ ],
+ "desc": "[B5 Hoist] Keel hoist strained multi-ton salvage winch loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_KeelHoist_Winch",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/KeelHoist",
+ "params": {
+  "distRange": "12~55",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "506372ca5ed6150dc9b0bfeefbf9ede26aab944b09eea7013f3ffd6c5916c6c6"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Tibidee_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "506372ca5ed6150dc9b0bfeefbf9ede26aab944b09eea7013f3ffd6c5916c6c6"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:folder:UI/TickTiny"
+ ],
+ "desc": "Deadlight halo: the dosimeter click, repeated faster and faster.",
+ "family": "wastes",
+ "home": "hand",
+ "id": "RM_Storm_DosimeterClick",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:UI/TickTiny"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_WastesSounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/Wastes",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

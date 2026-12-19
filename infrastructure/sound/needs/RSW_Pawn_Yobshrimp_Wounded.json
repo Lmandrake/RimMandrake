@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "db673121f4603bb18b9048fc06504d296f9e4d87539115a25f53cc569057e177"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Yobshrimp_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "db673121f4603bb18b9048fc06504d296f9e4d87539115a25f53cc569057e177"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,37 @@
+{
+ "cands": [
+  "0bd12a1b1348922cfb376caa174143a7f7f20972a5eb3fe9a88e404962d6f5ed",
+  "187908e0a8037ca486dfe2e783e297a17fa53d1fd297e33ce740c2a1c91e4eac",
+  "1ac15c8577152aa3cd5c6c7776e2df1b48f917c02d9df12147b527ea80a46947",
+  "386c384ca45b2cc23d668e0a1d60605a0fa760852ab7af0b8ddd3a2cd68eacbe",
+  "4b7670f4b4e7d8642de1d2fa7c9448198ad5bfff3cf380952447bbb570691c26",
+  "537beeef37d228f58ad6bf40d538aea30de7e74b43f5fc7a6a80ea25a4944d71",
+  "5f3c8e2aaa36f2cfad5d61596de9e3ec321b1ad4c073601e14d5aae63e21664f",
+  "6d33a01089fa74f2571857975392a62cae5771855d446d31343351102b57b2d6",
+  "6e04a694f8d76ca4465358789933d3da1ef0986288f85348a02a272c667bdebc",
+  "82e2fad4298807c954475afd53fb0805603cac91b9dac3df576b96fbcb28e16e",
+  "ad18e0c1829607a042c0e89f2e076a7d53ae19d7d7d58b4ae3acc4c2d1f6f1fd",
+  "ad20f6e530d25e4bfed25d4fe331d5397cb8b8789b1e124c4f9bd1b855eaecfc",
+  "ada30818fad42dc3b3926d02eb2b422572450047db9a8f193fcbd15ac09cc79e",
+  "cbbcf96cc849ccc86aa8397b1dfd4efde1bce448b575a3d892e3ba5c44343a10",
+  "d17f92019d61e49f91ee4978d90678c365515de889b8a9473f4953ada9661f48",
+  "fe584a0990af2b30696d97125951429f3dd6e36f396dcda31b3062231655ada4"
+ ],
+ "desc": "[B3 Jawa] Jawa camp &amp; group crowd chatter bursts.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Chatter_Group",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

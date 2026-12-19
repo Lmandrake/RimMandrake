@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "742d3049b39ef24f5ac025e7c473df9fbda8d7d02b6ad331c0334b58137b5abd"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_FeralGrazer_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "742d3049b39ef24f5ac025e7c473df9fbda8d7d02b6ad331c0334b58137b5abd"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

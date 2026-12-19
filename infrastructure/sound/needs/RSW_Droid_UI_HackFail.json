@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "bf14ec88c07686850e49620ed2e4a7a217490cef35a5c152c46234af8f2b0b11"
+ ],
+ "desc": "[B1/B9 UI] Data-spike hack fail stinger (Pass 5 rebuilt).",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_UI_HackFail",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

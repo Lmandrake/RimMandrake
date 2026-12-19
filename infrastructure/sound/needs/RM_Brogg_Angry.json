@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6b6598a177991cd5913ea8424580e640973482d1856d3e48ad29d74923d5ae49"
+ ],
+ "desc": "",
+ "family": "therot",
+ "home": "hand",
+ "id": "RM_Brogg_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "6b6598a177991cd5913ea8424580e640973482d1856d3e48ad29d74923d5ae49"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_TheRot_Fauna_SoundDefs.xml plays these"
+ },
+ "mod": "src/RimMandrake/TheRot",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

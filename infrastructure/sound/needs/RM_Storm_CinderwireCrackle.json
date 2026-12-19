@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:folder:Misc/EMPDisabled"
+ ],
+ "desc": "Cinderwire warning: crawling static.",
+ "family": "wastes",
+ "home": "hand",
+ "id": "RM_Storm_CinderwireCrackle",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Misc/EMPDisabled"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_WastesSounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/Wastes",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

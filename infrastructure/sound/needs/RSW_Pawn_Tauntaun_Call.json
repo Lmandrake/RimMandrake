@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "35c4f019e4fcac79c7a38f3217851d3af280b82c8055e7f92480f71a613a46c8",
+  "9f8511e33568cba9383d9c12904db37a02ea2f2cbd9dcadd4d972068f5e5bc5a"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Tauntaun_Call",
+ "kind": "oneshot",
+ "lock": [
+  "9f8511e33568cba9383d9c12904db37a02ea2f2cbd9dcadd4d972068f5e5bc5a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "086a0af8fcde5d12790a5666ac978363e2686fbbb73d65eece2a95dc0b69055c",
+  "17dbec2ec043feeb68ab51467a070a54aa61edc1e9474efea007dcd2b3e7500a",
+  "186f705bb80b329628f144a3af0c04958fa564ff1df2b6cde8de07cffd764545",
+  "2bee90eb532f82ea2cf181dd16f7272f5eaf045e186e96cbd71a0a05bc310aa9",
+  "3459652f5ed1970deac471a0fa35242699d11e5a19bf792ca03387d6976597b6",
+  "4a7192ef9c66651a73f63792c5ffbbd71baa81a3ca81f11a4f1935fdad046fa7",
+  "70db5880b84a71a2b25a2f15f99140475497e23c060a21b910aeb6295c66ca7d",
+  "7a680d6ddc2d558a34c8d3729c741a6acd18fc979b0cb291082f3388864b1bb2",
+  "97f17c1c12c7fccc4a19b59f1b138ab8285161d6361673cb942fe467c0a1b5f8",
+  "9aaa2797c910a999883a76eee4c3eccea7b4bf8757c2d0aa3d9ad2486322321b",
+  "a2ed55c56a4566373275cddd2fa7554aff1cd2285de2f07821cca8f1b738ffe0",
+  "b319213366f78b349b589e5a9fb6694bb0993b1c9d5fdd28452a6ec57b87b66a",
+  "b44d50c8f1126e96eccff6bdfa30a147c7a6f47f1f350190f70c8d6b9c46aa6d",
+  "cfb014ca837cb71556db581077e249741db76b3af89b29d217ab1e3453050718"
+ ],
+ "desc": "warning and alarm: KX-12, G0-T0: radio rasp, scan sweep, repulsor hum",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Probe_Alarm",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

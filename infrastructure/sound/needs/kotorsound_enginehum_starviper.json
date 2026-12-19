@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "696bfd37a8cc54a86d3543b7a98353f2abe2510882de1513f5e3ff7104c7692e"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_enginehum_starviper",
+ "kind": "loop",
+ "lock": [
+  "696bfd37a8cc54a86d3543b7a98353f2abe2510882de1513f5e3ff7104c7692e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

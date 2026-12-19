@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "413e70263deefb33840a6da658efbf41203a2426c8fae9a3a2e1484111051a05"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_ioncannon_small_louder",
+ "kind": "oneshot",
+ "lock": [
+  "413e70263deefb33840a6da658efbf41203a2426c8fae9a3a2e1484111051a05"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Cannons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0f2087b610de3b723a297c13e0a2351cb540dfe9a236986028f99680f3ac6c77",
+  "3adfbf2a458b1f55d9ba090804164a1912a22eea6542cb8f7b2675bc8261b04a",
+  "518d8ef2b7aa866c8bbf6bd124764e8140ee7ed16afb3b7ae8711f8c6e61c730",
+  "742666ed727b0ae9e93838f3c5901c4083eb28fa5eb340c0675c9a923736c767",
+  "d7779d15117c9d5dc207e6fa1d29c687d1783b0720b15bdf84a3c9a2545443c8",
+  "f03a7ad1c3fc925f37aa846a9a3ac6919e5d2c5bff39def299e98e7a7adff6c0"
+ ],
+ "desc": "angry and combat: KX-12, G0-T0: radio rasp, scan sweep, repulsor hum",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Probe_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

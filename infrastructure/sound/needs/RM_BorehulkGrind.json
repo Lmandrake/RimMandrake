@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "4079e0b0be7daa98d54ac97d0c5a4de938a55e264ac31a634529af344048cbbb",
+  "vanilla:folder:Impact/DrillArm_Hit"
+ ],
+ "desc": "",
+ "family": "rustcathedral",
+ "home": "hand",
+ "id": "RM_BorehulkGrind",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Impact/DrillArm_Hit"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_BorehulkSounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/RustCathedral",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

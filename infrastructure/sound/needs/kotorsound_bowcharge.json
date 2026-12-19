@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "1cd0e0899ce0ea6530042340c675b8130fe5bdb6a59644a44d8faa1177065d03"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_bowcharge",
+ "kind": "loop",
+ "lock": [
+  "1cd0e0899ce0ea6530042340c675b8130fe5bdb6a59644a44d8faa1177065d03"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

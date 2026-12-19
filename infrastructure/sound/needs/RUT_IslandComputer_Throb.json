@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "29cb38ea0a65113a8a826ca3a31f31eb68dc6d7b896e6989e0590bf73c0f7a00"
+ ],
+ "desc": "[B7 IslandComp] RimUtinni island computer warm weighty throb &amp; tactile relay ticks.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_IslandComputer_Throb",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "10~48",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

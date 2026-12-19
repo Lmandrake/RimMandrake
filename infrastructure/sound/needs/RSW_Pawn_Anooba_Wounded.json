@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b4e694ef399c9e57c1250e772c90388706ddbc4b58cce751ff85dd764eb30ba1"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Anooba_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "b4e694ef399c9e57c1250e772c90388706ddbc4b58cce751ff85dd764eb30ba1"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

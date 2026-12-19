@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f65a34e9c222a8bde364332fb638fa5799c1de4438d16910a6f5b03df38b2b75"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Tach_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "f65a34e9c222a8bde364332fb638fa5799c1de4438d16910a6f5b03df38b2b75"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

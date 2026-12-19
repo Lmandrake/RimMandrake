@@ -1,0 +1,26 @@
+{
+ "cands": [
+  "2868cee054c6cb18099be5a837440a18b030ea5ab33553594248179dddb5b425",
+  "67e6ef605d3f28a2625d35988ad252ca5a172228fda23a84e574c5a4657db2a3",
+  "f5af6d2fe086bfe0e52789e54b6dc8bad25e5e3424858ee6e2269ef6f91e5546"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_RebelBlaster_mix",
+ "kind": "oneshot",
+ "lock": [
+  "2868cee054c6cb18099be5a837440a18b030ea5ab33553594248179dddb5b425",
+  "67e6ef605d3f28a2625d35988ad252ca5a172228fda23a84e574c5a4657db2a3",
+  "f5af6d2fe086bfe0e52789e54b6dc8bad25e5e3424858ee6e2269ef6f91e5546"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

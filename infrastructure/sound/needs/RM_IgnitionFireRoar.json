@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Misc/Fire/BurningLoop"
+ ],
+ "desc": "One sound per burning area (plan.md §Local fire weather): a nearby crackle that mixes up to a sustained roar with the\n       same heat and wind as the fire column. The game sets the external parameter IgnitionRoar (0..1,\n       RM_FireWeatherRule.RoarOf) every frame; vanilla's per-fire FireBurning k",
+ "family": "ignition",
+ "home": "hand",
+ "id": "RM_IgnitionFireRoar",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Misc/Fire/BurningLoop"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_Ignition_Sounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/Ignition",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "41488252c68842443c72d5dc7da922a61d9cc6cb6a13115e1ed0b58545691903"
+ ],
+ "desc": "[A2/B5 Door] Lumi / Star Wars pneumatic blast door open.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_LumiBlastDoor_Open",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "4",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

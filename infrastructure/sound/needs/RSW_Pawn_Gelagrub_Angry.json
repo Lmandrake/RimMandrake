@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "56f7d9698ab9a05fd99ebe00d72783e0e6519208b3b6c498f917b50148bf9959"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gelagrub_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "56f7d9698ab9a05fd99ebe00d72783e0e6519208b3b6c498f917b50148bf9959"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

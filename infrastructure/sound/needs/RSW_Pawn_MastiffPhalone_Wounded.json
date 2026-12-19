@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6bcff1f869890a53f8a137c57bfe8405e9b30e9415fb3cc70476130769090c8b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_MastiffPhalone_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "6bcff1f869890a53f8a137c57bfe8405e9b30e9415fb3cc70476130769090c8b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

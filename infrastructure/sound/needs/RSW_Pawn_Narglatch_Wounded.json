@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "3801dfcd5b7bd35d4e8b434ebabdfa7040499f4e76edefcd31aa3a25e2a7539a"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Narglatch_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "3801dfcd5b7bd35d4e8b434ebabdfa7040499f4e76edefcd31aa3a25e2a7539a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

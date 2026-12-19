@@ -1,0 +1,28 @@
+{
+ "cands": [
+  "24f60819b10722f41c85774e59b9f8f2d6357db94111daa53b0f65fa7d3b99a6",
+  "79b65d82e4fb1ef1a4a62c250fd3934f1384c34ea094ae0b88ca11b5eebd4be3",
+  "902671683692e05c2b5c241dab257daaa074fb805ac58af2613a7eeaf1a5af31",
+  "de1e887a4b2f698354b3d9ee7926e1038458fc6101b2e76c4c298a84bff76838"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_damage_scrape",
+ "kind": "oneshot",
+ "lock": [
+  "24f60819b10722f41c85774e59b9f8f2d6357db94111daa53b0f65fa7d3b99a6",
+  "79b65d82e4fb1ef1a4a62c250fd3934f1384c34ea094ae0b88ca11b5eebd4be3",
+  "902671683692e05c2b5c241dab257daaa074fb805ac58af2613a7eeaf1a5af31",
+  "de1e887a4b2f698354b3d9ee7926e1038458fc6101b2e76c4c298a84bff76838"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

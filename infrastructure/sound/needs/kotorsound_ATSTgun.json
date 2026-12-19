@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "aa62c4ddaa118ead01b574e8388b51379c67202c40f1716c2b232712f5817a61"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_ATSTgun",
+ "kind": "oneshot",
+ "lock": [
+  "aa62c4ddaa118ead01b574e8388b51379c67202c40f1716c2b232712f5817a61"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

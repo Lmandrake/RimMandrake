@@ -1,0 +1,27 @@
+{
+ "cands": [
+  "41991815a5940c436b37a993522eca122649a4928c8d942a9f8b35d5f07dfb6a",
+  "918b5d81e69de802c30189f1414b77161261fa1239474c578f68d41fa7b35aae",
+  "95752693edb7074e2a39555c64421ba286a06e342be091d2e590be9c604df9d1",
+  "bbceb2999c188547b28c881b1ecd757b9db17b25b1333a06065cfe5dc398c4d5",
+  "e74ffef3dc34dd94a114c12862ecf46bca570bef5cc1264f16fe16c46fc330e5",
+  "fa6463972b1384ca83aadc8b78b0abff2e7a38da11b9cd93715c705b959f992c"
+ ],
+ "desc": "[B3 Jawa] Visceral Jawa hurt yelp fading into whimper",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_React_Pain",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.94~1.06",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

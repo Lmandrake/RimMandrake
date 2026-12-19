@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "72a5e95fd8ca34674ff12afe6bf4ebbbc21125df8325c9704913d522ea0faa00"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_B-2_Wrist_Cannon_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "72a5e95fd8ca34674ff12afe6bf4ebbbc21125df8325c9704913d522ea0faa00"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

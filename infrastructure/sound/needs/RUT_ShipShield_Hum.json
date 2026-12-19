@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "d55ec25f6b0e6444991de42adbba52b226c37960283ded722da4f4d8596ac98c"
+ ],
+ "desc": "[B5 Shield] Ship shield generator warm containment field loop.",
+ "family": "ship",
+ "home": "roster",
+ "id": "RUT_ShipShield_Hum",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimUtinni/ShipShields",
+ "params": {
+  "distRange": "12~55",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

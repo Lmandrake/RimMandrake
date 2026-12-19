@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "e5e7297a394bb5a6fa457a5660257e45cf0285454d4b94aea9a7e7effb0cf878",
+  "vanilla:clip:Ambience/Wind/Amb_Wind_Stormy_Loop"
+ ],
+ "desc": "",
+ "family": "stillsand",
+ "home": "hand",
+ "id": "RM_SandSaltation",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Ambience/Wind/Amb_Wind_Stormy_Loop"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_SandListening.xml plays these"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "cf77ab9d3d2bf140f29e64a3d1d103e6f724a7ac939389d3dc06706b1df5711b"
+ ],
+ "desc": "[A1/B5 Vehicle] X-34 Tatooine landspeeder hover repulsorlift idle loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_Vehicle_Landspeeder_Idle",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "10~50",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

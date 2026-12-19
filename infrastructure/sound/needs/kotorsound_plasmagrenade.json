@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c6d0b83b0eeed963eea19c6f26a9d659dda35e3eb7a60d423f99897f73eb2877"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_plasmagrenade",
+ "kind": "oneshot",
+ "lock": [
+  "c6d0b83b0eeed963eea19c6f26a9d659dda35e3eb7a60d423f99897f73eb2877"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Grenades.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

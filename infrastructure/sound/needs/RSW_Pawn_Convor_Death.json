@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c203c86101b5ef4324c9e9ed670d8b6720532582c6782900c346c4bbe7058db8"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Convor_Death",
+ "kind": "oneshot",
+ "lock": [
+  "c203c86101b5ef4324c9e9ed670d8b6720532582c6782900c346c4bbe7058db8"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

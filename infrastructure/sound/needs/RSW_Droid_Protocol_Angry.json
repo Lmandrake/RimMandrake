@@ -1,0 +1,15 @@
+{
+ "cands": [],
+ "desc": "angry and combat: Protocol, Tactical, HK, KX security, MagnaGuard, B2: the 'Oh dear' register",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Protocol_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "de714a79afd2f12c4583d50a6fdff063cedf2b0b7dc6aa95025195f57ea3313d"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_zapflying",
+ "kind": "loop",
+ "lock": [
+  "de714a79afd2f12c4583d50a6fdff063cedf2b0b7dc6aa95025195f57ea3313d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Special.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

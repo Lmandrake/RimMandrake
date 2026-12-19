@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "14bdfffdc97a11011d1e98ad46815da1021540bf71fc764b5cdb03ddbe81e07c"
+ ],
+ "desc": "[B6 Weather] RUT_DuneHaze / RM_Stall heavy open-desert barometric pressure hush.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Cond_DuneHaze",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

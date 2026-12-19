@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "df24c3b880137831a95eb3ad75e94fc82e0c9863d07b403af56d079974a30f95"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Orray_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "df24c3b880137831a95eb3ad75e94fc82e0c9863d07b403af56d079974a30f95"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "aa988881c3c0b478fa72f06e46b58163588127fa865f4af9b666b3d471ace19e",
+  "b427f5cb6113380344d8603837c65e4e4768048db9872f1292656d88e2aa30e5"
+ ],
+ "desc": "[B4 Sleeping Ice] Zhissa signature colossal blue-white hydraulic ice-sheet snap.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Zhissa_Snap",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "20~95",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

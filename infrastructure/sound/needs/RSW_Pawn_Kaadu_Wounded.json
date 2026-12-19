@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d6e877a40b9d9511f5d987f9a67d60ace7655079df1fb12f4c4a99673a2bc8bf"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Kaadu_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "d6e877a40b9d9511f5d987f9a67d60ace7655079df1fb12f4c4a99673a2bc8bf"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

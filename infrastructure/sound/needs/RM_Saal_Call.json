@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "20fedc7fe06489aaa83ce2e45eb626c28c476d3fdfc09b9e09255343ac4268fe"
+ ],
+ "desc": "[B4 The Scald] Saal pressurized hydrothermal steam-laced roar.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Saal_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~75",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

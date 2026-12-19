@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "64194a8c41b8b01138782b2313b4b88616e57b8f74d87232877fcf5464d2b816",
+  "c52979374b806f3582b006e4ab903b9a652974ad72ddfc13feac5745850d8036"
+ ],
+ "desc": "happy / social positive: Pistoeka buzz, Muckraker crab, DSD1 spider: metallic saw, chitter, drill",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_InsectBuzz_Happy",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,27 @@
+{
+ "cands": [
+  "12550e75294a8f6574a84472b1e17cffc34069a03ec8335c4af8e85ddc3973d3",
+  "258c78fc2ddae204245ba2ced51ff647f760448a7d6b5e98351e55b4aaa2a24b",
+  "72a536153775d4a60814eb31ffd442aac5a8dc0b0af3ab0eded97ab880c2b305",
+  "a3c75e7aee5758e1cc380ca84c2454bdfa7a3c67366f5d86c7ed3f4518e9e039",
+  "cac86cb8e619086f48afbf882aaf045ce1a0929afda7305b72a03784638505d8",
+  "d5d117e005e44c5ade7c9e044b84d0a738612ea0a45edf1795f909fddcc11fde"
+ ],
+ "desc": "[B3 Jawa] Indignant angry Jawa scolding outburst (Pass 5 rebuilt)",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_React_Anger",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.94~1.06",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

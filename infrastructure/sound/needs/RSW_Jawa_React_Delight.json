@@ -1,0 +1,27 @@
+{
+ "cands": [
+  "4f7c78a1b85eab436cffd45aa0ad37e69ea2addc934d66ffb08bad88b50d25c3",
+  "643506e65d14cec2d4769689c796550bfe979c2e0e84d036af57b1de917e4581",
+  "72e180e1f98414631e0a2cbb31ccc1f792f5f41182e4ca01d6087a06b00d0040",
+  "992171d5881364dc499c4cf53debd92defad3d64775a7ec8917554b84200f04c",
+  "9e657f44fb624227be8f18d1a66a00d8cf5a9b76554e52b10b48c348ad10f0e7",
+  "bc48115c38aed4aa301996450d26493a511a025f9d1bfddf4ea5950a64e34e08"
+ ],
+ "desc": "[B3 Jawa] Delighted Jawa celebration burst (Pass 5 rebuilt)",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_React_Delight",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.94~1.06",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

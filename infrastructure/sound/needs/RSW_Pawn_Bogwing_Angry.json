@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "126e3e5fafd28b689bb577c650a3290ee0fd49bfaab4a8141e3c5efa93c04a91"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Bogwing_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "126e3e5fafd28b689bb577c650a3290ee0fd49bfaab4a8141e3c5efa93c04a91"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

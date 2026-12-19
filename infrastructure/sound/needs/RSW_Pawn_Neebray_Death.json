@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2b8dab5ee1f539ab85e82e8c006c850327a84b3931a5174c43da8d89d3be3a94"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Neebray_Death",
+ "kind": "oneshot",
+ "lock": [
+  "2b8dab5ee1f539ab85e82e8c006c850327a84b3931a5174c43da8d89d3be3a94"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

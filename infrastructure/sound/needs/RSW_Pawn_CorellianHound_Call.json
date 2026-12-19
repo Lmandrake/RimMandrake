@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ab4c43b0e599883c9ec8f3b6f2c97c29736d87fee8781510ca3e2ef06ced3211"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_CorellianHound_Call",
+ "kind": "oneshot",
+ "lock": [
+  "ab4c43b0e599883c9ec8f3b6f2c97c29736d87fee8781510ca3e2ef06ced3211"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

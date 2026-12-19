@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "98edc5a2b3c6c3ed2186c05d74aa0f1d78bc555c26e7f3de3149a51a20ff40ae"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Bantha_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "98edc5a2b3c6c3ed2186c05d74aa0f1d78bc555c26e7f3de3149a51a20ff40ae"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

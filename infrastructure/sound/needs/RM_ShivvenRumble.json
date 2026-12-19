@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Ambience/Undercave/Undercave_Ambience_Loop_A"
+ ],
+ "desc": "",
+ "family": "sleepingice",
+ "home": "hand",
+ "id": "RM_ShivvenRumble",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Ambience/Undercave/Undercave_Ambience_Loop_A"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_ShivvenSounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/SleepingIce",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "0f958fb6a0c73ad3bd6a8348c66eff3fbbbb03523d969cf890095e3efac7bda8"
+ ],
+ "desc": "[B5 Hoist] Cargo hoist battered industrial sprocket/ratchet winch loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_CargoHoist_Run",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "10~45",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "3a43f523413693de37376e3ad10f93d7592509491a3b6d912e7137824189c79d",
+  "4be3a7a53d92bfec17140f6935f220d920cf8ef1134151477976d280b90aff3f",
+  "5e42634958cc99e1c4055374c3a7a3d7a0936a049566023d757a7d61e66f3aef",
+  "9629df9b7ab0582f590fc80b2a732cd0cd3ebaf12d6f73b95df4e23c06bbcee8",
+  "bf665ff7346a4c753a156ece48ade8010e73f93854ec5cd47e59ad0bfd658d31"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_HologramSFXMix",
+ "kind": "oneshot",
+ "lock": [
+  "3a43f523413693de37376e3ad10f93d7592509491a3b6d912e7137824189c79d",
+  "4be3a7a53d92bfec17140f6935f220d920cf8ef1134151477976d280b90aff3f",
+  "5e42634958cc99e1c4055374c3a7a3d7a0936a049566023d757a7d61e66f3aef",
+  "9629df9b7ab0582f590fc80b2a732cd0cd3ebaf12d6f73b95df4e23c06bbcee8",
+  "bf665ff7346a4c753a156ece48ade8010e73f93854ec5cd47e59ad0bfd658d31"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "e993aba186bb6367aa31cc8083401d8dc02b9465c626cead27a2cd631e660020",
+  "vanilla:clip:Buildings/MechanoidStabilizerIdle_A"
+ ],
+ "desc": "",
+ "family": "music",
+ "home": "hand",
+ "id": "RM_DuneSong",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:clip:Buildings/MechanoidStabilizerIdle_A"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_SandListening.xml plays these"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

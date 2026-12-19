@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "662949fe435fe267a15009102c992b0f39c4e5760457b466a9f2c8c6455c5a83"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_HarvesterBeetle_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "662949fe435fe267a15009102c992b0f39c4e5760457b466a9f2c8c6455c5a83"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

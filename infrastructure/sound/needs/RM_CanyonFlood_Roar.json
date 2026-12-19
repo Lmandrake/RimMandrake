@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Electricity/Watermill_Loop_01a"
+ ],
+ "desc": "Beat 5: the flood, a continuous roar at the water's entry point.",
+ "family": "crackedlands",
+ "home": "hand",
+ "id": "RM_CanyonFlood_Roar",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Electricity/Watermill_Loop_01a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_CanyonBeats.xml plays these"
+ },
+ "mod": "src/RimMandrake/CrackedLands",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "446e8361bfe65ca50101ac445fc66d4a373bb3122428da5eb3c4c14d52f87a7f"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_soniccannon",
+ "kind": "oneshot",
+ "lock": [
+  "446e8361bfe65ca50101ac445fc66d4a373bb3122428da5eb3c4c14d52f87a7f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Cannons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

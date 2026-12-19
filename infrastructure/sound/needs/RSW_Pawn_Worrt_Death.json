@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4a416ce3f021474e8ca9ea02114f533c5e824c25e2eac2476450ba51cc6a6897"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Worrt_Death",
+ "kind": "oneshot",
+ "lock": [
+  "4a416ce3f021474e8ca9ea02114f533c5e824c25e2eac2476450ba51cc6a6897"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

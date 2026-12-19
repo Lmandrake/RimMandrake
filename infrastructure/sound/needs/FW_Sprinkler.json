@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "6ab58c266930dc0e2dfcb32344c153c7b82cfc2e9c3a48a0d24a6938a300772a"
+ ],
+ "desc": "[B7 FlowWorks] FlowWorks impact sprinkler brass spring-arm ping &amp; soil mist loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "FW_Sprinkler",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/FlowWorks",
+ "params": {
+  "distRange": "6~32",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

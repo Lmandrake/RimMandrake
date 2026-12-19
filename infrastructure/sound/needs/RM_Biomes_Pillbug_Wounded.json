@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "311587f9f77b7fb2ccf263b7a19d85616a114f0333cd16d4f6e9fd606fe42946"
+ ],
+ "desc": "Hand-owned (LANTERNDEEPS_RSW_ORIGINALS_RETIRE_1, 2026-10-05): ported from SWBestiary BiomesTeamPort/SoundDefs (RSW prefix to RM prefix); the generator and the RSW_ originals are retired.",
+ "family": "lanterndeeps",
+ "home": "hand",
+ "id": "RM_Biomes_Pillbug_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "311587f9f77b7fb2ccf263b7a19d85616a114f0333cd16d4f6e9fd606fe42946"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_LanternDeeps_Fauna_SoundDefs.xml plays these"
+ },
+ "mod": "src/RimMandrake/LanternDeeps",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

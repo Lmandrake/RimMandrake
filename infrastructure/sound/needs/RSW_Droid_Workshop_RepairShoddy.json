@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "47601d54453b7cf314d21facd29afaab5016741fbf9a66f2abc935442521f3b2"
+ ],
+ "desc": "[B7 Workshop] Droidworks repair outcome: shoddy sputter-cough &amp; loose bolts.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Workshop_RepairShoddy",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

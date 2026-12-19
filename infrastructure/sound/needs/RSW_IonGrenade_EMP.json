@@ -1,0 +1,29 @@
+{
+ "cands": [
+  "3888fc9c24aa521c23ee2300fea991afbd2321683601891350f66297394c3117",
+  "b31177a84c1b5e14ee05246540133906611dde90684c7c9dc70463f89b352c73"
+ ],
+ "desc": "[B8 Combat] Star Wars EMP / droid-popper grenade: glued piezo/capacitor charge -&gt; seismic EM implosion &amp; jagged welder spark pops (8.0/10 blind).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_IonGrenade_EMP",
+ "kind": "oneshot",
+ "lock": [
+  "3888fc9c24aa521c23ee2300fea991afbd2321683601891350f66297394c3117"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:50:03-0800",
+  "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
+  "why": "the owned original that plays as kotorsound_iongrenade in Armoury, used as-is"
+ },
+ "mod": "",
+ "params": {
+  "distRange": "14~75",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

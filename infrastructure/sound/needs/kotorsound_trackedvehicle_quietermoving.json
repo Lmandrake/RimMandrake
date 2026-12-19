@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ef2a5a77656bafcddabc599d7a27b927c31a3f99661516e809c29c45164b7e95"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_trackedvehicle_quietermoving",
+ "kind": "loop",
+ "lock": [
+  "ef2a5a77656bafcddabc599d7a27b927c31a3f99661516e809c29c45164b7e95"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

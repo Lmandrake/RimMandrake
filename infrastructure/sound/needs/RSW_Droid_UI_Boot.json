@@ -1,0 +1,33 @@
+{
+ "cands": [
+  "230d40a5e5c4620ee0d37497cb984f686f1e999b34606fd362d4c188ffd98d66",
+  "25b1e219e0113ecbea0ef862d9bc4b54b85ecf3fd0cd6325bc0887208d78e3e0",
+  "35aec94919461d1694b5a3a79f088925670450651de3b84005caec6c3d06ed8a",
+  "45cc77f73e9bb0df025fef5f2d56d316f54271bbfb0df4207849c924b5a0c605",
+  "4ec6694c7848719ffb70ef3497150438058e38ede206eaefc6d1bd9d7e78e92a",
+  "5b1028b4e8da0ae5e9252e6e5629784f74451fb4db60dfcfcde75bdbdb3177c4",
+  "8df5087dc367830a9d1d0bef0b1d2189a8a97d638a4b097ebddc6eee5cba3e98",
+  "92d2d99a1956be91fb7d51db6b3cbc8b7879197a871a28c8e14adbd4054cd815",
+  "a7557424837461785face0ea3b1169846a86fa359916a4609bf4f435d5dd5fcd",
+  "b5dbe262777c2b06b0c7558e8e392b67e7e90662d9089ebbae6e4aaa91872505",
+  "dc33082eb568c62965d0a8d9c5ac489c256dee6b3c568e46734ae2310435d2c2"
+ ],
+ "desc": "[B9 UI] Droid boot / reboot salvage capacitor spin-up into cast-bronze lock.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_UI_Boot",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

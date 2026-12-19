@@ -1,0 +1,31 @@
+{
+ "cands": [
+  "0909dfda24512d2ecef4e92121dd9cd69a827b6e1f0d1c2ca93ddea175cad235",
+  "0dafa46b93e018881ba0863f7b15f4d5aefa4304fd1f785b428a173c55a0319b",
+  "13e0f3a63695b1bac23718c0a4b9fd106cb1c5db047f812a8ba5ce4ed66ccd59",
+  "2ea67ad7ab2af1f4248fa1703ecb5ab55a691a151eecf1e27e097e78e14f83b0",
+  "5253adc326ef03fb78e1db43865cea2b24f31f005df929f7e59ed04f61c3425d",
+  "694c538f3300154dd23b786006afbb4fdc9dfa0b2a20d1308e37840a17c89f66",
+  "a167bde2bc0bfcaaac4879e6ae18dd56a6852886c57832445614e2eee21fd035",
+  "a597149e9a4a268232377bf673421f36ca25f9907c330bbea56fb0ac5e45bf72",
+  "b3591fddc094f519c90d0aeb19497a04d7408891211f384922a9f5de80b2164b",
+  "f75c612b6aca3af3619c3eba50d16dde714ff440a795ef8b8352830bb8e842ef"
+ ],
+ "desc": "[B3 Jawa] Two-Jawa conversational SpeakUp exchanges &amp; idle lines.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Exchange",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~42",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

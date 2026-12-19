@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "3c0de5354b926d4b977d5eaea40c0e4affdda82f7dac37a1cabe56cf071ba270"
+ ],
+ "desc": "[B4 Fever Wood] Chellow pneumatic bellows-and-flame creature call.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Chellow_Voice",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "10~45",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

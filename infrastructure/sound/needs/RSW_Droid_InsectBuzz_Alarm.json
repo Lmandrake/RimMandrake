@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "019eadfae9b10016ea37c3f06d631736a9ac7f41771ae7fabdecf9005138393b",
+  "4cf4c6d3002b443ed87955fb06834c5bf9d2593fa3cf93de1ae16c7dada763e9",
+  "6f8067984798d24c3326f55567e8bbf7b4b99e103ecdfb147ab51b494e56b8f6",
+  "93d03f8a2dafe3653795be6b5d84636b01844d0d7409d4347ae522d97eb50981",
+  "b7b64c639df8f133ce46b84449dc4268f6bb1176bc96a624d2e7fa2040b4343d",
+  "e87ccfff9d9d345dde6a8dd761395b3447f5915ac55de2b7c3878e3aea0084bb",
+  "f452e28e5b73c0be1afc482bfce3517c6ec7a562b6c54b4ef3284099055aa6df",
+  "fe080b7ed05240373414e247225273101bcda2d64e67d56fa92f7ff277ed4caa"
+ ],
+ "desc": "warning and alarm: Pistoeka buzz, Muckraker crab, DSD1 spider: metallic saw, chitter, drill",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_InsectBuzz_Alarm",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0d65ef78432838dff1dab82be0c62a6fd42b7229c9ad68ed001ea2fec936d427"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_silencedblaster",
+ "kind": "oneshot",
+ "lock": [
+  "0d65ef78432838dff1dab82be0c62a6fd42b7229c9ad68ed001ea2fec936d427"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Special.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

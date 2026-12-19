@@ -1,0 +1,34 @@
+{
+ "cands": [
+  "17441d54882b842051c2dec4f1668602ee4e480fcc5e5599fe0ac04c8e1302f3",
+  "36a80ce464956ebaa81974ae2c7c56036eddb1dc82433973ff1bc22d909e4100",
+  "4abb50dddba3ef6428d301a71d185f3673747c7154e749a82034054bac81ae08",
+  "5bd201a2e39b1e022b4d316e0ec4a1c1796d90ce306ac061ab85e17f71ba93f3",
+  "70bf872016b7487368db490c78b26b81017109c50080079af5c2dd271079f622",
+  "9ed6cd4a06e733e502486386aef93892fe76ed5131eecbbb68042db881f00805",
+  "da0a36ca99acb0d2d1d279cd0ecb36ef426ab8e984071ac3f9cd146ae8b01ad0"
+ ],
+ "desc": "[B8 Combat] DL-44 style blaster pistol shot with dispersive steel guy-wire twang &amp; 5 Pass 5 variety takes.",
+ "family": "weapon",
+ "home": "roster",
+ "id": "RSW_Blaster_Pistol",
+ "kind": "oneshot",
+ "lock": [
+  "70bf872016b7487368db490c78b26b81017109c50080079af5c2dd271079f622"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:50:03-0800",
+  "per_ruling": "owner 2026-12-19 1:22 PM PST: \"The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is.\"",
+  "why": "the owned original that plays as kotorsound_pistol in Armoury, used as-is"
+ },
+ "mod": "",
+ "params": {
+  "distRange": "16~80",
+  "maxSimultaneous": "6",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

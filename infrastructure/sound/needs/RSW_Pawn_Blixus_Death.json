@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8c17d08803c1740981807956327941610d6c6986dd69d17b6eb2e98248a12de7"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Blixus_Death",
+ "kind": "oneshot",
+ "lock": [
+  "8c17d08803c1740981807956327941610d6c6986dd69d17b6eb2e98248a12de7"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

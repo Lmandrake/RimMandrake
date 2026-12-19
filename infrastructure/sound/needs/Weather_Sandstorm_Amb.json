@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "0df535392961f4864da02578309fc440744c02753d51d8ade0b3aa4c2fa3df95"
+ ],
+ "desc": "[B6 Weather] Full SW_Sandstorm weather ambient loop (replaces broken vanilla AmbientWind_Storm). [replaces RSW_SW_Sandstorm ambient]",
+ "family": "ambience",
+ "home": "roster",
+ "id": "Weather_Sandstorm_Amb",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

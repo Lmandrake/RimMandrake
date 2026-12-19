@@ -1,0 +1,34 @@
+{
+ "cands": [
+  "04d74b6f9211a86aa63aa50dbd1d975351e78611fb1250f17bcd0f5d1f6595a7",
+  "398c52b3fbeb3a0738fbc1a06e82abcb7085691991593df9733c28392bae698b",
+  "403dff4d0a03f57c1fc0c84088929bf020ffda30b2b53b7223450f37d84fa35e",
+  "50d0cd5c78f6bd4a2de36d35cc01afb33726dbde8bf869b40e656aee8b264697",
+  "62bcdd70573f8bb730917d16ad6abebac976a06c4af750304be90d133f9cc5b4",
+  "a6aeae5bbfd9ea2530072d08045fa9efafdaa3634b1341cd2ae37b4e98635ae8",
+  "e5e056ea1708e096179defa79738755396c145b6ceff63fd3262760d072fae03"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_SandP_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "04d74b6f9211a86aa63aa50dbd1d975351e78611fb1250f17bcd0f5d1f6595a7",
+  "398c52b3fbeb3a0738fbc1a06e82abcb7085691991593df9733c28392bae698b",
+  "403dff4d0a03f57c1fc0c84088929bf020ffda30b2b53b7223450f37d84fa35e",
+  "50d0cd5c78f6bd4a2de36d35cc01afb33726dbde8bf869b40e656aee8b264697",
+  "62bcdd70573f8bb730917d16ad6abebac976a06c4af750304be90d133f9cc5b4",
+  "a6aeae5bbfd9ea2530072d08045fa9efafdaa3634b1341cd2ae37b4e98635ae8",
+  "e5e056ea1708e096179defa79738755396c145b6ceff63fd3262760d072fae03"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/Misc/SW_Support.xml plays these"
+ },
+ "mod": "src/RimStarWars/StarWarsRaces",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

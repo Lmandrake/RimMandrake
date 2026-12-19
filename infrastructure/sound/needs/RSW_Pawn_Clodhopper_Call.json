@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7cf179d9c8f7fa6daec047bac9067c25f5bb9af90e268070c5a0af58abf02ee1"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Clodhopper_Call",
+ "kind": "oneshot",
+ "lock": [
+  "7cf179d9c8f7fa6daec047bac9067c25f5bb9af90e268070c5a0af58abf02ee1"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

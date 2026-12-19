@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d72bcb409540f3947d397425874e4390557ec8bcd653a0e5a144e5585ea18073"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Dalgo_Call",
+ "kind": "oneshot",
+ "lock": [
+  "d72bcb409540f3947d397425874e4390557ec8bcd653a0e5a144e5585ea18073"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

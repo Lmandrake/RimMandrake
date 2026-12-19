@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "46dd512bb3c9d4bc3ed72d4d43f6c1f375b2a8817fa1fa600b6a410af9f37ed7"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Sketto_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "46dd512bb3c9d4bc3ed72d4d43f6c1f375b2a8817fa1fa600b6a410af9f37ed7"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

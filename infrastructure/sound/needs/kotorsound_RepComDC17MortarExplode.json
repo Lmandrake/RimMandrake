@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "75d4a4d8125ca30a68aca85d3ef479b2655a17a0ecc9c6f5cf2dc0b981e1e89d"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_RepComDC17MortarExplode",
+ "kind": "oneshot",
+ "lock": [
+  "75d4a4d8125ca30a68aca85d3ef479b2655a17a0ecc9c6f5cf2dc0b981e1e89d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

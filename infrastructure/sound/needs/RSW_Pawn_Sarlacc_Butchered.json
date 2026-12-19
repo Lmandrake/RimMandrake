@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a20f21346a901b5ced9703569d059a5d8c2354e8b182dfa48fff16df94164400"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Sarlacc_Butchered",
+ "kind": "oneshot",
+ "lock": [
+  "a20f21346a901b5ced9703569d059a5d8c2354e8b182dfa48fff16df94164400"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

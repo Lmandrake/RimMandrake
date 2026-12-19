@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f2f3193e8e5f7f8c115879f6c8188c857e24cae33119cfc624213fa00d77b506"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_metalbox_open",
+ "kind": "oneshot",
+ "lock": [
+  "f2f3193e8e5f7f8c115879f6c8188c857e24cae33119cfc624213fa00d77b506"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Containers.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

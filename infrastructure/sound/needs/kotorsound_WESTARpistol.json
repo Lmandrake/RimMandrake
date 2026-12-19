@@ -1,0 +1,26 @@
+{
+ "cands": [
+  "5cc793bd9020dd7e79212054384978713ed9f1a49ad2466a446aa2bf20e6efc2",
+  "6f1841618a2db0fe2f965d6d9f94f57857096cba2c3adf67f19b7c81473ae0f6",
+  "e47f186478a8a7855ec5a21428590cf86ffc47230ed4b8456dfbef8133603579"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_WESTARpistol",
+ "kind": "oneshot",
+ "lock": [
+  "5cc793bd9020dd7e79212054384978713ed9f1a49ad2466a446aa2bf20e6efc2",
+  "6f1841618a2db0fe2f965d6d9f94f57857096cba2c3adf67f19b7c81473ae0f6",
+  "e47f186478a8a7855ec5a21428590cf86ffc47230ed4b8456dfbef8133603579"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

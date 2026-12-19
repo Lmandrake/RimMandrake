@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "777f359e3c7ce424bcb645a02db5136c4ca1f45ff04fe0d5766354fccf37693f"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_ClassicBiggerJKDoor",
+ "kind": "oneshot",
+ "lock": [
+  "777f359e3c7ce424bcb645a02db5136c4ca1f45ff04fe0d5766354fccf37693f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Doors.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

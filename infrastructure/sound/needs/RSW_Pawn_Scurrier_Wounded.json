@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7bb162f3689a2f479c77df98253ae5f3fe10803ad03348bcc90a43f2f4bb6eec"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Scurrier_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "7bb162f3689a2f479c77df98253ae5f3fe10803ad03348bcc90a43f2f4bb6eec"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

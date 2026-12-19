@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "7556457efb6201741f63ec202a910d437432075e82a7ae972628e1f6c35b641a",
+  "c09e52f5d4e08ad9de6c2b5f4c7164c110959ccc3e96afa55f154428b313ef31"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_SandP_Death",
+ "kind": "oneshot",
+ "lock": [
+  "7556457efb6201741f63ec202a910d437432075e82a7ae972628e1f6c35b641a",
+  "c09e52f5d4e08ad9de6c2b5f4c7164c110959ccc3e96afa55f154428b313ef31"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/Misc/SW_Support.xml plays these"
+ },
+ "mod": "src/RimStarWars/StarWarsRaces",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

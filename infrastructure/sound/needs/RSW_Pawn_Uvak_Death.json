@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "02d2cf08121d8328979c11b15c076717bb5e2082b6e3868cb5aaf0d14e2b78f3"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Uvak_Death",
+ "kind": "oneshot",
+ "lock": [
+  "02d2cf08121d8328979c11b15c076717bb5e2082b6e3868cb5aaf0d14e2b78f3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

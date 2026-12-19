@@ -1,0 +1,27 @@
+{
+ "cands": [
+  "4fe45b1338cd921765c84725648f3a91526cd1c1358d2d536a2ff392a1446e18",
+  "7a804bf5cf6746ee239dcf0855b46915b88e08622887fb3073b25388b226dc3a",
+  "7aa982cc5bc3eed2fab999eb9450bb44235c86774595f6e3960131ff3dd3cd12",
+  "ad1095414005ac4d2a21062b0f668c1f5137c55cd197bef6b71b3a4e8a061164",
+  "c116be89ccc33ec10ba514b7fc52a6f7d827717f4d3b65c972087a3ec82e657d",
+  "fe3c0eccdf5bf24a0ca501cdad7d0d9f60d4354b73f80f517d8ffa8db7a8ccff"
+ ],
+ "desc": "[B3 Jawa] Jawa clan answering the Utinni ship summons",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_React_Summons",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.94~1.06",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

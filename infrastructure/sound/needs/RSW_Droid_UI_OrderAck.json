@@ -1,0 +1,33 @@
+{
+ "cands": [
+  "06a819c5079f30f57454619d8921d3a6b9eebcc480cc1f6cb6fdd191664cb925",
+  "15703a8dcf668b1f3f6b01903fc64d3e22d104d5d81823fab6cede5daf3bf85a",
+  "2a9f6f5a67dcae859ebf0b7dbddaa0cba2b6f4c886c7380e40d07b21cc5ed689",
+  "366363f29e873860506064277bf1f914cd82853f96cbb7fa27038f04c08da7c7",
+  "3d06c50409d79e7520d5291391cc4700dd5f20dd799fade46b8c6eb7c1628b9d",
+  "416e4d863dbe85510a0975b0f195a5f679fcf467f1d3a2cf7b8bf06204a37d22",
+  "67eed199c894a004d02a1aa93ac2fd9d88aec76b04f4afa57f49788dfe2f1539",
+  "85dfe98e38783cc0fa9c389b10518b3a7d8ae4dce8a694cd51794347e9af9452",
+  "ab96674e1acb8503c204ec530a3e17c28e4706105d9551e2316792ce05dfb1e5",
+  "b0bbf9ed0788affd97d0d6398d7d2081fa3c754dea0a461fe9ad9b3d589dcdc1",
+  "f51f12e55feaa78341c6776b73b31e31fdd5dc4ebb0d169b25fed973e67f5e19"
+ ],
+ "desc": "[B9 UI] Throttled droid order-acknowledged chime (11 non-repeating cast-bronze hardware takes, zero fatigue).",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_UI_OrderAck",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

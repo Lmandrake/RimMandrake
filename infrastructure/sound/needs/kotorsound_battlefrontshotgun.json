@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8dd1176b15393b8625b5b2926d55f897ba947aa788a03a9c5faad94b21f01c5e"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_battlefrontshotgun",
+ "kind": "oneshot",
+ "lock": [
+  "8dd1176b15393b8625b5b2926d55f897ba947aa788a03a9c5faad94b21f01c5e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

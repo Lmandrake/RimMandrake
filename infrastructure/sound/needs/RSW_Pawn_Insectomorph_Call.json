@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "acf5854816efeb647df5292be65955ef5472b70012a6be875275c73a4f75f5db"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Insectomorph_Call",
+ "kind": "oneshot",
+ "lock": [
+  "acf5854816efeb647df5292be65955ef5472b70012a6be875275c73a4f75f5db"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

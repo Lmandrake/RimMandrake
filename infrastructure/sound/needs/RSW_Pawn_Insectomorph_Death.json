@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "57e390ea79154c9e5ec28626d6f09f0d2ad5639f24ffb90ef15742903797222f"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Insectomorph_Death",
+ "kind": "oneshot",
+ "lock": [
+  "57e390ea79154c9e5ec28626d6f09f0d2ad5639f24ffb90ef15742903797222f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

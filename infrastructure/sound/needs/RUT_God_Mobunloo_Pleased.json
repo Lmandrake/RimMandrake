@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "75d2cc1369986dd02443bbc025bd4af283a8e8aaf34dc3eb0973652e7098263c"
+ ],
+ "desc": "[B2 Gods] Mobunloo (the Ever-Owed — cast bronze/silver coins, trade &amp; debt) — pleased state loop.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_God_Mobunloo_Pleased",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "1.5",
+  "sustainFadeoutTime": "1.8",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

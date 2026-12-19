@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4a194ffd901b859e91b289e1f61a33bfdbfed0eb680c810800bbf7daa124533f"
+ ],
+ "desc": "[B7 IslandComp] Island crater ignition colossal sequence (Pass 5 rebuilt).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_IslandComputer_CraterIgnition",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "24~120",
+  "maxSimultaneous": "1",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

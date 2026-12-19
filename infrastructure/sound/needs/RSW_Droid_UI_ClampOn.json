@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "65e49b0f074fcd05eb75c91644874bacb575405030806276404ea63d7985b522",
+  "ecb3b635f1abd4c2722ff2586bce056562d9302fa77aee862e96f08560fcf325"
+ ],
+ "desc": "[B9 UI] Restraining bolt physical magnetic clamp lock.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_UI_ClampOn",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "distRange": "8~38",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "604cef10e02858de98bf34e54182df7c1519f9d4af1c3b6e5b8481b6058d6411"
+ ],
+ "desc": "[B9 Letters] Colonist/pawn death letter — grave solemn bronze toll (Pass 5 rebuilt).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_Letter_Death",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "64~70"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

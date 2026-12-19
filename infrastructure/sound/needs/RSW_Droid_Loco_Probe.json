@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "c6b8a7e1620b7849f4ee7e66f4dba09eaaf4f4f2b8aaa364c14719ada1213685"
+ ],
+ "desc": "[B1 Loco] Viper / KX-12 Probe Droid beating repulsorlift hover loop.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Loco_Probe",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "distRange": "8~40",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

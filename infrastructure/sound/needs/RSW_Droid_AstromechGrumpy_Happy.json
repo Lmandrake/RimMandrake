@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "0ab0052e0f448aa56f6b356d42e0d3cbe7935d23f08842805f54891e82e18235",
+  "963d9f531288e43238b27fa6979542669952680e4380818255c2bd0a891d8446"
+ ],
+ "desc": "happy / social positive: raspier, lower astromech (T3-M4, Salvage Assist)",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_AstromechGrumpy_Happy",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

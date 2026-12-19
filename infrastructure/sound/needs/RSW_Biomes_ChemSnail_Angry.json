@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9dfe2a587360e02d6875828daa19ab1100d38c624ae9602a21bcccaad60c3589"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_ChemSnail_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "9dfe2a587360e02d6875828daa19ab1100d38c624ae9602a21bcccaad60c3589"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "87508d7f9ce0f5edfff4efca3eb558d0ebeb0a559bafcd54f1c21ff1388379b1"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Kwi_Death",
+ "kind": "oneshot",
+ "lock": [
+  "87508d7f9ce0f5edfff4efca3eb558d0ebeb0a559bafcd54f1c21ff1388379b1"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

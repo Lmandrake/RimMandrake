@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "730adad663b7e0664ff458088a341f45bdcf0219ed52d1d68c0f3b0a09207b2c"
+ ],
+ "desc": "[B7 FlowWorks] FlowWorks cistern tank filling with rising Helmholtz water resonance (Pass 5 rebuilt).",
+ "family": "misc",
+ "home": "roster",
+ "id": "FW_TankFill",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/FlowWorks",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

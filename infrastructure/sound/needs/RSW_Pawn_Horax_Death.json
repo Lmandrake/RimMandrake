@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0c85fcd32a817266ac8289d2500429d85c423c1725446e8377b99eb415fae0cc"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Horax_Death",
+ "kind": "oneshot",
+ "lock": [
+  "0c85fcd32a817266ac8289d2500429d85c423c1725446e8377b99eb415fae0cc"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

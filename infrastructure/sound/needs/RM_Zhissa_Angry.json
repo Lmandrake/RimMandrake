@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6cbca0ebce649fb10e55a6353c3c64e8b04dda9805683fce8ff72cb466346840"
+ ],
+ "desc": "[B4 Sleeping Ice] Zhissa aggressive glacial snarl (Pass 5 rebuilt).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Zhissa_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~75",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

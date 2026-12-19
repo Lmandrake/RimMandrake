@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "9e46b21c9635897bf3453b29f10dc65b4d4c21a73e7c3f13333e651d22a82852"
+ ],
+ "desc": "[B9 Alerts] Colony raid emergency / phone alert commanding cast-bronze klaxon horn (Pass 11 new, 8.1/10 blind).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_Alert_RaidEmergencyHorn",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "1",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "fbb46d69b82b7e0009dee98b2ec9b20f85cd20b99db74e0e83bb61425103ec14"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_enginehum_firespray",
+ "kind": "loop",
+ "lock": [
+  "fbb46d69b82b7e0009dee98b2ec9b20f85cd20b99db74e0e83bb61425103ec14"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

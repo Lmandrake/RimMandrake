@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "720be7a248325d1dac9b16e3d07aac8bfebebfc3e0048d98ecb5fbf76705d21d"
+ ],
+ "desc": "[B4 Stillsand] Sand-Swimmer small subterranean churning loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_SandSwimmer_Small",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "10~45",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

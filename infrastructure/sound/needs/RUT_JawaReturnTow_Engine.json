@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "1bf88cdf2c17952c020db1476f94b42e56c020bb0da9e65b59290cfd1a71d331"
+ ],
+ "desc": "[B5 Tow] Jawa return tow heavy salvaged diesel &amp; iron tread loop.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RUT_JawaReturnTow_Engine",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "14~65",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

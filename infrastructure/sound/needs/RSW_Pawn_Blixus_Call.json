@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d2d7a1ea1ca6690d192430466394beed4bb47786fe03b3232829c314a132cfc3"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Blixus_Call",
+ "kind": "oneshot",
+ "lock": [
+  "d2d7a1ea1ca6690d192430466394beed4bb47786fe03b3232829c314a132cfc3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

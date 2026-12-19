@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "bd317d5e9d8b7b9d44fb539f2c832cb0fdbe168dec64c131e3da92d6d9e10392",
+  "be6dd15dba10d0cca7eabe9fe3a61d0afe9d01ad44574468481499d0f7f55986"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_turbolaser_LouderForTurrets",
+ "kind": "oneshot",
+ "lock": [
+  "bd317d5e9d8b7b9d44fb539f2c832cb0fdbe168dec64c131e3da92d6d9e10392",
+  "be6dd15dba10d0cca7eabe9fe3a61d0afe9d01ad44574468481499d0f7f55986"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f08aae5019d0ab454527fc1966b47967d3a8402f19b699d54952c8f2453ce689"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_Jellypot_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "f08aae5019d0ab454527fc1966b47967d3a8402f19b699d54952c8f2453ce689"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

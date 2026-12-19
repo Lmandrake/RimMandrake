@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "fc3e6e83bcefd118293a16b84b49d5f010d0788f5c007887246eade7eab7c04c"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Rancor_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "fc3e6e83bcefd118293a16b84b49d5f010d0788f5c007887246eade7eab7c04c"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

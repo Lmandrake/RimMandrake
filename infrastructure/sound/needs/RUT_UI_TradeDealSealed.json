@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "4f0a15f8f2a352c6c29431188197814fe5fba92c4873fb7d2a65f799e33bbc03"
+ ],
+ "desc": "[B9 UI] Jawa trade completed chime — salvaged bronze/silver credit tokens clinking into warm cast-bronze fifth (Pass 12 new, 7.7/10 blind).",
+ "family": "ui",
+ "home": "roster",
+ "id": "RUT_UI_TradeDealSealed",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

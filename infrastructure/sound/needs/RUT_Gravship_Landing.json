@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "dcd90ec589fcf12605499e8d6e1087f93ea2aa3c5a87d0d350275383e8c60007"
+ ],
+ "desc": "[B5 Gravship] Gravship full physical touchdown, thrusters &amp; landing struts.",
+ "family": "ship",
+ "home": "roster",
+ "id": "RUT_Gravship_Landing",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "20~95",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

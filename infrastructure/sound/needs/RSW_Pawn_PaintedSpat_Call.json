@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c609b265203282c0a2c52b61e2997207850557354d5ead28dbbd007a5d9c8d15"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_PaintedSpat_Call",
+ "kind": "oneshot",
+ "lock": [
+  "c609b265203282c0a2c52b61e2997207850557354d5ead28dbbd007a5d9c8d15"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

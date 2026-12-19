@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a70f26ea76cbf505aacc3fa061de1de10cdf1e04a92e39061b8d976d38b9b8ca"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Sketto_Call",
+ "kind": "oneshot",
+ "lock": [
+  "a70f26ea76cbf505aacc3fa061de1de10cdf1e04a92e39061b8d976d38b9b8ca"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "78ee2db3b06ab21a74ecf636dbac0f33f58a72ff1bf4b5ae72cd3c2488c69593",
+  "7e5f19d83bd3131141e57fc8e684620546f0e1d72e259c0bf08b395cfaac660b",
+  "d1280f4f5fbd1e33d64bf7edd1c68ab2079ba737aca69ec8950202dfdedc03e7"
+ ],
+ "desc": "[B3 Jawa] Chief \"Utinni!\" answered by echoing clan rally across desert dunes.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Utinni_Rally",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "14~65",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "80~90"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

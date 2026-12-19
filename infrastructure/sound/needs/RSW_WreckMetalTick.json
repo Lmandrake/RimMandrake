@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "cfa18826db181c64bdf5335db34e7238c256be6cf4da5fc23f10919b70c1beae",
+  "vanilla:folder:UI/TickTiny"
+ ],
+ "desc": "",
+ "family": "structureinjectionssw",
+ "home": "hand",
+ "id": "RSW_WreckMetalTick",
+ "kind": "loop",
+ "lock": [
+  "vanilla:folder:UI/TickTiny"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs_CrawlerRoad.xml plays these"
+ },
+ "mod": "src/RimStarWars/StructureInjectionsSW",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

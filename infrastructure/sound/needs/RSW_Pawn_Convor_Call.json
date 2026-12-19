@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e7817ac0696a433b740bfcd5b4759e9a1bf4056e8c3a3cb388a575162b572107"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Convor_Call",
+ "kind": "oneshot",
+ "lock": [
+  "e7817ac0696a433b740bfcd5b4759e9a1bf4056e8c3a3cb388a575162b572107"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

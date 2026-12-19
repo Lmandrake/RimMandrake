@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c6ebad78eb6c893fe14be5819b7f0b1b6e4b2bed0e4e2286d9fdc6da5b6d007b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Voorpak_Death",
+ "kind": "oneshot",
+ "lock": [
+  "c6ebad78eb6c893fe14be5819b7f0b1b6e4b2bed0e4e2286d9fdc6da5b6d007b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

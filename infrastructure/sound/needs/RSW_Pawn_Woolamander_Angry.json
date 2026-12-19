@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a0c14557bec1e8b75af2e6416978ea4a587f38da5c51f130b717be3c6d085644"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Woolamander_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "a0c14557bec1e8b75af2e6416978ea4a587f38da5c51f130b717be3c6d085644"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d93c9cff6b41879038c66d808e84f7b374a5138fa10211894d8229341b786a98"
+ ],
+ "desc": "[B4 Sleeping Ice] Zhissa resonant sub-glacial vocal call.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Zhissa_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~75",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

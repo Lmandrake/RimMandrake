@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "283acf9347202df62c7b5cfd94f9dd905ca913104b5777250eefc77cbc573815"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Ronto_Death",
+ "kind": "oneshot",
+ "lock": [
+  "283acf9347202df62c7b5cfd94f9dd905ca913104b5777250eefc77cbc573815"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

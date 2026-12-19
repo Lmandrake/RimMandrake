@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2fed0b3ada5768821530c5f09f523e5d105d3342ee73891fbe7e3bf86406383b"
+ ],
+ "desc": "[B8 Combat] Iconic Ben Burtt Seismic Charge: tumbling steel canister -&gt; downward vacuum suck -&gt; dead silence beat -&gt; singing planar metallic BWWAAANG!! &amp; rock shatter (Pass 12 new, 8.2/10 blind).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_SeismicCharge",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "28~150",
+  "maxSimultaneous": "1",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

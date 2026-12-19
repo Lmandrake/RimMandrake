@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "edf31d4deab4236e08113108fa18b9d72228ac9597503fab8937642c71a94bbc"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_1Mandalorian_Blaster_Weapon_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "edf31d4deab4236e08113108fa18b9d72228ac9597503fab8937642c71a94bbc"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d4092df3a9c4149b291e41ad46e49f09aa2b24152dfd3281ed7ffc9cc28f10d4"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_sniper2",
+ "kind": "oneshot",
+ "lock": [
+  "d4092df3a9c4149b291e41ad46e49f09aa2b24152dfd3281ed7ffc9cc28f10d4"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Basic.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

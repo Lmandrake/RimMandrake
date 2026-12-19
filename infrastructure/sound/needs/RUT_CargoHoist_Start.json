@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e2da121b576ac401f0d85eefd56764dd7487fde6a18dc918ed67045c74ad3ce2"
+ ],
+ "desc": "[B5 Hoist] Cargo hoist rope/pulley start-up &amp; fade.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_CargoHoist_Start",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "10~45",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

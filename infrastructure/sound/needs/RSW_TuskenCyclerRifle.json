@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c422c270a0c12e19974e087734681c57b37dc78db8c949546da2ce4405b295a7"
+ ],
+ "desc": "[B8 Combat] Tusken Raider desert cycler sniper rifle: frame-0 supersonic whip-crack, black-powder punch, gravel/casing foley &amp; discrete canyon thunder (8.0/10 blind).",
+ "family": "tusken",
+ "home": "roster",
+ "id": "RSW_TuskenCyclerRifle",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "14~80",
+  "maxSimultaneous": "4",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

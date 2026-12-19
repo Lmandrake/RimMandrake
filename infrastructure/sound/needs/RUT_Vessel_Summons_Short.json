@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "38f2cf4326d8aa6f49c28b8d1994b3a9ed60d1eb18631e7bf11080bff3676bc5"
+ ],
+ "desc": "[B2] Short bronze summons cue for quick clan review calls.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_Summons_Short",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.99~1.01",
+  "volumeRange": "62~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

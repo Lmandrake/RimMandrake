@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "52c3760db278e603df89952a389dc32c7da4e73e0eef8744d6d9c8395519066f"
+ ],
+ "desc": "[B7 ColdStorage] Stasis locker twin deadbolt seal &amp; pressure lock.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_StasisLocker_Seal",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "8~38",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

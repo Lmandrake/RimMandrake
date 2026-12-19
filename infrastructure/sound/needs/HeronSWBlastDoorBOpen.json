@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7d8222f7bcb27c86a12b3b75ddbdd70b8854de9ff26ceee501b7d673053457e7"
+ ],
+ "desc": "",
+ "family": "starwarspatches",
+ "home": "hand",
+ "id": "HeronSWBlastDoorBOpen",
+ "kind": "oneshot",
+ "lock": [
+  "7d8222f7bcb27c86a12b3b75ddbdd70b8854de9ff26ceee501b7d673053457e7"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_LumiDoorsExpanded/Absorbed_Lumi_BlastDoors_SoundDefs.xml plays these"
+ },
+ "mod": "src/RimStarWars/StarWarsPatches",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

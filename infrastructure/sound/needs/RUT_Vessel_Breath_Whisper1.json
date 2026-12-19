@@ -1,0 +1,26 @@
+{
+ "cands": [
+  "04c184619cd95bf6a7792d4ef5fa5967a0aa87cab56b091fe2da25c26133273f",
+  "4a867493abe12972e365b51e84671b5228b9227a1db2343e7dadced9ff3a6397"
+ ],
+ "desc": "[B2 L2] Utinni vessel breath with faint almost-voices whispering.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_Breath_Whisper1",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "0.99~1.01",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

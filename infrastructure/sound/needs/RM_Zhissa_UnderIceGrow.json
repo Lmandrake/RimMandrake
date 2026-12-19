@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "fd0986cebd6489836ba0383529347cf424e28c29c96b9f05e15d10f6e8a34bf8"
+ ],
+ "desc": "[B4 Sleeping Ice] Zhissa growing under-ice hydrophone grumble &amp; ice-plate creak.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Zhissa_UnderIceGrow",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "18~85",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "04fec8c8bcc62e48c3d6cdb3ed86280b9979e0c30916098dca86807e61244632"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Tukata_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "04fec8c8bcc62e48c3d6cdb3ed86280b9979e0c30916098dca86807e61244632"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

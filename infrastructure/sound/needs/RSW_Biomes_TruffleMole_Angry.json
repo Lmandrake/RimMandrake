@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8715bbbbabe0daff1d92f82e867a7bce4d771716011de5b5e7ecfb604efa0d09"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_TruffleMole_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "8715bbbbabe0daff1d92f82e867a7bce4d771716011de5b5e7ecfb604efa0d09"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

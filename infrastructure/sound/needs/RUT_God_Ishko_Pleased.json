@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "b44f94bea283328a3240852a16572313ea569dc5e234e7a825e849de6ccd45a4"
+ ],
+ "desc": "[B2 Gods] Ishko (the Unmaskable — dark stillness, being watched) — pleased state loop.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_God_Ishko_Pleased",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "1.5",
+  "sustainFadeoutTime": "1.8",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

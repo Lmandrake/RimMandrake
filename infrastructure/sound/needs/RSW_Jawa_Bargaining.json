@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "133c04829ca5c8ac0df4628147bc89331657fae592165b535f9eebd07598d0ed",
+  "2577ccec11e318163652345876ec208dc7070ed4d5311f7ae39031b008df5001",
+  "5f3e8d0dddbe3f6bc29ee890ea1da0571cd874cb5826e7d5b325435ee488b569",
+  "e5150470145ad9c2ab22534126f1dcd64f0faab8463491e5d160d85cfdb9f39f"
+ ],
+ "desc": "[B3 Jawa] Jawa trade haggling &amp; bargaining turns.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Bargaining",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

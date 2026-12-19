@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "55654445ede43fa481e45eb77d2edef580c0ff846c6c145977a4da74bb85ce5a"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_beam_midair",
+ "kind": "loop",
+ "lock": [
+  "55654445ede43fa481e45eb77d2edef580c0ff846c6c145977a4da74bb85ce5a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

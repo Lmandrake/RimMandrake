@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "e9c4eec2adc4d96255bcabb8cc3d1e40a9289cff05808ad16699ea754d908572"
+ ],
+ "desc": "[B4 Stillsand] Sand-Swimmer colossal dune-shaking seismic loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_SandSwimmer_Colossal",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "20~95",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

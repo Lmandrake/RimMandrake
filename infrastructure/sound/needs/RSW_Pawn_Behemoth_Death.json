@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b62edb9f698ba429aeb4bb74e8d6e13cc1e062f353a5893808554a4eff74aef8"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Behemoth_Death",
+ "kind": "oneshot",
+ "lock": [
+  "b62edb9f698ba429aeb4bb74e8d6e13cc1e062f353a5893808554a4eff74aef8"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

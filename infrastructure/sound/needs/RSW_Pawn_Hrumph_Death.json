@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8a82366c5105e8f6e0f964f53d4530949176d8a69980fcb20e17c16a210657a1"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Hrumph_Death",
+ "kind": "oneshot",
+ "lock": [
+  "8a82366c5105e8f6e0f964f53d4530949176d8a69980fcb20e17c16a210657a1"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

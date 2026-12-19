@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "405c74eb48d87ea4269b40ee3141e0a3759792282b0adbbfc57f906f74d49c7e"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_telemetry_ChirpsAndBeep",
+ "kind": "loop",
+ "lock": [
+  "405c74eb48d87ea4269b40ee3141e0a3759792282b0adbbfc57f906f74d49c7e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Ambience.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

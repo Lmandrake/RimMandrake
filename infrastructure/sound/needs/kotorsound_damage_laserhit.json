@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4874eaa2ee4df42dfab7ee03687288f2370b78ac276cb96795131368677c1e48"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_damage_laserhit",
+ "kind": "oneshot",
+ "lock": [
+  "4874eaa2ee4df42dfab7ee03687288f2370b78ac276cb96795131368677c1e48"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

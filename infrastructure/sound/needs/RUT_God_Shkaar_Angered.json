@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "f6e3b4d4fc32049bc95dc36193c852fe3b9bcd5d81f882f8c210a18814ee6a9c"
+ ],
+ "desc": "[B2 Gods] Shkaar (the All-Searing — vast pitiless solar furnace &amp; time) — angered state loop.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_God_Shkaar_Angered",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "1.5",
+  "sustainFadeoutTime": "1.8",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

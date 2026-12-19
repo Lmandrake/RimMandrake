@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "1e5748de98501d33ebfef38235fe63f4d505171dda1eab30bf8260c79883e48d"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Clodhopper_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "1e5748de98501d33ebfef38235fe63f4d505171dda1eab30bf8260c79883e48d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

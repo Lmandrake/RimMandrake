@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Ambience/Wind/Amb_Wind_Stormy_Loop"
+ ],
+ "desc": "Beat 1: wind threading the slots. On camera: it is the whole canyon.",
+ "family": "ambience",
+ "home": "hand",
+ "id": "RM_CanyonBeat_SlotWind",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:clip:Ambience/Wind/Amb_Wind_Stormy_Loop"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_CanyonBeats.xml plays these"
+ },
+ "mod": "src/RimMandrake/CrackedLands",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

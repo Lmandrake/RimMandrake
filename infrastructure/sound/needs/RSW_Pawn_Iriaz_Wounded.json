@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "af5c253accd9a659c70cca9b140841fb5954c9a8ce2eb53d5ad6d0ee654484da"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Iriaz_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "af5c253accd9a659c70cca9b140841fb5954c9a8ce2eb53d5ad6d0ee654484da"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

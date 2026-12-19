@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "3117b34b6bdfedf7ebaca01fca6b8250f7d96e627a1328e7f2a3134127a46cb0"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_TuskCat_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "3117b34b6bdfedf7ebaca01fca6b8250f7d96e627a1328e7f2a3134127a46cb0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

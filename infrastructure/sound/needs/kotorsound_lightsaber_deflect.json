@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "56cf8f9af58b5ee79f9b4602ad5e3e3fb83eb285dae7d4de4bce1ec142daa0c1",
+  "84f8a5ca0d6c7f974e9a7129f27b04c74b2baed6a2f3f54ec48949588c421aa0",
+  "a713a1fb2c95a56818d1a8b11016937caaaa38747a0a43bc9584d82eb9ca7b62",
+  "cc80ed29a38ad3de3da7d57b2f8380d67ce352707d418e922b30755867259e19",
+  "d7d8b18862e25911fbe1c385eded374428ec28e6407b0f71c561fd1efad39651",
+  "dc2ce9ca9d4a0c5a630a00160260dab0ed25aa26f8e72cc103c542b6c3a02d72"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_lightsaber_deflect",
+ "kind": "oneshot",
+ "lock": [
+  "56cf8f9af58b5ee79f9b4602ad5e3e3fb83eb285dae7d4de4bce1ec142daa0c1",
+  "84f8a5ca0d6c7f974e9a7129f27b04c74b2baed6a2f3f54ec48949588c421aa0",
+  "a713a1fb2c95a56818d1a8b11016937caaaa38747a0a43bc9584d82eb9ca7b62",
+  "cc80ed29a38ad3de3da7d57b2f8380d67ce352707d418e922b30755867259e19",
+  "d7d8b18862e25911fbe1c385eded374428ec28e6407b0f71c561fd1efad39651",
+  "dc2ce9ca9d4a0c5a630a00160260dab0ed25aa26f8e72cc103c542b6c3a02d72"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Lightsaber.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d49e0854b512f8664998112a23f131c28eb79f0ec4e9be8af95d0541cac8d9f3"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_enginehum_freefall",
+ "kind": "loop",
+ "lock": [
+  "d49e0854b512f8664998112a23f131c28eb79f0ec4e9be8af95d0541cac8d9f3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "8142002fc10cce8a887708dd1b4abe3e310c4506a5edd3bacfa03c7168641722",
+  "cfb80cb9fc46f05c805463454f22bdb36d245cf7c6466dcbdb6d508e2cbbcfa9"
+ ],
+ "desc": "angry and combat: GNK: the gonk honk, baritone formant, power-cell thrum",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Gonk_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

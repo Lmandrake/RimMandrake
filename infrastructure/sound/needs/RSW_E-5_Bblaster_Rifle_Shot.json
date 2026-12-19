@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "cefe9a6095f98402c4c75fa821deb1529e75248298bb7e18fffbfc2a098feb50"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_E-5_Bblaster_Rifle_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "cefe9a6095f98402c4c75fa821deb1529e75248298bb7e18fffbfc2a098feb50"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

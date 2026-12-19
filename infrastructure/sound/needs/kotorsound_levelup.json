@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ce366e029e1fe6c76b46605eabfdbba06a2d0dc9a8d4f85cdc9843d60ffa15bb"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_levelup",
+ "kind": "oneshot",
+ "lock": [
+  "ce366e029e1fe6c76b46605eabfdbba06a2d0dc9a8d4f85cdc9843d60ffa15bb"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_GUI.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

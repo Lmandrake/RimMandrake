@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "0115b49569c98c8c23659b4d5aa21939edec6487851efe65770b04db2d639d45",
+  "056827e0eca07881d1d1355f44f34cf31f1481c848f1ed91a66fb8e7b333ca0f",
+  "1a76d60a88fa0365f8e3a18ff8f669bf489166fed3b5e4125ac0fde9d868912b",
+  "27c6c48803f98f4220584344b4b4ac5fc208d8cb47dfc8a7211c127704f87638",
+  "3866e028af7cab4153ad8eff5a868a388ed59f13bbd80f5930cfb6ba1f757756",
+  "4a31186e2ce59d53be30ab8ad855fb5d10d8102cd49383327bb8faadb5e91e69",
+  "7a293fd859ff73ac014cdf157222a97f85cda97dadec4bd605963d76af1cfc4f",
+  "89fba07f1d1b1201da542feb9f120b5f381607f531a47289dcd175f67b5beff4",
+  "8d92a50c20b6c42d9ebb58406467b444e3313a2fbba010af8301d8687e506bc4",
+  "a406d16014718ba8b2a2f7e251a59520dfd2926a309741d3c25d72925b760cc5",
+  "c035d75133793f9916162c0d92d7a61fa761d0b83bed7234527e467f4d0c81bc",
+  "cc64c8f461c020476fc374e204fca2a9715468bbe1ceb9e4884b29fa56785f0b",
+  "dd554f7b56e83cd6782752280645fcc893d953afb0da11f4977f3d25274f715b",
+  "e2d9738c5fb2859584a293fb33c0cf3c825ef1eb7ee8b644baf05291cc558142",
+  "e741a142e8a0adf71fd28c8c87febb2367833752b4151898e5de38cf783ba2b5",
+  "f56ff31c416561233fda46d6712c724f7edd6c8c5ad6182d160030a56b8f8ef5"
+ ],
+ "desc": "warning and alarm: MSE-6: two harmonic stacks, quack-barks",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Mouse_Alarm",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

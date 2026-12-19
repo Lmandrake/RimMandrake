@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "defb24b41a45d34f46915f08e2b70435f5a9656570bf5181fcf8139bd09f41d0"
+ ],
+ "desc": "[B4 Pyrelands] Furnace-Beast enraged kiln-roar (Pass 5 rebuilt).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_FurnaceBeast_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "18~80",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

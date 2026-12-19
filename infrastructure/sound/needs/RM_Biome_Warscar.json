@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "aba6484aa0f6c18b7c2d99a461ddcadcafa43ed0420e49514f1242871fe47250"
+ ],
+ "desc": "[B4/B6 Biome] Warscar scarred battlefield wind &amp; distant humming projector ring.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Biome_Warscar",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

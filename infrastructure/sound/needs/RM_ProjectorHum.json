@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Electricity/ChemfuelFiredGenerator_Ambience"
+ ],
+ "desc": "",
+ "family": "scarlands",
+ "home": "hand",
+ "id": "RM_ProjectorHum",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Electricity/ChemfuelFiredGenerator_Ambience"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_GeigerChoir.xml plays these"
+ },
+ "mod": "src/RimMandrake/Scarlands",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

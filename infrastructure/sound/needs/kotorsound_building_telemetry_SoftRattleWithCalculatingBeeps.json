@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "dac007d6dea89a195fc30d4da395999b8ecb5ed649946b960f125ed9481ffe5d"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_telemetry_SoftRattleWithCalculatingBeeps",
+ "kind": "loop",
+ "lock": [
+  "dac007d6dea89a195fc30d4da395999b8ecb5ed649946b960f125ed9481ffe5d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Ambience.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

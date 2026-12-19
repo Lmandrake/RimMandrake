@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "0fdc1527aa8887ef52368ef7fb1f04021e264a9b0fc4d0014d50de5b00020640"
+ ],
+ "desc": "[B8 Combat] Lightsaber warm interlocked projector-motor stereo plasma idle loop.",
+ "family": "weapon",
+ "home": "roster",
+ "id": "RSW_Lightsaber_Hum",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "8~38",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

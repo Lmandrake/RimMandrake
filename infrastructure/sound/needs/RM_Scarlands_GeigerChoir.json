@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "99a94131ce7121b1d1d911fb91f8320800cb475679e113c6fd0b175a6d2e676b"
+ ],
+ "desc": "[B7 Scarlands] Scarlands desolate desert wind, choral resonance &amp; sparse Geiger bursts.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Scarlands_GeigerChoir",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/Scarlands",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

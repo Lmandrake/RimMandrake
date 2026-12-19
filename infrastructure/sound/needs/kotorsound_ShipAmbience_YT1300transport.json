@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f31805c722f09092310f695f2bfc366e2701dec2f0e0e5a358de68f5af5ddc23"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_ShipAmbience_YT1300transport",
+ "kind": "loop",
+ "lock": [
+  "f31805c722f09092310f695f2bfc366e2701dec2f0e0e5a358de68f5af5ddc23"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_ShipAmbience.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

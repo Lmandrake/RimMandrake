@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d73dd0fa51a1a7d7f3a6be4a39de9340b5d64e16fc77e4eddf642d3ab135296b"
+ ],
+ "desc": "[B5 Shield] Ship shield decompression implosion &amp; buckling transformer collapse.",
+ "family": "ship",
+ "home": "roster",
+ "id": "RUT_ShipShield_Collapse",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimUtinni/ShipShields",
+ "params": {
+  "distRange": "20~95",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

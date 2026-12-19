@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b2594025e2d02944ffddedf3236bef6da85ded990d1c3e9980bdef781a22a3c8"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Shyrack_Death",
+ "kind": "oneshot",
+ "lock": [
+  "b2594025e2d02944ffddedf3236bef6da85ded990d1c3e9980bdef781a22a3c8"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

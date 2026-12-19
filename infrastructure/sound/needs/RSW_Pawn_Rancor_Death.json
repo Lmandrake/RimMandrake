@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8fe4019f02afea590229a4c9a8cab4a00ff16b41c4bedf868af36384cf6d8583"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Rancor_Death",
+ "kind": "oneshot",
+ "lock": [
+  "8fe4019f02afea590229a4c9a8cab4a00ff16b41c4bedf868af36384cf6d8583"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

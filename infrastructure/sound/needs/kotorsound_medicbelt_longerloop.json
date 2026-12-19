@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "cdd9af7b66b52463be52684f774986b50f39a1fdb334e7ccbc9d3ea0c4516ed5"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_medicbelt_longerloop",
+ "kind": "loop",
+ "lock": [
+  "cdd9af7b66b52463be52684f774986b50f39a1fdb334e7ccbc9d3ea0c4516ed5"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:22-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

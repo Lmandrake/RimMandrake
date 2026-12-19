@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "34d012abffb1fb3147d209422523806cc1e721c6df8050669563b06da8880214"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Mynock_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "34d012abffb1fb3147d209422523806cc1e721c6df8050669563b06da8880214"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "da9c7f8e2b85c18aba8fcbf03df7036e5f675eb5d145e4ed8ad590201185b97e"
+ ],
+ "desc": "[B6 Weather] Pyrelands acidic black rain drumming on hollow salvaged roofs &amp; basalt with post-impact steam puffs.",
+ "family": "ambience",
+ "home": "roster",
+ "id": "RM_Weather_PyrelandsBlackRain",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

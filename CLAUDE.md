@@ -173,6 +173,8 @@ python3 src/RimMandrake/Utils/winbuild.py <Mod|csproj>           C# build, stage
 ./mirror sync | status                              D:\…\RimMandrake as a writer-free origin/main export
 python3 src/RimMandrake/Utils/gpt_consult.py "q" -f <file>...  ask GPT via the one Codex door (Dispatch); files inlined
 ./pipe show|why|log|off|on|stop|void|grant ...     command the pipeline in one line (control.py; standing_rulings.md §One control store and pipe)
+./sound help                                        the sound roster: every needed SoundDef, its candidate samples, the
+                                                    locked official one, publish into the mods (design/specs/2026-12-19-sound-roster/)
 python3 src/RimMandrake/Utils/scene.py help         write a live test on the scene library (ten names; `help <name>`)
 python3 src/RimMandrake/Utils/refresh.py            what went stale since the mod list changed (changes nothing);
                                                     --offline rebuilds what needs no game load

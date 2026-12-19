@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "59e9f9a8a43fa15716a650872c9caf06cd122e425b1d98763d37a28f82aff393",
+  "c695356588344eec13d0701f4a93ab10bbfb628257ce3d2b55414d94fd98daff"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_ioncannon",
+ "kind": "oneshot",
+ "lock": [
+  "59e9f9a8a43fa15716a650872c9caf06cd122e425b1d98763d37a28f82aff393",
+  "c695356588344eec13d0701f4a93ab10bbfb628257ce3d2b55414d94fd98daff"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

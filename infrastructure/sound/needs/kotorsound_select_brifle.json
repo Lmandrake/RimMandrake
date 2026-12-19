@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "378f21a921c0432a825ea2d0ed1446dafb8eeff10efb4296290c5b8ca22d520e"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_select_brifle",
+ "kind": "oneshot",
+ "lock": [
+  "378f21a921c0432a825ea2d0ed1446dafb8eeff10efb4296290c5b8ca22d520e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:22-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

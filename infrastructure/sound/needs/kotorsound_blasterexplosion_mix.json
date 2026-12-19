@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "2f13b918c8e79d5b631cfc3976665862b6dfe4d85c5f0fbed5f3cf527251047e",
+  "ab361d9a843593ff038393b23b9fadcd26f8e8ddd7faa63d6c54a2ab2c7f455f"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_blasterexplosion_mix",
+ "kind": "oneshot",
+ "lock": [
+  "2f13b918c8e79d5b631cfc3976665862b6dfe4d85c5f0fbed5f3cf527251047e",
+  "ab361d9a843593ff038393b23b9fadcd26f8e8ddd7faa63d6c54a2ab2c7f455f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

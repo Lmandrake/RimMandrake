@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:UI/TinyBell"
+ ],
+ "desc": "",
+ "family": "crackedlands",
+ "home": "hand",
+ "id": "RM_CanyonChime_Mid",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:clip:UI/TinyBell"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_CanyonBeats.xml plays these"
+ },
+ "mod": "src/RimMandrake/CrackedLands",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "855d6a3e9e27719eba97c1b8ca17822f74d40285396e799441ef65068d8ca0e0"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_healbeam",
+ "kind": "loop",
+ "lock": [
+  "855d6a3e9e27719eba97c1b8ca17822f74d40285396e799441ef65068d8ca0e0"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Beams.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

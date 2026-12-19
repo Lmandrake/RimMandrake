@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8d92661bbec9229b7351de984a3c86b043817b6a0df91c6b4352406d9b860b93"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Veermok_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "8d92661bbec9229b7351de984a3c86b043817b6a0df91c6b4352406d9b860b93"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

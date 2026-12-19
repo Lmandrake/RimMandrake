@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "aa22cd801182e97e5b0e27fa6e3e04a84f35067ae31c62622132f2059e5b2b22"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_LavaFlea_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "aa22cd801182e97e5b0e27fa6e3e04a84f35067ae31c62622132f2059e5b2b22"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

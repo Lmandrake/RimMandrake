@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "49142175e88bf8a891fd317a6e0c98a4db87a47156735a4e42be8e8a29bfb369"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Kreetle_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "49142175e88bf8a891fd317a6e0c98a4db87a47156735a4e42be8e8a29bfb369"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

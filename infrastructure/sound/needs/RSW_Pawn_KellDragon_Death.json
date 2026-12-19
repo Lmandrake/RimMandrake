@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "abb6bfa2289eefe54207c14ad74f17944f00e81634fe8aaf6a212c8481b6016d"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_KellDragon_Death",
+ "kind": "oneshot",
+ "lock": [
+  "abb6bfa2289eefe54207c14ad74f17944f00e81634fe8aaf6a212c8481b6016d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

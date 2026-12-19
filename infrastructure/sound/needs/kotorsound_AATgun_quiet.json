@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4ee6ba74c6e071cc7f0658f75b7ee0e06776a74113f99a902a24068afb1901a2"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_AATgun_quiet",
+ "kind": "oneshot",
+ "lock": [
+  "4ee6ba74c6e071cc7f0658f75b7ee0e06776a74113f99a902a24068afb1901a2"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

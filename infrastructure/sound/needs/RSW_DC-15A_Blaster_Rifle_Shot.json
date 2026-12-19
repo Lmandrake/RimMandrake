@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7b47d9f3f13b7653d41591958ff594d880a73a1f2724a2a7140a3a8ec8ce7049"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "RSW_DC-15A_Blaster_Rifle_Shot",
+ "kind": "oneshot",
+ "lock": [
+  "7b47d9f3f13b7653d41591958ff594d880a73a1f2724a2a7140a3a8ec8ce7049"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:49:44-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/Absorbed_JDSArmory_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

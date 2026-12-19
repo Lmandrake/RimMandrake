@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "df2d67658d483699af28fc65c3904afec3bd1c0da3dde213480f809a8e81f78d"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_bombletdrop",
+ "kind": "oneshot",
+ "lock": [
+  "df2d67658d483699af28fc65c3904afec3bd1c0da3dde213480f809a8e81f78d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "868fd1e75dc4307f15d8b8852ded5658e44bbc90fe4f8750394e4074fa806b64"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_CorellianHound_Death",
+ "kind": "oneshot",
+ "lock": [
+  "868fd1e75dc4307f15d8b8852ded5658e44bbc90fe4f8750394e4074fa806b64"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

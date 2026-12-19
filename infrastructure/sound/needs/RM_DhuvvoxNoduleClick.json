@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:UI/TickLow"
+ ],
+ "desc": "FORGE_GPT_ENRICHMENT_1 §7: a dhuvvox nodule clicks open. Positional.",
+ "family": "theforge",
+ "home": "hand",
+ "id": "RM_DhuvvoxNoduleClick",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:clip:UI/TickLow"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_ForgeVoices.xml plays these"
+ },
+ "mod": "src/RimMandrake/TheForge",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

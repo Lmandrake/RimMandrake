@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "ab28ddb3ac12ebf8fdaba34545d20348ddd3f8b415fb63d9096d5fd9ce8494c2"
+ ],
+ "desc": "[B2] Utinni vessel dying state — pitch and tempo falling at different rates with stick-slip hull groans.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_Dying",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "1",
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "volumeRange": "84~90"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

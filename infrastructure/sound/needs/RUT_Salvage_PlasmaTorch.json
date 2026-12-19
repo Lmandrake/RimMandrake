@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "c9aae3f7f739935b35ff2fb127ad039388c488a54d8ad776125ef7bf210f2581"
+ ],
+ "desc": "[B7 Salvage] Jawa scavenger pressurized plasma arc cutter slicing durasteel hull plating.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_Salvage_PlasmaTorch",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "8~38",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

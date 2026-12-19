@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "dbcdb5a736f2b38943abb5fde2953458353c902bb47b7b228debe4873bb6a93e"
+ ],
+ "desc": "[B4 Grey Sea] Grusk heavy abyssal sea-beast bellow.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Grusk_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~75",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

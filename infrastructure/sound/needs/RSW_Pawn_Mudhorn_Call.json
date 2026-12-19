@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8ff236bfa7da7a3dca8c6f1ed03ff344f1955e2e523681696636329d69a9102d"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Mudhorn_Call",
+ "kind": "oneshot",
+ "lock": [
+  "8ff236bfa7da7a3dca8c6f1ed03ff344f1955e2e523681696636329d69a9102d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

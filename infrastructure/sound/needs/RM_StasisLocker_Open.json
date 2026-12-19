@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b3fe01d2c905d9c1e46e11c4f916d9168f4c6ab7607142dfe2ce7fed1f1c8a8a"
+ ],
+ "desc": "[B7 ColdStorage] Frost-sealed stasis locker unseal &amp; slide open.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_StasisLocker_Open",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "8~38",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

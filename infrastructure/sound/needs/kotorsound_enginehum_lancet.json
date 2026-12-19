@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e06032110a953058927308aa302b28a1436694cc8d6d7236a7ed6f9ade1f4244"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_enginehum_lancet",
+ "kind": "loop",
+ "lock": [
+  "e06032110a953058927308aa302b28a1436694cc8d6d7236a7ed6f9ade1f4244"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "5bcd40b76a63b51785766b358c8ec7acb52dbf00c08d2f94bbf7c31c8a31d687"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Leaftail_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "5bcd40b76a63b51785766b358c8ec7acb52dbf00c08d2f94bbf7c31c8a31d687"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

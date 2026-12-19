@@ -1,0 +1,15 @@
+{
+ "cands": [],
+ "desc": "angry and combat: B1 family, BX, AQ, patrol: speech droid, Droidese cadence or vocoded English",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_BattleCadence_Angry",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

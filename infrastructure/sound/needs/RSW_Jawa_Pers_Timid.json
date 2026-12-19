@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "2f517944ff4c8f2c52555678530904575c5c498da8731e833b219bd73fcafe0c",
+  "3ad8c69de6ebf760344b69332e9dfae9edefc350439715733f568d2bf45bc460",
+  "dbeb3800a4f2c1f8a5304790da10472481b0dacbde9fa3551181154bfbd39002",
+  "e239a89a9a3a271be39573b5c997800e13c389a0280ef6925ad088f76cc971df"
+ ],
+ "desc": "[B3 Jawa] Timid Jawa personality lines.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Pers_Timid",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

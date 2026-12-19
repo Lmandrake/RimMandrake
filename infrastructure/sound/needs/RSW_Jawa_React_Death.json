@@ -1,0 +1,27 @@
+{
+ "cands": [
+  "523f4fe8270844ccecb086aa31c41072b9236aaa1c149b8973f25e7c1bd46841",
+  "577046198dcc3b3e298bcbef133834d4cc92b56ad369eeb1f1799bcbfea2bebe",
+  "6360c7e295642bcd96ad5f55153538b060d7d32facbce8245dcbcee21ac7fd73",
+  "84cac7cb899cd8c03effcbcf02efdde9127a19bf1016dca5ffbac1399ad5793a",
+  "971c5d813bbd5bdacb2cbfeea4beebfc04494d39326c3365c43310ea3254530f",
+  "c618f62de19a72a78b200130e7700788ea481686157e0784529893d083c13cc2"
+ ],
+ "desc": "[B3 Jawa] Jawa fatal cry collapsing into final breath",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_React_Death",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.94~1.06",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

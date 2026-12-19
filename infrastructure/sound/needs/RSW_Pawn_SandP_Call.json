@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "370747378ada6037905259951838b06150bce11da72d03d3e0a41633e91e480b",
+  "42cda254502905b17fad8a19c40394ecb302f9e9c0fb1b5b07104365e4162419",
+  "505324ef33b95008677286b09c01a1ed9c3f948a4bf449c11360131053148f72",
+  "6744b84f3a3872dab0cd590d4d12000f7e7be4327e52d25783a84cb353761ae3",
+  "75c925853200b1ffc0ebf83000648c45e8afa6718f91df4a4cfb5c79c868b884",
+  "94871194b2492b4b1402ad89d6d7b4453cb666ba772c99e4d9f949c56aa0e566"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_SandP_Call",
+ "kind": "oneshot",
+ "lock": [
+  "370747378ada6037905259951838b06150bce11da72d03d3e0a41633e91e480b",
+  "42cda254502905b17fad8a19c40394ecb302f9e9c0fb1b5b07104365e4162419",
+  "505324ef33b95008677286b09c01a1ed9c3f948a4bf449c11360131053148f72",
+  "6744b84f3a3872dab0cd590d4d12000f7e7be4327e52d25783a84cb353761ae3",
+  "75c925853200b1ffc0ebf83000648c45e8afa6718f91df4a4cfb5c79c868b884",
+  "94871194b2492b4b1402ad89d6d7b4453cb666ba772c99e4d9f949c56aa0e566"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/Misc/SW_Support.xml plays these"
+ },
+ "mod": "src/RimStarWars/StarWarsRaces",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

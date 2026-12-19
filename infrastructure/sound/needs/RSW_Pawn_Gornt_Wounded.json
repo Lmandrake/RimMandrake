@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c5bdef2b6d6c15604996fc7b94fad60b1fd20f0e3c637881b78d57faeefba18b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gornt_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "c5bdef2b6d6c15604996fc7b94fad60b1fd20f0e3c637881b78d57faeefba18b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

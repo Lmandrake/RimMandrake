@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Ambience/Wind/Amb_Wind_Altitude1_Loop"
+ ],
+ "desc": "",
+ "family": "ambience",
+ "home": "hand",
+ "id": "RM_WindOnMetal",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Ambience/Wind/Amb_Wind_Altitude1_Loop"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_GeigerChoir.xml plays these"
+ },
+ "mod": "src/RimMandrake/Scarlands",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

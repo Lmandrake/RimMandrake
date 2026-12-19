@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "139aa41f27c41c6b162a8e5613fdae9566f12d15bef8d9536d5bab9d210e4f4d"
+ ],
+ "desc": "[B4 Contagion] Gorekite leathery wingbeats &amp; ragged diseased predatory shriek.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Gorekite_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "14~65",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

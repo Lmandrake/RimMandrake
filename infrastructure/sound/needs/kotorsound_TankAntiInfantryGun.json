@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e0ee3f84e5becfe5209304e76fd0f09dcaca160b259ff671f3da2b27637975b8"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_TankAntiInfantryGun",
+ "kind": "oneshot",
+ "lock": [
+  "e0ee3f84e5becfe5209304e76fd0f09dcaca160b259ff671f3da2b27637975b8"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

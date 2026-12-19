@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7bc87084d8edc6c2438c8971a002d36b7f16f1e34194e27e3ac95be6324fabaf"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Massiff_Death",
+ "kind": "oneshot",
+ "lock": [
+  "7bc87084d8edc6c2438c8971a002d36b7f16f1e34194e27e3ac95be6324fabaf"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

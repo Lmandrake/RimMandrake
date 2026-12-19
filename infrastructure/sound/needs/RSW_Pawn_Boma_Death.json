@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ee4b53b80644c3f88b058144abc354b89c18f7734cb6e3d961a5770daddadfbb"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Boma_Death",
+ "kind": "oneshot",
+ "lock": [
+  "ee4b53b80644c3f88b058144abc354b89c18f7734cb6e3d961a5770daddadfbb"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

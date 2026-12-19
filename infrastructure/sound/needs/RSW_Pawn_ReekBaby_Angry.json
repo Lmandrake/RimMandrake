@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "fae98a0cc8967f4ba206fb8d61cda5b7b17e2efd7bd88039915f549e2040f3e4"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_ReekBaby_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "fae98a0cc8967f4ba206fb8d61cda5b7b17e2efd7bd88039915f549e2040f3e4"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

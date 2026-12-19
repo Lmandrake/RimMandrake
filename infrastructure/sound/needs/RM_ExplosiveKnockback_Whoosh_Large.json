@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "7d6e1c14aef9156047e019fc268046c458ce7eb73284bceb07b64532db898a93",
+  "bbb0cc01803a09a0d50988ca0aa2d6bf73d1a120e7833a0500c64439299cdd57"
+ ],
+ "desc": "[B7/B8 Knockback] ExplosiveKnockback colossal whump &amp; shock-air rush (large burn area, 2 takes).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_ExplosiveKnockback_Whoosh_Large",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/ExplosiveKnockback",
+ "params": {
+  "distRange": "20~95",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

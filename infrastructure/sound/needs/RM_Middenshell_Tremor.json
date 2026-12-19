@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:folder:Ambience/Undercave/Collapsing/Rumble"
+ ],
+ "desc": "Middenshell Procession omen: the crust trembling, hours before it arrives.",
+ "family": "wastes",
+ "home": "hand",
+ "id": "RM_Middenshell_Tremor",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Ambience/Undercave/Collapsing/Rumble"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_WastesSounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/Wastes",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

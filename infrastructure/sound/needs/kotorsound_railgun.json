@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "62bace2d70570ab2511d895afbcf0a0df9dfe2e11ff6eb3eb06c0d92a31b834e"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_railgun",
+ "kind": "oneshot",
+ "lock": [
+  "62bace2d70570ab2511d895afbcf0a0df9dfe2e11ff6eb3eb06c0d92a31b834e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Special.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

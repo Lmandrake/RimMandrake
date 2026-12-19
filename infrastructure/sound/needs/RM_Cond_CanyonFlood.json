@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "322e3f237d7548b53451e653dfef28e3614220131b7da5fbaaba8597710d2bc3"
+ ],
+ "desc": "[B6 Condition] Canyon Flood / Tidal Flooding colossal turbulent sandstone gorge flash-flood roar.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Cond_CanyonFlood",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

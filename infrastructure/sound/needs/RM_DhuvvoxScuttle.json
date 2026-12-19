@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:UI/TickHigh"
+ ],
+ "desc": "FORGE_DHUVVOX_SWARM_REMAINDER_1: an awake dhuvvox's scuttle tick; the comp spaces it out in the run's final quarter-hour.",
+ "family": "theforge",
+ "home": "hand",
+ "id": "RM_DhuvvoxScuttle",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:clip:UI/TickHigh"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_ForgeVoices.xml plays these"
+ },
+ "mod": "src/RimMandrake/TheForge",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

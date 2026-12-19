@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "cd7751be67c9d74348b4623a736fc2a2d93b9f7c94f9e8c344d963d1aab7c2b4"
+ ],
+ "desc": "[B7 ColdStorage] Stasis locker warm sub-64 Hz containment hum loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_StasisLocker_Hum",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "6~32",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ff6575e4b72083244d0b5e28d222d5d7a43d203fd031a89026e6380a9c1b0ff2"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Grank_Call",
+ "kind": "oneshot",
+ "lock": [
+  "ff6575e4b72083244d0b5e28d222d5d7a43d203fd031a89026e6380a9c1b0ff2"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

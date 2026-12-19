@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "23b2195a9bad4aa30665c3348fb7307962dfad7e6fc49d73a969265ac7cfd78f",
+  "4efce0f9b7f92e6071a779a4de95038b0cd32d0b2deef7577307bc346cf51b57",
+  "bf179e9aca4dfcd7899535ec402aa91bd19e14e7f33fe02aaf49c0a4eddede8f",
+  "e7e8e1b95f788cefddf1527ec6c28ca69321e9db07e746655761de6512a199e9"
+ ],
+ "desc": "[B3 Jawa] Heated Jawa squabble over a disputed trade price.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_DisputedPrice",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~42",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

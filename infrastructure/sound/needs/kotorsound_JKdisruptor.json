@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "da0c8a057ffb4248f268ec6b4294890dbe1c6123a15c5d31f0ab939a1be12799"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_JKdisruptor",
+ "kind": "oneshot",
+ "lock": [
+  "da0c8a057ffb4248f268ec6b4294890dbe1c6123a15c5d31f0ab939a1be12799"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a17596f36965820097f78181d10043f74b723b239c5ca90963685ae9e8078edb"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Horax_Call",
+ "kind": "oneshot",
+ "lock": [
+  "a17596f36965820097f78181d10043f74b723b239c5ca90963685ae9e8078edb"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

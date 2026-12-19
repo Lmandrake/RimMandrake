@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "6b7a09eb155c661f5cf84f5a472bedbe6f0b18a84583b2d2a270ad0ca5ce6627"
+ ],
+ "desc": "[B9 Plot] Antiquity reading contemplative resonant bronze bell bed.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_AntiquityReading",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "38~55"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "36a5469c6321d657a8d767816f2141fd06bbda901a55c2bf8efb62e8fa4cd610"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Bolotaur_Death",
+ "kind": "oneshot",
+ "lock": [
+  "36a5469c6321d657a8d767816f2141fd06bbda901a55c2bf8efb62e8fa4cd610"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

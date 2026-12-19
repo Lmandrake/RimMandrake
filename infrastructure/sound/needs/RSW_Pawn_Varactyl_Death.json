@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e72e103eadae1db8bc0425078f832a49c29024d339dc0fb4bf36ab7c63abc65b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Varactyl_Death",
+ "kind": "oneshot",
+ "lock": [
+  "e72e103eadae1db8bc0425078f832a49c29024d339dc0fb4bf36ab7c63abc65b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "82a467f438fb771d702a0a5bb3dd9333b31541b2525314cd1eeb2a1d48757cf7"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_hovercar_idle",
+ "kind": "loop",
+ "lock": [
+  "82a467f438fb771d702a0a5bb3dd9333b31541b2525314cd1eeb2a1d48757cf7"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

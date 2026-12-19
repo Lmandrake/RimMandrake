@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a26b4ad090324d492ce96b293be637ca5b5441a4e50ed9a428e7763289e8c50d"
+ ],
+ "desc": "[B4 Pyrelands] Furnace-Beast megafauna subharmonic basalt-chest bellow.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_FurnaceBeast_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "18~80",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

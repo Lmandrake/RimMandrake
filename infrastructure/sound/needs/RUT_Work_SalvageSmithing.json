@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "02da873eefaf1bde23d4ffcb2b7ada45601bc063b7c3e70b3c9341aa3cbef313"
+ ],
+ "desc": "[A1/B7 Colony Work] Jawa salvage smithy &amp; anvil work sustainer — crackling charcoal forge, bellows, damped iron hammer blows &amp; hot oil quench (Pass 12 new, 7.1/10 blind).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_Work_SalvageSmithing",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "6~34",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

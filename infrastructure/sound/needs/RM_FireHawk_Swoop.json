@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d7a6f7d5de0bc8796bb8ba6885c5571feba792791f68148779003a37ffae978e"
+ ],
+ "desc": "[B4 Pyrelands] Fire-Hawk diving thermal wingbeat swoop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_FireHawk_Swoop",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "12~55",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

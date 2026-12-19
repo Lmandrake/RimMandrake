@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Interact/Haul/Drop/MetalDrop"
+ ],
+ "desc": "",
+ "family": "abyss",
+ "home": "hand",
+ "id": "RM_AbyssLampClatter",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:clip:Interact/Haul/Drop/MetalDrop"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_AbyssSoundscape.xml plays these"
+ },
+ "mod": "src/RimMandrake/Abyss",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

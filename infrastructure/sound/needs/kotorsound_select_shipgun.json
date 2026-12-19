@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e957f471c23aa0e365f682c065e9a3294bbea66723e7d8c9968361af786fc68a"
+ ],
+ "desc": "",
+ "family": "ship",
+ "home": "hand",
+ "id": "kotorsound_select_shipgun",
+ "kind": "oneshot",
+ "lock": [
+  "e957f471c23aa0e365f682c065e9a3294bbea66723e7d8c9968361af786fc68a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Misc.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

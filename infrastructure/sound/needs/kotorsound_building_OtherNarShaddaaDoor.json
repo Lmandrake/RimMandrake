@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e3811ef06c853fe9d17fcc3dc076130069db0ec64144388ce3167d50d9ffc2f6"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_OtherNarShaddaaDoor",
+ "kind": "oneshot",
+ "lock": [
+  "e3811ef06c853fe9d17fcc3dc076130069db0ec64144388ce3167d50d9ffc2f6"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Doors.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

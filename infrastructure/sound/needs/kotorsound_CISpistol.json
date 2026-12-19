@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "1674cdd6f744f8e61e13026dc7122bc643e57fb173edafbd3b4e0ed996012760"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_CISpistol",
+ "kind": "oneshot",
+ "lock": [
+  "1674cdd6f744f8e61e13026dc7122bc643e57fb173edafbd3b4e0ed996012760"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_SWWarlords.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

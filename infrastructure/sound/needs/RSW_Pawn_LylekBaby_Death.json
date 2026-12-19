@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "bb04f30683f1b097bc204a116c03f87dd18b9122f0d67225461e38d9d48eeb29"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_LylekBaby_Death",
+ "kind": "oneshot",
+ "lock": [
+  "bb04f30683f1b097bc204a116c03f87dd18b9122f0d67225461e38d9d48eeb29"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

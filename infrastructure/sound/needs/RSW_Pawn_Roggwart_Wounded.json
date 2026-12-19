@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "77e13c808e2462dd3456c6e78ea17082cf1774fac9c043ecf41437e1df50687a"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Roggwart_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "77e13c808e2462dd3456c6e78ea17082cf1774fac9c043ecf41437e1df50687a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

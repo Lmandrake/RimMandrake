@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d5c11751536bf16a48d6131cd296e95055754f0c80d9cf0be222a4455077c4e0"
+ ],
+ "desc": "[B1 Droid] Weathered Tatooine droid warm reboot: contactor drop, dusty starter spin-up &amp; salvage boot bark.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Reboot",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "distRange": "8~42",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "2018febf8fac6e43a14e851fc5c6a6e576dc22daebd5324ac4219fed342dab6b"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_speederbike_deactivate",
+ "kind": "oneshot",
+ "lock": [
+  "2018febf8fac6e43a14e851fc5c6a6e576dc22daebd5324ac4219fed342dab6b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:23-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Engines.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "4a090b78b34deafd5cd8ef052a17031a7e64399464d69464874b02cd5adbd662",
+  "50190a1b0591c850e3bfa850a8941d3840cd72d3535167dcf01ba12d4542526b",
+  "531a0b1aa6e2bface1b51beebf0306275cae4eb5711f424a5370f592aab7f9a2",
+  "5dc3dbc2cb56eb1fb25b4e5dcc0509d950f363b15130c4514ea16cb70c010a3e",
+  "7d8682b93643f525866f12eee01a0f6ffbad214d1d3a3cad0fe4a0b431f84071",
+  "a1bdfbce355dfe18841c80df00bd48e84b0a692cdd547e3b5dba85db68db8d6a",
+  "f10ec9d80236bd0667d74c6e19c0a2134fa167f6b41f30d5c2f7a7035542fb30",
+  "fc2ce6852cfe3f814cf1cf568a56f274430017e22909d4d59856c2b356b441e0"
+ ],
+ "desc": "warning and alarm: GNK: the gonk honk, baritone formant, power-cell thrum",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Gonk_Alarm",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

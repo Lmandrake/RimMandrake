@@ -1,0 +1,36 @@
+{
+ "cands": [
+  "3c7a038615dc09fb9c951cbe08289cc2c0827d954887d742f7a21008bfdabb20",
+  "5cecbe5b81cdfe45b69c611d7183fbe6f78a97d4662570acf463f9b7874e6e1c",
+  "692ee513472d1a7a3c1b6ea445bbae89ee6ed66a0ab91c8739f3544f52542d7f",
+  "713833dd4354727ff655de5ca9157ffba38d1e24dc45a107ad0eef7c3c9a2864",
+  "8c0809de925bbfffae55c7d08f99b613b1437c65d4bc85adcaecd4c2cd008534",
+  "9cee4fd0b1433eaca37daef2945affa5e185fb0d98e2ebd04d2763f010c46d40",
+  "cd9d6bc6b7930529bdc74717db1b7d60daa19f3649e7fb0d36d9d0a40657616d",
+  "e5d81ef787709eabda8e274b349b39adbf44eb7408d704556632e060cc6d3ac9"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_lightsaber_swing",
+ "kind": "oneshot",
+ "lock": [
+  "3c7a038615dc09fb9c951cbe08289cc2c0827d954887d742f7a21008bfdabb20",
+  "5cecbe5b81cdfe45b69c611d7183fbe6f78a97d4662570acf463f9b7874e6e1c",
+  "692ee513472d1a7a3c1b6ea445bbae89ee6ed66a0ab91c8739f3544f52542d7f",
+  "713833dd4354727ff655de5ca9157ffba38d1e24dc45a107ad0eef7c3c9a2864",
+  "8c0809de925bbfffae55c7d08f99b613b1437c65d4bc85adcaecd4c2cd008534",
+  "9cee4fd0b1433eaca37daef2945affa5e185fb0d98e2ebd04d2763f010c46d40",
+  "cd9d6bc6b7930529bdc74717db1b7d60daa19f3649e7fb0d36d9d0a40657616d",
+  "e5d81ef787709eabda8e274b349b39adbf44eb7408d704556632e060cc6d3ac9"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:22-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Lightsaber.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

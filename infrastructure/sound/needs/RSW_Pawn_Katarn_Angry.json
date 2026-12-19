@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e8613d863d46c95cc14078ccfdbc8a3f532e93d223ff61271ae16b179181fbe3"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Katarn_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "e8613d863d46c95cc14078ccfdbc8a3f532e93d223ff61271ae16b179181fbe3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

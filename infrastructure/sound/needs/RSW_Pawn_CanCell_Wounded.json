@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d2cf3ec64bcedf18dae03b2ca6f56e7c234ef8ec94c934ae829f99e574d207e4"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_CanCell_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "d2cf3ec64bcedf18dae03b2ca6f56e7c234ef8ec94c934ae829f99e574d207e4"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

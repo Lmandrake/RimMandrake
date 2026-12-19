@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d698f381072d0910576f3a105cd4ba551869155ddb29f62caa1ac384c7d8d508"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_plasteelcylinder_open",
+ "kind": "oneshot",
+ "lock": [
+  "d698f381072d0910576f3a105cd4ba551869155ddb29f62caa1ac384c7d8d508"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Sounds_Containers.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

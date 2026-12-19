@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7db562c8bab57bbf0f23dacd16509168cdf6d3eab2175e60b094a566d75d8614"
+ ],
+ "desc": "",
+ "family": "weapon",
+ "home": "hand",
+ "id": "kotorsound_SBDtrishot",
+ "kind": "oneshot",
+ "lock": [
+  "7db562c8bab57bbf0f23dacd16509168cdf6d3eab2175e60b094a566d75d8614"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:26-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Special.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Ambience/JungleInsects_Day_1a"
+ ],
+ "desc": "",
+ "family": "longshade",
+ "home": "hand",
+ "id": "RM_Heat_LitBed",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Ambience/JungleInsects_Day_1a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_LongShade_HeatSounds.xml plays these"
+ },
+ "mod": "src/RimMandrake/LongShade",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

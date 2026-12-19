@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "9e675d2a8186908ce0874d6b71baa2426455840d4a3698efb8fd63accc89c6ec"
+ ],
+ "desc": "[B2 L4] Bell of Threat — soft warning strike (city-sized cast bronze).",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_BellOfThreat_Soft",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.99~1.01",
+  "volumeRange": "72~78"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

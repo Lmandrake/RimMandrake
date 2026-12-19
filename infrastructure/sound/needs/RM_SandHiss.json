@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "22dbbe3132414cb5f011f28e1e35da41d04d6aa3e5c5ac7adf31f527a0a71afb",
+  "vanilla:clip:Ambience/Wind/Amb_Wind_Fog2_Loop"
+ ],
+ "desc": "",
+ "family": "stillsand",
+ "home": "hand",
+ "id": "RM_SandHiss",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Ambience/Wind/Amb_Wind_Fog2_Loop"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_SandListening.xml plays these"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

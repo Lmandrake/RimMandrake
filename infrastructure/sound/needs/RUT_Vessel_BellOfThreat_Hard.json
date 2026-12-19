@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "ce5da26247ba0ca7a96a94f6f53d8c00d800fb445e23d3a6d99eee5882222c16"
+ ],
+ "desc": "[B2 L4] Bell of Threat — colossal threat strike (city-sized cast bronze).",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_BellOfThreat_Hard",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.99~1.01",
+  "volumeRange": "90~96"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

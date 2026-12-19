@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "57e3bec633a19fcbbb78cd7f1312a77201b1942e1173f9e0790297a78d0010fe"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Whisperbird_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "57e3bec633a19fcbbb78cd7f1312a77201b1942e1173f9e0790297a78d0010fe"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

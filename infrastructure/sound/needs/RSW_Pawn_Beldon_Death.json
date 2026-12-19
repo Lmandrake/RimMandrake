@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "3c4759e2d354c4d3351cbea86160b833da4c23892813ba0c5626f545914c3609"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Beldon_Death",
+ "kind": "oneshot",
+ "lock": [
+  "3c4759e2d354c4d3351cbea86160b833da4c23892813ba0c5626f545914c3609"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

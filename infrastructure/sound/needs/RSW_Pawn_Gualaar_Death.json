@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d23779451ec3dced4034c800c1e3f1a4d3dd4a37be1285f2e659aa78a08c6290"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gualaar_Death",
+ "kind": "oneshot",
+ "lock": [
+  "d23779451ec3dced4034c800c1e3f1a4d3dd4a37be1285f2e659aa78a08c6290"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

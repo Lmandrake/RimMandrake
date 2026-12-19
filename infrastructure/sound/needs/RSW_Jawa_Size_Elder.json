@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "5a1896387817497932b4021caa9eeee3f348bcd7c3be13a9d9cbde879eea3ce0",
+  "6e6f4c47f6302db64f87d47af8365b2e54d35ee28537757eaccb60068b69e040"
+ ],
+ "desc": "[B3 Jawa] Deep gruff Jawa elder vocal register.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Size_Elder",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~42",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

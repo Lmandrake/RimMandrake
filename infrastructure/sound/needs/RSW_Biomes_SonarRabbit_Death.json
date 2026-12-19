@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "50f07354db92d6dc52b399454416032857411f85c521e43dbbe0b80dc021ce1f"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Biomes_SonarRabbit_Death",
+ "kind": "oneshot",
+ "lock": [
+  "50f07354db92d6dc52b399454416032857411f85c521e43dbbe0b80dc021ce1f"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/BiomesTeamPort/SoundDefs/RSW_BiomesTeamPort_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

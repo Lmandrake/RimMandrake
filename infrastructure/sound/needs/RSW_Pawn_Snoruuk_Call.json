@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "220fdac4f21620f1b917537a2129a4e496212eb1e5bc2536d9de8a83e43ad882"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Snoruuk_Call",
+ "kind": "oneshot",
+ "lock": [
+  "220fdac4f21620f1b917537a2129a4e496212eb1e5bc2536d9de8a83e43ad882"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

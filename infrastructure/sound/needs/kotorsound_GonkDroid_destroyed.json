@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "4fb647ea63203f2426c5fc2edca69f29c406c3e9291ca4c0d5db7674786623b7",
+  "b61237b452c0f2f8e023e5dfb9d36f82de318ae0ccb34f13a9e76095bbdee9d6"
+ ],
+ "desc": "",
+ "family": "droid",
+ "home": "hand",
+ "id": "kotorsound_GonkDroid_destroyed",
+ "kind": "oneshot",
+ "lock": [
+  "4fb647ea63203f2426c5fc2edca69f29c406c3e9291ca4c0d5db7674786623b7",
+  "b61237b452c0f2f8e023e5dfb9d36f82de318ae0ccb34f13a9e76095bbdee9d6"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_Kotor_Misc_Sounds.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "11360358c43ffde0f576d6aefc030838ec4800f7674237a4be633675c391cd27"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Drexl_Death",
+ "kind": "oneshot",
+ "lock": [
+  "11360358c43ffde0f576d6aefc030838ec4800f7674237a4be633675c391cd27"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

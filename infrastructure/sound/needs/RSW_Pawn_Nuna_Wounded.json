@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6bf1dfe201720d8323c62a8adab15cf1c4ab30e30caa3601f4871152d0561e92"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Nuna_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "6bf1dfe201720d8323c62a8adab15cf1c4ab30e30caa3601f4871152d0561e92"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

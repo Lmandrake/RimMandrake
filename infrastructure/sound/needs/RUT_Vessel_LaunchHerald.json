@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "fa225d0af3669cd668da532b7260f154ac50d6111ba23555ce59a6620fee4a1a"
+ ],
+ "desc": "[B2 L5] Launch-herald — rising bowed bronze &amp; ancient war-horn warning of impending ship launch.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_LaunchHerald",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "1",
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "volumeRange": "86~92"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

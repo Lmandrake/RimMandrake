@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "bcdd94a8a61dd6bf0d55b1bd883723a90a74926366246f20af0f13d07191769f",
+  "f014ddb609848a9570d753de754d5a58f07e454a94e695e022ade513b5cedc2c"
+ ],
+ "desc": "pain (also the ion-stun stutter): GNK: the gonk honk, baritone formant, power-cell thrum",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Gonk_Pain",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

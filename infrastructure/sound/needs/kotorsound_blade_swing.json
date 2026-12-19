@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "7ff2a78646a3b55c00193de06cd57395cc587c8aa175d731655ae7442ed028f6",
+  "cd0090436aff14f56ce52483fd51fcd34fdd6c3f98b79df52789f0f2cde2f99d"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_blade_swing",
+ "kind": "oneshot",
+ "lock": [
+  "7ff2a78646a3b55c00193de06cd57395cc587c8aa175d731655ae7442ed028f6",
+  "cd0090436aff14f56ce52483fd51fcd34fdd6c3f98b79df52789f0f2cde2f99d"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:25-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Melee.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

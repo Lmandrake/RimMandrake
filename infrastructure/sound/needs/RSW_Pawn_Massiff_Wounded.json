@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b208d0a5e853a21189eec2832c40684966567440dad07100c058455ca58a5506"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Massiff_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "b208d0a5e853a21189eec2832c40684966567440dad07100c058455ca58a5506"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

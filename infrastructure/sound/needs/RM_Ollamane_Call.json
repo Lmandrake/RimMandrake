@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "0f532d8c080303c2344a9b7568c247c44524b303d2275501c5416c823ea33910"
+ ],
+ "desc": "[B4 Miasma] Ollamane snappy organic clicks into chest-resonant bellow.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Ollamane_Call",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~72",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

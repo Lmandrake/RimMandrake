@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "4cee0a8e7e754002aa8847eb93445520c65191f0ddb04db6444587526357c498",
+  "5d4c716895b81909f3d4a83b14236de43a1fea0e00e328f95a4bff0d6a5ef69f",
+  "7f4e3246ad466c177ba9e1fb06f5574c9d68938ae2c3000e096c7b95b65b89c3",
+  "91263d0b882ef7b653c9d81c381fec5c16641ec4ef4970e979067dfeeb0d57e9",
+  "d641e88acb116a5921ad6b02c4e8040de537107e310431a878b50587925413d6",
+  "fdf37affbcabcd83f4942e122f46ac6bf56a1ccfc81f1a8c5fd01cd76861a505"
+ ],
+ "desc": "pain (also the ion-stun stutter): KX-12, G0-T0: radio rasp, scan sweep, repulsor hum",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_Probe_Pain",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

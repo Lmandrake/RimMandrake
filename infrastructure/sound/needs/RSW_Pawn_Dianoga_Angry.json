@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d16c1d9f055803ed458c025673dc4731f171cbb8c5b4a2a6eeccfe5cf42ea174"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Dianoga_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "d16c1d9f055803ed458c025673dc4731f171cbb8c5b4a2a6eeccfe5cf42ea174"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

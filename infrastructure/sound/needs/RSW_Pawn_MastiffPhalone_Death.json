@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "5ca89aadc214d7b1c8be61e8f3b7e3657de308f8bed3e69a79a695bd2de91188"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_MastiffPhalone_Death",
+ "kind": "oneshot",
+ "lock": [
+  "5ca89aadc214d7b1c8be61e8f3b7e3657de308f8bed3e69a79a695bd2de91188"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

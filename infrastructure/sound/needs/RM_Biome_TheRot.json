@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "5858fa2fd5f392ce3b69d72be5c4f5a9904362561d4ce2aad195c22fbbf1348c"
+ ],
+ "desc": "[B4/B6 Biome] The Rot damp underground coil hum &amp; distant core-soundness resonant ping.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Biome_TheRot",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/TheRot",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "630aa3aab601e61388266bad2aa2c0ef2e7486455fe545cbde2b63abd1826bf1"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Sarlacc_Death",
+ "kind": "oneshot",
+ "lock": [
+  "630aa3aab601e61388266bad2aa2c0ef2e7486455fe545cbde2b63abd1826bf1"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

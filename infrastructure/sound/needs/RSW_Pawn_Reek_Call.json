@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "f6cd8ace53f52689bf8f97a918a2ad81526cbd6e807032203b1e359166e65cd7"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Reek_Call",
+ "kind": "oneshot",
+ "lock": [
+  "f6cd8ace53f52689bf8f97a918a2ad81526cbd6e807032203b1e359166e65cd7"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

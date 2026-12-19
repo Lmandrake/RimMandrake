@@ -1,0 +1,34 @@
+{
+ "cands": [
+  "0d54495919eec8c7f7131eef13780433295853d90a5c01c6eed341f90e936a96",
+  "19a531ecd6eee00faf5d7baee13b474dfaf1b7c18462e4b789ed3f07b86e94fe",
+  "294c1f699a598217966659df6e6f1aab4ca3a076dd647432c161e07f885d16ba",
+  "6cf1416f09734744e609837a349b0b2097ed64d355e9c163efb9513cf6130d5d",
+  "97e637fb8795a53a6f1dde101ed0fd41ea340df895823932bf5ba19efc9fd26e",
+  "a13eab5071836418104c637687d00c0fa76ef409ae7003fe0048a4dbb2b67a18",
+  "c4065017c1df073d422f403e0538866bfb581fb20a6a22ae2adf84536e4abf03",
+  "cdeacdd50b8558aa813f47a830e4d364a134bb018641df041325aa74264ee4a3",
+  "e1b0b40865a46ca1b9041eb332816da77b218d33fee59c4f1d4f2daa81ac0944",
+  "e8f07b17ed40856f5d637b357da22fc521fdbd6a157c85d2bb98da73fab4e4c3",
+  "ede0119d819b237225bf2f3b47fb951b57951968f833d9bb5aa813bd9b954b57",
+  "f438aa77022ed55dad8dbd3a1c81e71e05bd79450b17d28fd66ad3b3186357ef",
+  "f7adec475ba835bf1d5d50cb30ad41e09ce91503269f7617c18fd29c0aa10354"
+ ],
+ "desc": "[B6 Weather] One-shot sweeping sandstorm gusts (13 non-repeating takes).",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_SandstormGust",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "18~90",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "40~56"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

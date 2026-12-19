@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "200295a53de36b2b277849bb84ba0dce5b9ed713a30b19d0e661b0be7cd51cac"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gualaar_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "200295a53de36b2b277849bb84ba0dce5b9ed713a30b19d0e661b0be7cd51cac"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

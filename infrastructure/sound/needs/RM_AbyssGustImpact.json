@@ -1,0 +1,24 @@
+{
+ "cands": [
+  "vanilla:folder:Interact/Haul/Drop/ChunkRock",
+  "vanilla:folder:Misc/Swish1"
+ ],
+ "desc": "ABYSS_SOUNDSCAPE_BUILD_1 half 1: the gust soundscape. Vanilla clips only (no new audio files), retuned by\n    pitch and volume; RM_MapComponent_AbyssSoundscape plays them. Each carries the half-2 low-pass mapping:\n    RimMandrake.Abyss.SoundParamSource_RM_DarkMuffle (0 clear .. 1 full Dark at the ca",
+ "family": "abyss",
+ "home": "hand",
+ "id": "RM_AbyssGustImpact",
+ "kind": "oneshot",
+ "lock": [
+  "vanilla:folder:Interact/Haul/Drop/ChunkRock",
+  "vanilla:folder:Misc/Swish1"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_AbyssSoundscape.xml plays these"
+ },
+ "mod": "src/RimMandrake/Abyss",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8d426e034538ca99e9cf285a32a9e2aab9ecb440eb15b836055c8b5ae0cbc90a"
+ ],
+ "desc": "",
+ "family": "therot",
+ "home": "hand",
+ "id": "RM_Brogg_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "8d426e034538ca99e9cf285a32a9e2aab9ecb440eb15b836055c8b5ae0cbc90a"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/Fauna/RM_TheRot_Fauna_SoundDefs.xml plays these"
+ },
+ "mod": "src/RimMandrake/TheRot",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

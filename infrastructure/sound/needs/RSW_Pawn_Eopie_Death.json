@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "13459797ec3d4c6882b2c2b67d59e67faf6f67d4cc639c415929e63916ab74f7"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Eopie_Death",
+ "kind": "oneshot",
+ "lock": [
+  "13459797ec3d4c6882b2c2b67d59e67faf6f67d4cc639c415929e63916ab74f7"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

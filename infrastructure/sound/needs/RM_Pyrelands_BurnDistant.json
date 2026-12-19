@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "d76b6e269af6af64c5e4900fb48bd4266234ada6f90e5a1e0989188aa7023624"
+ ],
+ "desc": "[B4 Pyrelands] Pyrelands distant advancing burn-line roar loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Pyrelands_BurnDistant",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/Pyrelands",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

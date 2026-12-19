@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "32c4f4dd0b40025dfb8ec62db7a2e1fe5a3cbb04bc9efdbf8d8927c59a662ae4"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Clodhopper_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "32c4f4dd0b40025dfb8ec62db7a2e1fe5a3cbb04bc9efdbf8d8927c59a662ae4"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

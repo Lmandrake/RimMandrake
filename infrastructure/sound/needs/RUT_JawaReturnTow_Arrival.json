@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "aa4a89aa3a96f7c6dc6844c479dd591f7c6b3fc366bd88d2730b10051da7eb98"
+ ],
+ "desc": "[B5 Tow] Jawa return tow air-brakes &amp; hydraulic steel jaws arrival.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RUT_JawaReturnTow_Arrival",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "16~75",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

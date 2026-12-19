@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "16b15475e46687dbb1557a877d141b8d531f2ea3036f9264d309c25cb64839e6"
+ ],
+ "desc": "[B5 Shield] Ship shield pressurized cockpit overload warning.",
+ "family": "ship",
+ "home": "roster",
+ "id": "RUT_ShipShield_OverloadWarn",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimUtinni/ShipShields",
+ "params": {
+  "distRange": "16~75",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

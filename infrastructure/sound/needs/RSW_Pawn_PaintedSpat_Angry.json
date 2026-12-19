@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "97054ab2758031c71261c0c568701e1fc97a48bb6eaf0764327530b565d35ee6"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_PaintedSpat_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "97054ab2758031c71261c0c568701e1fc97a48bb6eaf0764327530b565d35ee6"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

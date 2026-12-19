@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b9868b62d23f5a8aa0f7f60639c1bdeee0903c3c8f9f416c350988afd2345486"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Nexu_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "b9868b62d23f5a8aa0f7f60639c1bdeee0903c3c8f9f416c350988afd2345486"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

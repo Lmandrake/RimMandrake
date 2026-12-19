@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "18b9eabd78ac43c55697a085f2a2326eafd6944ab1af3fe553226afe10cec3d6"
+ ],
+ "desc": "[B4/B6 Biome] Twilight Sea deep submerged abyssal pressure &amp; muffled current bed.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Biome_TwilightSea",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "sustainAttack": "0.8",
+  "sustainFadeoutTime": "1.4",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "35~50"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

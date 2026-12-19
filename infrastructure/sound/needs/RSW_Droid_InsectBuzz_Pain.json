@@ -1,0 +1,18 @@
+{
+ "cands": [
+  "5c123f77e478aad3cffb77ecbff750ccddfbd0c8916aad180fc1538477a10e0c",
+  "eaca3ef63c97f7bd162ceab953761fdcd986d5e7921771c7bcc9e7cf01e8f82f"
+ ],
+ "desc": "pain (also the ion-stun stutter): Pistoeka buzz, Muckraker crab, DSD1 spider: metallic saw, chitter, drill",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_InsectBuzz_Pain",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {},
+ "ref": "design/SOUND_NEEDS_MASTER.md B1",
+ "schema": 1,
+ "was": []
+}

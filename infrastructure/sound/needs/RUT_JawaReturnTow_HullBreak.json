@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ad06a20c96379d3fb54bbfe0decdf5f007151fc58f7b425ffe2b570710727964"
+ ],
+ "desc": "[B5 Tow] Massive buckling &amp; tearing durasteel hull break.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RUT_JawaReturnTow_HullBreak",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "18~85",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "82~95"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

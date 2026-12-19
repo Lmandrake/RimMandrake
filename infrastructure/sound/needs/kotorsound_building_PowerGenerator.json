@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "b85e690302c5fee1ee94b77343431c26857ba1bb8334c92a462af5178d5ac58c"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_PowerGenerator",
+ "kind": "loop",
+ "lock": [
+  "b85e690302c5fee1ee94b77343431c26857ba1bb8334c92a462af5178d5ac58c"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Ambience_PowerGenerators.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

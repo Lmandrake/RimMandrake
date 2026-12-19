@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "d75827b4a0733d413094f53a3b081f5221c3f63317ab6c7d4da919c33ebd10c8"
+ ],
+ "desc": "[B7 IslandComp] Island computer choking stutters, arcs &amp; breaker-trip snap.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_IslandComputer_Instability",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "12~55",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

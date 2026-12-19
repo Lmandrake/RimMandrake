@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ef2be0be0a0bc2b737e5f7c445da94edfdd0a07013f23b6e334819e907aa6ab1"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Tukata_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "ef2be0be0a0bc2b737e5f7c445da94edfdd0a07013f23b6e334819e907aa6ab1"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

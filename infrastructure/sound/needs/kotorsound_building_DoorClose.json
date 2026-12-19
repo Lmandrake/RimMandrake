@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a42194f62d0f79780980d455f29f3b3071f1a700374463ad8f9593a4be9d798b"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_DoorClose",
+ "kind": "oneshot",
+ "lock": [
+  "a42194f62d0f79780980d455f29f3b3071f1a700374463ad8f9593a4be9d798b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Doors.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

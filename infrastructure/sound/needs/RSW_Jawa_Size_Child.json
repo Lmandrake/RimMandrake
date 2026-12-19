@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "23cb80d97ccf707031cc7f5f466c556b068fe3cc1fe24fb5f383befbdfa57a31",
+  "b742852107603c13174a5e09676d938dc865fd2f7664fbe4567c11efcdb01656"
+ ],
+ "desc": "[B3 Jawa] Small Jawa child vocal register.",
+ "family": "jawa",
+ "home": "roster",
+ "id": "RSW_Jawa_Size_Child",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/JawaVoice",
+ "params": {
+  "distRange": "8~40",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

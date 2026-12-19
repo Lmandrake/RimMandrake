@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "b72727a72d9f1dbf1b9b30776ad046ac49e1cf12ff0d56892863d8f62385e547"
+ ],
+ "desc": "[B9 UI] Droid low-power (&lt;15%) sagging voltage brownout warning.",
+ "family": "droid",
+ "home": "roster",
+ "id": "RSW_Droid_UI_LowPower",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimStarWars/Droidworks",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "2",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "52~68"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

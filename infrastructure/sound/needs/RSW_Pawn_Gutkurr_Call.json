@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "0ac04b3f4e5d6de2f95b4c01940417fe66cb576f839019085aa4020563a08916",
+  "63526d8ac0034a49c1fa37e50ac553ce81cd6b35343d07d6f405cc0166ec265b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gutkurr_Call",
+ "kind": "oneshot",
+ "lock": [
+  "63526d8ac0034a49c1fa37e50ac553ce81cd6b35343d07d6f405cc0166ec265b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

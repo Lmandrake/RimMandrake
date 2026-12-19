@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "fe0e19fe8e24db6bc9bd2b706e87fc978d0392c35edc0067d4593cc488b6acad"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Leaftail_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "fe0e19fe8e24db6bc9bd2b706e87fc978d0392c35edc0067d4593cc488b6acad"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

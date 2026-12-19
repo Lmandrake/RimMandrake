@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "26cbcf298b4df1b29bdff4a166524d12fb4fff3b8c3402eee0b70fba701a95b2"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Ability_Calamity",
+ "kind": "oneshot",
+ "lock": [
+  "26cbcf298b4df1b29bdff4a166524d12fb4fff3b8c3402eee0b70fba701a95b2"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

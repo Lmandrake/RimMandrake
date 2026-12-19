@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "7a9f9a04c8a94bfe9d553a44efe3c55e4e90a5392f30a784771ea8f99c5fa3fe"
+ ],
+ "desc": "[B4 Pyrelands] Fire-Hawk wounded screech.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_FireHawk_Wounded",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "12~55",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

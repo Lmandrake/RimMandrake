@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ae0e5a1077d37b19428e9dad5edf690aac63db20d55ccd111541d8002b371b27"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Tibidee_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "ae0e5a1077d37b19428e9dad5edf690aac63db20d55ccd111541d8002b371b27"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:33-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

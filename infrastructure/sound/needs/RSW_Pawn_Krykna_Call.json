@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "ec2ff39d54322d4163e21bba43454f9dd837ee340c1677a24626880618c9e8aa"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Krykna_Call",
+ "kind": "oneshot",
+ "lock": [
+  "ec2ff39d54322d4163e21bba43454f9dd837ee340c1677a24626880618c9e8aa"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

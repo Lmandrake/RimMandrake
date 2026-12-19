@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "77ef6a1eaf6a34479cc8d71abdbc87cf07eb96b3f2b0527e38b1ece7adb6abaf"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_EnergySpider_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "77ef6a1eaf6a34479cc8d71abdbc87cf07eb96b3f2b0527e38b1ece7adb6abaf"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

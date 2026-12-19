@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "baaeed117e56e77e4d341e1d594e76bf4ac500144ea58678ee20a19999a434f3"
+ ],
+ "desc": "[B5 Ships] Lived-in Star Wars freighter interior warm resonant hull ambience.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RSW_Freighter_Interior",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

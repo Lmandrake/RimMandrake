@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "cb1d6b14aeb15bb7ef90cb47079852cabfcccb878fd8fa5290b3a3d4cd2567b1"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_ywinggun",
+ "kind": "oneshot",
+ "lock": [
+  "cb1d6b14aeb15bb7ef90cb47079852cabfcccb878fd8fa5290b3a3d4cd2567b1"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:24-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_VehicleSounds_Weapons.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

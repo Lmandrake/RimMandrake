@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "3f18c778524a01bc47e9bf2bef47a5b8b0c89e5d8fc72703efb7a593fdeab999"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Jakobeast_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "3f18c778524a01bc47e9bf2bef47a5b8b0c89e5d8fc72703efb7a593fdeab999"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

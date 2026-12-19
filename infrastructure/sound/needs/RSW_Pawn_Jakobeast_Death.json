@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "695272ee3b65fba8cbb35ea5cacfa103756e1b9c7276d575435d9ec1024cf1ca"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Jakobeast_Death",
+ "kind": "oneshot",
+ "lock": [
+  "695272ee3b65fba8cbb35ea5cacfa103756e1b9c7276d575435d9ec1024cf1ca"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

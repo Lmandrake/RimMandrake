@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "fdd687ed926b9a0b164d7389f099a043a2d6d59d724e979c184c40f6d39f56d6"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Gundark_Call",
+ "kind": "oneshot",
+ "lock": [
+  "fdd687ed926b9a0b164d7389f099a043a2d6d59d724e979c184c40f6d39f56d6"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

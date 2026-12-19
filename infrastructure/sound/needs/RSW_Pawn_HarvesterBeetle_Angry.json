@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "6de311f7b616d5f1bbe5d1825a7dc96574a3c42ba8e5d6db429c61f369b0e267"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_HarvesterBeetle_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "6de311f7b616d5f1bbe5d1825a7dc96574a3c42ba8e5d6db429c61f369b0e267"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "232cda7f9b5120b50703cb457d7e9d17d28b3900355b8b97abe5703e590617b2"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Dianoga_Death",
+ "kind": "oneshot",
+ "lock": [
+  "232cda7f9b5120b50703cb457d7e9d17d28b3900355b8b97abe5703e590617b2"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

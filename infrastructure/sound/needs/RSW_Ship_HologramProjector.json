@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "d8dfa11cc7935825bd4dcf6785bc129286b5e7b9ead2bd011cfb335a1fde4c86"
+ ],
+ "desc": "[A2/B5 Holo] Star Wars analog holoprojector coil hum &amp; dynamic voltage-sag static loop.",
+ "family": "ship",
+ "home": "roster",
+ "id": "RSW_Ship_HologramProjector",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "6~28",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

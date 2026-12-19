@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "71986f35e99db11b541b8816077acb0192adb88cd11a54b46e926ead7062368b"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Mynock_Death",
+ "kind": "oneshot",
+ "lock": [
+  "71986f35e99db11b541b8816077acb0192adb88cd11a54b46e926ead7062368b"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

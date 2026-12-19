@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "42c76913df719c7def604d7145b658eba2dbc6d44118e6a26d40c3c084516867"
+ ],
+ "desc": "[B3 Tusken] Tusken Raider death shriek into muffled exhale (collision-safe; maps to RSW_SandVoiceGene). [replaces RSW_SandVoice_Death]",
+ "family": "tusken",
+ "home": "roster",
+ "id": "RSW_SandVoice_Death",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "12~55",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "72~86"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

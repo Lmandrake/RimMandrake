@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "9ad49bd27a416819c23d4ee8aa92c3b853c41116dbd93c22161641c3818a807e"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Qormot_Call",
+ "kind": "oneshot",
+ "lock": [
+  "9ad49bd27a416819c23d4ee8aa92c3b853c41116dbd93c22161641c3818a807e"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:32-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

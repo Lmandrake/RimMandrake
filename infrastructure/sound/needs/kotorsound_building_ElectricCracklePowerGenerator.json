@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "65cc8af7c3db6af74198f0809ed13fe908eafb38d9f6a2c06724010873fa52f3"
+ ],
+ "desc": "",
+ "family": "armoury",
+ "home": "hand",
+ "id": "kotorsound_building_ElectricCracklePowerGenerator",
+ "kind": "loop",
+ "lock": [
+  "65cc8af7c3db6af74198f0809ed13fe908eafb38d9f6a2c06724010873fa52f3"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:21-0800",
+  "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_BuildingSounds_Ambience_PowerGenerators.xml plays these"
+ },
+ "mod": "src/RimStarWars/Armoury",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

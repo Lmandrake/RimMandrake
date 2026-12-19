@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "f11d815c61c0f1d007e5c13cca3a633fa8de1458197e5ecb55ca6efa11f45d74"
+ ],
+ "desc": "[B2] Full ancient bronze summons motif calling the Jawa clan to the ship.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_Summons",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "1",
+  "onCamera": "true",
+  "pitchRange": "1.0~1.0",
+  "volumeRange": "68~74"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

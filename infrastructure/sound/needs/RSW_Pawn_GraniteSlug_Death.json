@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "744202efa73cb48c169921f9dfe2e24044fcfe4050fcb79d088af0232dba11a5"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_GraniteSlug_Death",
+ "kind": "oneshot",
+ "lock": [
+  "744202efa73cb48c169921f9dfe2e24044fcfe4050fcb79d088af0232dba11a5"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:28-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

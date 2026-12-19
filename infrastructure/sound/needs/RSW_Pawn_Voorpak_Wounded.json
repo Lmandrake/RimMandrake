@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "c80b68c73162f2926f6f08116206bf7681fcac491e172a7c6b88124d4f4dc493"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Voorpak_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "c80b68c73162f2926f6f08116206bf7681fcac491e172a7c6b88124d4f4dc493"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

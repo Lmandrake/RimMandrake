@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "a34923522da3df268da8e440353db662e67ab3329dca098de58a7e11e199c4eb"
+ ],
+ "desc": "[B4 Abyss] Gharrek asynchronous 40-quill keratin warning rattle &amp; mandible snap.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RM_Gharrek_QuillRattle",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "10~48",
+  "maxSimultaneous": "3",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

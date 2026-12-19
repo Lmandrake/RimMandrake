@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "faad96f2bb64834b88eefa6c00d73fb86fcddde9e51a11088cd8e0322b519617"
+ ],
+ "desc": "[B5 Hoist] Keel hoist heavy steel-on-steel clamp lock slam.",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_KeelHoist_Lock",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/KeelHoist",
+ "params": {
+  "distRange": "12~55",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

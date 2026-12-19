@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e256773c17e6eff95c92bc2fdb822a5392448123d2bef80792e9e93c04a9c844"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Manka_Death",
+ "kind": "oneshot",
+ "lock": [
+  "e256773c17e6eff95c92bc2fdb822a5392448123d2bef80792e9e93c04a9c844"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

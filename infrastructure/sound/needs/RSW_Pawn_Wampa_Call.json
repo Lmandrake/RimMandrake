@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "6263f2686d1b6855170d201faeadd21f3a18e319c99da95edc2ac16a1f3e0e91",
+  "b612d31bb7306ed2e34a7a133b66b4bec0d1317e6470efb1597cc08016df4404"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Wampa_Call",
+ "kind": "oneshot",
+ "lock": [
+  "6263f2686d1b6855170d201faeadd21f3a18e319c99da95edc2ac16a1f3e0e91"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:30-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

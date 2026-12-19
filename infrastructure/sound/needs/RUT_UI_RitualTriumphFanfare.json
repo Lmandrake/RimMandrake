@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "803c19aad644ab70ced25ab3d13b6f14aeda34d6748950c9b4c6c84ef6e5e272"
+ ],
+ "desc": "[B9 UI] Colony ritual / victory triumph fanfare — ceremonial war drums, temple bells &amp; soaring heroic brass cadence (Pass 12 new, 7.5/10 blind).",
+ "family": "ui",
+ "home": "roster",
+ "id": "RUT_UI_RitualTriumphFanfare",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "context": "Any",
+  "maxSimultaneous": "1",
+  "onCamera": "true",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "66~74"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

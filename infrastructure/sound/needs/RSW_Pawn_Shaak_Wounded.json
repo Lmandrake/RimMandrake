@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "49cb0f8d991166d639070caabaa4145296e88e34b1342f862e86a9ee6adbdd70"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Shaak_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "49cb0f8d991166d639070caabaa4145296e88e34b1342f862e86a9ee6adbdd70"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:29-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

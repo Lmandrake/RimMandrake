@@ -52,7 +52,7 @@ KINDS = ("oneshot", "loop", "song")
 HOMES = ("roster", "hand")
 AUTH = ("owner_said", "by_card", "per_ruling", "sheet", "why")
 STATUSES = ("EMPTY", "OPEN", "STANDIN", "LOCKED", "UNPUBLISHED")
-ID_RX = re.compile(r"^[A-Za-z0-9_]+$")
+ID_RX = re.compile(r"^[A-Za-z0-9_-]+$")   # defNames we ship hold `-` (Armoury)
 GEN = "SoundRoster"        # the folder name publish owns in Sounds/, Defs/SoundDefs/ and Patches/
 # SoundDef-level fields; every other param is written on the SubSoundDef.
 SOUNDDEF_FIELDS = {"context", "eventNames", "maxVoices", "maxSimultaneous", "priorityMode", "sustain",
@@ -180,12 +180,12 @@ def read_defs(d: Path):
                 continue
             clips = []
             for g in el.iterfind("subSounds/li/grains/li"):
-                cls = g.get("Class", "")
-                if cls.endswith("AudioGrain_Clip"):
+                cls = g.get("Class", "").lower()   # the game reads AudioGrain_clip too (18 Armoury defs)
+                if cls.endswith("audiograin_clip"):
                     cp = (g.findtext("clipPath") or "").strip()
                     f = index.get(cp.lower())
                     clips.append(("file", f) if f else ("vanilla", f"vanilla:clip:{cp}"))
-                elif cls.endswith("AudioGrain_Folder"):
+                elif cls.endswith("audiograin_folder"):
                     cp = (g.findtext("clipFolderPath") or "").strip().rstrip("/")
                     fs = [p for k, p in sorted(index.items()) if k.startswith(cp.lower() + "/")]
                     clips += [("file", f) for f in fs] or [("vanilla", f"vanilla:folder:{cp}")]
@@ -337,7 +337,7 @@ class Roster:
     # ---- edits ------------------------------------------------------------------------------------------------
     def _new_id_ok(self, nid):
         if not ID_RX.match(nid):
-            raise Refused(f"BAD ID {nid} (a defName: letters, digits, _)")
+            raise Refused(f"BAD ID {nid} (a defName: letters, digits, _ and -)")
         if nid in self.needs:
             raise Refused(f"EXISTS {nid}")
         clash = [k for k in self.needs if k.lower() == nid.lower()]

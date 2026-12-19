@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "619e30087fb4549ae01be7ad9041f41502dae807b3671cc73c38ae5ad6a8b8bd",
+  "96a942ccfbcb6caf97d4c077b1eaffe2c61cb65196c0bec091eb2b49be3c0f5d"
+ ],
+ "desc": "[B2 L3] Utinni vessel one-shot heavy cast-bronze hull creaks.",
+ "family": "vessel",
+ "home": "roster",
+ "id": "RUT_Vessel_Body_Creak",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "18~80",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "58~76"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

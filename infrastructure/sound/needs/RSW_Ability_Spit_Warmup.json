@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "e8528cd15c2e766023a4b29837ca1e8c071bbc4189b9c6bee4413fa63a45bf06"
+ ],
+ "desc": "",
+ "family": "swbestiary",
+ "home": "hand",
+ "id": "RSW_Ability_Spit_Warmup",
+ "kind": "oneshot",
+ "lock": [
+  "e8528cd15c2e766023a4b29837ca1e8c071bbc4189b9c6bee4413fa63a45bf06"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

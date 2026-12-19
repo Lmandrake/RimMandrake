@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "vanilla:clip:Building/Obelisks/Ambience/Obelisk_Amb_Stage2_A_01"
+ ],
+ "desc": "",
+ "family": "greentide",
+ "home": "hand",
+ "id": "RM_Hum_Thalquith_Low",
+ "kind": "loop",
+ "lock": [
+  "vanilla:clip:Building/Obelisks/Ambience/Obelisk_Amb_Stage2_A_01"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:20-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_GreentideHummingGrove.xml plays these"
+ },
+ "mod": "src/RimMandrake/Greentide",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

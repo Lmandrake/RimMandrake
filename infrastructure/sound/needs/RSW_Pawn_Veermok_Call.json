@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "bc42706135546f8f411c3aec6ea787638c478381d13a8a9dee17fe89cb4d8da4"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Veermok_Call",
+ "kind": "oneshot",
+ "lock": [
+  "bc42706135546f8f411c3aec6ea787638c478381d13a8a9dee17fe89cb4d8da4"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:31-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

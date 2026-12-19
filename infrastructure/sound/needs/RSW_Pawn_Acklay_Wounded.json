@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "8978c2842b3980b4010c56430183789eff671a5096e5bfc873b91092f0e2bb51"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Acklay_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "8978c2842b3980b4010c56430183789eff671a5096e5bfc873b91092f0e2bb51"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

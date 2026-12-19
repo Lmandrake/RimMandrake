@@ -1,0 +1,25 @@
+{
+ "cands": [
+  "99c7cf939b4bb35654030cc364ddf34778aef537b1f8acb80d120887921caef0"
+ ],
+ "desc": "[B7 FlowWorks] FlowWorks viscous bubbling tar refinery vat loop.",
+ "family": "misc",
+ "home": "roster",
+ "id": "FW_TarVat",
+ "kind": "loop",
+ "lock": [],
+ "lock_by": {},
+ "mod": "src/RimMandrake/FlowWorks",
+ "params": {
+  "distRange": "8~40",
+  "pitchRange": "0.96~1.04",
+  "sustainAttack": "0.25",
+  "sustainFadeoutTime": "0.35",
+  "sustainLoop": "true",
+  "sustainLoopDurationRange": "9999~9999",
+  "volumeRange": "40~58"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

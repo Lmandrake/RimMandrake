@@ -1,0 +1,23 @@
+{
+ "cands": [
+  "cd7591b6855d662e2af1af98212927e297d3c6694837b3f1d2e7dc53973917c1",
+  "ea1c09dcb63d1d8477b3b53e5664a15d5d4051c9a71ff4810b03b86135fbc929"
+ ],
+ "desc": "[B4 Lantern Deeps] Lantern Deeps natural cavern grumble &amp; moan (collision-safe replacement for RUT_DeepHum stand-in). [replaces RUT_DeepHum]",
+ "family": "misc",
+ "home": "roster",
+ "id": "RUT_DeepHum",
+ "kind": "oneshot",
+ "lock": [],
+ "lock_by": {},
+ "mod": "",
+ "params": {
+  "distRange": "18~85",
+  "maxSimultaneous": "2",
+  "pitchRange": "0.96~1.04",
+  "volumeRange": "65~82"
+ },
+ "ref": "design/SOUND_NEEDS_MASTER.md (GeminiAudio game_pack)",
+ "schema": 1,
+ "was": []
+}

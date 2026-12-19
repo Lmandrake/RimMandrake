@@ -1,0 +1,22 @@
+{
+ "cands": [
+  "030fcbee74a2bc4f0e39059ce98ce0cf8b8337f4265d09cc6d74965eadd40094"
+ ],
+ "desc": "",
+ "family": "creature",
+ "home": "hand",
+ "id": "RSW_Pawn_Dactillion_Wounded",
+ "kind": "oneshot",
+ "lock": [
+  "030fcbee74a2bc4f0e39059ce98ce0cf8b8337f4265d09cc6d74965eadd40094"
+ ],
+ "lock_by": {
+  "at": "2026-12-19T13:47:27-0800",
+  "why": "scan-defs: the hand-written def in Defs/SoundDefs/SoundDefs_SWBestiary.xml plays these"
+ },
+ "mod": "src/RimStarWars/SWBestiary",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}
