@@ -10,7 +10,7 @@ Order: the user's, 2026-12-18 (item RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS
 |---|---|---|
 | index | https://www.myrandus.com/monitors/index.html | the list of the pages below and whether this pass made each |
 | Fleet Now | https://www.myrandus.com/monitors/fleet.html | Augur's FLEET_NOW page as it is on Archmagi |
-| Solo Now | https://www.myrandus.com/monitors/solo.html | the HanSolo run each machine is running: state, sessions, bars by state, walk |
+| Solo Now | https://www.myrandus.com/monitors/solo.html | every HanSolo run of each machine, running and finished, in the MATURATION_NOW look: state, bars, account (small type), spend, each mod's chain of runs |
 | Code Status Now | https://www.myrandus.com/monitors/code.html | CODEBASE_NOW's clean/dirty treemap, click to zoom |
 | Mods Now | https://www.myrandus.com/monitors/mods.html | each mod's version, stage, status and bars met |
 | Ops Now | https://www.myrandus.com/monitors/ops.html | open alarms, flags and readings of the ops watch |
@@ -24,7 +24,7 @@ Order: the user's, 2026-12-18 (item RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS
   and `pushed.json` (written only when a read-back of the public `status.json` shows this pass's stamp).
 - Upload: rsync of that folder only to the ssh alias `myrandus`, folder `myrandus.com/monitors/`. Nothing else on the
   site is touched.
-- Cadence: every page is remade every 2 min and reloads itself every 2 min. A page older than 6 min reads STALE.
+- Cadence: every page is remade every 2 min and reloads itself every 2 min, and at once when its tab is shown again with a copy older than 2 min. A page older than 6 min reads STALE.
   Mods Now re-gathers its facts every 10 min. Code Status Now's source census is rebuilt daily at 6 AM.
 - Standing check: the deadman promise `unit=rm-public-monitors.timer reading=/mnt/d/ClaudeWork/rimmandrake/public_monitors/pushed.json max_age=15m`.
 

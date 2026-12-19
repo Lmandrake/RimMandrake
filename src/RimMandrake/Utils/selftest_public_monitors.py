@@ -279,16 +279,68 @@ def test_solo_picks_this_machines_run(tmp):
         env = {"HANSOLO_HOME": str(tmp), "RM_PUBLIC_MONITORS_SOLO_REMOTES": ""}
         with patch.dict(os.environ, env):
             live_runs = [r.get("run") for r in PM.gather_solo(1797620000.0)["rows"]]
-        check(live_runs == ["LocalLive-20261219T000001Z"],
-              "picks this host's live loop over a newer stopped run or another host's newer folder: %r" % live_runs)
+        check(live_runs == ["LocalLive-20261219T000001Z", "LocalStoppedNewer-20261219T000002Z"],
+              "lists every run of this host, its live loop first, and never another host's newer folder: %r" % live_runs)
     finally:
         child.kill()
         child.wait()
     with patch.dict(os.environ, {"HANSOLO_HOME": str(tmp), "RM_PUBLIC_MONITORS_SOLO_REMOTES": ""}):
         fallback_runs = [r.get("run") for r in PM.gather_solo(1797620000.0)["rows"]]
-    check(fallback_runs == ["LocalStoppedNewer-20261219T000002Z"],
-          "when no local loop is alive, falls back to this host's newest run and never another host's: %r"
+    check(fallback_runs == ["LocalStoppedNewer-20261219T000002Z", "LocalLive-20261219T000001Z"],
+          "with no loop alive, every run of this host is listed newest first, never another host's: %r"
           % fallback_runs)
+
+
+def t_solo_shows_every_run_with_its_account():
+    """Solo Now lists the finished runs beside the running ones (the owner's order of 2026-12-19: "shows the running
+    status of all Solo runs as well as the finished ones"), in the MATURATION_NOW look, and each run names in small type
+    the account it draws from: run.env's HANSOLO_CLAUDE_CONFIG_DIR first (the loop rewrites it on an account move), a
+    Gemini run its agy login, and a run with no record says so instead of a guessed name."""
+    import subprocess
+    def run(tmp):
+        h = tmp / "harness"
+        h.mkdir()
+        (h / "now.py").write_text(
+            "import json,os,sys\n"
+            "if __name__=='__main__':\n"
+            "    r=sys.argv[-1];n=os.path.basename(r)\n"
+            "    m='gemini-4-neon-high' if n.startswith('Gem') else 'claude-opus-5-5'\n"
+            "    print(json.dumps({'run':{'name':n,'dir':os.path.abspath(r),'label':'SOLO: X review'},\n"
+            "      'state':{'key':'done','model':m},'sessions':{'rows':[]}}))\n")
+        for n, env in (("XReview001-20261219T000000Z", "HANSOLO_CLAUDE_CONFIG_DIR=~/.claude-accounts/lukas\n"
+                        "HANSOLO_CLAUDE_CONFIG_DIR=~/.claude-accounts/steven\n"),
+                       ("Gem-20261219T000001Z", None), ("Old-20261219T000002Z", None)):
+            (tmp / "runs" / n).mkdir(parents=True)
+            if env:
+                (tmp / "runs" / n / "run.env").write_text(env)
+        got = {}
+        for n in ("XReview001-20261219T000000Z", "Gem-20261219T000001Z", "Old-20261219T000002Z"):
+            r = subprocess.run([sys.executable, "-c", PM.LIVE_TOKENS, "runs/" + n], cwd=tmp, capture_output=True, text=True)
+            got[n] = json.loads(r.stdout).get("account")
+        check(got["XReview001-20261219T000000Z"] == {"name": "steven", "from": "run.env"},
+              "run.env's last account line names the account (the loop appends on a move): %r" % got)
+        check(got["Gem-20261219T000001Z"]["name"] == "Gemini (agy login)", "a Gemini run names its agy login: %r" % got)
+        check("not recorded" in got["Old-20261219T000002Z"]["name"],
+              "a finished run with no account record says so, never a guessed name: %r" % got)
+    _in_tmp(run)
+    now = 1797620000.0
+    rows = [PM.solo_row("Archmagi", {"run": {"name": "Mod-20261219T000000Z", "label": "SOLO: Mod review"},
+                                     "state": {"key": "running", "model": "claude-fable-5-2", "title": "Running"},
+                                     "sessions": {"rows": [{"start": now - 600}]}, "account": {"name": "lukas", "from": "run.env"},
+                                     "bars": {"rows": [{"state": "passing"}, {"state": "failing"}]}}, now),
+            PM.solo_row("Archmagi", {"run": {"name": "ModReview001-20261219T000001Z", "label": "SOLO: Mod review"},
+                                     "state": {"key": "done", "model": "claude-opus-5-5"},
+                                     "sessions": {"rows": [{"start": now - 300, "end": now - 60}]},
+                                     "account": {"name": "steven", "from": "run.env"}}, now)]
+    page = PM.render_solo({"rows": rows}, now)
+    check("Running now (1)" in page and "Every run, one line (2)" in page and "ModReview001-20261219T000001Z" in page,
+          "the finished run is listed beside the running one")
+    check(rows[0]["kind"] == "build" and rows[1]["kind"] == "review" and rows[1]["mod"] == "Mod",
+          "a run's kind comes from its folder name, its mod from the label: %r" % [(r["kind"], r["mod"]) for r in rows])
+    check('class="acct">account: lukas' in page and 'class="acct">account: steven' in page and ".sn .acct{font-size:11px" in page,
+          "each run names its account in small type")
+    check("#e6be7e" in page and 'class="boxes"' in page and "Each mod's chain of runs" in page,
+          "the page wears MATURATION_NOW's gold headings, count boxes and one chain row per mod")
 
 
 def t_solo_reads_the_run_each_machine_runs():
@@ -400,6 +452,8 @@ def t_pages_refresh_and_go_stale():
             check("Made by a program (no model) at <b>Fri Dec 18, 10:53 AM PT</b>" in t,
                   "%s: states its generation time in Pacific time" % key)
             check("every 2 min" in t, "%s: states its 2 min cadence" % key)
+            check("visibilitychange" in t and "location.reload()" in t,
+                  "%s: a tab brought to the front reloads at once when its copy is older than one remake" % key)
         st = json.loads((site / "status.json").read_text())
         check(st["gen"] == int(now) and st.get("cadence_s") == 120,
               "status.json carries this pass's stamp and 120 s cadence for the read-back")
@@ -628,6 +682,7 @@ def main():
     t_untracked_projects_are_never_named()
     t_solo_reads_the_run_each_machine_runs()
     t_solo_shows_token_spend_per_job()
+    t_solo_shows_every_run_with_its_account()
     t_label_comes_from_now_or_the_run_label_file()
     t_live_gemini_session_is_read_from_its_stream_file()
     t_live_session_is_read_from_the_account_store_of_its_loop()

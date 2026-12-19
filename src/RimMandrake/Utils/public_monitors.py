@@ -45,7 +45,7 @@ CADENCE_S = 120          # the timer's period; every page states it and reloads 
 MODS_EVERY_S = 600       # maturation_now.py --json costs ~25 s [measured 2026-12-18: 24.1 s]; its own page is 15 min
 STALE_CADENCES = 3       # a page older than 3 cadences reads STALE (the order of 2026-12-18)
 PAGES = [("fleet", "Fleet Now", "what is running on each machine, the games, the model pools"),
-         ("solo", "Solo Now", "each HanSolo run: its state and its last activity"),
+         ("solo", "Solo Now", "every HanSolo run, running and finished: its state, bars, account and spend"),
          ("code", "Code Status Now", "how much of the RimMandrake code is read clean"),
          ("mods", "Mods Now", "each RimMandrake mod in the Maturation Pipeline: stage, bars met"),
          ("ops", "Ops Now", "open alarms and flags of the pipeline's health watch")]
@@ -184,20 +184,26 @@ def gather_fleet(now):
     return {"svg": scrub_markup(text), "written": written}
 
 
-# The run this machine runs: a HanSolo clone holds every machine's runs (the sync merges them), so the newest folder
-# can be another machine's run (2026-12-18: SteveDesktop's row showed Archmagi's Pyrelands run, "remote", 0 of 25,
-# and hid its own FlowWorks run). Pick the run whose metrics/loop.json names this host, a live loop first. HanSolo's
-# own now.py --here does the same; this copy works on a clone that has not pulled it yet.
+# The runs this machine runs: a HanSolo clone holds every machine's runs (the sync merges them), so a machine's page
+# must read only the runs whose metrics/loop.json names this host (2026-12-18: SteveDesktop's row showed Archmagi's
+# Pyrelands run, "remote", 0 of 25, and hid its own FlowWorks run). Every such run is listed, live loops first, then the
+# rest newest first: the owner's order of 2026-12-19 ("shows the running status of all Solo runs as well as the
+# finished ones"). A folder with no loop.json never started and is not a run of any machine.
 PICK_RUN = r"""import json,os,socket
-h=socket.gethostname();live=[];mine=[]
+h=socket.gethostname();live=[];rest=[]
 for n in os.listdir("runs"):
     try:d=json.load(open(os.path.join("runs",n,"metrics","loop.json")))
     except Exception:continue
     if d.get("host")!=h:continue
     at=d.get("at") or d.get("started") or 0
-    mine.append((at,n))
-    if d.get("state")=="running" and os.path.exists("/proc/%s"%d.get("pid")):live.append((at,n))
-pick=sorted(live) if live else sorted(mine)[-1:]
+    alive=False
+    if d.get("state")=="running" and str(d.get("pid") or "").isdigit():
+        try:os.kill(int(d["pid"]),0);alive=True
+        except PermissionError:alive=True
+        except OSError:pass
+    if alive:live.append((at,n))
+    else:rest.append((at,n))
+pick=sorted(live)+sorted(rest,reverse=True)
 print("\n".join(os.path.join("runs",n) for _,n in pick))"""
 
 
@@ -219,6 +225,41 @@ try:
         d["run"]["label"]=open(os.path.join(d["run"]["dir"],"LABEL"),encoding="utf-8").read().strip()
 except Exception:
     pass
+# The account the run draws from (the owner's order of 2026-12-19: "which account they are drawing from"): run.env's
+# HANSOLO_CLAUDE_CONFIG_DIR, which the loop rewrites when it moves the run to another account (solo_loop.sh,
+# ACCOUNT_LOW), so it is newer than the loop's process environment; else that environment; else, for a live loop with
+# neither, the machine's live login (claude-account's live.json); a Gemini run draws on its agy login. A finished run
+# with no record says so; nothing is guessed.
+acct_dir=None
+try:
+    st=d.get("state") or {};a=None
+    try:
+        for line in open(os.path.join(d["run"]["dir"],"run.env"),encoding="utf-8"):
+            if line.startswith("HANSOLO_CLAUDE_CONFIG_DIR="):
+                acct_dir=os.path.expanduser(line.split("=",1)[1].strip())
+                a={"name":os.path.basename(acct_dir.rstrip("/")),"from":"run.env"}
+    except OSError:
+        pass
+    live_loop=st.get("key") in ("running","between")
+    if a is None and st.get("pid") and st.get("key") in (None,"running","between"):   # a dead loop's pid may be reused
+        try:
+            env=open("/proc/%s/environ"%st["pid"],"rb").read().split(b"\0")
+            c=[e.split(b"=",1)[1].decode() for e in env if e.startswith(b"CLAUDE_CONFIG_DIR=")]
+            if c:
+                acct_dir=c[0];a={"name":os.path.basename(c[0].rstrip("/")),"from":"the loop's environment"}
+        except Exception:
+            pass
+    if a is None and "gemini" in str(st.get("model") or "").lower():
+        a={"name":"Gemini (agy login)","from":"the run's model"}
+    if a is None and live_loop:
+        try:
+            lv=json.load(open(os.path.expanduser("~/.claude-accounts/live.json"),encoding="utf-8")).get("account")
+            a={"name":"live login (%s)"%lv,"from":"the machine's live login"} if lv else None
+        except Exception:
+            pass
+    d["account"]=a or {"name":"live login, not recorded which","from":"no account recorded"}
+except Exception as e:
+    d["account"]={"name":"unknown","from":"read failed: "+type(e).__name__}
 try:
     rs=[s for s in d["sessions"]["rows"] if s.get("state")=="running"]
     if rs:
@@ -237,13 +278,8 @@ try:
         elif not rs[0].get("session_id"):
             d["live_tokens"]={"why":"the running session has no session id yet"}
         else:
-            try:
-                env=open("/proc/%s/environ"%d["state"]["pid"],"rb").read().split(b"\0")
-                cfg=[e.split(b"=",1)[1].decode() for e in env if e.startswith(b"CLAUDE_CONFIG_DIR=")]
-            except Exception:
-                cfg=[]
-            if cfg:
-                os.environ["CLAUDE_CONFIG_DIR"]=cfg[0]
+            if acct_dir:
+                os.environ["CLAUDE_CONFIG_DIR"]=acct_dir
             r,why=now._session_store_usage(d["run"]["dir"],rs[0]["session_id"])
             cat,cwhy=now.models_catalog()
             w,wwhy=(None,why) if r is None else now.weighted_tokens(cat,r,d["state"].get("model"))
@@ -254,7 +290,7 @@ print(json.dumps(d))"""
 
 
 def solo_cmd(home):
-    """-> a shell line that prints one JSON list: now.py --json of every run this machine is running (else its newest)."""
+    """-> a shell line that prints one JSON list: now.py --json of every run of this machine, live loops first."""
     return ("cd %s && python3 -c %s | { printf '['; s=''; while read -r r; do printf '%%s' \"$s\"; "
             "python3 -c %s \"$r\" || printf 'null'; s=','; done; printf ']'; }"
             % (home, shlex.quote(PICK_RUN), shlex.quote(LIVE_TOKENS)))
@@ -335,25 +371,51 @@ def gather_solo(now):
     return {"rows": rows}
 
 
+def run_kind(name):
+    """-> "review" or "build" from the run folder's name (HanSolo names a review run <Mod>Review<NNN>, Blind or
+    ReviewOpus; a builder run is <Mod>-<stamp>). The label's last word is not used: label.py writes "review" for both."""
+    head = str(name or "").split("-", 1)[0]
+    return "review" if re.search(r"(Review|Blind)", head) else "build"
+
+
+def run_mod(d):
+    """-> the mod or topic of the run: the label's middle ("SOLO: <mod> <kind>"), else the folder name's head."""
+    lab = (d.get("run") or {}).get("label") or ""
+    m = re.match(r"^SOLO:\s+(\S+)\s+\S+$", lab)
+    if m:
+        return m.group(1)
+    head = str((d.get("run") or {}).get("name") or "").split("-", 1)[0]
+    return re.sub(r"(Review\w*|Blind\w*)$", "", head) or "unknown"
+
+
 def solo_row(name, d, now):
-    if True:   # one row per run (kept indented as it was inside the loop)
-        st, run, commit = d.get("state") or {}, d.get("run") or {}, d.get("commit") or {}
-        sess = (d.get("sessions") or {}).get("rows") or []
-        bars = d.get("bars") or {}
-        brows = bars.get("rows") or []
-        met = sum(1 for b in brows if str(b.get("state", "")).lower() == "passing")
-        by = {}
-        for b in brows:
-            by[str(b.get("state") or "unknown").lower()] = by.get(str(b.get("state") or "unknown").lower(), 0) + 1
-        rest = ", ".join("%d %s" % (by[k], k) for k in ("failing", "working", "untested", "unknown") if by.get(k))
-        walk = d.get("walk") or {}
-        return {"machine": name, "label": run.get("label") or None, "run": run.get("name") or "none", "state": st.get("key") or "unknown",
-                     "model": model_family(st.get("model")), "sessions": len(sess),
-                     "last_commit": (now - commit["time"]) if commit.get("time") else None,
-                     "bars": ("%d of %d passing%s" % (met, len(brows), (" (" + rest + ")") if rest else ""))
-                     if brows else "not measured",
-                     "walk": "needed" if walk.get("needed") else "not needed", "spend": solo_spend(d),
-                     "measured": d.get("now")}
+    st, run, commit = d.get("state") or {}, d.get("run") or {}, d.get("commit") or {}
+    sess = (d.get("sessions") or {}).get("rows") or []
+    bars = d.get("bars") or {}
+    brows = bars.get("rows") or []
+    met = sum(1 for b in brows if str(b.get("state", "")).lower() == "passing")
+    by = {}
+    for b in brows:
+        by[str(b.get("state") or "unknown").lower()] = by.get(str(b.get("state") or "unknown").lower(), 0) + 1
+    rest = ", ".join("%d %s" % (by[k], k) for k in ("failing", "working", "untested", "unknown") if by.get(k))
+    walk = d.get("walk") or {}
+    starts = [s.get("start") for s in sess if isinstance(s.get("start"), (int, float))]
+    ends = [s.get("end") for s in sess if isinstance(s.get("end"), (int, float))]
+    acts = ((d.get("activity") or {}).get("actions") or [])
+    last = next((a.get("text") for a in reversed(acts) if a.get("text")), None)
+    acct = d.get("account") if isinstance(d.get("account"), dict) else {}
+    return {"machine": name, "label": run.get("label") or None, "run": run.get("name") or "none",
+            "mod": run_mod(d), "kind": run_kind(run.get("name")), "state": st.get("key") or "unknown",
+            "title": st.get("title") or None, "model": model_family(st.get("model")), "sessions": len(sess),
+            "last_commit": (now - commit["time"]) if commit.get("time") else None,
+            "bars": ("%d of %d passing%s" % (met, len(brows), (" (" + rest + ")") if rest else ""))
+            if brows else "not measured",
+            "bars_met": met if brows else None, "bars_total": len(brows) if brows else None, "bars_by": by,
+            "walk": "needed" if walk.get("needed") else "not needed", "spend": solo_spend(d),
+            "account": acct.get("name") or "not read (an older reader)", "account_from": acct.get("from") or "",
+            "started": min(starts) if starts else None,
+            "ended": max(ends) if ends and st.get("key") not in ("running", "between") else None,
+            "last_action": last, "measured": d.get("now")}
 
 
 def gather_code(now, state_dir=None):
@@ -436,9 +498,15 @@ color:#8f8470;margin:22px 0 6px}table{border-collapse:collapse;width:100%}td,th{
 #stale{display:none;color:#fff;background:#b3261e;padding:8px 12px;border-radius:6px;font-weight:700;margin:8px 0}
 a{color:#e0a100}.ok{color:#7bc96f}.bad{color:#ff8a7a}.warn{color:#ffd772}nav a{margin-right:14px}"""
 
+# The STALE clock, and the reload when the tab is shown again (the owner's order of 2026-12-19: the pages "refresh when
+# shown in a browser as well"): a browser holds back the meta refresh of a tab in the background, so a tab brought to
+# the front, or a page restored from the back/forward cache, reloads at once when its copy is older than one remake.
 STALE_JS = """<script>(function(){var G=%d,C=%d,K=%d;function t(){var a=Date.now()/1000-G;var e=document.getElementById(
 'stale');if(a>K*C){e.style.display='block';e.textContent='STALE: this page was made '+Math.round(a/60)+' min ago; it \
-should be remade every '+Math.round(C/60)+' min, so its numbers are old.';}}t();setInterval(t,10000);})();</script>"""
+should be remade every '+Math.round(C/60)+' min, so its numbers are old.';}}t();setInterval(t,10000);
+function f(){if(document.visibilityState==='visible'&&Date.now()/1000-G>C)location.reload();}
+document.addEventListener('visibilitychange',f);window.addEventListener('pageshow',function(ev){if(ev.persisted)f();});
+window.addEventListener('focus',f);})();</script>"""
 
 
 def page(key, title, question, gen, body):
@@ -479,23 +547,131 @@ def render_fleet(f, now):
             '<div style="max-width:1040px">%s</div>' % (T(age(now - f["written"])), f["svg"]))
 
 
+# Solo Now in the look of the MATURATION_NOW page (the owner's order of 2026-12-19: "emulate the MATURATION_NOW page's
+# style but with content from the SOLO runs only"): its palette, its count boxes, one chain row per mod with a chip per
+# run, then every run on one line. Colours are maturation_now.py's own (BG, CARD, EDGE, TEXT, DIM, STATUS), copied
+# here so this public page never imports the pipeline's page code.
+SN_GOLD, SN_CARD, SN_EDGE, SN_DIM, SN_FAINT, SN_INK = "#e6be7e", "#211b16", "#4a3d2e", "#b5a993", "#8f8470", "#14100c"
+SN_STATE = {   # loop state (HanSolo now.py state.key): (chip fill, chip ink, word)
+    "running": ("#8aa24a", SN_INK, "running"), "between": ("#c98536", SN_INK, "between sessions"),
+    "done": ("#3f5a2c", "#cfe09a", "done"), "stopped": ("#7d6f58", "#efe7d9", "stopped"),
+    "dead": ("#e55743", "#fff", "loop dead"), "remote": ("#c98536", SN_INK, "on another machine"),
+    "not_started": ("#6d6252", "#efe7d9", "not started"), "unmeasured": ("#6d6252", "#efe7d9", "state unread"),
+    "unknown": ("#6d6252", "#efe7d9", "state unread")}
+SN_BAR = (("passing", "#8aa24a"), ("failing", "#ff8a7a"), ("working", "#c98536"), ("untested", "#6d6252"),
+          ("not reported", "#4a3d2e"), ("unreadable", "#4a3d2e"), ("unknown", "#4a3d2e"))
+SN_CSS = ("<style>.sn h1{color:%s}.sn h2{font-size:17px;letter-spacing:0;color:%s;margin:24px 0 8px}"
+          ".sn .boxes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.sn .box{flex:1 1 120px;background:%s;"
+          "border-radius:8px;padding:8px 10px;text-align:center;border-bottom:3px solid var(--c)}.sn .box b{display:block;"
+          "font-size:26px;line-height:1.1}.sn .box span{font-size:12px;color:%s}.sn .card{background:%s;border-radius:8px;"
+          "padding:10px 12px;margin:8px 0;border-left:4px solid var(--c)}.sn .chip{display:inline-block;padding:1px 8px;"
+          "border-radius:4px;font-weight:600;font-size:12px;white-space:nowrap}.sn .acct{font-size:11px;color:%s}"
+          ".sn .strip{display:flex;height:10px;border-radius:3px;overflow:hidden;background:%s;margin:6px 0 2px}"
+          ".sn .strip i{display:block;height:100%%}.sn .chain{display:flex;gap:4px;flex-wrap:wrap;align-items:stretch}"
+          ".sn .link{background:#2c241c;border-radius:6px;padding:4px 7px;font-size:12px;min-width:92px;border-top:3px "
+          "solid var(--c)}.sn .link .k{color:%s;font-size:11px}.sn .arrow{color:%s;align-self:center}"
+          ".sn table{background:%s;border-radius:8px;font-size:13px}.sn th{font-size:11px;text-transform:uppercase;"
+          "letter-spacing:.06em}.sn td.small{font-size:12px;color:%s}.sn .live{animation:snp 2s infinite}"
+          "@keyframes snp{50%%{opacity:.55}}</style>"
+          % (SN_GOLD, SN_GOLD, SN_CARD, SN_DIM, SN_CARD, SN_FAINT, SN_EDGE, SN_DIM, SN_FAINT, SN_CARD, SN_DIM))
+
+
+def sn_chip(state):
+    fill, ink, word = SN_STATE.get(state, SN_STATE["unknown"])
+    return '<span class="chip%s" style="background:%s;color:%s">%s</span>' % (
+        " live" if state == "running" else "", fill, ink, html.escape(word))
+
+
+def sn_strip(r):
+    """-> the bars strip: one segment per bar state, its width the share of the run's bars; with no bar sheet, a line
+    that says so (never an empty strip that reads as zero passing)."""
+    tot = r.get("bars_total")
+    if not tot:
+        return '<div class="acct">bars: not measured (no bar sheet read)</div>'
+    by = r.get("bars_by") or {}
+    segs = "".join('<i style="width:%.2f%%;background:%s" title="%d %s"></i>' % (100.0 * by[k] / tot, c, by[k], k)
+                   for k, c in SN_BAR if by.get(k))
+    return '<div class="strip">%s</div><div class="acct">%s</div>' % (segs, T(r["bars"]))
+
+
+def sn_acct(r, why=True):
+    return '<div class="acct">account: %s%s</div>' % (T(r.get("account") or "unknown"), (" (from %s)" % T(
+        r["account_from"])) if why and r.get("account_from") else "")
+
+
 def render_solo(s, now):
-    rows, bad = [], []
-    for r in s["rows"]:
-        if r.get("could_not"):
-            bad.append(cnl("the HanSolo run on " + r["machine"], r["could_not"]))
-            continue
-        # the job column is the job's label ("SOLO: <mod or topic> <review|helper>", HanSolo harness/label.py); the run id
-        # (the run folder's name) is data in its own column. A run with no label reads so; no label is made up here.
-        rows.append([T(r["machine"]), T(r["label"] or "no label recorded"), T(r["run"]), T(r["state"]), T(r["model"]), T(r["sessions"]),
-                     T(age(r["last_commit"]) + " ago"), T(r["bars"]), T(r["walk"]), T(r["spend"])])
-    head = ["machine", "job", "run id", "state", "model", "sessions", "last commit", "bars", "owner's walk", "tokens spent"]
-    note = ('<p class="m">Tokens spent: weighted tokens (weighted_v2) of the job, read from its own sessions: the finished '
-            'ones and, while it runs, the running session so far. A Gemini job has no per-token price, so it shows its '
-            'counted input plus output tokens marked unpriced, with its cache reads beside them. A session with no '
-            'reading reads a floor; a job with no reading reads unmeasured.</p>')
-    return "\n".join(["<h2>SOLO RUNS (every run each machine is running; its newest when none runs)</h2>",
-                      (table(head, rows) + note) if rows else '<p class="m">No run read.</p>'] + bad)
+    rows = [r for r in s["rows"] if not r.get("could_not")]
+    bad = [cnl("the HanSolo runs on " + r["machine"], r["could_not"]) for r in s["rows"] if r.get("could_not")]
+    live = [r for r in rows if r["state"] in ("running", "between")]
+    day = [r for r in rows if r["state"] == "done" and r.get("ended") and now - r["ended"] < 86400]
+    stop = [r for r in rows if r["state"] in ("stopped", "dead")]
+    walk = sorted({r["mod"] for r in rows if r["walk"] == "needed"})
+    machines = sorted({r["machine"] for r in s["rows"]})
+    out = [SN_CSS, '<div class="sn">']
+    out.append('<p class="m">Every HanSolo run of each machine, read by HanSolo\'s own <code>now.py --json</code> of each '
+               'run folder whose loop record names that machine. Machines read: %s.</p>' % T(", ".join(
+                   m + ("" if any(r["machine"] == m for r in rows) else " (COULD NOT LOOK)") for m in machines)))
+    boxes = [("running now", len(live), "#8aa24a"), ("done in the last day", len(day), "#3f5a2c"),
+             ("stopped", len(stop), "#7d6f58"), ("runs in all", len(rows), SN_EDGE),
+             ("mods ready for your walk", len(walk), "#c98536")]
+    out.append('<div class="boxes">%s</div>' % "".join('<div class="box" style="--c:%s"><b>%d</b><span>%s</span></div>'
+                                                       % (c, n, html.escape(w)) for w, n, c in boxes))
+    if walk:
+        out.append('<p class="m">Ready for your walk (the run\'s own walk request is open and you gave no verdict after '
+                   'it): %s.</p>' % T(", ".join(walk)))
+    out += bad
+    out.append("<h2>Running now (%d)</h2>" % len(live))
+    if not live:
+        out.append('<p class="m">No HanSolo loop is live on a machine read.</p>')
+    for r in sorted(live, key=lambda r: (r["machine"], r["mod"])):
+        out.append('<div class="card" style="--c:%s"><div><b>%s</b> %s &nbsp;<span class="m">%s · %s · %s</span></div>'
+                   '%s<div class="m" style="font-size:12.5px">%s · tokens spent: %s · last commit %s ago</div>%s%s</div>' % (
+                       SN_STATE.get(r["state"], SN_STATE["unknown"])[0], T(r["label"] or r["mod"]), sn_chip(r["state"]),
+                       T(r["machine"]), T(r["model"]), T(r["run"]), sn_acct(r), T(r.get("title") or r["state"]),
+                       T(r["spend"]), T(age(r["last_commit"])),
+                       sn_strip(r), ('<div class="m" style="font-size:12.5px">last: %s</div>' % T(r["last_action"]))
+                       if r.get("last_action") else ""))
+    # one chain per mod: its runs oldest first (a build, its reviews, its fix passes ride in the build run's sessions)
+    by_mod = {}
+    for r in rows:
+        by_mod.setdefault(r["mod"], []).append(r)
+    order = sorted(by_mod, key=lambda m: (not any(x["state"] in ("running", "between") for x in by_mod[m]),
+                                          -max((x.get("started") or 0) for x in by_mod[m])))
+    out.append("<h2>Each mod's chain of runs (%d mods)</h2>" % len(by_mod))
+    out.append('<p class="m">A build run makes the mod and its fix passes (each pass is a new session of the same run); '
+               'a review run is a fresh reader that checks the bars in the game. Oldest on the left.</p>')
+    for m in order:
+        chain = sorted(by_mod[m], key=lambda x: x.get("started") or 0)
+        links = []
+        for x in chain:
+            links.append('<div class="link" style="--c:%s"><div class="k">%s · %s</div><div>%s</div><div class="k">%s'
+                         '</div><div class="k">%s · %s</div></div>' % (
+                             SN_STATE.get(x["state"], SN_STATE["unknown"])[0], T(x["kind"]), T(x["model"]),
+                             sn_chip(x["state"]), T(("%d/%d bars" % (x["bars_met"], x["bars_total"]))
+                                                    if x.get("bars_total") else "bars not measured"),
+                             T(pac(x.get("started"), day=True) if x.get("started") else "start unknown"),
+                             T(x.get("account") or "unknown")))
+        out.append('<div class="card" style="--c:%s"><b>%s</b> <span class="m">%d runs</span><div class="chain">%s</div>'
+                   '</div>' % ("#8aa24a" if any(x["state"] in ("running", "between") for x in chain) else SN_EDGE,
+                               T(m), len(chain), '<span class="arrow">›</span>'.join(links)))
+    out.append("<h2>Every run, one line (%d)</h2>" % len(rows))
+    head = ["machine", "job", "run id", "state", "model / account", "sessions", "started", "last commit", "bars",
+            "walk", "tokens spent"]
+    trs = []
+    for r in sorted(rows, key=lambda r: (r["state"] not in ("running", "between"), -(r.get("started") or 0))):
+        trs.append([T(r["machine"]), T(r["label"] or "no label recorded"), T(r["run"]), sn_chip(r["state"]),
+                    T(r["model"]) + sn_acct(r, why=False), T(r["sessions"]),
+                    T(pac(r["started"])) if r.get("started") else "unknown", T(age(r["last_commit"]) + " ago"),
+                    T(r["bars"]), T(r["walk"]), T(r["spend"])])
+    out.append('<div style="overflow-x:auto">%s</div>' % table(head, trs) if trs else '<p class="m">No run read.</p>')
+    out.append('<p class="m">Tokens spent: weighted tokens (weighted_v2) of the job, read from its own sessions: the '
+               'finished ones and, while it runs, the running session so far. A Gemini job has no per-token price, so it '
+               'shows its counted input plus output tokens marked unpriced, with its cache reads beside them. A session '
+               'with no reading reads a floor; a job with no reading reads unmeasured. Account: the account folder the '
+               'run\'s sessions draw on (its run.env, else its loop\'s environment); "live login" is the machine\'s '
+               'own login.</p>')
+    out.append("</div>")
+    return "\n".join(out)
 
 
 def render_code(c, now):
