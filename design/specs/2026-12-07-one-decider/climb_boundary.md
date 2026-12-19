@@ -56,9 +56,12 @@ Claude ladder of `design/specs/2026-11-25-effort-ladder/boundary.md` stays as it
 - **the-steps-come-in-order-and-no-route-is-tried-twice.** The steps are: a higher effort on the same model; another
   provider on the same rung, as a fresh run; a model on the next rung, as a fresh run; then the Conductor. The job keeps
   the list of the routes tried and no route is offered twice. The rung never goes down.
-- **a-provider-under-its-line-is-skipped-and-not-counted-as-tried.** A provider that `./acct can-use` says NO for
-  (Codex: `codex`; Gemini: `agy`) is skipped as a step and is not on the tried list, so it is offered again when its line
-  lifts. A line that cannot be read does not skip a provider.
+- **a-provider-under-its-line-is-skipped-and-not-counted-as-tried.** When `left_open_continue.ladder_step` considers
+  another non-Claude provider (`p != provider` and `p != "claude"`), a provider that `./acct can-use` says NO for
+  (Codex: `codex`; Gemini: `agy`) is skipped and is not added to `tried`, so `ladder_step` offers that provider again
+  when its line lifts. `ladder_step` does not call `usable` on the ending run's own provider (`p == provider`) for the
+  same-model effort step or the next-rung model step, and `provider_usable` never skips Claude (the Claude account gate
+  runs at launch). A line that cannot be read does not skip a provider.
 - **a-job-that-tried-every-step-is-one-record-to-the-conductor.** When no step is left, one line reaches the Conductor
   (head `EFFORT LADDER`) with the list of the routes tried, once for the job.
 - **the-writer-states-each-fact-the-climb-reads.** `end_evidence` writes the run, how it ended, its route, the check, each
