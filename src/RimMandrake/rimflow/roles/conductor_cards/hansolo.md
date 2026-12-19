@@ -63,3 +63,5 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
 - 2026-12-19: a game held by a review shows the reviewer's scene, which is not a walk. Name each game's holder.
 - 2026-12-19: the Conductor is the steward now (it was the Work Desktop agent); read `hansolo_steward.md` before
   a review or fix pass. To let a run finish its phase and start nothing after: `fleet.py stop <machine> <run>`.
+- 2026-12-19: `walk.py begin` on a stopped game loads nothing later. Launch with `game_instance.py launch <Game> --wait
+  --despite-hold ".." --front ".."`, then load the save by `walk.bridge(...)` (`rimworld/load_game_ready`).
