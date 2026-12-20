@@ -17,3 +17,11 @@
 **Question:** Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?
 **His words:** They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.
 **Other options:** Stock plus a food source (Recommended) · Stock only, as now · Spec stock, hard mode
+
+## What the card said
+
+<!-- answered 2026-12-20T09:28:18Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is "land, camp, scavenge", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?
+**His words:** Nope. They will come from utinni dungeon maps.
+**Other options:** Often, not always (Recommended) · Every landing · One in five, as now
