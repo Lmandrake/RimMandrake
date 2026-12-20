@@ -368,6 +368,67 @@ def t_the_read_ask_reads_only_code_and_never_reads_could_not_look_as_clear():
         chk(lambda: owed == [], "a commit that only deletes a code file owes no read of it (%s)" % owed)
 
 
+def t_a_later_read_of_the_current_content_clears_an_earlier_commit_and_the_other_machines_read_counts():
+    """Danger: `direct close <line> <sha>` demanded fresh reads for 27 files of c4e05c5be3 (2026-12-20) although every one
+    of them had been read, by blob, on the other machine (the record store is per machine) and a later commit had
+    rewritten most of them. A file whose CURRENT content has a sealed read, or that the other machine's store holds a read
+    of, owes nothing; the other machine's answer is asked only when something is still owed, and an answer that cannot be
+    read leaves the file owed with a note (could not look is never clear)."""
+    import direct_line as DL
+    from fresh_read_beside import write_record, index_read_blobs
+    from pathlib import Path
+    with tempfile.TemporaryDirectory(prefix="direct_later_") as td:
+        repo, shas = toy_repo(td)
+        os.environ["AGENT_STORAGE_ROOT"] = td
+        _git(repo, "checkout", "-q", shas["quoted"])
+        with open(os.path.join(repo, "tool.py"), "w") as f:
+            f.write("print(3)\n")
+        _git(repo, "commit", "-q", "-am", "edit tool again")
+        later = _git(repo, "rev-parse", "HEAD")
+        _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+        full, owed = DL.read_owed(repo, shas["code"])
+        chk(lambda: owed == ["tool.py"], "no read of any content of tool.py: the earlier commit owes it (%s)" % owed)
+        store = Path(td, "scratch", "rimmandrake", "fresh_reads")
+        write_record(store / later / "fixture.json", {"commit": later, "decisions": {"tool.py": {"decision": "PASS"}}})
+        index_read_blobs(Path(repo), store, later)
+        full, owed = DL.read_owed(repo, shas["code"])
+        chk(lambda: owed == [], "a sealed read of tool.py's current content clears the earlier commit that changed it (%s)"
+            % owed)
+        full, owed = DL.read_owed(repo, shas["quoted"])
+        chk(lambda: owed == ["café.py"], "a file nobody read stays owed (%s)" % owed)
+
+        def asked(reply):
+            seen = []
+
+            def runner(argv, **kw):
+                seen.append(argv)
+                return subprocess.CompletedProcess(argv, reply[0], reply[1], reply[2])
+            return runner, seen
+        # the other machine holds the read of café.py: nothing is owed; its command carries the sha and the path
+        runner, seen = asked((0, 'noise\n{"owed": []}\n', ""))
+        notes = []
+        full, owed = DL.read_owed(repo, shas["quoted"], other=lambda f, p: DL.other_machine_owed(f, p, runner=runner,
+                                                                                               target="mandrake@other"),
+                                  notes=notes)
+        chk(lambda: owed == [] and seen and seen[0][:2] == ["ssh", "-o"] and "mandrake@other" in seen[0]
+            and "café.py" in seen[0][-1] and shas["quoted"] in seen[0][-1], "the other machine's read clears it (%s; %s)"
+            % (owed, seen))
+        chk(lambda: notes and "other machine" in notes[0], "the note says the other machine's store decided (%s)" % notes)
+        runner, seen = asked((0, '{"owed": ["café.py"]}\n', ""))
+        full, owed = DL.read_owed(repo, shas["quoted"], other=lambda f, p: DL.other_machine_owed(f, p, runner=runner,
+                                                                                               target="mandrake@other"))
+        chk(lambda: owed == ["café.py"], "the other machine lacks the read too: still owed (%s)" % owed)
+        for bad in ((255, "", "ssh: connect timed out"), (0, "not json", ""), (1, "", "no such file")):
+            runner, seen = asked(bad)
+            notes = []
+            full, owed = DL.read_owed(repo, shas["quoted"], other=lambda f, p: DL.other_machine_owed(f, p, runner=runner,
+                                                                                                   target="m@o"), notes=notes)
+            chk(lambda: owed == ["café.py"] and notes and "could not look" in notes[0].lower(),
+                "an answer that cannot be read (%s) leaves it owed and says could not look (%s; %s)" % (bad[0], owed, notes))
+        full, owed = DL.read_owed(repo, shas["text"], other=lambda *a: 1 / 0)
+        chk(lambda: owed == [], "nothing owed: the other machine is not asked")
+
+
 def t_a_dry_run_writes_nothing():
     """--dry-run belongs to `direct triage` alone. Measured 2026-12-14: `direct open open "<line>" --dry-run` wrote a real
     file event and minted the id, so the real open that followed made a second line (`..._2`)."""
@@ -397,6 +458,7 @@ def main():
         t_a_direct_line_joins_no_bundle,
         t_the_cli_opens_and_closes_a_direct_line_in_one_line_each,
         t_the_read_ask_reads_only_code_and_never_reads_could_not_look_as_clear,
+        t_a_later_read_of_the_current_content_clears_an_earlier_commit_and_the_other_machines_read_counts,
         t_a_dry_run_writes_nothing,
     )   # named in main(), so boundary_check.py ties each promise of the page to its test
     for t in tests:

@@ -33,6 +33,10 @@ A direct line is a plain ledger item of kind `direct`. It holds no state outside
   one fresh read only when the job changed code (`CODE_EXTS`). Text, data, art and records close with no read. A file
   that the fresh reader flagged, or that a sealed read covers, owes nothing. When the read state cannot be looked up,
   close says so; it never reads that as clear. Nothing here refuses a line for form.
+- **a-later-read-of-the-current-content-clears-an-earlier-commit-and-the-other-machines-read-counts.** A file whose
+  content now at origin/main has a sealed read owes nothing to an earlier commit that changed it. The record store is one
+  per machine, so close asks the other machine (ssh, its own `~/rm/bench`) about what this machine's store still leaves
+  owed, and only then; a reply that cannot be read leaves the files owed and says `could not look`.
 
 ## DOES NOT SURVIVE
 
