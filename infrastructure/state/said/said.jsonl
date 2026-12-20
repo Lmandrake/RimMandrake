@@ -611,3 +611,4 @@
 {"at": "2026-12-20T18:03:51Z", "eid": "S20261220T180351Z-b386", "ev": "said", "host": "Archmagi", "key": "S20261220T180351Z-b386", "session": "023964f4-59d1-4cc2-a755-f051cce741c1", "source": "typed", "words": "There is only one game running right now. And it appears to be testing."}
 {"at": "2026-12-20T18:03:59Z", "by": "BENCH", "eid": "S20261220T180232Z-1ee1-a", "ev": "answered", "key": "S20261220T180232Z-1ee1", "why": ""}
 {"at": "2026-12-20T18:04:03Z", "by": "BENCH", "eid": "S20261220T180351Z-b386-a", "ev": "answered", "key": "S20261220T180351Z-b386", "why": ""}
+{"at": "2026-12-20T18:52:21Z", "eid": "S20261220T185221Z-fead", "ev": "said", "host": "Archmagi", "key": "S20261220T185221Z-fead", "session": "023964f4-59d1-4cc2-a755-f051cce741c1", "source": "typed", "words": "Fix it! You can just click through and log in. Don't show me screenshots, you know how to do this!"}
