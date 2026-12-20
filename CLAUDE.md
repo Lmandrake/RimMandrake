@@ -65,7 +65,7 @@ These rules apply in every session, whatever the work.
 
 ### Only the user's acts stay with the user; the Conductor may do the rest, mindfully
 
-- Agents decide every call outside the user's acts inside standing rulings, and the Conductor may decide all other calls mindfully (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`), logging every delegated call for the daily digest. Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.
+- Agents decide every call outside the user's acts inside standing rulings, and the Conductor may decide all other calls mindfully (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`), logging every delegated call for the daily digest (`delegated_digest.py`). Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.
 
 ### A ban he states is a Temporary Stop
 
