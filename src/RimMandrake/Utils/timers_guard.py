@@ -15,6 +15,7 @@ inactive, that is the alarm.
     timers_guard.py pause --hours H --all                every enabled watched timer
     timers_guard.py hold --until COND --per-ruling ID --why "..." TIMER...   an indefinite planned stop: record it THEN
                                                          stop; each `run` starts them again once COND no longer waits
+                                                         (COND: finished-mod, or stop:<kind>:<name>, a control-store stop)
 
 A hold (timers_held.json beside the pauses) is a stop with no due time, tied to a ruling and a condition in CONDITIONS:
 covered while the condition waits, started again by `run` the pass after it stops waiting (finished-mod: the nightly and
@@ -68,6 +69,39 @@ def _finished_mod_waits():
 
 
 CONDITIONS = {"finished-mod": _finished_mod_waits}   # name -> () -> True while the hold still waits
+# A hold may also wait on a switch of the control store: `stop:<kind>:<name>` (kind family, mod, role, item) waits
+# while `control.blocked({kind: name})` names a stop, and ends when that stop is lifted, so a timer of a stopped family
+# starts again by itself when he turns it back on (RIMMANDRAKE_RETUNE_CONDUCTOR_AND_MACHINERY_FOR_SOLO_RUNS, his words
+# of 2026-12-20: "ensure we're not wasting tokens or time on unnecessary checks"). An unreadable store covers nothing.
+STOP_KINDS = ("family", "mod", "role", "item")
+
+
+def _stop_spec(until):
+    """'stop:family:quiet_scan' -> {'family': 'quiet_scan'}, or None for any other form."""
+    parts = (until or "").split(":", 2)
+    if len(parts) != 3 or parts[0] != "stop" or parts[1] not in STOP_KINDS or not parts[2].strip():
+        return None
+    return {parts[1]: parts[2].strip()}
+
+
+def _stop_waits(spec, blocked=None):
+    if blocked is None:
+        sys.path.insert(0, str(HERE.parent / "rimflow"))
+        import control
+        blocked = control.blocked
+    return blocked(spec) is not None
+
+
+def _condition(until, conds):
+    """-> () -> bool for this hold's condition, or None when it names none."""
+    f = conds.get(until)
+    if f is not None:
+        return f
+    spec = _stop_spec(until)
+    if spec is None:
+        return None
+    stop = conds.get("stop:")         # a test's seam for control.blocked
+    return lambda: _stop_waits(spec, stop)
 
 
 def load_held():
@@ -81,7 +115,7 @@ def load_held():
 
 def _waits(rec, conds):
     """True / False / None (unknown condition, or it could not be read)."""
-    f = conds.get(rec.get("until")) if isinstance(rec, dict) else None
+    f = _condition(rec.get("until"), conds) if isinstance(rec, dict) else None
     if f is None:
         return None
     try:
@@ -109,8 +143,9 @@ def hold(names, until, per_ruling, why, runner=subprocess.run, conds=None):
     names = list(names)
     if not names or not all(WATCH_RE.match(n) for n in names):
         raise ValueError("hold takes rm-*/testq-* .timer names, got %r" % names)
-    if until not in conds:
-        raise ValueError("hold --until must be one of %s, got %r" % (sorted(conds), until))
+    if _condition(until, conds) is None:
+        raise ValueError("hold --until must be one of %s or stop:<%s>:<name>, got %r"
+                         % (sorted(k for k in conds if k != "stop:"), "|".join(STOP_KINDS), until))
     if not (per_ruling or "").strip() or not (why or "").strip():
         raise ValueError("a hold names its ruling (--per-ruling) and says why (--why)")
     if _waits({"until": until}, conds) is not True:
@@ -353,7 +388,9 @@ def main(argv=None):
     pp.add_argument("--all", action="store_true")
     pp.add_argument("timers", nargs="*")
     hh = sub.add_parser("hold")
-    hh.add_argument("--until", required=True, choices=sorted(CONDITIONS))
+    hh.add_argument("--until", required=True,
+                    help="one of %s, or stop:<%s>:<name> (waits while the control store stops it)"
+                         % (", ".join(sorted(CONDITIONS)), "|".join(STOP_KINDS)))
     hh.add_argument("--per-ruling", required=True)
     hh.add_argument("--why", required=True)
     hh.add_argument("timers", nargs="+")

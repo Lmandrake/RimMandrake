@@ -186,8 +186,52 @@ def main():
         for s in (".timer", ".service"):
             (d / (name + s)).unlink(missing_ok=True)
         SP.run(["systemctl", "--user", "daemon-reload"], timeout=60)
+    stop_condition()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
+
+
+def stop_condition():
+    """A hold on stop:<kind>:<name> waits while the control store stops it and is started again when the stop lifts;
+    an unreadable store covers nothing; a malformed condition is refused (RIMMANDRAKE_RETUNE_CONDUCTOR_AND_MACHINERY_FOR_SOLO_RUNS)."""
+    stopped = {"family": "quiet_scan"}
+
+    def blocked(spec):
+        if stopped is None:
+            raise RuntimeError("store unreadable")
+        return "his stop" if spec == stopped else None
+    conds = {"finished-mod": lambda: False, "stop:": blocked}
+    calls = []
+
+    def runner(args, **kw):
+        calls.append(args)
+        return SP.CompletedProcess(args, 0, "", "")
+    held = TG.held_file()
+    held.unlink(missing_ok=True)
+    TG.hold(["rm-quiet-scan.timer"], "stop:family:quiet_scan", "R", "why", runner=runner, conds=conds)
+    check(calls and calls[-1][-2:] == ["stop", "rm-quiet-scan.timer"], "stop hold: recorded, then the timer stopped")
+    check(TG.held_covered(conds) == {"rm-quiet-scan.timer"}, "stop hold: covered while the stop stands")
+    check(TG.resume_due(runner=runner, conds=conds) == [], "stop hold: nothing resumes while the stop stands")
+    for bad in ("stop:family:", "stop:colour:x", "stop:quiet_scan", "nonsense"):
+        try:
+            TG.hold(["rm-x.timer"], bad, "R", "why", runner=runner, conds=conds)
+            check(False, "stop hold: %r refused" % bad)
+        except ValueError:
+            check(True, "stop hold: %r refused" % bad)
+    try:
+        TG.hold(["rm-x.timer"], "stop:family:other", "R", "why", runner=runner, conds=conds)
+        check(False, "stop hold: a family with no stop is refused (nothing to hold for)")
+    except ValueError:
+        check(True, "stop hold: a family with no stop is refused (nothing to hold for)")
+    saved, stopped = stopped, None
+    check(TG.held_covered(conds) == set(), "stop hold: an unreadable store covers nothing")
+    check(TG.resume_due(runner=runner, conds=conds) == [], "stop hold: an unreadable store starts nothing")
+    stopped = {}
+    got = TG.resume_due(runner=runner, conds=conds)
+    check(got == ["rm-quiet-scan.timer"] and calls[-1][-2:] == ["start", "rm-quiet-scan.timer"]
+          and "rm-quiet-scan.timer" not in TG.load_held(), "stop hold: the stop lifted, the timer starts and the record goes")
+    held.unlink(missing_ok=True)
+    del saved
 
 
 if __name__ == "__main__":
