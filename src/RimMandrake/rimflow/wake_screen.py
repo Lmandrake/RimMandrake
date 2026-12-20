@@ -85,7 +85,10 @@ def _incidents():
     return "\n".join(out)
 
 
-SOLO_LIVE_S = 900          # a run that wrote within this is running (solo_loop.sh sessions write PROGRESS and metrics)
+# budget: danger=a run read as running after it stopped writing, or as idle while it writes; ends no work: it only classes
+# budget: a run on the wake screen; evidence=solo_loop.sh sessions write PROGRESS, metrics and outbox within minutes
+SOLO_LIVE_S = 900          # a run that wrote within this is running
+# budget: danger=an old DONE or STOP shown as news; ends no work: it only chooses which runs the wake names
 SOLO_RECENT_S = 86400      # DONE and STOP older than this are history, not news
 
 
