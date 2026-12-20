@@ -70,7 +70,11 @@ def t_a_message_with_no_home_prints_at_every_wake_until_recorded():
     c = WT.clone("carry")
     old = WT.transcript(c, "old-carry", [WT.u(T0 + 100, LONG)])
     w1 = WT.wake(c, old_tx=old, me={"sessionId": "s1"}, now=T0 + 200)
-    assert "key " in homeless(w1) and LONG in homeless(w1)
+    s1 = homeless(w1)
+    assert "key " in s1 and LONG in s1, s1
+    lines = [line.strip() for line in s1.splitlines()]
+    for order in (ORDER_A, ORDER_B):
+        assert 'NOT ON THE LEDGER: "%s."' % order in lines, s1
     assert w1.stamp(), "the wake stamped"
     answered(w1)
     w2 = WT.wake(c, old_tx=old, me={"sessionId": "s2"}, now=T0 + 90000)       # a day on: the message is before `since`
