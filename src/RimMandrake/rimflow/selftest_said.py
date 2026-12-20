@@ -677,6 +677,20 @@ def t_the_switch_command_sets_and_prints_one_line():
         return good, (p0.stdout, p1.stdout, p2.stdout, p3.stdout, show[:600], show2[:300])
 
 
+def t_a_message_the_said_record_holds_is_not_printed_twice():
+    import wake_words as WW
+    with Box() as box:
+        entry(box, "Please move the SteveDesktop lane to run live games tonight and report back.",
+              session="old-window", at="2026-12-14T20:00:00Z")
+        held, err = WW.said_words_held()
+        ts = S.epoch("2026-12-14T20:00:30Z")
+        words = WW.norm("Please move the SteveDesktop lane to run live games tonight and report back.")
+        other = WW.norm("A different message about the art of the chronicle panels today.")
+        good = (err is None and bool(held) and WW.held_by_said(held, ts, words)
+                and not WW.held_by_said(held, ts, other) and not WW.held_by_said(held, ts + 7200, words))
+        return good, "held=%r err=%r" % (held, err)
+
+
 def main():
     tests = (t_unicode_separators_survive_landing, t_repeated_submissions_stay_distinct,
              t_same_second_repeat_after_landing, t_repeated_queued_words_match_once_each,
@@ -691,7 +705,8 @@ def main():
              t_launch_said_binds_the_run_and_carries_his_words, t_a_split_card_records_each_answer_once,
              t_the_audit_page_backfills_open_entries, t_the_switch_off_holds_nothing_and_prints_nothing,
              t_the_switch_on_holds_as_before, t_an_unreadable_switch_acts_as_off_with_its_line,
-             t_capture_still_writes_when_the_switch_is_off, t_the_switch_command_sets_and_prints_one_line)
+             t_capture_still_writes_when_the_switch_is_off, t_the_switch_command_sets_and_prints_one_line,
+             t_a_message_the_said_record_holds_is_not_printed_twice)
     only = set(sys.argv[1:])
     bad = 0
     for t in tests:

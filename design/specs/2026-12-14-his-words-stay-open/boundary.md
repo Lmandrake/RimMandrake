@@ -99,7 +99,7 @@ words) and binds it. A direct line marked mine is the Conductor's: no pipeline l
   `_homeless`) leaves out a typed message that an entry of `said.jsonl` holds (same first 12 words, within 10 minutes), because
   HIS WORDS STILL OPEN prints it until its work is done. A said record that cannot be read is named in the section and the
   --owner-said test alone decides. Danger: the same message printed in both sections at every wake (MEASURED 2026-12-20:
-  186 of 194 carried messages, about 102,000 characters of the wake). Test: `selftest_wake_sentences_stay_open.py`.
+  186 of 194 carried messages, about 102,000 characters of the wake). Test: `selftest_said.py`, and the section itself in `selftest_wake_sentences_stay_open.py`.
 - **a-wake-prints-every-open-entry-of-any-window.** `seat_restart.py wake` prints each UNBOUND, OPEN and WAITING
   entry, oldest first, with its bound work read now, also an entry that the old window never bound.
 - **the-list-for-him-is-plain-words.** `said list --for-him` gives each open entry as his words, their time in Pacific
