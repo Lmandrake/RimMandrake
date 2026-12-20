@@ -101,8 +101,15 @@ def t_a_stop_past_its_age_out_lifts_and_logs():
                                                 ages_out=str(2 * 3600) + "s", stated_by="user",
                                                 owner_words="stop Graffiti for now", now=NOW)[0]})
     assert ts.sweep(True, now=NOW + 3600, p=p, log=log) == []      # not yet
+    deadline = NOW + 2 * 3600
+    c = C.read(p)
+    try:
+        assert [r["scope"] for r in C.blocking(c, ["mod:Graffiti"], deadline - 1)] == ["mod:Graffiti"]
+        assert C.blocking(c, ["mod:Graffiti"], deadline) == []
+    finally:
+        c.close()
     assert row(C, p, "mod:Graffiti") is not None
-    out = ts.sweep(True, now=NOW + 2 * 3600 + 1, p=p, log=log)
+    out = ts.sweep(True, now=deadline + 1, p=p, log=log)
     assert [x["scope"] for x in out] == ["mod:Graffiti"], out
     assert row(C, p, "mod:Graffiti") is None
     c = C.read(p)
