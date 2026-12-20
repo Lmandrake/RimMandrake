@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-27-0807-a7797516",
+ "record_path": "conversations/2026-11-27-0807-a7797516.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T09:46:03-0800",
+   "seconds": 897.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "432be6a96b634c934157af7c34f9f2d26e4c7b0408f935858faae732e39ab685",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"So I painted a temporary 127-tile patch of each in game memory, took the captures, and set every tile back.\",\n      \"line\": 225\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The new test and its boundary page are in place, and I saw the test fail on two planted faults before it passed.\",\n      \"line\": 231\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The note gate refuses \\\"held game\\\" as a reason and names the path: wait for the game. I'll do that. Checking how `game_lock.py run` waits.\",\n      \"line\": 56\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"`WORLD_FACES_REDRAW_ABYSS_ROT_RUST` is closed (done). As judge, I passed all three faces against your 2026-10-20 card.\",\n      \"line\": 218\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Biome face visual validation\",\n    \"Temporary biome capture patches\",\n    \"Shared game lock contention\",\n    \"Judge pass ledger repair\",\n    \"Pipeline regression testing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written brief directing a detached helper to RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The note gate refuses \\\"held game\\\" as a reason and names the path: wait for the game. I'll do that. Checking how `game_lock.py run` waits.\",\n      \"line\": 56\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The Rot clearly reads as wild-colour swirls over rich mottled texture. All three faces meet the card. Writing the verdict file with evidence crops.\",\n      \"line\": 130\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both halves go red on their planted faults. Registering the test and publishing.\",\n      \"line\": 188\n    }\n  ],\n  \"project_state\": \"All three biome faces passed in-game visual review and the item closed after a blocking judge-pass pipeline defect was fixed, tested and published.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "23ded0705cf79e56eb268bc9ee3113a9bcd502f5df032694c021cae5c86815c7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "So I painted a temporary 127-tile patch of each in game memory, took the captures, and set every tile back.",
+    "line": 225
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The new test and its boundary page are in place, and I saw the test fail on two planted faults before it passed.",
+    "line": 231
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The note gate refuses \"held game\" as a reason and names the path: wait for the game. I'll do that. Checking how `game_lock.py run` waits.",
+    "line": 56
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "`WORLD_FACES_REDRAW_ABYSS_ROT_RUST` is closed (done). As judge, I passed all three faces against your 2026-10-20 card.",
+    "line": 218
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome face visual validation",
+   "Temporary biome capture patches",
+   "Shared game lock contention",
+   "Judge pass ledger repair",
+   "Pipeline regression testing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written brief directing a detached helper to RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The note gate refuses \"held game\" as a reason and names the path: wait for the game. I'll do that. Checking how `game_lock.py run` waits.",
+    "line": 56
+   },
+   {
+    "who": "agent",
+    "text": "The Rot clearly reads as wild-colour swirls over rich mottled texture. All three faces meet the card. Writing the verdict file with evidence crops.",
+    "line": 130
+   },
+   {
+    "who": "agent",
+    "text": "Both halves go red on their planted faults. Registering the test and publishing.",
+    "line": 188
+   }
+  ],
+  "project_state": "All three biome faces passed in-game visual review and the item closed after a blocking judge-pass pipeline defect was fixed, tested and published."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T09:46:03-0800",
+ "seconds": 897.9,
+ "state": "good"
+}
