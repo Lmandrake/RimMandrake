@@ -36,7 +36,7 @@ stays in place, and it does not run (the Temporary Stops are in `./pipe show`). 
    A walk shows the mod's intent and bar-level capabilities, each station a scenario where he sees one happen and
    how it works. No station confirms a fix or ticket (review does that); decide lines ask intent only (SOLOWALK.md).
    Enforcement: none, intent-level is a reading judgement (the walk's fresh reader).
-   A walk is a showcase of the design dream on a handsome map, never small mechanical tests (SOLOWALK.md).
+   A walk is a showcase of the design dream, never mechanical tests.
 6. Close: write `RUN_RESULT.md` and restore the games (SETUP §5).
 
 ## Commands (from `~/hansolo`)
