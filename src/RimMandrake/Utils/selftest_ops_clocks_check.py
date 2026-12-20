@@ -28,20 +28,20 @@ check(OC.deploy(conf) == DEP, "the deploy is the dispatch clone")
 check(set(conf["clocks"]).isdisjoint(conf["outside"]), "no unit is both a clock and outside")
 
 # --- judge on fixtures
-ok_unit = "[Service]\nWorkingDirectory=%s\nExecStart=/usr/bin/python3 %s/src/RimMandrake/Utils/x.py run\n" % (DEP, DEP)
+ok_unit = "[Service]\nWorkingDirectory=%s\nExecStart=/home/mandrake/ClaudeWork/python/py %s/src/RimMandrake/Utils/x.py run\n" % (DEP, DEP)
 check(OC.judge(ok_unit, DEP) == [], "a unit on the deploy is clean")
 check(OC.judge(ok_unit, DEP + "/") == [], "a trailing slash on the deploy does not matter")
-bench = "[Service]\nExecStart=/usr/bin/python3 /home/mandrake/rm/bench/src/RimMandrake/Utils/memwatch.py --no-host\n"
+bench = "[Service]\nExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/bench/src/RimMandrake/Utils/memwatch.py --no-host\n"
 check(OC.judge(bench, DEP) == ["runs code from /home/mandrake/rm/bench"], "a seat clone's script is caught")
-post = ("[Service]\nExecStart=/usr/bin/python3 %s/src/RimMandrake/Utils/ops_watch.py run\n"
-        "ExecStartPost=-/usr/bin/python3 /mnt/d/ClaudeWork/rimmandrake/pulse-deploy/src/RimMandrake/Utils/ops_memory.py\n"
+post = ("[Service]\nExecStart=/home/mandrake/ClaudeWork/python/py %s/src/RimMandrake/Utils/ops_watch.py run\n"
+        "ExecStartPost=-/home/mandrake/ClaudeWork/python/py /mnt/d/ClaudeWork/rimmandrake/pulse-deploy/src/RimMandrake/Utils/ops_memory.py\n"
         % DEP)
 check(OC.judge(post, DEP) == ["runs code from /mnt/d/ClaudeWork/rimmandrake/pulse-deploy"],
       "an ExecStartPost from another checkout is caught")
-wd = "[Service]\nWorkingDirectory=/home/mandrake/rm/bench\nExecStart=/usr/bin/python3 src/RimMandrake/Utils/x.py\n"
+wd = "[Service]\nWorkingDirectory=/home/mandrake/rm/bench\nExecStart=/home/mandrake/ClaudeWork/python/py src/RimMandrake/Utils/x.py\n"
 check(OC.judge(wd, DEP) == ["WorkingDirectory /home/mandrake/rm/bench is not the deploy"],
       "a relative script run in a seat clone is caught by its WorkingDirectory")
-rel = "[Service]\nExecStart=/usr/bin/python3 src/RimMandrake/Utils/x.py\n"
+rel = "[Service]\nExecStart=/home/mandrake/ClaudeWork/python/py src/RimMandrake/Utils/x.py\n"
 check(OC.judge(rel, DEP) == ["relative script path with no WorkingDirectory"], "a relative script with no cwd is caught")
 sh = ("[Service]\nWorkingDirectory=%s\nExecStart=/bin/sh -c 'cd /home/mandrake/rm/foundry/src/RimMandrake/Utils && "
       "python3 /home/mandrake/rm/foundry/src/RimMandrake/x.py'\n" % DEP)
@@ -50,11 +50,11 @@ check(OC.judge("[Service]\nType=oneshot\n", DEP) == ["no ExecStart"], "a unit wi
 
 # --- drop-ins: an empty assignment resets, as systemd does (rm-artpiped's drop-in moved it foundry -> bench this way)
 dropin = ("# /x/rm-foo.service\n[Service]\nWorkingDirectory=/home/mandrake/rm/foundry\n"
-          "ExecStart=/usr/bin/python3 /home/mandrake/rm/foundry/src/RimMandrake/a.py\n"
+          "ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/foundry/src/RimMandrake/a.py\n"
           "# /x/rm-foo.service.d/override.conf\n[Service]\nWorkingDirectory=%s\nExecStart=\n"
-          "ExecStart=/usr/bin/python3 %s/src/RimMandrake/a.py\n" % (DEP, DEP))
+          "ExecStart=/home/mandrake/ClaudeWork/python/py %s/src/RimMandrake/a.py\n" % (DEP, DEP))
 eff = OC.effective(dropin)
-check(eff["ExecStart"] == ["/usr/bin/python3 %s/src/RimMandrake/a.py" % DEP], "ExecStart= clears earlier entries")
+check(eff["ExecStart"] == ["/home/mandrake/ClaudeWork/python/py %s/src/RimMandrake/a.py" % DEP], "ExecStart= clears earlier entries")
 check(OC.judge(dropin, DEP) == [], "a drop-in that repoints the unit counts, the base file does not")
 
 # --- the account plan's pass reads the one plan file: on 2026-11-20 a week.conf drop-in left from 2026-11-05 still
@@ -62,7 +62,7 @@ check(OC.judge(dropin, DEP) == [], "a drop-in that repoints the unit counts, the
 # system 1% picked steven, and with a live run raised KeyError). Any RM_ACCOUNT_PLAN_DIR in a clock's unit is a
 # problem; one in a single quoted Environment line too.
 plan_unit = ("# /x/account-plan.service\n[Service]\nType=oneshot\n"
-             "ExecStart=/usr/bin/python3 %s/src/RimMandrake/Utils/account_plan.py pass\n" % DEP)
+             "ExecStart=/home/mandrake/ClaudeWork/python/py %s/src/RimMandrake/Utils/account_plan.py pass\n" % DEP)
 check(OC.judge(plan_unit, DEP) == [], "the account plan with no RM_ACCOUNT_PLAN_DIR is clean")
 week = plan_unit + ("# /x/account-plan.service.d/week.conf\n[Service]\n"
                     "Environment=RM_ACCOUNT_PLAN_DIR=/tmp/plan_week_2026-11-05\n")
@@ -117,7 +117,7 @@ for name in conf["clocks"]:
     check(p.exists(), "clock %s has its unit in the one folder" % name)
     if p.exists():
         check(OC.judge(p.read_text(encoding="utf-8"), DEP) == [], "shipped %s runs from the deploy" % p.name)
-check(OC.effective("ExecStart=/usr/bin/python3 \\\n  /x/src/RimMandrake/a.py\n")["ExecStart"][0].endswith("/x/src/RimMandrake/a.py"),
+check(OC.effective("ExecStart=/home/mandrake/ClaudeWork/python/py \\\n  /x/src/RimMandrake/a.py\n")["ExecStart"][0].endswith("/x/src/RimMandrake/a.py"),
       "effective: a backslash-continued ExecStart keeps its continuation")
 
 # --- the pinned clause: deploy_dirty and the snapshot a checker uses when it cannot read the deploy

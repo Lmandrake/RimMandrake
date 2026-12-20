@@ -182,7 +182,7 @@ class TimerCostTests(unittest.TestCase):
             body = hooks[0].read_text()
             self.assertNotIn("CPUAccounting", body)   # systemd 259 removed the option: it warns on every unit start
             self.assertIn("MemoryAccounting=yes", body)
-            self.assertIn("ExecStopPost=-/usr/bin/python3", body)
+            self.assertIn("ExecStopPost=-/home/mandrake/ClaudeWork/python/py", body)
             self.assertIn("timer_cost.py record %n", body)
         import publish
         import shared_lists

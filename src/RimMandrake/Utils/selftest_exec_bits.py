@@ -75,7 +75,7 @@ def modes(paths):
 
 def t_units_name_their_scripts():
     unit = ("[Service]\nExecStart=/home/mandrake/rm/bench/src/x/a.sh --flag\nExecStartPre=-%h/rm/runner/b.sh\n"
-            "ExecStart=/usr/bin/python3 /home/mandrake/rm/bench/c.py\n")
+            "ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/bench/c.py\n")
     got = run_targets(unit)
     check("units_name_their_scripts", got == ["src/x/a.sh", "b.sh"], got)
 

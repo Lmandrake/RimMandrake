@@ -28,7 +28,7 @@ check(f"ops_watch.PULSE_DEPLOY is not on a Windows mount: {canon}", not canon.st
 paths = []
 for f in sorted((U / "systemd").glob("*.service")):
     txt = f.read_text(encoding="utf-8")
-    for m in re.finditer(r"(?:RM_PULSE_DEPLOY=|ExecStart=-?/usr/bin/python3 )(/\S*?pulse-deploy)\b", txt):
+    for m in re.finditer(r"(?:RM_PULSE_DEPLOY=|ExecStart=-?/home/mandrake/ClaudeWork/python/py )(/\S*?pulse-deploy)\b", txt):
         paths.append((f.name, m.group(1)))
 check(f"instrument sees the unit references (read {len(paths)}, need >= 3)", len(paths) >= 3, paths)
 bad = [(n, p) for n, p in paths if p != canon]

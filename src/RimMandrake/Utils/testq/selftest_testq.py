@@ -1262,7 +1262,7 @@ def _run_main():
         check(after.startswith("ExecStart=-") and after.rstrip().endswith("testq.py tick"),
               "the tick admits what the filler queued at once: a non-fatal `testq.py tick` follows the fill line (%r)"
               % after[-60:])
-        check("ExecStart=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/ingest.py" in unit,
+        check("ExecStart=-/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/ingest.py" in unit,
               "a failing ingest does not skip the fill line after it (ExecStart=-)")
 
         rc, o = tq("show", "../../x")

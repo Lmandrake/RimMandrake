@@ -723,7 +723,7 @@ def main():
     pull = "verified_pointer.py sync" if "verified_pointer.py sync" in unit else "pull -q"   # the runner clone's sync
     pos = [unit.find(x) for x in (pull, "companion_stage.py run", "testq.py tick", "testq.py fill")]
     check(min(pos) >= 0 and pos == sorted(pos), "the tick unit stages after its pull, before admit and fill")
-    check(re.search(r"ExecStart=-/usr/bin/python3 \S+/src/RimMandrake/Utils/testq/companion_stage\.py", unit),
+    check(re.search(r"ExecStart=-/home/mandrake/ClaudeWork/python/py \S+/src/RimMandrake/Utils/testq/companion_stage\.py", unit),
           "a stager crash does not stop the tick")
 
     shutil.rmtree(tmp, ignore_errors=True)

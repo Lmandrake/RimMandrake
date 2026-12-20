@@ -127,14 +127,14 @@ def t_timer_clones_from_unit_files(tmp):
     units = tmp / "units"
     units.mkdir()
     (units / "rm-one.service").write_text(
-        "[Service]\nWorkingDirectory=%s\nExecStart=/usr/bin/python3 %s/src/x.py tick\n" % (a, a))
+        "[Service]\nWorkingDirectory=%s\nExecStart=/home/mandrake/ClaudeWork/python/py %s/src/x.py tick\n" % (a, a))
     (units / "rm-two.service").write_text(
         "[Service]\nWorkingDirectory=%s\nExecStartPre=/bin/bash -lc './sync'\n" % b)
     (units / "rm-three.service").write_text(
-        "[Service]\nExecStart=/usr/bin/git -C %s fetch\nExecStart=-/usr/bin/python3 %s/gone/x.py\n"
-        "ExecStart=/usr/bin/python3 %s/x.py\n" % (bare, root, outside))
+        "[Service]\nExecStart=/usr/bin/git -C %s fetch\nExecStart=-/home/mandrake/ClaudeWork/python/py %s/gone/x.py\n"
+        "ExecStart=/home/mandrake/ClaudeWork/python/py %s/x.py\n" % (bare, root, outside))
     (units / "rm-three.timer").write_text("[Timer]\nOnUnitInactiveSec=1h\n")
-    (units / "rm-four.service").write_text("[Service]\nExecStart=/usr/bin/python3 %s/src/tools/deploy.py --apply\n" % c)
+    (units / "rm-four.service").write_text("[Service]\nExecStart=/home/mandrake/ClaudeWork/python/py %s/src/tools/deploy.py --apply\n" % c)
     got = CP.timer_clones([units, tmp / "no-such-dir"], root=root)
     ok(got == sorted([a, b, c]), "timer_clones_from_unit_files: names each work tree once, no bare repo, no missing or "
        "outside path (got %s)" % [str(p) for p in got])

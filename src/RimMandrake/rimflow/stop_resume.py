@@ -36,6 +36,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
+from pinned_py import PINNED_PY  # noqa: E402
 
 REPO = DH.REPO
 PLAN_DIR = os.environ.get("RM_SWITCH_PLAN_DIR", "/mnt/d/ClaudeWork/rimmandrake/switching_plan")   # account_actuator.OUT
@@ -591,7 +592,7 @@ def kick(now=None, runner=subprocess.run, **kw):
         return "stop_resume: nothing owed"
     # the sweep relaunches each run with machine_setenv() of its own environment: it carries the machine's settings
     argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=10800", *DH.machine_setenv(),
-            "--", "/usr/bin/python3", os.path.abspath(__file__), "sweep"]
+            "--", PINNED_PY, os.path.abspath(__file__), "sweep"]
     import control as C     # the one admission point (control.py)
     r = C.launch_unit(argv, {"family": "stop_resume", "unit": SWEEP_UNIT, "reuse_name": True}, runner=runner, capture_output=True, text=True,
                       timeout=60, stdin=subprocess.DEVNULL)

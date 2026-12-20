@@ -876,7 +876,7 @@ def main():
     import subprocess as SP
     fake = lambda out, rc=0: (lambda argv, **kw: SP.CompletedProcess(argv, rc, out, ""))
     os.environ.pop("RM_DISPATCHER_MODE", None)
-    ex = "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /x/dispatcher.py tick%s ; ignore_errors=no }"
+    ex = "{ path=/home/mandrake/ClaudeWork/python/py ; argv[]=/home/mandrake/ClaudeWork/python/py /x/dispatcher.py tick%s ; ignore_errors=no }"
     tbl = lambda name, phases: (TMP / name).write_text(json.dumps({"phases": phases})) and (TMP / name)
     unowned = tbl("t_unowned.json", {"dispatch": {"argv": ["x", "tick", "--json"]}})
     owned = lambda apply: tbl("t_owned.json", {"dispatch": {"owns": ["rm-dispatcher.timer"],

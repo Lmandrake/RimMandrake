@@ -66,7 +66,7 @@ REACH = {
     "path join": {PY: "import os\nos.path.join('a', 'deadmod.py')\n"},
     "python -m in argv": {PY: "cmd = ['python3', '-m', 'rimflow.deadmod']\n"},
     "python -m in a shell string": {PY: "cmd = 'cd x; python3 -m deadmod --go'\n"},
-    "unit ExecStart": {"src/RimMandrake/Utils/systemd/rm-x.service": "[Service]\nExecStart=/usr/bin/python3 a/deadmod.py\n"},
+    "unit ExecStart": {"src/RimMandrake/Utils/systemd/rm-x.service": "[Service]\nExecStart=/home/mandrake/ClaudeWork/python/py a/deadmod.py\n"},
     "shell script": {"tools/run.sh": "python3 a/deadmod.py\n"},
     "powershell": {"tools/run.ps1": "python.exe a\\deadmod.py\n"},
     "githook": {"infrastructure/githooks/pre-push": "python3 a/deadmod.py\n"},

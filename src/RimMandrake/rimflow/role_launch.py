@@ -97,6 +97,7 @@ from fractions import Fraction
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from enomem_read import retry_read  # noqa: E402
 import run_tmp  # noqa: E402  (the run's own TMPDIR: TMP_SCRATCH_ENFORCE_MUTANTS_CLEAN_UP)
+from pinned_py import PINNED_PY  # noqa: E402  (the one interpreter name)
 import role_clones  # noqa: E402  (a role's own clone: RIMMANDRAKE_MOVE_SEAT_CLONE_WRITERS_INTO_OWN_POOL_CLONES)
 import act_record as AR  # noqa: E402  (the record a run owes and its end check: census gaps 3 and 4)
 
@@ -4261,7 +4262,7 @@ def launch_argv(role, unit, msg, out, err, claude, session=None, tmpdir=None, pr
 def land_argv(role, unit):
     """role_clones.py land for a role's own clone, from the launcher's copy, in a unit of its own (stoppost_handoff)."""
     tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), "role_clones.py")
-    return stoppost_handoff(unit + "-land", ["/usr/bin/python3", tool, "land", "--clone", role["clone"],
+    return stoppost_handoff(unit + "-land", [PINNED_PY, tool, "land", "--clone", role["clone"],
                                              "--seat", role["seat"]])
 
 
@@ -4270,7 +4271,7 @@ def wrapup_argv(role, unit):
     unit ends. The launcher's own copy, not the run's clone (that one may be gone by then). Handed off to its own unit (stoppost_handoff):
     a walled run's InaccessiblePaths hide the launcher's checkout and the state dir from anything run inside the unit."""
     tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wrapup.py")
-    words = ["/usr/bin/python3", tool, "unit", "--unit", unit, "--seat", role["seat"], "--clone", role["clone"]]
+    words = [PINNED_PY, tool, "unit", "--unit", unit, "--seat", role["seat"], "--clone", role["clone"]]
     return stoppost_handoff(unit + "-wrapup", words)
 
 

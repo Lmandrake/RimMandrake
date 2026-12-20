@@ -40,6 +40,9 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pinned_py import PINNED_PY  # noqa: E402  (the one interpreter name)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 ROOT = os.environ.get("RM_ROLE_CLONE_ROOT", "/home/mandrake/rm/roles")     # = seat_dirt.ROLE_CLONE_ROOT
@@ -149,7 +152,7 @@ def make_in_background(name, runner=subprocess.run):
     last = _last_line(log)
     argv = ["systemd-run", "--user", "--quiet", "--collect", "--unit", unit,
             "-p", "StandardOutput=append:" + log, "-p", "StandardError=append:" + log,
-            "--", "/usr/bin/python3", os.path.abspath(__file__), "ensure", name]
+            "--", PINNED_PY, os.path.abspath(__file__), "ensure", name]
     try:
         # budget: danger=a hung systemd-run holds the launch of a role; never reached in the 14 days to 2026-11-24; no record of
         # budget: its run

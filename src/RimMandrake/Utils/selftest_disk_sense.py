@@ -159,7 +159,7 @@ def t_the_seat_tidy_runs_in_its_own_unit():
     sysd = HERE / "systemd"
     svc = (sysd / "rm-seat-tidy.service").read_text() if (sysd / "rm-seat-tidy.service").exists() else ""
     conf = json.loads((sysd / "ops_clocks.json").read_text())
-    check("ExecStart=/usr/bin/python3 %s/src/RimMandrake/Utils/seat_dirt.py tidy --all --apply" % conf["deploy"] in svc
+    check("ExecStart=/home/mandrake/ClaudeWork/python/py %s/src/RimMandrake/Utils/seat_dirt.py tidy --all --apply" % conf["deploy"] in svc
           and (sysd / "rm-seat-tidy.timer").exists() and conf["clocks"].get("rm-seat-tidy") == "rm-seat-tidy.timer",
           "the-seat-tidy-runs-in-its-own-unit: the unit runs it from the deploy and is a clock")
 

@@ -90,7 +90,7 @@ def main():
         words = shlex.split(w[1:])
         check(w.startswith("-/usr/bin/systemd-run --user ") and "rm-role-designer-z-g1-c1-wrapup" in words
               and "RIMFLOW_BRIDGE_SEAT" in words and words[words.index("--") + 1:][:2] ==
-              ["/usr/bin/python3", os.path.join(HERE, "wrapup.py")] and "--carried" not in words,
+              ["/home/mandrake/ClaudeWork/python/py", os.path.join(HERE, "wrapup.py")] and "--carried" not in words,
               "S4 role_launch.wrapup_argv is that handoff, carrying the holder's env and the launcher's wrapup.py")
 
         u5, wd = "rm-selftest-stoppost-%s-s5" % tag, os.path.join(base, "wrapupdir")

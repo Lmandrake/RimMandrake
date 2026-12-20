@@ -120,7 +120,7 @@ try:
           and "--carried" not in post[0] and argv.index("-p") < argv.index("--"), "W1 role_launch: ExecStopPost=wrapup unit, not carried")
     pw = shlex.split(post[0][len("ExecStopPost=-"):]) if post else []
     check(post and post[0].startswith("ExecStopPost=-/usr/bin/systemd-run --user ") and "--no-block" in pw
-          and "rm-role-designer-abc-g1-wrapup" in pw and pw[pw.index("--") + 1] == "/usr/bin/python3"
+          and "rm-role-designer-abc-g1-wrapup" in pw and pw[pw.index("--") + 1] == "/home/mandrake/ClaudeWork/python/py"
           and os.path.isfile(pw[pw.index("--") + 2]),
           "W1 the ExecStopPost hands the wrap-up to its own unit (outside the wall), never fails the unit, its tool exists")
     role2 = dict(role, name="Operations", seat="OPERATIONS")
@@ -135,7 +135,7 @@ try:
     check(len(post3) == 3 and any("wrapup.py" in a and "-- unit --unit rm-detached-1 --seat BENCH --clone /y/c" in a for a in post3)
           and any("detached_helper.py return" in a or " return --unit" in a for a in post3),
           "W1 detached_helper: finish, the wrap-up and the clone return all run at stop")
-    check(any(a.startswith("ExecStopPost=-+/usr/bin/python3 ") and "wrapup.py" in a for a in post3),
+    check(any(a.startswith("ExecStopPost=-+/home/mandrake/ClaudeWork/python/py ") and "wrapup.py" in a for a in post3),
           "W1 detached_helper's wrap-up runs outside the sandbox and never fails the unit")
 
     # W2 ---------------------------------------------------------------------------------------------------------

@@ -97,6 +97,7 @@ def settings_path(path):
 
 sys.path.insert(0, HERE) if HERE not in sys.path else None
 import probe_result as P  # noqa: E402  a read of systemd or a cgroup answers value, empty or could-not-look
+import pinned_py as _pinned_py  # noqa: E402  (the one interpreter name)
 SCHEMA_VERSION = 1
 DEFAULT_DB = os.path.join(os.path.expanduser("~"), ".local", "state", "rimmandrake", "control", "control.db")
 OK, REFUSED, UNREADABLE, FAILED = 0, 2, 3, 4
@@ -2652,7 +2653,7 @@ def forecast_cmd(within="30m"):
     if not (w[:-1] if w[-1:] in "smhd" else w).isdigit():
         raise Refused("pipe next takes a window like 30m, 2h, 1d, got %r" % within)
     own = os.path.join(DISPATCH_ROOT, "src", "RimMandrake", "rimflow", "maturation_dispatch.py")
-    py = "/usr/bin/python3" if os.path.exists("/usr/bin/python3") else sys.executable
+    py = _pinned_py.interpreter()
     if os.path.isfile(own):
         return "%s (the live tick's tree)" % DISPATCH_ROOT, [py, own, "next", "--within", w]
     return "%s (this tree: the tick's tree has no maturation_dispatch.py)" % REPO, [
@@ -3810,7 +3811,7 @@ def reap_detached(run, act, why, order_why=None):
         return msg
     _systemctl(["stop", unit + "-return"], 10)
     _systemctl(["reset-failed", unit + "-return"], 5)
-    py = "/usr/bin/python3" if os.path.exists("/usr/bin/python3") else sys.executable
+    py = _pinned_py.interpreter()
     rec = DH.read_record(unit) or {}
     env = ["--setenv", "RM_DISPATCHER_STATE=" + str(rec.get("state") or DH.state_dir())]
     for k in ("RIMFLOW_SEAT", "AGENT_SEAT"):
@@ -3898,7 +3899,7 @@ def hook(p=None, unit=None, now=None, stdin=None):
 def claude_settings(p=None, clone=None):
     """-> the `--settings` JSON a run's claude carries: its PostToolUse hook reads the stop channel (`hook`), from the
     run's own clone (hook_script)."""
-    py = "/usr/bin/python3" if os.path.exists("/usr/bin/python3") else sys.executable
+    py = _pinned_py.interpreter()
     import shlex
     cmd = " ".join(shlex.quote(x) for x in (py, hook_script(clone), "hook", "--db", os.path.abspath(p or db_path())))
     return json.dumps({"hooks": {"PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": cmd,

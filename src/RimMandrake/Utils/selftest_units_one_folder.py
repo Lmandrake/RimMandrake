@@ -24,7 +24,7 @@ import ops_clocks as OC  # noqa: E402
 
 FAILS = []
 TIMER = "[Unit]\nDescription=x every 15 min\n\n[Timer]\nOnCalendar=*:03/15\nPersistent=true\n"
-SERVICE = "[Unit]\nDescription=x\n\n[Service]\nType=oneshot\nExecStart=/usr/bin/python3 /d/src/RimMandrake/Utils/x.py\n"
+SERVICE = "[Unit]\nDescription=x\n\n[Service]\nType=oneshot\nExecStart=/home/mandrake/ClaudeWork/python/py /d/src/RimMandrake/Utils/x.py\n"
 DROPIN = "[Service]\nEnvironment=RM_DATA_ROOT=/mnt/d/x\n"
 
 

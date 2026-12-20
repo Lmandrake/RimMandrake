@@ -40,11 +40,11 @@ def directives(text, key):
 
 # --- the detector can see (sanity probe on fixtures)
 check(retired_refs("WorkingDirectory=/home/mandrake/rm/foundry\n") == ["foundry"], "a bare retired workdir is caught")
-check(retired_refs("ExecStart=/usr/bin/python3 /home/mandrake/rm/foundry/src/x.py\n") == ["foundry"],
+check(retired_refs("ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/foundry/src/x.py\n") == ["foundry"],
       "a retired script path is caught")
 check(retired_refs("Environment=SCRATCH_REAP_MIRRORS=%h/rm/foundry:%h/rm/mirror.git\n") == ["foundry"],
       "a retired path in a colon-separated Environment value is caught")
-check(retired_refs("ExecStart=/usr/bin/python3 /home/mandrake/rm/bench/src/x.py\n") == [], "a bench path is clean")
+check(retired_refs("ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/bench/src/x.py\n") == [], "a bench path is clean")
 check(retired_refs("Description=FOUNDRY retired 2026-11-02\n") == [], "prose naming the seat is not a path")
 
 # --- the shipped units and drop-ins

@@ -68,6 +68,7 @@ Records: <RM_DISPATCHER_STATE>/detached/<unit>.json. Use it for anything expecte
 tool stays for short work (roles/conductor_restart.md "Checkpoint, so a drain never freezes him").
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+from pinned_py import PINNED_PY  # noqa: E402  (the one interpreter name)
 import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import argparse
 import contextlib
@@ -1148,7 +1149,7 @@ _RESOLVER = ("import os,sys;a=sys.argv[1:];i=a.index(chr(45)*2);c=[x for x in a[
 
 def stop_resolver(candidates, args):
     """-> argv: python runs the first of `candidates` that exists at stop time with `args`."""
-    return ["/usr/bin/python3", "-c", _RESOLVER] + list(dict.fromkeys(candidates)) + ["--"] + list(args)
+    return [PINNED_PY, "-c", _RESOLVER] + list(dict.fromkeys(candidates)) + ["--"] + list(args)
 
 
 def stop_candidates(rec, name, run_clone_last=False):

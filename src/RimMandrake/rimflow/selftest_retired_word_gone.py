@@ -233,7 +233,7 @@ def t_json_setting_red():
 
 
 def t_unit_and_list_line_red():
-    h, _ = check({"src/RimMandrake/Utils/systemd/rm-x.service": "ExecStart=/usr/bin/python3 relentless.py\n"}, NONE)
+    h, _ = check({"src/RimMandrake/Utils/systemd/rm-x.service": "ExecStart=/home/mandrake/ClaudeWork/python/py relentless.py\n"}, NONE)
     want(len(h) == 1, "a unit line that runs a relentless program is red")
 
 

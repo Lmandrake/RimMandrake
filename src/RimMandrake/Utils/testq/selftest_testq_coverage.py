@@ -194,7 +194,7 @@ def main():
     # the unit, and the real committed list (the item's done-when: >= 6 wired, each passing its probe)
     # the unit text lives in Utils/systemd/ since 76bd31f806 (one home for every unit text), with its clone path literal
     unit = open(os.path.join(os.path.dirname(HERE), "systemd", "testq-tick.service")).read()
-    check(re.search(r"for m in \$\(/usr/bin/python3 \S+/src/RimMandrake/Utils/testq/coverage\.py wired\)", unit),
+    check(re.search(r"for m in \$\(/home/mandrake/ClaudeWork/python/py \S+/src/RimMandrake/Utils/testq/coverage\.py wired\)", unit),
           "testq-tick.service's fill loop walks `coverage.py wired`")
     live = C.measure(only_wired=True)
     print(C.g5_line(live))

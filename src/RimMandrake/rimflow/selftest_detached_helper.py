@@ -185,7 +185,7 @@ def test_launch_and_finish():
     check("no wall-time bound" in msg2 and "Wall-time bound" not in msg2, "unbounded: footer says no wall-time bound")
     check(a2[a2.index("--cap-usd") + 1] == "12", "unbounded: spend bound kept")
     check(DH.parse_max_s("none") is None and DH.parse_max_s("0") is None and DH.parse_max_s("900") == 900, "parse_max_s")
-    check(any(a.startswith("ExecStopPost=/usr/bin/python3 ") and a.endswith("finish --unit " + argv[argv.index("--unit") + 1])
+    check(any(a.startswith("ExecStopPost=/home/mandrake/ClaudeWork/python/py ") and a.endswith("finish --unit " + argv[argv.index("--unit") + 1])
               for a in argv), "argv: ExecStopPost runs finish for this unit")
     check("RM_DISPATCHER_STATE=" + os.environ["RM_DISPATCHER_STATE"] in argv, "argv: the finish step finds the record")
     msg = brief_of(argv)

@@ -30,7 +30,7 @@ FAILS = []
 LINE = "unit=rm-relentless.timer max_age=6h"
 TIMER = "rm-relentless.timer"
 SWITCH = "rm-relentless-resume-after-switch"
-TICK = "/usr/bin/python3 /home/mandrake/rm/relentless/books/src/RimMandrake/rimflow/relentless.py tick"
+TICK = "/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/relentless/books/src/RimMandrake/rimflow/relentless.py tick"
 
 
 def check(ok, msg):

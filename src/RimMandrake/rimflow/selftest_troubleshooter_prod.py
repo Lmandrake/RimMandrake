@@ -79,7 +79,7 @@ def main():
     svc = open(os.path.join(sysd, "rm-troubleshooter-prod.service"), encoding="utf-8").read()
     tim = open(os.path.join(sysd, "rm-troubleshooter-prod.timer"), encoding="utf-8").read()
     check(conf["clocks"].get("rm-troubleshooter-prod") == "rm-troubleshooter-prod.timer"
-          and "ExecStart=/usr/bin/python3 %s/src/RimMandrake/rimflow/troubleshooter_prod.py post" % conf["deploy"] in svc
+          and "ExecStart=/home/mandrake/ClaudeWork/python/py %s/src/RimMandrake/rimflow/troubleshooter_prod.py post" % conf["deploy"] in svc
           and "OnUnitActiveSec=15min" in tim, "the-unit-runs-from-the-deploy-every-15-minutes-and-is-a-clock")
     print("%d failed" % len(FAILS))
     return 1 if FAILS else 0
