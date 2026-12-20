@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-1043-99d4a1e6",
+ "record_path": "conversations/2026-11-26-1043-99d4a1e6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T04:45:59-0800",
+   "seconds": 894.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "f6ce1243e872c5c294efcbe2d353a1448e086b7ff59d9039ed3d07a6759ac0b9",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **The refused claim:** the claim first failed because the ticket had no `## refs` line. I added the script path and claimed again; that is not a pipeline defect.\", \"line\": 78},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **The refused claim:** the claim first failed because the ticket had no `## refs` line. I added the script path and claimed again; that is not a pipeline defect.\", \"line\": 78},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Steps B and C had nothing to do, nothing is uncommitted, and the item is closed, so no `LEFT OPEN:` note is needed.\", \"line\": 80}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Stale migration ticket cleanup\",\n    \"Bridge v2 migration policy\",\n    \"Dependent ticket unblocking\",\n    \"Bundle state publication\",\n    \"Unmeasured bridge call reduction\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written instruction directing a detached helper to read RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, this bundle had one ticket, `GLASSWALK_MIGRATE_EXACT_EDGES`, and I dropped it as stale without changing any code.\",\n      \"line\": 73\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"One difference: that item compared code size and counted calls only on the simulated game; the 80× fewer bridge calls this ticket promised for the glasswalk proof was never measured.\",\n      \"line\": 75\n    }\n  ],\n  \"project_state\": \"An obsolete bridge migration ticket was closed and its dependent unblocked, with administrative changes published, no code changed, and the promised glasswalk performance improvement still unmeasured.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9a82207701762822b6f14db2ad4b1dffedb0ba6322a235f0c8162271cb06368b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **The refused claim:** the claim first failed because the ticket had no `## refs` line. I added the script path and claimed again; that is not a pipeline defect.",
+    "line": 78
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **The refused claim:** the claim first failed because the ticket had no `## refs` line. I added the script path and claimed again; that is not a pipeline defect.",
+    "line": 78
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Steps B and C had nothing to do, nothing is uncommitted, and the item is closed, so no `LEFT OPEN:` note is needed.",
+    "line": 80
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stale migration ticket cleanup",
+   "Bridge v2 migration policy",
+   "Dependent ticket unblocking",
+   "Bundle state publication",
+   "Unmeasured bridge call reduction"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written instruction directing a detached helper to read RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, this bundle had one ticket, `GLASSWALK_MIGRATE_EXACT_EDGES`, and I dropped it as stale without changing any code.",
+    "line": 73
+   },
+   {
+    "who": "agent",
+    "text": "One difference: that item compared code size and counted calls only on the simulated game; the 80× fewer bridge calls this ticket promised for the glasswalk proof was never measured.",
+    "line": 75
+   }
+  ],
+  "project_state": "An obsolete bridge migration ticket was closed and its dependent unblocked, with administrative changes published, no code changed, and the promised glasswalk performance improvement still unmeasured."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T04:45:59-0800",
+ "seconds": 894.6,
+ "state": "good"
+}
