@@ -167,6 +167,38 @@ def message_key(ts, words):
     return hashlib.sha1(("%d|%s" % (int(ts or 0) // 60, " ".join(words))).encode("utf-8")).hexdigest()[:8]
 
 
+# A message the said record (said.py) holds has its home there: the wake's HIS WORDS STILL OPEN prints it until its work
+# is done. Danger guarded: the same message printed twice at every wake (191 carried messages, about 25,000 tokens a
+# wake, MEASURED 2026-12-20: 186 of 194 carried messages were already entries of said.jsonl).
+HELD_PREFIX = 12         # words of a message that must open the said entry's words (a pasted block is cut from them)
+HELD_WITHIN_S = 600      # the hook records a message within seconds of its typing
+
+
+def said_words_held():
+    """-> ([(epoch, first HELD_PREFIX words)] of every captured entry, None) | ([], why it could not be read)."""
+    try:
+        import said
+        out = []
+        for e in said.events():
+            if e.get("ev") == "said":
+                t = said.epoch(e.get("at"))
+                w = norm(e.get("words"))
+                if t is not None and w:
+                    out.append((t, w[:HELD_PREFIX]))
+        return out, None
+    except Exception as e:  # noqa: BLE001 - said, never silent: the section then falls back to the --owner-said test
+        return [], "the said record could not be read (%s: %s)" % (type(e).__name__, e)
+
+
+def held_by_said(held, ts, words):
+    """True when a captured entry of the said record is this typed message: its time within HELD_WITHIN_S and its first
+    words the message's first words. Pure."""
+    if not words or ts is None:
+        return False
+    head = words[:HELD_PREFIX]
+    return any(abs(t - ts) <= HELD_WITHIN_S and (w[:len(head)] == head[:len(w)]) for t, w in held)
+
+
 def carry_path(seat, root=None):
     return os.path.join(SR.restart_dir(root), "wake_unhomed.%s.json" % seat)
 
@@ -654,10 +686,16 @@ class Wake(object):
         released = carry["released"]
         evs = [e for e in self.ledger.events]
         rows, now_keys = [], set()
+        held, held_err = said_words_held()
+        if held_err:
+            out.append("UNMEASURED: %s (a message the said record holds is then tested against --owner-said events only)"
+                       % held_err)
         for m in msgs:
             key = message_key(m["ts"] or self.since, m["words"])
             now_keys.add(key)
             if key in released:
+                continue
+            if held_by_said(held, m["ts"] or self.since, m["words"]):
                 continue
             bad = self._unrecorded(m["text"], m["words"], m["ts"] or self.since, evs)
             if bad:
@@ -665,6 +703,8 @@ class Wake(object):
                              "bad": bad, "first_seen": self.now, "carried": False})
         for r in carry["rows"]:           # a message of an earlier wake: tested again against the whole ledger
             if r["key"] in now_keys:
+                continue
+            if held_by_said(held, r.get("ts") or self.since, norm(r.get("text") or "")):
                 continue
             bad = self._unrecorded(r.get("text") or "", norm(r.get("text") or ""), r.get("ts") or self.since, evs)
             if bad:

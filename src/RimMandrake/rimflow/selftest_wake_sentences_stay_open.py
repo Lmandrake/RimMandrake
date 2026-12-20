@@ -159,12 +159,34 @@ def t_the_release_command_writes_the_carry():
     assert c["rows"] == [] and c["released"]["abcd1234"]["why"] == "no order", c
 
 
+def t_a_message_the_said_record_holds_is_not_printed_twice():
+    held = [(T0 + 100, WW.norm(LONG)[:WW.HELD_PREFIX])]
+    assert WW.held_by_said(held, T0 + 130, WW.norm(LONG)), "same words, seconds apart: held"
+    assert WW.held_by_said(held, T0 + 130, WW.norm(LONG + " and a pasted block marker")), "a longer message opens alike"
+    assert not WW.held_by_said(held, T0 + 130 + WW.HELD_WITHIN_S + 1, WW.norm(LONG)), "an entry far in time is not it"
+    assert not WW.held_by_said(held, T0 + 130, WW.norm(ORDER_B + ". " + ORDER_A)), "other words are not held"
+    assert not WW.held_by_said([], T0 + 130, WW.norm(LONG)) and not WW.held_by_said(held, None, WW.norm(LONG))
+    # through the section: a captured message leaves the list; an unreadable said record says so and prints it
+    c = WT.clone("said_held")
+    old = WT.transcript(c, "old-sh", [WT.u(T0 + 100, LONG)])
+    real = WW.said_words_held
+    try:
+        WW.said_words_held = lambda: (held, None)
+        assert LONG not in homeless(WT.wake(c, old_tx=old)), "a captured message has its home in the said record"
+        WW.said_words_held = lambda: ([], "the said record could not be read (OSError: x)")
+        s2 = homeless(WT.wake(c, old_tx=old))
+        assert LONG in s2 and "the said record could not be read" in s2, s2
+    finally:
+        WW.said_words_held = real
+
+
 def main():
     failed = 0
     for t in (t_one_recorded_sentence_does_not_hide_the_other_orders, t_a_question_and_a_fragment_need_no_record,
          t_a_message_with_no_home_prints_at_every_wake_until_recorded,
          t_carry_survives_missing_transcripts, t_a_released_message_leaves_the_list_and_stays_out,
-         t_a_carry_file_that_cannot_be_read_is_unmeasured_not_empty, t_the_release_command_writes_the_carry):
+         t_a_carry_file_that_cannot_be_read_is_unmeasured_not_empty, t_the_release_command_writes_the_carry,
+         t_a_message_the_said_record_holds_is_not_printed_twice):
         try:
             t()
             print("PASS", t.__name__)
