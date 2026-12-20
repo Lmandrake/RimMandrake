@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-27-1232-e93ae676",
+ "record_path": "conversations/2026-11-27-1232-e93ae676.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T11:16:00-0800",
+   "seconds": 901.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "10742666e1e16ede0b1ed6f3c709699b47a0ef5d0ac9dd22b89e08d4700f0ee7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Recorded red runs for all three deciders. Now checking the claim result and whether the validation_v2 red was for the planted fault's reason (its last line reads PASS).\",\n      \"line\": 34\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"the planted fault from the earlier red run no longer applied, because `site_spec.py` has changed since.\",\n      \"line\": 59\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All three FlowWorks deciders now have a recorded red run, and `maturation.py certificate FlowWorks --to blind_challenge` returns **OK** (it was refusing on `red_seen` before).\",\n      \"line\": 57\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks validation evidence\",\n    \"Planted fault verification\",\n    \"Maturation certificate\",\n    \"Misleading test summary\",\n    \"Ledger item closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a launcher-written brief directing a detached helper to RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Certificate OK. Closing the three items.\",\n      \"line\": 49\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The line `red-seen` saved as evidence reads PASS, though. That line is the summary of the test's built-in negative controls, not the result.\",\n      \"line\": 61\n    }\n  ],\n  \"project_state\": \"FlowWorks cleared its certificate gate toward blind challenge after three deciders received verified red-run evidence, with the evidence published and all three work items closed.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ad799a5920fcbbd538239c88a4a3054a9bb44edc765ea8e89bd9be473ebee695",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Recorded red runs for all three deciders. Now checking the claim result and whether the validation_v2 red was for the planted fault's reason (its last line reads PASS).",
+    "line": 34
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the planted fault from the earlier red run no longer applied, because `site_spec.py` has changed since.",
+    "line": 59
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All three FlowWorks deciders now have a recorded red run, and `maturation.py certificate FlowWorks --to blind_challenge` returns **OK** (it was refusing on `red_seen` before).",
+    "line": 57
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks validation evidence",
+   "Planted fault verification",
+   "Maturation certificate",
+   "Misleading test summary",
+   "Ledger item closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a launcher-written brief directing a detached helper to RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Certificate OK. Closing the three items.",
+    "line": 49
+   },
+   {
+    "who": "agent",
+    "text": "The line `red-seen` saved as evidence reads PASS, though. That line is the summary of the test's built-in negative controls, not the result.",
+    "line": 61
+   }
+  ],
+  "project_state": "FlowWorks cleared its certificate gate toward blind challenge after three deciders received verified red-run evidence, with the evidence published and all three work items closed."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T11:16:00-0800",
+ "seconds": 901.4,
+ "state": "good"
+}

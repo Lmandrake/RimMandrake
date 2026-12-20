@@ -1,0 +1,24 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-27-1007-f495c973",
+ "record_path": "conversations/2026-11-27-1007-f495c973.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 0,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T10:15:56-0800",
+   "seconds": 891.7,
+   "exit": 22,
+   "model": "refused",
+   "prompt_sha256": "c8676aca3e0d05afeee16b1092b0445b9a495c230eb836a9902dd683be2d2269",
+   "reask": false,
+   "raw": "",
+   "door_error": "[consult] 8278 chars, 0 file(s), 0 image(s), model gpt-6.1-sol, round chronicle_full_scan_v1, side linux\n[consult] receipt job consult-20261220-101541-257662-62ab43\nERROR: the model refused rather than answered (1490 chars, matched \"i haven't read\"). Job kept: /home/mandrake/.local/state/rimmandrake/scratch/codex/consult-20261220-101541-257662-62ab43\n[consult] VERDICT=MODEL_REFUSED exit=22\n"
+  }
+ ],
+ "record_sha256": "fa77a05c4feacd9db7d23799688049a56757dfc0339ea11057707232c070288b",
+ "state": "door_error"
+}

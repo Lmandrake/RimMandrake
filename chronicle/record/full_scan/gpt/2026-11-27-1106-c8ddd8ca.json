@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-27-1106-c8ddd8ca",
+ "record_path": "conversations/2026-11-27-1106-c8ddd8ca.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T11:00:58-0800",
+   "seconds": 893.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "a5347091a74b22ac9ba05f00387fa5427f8a08e56f84f2631caf102586b8ea06",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Reading finished with no significant finding. All six files are marked clean. I'm now landing the review record and closing the ticket.\",\n      \"line\": 50\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 85,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Fresh review of flyer fix\",\n    \"Flyer size census\",\n    \"Colour inheritance checks\",\n    \"Live API reply parsing\",\n    \"Review ticket closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written instruction directing a detached helper to read RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading finished with no significant finding. All six files are marked clean. I'm now landing the review record and closing the ticket.\",\n      \"line\": 50\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I did not run `live_flyer_flight_sizes.py`, so its reply parsing is unchecked beyond reading it.\",\n      \"line\": 62\n    }\n  ],\n  \"project_state\": \"An existing flyer fix passed a six-file review and available checks, and its ticket was closed, with live reply parsing still untested.\"\n}",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5535d6f711d9d2f90f67766336cd9be08f00cadb1e7265db68c2a1ed3dad9910",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Reading finished with no significant finding. All six files are marked clean. I'm now landing the review record and closing the ticket.",
+    "line": 50
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fresh review of flyer fix",
+   "Flyer size census",
+   "Colour inheritance checks",
+   "Live API reply parsing",
+   "Review ticket closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written instruction directing a detached helper to read RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading finished with no significant finding. All six files are marked clean. I'm now landing the review record and closing the ticket.",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "I did not run `live_flyer_flight_sizes.py`, so its reply parsing is unchecked beyond reading it.",
+    "line": 62
+   }
+  ],
+  "project_state": "An existing flyer fix passed a six-file review and available checks, and its ticket was closed, with live reply parsing still untested."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T11:00:58-0800",
+ "seconds": 893.1,
+ "state": "good"
+}
