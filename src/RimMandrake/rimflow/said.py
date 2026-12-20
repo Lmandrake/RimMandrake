@@ -477,6 +477,7 @@ def prompt_hook_main(stdin=None, env=None, out=sys.stdout):
     try:
         payload = json.load(stdin or sys.stdin)
     except Exception:  # noqa: BLE001
+        sys.stderr.write("said capture: could not read JSON payload\n")
         return 0
     if not isinstance(payload, dict) or not is_conductor_window(env):
         return 0
@@ -638,6 +639,7 @@ def stop_hook_main(stdin=None, env=None, err=sys.stderr, out=sys.stdout):
     try:
         payload = json.load(stdin or sys.stdin)
     except Exception:  # noqa: BLE001
+        err.write("said stop: could not read JSON payload\n")
         return 0
     if not isinstance(payload, dict) or not is_conductor_window(env):
         return 0

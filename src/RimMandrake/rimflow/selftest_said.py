@@ -189,8 +189,10 @@ def t_the_hook_never_blocks_a_turn():
         r1 = hook(box, ORDER, env=box.window(RM_SAID_NO_LAND="1", RM_SAID_SPOOL=os.path.join(bad_spool, "spool.jsonl")))
         r2 = run([sys.executable, HOOK], box.window(RM_SAID_NO_LAND="1"), "{not json")
         r3 = run([sys.executable, STOP], box.window(RM_SAID_NO_LAND="1"), "{not json")
-        good = r1.returncode == 0 and r2.returncode == 0 and r3.returncode == 0 and "said" in r1.stderr
-        return good, (r1.returncode, r1.stderr, r2.returncode, r3.returncode)
+        good = (r1.returncode == 0 and "said" in r1.stderr
+                and all(r.returncode == 0 and len(r.stderr.splitlines()) == 1 and r.stderr.strip()
+                        for r in (r2, r3)))
+        return good, (r1.returncode, r1.stderr, r2.returncode, r2.stderr, r3.returncode, r3.stderr)
 
 
 def t_the_hook_adds_under_300_ms():
