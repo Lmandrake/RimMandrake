@@ -457,7 +457,7 @@ def main():
         synthetic(root, state="locked", locked_by="conductor", per_ruling=CA.RULING, conductor_event="OWNER:9190000001")
         e = M.evaluate(root, "SpineTestMod", "preflight", by="BENCH", why="x")
         ok("locked" in [p["clause"] for p in e["verdict"]["passed"]],
-           "six acts: the Conductor window's lock passes the lock clause (read %s)"
+           "five acts: the Conductor window's lock passes the lock clause (read %s)"
            % [r["clause"] for r in e["verdict"]["refusals"]])
         synthetic(root, state="locked", locked_by="conductor", per_ruling=CA.RULING, conductor_event="OWNER:9190000002")
         refused(M.advance(root, "SpineTestMod", "preflight", by="BENCH", why="x"), "locked",
@@ -467,7 +467,7 @@ def main():
                 "a 'conductor' lock that names no ledger event")
         # the pass at his walk stays his: a Conductor event is not his word (owner_event)
         ev_, why_ = M.owner_event(root, "OWNER:9190000001")
-        ok(ev_ is None and "no byCard or ownerSaid" in why_, "six acts: the Conductor's act never passes his walk (%s)"
+        ok(ev_ is None and "no byCard or ownerSaid" in why_, "five acts: the Conductor's act never passes his walk (%s)"
            % why_)
         synthetic(root, state="locked", locked_by="owner")
         refused(M.advance(root, "SpineTestMod", "preflight", by="", why="x"), "by", "a move that names no seat")
@@ -2215,10 +2215,10 @@ def ingame_main():
         chk(lambda: all(("`%s`" % k) in text[0] and ("`%s`" % tt["tests"][k]["command"]) in text[0] for k in live6),
             "the brief names every stage-6 check with its exact command, from the mod's own table")
         chk(lambda: all(w in text[0] for w in ("bridge take --idle-ok --for \"Pyrelands in-game acceptance visit 1\"",
-                                               "bridge release --seat BENCH", "Never a flyer's flight",
+                                               "bridge release --seat BENCH", "hard to capture",
                                                "Never leave a broken game running", "all five DLC",
                                                "smallest list", "never restore his list")),
-            "the brief carries the bridge rules: idle-ok take, release at stop, no flight, no broken game, DLC, list")
+            "the brief carries the bridge rules: idle-ok take, release at stop, the flight warning, no broken game, DLC, list")
         chk(lambda: "none of this mod's %d checks carries one" % len(live6) in text[0]
             and "pipeline_admit.py" in text[0] and "Pipeline tests only" not in text[0],
             "the brief says no check names a modcheck chain (no testq block), and cites no 2026-11-14 pipeline-only limit")

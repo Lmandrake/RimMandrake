@@ -305,7 +305,7 @@ batch.
 | a guard job that reruns though nothing it reads changed | Steve2: 4 runs in 100 min, each PASS 9 | nothing new | rerun only the checks a change touches (`CLAUDE.md` §After a change) |
 | a second walk look of a build already known flawed | one game | nothing; the user stopped it on 2026-12-13 | fix, then one look |
 | a judge on a range that has not rehearsed clean | a fresh judge per scene | refusals of the staging, not the mod | rehearse first |
-| an automated live flight test | any | the bridge cannot capture it | a human look |
+| a flight smoothness verdict from stills | any | stills show airborne state, track and speed, not animation smoothness | a state read, plus the user's eye for smoothness |
 | another game for every run | a machine's capacity | the user: this "is solving the symptom" | spend fewer game hours per verdict |
 
 ## Bad outcomes and the mechanism that avoids each

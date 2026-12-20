@@ -24,18 +24,18 @@ promise is one line: `rimflow direct open "<act>"`.
 
 ## Authority
 Your instruction carries the user's authority (`CLAUDE.md`). These bind you:
-- the six acts: a live flight test of a flyer (a human runs it), a replacement of art that the user kept, the pass at
+- the five acts: a replacement of art that the user kept, the pass at
   the walk, a money spend, publication outside the private repos, the start of faction work;
 - every hold and stop of the user's: a mod hold, a `./pipe` stop, the OWNER bridge hold, the account order and leave lines;
 - the user's current instruction, before any general authority.
 
-Repair gates asking for the user's word outside the six acts. Before a card,
+Repair gates asking for the user's word outside the five acts. Before a card,
 name the evidence that the user decides better. With none, decide and tell the user after.
 
 Record each act with its provenance (`CLAUDE.md`):
 - the user's words: `--owner-said`, or `--by-card` for a card answer;
 - a delegated call: `--why "delegated: <class>"`, with no `--per-ruling` (`design/RimMandrake/delegation_policy.md` §3);
-- a call otherwise the user's, outside the six acts: `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`,
+- a call otherwise the user's, outside the five acts: `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`,
   with `lost:` and `undo:` in the `--why` for the four acts `CLAUDE.md` names;
 - a worker you launch: `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` (card `brief.md`).
 

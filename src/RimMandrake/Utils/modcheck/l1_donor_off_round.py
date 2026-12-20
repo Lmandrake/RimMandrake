@@ -20,7 +20,7 @@ Two halves, two interpreters (live-debugging-proof-harness: WSL cannot reach the
 
   2. RUN (python.exe from the repo root, bridge up on the donor_off_phase0 tier, a quicktest colony map loaded):
        python.exe src/RimMandrake/Utils/modcheck/l1_donor_off_round.py run --manifest <manifest.json> [--phase P,...]
-           [--owner-present "<his words>"] [--save <name>] [--out <result.json>] | tr -d '\\r'
+           [--save <name>] [--out <result.json>] | tr -d '\\r'
      Phases, in order: pre, log, spawn, plants, burst, oomb, haze, portal, mapgen, flight, save.
      `save` LOADS a save and so ends the quicktest map: it is last, and it runs only when named or with --phase all.
 
@@ -28,9 +28,9 @@ Rows follow the harness contract (skills/live-debugging-proof-harness): PASS = a
 asked, answered, missed; UNMEASURED = could not ask (tool refused, precondition never held, log dead, owner absent).
 Every row carries PROVE / EXPECT / LIES in its plan (PLAN below). Classes: MOD / SITE / HARNESS / OWNER.
 
-🔴 FLIGHT rows are OWNER-PRESENT-ONLY (CLAUDE.md, three times): skipped as UNMEASURED/OWNER unless --owner-present
-quotes him, and even then they are a STATE READ of Pawn_FlightTracker (jawa/pawn_flight action=report), never a
-visual check and never a forced take-off.
+FLIGHT rows are a STATE READ of Pawn_FlightTracker (jawa/pawn_flight action=report), never a visual check and never a
+forced take-off: flight is fast and hard to capture, so a still shows airborne state, track and speed, not animation
+smoothness (the Pyrelands hawk run). Any agent may run them.
 """
 import argparse
 import json
@@ -142,7 +142,7 @@ PLAN = {
                  "a tile climate outside the roster's comfort reads 0 animals: the row says the temperature used"),
     "ROSTER_*": ("jawa/biome_probe find=<ported rows of B>", "each unguarded port reads 'spawning'",
                  "rows still MayRequire'd on a donor (art owed) drop donor-off: expected, listed, not FAIL"),
-    "FLIGHT_*": ("OWNER PRESENT ONLY: jawa/pawn_flight action=report kind=K", "canEverFly true, maxFlightTimeStat > 0",
+    "FLIGHT_*": ("jawa/pawn_flight action=report kind=K", "canEverFly true, maxFlightTimeStat > 0",
                  "never visual; never forced; a report read is the whole bar"),
     "SAVE_LOAD": ("go_to_main_menu; rimworld/load_game <fixed save>", "Playing; 0 reference errors naming a donor def "
                   "or its RSW_ rename", "on a 25-mod tier the save's other mods are missing: only donor names graded"),
@@ -1148,11 +1148,6 @@ class Round(object):
         if not flyers:
             self.row("FLIGHT_NONE", "UNMEASURED", "HARNESS", "manifest names no flyer")
             return
-        if not self.args.owner_present:
-            for k in flyers:
-                self.row("FLIGHT_" + k, "UNMEASURED", "OWNER",
-                         "OWNER-PRESENT-ONLY: skipped (rerun with --phase flight --owner-present \"<his words>\")")
-            return
         rect = self.site(4 * max(1, len(flyers)) + 4, 8, "FLIGHT")
         if rect is None:
             for k in flyers:
@@ -1167,7 +1162,7 @@ class Round(object):
                 continue
             ok = all(p.get("canEverFly") and (p.get("maxFlightTimeStat") or 0) > 0 for p in rows)
             self.row("FLIGHT_" + k, "PASS" if ok else "FAIL", "MOD",
-                     {"ownerSaid": self.args.owner_present, "pawns": [{x: p.get(x) for x in
+                     {"pawns": [{x: p.get(x) for x in
                       ("canEverFly", "maxFlightTimeStat", "flightState")} for p in rows]})
         self.call("jawa/destroy_bulk", filter="playerAnimals", dryRun=False)
 
@@ -1260,7 +1255,7 @@ def run(args, B=None, V=None):
         getattr(rd, "phase_" + ph)()
     res = {"mode": "live" if args.phase == "all" else "partial", "tier": TIER, "manifestHead": man.get("head"),
            "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "phases": list(want),
-           "ownerPresent": args.owner_present, "aborted": aborted, "rows": rd.rows, "summary": summarize(rd.rows),
+           "aborted": aborted, "rows": rd.rows, "summary": summarize(rd.rows),
            "tapLost": getattr(rd.tap, "lost", None), "plan": PLAN}
     out = args.out or os.path.join(REPO, "Transient", "phase0_L1_result_%s.json" % time.strftime("%Y%m%dT%H%M%S"))
     with open(out, "w", encoding="utf-8") as fh:
@@ -1300,7 +1295,6 @@ def main(argv=None):
     r = sub.add_parser("run", help="live: drive the bridge (python.exe)")
     r.add_argument("--manifest", required=True)
     r.add_argument("--phase", default="all", help="all, or a comma list of %s" % ",".join(PHASES))
-    r.add_argument("--owner-present", metavar="HIS_WORDS", help="enables the FLIGHT rows (state read only)")
     r.add_argument("--save", help="the fixed save's name (no .rws); default: from the P6 census file")
     r.add_argument("--player-log", help="Player.log path (default: validation_core.PLAYER_LOG)")
     r.add_argument("--only-kinds", help="spawn phase: comma list of kinds/races")

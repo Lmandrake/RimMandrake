@@ -8,7 +8,7 @@ with `pipe off game:ArchBig` set and a throwaway driver lock. No game, no bridge
 
   - with --with-owner '<his words>': the lock is granted and the lock record holds his words;
   - without --with-owner, or with blank words: refused OWNER_HOLD, and no lock is written;
-  - a flight scene with his words passes the flyer gate (his act, him present); without them it stays refused;
+  - a flight scene is a scene like any other: his words pass the pipe hold, a hold reason passes it, nothing else does;
   - his OWNER lock and an unreadable control store still refuse, words or not.
 """
 import json
@@ -110,12 +110,11 @@ def main():
 
     free()
     word, did, rec = take(script="scene_flight_takeoff_and_flap.py", with_owner=WORDS)
-    check(word is None, "a flight scene with his words passes the flyer gate", word)
+    check(word is None, "a flight scene with his words passes the pipe hold", word)
     free()
     control.switch("game:a", False, "test: off", p=DB)
     word, did, rec = take(script="scene_flight_takeoff_and_flap.py", with_owner=None)
-    check(word is not None and "OWNER_HOLD" in word and rec is None,
-          "a flight scene without his words stays refused (flyer gate), with no pipe hold", (word, rec))
+    check(word is None, "a flight scene without his words is granted where no pipe hold stands (no flyer gate)", word)
     control.switch("game:a", True, "his walk on ArchBig", p=DB)
 
     free()
@@ -147,8 +146,7 @@ def main():
         check(any("the user's walk" in d for d in did), "the scene's phase report names the hold reason", did)
         free()
         word, did, rec = take(script="scene_flight_takeoff_and_flap.py", with_owner=None)
-        check(word is not None and "OWNER_HOLD" in word and rec is None,
-              "a hold reason never passes the flyer gate (his act)", (word, rec))
+        check(word is None, "a hold reason passes a flight scene like any other (no flyer gate)", word)
         free()
         with open(LOCK, "w", encoding="utf-8") as f:
             json.dump({"seat": "OWNER", "purpose": "his walk", "identity": {"pid": os.getpid()},

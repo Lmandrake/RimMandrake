@@ -7,8 +7,8 @@ Proves, on throwaway state only:
   bridge      `bridge idle` / `bridge take --idle-ok` succeed on a free bridge without reading any input clock: a
               fake powershell that would report him at the keyboard (idle 5 s) and that writes a marker when run is
               never invoked; the event carries a `delegated:` why and no idleProbe field
-  kept        an OWNER hold, a live other holder, `--flyer` and flight wording still refuse (his deliberate acts and
-              the flyer rule are not presence)
+  kept        an OWNER hold and a live other holder still refuse (his deliberate acts are not presence); flight
+              wording and a flyer's flight are no refusal (his 2026-12-19 ruling)
   static      no production code under src/ imports idle_probe or keeps an owner-return probe in the arena lane.
               The launch window guard may read the input clock to distinguish a foreground steal from a click.
 The dispatcher (selftest_dispatcher*.py), seat_restart (selftest_seat_restart.py) and the arena lane
@@ -39,16 +39,14 @@ def check(ok, msg):
 
 def test_gate():
     g = cli._delegated_gate
-    ev, ref = g(None, "BENCH", None, "deploy and restart", False)
+    ev, ref = g(None, "BENCH", None)
     check(ev and not ref and ev["why"].startswith("delegated:") and set(ev) == {"why"},
           "free bridge -> delegated take, no presence field (%s)" % (ev or ref))
-    check(g("BENCH", "BENCH", 1, "deploy", False)[0] is not None, "ours -> allowed")
-    check(g("FOUNDRY", "BENCH", 46 * 60, "deploy", False)[0] is not None, "stale holder (45-min rule) -> allowed")
-    check(g("FOUNDRY", "BENCH", 60, "deploy", False)[1] is not None, "live other holder -> refused")
-    check("OWNER" in (g("OWNER", "BENCH", 99_999, "deploy", False)[1] or ""), "OWNER hold -> refused even if stale")
-    check("flyer" in (g(None, "BENCH", None, "deploy", True)[1] or ""), "--flyer -> refused")
-    for words in ("live test flyer flight", "watch it take off", "glider pass", "Flight test", "it flew"):
-        check(g(None, "BENCH", None, words, False)[1] is not None, "flight wording %r -> refused" % words)
+    check(g("BENCH", "BENCH", 1)[0] is not None, "ours -> allowed")
+    check(g("FOUNDRY", "BENCH", 46 * 60)[0] is not None, "stale holder (45-min rule) -> allowed")
+    check(g("FOUNDRY", "BENCH", 60)[1] is not None, "live other holder -> refused")
+    check("OWNER" in (g("OWNER", "BENCH", 99_999)[1] or ""), "OWNER hold -> refused even if stale")
+    check(not hasattr(cli, "flight_purpose"), "no flight-wording gate remains in the delegated take")
     check(not hasattr(cli, "_idle_gate") and not {"idle_probe", "rimflow.idle_probe"} & set(sys.modules), "no idle gate, idle_probe never loaded")
 
 
@@ -74,10 +72,8 @@ def test_cli_end_to_end():
         r = rf("bridge", "idle", "--for", "deploy")
         check(r.returncode == 0 and r.stdout.startswith("TAKEABLE  delegated:"),
               "bridge idle on a free bridge -> TAKEABLE (%s)" % (r.stdout + r.stderr).strip()[:120])
-        r = rf("bridge", "take", "--idle-ok", "--flyer", "--for", "deploy")
-        check(r.returncode != 0, "e2e --flyer refused")
-        r = rf("bridge", "take", "--idle-ok", "--for", "deploy")
-        check(r.returncode == 0, "e2e delegated take succeeds with him 'at the keyboard' (%s)"
+        r = rf("bridge", "take", "--idle-ok", "--for", "watch the hawk take off and fly")
+        check(r.returncode == 0, "e2e delegated take (a flyer's flight purpose) succeeds with him 'at the keyboard' (%s)"
               % (r.stderr or r.stdout).strip()[:120])
         r = rf("next", "--ringed", "--peek")
         check("unrecognized" not in r.stderr and "invalid choice" not in r.stderr,
@@ -111,7 +107,7 @@ def test_delegated_reach():
     try:
         w = argparse.Namespace(bridge_hosts={"stevedesktop": {"holder": "OWNER", "since": "x"}}, last_seen={})
         mk = lambda action, **kw: argparse.Namespace(**dict(dict(action=action, purpose="deploy", force=False,
-                                                                 idle_ok=False, flyer=False), **kw))
+                                                                 idle_ok=False), **kw))
         rc = cli._bridge_other_host_locked(mk("idle"), "BENCH", w, "stevedesktop")
         check(rc == 1 and not any(c and c[0] == "take" for c in calls) and not emitted, "idle --host: OWNER hold -> NOT TAKEABLE, nothing taken "
               "(rc=%s calls=%s emitted=%s)" % (rc, calls, emitted))
@@ -122,12 +118,6 @@ def test_delegated_reach():
         check(rc == 0 and not any(c and c[0] == "take" for c in calls) and not emitted,
               "idle --host on a free bridge reports TAKEABLE and takes nothing (calls=%s)" % calls)
         del calls[:], emitted[:]
-        try:
-            cli._bridge_other_host_locked(mk("take", idle_ok=True, flyer=True), "BENCH", w, "stevedesktop")
-            refused = False
-        except SystemExit:
-            refused = True
-        check(refused and not emitted, "take --host --idle-ok --flyer -> refused")
     finally:
         cli._guard_call, cli._emit = keep
     # (b) his OWNER hold in another clone, seen in game a's lock: takeable only 45 min after his last deliberate interaction

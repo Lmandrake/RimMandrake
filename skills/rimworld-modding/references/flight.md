@@ -12,28 +12,19 @@ flight, not a walking animal with wings drawn on. Applies to new defs and to any
 def already open for another reason — the rule is "when we can", so the trigger is
 touching it, not a sweep.
 
-## 🔴🔴 Do not attempt automated pawn flight testing
+## ⚠️ A live flight test is allowed, and it is hard to capture
 
-**Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.** Stop reaching for a live-bridge flight test at all.
+**An agent may run a live flight test.** Flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness (the Pyrelands hawk run). A smoothness verdict from stills is not evidence about motion.
 
-- ⛔ **No unattended bridge session — of any length, any sampling strategy — spent
-  hunting a live mid-air frame or takeoff.** This includes screenshot hunts
-  (`take_screenshot`/`screenshot_cell_rect` timed against `step_game_ticks`) AND any
-  other unattended live-drive attempt at proving flight in the moment. One such pass
-  ran ~35 minutes, ~25 screenshots, dozens of movement-segment checks, and caught
-  nothing — inconclusive, not proof either way, and not a productive use of bridge
-  time regardless of sampling density (worked example, now superseded:
-  `FIREHAWK_FLIGHT_BEHAVIOR_1`).
-- ✅ **Verify flight via a deterministic STATE read instead** (the tool exists: `jawa/pawn_flight`, in `JawaBenchFlightTools.cs`, reads `Pawn_FlightTracker` state; it was committed before the failed FireHawk hunt that asked for one), never a screenshot/visual. That hunt was one pawn and a position proxy: it is not evidence that state reads or recording cannot work, and the ruling stands on the user's eye finding the faults.
-  hunt: a debug `[Tool]` (see `rimbridge-companion` skill) that reads
-  `Pawn_FlightTracker`'s current state on a pawn directly. That is buildable and
-  provable offline/asynchronously; a live *visual* sighting of the animation is the
-  one thing that needs the user actually watching.
-- **How to apply:** if a flyer's live behavior needs eyes on it, that is a
-  `rimworld-live-review`-style session done WITH the user present, or it waits —
-  it is never a solo agent bridge pass. Don't file a "live verify" bar on a flyer
-  item that can only be closed by an unattended screenshot/observation hunt; close it
-  via the state-read instead, or leave the visual bar for a joint session.
+- ⚠️ **A screenshot hunt is the wrong tool.** One unattended pass ran ~35 minutes, ~25 screenshots, dozens of
+  movement-segment checks, and caught nothing: inconclusive, not proof either way (worked example:
+  `FIREHAWK_FLIGHT_BEHAVIOR_1`). Time shots against `step_game_ticks` only when the question is a frame, not a motion.
+- ✅ **Prove flight with a deterministic STATE read** (`jawa/pawn_flight`, in `JawaBenchFlightTools.cs`, reads
+  `Pawn_FlightTracker` state), or record state per tick with the scene `scene_flight_takeoff_and_flap.py`.
+- **What a live run can show:** airborne state, track and speed. **What it cannot:** whether the animation is smooth. A
+  claim about smoothness needs the user's eye (the user saw faults at speed that stills passed).
+- A flight bar on a flyer item may be a live run, but write what it reads (state, track, speed) and never a smoothness
+  verdict from stills.
 
 🔑 **1.6 flight is CORE, not a donor framework and not Odyssey.** The stat
 `MaxFlightTime` is declared in `Defs/Core/Stats/Stats_Pawns_General.xml` and Core's

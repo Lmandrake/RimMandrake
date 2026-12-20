@@ -2,7 +2,7 @@
 """selftest_owner_queue.py — MATURATION_NOW's "Needs Mandrake" and the mods' "waits on you" are one test (offline, fake items).
 
 FLEETWATCH_NEEDS_FIX_NOTHING_WHILE_MODS_WAIT: the header said "Nothing." while ten mods said "waits on you".
-Covers: which routings count as his (Relentless tooling holds do not; owner_call and a flyer game hold do), the
+Covers: which routings count as his (Relentless tooling holds do not; owner_call does), the
 question line (questions file wins, title fallback), fleet_mods.waits_on agreeing with is_his on every case, and
 fleet_mods.receipts choosing between a detached and a Relentless run of the same item.
 """
@@ -128,7 +128,6 @@ items = {
     "B_PROOF_WEAK": it("owner"),
     "C_SPEND": it("owner"),
     "D_OWNER_CALL": it("owner", title="Owner call"),
-    "E_FLYER": it("owner"),
     "F_GAMESTAGE": it("owner"),
     "N_FLYER_WORD": it("owner"),
     "G_BLOCKED_OWNER": it("offline", blocked=True, kind="owner", title="Blocked on him"),   # reason: his act 1 (below)
@@ -138,18 +137,17 @@ items = {
     "K_HOLD_STR": it("owner", title="old store shape"),
     "L_RELEASED": it("owner", title="hold lifted"),
 }
-items["G_BLOCKED_OWNER"].blocked_reason = "his act 1: a live flight test of a flyer with him present"
+items["G_BLOCKED_OWNER"].blocked_reason = "his act 1: a replacement of art that he kept"
 rel = {
     "B_PROOF_WEAK": held("proof_weak", "2 returns and the proof still reads weak"),
     "C_SPEND": held("spend", "item spend limit"),
     "D_OWNER_CALL": held("owner_call", "delegation_policy section 2"),
-    "E_FLYER": held("game", "game phase: flyer: a flyer's flight is never live-tested without the owner present"),
     "F_GAMESTAGE": held("game", "game phase: stage failed twice"),
     "N_FLYER_WORD": held("game", "game phase: refused again unchanged: proof selftest_flyer_body.py changed since the build"),
     "K_HOLD_STR": {"status": "held", "hold": "owner"},
     "L_RELEASED": {"status": "queued", "hold": {"kind": "proof_weak"}},
 }
-his = {"A_PLAIN_OWNER", "D_OWNER_CALL", "E_FLYER", "G_BLOCKED_OWNER", "K_HOLD_STR", "L_RELEASED"}
+his = {"A_PLAIN_OWNER", "D_OWNER_CALL", "G_BLOCKED_OWNER", "K_HOLD_STR", "L_RELEASED"}
 for iid in sorted(items):
     got = Q.is_his(items[iid], rel.get(iid))
     check("is_his %s -> %s" % (iid, iid in his), got == (iid in his))
@@ -187,11 +185,11 @@ def run_main(*flags):
 # RELENTLESS_HOLD_FIX_TOOLING_ISNT_OWNERS: --seat is the road the tooling holds go down, so the flag itself is pinned (blind
 # check, gap 1: `if a.seat:` -> `if False:` stayed green while seat_queue() alone was called).
 rc, rows = run_main("--seat")
-check("--seat prints the tooling holds, proof_weak, strikes and a non-flyer game hold, and nothing else",
+check("--seat prints the tooling holds, proof_weak, strikes and a game hold, and nothing else",
       rc == 0 and rows == ["B_PROOF_WEAK\tproof_weak\t2 returns and the proof still reads weak", "C_SPEND\tspend\titem spend limit",
                            "F_GAMESTAGE\tgame\tgame phase: stage failed twice", "M_STRIKES\tstrikes\t3 strikes",
                            "N_FLYER_WORD\tgame\tgame phase: refused again unchanged: proof selftest_flyer_body.py changed since the build"])
-check("--seat omits owner_call and a flyer's flight", not [r for r in rows if r.startswith(("D_OWNER_CALL", "E_FLYER"))])
+check("--seat omits owner_call", not [r for r in rows if r.startswith("D_OWNER_CALL")])
 rc, rows = run_main()
 check("no flag is his list, with no tooling hold on it",
       rc == 0 and rows[0] == "%d truly his" % len(his) and {r.split("\t")[0] for r in rows[1:len(his) + 1]} == his)
@@ -416,7 +414,7 @@ check("an item that waits for the integration phase is not under Needs Mandrake"
       [x["item"] for x in ph["lines"]] == ["REAL_ONE"] and ph["count"] == 1)
 check("each phase-waiting item is listed on its own", [x["item"] for x in ph.get("phase", [])] == ["PH_ONE", "PH_TWO"])
 other = Q.needs_you({"BLK": phase_item(why="the owner picks the art style first")}, {}, {}, evs=[])
-check("an owner block that names none of his six acts waits for his word (no Conductor 'ASK HIS:' note): not his today",
+check("an owner block that names none of his five acts waits for his word (no Conductor 'ASK HIS:' note): not his today",
       other["lines"] == [] and [x["item"] for x in other.get("phase", [])] == ["BLK"]
       and other["phase"][0]["q"] == "the owner picks the art style first")
 check("a block on a kind other than owner is not read for the phase words",
@@ -444,7 +442,7 @@ check("an item that sleeps until he starts faction work is not under Needs Mandr
 # RIMMANDRAKE_SWEEP_DETAIL_PAGE_STALE_ASKS_HE_SAYS_NEED_CONDUCTOR (page of 5:50 AM PST 2026-12-04): 8 of the 12 lines under
 # "Needs Mandrake" were owner blocks that wait for his word or his hold (a not-for-now, a pause, CANNOT SUCCEED NOW
 # until he says so), and the list "You answered; the next move is ours" held three waits on his phase or hold and one
-# flyer test that only he can sit. The reasons below are today's ledger text of those items.
+# desk act that only he can sit. The reasons below are today's ledger text of those items.
 WORD_WHY = "his word of about 9:45 AM PST 2026-12-01: not for now; it waits for his word"           # KINETIC_BLAST_WEAPONS_1
 PAUSE_WHY = ("waits for his word: on 2026-12-02 at about 9:50 PM PST he paused the species head redraw until experiments "
              "on painted eyes and facial animation are done")                                       # the alien heads items
@@ -452,8 +450,8 @@ HOLD_WHY = ("nine of the ten kit lines are installed. The last part needs a live
             "a hold keeps live runs held. The part waits for the lift of that hold by the owner or the Conductor")
 CSN_WHY = ("CANNOT SUCCEED NOW: the eval runs once, on his word that the Crystallize skill edits are finished. Lift on his "
            "word that the edits are finished")
-ACT_WHY = ("CANNOT SUCCEED NOW: the one part left is owner act 1, a live flight test of a flyer with him present. The "
-           "Conductor offers him the sitting")                                                      # FLYERFRAMES_PROVE_JOINT_SESSION
+ACT_WHY = ("CANNOT SUCCEED NOW: the one part left is a physical act at the desk with him present. The "
+           "Conductor offers him the sitting")
 wd = Q.needs_you({"WORD": phase_item(why=WORD_WHY), "PAUSE": phase_item(why=PAUSE_WHY), "HOLD": phase_item(why=HOLD_WHY),
                   "CSN": phase_item(why=CSN_WHY), "ACT": phase_item(why=ACT_WHY), "REAL_ONE": real_ask}, {}, {}, evs=[])
 check("an-owner-block-on-his-word-is-a-wait: a not-for-now, a pause, a hold and a 'his word' block are not under Needs Mandrake",
@@ -500,9 +498,8 @@ strip = answered_case("STRIP_LIKE", block_reason="waits for the owner's lift of 
                                                  "FeverWood and Contagion: every part is a def or DLL build on those held mods")
 check("ours-never-holds-a-wait-of-his: an answered owner block on his mod hold is a wait, not ours",
       strip["answered"] == [] and [x["item"] for x in strip["phase"]] == ["STRIP_LIKE"])
-fly = answered_case("NET_LIKE", questions={"NET_LIKE": "Sit with an agent for a live flyer test: can the NET job catch a "
-                                                        "wild skarrin before it flies off? About 15 min."})
-check("ours-never-holds-a-sitting-of-his: a note does not do a live flyer test; it stays under Needs Mandrake",
+fly = answered_case("NET_LIKE", questions={"NET_LIKE": "Sit at the desk for a physical act: plug in the controller. About 15 min."})
+check("ours-never-holds-a-sitting-of-his: a note does not do a physical act at the desk; it stays under Needs Mandrake",
       fly["answered"] == [] and [x["item"] for x in fly["lines"]] == ["NET_LIKE"])
 plain = answered_case("PLAIN_LIKE", questions={"PLAIN_LIKE": "Decide whether to carry the art onto the twin"})
 check("ours-never-holds-a-sitting-of-his: an answered ask that is no sitting of his is still ours",

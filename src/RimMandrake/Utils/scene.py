@@ -212,7 +212,7 @@ class Session(object):
         self.W, self.game, self.key, self.letter, self.contract = W, name, key, letter, contract
         self.with_owner = with_owner.strip() if isinstance(with_owner, str) and with_owner.strip() else None    # his words that he is present (scene.open)
         # the pipe-hold reason of the run that started this scene (walk_stage.py --despite-hold WHY gives it to its rebuild
-        # children in RM_DESPITE_HOLD): it passes the game's pipe hold only; his OWNER lock and a flyer's flight still refuse
+        # children in RM_DESPITE_HOLD): it passes the game's pipe hold only; his OWNER lock still refuses
         despite = os.environ.get("RM_DESPITE_HOLD")
         self.despite = despite.strip() if isinstance(despite, str) and despite.strip() else None
         self.id = "scn_" + uuid.uuid4().hex[:12]

@@ -30,7 +30,7 @@
 - An edit, removal or waiver in a locked tree needs a `locked_change` decision, on the user's word or as a Conductor act. Record a Conductor decision with speaker conductor, delegated "conductor-act", source CONDUCTOR:<tsn>. A waiver names lost: and undo:.
 - A new concept comes back through the Designer as an amendment. A `locked_change` and an amendment each give a new hash and a new signature.
 - Make any wrap-up that matters a scripted step or a check. Do not write it as a prose instruction.
-- For who may decide, read CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest. A Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never the user's quotation. The Conductor rules are in `designer.md`. Record a Conductor act as the Conductor's, never as the user's words.
+- For who may decide, read CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest. A Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never the user's quotation. The Conductor rules are in `designer.md`. Record a Conductor act as the Conductor's, never as the user's words.
 
 ## Known holes in the concept_tree gate
 

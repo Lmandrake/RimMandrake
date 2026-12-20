@@ -5086,7 +5086,8 @@ Its check reads a running game, and no game ran what it reads, so it exited 2 (c
 small list of the mod that the check reads (design/concepts/<Mod>/version/small_list.json; the rimworld-deploy skill;
 for ArchSmall pass --instance ArchSmall), load it, and run the check against %(game)s until it reads. Release the game
 the moment the check has read: python3 src/RimMandrake/rimflow/game_lock.py release %(game)s. Never fullscreen or focus
-the game, and never live-test a creature flyer's flight.
+the game. A flyer's flight is fast and hard to capture: stills show its airborne state, track and speed, not
+animation smoothness.
 """
 
 
@@ -5266,8 +5267,8 @@ Steps:
 4. If you cannot finish, end with a note that starts `LEFT OPEN:` and names the one next act, or a dated wait that names
    who acts next.
 {game}
-Never live-test a creature flyer's flight and never try to capture images of a creature flyer's flight (CLAUDE.md, If it
-flies in the fiction). A gravship on the world map is a world object, not a flyer: capturing its icon is allowed.
+A creature flyer's flight may be tested live, but it is fast and hard to capture: stills show its airborne state, track
+and speed, not animation smoothness (CLAUDE.md, If it flies in the fiction).
 Change no mod, no bar and no version. Start no helper of your own.
 """.format(item=iid, n=row.get("run_n", 1), who=who, title=it.get("title") or "-", ask=_one(r.get("ask"), 1200),
            resumes=_one(r.get("resumes"), 400),
@@ -5299,7 +5300,7 @@ item, and act on it. Log a call that you take for the Conductor or the owner wit
   --per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"
 Only these acts stay for the Conductor window. They are the window acts:
   - a looser bar (a bar that is cut, weakened or deleted);
-  - one of the owner's six acts (a live flight test of a flyer; a replacement of art that he kept; the pass at his walk;
+  - one of the owner's five acts (a replacement of art that he kept; the pass at his walk;
     a money spend; publication outside the private repos; the start of faction work): the window carries it to him;
   - a lift of an owner hold (mod_owner_hold.py) or of his OWNER bridge hold.
 When what is left is a window act, and only then, write one note whose text starts `WINDOW ACT:` and names the class,
@@ -5348,7 +5349,7 @@ Log each call that you take for the Conductor with
   --per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"
 Only these acts stay for the Conductor window. They are the window acts:
   - a looser bar (a bar that is cut, weakened or deleted);
-  - one of the owner's six acts (a live flight test of a flyer; a replacement of art that he kept; the pass at his walk;
+  - one of the owner's five acts (a replacement of art that he kept; the pass at his walk;
     a money spend; publication outside the private repos; the start of faction work);
   - a lift of an owner hold (mod_owner_hold.py) or of his OWNER bridge hold.
 

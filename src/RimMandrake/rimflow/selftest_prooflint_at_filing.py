@@ -2,7 +2,7 @@
 """selftest_prooflint_at_filing.py: PROOFLINT_WIRE_AT_FILING_NOT_AT_RUN.
 
 The live lane refused 146 rows in 3.5 days on checks that need no game (a criterion cut at 160 chars, `$`/backtick/eval,
-flyer wording, his ledger), and a line naming a script the tree lacks can only end UNMEASURED. The checks are asked
+his ledger), and a line naming a script the tree lacks can only end UNMEASURED. The checks are asked
 where a line is written: `rimflow file` / `implemented` / `close` print them, `rimflow lint --proofs <ID>` exits 1 on
 them, `finish` refuses them at the finished sha, and the game phase's preflight refuses them before a slot.
 1. proof_scripts(): names the scripts a line runs (`python3 x.py`, `python.exe -u x.py`, `./x.sh`, `--plan x.py`,
@@ -11,7 +11,7 @@ them, `finish` refuses them at the finished sha, and the game phase's preflight 
    nothing), and `cd` moves the path read or, when it cannot be placed, stops the naming; real bash is the oracle, on a hand
    list (1c) and on lines drawn from a shell grammar (1d; PROOFLINT_FUZZ_LINES and _SEED draw more).
 2. missing_scripts(): names only what `has` lacks; None when all are there.
-3. lint_lines(): `$`, backtick, eval, brace list, a load, flyer wording, OWNER.jsonl and a missing script each named;
+3. lint_lines(): `$`, backtick, eval, brace list, a load, OWNER.jsonl and a missing script each named;
    a literal line with its scripts present is clean; has=None skips the script check.
 4. lint_item(): a live clause at the 160-char cap with no prose is named; prose holding the whole line clears it; a
    clause not outstanding, or an L0 one, is not named.
@@ -245,10 +245,11 @@ lines = {"A1": "python3 src/a/x.py --at $(date)", "A2": "python3 src/a/x.py `who
          "A6": "python3 src/a/x.py --pawn flies", "A7": "grep k infrastructure/state/ledger/events/OWNER.jsonl",
          "A8": "python3 src/a/gone.py --k v", "A9": "python3 src/a/x.py --k 'lit$eral'"}
 got = dict(L.lint_lines(LR, "a title", lines, have.__contains__))
-for cid in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"):
+for cid in ("A1", "A2", "A3", "A4", "A5", "A7", "A8"):
     ok(cid in got, "3 %s named: %s" % (cid, (got.get(cid) or "")[:70]))
 ok("A9" not in got, "3 a literal line with its script present is clean")
-ok(got.get("A6", "").startswith("flyer:") and got.get("A7", "").startswith("owner act:"), "3 flyer and owner act keep the lane's words")
+ok("A6" not in got, "3 a proof line naming a flyer's flight is not refused (owner ruling 2026-12-19)")
+ok(got.get("A7", "").startswith("owner act:"), "3 the owner act keeps the lane's words")
 ok("does not hold" in got.get("A8", ""), "3 the missing script is the NEW check's words")
 ok("A8" not in dict(L.lint_lines(LR, "", {"A8": lines["A8"]}, None)), "3 has=None skips the script check")
 

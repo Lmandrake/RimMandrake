@@ -94,7 +94,7 @@ HOLDS_LINES = [
     "- Two games exist on this machine (`python3 src/RimMandrake/Utils/game_instance.py status`): never report waiting "
     "for a game.",
     "- Never state spend.",
-    "- The standing limits hold: no flyer flight test of any kind; never unpause while the owner is watching; the "
+    "- The standing limits hold: never unpause while the owner is watching; the "
     "bridge rules.",
 ]
 
@@ -323,9 +323,8 @@ def brief(verdict, host, detached=False, agent=False):
               "--outcome explained --evidence \"<source>: <fact>\"`. STANDS: file it, then `record --outcome filed --item "
               "<ID>`. Reuse a kind slug the book already has. Never retire by hand: the book retires and revives." % (
                   EXPLAIN, SCORES[1], SCORES[2], BOOK_CLI, i),
-              "Flyers are state-read only. Do not attempt automated pawn flight testing: currently, bridge cannot "
-              "capture that high framerate of an action. Use a human. Never capture, stage or test a flyer's flight to "
-              "look at it.",
+              "A flyer's flight may be tested live, but it is fast and hard to capture: stills show airborne state, track and "
+              "speed, not animation smoothness (the Pyrelands hawk run). Read `Pawn_FlightTracker` state as the proof.",
               "Your job is to EXPLAIN the failure, not just to run the test: what the proof expected, what the game did, "
               "the mechanism linking them, the evidence for each step, and the theories you ruled out and why.",
               "Each cause you explain gets ONE open follow-up item: this item when the fault is its own, else reuse the "
@@ -344,7 +343,7 @@ def brief(verdict, host, detached=False, agent=False):
               "checkable event (design/RimMandrake/player_role_2026-10-31/03-merged.md): what the screen or state led "
               "you to expect, what the game did, the bridge read proving it and that your call landed, class "
               "MOD / SITE / HARNESS / EXPECTATION. At most ~%d new items; the rest go in your PROGRESS file. The hard "
-              "limits (no flyer flight, no fullscreen or focus, never force a bridge, burden of proof before a reload, "
+              "limits (no fullscreen or focus, never force a bridge, burden of proof before a reload, "
               "no worldgen) do not loosen for it." % EXPLORE_MAX_FILED,
               "End: write the sitting into the mod's functional script, then rimflow note %s --text \"%s: <sha> | "
               "expected: ... | observed: ... | mechanism: ... | evidence: <one per step> | ruled out: <theory: why> | "

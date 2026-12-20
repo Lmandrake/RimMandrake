@@ -2127,7 +2127,7 @@ def lock_bars(root, mod, by, why, add=(), remove=(), source=None, show=None, blo
     list the test table is compared with. The first record derives them from the lock itself: coverage_judge's
     required_ids (record.json inventory, then tree.json leaves) at VERSION.json's locked_from_commit, less
     bars_moved_to_next_version, plus bars_added_after_lock. Any --add/--remove (a bar his card added or moved) cites his
-    event, OWNER:<tsn>, or the Conductor window's act under the six-acts ruling (owner 2026-11-19; a removal names
+    event, OWNER:<tsn>, or the Conductor window's act under the five-acts ruling (owner 2026-11-19; a removal names
     lost: and undo:); an agent never changes a bar on its own word. -> {"ok", "why", "ids"}."""
     import concept_tree as CT
     from_git = show is None     # a test's show reads no clone, so no clone says whether its commit exists
@@ -2893,7 +2893,7 @@ FREE_GAME_RULE = (
     "it is down (`python3 src/RimMandrake/Utils/game_instance.py launch ArchSmall --wait`). If ArchBig is busy or held, use "
     "ArchSmall; no check needs one game rather than another. Release it the moment the "
     "work stops (`python3 src/RimMandrake/rimflow/cli.py bridge release --seat BENCH`). His OWNER hold, the `./bridge` "
-    "override, no flyer flight, and never fullscreen or focus a game still bind. A mod does not wait a stage for a game "
+    "override, and never fullscreen or focus a game still bind. A mod does not wait a stage for a game "
     "that sits unused, and no line says \"waiting for the live game\": name the game and why no other game can take "
     "the work.")
 
@@ -2939,7 +2939,8 @@ LIVE_IN_RUN_RULE = (
     "only when no game could take the pass, and name in your last note which run held each game. A busy game never "
     "blocks your exit: Stage 3 accepts UNRUN.\n"
     "- His OWNER hold and `./pipe off game:<name>` bind; never put a game in fullscreen or in focus; stage no raid while "
-    "the raid pause is on (`python3 src/RimMandrake/rimflow/raid_pause.py show`); never test a flyer's flight.")
+    "the raid pause is on (`python3 src/RimMandrake/rimflow/raid_pause.py show`). A flyer's flight is fast and hard to "
+    "capture: stills show its airborne state, track and speed, not animation smoothness.")
 
 # In every offline-closing fixer's brief (maturation_autonomy OFFLINE_CLOSE): a fix is one repair of the batch after a
 # live pass; it runs no live test; the next pass runs the scenarios that the repairs touch (owner, 2026-12-03).
@@ -2955,7 +2956,8 @@ FIXER_LIVE_RULE = (
     "- Record the in-game check that your change touches UNRUN with its exact command (`maturation.py unrun`, which "
     "stamps who held each game), so that the next pass owes it.\n"
     "- His OWNER hold and `./pipe off game:<name>` bind; never put a game in fullscreen or in focus; stage no raid while "
-    "the raid pause is on (`python3 src/RimMandrake/rimflow/raid_pause.py show`); never test a flyer's flight.")
+    "the raid pause is on (`python3 src/RimMandrake/rimflow/raid_pause.py show`). A flyer's flight is fast and hard to "
+    "capture: stills show its airborne state, track and speed, not animation smoothness.")
 
 
 def _gn(game):
@@ -2991,7 +2993,7 @@ WRONG_CHECK_RULE = "\n".join([
     "make the fix, reads only that fix, once (owner, 2026-11-20). Only a mod fault you could not fix in the sitting goes "
     "down the road back, with the evidence why (no tools; the cause still unknown after a sincere attempt, with each "
     "thing tried; another run holds the files; it needs one "
-    "of his six acts or a north-star bar).",
+    "of his five acts or a north-star bar).",
     RED_SEEN_RULE,
     "- A wrong check or scene never sends the mod back a stage. Only a mod wrong line not fixed in the sitting, or a bar "
     "left undecided, does."])
@@ -5581,7 +5583,7 @@ def blind_brief_text(root, mod, cap_usd=None):
           "and writes `lane2/%s` (`{\"fault\": <id>, \"reader\": <its unit>, \"verdict\": \"sound\"|\"unsound\", "
           "\"why\"}`); the steward run that reads this cycle is that reader. Never write that file yourself. A Problem "
           "you could not fix stays PENDING with `unfixed` (why: no tools, the fix is unknown after a real attempt, with the "
-          "attempt and its result, another run holds the files, one of his six acts, a north-star bar) and goes down the "
+          "attempt and its result, another run holds the files, one of his five acts, a north-star bar) and goes down the "
           "road back." % FIX_REVIEWS]
 
     # ---- output and exit
@@ -5698,9 +5700,8 @@ BRIDGE_RULES = (
     "it as stale.",
     "- Release it the moment you stop, whatever the outcome: `python3 src/RimMandrake/rimflow/cli.py bridge release "
     "--seat %s`.",
-    "- Never a flyer's flight: a flyer is read by its `Pawn_FlightTracker` state, paused; never watched, never captured "
-    "in flight. Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of "
-    "an action. Use a human.",
+    "- A flyer's flight may be tested live, but it is fast and hard to capture: stills show its airborne state, track and "
+    "speed, not animation smoothness (the Pyrelands hawk run). Read `Pawn_FlightTracker` state as the proof.",
     "- Never leave a broken game running: a game that errors at load, hangs or holds a broken map when you stop is "
     "closed (`./game --why \"<why>\" down`). Never fullscreen or focus the game window.",
     "- Every mod list holds all five DLC (owner: \"ALL TEST MOD LISTS should include ALL THE EXPANSIONS\"). Use the "
@@ -8819,7 +8820,7 @@ def bridge_idle(purpose, seat="BENCH", runner=subprocess.run, game=None, lock=No
     """-> (takeable, text): may a NEW run take game `game` (None: a)? Read from the game's lock, the one record of who
     drives it (game_lock.py, RIMMANDRAKE_BUILD_ONE_GAME_LOCK_CLAIM_FOUR_RECORDS_DISAGREE): any live holder, this
     shell's own window included, is a hold; a holder whose process is gone holds nothing; a lock that cannot be read is
-    not takeable; a flyer's flight never is. Only his OWNER lock, whose rule needs his interactions measured, and a
+    not takeable. Only his OWNER lock, whose rule needs his interactions measured, and a
     machine with no lock readable here, ask `rimflow bridge idle` (the delegated take's own verdict, read-only).
     MATURATION_BRIDGE_IDLE names a stand-in command (the selftests'); a reading that fails is not takeable.
     lock: a game_lock.query stand-in (the selftests'). A game of another machine (Steve1, Steve2 read on Archmagi) is
@@ -8828,8 +8829,6 @@ def bridge_idle(purpose, seat="BENCH", runner=subprocess.run, game=None, lock=No
     if not cmd:
         import game_lock as GL
         g = game or "a"
-        if GL.flight_purpose(purpose):
-            return False, "NOT TAKEABLE  refused: flyer flight is never delegated (needs a human present)"
         if _far_game(g):
             return remote_idle(g, runner=runner, attempt=attempt)
         path = GL.lock_path(g)
@@ -9184,7 +9183,7 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
               mod, vdir, FIX_REVIEWS),
           "- **Mod wrong, and you cannot fix it in the sitting**: the row stays FAIL; say why on the row (`unfixed`: no "
           "tools; the cause still unknown after a sincere attempt, with each thing that you tried; another run holds "
-          "the files; one of his six acts; a north-star bar). A known fix is never a reason. It goes "
+          "the files; one of his five acts; a north-star bar). A known fix is never a reason. It goes "
           "down its road back (spec Stage 6: the lowest stage that can show it, an offline test that fails on the old "
           "code first), and a new visit reruns it on the fixed build.",
           "- **Check or scene wrong, and a bar needs it** (`class: \"HARNESS\"` or `\"SITE\"` on the failed row): repair "

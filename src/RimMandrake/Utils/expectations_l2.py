@@ -277,25 +277,6 @@ def sitting_broken(start: dict, now: dict, want_ticks: int = 0) -> str | None:
     return None
 
 
-def flyer_refusals(kind_fields: dict, race_fields: dict) -> list[Row]:
-    """A flyer is never live-tested without the owner present (owner, standing ruling), so
-    an L2 batch refuses one BEFORE spawning anything. `kind_fields`: {pawnKind: get_defs
-    fields or None}; `race_fields`: {race ThingDef: fields or None}. A kind whose race or
-    statBases cannot be read is refused too (FLYER-UNKNOWN): unreadable is not "not a flyer"."""
-    rows = []
-    for kind, kf in sorted(kind_fields.items()):
-        race = (kf or {}).get("race")
-        rf = race_fields.get(race) if race else None
-        stats = (rf or {}).get("statBases")
-        if not isinstance(stats, list):
-            rows.append(Row("BATCH", "pawn:" + kind, "FLYER-UNKNOWN", "race %r statBases unreadable" % race))
-            continue
-        ft = [st.get("value") for st in stats if isinstance(st, dict) and st.get("stat") == "MaxFlightTime"]
-        if any((v or 0) > 0 for v in ft):
-            rows.append(Row("BATCH", "pawn:" + kind, "FLYER", "race %s MaxFlightTime %s: never live-tested" % (race, max(v or 0 for v in ft))))
-    return rows
-
-
 # ---------------------------------------------------------------- live (python.exe only)
 
 def _get_defs(B, defType, names, fields) -> dict:
@@ -381,14 +362,6 @@ def run_l2_live(manifests, *, shot_name="l2_batch", log=print) -> list[Row]:
         except Exception as e:  # noqa: BLE001  the socket may drop while the map generates
             log("quicktest call ended: %s" % str(e))
             B = vc.Bridge()
-    kinds = {p.defName for p in plan_batch(manifests, (250, 250)) if p.kind == "pawn"}
-    if kinds:
-        kf = _get_defs(B, "PawnKindDef", kinds, "race")
-        races = {(f or {}).get("race") for f in kf.values()} - {None}
-        rf = _get_defs(B, "ThingDef", races, "statBases") if races else {}
-        refused = flyer_refusals({k: kf.get(k) for k in kinds}, rf)
-        if refused:
-            return refused  # nothing spawned: a flyer (or an unreadable race) stops the batch
     start = _clock(B)
     plan = plan_batch(manifests, start["size"])
     rb = _RB(B)

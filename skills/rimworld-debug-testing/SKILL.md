@@ -271,8 +271,8 @@ pop up at the beginning of a new colony."*
   flying, not just one."*
 - When the test is "does this thing fly", **spawn ~20** (`jawa/spawn_pawn` `count: 20`, faction `none`). The odds then
   do the work of a long watch.
-- The batch size applies whether the user watches live or not. The batch does not license an *unattended* flight hunt.
-- Root `CLAUDE.md` says "Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.", at any batch size. Verify flight
+- The batch size applies whether the user watches live or not. The batch does not license a screenshot hunt.
+- Root `CLAUDE.md` allows a live flight test and warns that flight is fast and hard to capture (stills show airborne state, track and speed, not animation smoothness). Verify flight
   with the state read `jawa/pawn_flight` (`skills/rimworld-modding/references/flight.md`).
 
 🔴 **A state assertion and the screen can both be right, and still disagree.**
@@ -309,7 +309,7 @@ A proof that runs unattended (a `live-proof` line, a testq/Lightspeed job) follo
 - no `$`-built commands;
 - `B.ticks`, never a poll loop;
 - a named UNMEASURED reason for a bad site;
-- a flyer is read as state only.
+- a flyer's flight is read as state (airborne state, track, speed); stills do not show animation smoothness.
 
 ## 4a. 🔴 LOOK AT IT. `take_screenshot` and then READ the image.
 

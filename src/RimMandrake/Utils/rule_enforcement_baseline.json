@@ -8,11 +8,6 @@
   },
   {
    "file": "design/RimMandrake/standing_rulings.md",
-   "heading": "Only six acts stay his; the Conductor may do the rest, mindfully",
-   "sha": "06a730a9a8961f7d"
-  },
-  {
-   "file": "design/RimMandrake/standing_rulings.md",
    "heading": "North-star validation state",
    "sha": "0125d4f8d8e6b34f"
   },
@@ -405,11 +400,6 @@
    "file": "design/RimMandrake/delegation_policy.md",
    "heading": "The ruling",
    "sha": "7847e45aae27f2ed"
-  },
-  {
-   "file": "design/RimMandrake/delegation_policy.md",
-   "heading": "2. What still needs the user \u2014 the six acts",
-   "sha": "cdd71f5ef66cd4bc"
   },
   {
    "file": "design/RimMandrake/delegation_policy.md",

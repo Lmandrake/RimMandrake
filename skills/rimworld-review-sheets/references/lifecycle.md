@@ -94,7 +94,7 @@ python3 src/RimMandrake/Utils/art/art.py enact Transient/biome_ffar/X_sheet_D.de
 ```
 
 - Enact = ingest rulings → install picks → queue redraws (the user's note verbatim as `owner_note`) → purge ✕ (a kept or
-  live picture is archived instead, and the user's newest mark beats an older keep — never re-asked; `delegation_policy.md` §2.2) → cut rows → deploy touched mods. A job that already carries the user's note is
+  live picture is archived instead, and the user's newest mark beats an older keep — never re-asked; `delegation_policy.md` §2.1) → cut rows → deploy touched mods. A job that already carries the user's note is
   reported, never re-filed.
 - Audit afterwards from the sources, not the summary: `art.py status <subject>` per row, artpipe `pending/` for the
   redraws, `git log` for the installs.

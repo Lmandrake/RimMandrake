@@ -101,9 +101,9 @@ functional script and is debugged through it*. The bridge is what those scripts 
 
 ### 1.4 What the bridge is NOT for
 
-- ⛔ **Unattended live flight tests or flight screenshot hunts.** The user said it three
-  times on 2026-09-25 (CLAUDE.md). Verify flight with a deterministic state read of
-  `Pawn_FlightTracker` (`jawa/pawn_flight`), or wait for a joint session.
+- ⚠️ **Flight screenshot hunts.** A live flight test is allowed, but flight is fast and hard to capture: a
+  35-minute screenshot hunt caught nothing. Stills show airborne state, track and speed, not animation smoothness
+  (the Pyrelands hawk run). Prove flight with a state read of `Pawn_FlightTracker` (`jawa/pawn_flight`).
 - ⛔ **Fullscreening, maximizing or focus-stealing the game window** (the user 2026-10-04,
   memory `dont-fullscreen-or-focus-the-game`).
 - ⛔ **Hot-reloading defs.** `jawa/hot_reload_defs` is RETIRED (the user 2026-09-03). The

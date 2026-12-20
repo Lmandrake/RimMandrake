@@ -84,7 +84,7 @@ window may return to the Conductor's normal work. A floor of unusual faults may 
 - It switches off, freezes or stops machinery that blocks work, and tells the user after.
 
 These bind it as they bind the Conductor:
-- the user's six acts (a live flight test, a replacement of art the user kept, the pass at the walk, a money spend,
+- the user's five acts (a replacement of art the user kept, the pass at the walk, a money spend,
   publication outside the private repos, the start of faction work): `infrastructure/agents/CONDUCTOR.md` §Authority;
 - the user's holds and stops (a mod hold, a `./pipe` stop, the OWNER bridge hold): `./pipe show`;
 - the account plan: `./acct plan`;

@@ -133,13 +133,8 @@ check("sitting: unreadable clock or map -> broken", l2.sitting_broken({"mapId": 
 bd, un2 = l2.attribute_logs([{"Level": "Info", "Message": "spawned RM_A"}, {"Level": "Info", "Message": "boom"}], ["RM_A"])
 check("logs: info lines are never faults", bd == {} and un2 == [], (bd, un2))
 
-# ---- flyer_refusals
-kf = {"Walk": {"race": "WalkRace"}, "Fly": {"race": "FlyRace"}, "Lost": None, "NoStats": {"race": "Bare"}}
-rf = {"WalkRace": {"statBases": [{"stat": "MoveSpeed", "value": 4}]}, "FlyRace": {"statBases": [{"stat": "MaxFlightTime", "value": 120}]},
-      "Bare": {"statBases": None}}
-fr = {r.subject: r.status for r in l2.flyer_refusals(kf, rf)}
-check("flyers: flyer refused, walker passes, unreadable refused",
-      fr == {"pawn:Fly": "FLYER", "pawn:Lost": "FLYER-UNKNOWN", "pawn:NoStats": "FLYER-UNKNOWN"}, fr)
+# ---- a flyer is no refusal (his 2026-12-19 ruling): the batch has no flyer gate
+check("flyers: no flyer_refusals gate remains in the L2 batch", not hasattr(l2, "flyer_refusals"))
 
 # ---- map_size: the live jawa/map_info shape (MEASURED 2026-11-03 on a 250x250 Playing map;
 # reading a `mapSize` key planned against 0x0 and failed the live A1 run)

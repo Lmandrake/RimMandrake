@@ -4702,15 +4702,12 @@ def _hold_events(w, evs):
     return [("his hold's own event", w.bridge_since)]
 
 
-def _conductor_cut(owner, purpose, flyer):
+def _conductor_cut(owner):
     """His OWNER hold, inside the store's away interval, met by a ruling-only OWNER take or release: -> the override text when it
-    is the Conductor window's mindful act under the six-acts ruling (owner 2026-11-19: its why names lost: and undo:,
-    never for a flyer's flight); else dies with the refusal."""
+    is the Conductor window's mindful act under the five-acts ruling (its why names lost: and undo:); else dies with the refusal."""
     if getattr(model, "PER_RULING", "") != conductor_acts.RULING:
         die(_owner_refusal(owner) + "\n  a --per-ruling is not his act; only the Conductor window's mindful act under "
             "%s cuts his hold sooner" % conductor_acts.RULING)
-    if flyer or flight_purpose(purpose):
-        die("refused: flyer flight stays his (owner 2026-11-19); the Conductor does not cut his hold for it")
     ok, txt = conductor_acts.check("owner bridge hold", getattr(model, "AGENT_WHY", ""))
     if not ok:
         die(txt)
@@ -4834,14 +4831,10 @@ def _take_decision(holder, seat, idle, force, purpose, owner=None):
            model.bridge_stale_seconds() // 60))
 
 
-flight_purpose = game_lock.flight_purpose     # his flight rule has one home: game_lock.py
-
-
-def _delegated_gate(holder, seat, holder_idle, purpose, flyer, owner=None):
+def _delegated_gate(holder, seat, holder_idle, owner=None):
     """The delegated take (`--idle-ok`, kept as the name callers use; owner card 2026-10-26 19:06): -> (event fields,
-    refusal). Allowed whenever the bridge is free / ours / its holder is stale by the existing rule and the purpose is
-    not a flyer's flight. His OWNER hold counts as stale only after the store's shared away interval since his
-    last interaction: `owner` is
+    refusal). Allowed whenever the bridge is free / ours / its holder is stale by the existing rule. His OWNER hold
+    counts as stale only after the store's shared away interval since his last interaction: `owner` is
     `_owner_verdict(...)`'s (takeable, text), None (not computed) refusing. The owner's presence at the machine is NOT
     read (owner 2026-10-30: "I really, really need you to strip "when I come back to the machine" as an event for
     anything changing. It's causing so many problems and I don't need it."). `why` starts `delegated:` so the daily
@@ -4851,8 +4844,6 @@ def _delegated_gate(holder, seat, holder_idle, purpose, flyer, owner=None):
     if holder not in (None, seat, "OWNER") and not (holder_idle is None or holder_idle >= model.bridge_stale_seconds()):
         return None, ("refused: %s holds the bridge and is still working (%d min ago); a delegated take takes only "
                       "a free or stale bridge" % (holder, holder_idle // 60))
-    if flyer or flight_purpose(purpose):
-        return None, "refused: flyer flight is never delegated (needs a human present)"
     return {"why": "delegated: bridge idle (%s)" % (
         "the OWNER's hold: %s" % owner[1] if holder == "OWNER" and holder != seat
         else "held by %s, stale" % holder if holder not in (None, seat)
@@ -4931,14 +4922,14 @@ def _bridge_take_locked(args, seat, evs, w):
     owner = _owner_verdict(holds, evs) if holder == "OWNER" else None
     cut = None
     if holder == "OWNER" and _ruling_only_owner(seat) and not (owner and owner[0]):
-        cut = _conductor_cut(owner, args.purpose, getattr(args, "flyer", False))
+        cut = _conductor_cut(owner)
     why, refusal = _take_decision(holder, seat, idle, args.force, (r or {}).get("purpose") if r is not None
                                   else w.bridge_purpose, owner=owner)
     if refusal:
         die(refusal)
     idle_ev = None
     if getattr(args, "idle_ok", False):
-        idle_ev, refusal = _delegated_gate(holder, seat, idle, args.purpose, getattr(args, "flyer", False), owner=owner)
+        idle_ev, refusal = _delegated_gate(holder, seat, idle, owner=owner)
         if refusal:
             die(refusal)
     ev = {"seat": seat, "event": "bridge", "state": "taken"}
@@ -5136,9 +5127,8 @@ def _bridge_other_host_locked(args, seat, w, hk):
     delegated = None
     if args.action == "idle" or getattr(args, "idle_ok", False):
         # the delegated gate holds on every host (review of 9456c1f533): `idle` is report-only here too (it used to
-        # fall through to a real take), and --idle-ok keeps its OWNER-hold and flight refusals off Archmagi
-        delegated, refusal = _delegated_gate(holder, seat, holder_idle, args.purpose, getattr(args, "flyer", False),
-                                             owner=owner)
+        # fall through to a real take), and --idle-ok keeps its OWNER-hold refusal off Archmagi
+        delegated, refusal = _delegated_gate(holder, seat, holder_idle, owner=owner)
         if args.action == "idle":
             print(("NOT TAKEABLE  " + refusal) if refusal else ("TAKEABLE  %s" % delegated["why"]))
             return 1 if refusal else 0
@@ -5359,7 +5349,7 @@ def cmd_bridge(args, seat):
             try:
                 holder, idle, holds = _lock_view(w, evs, r)
                 owner = _owner_verdict(holds, evs) if holder == "OWNER" else None
-                ev, refusal = _delegated_gate(holder, seat, idle, args.purpose, args.flyer, owner=owner)
+                ev, refusal = _delegated_gate(holder, seat, idle, owner=owner)
                 refusal = refusal or _driver_owner_gate(seat, evs)[0]
             except CS.SettingUnreadable as e:
                 print("NOT TAKEABLE  COULD NOT LOOK: the away interval could not be read: %s" % e)
@@ -6303,12 +6293,9 @@ def build_parser():
                         "Records that you did.")
     s.add_argument("--idle-ok", dest="idle_ok", action="store_true",
                    help="delegated take (owner card 2026-10-26 19:06): succeeds without his word whenever the bridge "
-                        "is free/ours/stale (his OWNER hold uses the control-store away interval; never flyer "
-                        "flight); his presence at the machine is not read "
+                        "is free/ours/stale (his OWNER hold uses the control-store away interval); "
+                        "his presence at the machine is not read "
                         "(owner 2026-10-30)")
-    s.add_argument("--flyer", action="store_true",
-                   help="the purpose is a flyer's flight: --idle-ok refuses (flight needs a human present). "
-                        "`bridge idle` alone reports whether a delegated take would succeed, taking nothing.")
     s.add_argument("--host", default=None,
                    help="which game: archmagi (default) | stevedesktop, or a second game on a machine, stevedesktop.b. "
                         "Each has its own lock. RM_GAME_INSTANCE=b with no --host means this machine's b.")
@@ -6490,7 +6477,7 @@ def _resolve_command_seat(args):
     if per_ruling:
         _check_per_ruling(per_ruling)
     if per_ruling == conductor_acts.RULING:
-        # owner 2026-11-19: only six acts stay his; the rest is the Conductor window's, recorded as its act (never his
+        # owner 2026-11-19: only five acts stay his; the rest is the Conductor window's, recorded as its act (never his
         # words), its why tagged `delegated: conductor act:` so his daily digest lists it
         ok, txt = conductor_acts.cli_gate(model.AGENT_WHY)
         if not ok:

@@ -33,7 +33,7 @@ None of these skills loads by itself. Read each SKILL.md when you reach the work
 - Act on a Conductor instruction without asking anyone to confirm it.
 - On this pass, decide which capabilities are the first version and which move to the next version, how each ambiguity is settled, and how every bar is worded.
 - Log each such call as yours, never as the user's.
-- Recommend a retirement, but never retire anything outright. CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest sets who may retire.
+- Recommend a retirement, but never retire anything outright. CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest sets who may retire.
 - Never change a standing ruling.
 - Write nothing into `## his words`.
 - Do not wait for the user. When the user's words leave a point open, decide as a careful reader of the user's rulings and this world's lore would decide. Say so on the user's pages, and go on.
@@ -41,6 +41,8 @@ None of these skills loads by itself. Read each SKILL.md when you reach the work
 - Write no game code and no art. Do not touch the bridge or the game.
 - Do not edit `tree.json`, `sheet.md`, `scenes.json` or `record.json`.
 - Your whole product is the proposal folder that the CASE names. A fresh reviewer checks the proposal. After that check, a program applies the proposal.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## The stance
 
@@ -66,8 +68,10 @@ None of these skills loads by itself. Read each SKILL.md when you reach the work
 - Shared engines that the mod leans on (creature behaviours, hazards, plant growth, wreckage) are dependencies, not extras. Name each engine and what the mod needs from it. Do not redesign them.
 - **A mod that is not a biome:** its first version contains the one promise in its root sentence, what that promise strictly needs, and nothing else.
 - Every mod keeps these standing rulings regardless: superb Mod Settings with on/off per major feature, where defaults are shipped behaviour; every DLC assumed; no worldgen of any kind; the `RM_` and Utinni patch-layer naming tiers in `biome_rulings.md`; Direct Sun as one geometric rule; no animal or pawn vanishes without a readable sign; a flyer that flies in the fiction flies in the game.
-- A live flight test of a flyer is one of the user's six acts. Read `CLAUDE.md` §Only six acts stay with the user.
+- A live flight test of a flyer is allowed. Flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness (the Pyrelands hawk run).
 - A biome of ours on zero world tiles is expected. Never report it as a finding.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## The fate of an extra
 

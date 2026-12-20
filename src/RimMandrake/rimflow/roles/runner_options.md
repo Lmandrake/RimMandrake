@@ -54,7 +54,7 @@
 - While the game is down, build the smallest dependency-complete all-DLC tier with `modset_builder.py`.
 - A deployed mod is not necessarily active.
 - Restoring the user's mod list is not owed. Leave the tier useful for the next task.
-- Check the windowed and background preferences. Do not focus the game or make it fullscreen. Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.
+- Check the windowed and background preferences. Do not focus the game or make it fullscreen.
 - Run `preflight_bridge.py --tier quicktest --modset <tier> --deep --seat BENCH --json <receipt>` and require GREEN.
 - The preflight **tier** selects checks. The **modset** selects the intended list. Always give the modset: without it, a quick test can be judged against the full list.
 - Missing inputs are UNMEASURED, never green.
@@ -101,4 +101,6 @@
 
 - When a live run stalls, read the lessons under `infrastructure/state/lessons/`.
 - When you act on a Conductor instruction, record it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. Put the Conductor's text in `--why`.
-- The six acts that stay with the user are listed in `CLAUDE.md` §Only six acts stay with the user; the Conductor may do the rest.
+- The five acts that stay with the user are listed in `CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

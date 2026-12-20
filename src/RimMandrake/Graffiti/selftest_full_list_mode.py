@@ -492,10 +492,9 @@ def _criteria_text(text):
 
 
 def t8_supervisor_gates():
-    """gen 7 ended game_refused: F2's criterion said 'pre-flight', which the supervisor's flyer_re reads as a flyer.
-    Run the supervisor's own refusals (proof_lint.refused_proof with run_rules.json's live rules, and
-    relentless_game.gate's word test) over every clause's full criterion text and proof line, offline."""
-    import re
+    """gen 7 ended game_refused: F2's criterion said 'pre-flight', which a flyer word test read as a flyer (that test
+    is gone since the owner's 2026-12-19 ruling). Run the supervisor's own refusal (proof_lint.refused_proof with
+    run_rules.json's live rules) over every clause's full criterion text and proof line, offline."""
     import proof_lint
     import proof_lines
     rules = json.load(open(os.path.join(ROOT, "src/RimMandrake/rimflow/fixtures/settings/rimflow/run_rules.json"), encoding="utf-8"))
@@ -507,15 +506,13 @@ def t8_supervisor_gates():
     check("8 criteria text read for every clause", crit and all(crit.get(k) for k in ("A1", "A2", "F1", "F2")), crit)
     for cid in sorted(crit):
         why = proof_lint.refused_proof(lr, TITLE, crit[cid], lines.get(cid))
-        check("8 %s passes the supervisor's refused_proof (no flyer word, expansion or forbidden act)" % cid,
+        check("8 %s passes the supervisor's refused_proof (no expansion or forbidden act)" % cid,
               why is None, why)
-    words = " ".join([TITLE] + [lines.get(c) or "" for c in sorted(crit)])
-    check("8 relentless_game.gate's word test: no flyer word in the title or proof lines",
-          not re.search(lr["flyer_re"], words, re.I), words)
-    # mutant: the gen-7 wording comes back
-    bad = crit.get("F2", "") + " the pre-flight running_list is PASS"
-    check("8 mutant: a criterion saying 'pre-flight' is refused as a flyer",
-          (proof_lint.refused_proof(lr, TITLE, bad, lines.get("F2")) or "").startswith("flyer:"))
+    # mutant: the gen-7 wording comes back, and a flyer's flight named in a proof is no refusal either
+    for word in ("the pre-flight running_list is PASS", "the hawk flies and lands"):
+        bad = crit.get("F2", "") + " " + word
+        check("8 mutant: %r is not refused as a flyer" % word,
+              not (proof_lint.refused_proof(lr, TITLE, bad, lines.get("F2")) or "").startswith("flyer:"))
 
 
 def t9_spree_rows_measurable():

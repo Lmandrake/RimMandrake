@@ -275,7 +275,7 @@ def _shaped(iid, who="owner", ask="Pick A or B on the sheet", ts="2026-11-20T12:
 
 def _lane_evs():
     return (_shaped("LANE_OLD", ts="2026-11-10T12:00:00Z", ask="The north picture is one you kept; replace it? 3 min")
-            + _shaped("LANE_NEW", ts="2026-11-25T12:00:00Z", ask="sit for one live flight test (his act 1), 20 min")
+            + _shaped("LANE_NEW", ts="2026-11-25T12:00:00Z", ask="sit at the desk for one physical act (his act 1), 20 min")
             + _shaped("LANE_REVIEW", who="review", ts="2026-11-24T12:00:00Z", ask="read the pages at the desk, 10 min")
             + _shaped("LANE_CONDUCTOR", who="conductor") + _shaped("LANE_UNVETTED", ask="Is the quest owed v1 work?"))
 
@@ -312,8 +312,8 @@ def t_asks_oldest_first_with_age():
 def t_active_lane_ask_takes_precedence():
     import model as D
 
-    iid = "LANE_FLIGHT"
-    ask = "Sit for a live flight test, 20 min"
+    iid = "LANE_DESK"
+    ask = "Sit at the desk for a physical act, 20 min"
     evs = _shaped(iid, ask=ask)
     evs.append(_ev("block", ts="2026-11-21T12:00:00Z", id=iid, kind="owner", reason="Paused until he says so"))
     w = D.replay(evs, strict=True)
@@ -341,7 +341,7 @@ def t_lane_ask_filter():
 
 
 # 2026-11-28: "7 flyers on owner-held mods still fly at their baby's size ... when each hold lifts" (needs=owner, filed as a wait
-# for five mod holds) sat under "Needs Mandrake" tagged "live flight test": the page read the word "flyers" as a flight test.
+# for five mod holds) sat under "Needs Mandrake" tagged "live flight test": the page read the word "flyers" as a flight test (the tag is gone).
 HOLD_TICKET = ("7 flyers on owner-held mods still fly at their baby's size: Sparkleech (Contagion), Skellick (FeverWood); "
                "fix as abbfb368 did (InheritColors true + one colour per stage) when each hold lifts")
 
@@ -354,27 +354,26 @@ def t_a_wait_on_a_mod_hold_is_not_his():
                           "blocked_reason": None, "blocked_on": None, "blocked_also": (), "wait_until": None, "history": [],
                           "state": "proposed", "shape": None}, **kw))
     routed_shape = {"parts": [{"name": "fly", "effect": None, "fooled_by": None,
-                               "route": {"who": "owner", "ask": "Sit for a live flight test, 20 min", "resumes": "test"}}]}
+                               "route": {"who": "owner", "ask": "Sit at the desk for a physical act, 20 min", "resumes": "test"}}]}
     items = {"HOLD_WAIT": row("HOLD_WAIT", HOLD_TICKET),
              "HOLD_BLOCK": row("HOLD_BLOCK", "Fix the dust", blocked=True, blocked_kind="owner",
                                blocked_reason="Waits until the owner-held mods are lifted: when the hold lifts, run the tool"),
              "HOLD_ROUTED": row("HOLD_ROUTED", HOLD_TICKET, needs="offline", shape=routed_shape),
              "REAL_LIFT": row("REAL_LIFT", "Decide whether to lift the Contagion hold"),
-             "REAL_FLIGHT": row("REAL_FLIGHT", "Sit with an agent for the live flight test of the Skinflap")}
+             "REAL_DESK": row("REAL_DESK", "Sit with an agent at the desk for a physical act on the Skinflap")}
     n = OQ.needs_you(items, {}, {}, evs=[], now=NOW)
     assert not OQ.hold_wait(items["HOLD_ROUTED"]), "a lane ask to him overrides a hold phrase in the title"
-    assert sorted(x["item"] for x in n["lines"]) == ["HOLD_ROUTED", "REAL_FLIGHT", "REAL_LIFT"], n["lines"]
+    assert sorted(x["item"] for x in n["lines"]) == ["HOLD_ROUTED", "REAL_DESK", "REAL_LIFT"], n["lines"]
     assert sorted(x["item"] for x in n["phase"]) == ["HOLD_BLOCK", "HOLD_WAIT"], n["phase"]
     assert "hold" in OQ.PHASE_TITLE, "the group's title must say a hold also puts a ticket there"
 
 
-def t_the_flight_tag_is_for_a_flight_test():
+def t_a_flight_test_is_no_act_of_his():
     import maturation_now as M
-    assert M.act_of(HOLD_TICKET) == "", "the word flyers alone is no flight test"
+    assert M.act_of(HOLD_TICKET) == "", "the word flyers alone is no act of his"
     for q in ("Sit with an agent at ArchBig for the live flight test of a flyer (takeoff and flap), about 20 min.",
-              "Sit with an agent for a live flyer test: can the NET job catch a wild skarrin before it flies off?",
-              "sit for one live flight test (his act 1), 20 min"):
-        assert M.act_of(q) == "live flight test", q
+              "Sit with an agent for a live flyer test: can the NET job catch a wild skarrin before it flies off?"):
+        assert M.act_of(q) == "", "a live flight test is no act of his (his 2026-12-19 ruling): %r" % q
     assert M.act_of("Look at the flyer line overlays: may the held flyer flip-book sets be rebuilt?") == "look in game"
     assert M.act_of("Walk the Pyrelands") == "walk it"
 
@@ -423,7 +422,7 @@ def main():
              t_one_view_shows_his_ours_and_the_count, t_not_his_before_its_turn, t_the_page_builds_from_one_view,
              t_the_live_promise_follows_the_shared_view_file, t_each_limit_names_its_danger,
              t_lane_route_is_his, t_asks_oldest_first_with_age, t_active_lane_ask_takes_precedence, t_lane_ask_filter,
-             t_a_wait_on_a_mod_hold_is_not_his, t_the_flight_tag_is_for_a_flight_test,
+             t_a_wait_on_a_mod_hold_is_not_his, t_a_flight_test_is_no_act_of_his,
              t_an_owner_block_on_his_word_is_a_wait, t_ours_never_holds_a_wait_of_his, t_ours_never_holds_a_sitting_of_his,
              t_minutes_in_words, t_the_waits_name_each_wait_on_his_word]
     failed = 0

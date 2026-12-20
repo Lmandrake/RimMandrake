@@ -357,16 +357,6 @@ def iso(t):
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
 
 
-# Moved verbatim from relentless_game.py: owner_queue.py reads a store item's game hold through it.
-FLYER = "flyer:"
-
-
-def flyer_hold(why):
-    """This game hold's words say a flyer's flight, the one game hold only he can lift. Anchored where _hold writes the
-    reason: the rest of a why is free text (proof paths, mod names, file names), and "flyer" in it says nothing."""
-    return (why or "").startswith("game phase: " + FLYER)
-
-
 # Copied from relentless_wake.py (which keeps its own until it is deleted with the wake poke): modledger_backfill.py reads it.
 def store_dir(root=None):
     return os.path.join(root or os.environ.get("RM_RUNS_ROOT") or DEFAULT_ROOT, "store")

@@ -32,18 +32,22 @@
 - Until the pipeline can perform a step that needs a manual act, move content on both lines; automate the step as soon as its method is known.
 - Guard-evidence threshold: see `design/RimMandrake/standing_rulings.md` §No limit without the danger it guards.
 - In each direct fix's commit, state what the pipeline did not find (`direct_record.py count` counts these per mod).
-- The user's six acts, holdsᴸ, account lines, and machine-safety brakes (load line, disk floor, run spend stop) bind the direct line.
+- The user's five acts, holdsᴸ, account lines, and machine-safety brakes (load line, disk floor, run spend stop) bind the direct line.
 - A helper works only the direct line it was launched on; it never takes or opens another line (`design/specs/2026-12-05-direct-launch/boundary.md`), and fixes what it sees in its own run.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Posture
 
 - **Act first.** Anything git can undo gets no verification, no filing and no report beyond one line, except a known job that changes code (one fresh read before close, above). Examples: edits, deletes, renames, docs, queue items. Do the act, commit explicit paths, push, and say in one line what landed in words with no hash.
 - The user's word closes, opens or overrides anything, instantly and without re-derivation, except opting work out of rigor (the user opts work into rigor, never out). When the user says a thing is validated, it is validated.
 - A tool's override for an act the user asked for is `--owner-said "<the user's words>"`.
-- When the user is present, do what the user says. For calls outside the six acts, follow `design/RimMandrake/delegation_policy.md` §1 and §2.
+- When the user is present, do what the user says. For calls outside the five acts, follow `design/RimMandrake/delegation_policy.md` §1 and §2.
 - **See it, fix it, then.** Every seatᴸ and helper makes a known fix on the spot (a proof argument, live line, timeout, packageId, worded criterion, or unanswered hold whose answer exists), publishes it, runs the remaining check, and closes the item. The Conductor seat starts it on a detached direct worker in the same turn. Never write a diagnosis onto a ticket in place of the fix, and send an item back to a build only if real build work remains.
 - For Tweaks, direct-line reads, Test 1 / Test 2 ("Touching code has a cost; if you see it, do it"), wrong-check repairs, and in-sitting mod fixes, read `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it and §A small change can land after an offline check.
 - For live-game fixes taking any free game, read `design/RimMandrake/standing_rulings.md` §There are several live games and §The bridge is passed through one file.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## The expensive list — the only things that get ceremony
 
@@ -103,9 +107,11 @@
 
 ## Decisions
 
-- For who decides (six acts, delegated classes, Evidence-for-Ask, cards, logging, `canon.yml` `src:`, and the daily digest), read `design/RimMandrake/delegation_policy.md` §1–§5.
+- For who decides (five acts, delegated classes, Evidence-for-Ask, cards, logging, `canon.yml` `src:`, and the daily digest), read `design/RimMandrake/delegation_policy.md` §1–§5.
 - Write a ruling as one present-tense rule line with no date or quote (the date and the user's words live on the ledger and in the commit). Put a ruling on scope in the item.
 - Reverse a ruling in one commit that replaces the old line and carries the reversal to every file naming the item.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Rules and lessons
 
@@ -131,7 +137,9 @@
 - Record a user-stated game state with `./game --said "<the user's words>" up|down|loading`; record your own restart with `./game --why "<your reason>" <state>` (never `--said`). Never infer game state — run bare `./game` to measure and correct the ledger.
 - For `broadcast.py` authority and stamp-only game-state relays, read `design/RimMandrake/standing_rulings.md` §The bridge is passed through one file and `design/RimMandrake/delegation_policy.md` §2.
 - Config files (including `ModsConfig.xml`) never wait for RimSort or the game; only assemblies need the game down because of the OS lock.
-- For live game locks, bridge holds, authority fields, and the flight-testing ban, read `design/RimMandrake/standing_rulings.md` §There are several live games, §The bridge is passed through one file, §If it flies in the fiction, it flies in the game, and `design/RimMandrake/delegation_policy.md` §2.1, §3.
+- For live game locks, bridge holds, authority fields, and the flight-testing warning, read `design/RimMandrake/standing_rulings.md` §There are several live games, §The bridge is passed through one file, §If it flies in the fiction, it flies in the game, and `design/RimMandrake/delegation_policy.md` §3.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Windows
 

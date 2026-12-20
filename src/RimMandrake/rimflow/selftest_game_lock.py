@@ -414,44 +414,19 @@ def t_his_hold_refuses_with_exit_3():
           "his OWNER lock with its process gone is still his hold to a query (his rule is not measured here)",
           r.stdout)
     os.remove(bx.b)
-    for purpose, flags in (("fly the hawk over the dunes", []), ("staging", ["--flyer"])):
-        r = bx.gl("claim", "b", "--for", purpose, *flags)
-        check(r.returncode == 3 and "flight" in r.stdout, "a flyer's flight (%s): claim exits 3" % (flags or purpose),
-              r.stdout)
-    s = sleeper()
-    r = bx.gl("claim", "b", "--for", "flyer flight with him", "--seat", "OWNER", "--flyer", pid=s.pid)
-    check(r.returncode == 0, "his own claim for a flight passes", r.stdout + r.stderr)
-    kill(s)
 
 
-def t_the_flight_guard_refuses_creature_flyers_only():
-    """A flight word inside an item's name, or a gravship / world-map icon purpose, is admitted; a pawn's flight stays
-    refused (rc=3) for every seat but OWNER. The paused-flyer state read stays admitted."""
+def t_a_flyers_flight_is_claimed_like_any_work():
+    """Owner ruling 2026-12-19: no flight wording refuses a claim, for any seat; the purpose is recorded as given."""
     bx = Box()
-    admitted = ("judge captures for UTINNI_WORLDMAP_FLIGHT_ICON_1", "capture the gravship in flight on the world map",
-                "world-map icon capture of the gravship", "paused flyer state read (flyer_tier_three_state_read.py)",
-                # every new item ID starts RIMMANDRAKE_, whose "drake" is no creature; a preflight is no flight
-                # (a documented take: design/RimMandrake/northstar_live_queue_2026-10-01.md)
-                "judge captures for RIMMANDRAKE_ROUTE_GRAVSHIP_ICON_JUDGE_PAST_FLIGHT_WORD_GUARD",
-                "rerun RIMMANDRAKE_KEEP_IN_FLIGHT_DEBRIS_OPEN_SWEEP_BURIED_IT", "gravship flight icon for RimMandrake",
-                "northstar live queue preflight..motion_frames",
-                "capture the gravship in flight on the world map, showing its route",
-                "gravship flight icon capture after the combat test")
-    refused = ("fly the hawk over the dunes", "flyer flight test", "flight capture of a pawn",
-               "gravship icon next to a flying hawk", "RIMMANDRAKE_FLYER_FLIGHT_TEST", "glide test",
-               "butterfly airborne check", "paused flyer state read", "a drake takes off", "preflight of the hawk's flight",
-               "RIMMANDRAKE_FLY_THE_DRAKE", "gravship escort of drakes in flight", "gravship beside a lacewing in flight",
-               "gravship in flight, a bat following it", "judge captures for UTINNI_WORLDMAP_FLIGHT_ICON_1 "
-               "and a hawk takeoff")
-    for purpose in admitted:
+    for purpose in ("fly the hawk over the dunes", "flyer flight test", "flight capture of a pawn",
+                    "paused flyer state read (flyer_tier_three_state_read.py)", "a drake takes off",
+                    "gravship in flight, a bat following it", "butterfly airborne check"):
         s = sleeper()
         r = bx.gl("claim", "b", "--for", purpose, pid=s.pid)
-        check(r.returncode == 0, "the flight guard admits: %s" % purpose, r.stdout + r.stderr)
+        check(r.returncode == 0, "a flight purpose is claimed: %s" % purpose, r.stdout + r.stderr)
         kill(s)
         bx.gl("release", "b")
-    for purpose in refused:
-        r = bx.gl("claim", "b", "--for", purpose)
-        check(r.returncode == 3 and "flight" in r.stdout, "the flight guard still refuses: %s" % purpose, r.stdout)
 
 
 def t_an_old_style_hold_is_seen_and_an_old_style_release_frees_it():
@@ -786,7 +761,7 @@ def t_the_tick_line_that_named_a_dead_run_as_live():
         go, why = M.bridge_idle("visit", game="a")
         check(go and "FREE" in why, "its holder gone, the tick reads game a free at once", why)
         go, why = M.bridge_idle("fly the hawk", game="a")
-        check(not go and "flyer" in why, "a flyer's flight is never a free game for the tick", why)
+        check(go and "FREE" in why, "a flyer's flight is a free game for the tick like any other work", why)
     finally:
         os.environ.clear()
         os.environ.update(saved)
@@ -1180,7 +1155,7 @@ def main():
     t_inherited_run_checks_the_game_and_hold()
     t_his_hold_refuses_with_exit_3()
     t_a_closed_machine_refuses_a_new_claim()
-    t_the_flight_guard_refuses_creature_flyers_only()
+    t_a_flyers_flight_is_claimed_like_any_work()
     t_an_old_style_hold_is_seen_and_an_old_style_release_frees_it()
     t_release_frees_only_this_process_trees_hold()
     t_the_225_am_release_that_left_bridge_who_saying_held()

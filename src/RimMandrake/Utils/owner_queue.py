@@ -6,15 +6,14 @@ because the header came from a field nobody wrote and the mods from `needs == ow
 lines for the refresh (`mod_and_header_disagree_on_open_dependency`), with the plain question he must answer for each.
 
 An open item is his when the ledger routes it to him (needs=owner, or blocked with kind owner) AND, if the run store
-holds it, the hold is one only he can lift: an `owner_call` (a delegation_policy §2 line) or a `game` hold for a
-flyer's flight (§2.6). Every other run store hold (proof_weak, spend, strikes, ...) is a tooling outcome — a harness
+holds it, the hold is one only he can lift: an `owner_call` (a delegation_policy §2 line). Every other run store hold (proof_weak, spend, strikes, ...) is a tooling outcome — a harness
 failure is never his. Those go to the seat, not the ledger's needs=owner (RELENTLESS_HOLD_FIX_TOOLING_ISNT_OWNERS);
 they are the seat queue, read with --seat. Reading the hold here as well keeps a needs=owner another writer set from counting.
 
 A Designer turn that closed waiting_owner is his too, until an OWNER event naming its item lands
 (DESIGNER_TURNS_FIX_LEFT_ON_THE_DOORSTEP; designer_turns() reads designer_stage.pending_turns): its asks are the line.
 
-A mod's first-touch pass item (<FOLDER>_DESIGN_FIRST_TOUCH) is the Conductor's to certify (not one of the user's six
+A mod's first-touch pass item (<FOLDER>_DESIGN_FIRST_TOUCH) is the Conductor's to certify (not one of the user's five
 acts), so it is never counted on the user's queue (unless an explicit Designer turn waits on the user). Until a Designer
 result exists, needs_you() names it under "awaiting_designer"; once its Design Version is locked, under "certified";
 otherwise an older ledger row still routed to owner is named under "conductor".
@@ -45,9 +44,8 @@ from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))   # rimflow.priority imports as part of its package
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))   # run_store, designer_stage
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))   # designer_stage
 import first_touch  # noqa: E402  the pass item's suffix and its id for a concept folder
-import run_store  # noqa: E402  the store's own test of a flyer hold: two copies of it disagreed
 from rimflow import priority  # noqa: E402  the ledger's block-release rule
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 QUESTIONS = os.path.join(REPO, "infrastructure", "state", "owner_questions.json")
@@ -73,9 +71,8 @@ def hold_of(rs):
 # (RIMMANDRAKE_BUILD_STUCK_STOP_REPAIRS_HE_RULED_SIX part 1: on 2026-11-26 the lane routed 14 asks to him and this list
 # showed 2, because routed() read only needs=owner and an owner block). "review" is his review.
 HIS_ROUTES = ("owner", "review")
-# One of his six acts (CLAUDE.md §Only six acts stay his), said in the ask: a program can tell the ask is his.
-SIX_ACTS_RX = re.compile(r"\b(?:his|owner|your) act [1-6]\b|\bstart(?:s|ing)? faction work\b|"
-                          r"\bflight (?:test|session)\b|\bfl(?:y|i)er (?:test|session)\b|"
+# One of his five acts (CLAUDE.md §Only five acts stay his), said in the ask: a program can tell the ask is his.
+FIVE_ACTS_RX = re.compile(r"\b(?:his|owner|your) act [1-5]\b|\bstart(?:s|ing)? faction work\b|"
                           r"\bone you kept\b|"
                           r"\byour kept\b|\bPROTECTED\b|\bhis walk\b|\byour walk\b|\bmoney\b|\bpurchase\b|"
                           r"\bpublish(?:ed|ing)? outside\b|\bat the desk\b|\bphysical act\b|\bblind quiz\b", re.I)
@@ -130,12 +127,12 @@ def ask_since(it, evs):
 
 
 def vetted(it, evs):
-    """-> True when a lane ask is his by program (its ask names one of his six acts) or by the Conductor's read (an
+    """-> True when a lane ask is his by program (its ask names one of his five acts) or by the Conductor's read (an
     `ASK HIS:` note after the routing). Only a lane route is filtered: a needs=owner ask keeps its old rule."""
     r = lane_route(it)
     if r is None:
         return True
-    if SIX_ACTS_RX.search(str(r.get("ask") or "")):
+    if FIVE_ACTS_RX.search(str(r.get("ask") or "")):
         return True
     for i in reversed(getattr(it, "history", None) or []):
         e = (evs[i] if evs and 0 <= i < len(evs) else {}) or {}
@@ -167,20 +164,20 @@ def phase_wait(it):
 
 
 # An owner block parks a ticket on his word: a hold, a pause, a not-for-now, "CANNOT SUCCEED NOW until he says so". It is an
-# ask only when it names one of his six acts (CLAUDE.md §Only six acts stay his) or the Conductor read it as his
+# ask only when it names one of his five acts (CLAUDE.md §Only five acts stay his) or the Conductor read it as his
 # (an `ASK HIS:` note after the block, as for a lane ask). Danger: on 2026-12-04 8 of the 12 lines under "Needs Mandrake"
 # were such parks, and the owner read them as stale asks (RIMMANDRAKE_SWEEP_DETAIL_PAGE_STALE_ASKS_HE_SAYS_NEED_CONDUCTOR).
 def word_wait(it, evs=None):
     """True when the item is blocked kind owner, the lane routes no vetted ask to him (`vetted`: an unvetted lane ask is
     not his either; RIMMANDRAKE_STRIP_HELD_BIOMES_LEGACY_SUN_FIELDS_AT_LIFT's route asked "Lift your hold?" and said no
-    evidence asks for it), its block reason names none of his six acts, and no `ASK HIS:` note follows the last owner
+    evidence asks for it), its block reason names none of his five acts, and no `ASK HIS:` note follows the last owner
     block: it waits for his word or his hold, not for an act today. evs None: no note can be read, so the reason alone
     decides, and a lane ask counts as vetted (as in is_his)."""
     if not (getattr(it, "blocked", False) and getattr(it, "blocked_kind", None) == "owner"):
         return False
     if lane_route(it) is not None and (evs is None or vetted(it, evs)):
         return False
-    if SIX_ACTS_RX.search(str(getattr(it, "blocked_reason", None) or "")):
+    if FIVE_ACTS_RX.search(str(getattr(it, "blocked_reason", None) or "")):
         return False
     for i in reversed(getattr(it, "history", None) or []):
         e = (evs[i] if evs and 0 <= i < len(evs) else {}) or {}
@@ -196,11 +193,11 @@ def waits_on_him(it, evs=None):
     return phase_wait(it) or word_wait(it, evs)
 
 
-# The acts of his that only a sitting does: a live flight test of a flyer (act 1) and a physical act at the desk. A note
-# cannot do one, so a note never answers one. Danger: WEEPINGSTONES_NET_FLEEING_FLIER_1 sat 61 days under "You answered; the
-# next move is ours" after his card picked the joint flyer test, which was never run (2026-12-04). A word does his other
-# acts (a keep, a pass, a spend), so a note still answers those.
-SITTING_RX = re.compile(r"\bflight (?:test|session)\b|\bfl(?:y|i)er (?:test|session)\b|\bat the desk\b|\bphysical act\b", re.I)
+# The acts of his that only a sitting does: a physical act at the desk. A note cannot do one, so a note never answers
+# one. Danger: a sitting ask sat 61 days under "You answered; the next move is ours" after his card picked a joint test
+# that was never run (WEEPINGSTONES_NET_FLEEING_FLIER_1, 2026-12-04). A word does his other acts (a keep, a pass, a
+# spend), so a note still answers those.
+SITTING_RX = re.compile(r"\bat the desk\b|\bphysical act\b", re.I)
 
 
 def sitting_ask(it, questions=None):
@@ -217,7 +214,7 @@ def tooling_hold(rs):
     h = hold_of(rs)
     if h is None or (rs or {}).get("status") != "held":
         return None
-    if h.get("kind") in HIS_HOLDS or (h.get("kind") == "game" and run_store.flyer_hold(h.get("why"))):
+    if h.get("kind") in HIS_HOLDS:
         return None
     return h
 

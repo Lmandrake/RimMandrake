@@ -2,11 +2,11 @@
 """scene_flight_takeoff_and_flap - the flapping-bird scene (worked example 3 of
 design/specs/2026-11-23-bridge-v2/02_needs_design.md), on the scene library. State only: no picture is made.
 
-🔴 THE OWNER'S ACT. A live flight test of a flyer runs only with him present (CLAUDE.md §Only six acts stay his, act 1;
-07_for_the_owner.md choice 1). This script refuses to start without `--with-owner "<his words that he is present>"`.
-No helper, seat or tick runs it. Status at filing: UNRUN.
+Any agent may run it. Flight is fast and hard to capture: this scene records state (flight state and selected flip-book
+frame on every tick), not pictures, and a still shows airborne state, track and speed, not animation smoothness (the
+Pyrelands hawk run). `--with-owner "<his words>"` is optional: his sitting passes the game's pipe hold.
 
-    python.exe src/RimMandrake/bridgetools/scene_flight_takeoff_and_flap.py <game> <KindDefName> --with-owner "<his words>"
+    python.exe src/RimMandrake/bridgetools/scene_flight_takeoff_and_flap.py <game> <KindDefName> [--with-owner "<his words>"]
         [--map <save>] [--limit 2500]
 
 What it does: opens the game on the library, finds the wild birds of that kind on the map (jawa/pawn_flight report; at
@@ -50,13 +50,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("game")
     ap.add_argument("kind", help="the PawnKindDef of the flyer (one of ours: its flip-book is read from src)")
-    ap.add_argument("--with-owner", required=False, help="his words that he is present: the first run is his act")
+    ap.add_argument("--with-owner", required=False, help="his words that he is present (optional): passes the game's pipe hold")
     ap.add_argument("--map", default=None, help="the save to load (default: the game's current map)")
     ap.add_argument("--limit", type=int, default=LIMIT)
     a = ap.parse_args(argv)
-    if not (a.with_owner or "").strip():
-        print("REFUSED: a live flight test of a flyer runs only with the owner present; pass --with-owner \"<his words>\"")
-        return 4
     kind = flight_frames.kind_of(a.kind)
     if kind is None:
         print("REFUSED: no PawnKindDef of ours named %s sets a flip-book (flight_frames.kind_of)" % a.kind)
@@ -77,7 +74,7 @@ def main(argv=None):
         with open(r.trace, encoding="utf-8") as f:
             rows = [json.loads(line) for line in f if line.strip()]
     res = flight_frames.judge_trace(rows, {p["pawn"]: kind for p in pawns})
-    res["owner_present"] = a.with_owner
+    res["owner_present"] = a.with_owner or None
     print(json.dumps(res, indent=1, sort_keys=True))
     return {"SUCCESS": 0, "MOD FAILURE": 1}.get(res["outcome"], 3)
 

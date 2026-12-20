@@ -30,11 +30,13 @@
 - Never fix a stricter test, a tuning number or a rare failure. Write each of these as one line on `polish.md` beside its file's page. Do the same for a style point in a file your fix did not change. When the file has no page, do not record the stricter test, tuning number or rare failure.
 - Never change a bar: a sentence about what the player sees or can do, in a mod's `## north star` section or its `version/locked_bars.json`.
 - When the fix needs a game and `python3 src/RimMandrake/rimflow/game_lock.py query all` shows a game free, fix it right away in this run and file no ticket.
-- File a ticket when the fix needs one of the user's six acts (`CLAUDE.md` §Only six acts stay with the user; the Conductor may do the rest, mindfully), is still unknown after a real attempt, or needs a game while `python3 src/RimMandrake/rimflow/game_lock.py query all` shows none free. Search the ledger for the failure first. When no ticket for the failure exists, file one with `rimflow file` (the line in the footer). Name what you tried and the failure with its concrete case. End the file `noted` with the ticket's id.
+- File a ticket when the fix needs one of the user's five acts (`CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest, mindfully), is still unknown after a real attempt, or needs a game while `python3 src/RimMandrake/rimflow/game_lock.py query all` shows none free. Search the ledger for the failure first. When no ticket for the failure exists, file one with `rimflow file` (the line in the footer). Name what you tried and the failure with its concrete case. End the file `noted` with the ticket's id.
 - End each file with exactly one of these endings. When an ending command refuses, do the repair it names and run the command again.
 - End clean when no Problem was found, or a Problem was fixed and the fresh reader found none. Run `python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path>`, then `./publish -m "quiet scan: <path> read clean" infrastructure/state/code_review/$AGENT_SEAT.jsonl`, then `python3 src/RimMandrake/rimflow/quiet_scan.py end <path> --outcome clean`. When the fresh reader read the file last, `quiet_scan.py end` reads the sealed record directly. The sealed record also covers a test gap repair.
 - End flagged when the fresh reader fixed a Problem and published the flag: `quiet_scan.py end <path> --outcome flagged`.
 - End noted in every other case: `quiet_scan.py end <path> --outcome noted --reason "<why>"`.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## The level that is enough, and when to stop
 

@@ -11,7 +11,7 @@ Your first line to the user goes at once; the diagnosis follows.
 4. Which work is wasteful until the fix lands? Stop it (`pipeline.md`, name the stop mode), or send the live run an
    order (`control.order_runs`, mode `warn`).
 5. Which fix removes the cause, with which test? Start it in this turn on a detached direct worker, no ticket
-   (`brief.md`). Tell the user its cost while it runs. Only the user's six acts hold a launch. Then take a reading
+   (`brief.md`). Tell the user its cost while it runs. Only the user's five acts hold a launch. Then take a reading
    that shows the fault is gone.
 
 The third rescue, return or voided pass of one mod at one stage: stop single rescues. Attack the stage: a blind

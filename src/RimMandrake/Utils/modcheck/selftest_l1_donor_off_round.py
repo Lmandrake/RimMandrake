@@ -9,7 +9,7 @@ Proves, against the REAL repo for the derive half and a scripted fake bridge for
     the donor_off_phase0 tier forbids all three donor ids and carries every DLC (tier_guard refuses a dragged-in donor).
   live: every row can go each way it claims -- tier truth FAILs on a donor in the running list; a spawn with a dead pawn
     FAILs; a governor stop is UNMEASURED, never PASS; the acid burst PASSes on new acid and FAILs on none; the gestation
-    death FAILs if acid appears; flight is UNMEASURED/OWNER without his words and a state read with them; the save row
+    death FAILs if acid appears; flight is a report-only state read, run with no owner words; the save row
     is UNMEASURED with no save; the log rows FAIL on an exception and are UNMEASURED on a log that is not this load;
     oomb growth PASSes when the kind changes and is UNMEASURED when it never does; the haze row refuses a map whose
     biome did not change and restores the rate it raised; the portal enters and exits; mapgen FAILs an empty map.
@@ -324,7 +324,7 @@ def fake_V(log_path, tap_entries=()):
 
 
 def args(**kw):
-    a = dict(phase="all", owner_present=None, save=None, player_log=None, only_kinds=None, only_biomes=None,
+    a = dict(phase="all", save=None, player_log=None, only_kinds=None, only_biomes=None,
              force=True, out=None)
     a.update(kw)
     return types.SimpleNamespace(**a)
@@ -460,12 +460,7 @@ def test_mapgen():
 def test_flight_and_save():
     B, rd = mk()
     r = go(rd, "flight")
-    check(r["FLIGHT_RSW_Porg"]["status"] == "UNMEASURED" and r["FLIGHT_RSW_Porg"]["class"] == "OWNER",
-          "flight is skipped as UNMEASURED/OWNER without the owner")
-    check(not [c for c in B.calls if c[0] == "jawa/pawn_flight"], "no flight tool is called without the owner")
-    B, rd = mk(a=args(owner_present="ok go ahead with the flight read"))
-    r = go(rd, "flight")
-    check(r["FLIGHT_RSW_Porg"]["status"] == "PASS", "with his words the state read PASSes", r["FLIGHT_RSW_Porg"])
+    check(r["FLIGHT_RSW_Porg"]["status"] == "PASS", "the state read PASSes with no owner words", r["FLIGHT_RSW_Porg"])
     fl = [c for c in B.calls if c[0] == "jawa/pawn_flight"]
     check(fl and all(c[1].get("action") == "report" for c in fl), "the flight call is report-only", fl)
     B, rd = mk()

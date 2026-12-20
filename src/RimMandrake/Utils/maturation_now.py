@@ -2484,9 +2484,8 @@ def view_block(d, fmt):
     return out
 
 
-# Danger: a bare "flyer" or "flight" word tagged a ticket about flyers "live flight test" on 2026-11-28, though it asked for no test.
-# The tag needs the word test or session beside flight, flyer or flier.
-ACT_WORDS = ((r"(?i)\b(?:flight|fl(?:y(?:er)?|ier))s?\b(?:\W+\w+){0,2}?\W+(?:test|session)s?\b", "live flight test"), (r"^Look\b", "look in game"),
+# A live flight test is no act of his (his 2026-12-19 ruling): no tag for it.
+ACT_WORDS = ((r"^Look\b", "look in game"),
              (r"(?i)\bwalk\b", "walk it"), (r"(?i)^(?:pick|choose)\b|\bpick\b", "pick"))
 
 

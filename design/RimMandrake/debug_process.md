@@ -152,7 +152,7 @@ three kinds). Offline tests can hold many "once wrong" checks, because offline r
 | engine load errors | `Player.log`, **first** exception (not the loudest); `rimworld-load-round` | a preflight log gate if it can recur |
 | def / patch bugs | offline: source, def dump, `validate_patch.py`, RimSage | a state check only if it was visible only live |
 | visual quality, tuning by feel | screenshot + judge / the user; `rimworld-live-review` | a framing check on captured frames |
-| flyers in flight | `Pawn_FlightTracker` state read **only**; never unattended live flight (ruled 3×) | the state read, as a check |
+| flyers in flight | `Pawn_FlightTracker` state read; a live flight test is allowed but fast and hard to capture (stills show airborne state, track and speed, not animation smoothness) | the state read, as a check |
 | cold load, mod list, save migration | `rimworld-start-prep`, `rimworld-load-round`, `rimworld-savegame` | a tier fingerprint in preflight |
 | world, map, art authoring | iterate by LOOKING | nothing |
 | performance | none yet; no Boolean check, which would mislead | the sampling method, once one exists |
@@ -282,7 +282,7 @@ Test Pilot.
   - stop conditions: prior-pass-now-fail; two refuted theories (report back, with the GPT trigger); `success: true`
     with no visible effect;
   - forbidden: `ModsConfig.xml`, deploys and `modcheck run` (it swaps the mod list) unless the brief names them.
-    Also forbidden: `stash` / `reset --hard` / `checkout --`, and unattended flyer flight.
+    Also forbidden: `stash` / `reset --hard` / `checkout --`.
 - **"End the poking by committing the check and the ruled-out notes; throw the probe away"**. Tell the subagent also
   to create the output file as a skeleton first.
 - **Model:** a live bridge write follows `Agent_Policy.md`, which is never restated here.

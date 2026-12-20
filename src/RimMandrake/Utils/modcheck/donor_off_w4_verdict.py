@@ -8,7 +8,7 @@ Collection (mlie.starwarsanimalcollection), one exit code per clause, judged off
 Clauses (infrastructure/state/live_proofs/DONOR_OFF_LOAD_PROVE_AFTER_BENCH.criteria):
   offline  derive: tier donor_off_phase0 resolves with all five DLC and no donor (O01-O04 PASS); no About.xml under
            src/ hard-depends on the donor; every manifest flyer is a spawn subject and carries MaxFlightTime > 0 in its
-           defs or patches (flight is proven by def STATE only: the live Pawn_FlightTracker read stays owner-present,
+           defs or patches (flight is proven by def STATE only: the live Pawn_FlightTracker read is
            l1_donor_off_round.py FLIGHT_* rows, and is never run here).
   A1       log: P01_TIER_TRUTH PASS (running list: no donor, all DLC); the load's exceptions name none of our defs and
            not the retired donor (L01 ours == 0, retiredDonor == 0, log not capped); L02 (cross-refs on ours) and L03

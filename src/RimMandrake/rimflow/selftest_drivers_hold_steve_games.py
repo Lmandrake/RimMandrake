@@ -205,16 +205,15 @@ def t_a_steve_lock_is_read_on_steve():
         his = M.bridge_idle("a visit", game="stevedesktop", runner=runner(Ran(3, json.dumps(
             {"game": "a", "state": "HIS_HOLD", "pipe_hold": "his walk", "line": "Steve1: his hold"}))))
         blind = M.bridge_idle("a visit", game="stevedesktop", runner=runner(Ran(255, "", "ssh: connect timed out")))
-        flight = M.bridge_idle("flyer flight test", game="stevedesktop", runner=runner(Ran(0, "")))
     finally:
         if was is not None:
             os.environ["MATURATION_BRIDGE_IDLE"] = was
     first = " ".join(seen[0][-1:]) if seen else ""
     ok = (free[0] is True and held[0] is False and his[0] is False and blind[0] is False and "timed out" in blind[1]
-          and flight[0] is False and len(seen) == 4 and "stevedesktop-wsl" in " ".join(seen[0])
+          and len(seen) == 4 and "stevedesktop-wsl" in " ".join(seen[0])
           and "game_lock.py query Steve1 --json" in first and "query Steve2" in " ".join(seen[1]))
     if not ok:
-        print("     free %s held %s his %s blind %s flight %s; argv %s" % (free, held, his, blind, flight, seen[:1]))
+        print("     free %s held %s his %s blind %s; argv %s" % (free, held, his, blind, seen[:1]))
     return ok
 
 
@@ -260,7 +259,7 @@ def main():
               "starts there fresh from the packet: no --resume beside --host, from the tick and from launch_mod")
         T.chk(t_a_steve_lock_is_read_on_steve,
               "a-steve-lock-is-read-on-steve: Steve1's bridge is read from its lock on SteveDesktop over its WSL door: "
-              "FREE is takeable; HELD, his hold, a failed reading and a flyer flight are not")
+              "FREE is takeable; HELD, his hold, and a failed reading are not")
         T.chk(t_a_run_on_steve_is_named_by_its_steve_game,
               "a-run-on-steve-is-named-by-its-steve-game: a live driver whose record names host SteveDesktop holds "
               "Steve1 or Steve2, never ArchBig or ArchSmall")

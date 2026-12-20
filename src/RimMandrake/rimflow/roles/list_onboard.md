@@ -23,7 +23,7 @@ Why this run: {why}
 - In step A, a member that is dead or stale (its target is gone, or a later ruling replaced it), or wrong: drop it only with proof that its target is gone or that its check holds. Name the proof in the reason: `cli.py drop <ID> --reason "stale: <the target that is gone, or the ruling>" --seat BENCH --publish`. Do not do its work. A probe that proves nothing leaves the member open.
 - In step A, supersede a duplicate member: `cli.py supersede <ID> --by <the live twin> --seat BENCH --publish`.
 - In step A, drop a member that is not worth the touch (test 1 of CLAUDE.md §Touching code has a cost) with `--reason "not worth the touch: <why>"`.
-- In step A, act on the obvious answer and alert after. Give a member a route only for one of the user's six acts (CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest), a choice between goals or a looser bar, or a taste call. Write the route with `rimflow shape` (a part with a route, as in step B), then go on.
+- In step A, act on the obvious answer and alert after. Give a member a route only for one of the user's five acts (CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest), a choice between goals or a looser bar, or a taste call. Write the route with `rimflow shape` (a part with a route, as in step B), then go on.
 - Class a repair that the standing rules already allow as keep. Do not route it.
 - When step A ends, write one PROGRESS note on {lead}: the count of each class, and the ids of the kept members.
 - Step B, group and write the checks. Group the kept members by cause or by the files that the fix changes.
@@ -41,3 +41,5 @@ Why this run: {why}
 {polish}
 - A Conductor instruction carries the user's authority. Record it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. Never record it as the user's quotation with `--owner-said`.
 - Do not start a helper or a subagent of your own. Do not run a command in the background.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

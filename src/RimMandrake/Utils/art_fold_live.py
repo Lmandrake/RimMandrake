@@ -9,8 +9,8 @@ art_fold_manifest.json (one row per creature), never a hand list:
                     our Defs XML under src/ whose texPath (own, or an abstract ParentName's) is `new`;
                     our Patches XML whose Operation names PawnKindDef[defName="X"] and carries <texPath>new</texPath>;
                     the donor's own Defs whose texPath is `old`, when the row carries a value-matched `patch`.
-  live            per kind: jawa/get_defs (found? its lifeStages/alternateGraphics now name `new`? flyer?);
-                  every non-flyer present kind spawned WILD in ONE expectations_l2 batch (spawn readback, ticks, LogTap,
+  live            per kind: jawa/get_defs (found? its lifeStages/alternateGraphics now name `new`?);
+                  every present kind that draws `new` (a flyer too) spawned WILD in ONE expectations_l2 batch (spawn readback, ticks, LogTap,
                   one screenshot counted for magenta); texture-error lines (Failed to find any textures / Could not load
                   Texture2D ...) naming a row's `new` path, from the tap AND the whole Player.log.
 
@@ -19,7 +19,6 @@ Per-row status (classified; the allowed ones carry no defect of this family):
   DEAD            manifest mode "dead": nothing binds the art by design, nothing to spawn                (allowed)
   DONOR-RETIRED   every bound kind is a retired donor's (infrastructure/state/facts/retired_mods.json) and absent
                   from the running game: the fold's patch is inert until DONOR_DEFS_PORT_TO_OURS_1 ports it (allowed)
-  FLYER           draws `new` but its race flies: never live-spawned without the owner (standing ruling)  (allowed)
   UNBOUND         a non-dead row binds no kind at all                                                     (defect)
   NOT-LOADED      a bound kind of ours (or of a live donor) is absent from the running game              (defect)
   REPOINTED       present, but no lifeStage/alternate graphic names `new` (patch did not apply)          (defect)
@@ -50,7 +49,7 @@ import art_fold_check as afc  # noqa: E402
 REPO = afc.REPO
 RETIRED = os.path.join(REPO, "infrastructure", "state", "facts", "retired_mods.json")
 OUT_DIR = os.path.join(REPO, "Transient", "northstar")
-ALLOWED = ("PASS", "DEAD", "DONOR-RETIRED", "FLYER")
+ALLOWED = ("PASS", "DEAD", "DONOR-RETIRED")
 UNMEASURED = ("LOG-BLIND", "ART-BLIND", "UNMEASURED")
 TEX_RES = (re.compile(r"Failed to find any textures at (\S+)"),
            re.compile(r"No textures found at (?:path )?(\S+)"),
@@ -327,15 +326,8 @@ def draws(fields, news):
     return bool(texpaths_of(fields) & {n.lower() for n in news})
 
 
-def is_flyer(race_fields):
-    stats = (race_fields or {}).get("statBases")
-    if not isinstance(stats, list):
-        return None
-    return any((st.get("value") or 0) > 0 for st in stats if isinstance(st, dict) and st.get("stat") == "MaxFlightTime")
-
-
-def classify(binding, retired, live_defs, flyers, l2_status, texlog):
-    """-> [row dict] one per creature. live_defs {kind: fields|None}; flyers {kind: bool|None};
+def classify(binding, retired, live_defs, l2_status, texlog):
+    """-> [row dict] one per creature. live_defs {kind: fields|None};
     l2_status {kind: (status, detail)} for spawned kinds; texlog {creature: [msg]}."""
     rows = []
     for c in sorted(binding):
@@ -348,7 +340,7 @@ def classify(binding, retired, live_defs, flyers, l2_status, texlog):
             st = "UNBOUND"
             why.append("no PawnKindDef of ours, our patches or the donor draws %s" % b["news"])
         else:
-            bad, retired_absent, flyer_n, present = [], 0, 0, 0
+            bad, retired_absent, present = [], 0, 0
             for k, src in sorted(b["kinds"].items()):
                 f = live_defs.get(k)
                 if f is None:
@@ -374,14 +366,6 @@ def classify(binding, retired, live_defs, flyers, l2_status, texlog):
                     kinds[k] = "REPOINTED"
                     bad.append(("REPOINTED", "%s draws %s, none of %s" % (k, sorted(tps)[:3], b["news"])))
                     continue
-                if flyers.get(k) is None:
-                    kinds[k] = "UNMEASURED"
-                    bad.append(("UNMEASURED", "%s race flight unreadable: not spawned" % k))
-                    continue
-                if flyers[k]:
-                    kinds[k] = "FLYER"
-                    flyer_n += 1
-                    continue
                 s, d = l2_status.get(k, ("UNMEASURED", "not in the spawn batch"))
                 kinds[k] = s
                 if s != "PASS":
@@ -395,9 +379,6 @@ def classify(binding, retired, live_defs, flyers, l2_status, texlog):
             elif present == 0:
                 st = "DONOR-RETIRED"
                 why.append("every bound kind is a retired donor's; port owed by DONOR_DEFS_PORT_TO_OURS_1")
-            elif flyer_n == present:
-                st = "FLYER"
-                why.append("draws %s; flyer, never live-spawned without the owner" % b["news"])
             else:
                 st = "PASS"
         rows.append({"creature": c, "status": st, "kinds": kinds or {k: "-" for k in b["kinds"]},
@@ -460,14 +441,9 @@ def run_live(rows, ticks=300, log=print):
     live_defs = {}
     for i in range(0, len(kinds), 40):
         live_defs.update(l2._get_defs(B, "PawnKindDef", kinds[i:i + 40], "race,lifeStages,alternateGraphics"))
-    races = sorted({(f or {}).get("race") for f in live_defs.values() if f} - {None})
-    race_f = {}
-    for i in range(0, len(races), 40):
-        race_f.update(l2._get_defs(B, "ThingDef", races[i:i + 40], "statBases"))
-    flyers = {k: is_flyer(race_f.get((f or {}).get("race"))) for k, f in live_defs.items() if f}
     spawn = []
     for c, b in sorted(binding.items()):
-        ks = [k for k in sorted(b["kinds"]) if live_defs.get(k) and flyers.get(k) is False and draws(live_defs[k], b["news"])]
+        ks = [k for k in sorted(b["kinds"]) if live_defs.get(k) and draws(live_defs[k], b["news"])]
         if ks:
             spawn.append(_M(c, ks, ticks))
     l2_status, batch = {}, []
@@ -482,7 +458,7 @@ def run_live(rows, ticks=300, log=print):
         batch.append({"subject": "spawn", "status": "UNMEASURED", "detail": "no kind present to spawn"})
     msgs = [str(e.get("Message", "")) for e in (vc.TAP[0].since() if vc.TAP else [])] + _player_log_lines()
     texlog = tex_hits(msgs, {c: b["news"] for c, b in binding.items()})
-    res = classify(binding, retired, live_defs, flyers, l2_status, texlog)
+    res = classify(binding, retired, live_defs, l2_status, texlog)
     return res, batch
 
 
@@ -532,40 +508,37 @@ def selftest():
             return {"race": "R", "lifeStages": [{"bodyGraphicData": {"texPath": path}}]}
         good = {"K_Inh": fd("Ours/Inh/Inh"), "K_Own": fd("Ours/Own/Own"), "K_Pat": fd("Ours/Pat/Pat"), "K_Don": None,
                 "K_Don2": None}
-        fl = {"K_Inh": False, "K_Own": False, "K_Pat": False}
-        l2s = {k: ("PASS", "") for k in fl}
+        l2s = {k: ("PASS", "") for k in ("K_Inh", "K_Own", "K_Pat")}
 
         def st(res):
             return {r["creature"]: r["status"] for r in res}
-        base = st(classify(b, {"d.old"}, good, fl, l2s, {}))
+        base = st(classify(b, {"d.old"}, good, l2s, {}))
         exp = {"Inh": "PASS", "Own": "PASS", "Pat": "PASS", "Don": "DONOR-RETIRED", "Don2": "DONOR-RETIRED",
                "Dead": "DEAD", "Loose": "UNBOUND"}
         if base != exp:
             fails.append("baseline %r" % base)
-        cases = [  # (name, mutate -> (retired, live_defs, flyers, l2s, texlog), creature, want)
-            ("donor live absent, not retired", lambda: (set(), good, fl, l2s, {}), "Don", "NOT-LOADED"),
-            ("our kind not loaded", lambda: ({"d.old"}, dict(good, K_Own=None), fl, l2s, {}), "Own", "NOT-LOADED"),
-            ("patch did not apply", lambda: ({"d.old"}, dict(good, K_Pat=fd("Elsewhere/X")), fl, l2s, {}), "Pat",
+        cases = [  # (name, mutate -> (retired, live_defs, l2s, texlog), creature, want)
+            ("donor live absent, not retired", lambda: (set(), good, l2s, {}), "Don", "NOT-LOADED"),
+            ("our kind not loaded", lambda: ({"d.old"}, dict(good, K_Own=None), l2s, {}), "Own", "NOT-LOADED"),
+            ("patch did not apply", lambda: ({"d.old"}, dict(good, K_Pat=fd("Elsewhere/X")), l2s, {}), "Pat",
              "REPOINTED"),
-            ("prefix is not the path", lambda: ({"d.old"}, dict(good, K_Own=fd("Ours/Own/OwnBackup")), fl, l2s, {}),
+            ("prefix is not the path", lambda: ({"d.old"}, dict(good, K_Own=fd("Ours/Own/OwnBackup")), l2s, {}),
              "Own", "REPOINTED"),
-            ("no texPath readable", lambda: ({"d.old"}, dict(good, K_Own={"race": "R"}), fl, l2s, {}), "Own",
+            ("no texPath readable", lambda: ({"d.old"}, dict(good, K_Own={"race": "R"}), l2s, {}), "Own",
              "UNMEASURED"),
-            ("defect outranks unmeasured", lambda: ({"d.old"}, good, dict(fl, K_Own=None), l2s,
+            ("defect outranks unmeasured", lambda: ({"d.old"}, dict(good, K_Own={"race": "R"}), l2s,
                                                     tex_hits(["Failed to find any textures at Ours/Own/Own"],
                                                              {c: v["news"] for c, v in b.items()})), "Own", "TEXLOG"),
-            ("native unquoted texture line", lambda: ({"d.old"}, good, fl, l2s,
+            ("native unquoted texture line", lambda: ({"d.old"}, good, l2s,
                                                       tex_hits(["Could not load UnityEngine.Texture2D at Ours/Inh/Inh_east"
                                                                 " in any active mod or in base resources."],
                                                                {c: v["news"] for c, v in b.items()})), "Inh", "TEXLOG"),
-            ("flyer", lambda: ({"d.old"}, good, dict(fl, K_Inh=True), l2s, {}), "Inh", "FLYER"),
-            ("flight unreadable", lambda: ({"d.old"}, good, dict(fl, K_Inh=None), l2s, {}), "Inh", "UNMEASURED"),
-            ("spawn failed", lambda: ({"d.old"}, good, fl, dict(l2s, K_Own=("NOT-SPAWNED", "x")), {}), "Own",
+            ("spawn failed", lambda: ({"d.old"}, good, dict(l2s, K_Own=("NOT-SPAWNED", "x")), {}), "Own",
              "NOT-SPAWNED"),
-            ("missing texture", lambda: ({"d.old"}, good, fl, l2s,
+            ("missing texture", lambda: ({"d.old"}, good, l2s,
                                          tex_hits(["Failed to find any textures at ours/own/own while constructing"],
                                                   {c: v["news"] for c, v in b.items()})), "Own", "TEXLOG"),
-            ("missing facing", lambda: ({"d.old"}, good, fl, l2s,
+            ("missing facing", lambda: ({"d.old"}, good, l2s,
                                         tex_hits(["Could not load Texture2D at 'Ours/Pat/Pat_north'"],
                                                  {c: v["news"] for c, v in b.items()})), "Pat", "TEXLOG"),
         ]
@@ -573,9 +546,9 @@ def selftest():
             got = st(classify(b, *mk()))[c]
             if got != wnt:
                 fails.append("%s: %s -> %s, want %s" % (name, c, got, wnt))
-        ok_rows = [r for r in classify(b, {"d.old"}, good, fl, l2s, {}) if r["creature"] != "Loose"]
+        ok_rows = [r for r in classify(b, {"d.old"}, good, l2s, {}) if r["creature"] != "Loose"]
         pb = [{"subject": "log", "status": "PASS"}]
-        for name, rr, bb, wnt in [("all allowed", ok_rows, pb, 0), ("a defect", classify(b, {"d.old"}, good, fl, l2s, {}),
+        for name, rr, bb, wnt in [("all allowed", ok_rows, pb, 0), ("a defect", classify(b, {"d.old"}, good, l2s, {}),
                                                                        pb, 1),
                                   ("log blind", ok_rows, [{"subject": "log", "status": "LOG-BLIND"}], 2),
                                   ("magenta", ok_rows, [{"subject": "art", "status": "ART"}], 1),
@@ -601,10 +574,10 @@ def selftest():
                   ("gate read, _copy alias folded", gb["Gated"]["gates"].get("K_Gated") == [("any", {"d.gone"})] * 2),
                   ("ungated kind has no gate", gb["Open"]["gates"] == {}),
                   ("gate on a retired mod -> DONOR-RETIRED",
-                   st(classify(gb, {"d.gone"}, absent, {}, {}, {}))["Gated"] == "DONOR-RETIRED"),
+                   st(classify(gb, {"d.gone"}, absent, {}, {}))["Gated"] == "DONOR-RETIRED"),
                   ("same absence with no gate -> NOT-LOADED",
-                   st(classify(gb, {"d.gone"}, absent, {}, {}, {}))["Open"] == "NOT-LOADED"),
-                  ("gate on a live mod -> NOT-LOADED", st(classify(gb, set(), absent, {}, {}, {}))["Gated"] == "NOT-LOADED"),
+                   st(classify(gb, {"d.gone"}, absent, {}, {}))["Open"] == "NOT-LOADED"),
+                  ("gate on a live mod -> NOT-LOADED", st(classify(gb, set(), absent, {}, {}))["Gated"] == "NOT-LOADED"),
                   ("an all-gate with one retired is dead", gate_retired([("all", {"a", "b"})], {"b"}) == ["b"]),
                   ("one live gate keeps it loadable", gate_retired([("any", {"a"}), ("any", {"b"})], {"a"}) == [])]
         fails += ["gate %s" % g for g, ok in gcases if not ok]

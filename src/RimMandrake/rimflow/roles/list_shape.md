@@ -17,7 +17,7 @@
 - See each check fail before the fix.
 - A part that is already met takes `holds_why` with its evidence.
 - A routed part uses `name` and `route`. The `route` value is an object with `who`, `ask` and `resumes`. The answerer updates the split to record the answer.
-- Set `who` by the kind of decision. Use `owner` for one of the user's six acts (CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest). Use `conductor` for an act reserved to the Conductor window or a decision between goals. Use `judge` for an independent taste call. Use `review` for a look the user takes while present. A `review` route does not wait on the user's answer.
+- Set `who` by the kind of decision. Use `owner` for one of the user's five acts (CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest). Use `conductor` for an act reserved to the Conductor window or a decision between goals. Use `judge` for an independent taste call. Use `review` for a look the user takes while present. A `review` route does not wait on the user's answer.
 - Write the split with `python3 src/RimMandrake/rimflow/cli.py shape {item} --parts '<json list>' --seat BENCH --why "<work run or bundle ID>" --publish`. Keep any parts and checks already recorded.
 - If the command refuses, repair the refusal it names and run it again.
 - Then work the parts you can in this same run.
@@ -26,3 +26,5 @@
 - For a bundle member with an unresolved blocker, follow the Builder role's refusal or wait rule.
 - For a singleton with an unresolved blocker, record a `LEFT OPEN:` note with the blocker and either the next act or the date the wait ends, or record a dated wait.
 - A Conductor instruction carries the user's authority. Record the instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` and put its text in `--why`.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

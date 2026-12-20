@@ -6,9 +6,11 @@
 
 - Full text: `design/RimMandrake/delegation_policy.md` §2 ("The Conductor speaks with the user's authority").
 
-## Only six acts stay his; the Conductor may do the rest, mindfully
+## Only five acts stay his; the Conductor may do the rest, mindfully
 
 - Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.
+
+Enforced by: `src/RimMandrake/rimflow/conductor_acts.py` (refuses the Conductor window each kept act) and `.claude/hooks/block_delegated_cards.py` (reviews each card bound for the user)
 
 ## North-star validation state
 
@@ -96,19 +98,23 @@
 
 - Treat art as its own class of work: the game-work pause, `mod_pipeline.advancing`, and a mod hold do not block art pipeline runs, art judging, or `art install`.
 - On a held mod, `art install` may edit only the def lines that name or size the installed texture; builds, tests, live runs, and stage advances stay held. An explicit `./pipe off <Mod>` still stops that mod's art.
-- Kept-art replacement and its three open exceptions follow `design/RimMandrake/delegation_policy.md` §2.2.
+- Kept-art replacement and its three open exceptions follow `design/RimMandrake/delegation_policy.md` §2.1.
 - Scope: art pipeline runs, art judging, and `art install` across all mods.
 - Checked by: `src/RimMandrake/Utils/art/art.py` and `src/RimMandrake/rimflow/mod_owner_hold.py`.
 - Root line: `CLAUDE.md` §Art.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Any slot may be queued for a redraw
 
 - Allow queuing a redraw for any texture slot: missing art, stand-in, donor picture, our own picture, or user-kept art. No queuing tool judges slot art state before filing a job.
 - Search existing regenerated and ruled art before queuing (§Check for existing regenerated art before queuing more).
-- Installation protection over kept art is enforced at `art install` (`design/RimMandrake/delegation_policy.md` §2.2).
+- Installation protection over kept art is enforced at `art install` (`design/RimMandrake/delegation_policy.md` §2.1).
 - Scope: art queue filing tools and agents queuing texture redraws.
 - Checked by: `src/RimMandrake/Utils/art/art.py` (`install`).
 - Root line: `CLAUDE.md` §Art.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Draw order
 
@@ -186,15 +192,15 @@
   - your verdict must stay independent of the work (does not stop a blind judge from fixing test-first so a new blind judge can validate);
   - you lack tools or access (read-only role, or live-only fault with no bridge);
   - the fix is unknown after a real attempt (name what you tried);
-  - it requires one of the user's six acts or changes a north-star bar (loosening a bar is a Conductor act);
+  - it requires one of the user's five acts or changes a north-star bar (loosening a bar is a Conductor act);
   - another live run holds the files.
   A large task, long run, or full context is never Test-2 evidence; a fresh session continues from your notes.
-- **A ticket is only for work that is set down:** (a) big or long work whose resources and schedule are not yet known; (b) research or exploration whose result decides the rest; (c) work that waits for one of the user's six acts, a hold, or a named event. Never file a ticket for a known fix. Such a ticket has three dangers: another pipeline takes it and makes a duplicate; nobody takes it and the filer waits; the pipeline that the ticket repairs is the one that must work it. A ticket carries its acceptance test; a known fix has its red-then-green test in the run that makes it. A direct-line record (`rimflow direct open`, one ledger line marked `mine`) is a record, not a ticket: the lane launches nothing on it.
+- **A ticket is only for work that is set down:** (a) big or long work whose resources and schedule are not yet known; (b) research or exploration whose result decides the rest; (c) work that waits for one of the user's five acts, a hold, or a named event. Never file a ticket for a known fix. Such a ticket has three dangers: another pipeline takes it and makes a duplicate; nobody takes it and the filer waits; the pipeline that the ticket repairs is the one that must work it. A ticket carries its acceptance test; a known fix has its red-then-green test in the run that makes it. A direct-line record (`rimflow direct open`, one ledger line marked `mine`) is a record, not a ticket: the lane launches nothing on it.
 - **Test 1 comes first.** "If you see it, do it" never licenses a touch that fails Test 1.
 - **The polish rule:**
   - A run that changed a file does that file's polish before its fresh read so polish adds no second read.
   - A Work Bundle takes each open line in its mod or subsystem `polish.md` naming a file the bundle changes (`work_bundle.py` `POLISH_RULE`). First check whether the line is still true and delete stale or wrong lines (§Old work is filtered before any process takes it). Land each polish change in its own `polish:` commit so regressions can be reverted, and remove the done line from `polish.md`. Keep polish uncovered by the run's tests out of untouched files.
-  - A new `polish.md` line is allowed only in three cases: it names an untouched file, it names a concrete risk after `risk:`, or it would move a bar, add a feature, or require one of the six acts. A line recording a completed act starts with `record:`. `./publish` refuses a helper's new polish line naming an edited file without `risk:` or `record:` (`src/RimMandrake/Utils/polish_door.py`, `design/specs/2026-11-25-polish-door/boundary.md`).
+  - A new `polish.md` line is allowed only in three cases: it names an untouched file, it names a concrete risk after `risk:`, or it would move a bar, add a feature, or require one of the five acts. A line recording a completed act starts with `record:`. `./publish` refuses a helper's new polish line naming an edited file without `risk:` or `record:` (`src/RimMandrake/Utils/polish_door.py`, `design/specs/2026-11-25-polish-door/boundary.md`).
   - A blind judge that sees a fault fixes it test-first in its run, and a new blind judge validates the fix; a judge that fixed is no longer blind to that fix. Polish never moves a bar and never blocks a pass on untouched files.
 - **A fault is fixed in the sitting; a wrong check is repaired or removed there; neither sends the mod back** (`design/specs/2026-11-20-wrong-check-fixed-in-sitting/boundary.md`, `selftest_wrong_check_fixed_in_sitting.py`):
   - Class every failed or unmeasured check first in `class`: `MOD` (mod is wrong), `HARNESS` (check is wrong), or `SITE` (staged scene is wrong).
@@ -300,7 +306,7 @@
 
 - Budget against the weekly reset and monitor and use Codex/GPT and Gemini capacity alongside Claude. No capacity share is reserved for evenings and no rough daily partition applies; each account runs to its own line at any hour.
 - **One account plan (`./acct plan`):** the account order, leave lines, schedules, temporary rules, and end-of-account parameters live in the account plan file and nowhere else (`design/specs/2026-11-24-account-plan-one-file/boundary.md`; `./acct set numbers.K=V` changes a number). Always obey `./acct plan`; the active account stays live until its own line, and the order decides only which account comes next.
-- For changing the fixed account order or a shared account's leave line as a Conductor mindful act (requiring `lost:` and `undo:`), follow `design/RimMandrake/delegation_policy.md` §2. Capacity purchases remain one of the user's six acts.
+- For changing the fixed account order or a shared account's leave line as a Conductor mindful act (requiring `lost:` and `undo:`), follow `design/RimMandrake/delegation_policy.md` §2. Capacity purchases remain one of the user's five acts.
 - **Soft line and account end (`design/specs/2026-11-24-account-end/boundary.md`, `design/specs/2026-11-20-account-drain/boundary.md`):**
   - At the soft line (`line + 2%`), land commits with `./publish` and start no new helper inside an interactive window (the Conductor window starts no subagent at any time, `infrastructure/agents/Agent_Policy.md` §The seat models); detached runs still start until the plan's drain flag is true.
   - At the warning line (`warn_pct` / `warn_fast_pct`, scaled by burn rate and safe values when stale), live runs receive a save warning carrying percent left, burn rate, and estimated save time; they save state, publish finished work, and keep working while new work may still start.
@@ -311,6 +317,8 @@
 - Scope: all seats, launchers, and account automation.
 - Checked by: `./acct plan`, `./acct can-use`, and account-plan selftests.
 - Root line: `CLAUDE.md` §Account and capacity budget.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Nobody plays during development; only the canonical world saves are protected
 
@@ -385,17 +393,19 @@
   - `python3 src/RimMandrake/rimflow/game_lock.py run ArchSmall --for "<what>" -- CMD`
   Exit codes: `0` free/done, `75` held, `3` OWNER hold, `2` could not look. `rimflow bridge who|take|release` and `./bridge` read and write the same lock (and record ledger history; nothing decides from the ledger).
 - The driver lock errs toward allowing: a dead process holds nothing, a live holder holds, and `--force` cuts a live non-OWNER holder and records the cut. The user overrides any holder via `./bridge conductor|free`.
-- **The user's presence at the machine is not an event:** nothing reads keyboard or mouse idle clocks. When a game is free or ours, a seat may take the bridge, deploy, and restart on its own (`rimflow bridge idle --for "<what>"`, `rimflow bridge take --idle-ok --for "<what>"`, `./game --idle-ok --why "<what>" ...`) and log the act for the daily digest (class `bridge idle`). Still forbidden: cutting an active OWNER hold or `./bridge` override, running a live flyer flight test (`--flyer`), or putting the game in fullscreen/focus.
+- **The user's presence at the machine is not an event:** nothing reads keyboard or mouse idle clocks. When a game is free or ours, a seat may take the bridge, deploy, and restart on its own (`rimflow bridge idle --for "<what>"`, `rimflow bridge take --idle-ok --for "<what>"`, `./game --idle-ok --why "<what>" ...`) and log the act for the daily digest (class `bridge idle`). Still forbidden: cutting an active OWNER hold or `./bridge` override, or putting the game in fullscreen/focus.
 - **Any role that needs the live game to finish a fix takes it when it is free:** a judge, driver, or live fixer takes a free bridge (`rimflow bridge take --idle-ok`), launches the game (`./game --idle-ok`), completes the fix, and releases the bridge immediately (`FREE_GAME_RULE` in `maturation.py`). A mod does not wait a stage for a game that sits unused. Offline-stage fixers receive only offline items and keep "Never take the bridge or a game".
 - **OWNER hold expiry:** an OWNER hold is takeable once the owner-presence/hold duration in the control store (`./pipe settings`, `slot_allocator.presence.*`) has elapsed since the user's last deliberate interaction, or when the user deliberately releases it (`src/RimMandrake/rimflow/owner_interaction.py`, `_take_decision` in `cli.py`, `host_guard`).
   - Deliberate interactions are only: a ledger event written by the user's own hands (`./game`, `./bridge conductor|free`), a bare `./bridge`, a user chat prompt to any seat window, a question card answered by the user, or the hold's own events. Keyboard/mouse activity and agent-relayed `--owner-said`/`--by-card`/`--per-ruling`/`--why` events never reset the clock (`is_his_act`).
-  - Before the control-store hold duration ends (or when the signal is unmeasured), every take—`--force` included—refuses and names the last interaction. The sole exception is the Conductor window's mindful cut with `lost:` and `undo:` (`design/RimMandrake/delegation_policy.md` §2; never for a flyer flight test).
+  - Before the control-store hold duration ends (or when the signal is unmeasured), every take—`--force` included—refuses and names the last interaction. The sole exception is the Conductor window's mindful cut with `lost:` and `undo:` (`design/RimMandrake/delegation_policy.md` §2).
 - **Holding the bridge is blanket authorization:** once the lock is yours, start Steam, launch the game, run a cold load, or take any needed game action without asking.
 - Only the user and the Conductor run `src/RimMandrake/Utils/broadcast.py`. A game-state relay (`./game --said ...`) is stamp-only: write the ledger event and message no window (`rimflow next` measures game state itself).
 - Run commands yourself rather than handing `!`-prefixed pastes to the user. Always give full native paths for anything the user must look at.
 - Scope: all bridge clients, seats, drivers, judges, and fixers.
 - Checked by: `src/RimMandrake/rimflow/game_lock.py`, `src/RimMandrake/rimflow/owner_interaction.py`, and `src/RimMandrake/rimflow/selftest_touching_code_cost_rule.py`.
 - Root line: `CLAUDE.md` §The bridge is passed through one file.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## The Conductor has no closed sources
 
@@ -419,10 +429,11 @@
   - the hard per-run spend stop (§No launched agent is told its spend; only an unmeasured default level falls under this rule);
   - the account order and leave lines (§Account and capacity budget);
   - the machine-safety brakes (16-clone pool cap and disk floor, §Git);
-  - the ban on automated or agent-run live flyer flight tests (`delegation_policy.md` §2.1).
 - Scope: all repo code, configs, boundary pages, role files, and briefs.
 - Checked by: `src/RimMandrake/Utils/time_budget_lint.py`, `src/RimMandrake/Utils/call_deadline_lint.py`, and `src/RimMandrake/Utils/owner_objections.py`.
 - Root line: `CLAUDE.md` §No limit without the danger it guards.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Wrap-up is a script, never a request
 
@@ -628,10 +639,12 @@
   - Lift the pause only via the user or Conductor (`raid_pause.py lift --why "..."`).
   - A raid-staging test declares `stages_raid` and `cheaper_why` in its test table, reads `PAUSED: raid tests wait for the tools` (neither PASS, FAIL, nor UNMEASURED), spends no trials/turns/looks/cycles, and does not pause its mod. The mod may go on to its walk brief, which names the open bar. The version does not pass until the bar is decided, or the Conductor decides by name what becomes of the bar. Work building the raid tools itself is allowlisted and sets `RM_RAID_FOR`.
 - **No season-long scripts; oversized scenes require `cheaper_why`:** give each scene one claim (`claims` in `version/test_table.json`). A live scene playing more than one game day or holding several claims is oversized and requires `cheaper_why` (`src/RimMandrake/rimflow/scene_size.py`, `design/specs/2026-11-24-scene-size/boundary.md`).
-- **Unchanged:** mod bars, the three live-test kinds and eight outcomes, the user's walk, human-run flyer flight tests, and offline tests of raid code.
+- **Unchanged:** mod bars, the three live-test kinds and eight outcomes, the user's walk, and offline tests of raid code.
 - Scope: all live scene designs, test tables, and Stage 6 runs.
 - Checked by: `src/RimMandrake/rimflow/scene_size.py`, `src/RimMandrake/rimflow/scene_size_tree_check.py`, and `src/RimMandrake/rimflow/raid_pause.py`.
 - Root line: `CLAUDE.md` §The cheapest test that decides the bar.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Season-long play is play testing, not acceptance and not his walk
 
@@ -680,10 +693,12 @@
 
 - **Authorized without asking:** whenever Python driving the game through the bridge hits something out of reach (per-tick capture or action, private/hidden field read, live value write, intra-tick event), add a generic instrument in the bridge's C# test-first without asking the user or Conductor first (file a ticket only with Test-2 evidence per §Touching code has a cost). Check existing bridge tools first (`skills/rimbridge-companion/SKILL.md` §0); never poll from Python around a single-tick wall.
 - **Tests stay in Python:** keep all tests, scene steps, and verdicts in Python. Every C# addition must be a generic instrument callable unchanged by scenes of other mods—never a single-mod test, scene, or check.
-- **Unchanged:** the driver lock, `build.py` gates, the ban on automated flyer flight testing, and work Python can already reach.
+- **Unchanged:** the driver lock, `build.py` gates, and work Python can already reach.
 - Scope: `src/RimMandrake/bridgetools/` and all Python live test harnesses.
 - Checked by: `src/RimMandrake/bridgetools/build.py` and companion selftests.
 - Root line: `CLAUDE.md` §What Python cannot reach goes into the bridge's C#.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## A cleansed design passes all three checks
 
@@ -701,7 +716,7 @@
 - **Judge deferral grounds:** a ticket once filed as current moves to the next version only by Judge deferral (approved by the Conductor). Deferral is permitted on two grounds only: it cannot be satisfied by its written acceptance tests, or it repeatedly fails its goal on weak evidence and no other bar depends on it.
 - **New mod first version (0.1.0):** `maturation_autonomy` locks a new mod's first Design Version at `0.1.0` (`locked_by: pipeline`, logged delegated) without asking the user unless concrete evidence argues against `0.1.0` (`delegation_policy.md` §1).
 - **Next-version scope review before opening:** the Designer writes `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md` (player-visible effect, size, recommendation; opens and locks nothing). The Conductor brings the options, gains and costs to the user as design questions. The user picks the next version's scope; the choice is not automated. Writing `"scope_answer": "OWNER:<tsn>"` into `version/VERSION.json` records the answer, opens the version and locks its bars. `maturation.py next-version` refuses to open a next version without a valid user or Conductor `scope_answer` (`selftest_maturation_record.py` `t_next_version_waits_for_his_scope_answer`).
-- **Deep Desert Tribes sleeps:** starting faction work stays the user's (`design/RimMandrake/delegation_policy.md` §2.6), and no date starts it. The Deep Desert Tribes mod (`src/RimUtinni/PyrelandsMechanics`, `mandrake.rut.pyrelandsmechanics`, `design/concepts/PyrelandsMechanics`) has its own Design Version `0.1.0`, stays out of test mod lists, and is held under `mod_owner_hold.py` with `design_allowed` unset (so `pipe on` does not lift it and Designer/cleanse passes do not run on it). Park faction-work tickets with `rimflow block <ID> --kind owner` (`list_dispatch.py` and `list_home.py offer` never offer owner blocks, and `block_age` never marks them stale). Faction work means building or changing what a faction is or does (defs, settlements, raids, trade, goodwill, rites, visitors, campaign place); deleting dead faction tombstones, fixing failures in advancing mods, and pure design text are not faction work (unclear tickets go to the Conductor to class).
+- **Deep Desert Tribes sleeps:** starting faction work stays the user's (`design/RimMandrake/delegation_policy.md` §2.5), and no date starts it. The Deep Desert Tribes mod (`src/RimUtinni/PyrelandsMechanics`, `mandrake.rut.pyrelandsmechanics`, `design/concepts/PyrelandsMechanics`) has its own Design Version `0.1.0`, stays out of test mod lists, and is held under `mod_owner_hold.py` with `design_allowed` unset (so `pipe on` does not lift it and Designer/cleanse passes do not run on it). Park faction-work tickets with `rimflow block <ID> --kind owner` (`list_dispatch.py` and `list_home.py offer` never offer owner blocks, and `block_age` never marks them stale). Faction work means building or changing what a faction is or does (defs, settlements, raids, trade, goodwill, rites, visitors, campaign place); deleting dead faction tombstones, fixing failures in advancing mods, and pure design text are not faction work (unclear tickets go to the Conductor to class).
 - **Passed-version git tags (`design/specs/2026-11-20-maturation-pass-tag/boundary.md`):** `maturation.py advance <Mod> passed` lands pass files via `./publish` and pushes an annotated tag `mod/<Mod>/v<MAJOR.MINOR.PATCH>` (refusing if the tag already exists; loud `PASSED BUT NOT TAGGED` exit 5 if tagging fails, retried via `maturation.py tag-pass <Mod>`). Pool clones fetch `--no-tags`, so fetch tags explicitly there (`git fetch origin tag mod/<Mod>/v<version>`).
 - Scope: all mods, versions, bars, and faction-work tickets in the Maturation Pipeline.
 - Enforced by: `src/RimMandrake/rimflow/maturation.py` and `src/RimMandrake/rimflow/mod_owner_hold.py` (version records and faction-work holds).
@@ -712,10 +727,12 @@
 
 - Never refuse an act because of a limit, gate, or refusal rooted in a decision predating the Maturation Pipeline: either act, or ask the user first quoting that old decision's date and text.
 - In any "cannot be done" claim, tag such a limit as an old decision and challenge it before challenging newer rules.
-- That rule does not weaken rulings made for or after the Maturation Pipeline (mod holds, ban on automated flyer flight tests, machine-safety brakes); a limit reconfirmed by the user stands as a current decision.
+- That rule does not weaken rulings made for or after the Maturation Pipeline (mod holds, machine-safety brakes); a limit reconfirmed by the user stands as a current decision.
 - Scope: all agents and automated gates evaluating legacy restrictions.
 - Checked by: no check.
 - Root line: `CLAUDE.md` §No limit without the danger it guards.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Stops that the work did not cause: system failures, pipeline defects and asks for the owner
 
@@ -765,7 +782,7 @@ For every pipeline agent and program — the tick `maturation_dispatch`, `matura
   1. **Repair and continue:** the tool repairs the input itself, prints `NOTE (form, repaired): <what> -> <how>`, logs the note, and continues (exit 0).
   2. **Return to the agent:** when only the agent can repair it, print `REFUSED (form): <what>` plus `REPAIR: <command or text to add>`. The same agent repairs and retries at once in its own context. Every launched brief states that a refusal naming its repair is an instruction to repair and repeat, never to stop or hand off.
 - **Program callers (the tick):** never resend refused input unchanged; apply the named repair or launch one small repair run (`repairing: <what>`). A fault of form never counts as a system fault, pauses a mod, voids a run, spends a trial, or waits for a hand. Form faults never make a run's verdict unknown (judge mods on the mod itself), and the fault loop counts substance only.
-- **Substance refusals that still bind:** see `design/RimMandrake/delegation_policy.md` §2 (six acts and OWNER bridge hold), §Owner hold, §One control store and `pipe`, §No launched agent is told its spend, §Account and capacity budget, and §No limit without the danger it guards.
+- **Substance refusals that still bind:** see `design/RimMandrake/delegation_policy.md` §2 (five acts and OWNER bridge hold), §Owner hold, §One control store and `pipe`, §No launched agent is told its spend, §Account and capacity budget, and §No limit without the danger it guards.
 - Scope: every gate, hook, tool, tick, brief, and pipeline agent.
 - Checked by: `src/RimMandrake/rimflow/form_fault.py` and `src/RimMandrake/rimflow/selftest_report_cards.py`.
 - Root line: `CLAUDE.md` §A fault of form is repaired where it is found.
@@ -774,7 +791,7 @@ For every pipeline agent and program — the tick `maturation_dispatch`, `matura
 
 - When the user speaks in the Conductor window or the Conductor acts for the user, no gate, hook, or tool refuses the act for a missing quote, card text, card answer, or provenance flag (`design/specs/2026-11-20-owner-words-not-refused/boundary.md`). Record the act and add any missing provenance as a note or self-repair.
 - For `--owner-said` shape rules, read `design/RimMandrake/delegation_policy.md` §3 (a question ending in `?` or a bare "yes" with `--why` is accepted; never put words the user did not speak into `--owner-said`, and record acts without a quote using `--per-ruling` or `--why`).
-- No helper, tick, or other seat gains this exemption. Still binding: the user's six acts, the OWNER bridge hold (duration in the control store, `./pipe settings`), mod holds for helpers, and `./pipe` stops.
+- No helper, tick, or other seat gains this exemption. Still binding: the user's five acts, the OWNER bridge hold (duration in the control store, `./pipe settings`), mod holds for helpers, and `./pipe` stops.
 - Scope: all ledger, hold, and control gates when invoked from the Conductor window.
 - Checked by: `src/RimMandrake/rimflow/selftest_owner_words_not_refused.py`.
 - Root line: `CLAUDE.md` §A fault of form is repaired where it is found.
@@ -789,6 +806,8 @@ For every pipeline agent and program — the tick `maturation_dispatch`, `matura
 - Scope: all judges, refusal gates, and calibration records (`design/specs/2026-11-12-refusal-contract-for-judges-and-gates.md`).
 - Checked by: `src/RimMandrake/rimflow/refusal_contract.py`, `src/RimMandrake/rimflow/judge_calibration_watch.py`, and `src/RimMandrake/rimflow/coverage_judge.py`.
 - Root line: `CLAUDE.md` §A fault of form is repaired where it is found.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## After a change, only the checks that the change touches run again
 
@@ -834,7 +853,7 @@ the judge and the testing scenarios. This is a vital new functionality. Make it 
 
 ## No mod runs forward on a broken pipeline
 
-- While any open Maturation Pipeline ticket classed `BLOCKS` lies on a mod's path, no agent or program advances that mod. Never switch a stage on, release a ceiling, or launch a pipeline build, fix, or in-game visit for it. Direct-line work by the user or Conductor obeys the six acts, holds, account lines, and brakes and likewise does not switch a blocked mod's pipeline stage on or release its ceiling. Never ask the user whether to run a mod before its readiness list reads `READY`.
+- While any open Maturation Pipeline ticket classed `BLOCKS` lies on a mod's path, no agent or program advances that mod. Never switch a stage on, release a ceiling, or launch a pipeline build, fix, or in-game visit for it. Direct-line work by the user or Conductor obeys the five acts, holds, account lines, and brakes and likewise does not switch a blocked mod's pipeline stage on or release its ceiling. Never ask the user whether to run a mod before its readiness list reads `READY`.
 - **Readiness list:** list every pipeline component on the mod's path in order (judges, road-back, and the mod's Dispatch standing `stopped` state read via `python3 src/RimMandrake/rimflow/maturation_dispatch.py readiness <Mod>` included), record whether each component was actually inspected ("could not look" prevents `READY`), include any standing `whole_job_failed` or other Dispatch stop as a row (an open standing stop or unreadable Dispatch state prevents `READY`; a `whole_job_failed` stop whose item is done, dropped, or superseded lifts at the next tick), and class every open pipeline ticket as:
   - `BLOCKS`: can cause a wrong verdict, lost trial, ghost run (recorded started but absent in systemd), or stuck stage;
   - `RARE`: rare failure listed under `DOES NOT SURVIVE` (§A boundary page before pipeline code);
@@ -844,6 +863,8 @@ the judge and the testing scenarios. This is a vital new functionality. Make it 
 - Scope: all agents, ticks, and launches moving a mod forward in the Maturation Pipeline.
 - Checked by: `./pipe off <Mod>` (`RM_CONTROL_MOD` check in `control.launch_unit`).
 - Root line: `CLAUDE.md` §No mod runs forward on a broken pipeline.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Known work is done directly; the pipeline is for what must be found out
 
@@ -1078,10 +1099,11 @@ control parameter. Ok?"
 
 - Whenever you touch the def of a creature that flies in the fiction, give it real flight (do not sweep untouched defs).
 - Implement flight using Core's `MaxFlightTime` stat and a whole-body directional flip-book (`flyingAnimationFramePathPrefix`), never a wing render tree with a Spastic node (`skills/rimworld-modding/references/flight.md`).
-- For the human-only live flight testing ban, read `design/RimMandrake/delegation_policy.md` §2.1.
-- Verify flight mechanics via deterministic reads of `Pawn_FlightTracker`; leave visual flight verification to a joint human session (`design/RimMandrake/delegation_policy.md` §2.1).
+- An agent may run a live flight test. Flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness (the Pyrelands hawk run), so read `Pawn_FlightTracker` state as the proof and do not claim a smoothness verdict from stills.
+- A live flight test takes a game like any other work (`./game`, `rimflow bridge take`): no flag, purpose wording or seat refuses it.
 - Scope: all flying creature defs, render animations, and flight tests.
-- Checked by: `src/RimMandrake/rimflow/selftest_rule_homes_in_briefs.py` and the bridge `--flyer` gate.
+- Checked by: `src/RimMandrake/rimflow/selftest_rule_homes_in_briefs.py`.
+Enforcement: none, the flight warning guards a wrong claim (a smoothness verdict from stills), not a danger a program can see.
 - Root line: `CLAUDE.md` §If it flies in the fiction, it flies in the game.
 
 ## Owner authority on the ledger — one field per kind of authority
@@ -1145,10 +1167,12 @@ control parameter. Ok?"
   - Keep an untouched walked bar out of another look when a shared drawing change could alter only its pixels (play reveals visual regressions there).
   - A system kill credits only the act in flight back to the stage ceiling.
   - A thing that only a later stage can decide never holds an earlier stage back (§The Conductor advances past gates on evidence).
-- **Unchanged:** the eight stages, names, and order; locked bars and stage exits; one blind round per version on new tests only; the user's six acts; holds and stops; the account plan; role models; one driver per game.
+- **Unchanged:** the eight stages, names, and order; locked bars and stage exits; one blind round per version on new tests only; the user's five acts; holds and stops; the account plan; role models; one driver per game.
 - Scope: all full-pipeline mod versions in the Maturation Pipeline.
 - Checked by: `src/RimMandrake/rimflow/report_cards.py` and `src/RimMandrake/rimflow/judge_beside.py`.
 - Root line: `CLAUDE.md` §A stage is a report card; a run does not end for a stage.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## A small change can land after an offline check
 

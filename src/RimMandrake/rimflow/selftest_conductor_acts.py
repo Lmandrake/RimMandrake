@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Selftest of conductor_acts.py (owner 2026-11-19: only six acts stay his; the Conductor may do the rest, mindfully).
+"""Selftest of conductor_acts.py (owner 2026-11-19: only five acts stay his; the Conductor may do the rest, mindfully).
 Page: design/specs/2026-11-19-conductor-acts/boundary.md; each promise is a test of its own name. Pure: no ledger."""
 import os
 import sys
@@ -23,13 +23,13 @@ def check(ok, msg):
         FAILS.append(msg)
 
 
-def t_six_acts_refused():
+def t_five_acts_refused():
     for act in CA.KEPT:
         ok, txt = CA.check(act, WHY + " " + MINDFUL_WHY, env=WINDOW)
         check(not ok and "stays his" in txt, "the Conductor window is refused the kept act %r" % act)
         ok, _ = CA.is_conductor_event(_event(), act=act)
         check(not ok, "a recorded Conductor act never stands for the kept act %r" % act)
-    check(len(CA.KEPT) == 6, "exactly six kept acts")
+    check(len(CA.KEPT) == 5 and "flyer flight" not in CA.KEPT, "exactly five kept acts, no flyer flight")
 
 
 def t_only_the_window():
@@ -162,9 +162,7 @@ def t_bridge_cut_only_mindful():
                   "take the bridge hold he left, he walked away", "--for", "a test")
     check(rc != 0 and "lost:" in out, "the Conductor's cut without lost:/undo: is refused")
     rc, out = run(win, "bridge", "take", "--per-ruling", CA.RULING, "--why", MINDFUL_WHY, "--for", "fly the skarrin")
-    check(rc != 0 and "flyer" in out, "the Conductor never cuts his hold for a flyer's flight")
-    rc, out = run(win, "bridge", "take", "--per-ruling", CA.RULING, "--why", MINDFUL_WHY, "--for", "the Pyrelands visit")
-    check(rc == 0, "the Conductor window's mindful cut takes his fresh hold (%s)" % out.strip()[-120:])
+    check(rc == 0, "the Conductor window's mindful cut takes his fresh hold, a flyer's flight no exception (%s)" % out.strip()[-120:])
     rc, out = run(win, "bridge", "release", "--per-ruling", CA.RULING, "--why", "release the take for the visit, done")
     check(rc != 0, "his own take still counts: a plain release inside his 45 min is refused again")
 
@@ -258,7 +256,7 @@ def t_repin_takes_conductor_act():
 
 
 def main():
-    for t in (t_six_acts_refused, t_only_the_window, t_why_states_act_and_reason, t_mindful_names_loss_and_undo,
+    for t in (t_five_acts_refused, t_only_the_window, t_why_states_act_and_reason, t_mindful_names_loss_and_undo,
               t_recorded_as_conductor_not_his_words, t_event_check, t_bridge_cut_only_mindful, t_helper_ruling_take_holds_as_its_seat,
               t_digest_note_written_first, t_repin_takes_conductor_act):
         try:

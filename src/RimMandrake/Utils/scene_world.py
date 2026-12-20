@@ -451,10 +451,10 @@ class RealWorld(object):
     # ---- the driver lock
     def lock_take(self, letter, purpose, with_owner=None, despite=None):
         """-> {code: 0 | 75 | 3 | 4 | 2, line, inherited}; 4: the game's companion is old or missing (companion_guard.py). `inherited`: this process drives under a take that is not its own.
-        with_owner: his words that he is present (`--with-owner`): the take passes the game's pipe hold and a flyer's
-        flight, and records the words on the lock (game_lock.claim). His OWNER lock still refuses.
+        with_owner: his words that he is present (`--with-owner`): the take passes the game's pipe hold
+        and records the words on the lock (game_lock.claim). His OWNER lock still refuses.
         despite: a run's reason to act under the game's pipe hold (walk_stage.py --despite-hold, scene.Session's
-        RM_DESPITE_HOLD): the take passes the pipe hold only (game_lock.claim's despite), never a flyer's flight.
+        RM_DESPITE_HOLD): the take passes the pipe hold only (game_lock.claim's despite).
         A Windows python cannot claim (rimflow's model needs fcntl), so a WSL child of this process holds the lock: it is
         `game_lock.py run <g> -- cat`, and its input closes when this process ends, however it ends."""
         gl, hg = _import("game_lock", RIMFLOW), _import("host_guard", RIMFLOW)

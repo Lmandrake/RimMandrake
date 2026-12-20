@@ -471,17 +471,14 @@ More traps for this section: [references/traps.md](references/traps.md) § Befor
 
 ## Flyers
 
-🔴 **Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.**
+⚠️ **A live flight test is allowed. Flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness (the Pyrelands hawk run).**
 
 - The rule is in the repo `CLAUDE.md` §If it flies in the fiction, it flies in the game, and in
   `design/RimMandrake/standing_rulings.md`, same heading.
 - A proof row about flight reads `Pawn_FlightTracker` state through a debug `[Tool]`.
-- A visual flight bar waits for a joint session (item FLYERFRAMES_PROVE_JOINT_SESSION, needs=owner).
-- Never file a live-flight bar that only an unattended screenshot hunt could close.
-- The proof-line lint (`rimflow/proof_lint.py`) marks a proof line as refused when it finds flyer words. The lint reads the
-  line, its criterion and the item's title.
-- The one exception is an item about a vehicle. That title names the vehicle before any flight word. No text of the item
-  names a creature.
+- A flight bar may be a live run that reads state, track and speed; a smoothness verdict from stills is not evidence.
+- Never file a live-flight bar that only a screenshot hunt could close.
+- The proof-line lint (`rimflow/proof_lint.py`) no longer refuses a proof line for flyer words.
 
 ## Write it so Lightspeed can run it
 
@@ -493,7 +490,7 @@ proof is written for Lightspeed:
 - Use no `$`-built commands.
 - Keep a criterion ≤160 chars, or put the full text in the prose.
 - Validate the site first, and give a named UNMEASURED reason.
-- Read flyers as state only.
+- Read a flyer's flight as state (airborne state, track, speed): stills do not show animation smoothness.
 - Declare the smallest tier (the smallest mod-list tier that holds the mod).
 - `hot_reload_defs` is not a speed path.
 

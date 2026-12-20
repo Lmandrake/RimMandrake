@@ -21,7 +21,7 @@
 | topic | full text |
 |---|---|
 | biome, roster, sea and naming-tier rulings | `design/RimMandrake/biome_rulings.md` |
-| who decides: Conductor authority, the six acts, delegated classes, cards, Evidence-for-Ask, ledger authority fields, judge protocol, daily digest | `design/RimMandrake/delegation_policy.md` |
+| who decides: Conductor authority, the five acts, delegated classes, cards, Evidence-for-Ask, ledger authority fields, judge protocol, daily digest | `design/RimMandrake/delegation_policy.md` |
 | north star, LLM transport, pits, git, code review, art, bridge, savegame options, pipeline, judges, spend, tests | `design/RimMandrake/standing_rulings.md` |
 | measurements and the user's quoted words | `design/RimMandrake/CLAUDE.history.md` |
 | instruments that return a confident wrong number | `infrastructure/state/facts/instrument_traps.md` |
@@ -63,9 +63,9 @@ These rules apply in every session, whatever the work.
 
 - Fix false statements in any seat's files on sight, and delete wrong material outright rather than annotating it. Full text: `infrastructure/agents/CHARTER.md` §Correctness outranks seat ownership.
 
-### Only six acts stay with the user; the Conductor may do the rest, mindfully
+### Only five acts stay with the user; the Conductor may do the rest, mindfully
 
-- Agents decide every call outside the user's six acts inside standing rulings, and the Conductor may decide all other calls mindfully (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`), logging every delegated call for the daily digest. Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.
+- Agents decide every call outside the user's five acts inside standing rulings, and the Conductor may decide all other calls mindfully (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`), logging every delegated call for the daily digest. Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.
 
 ### A ban he states is a Temporary Stop
 
@@ -223,7 +223,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### No faction work starts until the user says so; the Deep Desert Tribes mod is held
 
-- Starting faction work stays the user's (`PyrelandsMechanics` is held with no design pass; park faction tickets with `rimflow block <ID> --kind owner`). Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning and `design/RimMandrake/delegation_policy.md` §2.6.
+- Starting faction work stays the user's (`PyrelandsMechanics` is held with no design pass; park faction tickets with `rimflow block <ID> --kind owner`). Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning and `design/RimMandrake/delegation_policy.md` §2.5.
 
 ### Biomes, rosters and seas
 
@@ -263,7 +263,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### If it flies in the fiction, it flies in the game
 
-- Give touched flyers real flight (`MaxFlightTime`, directional flip-book) verified via `Pawn_FlightTracker`; live flight tests stay human-only (`design/RimMandrake/delegation_policy.md` §2.1). Full text: `design/RimMandrake/standing_rulings.md` §If it flies in the fiction, it flies in the game.
+- Give touched flyers real flight (`MaxFlightTime`, directional flip-book) verified via `Pawn_FlightTracker`; an agent may run a live flight test, but flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness. Full text: `design/RimMandrake/standing_rulings.md` §If it flies in the fiction, it flies in the game.
 
 ### Draw order
 

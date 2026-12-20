@@ -57,10 +57,10 @@ def test_pure():
           % (ref or why))
     check(td("FOUNDRY", "BENCH", 46 * 60, False, None)[1] is None, "control: a stale seat hold is still takeable")
     g = cli._delegated_gate
-    check("OWNER" in (g("OWNER", "BENCH", 99_999, "deploy", False)[1] or ""), "delegated, no verdict -> refused")
-    ev, ref = g("OWNER", "BENCH", 99_999, "deploy", False, owner=(True, "quiet 20+ min"))
+    check("OWNER" in (g("OWNER", "BENCH", 99_999)[1] or ""), "delegated, no verdict -> refused")
+    ev, ref = g("OWNER", "BENCH", 99_999, owner=(True, "quiet 20+ min"))
     check(ev and not ref and ev["why"].startswith("delegated:"), "delegated, quiet verdict -> allowed (%s)" % (ev or ref))
-    check(g("OWNER", "BENCH", 99_999, "fly the flyer", False, owner=(True, "q"))[1], "quiet OWNER hold, flight -> refused")
+    check(g("OWNER", "BENCH", 99_999, owner=(True, "q"))[1] is None, "quiet OWNER hold, a flyer's flight purpose is no refusal (no flight gate)")
     now = 2_000_000_000
     ok, txt = OI.verdict({"chat prompt": now - 600, "OWNER ledger event": now - 7200}, [], now=now)
     check(not ok and OI.iso(now - 600) in txt and "chat prompt" in txt and OI.iso(now - 600 + OI.window_seconds()) in txt,

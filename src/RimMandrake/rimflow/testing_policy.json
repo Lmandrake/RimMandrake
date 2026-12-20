@@ -147,13 +147,6 @@
    "provenance": "D",
    "signal": "re-measure, do not tune"
   },
-  "live.flyer_flight_without_owner": {
-   "value": false,
-   "unit": "bool",
-   "why": "\"do not do live testing of flyers without a human present. It doesn't work.\"",
-   "provenance": "O",
-   "signal": "owner only"
-  },
   "ops.deadman_period_min": {
    "value": 10,
    "unit": "minutes (rm-deadman.timer)",

@@ -197,7 +197,7 @@ after the gate passes. Use a scoped run (`--scope changed-functions --since SHA`
 - **Helps:** C# behaviour, tick paths (`Plant` ticks only `TickLong`), patches that silently match nothing.
 - **Hurts:** a cold load on the full list (`live.cold_load_full_list_min` 15 [D], MEASURED 2026-09-07) used to
   test something a 22-s minimal list or a ~90-s quicktest would answer.
-- **Never:** live flight of a flyer without the owner present (`live.flyer_flight_without_owner` false [O]).
+- **Warning:** flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness (the Pyrelands hawk run); a live flight test is allowed.
 - **It was a mistake when:** the row came back UNMEASURED or failed because of the harness or the site rather
   than the mod; or a RimSage, `measure` or quicktest answer existed.
 - **Yield:** UNMEASURED per proof. There is no ledger of proof runs against the findings they produced.

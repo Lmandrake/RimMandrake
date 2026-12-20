@@ -51,10 +51,12 @@
 - `holds_together` is `argued` (say it), `measured` (cite it) or `unknown` (name the `## ` heading of `models.md` that would settle it).
 - A bar that must re-pass after a renormalization or a new art variant is not a bar. Say the experience instead: "nothing in this biome feeds a forager", "the Doublemaw outruns a colonist".
 - Run in-game bars on the home biome. A bar that needs worldgen is refused.
-- Read a flyer's flight from `Pawn_FlightTracker` state. Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human. Say so in `sees`.
+- Read a flyer's flight from `Pawn_FlightTracker` state. A live flight test is allowed, but flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness (the Pyrelands hawk run). Say which you used in `sees`.
 - To turn what the user says on looking into a bar, use `designer_examples.md` (the quotation table). A remark such as "Looks ridiculous" alone is not a bar. Write your candidate `says` and a reject picture, and let the user correct them.
 - Keep the scope the user gave the remark.
 - Inherit the floor by hash. Never copy the floor. State only where this mod differs, in `floor_off`, with the user's words.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## floor.json: per-line applicability
 
@@ -99,4 +101,6 @@
 - Stop when every built or in-scope inventory capability is covered. A capability is covered when a showcase exercises it, or when `coverage_rest` names its cheaper scene or leaf check.
 - Run `designer_stage.py showcases <dir>` before `done`.
 - Orthogonality (the rule of very different functionality) only chooses showcases. It deletes nothing: every interaction check and the whole bar stay.
-- Cite a Conductor instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, never as the user's quotation. The rules are in `designer.md`. For who may decide, read CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest.
+- Cite a Conductor instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, never as the user's quotation. The rules are in `designer.md`. For who may decide, read CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

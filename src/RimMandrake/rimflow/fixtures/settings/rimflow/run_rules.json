@@ -8,9 +8,8 @@
   "pilot_after_live_fails": 2,
   "model": "opus",
   "seat": "BENCH",
-  "_live": "The live tier's proof rules (proof_lint.live_rules over proof_lint.DEFAULTS). flyer_re refuses any run naming flight (standing ruling). forbid_re refuses a proof that would load, restart, swap or mutate the game. Seconds: proof_max_s for the proof, plan_max_s for deploy_custom_mods.py's plan, gate_plan_max_s for a gate's plan.",
+  "_live": "The live tier's proof rules (proof_lint.live_rules over proof_lint.DEFAULTS). forbid_re refuses a proof that would load, restart, swap or mutate the game. Seconds: proof_max_s for the proof, plan_max_s for deploy_custom_mods.py's plan, gate_plan_max_s for a gate's plan.",
   "live": {
-    "flyer_re": "\\b(fly|flies|flying|flyers?|flight|wings?|airborne|takes? off|take-off)\\b",
     "forbid_re": "modlist_swap|modcheck\\s+run|deploy_custom_mods\\.py\\b.*--apply|(^|[\\s/;&|()])game\\s+(UP|DOWN|DEPLOYING|LOADING)\\b|stop_game|launch_game|load_game|execute_debug_action|--yes-i-know-this-is-live",
     "proof_max_s": 600,
     "plan_max_s": 500,

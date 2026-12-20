@@ -36,7 +36,9 @@
 - To learn how the restart works in code, read `src/RimMandrake/rimflow/roles/conductor_restart.md`.
 - For this repo's seat-to-rung mapping, read `infrastructure/agents/Agent_Policy.md`. It points on to the fleet ladder.
 - Authority: `CLAUDE.md` §The Conductor speaks with the user's authority.
-- Six acts stay with the user. The Conductor may do everything else with evidence. The list is in `CLAUDE.md` §Only six acts stay with the user.
+- Five acts stay with the user. The Conductor may do everything else with evidence. The list is in `CLAUDE.md` §Only five acts stay with the user.
 - A worker logs an act done on a Conductor instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. The worker puts the Conductor's text in `--why`.
 - Type CONDUCTOR wherever a seat is asked for. The seat key of the window is still BENCH, a read alias only: never type BENCH as a seat.
 - Activation of the duties: `design/RimMandrake/role_responsibilities_2026-10-26.md` Part 4.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

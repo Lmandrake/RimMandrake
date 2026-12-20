@@ -75,7 +75,7 @@ reason to counter it** (none identified yet). FireHawk's own v1 art hit two fail
 - The user calls the vanilla Chicken a bird that "satisfies the requirements perfectly". Its head moves 0 px across all
   8 frames of all three facings. Its wings and much of its torso are redrawn from frame to frame.
 - **Hold the torso still.** Whether a torso may change as the Chicken's does is a looser bar. The user rules on it, or
-  the Conductor may by a mindful act (root `CLAUDE.md`, "Only six acts stay his"). No ruling allows it now.
+  the Conductor may by a mindful act (root `CLAUDE.md`, "Only five acts stay his"). No ruling allows it now.
 
 ### Cut-out flip-books: what `flyer_cutout.py` can get wrong
 
@@ -171,9 +171,9 @@ size. Count what the judge catches, never what the judge passes.
 
 A screenshot of the animal as it stands still proves nothing about whether it flies.
 
-**Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.**
+**A live flight test is allowed.** Flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness (the Pyrelands hawk run).
 
-- Verify by a deterministic state read of `Pawn_FlightTracker`. Leave the look to a joint session.
+- Verify by a state read of `Pawn_FlightTracker`. Judge the look of the motion from the flip-book stills and, for smoothness, the user's eye.
 - In that joint session, spawn a batch, not one. Read "single spawned pawn is not a sample" in `rimworld-debug-testing`.
 - For a flier specifically, `flightStartChanceOnJobStart` makes a lone pawn unlikely to fly at all in any one observation
   window. Spawn ~20 faction-`none` and let the odds work (the user's ruling 2026-09-25).

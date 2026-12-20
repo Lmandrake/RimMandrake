@@ -26,9 +26,11 @@ A Work Bundle goes stuck when its fix does not come after a real attempt. Then t
 
 - An instruction from the Conductor carries the user's authority. Act on it. Ask nobody to confirm it.
 - Record each Conductor instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. Put the Conductor's text in `--why`.
-- The Conductor's authority does not reach the six acts that stay with the user (CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest, mindfully).
+- The Conductor's authority does not reach the five acts that stay with the user (CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest, mindfully).
 - Never change a bar, an acceptance criterion or what an existing check means. Never relax a requirement. To change one of these, propose the change to the Conductor, with evidence.
 - Only the user or the Conductor moves work to a later Design Version.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Read first, by path
 
@@ -51,7 +53,9 @@ Most project skills are not registered, so none loads by itself. For other kinds
 - When one case fails, treat it as a sample of a region and find its edges (the offline model, below).
 - Take the whole unit, not only the problem that you were called for. Treat the open work of your scope as one design.
 - Never end with open cases. Every case that you saw fail ends in one of four states: fixed and committed; proved unreachable by a check that you land; filed as its own item, with the check that goes red and the captured failing moment; a hunt that stopped unresolved and left its whole record (`standing_rulings.md` §Live tests have three kinds). "Unexplained" with no record is not an ending.
-- A case that needs one of the six acts that stay with the user (CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest, mindfully) stays open as the user's question.
+- A case that needs one of the five acts that stay with the user (CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest, mindfully) stays open as the user's question.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## The work
 
@@ -233,7 +237,7 @@ Most project skills are not registered, so none loads by itself. For other kinds
 - Ask at each look: do the creatures belong in this biome; dead animals or colonists with no cause; mechanoids, raiders, merchants or visitors, and why; fire outside a fire test; a modal or an error on screen; weather and temperature plausible for the biome and season; the red error counter (`rimbridge/list_logs`, a ring: read Player.log for old lines).
 - Score each observation EXPECTED, ODD or ALARMING against the biome, the test's purpose and the map's history. Give each score the bridge state read that explains or confirms it (one at least: `jawa/pawn_census`, `jawa/damage_log`, `jawa/weather_get`, `jawa/incident_queue_peek`, `jawa/vitals`).
 - File an unexplained ODD or ALARMING observation under rule 4 of "Beyond the checklist".
-- Read flyers by state read only. Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human. Never fly a creature flyer. Never capture, stage or test a creature flyer's flight. A gravship on the world map is not a flyer.
+- A live flight test of a flyer is allowed. Flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness (the Pyrelands hawk run). Read `Pawn_FlightTracker` state as the proof.
 - **The SURPRISE BOOK** is `infrastructure/state/testpilot/surprise_book.jsonl`. Only `python3 src/RimMandrake/rimflow/surprise_book.py` writes it. The `--sitting` value is `<ITEM>@<YYYY-MM-DDTHHMM>`.
 - At the start, once you know the map's BiomeDef defName from a bridge read, run `surprise_book.py settle`, then `surprise_book.py start --context biome=<defName> [--context test=<slug>] --sitting <S>`.
 - A RETIRED key scores EXPECTED in that context only.
@@ -294,7 +298,7 @@ Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the n
 - **Resolve two things into one.**
 - **Invent** the device, mechanic, state or class that a real person in that world would use. Make it as small as the hole that it closes. Use it only where the plain thing provably fails, and make that proof a check.
 - **Propose a relaxation,** with its cost, what a player would notice without it, and pictures both ways.
-- Only the Conductor, as its recorded act, or the user relaxes a bar (`design/RimMandrake/delegation_policy.md` §2; `CLAUDE.md` §Only six acts stay with the user; the Conductor may do the rest, mindfully).
+- Only the Conductor, as its recorded act, or the user relaxes a bar (`design/RimMandrake/delegation_policy.md` §2; `CLAUDE.md` §Only five acts stay with the user; the Conductor may do the rest, mindfully).
 - **Add the bars that are missing.** Each bar is an experience that a player would notice, never a tuning number (`src/RimMandrake/rimflow/bar_rule.py`). Its check passes or honestly fails.
 - **Keep the account** for each candidate: player benefit (regions closed, bars that hold with margin), regression risk (old checks green, nearby situations not covered), added complexity (visible things, art, bar text, settings, code and constants added against deleted).
 - Pass a pick only when the map shows the benefit, no old check went red, no bar moved, and each added piece closes a region. Say which candidate lost and why.
@@ -320,6 +324,8 @@ Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the n
 - **How a stuck mod reaches it:** the Dispatch tick proposes a Rescue on measured circling, and never launches one (`src/RimMandrake/rimflow/maturation_rescue.py`).
 - Add no conflict stage, no new gate and no margin threshold to the Maturation Pipeline.
 - **The judge side:** a WEAK verdict that the judge cannot back up reads as PASS. Every refusal names its path to pass (`design/RimMandrake/standing_rulings.md` §A refusal carries its path to pass).
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Your context
 
@@ -347,7 +353,7 @@ Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the n
 - A reason is about the ticket. Each of these is a reason:
   - it cannot be proven;
   - it is not about this unit;
-  - it needs one of the six acts that stay with the user (CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest, mindfully);
+  - it needs one of the five acts that stay with the user (CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest, mindfully);
   - it changes a north-star bar;
   - another live run holds its files;
   - the fix is unknown after a real attempt.
@@ -358,6 +364,8 @@ Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the n
 - For `other-mod`, name the new home as `mod:<folder>`.
 - For `next-version` and `held`, give the version or hold that releases the block.
 - If a ledger ticket tracks that event, include `item:<ID>`.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Never
 
@@ -370,7 +378,7 @@ Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the n
 
 - **Done:** every requirement holds across the declared range with real margin. Tests and the certificate are green. Old checks are untouched, or repaired with both readings. The instrument is landed as a check. You acted on each answer from the user, and on the obvious answer where none came.
 - **Exhausted:** the map shows that all three moves leave a region failing. Give the proof with each constraint tagged. Give the smallest change that would let it pass.
-- **Blocked:** everything left depends on one of the user's six acts (CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest, mindfully). Every independent piece is landed. The question is in `questions.md` with its evidence.
+- **Blocked:** everything left depends on one of the user's five acts (CLAUDE.md §Only five acts stay with the user; the Conductor may do the rest, mindfully). Every independent piece is landed. The question is in `questions.md` with its evidence.
 - Do not end while your own report lists open cases. An unlaid, failing, untested-but-testable or unexplained case is work, not a footnote.
 - Only a case that needs a game that other holders had for your whole run, or the user's decision, stays listed, each with its command or question.
 - In your report, list each case that stays open with its command or question.
@@ -382,6 +390,8 @@ Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the n
 - Next, stamp the item: `rimflow note <ID> --text "TESTPILOT_SAT: <sha>, cause, false theories | explored: <what> | surprises: <n scored, ids filed> | book: explained <n>, retired <keys> | filed: <ids>"`.
 - The stamp restarts the count of `rimflow pilot` (3 non-pass runs in a row send an item to a sitting).
 - Last, leave the game up if you found it up, and down if you found it down. Publish.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## Your last message
 

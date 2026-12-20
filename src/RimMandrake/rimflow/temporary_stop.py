@@ -345,7 +345,7 @@ _STEP_THROUGH = ("the unfinished mods stop until the step-through sitting finds 
 _BIOME = ("CLAUDE.md §Biome mods on hold; Pyrelands is the only biome mod that advances "
           "(design/RimMandrake/standing_rulings.md §Owner hold)")
 _FACTION = ("CLAUDE.md §No faction work starts until the user says so; the Deep Desert Tribes mod is held "
-            "(design/RimMandrake/delegation_policy.md §2.6)")
+            "(design/RimMandrake/delegation_policy.md §2.5)")
 _DESIGN = "the mod needs an interactive design pass with the user (his words of 8:43 AM PST 2026-12-15)"
 MIGRATION = {
     **{"mod:%s" % m: {"standing": _BIOME} for m in ("Cauldron", "Contagion", "FeverWood", "GelatinousSlime",

@@ -191,7 +191,7 @@ def t_brief_carries_the_exploration_pass():
         b = R.brief(v, host)
         assert b.index("Read first") < b.index(R.EXPLORE) < b.index("End:"), "the item first, then explore, then end"
         for want in ("never a reload", "HARNESS / SITE is a full result", "Neighbour expectations", "swim",
-                     "EXPECTATION", "search src/", "~%d new items" % R.EXPLORE_MAX_FILED, "no flyer flight",
+                     "EXPECTATION", "search src/", "~%d new items" % R.EXPLORE_MAX_FILED, "no fullscreen or focus",
                      "explored: <what> | surprises: <n scored, ids filed> | book: explained <n>, retired <keys>",
                      "| filed: <ids>"):
             assert want in b, "%s brief lacks %r" % (host, want)
@@ -212,7 +212,7 @@ def t_brief_makes_measuring_surprise_the_core_job():
                      "belong in this biome", "no cause", "merchants", "fire outside a fire test", "modal",
                      "weather and temperature", "red error counter", "EXPECTED / ODD / ALARMING",
                      "bridge state read that explains or confirms it (one at least", "biome, the test's purpose and the map's history",
-                     "Do not attempt automated pawn flight testing", "state-read only",
+                     "may be tested live", "hard to capture",
                      "surprises: <n scored, ids filed>"):
             assert want in b, "%s brief lacks %r" % (host, want)
 
@@ -227,8 +227,8 @@ def t_agent_file_carries_measuring_surprise():
                  "system_screenshot.py", "EXPECTED, ODD or ALARMING", "bridge state read that explains or confirms it",
                  "after every experiment;", "at least every ~10 minutes.", "`jawa/vitals action=arm`",
                  "capture, BEFORE any `jawa/clear_ui`", "1500 px or less", "Never take focus or fullscreen",
-                 "rule 4 of \"Beyond the checklist\"", "Never capture, stage or test a creature flyer's flight",
-                 "Do not attempt automated pawn flight testing", "surprises: <n scored, ids filed>"):
+                 "rule 4 of \"Beyond the checklist\"", "A live flight test of a flyer is allowed",
+                 "hard to capture", "surprises: <n scored, ids filed>"):
         assert want in a, "roles/builder.md lacks %r" % want
 
 

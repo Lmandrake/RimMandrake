@@ -28,12 +28,6 @@ FINAL = "GREEN-FULL"
 FULL_LIST = os.path.join(BOOKS, "infrastructure", "state", "modlists", "ModsConfig.FULL.LATEST.xml")
 TESTABLE = ("built", "validated")
 DEFAULTS = {
-    "flyer_re": r"\b(fly|flies|flying|flyers?|flight|wings?|airborne|takes? off|take-off)\b",
-    # A vehicle's flight is no flyer's (SEABED_DESCENT_ASCENT_1, "Gravship flies..."; flyer_word). The creature words never
-    # excuse: the standing ruling is about Pawn_FlightTracker creatures, and a doubt stays refused.
-    "vehicle_re": r"\b(grav-?ships?|star-?ships?|space-?ships?|ships?|shuttles?|transport pods?|drop pods?)\b",
-    "creature_re": r"\b(flyers?|fliers?|wings?|creatures?|animals?|birds?|insects?|bats?|mynocks?)\b"
-                   r"|MaxFlightTime|FlightTracker|flyingAnimation",
     "forbid_re": r"modlist_swap|modcheck\s+run|deploy_custom_mods\.py\b.*--apply|(^|[\s/;&|()])game\s+(UP|DOWN|DEPLOYING|LOADING)\b"
                  r"|stop_game|launch_game|load_game|execute_debug_action|--yes-i-know-this-is-live",
     "proof_max_s": 600,
@@ -180,30 +174,6 @@ def owed(item, criterion):
     return level, crit[criterion].get("text") or ""
 
 
-def vehicle_item(lr, title, *texts):
-    """True when the item is about a vehicle's flight: its title's subject is the vehicle (named before any flight word, so
-    "Mynock flies around the gravship" is not one) and no text of the item names a creature. Pure."""
-    t = title or ""
-    v = re.search(lr["vehicle_re"], t, re.I)
-    if not v:
-        return False
-    f = re.search(lr["flyer_re"], t, re.I)
-    if f and f.start() < v.start():
-        return False
-    return not any(re.search(lr["creature_re"], s or "", re.I) for s in (t,) + texts)
-
-
-def flyer_word(lr, title, *texts):
-    """-> (which text, the flight word) when the item names a flyer's flight, or None. texts: (what, text) pairs. Pure."""
-    if vehicle_item(lr, title, *[s for _, s in texts]):
-        return None
-    for what, s in (("title", title),) + texts:
-        m = re.search(lr["flyer_re"], s or "", re.I)
-        if m:
-            return what, m.group(0)
-    return None
-
-
 # `$(wslpath -w <literal path>)`: the one expansion a gate can still read, for its output is that path's Windows spelling.
 # LIVE_RUNS_FIX_MOSTLY_MEASURE_NOTHING: all 17 '$' refusals since 7c16acb1 were this idiom. The path holds no quote, space,
 # `$`, backtick, glob, brace or shell operator and never starts with `-` (an option: wslpath prints nothing), and the
@@ -244,9 +214,6 @@ OWNER_LEDGER = re.compile(r"\bOWNER\.jsonl\b")
 
 def refused_proof(lr, title, text, proof):
     """-> why this run may not happen on the live game, or None."""
-    hit = flyer_word(lr, title, ("criterion", text), ("proof", proof))
-    if hit:
-        return "flyer: the %s names %r; a flyer's flight is never live-tested (standing ruling)" % hit
     if OWNER_LEDGER.search(proof or ""):
         return ("owner act: the proof reads his ledger (OWNER.jsonl), not the running game, so every live round fails "
                 "it until he acts (OPS_CHURN_DIAGNOSE_WATER_PPCC_FKGE); the game lane skips such a clause (owner_look) and "
@@ -487,7 +454,7 @@ def lint_lines(lr, title, lines, has=None, texts=None):
     """The offline half of what the live lane would refuse, for every proof line of an item, asked where the line is
     written (rimflow file / implemented / close, `finish`, the game phase's preflight). lines: {cid: proof};
     texts: {cid: whole criterion text} where known; has: a file test on the tree the line runs in (None: no script
-    check). -> [(cid, why)]; a flyer's or his own look's line is named too (the caller decides whether it refuses)."""
+    check). -> [(cid, why)]; his own look's line is named too (the caller decides whether it refuses)."""
     out = []
     for cid in sorted(lines):
         proof = lines[cid]
@@ -623,8 +590,7 @@ def stale_build(fx, sha, item_id=None):
 def preflight(fx, lr, item_id, lines, sites=None):
     """What a live run of each line would refuse whatever the game does, asked before any game slot is spent
     (LIVE_CUT_CRITERION_ENFORCE_AT_IMPLEMENT, LIVE_STALE_HARDEN_CAUGHT_BEFORE_SLOT). lines: {criterion: proof line}.
-    -> [{"cid", "why", "fp", "kind"}]: kind "refused" (owed() or a proof/site refusal; a flyer is left to the game
-    phase's own put-down) or "stale" (STALE, once for the build, cid None). A criterion no longer owed is skipped."""
+    -> [{"cid", "why", "fp", "kind"}]: kind "refused" (owed() or a proof/site refusal) or "stale" (STALE, once for the build, cid None). A criterion no longer owed is skipped."""
     item = fx.item(item_id)
     out = []
     crit = {c["id"]: c for c in (item or {}).get("criteria") or []}
@@ -642,7 +608,7 @@ def preflight(fx, lr, item_id, lines, sites=None):
             # absent from the tree it runs in AND from the build: a books tree behind the build is a lag, not a defect
             why = missing_scripts(lines[cid], lambda rel: fx.has_file(rel) or bool(
                 item.get("built_sha") and fx.has_file(rel, item["built_sha"])))
-        if why and not why.startswith("flyer:"):
+        if why:
             out.append({"cid": cid, "why": why, "fp": fingerprint(cid, why, lines[cid], text), "kind": "refused"})
     if item and item.get("built_sha"):
         try:

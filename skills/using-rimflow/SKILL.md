@@ -73,7 +73,7 @@ rimflow seat {ready,busy,idle} [--reason R] [--item ID] [--note NOTE]
              announce what this seat is doing; --note is what a handoff reads
 
 rimflow bridge {take,release,who,give,idle} [to] [--for PURPOSE] [--force]
-             [--idle-ok] [--flyer] [--host HOST] [--mine] [--despite-hold WHY]
+             [--idle-ok] [--host HOST] [--mine] [--despite-hold WHY]
              `who` only reads; `idle` reports whether a take with --idle-ok would succeed, and takes
              nothing; `take`/`release`/`give` write the ledger. --force takes it from an awake other
              window (recorded). `give` is the user's switch, for ArchBig only.
@@ -360,7 +360,7 @@ There are several games. Each game has its own lock, and one holder at a time:
     to any seat; the user's answer to a question card. The take of the user's hold starts the clock too. An
     event that an agent relays for the user does not count.
   - An unmeasured signal refuses (`rimflow/owner_interaction.py`).
-  - Only the Conductor window may cut the user's hold sooner, and never for a flyer's flight. The flags of that act are in
+  - Only the Conductor window may cut the user's hold sooner. The flags of that act are in
     CLAUDE.md "The bridge is passed through one file".
 - Nothing announces a release. Run `game_lock.py query all` again, or take another free game.
 

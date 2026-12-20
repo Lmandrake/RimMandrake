@@ -85,10 +85,10 @@ with tempfile.TemporaryDirectory() as tmp:
 # takes his words (--owner-said, --said, a HIS_WORDS metavar) must offer --per-ruling beside it, and a refusal that
 # demands his words must name the route. EXEMPT is the only way out, each with the reason it is not a gate.
 EXEMPT = {
-    "src/RimMandrake/rimflow/maturation.py": "owner-pass records his pass at his walk, one of his six acts. "
+    "src/RimMandrake/rimflow/maturation.py": "owner-pass records his pass at his walk, one of his five acts. "
                                             "The Conductor can cite or transcribe it.",
-    "src/RimMandrake/Utils/look_notes.py": "`pin --said` records his pass at his walk, one of his six acts "
-                                           "(CLAUDE.md §Only six acts stay his); the Conductor cannot give that pass",
+    "src/RimMandrake/Utils/look_notes.py": "`pin --said` records his pass at his walk, one of his five acts "
+                                           "(CLAUDE.md §Only five acts stay his); the Conductor cannot give that pass",
     "src/RimMandrake/rimflow/red_dispatch.py": "builder_start only excludes OWNER start events from a builder count; it grants nothing",
     "src/RimMandrake/rimflow/held_idle.py": "_kind only labels a game his (HIS) in a read-only report of held games; "
                                            "it refuses and grants nothing",
@@ -97,8 +97,6 @@ EXEMPT = {
     "src/RimMandrake/Utils/art/facing_scale_lint.py": "--owner-said is optional; without it the install runs under a "
                                                       "script reason, nothing is refused",
     "src/RimMandrake/Utils/art/sheet_to_artifact.py": "the demand is about a question's wording, not an authority",
-    "src/RimMandrake/Utils/modcheck/l1_donor_off_round.py": "--owner-present states he is physically there for a flyer "
-                                                            "test (never without him); a fact, not an authority",
     # hold and allow-design take his words alone; lift takes his words or the Conductor's own route,
     # --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE (owner, by card 2026-11-19)
     "src/RimMandrake/rimflow/mod_owner_hold.py": "OWNER ONLY for hold and allow-design (owner 2026-11-16, \"And stop "
@@ -343,8 +341,6 @@ OWNER_ONLY = {
     "src/RimMandrake/rimflow/host_guard.py": "OWNER bridge hold 45-min rule (owner by card 2026-10-30)",
     "src/RimMandrake/rimflow/game_lock.py": "reads his OWNER bridge hold as exit 3 and leaves its 45-min rule to "
                                             "host_guard (owner by card 2026-10-30); the Conductor's cut is cli.py's",
-    "src/RimMandrake/rimflow/game_wait.py": "_flight_refusal: a flyer's live flight test is one of his six acts, run by "
-                                            "a human (delegation_policy.md §2.1); moved here from game_lock (3b16ee8ca5)",
     "src/RimMandrake/Utils/fake_two_games.py": "a test fixture that plants an OWNER lock, authorizes nothing",
     "src/RimMandrake/Utils/finish.py": "refuses OWNER as the seat that lands and closes: the command records an agent "
                                        "seat; it gates no act of his or of the Conductor, who has its own seat key",
