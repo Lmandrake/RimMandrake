@@ -17511,3 +17511,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_TIMER_REPAIR_PRXC_XKGA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-20T15:04:51Z","tsn":1797779091889265485}
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-20T15:18:24Z","tsn":1797779904116812661}
 {"seat":"RUNNER","event":"note","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","text":"ops_watch: cleared at 2026-12-20T15:24:06Z (disk.rimworld_version_off now 0)","ts":"2026-12-20T15:24:22Z","tsn":1797780262397024287}
+{"seat":"RUNNER","event":"note","id":"OPS_TIMER_REPAIR_PRXC_XKGA","text":"ops_watch: cleared at 2026-12-20T15:45:45Z (timers.failed_units now 0)","ts":"2026-12-20T15:45:54Z","tsn":1797781554232343079}
