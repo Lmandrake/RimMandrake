@@ -1,0 +1,96 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-27-1714-62f528dc",
+ "record_path": "conversations/2026-11-27-1714-62f528dc.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T12:01:02-0800",
+   "seconds": 902.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "12acf5dd23558149edbfe589ec9988ee3b8e6d59cbbb863dd5431e05072fa498",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A restore of a setting whose first read failed would write the string \\\"None\\\".\", \"line\": 51},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Selftest:** it passes, 44 of 44.\", \"line\": 48}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 90,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Fresh review of wind-burn fix\",\n    \"Offline model stress testing\",\n    \"Lane-depth and fire-life limits\",\n    \"Review publication and item closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written brief directing a detached helper to RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fresh read of `wind_burn_live.py` and `selftest_pyrelands_wind_burn_rows.py` found nothing significant, and both files are marked clean.\",\n      \"line\": 46\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Nits left alone:** I didn't touch the two files, so these are only noted here and I filed no polish line.\",\n      \"line\": 50\n    }\n  ],\n  \"project_state\": \"The wind-burn fix passed independent review, all 44 selftests and additional model probes; its clean status was published and the review item closed, with two minor issues left unchanged.\"\n}",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "853a90dba88b6181515517762ca7ef00f6c39f74d0f74040b686c8172e212060",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A restore of a setting whose first read failed would write the string \"None\".",
+    "line": 51
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Selftest:** it passes, 44 of 44.",
+    "line": 48
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fresh review of wind-burn fix",
+   "Offline model stress testing",
+   "Lane-depth and fire-life limits",
+   "Review publication and item closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written brief directing a detached helper to RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The fresh read of `wind_burn_live.py` and `selftest_pyrelands_wind_burn_rows.py` found nothing significant, and both files are marked clean.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "- **Nits left alone:** I didn't touch the two files, so these are only noted here and I filed no polish line.",
+    "line": 50
+   }
+  ],
+  "project_state": "The wind-burn fix passed independent review, all 44 selftests and additional model probes; its clean status was published and the review item closed, with two minor issues left unchanged."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T12:01:02-0800",
+ "seconds": 902.6,
+ "state": "good"
+}

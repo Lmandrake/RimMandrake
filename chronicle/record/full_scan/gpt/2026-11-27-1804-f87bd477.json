@@ -1,0 +1,96 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-27-1804-f87bd477",
+ "record_path": "conversations/2026-11-27-1804-f87bd477.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T12:15:59-0800",
+   "seconds": 896.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "bc027f99dbf50635c0b4959dad2f28f2e50e88b194e158c9cfa81d1d6c363224",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The code keeps every promise on its page, but one of those promises had no test; I added that test, so the file is now flagged.\", \"line\": 67},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"No test covered that path.\", \"line\": 74},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The whole selftest passes.\", \"line\": 74}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Fresh reader review\",\n    \"Pipeline admission checks\",\n    \"Missing refusal test\",\n    \"Review flagging and ticket closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written detached-helper instruction.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Tests pass; now reading the test file against the page's promises to check for an untested or broken promise.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"If the refusal had said \\\"not in the pipeline\\\" instead, every test would still have passed.\",\n      \"line\": 74\n    }\n  ],\n  \"project_state\": \"The pipeline admission fix passed review; a missing refusal-path test was added and validated, the changes were published, and the ticket was closed with the file flagged for weekly examination.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "417a6ebce27da1144f38b1b1fbf7c8afddcd8e555beb6f9d2f2a05820925d06a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The code keeps every promise on its page, but one of those promises had no test; I added that test, so the file is now flagged.",
+    "line": 67
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "No test covered that path.",
+    "line": 74
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The whole selftest passes.",
+    "line": 74
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fresh reader review",
+   "Pipeline admission checks",
+   "Missing refusal test",
+   "Review flagging and ticket closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written detached-helper instruction.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Tests pass; now reading the test file against the page's promises to check for an untested or broken promise.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "If the refusal had said \"not in the pipeline\" instead, every test would still have passed.",
+    "line": 74
+   }
+  ],
+  "project_state": "The pipeline admission fix passed review; a missing refusal-path test was added and validated, the changes were published, and the ticket was closed with the file flagged for weekly examination."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T12:15:59-0800",
+ "seconds": 896.9,
+ "state": "good"
+}

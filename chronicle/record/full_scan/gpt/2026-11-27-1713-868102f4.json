@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-27-1713-868102f4",
+ "record_path": "conversations/2026-11-27-1713-868102f4.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T11:45:59-0800",
+   "seconds": 894.5,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "5f047b59455573838777ff3ecf4f6b6303f73f07a0657c0afd08e36d6eccb398",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Resolved a polish.md merge conflict (kept both lines); finishing the rebase and publishing.\", \"line\": 73},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the spread can push a tuft past the edge of its 256 px image, and the edge cuts it off.\", \"line\": 96},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"`selftest_pyrelands_roofed_grass_live.py`: 93 checks, 0 failed.\", \"line\": 94}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Roofed grass withering\",\n    \"Art generator review\",\n    \"Regression checks\",\n    \"Fresh reader validation\",\n    \"Merge conflict resolution\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a launcher-written instruction directing a detached helper to its brief.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"No Problem found in the file so far; checking how to record a clean read.\", \"line\": 55},\n    {\"who\": \"agent\", \"text\": \"Resolved a polish.md merge conflict (kept both lines); finishing the rebase and publishing.\", \"line\": 73},\n    {\"who\": \"agent\", \"text\": \"`selftest_pyrelands_roofed_grass_live.py`: 93 checks, 0 failed.\", \"line\": 94}\n  ],\n  \"project_state\": \"The existing grass-withering art generator fix passed review and offline checks, its ticket was closed and published, and a minor clipping issue was recorded for polish without changing code.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "49464e610ea71a60475e4850329b19364a71ab770166922f31d97868c1fa5fef",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Resolved a polish.md merge conflict (kept both lines); finishing the rebase and publishing.",
+    "line": 73
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the spread can push a tuft past the edge of its 256 px image, and the edge cuts it off.",
+    "line": 96
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`selftest_pyrelands_roofed_grass_live.py`: 93 checks, 0 failed.",
+    "line": 94
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Roofed grass withering",
+   "Art generator review",
+   "Regression checks",
+   "Fresh reader validation",
+   "Merge conflict resolution"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a launcher-written instruction directing a detached helper to its brief.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "No Problem found in the file so far; checking how to record a clean read.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "Resolved a polish.md merge conflict (kept both lines); finishing the rebase and publishing.",
+    "line": 73
+   },
+   {
+    "who": "agent",
+    "text": "`selftest_pyrelands_roofed_grass_live.py`: 93 checks, 0 failed.",
+    "line": 94
+   }
+  ],
+  "project_state": "The existing grass-withering art generator fix passed review and offline checks, its ticket was closed and published, and a minor clipping issue was recorded for polish without changing code."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T11:45:59-0800",
+ "seconds": 894.5,
+ "state": "good"
+}
