@@ -1,0 +1,96 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-0422-ebf0d40d",
+ "record_path": "conversations/2026-11-26-0422-ebf0d40d.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T01:16:03-0800",
+   "seconds": 899.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "4ca495106b8d676b933be05e04b77c34e195c9e025b04bfafd2759ab7687349d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"the visit move and the game-only exit now carry the stage they were planned on.\",\n      \"line\": 203\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Red on the parent, with the exact production text. Now the fix in `maturation_autonomy.py`.\",\n      \"line\": 172\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The lint is right: an unreadable record would read as \\\"moved\\\". Fixing so only a readable record at another stage counts as moved.\",\n      \"line\": 185\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The fix is published at `8103cef8ae`, and I closed `RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_SEVEN` with that sha (ledger `430dbf4e38`).\",\n      \"line\": 200\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks pipeline race\",\n    \"Stale stage transitions\",\n    \"Refusal classification\",\n    \"Regression tests and publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole prompt is a launcher brief for a detached helper running outside any window.\",\n    \"line\": 59\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The lint is right: an unreadable record would read as \\\"moved\\\". Fixing so only a readable record at another stage counts as moved.\",\n      \"line\": 185\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Green: 16 of 16 in the walk-owes selftest, and 14 of 14 in the game-only-exit selftest. Publishing.\",\n      \"line\": 178\n    }\n  ],\n  \"project_state\": \"A pipeline race behind FlowWorks's refused transition was fixed, regression-tested, published and closed; an unrelated pre-existing selftest failure remained.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4c2840109a1a754ef83ce85e23d588071d85dcabb0bf16223ab9b7f556f16276",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "the visit move and the game-only exit now carry the stage they were planned on.",
+    "line": 203
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the parent, with the exact production text. Now the fix in `maturation_autonomy.py`.",
+    "line": 172
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The lint is right: an unreadable record would read as \"moved\". Fixing so only a readable record at another stage counts as moved.",
+    "line": 185
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The fix is published at `8103cef8ae`, and I closed `RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_SEVEN` with that sha (ledger `430dbf4e38`).",
+    "line": 200
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks pipeline race",
+   "Stale stage transitions",
+   "Refusal classification",
+   "Regression tests and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole prompt is a launcher brief for a detached helper running outside any window.",
+   "line": 59
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The lint is right: an unreadable record would read as \"moved\". Fixing so only a readable record at another stage counts as moved.",
+    "line": 185
+   },
+   {
+    "who": "agent",
+    "text": "Green: 16 of 16 in the walk-owes selftest, and 14 of 14 in the game-only-exit selftest. Publishing.",
+    "line": 178
+   }
+  ],
+  "project_state": "A pipeline race behind FlowWorks's refused transition was fixed, regression-tested, published and closed; an unrelated pre-existing selftest failure remained."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T01:16:03-0800",
+ "seconds": 899.6,
+ "state": "good"
+}

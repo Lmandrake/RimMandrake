@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-26-0437-2fc2bf7c",
+ "record_path": "conversations/2026-11-26-0437-2fc2bf7c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T01:31:07-0800",
+   "seconds": 904.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "7e97b217b503544d4d9d86a28c19a2e23a2a704e27d73ef5647e518623b81c17",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The land-on-pawn scene's bruise and like-pair rules were repaired twice in the sitting, because my first fix failed a real run.\",\n      \"line\": 1821\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"All 65 checks read PASS in their last run [measured], but the exit is **not met**, so the item is left open.\",\n      \"line\": 1812\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I confirmed blind cycle 2's \\\"exit met\\\" and moved ExplosiveKnockback 0.2.0 from the blind challenge to In-game acceptance (Stage 6).\",\n      \"line\": 521\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback live acceptance\",\n    \"Blind challenge certification\",\n    \"Proof scene repairs\",\n    \"Pipeline tooling fixes\",\n    \"Build identity and unresolved evidence\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both Lukas turns are program-generated launch or resumption briefs for detached agent work.\",\n    \"line\": 531\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both repaired checks reconfirmed red on each plant and green on the build. Now restamping the stale certificate run.\",\n      \"line\": 478\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The land-on-pawn scene's bruise and like-pair rules were repaired twice in the sitting, because my first fix failed a real run.\",\n      \"line\": 1821\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 65 checks read PASS in their last run [measured], but the exit is **not met**, so the item is left open.\",\n      \"line\": 1812\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback 0.2.0 advanced to live acceptance and reported 65 passing checks, but unresolved earlier runs, stale build matches and outstanding planted-fault checks kept the exit open.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b4bcdee186edf95f476075184eaa44e23ff2bc1f3188ebe5b8288e03f4e0c22a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The land-on-pawn scene's bruise and like-pair rules were repaired twice in the sitting, because my first fix failed a real run.",
+    "line": 1821
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "All 65 checks read PASS in their last run [measured], but the exit is **not met**, so the item is left open.",
+    "line": 1812
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I confirmed blind cycle 2's \"exit met\" and moved ExplosiveKnockback 0.2.0 from the blind challenge to In-game acceptance (Stage 6).",
+    "line": 521
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback live acceptance",
+   "Blind challenge certification",
+   "Proof scene repairs",
+   "Pipeline tooling fixes",
+   "Build identity and unresolved evidence"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-generated launch or resumption briefs for detached agent work.",
+   "line": 531
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both repaired checks reconfirmed red on each plant and green on the build. Now restamping the stale certificate run.",
+    "line": 478
+   },
+   {
+    "who": "agent",
+    "text": "The land-on-pawn scene's bruise and like-pair rules were repaired twice in the sitting, because my first fix failed a real run.",
+    "line": 1821
+   },
+   {
+    "who": "agent",
+    "text": "All 65 checks read PASS in their last run [measured], but the exit is **not met**, so the item is left open.",
+    "line": 1812
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.2.0 advanced to live acceptance and reported 65 passing checks, but unresolved earlier runs, stale build matches and outstanding planted-fault checks kept the exit open."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T01:31:07-0800",
+ "seconds": 904.1,
+ "state": "good"
+}
