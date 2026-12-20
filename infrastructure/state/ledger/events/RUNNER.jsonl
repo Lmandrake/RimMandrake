@@ -17361,3 +17361,7 @@
 {"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-20T01:48:26Z","tsn":1797731306938432420}
 {"seat":"RUNNER","event":"live","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-20T01:48:35Z","tsn":1797731315453181995}
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-20T01:48:43Z","tsn":1797731323456682855}
+{"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"broken","detail":"Ops alarm RIMWORLD_VERSION_OFF: games off the expected RimWorld version: Workshop mod lee.theforce.lightsaber (3466124712) on Archmagi, loaded by ArchBig, lost ","ts":"2026-12-20T01:50:31Z","tsn":1797731431096693876}
+{"seat":"RUNNER","event":"raise","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-20T01:50:42Z","tsn":1797731442781076207}
+{"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"broken","detail":"Ops alarm TIMER_FAILED: timers.failed_units = 1 failed user units (MEASURED), line > 0","ts":"2026-12-20T01:50:52Z","tsn":1797731452668314597}
+{"seat":"RUNNER","event":"raise","id":"OPS_TIMER_REPAIR_PRXC_XKGA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-20T01:51:02Z","tsn":1797731462157791909}
