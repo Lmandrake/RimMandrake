@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-28-0349-8faaf112",
+ "record_path": "conversations/2026-11-28-0349-8faaf112.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T13:15:58-0800",
+   "seconds": 899.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "a7ba15bc98771ad694835068d6612dfc48b58acb845cf2e95881a05a6c9e9309",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"I sorted all 22 open members of work bundle WB-mod-FlowWorks-20261128-020147 and fixed six faults, each test first.\", \"line\": 421},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Apparatus fault: the map was still initializing. Adding the same wait-for-Playing the other proofs use, then running again.\", \"line\": 343},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Review-map coverage is green (0 uncovered, was 44). Landing it.\", \"line\": 393}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 35,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks bug fixes\",\n    \"Ladder climbing and rescue\",\n    \"Liquid rules\",\n    \"Regression tests and coverage\",\n    \"Work bundle triage\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is an automated detached-helper launch prompt.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Fixing the bottle search to ask whether the pond can pay for this bottle, not for a whole 1000 L level (the thirst search already does this). Writing the check first.\", \"line\": 158},\n    {\"who\": \"agent\", \"text\": \"Review-map coverage is green (0 uncovered, was 44). Landing it.\", \"line\": 393},\n    {\"who\": \"agent\", \"text\": \"State landed (`6c6fb257ff`). Writing the LEFT OPEN note so the pipeline restarts the bundle for the 14 members left.\", \"line\": 414}\n  ],\n  \"project_state\": \"FlowWorks was undergoing a broad repair and verification pass, with fixes published, rescue behavior checked in-game, and 14 bundle members left for a later session.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2210729f4828a7a99d07ab0aa1219583838dbdd46398496d5544ed26ad38e9a7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I sorted all 22 open members of work bundle WB-mod-FlowWorks-20261128-020147 and fixed six faults, each test first.",
+    "line": 421
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Apparatus fault: the map was still initializing. Adding the same wait-for-Playing the other proofs use, then running again.",
+    "line": 343
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Review-map coverage is green (0 uncovered, was 44). Landing it.",
+    "line": 393
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 45,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks bug fixes",
+   "Ladder climbing and rescue",
+   "Liquid rules",
+   "Regression tests and coverage",
+   "Work bundle triage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is an automated detached-helper launch prompt.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fixing the bottle search to ask whether the pond can pay for this bottle, not for a whole 1000 L level (the thirst search already does this). Writing the check first.",
+    "line": 158
+   },
+   {
+    "who": "agent",
+    "text": "Review-map coverage is green (0 uncovered, was 44). Landing it.",
+    "line": 393
+   },
+   {
+    "who": "agent",
+    "text": "State landed (`6c6fb257ff`). Writing the LEFT OPEN note so the pipeline restarts the bundle for the 14 members left.",
+    "line": 414
+   }
+  ],
+  "project_state": "FlowWorks was undergoing a broad repair and verification pass, with fixes published, rescue behavior checked in-game, and 14 bundle members left for a later session."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T13:15:58-0800",
+ "seconds": 899.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-28-0605-15a61f6c",
+ "record_path": "conversations/2026-11-28-0605-15a61f6c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-20T13:31:02-0800",
+   "seconds": 904.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "4363b95d28e909e13766e5c35a4bac881db423dd57272f660dd56aa66d0024aa",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"I took the haul walk-back out of Explosive Knockback, as Mandrake's card of 2026-11-27 9:51 PM PST (\\\"Leave it for hauling\\\") asked. Offline tests and one live run on ArchSmall pass, and the item is closed at 69d37cea76.\", \"line\": 275},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The staged-deletion refusal is already a lesson, filed 2026-11-18. It has now happened again, so I'm looking at whether `./publish` can be fixed cheaply.\", \"line\": 233},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The `publish.py` fix landed (beaff2881a, 139 pipeline checks green). Filing its fresh reader and closing the item.\", \"line\": 268}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 30,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Explosive Knockback hauling behavior\",\n    \"Regression tests and fault planting\",\n    \"Live RimWorld scene validation\",\n    \"Publishing staged deletions\",\n    \"Task closure and review\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launcher-written instruction directing the detached helper to RM_BRIEF.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"PASS on ArchSmall, and with `rehaul=False`: the colonist walked away, which the old verdict would have failed. Recording the row.\", \"line\": 153},\n    {\"who\": \"agent\", \"text\": \"The staged-deletion refusal is already a lesson, filed 2026-11-18. It has now happened again, so I'm looking at whether `./publish` can be fixed cheaply.\", \"line\": 233},\n    {\"who\": \"agent\", \"text\": \"80/80 green with the new case. Checking `publish.py`'s promise page, then landing the fix on its own.\", \"line\": 259}\n  ],\n  \"project_state\": \"The haul walk-back revert and a publishing-tool fix were landed with passing offline checks and one live mod run, the task was closed, and fresh review and some live-test limitations remained.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c98e590141a2672264cf8598958067ecf63e7feaa0e6aa6e6efe2fcb7d7cbeb9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I took the haul walk-back out of Explosive Knockback, as Mandrake's card of 2026-11-27 9:51 PM PST (\"Leave it for hauling\") asked. Offline tests and one live run on ArchSmall pass, and the item is closed at 69d37cea76.",
+    "line": 275
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The staged-deletion refusal is already a lesson, filed 2026-11-18. It has now happened again, so I'm looking at whether `./publish` can be fixed cheaply.",
+    "line": 233
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The `publish.py` fix landed (beaff2881a, 139 pipeline checks green). Filing its fresh reader and closing the item.",
+    "line": 268
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 40,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback hauling behavior",
+   "Regression tests and fault planting",
+   "Live RimWorld scene validation",
+   "Publishing staged deletions",
+   "Task closure and review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launcher-written instruction directing the detached helper to RM_BRIEF.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "PASS on ArchSmall, and with `rehaul=False`: the colonist walked away, which the old verdict would have failed. Recording the row.",
+    "line": 153
+   },
+   {
+    "who": "agent",
+    "text": "The staged-deletion refusal is already a lesson, filed 2026-11-18. It has now happened again, so I'm looking at whether `./publish` can be fixed cheaply.",
+    "line": 233
+   },
+   {
+    "who": "agent",
+    "text": "80/80 green with the new case. Checking `publish.py`'s promise page, then landing the fix on its own.",
+    "line": 259
+   }
+  ],
+  "project_state": "The haul walk-back revert and a publishing-tool fix were landed with passing offline checks and one live mod run, the task was closed, and fresh review and some live-test limitations remained."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-20T13:31:02-0800",
+ "seconds": 904.0,
+ "state": "good"
+}
