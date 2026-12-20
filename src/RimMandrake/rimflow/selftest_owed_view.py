@@ -63,7 +63,11 @@ def t_a_passed_date_is_said():
 
 def t_the_first_line_says_the_count_even_when_the_lines_are_cut():
     many = [item("OWED_%03d" % n, kind="owed", wait_until=None, wait_reason=None) for n in range(60)]
-    out = O.view(world(*(many + [item("W_ONE")])), "BENCH", NOW)
+    wait = item("W_ONE")
+    alone = world(wait)
+    banner = O.banner(alone, "BENCH", NOW)
+    assert banner.endswith("1 wait names you") and banner == O.view(alone, "BENCH", NOW)[0], banner
+    out = O.view(world(*(many + [wait])), "BENCH", NOW)
     assert len(out) <= O.MAX_LINES and out[0].endswith("1 wait names you") and "--all" in out[-1], (len(out), out[0])
     empty = world(item("X", wait_until=None))
     assert O.banner(empty, "BENCH", NOW) == O.view(empty, "BENCH", NOW)[0] == "OWED 0 (actionable 0, waiting 0)"
