@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0026-0df41e17",
+ "record_path": "conversations/2026-12-05-0026-0df41e17.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:31:14-0800",
+   "seconds": 67.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6bc89e3300c261dcc9def14b679eedab98fc821cb796dcd9cab55039b3866ab6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"- **Breaks now:** 12 causes, all fixed in this run.\", \"line\": 502},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The mutants test was cut by the background time limit; I'm rerunning it under `waitalive`. First, the Archmagi `game_instance` result and the `game_hold_split_install` failure.\", \"line\": 175},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The census is done and the item is closed at `6840c88a8563`. Both red self-tests now pass, and no refusal in the code tells an agent to restore a 1.6 install [measured]. The page is `design/specs/2026-12-03-rimworld-1-7-move/residual_one_six_census.md`.\", \"line\": 499}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimWorld 1.7 migration census\",\n  \"Residual 1.6 tooling fixes\",\n  \"RimWorld.exe process name updates\",\n  \"Mod list version stamping\",\n  \"Self-tests and fresh reader verification\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The 1.7 game runs as `RimWorld.exe`, not `RimWorldWin64.exe`. Checking which process readers know only the old name.\",\n   \"line\": 285\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The lint on the real machine went from 838 unresolved / UNMEASURED to 6 unresolved, 891 ok [measured]. Next: register the new tests at the publish door, then write the census page.\",\n   \"line\": 404\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The census is done and the item is closed at `6840c88a8563`. Both red self-tests now pass, and no refusal in the code tells an agent to restore a 1.6 install [measured]. The page is `design/specs/2026-12-03-rimworld-1-7-move/residual_one_six_census.md`.\",\n   \"line\": 499\n  }\n ],\n \"project_state\": \"Most game installs (ArchBig and both SteveDesktop games) have moved to RimWorld 1.7 while the 135 mods still compile against 1.6, and an automated pipeline helper has audited and repaired residual 1.6 tooling assumptions pending user decisions on migrating the mods' reference version and metadata.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1a86b1035de35ac38b23112a8787c1cd8737adf33da41347e7c2e670e436355a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Breaks now:** 12 causes, all fixed in this run.",
+    "line": 502
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The mutants test was cut by the background time limit; I'm rerunning it under `waitalive`. First, the Archmagi `game_instance` result and the `game_hold_split_install` failure.",
+    "line": 175
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The census is done and the item is closed at `6840c88a8563`. Both red self-tests now pass, and no refusal in the code tells an agent to restore a 1.6 install [measured]. The page is `design/specs/2026-12-03-rimworld-1-7-move/residual_one_six_census.md`.",
+    "line": 499
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "RimWorld 1.7 migration census",
+   "Residual 1.6 tooling fixes",
+   "RimWorld.exe process name updates",
+   "Mod list version stamping",
+   "Self-tests and fresh reader verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The 1.7 game runs as `RimWorld.exe`, not `RimWorldWin64.exe`. Checking which process readers know only the old name.",
+    "line": 285
+   },
+   {
+    "who": "agent",
+    "text": "The lint on the real machine went from 838 unresolved / UNMEASURED to 6 unresolved, 891 ok [measured]. Next: register the new tests at the publish door, then write the census page.",
+    "line": 404
+   },
+   {
+    "who": "agent",
+    "text": "The census is done and the item is closed at `6840c88a8563`. Both red self-tests now pass, and no refusal in the code tells an agent to restore a 1.6 install [measured]. The page is `design/specs/2026-12-03-rimworld-1-7-move/residual_one_six_census.md`.",
+    "line": 499
+   }
+  ],
+  "project_state": "Most game installs (ArchBig and both SteveDesktop games) have moved to RimWorld 1.7 while the 135 mods still compile against 1.6, and an automated pipeline helper has audited and repaired residual 1.6 tooling assumptions pending user decisions on migrating the mods' reference version and metadata."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:31:14-0800",
+ "seconds": 67.3,
+ "state": "good"
+}

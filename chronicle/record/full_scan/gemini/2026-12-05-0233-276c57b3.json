@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0233-276c57b3",
+ "record_path": "conversations/2026-12-05-0233-276c57b3.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:35:16-0800",
+   "seconds": 105.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "93a2549941067574fed76d1d1485015fbc4a0370200f2dc6d83e3c87c8f4f8a3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 2, \"quote\": \"- Each bar gets an evidence contract that names the cheapest thing able to decide each clause: kernel proof, an engine witness or a visual judgment.\", \"line\": 710},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Both Conductor-rebuild workers are now finished and on origin/main; the plume ticket ended a second time without a fix, but for a pipeline reason that is now repaired.\", \"line\": 205},\n  \"despair_and_frustration\":   {\"level\": 2, \"quote\": \"Ok, this is crazy. You're literally never returning. I've typed many topics to you, and you never respond...\", \"line\": 485},\n  \"triumph_and_overcoming\":    {\"level\": 2, \"quote\": \"- **Fix, on main (`7621b0cb0d5c`):** smoke born in flame now rises out of the inflow. The three downwind probes read 2.25, 2.64 and 2.14, against 0.026, 0.065 and 0.010 before.\", \"line\": 658}\n },\n \"work_kind\": {\"design_and_inspiration\": 5, \"coding_and_implementation\": 15, \"testing_and_debugging\": 10,\n               \"pipeline\": 65, \"hardware\": 5, \"other\": 0},\n \"topics\": [\n  \"In-game acceptance pipeline grill\",\n  \"Fleet underutilization and stale pause\",\n  \"Ignition smoke fix and 1.7 testing\",\n  \"Gembug and Megapleura eye art picks\",\n  \"Graffiti pipeline preparation and hold\"\n ],\n \"presence\": {\"value\": \"user_by_phone\", \"evidence\": \"Send on phone format please.\", \"line\": 243},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Brilliant cut is awesome\", \"line\": 338},\n  {\"who\": \"user\", \"text\": \"go GRILL That part of the pipeline now. BEAT IT UP. Mutate it. Whateer you need to do to really get to the root of it. Call in CODEX. Call in different adversarial review... whatever it takes. Run experiments. Make new simulations. SOMETHING new, ok?\", \"line\": 531},\n  {\"who\": \"agent\", \"text\": \"**Codex's one-sentence finding:** Stage 6 spent much of the day establishing that its experiments were valid and replacing evidence its own machinery had disqualified. It judges that the records support this more strongly than \\\"the mod needed repeated small improvements.\\\"\", \"line\": 700}\n ],\n \"project_state\": \"The project is pushing Ignition through RimWorld 1.7 in-game acceptance with its smoke-inflow bug fixed, landing Lantern Deeps creature art updates, and preparing Graffiti to advance beside it, while aggressively auditing and repairing an agent pipeline that had stalled on a forgotten pause and repeatedly invalidated its own live-game evidence.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e08cb83f2d1f8ca1673f29d0a3952f952536f14b90cef7829a7441befde1a214",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- Each bar gets an evidence contract that names the cheapest thing able to decide each clause: kernel proof, an engine witness or a visual judgment.",
+    "line": 710
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Both Conductor-rebuild workers are now finished and on origin/main; the plume ticket ended a second time without a fix, but for a pipeline reason that is now repaired.",
+    "line": 205
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Ok, this is crazy. You're literally never returning. I've typed many topics to you, and you never respond...",
+    "line": 485
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Fix, on main (`7621b0cb0d5c`):** smoke born in flame now rises out of the inflow. The three downwind probes read 2.25, 2.64 and 2.14, against 0.026, 0.065 and 0.010 before.",
+    "line": 658
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 10,
+   "pipeline": 65,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "In-game acceptance pipeline grill",
+   "Fleet underutilization and stale pause",
+   "Ignition smoke fix and 1.7 testing",
+   "Gembug and Megapleura eye art picks",
+   "Graffiti pipeline preparation and hold"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Send on phone format please.",
+   "line": 243
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Brilliant cut is awesome",
+    "line": 338
+   },
+   {
+    "who": "user",
+    "text": "go GRILL That part of the pipeline now. BEAT IT UP. Mutate it. Whateer you need to do to really get to the root of it. Call in CODEX. Call in different adversarial review... whatever it takes. Run experiments. Make new simulations. SOMETHING new, ok?",
+    "line": 531
+   },
+   {
+    "who": "agent",
+    "text": "**Codex's one-sentence finding:** Stage 6 spent much of the day establishing that its experiments were valid and replacing evidence its own machinery had disqualified. It judges that the records support this more strongly than \"the mod needed repeated small improvements.\"",
+    "line": 700
+   }
+  ],
+  "project_state": "The project is pushing Ignition through RimWorld 1.7 in-game acceptance with its smoke-inflow bug fixed, landing Lantern Deeps creature art updates, and preparing Graffiti to advance beside it, while aggressively auditing and repairing an agent pipeline that had stalled on a forgotten pause and repeatedly invalidated its own live-game evidence."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:35:16-0800",
+ "seconds": 105.0,
+ "state": "good"
+}

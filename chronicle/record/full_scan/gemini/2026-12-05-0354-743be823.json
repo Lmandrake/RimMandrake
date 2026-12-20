@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0354-743be823",
+ "record_path": "conversations/2026-12-05-0354-743be823.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:38:16-0800",
+   "seconds": 56.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "558e79afb399801c2ffd3c901a6d01bb9c3ebff5628b916b4d61a693f0046eed",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Line:** `test_budget.door_time_line` builds it. The door log path, the tip-check reading path and both budgets all come from `test_budget.py`; none is written into the page code.\",\n      \"line\": 81\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The publish landed (`530e1997…`), but two form checks went red on my own `timeout=600`, which names no danger. I'm repairing that now.\",\n      \"line\": 55\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The Maturation page (`MATURATION_NOW.md` and `.html`) now carries one line on publish door time, and the item is closed at `530e1997`.\",\n      \"line\": 77\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Publish door time on maturation page\",\n    \"Test time budgets reporting\",\n    \"Maturation page selftest and input pinning\",\n    \"Form check timeout comment fix\",\n    \"Fresh reader review and closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The publish landed (`530e1997…`), but two form checks went red on my own `timeout=600`, which names no danger. I'm repairing that now.\",\n      \"line\": 55\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The reader found no fault in the new line. It reported a test gap in an existing tip-check test and repaired it itself in `f6b203e5`, so the read is over. Closing the item.\",\n      \"line\": 71\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"On the real log today the line reads: \\\"139 publishes ran with the budget on: median 130 s, 90th percentile 158 s, worst 1296 s (budget 120 s). Tip check: its last pass took 305 s (budget 600 s).\\\" So the median publish with the budget on is still over the 120 s door budget.\",\n      \"line\": 79\n    }\n  ],\n  \"project_state\": \"The automated RimMandrake pipeline is running detached helper agents with selftests, form checks, and fresh-reader reviews, while monitoring publish door times whose median (130 s) still exceeds the 120 s budget.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c74beb8ac8b896eeb30fb7fc26cfc028b116d6dc66c2e75d8418906f8be9e883",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Line:** `test_budget.door_time_line` builds it. The door log path, the tip-check reading path and both budgets all come from `test_budget.py`; none is written into the page code.",
+    "line": 81
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The publish landed (`530e1997…`), but two form checks went red on my own `timeout=600`, which names no danger. I'm repairing that now.",
+    "line": 55
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The Maturation page (`MATURATION_NOW.md` and `.html`) now carries one line on publish door time, and the item is closed at `530e1997`.",
+    "line": 77
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Publish door time on maturation page",
+   "Test time budgets reporting",
+   "Maturation page selftest and input pinning",
+   "Form check timeout comment fix",
+   "Fresh reader review and closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The publish landed (`530e1997…`), but two form checks went red on my own `timeout=600`, which names no danger. I'm repairing that now.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "The reader found no fault in the new line. It reported a test gap in an existing tip-check test and repaired it itself in `f6b203e5`, so the read is over. Closing the item.",
+    "line": 71
+   },
+   {
+    "who": "agent",
+    "text": "On the real log today the line reads: \"139 publishes ran with the budget on: median 130 s, 90th percentile 158 s, worst 1296 s (budget 120 s). Tip check: its last pass took 305 s (budget 600 s).\" So the median publish with the budget on is still over the 120 s door budget.",
+    "line": 79
+   }
+  ],
+  "project_state": "The automated RimMandrake pipeline is running detached helper agents with selftests, form checks, and fresh-reader reviews, while monitoring publish door times whose median (130 s) still exceeds the 120 s budget."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:38:16-0800",
+ "seconds": 56.6,
+ "state": "good"
+}

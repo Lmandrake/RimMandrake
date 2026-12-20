@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-1207-3f8d46bd",
+ "record_path": "conversations/2026-12-05-1207-3f8d46bd.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:57:34-0800",
+   "seconds": 68.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7be0806c3c0861dbebc3c87100910f6eac7e28d579edb9f3b37b827a74eb7db5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"I gave the ticket a home (game:art-canon / facing-redraws), because the pipeline refused to record its plan without one.\", \"line\": 47},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I couldn't finish this ticket: it needs the owner to choose between his kept pictures and the new diagonal front/back views, and only he may replace art he kept. It stays open with a dated wait until 2026-12-12, and nothing was installed.\", \"line\": 44},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 10\n },\n \"topics\": [\n  \"diagonal front/back art pick sheets\",\n  \"waiting on owner art decision\",\n  \"rimflow ledger and ticket home\",\n  \"dated wait and bundle state\",\n  \"detached helper ticket deferral\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The pick is the owner's act 2 and is already on his question list; I'll record the routed shape and a dated wait.\",\n   \"line\": 26\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I couldn't finish this ticket: it needs the owner to choose between his kept pictures and the new diagonal front/back views, and only he may replace art he kept. It stays open with a dated wait until 2026-12-12, and nothing was installed.\",\n   \"line\": 44\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I gave the ticket a home (game:art-canon / facing-redraws), because the pipeline refused to record its plan without one.\",\n   \"line\": 47\n  }\n ],\n \"project_state\": \"RimMandrake's automated rimflow pipeline and detached helper agents are running on main, while four diagonal front/back creature redraw sheets (Iliss, CrimsonOpee back, swimming Blarth, Klorslug_j) wait on the owner's approval before installation.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6fba96535020f5cd64874cdb85586ad6a8f9015dbaa6cd5f0fac63ba10b926ae",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I gave the ticket a home (game:art-canon / facing-redraws), because the pipeline refused to record its plan without one.",
+    "line": 47
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I couldn't finish this ticket: it needs the owner to choose between his kept pictures and the new diagonal front/back views, and only he may replace art he kept. It stays open with a dated wait until 2026-12-12, and nothing was installed.",
+    "line": 44
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 10
+  },
+  "topics": [
+   "diagonal front/back art pick sheets",
+   "waiting on owner art decision",
+   "rimflow ledger and ticket home",
+   "dated wait and bundle state",
+   "detached helper ticket deferral"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The pick is the owner's act 2 and is already on his question list; I'll record the routed shape and a dated wait.",
+    "line": 26
+   },
+   {
+    "who": "agent",
+    "text": "I couldn't finish this ticket: it needs the owner to choose between his kept pictures and the new diagonal front/back views, and only he may replace art he kept. It stays open with a dated wait until 2026-12-12, and nothing was installed.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "I gave the ticket a home (game:art-canon / facing-redraws), because the pipeline refused to record its plan without one.",
+    "line": 47
+   }
+  ],
+  "project_state": "RimMandrake's automated rimflow pipeline and detached helper agents are running on main, while four diagonal front/back creature redraw sheets (Iliss, CrimsonOpee back, swimming Blarth, Klorslug_j) wait on the owner's approval before installation."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:57:34-0800",
+ "seconds": 68.9,
+ "state": "good"
+}

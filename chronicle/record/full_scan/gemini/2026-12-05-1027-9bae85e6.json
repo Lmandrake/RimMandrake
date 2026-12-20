@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-1027-9bae85e6",
+ "record_path": "conversations/2026-12-05-1027-9bae85e6.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:53:11-0800",
+   "seconds": 76.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "841341a2c49c5550e8e5df3a4ebff6b6c2e957bfc43e655c1fda28b7226c5a07",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- Adding an `Early look:` line, because half of Graffiti's bars are about how things look.\",\n      \"line\": 226\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Probes are done for every stage. Now I repair Graffiti's pipeline pages (readiness, read-keys plan, bundle) with the measured readings, then write `predictions.md`.\",\n      \"line\": 141\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The copied tree cannot import its neighbours. I'll swap the HEAD version into place in my own clone for the \\\"old\\\" runs, then restore the fix.\",\n      \"line\": 130\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Green: 185 checks, 0 failed, the reader's new case included. Recording the fresh read on the page, then closing.\",\n      \"line\": 191\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Graffiti pipeline adversarial review\",\n    \"rerun checker stale-PASS bug fix\",\n    \"Graffiti rerun scope measurement\",\n    \"blind-exit certificate refusal audit\",\n    \"Graffiti readiness blockers and holds\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Key reading: 6 of the 10 planted fixes send back all 31 checks. I'm now testing why (type names in the parts, and `reads` versus `exercises`), so I can see whether a re-key of the plan fixes it.\",\n      \"line\": 59\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Green: 185 checks, 0 failed, the reader's new case included. Recording the fresh read on the page, then closing.\",\n      \"line\": 191\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The adversary review of the prepared Graffiti is done and its item is closed. Graffiti's `readiness.md` may **not** read READY yet: four blocks remain, and only the Conductor and the calibration run can clear them.\",\n      \"line\": 198\n    }\n  ],\n  \"project_state\": \"The automated RimMandrake pipeline is preparing the Graffiti mod for RimWorld 1.7 alongside Ignition, FlowWorks, and Pyrelands, with a rerun-checker stale-PASS bug now fixed and Graffiti's adversarial review closed, though Graffiti remains blocked from READY by Conductor holds, untested judge instructions, an unsettled blind-review row, and a save-guard ordering decision.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0db805ff7a313978cd86e37b655b8f0a971b9b6fcc3ab2bce143c721d5d6ba87",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- Adding an `Early look:` line, because half of Graffiti's bars are about how things look.",
+    "line": 226
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Probes are done for every stage. Now I repair Graffiti's pipeline pages (readiness, read-keys plan, bundle) with the measured readings, then write `predictions.md`.",
+    "line": 141
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The copied tree cannot import its neighbours. I'll swap the HEAD version into place in my own clone for the \"old\" runs, then restore the fix.",
+    "line": 130
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Green: 185 checks, 0 failed, the reader's new case included. Recording the fresh read on the page, then closing.",
+    "line": 191
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti pipeline adversarial review",
+   "rerun checker stale-PASS bug fix",
+   "Graffiti rerun scope measurement",
+   "blind-exit certificate refusal audit",
+   "Graffiti readiness blockers and holds"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Key reading: 6 of the 10 planted fixes send back all 31 checks. I'm now testing why (type names in the parts, and `reads` versus `exercises`), so I can see whether a re-key of the plan fixes it.",
+    "line": 59
+   },
+   {
+    "who": "agent",
+    "text": "Green: 185 checks, 0 failed, the reader's new case included. Recording the fresh read on the page, then closing.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "The adversary review of the prepared Graffiti is done and its item is closed. Graffiti's `readiness.md` may **not** read READY yet: four blocks remain, and only the Conductor and the calibration run can clear them.",
+    "line": 198
+   }
+  ],
+  "project_state": "The automated RimMandrake pipeline is preparing the Graffiti mod for RimWorld 1.7 alongside Ignition, FlowWorks, and Pyrelands, with a rerun-checker stale-PASS bug now fixed and Graffiti's adversarial review closed, though Graffiti remains blocked from READY by Conductor holds, untested judge instructions, an unsettled blind-review row, and a save-guard ordering decision."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:53:11-0800",
+ "seconds": 76.7,
+ "state": "good"
+}

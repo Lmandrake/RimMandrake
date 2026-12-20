@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-1054-4429cac4",
+ "record_path": "conversations/2026-12-05-1054-4429cac4.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:54:17-0800",
+   "seconds": 66.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3259e224a9f3eb71cb14cca5196f94e604701417259308dd08142d4a658d4d91",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- A new bridge tool, `jawa/texture_export`, writes any texture the running game resolves to a PNG. I needed it to get the real body shapes, and it works for any mod's art checks.\",\n      \"line\": 473\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"All 60 installed through the art ledger. Now: stop ArchSmall, deploy Armoury there, relaunch, and render the re-fit wraps in the game with the same driver.\",\n      \"line\": 259\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"All 75 portraits failed. Reading the manifest for the cause.\",\n      \"line\": 131\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All four desert-wrap styles and both devolved head shapes now render correctly in the game. The faction part of the spec is split off and parked for your word.\",\n      \"line\": 457\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 35,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Desert wraps art commission\",\n    \"In-game worn texture judging\",\n    \"Vanilla body wrap refitting\",\n    \"Devolved head eye and beard alignment\",\n    \"New texture export bridge tool\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"A harness fault, not a mod fault: `jawa/spawn_pawn` returns the id under `pawns[0].id`, and my script read the wrong key. Fixing that and running again on the same map.\",\n      \"line\": 137\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 60 installed through the art ledger. Now: stop ArchSmall, deploy Armoury there, relaunch, and render the re-fit wraps in the game with the same driver.\",\n      \"line\": 259\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All four desert-wrap styles and both devolved head shapes now render correctly in the game. The faction part of the spec is split off and parked for your word.\",\n      \"line\": 457\n    }\n  ],\n  \"project_state\": \"The RimStarWars mod project is under a game-work pause, with autonomous RimMandrake agents using live RimWorld test instances and fresh judges to repair and verify exempt art commissions while parking faction design decisions for Lukas.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d675e39005b88a11eaa434239081c8558eda571c2ef888405c22726aeaf4d45b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- A new bridge tool, `jawa/texture_export`, writes any texture the running game resolves to a PNG. I needed it to get the real body shapes, and it works for any mod's art checks.",
+    "line": 473
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All 60 installed through the art ledger. Now: stop ArchSmall, deploy Armoury there, relaunch, and render the re-fit wraps in the game with the same driver.",
+    "line": 259
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "All 75 portraits failed. Reading the manifest for the cause.",
+    "line": 131
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All four desert-wrap styles and both devolved head shapes now render correctly in the game. The faction part of the spec is split off and parked for your word.",
+    "line": 457
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 40,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Desert wraps art commission",
+   "In-game worn texture judging",
+   "Vanilla body wrap refitting",
+   "Devolved head eye and beard alignment",
+   "New texture export bridge tool"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "A harness fault, not a mod fault: `jawa/spawn_pawn` returns the id under `pawns[0].id`, and my script read the wrong key. Fixing that and running again on the same map.",
+    "line": 137
+   },
+   {
+    "who": "agent",
+    "text": "All 60 installed through the art ledger. Now: stop ArchSmall, deploy Armoury there, relaunch, and render the re-fit wraps in the game with the same driver.",
+    "line": 259
+   },
+   {
+    "who": "agent",
+    "text": "All four desert-wrap styles and both devolved head shapes now render correctly in the game. The faction part of the spec is split off and parked for your word.",
+    "line": 457
+   }
+  ],
+  "project_state": "The RimStarWars mod project is under a game-work pause, with autonomous RimMandrake agents using live RimWorld test instances and fresh judges to repair and verify exempt art commissions while parking faction design decisions for Lukas."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:54:17-0800",
+ "seconds": 66.2,
+ "state": "good"
+}

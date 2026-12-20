@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-24-0842-895bf239",
+ "record_path": "conversations/2026-11-24-0842-895bf239.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:31:06-0800",
+   "seconds": 901.5,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "cbd9ec085d2b1f11daf5b253e32a75e5801127bbc2f10dbd560dd650b4cce63e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"**Fix, published as `4e3323090718`:** `RM_PitRecovery.cs` filters that search edge by edge, following the pits switch.\",\n      \"line\": 192\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Four other FlowWorks selftests are red: `selftest_bridge_args`, `selftest_human_review`, `selftest_extensions` and `selftest_review_map`.\",\n      \"line\": 195\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The C# suite passes 1449/1449, and one fresh reader found nothing significant (3 lines added to `polish.md`).\",\n      \"line\": 193\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 50,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 5,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Drained moat containment\",\n    \"Pawn collision recovery\",\n    \"Raider rescue repair\",\n    \"Offline regression testing\",\n    \"Deferred live verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a launcher brief assigning a detached helper.\",\n    \"line\": 112\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Cause: the mod was wrong.** When two pawns share a square in a fight, vanilla's collision recovery moves one straight to a neighbouring square, and the pit's step check never sees that move.\",\n      \"line\": 191\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Proof [measured offline]:** of 5,760 generated cases, none crosses an edge (worst step over the limit 0; unfiltered, 1,204 cross).\",\n      \"line\": 193\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The rescue fix has only offline checks; no live check for it was recorded.\",\n      \"line\": 194\n    }\n  ],\n  \"project_state\": \"FlowWorks containment and rescue fixes were published and the item closed after offline verification, while live verification remained pending and four other selftests were red.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1611ac2aeb88b4da909cdf98ffb07c95489940d76f59f10372274bed0f32a421",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**Fix, published as `4e3323090718`:** `RM_PitRecovery.cs` filters that search edge by edge, following the pits switch.",
+    "line": 192
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Four other FlowWorks selftests are red: `selftest_bridge_args`, `selftest_human_review`, `selftest_extensions` and `selftest_review_map`.",
+    "line": 195
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The C# suite passes 1449/1449, and one fresh reader found nothing significant (3 lines added to `polish.md`).",
+    "line": 193
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 45,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Drained moat containment",
+   "Pawn collision recovery",
+   "Raider rescue repair",
+   "Offline regression testing",
+   "Deferred live verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a launcher brief assigning a detached helper.",
+   "line": 112
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**Cause: the mod was wrong.** When two pawns share a square in a fight, vanilla's collision recovery moves one straight to a neighbouring square, and the pit's step check never sees that move.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "**Proof [measured offline]:** of 5,760 generated cases, none crosses an edge (worst step over the limit 0; unfiltered, 1,204 cross).",
+    "line": 193
+   },
+   {
+    "who": "agent",
+    "text": "The rescue fix has only offline checks; no live check for it was recorded.",
+    "line": 194
+   }
+  ],
+  "project_state": "FlowWorks containment and rescue fixes were published and the item closed after offline verification, while live verification remained pending and four other selftests were red."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:31:06-0800",
+ "seconds": 901.5,
+ "state": "good"
+}

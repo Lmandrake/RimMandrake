@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0213-2c3813a5",
+ "record_path": "conversations/2026-12-05-0213-2c3813a5.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:33:03-0800",
+   "seconds": 54.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "43dff4485fa1f735ad79fe6257a1efe9550a7ebc1117f4de5834a4258ecf562f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The new test goes red on a planted fault (6 fails) and is green on the real code. Publishing this second commit.\", \"line\": 400},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I stopped on the account-end order before anything landed. All the work is built and its tests pass, but nothing is on origin/main yet.\", \"line\": 180},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Steps 3 and 5 and the soft restart are now on origin/main. I recovered the unlanded work from the orphan bundle and published it.\", \"line\": 419}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor rebuild steps 3 and 5\",\n  \"Soft restart at quiet moments\",\n  \"Wake screen and judgment records\",\n  \"Answer-first response metric\",\n  \"Orphan bundle recovery and publishing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both Lukas turns are automated prompts: a detached helper launch brief (line 12) and a left_open_continue.py continuation (line 192).\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"I stopped on the account-end order before anything landed. All the work is built and its tests pass, but nothing is on origin/main yet.\", \"line\": 180},\n  {\"who\": \"agent\", \"text\": \"The fresh reader found three real faults and repaired them at `1abe98d514b`, which ends the read. Pulling that and checking the tests, then filing the blind review.\", \"line\": 357},\n  {\"who\": \"agent\", \"text\": \"Steps 3 and 5 and the soft restart are now on origin/main. I recovered the unlanded work from the orphan bundle and published it.\", \"line\": 419}\n ],\n \"project_state\": \"The project's autonomous agent pipeline was actively rebuilding its Conductor machinery—landing soft restarts, a wake screen with judgment records, and an answer-first metric while steps 4, 6, and 7 ran in a parallel worker and live validation remained pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5ff5a4a98960f59c5ed15d3f5b389d2b0b8167192b73aa585903a2e8578faaeb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The new test goes red on a planted fault (6 fails) and is green on the real code. Publishing this second commit.",
+    "line": 400
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I stopped on the account-end order before anything landed. All the work is built and its tests pass, but nothing is on origin/main yet.",
+    "line": 180
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Steps 3 and 5 and the soft restart are now on origin/main. I recovered the unlanded work from the orphan bundle and published it.",
+    "line": 419
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor rebuild steps 3 and 5",
+   "Soft restart at quiet moments",
+   "Wake screen and judgment records",
+   "Answer-first response metric",
+   "Orphan bundle recovery and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are automated prompts: a detached helper launch brief (line 12) and a left_open_continue.py continuation (line 192).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I stopped on the account-end order before anything landed. All the work is built and its tests pass, but nothing is on origin/main yet.",
+    "line": 180
+   },
+   {
+    "who": "agent",
+    "text": "The fresh reader found three real faults and repaired them at `1abe98d514b`, which ends the read. Pulling that and checking the tests, then filing the blind review.",
+    "line": 357
+   },
+   {
+    "who": "agent",
+    "text": "Steps 3 and 5 and the soft restart are now on origin/main. I recovered the unlanded work from the orphan bundle and published it.",
+    "line": 419
+   }
+  ],
+  "project_state": "The project's autonomous agent pipeline was actively rebuilding its Conductor machinery—landing soft restarts, a wake screen with judgment records, and an answer-first metric while steps 4, 6, and 7 ran in a parallel worker and live validation remained pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:33:03-0800",
+ "seconds": 54.1,
+ "state": "good"
+}

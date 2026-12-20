@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0658-b0bc8cdf",
+ "record_path": "conversations/2026-12-05-0658-b0bc8cdf.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:44:56-0800",
+   "seconds": 62.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "21a4b0776aeb7fc18eb090f89b4a65b334dad593c3deb0e30516929516d5fdd1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"- **Could move from live to offline:** all 12 faults that offline tests missed, about 80% confident. Two need only a new kernel test. The other ten need the per-tick game code moved into a kernel step that runs on the existing fake map in the test harness.\",\n      \"line\": 131\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Writing the mutation runner (24 faults, each built and run through every offline test in the scratch copy).\",\n      \"line\": 70\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I changed no mod or pipeline code. The page and the 24 fault patches are published (`f7eab38d02d`); each patch applies cleanly with `git apply`. I filed one lesson on kernel tests that supply the game's inputs themselves, wrote the result note, and closed the item.\",\n      \"line\": 135\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 80,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Ignition mod mutation testing\",\n    \"Offline vs live test coverage\",\n    \"Kernel vs game layer testing\",\n    \"Smoke fault recurrence analysis\",\n    \"In-game acceptance scene checks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Control is green (selftest 15 s, scenes 7 s, build 7 s). Now reading the smoke, wind and fire code to choose the 24 faults.\",\n      \"line\": 45\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I planted 24 faults in a copy of Ignition and ran every offline test on each. Half were caught offline, and the live checks would catch only about 3 of the other 12. The real smoke fault of 2026-12-04 is among the 8 or 9 that nothing catches.\",\n      \"line\": 121\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I changed no mod or pipeline code. The page and the 24 fault patches are published (`f7eab38d02d`); each patch applies cleanly with `git apply`. I filed one lesson on kernel tests that supply the game's inputs themselves, wrote the result note, and closed the item.\",\n      \"line\": 135\n    }\n  ],\n  \"project_state\": \"The Ignition mod has working offline C# kernel tests and live acceptance scenes, but a 24-fault mutation audit revealed that offline tests miss all game-side per-tick wiring faults and live checks catch very few of the survivors—including a recent smoke bug—prompting a recommendation to move game-side per-tick logic into a testable kernel step.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "678bd56474d68ac6f7467db13e06f0ad1e37288850025d57a3c569fc4d277130",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Could move from live to offline:** all 12 faults that offline tests missed, about 80% confident. Two need only a new kernel test. The other ten need the per-tick game code moved into a kernel step that runs on the existing fake map in the test harness.",
+    "line": 131
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing the mutation runner (24 faults, each built and run through every offline test in the scratch copy).",
+    "line": 70
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I changed no mod or pipeline code. The page and the 24 fault patches are published (`f7eab38d02d`); each patch applies cleanly with `git apply`. I filed one lesson on kernel tests that supply the game's inputs themselves, wrote the result note, and closed the item.",
+    "line": 135
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition mod mutation testing",
+   "Offline vs live test coverage",
+   "Kernel vs game layer testing",
+   "Smoke fault recurrence analysis",
+   "In-game acceptance scene checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Control is green (selftest 15 s, scenes 7 s, build 7 s). Now reading the smoke, wind and fire code to choose the 24 faults.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "I planted 24 faults in a copy of Ignition and ran every offline test on each. Half were caught offline, and the live checks would catch only about 3 of the other 12. The real smoke fault of 2026-12-04 is among the 8 or 9 that nothing catches.",
+    "line": 121
+   },
+   {
+    "who": "agent",
+    "text": "I changed no mod or pipeline code. The page and the 24 fault patches are published (`f7eab38d02d`); each patch applies cleanly with `git apply`. I filed one lesson on kernel tests that supply the game's inputs themselves, wrote the result note, and closed the item.",
+    "line": 135
+   }
+  ],
+  "project_state": "The Ignition mod has working offline C# kernel tests and live acceptance scenes, but a 24-fault mutation audit revealed that offline tests miss all game-side per-tick wiring faults and live checks catch very few of the survivors—including a recent smoke bug—prompting a recommendation to move game-side per-tick logic into a testable kernel step."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:44:56-0800",
+ "seconds": 62.3,
+ "state": "good"
+}

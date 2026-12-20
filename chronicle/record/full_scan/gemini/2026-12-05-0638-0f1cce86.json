@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0638-0f1cce86",
+ "record_path": "conversations/2026-12-05-0638-0f1cce86.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:42:55-0800",
+   "seconds": 65.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5bfa7cd4242ef182d2a5850a2143eb0c2664a58d69f204867620340534bbadcf",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **1.7 faults in the mod:** none. The only repair was on the games: none of the three had a 1.7 copy of the test-map saves the scenarios load. ArchBig's settlement map was a 1.6 save, so I made fresh ones on each game with `stage_map.py`.\", \"line\": 366},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"sc_settings rows carry no member prefix, so my recorder split them wrongly (all refused, nothing written). Fixing the recorder and recording again, plus ArchBig's steady_front.\", \"line\": 268},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Ignition 0.1.0 passes all 17 of its in-game checks on RimWorld 1.7. All ten scenarios of the live plan ran once, and every run ended in success. I've closed the item at `bbfa05038c`.\", \"line\": 360}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition mod testing on RimWorld 1.7\",\n  \"Multi-machine scenario execution\",\n  \"1.7 test-map fixture generation\",\n  \"Live-row recording and commit rebasing\",\n  \"build_match early-row behavior check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"ArchBig's settlement fixture is a 1.6 save (Dec 3 09:12); remaking it on 1.7, then running my ArchBig part (calm_air, fire_weather, turning_wind) in the background while I set up SteveDesktop.\",\n   \"line\": 129\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"sc_settings rows carry no member prefix, so my recorder split them wrongly (all refused, nothing written). Fixing the recorder and recording again, plus ArchBig's steady_front.\",\n   \"line\": 268\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Ignition 0.1.0 passes all 17 of its in-game checks on RimWorld 1.7. All ten scenarios of the live plan ran once, and every run ended in success. I've closed the item at `bbfa05038c`.\",\n   \"line\": 360\n  }\n ],\n \"project_state\": \"The Ignition 0.1.0 mod passed all 17 in-game checks across 10 scenarios on RimWorld 1.7 in parallel across ArchBig, Steve1, and Steve2 with no mod faults, leaving a 1.7 walk savegame as the next pipeline step for visit-3 build-match integration.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6e9f622ba9b20b5c86f92f14be9a965c86f79fb5b683700f39114528a2688b2b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **1.7 faults in the mod:** none. The only repair was on the games: none of the three had a 1.7 copy of the test-map saves the scenarios load. ArchBig's settlement map was a 1.6 save, so I made fresh ones on each game with `stage_map.py`.",
+    "line": 366
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "sc_settings rows carry no member prefix, so my recorder split them wrongly (all refused, nothing written). Fixing the recorder and recording again, plus ArchBig's steady_front.",
+    "line": 268
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Ignition 0.1.0 passes all 17 of its in-game checks on RimWorld 1.7. All ten scenarios of the live plan ran once, and every run ended in success. I've closed the item at `bbfa05038c`.",
+    "line": 360
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition mod testing on RimWorld 1.7",
+   "Multi-machine scenario execution",
+   "1.7 test-map fixture generation",
+   "Live-row recording and commit rebasing",
+   "build_match early-row behavior check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "ArchBig's settlement fixture is a 1.6 save (Dec 3 09:12); remaking it on 1.7, then running my ArchBig part (calm_air, fire_weather, turning_wind) in the background while I set up SteveDesktop.",
+    "line": 129
+   },
+   {
+    "who": "agent",
+    "text": "sc_settings rows carry no member prefix, so my recorder split them wrongly (all refused, nothing written). Fixing the recorder and recording again, plus ArchBig's steady_front.",
+    "line": 268
+   },
+   {
+    "who": "agent",
+    "text": "Ignition 0.1.0 passes all 17 of its in-game checks on RimWorld 1.7. All ten scenarios of the live plan ran once, and every run ended in success. I've closed the item at `bbfa05038c`.",
+    "line": 360
+   }
+  ],
+  "project_state": "The Ignition 0.1.0 mod passed all 17 in-game checks across 10 scenarios on RimWorld 1.7 in parallel across ArchBig, Steve1, and Steve2 with no mod faults, leaving a 1.7 walk savegame as the next pipeline step for visit-3 build-match integration."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:42:55-0800",
+ "seconds": 65.7,
+ "state": "good"
+}

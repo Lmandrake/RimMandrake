@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0659-eaea8097",
+ "record_path": "conversations/2026-12-05-0659-eaea8097.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:44:41-0800",
+   "seconds": 45.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "90325e80ecdd03d0d7561b097812b4e7750eadc3aaaa790638987b23f1da989c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"1. **The stop:** stop order ct_000625 (11:01:10 PM PST, 2026-12-04) reads: \\\"HELD BY OWNER (mod:Graffiti, 2026-11-18): Stop that Graffiti work. Unauthorized item until the token reset.\\\" It came after the owner's card that let Graffiti advance, so I followed the stop.\", \"line\": 35},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti mod stop order\",\n  \"detached RimMandrake helper run\",\n  \"rimflow item claim and note\",\n  \"owner hold until token reset\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"A stop order arrived (ct_000625: the owner's hold on Graffiti, \\\"Stop that Graffiti work\\\"). I'm letting the claim that's already running finish, then I'll write the LEFT OPEN note and stop.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"1. **The stop:** stop order ct_000625 (11:01:10 PM PST, 2026-12-04) reads: \\\"HELD BY OWNER (mod:Graffiti, 2026-11-18): Stop that Graffiti work. Unauthorized item until the token reset.\\\" It came after the owner's card that let Graffiti advance, so I followed the stop.\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"5. **Open question:** I set no dated wait, because I don't know the token reset date. So the `LEFT OPEN` note may relaunch the brief before the stop clears. The Conductor should add a wait or lift the stop.\",\n   \"line\": 39\n  }\n ],\n \"project_state\": \"The project is running detached RimMandrake helper agents via a Conductor and rimflow queue, with work on the Graffiti mod's report card preparation currently paused under an owner stop order until a token reset.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e418022f083d273eaf77f55647575e2bc57ca62b11fbbb86de03b4c6a2d4eead",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "1. **The stop:** stop order ct_000625 (11:01:10 PM PST, 2026-12-04) reads: \"HELD BY OWNER (mod:Graffiti, 2026-11-18): Stop that Graffiti work. Unauthorized item until the token reset.\" It came after the owner's card that let Graffiti advance, so I followed the stop.",
+    "line": 35
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti mod stop order",
+   "detached RimMandrake helper run",
+   "rimflow item claim and note",
+   "owner hold until token reset"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "A stop order arrived (ct_000625: the owner's hold on Graffiti, \"Stop that Graffiti work\"). I'm letting the claim that's already running finish, then I'll write the LEFT OPEN note and stop.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "1. **The stop:** stop order ct_000625 (11:01:10 PM PST, 2026-12-04) reads: \"HELD BY OWNER (mod:Graffiti, 2026-11-18): Stop that Graffiti work. Unauthorized item until the token reset.\" It came after the owner's card that let Graffiti advance, so I followed the stop.",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "5. **Open question:** I set no dated wait, because I don't know the token reset date. So the `LEFT OPEN` note may relaunch the brief before the stop clears. The Conductor should add a wait or lift the stop.",
+    "line": 39
+   }
+  ],
+  "project_state": "The project is running detached RimMandrake helper agents via a Conductor and rimflow queue, with work on the Graffiti mod's report card preparation currently paused under an owner stop order until a token reset."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:44:41-0800",
+ "seconds": 45.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-1545-1fd6ca5c",
+ "record_path": "conversations/2026-12-05-1545-1fd6ca5c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:02:47-0800",
+   "seconds": 97.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "610ea0ea94c9ea57b79b4d16d6fe8ed9ed35ac775ee59df932b13accdeac3c4d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Builds. Re-running the soot suite, the game smoke checks (the reader added a soot-reach check that compiles `Soot.cs` against stubs) and the surface checks.\", \"line\": 727},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The maker now reads all 27 bars not runnable, which means its scene proof failed. Reading why.\", \"line\": 666},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Built:** of my five bars, four now have offline checks that pass on the current build: soot on things, soot on pawns, the blast smoke's look and the ash storm. Each check was shown failing on a planted fault (`9a4afd78`, `e1f6a3fa`).\", \"line\": 824}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Krannock gnaw job NRE fix\",\n  \"Ignition 0.2.0 offline bar build\",\n  \"Blast smoke and soot implementation\",\n  \"Ash storm and handoff census\",\n  \"Cross-mod dependency block on Pyrelands\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Every Lukas turn is a program-written detached-helper or resumed-holder brief; turn 1 starts 'You are a detached RimMandrake helper.'\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"I fixed the one item that was keeping Ignition's in-game visit 3 from starting, and closed this run's item. The fix is tested offline only: nobody has seen it in the game yet.\", \"line\": 79},\n  {\"who\": \"agent\", \"text\": \"I stopped on the pipe stop order (the build moves to Gemini). The finished work is landed and the item stays open with a STOPPED note (`d0ab4c6b`).\", \"line\": 822},\n  {\"who\": \"agent\", \"text\": \"I built nothing new in this run: the census check for `each_effect_once`, the one bar left, already exists and runs. It can pass only once Pyrelands 0.3.0 lands its handoff.\", \"line\": 1216}\n ],\n \"project_state\": \"The automated maturation pipeline is building Ignition 0.2.0 offline: the Krannock crash blocking in-game visit 3 is fixed offline, 26 of Ignition's 27 locked bars are now runnable, and the final bar (each_effect_once) is waiting on Pyrelands 0.3.0 to land its handoff.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "237818a0e4b324f89a8f206a8b8bd4f639475a9b4451e4b0f5e2600de0c2f1be",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Builds. Re-running the soot suite, the game smoke checks (the reader added a soot-reach check that compiles `Soot.cs` against stubs) and the surface checks.",
+    "line": 727
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The maker now reads all 27 bars not runnable, which means its scene proof failed. Reading why.",
+    "line": 666
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Built:** of my five bars, four now have offline checks that pass on the current build: soot on things, soot on pawns, the blast smoke's look and the ash storm. Each check was shown failing on a planted fault (`9a4afd78`, `e1f6a3fa`).",
+    "line": 824
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 45,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Krannock gnaw job NRE fix",
+   "Ignition 0.2.0 offline bar build",
+   "Blast smoke and soot implementation",
+   "Ash storm and handoff census",
+   "Cross-mod dependency block on Pyrelands"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is a program-written detached-helper or resumed-holder brief; turn 1 starts 'You are a detached RimMandrake helper.'",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I fixed the one item that was keeping Ignition's in-game visit 3 from starting, and closed this run's item. The fix is tested offline only: nobody has seen it in the game yet.",
+    "line": 79
+   },
+   {
+    "who": "agent",
+    "text": "I stopped on the pipe stop order (the build moves to Gemini). The finished work is landed and the item stays open with a STOPPED note (`d0ab4c6b`).",
+    "line": 822
+   },
+   {
+    "who": "agent",
+    "text": "I built nothing new in this run: the census check for `each_effect_once`, the one bar left, already exists and runs. It can pass only once Pyrelands 0.3.0 lands its handoff.",
+    "line": 1216
+   }
+  ],
+  "project_state": "The automated maturation pipeline is building Ignition 0.2.0 offline: the Krannock crash blocking in-game visit 3 is fixed offline, 26 of Ignition's 27 locked bars are now runnable, and the final bar (each_effect_once) is waiting on Pyrelands 0.3.0 to land its handoff."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:02:47-0800",
+ "seconds": 97.8,
+ "state": "good"
+}

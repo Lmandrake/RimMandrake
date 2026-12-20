@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0810-2e1f86a8",
+ "record_path": "conversations/2026-12-05-0810-2e1f86a8.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:50:05-0800",
+   "seconds": 63.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "13c5c87524fff3cb083a9f794b2674b1070242160438c750a6389cdec04d242b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Green and built. Deploying, then replaying the same state (load, weather bank, 900 ticks) and looking at it myself before another judge.\", \"line\": 664},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Queue changes again give byte-identical captures, so draw-order experiments through this tool are blind here. Reading the smoke fields across x=17 to rule out a data step.\", \"line\": 198},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All six smoke faults are repaired, the second-look save is staged again on the fixed build, and the item is closed at `416cb7c08c70`. The checks pass on main: 42 of 42 offline checks, and each new check went red when I put its fault back.\", \"line\": 720}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ignition smoke six faults repair\",\n  \"Map section border seam debugging\",\n  \"Offscreen capture false line trap\",\n  \"Second-look save restaging and verification\",\n  \"Game lock and judge pipeline fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm checking the real rendered frame (not the offscreen capture) at the x=17 border, to learn whether the remaining line is in the game or only in the capture tool.\",\n   \"line\": 263\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm fixing the lock fault: the long-command wrapper will hand the caller's held game to its job. Looking at how `game_lock.py run` exports it, to reuse the same mechanism.\",\n   \"line\": 423\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All six smoke faults are repaired, the second-look save is staged again on the fixed build, and the item is closed at `416cb7c08c70`. The checks pass on main: 42 of 42 offline checks, and each new check went red when I put its fault back.\",\n   \"line\": 720\n  }\n ],\n \"project_state\": \"The Ignition mod's six smoke rendering faults are repaired with 42 passing offline checks and a restaged midday second-look save ready for Lukas's review, while two pipeline bugs (game-lock forwarding and live-look judge coverage) were fixed and an offscreen capture border-line bug remains filed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6d08cc32c959cfabcfe1b1820926612166174d8a30189cd7601510876a57ceec",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Green and built. Deploying, then replaying the same state (load, weather bank, 900 ticks) and looking at it myself before another judge.",
+    "line": 664
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Queue changes again give byte-identical captures, so draw-order experiments through this tool are blind here. Reading the smoke fields across x=17 to rule out a data step.",
+    "line": 198
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All six smoke faults are repaired, the second-look save is staged again on the fixed build, and the item is closed at `416cb7c08c70`. The checks pass on main: 42 of 42 offline checks, and each new check went red when I put its fault back.",
+    "line": 720
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 45,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ignition smoke six faults repair",
+   "Map section border seam debugging",
+   "Offscreen capture false line trap",
+   "Second-look save restaging and verification",
+   "Game lock and judge pipeline fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm checking the real rendered frame (not the offscreen capture) at the x=17 border, to learn whether the remaining line is in the game or only in the capture tool.",
+    "line": 263
+   },
+   {
+    "who": "agent",
+    "text": "I'm fixing the lock fault: the long-command wrapper will hand the caller's held game to its job. Looking at how `game_lock.py run` exports it, to reuse the same mechanism.",
+    "line": 423
+   },
+   {
+    "who": "agent",
+    "text": "All six smoke faults are repaired, the second-look save is staged again on the fixed build, and the item is closed at `416cb7c08c70`. The checks pass on main: 42 of 42 offline checks, and each new check went red when I put its fault back.",
+    "line": 720
+   }
+  ],
+  "project_state": "The Ignition mod's six smoke rendering faults are repaired with 42 passing offline checks and a restaged midday second-look save ready for Lukas's review, while two pipeline bugs (game-lock forwarding and live-look judge coverage) were fixed and an offscreen capture border-line bug remains filed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:50:05-0800",
+ "seconds": 63.1,
+ "state": "good"
+}

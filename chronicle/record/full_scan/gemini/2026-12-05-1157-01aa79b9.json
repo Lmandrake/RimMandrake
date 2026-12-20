@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-1157-01aa79b9",
+ "record_path": "conversations/2026-12-05-1157-01aa79b9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:57:11-0800",
+   "seconds": 47.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6e709507f8fefb668e12b501ad3af8f122d7f4b088e96ddecab4b91559dff351",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The members inherited their parent investigation's `pipeline:` home; each is really mod game work. Rehoming both to their mods so the dispatcher's stop gates see them.\", \"line\": 68},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I built nothing in this bundle: both tickets are game work on mods the pipeline has stopped, so I refused both, moved each to its mod, and released my claim. No code changed, so no fresh reader and no live pass were owed.\", \"line\": 116},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Both members now read as off to the dispatcher (DirectSun: pipe stop; TheRot: not advancing). Writing the refusals with their reasons and lift acts.\", \"line\": 98}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Refusing tickets on stopped mods\",\n  \"Inherited pipeline home bug\",\n  \"Dispatcher stop gate verification\",\n  \"DirectSun shade grid perf ticket\",\n  \"TheRot choking spores perf ticket\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The members inherited their parent investigation's `pipeline:` home; each is really mod game work. Rehoming both to their mods so the dispatcher's stop gates see them.\",\n   \"line\": 68\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both members now read as off to the dispatcher (DirectSun: pipe stop; TheRot: not advancing). Writing the refusals with their reasons and lift acts.\",\n   \"line\": 98\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I built nothing in this bundle: both tickets are game work on mods the pipeline has stopped, so I refused both, moved each to its mod, and released my claim. No code changed, so no fresh reader and no live pass were owed.\",\n   \"line\": 116\n  }\n ],\n \"project_state\": \"The project's automated workshop pipeline is advancing Ignition and Graffiti while holding DirectSun and TheRot stopped, and a detached agent caught and rehomed two performance tickets that had bypassed the dispatcher's stop gates by inheriting a pipeline home.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "648fa68a4d6947ae5ac8e06ec66302ed2247ee629418328b5e5eab6ed3952509",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The members inherited their parent investigation's `pipeline:` home; each is really mod game work. Rehoming both to their mods so the dispatcher's stop gates see them.",
+    "line": 68
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I built nothing in this bundle: both tickets are game work on mods the pipeline has stopped, so I refused both, moved each to its mod, and released my claim. No code changed, so no fresh reader and no live pass were owed.",
+    "line": 116
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both members now read as off to the dispatcher (DirectSun: pipe stop; TheRot: not advancing). Writing the refusals with their reasons and lift acts.",
+    "line": 98
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 5,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Refusing tickets on stopped mods",
+   "Inherited pipeline home bug",
+   "Dispatcher stop gate verification",
+   "DirectSun shade grid perf ticket",
+   "TheRot choking spores perf ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The members inherited their parent investigation's `pipeline:` home; each is really mod game work. Rehoming both to their mods so the dispatcher's stop gates see them.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "Both members now read as off to the dispatcher (DirectSun: pipe stop; TheRot: not advancing). Writing the refusals with their reasons and lift acts.",
+    "line": 98
+   },
+   {
+    "who": "agent",
+    "text": "I built nothing in this bundle: both tickets are game work on mods the pipeline has stopped, so I refused both, moved each to its mod, and released my claim. No code changed, so no fresh reader and no live pass were owed.",
+    "line": 116
+   }
+  ],
+  "project_state": "The project's automated workshop pipeline is advancing Ignition and Graffiti while holding DirectSun and TheRot stopped, and a detached agent caught and rehomed two performance tickets that had bypassed the dispatcher's stop gates by inheriting a pipeline home."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:57:11-0800",
+ "seconds": 47.1,
+ "state": "good"
+}

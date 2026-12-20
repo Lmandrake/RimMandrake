@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0759-9eedff3e",
+ "record_path": "conversations/2026-12-05-0759-9eedff3e.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:49:02-0800",
+   "seconds": 43.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "409480a291ee44aa67241653c466dd3b467d40da75133d9a9c84c4b4ce558f86",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\":   {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\":    {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 80,\n  \"hardware\": 20,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Conductor incident triage\",\n  \"RimWorld 1.7 version alarm\",\n  \"ArchSmall game_versions.json cutover\",\n  \"incident acknowledgement and logging\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796457531]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking the fix is on main: the ArchSmall exemption is already gone from `game_versions.json`. Now checking when it landed and whether the live alarm has seen it.\",\n   \"line\": 30\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The zero is real: no game unread, nothing off. Acking, writing the line, logging.\",\n   \"line\": 37\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Incident `disk-20261204153840` (the alarm that a game runs the wrong RimWorld version) has already cleared. I acknowledged it and wrote the owner's line. No ticket was needed.\",\n   \"line\": 44\n  }\n ],\n \"project_state\": \"All game installs now expect RimWorld 1.7 following ArchSmall's cutover and removal of its 1.6 exemption, and the automated RimFlow ops pipeline is monitoring incidents headlessly with the version-mismatch alarm cleared.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7f2738984e13172debaafdcc6d8aa3b0cbad4c76ff095d2a9f0f38c29f133a4d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "RimWorld 1.7 version alarm",
+   "ArchSmall game_versions.json cutover",
+   "incident acknowledgement and logging"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796457531]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the fix is on main: the ArchSmall exemption is already gone from `game_versions.json`. Now checking when it landed and whether the live alarm has seen it.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "The zero is real: no game unread, nothing off. Acking, writing the line, logging.",
+    "line": 37
+   },
+   {
+    "who": "agent",
+    "text": "Incident `disk-20261204153840` (the alarm that a game runs the wrong RimWorld version) has already cleared. I acknowledged it and wrote the owner's line. No ticket was needed.",
+    "line": 44
+   }
+  ],
+  "project_state": "All game installs now expect RimWorld 1.7 following ArchSmall's cutover and removal of its 1.6 exemption, and the automated RimFlow ops pipeline is monitoring incidents headlessly with the version-mismatch alarm cleared."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:49:02-0800",
+ "seconds": 43.6,
+ "state": "good"
+}

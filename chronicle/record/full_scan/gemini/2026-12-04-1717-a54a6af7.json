@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-1717-a54a6af7",
+ "record_path": "conversations/2026-12-04-1717-a54a6af7.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:11:27-0800",
+   "seconds": 72.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "874194daa0ff4e2b7926455f067f9304432df4cc2389262e87ca0bb2248e5060",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The last-verified pointer is stuck at `71ef9bfad96d` (set 7:52 AM PST) because the tip check found new failing tests, the ones in incident `unrouted-20261204160449`.\",\n      \"line\": 44\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 90,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor incident triage\",\n    \"rm-control-snapshot timeout diagnosis\",\n    \"stuck last-verified pointer\",\n    \"dispatch clone deployment lag\",\n    \"SteveDesktop load and systemd units\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796404645]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking the snapshot incident: the fix is on main, but the dispatch clone has a local edit to the same file. I'm looking at that edit now.\",\n      \"line\": 30\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've written the owner's line on incident `timers-20261204164504` and re-acked it with a current plan.\",\n      \"line\": 40\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Cause:** 15 pushes timed out today, the last at 8:59 AM PST. SteveDesktop was heavily loaded, so pushes took up to 29.98 s against the 30 s limit. [measured]\",\n      \"line\": 43\n    }\n  ],\n  \"project_state\": \"The project's automated RimFlow Conductor pipeline is running headless incident triage while `rm-control-snapshot` has recovered from 15 morning timeouts under SteveDesktop load, though the 300-second timeout fix on `main` cannot deploy to `/home/mandrake/rm/dispatch` until unrelated publish test failures clear and unblock the `last-verified` pointer.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cd5a9f62a32c1591b798f9e5c78ed7e11f22e028c58b5109c1cea733f1cc69b2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The last-verified pointer is stuck at `71ef9bfad96d` (set 7:52 AM PST) because the tip check found new failing tests, the ones in incident `unrouted-20261204160449`.",
+    "line": 44
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "rm-control-snapshot timeout diagnosis",
+   "stuck last-verified pointer",
+   "dispatch clone deployment lag",
+   "SteveDesktop load and systemd units"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1796404645]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the snapshot incident: the fix is on main, but the dispatch clone has a local edit to the same file. I'm looking at that edit now.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "I've written the owner's line on incident `timers-20261204164504` and re-acked it with a current plan.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "- **Cause:** 15 pushes timed out today, the last at 8:59 AM PST. SteveDesktop was heavily loaded, so pushes took up to 29.98 s against the 30 s limit. [measured]",
+    "line": 43
+   }
+  ],
+  "project_state": "The project's automated RimFlow Conductor pipeline is running headless incident triage while `rm-control-snapshot` has recovered from 15 morning timeouts under SteveDesktop load, though the 300-second timeout fix on `main` cannot deploy to `/home/mandrake/rm/dispatch` until unrelated publish test failures clear and unblock the `last-verified` pointer."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:11:27-0800",
+ "seconds": 72.2,
+ "state": "good"
+}

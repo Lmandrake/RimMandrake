@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-1824-bd006196",
+ "record_path": "conversations/2026-12-05-1824-bd006196.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:09:37-0800",
+   "seconds": 61.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "84d3b4bef9d83b0d13885f48216daee39caa33169a4d09cb52770928e2fcc146",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The machine is under load (load average 18), which explains the 8-second git timeouts. I'll retry.\", \"line\": 75},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The scan answered `DONE` after 4 files. I fixed nothing and filed no ticket.\", \"line\": 89}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"quiet scan of art selftests\",\n  \"biome face and sheet coverage tests\",\n  \"full checkout for missing pngs\",\n  \"git timeout under heavy load\",\n  \"marking reviewed files clean\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The selftest fails here because this clone is slim, so the png files are missing and every face reads NOT_OURS. That is not a finding. I'll fetch the media and rerun.\", \"line\": 30},\n  {\"who\": \"agent\", \"text\": \"The machine is under load (load average 18), which explains the 8-second git timeouts. I'll retry.\", \"line\": 75},\n  {\"who\": \"agent\", \"text\": \"The scan answered `DONE` after 4 files. I fixed nothing and filed no ticket.\", \"line\": 89}\n ],\n \"project_state\": \"An automated quiet-scan helper audited and passed four art-utility selftests cleanly with no bugs found, while the host machine was under heavy load (load average 18) causing transient git timeouts during review status updates.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "73157b6bd960290531b9511ecb77f27fdca844cb5cd21897e07dd407a42e1182",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The machine is under load (load average 18), which explains the 8-second git timeouts. I'll retry.",
+    "line": 75
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The scan answered `DONE` after 4 files. I fixed nothing and filed no ticket.",
+    "line": 89
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "quiet scan of art selftests",
+   "biome face and sheet coverage tests",
+   "full checkout for missing pngs",
+   "git timeout under heavy load",
+   "marking reviewed files clean"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The selftest fails here because this clone is slim, so the png files are missing and every face reads NOT_OURS. That is not a finding. I'll fetch the media and rerun.",
+    "line": 30
+   },
+   {
+    "who": "agent",
+    "text": "The machine is under load (load average 18), which explains the 8-second git timeouts. I'll retry.",
+    "line": 75
+   },
+   {
+    "who": "agent",
+    "text": "The scan answered `DONE` after 4 files. I fixed nothing and filed no ticket.",
+    "line": 89
+   }
+  ],
+  "project_state": "An automated quiet-scan helper audited and passed four art-utility selftests cleanly with no bugs found, while the host machine was under heavy load (load average 18) causing transient git timeouts during review status updates."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:09:37-0800",
+ "seconds": 61.8,
+ "state": "good"
+}

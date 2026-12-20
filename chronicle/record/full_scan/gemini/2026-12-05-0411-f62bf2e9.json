@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0411-f62bf2e9",
+ "record_path": "conversations/2026-12-05-0411-f62bf2e9.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:39:33-0800",
+   "seconds": 76.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fb1706041bc563be72dfe4220d66f6454257c262c22561ffe2d0847e3be19b52",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"Designing the repair batch offline: the transport change in the plume kernel (fire smoke rises out of its own inflow) and the grass smoke colour. Reading the existing colour test and save code first.\", \"line\": 167},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The transport repair is green offline (all Ignition selftests pass). Now registering the new test in the mod's test table, then I build and redeploy once.\", \"line\": 196},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The log scan guard refused my grep; I'll use the measure tool for errors and rerun the restage.\", \"line\": 213},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The repair works in the game with fire weather on: the plume now runs 15 cells north of the bank and the core dropped from 16.07 to 3.39. Looking at the picture.\", \"line\": 222}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Fire smoke plume transport fix\",\n  \"Live game testing on ArchSmall\",\n  \"Judge live-look pipeline bug fixes\",\n  \"Offline and live scenario verification\",\n  \"Test-pilot sitting records and filing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Two pipeline defects in the judge's live look are fixed test-first (list cap, and a per-call stamp that voided every look). Recording progress, then retrying the judge.\",\n   \"line\": 123\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The repair works in the game with fire weather on: the plume now runs 15 cells north of the bank and the core dropped from 16.07 to 3.39. Looking at the picture.\",\n   \"line\": 222\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Sitting ended: cause found and fixed, but the item stays open for the look (dated wait to 2026-12-11).**\",\n   \"line\": 392\n  }\n ],\n \"project_state\": \"The RimMandrake Ignition mod is under automated test-pilot testing on ArchSmall with its fire-smoke plume transport bug fixed and passing five live scenarios (333 rows), while the visual look item remains open awaiting Lukas's walk and a decision on pale grass-smoke colour.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fe30b8d90f0b89a2b6adb8854806f52373def890bed9c40a93215dab1d047357",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Designing the repair batch offline: the transport change in the plume kernel (fire smoke rises out of its own inflow) and the grass smoke colour. Reading the existing colour test and save code first.",
+    "line": 167
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The transport repair is green offline (all Ignition selftests pass). Now registering the new test in the mod's test table, then I build and redeploy once.",
+    "line": 196
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The log scan guard refused my grep; I'll use the measure tool for errors and rerun the restage.",
+    "line": 213
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The repair works in the game with fire weather on: the plume now runs 15 cells north of the bank and the core dropped from 16.07 to 3.39. Looking at the picture.",
+    "line": 222
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 40,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fire smoke plume transport fix",
+   "Live game testing on ArchSmall",
+   "Judge live-look pipeline bug fixes",
+   "Offline and live scenario verification",
+   "Test-pilot sitting records and filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Two pipeline defects in the judge's live look are fixed test-first (list cap, and a per-call stamp that voided every look). Recording progress, then retrying the judge.",
+    "line": 123
+   },
+   {
+    "who": "agent",
+    "text": "The repair works in the game with fire weather on: the plume now runs 15 cells north of the bank and the core dropped from 16.07 to 3.39. Looking at the picture.",
+    "line": 222
+   },
+   {
+    "who": "agent",
+    "text": "**Sitting ended: cause found and fixed, but the item stays open for the look (dated wait to 2026-12-11).**",
+    "line": 392
+   }
+  ],
+  "project_state": "The RimMandrake Ignition mod is under automated test-pilot testing on ArchSmall with its fire-smoke plume transport bug fixed and passing five live scenarios (333 rows), while the visual look item remains open awaiting Lukas's walk and a decision on pale grass-smoke colour."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:39:33-0800",
+ "seconds": 76.2,
+ "state": "good"
+}

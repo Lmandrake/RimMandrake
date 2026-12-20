@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-04-2303-7d01011c",
+ "record_path": "conversations/2026-12-04-2303-7d01011c.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:30:07-0800",
+   "seconds": 58.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "64bbf06f106977b16c2cc2ff3e9c9f5abe944547be3516dc9945cfe27e38e5d8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red on the parent reproduces the exact 22:35Z line (`--read-tokens 250000045 --tokens 75000045`) [measured]. Now the fix in `view_tokens`.\", \"line\": 66},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The 250.0M did not come from the visit 1 driver's cap. It came from a launch of the visit 2 driver that never ran. I fixed the gate and closed the item at `d3243d7d9606`.\", \"line\": 146}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"stage ceiling spend calculation bug\",\n  \"refused run cap accounting fix\",\n  \"maturation_dispatch selftest and boundary check\",\n  \"detached helper autonomous ticket run\",\n  \"cross-mod stage spend audit\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Sum matches exactly: 9,037,545 + 240,962,500 = 250,000,045 [measured]. The visit-2 driver (launched 21:59:26Z, unit gone, no end, no tokens) counts at its whole cap. Looking at that run's record.\", \"line\": 52},\n  {\"who\": \"agent\", \"text\": \"Both planted faults turn the test red; all 9 touched selftests pass [measured]. Updating the boundary page with the two promises.\", \"line\": 78},\n  {\"who\": \"agent\", \"text\": \"The 250.0M did not come from the visit 1 driver's cap. It came from a launch of the visit 2 driver that never ran. I fixed the gate and closed the item at `d3243d7d9606`.\", \"line\": 146}\n ],\n \"project_state\": \"The project's RimMandrake automation pipeline was running autonomous detached helpers and maturation stages across multiple RimWorld mods (such as Ignition, Graffiti, LeaningScrub, and WreckedMachines), with an offline-verified fix just landed for a stage-ceiling spend-accounting bug in maturation_dispatch.py.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e15d28416e9eee64fa17ca385fddfae441d3c0fd38a471d82fc6c26a0ece1566",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the parent reproduces the exact 22:35Z line (`--read-tokens 250000045 --tokens 75000045`) [measured]. Now the fix in `view_tokens`.",
+    "line": 66
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The 250.0M did not come from the visit 1 driver's cap. It came from a launch of the visit 2 driver that never ran. I fixed the gate and closed the item at `d3243d7d9606`.",
+    "line": 146
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "stage ceiling spend calculation bug",
+   "refused run cap accounting fix",
+   "maturation_dispatch selftest and boundary check",
+   "detached helper autonomous ticket run",
+   "cross-mod stage spend audit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Sum matches exactly: 9,037,545 + 240,962,500 = 250,000,045 [measured]. The visit-2 driver (launched 21:59:26Z, unit gone, no end, no tokens) counts at its whole cap. Looking at that run's record.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "Both planted faults turn the test red; all 9 touched selftests pass [measured]. Updating the boundary page with the two promises.",
+    "line": 78
+   },
+   {
+    "who": "agent",
+    "text": "The 250.0M did not come from the visit 1 driver's cap. It came from a launch of the visit 2 driver that never ran. I fixed the gate and closed the item at `d3243d7d9606`.",
+    "line": 146
+   }
+  ],
+  "project_state": "The project's RimMandrake automation pipeline was running autonomous detached helpers and maturation stages across multiple RimWorld mods (such as Ignition, Graffiti, LeaningScrub, and WreckedMachines), with an offline-verified fix just landed for a stage-ceiling spend-accounting bug in maturation_dispatch.py."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:30:07-0800",
+ "seconds": 58.5,
+ "state": "good"
+}

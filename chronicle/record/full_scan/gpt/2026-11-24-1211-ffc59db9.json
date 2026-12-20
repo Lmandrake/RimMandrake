@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-24-1211-ffc59db9",
+ "record_path": "conversations/2026-11-24-1211-ffc59db9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T18:01:03-0800",
+   "seconds": 898.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "4d90dc6df5e81c236c72ec823a157701ab1af0dc936a6265289f31ecc629f55e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The review is in `design/concepts/Pyrelands/version/in_game/visit_8/fix_reviews.jsonl` (`67bf906743`).\", \"line\": 212},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"it had gone stale on one offline check (`T_SITE`), so I reran it.\", \"line\": 214},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Pyrelands is now at the walk brief (Stage 7), published `a7d1d9e0ff`, and this item is closed. In-game visit 8 reads met, 40 of 40 checks PASS on the walk build. [measured]\", \"line\": 210}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 55,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands acceptance review\",\n    \"Fire-hawk fix verification\",\n    \"Test integrity review\",\n    \"Certificate renewal\",\n    \"Stage 7 advancement\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated steward launch brief assigning a detached helper.\",\n    \"line\": 108\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've read the fire-hawk fix and its before/after test. It looks sound. I'm now checking the sitting's test edits and whether the walk build can be read, before I write the review.\",\n      \"line\": 187\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands is now at the walk brief (Stage 7), published `a7d1d9e0ff`, and this item is closed. In-game visit 8 reads met, 40 of 40 checks PASS on the walk build. [measured]\",\n      \"line\": 210\n    }\n  ],\n  \"project_state\": \"Pyrelands passed its eighth in-game acceptance visit after an independent fix review and certificate refresh, advancing to the Stage 7 walk brief with all 40 checks passing.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b352367a4f6512b092bb5b6755e0742a03c9f9a6423bfd95187ae8ca45dabd43",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The review is in `design/concepts/Pyrelands/version/in_game/visit_8/fix_reviews.jsonl` (`67bf906743`).",
+    "line": 212
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "it had gone stale on one offline check (`T_SITE`), so I reran it.",
+    "line": 214
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands is now at the walk brief (Stage 7), published `a7d1d9e0ff`, and this item is closed. In-game visit 8 reads met, 40 of 40 checks PASS on the walk build. [measured]",
+    "line": 210
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 45,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands acceptance review",
+   "Fire-hawk fix verification",
+   "Test integrity review",
+   "Certificate renewal",
+   "Stage 7 advancement"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated steward launch brief assigning a detached helper.",
+   "line": 108
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I've read the fire-hawk fix and its before/after test. It looks sound. I'm now checking the sitting's test edits and whether the walk build can be read, before I write the review.",
+    "line": 187
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands is now at the walk brief (Stage 7), published `a7d1d9e0ff`, and this item is closed. In-game visit 8 reads met, 40 of 40 checks PASS on the walk build. [measured]",
+    "line": 210
+   }
+  ],
+  "project_state": "Pyrelands passed its eighth in-game acceptance visit after an independent fix review and certificate refresh, advancing to the Stage 7 walk brief with all 40 checks passing."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T18:01:03-0800",
+ "seconds": 898.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-12-05-0644-8bbfb0bc",
+ "record_path": "conversations/2026-12-05-0644-8bbfb0bc.md",
+ "span": 9,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-19T17:42:43-0800",
+   "seconds": 53.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e3fe484a3046b512494f151b4708aa882ff0ba5a26cc4ef114df7b1cef66dd42",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Building evidence for a different method: variants made by program-recolouring the adult's kept views. First checking for newer Conductor orders and the pilot inputs.\",\n   \"line\": 57\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Commits: code `c64b78a262`, art `6932d1552f`, reader's test repair `9ae666813e`, state file `69d78a072e`, lesson `a8c39e91bb`. Everything is pushed and the clone is clean.\",\n   \"line\": 386\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"**Why I changed the method.** The third drawing round (the Codex judge, 2026-12-02) rejected about 70%, mostly because a creature's anatomy or coat changed between its views. The Conductor's order of 2026-11-27 rules out a fourth drawing round in that case, so I queued no redraws.\",\n   \"line\": 357\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"34 of 56 ACCEPT (61%, against about 30% for drawn round 3). Reading what the 22 REGENs name.\",\n   \"line\": 262\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 65,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Programmatic creature variant recolouring\",\n  \"Morphological ink mask and gates\",\n  \"Selftest mutation testing\",\n  \"Art judge batches and wiring\",\n  \"Refile queue guard fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Building evidence for a different method: variants made by program-recolouring the adult's kept views. First checking for newer Conductor orders and the pilot inputs.\",\n   \"line\": 57\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The selftest stays green on three planted faults — the checker is too weak. Investigating.\",\n   \"line\": 189\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I wired 34 more looks with a new method, which cuts the unwired looks from 92 to 62. The ticket stays open, with a dated wait until 2026-12-08 that asks the Conductor to pick the method for what is left.\",\n   \"line\": 355\n  }\n ],\n \"project_state\": \"The project's automated art pipeline was working through a backlog of unwired creature variant looks—cut from 92 to 62 by a newly built programmatic recolouring tool after a 70%-rejected third drawing round—with 62 looks still awaiting Conductor decisions and live game loading not yet tested.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "48891770c0b0a30f85600db7a7dd4ac964be6ac1bd6aca75076fff1bf72e7d53",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Building evidence for a different method: variants made by program-recolouring the adult's kept views. First checking for newer Conductor orders and the pilot inputs.",
+    "line": 57
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Commits: code `c64b78a262`, art `6932d1552f`, reader's test repair `9ae666813e`, state file `69d78a072e`, lesson `a8c39e91bb`. Everything is pushed and the clone is clean.",
+    "line": 386
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Why I changed the method.** The third drawing round (the Codex judge, 2026-12-02) rejected about 70%, mostly because a creature's anatomy or coat changed between its views. The Conductor's order of 2026-11-27 rules out a fourth drawing round in that case, so I queued no redraws.",
+    "line": 357
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "34 of 56 ACCEPT (61%, against about 30% for drawn round 3). Reading what the 22 REGENs name.",
+    "line": 262
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 10,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Programmatic creature variant recolouring",
+   "Morphological ink mask and gates",
+   "Selftest mutation testing",
+   "Art judge batches and wiring",
+   "Refile queue guard fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Building evidence for a different method: variants made by program-recolouring the adult's kept views. First checking for newer Conductor orders and the pilot inputs.",
+    "line": 57
+   },
+   {
+    "who": "agent",
+    "text": "The selftest stays green on three planted faults — the checker is too weak. Investigating.",
+    "line": 189
+   },
+   {
+    "who": "agent",
+    "text": "I wired 34 more looks with a new method, which cuts the unwired looks from 92 to 62. The ticket stays open, with a dated wait until 2026-12-08 that asks the Conductor to pick the method for what is left.",
+    "line": 355
+   }
+  ],
+  "project_state": "The project's automated art pipeline was working through a backlog of unwired creature variant looks—cut from 92 to 62 by a newly built programmatic recolouring tool after a 70%-rejected third drawing round—with 62 looks still awaiting Conductor decisions and live game loading not yet tested."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-19T17:42:43-0800",
+ "seconds": 53.3,
+ "state": "good"
+}
