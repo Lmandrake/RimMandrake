@@ -62,6 +62,9 @@ Code: `src/RimMandrake/Utils/trap_lint.py`, `.claude/hooks/block_trap_commands.p
 - **baseline-holds-old-scripts-not-new-ones.** A `help-acts` script on the baseline passes; a new one is named.
 - **selftests-and-fixtures-not-read.** Selftests and fixtures plant traps on purpose and are not read.
 - **could-not-look-is-not-green.** A tree git cannot list, or a file that does not parse, exits 3.
+  Cost, measured 2026-12-20 on SteveDesktop: the fresh read (`796b998b42`) made the lint parse every tracked Python
+  file, so a whole-tree run takes 27 s (4.3 s when only files with a trap word were parsed). If the door budget
+  defers it, parse in a process pool rather than drop the syntax check.
 - **real-tree-read-and-green.** The lister sees more than 1,000 Python files of the real tree, and it reads green.
 - **hook-refuses-each-trap-and-passes-mentions.** The hook refuses each planted command with its rule and route, and
   allows each clean twin, mention, heredoc body, `trap-ok` command, other tool and unreadable input
