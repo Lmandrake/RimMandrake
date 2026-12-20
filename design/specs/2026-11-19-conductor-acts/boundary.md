@@ -2,7 +2,7 @@
 
 Code: `src/RimMandrake/rimflow/conductor_acts.py`, and the gates that call it (`rimflow/cli.py`, `maturation.py`,
 `designer_stage.py`, `concept_tree.py`, `first_touch.py`, `coverage_judge.py`, `Utils/refresh.py`). Ruling: owner
-2026-11-19 ~7:40 AM PST, `design/RimMandrake/standing_rulings.md` §Only six acts stay his; item
+2026-11-19 ~7:40 AM PST, `design/RimMandrake/delegation_policy.md` §2; item
 `RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`. Written 2026-11-19 by that item's helper. Each promise has a
 test of its own name in `src/RimMandrake/rimflow/selftest_conductor_acts.py`. Owed: one fresh reader that did not
 write this page (the helper that wrote it could start none).
@@ -26,8 +26,9 @@ write this page (the helper that wrote it could start none).
 
 ## PROMISES
 
-- **five-acts-refused.** `check` refuses each of the five kept acts (kept art, walk pass, spending money,
-  public publishing, faction work) for every caller, the Conductor window included.
+- **four-acts-refused.** `check` refuses each of the four kept acts (kept art, walk pass, spending money,
+  public publishing) for every caller, the Conductor window included. The user lifted the faction work hold
+  on 2026-12-19 (`S20261220T002426Z-f5bc`). The Conductor window may do faction work with a valid reason.
 - **only-the-window.** `check` and `cli_gate` refuse every act outside the Conductor window: a launched run
   (`RM_ROLE_UNIT` set) or any other seat.
 - **why-states-act-and-reason.** An empty `--why`, or one under four words, is refused.

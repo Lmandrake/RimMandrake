@@ -11,7 +11,8 @@ Cases (each must hold):
   owner_only_spent_moves_on   one uncited spent owner item -> launch visit six and name the item in owner_items
   work_item_still_fixed       one needs=owner item + one untried offline item -> a fixer on the offline item
   spent_work_still_holds      one spent offline item -> fixer_spent (an ordinary spent road back is unchanged)
-Run: python3 <this file>   exit 0 and "PASS 3/3" when the item has landed; read PASS 2/3 on 0451a04cf3 (2026-11-22).
+  mixed_spent_still_holds    spent owner and offline items -> fixer_spent for the offline work
+Run: python3 <this file>   exit 0 and "PASS 4/4" when all cases pass.
 """
 import json
 import os
@@ -74,6 +75,9 @@ def main():
     got.append(("work_item_still_fixed", r.get("decision") == "fixer" and r.get("fix_item") == WORK["id"], r))
     r = run([WORK], [WORK["id"]])
     got.append(("spent_work_still_holds", r.get("decision") == "fixer_spent", r))
+    r = run([OWNER, WORK], [OWNER["id"], WORK["id"]])
+    got.append(("mixed_spent_still_holds", r.get("decision") == "fixer_spent"
+                and r.get("owner_items") == [OWNER["id"]], r))
     for name, ok, r in got:
         print("%-28s %s  %s" % (name, "PASS" if ok else "FAIL", {k: r.get(k) for k in ("decision", "fix_item", "owner_items")}))
     n = sum(ok for _, ok, _ in got)

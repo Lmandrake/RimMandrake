@@ -106,11 +106,9 @@ def satisfied_build_dependency_still_hides_ask():
           and world.items[iid].blocked and [x["item"] for x in n["lines"]] == [iid] and not n["later"])
 
 
-def real_books_covers(n, listed, routed):
-    buckets = ("awaiting_designer", "answered", "certified", "conductor", "later", "phase")
-    memberships = Counter(listed)
-    for bucket in buckets:
-        memberships.update(x["item"] for x in n[bucket])
+def real_books_covers(n, routed):
+    buckets = ("lines", "awaiting_designer", "answered", "certified", "conductor", "later", "phase")
+    memberships = Counter(x["item"] for bucket in buckets for x in n[bucket])
     return all(memberships[i] == 1 for i in routed)
 
 
@@ -124,10 +122,14 @@ def real_books_test_omits_later():
     check("the accepted first touch is off the user's queue and under conductor", routed == {iid} and not listed
           and [x["item"] for x in n["conductor"]] == [iid] and not (n["awaiting_designer"] or n["answered"] or n["certified"]))
     check("real_books_test_omits_later: real-books coverage includes the conductor first touch",
-          real_books_covers(n, listed, routed))
+          real_books_covers(n, routed))
     duplicate = dict(n, later=[{"item": iid}])
     check("a first touch in both conductor and later fails coverage",
-          not real_books_covers(duplicate, listed, routed))
+          not real_books_covers(duplicate, routed))
+    visible = dict(n, conductor=[], lines=[{"item": iid}])
+    check("one listed first touch passes coverage", real_books_covers(visible, routed))
+    visible["lines"].append({"item": iid})
+    check("a first touch listed twice fails coverage", not real_books_covers(visible, routed))
 
 
 items = {
@@ -397,7 +399,7 @@ listed = {x["item"] for x in n["lines"] if x["item"].endswith(first_touch_suffix
 real_routed = {i for i, x in real_w.items.items() if i.endswith(first_touch_suffix) and Q.routed(x)}
 check("real books: the concepts root reads", real_passes is not None)
 check("real books: no listed first-touch row lacks a pass or a turn", all(i in real_passes or i in real_turns for i in listed))
-check("real books: every routed first-touch row is on exactly one list", real_books_covers(n, listed, real_routed))
+check("real books: every routed first-touch row is on exactly one list", real_books_covers(n, real_routed))
 real_certs = Q.read_certified(os.path.join(Q.REPO, "design", "concepts"))
 check("real books: no listed first-touch row is one his lock already certified", real_certs is not None and not (listed & real_certs))
 print("real books: %d first touches listed, %d awaiting their Designer pass" % (len(listed), len(n["awaiting_designer"])))

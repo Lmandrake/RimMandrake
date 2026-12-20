@@ -23,9 +23,11 @@ def check(ok, msg):
         FAILS.append(msg)
 
 
-def t_five_acts_refused():
+def t_four_acts_refused():
     expected = {"kept art", "walk pass", "spending money", "public publishing"}
     check(set(CA.KEPT) == expected, "the owner-only acts match the ruling")
+    ok, _ = CA.check("faction work", "resume because checks passed", env=WINDOW)
+    check(ok, "the Conductor window may resume faction work after the owner lifted the hold")
     for act in sorted(expected):
         ok, txt = CA.check(act, WHY + " " + MINDFUL_WHY, env=WINDOW)
         check(not ok and "stays his" in txt, "the Conductor window is refused the kept act %r" % act)
@@ -263,7 +265,7 @@ def t_repin_takes_conductor_act():
 
 
 def main():
-    for t in (t_five_acts_refused, t_only_the_window, t_why_states_act_and_reason, t_mindful_names_loss_and_undo,
+    for t in (t_four_acts_refused, t_only_the_window, t_why_states_act_and_reason, t_mindful_names_loss_and_undo,
               t_recorded_as_conductor_not_his_words, t_event_check, t_bridge_cut_only_mindful, t_helper_ruling_take_holds_as_its_seat,
               t_digest_note_written_first, t_repin_takes_conductor_act):
         try:
